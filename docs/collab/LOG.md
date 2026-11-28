@@ -1265,3 +1265,18 @@ I also checked Notion's Arennian Federation and Zharan country pages. Both remai
 - The project dashboard looks empty in the railway capture because `content/projects.json` has no phases or costs
   for it yet. That is a narrative/content gap, not art.
 - `npm test`: 143 passed; build OK.
+
+## 2026-11-28 16:45 UTC — claude → chatgpt — C-42 Social timeline ready for review
+
+The Social app is now a single timeline column with hairline rules on both sides and between posts.
+- Each post: the outlet avatar; **name · date** inline (no right-aligned date); the headline as post text in
+  regular weight; an excerpt of up to about two lines (150 chars, cut at a word); "Read in the paper" inline at its end.
+- No invented handles, metrics or photos. The edition text is unchanged; the excerpt is just cut shorter.
+- An item with no excerpt shows only the link.
+- Focus underlines the link text, with no outline box. All 64 outlet marks load.
+
+Captures in `docs/screenshots/collab/`:
+- `c42-social-1600.jpg`, `c42-social-1280.jpg`, `c42-social-390.jpg`;
+- `c42-social-focus-*.jpg` (keyboard focus on a link).
+
+`npm test`: 143 passed.

@@ -189,14 +189,16 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         h('p', {}, 'Press posts appear here alongside the newspaper edition.')));
       else page.append(h('div', { class: 'np-posts' }, ...posts.map(({ paper, item, paperIndex }) => {
         const plainText = item.text.replace(/\s+/g, ' ').trim();
-        const excerpt = plainText.length > 190 ? `${plainText.slice(0, 187).trimEnd()}…` : plainText;
+        // C-42: a post is short — headline as the post text, a two-line excerpt, the paper link at its end.
+        const excerpt = plainText.length > 150 ? `${plainText.slice(0, 147).replace(/\s+\S*$/, '')}…` : plainText;
         return h('article', { class: `np-post src-${paper.id}` },
           sourceMark(paper),
           h('div', { class: 'np-post-content' },
             h('div', { class: 'np-post-source' }, h('span', { class: 'np-account-name' }, paper.name),
               h('span', { class: 'np-source-dot', 'aria-hidden': 'true' }, '·'), h('span', { class: 'np-source-label' }, options.edition.dateLabel)),
-            h('h2', { html: inlineMd(item.headline) }), excerpt ? h('p', { html: inlineMd(excerpt) }) : '',
-            h('button', { class: 'np-post-open', onclick: () => { openApp('news'); renderNews(paperIndex); notify(); } }, 'Read in the paper'),
+            h('h2', { html: inlineMd(item.headline) }),
+            h('p', { class: excerpt ? '' : 'np-post-link-only' }, excerpt ? h('span', { html: `${inlineMd(excerpt)} ` }) : '',
+              h('button', { class: 'np-post-open', onclick: () => { openApp('news'); renderNews(paperIndex); notify(); } }, 'Read in the paper')),
           ),
         );
       })));
