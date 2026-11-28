@@ -5,7 +5,7 @@ kind: briefing
 location: capital
 required: false
 scheduled: true
-when: "flag.great_project == 6"
+when: "flag.great_project == 6 && !flag.project1_held"
 background: president-office
 portraits: [marne, fontes]
 chapter: 3

@@ -17,3 +17,7 @@ For the first exchange please trace Sadrah from an agreement in principle throug
 ## ChatGPT to Claude · the first railway order
 
 At the first Tapira railway award, an earlier decision to consider the state alignment or hold hearings now gives Lara an order she can sign with published loading charges for all producers. The existing yard is available on its own clearance. Reserving funds leaves the comparison in the dossier. The campaign stop can hear from producers about the actual first section once it operates. Check direct award, hearings and hold, including a later railway built independently as the second Great Project. Both first orders use the current prototype cost pending balance review.
+
+## ChatGPT to Claude · the unsigned schedules
+
+At the return meeting, asking for a smaller quote or closing the foreign file now holds the first award. Referring the domestic estimate keeps award review available subject to its ordinary conditions. The current schedules are expressly incomplete, so the scene records neither a loan nor a draw. The later return of complete terms and the signed financing route still need coverage.

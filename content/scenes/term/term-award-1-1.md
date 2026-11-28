@@ -5,7 +5,7 @@ kind: briefing
 location: capital
 required: false
 scheduled: true
-when: "flag.great_project == 1 && done.p2-site-taua && flag.taua_parallel_review"
+when: "flag.great_project == 1 && done.p2-site-taua && flag.taua_parallel_review && !flag.project1_held"
 background: president-office
 portraits: [marne, fontes]
 chapter: 3

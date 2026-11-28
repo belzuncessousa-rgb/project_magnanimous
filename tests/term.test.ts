@@ -102,6 +102,25 @@ describe('first term', () => {
     expect(game.state.resources.FC).toBe(alignment ? 12 : 50);
   });
 
+  it.each([
+    [/smaller foreign quote/i, true],
+    [/send the domestic estimate/i, false],
+    [/close the financing request/i, true],
+  ])('carries the unsigned financing decision to award eligibility (%s)', (choice, held) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 3;
+    game.state.turn = 3;
+    game.state.flags.great_project = 4;
+    game.state.flags.zharan_financing_project = 4;
+    const { FC } = game.state.resources;
+    const { debt } = game.state.nation;
+    expect(game.availableScenes().map(item => item.id)).toContain('diplomacy-financing-return');
+    scene(game, 'diplomacy-financing-return', choice);
+    expect(game.availableScenes().some(item => item.id === 'term-award-1-4')).toBe(!held);
+    expect(game.state.resources.FC).toBe(FC);
+    expect(game.state.nation.debt).toBe(debt);
+  });
+
   it('separates ministry totals from the later instruction', () => {
     const game = Game.newGame(content);
     const choices = inheritedBudget(content);
