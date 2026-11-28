@@ -38,6 +38,8 @@ turn: 3
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "I put a copy of the published constitutional text in the front. The orders under it have their own index."
 
+> `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
+
 Amanda sets a last folder on the corner of your desk.
 
 > **Amanda Troes:** "This one can stay here until you’re ready. I’ve put the letters people answered in the back."

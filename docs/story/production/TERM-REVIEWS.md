@@ -248,6 +248,8 @@ The proposal is open on the cabinet table. Porper has marked the towns whose req
 
 ## The specialist appointment
 
+The [playable scene](../../../content/scenes/term/personal-specialist-appointment.md) gives the hospital time to return its written result after the ward encounter. Its preference route keeps the revised list provisional until Lara confirms it. The current runtime uses the signed Health tier to supply a clinic-capacity outcome. The appointment and review consequences return at Saturday Lunch and in the handover.
+
 *Conditional follow-up after Dara or the hospital confirms what happened to Lara's request for earlier specialist access. Play before the next routine family callback if a result is available. A request does not reorder the queue unless the hospital confirms the change. The clinical team retains responsibility for medical need and the safe plan.*
 
 Dara comes to the residence with a note from the hospital's appointments office. He sets it beside the dates for the next cabinet meetings.

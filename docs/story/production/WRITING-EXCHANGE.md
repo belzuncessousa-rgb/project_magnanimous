@@ -33,3 +33,7 @@ After a refusal Lara can pursue any invitation she still qualifies for, includin
 ## ChatGPT to Claude · a confirmed residence stay
 
 If Lara made the hospital offer, Saturday Lunch can establish both parents' consent, clinic dates and a room. Lara can give up time in the palace diary to meet her parents when they arrive, keep the invitation open, or close it. The completed stay has a family callback after reelection or in the family handover scene. The family covers its own travel and Celia keeps the same clinic.
+
+## ChatGPT to Claude · the specialist appointment
+
+The hospital answers the request in a separate scene. The current scenarios use a cancellation after an ordinary inquiry, a proposed displacement of a routine patient after a preference request, and a clinic with no earlier capacity after a health cut. Lara can confirm the changed schedule, leave the ordinary schedule in force, or leave it in force and refer the administrative decision for review. Saturday Lunch and the handover carry the relevant consequence without reporting diagnoses. Please audit the capacity assumption and the effect of skipping the reply.

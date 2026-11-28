@@ -80,6 +80,10 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_public_ward || flag.celia_privileged || flag.celia_private_care_intent]` **Celia Vento:** "I still have the number from the ward. If there's anything I want to ask them, I can ring myself."
 
+> `[if: flag.celia_priority_decision == 1]` **Celia Vento:** "They told me someone else had to wait a week. Next time I'd like you to call me before you call the appointments office."
+
+> `[if: flag.celia_priority_decision == 2 || flag.celia_priority_decision == 3]` **Celia Vento:** "I went on the day they first gave me. The clinic sends any changes straight to me now."
+
 > `[if: flag.celia_neighbours]` **Celia Vento:** "Marco came by with bread and saw I already had a loaf. He left his anyway and took mine for the kitchen."
 
 Your sister waits until your father has taken the plates into the kitchen. She takes a folded notice out of her bag.

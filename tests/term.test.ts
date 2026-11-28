@@ -185,6 +185,29 @@ describe('first term', () => {
     expect(game.state.resources.PT).toBe(remainingTime);
   });
 
+  it.each([
+    [/usual clinical process/i, 'held', /keep the date the clinic/i, 1, undefined],
+    [/even if someone has to wait/i, 'cut', /keep the date the clinic/i, 3, undefined],
+    [/even if someone has to wait/i, 'held', /keep celia's earlier date/i, 2, 1],
+    [/even if someone has to wait/i, 'held', /back in the ordinary order/i, 2, 2],
+    [/even if someone has to wait/i, 'held', /send the appointment record/i, 2, 3],
+  ])('offers a specialist decision only after the hospital answers (%s, %s)', (request, health, choice, status, decision) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 4;
+    game.state.turn = 2;
+    game.state.flags['budget.health'] = health;
+    const replyAvailable = () => game.availableScenes().some(item => item.id === 'personal-specialist-appointment');
+    scene(game, 'p3-celia-ill', new RegExp(`make time for me to go|ask dara|${request.source}`, 'i'));
+    expect(replyAvailable()).toBe(false);
+    expect(game.state.flags.celia_specialist_priority_status).toBeUndefined();
+    game.state.turn = 3;
+    expect(replyAvailable()).toBe(true);
+
+    scene(game, 'personal-specialist-appointment', choice);
+    expect(game.state.flags.celia_specialist_priority_status).toBe(status);
+    expect(game.state.flags.celia_priority_decision).toBe(decision);
+  });
+
   it('separates ministry totals from the later instruction', () => {
     const game = Game.newGame(content);
     const choices = inheritedBudget(content);
