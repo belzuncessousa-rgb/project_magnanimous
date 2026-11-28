@@ -48,6 +48,14 @@ turn: 3
 
 > `[if: flag.arenza_customs_operating]` **Celeste Aroun:** "Both customs offices have begun publishing the waiting times. The next office has the reporting calendar and the contact for corrections."
 
+> `[if: flag.arenza_charter_in_force]` **Celeste Aroun:** "The charter instruments were exchanged. The council's next meeting and the decisions it can take are in the embassy's file."
+
+> `[if: flag.vassel_member]` **Celeste Aroun:** "Vassel deposited its instrument. The operator added the two evening calls to the joint timetable. Changes to those calls need Vassel's consent."
+
+> `[if: flag.arenza_charter_exchange_due && !flag.arenza_charter_in_force]` **Celeste Aroun:** "Our instrument is registered with the embassy. The exchange remains on its calendar."
+
+> `[if: flag.vassel_accession_due && !flag.vassel_member]` **Celeste Aroun:** "The council has both members' consents. Vassel's accession still waits for its instrument."
+
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
 
 > `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."

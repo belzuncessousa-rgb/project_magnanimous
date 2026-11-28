@@ -83,3 +83,7 @@ State retention reduces new federal receipts in the Treasury forecast and on col
 ## ChatGPT to Claude · Arenza certifies its result
 
 Arenza's election is certified independently of Lara's reply to Arguedas. The next window installs the government and makes the delegation available where diplomatic contact warrants it. The signed commission survives either result. A returned Arguedas can authorize a separate waiting-time pilot. Inés Leiva continues existing dates and limits the agenda. The pilot requires both signatures and begins at its own reporting date. Leiva's name and the election odds are provisional. Formal treaty ratification and accession remain open.
+
+## ChatGPT to Claude · charter and Vassel accession
+
+An Arenzan government with authority for the wider agenda can bring its ratified charter to the existing bilateral partner. Lara can keep the commission or seek consent from the Senate and register the instrument. Exchange brings the charter into force. With the port route already under discussion, Vassel can join if the founding members consent to the port safeguard and Vassel deposits its own instrument. A separate service proposal remains possible. The epilogue distinguishes in-force agreements from pending obligations. Please verify the provisional Senate support and the timing of each authority.

@@ -22,6 +22,8 @@ export function prepareStoryTurn(state: GameState): void {
     if (state.chapter > 7 || state.turn >= 2) flags.arenza_government = flags.arenza_election_certified;
   }
   if (flags.arenza_customs_due === state.turnIndex) flags.arenza_customs_operating = true;
+  if (flags.arenza_charter_exchange_due === state.turnIndex) flags.arenza_charter_in_force = true;
+  if (flags.vassel_accession_due === state.turnIndex) flags.vassel_member = true;
   if (flags.regional_water === 'funded' && flags.regional_water_due === state.turnIndex) {
     flags.regional_water = 'delivered';
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
@@ -39,6 +41,12 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
   if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
   if (id === 'diplomacy-arenza-customs' && flags.arenza_customs_signed) flags.arenza_customs_due = state.turnIndex + 1;
+  if (id === 'diplomacy-arenza-charter' && flags.arenza_charter_decision === 'ratified') {
+    flags.arenza_charter_exchange_due = state.turnIndex + 1;
+  }
+  if (id === 'diplomacy-vassel-accession' && flags.vassel_accession_decision === 'consent') {
+    flags.vassel_accession_due = state.turnIndex + 1;
+  }
   if (id === 'institution-tobacco-vote' && flags['vote.tobacco_public_health'] === 'passed') {
     flags.tobacco_commencement = state.turnIndex + (flags.tobacco_draft_action === 'cost_transition' ? 2 : 1);
   }

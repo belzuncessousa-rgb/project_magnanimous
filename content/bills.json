@@ -433,6 +433,20 @@
     }
   },
   {
+    "id": "arenza_trade_charter",
+    "title": "Ratification of the Kunasai–Arenza Trade Charter",
+    "summary": "Assents to the bilateral trade charter. The joint council acts by member consent. The charter takes effect after the governments exchange their ratification instruments.",
+    "positions": {
+      "pm": 0.4,
+      "opp": 0.15,
+      "ca": 0.4,
+      "cv": 0.05,
+      "cp": 0.2,
+      "nf": -0.45,
+      "fff": 0.1
+    }
+  },
+  {
     "id": "avros_records_permission",
     "title": "Permission for the Avros Records Notice",
     "summary": "Authorizes a compulsory notice for the specific correspondence listed in the sealed referral. The motion concerns access to records.",

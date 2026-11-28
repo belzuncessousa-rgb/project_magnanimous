@@ -532,6 +532,45 @@ describe('first term', () => {
     expect(game.state.flags.arenza_customs_operating).toBe(true);
   });
 
+  it.each([
+    ['pm', /register our instrument/i, 'ratified', /give kunasai's consent/i, true],
+    ['pm', /register our instrument/i, 'ratified', /ask for a separate service agreement/i, false],
+    ['pm', /keep the instrument here/i, 'held', /./, false],
+    ['nf', /send the senate's return/i, 'failed', /./, false],
+  ])('requires the charter exchange and Vassel’s deposit before accession (%s, %s, %s, %s)', (party, instrument, decision, accession, member) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 7;
+    state.turn = 2;
+    state.flags.arenza_election_certified = 'arguedas';
+    state.flags.arenza_terms = 'signed';
+    state.flags.strait_port_terms = 'capacity_requested';
+    for (const actor of Object.values(state.actors)) {
+      if (actor.kind === 'party') actor.seats = actor.id === party ? 100 : 0;
+    }
+    game.startTurn();
+    scene(game, 'diplomacy-arenza-delegation', /send official greetings/i);
+    expect(game.availableScenes().some(item => item.id === 'diplomacy-arenza-charter')).toBe(true);
+    scene(game, 'diplomacy-arenza-charter', new RegExp(`submit the charter|${instrument.source}`, 'i'));
+    expect(state.flags.arenza_charter_decision).toBe(decision);
+    expect(state.flags.arenza_charter_in_force).toBeUndefined();
+    expect(state.flags.arenza_terms).toBe('signed');
+
+    state.turn = 3;
+    state.turnIndex++;
+    game.startTurn();
+    const eligible = game.availableScenes().some(item => item.id === 'diplomacy-vassel-accession');
+    expect(eligible).toBe(decision === 'ratified');
+    if (eligible) scene(game, 'diplomacy-vassel-accession', accession);
+    expect(state.flags.vassel_member).toBeUndefined();
+
+    state.chapter = 8;
+    state.turn = 1;
+    state.turnIndex++;
+    game.startTurn();
+    expect(state.flags.vassel_member).toBe(member ? true : undefined);
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;
