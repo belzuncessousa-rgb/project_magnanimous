@@ -228,7 +228,7 @@ Only the **new GDD** in Notion ("📖 GDD — Project Magnanimous") counts. The 
 - Confirmed again 2026-11-28 ~02:40 UTC (author to Claude): keep seated figures big and high; do not lower them.
 
 ## Seated dialogue portraits — FINAL (author, confirmed to Claude at ~02:40 and ~03:45 UTC; reiterated in this chat after his 03:50 UTC log entry on 2026-11-28; exact chat timestamp unavailable)
-- Seated figures stay BIG and HIGH in the foreground slots and fill most of the page height. The current 94%-of-dialogue-stage treatment still reads as only about half a page to the author. Scale and position against the full viewport: heads near the top but clear of the top bar; lower bodies may crop naturally behind dialogue. The room is ambience. Do NOT lower them.
+- Seated figures stay BIG and HIGH in the foreground slots and fill most of the page height. The current 105%-of-viewport render still reads too low to the author. Scale and position against the full viewport: top of head about 6–7% below the viewport edge, clear of the top bar; lower bodies may crop naturally behind dialogue. The room is ambience. Do NOT lower them.
 - The right-slot figure always faces inward. No matching chairs or room overlays; if ever needed, characters bring their own chair.
 - The author's latest wording emphasized putting them “way, way upper” and keeping the right-hand side mirrored toward the centre. Any earlier “lower seated figures” note is superseded.
 
