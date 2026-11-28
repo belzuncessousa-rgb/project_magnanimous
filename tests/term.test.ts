@@ -159,8 +159,8 @@ describe('first term', () => {
 
   it('allows Lara to enter the Popular Movement selection after a Vanguard rejection', () => {
     const game = Game.newGame(content);
-    game.state.actors.cv.loyalty = 3;
-    game.state.actors.pm.loyalty = 0;
+    game.state.actors.cv!.loyalty = 3;
+    game.state.actors.pm!.loyalty = 0;
     game.state.flags.labor_compact = true;
 
     scene(game, 'term-nomination', /accept the communist vanguard invitation|ask the popular movement|file the popular movement papers/i);
