@@ -16,6 +16,10 @@ Fontes holds the expenditure summary upright while an assistant takes the other 
 
 > **Alexander Fontes:** "The left column is what we expected. The right is what has cleared. I've put the existing commitments ahead of any work that's still under consideration."
 
+> `[if: flag.constitution.finance == 'retention']` **Alexander Fontes:** "The states now keep their larger share at collection. The federal estimate uses the receipts that will reach our account. The signed payments are still due on their dates."
+
+> `[if: flag.constitution.finance == 'equalization']` **Alexander Fontes:** "The protected state payments are on their own schedule. We can review the remaining receipts for new starts when those commitments are covered."
+
 > `[if: flag.budget_outcome == 'reduced']` **Alexander Fontes:** "The Senate gave us less room in the first ceiling. I want to see what remains after the signed payments before we give departments any more start dates."
 
 > `[if: flag.budget_outcome == 'growth' || flag.budget_outcome == 'large']` **Alexander Fontes:** "The Senate approved room for some of the new requests. I still want the dates of the actual receipts against each start."

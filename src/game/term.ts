@@ -130,9 +130,6 @@ export function advanceTermRecords(state: GameState): void {
       if (typeof value === 'string') flags['constitution.' + key] = value;
     }
   }
-  if (flags['constitution.finance'] === 'retention') {
-    state.resources.FC = Math.max(0, state.resources.FC - 2);
-  }
   if (flags.project_inspection_requested) {
     for (const round of [1, 2]) {
       if (flags['project' + round + '_awarded'] && !flags['project' + round + '_operating']) {

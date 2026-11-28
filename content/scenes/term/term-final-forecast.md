@@ -16,7 +16,13 @@ turn: 1
 
 > **Alexander Fontes:** "These are the receipts that cleared, and these are the payments we still owe. The project has its own page. None of its instalments appears a second time in the ministry totals."
 
+> `[if: flag.constitution.finance == 'retention']` **Alexander Fontes:** "The states' share stays in their accounts. The figure in the green case is what the federal offices have left to allocate."
+
+> `[if: flag.constitution.finance == 'equalization']` **Alexander Fontes:** "The next team gets the protected state payments with their dates. I can give the district offices that schedule now if they need it."
+
 1. **"Keep the signed commitments on their dates."** `[flag: forecast_protect = true]`
    ↳ > **Alexander Fontes:** "The remaining amount will be on the first page when you open the case."
 2. **"Put the outstanding work in the handover papers."** `[flag: forecast_handover = true]`
    ↳ > **Alexander Fontes:** "I’ll attach the figures we can substantiate and the dates still outstanding."
+3. **"Send the protected payment schedule to the district offices."** `[show if: flag.constitution.finance == 'equalization']` `[flag: equalization_schedule_shared = true]`
+   ↳ Fontes sends the dates and Treasury's contact for discrepancies. The signed allocations keep their place in the forecast.

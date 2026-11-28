@@ -177,7 +177,8 @@ export function rawFC(state: GameState): number {
 
 export function formulaFC(state: GameState): number {
   // money in bn per turn before debt service (can be negative in a deficit)
-  return rawFC(state);
+  const retainedByStates = state.flags['constitution.finance'] === 'retention' ? 2 : 0;
+  return rawFC(state) - retainedByStates;
 }
 
 export function formulaIPI(state: GameState): number {

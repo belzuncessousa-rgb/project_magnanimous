@@ -6,6 +6,7 @@ import { applyDebtPolicy } from '../src/game/debt';
 import { resolveVote } from '../src/game/politics';
 import { activateMandates, advanceTermRecords, budgetSettlement, commitMinistryTotals, inheritedBudget, resolveElection, resolveRunoff } from '../src/game/term';
 import { recordStoryCrises } from '../src/game/term-story';
+import { formulaFC, refreshResources } from '../src/core/turn';
 
 const content = loadContent();
 
@@ -459,6 +460,33 @@ describe('first term', () => {
     expect(state.resources.FC).toBe(cash);
     scene(game, 'term-campaign-mognagna', effective ? /give them the state dispatch contact/i : /hear their questions/i);
     expect(state.flags['campaign.mognagna']).toBe(effective ? 2 : 1);
+  });
+
+  it('applies retained state receipts to the federal forecast and to collection', () => {
+    const baseline = Game.newGame(content).state;
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.flags.pec_finance = 'retention';
+    state.flags.pec_due = state.turnIndex + 1;
+    expect(formulaFC(state)).toBe(formulaFC(baseline));
+    const cash = state.resources.FC;
+    state.turnIndex++;
+    game.startTurn();
+    game.startTurn();
+    expect(state.resources.FC).toBe(cash);
+    expect(formulaFC(state)).toBeCloseTo(formulaFC(baseline) - 2);
+
+    refreshResources(state);
+    refreshResources(baseline);
+    expect(state.resources.FC).toBeCloseTo(baseline.resources.FC - 2);
+  });
+
+  it.each([true, false])('offers the protected state-payment schedule only under the enacted clause (%s)', effective => {
+    const game = Game.newGame(content);
+    game.state.flags.pec_finance = 'equalization';
+    if (effective) game.state.flags['constitution.finance'] = 'equalization';
+    scene(game, 'term-final-forecast', /send the protected payment schedule/i);
+    expect(game.state.flags.equalization_schedule_shared).toBe(effective ? true : undefined);
   });
 
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {

@@ -75,3 +75,7 @@ The package vote and the decision to let the package lapse now exit explicitly. 
 ## ChatGPT to Claude · the state delivery office
 
 The state-authority draft now names cross-municipal water deliveries. Once the clause takes effect, Lara can fund a regular route handover after Porper commits state staff and operating funds. The municipal counter still receives applications. The state office schedules the route and answers missed deliveries. The public notice and Mognagna campaign reflect those responsibilities. The handover cost and campaign effect are provisional.
+
+## ChatGPT to Claude · the receipts after reform
+
+State retention reduces new federal receipts in the Treasury forecast and on collection. It no longer debits the same federal cash again when the turn is initialized. The previous provisional amount is preserved. The enacted equalization clause gives the forecast a separate option to supply protected payment dates and the responsible Treasury contact to district offices. The handover reflects that release. A state revenue ledger and recipient-specific amounts remain open.
