@@ -9,6 +9,6 @@ derivatives in `public/documents/`:
 | `desk-case-open.png` | `public/documents/desk-case-open.webp` | |
 | `paper-texture.png` | `public/documents/paper-texture.webp` | |
 | `project-folder-closed.png` | `public/documents/project-folder-closed.webp` | alpha kept |
-| `project-folder-open.png` | `public/documents/project-folder-open.webp` | master is RGB on white; the derivative keys out the white edge-connected background (flood fill, near-white). Replace with an RGBA master when available. |
+| `project-folder-open.png` | `public/documents/project-folder-open.webp` | RGBA master (1536×1024, `64ea731`); alpha kept |
 
-Re-encode (except the keyed folder) with Pillow: `Image.open(src).save(dst, 'WEBP', quality=86, method=6)`.
+Re-encode with Pillow: `Image.open(src).save(dst, 'WEBP', quality=86, method=6)`.

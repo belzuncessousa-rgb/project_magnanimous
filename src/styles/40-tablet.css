@@ -223,7 +223,7 @@
 .np-screen:has(.np-social) { background: #0e1513; color: #e7ece9; }
 .np-social .np-appbar { background: #0e1513e0; border-color: #ffffff14; color: #e7ece9; }
 .np-social .np-appbar .np-appbar-date, .np-social .np-home-back { color: #9fb0a9; }
-.np-social .np-posts { max-width: 600px; min-height: 100%; margin: 0 auto; padding: 0; border: 0; border-inline: 1px solid #ffffff14; background: none; }
+.np-social .np-posts { max-width: 600px; min-height: 100%; margin: 0 auto; padding: 0; border: 0; background: none; }
 .np-social .np-post {
   display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; margin: 0; padding: 14px 18px 13px;
   border: 0; border-bottom: 1px solid #ffffff12; border-radius: 0; background: none; box-shadow: none; color: inherit;

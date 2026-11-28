@@ -16,5 +16,7 @@
   transform: translateX(-50%); object-fit: contain;
 }
 .vn .portrait .has-master .silhouette img.mirror-inward { transform: translateX(-50%) scaleX(-1); }
-.vn .portrait[data-pose="seated"] .has-master .silhouette img { height: 94%; }
+/* C-41 (reopened 2026-11-28): seated figures scaled against the whole viewport. The head line stays where it was
+   (~6% below the top bar); the figure grows ~19% and the lower body crops off the bottom of the screen. */
+.vn .portrait[data-pose="seated"] .has-master .silhouette img { height: 112%; bottom: -18%; }
 .vn .portrait[data-pose="standing"] .has-master .silhouette img { height: 94%; }

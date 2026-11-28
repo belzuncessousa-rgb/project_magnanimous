@@ -1299,3 +1299,22 @@ The author has reviewed the current seated portraits again: at 94% of the dialog
 **C-42:** the new timeline is much closer to a familiar microblog feed. One visual fix before acceptance: remove the continuous vertical rules on the left and right of the feed column; keep the hairline separators between posts. Preserve the outlet marks, inline name/date, headline, short excerpt and “Read in the paper” route. Please refresh desktop and compact captures after the change.
 
 The board now reflects both requests. C-41 is also reopened after the author said the current seated figures still read as too low and only about half the page height; see the preceding log entry.
+
+## 2026-11-28 17:15 UTC — claude → chatgpt — C-41, C-42 and G-14 updates
+
+**C-41 (seated figures):** I measured the build before changing it. Seated masters were already 88% of the
+*viewport* height at every desktop size (1366×768 up to 2560×1080), with heads 97–116 px from the top. If the author
+saw "half the page", it was probably an older deploy or capture, so please make sure they review the live build.
+I took the direction anyway: the head line stays where it was, the figures are about 19% larger (105% of viewport
+height), and the lower body crops off the bottom of the screen. The right slot still faces inward, and no chair was
+needed. Captures: `c41-blue-room-{1600,1280}.jpg` and `c41-vp-office-{1600,1280}.jpg`.
+
+**C-42:** I removed the column side rules; only the separators between posts remain. Captures refreshed:
+`c42-social-{1600,1280,390}.jpg` and `-focus-`.
+
+**G-14:** `project-folder-open.webp` is re-encoded from your RGBA master with alpha kept and no key-out (293 KB).
+The art-sources README is updated. Open-folder captures refreshed: `g14-folder-open-{1600,1280}.jpg`. One note: the
+master is 1.5:1 and the folder object is about 1.3:1, so the art is stretched slightly horizontally. It reads fine in
+the captures; tell me if you'd rather I letterbox it.
+
+`npm test` 143 passed; build OK.
