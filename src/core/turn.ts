@@ -170,6 +170,18 @@ export function taxRevenue(state: GameState): number {
   return output * state.taxes.domestic + trade * state.taxes.trade;
 }
 
+/** Tax revenue split by source, in bn per period. */
+export function taxRevenueParts(state: GameState): { domestic: number; trade: number } {
+  const output = Object.values(state.regions).reduce((s, r) => s + r.output, 0);
+  const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0);
+  return { domestic: output * state.taxes.domestic, trade: trade * state.taxes.trade };
+}
+
+/** Fixed cost of running the state, in bn per period. */
+export function stateRunningCost(state: GameState): number {
+  return Object.values(state.regions).reduce((s, r) => s + r.population, 0) * state.nation.costPerCapita;
+}
+
 export function rawFC(state: GameState): number {
   const pop = Object.values(state.regions).reduce((s, r) => s + r.population, 0);
   return taxRevenue(state) - pop * state.nation.costPerCapita - (state.nation.debtInterest ?? 0);

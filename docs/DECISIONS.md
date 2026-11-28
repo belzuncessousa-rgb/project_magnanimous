@@ -248,3 +248,16 @@ she was told.
 - **National debt** decisions belong with the budget documents.
 - **Great projects:** each chosen project gets a practical yellow/manila project folder on the desk (nicely designed),
   holding its documentation and a small oversight dashboard (status, phase, costs). Completed projects stay available.
+
+## Budget signature and ledger tooltips (author, to Claude, 2026-11-28)
+
+- **End Turn stays blocked until the budget is signed.** Signing is a required event before the story moves on, but
+  it is not a scene: the green case waits on the desk and End Turn reads "The budget is waiting for your signature."
+  (Implemented: flag `desk_budget`.)
+- **Ledger tooltips give the name only:** "Presidential Time", "Internal Political Influence", "External Political
+  Influence", "National approval". No explanatory text, and no tooltip on the date.
+- **FC is the one exception:** hovering or focusing FC shows a small paper slip. It lists the main income lines in
+  green (domestic taxes, trade taxes), the main outflows in red (running the state, ministry budgets, debt interest,
+  debt repayment) and the net per period at the end. Lines that are zero are left out.
+- Election presentation: still open, for ChatGPT and the author to discuss. Other open UI questions are deferred to
+  the author's planning chat.

@@ -86,3 +86,21 @@
 }
 /* engraved: the padlock sits into the coin (inner shadow), not printed on it */
 .end-turn.is-blocked::before { box-shadow: 0 2px 0 #78613b, inset 0 1px 2px #5b47248c, inset 0 -1px 0 #fff6; }
+
+/* FC slip (author 2026-11-28): a small torn-off paper note under the FC figure; green income, red outflows, net. */
+.ui-layer .fc-slip {
+  position: fixed; z-index: 60; min-width: 13.5em; padding: .55em .8em .6em;
+  background: var(--noise), linear-gradient(#f4efe1, #ebe3cf); color: var(--ink);
+  font: 500 12.5px/1.45 var(--ui-sans); pointer-events: none;
+  box-shadow: 0 6px 14px rgba(20, 14, 8, .35), 0 1px 2px rgba(20, 14, 8, .3);
+  transform: rotate(-1.2deg); transform-origin: 20% 0;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 92% 100%, 80% 97%, 66% 100%, 50% 97%, 34% 100%, 20% 97%, 8% 100%, 0 97%);
+}
+.ui-layer .fc-slip[hidden] { display: none; }
+.ui-layer .fc-slip-title { font: 600 10px/1.2 var(--ui-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: .35em; }
+.ui-layer .fc-line { display: flex; justify-content: space-between; gap: 1.2em; }
+.ui-layer .fc-line > span:last-child { font: 600 15px/1.2 Caveat, var(--serif); font-variant-numeric: tabular-nums; }
+.ui-layer .fc-line.in > span:last-child { color: #2f6b3e; }
+.ui-layer .fc-line.out > span:last-child { color: #9a2e22; }
+.ui-layer .fc-line.net { margin-top: .3em; padding-top: .3em; border-top: 1px solid #26382d55; font-weight: 700; }
+.ui-layer .fc-line.net > span:last-child { font-size: 18px; }

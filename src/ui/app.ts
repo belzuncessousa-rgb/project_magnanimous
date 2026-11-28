@@ -392,6 +392,7 @@ export class App {
   refresh() {
     const g = this.game;
     if (!g) return;
+    this.hud.setMinistries(this.content.ministries);
     this.hud.update(g.state, this.chapterTitle());
     const scenes = g.availableScenes();
     const foreign = new Set([...this.geo.regions.filter((r) => r.kind === 'country').map((r) => r.id), ...Object.keys(OFFMAP)]);
