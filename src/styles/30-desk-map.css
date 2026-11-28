@@ -485,3 +485,18 @@ body.vn-active .desk-case, .map.dim .desk-case { display: none; }
   font: 500 clamp(9px, .72vw, 12px) 'Courier New', Courier, monospace; letter-spacing: .02em; }
 body.vn-active .desk-project, .map.dim .desk-project { display: none; }
 @media (max-width: 900px) { .desk-project { left: auto; right: 4%; top: 12%; width: 140px; } }
+
+/* G-14 art (ChatGPT): painted desk objects replace the CSS placeholders. Images carry their own shadows/edges. */
+.desk-case {
+  background: center / contain no-repeat url('/documents/desk-case-closed.webp'); box-shadow: none; border-radius: 0;
+  aspect-ratio: 1499 / 1049; filter: drop-shadow(0 10px 12px #04100b99);
+}
+.desk-case-clasp { display: none; }
+.desk-case-label { inset: auto 16% 30% 12%; }
+.desk-case::before { top: 22%; left: 47%; }
+.desk-project {
+  background: center / contain no-repeat url('/documents/project-folder-closed.webp'); box-shadow: none; border: 0; border-radius: 0;
+  aspect-ratio: 1499 / 1049; filter: drop-shadow(0 10px 12px #04100b99);
+}
+.desk-project::after, .desk-project-tab { display: none; }
+.desk-project-label { top: 46%; }

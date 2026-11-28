@@ -119,6 +119,7 @@ export function checkArt(root = ROOT) {
   for (const t of tokenSrc.matchAll(/'([a-z-]+)'/g)) direct.push(`public/map/markers/${t[1]}.svg`);
   for (const k of ['reaction', 'note', 'report', 'incident']) direct.push(`public/map/pins/${k}.svg`);
   for (const k of ['news', 'social', 'codex', 'reports']) direct.push(`public/tablet/apps/${k}.svg`);
+  for (const k of ['desk-case-closed', 'desk-case-open', 'paper-texture', 'project-folder-closed', 'project-folder-open']) direct.push(`public/documents/${k}.webp`);
   for (const k of ['ledger', 'clarion', 'voice', 'dispatch', 'canopy']) direct.push(`public/tablet/press-avatars/${k}.svg`);
   for (const f of direct) {
     if (!existsSync(p(f))) { errors.push(`missing ${f}`); continue; }
