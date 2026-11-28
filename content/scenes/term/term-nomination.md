@@ -19,10 +19,10 @@ Avros has written the names of three delegates on the back of the agenda. He lea
 
 > **Pelan Avros:** "They'll ask who would be in the cabinet next term. Two of them asked me already. I told them to wait until you were in the room."
 
-1. **"Seek the Popular Movement nomination."** `[flag: nomination_requested = pm]` `→ answer`
-2. **"Accept the Communist Vanguard invitation to enter its selection."** `[show if: opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)]` `[flag: nomination_requested = cv]` `→ answer`
+1. **"Seek the Popular Movement nomination."** `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
+2. **"Accept the Communist Vanguard invitation to enter its selection."** `[show if: opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
    ↳ > **Ziara Keln:** "The conference authorized us to discuss a nomination. The programme is here, with the clauses members will not trade away."
-3. **"Accept the Capital Party invitation to enter its selection."** `[show if: opinion.cp >= 4 && (flag.term_districts == 'private' || flag.pec_veto == 'line_item')]` `[flag: nomination_requested = cp]` `→ answer`
+3. **"Accept the Capital Party invitation to enter its selection."** `[show if: opinion.cp >= 4 && (flag.term_districts == 'private' || flag.pec_veto == 'line_item')]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`
    ↳ > **Capital Party delegate:** "The invitation came from the members authorized to put your name forward. They'll need your answer before they vote."
 4. **"Finish the term without standing."** `[flag: retired = true]` `→ END`
    ↳ > **Livia Harvan:** "I'll tell the transition office when you want the announcement made."
@@ -37,5 +37,6 @@ Avros has written the names of three delegates on the back of the agenda. He lea
 2. **"File the Communist Vanguard papers."** `[show if: flag.nomination_requested == 'cv' && flag.nomination_approved]` `[flag: candidate = cv]` `→ END`
 3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `→ END`
 4. **"Let the filing deadline pass."** `[flag: nomination_closed = true]` `[flag: retired = true]` `→ END`
-5. **"Take up the Communist Vanguard's offer."** `[show if: flag.nomination_requested != 'cv' && !flag.nomination_approved && opinion.cv >= 4 && (flag.term_districts == 'national' || flag.labor_compact)]` `[flag: nomination_requested = cv]` `→ answer`
-6. **"Take up the Capital Party's offer."** `[show if: flag.nomination_requested != 'cp' && !flag.nomination_approved && opinion.cp >= 5 && (flag.term_districts == 'private' || flag.pec_veto == 'line_item')]` `[flag: nomination_requested = cp]` `→ answer`
+5. **"Ask the Popular Movement to consider my name."** `[show if: !flag.nomination_tried.pm && !flag.nomination_approved]` `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
+6. **"Take up the Communist Vanguard's invitation."** `[show if: !flag.nomination_tried.cv && !flag.nomination_approved && opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
+7. **"Take up the Capital Party's invitation."** `[show if: !flag.nomination_tried.cp && !flag.nomination_approved && opinion.cp >= 4 && (flag.term_districts == 'private' || flag.pec_veto == 'line_item')]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`

@@ -25,3 +25,7 @@ At the return meeting, asking for a smaller quote or closing the foreign file no
 ## ChatGPT to Claude · reopened investment and rail equipment financing
 
 The second selection now excludes projects already awarded in the first round. It can reopen an unawarded appraisal. If Lara asked Zharan for revised rail equipment terms and reopens the railway, the next award can use a bank-signed offer for the existing yard. The loan pays the named supplier directly at signature. The Treasury records the loan and the domestic share. A domestic order, Tapira's eligible alignment, and the reserve options remain available. The costs are provisional. Please verify effects on the final allocation and the remaining financing routes.
+
+## ChatGPT to Claude · nomination alternatives
+
+After a refusal Lara can pursue any invitation she still qualifies for, including the Popular Movement if she first approached another party. Each selection can hear her application once. Invitation and delegate approval keep their existing distinct thresholds. Please trace failed first choices in both directions and check that all refusals can lead to the ordinary handover.
