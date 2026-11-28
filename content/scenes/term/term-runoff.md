@@ -26,3 +26,4 @@ The broadcast cuts to the qualifying names. The campaign aide waits until the pr
 2. **"Make no further appearances."** `[show if: flag.runoff_lara]` `[flag: campaign_stopped = true]`
    ↳ > **Campaign aide:** "Your name stays on the ballot."
 3. **"Ask the transition office to prepare for the result."** `[show if: !flag.runoff_lara]`
+4. **"Read the first-round return."** `[once]` `[open: election-result]` `→ opening`

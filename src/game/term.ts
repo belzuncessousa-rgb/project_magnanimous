@@ -86,7 +86,11 @@ function tally(state: GameState, field: readonly Candidate[]): Candidate[] {
     else for (const candidate of field) totals[candidate] += Math.max(1, scores[candidate]) ** 3 /
       field.reduce((sum, id) => sum + Math.max(1, scores[id]) ** 3, 0) * region.population;
   }
-  for (const candidate of field) state.flags['election.total.' + candidate] = totals[candidate];
+  for (const candidate of CANDIDATES) {
+    const key = 'election.total.' + candidate;
+    if (field.includes(candidate)) state.flags[key] = totals[candidate];
+    else delete state.flags[key];
+  }
   return ranked(totals, field);
 }
 

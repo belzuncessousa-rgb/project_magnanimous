@@ -37,7 +37,7 @@ function scene(game: Game, id: string, prefer: RegExp) {
         if (item.arg === 'budget-sign' && game.state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
         expect(commitMinistryTotals(game.state, content, choices, item.arg === 'budget-final')).toBe(true);
       } else {
-        expect(item.arg).toBe('budget-draft');
+        expect(['budget-draft', 'election-result']).toContain(item.arg);
       }
     }
   }

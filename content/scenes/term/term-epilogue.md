@@ -41,6 +41,7 @@ Amanda sets a last folder on the corner of your desk.
 
 1. **"Leave the signed papers for the first meeting."** `[show if: flag.term_ending == 'reelected']` `→ diary`
 2. **"Put the outstanding requests at the front of the handover."** `[show if: flag.term_ending != 'reelected']` `→ requests`
+3. **"Read the certified election return."** `[show if: flag.election_winner]` `[once]` `[open: election-result]` `→ opening`
 
 ## diary
 

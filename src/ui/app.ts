@@ -8,7 +8,7 @@ import { clear, h } from './dom';
 import { costText, int, militaryWord, millions, money, pct1, relationWord, stabilityWord } from './format';
 import { Hud } from './hud';
 import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
-import { showBudget, showDebt, showVote } from './screens';
+import { showBudget, showDebt, showElectionReturn, showVote } from './screens';
 import { showTermBudget } from './term-budget';
 import { showProjectFiles } from './project-files';
 import { showTablet, type TabletApp, type TabletOptions } from './tablet';
@@ -296,12 +296,12 @@ export class App {
     clear(this.termDocuments);
     if (g.fullTerm && (g.state.flags.great_project || g.state.flags.great_project2)) {
       this.termDocuments.append(h('button', {
-        class: 'btn', onclick: () => { if (!this.busy) showProjectFiles(this.root, g.state); },
+        class: 'btn term-folder project-folder', onclick: () => { if (!this.busy) showProjectFiles(this.root, g.state); },
       }, 'Project files'));
     }
     for (const sc of scenes.filter(scene => /^term-(first|final)-allocation$/.test(scene.id) && !g.isLocked(scene))) {
       this.termDocuments.append(h('button', {
-        class: 'btn primary', onclick: () => void this.playScene(sc.id),
+        class: 'btn term-folder budget-folder', onclick: () => void this.playScene(sc.id),
       }, 'Green case'));
     }
     const foreign = new Set([...this.geo.regions.filter((r) => r.kind === 'country').map((r) => r.id), ...Object.keys(OFFMAP)]);
@@ -550,6 +550,7 @@ export class App {
     const g = this.game;
     if (!g) return;
     if (action === 'open' && arg === 'budget') await showBudget(this.root, g.state, this.content.ministries);
+    else if (action === 'open' && arg === 'election-result') await showElectionReturn(this.root, g.state);
     else if (action === 'open' && ['budget-draft', 'budget-sign', 'budget-final'].includes(arg)) await showTermBudget(this.root, g, arg);
     else if (action === 'open' && arg === 'debt') {
       const before = g.state.resources.FC;
@@ -579,13 +580,18 @@ export class App {
     this.layer.classList.add('hidden-ui');
     let closingDone = false;
     try {
-      // one scene at a time: the player always returns to the map (a `→ scene:` jump unlocks the next marker)
-      const runner = g.startScene(id, { showLocked: this.devShowLocked() });
-      const next = await this.vn.play(runner, sc.meta.title);
-      if (g.turnDef()?.closing === id) closingDone = true;
-      g.completeScene(id, next);
-      for (const w of runner.warnings) console.warn(`[scene ${id}]`, w);
-      await this.vn.close();
+      if (id === 'term-first-allocation' || id === 'term-final-allocation') {
+        await showTermBudget(this.root, g, id === 'term-first-allocation' ? 'budget-sign' : 'budget-final');
+        g.completeScene(id);
+      } else {
+        // One scene at a time. A scene jump unlocks the next marker on the map.
+        const runner = g.startScene(id, { showLocked: this.devShowLocked() });
+        const next = await this.vn.play(runner, sc.meta.title);
+        if (g.turnDef()?.closing === id) closingDone = true;
+        g.completeScene(id, next);
+        for (const warning of runner.warnings) console.warn(`[scene ${id}]`, warning);
+        await this.vn.close();
+      }
     } finally {
       this.setHighlight([]);
       this.busy = false;

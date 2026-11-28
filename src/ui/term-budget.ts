@@ -4,6 +4,7 @@ import { commitMinistryTotals, inheritedBudget, ministryCeiling } from '../game/
 import { TIERS, type Tier } from '../content/schema';
 import { clear, h } from './dom';
 import { bn } from './format';
+import './term-documents.css';
 
 const labels: Record<Tier, string> = { cut: 'Reduce', low: 'Maintain', regular: 'Increase', high: 'Expand' };
 
@@ -30,9 +31,18 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
     const sign = h('button', { class: 'btn primary' }, draft ? 'Save working copy' : 'Sign');
     const prior = h('button', { class: 'btn' }, 'Previous');
     const next = h('button', { class: 'btn' }, 'Next');
+    const reserve = final ? h('button', { class: 'btn', onclick: () => {
+      state.flags.second_budget_reserved = true;
+      finish();
+    } }, 'Keep in reserve') : null;
     const overlay = h('div', { class: 'screen-overlay overlay open', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'term-budget-title' },
       h('div', { class: 'screen-card paper budget' }, h('div', { class: 'screen-head' }, heading), body,
-        h('div', { class: 'screen-foot' }, summary, h('div', {}, prior, next, sign))));
+        h('div', { class: 'screen-foot' }, summary, h('div', {}, prior, next, reserve, sign))));
+    function finish() {
+      overlay.remove();
+      lastFocus?.focus();
+      resolve();
+    }
     function render(focus = false) {
       clear(body);
       const ministry = ministries[page]!;
@@ -59,9 +69,7 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
     sign.onclick = () => {
       if (draft) for (const [id, choice] of Object.entries(choices)) state.flags['budget_draft.' + id] = choice.tier;
       else if (!commitMinistryTotals(state, content, choices, final)) return;
-      overlay.remove();
-      lastFocus?.focus();
-      resolve();
+      finish();
     };
     overlay.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;

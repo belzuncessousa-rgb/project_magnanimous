@@ -19,7 +19,7 @@ import {
 import { applyDebtPolicy, debtLimits, debtPreview, type DebtPolicy } from '../game/debt';
 import { TUNING } from '../core/tuning';
 import { clear, h } from './dom';
-import { bn, costText as fmtCost } from './format';
+import { bn, costText as fmtCost, pct1 } from './format';
 
 const TIER_LABEL: Record<Tier, string> = { cut: 'Cut', low: 'Low', regular: 'Regular', high: 'High' };
 
@@ -65,6 +65,30 @@ function close(o: HTMLElement): Promise<void> {
     if (previousFocus?.isConnected) previousFocus.focus();
     r();
   }, 300));
+}
+
+export function showElectionReturn(root: HTMLElement, state: GameState): Promise<void> {
+  const candidates = [
+    { id: 'lara', name: 'Lara Vento' },
+    { id: 'lucas', name: 'Lucas Belzens' },
+    { id: 'solano', name: 'Edvar Solano' },
+  ].flatMap(candidate => {
+    const count = state.flags['election.total.' + candidate.id];
+    return typeof count === 'number' ? [{ ...candidate, count }] : [];
+  }).sort((first, second) => second.count - first.count);
+  const total = candidates.reduce((sum, candidate) => sum + candidate.count, 0);
+  const stateCount = state.flags.pec_electoral_effective;
+  const certified = Boolean(state.flags.election_winner);
+  return new Promise(resolve => {
+    const dismiss = h('button', { class: 'btn primary', onclick: () => void close(dialog).then(resolve) }, 'Close');
+    const dialog = overlay(root, 'election-return', h('div', { class: 'screen-card paper budget' },
+      h('div', { class: 'screen-head' }, h('h2', {}, certified ? 'Certified Election Return' : 'First-Round Return')),
+      h('div', { class: 'budget-rows' }, ...candidates.map(({ id, name, count }) => h('div', { class: 'budget-row' },
+        h('div', { class: 'budget-name' }, h('strong', {}, name), state.flags.election_winner === id ? h('span', {}, 'Elected') : null),
+        h('span', {}, stateCount ? `${count} ${count === 1 ? 'state' : 'states'}` : pct1(count / total * 100))))),
+      h('div', { class: 'screen-foot' }, dismiss)));
+    dialog.addEventListener('keydown', event => { if (event.key === 'Escape') dismiss.click(); });
+  });
 }
 
 // ------------------------------------------------------------------------------------------------ budget
