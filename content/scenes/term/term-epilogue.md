@@ -46,6 +46,8 @@ turn: 3
 
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
+> `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The Fund moved one principal instalment to the first payment after the handover. The new balance and the confirmed date are on Treasury's first page."
+
 > `[if: flag.arenza_customs_operating]` **Celeste Aroun:** "Both customs offices have begun publishing the waiting times. The next office has the reporting calendar and the contact for corrections."
 
 > `[if: flag.arenza_charter_in_force]` **Celeste Aroun:** "The charter instruments were exchanged. The council's next meeting and the decisions it can take are in the embassy's file."

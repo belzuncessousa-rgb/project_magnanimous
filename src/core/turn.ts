@@ -223,6 +223,12 @@ export function debtInterestDue(state: GameState): number {
   return (state.nation.debt ?? 0) * T.debt.interestRatePerTurn;
 }
 
+export function scheduledDebtPrincipal(state: GameState): number {
+  if (Number(state.flags.debt_policy) !== 1) return 0;
+  const payableBalance = (state.nation.debt ?? 0) - Number(state.flags.fund_deferred_principal ?? 0);
+  return Math.max(0, Math.min(state.nation.amortization ?? T.debt.amortizationPerTurn, payableBalance));
+}
+
 /**
  * Debt service for this turn (mutates the balance), in bn:
  * - interest = rate × balance (always);
@@ -241,7 +247,7 @@ export function debtService(state: GameState): { interest: number; principal: nu
     state.resources.FC += D.borrowAmount;
   }
   const interest = debtInterestDue(state);
-  const principal = policy === 1 ? Math.max(0, Math.min(n.amortization ?? D.amortizationPerTurn, n.debt)) : 0;
+  const principal = state.flags.fund_deferral_turn === state.turnIndex ? 0 : scheduledDebtPrincipal(state);
   n.debt = Math.max(0, n.debt - principal);
   n.debtPaid = { interest, principal };
   return n.debtPaid;

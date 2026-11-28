@@ -1,5 +1,6 @@
 import type { GameState } from '../core/types';
 import { applyEffect } from '../core/effects';
+import { scheduledDebtPrincipal } from '../core/turn';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -24,6 +25,9 @@ export function prepareStoryTurn(state: GameState): void {
   if (flags.arenza_customs_due === state.turnIndex) flags.arenza_customs_operating = true;
   if (flags.arenza_charter_exchange_due === state.turnIndex) flags.arenza_charter_in_force = true;
   if (flags.vassel_accession_due === state.turnIndex) flags.vassel_member = true;
+  if (state.chapter === 6 && state.turn >= 2 && flags.fiscal_payment_instruction === 'revised_terms_requested') {
+    flags.fund_deferral_offer ??= scheduledDebtPrincipal(state);
+  }
   if (flags.regional_water === 'funded' && flags.regional_water_due === state.turnIndex) {
     flags.regional_water = 'delivered';
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
@@ -40,6 +44,11 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
   if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
+  if (id === 'fiscal-bank-reply' && flags.fiscal_bank_instruction === 'signed_deferral') {
+    flags.fund_deferral_turn = state.turnIndex;
+    flags.fund_deferred_principal = flags.fund_deferral_offer ?? 0;
+    state.nation.debt = (state.nation.debt ?? 0) + 1;
+  }
   if (id === 'diplomacy-arenza-customs' && flags.arenza_customs_signed) flags.arenza_customs_due = state.turnIndex + 1;
   if (id === 'diplomacy-arenza-charter' && flags.arenza_charter_decision === 'ratified') {
     flags.arenza_charter_exchange_due = state.turnIndex + 1;

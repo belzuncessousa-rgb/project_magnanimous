@@ -48,7 +48,8 @@ export function debtPreview(state: GameState, policy: DebtPolicy, amount: number
   const borrowed = policy === 2 ? amount : 0;
   const balance = debt + borrowed;
   const nextInterest = balance * rate;
-  const nextPrincipal = policy === 1 ? Math.min(amount, balance) : 0;
+  const payableBalance = Math.max(0, balance - Number(state.flags.fund_deferred_principal ?? 0));
+  const nextPrincipal = policy === 1 && state.flags.fund_deferral_turn !== state.turnIndex ? Math.min(amount, payableBalance) : 0;
   const fcNow = state.resources.FC + borrowed;
   return { balance, nextInterest, nextPrincipal, fcNow, fcAfterTurn: Math.max(0, fcNow + formulaFC(state) - nextInterest - nextPrincipal) };
 }

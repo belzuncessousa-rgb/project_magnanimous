@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { loadContent } from '../src/content/loader';
 import { validateContent } from '../src/content/validate';
 import { Game } from '../src/game/game';
-import { applyDebtPolicy } from '../src/game/debt';
+import { applyDebtPolicy, debtPreview } from '../src/game/debt';
 import { resolveVote } from '../src/game/politics';
 import { activateMandates, advanceTermRecords, budgetSettlement, commitMinistryTotals, inheritedBudget, resolveElection, resolveRunoff } from '../src/game/term';
 import { recordStoryCrises } from '../src/game/term-story';
-import { formulaFC, refreshResources } from '../src/core/turn';
+import { debtService, formulaFC, refreshResources } from '../src/core/turn';
 
 const content = loadContent();
 
@@ -569,6 +569,41 @@ describe('first term', () => {
     state.turnIndex++;
     game.startTurn();
     expect(state.flags.vassel_member).toBe(member ? true : undefined);
+  });
+
+  it.each([
+    [4, /sign the one-instalment deferral/i, 'signed_deferral'],
+    [4, /keep the current schedule/i, 'current'],
+    [0, /sign the one-instalment deferral|keep the current schedule/i, 'current'],
+  ])('puts the bank answer before allocation and defers principal only if the offer is signed (%s)', (instalment, decision, result) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 6;
+    state.turn = 1;
+    state.flags.debt_policy = 1;
+    state.nation.debt = 5;
+    state.nation.amortization = instalment;
+    scene(game, 'fiscal-payment-date', /ask the fund which revised dates/i);
+    expect(state.nation.debt).toBe(5);
+    state.turn = 2;
+    state.turnIndex++;
+    game.startTurn();
+    expect(game.forcedScene()?.id).toBe('fiscal-bank-reply');
+    scene(game, 'fiscal-bank-reply', decision);
+    expect(state.flags.fiscal_bank_instruction).toBe(result);
+    expect(game.forcedScene()?.id).toBe('term-final-allocation');
+
+    const signed = result === 'signed_deferral';
+    expect(state.nation.debt).toBe(signed ? 6 : 5);
+    expect(debtPreview(state, 1, instalment).nextPrincipal).toBe(signed ? 0 : instalment);
+    const payment = debtService(state);
+    expect(payment.interest).toBeGreaterThan(0);
+    expect(payment.principal).toBe(signed ? 0 : instalment);
+    if (signed) {
+      state.turnIndex++;
+      expect(debtService(state).principal).toBe(2);
+      expect(state.nation.debt).toBe(4);
+    }
   });
 
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
