@@ -11,7 +11,7 @@ portraits: [livia, fontes, marne, mertens]
 background: blue-room-night
 ---
 
-⚙️ Staged Chapter 1 closer. Select first investment priority using existing great_project values 1/4/6 and corresponding flags. No funding deducted until budget or approved project funding mechanism. Additional investment opportunities and second round remain planned; do not imply all governments can afford only one. Project delivery complications modify costs and benefits, not binary failure. Public pledge meanings and thresholds provisional; numerical effects deferred.
+⚙️ Staged Chapter 1 closer. Select one first-round investment priority using existing great_project values 1/4/6 and corresponding flags. Record the priority separately from an appropriation, legal authority, consent, procurement instruction, signed award, or usable service. No funding is deducted until the budget or an approved financing mechanism authorizes an actual payment; a requested or signed loan is not a disbursement. Keep two investment rounds possible, subject to later appraisal, eligibility, available funds and remaining time. Project delivery complications modify scope, cost and timing; they do not erase a selected project. Public pledge meanings and thresholds provisional; numerical effects deferred.
 
 ## opening
 
@@ -29,9 +29,11 @@ Marne nods.
 
 > **Tobias Marne:** "That will allow us to begin the detailed work on the proposal you select."
 
+Fontes keeps the priority in the planning file and the available balance in Treasury's file. Neither document is an instruction to pay or start construction.
+
 Mertens takes his seat.
 
-> **Caio Mertens:** "And give me something to discuss with the deputies."
+> **Caio Mertens:** "And give me something to discuss with the senators."
 
 → counsel
 
@@ -88,7 +90,7 @@ Livia points to the three project locations.
 
 > **Caio Mertens:** "We'll need sufficient support for the budget. Most parties have members who would welcome at least one of these proposals, though they will want to see the details."
 
-> **Caio Mertens:** "If we choose the railway, several deputies will have suggestions about the route. If we choose the mine, there will be questions about the partners. And with sanitation, I expect the contracts to receive particular attention."
+> **Caio Mertens:** "If we choose the railway, several senators will have suggestions about the route. If we choose the mine, there will be questions about the partners. And with sanitation, I expect the contracts to receive particular attention."
 
 1. **"I won't make commitments to contractors in exchange for support."** `[show if: flag.patronage_redline]`
    ↳ He nods.
@@ -120,6 +122,19 @@ Livia places the three summaries beside one another.
 1. **Ibira rare-earth development.** `[flag: great_project = 1]` `[flag: project_rare_earths = true]` `→ rare`
 2. **National Railway Integration.** `[flag: great_project = 4]` `[flag: project_railway = true]` `→ rail`
 3. **Prioritize completion of the housing and sanitation works.** `[flag: great_project = 6]` `[flag: project_sanitation = true]` `→ sanitation`
+4. **Defer the selection until the estimates and available funding can be reconciled.** `[flag: great_project = 0]` `[flag: project_selection_deferred = true]` `→ defer`
+
+## defer
+
+Fontes closes the selection page without marking a project for procurement.
+
+> **Alexander Fontes:** "We can return when Treasury has reconciled the available funds with the costed scopes. Until then, none of these proposals is selected or authorized."
+
+> **Livia Harvan:** "I'll explain that the government is still reviewing the proposals. We should not announce a start date or describe any of them as underway."
+
+The three appraisals remain available for a later decision. No project payment, award, or start date follows from this deferral.
+
+1. **Close the meeting and return to the budget review.** `[flag: seen_great_project = true]` `[flag: chapter1_complete = true]` `→ END
 
 ## rare
 
@@ -149,9 +164,9 @@ Marne looks pleased. He turns one of the route maps towards Fontes.
 
 > **Livia Harvan:** "I'll contact the regional administrations. We should be able to arrange discussions about the proposed connections."
 
-1. **"Make sure the plan includes the connections to Mognagna."**
+1. **"Make sure the plan includes the connections to Mognagna."** `[flag: railway_appraisal_priority = regional_connections]`
    ↳ > **Tobias Marne:** "I'll include those in the assessment."
-2. **"Prioritize the sections with the strongest economic case."**
+2. **"Prioritize the sections with the strongest economic case."** `[flag: railway_appraisal_priority = economic_case]`
    ↳ > **Tobias Marne:** "I'll prepare the comparison."
 3. **"We'll discuss the route once we have the full plan."**
 

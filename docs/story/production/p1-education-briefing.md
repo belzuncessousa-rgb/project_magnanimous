@@ -20,11 +20,11 @@ Helena Kaval is waiting beneath the covered walkway. Several members of the univ
 
 > **Helena Kaval:** "I still turn around when someone calls me that."
 
-→ class
-
 She introduces you to the current rector and accompanies you through a laboratory building. In one room, a group of students is testing a small electric motor attached to a workbench.
 
 > **Helena Kaval:** "They've invited you to meet some of the graduating class. I thought it might be useful to hear what they're planning to do afterwards."
+
+→ class
 
 ## class
 
@@ -98,7 +98,8 @@ She sets two briefing documents on the desk.
 
 1. **"Could we combine that with social assistance?"**
    ↳ > **Helena Kaval:** "Certainly. We should speak with Owin about areas where the same households face both problems."
-2. **"We'll discuss the details with the budget."**
+2. **"Prepare a costed plan for the districts with the weakest attendance."**
+   ? Kaval writes down the districts to compare. "I'll ask the school service and Owin's team to identify where transport, staffing or household costs are keeping children away. I'll bring you a plan with costs before anything is promised."
 
 → questions
 
@@ -112,8 +113,8 @@ She looks out at the courtyard.
 
 1. **"Does he want to come home?"**
    ↳ > **Helena Kaval:** "Sometimes. He likes his work. I think the decision would be easier if he had a comparable offer."
-2. **"We need to address education and industry together."**
-   ↳ > **Helena Kaval:** "Yes. I'll speak to Tobias about coordinating our proposals."
+2. **"Ask Tobias to bring the industry proposals into the same review."**
+   ↳ > **Helena Kaval:** "Yes. I'll ask him to compare the jobs and research capacity companies can actually support with the positions our universities can prepare graduates for."
 3. **"I understand."**
 
 → questions
@@ -126,8 +127,8 @@ She looks out at the courtyard.
 
 1. **"Would the universities retain control over their research?"**
    ↳ > **Helena Kaval:** "That would depend on the agreement. I would insist on appropriate safeguards before committing public institutions to one company's research programme."
-2. **"I'd like to see what cooperation could offer."**
-   ↳ She nods.
+2. **"Ask Strawberry and the universities for a costed partnership draft, with research safeguards."**
+   ↳ She nods. "I'll ask for each side's contribution, access to results, and a start date. We can review the terms before anyone commits public resources."
 3. **"Let's leave that for a separate discussion."**
 
 → questions
@@ -197,14 +198,14 @@ The official lays the costed staffing requests beside the programme schedule. Th
 
 1. **“Tell the schools when the funded appointments will begin.”** `[show if: flag.education_appointments_funded && flag.education_appointment_dates_confirmed]`
    ↳ The teacher puts the dates beside the room board. “I'll tell the families once the district confirms the names.”
-2. **“Bring me a costed response for the schools that still need staff.”** `[show if: flag.education_staff_vacancies]`
+2. **“Bring me the vacancies, their causes and a costed staffing schedule.”** `[show if: flag.education_staff_vacancies]`
    ↳ The official marks the unresolved schools. “I'll ask the district why the positions remain open and what it would cost to fill them. Nothing starts until you have a funded schedule to approve.”
 3. **“Keep the graduate programme on its current schedule.”** `[show if: flag.education_placements_operating]`
    ↳ The official checks the placements due to renew. “I'll send employers the dates we've agreed and list any vacancies separately.”
-4. **“Thank you. Keep me informed of the next confirmed change.”**
+4. **“Ask the district to report the next confirmed change, its date and any unresolved schools.”**
    ↳ The teacher returns the classroom list to the district folder as the next bell sounds.
 
-At the budget or election review, report places, staffing or placements only once they actually exist. The technology hub can use available institutions and participants from this record if its separate prerequisites are met.
+A completed result is reported from the enrollment register, employer-confirmed placement start or appointment start. A blocked result names the vacant posts and the unresolved barrier; it does not imply appointments are funded. If no start date or delivered capacity is confirmed yet, keep the item pending for the next report and do not count it as completed. At the budget or election review, report places, staffing or placements only once they actually exist. The technology hub can use available institutions and participants from this record if its separate prerequisites are met.
 
 ⚙️ The status flags in this follow-up (`education_places_in_use`, `education_staff_vacancies`, `education_placements_operating`, `education_appointments_funded`, and `education_appointment_dates_confirmed`) are provisional integration keys. Derive them from authorized staffing, delivered capacity and employer-confirmed starts; do not set them from Lara's inaugural speech or proposal alone. `education_floor_first` is an existing flag.
 

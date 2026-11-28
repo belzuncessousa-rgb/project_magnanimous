@@ -20,19 +20,19 @@ She places a folder on the table and shakes your hand.
 
 > **Augusta Lessa:** "Congratulations, Madam President. I hope you've had an opportunity to settle in."
 
-→ numbers
-
 > "Please, sit."
 
 Livia takes a chair beside the table.
 
 > **Augusta Lessa:** "I've brought something I've been discussing with successive governments for a number of years. I thought this might be a good time to raise it again."
 
+→ numbers
+
 ## numbers
 
 She opens her folder to a table of figures.
 
-> **Augusta Lessa:** "Every state elects three senators. Ibicuí has a hundred million inhabitants. Ibira has thirty million. In the Senate, both states have the same number of votes."
+> **Augusta Lessa:** "The Senate has one hundred members, with twenty elected from each of the five states. Ibicuí has many more residents than Ibira, but both states have the same number of senators."
 
 She slides the table towards you.
 
@@ -67,7 +67,7 @@ She looks at you.
 
 Lessa gives a small nod.
 
-> **Augusta Lessa:** "Yes. There are people in Ibicuí and Tekoku who are interested in that approach. I would prefer to begin with population. It will be easier to defend as a principle."
+> **Augusta Lessa:** "Yes. There are people in Ibicuí and Tekoku who are interested in that approach. I would prefer to begin with population. It will be easier to defend as a principle, though I will read a complete alternative on its merits."
 
 1. **"Would you accept a compromise combining those approaches?"**
    ↳ > **Augusta Lessa:** "I would read any serious proposal. I would want to see what it means for the actual distribution."
@@ -77,7 +77,7 @@ Lessa gives a small nod.
 
 ## small-states
 
-> **Augusta Lessa:** "They would still elect representatives, and the Senate would still have a role separate from Congress. We could retain a minimum allocation for each state."
+> **Augusta Lessa:** "Every state would still elect senators. The question is whether the equal state allocation should remain, or whether population or economic contribution should affect the distribution. We could also retain a guaranteed minimum for every state."
 
 Livia turns the table towards herself.
 

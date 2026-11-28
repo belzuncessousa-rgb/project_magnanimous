@@ -40,40 +40,70 @@ Livia brings in the current list of eligible decisions. Each entry names the min
 - **"Keep the balance in reserve."** Fontes records the amount separately from ministry totals. The money remains unspent, and no future programme is implied.
 - **"Make no further allocation."** Fontes closes the folder with the uncommitted amount visible. Existing instructions continue. No new start or obligation is created.
 
-When the player opens a portfolio, show only eligible, costed options. Include its effective start, earliest verifiable result, any result that will mature after Lara leaves office, the continuing cost and the office that receives the instruction. The comparison with Allocation I should make the lost time visible.
+*If no new proposal fits the balance, Fontes closes the list without removing the existing instructions.*
+
+> **Fontes:** "Nothing new on this page fits the money and authority left. The signed work continues. We can keep the balance in reserve or leave it unallocated."
+
+*If Lara asks for a reduced scope, the responsible minister returns only with a costed version that the office confirms it can deliver. The minister lays the first and revised pages side by side.*
+
+> **Minister:** "This version covers **{confirmed_reduced_scope}** and leaves **{confirmed_excluded_scope}** out. We can begin on **{confirmed_start_date}**. The revised cost is **{confirmed_total_cost}**, with **{confirmed_upkeep}** continuing after the service starts."
+
+> **Lara:** "And the part we have left out?"
+
+> **Minister:** "It stays outside this instruction. We won't tell those offices or recipients that it has been approved."
+
+*If the smaller version still does not fit, or the office cannot deliver it in time, Fontes returns the proposal to the pending file.*
+
+*If the issue is cost:*
+
+> **Fontes:** "The smaller version still exceeds what we can spend. I’ve left it unsigned. The current services and commitments are unchanged."
+
+*If the issue is delivery:*
+
+> **Minister:** "We still can’t give the office a start date it can meet. I’ll leave the estimate with you. The existing work stays on its schedule."
+
+*Reserve.*
+
+> **Lara:** "Leave the remaining balance in reserve."
+
+> **Fontes:** "I'll enter it as uncommitted cash. No ministry can order against it, and it does not become next year's appropriation by itself."
+
+Livia draws a line beneath the balance and dates the ledger. The funds remain available only under their existing authority.
+
+When the player opens a portfolio, show only eligible, costed options. On the papers give the line, the available amount and the costs. In the ministerial exchange establish the proposed start, earliest verifiable result, any post-term obligation and the office that receives the instruction. The comparison with Allocation I should make the lost time visible.
 
 ### Health and Social Programs
 
-- **Public Health System:** add staffing or operating capacity only at named facilities with a confirmed start date. A late clinic can serve patients before election if staffing and supplies arrive; it cannot earn the earlier crisis-prevention gains of a service that ran for more turns.
-- **Social Assistance and Transfers:** name the recipient group, first payment date and remaining payment periods. A household waiting for a first payment may benefit before election. Do not report a full-term welfare change from one late installment.
-- **Hold:** preserve the existing rota and payment schedule. No expansion is implied.
+- **Public Health System:** Dara taps the facility schedule. "The **{confirmed_facility}** can take the additional staff on **{confirmed_start_date}**. They can begin seeing patients once the staff and supplies arrive. This gives them **{confirmed_operating_period}** before handover; it won't recover the months we have already lost." A late clinic can serve patients before election if staffing and supplies arrive; it cannot earn the earlier crisis-prevention gains of a service that ran for more turns.
+- **Social Assistance and Transfers:** Dara turns the payment calendar toward Lara. "The first payment to **{confirmed_recipient_group}** can go out on **{confirmed_first_payment_date}**. There are **{confirmed_remaining_payment_periods}** payments left in this authorization. Anyone still waiting will not receive one until the schedule reaches them." A household waiting for a first payment may benefit before election. Do not report a full-term welfare change from one late installment.
+- **Hold:** Dara closes the expansion request. "The hospitals keep their current rota, and the transfers go out on the schedule already in force. I won't add a facility or a payment group to the list." No expansion is implied.
 
 ### Education
 
-- **Basic Education Expansion:** identify the schools that can still hire or keep teachers before the next term. A later cohort may begin during Lara's remaining time; national Education and Economic Output effects follow the actual months of operation.
-- **Higher Education and Research:** identify a ready host, staff and the first operating milestone. The institute can support a later hub or clean-extraction appraisal only if its actual prerequisites are met. A late appropriation cannot retroactively create a graduate, partner or research result.
-- **Hold:** existing students and research work continue at their current scope; no new region is enrolled.
+- **Basic Education Expansion:** the Education Minister sets down the staffing return. "These schools can take teachers before **{confirmed_term_start}**. The first pupils join then. We can report the places actually staffed before handover, but the national measures will reflect only the time those classrooms operate."
+- **Higher Education and Research:** the minister opens the host institution's readiness report. "**{confirmed_host_institution}** has the staff and equipment for this phase. Work can begin on **{confirmed_start_date}**; the first report is due **{confirmed_milestone_date}**. This gives the host a research programme, not a graduate or a partner by the election."
+- **Hold:** the minister returns the enrollment sheet to the folder. "The current students and research staff continue under the existing schedule. No other region is joining this round, and I won't describe the proposed expansion as funded."
 
 ### Defense
 
-- **Ballistics Institute:** preserve its own twelve-turn clock from the first cohort. If that milestone cannot arrive before handover, show the post-term date and ask whether the remaining obligations are affordable. Do not accelerate the payoff to fit the election.
-- **Modernise Border Staff:** show the specific post, personnel and equipment that can be operating before handover, plus any continued service cost.
-- **Domestic Security Deployment:** show where the deployment can begin and the actual stability and Conditions of Living tradeoff. It does not authorize the separate Jaguar Guard or silently create a military-police free action.
-- **Hold or cut:** identify the actual capability that continues or is forgone; retain a military operation already authorized unless a separate lawful decision changes it.
+- **Ballistics Institute:** Voss checks the cohort date against the handover calendar. "The first cohort starts on **{confirmed_cohort_start_date}**. The first full-cycle review is due on **{confirmed_milestone_date}**. We can keep the staff and operating costs funded through that date, but I cannot bring the result forward by changing the report." If the remaining obligation is not affordable, he adds: "Then we should not open this phase. The Institute already authorized keeps its own schedule; this proposal remains unsigned."
+- **Modernise Border Staff:** Voss puts the deployment roster beside the equipment order. "The post at **{confirmed_border_post}** can be staffed on **{confirmed_start_date}**. The equipment arrives on **{confirmed_equipment_date}**. The continuing cost is **{confirmed_upkeep}**. Until the equipment is there, the post is not operating at the new capacity."
+- **Domestic Security Deployment:** Voss reads the authorized location and impact summary. "The unit can arrive in **{confirmed_region}** on **{confirmed_start_date}**. I can show you where the additional patrols would operate and which civilian routes they would affect. That is the scope of this deployment; the Jaguar Guard requires its own decision." It does not authorize the separate Jaguar Guard or silently create a military-police free action.
+- **Hold:** Voss returns the new deployment order unsigned. "The capability funded in the first round stays in place on its existing terms. This new post, institute phase or domestic deployment will not start. I will not move personnel on the strength of an unsigned page." Preserve authorized first-round operations and their obligations.
 
 ### Justice, Interior and Labor
 
-- **Judicial Strengthening:** select only an eligible cartel or oligarchic-capture target and show the office's remaining time to process cases. The measure improves capacity; evidence and adjudication remain case-specific.
-- **Anti-Corruption Department:** form it only if staffing, safeguards and operating time are funded. A new department may receive a current referral; it cannot reconstruct records or meetings it did not observe earlier in the term.
-- **Labor Rights and Compact:** fund the named mediation and its schedule. Employers and workers still choose whether to sign, and any agreement changes shifts only on its effective date.
-- **Hold:** existing cases and lawful duties continue; no new investigation or compact is presumed.
+- **Judicial Strengthening:** Salgado reads the target and staffing plan. "The additional case team can take **{confirmed_target}** referrals from **{confirmed_start_date}**. It gives the office **{confirmed_processing_window}** before handover. It does not decide what the evidence proves, or how a court rules."
+- **Anti-Corruption Department:** Salgado places the staffing and safeguards schedule beside the referral file. "With the investigators and protections funded, the department can open on **{confirmed_start_date}**. It can receive a current referral then. It cannot recreate meetings or records from before it existed, and its first inquiry is not a finding." If a required safeguard or operating period lacks funding, she says: "I cannot open the department on this plan. The referral stays with the office that currently has authority, and this proposal remains unsigned."
+- **Labor Rights and Compact:** Salgado places the mediation calendar between the parties' letters. "The mediator can meet **{confirmed_workers_or_parties}** beginning **{confirmed_start_date}**. The proposed schedule gives them time to negotiate through **{confirmed_mediation_end_date}**. I can fund the process; I cannot promise either side will sign." Any signed agreement changes shifts only on its effective date.
+- **Hold:** Salgado closes the new-capacity request. "The cases already assigned remain with their current offices, and the legal duties continue. No new investigation is opened and no employer or union is bound to a compact." No new investigation or compact is presumed.
 
 ### Intelligence
 
-- **Deepen the existing track:** display accumulated evidence, people authorized to receive it and the live question the extra capacity can still answer.
-- **Add the second track:** name its scope and start date. It may work on surviving records and current events, but receives no retroactive source, prevention or corroboration from the earlier track.
-- **Split the remaining funds:** show the limited coverage and staff attention of both tracks. Lara chooses which live question receives priority first; neither has the full deep result by default.
-- **Hold or cut:** preserve evidence and lawful office duties already in place. Do not erase a finding, referral or public record because Lara changes the future allocation.
+- **Deepen the existing track:** Kesht opens the current file to the last verified report. "The additional analysts can pursue **{confirmed_live_question}** from **{confirmed_start_date}**. These are the sources and people authorized to receive a report. The extra staff may answer this question sooner; they cannot turn an unverified lead into evidence." He closes the file. "The other track remains unfunded."
+- **Add the second track:** Kesht sets a new folder beside the old one. "The **{confirmed_second_track}** begins on **{confirmed_start_date}**. The team can review records that still exist and events from this point on. It has no access to sources or corroboration gathered by the other track unless those records can lawfully be shared." The new track receives no retroactive source, prevention or corroboration.
+- **Split the remaining funds:** Kesht divides the staff schedule into two columns. "Both tracks can cover **{confirmed_limited_scope}**. They cannot each carry the full caseload. Which live question gets the first review?" Lara selects the priority before he sends the schedule; neither track receives the full deep result by default.
+- **Hold:** Kesht leaves the new folder closed. "The funded track continues, and its existing evidence stays where it is. We will not open the second track or assign staff to a new question. Any uncommitted balance stays with Treasury." Preserve funded tracks, evidence and lawful office duties.
 
 ## Issue the final instructions
 

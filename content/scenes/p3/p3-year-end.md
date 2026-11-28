@@ -1,92 +1,86 @@
 ---
 id: p3-year-end
-chapter: 3
-turn: 3
-title: The End of the First Year
-kind: fixed
+title: A Quiet Evening
 location: capital
-token: personal
-when: "flag.seen_tax_reform"
-portraits: [amanda, celia, mertens]
+portraits: [amanda, mertens]
 background: residence-night
+chapter: 4
+turn: 3
+scheduled: true
+required: false
 ---
 
-⚙️ Closing scene of chapter 3 and of the playable block (chapters 1–3). Amanda reads back the year from her notebooks, conditioned on the main outcomes; Celia (recovering) and the voice close Lara's arc for now. After this scene the final edition prints and the game shows "to be continued".
+<!-- Original first-year finale is now a midterm retrospective. Play at the midpoint in Chapter 4, according to the current calendar. Only summarize decisions and verified outcomes; never infer Lara's ideology, feelings, or private motives from flags. -->
 
 ## opening
 
-It is the eighteenth of December. Congress has closed for the year. The palace is quieter than it has been since January.
+Most of the offices have emptied by the time Mertens comes to see you. He has brought a list of matters that will need attention when the next legislative session begins.
 
-In the afternoon, Mertens stops by your office to say goodbye before the holidays.
+> **Mertens:** I thought I would leave this with you before I go. Livia has the longer version. Hers includes dates.
 
-> **Caio Mertens:** "A difficult year, Madam President. Most first years are. Odel asked me to tell you he'll want to talk about next year's budget in February. He always wants to talk in February."
+1. **"Thank you. Enjoy the break."** `→ residence`
+2. **"What will you be doing?"** `→ plans`
+3. **"Let's review the priorities when the Senate returns."** `→ residence`
 
-1. **"Thank you, Caio. For all of it."** `[mertens loyalty +1]`
-   ↳ > **Caio Mertens:** "I was useful, I think. That's all I wanted."
-2. **"Tell Odel I'll be ready."**
-   ↳ > **Caio Mertens:** "He knows."
+## plans
+
+> **Mertens:** Visiting my family. If anyone from the party calls, I have promised my wife that I will be unavailable.
+
+He considers this for a moment.
+
+> **Mertens:** I imagine that promise will last until lunch.
+
+→ residence
 
 ## residence
 
-In the evening you go back to the Residence. Amanda is there, with the third notebook of the year and a bottle of wine she says was a present from the Veldmoor embassy.
+Amanda is in the sitting room of the residence, with several folders on the table. One contains the government's public announcements. Another is a collection of requests and letters that have not yet been answered.
 
-1. **Go into the kitchen** `[show if: flag.celia_ill]` `→ residence-celia`
-2. **Sit down with Amanda** `[show if: !flag.celia_ill]` `→ residence-amanda`
+> **Amanda:** I thought we could put some of these in order before the offices open again. Or I could leave them for tomorrow.
 
-## residence-celia
+1. **"Let's review the commitments we have made."** `→ commitments`
+2. **"Show me the outstanding correspondence."** `→ letters`
+3. **"Leave the work for another evening."** `→ evening`
 
-Your mother is in the kitchen. She has been staying in the guest room for two weeks, since she left hospital, and she has already reorganised the cupboards. She says she is going home after Christmas.
+## commitments
 
-> **Celia Vento:** "Sit down, both of you. I made too much food. Your cook doesn't know what she's doing."
+Amanda puts the public notices next to the letters.
 
-→ residence-amanda
+> `[if: flag.project1_operating]` **Amanda Troes:** "The first section is open. The second page is still an estimate. I asked them to use a different heading for it."
 
-## residence-amanda
+> `[if: flag.project1_awarded && !flag.project1_operating]` **Amanda Troes:** "The contractor has signed. The people who wrote to us still want to know when they can use it."
 
-> **Amanda Troes:** "I promised to read you the year. Do you still want it?"
+> `[if: !flag.project1_awarded]` **Amanda Troes:** "Planning has left a space for the authorization. The letters we already have can go in the file with it."
 
-1. **"Read it."** `→ reading`
-2. **"Only the important parts."** `→ reading`
+> `[if: flag.pec_passed]` **Amanda Troes:** "I've marked the date on the Senate return. The offices will have to issue their own notices."
 
-## reading | The Year
+> `[if: !flag.pec_passed]` **Amanda Troes:** "I've put the papers in the order the Senate received them. The signature you were hoping for won't be on the last page."
 
-She opens the first notebook and reads, in her ordinary voice, the things you said and did.
+1. **"Keep the announcements with the latest replies."** `[flag: midpoint_record = checked]` `→ letters`
+2. **"That's enough for tonight."** `→ evening`
 
-1. **Listen**
-   ↳ `[if: flag.great_project == 1]` > **Amanda Troes:** "January. You chose the mine in the Tauá Hills. There is a road now, and a camp, and eleven villages that have been asked or haven't, depending on the month."
-   ↳ `[if: flag.great_project == 4]` > **Amanda Troes:** "January. You chose the railway. The first section has rails on twenty kilometres. Marne says it's ahead of schedule. Fontes says it's behind."
-   ↳ `[if: flag.great_project == 6]` > **Amanda Troes:** "January. You chose to finish the sewers. The pipe is past your mother's street now."
-   ↳ `[if: flag.debt_policy == 1]` > **Amanda Troes:** "March. You started paying back the debt. Fontes smiled. I wrote that down, because it happened once."
-   ↳ `[if: flag.debt_policy == 2]` > **Amanda Troes:** "March. You borrowed more from the Fund. The first state company goes up for sale in the spring."
-   ↳ `[if: flag.reform_result == 1]` > **Amanda Troes:** "July. The Senate reform passed. Ibicuí has more senators. Mognagna has fewer, and it hasn't forgiven you."
-   ↳ `[if: flag.reform_result == 3 || flag.reform_result == 6]` > **Amanda Troes:** "July. The reform failed. Lessa has been on television every week since."
-   ↳ `[if: flag.reform_result == 4 || flag.reform_result == 5]` > **Amanda Troes:** "July. The states got their new powers. The governors send you Christmas cards now."
-   ↳ `[if: flag.strike_outcome == 1 || flag.strike_outcome == 2]` > **Amanda Troes:** "November. The port stopped for nine days. It opened again because you paid for houses and buses. Marco told them to go back."
-   ↳ `[if: flag.strike_outcome == 3]` > **Amanda Troes:** "November. The port stopped and you opened it with the police. Marco was arrested for the fourth time."
-   ↳ `[if: flag.strike_unresolved]` > **Amanda Troes:** "The port is still at half capacity. That page isn't finished."
-   ↳ `[if: flag.avros_outcome == 1]` > **Amanda Troes:** "Pelan Avros lost his immunity. He'll be tried next year. The PM is still angry with you. The country less so."
-   ↳ `[if: flag.salgado_resigned]` > **Amanda Troes:** "Renata Salgado resigned. Her letter is in the second notebook. I copied it out by hand."
-   ↳ `[if: flag.impasse_outcome >= 1]` > **Amanda Troes:** "October. Congress stopped working for five weeks. You got it working again. I've written down how."
-   ↳ `[if: flag.celia_ill]` > **Amanda Troes:** "November. Katanaí General."
-   ↳ > **Amanda Troes:** "That's the year."
-   ↳ `[if: compass.ECON >= 5]` > **Amanda Troes:** "A note in the margin, in my handwriting: every economic choice this year went toward the state doing more. I don't think you noticed it was every one."
-   ↳ `[if: compass.ECON <= -5]` > **Amanda Troes:** "A note in the margin: every economic choice this year went toward the market. Marco asked me in November whether you'd changed parties. I said I'd ask."
+## letters
 
-## voice
+Amanda reads through her notes until she finds the correspondence.
 
-Later, after your mother has gone to bed and Amanda has gone to hers, you stay up alone in the living room with the lights of the capital outside.
+> `[if: flag.budget.health == 'cut']` **Amanda Troes:** "The clinic sent its new hours. Someone has been leaving the old timetable at the bus stop."
 
-1. **Think about the year**
-   ↳ `[if: flag.voice < 2]` *You made many decisions this year. Most of them you would make again. A few you would not. You can name each one.*
-   ↳ `[if: flag.voice >= 2 && flag.voice < 5]` *Each concession this year had a reason. The reasons were good. You notice that you no longer need to look for them; they arrive by themselves.*
-   ↳ `[if: flag.voice >= 5]` *Just this once, just a little more, just until the work is done. You said that on the balcony as a warning. This year it became a way of working.*
-   ↳ `[if: flag.path_hold >= flag.path_harden && flag.path_hold >= flag.path_corrupt]` *You kept most of your promises, and paid for each one. You are not sure the country noticed. Amanda did.*
-   ↳ `[if: flag.path_harden > flag.path_hold && flag.path_harden >= flag.path_corrupt]` *You decide faster than you did in January. People wait less for you, and talk to you less.*
-   ↳ `[if: flag.path_corrupt > flag.path_hold && flag.path_corrupt > flag.path_harden]` *You know more people who owe you something than you did in January. You also owe more.*
+> `[if: flag.initiative.public_health]` **Amanda Troes:** "The clinic has sent a new rota. They want us to tell the people who applied first."
 
-## close
+> `[if: flag.budget.health != 'cut' && !flag.initiative.public_health]` **Amanda Troes:** "The clinic is keeping the same hours. A woman wrote to ask if that means she should stay on the waiting list."
 
-1. **Turn off the lights** `[flag: seen_year_end = true]` `[flag: chapter3_complete = true]`
-   ↳ The second year begins in six weeks.
+1. **"Ask the district office to answer the letters directly."** `[flag: midpoint_letters = forwarded]` `→ evening`
+2. **"Leave them here. I'll read the rest tomorrow."** `→ evening`
+
+## evening
+
+Amanda rubs the crease out of an envelope with her thumb. Outside, the guard brings the garden lights on one at a time.
+
+> **Amanda Troes:** "Do you want me to stay a little longer?"
+
+1. **"Yes. Tell me about your day."**
+   ↳ Amanda sets the envelope down. She tells you who stopped her on the way home, and what they talked about after they had finished talking about you.
+2. **"Go home. I'll see you in the morning."**
+   ↳ She gathers her things slowly enough that you could change your mind.
 
 → END

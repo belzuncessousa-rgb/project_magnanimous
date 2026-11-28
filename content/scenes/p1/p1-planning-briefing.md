@@ -1,13 +1,15 @@
 ---
 id: p1-planning-briefing
-chapter: 1
-turn: 3
 title: Three Projects
 kind: briefing
 location: capital
 token: project
 portraits: [marne]
 background: planning-model-room
+chapter: 1
+turn: 3
+scheduled: true
+required: true
 ---
 
 ⚙️ Planning & Development meeting. Tobias Marne presents the three chapter-1 great projects in detail: 1 rare-earth mining (Ibira), 4 national railway, 6 housing and sanitation in the peripheries (finishing Luz's works, Corvel contract). No choice here; the choice is the turn's closing scene. "Finish" appears once all three have been seen.

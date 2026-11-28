@@ -12,7 +12,7 @@ He waits a moment, then writes down the name of the municipality.
 
 He puts down the telephone.
 
-> **Avros:** “A deputy from our bench. A school in his district has closed two classrooms. The municipality says it applied to Education last year. Education sent him back to the municipality.”
+> **Avros:** “A senator from our bench. A school in his district has closed two classrooms. The municipality says it applied to Education last year. Education sent him back to the municipality.”
 
 > **Lara:** “Is it in our budget?”
 
@@ -30,11 +30,11 @@ Optional exchanges, available in any order.
 
   ↳ `[if: flag.amendments == 2]` > **Avros:** “I told them the funds would return and that we would discuss allocations privately. Some have already spoken with the ministries. We should tell those ministers who can settle the amounts.”
 
-  ↳ `[if: flag.amendments == 3]` > **Avros:** “I told them you wanted the money to stay in the national programme. This deputy asked whether his school could get a decision before the next school year. I said I would find out.”
+  ↳ `[if: flag.amendments == 3]` > **Avros:** “I told them you wanted the money to stay in the national programme. This senator asked whether his school could get a decision before the next school year. I said I would find out.”
 
   ↳ `[if: flag.amendments == 4]` > **Avros:** “I told them you wanted to wait until the budget was ready. They're waiting to see whether there'll be a fund.”
 
-  ↳ `[if: !flag.amendments]` > **Avros:** “I told them we hadn't settled whether there would be a fund. This deputy asked whether his school could get a decision before the next school year. I said I'd ask you.”
+  ↳ `[if: !flag.amendments]` > **Avros:** “I told them we hadn't settled whether there would be a fund. This senator asked whether his school could get a decision before the next school year. I said I'd ask you.”
 
 - **“How many would vote against us?”**
 
@@ -52,11 +52,11 @@ Optional exchanges, available in any order.
 
   He picks up the note he made during the call.
 
-  > **Avros:** “Could they give the deputy an answer on this one, either way? He's been ringing me since Tuesday.”
+  > **Avros:** “Could they give the senator an answer on this one, either way? He's been ringing me since Tuesday.”
 
 - **“Would publication cost us support?”**
 
-  > **Avros:** “Some deputies would welcome it. They'd have something to show the local paper. Others have been discussing projects with mayors who expect to hear about the result before anyone else.”
+  > **Avros:** “Some senators would welcome it. They'd have something to show the local paper. Others have been discussing projects with mayors who expect to hear about the result before anyone else.”
 
   > **Lara:** “Have they already promised the money?”
 
@@ -74,7 +74,7 @@ Lara can authorize terms for the revised bill.
 
 2. **“Set aside district funds. Negotiate the allocations privately.”**
 
-   > **Avros:** “Then let me collect the requests. If each deputy goes straight to a minister, we'll have five different accounts of what's been agreed by Friday.”
+   > **Avros:** “Then let me collect the requests. If each senator goes straight to a minister, we'll have five different accounts of what's been agreed by Friday.”
 
    He pulls a ruled pad from under the budget.
 
@@ -91,8 +91,8 @@ Lara can authorize terms for the revised bill.
    1. **“I'll attend the bench meeting and explain the change.”** `[show if: flag.amendments == 1 || flag.amendments == 2]` `[flag: avros_school_response = 1]`
       ↳ > **Avros:** “I'll arrange the meeting. I'll tell them the revised bill is your decision and leave the school request open for Education to answer.”
    2. **“Give them the revised bill and its reason in writing.”** `[show if: flag.amendments == 1 || flag.amendments == 2]` `[flag: avros_school_response = 2]`
-      ↳ > **Avros:** “I'll send the same explanation with the new copy. I'll ask Education to answer the deputy's question separately.”
-   3. **“Ask Education to answer the deputy before the meeting.”** `[flag: avros_school_response = 3]`
+      ↳ > **Avros:** “I'll send the same explanation with the new copy. I'll ask Education to answer the senator's question separately.”
+   3. **“Ask Education to answer the senator before the meeting.”** `[flag: avros_school_response = 3]`
       ↳ > **Avros:** “I'll ask him to wait for their answer. I'll tell the bench the district allocation is not in this bill.”
 
 4. **“Bring me the requests and the cost before I commit.”**
@@ -121,7 +121,7 @@ Record any earlier promise alongside the current instruction. Where a change aff
 
 Avros's telephone rings again. He turns it over to see who's calling.
 
-> **Avros:** “It's the deputy. I'll tell him I have the name of the municipality. That's all I've got for him so far.”
+> **Avros:** “It's the senator. I'll tell him I have the name of the municipality. That's all I've got for him so far.”
 
 ### Continuity notes (designer)
 

@@ -27,7 +27,7 @@
 
 ## The nomination
 
-*Present available parties and coalitions based on real support. If Lara loses the PM nomination, show an alternative only where it has been earned.*
+*Present available parties and coalitions based on real support. If Lara loses the PM nomination, show an alternative only where it has been earned. An invitation must come from an authorized party body and identify a route Lara is eligible to take; public sympathy, ideological fit or a business group's interest does not itself make her a nominee.*
 
 Avros has written the names of three delegates on the back of the agenda. He leaves it open on the table where you can read it.
 
@@ -46,6 +46,32 @@ Avros has written the names of three delegates on the back of the agenda. He lea
   - **“Enter that party's nomination process on these terms.”** The party records Lara as a prospective nominee and makes its own selection. Candidate scenes remain hidden until it names her and registration is confirmed.
   - **“Ask for a change before I enter the process.”** Name the programme or cabinet term. The party's representative returns with an authorized response; no nomination is assumed.
   - **“Leave the invitation open.”** The party makes no nomination decision for Lara. She can continue the primary party process or choose retirement.
+- **"Ask the Communist Vanguard whether it will nominate me."** `[show if: the CV has explicitly invited Lara or its authorized conference has opened an eligible nomination route]` Ziara Keln or another representative authorized by the conference meets Lara with its published rules and the programme the members have approved.
+
+  > **CV representative:** "The conference has authorized us to discuss a nomination. The programme is here, with the clauses members will not trade away. We need to know whether you're willing to stand on it."
+
+  > **Lara:** "And if I want a change?"
+
+  > **CV representative:** "I'll take a specific revision back to the body that authorized this offer. I can't promise what they'll decide."
+
+  - **"Enter the conference's nomination process on these terms."** The representative records Lara's consent to enter, not a nomination. The authorized conference votes under its stated rules; only its confirmed selection advances to registration.
+  - **"Ask the conference to consider a specific revision."** Lara names the clause and her proposed wording. The representative takes it to the authorized members and returns with their decision; no support or nomination is recorded while it is pending.
+  - **"Decline the invitation."** The representative closes the programme. Lara remains free to pursue another nomination or hand over; the CV does not endorse her.
+
+  Do not offer this route because Lara has moved left or because the CV supports an individual policy. A negotiation or endorsement does not itself make Lara the CV nominee.
+- **"Ask the Capital Party about its nomination."** `[show if: the CP or an authorized business-aligned coalition has made Lara a qualified invitation under its rules]` The authorized party representative names the body empowered to nominate her, the eligibility requirements and the programme terms it has approved. A business group cannot nominate Lara on its own.
+
+  > **CP representative:** "The invitation came from the members authorized to put your name forward. They want to hear whether you'll enter their selection, and what you would do about the terms they've put on this page."
+
+  > **Lara:** "Are these the terms the party has approved, or the terms one group wants?"
+
+  > **CP representative:** "The party approved these. The industrial and rural members still disagree on some of them. If you want a change, tell me which one; I can take it back, but I can't promise agreement."
+
+  - **"Enter the party's nomination process on the stated terms."** Lara confirms she accepts the published terms for purposes of entering the selection. The party records her as a prospective nominee and makes its own decision; entry is not selection or registration.
+  - **"Ask the authorized body to revise a specific term."** Lara names the term and her proposed wording. The representative returns only with a decision authorized by the party; no agreement is assumed while the request is pending.
+  - **"Decline the invitation."** The representative records that Lara will not enter. She may pursue another available nomination or retire; the CP has not nominated or endorsed her.
+
+  If Lucas still seeks the same party nomination, the authorized party body resolves the competing bids under its actual rules. Do not imply that Lara's invitation settles Lucas's candidacy. Use Lucas's own registered affiliation or candidacy in later scenes. The CP must confirm Lara's selection and the commission must accept her registration before candidate-only scenes begin.
 - **“I won't stand for another term.”** Avros asks when she wants the party to know.
   - **“Tell the delegates now.”** Avros informs the party office that Lara will not seek the nomination. No public announcement or reason is issued.
   - **“Inform the cabinet first.”** Avros asks for a date to tell the party. The decision remains private outside those who need to prepare the party meeting.
@@ -137,7 +163,7 @@ The next-term appointments remain open in either branch.
 
 ## The public record
 
-*Turn 6.1, after Lara has settled whether she will seek a nomination and any viable nomination process has resolved. If she is still waiting on a viable offer or party decision, defer this encounter until that answer arrives. A campaign route requires an active, confirmed registration; a handover route applies after Lara declines to stand, the commission accepts her ballot withdrawal, or she has no remaining viable candidacy.*
+*Turn 8.1, after Lara has settled whether she will seek a nomination and any viable nomination process has resolved. If she is still waiting on a viable offer or party decision, defer this encounter until that answer arrives. A campaign route requires an active, confirmed registration; a handover route applies after Lara declines to stand, the commission accepts her ballot withdrawal, or she has no remaining viable candidacy.*
 
 The Chief of Staff has left one sheet on the table for each commitment still open. There are fewer sheets in the pile beside her.
 
@@ -154,7 +180,7 @@ The Chief of Staff has left one sheet on the table for each commitment still ope
 
 ## Before the hall opens
 
-*Turn 6.2 for an actively campaigning candidate with valid registration. If Lara stopped campaigning but remains on the certified ballot, skip campaign appearances and resolve the count normally. Present the actual opposing candidate and a public position they have taken. Keep coalition commitments visible before Lara makes a new pledge.*
+*Turn 8.2 for an actively campaigning candidate with valid registration. If Lara stopped campaigning but remains on the certified ballot, skip campaign appearances and resolve the count normally. Present the actual opposing candidate and a public position they have taken. Keep coalition commitments visible before Lara makes a new pledge.*
 
 From the room behind the stage you can hear the staff testing the microphone. Your campaign aide comes in carrying the morning paper and a copy of the remarks prepared for the hall.
 
@@ -242,9 +268,124 @@ With no eligible question, the interviewer asks what will be on the incoming adm
 - **“Refer them to the transition record.”** “The departments will provide the transition record. The next government will make its own decisions about the items in it.”
 - **“I won't discuss that tonight.”** The interviewer rests her pen on the page, then reads her next question. The original issue remains in the public record.
 
+## The regional campaign
+
+*Turn 8.2, for an active registered candidate who chooses to campaign. The campaign window and any limit on stops are supplied by the election schedule; this scene does not create extra appearances or set a numerical allowance. Offer only regions where a local office, invitation, public meeting or material issue is established. A quiet route may have no eligible stop. Lara may decline any or all appearances.*
+
+The campaign aide lays out the confirmed invitations and local notices. Each card names the place, who asked Lara to attend, the issue they want her to address and the latest public information from the responsible office.
+
+- **"Choose a regional stop."** Show only stops still available within the externally supplied campaign window. Before confirmation, show the local issue and any actual operating result, scheduled decision or unresolved service condition.
+  - **"Attend and hear the local speakers."** The aide confirms the meeting with its organizers. Speakers describe their own experience; Lara may ask a question, answer from the public record, or listen without making a promise. Attendance is recorded only when it takes place.
+  - **"Give a short statement on the verified result."** Lara names the actual site and scope. If no service is operating, she may describe only the confirmed decision or next step and responsible office. The local record is not changed by the speech.
+  - **"Address the opposition's published proposal."** `[show if: an opponent has made a public proposal relevant to this region]` Lara states the proposal as published, then gives her own established position or asks the opponent to clarify a missing term. She does not assign the opponent an unannounced motive or claim local support without evidence.
+  - **"Leave without making a statement."** The aide tells the organizers Lara will not address the meeting. No endorsement, local agreement or campaign effect is inferred.
+- **"Review the next invitation."** Return to the eligible stops. Do not repeat a stop already completed or declined.
+- **"End the regional appearances."** Cancel the remaining invitations. Lara remains a registered candidate unless the commission separately accepts a withdrawal; resolve the certified ballot normally.
+
+After an appearance, record the chosen action, the people who actually spoke, any statement Lara actually made, and any confirmed local response. Campaign assessment uses those records and the externally supplied election result. Do not award votes, endorsements or service delivery for attendance alone.
+
+### At the regional meeting
+
+*Use the stop matching the invitation and current local record. These are complete exchanges, not claims that a speaker or result exists: show a speaker only when that person is present, and replace bracketed facts with the verified local wording. If a named result has not happened, use the pending branch. Lara can leave after hearing the speakers without making a statement.*
+
+**Mognagna — unfinished sanitation works.** A resident who agreed to speak keeps a folded notice in her hand.
+
+> **Resident:** "The notice says the crew came back. The connection by our street still isn't finished. Are you asking us to wait again?"
+
+- **"The connection is still outstanding. I'll ask the department for its next confirmed date."** If no date is confirmed: "I don't have a date to give you tonight. The department should publish one when it can stand behind it." The resident replies, "Then please make sure they answer the street, not just the capital." No completion or date is implied.
+- **"The section is operating now."** `[show only if the responsible office confirms this exact section is in service]` Lara names the scope and date in the report. The resident looks at the notice: "I'll ask the neighbours whether it has reached our houses." Do not claim household connection beyond the recorded scope.
+- **"I'll put this question to the local office."** Lara asks the organizer to send the notice to the responsible office. The organizer replies, "I'll send it with the street name. People here want the answer in writing." This records a request, not a department response.
+- **"I don't have a reliable answer tonight."** The resident folds the notice. "All right. I wanted you to hear it from someone who lives here." No pledge is recorded.
+
+**Vila Tamarin — housing and school places.** A community kitchen volunteer sets a list on the table, keeping the children's names covered.
+
+> **Volunteer:** "Families are still arriving from the interior. We can tell them where the school is, but we can't promise a place or a house. Which office should they ask?"
+
+- **"The local office can explain the applications it handles."** Lara names only an office whose remit is confirmed. The volunteer answers, "I'll give them that address. I'll tell them a referral isn't the same as a place." No placement is promised.
+- **"I'll ask the ministries to identify who handles each request."** If Lara has authority to request coordination, she states that she will send the request; otherwise she asks the organizer to forward the question. The volunteer says, "Please include the school places. People keep getting sent from one desk to another." A request does not establish coordination.
+- **"We have opened the listed places."** `[show only if current enrolment and capacity are confirmed]` Lara names the school and confirmed places. The volunteer checks the list: "That helps the families who got in. There are still others waiting." Do not imply universal access.
+- **"I can't promise a place tonight."** The volunteer nods. "I wasn't asking you to choose a child in front of everyone. I wanted you to know what the list means." No new commitment is recorded.
+
+**Katana — health-service hours.** A clinic worker has brought the public schedule, with the latest staffing notice clipped to it.
+
+> **Clinic worker:** "The schedule says what hours the clinic is meant to keep. People want to know whether the staff are actually here after dark."
+
+- **"The latest report shows these hours are staffed."** `[show only if the dated duty record confirms it]` Lara names the hours and reporting date. The worker says, "I'll compare it with the rota on the wall. If a shift is missed, the patients need to know where to go." The statement does not guarantee future shifts.
+- **"The current record doesn't confirm those hours."** Lara names the actual confirmed schedule or says the report is pending. The worker replies, "Then please don't call the hours reliable until someone has checked the rota." No service level is invented.
+- **"I'll ask the health office to publish the staffed schedule."** `[show if Lara can direct or request that publication]` The worker says, "A schedule people can read would help. They still need a way to report when it doesn't match." Record only the request or authorized direction actually made.
+- **"I can't answer for tonight's rota."** The worker closes the folder. "That's fair. The staff on duty can tell you what they managed today." No new service claim is made.
+
+**Tekoku — local authority and security.** The meeting chair introduces a local official only if that official accepted the invitation. The official places the current notice on the lectern.
+
+> **Local official:** "People want to know which decisions our office can make and which still need the capital's approval. Can you tell them where that line is?"
+
+- **"The current order gives your office these responsibilities."** Lara reads only the relevant published terms. The official answers, "That's the authority we have today. If it changes, we need the new order in writing." No transfer is implied.
+- **"The proposed change still needs approval."** Lara names the body and next confirmed step. The official replies, "Then we'll keep working under the current order until that decision takes effect." A proposal does not become authority.
+- **"Tell me which decision is holding up the local work."** The official names the specific pending decision if one is documented; otherwise asks for it to be sent in writing. Lara may direct a request through the proper office. No approval is inferred.
+- **"I won't announce a change before the required process is complete."** The official nods. "People can work with a clear answer, even when it isn't the answer they wanted." No new pledge is recorded.
+
+For any other region, write the same exchange around its documented local issue, use the responsible office's actual remit, and give Lara distinct responses for an operating result, a pending result and no reliable answer. Do not substitute a generic description of a meeting for dialogue. After each exchange the organizer may thank Lara for hearing them; do not treat courtesy as endorsement.
+
+## Election result interface
+
+*The manuscript receives election mechanics as established inputs. It does not tune, derive or infer a tally.*
+
+| Input supplied to the scene | Permitted narrative use |
+|---|---|
+| Confirmed candidates, valid registrations, ballot status and certified result | Name only the candidates on the ballot and follow the certified winner. A filed or preliminary result is not certification. |
+| Default tally or campaign assessment | Treat the supplied result as the outcome input. Campaign choices may be recorded for later assessment, but prose supplies no arithmetic or hidden bonus. |
+| Equal-state voting rule | Use only if the rule was enacted, took effect before this election and applies to this office. Otherwise an equal-state vote is unavailable. |
+| Runoff qualification and procedure | Use the externally supplied qualifiers, timetable and rules. Where the supplied result calls for a 2–2–1 runoff, identify the named qualifiers and explain the published process; do not invent thresholds, tie-breakers, ballot sequence or a winner. |
+| Challenge standing, evidence, filing deadline and remedy | Offer a challenge only to a party with standing on grounds supported by the available record. Counsel names the specific count it could affect. The review result comes from the authorized body. |
+| Accepted withdrawal and effective time | A filing is pending until accepted. Only an accepted withdrawal before ballot certification routes to handover; ending campaigning does not remove Lara from the ballot. |
+
+If no challenge with standing exists, proceed to certification under the supplied rules. If a viable challenge is filed, keep the result provisional until the authorized review resolves it. Whether the review confirms or changes the result, use the final certified outcome once and close the ordinary term only at its effective transfer time.
+
+## Between rounds
+
+*Play if the verified first-round result requires a runoff, including a 2–2–1 result under the exceptional state count. Dispatch only the qualifiers certified under the applicable rule. A candidate who did not qualify goes to the ordinary defeated handover after the confirmed final result. A qualified Lara who stopped appearing can let the election proceed.*
+
+The broadcast cuts away from the hall while the commission issues the next notice. At the far end of the table the campaign aide uncaps a pen, then waits until the presenter repeats the qualifying names.
+
+> **Aide:** “They'll publish the next date tonight. If you want to speak, the stations will ask whether you're giving them something before the morning.”
+
+*When a town actually called, the aide reads the request before Lara decides. Otherwise use the request for a public statement alone. If the candidate who did not qualify has invited negotiations, give the aide the exact terms already offered and who can authorize them.*
+
+- **“Let me hear what they want us to answer.”** *Show when an organizer sent a request.* The aide reads the message and the latest public record aloud.
+
+  > **Aide:** “They ask whether the [documented service or decision] has reached [place]. The last notice says [verified status]. They want an answer before the next broadcast.”
+
+  > **Lara:** “What can we confirm tonight?”
+
+  > **Aide:** “Only what's in the notice. The responsible office is [office]; its next confirmed step is [step and date, or no date has been set].”
+
+  Lara can authorize a statement using that record, acknowledge what remains outstanding, or ask the organizer to send details to the responsible office. Continue to **Runoff statement** for her exact wording. If the campaign has no confirmed answer, she may say so; do not turn the request into a service result or promise.
+- **“Bring me the terms they've offered.”** *Only for a real offer from the eliminated campaign.* State the requested commitment. Lara may take it, counter within her authority, or decline. Only record an endorsement once it is actually issued. The result still depends on voters.
+- **“Stand on the programme we've already published.”** The aide arranges a concise statement if Lara authorizes it. Existing commitments remain in force.
+- **“No further appearances.”** The aide cancels the remaining appearances. Lara stays on the ballot unless an applicable withdrawal takes effect. Advance to the runoff even if the campaign makes no further statement.
+
+*One runoff decision window per qualifying round. If the campaign has no offer or local request, Lara can proceed with the programme or remain silent. Route to The count with the actual final tally.*
+
+### Runoff statement
+
+*Use the local request only when an organizer actually sent it. Use an eliminated candidate's offer only after an authorized representative states its terms. Keep the same exchange in a 2-2-1 runoff; the commission, not this scene, supplies the qualifying candidates and timetable.*
+
+The aide lays the commission's notice beside the local question. "The notice names the candidates who qualified. The organizer from [region] has asked about [documented issue]. I can put your answer on the record, or tell them you aren't making another appearance."
+
+- **"Answer the local question."** `[show if: a request was received]` The aide reads the documented issue back. Lara chooses one response:
+  - **"Tell them what is operating now."** `[show if: a dated public report confirms an operating service]` Lara names its actual location and scope. The aide repeats the wording: "This says what is operating today. It doesn't promise an extension." Lara confirms or corrects it before release.
+  - **"Tell them what decision is still pending."** `[show if: an office and next confirmed step are recorded]` Lara names the office and the confirmed date or says no date has been set. "That is the next step we can confirm. I won't call it a completion date." The aide reads it back for approval.
+  - **"Tell them we don't have an answer yet."** Lara says, "I don't have a confirmed answer tonight. The question should stay on the record until the responsible office can answer it." The aide confirms that no date or result has been added.
+  - **"Ask the organizer to send the details to my office."** The aide provides the public address. "I'll tell them where to send it. That doesn't mean the office has answered it." No reply is invented.
+- **"Hear the eliminated campaign's terms."** `[show if: an authorized offer is recorded]` The representative states the actual requested commitment and any condition. Lara may say, **"I'll accept that published commitment,"** only if it is within her authority and consistent with existing coalition terms; **"I can offer this narrower wording,"** followed by the exact authorized alternative, which remains pending until accepted; or **"I won't make that commitment,"** which leaves the offer unaccepted. The representative states whether the campaign endorses Lara only after its authorized body decides. No vote result is implied.
+- **"Repeat the programme we published."** Lara names the actual published proposal and its recorded cost or condition. "That is what I am asking voters to consider. The required approvals still apply." The aide releases the text only after Lara confirms it.
+- **"Make no further statement."** The aide tells the station, "The campaign has no statement for release tonight." Lara remains on the certified ballot unless an accepted withdrawal changes that status.
+
+After release, the aide gives Lara the exact copy sent to the station. "That's the whole statement. Nothing else has gone out." Record only the wording she approved and any endorsement actually issued.
+
 ## The count
 
-*After a contested election when Lara's registration remains on the certified ballot. Resolve the vote from the governing record, nomination, campaign and opposition strength, even if she stopped campaigning. A preliminary result may be challenged only through a viable institutional route. Use the election outcome below once it is certified or the challenge has been decided.*
+*After a contested election when Lara's registration remains on the ballot. If the first-round result requires a runoff, use Between rounds before resolving the presidency. The election system supplies the tally and applicable rule. A preliminary result can be challenged only through a viable institutional route. Play the final result once it is certified.*
 
 *If a challenge is available,* counsel brings the notice and explains which part of the count the application could change.
 
@@ -356,6 +497,20 @@ The aide leaves the dated transition sheet on top of the archive box. The result
 - **“I'll speak after the handover.”** The press secretary issues no new statement. The certified result and transfer date remain public.
 
 If certification is delayed by a viable review, defer this exchange and keep Lara in office until the commission publishes the result. A separate terminal event that takes effect first supersedes the ordinary transfer.
+
+## Before a protected case proceeds
+
+*Use only when an enacted protection applies to a current investigative step and the office holder. Keep the date of the evidence, the official's tenure, the effective rule and any transition provision distinct. If counsel establishes an available authorization procedure, retain the route to the committee's request. If the step is legally stayed, keep its later eligibility open and continue the government calendar.*
+
+Renata closes the annex before handing you the letter from counsel. The letter has the date of the proposed step across the top.
+
+> **Renata Salgado:** “We have the records under seal. Counsel has identified the rule that applies to what the investigators wanted to do next.”
+
+- **“Send the evidence through the procedure counsel identified.”** *Offer when a lawful authorization remains available.* Record the petition with the identified office. Any decision on permission comes from that office.
+- **“Leave the record with the office that holds it.”** Renata keeps the documents in their established custody. Use the actual date or condition at which the procedure can resume.
+- **“Tell the public which stage has been reached.”** *Offer when an authorized statement can be given.* The press office describes the disposition recorded by counsel. The substance of protected evidence remains subject to its own release rules.
+
+*The protection affects the step identified in this case. It supplies no independent finding about the evidence, and a block on one step does not silently cancel a separate lawful proceeding.*
 
 ## The committee's request
 

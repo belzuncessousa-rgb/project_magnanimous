@@ -1,13 +1,14 @@
 ---
 id: p2-dry-season
-chapter: 2
-turn: 2
 title: The Dry Season
 kind: briefing
 location: mognagna-sertao
 token: health
 portraits: [dara, porper]
 background: sertao-town
+chapter: 3
+turn: 2
+scheduled: true
 ---
 
 ⚙️ Light theme (health / environment): the rains failed in part of the Mognagna interior. Famine risk (Mognagna initial flag). Small decision with cost. Reacts to promised_no_hunger and the transfers budget.

@@ -1,13 +1,14 @@
 ---
 id: p2-reform-push
-chapter: 2
-turn: 2
 title: The Lessa Motion
 kind: fixed
 location: capital
 token: congress
 portraits: [mertens, lessa, livia]
 background: vp-office
+chapter: 4
+turn: 1
+scheduled: true
 ---
 
 ⚙️ Representation reform push (DECISIONS topic 4). Lessa has filed her motion; it will be voted in July (p2-reform-vote, closing of turn 3). Mertens conducts and counts. Lara sets the government's final position (reform_stance), and can free the PM bench to vote by conscience. OPP's redline is any electoral change.

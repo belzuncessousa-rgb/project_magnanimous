@@ -1,7 +1,5 @@
 ---
 id: p3-tax-reform
-chapter: 3
-turn: 1
 title: Tax Reform
 kind: fixed
 location: capital
@@ -9,6 +7,9 @@ token: treasury
 order: 1
 portraits: [fontes, mertens, livia]
 background: treasury-office
+chapter: 4
+turn: 2
+scheduled: true
 ---
 
 ⚙️ Chapter 3 opens with the Treasury's tax reform discussion (GDD Treasury standing theme: start of chapter 3, through Congress). Fontes explains, Mertens counts. `tax_direction` 1 progressive / 2 lower and simpler / 3 modest / 0 none. If a direction is chosen, `[vote: tax_reform]`; the tax change only applies if it passes (watered = half).

@@ -1,14 +1,15 @@
 ---
 id: p2-fund-mission
-chapter: 2
-turn: 1
 title: The Fund's Mission
 kind: fixed
 location: capital
 token: treasury
-order: 1
 portraits: [royce, fontes]
 background: treasury-office
+chapter: 2
+turn: 1
+scheduled: true
+required: false
 ---
 
 ⚙️ Chapter 2 opens. The Fund's review mission (Anselm Royce) meets Lara with Fontes before the budget. Informational, with pressure; one choice on the tone of the government's answer. The debt decision itself is in p2-budget.

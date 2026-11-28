@@ -1,84 +1,185 @@
 ---
 id: p1-lessa-visit
-chapter: 1
-turn: 2
 title: The Senator from Ibicuí
 kind: conditional
 location: capital
 token: congress
 portraits: [lessa, livia]
 background: president-office
+chapter: 1
+turn: 2
+scheduled: true
 ---
 
-⚙️ First appearance of the Representation Crisis. Senator Augusta Lessa (CP, Ibicuí) is its recurring face. Livia sits in: the OPP will not accept any change to the electoral system. The difficulty: Lessa is right about Lara's own state, and the reform would reduce the weight of PM's poorest regions (Mognagna, Ibira).
-⚙️ reform_stance: 1 open · 2 sceptical · 3 opposed · 4 compromise (decentralisation seed).
+⚙️ Staged rewrite. Introduce representation issue as genuine federal compromise and distinguish population/economic weighting/decentralization without deciding final PEC. Existing reform_stance values maintained (1 open, 2 skeptical, 3 opposed/defer, 4 explore decentralization). Private statements are not instantly public; future disclosure/news must respect actual actions and flags. Senate powers provisional pending constitutional design. No automatic regional approval shift from a private conversation.
 
-## opening
+## arrival
 
-Senator Augusta Lessa arrives a few minutes early. She is in her sixties, with silver hair and an expensive suit. She has been a senator for Ibicuí for twelve years and belongs to the Capital Party, the opposition. She comes from an old banking family in St. Veldra. She is known as the best speaker in the Senate.
+Livia accompanies Senator Augusta Lessa into your office. Lessa has represented Ibicuí in the Senate for twelve years and belongs to the Capital Party. You are familiar with her from your own time in Congress; she is a persistent speaker on matters affecting your home state.
 
-Livia Harvan takes a chair by the window with a notebook.
+She places a folder on the table and shakes your hand.
 
-> **Augusta Lessa:** "Congratulations, Madam President. I voted for your opponent, as you know. I'm not here about that. I'm here about how this country is represented."
+> **Augusta Lessa:** "Congratulations, Madam President. I hope you've had an opportunity to settle in."
 
-→ arithmetic
+> "Please, sit."
 
-## arithmetic
+Livia takes a chair beside the table.
 
-> **Augusta Lessa:** "Each state has three senators, whatever its size. Ibicuí has a hundred million people. Ibira has thirty million. So a senator from Ibira represents ten million people, and a senator from Ibicuí represents thirty-three million."
+> **Augusta Lessa:** "I've brought something I've been discussing with successive governments for a number of years. I thought this might be a good time to raise it again."
 
-> **Augusta Lessa:** "The Senate approves judges, treaties and any change to the federal pact, including how money is shared between the states. In those decisions, a person in Ibicuí counts for about a third of a person in Ibira."
+→ numbers
 
-> **Augusta Lessa:** "I want senators to be distributed by population. I've been proposing it for nine years. This year I think I can get it through Congress, if the government doesn't oppose it."
+## numbers
 
-*She is right about the numbers for Ibicuí, your home state. But Ibira and Mognagna are poor, and their senators are one of the few ways those regions are heard in the capital.*
+She opens her folder to a table of figures.
+
+> **Augusta Lessa:** "The Senate has one hundred members, with twenty elected from each of the five states. Ibicuí has many more residents than Ibira, but both states have the same number of senators."
+
+She slides the table towards you.
+
+> **Augusta Lessa:** "When the Senate considers changes to the federal arrangement or other matters within its jurisdiction, the votes representing the larger states carry much less weight per inhabitant."
+
+Livia studies the page.
+
+> **Livia Harvan:** "That arrangement was part of the compromise reached when the democratic constitution was adopted."
+
+> **Augusta Lessa:** "I know. The smaller states were concerned that they would have little influence under a system based on population. I would argue that the present arrangement has consequences of its own."
+
+She looks at you.
+
+> **Augusta Lessa:** "I would like the government to consider a different allocation of seats."
 
 → questions
 
 ## questions
 
-1. **"Your own party would lose seats in Tapira."** `[once]` `→ questions`
-   ↳ > **Augusta Lessa:** "Some of my colleagues from Tapira would. They don't like this proposal. I've told them so."
-2. **"Why should a left-wing government trust a Capital Party senator on this?"** `[once]` `→ questions`
-   ↳ > **Augusta Lessa:** "You don't have to trust me. Check the figures. They are the same whoever presents them."
-3. **"Who supports you?"** `[once]` `→ questions`
-   ↳ > **Augusta Lessa:** "Most of Tekoku's deputies, the Civic Alliance, and part of my party. The National Front likes it because it gives Tekoku more weight. I'm not proud of all my supporters."
-   ↳ `[if: compass.IDEN <= -2]` > **Augusta Lessa:** "And a warning, since I'm here. Solano's people are telling Tekoku that you're the most foreign-minded president since Luz. They quote your speech on open doors. It is working for them."
-4. **"What exactly do you want from me?"** `→ stance`
+1. **"What distribution are you proposing?"** `[once]` `→ distribution`
+2. **"How would the smaller states retain a meaningful voice?"** `[once]` `→ small-states`
+3. **"Who supports the proposal?"** `[once]` `→ supporters`
+4. **"How would this affect your own party?"** `[once]` `→ capital-party`
+5. **"Could we address the problem through decentralization instead?"** `[once]` `→ decentralization`
+6. **"What do you need from the government today?"** `→ stance`
+
+## distribution
+
+> **Augusta Lessa:** "My preference is for a distribution that reflects population more closely. We can discuss a minimum number for every state and how to allocate the remainder."
+
+> **Livia Harvan:** "Some groups have also proposed taking economic contribution into account."
+
+Lessa gives a small nod.
+
+> **Augusta Lessa:** "Yes. There are people in Ibicuí and Tekoku who are interested in that approach. I would prefer to begin with population. It will be easier to defend as a principle, though I will read a complete alternative on its merits."
+
+1. **"Would you accept a compromise combining those approaches?"**
+   ↳ > **Augusta Lessa:** "I would read any serious proposal. I would want to see what it means for the actual distribution."
+2. **"Understood."**
+
+→ questions
+
+## small-states
+
+> **Augusta Lessa:** "Every state would still elect senators. The question is whether the equal state allocation should remain, or whether population or economic contribution should affect the distribution. We could also retain a guaranteed minimum for every state."
+
+Livia turns the table towards herself.
+
+> **Livia Harvan:** "The question is how much their relative influence would change. Mognagna and Ibira rely considerably on decisions about federal expenditure and transfers."
+
+Lessa nods.
+
+> **Augusta Lessa:** "That will have to be part of the negotiation."
+
+1. **"Would you consider safeguards for federal transfers?"**
+   ↳ > **Augusta Lessa:** "If there are legitimate concerns about how funds would be distributed, I think we should examine them separately and make the protections explicit."
+2. **"I see the difficulty."**
+
+→ questions
+
+## supporters
+
+> **Augusta Lessa:** "A number of representatives from Ibicuí and Tekoku, including members of the Civic Alliance and National Front. There is support in my own party, although it is not unanimous."
+
+> **Livia Harvan:** "The smaller states will need to be represented in these discussions as well."
+
+> **Augusta Lessa:** "Of course. We will need their votes for any amendment to the federal arrangement."
+
+→ questions
+
+## capital-party
+
+Lessa smiles.
+
+> **Augusta Lessa:** "Some of my colleagues in Tapira have expressed their objections at considerable length. I have been hearing them for years."
+
+1. **"Would the party support a proposal its own members oppose?"**
+   ↳ > **Augusta Lessa:** "It would depend on the proposal and the negotiations. I don't claim to have all their votes today."
+2. **"Fair enough."**
+
+→ questions
+
+## decentralization
+
+> **Augusta Lessa:** "Giving the states greater control of their own affairs would reduce the number of decisions on which they depend on the federal government."
+
+> **Livia Harvan:** "It would also change the distribution of responsibilities and revenue. The governors would have a considerable interest in the details."
+
+Lessa considers this.
+
+> **Augusta Lessa:** "I would be willing to discuss it. It may address some of the concerns that brought me here."
+
+→ questions
 
 ## stance
 
-> **Augusta Lessa:** "Today, only to know whether the government is open to the idea. I'll do the rest."
+> **Augusta Lessa:** "For now, I want to know whether you would be prepared to discuss a reform. I am not asking you to endorse a finished amendment."
 
-Livia has stopped writing.
+1. **"I'm open to changing the distribution of Senate seats."** `[flag: reform_stance = 1]`
+   ↳ Lessa smiles.
+   ↳ > **Augusta Lessa:** "Thank you. I can prepare a more detailed proposal for discussion."
+2. **"I'm concerned about weakening the smaller states."** `[flag: reform_stance = 2]`
+   ↳ > **Augusta Lessa:** "I expected that concern. I would still appreciate an opportunity to show you the alternatives."
+3. **"Explore decentralization before changing Senate representation."** `[flag: reform_stance = 4]` `[flag: decentralisation_seed = true]`
+   ↳ She looks towards Livia.
+   ↳ > **Augusta Lessa:** "I'll ask my office to put together a few possibilities."
+4. **"The government has other priorities. I don't intend to pursue this now."** `[flag: reform_stance = 3]`
+   ↳ She closes her folder.
+   ↳ > **Augusta Lessa:** "Then I will continue discussing it with my colleagues. I hope we'll return to the question later."
 
-1. **"I'm open to it. Ibicuí has been under-represented for a long time."** `[flag: reform_stance = 1]` `[lessa loyalty +2]` `[approval +3 @ ibicui, tekoku]` `[approval -3 @ mognagna, ibira]` `[opp opinion -1]` `[livia loyalty -1]` `[-1 STRUCT]`
-   ↳ > **Augusta Lessa:** "Thank you. I'll say that you're open, and nothing more."
-2. **"For the poor states, those seats are all they have. I'm sceptical."** `[flag: reform_stance = 2]` `[lessa loyalty -1]` `[approval +2 @ mognagna, ibira]` `[approval -2 @ ibicui]` `[+1 WELF]`
-   ↳ > **Augusta Lessa:** "I understand the argument. But the cost of it is paid by people in Ibicuí, including your neighbours in Katanaí."
-3. **"Bring me something that doesn't set the regions against each other."** `[flag: reform_stance = 4]` `[flag: decentralisation_seed = true]` `[lessa loyalty +1]` `[livia loyalty +1]`
-   ↳ > **Augusta Lessa:** "You mean giving more powers to the states instead of changing the Senate. It's been tried in other countries. Sometimes it works. I'll think about it."
-4. **"Not this year, Senator. We have other priorities."** `[flag: reform_stance = 3]` `[lessa loyalty -2]` `[approval -2 @ tekoku, ibicui]` `[opp opinion +1]` `[livia loyalty +1]`
-   ↳ > **Augusta Lessa:** "Then I'll go ahead without the government. I'll let you know when I have the votes."
+## publicity
+
+Lessa gathers her papers.
+
+> **Augusta Lessa:** "If anyone asks about the meeting, what may I tell them about the government's position?"
+
+1. **"You may accurately describe what I've told you."** `[flag: reform_stance_public = true]`
+   ↳ > **Augusta Lessa:** "Of course."
+2. **"Say that we've discussed representation. Leave my position private for now."**
+   ↳ > **Augusta Lessa:** "Very well."
 
 ## departure
 
-> **Augusta Lessa:** "One thing to keep in mind, Madam President. The Tekoku deputies will sign anything with my name on it this year. They're tired of being outvoted."
+She thanks you and leaves.
 
-She leaves. Livia closes her notebook.
+→ livia
 
-> **Livia Harvan:** "My uncle will want to know what you told her. The OPP has one firm rule about elections: nobody changes how they work. What should I tell him?"
+## livia
 
-1. **"Tell him exactly what I said."** `[livia loyalty +1]` `[flag: path_hold += 1]`
-   ↳ > **Livia Harvan:** "I will."
-2. **"Tell him whatever keeps him calm until March."** `[livia loyalty +1]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
-   ↳ > **Livia Harvan:** "That's what I would have done anyway."
-   ↳ *Odel will find out eventually. It is only a question of timing.*
-3. **"Nothing. It was my conversation."** `[livia loyalty -1]` `[mertens loyalty -1]` `[flag: path_harden += 1]`
-   ↳ > **Livia Harvan:** "Then he'll hear it from Lessa, and her version will be longer. But it's your decision."
+Livia remains seated. She looks down at her notes and then up at you.
 
-## end
+> **Livia Harvan:** "Odel will be interested in that meeting. The OPP has serious reservations about changes to electoral arrangements. I would recommend that we speak with him before a proposal is presented publicly."
 
-1. **Return to work** `[flag: lessa_met = true]` `[flag: seen_lessa_visit = true]`
+1. **"Tell him exactly what we discussed."**
+   ↳ > **Livia Harvan:** "I'll arrange a conversation."
+2. **"Let him know we haven't committed to a text."**
+   ↳ She nods.
+   ↳ > **Livia Harvan:** "That should be clear enough for now."
+3. **"I want to speak to him myself."**
+   ↳ > **Livia Harvan:** "I'll find a time."
+4. **"Keep this meeting within the office for now."**
+   ↳ She hesitates.
+   ↳ > **Livia Harvan:** "Understood. I can't guarantee what he may hear from the senator or her colleagues."
+
+## close
+
+1. **Return to work.** `[flag: lessa_met = true]` `[flag: seen_lessa_visit = true]`
 
 → END

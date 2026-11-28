@@ -9,6 +9,7 @@ token: congress
 when: "flag.seen_reform_push"
 portraits: [mertens, livia, lessa, amanda]
 background: congress-gallery
+scheduled: true
 ---
 
 ⚙️ Closing scene of chapter 2. The Lessa motion (bill senate_reform) or, if the government proposed the substitute (reform_stance 4), the Regional Powers Act (bill decentralisation_pact), goes to Congress. `[vote: …]` opens the vote screen (whip deals per party). Outcome flags: vote.<bill> = passed | watered | failed. Then Amanda closes the chapter (personal arc).

@@ -12,7 +12,7 @@ background: municipal-office
 
 ## report
 
-*Show once for a specific approved housing, transport, or food measure when its first operating milestone is confirmed, or when its confirmed start date passes without delivery. Branch by the approved measure and the office that administers it. Do not count an authorization, purchase order, application notice, or proposed date as service. If no measure was approved or a new date is still pending, keep the topic in the next planning review rather than dispatching this report.*
+*Show once for a specific approved housing, transport, or food measure when its first operating milestone is confirmed, or when its confirmed start date passes without delivery. Branch by the approved measure and the office that administers it. Do not count an authorization, purchase order, application notice, or proposed date as service. If no measure was approved or a new date is still pending, keep the topic in the next planning review rather than dispatching this report. A confirmed operating milestone is completed only for its recorded scope; an approved date that passes without operation is blocked; a measure still awaiting a confirmed start date is not yet reportable.*
 
 The municipal clerk has set the current notice beside the approved scope. Marco waits while she checks the date against the responsible office's copy.
 

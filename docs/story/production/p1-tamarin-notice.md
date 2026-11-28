@@ -20,11 +20,11 @@ Your father checks the address against the notice.
 1. **Read the notice together.**
    ↳ → report
 2. **Ask Celia what the neighbours have heard.**
-   ↳ > **Celia Vento:** "Only what I told them: that you asked for an update. I haven't said the street is approved."
+   ↳ > **Celia Vento:** "Only what we could confirm from the notices. I told the people upstairs I'd ask you about the rest."
    ↳ → report
 3. **Tell them what you know before looking at the notice.** `[once]`
    ↳ `[if: flag.mother_street_status == 1]` > **Lara:** "Planning finished the assessment. It says how they could connect this end of the street, but it does not authorize the work."
-   ↳ `[if: flag.mother_street_status == 2]` > **Lara:** "I promised the connection. I do not have a date for the work yet."
+   ↳ `[if: flag.mother_street_status == 2]` > **Lara:** "The street is named in the construction approval. I do not have a confirmed date for the work yet."
    ↳ `[if: flag.mother_street_status == 3]` > **Lara:** "The work is complete, but the service has not opened. I will not tell you that you can use it yet."
    ↳ `[if: flag.mother_street_status == 4]` > **Lara:** "The connection is operating. Could you check whether the households up this end can use it?"
    ↳ → report

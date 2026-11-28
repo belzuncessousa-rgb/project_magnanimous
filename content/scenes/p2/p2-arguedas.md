@@ -1,13 +1,14 @@
 ---
 id: p2-arguedas
-chapter: 2
-turn: 3
 title: The President of Arenza
 kind: conditional
 location: st-veldra
 token: foreign
 portraits: [arguedas, aroun]
 background: residence-garden
+chapter: 3
+turn: 2
+scheduled: true
 ---
 
 ⚙️ First foreign contact with Arenza (DECISIONS: courtesy visit that tests Lara; seed of the Northern Partnership, which requires Arenza). Arenza is a proud mid-size democracy and Kunasai's historical rival. Partnership of equals only.

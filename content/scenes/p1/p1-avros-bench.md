@@ -1,13 +1,14 @@
 ---
 id: p1-avros-bench
-chapter: 1
-turn: 3
 title: The Bench
 kind: conditional
 location: capital
 token: congress
 portraits: [avros]
 background: congress-office
+chapter: 1
+turn: 3
+scheduled: true
 ---
 
 ⚙️ Lara leads the PM as a party, but Pelan Avros leads its 24 deputies in Congress. He wants the deputies' district funds ("amendments") restored. Reacts to Lara's position on the representation reform and to the Corvel contract. Sets up the chapter-2 votes.

@@ -1,13 +1,14 @@
 ---
 id: p1-defense-jaguars
-chapter: 1
-turn: 2
 title: The Jaguars
 kind: briefing
 location: capital
 token: security
 portraits: [voss]
 background: palace-courtyard
+chapter: 1
+turn: 2
+scheduled: true
 ---
 
 ⚙️ Defense meeting + the Jaguars quick event (GDD 7.2: defunding the Jaguars = survival counter −1). Voss gives an overview, states his redline (the military archives) and mentions the border boats. Reacts to the Delmar petition if Lara received her.

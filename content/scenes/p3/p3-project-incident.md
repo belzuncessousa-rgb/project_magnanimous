@@ -1,13 +1,15 @@
 ---
 id: p3-project-incident
-chapter: 3
-turn: 1
 title: An Accident on the Works
 kind: briefing
 location: capital
 token: project
 portraits: [marne, salgado]
 background: planning-model-room
+chapter: 4
+turn: 1
+scheduled: true
+when: "flag.project1_awarded"
 ---
 
 ⚙️ Great-project follow-up (DECISIONS: incidents that add or save cost; projects never fail). One incident per project, routed by great_project. The choice weighs speed, cost, blame and corruption.

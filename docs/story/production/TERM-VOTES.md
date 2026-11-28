@@ -2,7 +2,7 @@
 
 ## The list at the door
 
-*After the budget coalition meeting. The numbers on the list are populated from actual commitments. If an amended line lost support, the note identifies the objection.*
+*After the budget coalition meeting. This is the single Senate vote on the budget ceiling. The list records actual commitments against the version before the members. If an amended line lost support, the note identifies the objection. A saved Treasury draft, coalition assurance, or unsigned loan is not a commitment.*
 
 Livia is standing outside the chamber with two copies of the bill. She gives you the one with a corner folded down.
 
@@ -12,9 +12,9 @@ Livia is standing outside the chamber with two copies of the bill. She gives you
 
 > **Livia:** “Yes. The clerk sent this copy to the members. Caio has been asking which of them we can count on.”
 
-If the bill includes a district fund, she adds, “A deputy rang me ten minutes ago. He wants to know if the municipality can submit its estimate this week. I told him I'd call back after the vote.”
+If the bill includes a district fund, she adds, “A senator rang me ten minutes ago. He wants to know if the municipality can submit its estimate this week. I told him I'd call back after the vote.”
 
-Mertens comes through the door and moves aside to let two deputies pass.
+Mertens comes through the door and moves aside to let two senators pass.
 
 > **Mertens:** “I've got their answers. There are a few people I'd rather count after they press the button.”
 
@@ -22,7 +22,7 @@ Mertens gives you his list. He has marked the members who confirmed support for 
 
 Mertens puts the list beside the bill. “If you want to change a line, the clerk will have to send the new version around. We can still ask for a vote on this one, even if some members haven't answered.”
 
-- **“Submit this version to the chamber.”** Lara authorizes the clerk to open the vote. Continue to **Submit the bill**. The count decides whether it passes; Mertens's list does not guarantee the result.
+- **“Submit this version to the Senate.”** Lara authorizes the clerk to open the Senate vote. Continue to **Submit the bill**. The count decides the spendable ceiling; Mertens's list does not guarantee the result.
 - **“Review the costed amendment.”** `[show if: a specific amendment has a feasible scope, funding source, and affected-office response]` Continue to **Accept the costed amendment**. The revised version returns to the affected benches before any vote.
 - **“Release the vote slot.”** Lara asks Livia to withdraw the bill from today's schedule. Continue to **Release the slot**. No vote is recorded, and the bill remains pending.
 - **“Check the financing before I decide.”** `[show if: the bill relies on a loan, draw, or other money not yet available]` Continue to **When the bill counts on money that has yet to arrive**.
@@ -43,23 +43,32 @@ After a contingent version or affordable reduced bill is prepared, return to the
 
 Even after a contingent appropriation passes, the affected orders wait for the required authority and receipt. A loan can be negotiated before or alongside the vote. If it cannot be agreed and the bill lacks a usable fallback, keep the pending orders out of the funded schedule.
 
+The Senate records one of four spending outcomes: a reduction from inherited spending, no change, a modest increase, or a large increase. The exact bands and amounts remain open. Report the result from the actual count and negotiated terms. If the expansion does not pass, carry forward only the authority already in force; distinguish that blocked path from a passed reduction. Do not imply that the vote also signs a loan, releases a draw, chooses ministry programmes, or approves a project contract.
+
 ### Submit the bill
 
 > **Lara:** “Send this version in.”
 
-Livia gives the clerk her copy. From the gallery you can see a deputy arrive carrying his lunch. He puts it under his seat before the clerk begins calling the vote.
+Livia gives the clerk her copy. From the gallery you can see a senator arrive carrying his lunch. He puts it under his seat before the clerk begins calling the vote.
 
-*Passage.* The presiding officer reads the result. Livia opens her copy to the investment section.
+*Passage.* The presiding officer reads the Senate result. Livia opens her copy to the investment section.
 
 > **Livia:** “I'll send the ministries what passed this afternoon. The first question will be whether they can tell anyone when the work starts.”
 
-*If district funds passed and Avros raised the school with Lara,* he stops at the stairs. “The deputy with the school is waiting downstairs. I can tell him when to submit the estimate now.” If no school was discussed, he asks when his bench will get the application dates. *If funds had been promised and omitted,* he says, “I told them what you had agreed to. I'd like you to come to the bench meeting and explain what happened to it.”
+*Use the actual spending outcome. Name a cut, protected obligation, or new opening for spending from the approved authority when the count establishes one.*
 
-*Defeat.* Several deputies pick up their papers while the clerk is still reading the result. Fontes closes the bill.
+- *Reduction.* Fontes crosses out the total in the right-hand column. “I'll put the adjustable lines on the first page. Some of what we owe is due before the ministers come in.”
+- *Unchanged.* Livia moves the requests for new services into the back of the file. “The offices can keep their orders. If you want to start something new, I'll need to know which existing amount you want to move.”
+- *Modest increase.* Mertens folds the count around the copy he brought in. “You have room for some of those requests. The two members who stayed to the end want to know whether theirs are among them.”
+- *Large increase.* The clerk brings a stamped copy while Fontes is still checking his notes. “That gives you more room than the first estimate. Leave me the signed copy. I'll check the spending dates against the money we actually expect to have.”
+
+*If district funds passed and Avros raised the school with Lara,* he stops at the stairs. “The senator with the school is waiting downstairs. I can tell him when to submit the estimate now.” If no school was discussed, he asks when his bench will get the application dates. *If funds had been promised and omitted,* he says, “I told them what you had agreed to. I'd like you to come to the bench meeting and explain what happened to it.”
+
+*Defeat.* Several senators pick up their papers while the clerk is still reading the result. Fontes closes the bill.
 
 > **Fontes:** “Existing payments continue where we already have authority. I'll send you the list of new orders we have to hold. The departments should hear from us before they call their suppliers.”
 
-*After defeat:*
+*If the Senate does not approve the proposed ceiling:*
 
 - **“Bring me a smaller bill.”** Fontes opens the expenditure list. “Show me which new measure you're prepared to leave out. I'll cost the rest as a new bill.” Choose an available reduction. Reopen support on the replacement.
 - **“Tell the departments what they can keep running.”** Livia reads the first affected item aloud. “I'll have the office tell them which payments they can still make and which orders they have to hold.” Keep existing services within continuing authority. Name the new service or contract actually delayed.
@@ -86,7 +95,7 @@ Livia calls the clerk to release the scheduled slot. Mertens waits until she end
 
 - **“Take this objection back to the bench.”** Choose one objection Mertens has reported. He checks who raised it. “I'll speak to them before I ask for another slot.” Return if a revised text can be prepared.
 - **“Wait for Treasury's estimate.”** Fontes writes down the date by which he can bring back the outstanding figures. “I'll tell you if the department can't get them to us by then.” A proposal that never comes back remains deferred and creates no new funding.
-- **“Leave the bill deferred.”** Livia records that no new vote date has been requested. The bill does not pass or fail; its current commitments remain subject to the authority already in force.
+- **“Leave the bill deferred.”** Livia records that no new vote date has been requested. No vote is recorded. The proposal remains pending and current commitments remain subject to the authority already in force.
 
 ## The names for the port
 
@@ -197,7 +206,7 @@ Lara can ask about any of the following once or go straight to the decision. Eac
   - **“My caucus can decide how to vote.”** Lessa puts the seat table inside her folder. “Then I'll speak to Pelan. I have no idea how many of his people have seen this page.”
   - **“I won't take a public position today.”** Lessa asks the clerk to record only that the government has set its own package aside.
 
-  End this government-sponsored route. If Lessa proceeds independently, count only the backing she obtains herself. Lara's decision to stop sponsoring the bill does not decide the chamber's vote.
+  End this government-sponsored route. If Lessa proceeds independently, count only the backing she obtains herself. Lara's decision to stop sponsoring the bill does not decide the Senate's vote.
 
 ## The copy for the floor
 
@@ -227,11 +236,11 @@ The negotiator turns her copy around. She has underlined the date on which the p
 
 Mertens asks the clerk to find the relevant page. Avros holds his copy open for her.
 
-> **Avros:** “Can they see the assumptions as well? I have a deputy who'd like to know why his state does so badly in the example.”
+> **Avros:** “Can they see the assumptions as well? I have a senator who'd like to know why his state does so badly in the example.”
 
 > **Lara:** “Publish the assumptions with the figures.”
 
-Record both commitments in the text. Reconfirm support with the benches and affected state delegations. A bench that wants the draft to change further returns its terms before the floor vote.
+Record both commitments in the text. Reconfirm support with the benches and affected state delegations. A bench that wants the draft to change further returns its terms before the Senate vote.
 
 ### Keep the negotiated text
 
@@ -251,24 +260,11 @@ Avros pushes his chair back.
 
 > **Avros:** “I'll send them the complete text this evening. The meeting's tomorrow. If anyone comes to you before then, would you ask them to bring their question to me as well?”
 
-Return once with the affected benches' terms and their support. Lara can accept compatible changes and reconfirm, submit the existing version, or withdraw sponsorship.
+Return once with the affected benches' terms and their support. Lara can accept compatible changes and reconfirm, submit the existing version, or withdraw sponsorship. If the government still sponsors the package, send the settled text to [The Constitutional Vote](p2-reform-vote.md) for the one Senate vote; this negotiation records no separate result.
 
-### First chamber
+### The Senate vote on the complete package
 
-Show the current commitments and any uncertainty before Lara schedules the vote. If the package is withdrawn, Lessa can continue with her own proposal where she has the backing to do so.
-
-From the gallery you can see the clerk open the debate copy at the same page where Mertens wrote the date. Before the debate begins, a deputy asks which text is before the chamber. The clerk reads the version into the record.
-
-*Passed.* Livia takes her telephone out of her bag.
-
-> **Livia:** “I'll send the Senate clerk this copy. The governors will want to know which changes made it through.”
-
-*Rejected.* Avros waits in the corridor while the members come out.
-
-> **Avros:** “Some of them will ask if we can bring part of it back separately. I'll speak to the people who voted against it and find out which part they mean.”
-
-End the package here on rejection. An eligible ordinary-law provision can return separately.
-
+Show the final version, the actual objections and any recorded commitments. The Senate votes once on the complete package; it does not pass through another chamber. Route the scheduled vote to [The Constitutional Vote](p2-reform-vote.md), which records the single Senate result. On approval, only the complete package can take effect after any stated legal requirements. On defeat, existing rules remain; an eligible ordinary-law provision needs its own sponsor, text and vote. A held or withdrawn item produces no constitutional change.
 ## Lessa's own motion
 
 *After government deferral, opposition, or withdrawal, if Lessa's cosponsors still have an active proposal. The motion uses the sponsors' text and support. It cannot inherit concessions, authority or votes attached to the abandoned package.*
@@ -291,23 +287,23 @@ If Lara already told Lessa the government would oppose it, Lessa closes her copy
 
 *If it fails or cannot be scheduled:* Lessa calls to let you know before the clerk publishes the notice. “We'll leave the text in the record. There are members who still want to discuss it with their states.” No constitutional change follows.
 
-*If it passes the first chamber:* Take the identified sponsors' text to [The Constitutional Vote](p2-reform-vote.md). Lessa leads the sponsors' response. Use existing government commitments only where Lara made them about this text. If Lara publicly opposed it, she can acknowledge the actual stage without claiming the motion as a government measure.
+*If Lessa and her sponsors keep the motion active:* Take the identified sponsors' text to [The Constitutional Vote](p2-reform-vote.md) for the single Senate vote on the complete package. There is no earlier chamber vote. Lessa leads the sponsors' response. Use existing government commitments only where Lara made them about this text. If Lara publicly opposed it, she can state her position while acknowledging that the motion remains independently sponsored.
 
 ## The bill on the counter
 
 *After direction 1, 2, or 3 produces a draft bill that requires a vote. Retaining the existing system skips this scene. If collection measures can proceed under current authority, use the implementation follow-up once authorized. Treasury supplies the actual revenue, distribution and transition estimates.*
 
-Fontes pours water into a glass for a deputy who has arrived halfway through explaining her objection. She stops long enough to thank him.
+Fontes pours water into a glass for a senator who has arrived halfway through explaining her objection. She stops long enough to thank him.
 
 *If the bill changes rates or invoices:*
 
-> **Deputy:** “I've read the rate. What my shopkeepers want to know is whether they have to change their invoices next month.”
+> **Senator:** “I've read the rate. What my shopkeepers want to know is whether they have to change their invoices next month.”
 
 > **Fontes:** “Under this bill, yes. We can give them longer. The revenue estimate on page two would then change.”
 
 *If the bill concerns collection, without an invoice change:*
 
-> **Deputy:** “The district office says it has one person who can answer these notices. How much time are people getting to reply?”
+> **Senator:** “The district office says it has one person who can answer these notices. How much time are people getting to reply?”
 
 > **Fontes:** “The deadline's on the second page. If it moves, we'll have to revise when we expect to collect.”
 
@@ -317,25 +313,39 @@ Fontes pours water into a glass for a deputy who has arrived halfway through exp
 
 *If Lara asked to review compromises before anyone was promised support:* Mertens keeps the commitment sheet face down. “No one has a promise from us yet. If a member proposes a change, I'll bring its text and cost back before asking for a vote.”
 
-- **“Keep the start date.”** The deputy asks to see the ministry's plan for helping businesses prepare. She decides against the version she receives and the commitments her caucus makes.
+- **“Keep the start date.”** The senator asks to see the ministry's plan for helping businesses prepare. She decides against the version she receives and the commitments her caucus makes.
 - **“Phase it in. Show the revised receipts.”** Fontes moves the revenue sheet to the top. Funding reliant on the delayed receipts returns to the budget decision.
-- **“Withdraw the bill.”** The deputy takes her copy with her. “I'd like to keep the figures, if you don't mind. Those questions will come up again.”
+- **“Withdraw the bill.”** The senator takes her copy with her. “I'd like to keep the figures, if you don't mind. Those questions will come up again.”
 
 *Apply `tax_negotiation_limit` from The Cost of Government.* If Lara required the central objective to survive, show only concessions that preserve it unless she revises that instruction. If she allowed worthwhile concessions, show the specific change and its revised revenue estimate before she accepts it. If she reserved approval, no bloc receives a promise until she reviews the text and cost. After any material edit, circulate the same version to the affected members; support for an older version does not transfer automatically. `tax_direction` identifies the proposal's actual direction; retaining the existing system skips this scene. These state names and the party's response are provisional integration work.
 
 ### Submit the text
 
-Fontes leaves the dated estimate beside your copy. The deputy asks for the one she can distribute to her bench.
+Fontes leaves the dated estimate beside your copy. The senator asks for the one she can distribute to her bench.
 
 > **Lara:** “Send them the same version the clerk has.”
 
 *Passed.* The clerk reads the result. In the corridor, Fontes asks his assistant for a list of the offices that need the start dates today. Follow the authorized changes to [The first notice](#the-first-notice).
 
-*Defeated.* The deputy returns your copy on her way out. “My office has been telling people to keep their current forms until there's a decision. I'll have them say that again.” Existing rates and powers continue. Livia identifies any conditional spending that needs another funding decision.
+*Defeated.* The senator returns your copy on her way out. “My office has been telling people to keep their current forms until there's a decision. I'll have them say that again.” Existing rates and powers continue. Livia identifies any conditional spending that needs another funding decision.
+
+## The bill on your desk
+
+*Use in the existing post-vote window for an ordinary bill that reaches the president's desk while an enacted veto provision is in force. The clerk identifies the bill, available action, deadline and any Senate response under the applicable rules. If the bill requires no presidential action, continue to its ordinary commencement.*
+
+Livia puts the clerk's copy on your desk. One page sticks out behind the signature sheet.
+
+> **Livia:** “This is the paragraph the committee added. The office that's waiting for the bill keeps calling about the other pages.”
+
+- **“Let the approved text proceed.”** The clerk receives the applicable instruction. Later service and revenue scenes wait for the commencement recorded by the responsible office.
+- **“Return the bill on these grounds.”** *Offer only for a lawful whole-bill veto.* Lara chooses a reason grounded in the bill. Livia sends the required notice. The Senate can act on it under the applicable rules.
+- **“Return that line and leave the rest.”** *Offer only when the effective clause permits a line-item veto on this provision.* Lara identifies the eligible line. The clerk records the affected scope. Do not treat the other provisions as in force until the applicable commencement.
+
+*If Lara has a restricted veto and no applicable grounds, the clerk gives her the governing date. A promise to a bloc can remain politically relevant even when the office cannot use a veto. After the Senate's lawful response or expiry of the applicable window, dispatch the actual text and effective date to the appropriate notice.*
 
 ## The trial plot
 
-*Conditional. Follow [A proposal for the next harvest](TERM-GOVERNING.md#a-proposal-for-the-next-harvest) only if Lara submitted a text and the required committee or chamber stage is reached. Show the actual chamber, version, fiscal authority, and recorded support. An agricultural trial is not a general license for commercial planting.*
+*Conditional. Follow [A proposal for the next harvest](TERM-GOVERNING.md#a-proposal-for-the-next-harvest) only if Lara submitted a text and the required committee or Senate stage is reached. Show the actual chamber, version, fiscal authority, and recorded support. An agricultural trial is not a general license for commercial planting.*
 
 The clerk has brought the same two calendars from the classroom. This time, the agronomist sits behind the ministry's counsel, who has a marked copy of the bill open in front of her. A representative from the cooperative holds the last page by its corners so it will stay flat.
 
@@ -343,9 +353,9 @@ The clerk has brought the same two calendars from the classroom. This time, the 
 
 > **Cooperative representative:** “Then put the review date where a farmer can find it. We want to know who checks the result before anyone asks us to expand it.”
 
-The presiding officer reads the bill number and asks whether the text before the chamber is the text circulated to members. Counsel confirms the version. If it changed materially, the clerk pauses the vote and returns the amendment to the required approval stages.
+The presiding officer reads the bill number and asks whether the text before the Senate is the text circulated to members. Counsel confirms the version. If it changed materially, the clerk pauses the vote and returns the amendment to the required approval stages.
 
-- **“Keep the safeguards and vote on this text.”** The chamber records its decision under the applicable voting rules. If approved and properly funded, the responsible offices can begin only the bounded trial described in the law. If defeated, existing rules remain. Neither result settles the separate drought relief request.
+- **“Keep the safeguards and vote on this text.”** The Senate records its decision under the applicable voting rules. If approved and properly funded, the responsible offices can begin only the bounded trial described in the law. If defeated, existing rules remain. Neither result settles the separate drought relief request.
 - **“Defer it for the independent report.”** The presiding officer records the postponement and the report requested. The ministry keeps current law in force and returns when evidence is available. A delay is not counted as approval or rejection.
 - **“Withdraw the government's sponsorship.”** Counsel asks that the withdrawal be entered in the record. Any independently sponsored version proceeds only under its own rules and support; it cannot inherit Lara's commitments or be treated as this government's bill.
 

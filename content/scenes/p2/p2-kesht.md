@@ -1,13 +1,15 @@
 ---
 id: p2-kesht
-chapter: 2
-turn: 1
 title: The List
 kind: conditional
 location: capital
 token: security
 portraits: [kesht]
 background: intelligence-office
+chapter: 2
+turn: 1
+scheduled: true
+required: false
 ---
 
 ⚙️ Security theme. Kesht finally gets his private meeting (Livia had been postponing it since January). He names informants inside state offices. The choice interacts with the cartel model (DECISIONS): antagonising the cartels without first reducing their capacity is risky (flag cartels_provoked feeds later events).

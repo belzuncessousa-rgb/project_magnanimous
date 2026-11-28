@@ -1,13 +1,14 @@
 ---
 id: p1-health-briefing
-chapter: 1
-turn: 2
 title: Sugar Bay General
 kind: briefing
 location: sugar-bay
 token: health
 portraits: [dara]
 background: hospital-corridor
+chapter: 1
+turn: 2
+scheduled: true
 ---
 
 ⚙️ Health & Social Programmes meeting, held as a visit to Sugar Bay General Hospital with Owin Dara. Overview of the two possible programmes (public health system vs. cash transfers) for the chapter-2 budget, the dry season in Mognagna, and tobacco-related illness in Ibicuí. Follow-ups are informational; the only decisions are small (a public statement, a reply to a deputy).

@@ -1,13 +1,15 @@
 ---
 id: p2-celia
-chapter: 2
-turn: 2
 title: Sunday in Vila Tamarin
 kind: personal
 location: vila-tamarin
 token: personal
 portraits: [celia, marco, amanda]
 background: tamarin-kitchen
+chapter: 3
+turn: 2
+scheduled: true
+required: false
 ---
 
 ⚙️ Personal arc beat (chapter 2). Celia's health shows a first sign (she fainted at church), a Tabernacle pastor wants a photograph with the President's mother (FFF courts her), Marco reports on the slopes. Playing is free; staying longer costs PT if monthly visits were promised. Seeds the chapter-3 illness.

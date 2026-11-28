@@ -1,54 +1,133 @@
 ---
 id: p2-files
-chapter: 2
-turn: 3
-title: The March in Sugar Bay
-kind: conditional
-location: sugar-bay
-token: security
+title: The Names We Carry
+location: capital
 portraits: [salgado, voss, delmar]
 background: president-office
+chapter: 3
+turn: 3
+scheduled: true
+required: false
 ---
-
-⚙️ Military Dictatorship Files — still a SEED (DECISIONS: only petitions and news in chapters 1–3). The Families of the Disappeared march in Sugar Bay on an anniversary; the petition becomes a national story. Salgado and Voss state their positions. Nothing is opened.
 
 ## opening
 
-On the twelfth of July, the anniversary of the largest wave of arrests under the dictatorship, about thirty thousand people march through Sugar Bay. They carry photographs of people who disappeared. Rosa Delmar speaks at the end, outside the cathedral. The march is on every evening news programme.
+The photographs on Salgado's desk were taken during the annual gathering of families seeking information about relatives who disappeared under the military government. In one photograph, Rosa Delmar stands beside a young man holding a portrait of his grandfather.
 
-The next morning Salgado and Voss are both in your office. Each asked for the meeting separately. Livia put them in the same one.
+General Voss examines the pictures without touching them.
 
-> **Renata Salgado:** "Madam President, I'm not asking to open the archives. I'm asking for permission to prepare a legal study: what the Amnesty Act actually covers, and what it doesn't. Without one, we're arguing in the dark."
+> **Salgado:** The families have submitted another petition. There are records that could establish what happened to some of these people. Before we can decide what to release, I want a legal assessment of their status.
 
-> **Aldric Voss:** "A study is how it starts. I told you my position in January. It hasn't changed."
+> **Voss:** And the officer corps will want to know whether the assessment is intended to reopen prosecutions.
+
+> **Salgado:** Then we should be precise about its purpose.
 
 → questions
 
 ## questions
 
-1. **"Renata, what would the study find?"** `[once]` `→ questions`
-   ↳ > **Renata Salgado:** "Probably that the Act protects the officers from prosecution, but not the archives from being read. That's the part General Voss doesn't want written down."
-2. **"General, what exactly are you afraid of?"** `[once]` `→ questions`
-   ↳ > **Aldric Voss:** "That officers who served their country under orders will be put on trial by people who weren't born then. And that the army will stop trusting the government it serves."
-3. **"Did Rosa Delmar mention me?"** `[once]` `→ questions`
-   ↳ `[if: flag.files_petition == 1]` > **Renata Salgado:** "She said you were the first president to receive them. She asked you to take the next step."
-   ↳ `[if: !(flag.files_petition == 1)]` > **Renata Salgado:** "She said the government had been polite and had done nothing. Which is accurate."
-4. **"Here is what we'll do."** `→ decide`
+1. **"What exactly would the assessment cover?"** `[once]` `→ scope`
+2. **"General, what is the military's concern?"** `[once]` `→ concern`
+3. **"Have we heard from the families directly?"** `[once]` `→ families`
+4. **"I understand. Let's make a decision."** `→ decision`
 
-## decide
+## scope
 
-1. **"Prepare the legal study, Renata. Quietly."** `[salgado loyalty +2]` `[voss loyalty -2]` `[armed_forces opinion -1]` `[flag: files_study = true]`
-   ↳ > **Aldric Voss:** "Then I'll prepare too, Madam President."
-   ↳ He leaves first.
-2. **"No study this year. I'll make a public statement of respect for the families."** `[salgado loyalty -1]` `[approval +2 @ mognagna]` `[flag: files_statement = true]`
-   ↳ > **Renata Salgado:** "A statement. They've had statements."
-   ↳ > **Aldric Voss:** "Thank you, Madam President."
-3. **"Nothing this year. The government has other priorities."** `[salgado loyalty -2]` `[voss loyalty +2]` `[armed_forces opinion +1]` `[flag: files_shelved = true]` `[flag: voice += 1]`
-   ↳ > **Renata Salgado:** "Understood."
-   ↳ *The families have waited twenty-five years. One more year will not change much for them, and it will keep the army calm.*
+> **Salgado:** Classification, custody, applicable protections and the rights of the families. The law does not treat every document in the same way.
+
+She moves a blank sheet beside the photographs.
+
+> **Salgado:** We would submit recommendations. No document would be released simply because the study had begun.
+
+> **Lara:** Who would give the families an answer while that was going on?
+
+Salgado looks at the petition beside the photographs.
+
+> **Salgado:** The office that received the request. I'll ask them what they've sent so far.
+
+→ questions
+
+## concern
+
+> **Voss:** Some officers believe that opening the records would mean the government has already decided to disregard the transition agreements. Many of the people serving today were children when those agreements were signed.
+
+> **Salgado:** The study can address those agreements. We cannot ask the families to accept an interpretation we have never examined.
+
+Voss glances at the file but leaves it closed.
+
+1. **"Ask the General why he wants to speak to the officers himself."** `[show if: flag.files_promise_voss]`
+   ↳ > **Voss:** "You gave me a date in the courtyard. If the government's position has changed, I would like the officers to hear it from me."
+   ↳ > **Salgado:** "The study can address the transition agreements. Beginning it does not itself change the rules on release."
+2. **"Keep the assessment separate from any decision to release records."**
+   ↳ > **Salgado:** "That is the distinction I want in the terms of reference. A study alone does not release a document."
+
+→ questions
+## families
+
+> **Salgado:** "Mrs. Delmar asked for information about her brother. Her petition is here with the other requests."
+
+> "What have we told her so far?"
+
+1. **"I met her at the palace. What answer has she received?"** `[show if: flag.files_petition == 1]`
+   ↳ > **Salgado:** "She appreciated being heard. The office still owes her a written account of what the registry can establish. I'll check what they can send."
+2. **"What did Rosa hear from the office after you met with her?"** `[show if: flag.files_petition == 2]`
+   ↳ > **Salgado:** "We've sent an acknowledgment. I'll check what the registry can establish before we promise anything further."
+3. **"She could not see me that day. Has the office answered her yet?"** `[show if: flag.files_petition == 3]`
+   ↳ > **Salgado:** "She wasn't able to see you that day. The petition is still here. I'll ask the office for an answer we can give her."
+4. **"Has anyone answered the petition?"** `[show if: !flag.files_petition]`
+   ↳ > **Salgado:** "Not yet. The request is with us. I'll ask the registry what it can establish before we reply."
+
+→ questions
+## decision
+
+1. **"Commission an independent legal study."** `[flag: files_study = true]` `→ study`
+2. **"Issue a statement acknowledging the families' right to seek answers, but defer the study."** `[flag: files_statement = true]` `→ statement`
+3. **"Leave the existing arrangements in place. No new initiative."** `[flag: files_shelved = true]` `→ shelve`
+
+## study
+
+> **Salgado:** I will prepare the terms of reference and identify the necessary specialists.
+
+Voss leans back.
+
+> **Voss:** I would ask that the military be informed before any change to the handling of its records.
+
+> **Salgado:** We can consult the institutions responsible for the archives. The conclusions must remain independent.
+
+→ close
+
+## statement
+
+Salgado takes a note.
+
+> **Salgado:** I can prepare a statement. It will not settle the legal questions, but the families deserve an accurate account of what we intend to do.
+
+→ close
+
+## shelve
+
+Salgado looks at the photographs for a moment.
+
+> **Salgado:** I will respond to the petition. I cannot promise the families that the question will disappear.
+
+Voss gives a small nod.
+
+→ close
 
 ## close
 
-1. **End the meeting** `[flag: seen_files = true]`
+The two ministers collect their documents. Salgado leaves the photographs on the table beside the petition.
 
-→ END
+> `[if: flag.files_study]` **Renata Salgado:** "The registry can acknowledge the petition today. The study will examine the law. It cannot promise that the records are there."
+
+> `[if: flag.files_statement]` **Renata Salgado:** "The statement can recognize the families' request. The registry still owes Rosa an answer in her own name."
+
+> `[if: flag.files_shelved]` **Renata Salgado:** "I'll ask the registry to tell the families which office has the petition. It can't give them a date for a search nobody has authorized."
+
+> **Voss:** "What should I tell the officers who asked whether this meeting changes the rules?"
+
+> **Lara Vento:** "Tell them the rules are still in force. If the cabinet changes them, I'll send your office the decision in writing."
+
+Salgado gives the clerk the petition and asks her to keep the receipt with it, so the families have a reference for the next reply.
+
+1. **End the meeting.** `[flag: seen_files = true]` `→ END`

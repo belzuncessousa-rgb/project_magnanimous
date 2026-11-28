@@ -1,7 +1,5 @@
 ---
 id: p1-tutorial
-chapter: 1
-turn: 1
 title: The Diary
 kind: fixed
 location: capital
@@ -10,6 +8,9 @@ order: 4
 when: "flag.seen_panorama"
 portraits: [amanda]
 background: president-office
+chapter: 1
+turn: 1
+scheduled: true
 ---
 
 ⚙️ Tutorial (round 2). Amanda Troes explains the interface with `[highlight: …]` tokens placed on narration lines (the highlight shows while that block is displayed). Sets `tutorial_done`; the engine shows choice costs only after it. The player can skip after the first beat.

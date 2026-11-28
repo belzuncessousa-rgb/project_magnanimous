@@ -232,5 +232,123 @@
       "independents": "1 IPI",
       "nf": "2 IPI"
     }
+  },
+  {
+    "id": "term_budget",
+    "title": "The Spending Ceiling",
+    "summary": "Senate support sets the authority available to sign.",
+    "positions": {
+      "pm": 0.65,
+      "opp": {
+        "base": -0.22,
+        "ifs": [
+          {
+            "when": "flag.port_appointed == \"opp\"",
+            "delta": 0.27
+          },
+          {
+            "when": "flag.term_districts == \"private\"",
+            "delta": 0.25
+          }
+        ]
+      },
+      "cv": {
+        "base": 0.03,
+        "ifs": [
+          {
+            "when": "flag.term_districts == \"national\"",
+            "delta": 0.2
+          }
+        ]
+      },
+      "ca": {
+        "base": 0.1,
+        "ifs": [
+          {
+            "when": "flag.term_districts == \"public\"",
+            "delta": 0.22
+          }
+        ]
+      },
+      "cp": -0.19,
+      "nf": -0.24,
+      "fff": -0.1,
+      "independents": 0
+    },
+    "whip_costs": {
+      "opp": "1 IPI",
+      "cv": "1 PT",
+      "ca": "1 PT"
+    }
+  },
+  {
+    "id": "term_pec",
+    "title": "Constitutional Reform Package",
+    "summary": "The Senate votes on the complete text. It requires sixty affirmative votes.",
+    "positions": {
+      "pm": {
+        "base": 0.16,
+        "ifs": [
+          {
+            "when": "flag.pec_finance == \"equalization\"",
+            "delta": 0.3
+          }
+        ]
+      },
+      "opp": {
+        "base": 0.28,
+        "ifs": [
+          {
+            "when": "flag.pec_electoral_proposed",
+            "delta": -1.4
+          }
+        ]
+      },
+      "ca": {
+        "base": 0.02,
+        "ifs": [
+          {
+            "when": "flag.pec_representation == \"population\"",
+            "delta": 0.3
+          }
+        ]
+      },
+      "cv": {
+        "base": 0.02,
+        "ifs": [
+          {
+            "when": "flag.pec_finance == \"equalization\"",
+            "delta": 0.27
+          }
+        ]
+      },
+      "cp": {
+        "base": -0.26,
+        "ifs": [
+          {
+            "when": "flag.pec_finance == \"retention\" || flag.pec_representation == \"output\"",
+            "delta": 0.55
+          }
+        ]
+      },
+      "nf": {
+        "base": -0.23,
+        "ifs": [
+          {
+            "when": "flag.pec_authority == \"state\" && !flag.pec_electoral_proposed",
+            "delta": 0.4
+          }
+        ]
+      },
+      "fff": {
+        "base": 0,
+        "ifs": [
+          {
+            "when": "flag.pec_authority == \"state\"",
+            "delta": 0.22
+          }
+        ]
+      }
+    }
   }
 ]

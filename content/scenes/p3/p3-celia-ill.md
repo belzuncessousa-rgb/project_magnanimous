@@ -1,13 +1,16 @@
 ---
 id: p3-celia-ill
-chapter: 3
-turn: 2
 title: Katanaí General
 kind: personal
 location: katanai
 token: personal
 portraits: [celia, amanda, dara]
 background: hospital-ward
+chapter: 4
+turn: 2
+scheduled: true
+required: false
+when: "done.p2-celia"
 ---
 
 ⚙️ Personal arc (DECISIONS: the mother may die during term 1 — NOT yet). Celia is hospitalised with a diabetic complication. She recovers, more fragile. Choices cross into politics: privilege vs. public hospital (and the press), time spent (PT), Dara's ministry. If `celia_doctor` (chapter 2), the illness is caught earlier and is milder.

@@ -2,6 +2,8 @@
 
 Status: historical six-chapter manuscript and 26 November 2026 review checkpoint. Its 18-turn arrangement is superseded for current production by the eight-chapter rewrite draft in [REWRITE-CALENDAR.md](REWRITE-CALENDAR.md). The earlier manuscript remains source prose: all original prototype scene IDs have rewrites, with conditional continuations and endings collected in the manuscript index. Its prose and editorial/branch reviews were complete at that checkpoint; current rewrite coverage and runtime integration remain separate.
 
+The current rewrite uses the [first-term story goal](FIRST-TERM-STORY-GOAL.md). The calendar and mechanics below describe the earlier checkpoint, including its former chamber assumptions.
+
 ## Writing priorities
 
 Keep the approved prose calibration, player-defined Lara, independent NPCs, variable scene length, naturally flowing dialogue, optional question hubs and meaningful conditional choices. Do not inflate the scene count or force questions on the author about minor creative decisions. Later chapters should diverge more substantially than the opening. Preserve opportunities to govern well, fail, exploit institutions, act corruptly, or pursue coercive policies; credible institutional resistance must not turn every controversial decision into an indefinitely deferred review. Distinguish a policy decision from delivery, but provide actual subsequent decisions and outcomes. No predetermined morality or ideology for Lara.

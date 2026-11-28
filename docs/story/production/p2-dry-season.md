@@ -26,9 +26,9 @@ The mayor shows you a map with the affected communities marked.
 
 Dara opens a report from his ministry.
 
-→ assessment
-
 > **Owin Dara:** "We are also seeing indications of financial difficulty among households that depend on the harvest. We should consider assistance before the situation becomes more serious."
+
+→ assessment
 
 ## assessment
 
@@ -39,8 +39,8 @@ Porper pulls his chair closer to the table.
 1. **"Which towns are in the most immediate difficulty?"**
    ↳ The mayor and Porper go through the map with you.
 2. **"Have the existing assistance programmes reached those areas?"**
-   ↳ `[if: flag.initiative.transfers]` > **Owin Dara:** "The continuing payments have helped. They cannot solve the water shortage itself, but they have given families more flexibility."
-   ↳ `[if: !flag.initiative.transfers]` > **Owin Dara:** "We have concerns about gaps in the existing payments. The assessment needs to account for the funds that remain available."
+   ? `[if: a confirmed payment reached an eligible household in an affected town]` > **Owin Dara:** "The payment record shows which households received support. It has helped with food and travel, but it cannot put water in a reservoir. Some villages are still outside the verified list."
+   ? `[if: no confirmed payment reached an eligible household in an affected town]` > **Owin Dara:** "The programme has not yet reached these towns. We have applications and gaps in the register, but I cannot tell you that a household here has received the payment. The assessment needs to account for the funds and staff still available."
 3. **"Let's discuss what support is required."**
 
 → questions
@@ -122,7 +122,7 @@ Porper points to the map.
 4. **"Bring me a joint funding proposal before we commit additional money."** `[flag: famine_relief_pending = true]` `[flag: famine_relief_proposal_requested = true]`
    ↳ > **Julio Porper:** "Very well. We'll prepare it with the ministries."
 
-⚙️ Federal relief choices set intent, not cost-free guaranteed delivery. Route every choice to the costed joint proposal before authorization. Flags are provisional; the game must show scope, appropriation and source of funds.
+⚙️ Federal relief choices set intent, not cost-free guaranteed delivery. Route every choice to the costed joint proposal before authorization. Flags are provisional; the game must show scope, appropriation and source of funds. Do not key the transfer testimony to an appropriation alone: use payment confirmation and affected-area eligibility. The named recipient list remains private; an aggregate report can state coverage and the towns still waiting.
 
 ## close
 

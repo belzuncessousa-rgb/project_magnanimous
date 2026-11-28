@@ -1,7 +1,5 @@
 ---
 id: p3-marco
-chapter: 3
-turn: 2
 title: The Six O'Clock Kitchen
 kind: conditional
 location: vila-tamarin
@@ -9,6 +7,10 @@ token: strike
 when: "!flag.crisis_strikes"
 portraits: [marco, sena]
 background: community-kitchen
+chapter: 4
+turn: 2
+scheduled: true
+required: false
 ---
 
 ⚙️ Marco beat when the Ibicuí strikes have NOT fired yet (crisis flag `crisis_strikes`). Palliatives (DECISIONS: temporary housing, meals) lower the strikes pressure meter before the end of this turn. Dorival Sena (union confederation) is present.

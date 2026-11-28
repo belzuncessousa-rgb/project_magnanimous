@@ -1,13 +1,14 @@
 ---
 id: p2-pryce
-chapter: 2
-turn: 1
 title: The Arennian Ambassador
 kind: conditional
 location: capital
 token: foreign
 portraits: [pryce, aroun]
 background: president-office
+chapter: 3
+turn: 1
+scheduled: true
 ---
 
 ⚙️ First foreign contact (DECISIONS: Federation ambassador — debt, minerals, polite threat). The Federation is arrogant and somewhat imperial. Celeste Aroun sits in.

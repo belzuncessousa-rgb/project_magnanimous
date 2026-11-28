@@ -26,9 +26,9 @@ Celeste Aroun is seated beside you.
 
 > **Nima Sadrah:** "Yes. We have been following the investment plans announced by the President. We believe there are projects where our companies and institutions could offer useful terms."
 
-→ offer
-
 He opens a document in front of him.
+
+→ offer
 
 ## offer
 

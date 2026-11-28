@@ -20,8 +20,6 @@ Owin Dara is waiting outside the entrance with the hospital's director. A few pe
 
 > **Owin Dara:** "Welcome to Sugar Bay, Madam President."
 
-→ corridor
-
 He introduces the director, who shakes your hand and leads you inside.
 
 > **Director:** "We've had quite a busy morning. I hope you'll forgive us if the corridors are crowded."
@@ -29,6 +27,8 @@ He introduces the director, who shakes your hand and leads you inside.
 A nurse passes you pushing a trolley. Dara moves aside and greets her by name.
 
 > **Owin Dara:** "I worked in this hospital for twenty years. Some of the people I trained with are still here."
+
+→ corridor
 
 ## corridor
 
@@ -94,7 +94,7 @@ He looks out of the window briefly.
 3. **"Could we deliver the assistance more efficiently?"** `[once]` `→ administration`
 4. **"What improvements could people see within four years?"** `[once]` `→ results`
 5. **"I spoke about living conditions in my address. What would make the biggest difference?"** `[show if: flag.promised_CoL]` `[once]` `→ pledge`
-6. **"Let's discuss the situation in Mognagna."** `→ dry-season`
+6. **"Ask for the latest water, food-price and clinic reports from Mognagna."** `→ dry-season`
 
 ## coverage
 
@@ -155,7 +155,8 @@ Dara takes another sheet out of his folder.
 
 1. **"How much warning will we have if it worsens?"**
    ↳ > **Owin Dara:** "We are collecting reports on reservoirs, food prices and admissions to clinics. I would prefer to act on those reports before we start seeing serious shortages."
-2. **"Keep me informed."**
+2. **"Send those indicators to my office each week, and bring me a response plan if they cross the warning levels."**
+   ↳ Dara notes the reporting schedule. "I'll ask the regional team to send the figures together, so we can see whether the situation is changing."
 
 ## leaving-office
 
@@ -175,8 +176,8 @@ A small group of reporters has assembled beneath the awning at the entrance. The
    ↳ > "We will work with the regional authorities to make sure families have the support they need."
 2. **"We're preparing with the regional authorities."**
    ↳ > "The ministry is monitoring the situation. We will explain the measures we consider necessary as we receive more information."
-3. **"We'll set out our plans with the budget."**
-   ↳ > "Today I've come to learn what the region needs. We will make decisions once we've examined the available resources."
+3. **"Ask the ministry to prepare costed options for the budget review."**
+   ↳ > "The ministry will compare the available measures and their costs before we make a decision."
 4. **"I won't make a separate commitment today."**
    ↳ > "The minister will keep you informed about the situation."
 
@@ -188,17 +189,17 @@ On the way to the cars, Dara hands you a report.
 
 He points to the name on the cover.
 
-> **Owin Dara:** "Deputy Ana Sollis has proposed restrictions on tobacco advertising and a higher tax on tobacco products. She's been trying to get the bill onto the congressional agenda."
+> **Owin Dara:** "Senator Ana Sollis has proposed restrictions on tobacco advertising and a higher tax on tobacco products. She's been trying to get the bill onto the congressional agenda."
 
 1. **"What would the bill achieve?"**
    ↳ > **Owin Dara:** "It would be intended to reduce consumption over time and increase the cost of advertising to new customers. We would need to examine the tax and employment implications as well."
 2. **"Who is likely to oppose it?"**
-   ↳ > **Owin Dara:** "The tobacco producers and some of the deputies with agricultural constituencies. You can expect the Trembolo family to take an interest."
+   ↳ > **Owin Dara:** "The tobacco producers and some of the senators with agricultural constituencies. You can expect the Trembolo family to take an interest."
 3. **"I see."**
 
 ## close
 
-1. **"Ask Deputy Sollis to send me the bill."** `[flag: tobacco_bill_interest = true]` `[flag: seen_health_briefing = true]`
+1. **"Ask Senator Sollis to send me the bill."** `[flag: tobacco_bill_interest = true]` `[flag: seen_health_briefing = true]`
    ↳ Dara smiles.
    ↳ > **Owin Dara:** "I'll contact her office."
 2. **"We won't pursue this legislation for now."** `[flag: tobacco_deferred = true]` `[flag: seen_health_briefing = true]`
@@ -228,7 +229,7 @@ Dara brings the health assessment over. “I can explain the measure. The shops 
 
 Sollis meets you outside the chamber. He has brought the copy he sent to his district. The letters from shopkeepers and health offices are clipped inside the front cover.
 
-> **Sollis:** “This is the one they're counting. A deputy asked whether her request about the start date would be read out.”
+> **Sollis:** “This is the one they're counting. A senator asked whether her request about the start date would be read out.”
 
 > **Lara:** “Did it make it into the text?”
 

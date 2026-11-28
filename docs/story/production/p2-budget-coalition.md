@@ -1,10 +1,10 @@
 # The revised budget
 
-Staged scene after the district-allocation talks. Treasury has costed the proposal. Where Lara deferred, Treasury has costed an option for her to consider. Mertens can negotiate for the OPP. The rewrite requires a separate confirmation of support before the vote.
+Staged scene after the district-allocation talks. Treasury has costed the proposal. Where Lara deferred, Treasury has costed an option for her to consider. Mertens can negotiate for the OPP. The Senate decides the spending ceiling: a reduction from inherited spending, no change, a modest increase, or a large increase. Do not attach invented amounts or make a draft, coalition assurance, or loan offer count as the result. Support is confirmed against the version each bloc has read; the clerk records the actual outcome. If the expansion cannot win support, carry forward the fallback authority and identify what must wait.
 
 When you arrive, Mertens is standing at the cabinet table, reading the budget with his coat still on. Fontes has opened the papers at the page on district investment.
 
-> **Mertens:** “Can our deputies submit requests under this line?”
+> **Mertens:** “Can our senators submit requests under this line?”
 
 > **Fontes:** “I was waiting for someone to ask me how large the line could be.”
 
@@ -49,11 +49,11 @@ Fontes slides the eligibility sheet towards him.
 
 Mertens takes a folded sheet out of his inside pocket. There are names beside some of the proposed works.
 
-> **Mertens:** “I asked our deputies for the requests they'd want to discuss first. One of them has put a bridge on here twice.”
+> **Mertens:** “I asked our senators for the requests they'd want to discuss first. One of them has put a bridge on here twice.”
 
 > **Fontes:** “Two bridges?”
 
-> **Mertens:** “One bridge. Two deputies.”
+> **Mertens:** “One bridge. Two senators.”
 
 He shows Fontes the entries.
 
@@ -64,7 +64,7 @@ He shows Fontes the entries.
 
 ### National investment
 
-> **Mertens:** “There's a deputy on our bench who keeps asking about the railway. She'd like to tell her district when the route decision is due.”
+> **Mertens:** “There's a senator on our bench who keeps asking about the railway. She'd like to tell her district when the route decision is due.”
 
 Fontes looks up.
 

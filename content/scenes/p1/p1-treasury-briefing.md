@@ -1,13 +1,14 @@
 ---
 id: p1-treasury-briefing
-chapter: 1
-turn: 2
 title: The Debt
 kind: briefing
 location: capital
 token: treasury
 portraits: [fontes]
 background: treasury-office
+chapter: 1
+turn: 2
+scheduled: true
 ---
 
 ⚙️ The in-depth debt meeting Fontes asked for in the Blue Room. He explains: the debt to the Fund and its interest (~11% of revenue), unpaid bills left by the previous government, and the Corvel contract behind Luz's unfinished sanitation works. NO debt decision (that is chapter 2). Decided here: how the news is handled and what happens to the Corvel file. Optional follow-up questions are informational.

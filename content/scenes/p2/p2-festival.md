@@ -1,13 +1,14 @@
 ---
 id: p2-festival
-chapter: 2
-turn: 3
 title: The Folk Festival
 kind: conditional
 location: mognagna-sertao
 token: palace
 portraits: [livia, porper]
 background: festival-square
+chapter: 3
+turn: 3
+scheduled: true
 ---
 
 ⚙️ Chief of Staff — Culture & Festivals (GDD): the Mognagna Folk Festival. Attend or skip (skip = nothing). Attending opens a steer (populist patronage / civic state presence) and an optional investment that scales effects (needs the culture fund for the larger one). Gains are meant to be partly transient.

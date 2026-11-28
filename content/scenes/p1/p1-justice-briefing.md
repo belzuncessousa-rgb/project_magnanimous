@@ -1,13 +1,14 @@
 ---
 id: p1-justice-briefing
-chapter: 1
-turn: 2
 title: The Envelope
 kind: briefing
 location: capital
 token: security
 portraits: [salgado, delmar]
 background: justice-office
+chapter: 1
+turn: 2
+scheduled: true
 ---
 
 ⚙️ Justice, Interior & Labour meeting. Salgado's overview of her three possible programmes (for the chapter-2 budget), an unopened anonymous envelope about Pelan Avros (seed of the Avros-scandal crisis), and the petition of the Families of the Disappeared (Military Dictatorship Files — seed only; nothing is opened in chapters 1–3).

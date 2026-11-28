@@ -1,7 +1,5 @@
 ---
 id: p1-blue-room
-chapter: 1
-turn: 1
 title: The Blue Room
 kind: fixed
 location: capital
@@ -9,6 +7,9 @@ token: palace
 order: 2
 portraits: [livia, mertens, fontes, marne, dara, kaval, salgado, voss, kesht, aroun]
 background: blue-room
+chapter: 1
+turn: 1
+scheduled: true
 ---
 
 ⚙️ P1-S2, rewritten for STYLE-GUIDE §3–4. Livia Harvan conducts. Mandatory overview by groups (economy → social → state and security → foreign affairs); each group has optional informational follow-ups and nothing is decided. Nobody recommends a great project. The OPP price moved to p1-panorama. The cartel briefing (GDD) closes the scene.

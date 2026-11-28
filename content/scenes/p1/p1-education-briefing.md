@@ -1,13 +1,14 @@
 ---
 id: p1-education-briefing
-chapter: 1
-turn: 3
 title: The Graduating Class
 kind: briefing
 location: atiaiaba
 token: education
 portraits: [kaval]
 background: university-hall
+chapter: 1
+turn: 3
+scheduled: true
 ---
 
 ⚙️ Education meeting, held as a visit to the Federal University of Tekoku in Atiaiaba (Lara's weakest region). Overview of the two programmes for the chapter-2 budget (basic schooling vs. universities and research), emigration of graduates, Strawberry, and the link to Ibira's rare earths. Kaval's son is in Veldra.

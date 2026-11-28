@@ -1,7 +1,5 @@
 ---
 id: p1-inauguration
-chapter: 1
-turn: 1
 title: Inauguration Address
 kind: fixed
 location: capital
@@ -9,6 +7,9 @@ token: palace
 order: 1
 portraits: [mertens]
 background: palace-doors
+chapter: 1
+turn: 1
+scheduled: true
 ---
 
 ⚙️ Source: the author's "Inauguration Address" (docs/gdd/06-scenes/p1-opening-the-curtain/inauguration-address.md). Structure, choices and choice labels kept. Round 2: the spoken topic texts are toned down per STYLE-GUIDE §1 (same length, shorter sentences, fewer names and examples); FINISH is hidden (not greyed) until two topics have been spoken.

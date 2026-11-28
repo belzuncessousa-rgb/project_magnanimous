@@ -1,13 +1,15 @@
 ---
 id: p2-contractor
-chapter: 2
-turn: 1
 title: Who Builds It
 kind: briefing
 location: capital
 token: project
 portraits: [marne, fontes]
 background: planning-model-room
+chapter: 3
+turn: 1
+scheduled: true
+when: "flag.great_project > 0"
 ---
 
 ⚙️ First great-project follow-up (DECISIONS: contractor choice). Branches on great_project via one-option routing. Projects never fail; this choice changes cost, speed, corruption risk and foreign relations.

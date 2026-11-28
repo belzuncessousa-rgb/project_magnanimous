@@ -10,6 +10,7 @@ import { createState, STATE_VERSION } from '../core/world';
 import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, TurnDef } from '../content/schema';
 import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
+import { activateMandates, advanceTermRecords, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff } from './term';
 import type { Scene } from '../scene/types';
 
 export interface Edition {
@@ -40,6 +41,7 @@ export class Game {
     const g = new Game(content, createState(content.world));
     const first = content.chapters[0];
     if (first && !content.world.start?.chapter) g.state.chapter = first.id;
+    if (g.fullTerm) initializeTerm(g.state);
     g.startTurn();
     return g;
   }
@@ -47,10 +49,16 @@ export class Game {
   static fromState(content: ContentBundle, state: GameState): Game {
     if (state.version !== STATE_VERSION) throw new Error('Incompatible save');
     state.activePopups ??= [];
-    return new Game(content, state);
+    const game = new Game(content, state);
+    if (game.fullTerm) initializeTerm(state);
+    return game;
   }
 
   // ---------------------------------------------------------------- structure
+
+  get fullTerm(): boolean {
+    return this.content.chapters.some(chapter => chapter.id === 8);
+  }
 
   chapterDef(chapter = this.state.chapter): ChapterDef | undefined {
     return this.content.chapters.find((c) => c.id === chapter);
@@ -70,13 +78,14 @@ export class Game {
 
   isAvailable(sc: Scene): boolean {
     const s = this.state;
-    if (s.completedScenes.includes(sc.id)) return false;
+    if (s.ended || s.completedScenes.includes(sc.id)) return false;
+    if (this.fullTerm && s.flags.term_ending) return sc.id === 'term-epilogue';
     // unlocked by a `→ scene:<id>` jump from a finished scene: available now, played from the map
     if (s.flags[`unlocked.${sc.id}`]) return test(s, sc.meta.when, { sceneId: sc.id });
     const td = this.turnDef();
     if (td?.closing === sc.id) {
       // closing scene: only once every other scene of the turn has been played
-      const others = this.content.scenes.filter((o) => o.id !== sc.id && this.isAvailable(o));
+      const others = this.content.scenes.filter((o) => o.id !== sc.id && (!this.fullTerm || this.isRequired(o)) && this.isAvailable(o));
       return others.length === 0 && test(s, sc.meta.when, { sceneId: sc.id });
     }
     if (this.isClosingElsewhere(sc.id)) return false;
@@ -84,6 +93,7 @@ export class Game {
     const crisis = this.crisisForScene(sc.id);
     if (crisis && !s.crisis[crisis.id]?.fired) return false;
     if (!listed && !crisis) {
+      if (this.fullTerm && sc.meta.extra.scheduled === true) return false;
       if (sc.meta.chapter !== undefined && sc.meta.chapter !== s.chapter) return false;
       if (sc.meta.turn !== undefined && sc.meta.turn > s.turn) return false;
       if (sc.meta.chapter === undefined && sc.meta.turn === undefined && sc.meta.kind !== 'crisis' && !sc.meta.when) return false;
@@ -150,10 +160,26 @@ export class Game {
 
   /** Mark a scene played. A chained `→ scene:<id>` is not auto-played: it becomes available on the map. */
   completeScene(id: string, nextScene?: string): void {
+    if (this.state.completedScenes.includes(id)) return;
     if (nextScene && this.scene(nextScene)) this.state.flags[`unlocked.${nextScene}`] = true;
     if (!this.state.completedScenes.includes(id)) this.state.completedScenes.push(id);
     // DATA-SCHEMAS: seen_<scene_id_with_underscores>
     this.state.flags[`seen_${id.replace(/-/g, '_')}`] = true;
+    if (!this.fullTerm) return;
+    recordTermDecision(this.state, id);
+    const flags = this.state.flags;
+    if (id === 'term-budget-vote') {
+      const margin = flags['vote.term_budget.margin'];
+      flags.budget_outcome = typeof margin === 'number' ? budgetSettlement(margin + 50) : 'flat';
+    }
+    if (id === 'term-first-allocation' || id === 'term-final-allocation' || id.startsWith('term-mandate-')) {
+      activateMandates(this.state, this.content);
+    }
+    if (id === 'term-election') {
+      resolveElection(this.state);
+    }
+    if (id === 'term-runoff') resolveRunoff(this.state);
+    if (id === 'term-epilogue') this.state.ended = true;
   }
 
   // ---------------------------------------------------------------- turn flow
@@ -161,6 +187,7 @@ export class Game {
   /** Prepare the current turn: date label, pop-ups. Called on new game and after each end turn. */
   startTurn(): void {
     const td = this.turnDef();
+    if (this.fullTerm) advanceTermRecords(this.state);
     if (td) this.state.dateLabel = td.date;
     else if (!this.state.dateLabel) this.state.dateLabel = `Chapter ${this.state.chapter} · Turn ${this.state.turn}`;
     this.state.activePopups = this.selectPopups().map((p) => p.id);
@@ -256,9 +283,9 @@ export class Game {
     const s = this.state;
     s.turnIndex++;
     const ch = this.chapterDef();
-    const maxTurn = ch ? Math.max(...ch.turns.map((t) => t.turn), 1) : s.turn;
-    if (s.turn < maxTurn) {
-      s.turn++;
+    const upcoming = ch?.turns.find(t => t.turn > s.turn);
+    if (upcoming) {
+      s.turn = upcoming.turn;
       return;
     }
     // chapters without turns are unwritten (todo): the story stops there for now

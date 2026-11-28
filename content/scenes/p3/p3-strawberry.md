@@ -1,13 +1,14 @@
 ---
 id: p3-strawberry
-chapter: 3
-turn: 1
 title: Strawberry
 kind: conditional
 location: atiaiaba
 token: education
 portraits: [works, kaval]
 background: factory-floor
+chapter: 3
+turn: 3
+scheduled: true
 ---
 
 ⚙️ Light theme (economy / education, Tekoku arc in the GDD): Strawberry, the national electronics company, lobbies for protection against foreign phones. First appearance of the "Strawberry competition" thread.

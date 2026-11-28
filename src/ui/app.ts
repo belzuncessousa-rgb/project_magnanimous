@@ -9,6 +9,8 @@ import { costText, int, militaryWord, millions, money, pct1, relationWord, stabi
 import { Hud } from './hud';
 import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
 import { showBudget, showDebt, showVote } from './screens';
+import { showTermBudget } from './term-budget';
+import { showProjectFiles } from './project-files';
 import { showTablet, type TabletApp, type TabletOptions } from './tablet';
 import { tokenFor } from './tokens';
 import { VNView } from './vn';
@@ -26,6 +28,7 @@ export class App {
   private endNote = h('div', { class: 'end-note' });
   private banner = h('div', { class: 'target-banner', hidden: true });
   private toast = h('div', { class: 'toast', hidden: true });
+  private termDocuments = h('div', { role: 'group', 'aria-label': 'Executive documents' });
   private titleScreen: HTMLElement | null = null;
   private targeting: FreeAction | null = null;
   private latestEdition: Edition | null = null;
@@ -77,6 +80,7 @@ export class App {
     this.endBtn.dataset.ui = 'end-turn';
     this.endBtn.addEventListener('click', () => void this.endTurn());
     const bottomRight = h('div', { class: 'bottom-right' }, this.endNote, this.endBtn);
+    bottomRight.prepend(this.termDocuments);
     this.layer.append(topLeft, this.hud.el, this.sidebar, mapControls, bottomRight, this.info, this.card, this.banner, this.toast);
     this.hud.el.hidden = false;
     root.append(this.map.el, this.layer, this.vn.el, this.tip);
@@ -289,9 +293,20 @@ export class App {
     if (!g) return;
     this.hud.update(g.state, this.chapterTitle());
     const scenes = g.availableScenes();
+    clear(this.termDocuments);
+    if (g.fullTerm && (g.state.flags.great_project || g.state.flags.great_project2)) {
+      this.termDocuments.append(h('button', {
+        class: 'btn', onclick: () => { if (!this.busy) showProjectFiles(this.root, g.state); },
+      }, 'Project files'));
+    }
+    for (const sc of scenes.filter(scene => /^term-(first|final)-allocation$/.test(scene.id) && !g.isLocked(scene))) {
+      this.termDocuments.append(h('button', {
+        class: 'btn primary', onclick: () => void this.playScene(sc.id),
+      }, 'Green case'));
+    }
     const foreign = new Set([...this.geo.regions.filter((r) => r.kind === 'country').map((r) => r.id), ...Object.keys(OFFMAP)]);
     // Forced-order scenes appear as map markers only after earlier scenes are completed.
-    const markers: MarkerSpec[] = scenes.filter((sc) => !g.isLocked(sc)).map((sc) => ({
+    const markers: MarkerSpec[] = scenes.filter((sc) => !g.isLocked(sc) && !/^term-(first|final)-allocation$/.test(sc.id)).map((sc) => ({
       id: sc.id,
       title: sc.meta.title,
       kind: sc.meta.kind,
@@ -535,10 +550,15 @@ export class App {
     const g = this.game;
     if (!g) return;
     if (action === 'open' && arg === 'budget') await showBudget(this.root, g.state, this.content.ministries);
-    else if (action === 'open' && arg === 'debt') await showDebt(this.root, g.state);
+    else if (action === 'open' && ['budget-draft', 'budget-sign', 'budget-final'].includes(arg)) await showTermBudget(this.root, g, arg);
+    else if (action === 'open' && arg === 'debt') {
+      const before = g.state.resources.FC;
+      await showDebt(this.root, g.state);
+      if (g.fullTerm) g.state.flags.budget_credit = Math.max(0, g.state.resources.FC - before) / 12;
+    }
     else if (action === 'vote') await showVote(this.root, g.state, this.content.bills.find((b) => b.id === arg));
     else console.warn(`[ui] unknown screen ${action}: ${arg}`);
-    saveGame(g.state);
+    if (!g.fullTerm) saveGame(g.state);
   }
 
   private hideInfo() {
@@ -574,6 +594,10 @@ export class App {
       this.refresh();
     }
     // DATA-SCHEMAS: the turn's closing scene ends the turn when finished
+    if (g.state.ended) {
+      await this.showEnd();
+      return;
+    }
     if (closingDone && g.canEndTurn()) {
       void this.endTurn();
       return;
@@ -613,8 +637,8 @@ export class App {
     const el = h('div', { class: 'title-screen overlay open' },
       h('div', { class: 'title-card paper' },
         h('div', { class: 'title-kicker' }, this.game?.state.dateLabel ?? ''),
-        h('h1', { class: 'title-name small' }, 'To be continued'),
-        h('div', { class: 'title-sub' }, 'This is as far as the story goes for now.'),
+        h('h1', { class: 'title-name small' }, this.game?.fullTerm ? 'End of the first term' : 'To be continued'),
+        h('div', { class: 'title-sub' }, this.game?.fullTerm ? 'Republic of Kunasai' : 'This is as far as the story goes for now.'),
         h('div', { class: 'title-buttons' }, h('button', { class: 'btn primary', onclick: () => { el.remove(); this.game = null; this.showTitle(); } }, 'Back to title'))));
     this.root.append(el);
   }

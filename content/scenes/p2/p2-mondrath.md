@@ -1,13 +1,14 @@
 ---
 id: p2-mondrath
-chapter: 2
-turn: 3
 title: A Letter from Mondrath
 kind: conditional
 location: strait
 token: foreign
 portraits: [aroun]
 background: president-office
+chapter: 3
+turn: 2
+scheduled: true
 ---
 
 ⚙️ First foreign contact with Mondrath (DECISIONS: a cold letter). Mondrath wants to be left alone; it can turn hostile if threatened. The Strait matters to Kunasai's trade. Aroun brings the letter.

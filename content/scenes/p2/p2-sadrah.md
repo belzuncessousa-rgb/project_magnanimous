@@ -1,13 +1,14 @@
 ---
 id: p2-sadrah
-chapter: 2
-turn: 2
 title: The Zharani Envoy
 kind: conditional
 location: katanai
 token: foreign
 portraits: [sadrah, aroun]
 background: port-office
+chapter: 3
+turn: 1
+scheduled: true
 ---
 
 ⚙️ First foreign contact with Zharan (DECISIONS: Zharan envoy — investment in the chosen project). Zharan is a patient state superpower. Sadrah offers financing with conditions; accepting angers the Federation.

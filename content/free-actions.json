@@ -1,0 +1,37 @@
+[
+  {
+    "id": "regional_visit",
+    "label": "Visit a district office",
+    "cost": "1 PT",
+    "targets": "regions",
+    "effects": ["[approval +1 @ target]"],
+    "cooldown": 1,
+    "result": "You meet the district staff in {target}."
+  },
+  {
+    "id": "send_envoy",
+    "label": "Send an envoy",
+    "cost": "1 EPI",
+    "targets": "countries",
+    "effects": ["[target relation +1]"],
+    "cooldown": 2,
+    "result": "An envoy departs for {target}."
+  },
+  {
+    "id": "bench_calls",
+    "label": "Call the Senate benches",
+    "cost": "1 PT",
+    "effects": ["[pm opinion +1]", "[opp opinion +1]"],
+    "cooldown": 1,
+    "result": "Mertens sends you his notes on the calls."
+  },
+  {
+    "id": "project_oversight",
+    "label": "Request a project inspection",
+    "cost": "1 PT",
+    "when": "(flag.project1_awarded && !flag.project1_operating) || (flag.project2_awarded && !flag.project2_operating)",
+    "effects": ["[flag: project_inspection_requested = true]"],
+    "cooldown": 2,
+    "result": "Planning sends the inspection request to the site office."
+  }
+]

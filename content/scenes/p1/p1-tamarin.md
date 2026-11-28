@@ -1,13 +1,15 @@
 ---
 id: p1-tamarin
-chapter: 1
-turn: 3
 title: Vila Tamarin
 kind: personal
 location: vila-tamarin
 token: personal
 portraits: [celia, marco, amanda]
 background: tamarin-kitchen
+chapter: 1
+turn: 3
+scheduled: true
+required: false
 ---
 
 ⚙️ Personal scene. Celia and Marco in Vila Tamarin, the Katanaí periphery where Luz's sewer stops. Celia's savings (keep / give to Marco's kitchen / pay for the street) can become news. Marco describes the strike that may come (chapter-3 Ibicuí strikes meter) and says where he will stand.

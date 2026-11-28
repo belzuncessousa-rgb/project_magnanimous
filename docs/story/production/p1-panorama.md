@@ -12,7 +12,7 @@ portraits: [mertens, livia]
 background: vp-office
 ---
 
-⚙️ Staged production draft. Congress arithmetic from current world.json (100 seats). Senate rules provisional; preserve existing separation of ordinary votes from Senate ratification pending PEC design. Existing port flag values 1 accept, 2 compromise, 3 refuse, 4 defer preserved to match staged First Night. No resource costs. Relationship deltas and precise appointment/reciprocal commitment mechanics require testing; nomination alone is not automatic corruption. Conditional callback uses actual promised_integrity flag from staged inauguration.
+*The hundred-seat party count belongs to the single Senate. Keep port flag values 1–4 as terms offered. Actual appointments and budget support are resolved separately. Reference the integrity pledge only when Lara made it.*
 
 ## opening
 
@@ -30,7 +30,7 @@ Livia is sitting on the sofa with a folder open on her lap.
 
 ## overview
 
-> **Livia Harvan:** "We've prepared a summary of the composition of Congress."
+> **Livia Harvan:** "We've prepared a summary of the composition of the Senate."
 
 She hands you a sheet. The parties are arranged in columns with the number of seats beside each name.
 
@@ -67,12 +67,12 @@ Mertens sits down opposite you.
 5. **"Faith and Family."** `[once]` `→ q-fff`
 6. **"The Civic Alliance."** `[once]` `→ q-ca`
 7. **"The Communist Vanguard."** `[once]` `→ q-cv`
-8. **"What about the independents and the Senate?"** `[once]` `→ q-ind`
+8. **"What about the independents and the states?"** `[once]` `→ q-ind`
 9. **"That's enough for now."** `→ price`
 
 ## q-pm
 
-> **Livia Harvan:** "Your party has a fairly broad base. Some of its deputies have spent years campaigning for social reform. Others have built their careers around particular regions or municipalities."
+> **Livia Harvan:** "Your party has a fairly broad base. Some of its senators have spent years campaigning for social reform. Others have built their careers around particular regions or municipalities."
 
 > **Caio Mertens:** "Pelan Avros leads the bench. He knows all of them, including the ones who don't particularly like him."
 
@@ -89,11 +89,11 @@ Mertens sits down opposite you.
 
 Mertens sets his cup down.
 
-> **Caio Mertens:** "You will rarely find twenty OPP deputies with the same opinion about a policy. What Odel is very good at is finding something that gives all of them an interest in supporting it."
+> **Caio Mertens:** "You will rarely find twenty OPP senators with the same opinion about a policy. What Odel is very good at is finding something that gives all of them an interest in supporting it."
 
 > **Livia Harvan:** "Our coalition agreement gives the party a place in government. It doesn't settle the details of every future vote."
 
-> **Caio Mertens:** "Exactly. Sometimes the deputies will want a change to the bill. Sometimes they'll want an investment in their constituencies. And sometimes they'll want something that has very little to do with the legislation."
+> **Caio Mertens:** "Exactly. Sometimes the senators will want a change to the bill. Sometimes they'll want an investment in their constituencies. And sometimes they'll want something that has very little to do with the legislation."
 
 1. **"Are there matters on which your party won't compromise?"**
    ↳ Mertens glances at Livia.
@@ -109,7 +109,7 @@ Mertens sets his cup down.
 
 > **Caio Mertens:** "The Capital Party governed until the election. They have important supporters in the business community and among the large agricultural producers."
 
-> **Livia Harvan:** "Lucas Belzens speaks for the national party, but Vando Trembolo has considerable influence over the deputies. Their priorities don't always coincide."
+> **Livia Harvan:** "Lucas Belzens speaks for the national party, but Vando Trembolo has considerable influence over the senators. Their priorities don't always coincide."
 
 1. **"Could we work with Belzens?"**
    ↳ > **Caio Mertens:** "On some subjects, certainly. He's interested in growth, industrial development and private enterprise. Vando will want to know how any agreement affects the agricultural sector."
@@ -121,13 +121,13 @@ Mertens sets his cup down.
 
 ## q-nf
 
-> **Caio Mertens:** "Solano's party has its strongest support in Tekoku. Its deputies generally favour national sovereignty, a strong defense establishment and a much more restrictive approach to foreign influence."
+> **Caio Mertens:** "Solano's party has its strongest support in Tekoku. Its senators generally favour national sovereignty, a strong defense establishment and a much more restrictive approach to foreign influence."
 
 > **Livia Harvan:** "They may support proposals on those subjects, although they have little interest in making the government look successful."
 
 > **Caio Mertens:** "Solano came rather close to sitting in your office himself."
 
-1. **"Is there much difference between Solano and his deputies?"**
+1. **"Is there much difference between Solano and his senators?"**
    ↳ > **Caio Mertens:** "There are differences. We shouldn't assume that every member of the National Front would take the same position Solano would."
 2. **"Understood."**
 
@@ -174,12 +174,12 @@ Mertens sets his cup down.
 
 > **Livia Harvan:** "The independents have different constituencies and interests. We should approach them individually when we know what we need."
 
-> **Caio Mertens:** "As for the Senate, each state elects three senators. Fifteen in total. They have a separate role in appointments, treaties and changes to the federal arrangement."
+> **Caio Mertens:** "The states all have the same share of those seats. An independent from Ibira and one from Ibicuí can still want opposite things from the same bill."
 
-1. **"Has anyone proposed changing the number of senators?"**
+1. **"Has anyone proposed changing how seats are shared?"**
    ↳ > **Livia Harvan:** "Several times. The larger states have argued for a different distribution of representation."
    ↳ > **Caio Mertens:** "There are people who intend to bring that question before you quite soon."
-2. **"We'll come back to the Senate later."**
+2. **"We'll come back to that later."**
 
 → parties
 
@@ -219,7 +219,7 @@ The port was at the centre of the bribery scandal that brought down the previous
 
 ## port-why
 
-> **Caio Mertens:** "It's one of the largest public employers in the city. A few of our deputies have been asking for appointments there for years. Odel can keep several people happy with one agreement."
+> **Caio Mertens:** "It's one of the largest public employers in the city. A few of our senators have been asking for appointments there for years. Odel can keep several people happy with one agreement."
 
 > **Livia Harvan:** "And the director has considerable discretion over spending. That's the appointment we should pay particular attention to."
 
@@ -378,7 +378,7 @@ Mertens's smile fades. He looks down at the list for a few seconds.
 
 He folds his copy of the list and puts it into his jacket pocket. When he speaks again, his tone is more serious.
 
-> **Caio Mertens:** "If there are other restrictions on what I can negotiate, Lara, I'd like to know about them before I go back to Congress."
+> **Caio Mertens:** "If there are other restrictions on what I can negotiate, Lara, I'd like to know about them before I go back to the Senate."
 
 1. **"I'll consider your proposals. Just not this one."**
    ↳ He nods, looking a little less concerned.

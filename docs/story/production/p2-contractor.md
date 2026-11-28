@@ -20,6 +20,8 @@ Marne has arranged a meeting with Fontes to discuss the next stage of the Great 
 
 Fontes opens his notes.
 
+> **Alexander Fontes:** "This schedule shows the appropriation in force, payments already released, and commitments still due. Forecast receipts and undrawn financing are listed separately. We can set a procurement route today, but an award must fit the available authority and the funds actually available for its payment."
+
 > **Alexander Fontes:** "I would like us to distinguish the cost of the work from the cost of financing it. Some of the more attractive proposals combine the two."
 
 1. **Review the mineral development proposals.** `[show if: flag.great_project == 1]` `→ mine`

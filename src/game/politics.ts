@@ -67,7 +67,10 @@ export function budgetTurn(state: GameState, ministries: Ministry[]): void {
     const c = choices[m.id];
     if (!c) continue;
     applyEffects(state, m.tiers[c.tier]?.effects ?? []);
-    for (const id of fundedInitiatives(m, c)) applyEffects(state, m.initiatives.find((i) => i.id === id)?.perTurn ?? []);
+    const active = state.flags.first_budget_signed
+      ? m.initiatives.filter(i => state.flags[`initiative.${i.id}`]).map(i => i.id)
+      : fundedInitiatives(m, c);
+    for (const id of active) applyEffects(state, m.initiatives.find((i) => i.id === id)?.perTurn ?? []);
   }
 }
 
@@ -145,6 +148,10 @@ export function projectVote(state: GameState, bill: Bill, deals: Record<string, 
   const parties: PartyProjection[] = [];
   for (const a of Object.values(state.actors)) {
     if (a.kind !== 'party' || !a.seats) continue;
+    if (bill.id === 'term_pec' && state.flags.pec_electoral_proposed && ['opp', 'nf'].includes(a.id)) {
+      parties.push({ party: a.id, name: a.name, seats: a.seats, position: -1, stance: 'against' });
+      continue;
+    }
     const pos = bill.positions[a.id] ?? { base: 0, ifs: [] };
     let p = pos.base;
     for (const f of pos.ifs) if (test(state, f.when)) p += f.delta;
@@ -157,7 +164,9 @@ export function projectVote(state: GameState, bill: Bill, deals: Record<string, 
   }
   parties.sort((x, y) => y.seats - x.seats);
   const yes = yesSeats(parties);
-  const outlook = yes >= VOTE.majority + 5 ? 'Likely to pass' : yes >= VOTE.majority ? 'On a knife edge' : yes >= VOTE.wateredFrom ? 'Short — they may water it down' : 'Likely to fail';
+  const required = bill.id === 'term_pec' ? 60 : VOTE.majority;
+  const outlook = yes >= required + 5 ? 'Likely to pass' : yes >= required ? 'On a knife edge' :
+    bill.id !== 'term_pec' && yes >= VOTE.wateredFrom ? 'Short - they may water it down' : 'Likely to fail';
   return { parties, yes, outlook };
 }
 
@@ -193,7 +202,8 @@ export function resolveVote(state: GameState, bill: Bill, deals: Record<string, 
     for (const [k, v] of Object.entries(d.flags ?? {})) state.flags[k] = v;
     for (const k of d.increments ?? []) state.flags[k] = (Number(state.flags[k]) || 0) + 1;
   }
-  const result: VoteResult = yes >= VOTE.majority ? 'passed' : yes >= VOTE.wateredFrom ? 'watered' : 'failed';
+  const result: VoteResult = bill.id === 'term_pec' ? (yes >= 60 ? 'passed' : 'failed') :
+    yes >= VOTE.majority ? 'passed' : yes >= VOTE.wateredFrom ? 'watered' : 'failed';
   state.flags[`vote.${bill.id}`] = result;
   state.flags[`vote.${bill.id}.margin`] = yes - 50;
   return { result, yes, margin: yes - 50 };

@@ -60,7 +60,7 @@ Pastor Kerner Muul is waiting near the office door. He asks a volunteer whether 
 
 Muul takes a chair beside the window. The volunteer sits at the other end of the table with last month's meal record.
 
-> **Muul:** “We asked the municipality for a grant in January. They told us to apply again after the budget. Our deputies would like to know whether the next agreement will include centres like this.”
+> **Muul:** “We asked the municipality for a grant in January. They told us to apply again after the budget. Our senators would like to know whether the next agreement will include centres like this.”
 
 > **Lara:** “Who decides who can use the service?”
 
@@ -118,7 +118,7 @@ At the separate appointment, the representative lays out a list of kitchens alre
 
 ### centre-fff | The FFF proposal
 
-*Show only if a party proposal exists and either no Communion service proposal was submitted or Lara has resolved that service proposal. Legislative support is confirmed only by the deputies after they see the actual bill.*
+*Show only if a party proposal exists and either no Communion service proposal was submitted or Lara has resolved that service proposal. Legislative support is confirmed only by the senators after they see the actual bill.*
 
 Muul puts the meal record aside and opens the FFF proposal. It names the grant and the clauses the party wants included in the next agreement.
 
@@ -155,13 +155,13 @@ He gives you a copy of the statements his group has sent to the leadership. The 
 
 > **Trembolo:** “The measure is yours to decide. We need to know what it says before we decide what we tell the party.”
 
-If an FFF offer exists, one of the deputies shows Trembolo a note and he confirms what it contains. “They've offered to put our proposal before their conference. They want us to stand on their programme.” Use only an offer actually given. If none exists, the group may seek terms inside the CP or operate independently where permitted.
+If an FFF offer exists, one of the senators shows Trembolo a note and he confirms what it contains. “They've offered to put our proposal before their conference. They want us to stand on their programme.” Use only an offer actually given. If none exists, the group may seek terms inside the CP or operate independently where permitted.
 
 - **“I'll discuss the measure with the full bench.”** Trembolo asks for the text the leadership will see. If the party accommodates its wing, delegates may remain. If the fight has moved beyond the policy, they can still leave.
 - **“Bring me a proposal your group can actually support.”** Identify the measure and the available concessions. Trembolo agrees to return with signatures or a tally. He can offer backing on that measure. A continuing coalition requires its own agreement.
 - **“The government's position stands.”** Trembolo puts the papers back in order. “Then I'll tell them we have an answer. They can decide who they want speaking for them next week.”
 
-*If the wing stays.* The missing deputy comes to the subsequent bench meeting. She asks whether the first item is still the agricultural proposal. The clerk reads the agenda the party actually approved.
+*If the wing stays.* The missing senator comes to the subsequent bench meeting. She asks whether the first item is still the agricultural proposal. The clerk reads the agenda the party actually approved.
 
 *If members defect or join the FFF.* The legislative clerk brings the updated register. “These are the members who signed. The rest are still listed with the Capital Party.” Update seats, endorsements and public campaign options only from the recorded change.
 

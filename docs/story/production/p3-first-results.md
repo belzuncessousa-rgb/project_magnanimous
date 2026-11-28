@@ -1,12 +1,29 @@
 # First results in the districts
 
-*Chapter 3, Turn 1. Use a verified result from a first-round instruction that has actually started. If several milestones qualify, let Lara choose which one to hear about; do not always privilege the same ministry. Show one focused exchange, not a tour of every portfolio. An ordinary service report is available when no funded initiative has reached a milestone. Do not replay a start notice as a delivery scene.*
+*Chapter 3, Turn 1. Show one focused exchange on a verified milestone, inherited service, documented wait, or implemented cut. Offer each eligible report. If a minister or district worker is not cleared for intelligence material, move that branch to a closed room with the authorized participants. An authorization or start notice cannot stand in for a delivered result.*
 
 The regional office has kept a chair for the local worker who agreed to speak with you. The minister has brought the latest report, but leaves it closed until the conversation is over.
 
-> **Lara:** "I wanted to hear what changed for the people who use this service. You can speak freely."
+> **Lara:** "I wanted to hear from the offices that are dealing with this. What can we tell people today?"
 
-Offer only variations supported by the player's record. Name only effects the office can verify at this date.
+> **Minister:** "I brought the reports the offices have signed. They can tell us what happened and where they're still waiting for an answer."
+
+> **Lara:** "Let's take one report and hear it properly."
+
+*Offer only reports supported by the record. If none qualifies, use the final choice alone.*
+
+1. **"Tell me what the health office can confirm."** `[show if: a funded health or household assistance milestone is verified]` `→ Health or household assistance`
+2. **"Tell me what changed at the school or research host."** `[show if: an education milestone is verified]` `→ Education`
+3. **"Tell me what is operating in Defense or public safety."** `[show if: a defense or public safety milestone is verified]` `→ Defense or public safety`
+4. **"Tell me what Justice or the labor representatives can confirm."** `[show if: a justice or labor milestone is verified]` `→ Justice or labor`
+5. **"I'd like to hear Kesht's report in private."** `[show if: an assessed foreign lead or lawfully collected domestic lead with the required safeguards is cleared for Lara]` `→ Intelligence`
+6. **"Show me the service that is still operating."** `[show if: a dated inherited service record is available]` `→ Ordinary service and maintenance`
+7. **"What is still waiting to start?"** `[show if: a dated report records an authorization without confirmed operation]` `→ Approved change awaiting operation`
+8. **"Tell me how the reduced service is working."** `[show if: a reduction to an inherited service has taken effect and its current scope is documented]` `→ Implemented cut`
+9. **"Send me the next signed report."**
+   ? > **Minister:** "I'll send it as soon as an office has something it can put its name to."
+
+After the selected report, go to **Dialogue and choices after any selected report**. Show only variations supported by the player's record. Name only effects the office can verify at this date.
 
 ### Health or household assistance
 
@@ -38,7 +55,7 @@ The minister names the confirmed host and operating date. A research milestone c
 
 *Ballistics Institute variant: the host and initial cohort are operating.*
 
-> **Voss:** "The Institute has opened. Its twelve-turn development period began when the first cohort started, not when we signed the allocation. I will report the education and technical milestones as they arrive."
+> **Voss:** "The Institute has opened. Its development period began when the first cohort started, not when we signed the allocation. I will report the education and technical milestones as they arrive."
 
 *Border staff variant: equipment, facilities or personnel have reached the authorized location.*
 
@@ -72,26 +89,80 @@ He gives Lara the short version, leaving the source details with the officer.
 
 Kesht waits for Lara's instruction before the officer opens the sealed page. Do not reveal protected information to characters who have no authorization to receive it.
 
-### No qualifying milestone
+### Ordinary service and maintenance
 
-*If no funded initiative has started, choose a functioning inherited service or routine ministerial update. Keep it concise and do not invent a crisis to fill the scene.*
+*Use the dated record of a maintained inherited service. Replace slots with details the responsible office confirms. Omit an affected group or date that cannot be confirmed.*
 
-> **Local administrator:** "The office is working on its usual schedule. We have no new instruction to report. The unresolved requests are still on this list."
+The district office is open when you arrive. A clerk is checking the appointment list while the local administrator lays the current rota on the table.
 
-The administrator shows the dated list without identifying private applicants. The minister confirms that existing service continues within its current authority.
+> **Administrator:** "This is the schedule we were using before the budget. We are still providing [confirmed service] in [confirmed district or scope]."
 
-## Lara's response
+> **Local worker:** "The office is open on [confirmed days/hours]. These requests are still waiting. I don't want the schedule to sound like everyone has been reached."
 
-After the selected report, show only a decision supported by the actual record.
+> **Lara:** "Has anything changed since the last report?"
 
-- **"Keep the instruction and schedule we approved."** The minister repeats the next confirmed date. No new funding or effect is created.
-- **"Ask the office to cost a specific correction."** `[show if: a documented gap or delay exists and the responsible office can estimate a remedy]` The minister names the staff, supply, access or timetable question to cost. Lara has requested an estimate, not approved it.
-- **"Publish the verified status."** `[show if: an aggregate report is cleared for release]` Livia prepares the same figures and qualifications for the affected offices. Protected case or recipient details remain private.
-- **"Refer this evidence to the authorized office."** `[show if: an attributable item can lawfully be shared and the receiving office is eligible]` Lara names the recipient and the scope it may examine. Record a referral, not a finding or charge.
-- **"Ask for corroboration before deciding."** `[show if: a specific lead remains incomplete and a responsible office can verify it]` The office identifies what it will check and when it can report. No public statement or disciplinary action follows from the request alone.
-- **"Keep the information within its current safeguards."** `[show if: the report contains protected or incomplete information]` Kesht records the limited distribution. A later authorized finding can return for a separate decision.
-- **"Thank them. No new instruction."** Lara leaves the existing record in place. The encounter does not alter the budget, create a promise or close a pending application.
+> **Administrator:** "No. We have no new instruction and no confirmed change to report. The existing service continues under its current authority."
+
+1. **"Keep the service at its current scope."**
+   ? > **Lara:** "Continue the schedule already in force. Bring me a new report only if the rota, coverage or waiting list changes."
+   ? The administrator dates the record. No expansion is implied.
+2. **"Show me who is still waiting."** `[show if: a dated, privacy-safe aggregate exists]`
+   ? The clerk turns the page to the aggregate count and the districts represented. She keeps names and case details covered.
+   ? > **Lara:** "Record the gap clearly. Don't describe the current service as universal."
+3. **"Cost an option for the documented gap."** `[show if: responsible office can estimate it]`
+   ? > **Lara:** "Bring me the staffing, supply or access cost and the places it would reach. This is a request for an estimate, not approval."
+
+### Approved change awaiting operation
+
+*Use when an initiative has been authorized but the approved start date has not arrived, or the office has not yet confirmed operation. Name the responsible office and the confirmed next date only if one exists. Never imply delivery from an appropriation, purchase order or announcement.*
+
+The minister places the signed authorization beside the local office's current schedule. The administrator checks both dates before answering.
+
+> **Administrator:** "We have the authorization for [confirmed measure and scope]. The current service is still [confirmed current service]. The new measure has not begun here."
+
+> **Minister:** "The responsible office is [confirmed office]. Its next confirmed step is [confirmed step/date]. We cannot report a delivery before it happens."
+
+1. **"Keep the approved date and report when operation is confirmed."**
+   ? > **Lara:** "Use the current schedule until the responsible office confirms the change. Then bring me the date and the places actually reached."
+2. **"Ask the office what remains before it can begin."**
+   ? The minister records the specific unresolved requirement, if confirmed. If no reason is known, the report says it is not yet known.
+   ? > **Lara:** "Bring back the office's answer. Don't guess at the cause."
+3. **"Review the scope before setting another date."** `[show if: the responsible office confirms the current plan cannot proceed as authorized]`
+   ? The administrator returns the plan for costing. No replacement scope or funding is approved in this encounter.
+
+### Implemented cut
+
+*Use only when a reduction to an inherited service actually took effect. Required confirmed fields: service, affected area, effective date, what remains operating, and the observable consequence. If the office cannot confirm a consequence, say so; do not invent a person or case.*
+
+The administrator opens the amended rota. Beside it is the earlier schedule, marked with the date the change took effect.
+
+> **Minister:** "The reduction to [service] in [area] took effect on [confirmed date]. The current authorization keeps [confirmed remaining service] operating."
+
+> **Local worker:** "Since the change, [confirmed sessions/routes/case capacity] is what we can provide. [Confirmed people or requests] are still waiting / have been referred to [confirmed alternative]."
+
+> **Lara:** "Have those people been told what is available now?"
+
+> **Administrator:** "We have confirmed [actual notice or contact status]. We have not confirmed [any remaining gap]."
+
+1. **"Record the reduction and the service that remains."**
+   ? > **Lara:** "Publish only the confirmed scope and effective date. Keep the waiting list or reduced coverage in the same report."
+2. **"Ask for the cost of restoring the documented capacity."** `[show if: office can cost restoration]`
+   ? > **Lara:** "Bring me the cost, staffing and date required to restore it. This does not change the current authorization."
+3. **"Keep the current arrangement and report any further change."**
+   ? The minister confirms the existing schedule. No additional reduction or restoration is authorized.
+
+### Dialogue and choices after any selected report
+
+After the selected report, Lara addresses the worker and minister in the room. Show only options whose bracketed conditions are true; use the actual report and scope in each reply.
+
+- **"Keep the instruction and schedule we approved."** `[show if: a programme or service instruction is approved and has a confirmed next date]` > **Minister:** "We will keep [confirmed scope] on the schedule for [confirmed date]." No new funding or effect is created.
+- **"Ask the office to cost a specific correction."** `[show if: a documented gap or delay exists and the responsible office can estimate a remedy]` > **Minister:** "I will ask for the cost of [specific documented remedy] in [affected area]." This is an estimate request, not approval.
+- **"Publish the verified status."** `[show if: an aggregate report is cleared for release]` > **Lara:** "Use the confirmed dates and coverage, and include the places still waiting." Livia prepares only the cleared aggregate; private records remain confidential.
+- **"Refer this evidence to the authorized office."** `[show if: an attributable item can lawfully be shared and the receiving office is eligible]` > **Lara:** "Send [specific evidence] to [authorized recipient] for [limited purpose]." The recipient records a referral, not a finding or charge.
+- **"Ask for corroboration before deciding."** `[show if: a specific lead remains incomplete and a responsible office can verify it]` > **Lara:** "Check [specific unresolved point] and report back by [confirmed date, if any]." No public statement or disciplinary action follows from the request alone.
+- **"Keep the information within its current safeguards."** `[show if: the report contains protected or incomplete information]` > **Kesht:** "I will keep the report within its authorized circulation." A later finding requires a separate decision.
+- **"Thank them. No new instruction."** > **Lara:** "Thank you for showing me the record." The encounter does not alter the budget, create a promise or close a pending application.
 
 ### Continuity record (designer)
 
-Read the chosen initiative, region, authorized scope, effective date and the milestone confirmed by its responsible office. Record one report per new milestone. A request for an estimate creates no appropriation. Repeated reports use new evidence or a new date; they do not award the same service effect twice. A refusal to add funding leaves existing authority and personal relationships unchanged unless the person has a separate reason to react.
+Read the chosen initiative, region, authorized scope, effective date and the milestone confirmed by its responsible office. Record one report per new milestone, naming the authority and evidence source. For each report, retain the remaining burden: districts, applicants, shifts, households or cases not yet reached. Keep recipient and intelligence details limited to people authorized to know them; public reporting uses only cleared aggregates. Preserve the dated record for the later public-record and campaign scenes: Lara may cite only the verified operating result and scope, and must leave unreached districts or unresolved requests visible. A request for an estimate creates no appropriation. Repeated reports use new evidence or a new date; they do not award the same service effect twice. A refusal to add funding leaves existing authority and personal relationships unchanged unless the person has a separate reason to react.
