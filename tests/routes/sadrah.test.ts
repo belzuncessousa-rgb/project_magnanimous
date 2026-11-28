@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import { formatTrace, runRoute, type Route } from './harness';
+
+const watch = [/zharan|pryce_financing|project_financing|great_project|project[12]_(awarded|held)|rail_|sadrah/];
+const relevant = (scene: string) => /sadrah|pryce|financing|award|project-second|great-project|delivery-late|final|epilogue/.test(scene);
+
+function trace(name: string, route: Route) {
+  const result = runRoute({ watch, ...route });
+  if (process.env.TRACE) {
+    console.log(`\n### ${name}\n\n${formatTrace(result, step => relevant(step.scene) || step.changes.length > 0)}\n`);
+    console.log(`missed: ${result.missed.filter(relevant).join(', ') || '—'}; warnings: ${result.warnings.length}`);
+  }
+  return result;
+}
+
+const rail = { 'p1-great-project': [/national railway/i] };
+
+describe('Sadrah: from an agreement in principle to financing', () => {
+  it('rail, memorandum, smaller quote, railway again in round two, signed equipment loan', () => {
+    const { game } = trace('S1 memorandum → smaller quote → second railway → loan', {
+      first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return'],
+      picks: {
+        ...rail,
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+        'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+        'diplomacy-financing-return': [/smaller foreign quote/i],
+        'term-project-second': [/national railway/i],
+        'term-award-2-4': [/zharani equipment loan/i],
+      },
+    });
+    expect(game.state.flags.rail_equipment_loan_drawn).toBe(true);
+  });
+
+  it('rail, memorandum, domestic estimate to the first award', () => {
+    const { game } = trace('S2 memorandum → domestic estimate → first award', {
+      first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return'],
+      picks: {
+        ...rail,
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+        'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+        'diplomacy-financing-return': [/send the domestic estimate/i],
+        'term-award-1-4': [/existing yard/i],
+      },
+    });
+    expect(game.state.flags.project1_awarded).toBe(4);
+  });
+
+  it('the Pryce meeting and the financing request before Sadrah', () => {
+    trace('S3 Pryce and request before Sadrah', {
+      first: ['p2-pryce', 'diplomacy-financing-request', 'p2-sadrah', 'diplomacy-financing-return'],
+      picks: {
+        ...rail,
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+        'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /pryce for the federation/i, /treasury follow up/i],
+      },
+      until: 6.3,
+    });
+  });
+
+  it('mine, memorandum, smaller quote, rare earths again in round two', () => {
+    trace('S4 mine memorandum → smaller quote → second mine', {
+      first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return'],
+      picks: {
+        'p1-great-project': [/rare earths/i],
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+        'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+        'diplomacy-financing-return': [/smaller foreign quote/i],
+        'term-project-second': [/rare earths/i],
+      },
+      until: 6.3,
+    });
+  });
+
+});
+
+// Known findings, reported in WRITING-EXCHANGE.md. Each test fails today; when the scene is fixed it starts passing and `it.fails` must be dropped.
+describe('Sadrah findings', () => {
+  it.fails.each([/domestic estimate/i, /hold the financing decision/i])('the financing request can end after %s (declined envoy, no Pryce)', (choice) => {
+    trace('S5 declined at the envoy meeting', {
+      first: ['p2-sadrah', 'diplomacy-financing-request'],
+      picks: {
+        ...rail,
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /finance this itself/i],
+        'diplomacy-financing-request': [choice],
+      },
+      until: 3.1,
+    });
+  });
+
+  it.fails('meeting Pryce and opening the request before Sadrah still lets Lara ask for Zharan terms', () => {
+    const { game } = trace('S3b order check', {
+      first: ['p2-pryce', 'diplomacy-financing-request', 'p2-sadrah'],
+      picks: {
+        ...rail,
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+        'diplomacy-financing-request': [/complete offer/i, /pryce for the federation/i, /treasury follow up/i],
+      },
+      until: 3.3,
+    });
+    expect(game.state.flags.zharan_financing_project).toBe(4);
+  });
+});
