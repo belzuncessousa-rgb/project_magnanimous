@@ -72,7 +72,16 @@ Your sister waits until your father has taken the plates into the kitchen. She t
 
 > **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
 
-1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ END`
+1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ clinic`
    ? She opens the confirmation on her phone. "Here it is. They gave me two numbers. Which one do you think they mean?"
-2. **"I'd leave the application with them."** `[flag: sister_application = independent]` `→ END`
+2. **"I'd leave the application with them."** `[flag: sister_application = independent]` `→ clinic`
    ? She folds the notice and puts it away. "All right. I'll try the office once more in the morning."
+
+## clinic
+
+> **Celia Vento:** "Your father can come with me until the end of the term. After that he needs the mornings for himself. Would you come to the first appointment with me? I can ask them to send you the date when they set it."
+
+1. **"Send me the date. I'll come with you."** `[flag: celia_clinic_commitment = promised]` `→ END`
+   ? Celia writes down the number she should give the clinic.
+2. **"Ask someone who can keep the morning free."** `→ END`
+   ? Your sister offers to check her shifts. Celia says the clinic can hold the appointment until they have spoken.

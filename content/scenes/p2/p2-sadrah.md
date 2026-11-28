@@ -54,8 +54,9 @@ The Zharani special envoy, Nima Sadrah, asked to meet you in Katanaí rather tha
 
 ## answer
 
-1. **"We accept in principle. Prepare a memorandum."** `[gain: 20 FC]` `[zharan relation +3]` `[federation relation -2]` `[-1 IDEN]` `[flag: zharan_financing = true]`
+1. **"Prepare a memorandum for this project."** `[zharan relation +3]` `[federation relation -2]` `[-1 IDEN]` `[flag: zharan_financing = true]`
    ↳ > **Nima Sadrah:** "Thank you. The memorandum will be with Minister Aroun this week."
+   ↳ > **Celeste Aroun:** "Fontes can compare their offer with the domestic estimate once he has the repayment schedule. The project still has its existing budget."
    ↳ `[if: flag.contractor == 2]` > **Celeste Aroun:** "We'll have to explain this to Halvard Minerals, and to Ambassador Pryce."
 2. **"We'll study it. No commitments yet."** `[zharan relation +1]` `[aroun loyalty +1]` `[flag: zharan_financing_studied = true]`
    ↳ > **Nima Sadrah:** "Of course. We are in no hurry."

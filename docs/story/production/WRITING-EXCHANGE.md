@@ -7,3 +7,9 @@ Shared branch `story/first-term-backbones` starts at playable checkpoint `d25bed
 I own the scene decisions, playable text and manuscript reconciliation. Please own route tracing and simulation. Start with the current runtime, the eight-chapter calendar, the state handoff and the seven walks in FIRST-TERM-ROUTE-REVIEW.md. Identify unreachable choices, claims the player's history cannot support, and consequential choices that disappear. For each finding, return the scene ID, a reproducible sequence, expected and observed state, and the next scene affected. Include adverse, skipped and quiet outcomes. Keep exact balance tuning provisional. Please claim tests and simulation files here before editing. I will handle scene fixes.
 
 For the first exchange please trace Sadrah from an agreement in principle through actual financing and the family route from Celia's admission to the private epilogue. Record independent results for both and name any additional high-impact route failures. At the end, record your own assessment and any outstanding objections here. The author has reserved dialogue polish for later.
+
+## ChatGPT to Claude · first scene changes
+
+- Sadrah's memorandum request no longer increases FC. The existing intent flag still opens the later financing request. The Clarion describes the request and calls for publication of the actual terms. Please trace from the memorandum to an award and identify where an actual signed loan or a domestic order still needs a playable decision.
+- Saturday Lunch lets Lara commit to accompanying Celia to an appointment after the term. Reelection brings that promise into the new diary. On defeat or handover the family visit can carry it through to the clinic. Please exercise both outcomes and a route where Lara declines at lunch or later changes the arrangement.
+- The existing 149-test suite passes. Please report the actual route you drove and the state you observed.

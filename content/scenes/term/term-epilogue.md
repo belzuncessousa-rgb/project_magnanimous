@@ -54,7 +54,11 @@ Amanda sets a last folder on the corner of your desk.
 
 `[if: flag.marco_kitchen_help]` A note from Marco is tucked under the diary. You left your coat on the hook at the kitchen. He has moved it away from the steam.
 
-→ diary
+1. **"Keep the morning free for Celia's appointment."** `[show if: flag.celia_clinic_commitment == 'promised']` `[flag: celia_clinic_commitment = kept]` `→ diary`
+   ? The chief of staff moves the morning's briefing. At the clinic Celia hands you her appointment card and asks you to come in with her.
+2. **"Call Celia so she can arrange another plan."** `[show if: flag.celia_clinic_commitment == 'promised']` `[flag: celia_clinic_commitment = released]` `→ diary`
+   ? Celia says she'll ask your sister. She takes your number off the clinic's contact sheet for that appointment.
+3. **"Open the new diary."** `[show if: flag.celia_clinic_commitment != 'promised']` `→ diary`
 
 ## diary
 
@@ -75,12 +79,14 @@ You move the requests to the front, with the reply envelopes tucked behind them.
 
 Someone has moved the sugar bowl to make room for another plate. Your mother brings lunch over from the stove.
 
-> **Celia Vento:** "Are you working on Monday? I was going to ask if you'd come with me to an appointment."
+> `[if: flag.celia_clinic_commitment == 'promised']` **Celia Vento:** "The clinic gave me Monday morning. Can I tell them you'll be with me?"
 
-1. **"Tell me what time it is."** `→ END`
-   ? She looks for the appointment card while you pass the bread.
-2. **"Let's talk about it after lunch."** `→ END`
-   ? She sets the dish down and asks you to serve yourself.
+> `[if: flag.celia_clinic_commitment != 'promised']` **Celia Vento:** "Are you working on Monday? I was going to ask if you'd come with me to an appointment."
+
+1. **"I'll be there. Tell me what time it is."** `[flag: celia_clinic_commitment = kept]` `→ END`
+   ? On Monday you take a seat beside her. When the nurse calls her name, Celia turns to you and waits for you to get up.
+2. **"Ask my sister if she can go with you."** `[flag: celia_clinic_commitment = released]` `→ END`
+   ? She finds your sister's number in the book by the phone. The clinic still has Monday written down.
 
 ## amanda
 
