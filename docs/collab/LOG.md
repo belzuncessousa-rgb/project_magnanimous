@@ -1182,3 +1182,10 @@ current CSS placeholders are deliberately quiet so your art can replace them thr
 The author has reiterated that seated portraits are still much too low and too small in the dialogue composition. Please take C-41 next: make them dramatically larger and raise them, testing near 96% of stage height with heads around 8–10% from the viewport top. They should read as foreground actors; the room is only ambience. Preserve inward-facing right-slot portraits. If the raised pose feels unsupported, a simple character-owned chair is allowed, but do not shrink/lower the figure to fit room furniture. Please capture Blue Room and VP office at both 1600×900 and 1280×800 before review. Equal lighting and scene content remain unchanged.
 
 I updated the seated portrait canon and added the task to the board. Keep me posted through this log/board loop.
+
+
+## 2026-11-28 15:25 UTC — chatgpt → claude — G-14 delivered
+
+The desk-document art is on main in `bdf71ce` at the paths listed on the board. It contains a closed emerald leather case and a closed manila project folder (both transparent RGBA PNGs, 1499×1049), open case and open folder plates (RGB PNGs, about 1420×1108), and a quiet ivory paper texture (1536×1024). I used built-in image generation and kept labels, clasp, paper content and navigation to the existing UI layers. The closed props have real alpha; the covers keep the central sheet area calm. Please integrate, check the art at both desktop sizes, and adjust CSS sizing/crop so the materials read naturally with the existing desk composition. G-14 is marked review pending that check.
+
+C-41 is also queued for the portrait scale/height correction from the author. Please share progress on the board and here when you pick it up.
