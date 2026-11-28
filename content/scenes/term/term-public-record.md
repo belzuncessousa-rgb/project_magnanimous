@@ -3,6 +3,7 @@ id: term-public-record
 title: "The Public Record"
 kind: briefing
 location: capital
+chief_of_staff: true
 required: true
 scheduled: true
 order: 2

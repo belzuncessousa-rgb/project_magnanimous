@@ -1,0 +1,61 @@
+import type { GameState } from '../core/types';
+import type { Scene, Prose } from '../scene/types';
+
+const terminalEpilogues: Record<string, string> = {
+  fatal: 'term-memorial',
+  war: 'term-strait-bulletin',
+};
+
+export function termEpilogue(ending: string): string {
+  return terminalEpilogues[ending] ?? 'term-epilogue';
+}
+
+export function prepareStoryTurn(state: GameState): void {
+  const flags = state.flags;
+  if (flags.livia_departure_due === state.turnIndex) flags.acting_chief_of_staff = true;
+  if (flags.tobacco_commencement === state.turnIndex) flags.tobacco_rules_effective = true;
+  if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
+    flags.celia_call_status = 3;
+  }
+}
+
+export function finishStoryEncounter(state: GameState, id: string): void {
+  const flags = state.flags;
+  if (flags.livia_departure_signed && flags.livia_departure_due === undefined) {
+    flags.livia_departure_due = state.turnIndex + 1;
+  }
+  if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
+  if (id === 'institution-tobacco-vote' && flags['vote.tobacco_public_health'] === 'passed') {
+    flags.tobacco_commencement = state.turnIndex + (flags.tobacco_draft_action === 'cost_transition' ? 2 : 1);
+  }
+}
+
+export function recordStoryCrises(state: GameState, fired: readonly string[]): void {
+  if (fired.some(id => id.startsWith('palace_incident'))) {
+    const flags = state.flags;
+    const otherSafeguard = flags.informants === 2 || flags['initiative.anticorruption'];
+    if (otherSafeguard) {
+      flags.palace_incident_outcome = 'safeguard';
+      return;
+    }
+    const attempts = Number(flags.palace_attempts ?? 0) + 1;
+    flags.palace_attempts = attempts;
+    const retainedGuard = !flags.jaguars_defunded;
+    flags.palace_incident_outcome = attempts <= 1 ? 'survived' : attempts === 2 && retainedGuard ? 'guard' : 'fatal';
+  }
+}
+
+export function withCurrentOfficeholders(scene: Scene): Scene {
+  const speech = (prose: Prose): Prose => prose.speaker === 'Livia Harvan' || prose.speaker === 'Livia'
+    ? { ...prose, speaker: 'Acting Chief of Staff' }
+    : prose;
+  return {
+    ...scene,
+    meta: { ...scene.meta, portraits: scene.meta.portraits.filter(id => id !== 'livia') },
+    beats: scene.beats.map(beat => ({ ...beat, steps: beat.steps.map(step => {
+      if (step.type === 'prose') return { ...step, prose: speech(step.prose) };
+      if (step.type === 'choices') return { ...step, choices: step.choices.map(choice => ({ ...choice, after: choice.after.map(speech) })) };
+      return step;
+    }) })),
+  };
+}

@@ -5,6 +5,7 @@ import { Game } from '../src/game/game';
 import { applyDebtPolicy } from '../src/game/debt';
 import { resolveVote } from '../src/game/politics';
 import { activateMandates, advanceTermRecords, budgetSettlement, commitMinistryTotals, inheritedBudget, resolveElection, resolveRunoff } from '../src/game/term';
+import { recordStoryCrises } from '../src/game/term-story';
 
 const content = loadContent();
 
@@ -112,5 +113,63 @@ describe('first term', () => {
     expect(state.flags.term_ending).toBeUndefined();
     resolveRunoff(state);
     expect(state.flags.term_ending).toMatch(/^(reelected|defeated)$/);
+  });
+
+  it('keeps an optional family promise live until its agreed window closes', () => {
+    const game = Game.newGame(content);
+    game.state.chapter = 5;
+    game.state.turn = 1;
+    game.state.flags.celia_call_status = 1;
+    const call = game.scene('personal-celia-call')!;
+    expect(game.isAvailable(call)).toBe(true);
+    scene(game, call.id, /call/i);
+    expect(game.state.flags.celia_call_status).toBe(2);
+    game.state.flags.celia_call_status = 1;
+    game.state.turn = 2;
+    game.startTurn();
+    expect(game.state.flags.celia_call_status).toBe(3);
+  });
+
+  it('swaps the office speaker at the effective time of Livia’s departure', () => {
+    const game = Game.newGame(content);
+    game.state.flags.livia_departure_signed = true;
+    game.completeScene('party-livia-conference');
+    expect(game.state.flags.acting_chief_of_staff).toBeUndefined();
+    game.state.turnIndex++;
+    game.startTurn();
+    const encounter = game.startScene('term-public-record');
+    expect(encounter.next()).toMatchObject({ type: 'prose', prose: { speaker: 'Acting Chief of Staff' } });
+    expect(encounter.scene.meta.portraits).not.toContain('livia');
+  });
+
+  it('uses the retained Guard only for the survival it changes', () => {
+    const game = Game.newGame(content);
+    game.state.flags.palace_attempts = 1;
+    recordStoryCrises(game.state, ['palace_incident_return']);
+    expect(game.state.flags.palace_incident_outcome).toBe('guard');
+    const unprotected = Game.newGame(content);
+    unprotected.state.flags.palace_attempts = 1;
+    unprotected.state.flags.jaguars_defunded = true;
+    recordStoryCrises(unprotected.state, ['palace_incident_return']);
+    scene(unprotected, 'term-palace-return', /release/i);
+    expect(unprotected.state.flags.term_ending).toBe('fatal');
+    expect(unprotected.availableScenes().map(item => item.id)).toEqual(['term-memorial']);
+    expect(unprotected.startScene('term-memorial').next()).toMatchObject({ type: 'prose', prose: { speaker: 'Spokesperson' } });
+    scene(unprotected, 'term-memorial', /./);
+    expect(unprotected.state.ended).toBe(true);
+  });
+
+  it('keeps the Strait announcement separate from the verified outbreak', () => {
+    const game = Game.newGame(content);
+    game.state.chapter = 5;
+    game.state.countries.mondrath!.relation = -8;
+    game.state.countries.mondrath!.aggressiveness = 60;
+    scene(game, 'term-strait-crisis', /confirm the report/i);
+    expect(game.state.flags.term_ending).toBeUndefined();
+    expect(game.state.flags.strait_verification_pending).toBe(true);
+    scene(game, 'term-strait-verification', /./);
+    expect(game.availableScenes().map(item => item.id)).toEqual(['term-strait-bulletin']);
+    scene(game, 'term-strait-bulletin', /./);
+    expect(game.state.ended).toBe(true);
   });
 });

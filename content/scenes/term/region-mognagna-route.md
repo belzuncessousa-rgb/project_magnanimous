@@ -1,0 +1,33 @@
+---
+id: region-mognagna-route
+title: "Who Signs the Delivery Sheet"
+kind: briefing
+location: mognagna
+required: false
+when: "flag.regional_water || flag.famine_relief"
+background: president-office
+portraits: []
+chapter: 5
+turn: 2
+---
+
+## opening
+
+The municipal engineer waits by the window while a clerk hands out copies of the delivery list. Across the table, an estate representative has brought a sheet of his own. There are two additions in the margin.
+
+> **Engineer:** “The first copy is ours. The drivers have been using the second one.”
+
+> **Lara:** “Who added the two stops?”
+
+> **Representative:** “They asked the estate office. The people there know which houses have been waiting.”
+
+The clerk looks through the applications. She takes out a request with a receipt marked Tuesday.
+
+> **Clerk:** “This one came here first. It's still waiting. They were told to take it to the estate office as well.”
+
+1. **"Transfer the route to the public offices."** `[cost: 8 FC]` `[flag: mognagna_route = municipal]`
+   ? > **Lara:** "Give the municipality the funded route and the list of requests. People should be able to submit them here."
+2. **"Leave the current arrangement in place."** `[flag: mognagna_route = current]`
+   ? > **Lara:** "Keep the current deliveries running. Give the municipality a copy of each list."
+3. **"Keep a municipal review and right of appeal."** `[flag: mognagna_route = review]`
+   ? The representative waits while the engineer adds the proposed clause. The clerk keeps taking requests while the estate considers it.

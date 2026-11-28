@@ -3,6 +3,7 @@ id: term-nomination
 title: "The Delegates’ Answer"
 kind: briefing
 location: capital
+chief_of_staff: true
 required: true
 scheduled: true
 order: 1
@@ -14,13 +15,27 @@ turn: 1
 
 ## opening
 
-> **Pelan Avros:** "The clerk wants to know which papers you intend to file. The delegations can choose who carries their name."
+Avros has written the names of three delegates on the back of the agenda. He leaves it open on the table where you can read it.
 
-1. **"Seek the Popular Movement nomination."** `[show if: opinion.pm >= -4]` `[flag: candidate = pm]`
-   ↳ > **Pelan Avros:** "I’ll give the clerk the confirmed delegates’ answer."
-2. **"Accept the Communist Vanguard invitation."** `[show if: opinion.cv >= 3]` `[flag: candidate = cv]`
-   ↳ > **Ziara Keln:** "We’ll put the programme before our people before your name goes on the ballot."
-3. **"Accept the Capital Party invitation."** `[show if: opinion.cp >= 4]` `[flag: candidate = cp]`
-   ↳ > **Capital Party delegate:** "The party has confirmed the invitation. The clerk will need the signed papers from both offices."
-4. **"Finish the term without standing."** `[flag: retired = true]`
-   ↳ > **Livia Harvan:** "I’ll tell the transition office when you want the announcement made."
+> **Pelan Avros:** "They'll ask who would be in the cabinet next term. Two of them asked me already. I told them to wait until you were in the room."
+
+1. **"Seek the Popular Movement nomination."** `[flag: nomination_requested = pm]` `→ answer`
+2. **"Accept the Communist Vanguard invitation to enter its selection."** `[show if: opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)]` `[flag: nomination_requested = cv]` `→ answer`
+   ↳ > **Ziara Keln:** "The conference authorized us to discuss a nomination. The programme is here, with the clauses members will not trade away."
+3. **"Accept the Capital Party invitation to enter its selection."** `[show if: opinion.cp >= 4 && (flag.term_districts == 'private' || flag.pec_veto == 'line_item')]` `[flag: nomination_requested = cp]` `→ answer`
+   ↳ > **Capital Party delegate:** "The invitation came from the members authorized to put your name forward. They'll need your answer before they vote."
+4. **"Finish the term without standing."** `[flag: retired = true]` `→ END`
+   ↳ > **Livia Harvan:** "I'll tell the transition office when you want the announcement made."
+
+## answer
+
+> `[if: (flag.nomination_requested == 'pm' && opinion.pm >= -4) || (flag.nomination_requested == 'cv' && opinion.cv >= 4) || (flag.nomination_requested == 'cp' && opinion.cp >= 5)]` `[flag: nomination_approved = true]` **Election clerk:** "I have the signed return from the selection. I can register your candidacy when you give me the filing."
+
+> `[if: !flag.nomination_approved]` **Election clerk:** "The party has confirmed it isn't sending your name. You can approach another party while filings remain open."
+
+1. **"File the Popular Movement papers."** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[flag: candidate = pm]` `→ END`
+2. **"File the Communist Vanguard papers."** `[show if: flag.nomination_requested == 'cv' && flag.nomination_approved]` `[flag: candidate = cv]` `→ END`
+3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `→ END`
+4. **"Let the filing deadline pass."** `[flag: nomination_closed = true]` `[flag: retired = true]` `→ END`
+5. **"Take up the Communist Vanguard's offer."** `[show if: flag.nomination_requested != 'cv' && !flag.nomination_approved && opinion.cv >= 4 && (flag.term_districts == 'national' || flag.labor_compact)]` `[flag: nomination_requested = cv]` `→ answer`
+6. **"Take up the Capital Party's offer."** `[show if: flag.nomination_requested != 'cp' && !flag.nomination_approved && opinion.cp >= 5 && (flag.term_districts == 'private' || flag.pec_veto == 'line_item')]` `[flag: nomination_requested = cp]` `→ answer`

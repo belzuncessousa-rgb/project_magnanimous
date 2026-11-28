@@ -3,6 +3,7 @@ id: term-runoff
 title: "Between Rounds"
 kind: briefing
 location: capital
+chief_of_staff: true
 required: true
 scheduled: true
 when: "flag.runoff"

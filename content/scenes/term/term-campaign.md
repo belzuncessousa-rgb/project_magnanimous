@@ -3,6 +3,7 @@ id: term-campaign
 title: "Before the Hall Opens"
 kind: briefing
 location: capital
+chief_of_staff: true
 required: true
 scheduled: true
 when: "flag.candidate"

@@ -4,7 +4,7 @@
     "label": "Visit a district office",
     "cost": "1 PT",
     "targets": "regions",
-    "effects": ["[approval +1 @ target]"],
+    "effects": ["[approval +1 @ target]", "[flag: regional_visits += 1]"],
     "cooldown": 1,
     "result": "You meet the district staff in {target}."
   },

@@ -154,7 +154,8 @@ export function advanceTermRecords(state: GameState): void {
 export function resolveElection(state: GameState): void {
   if (state.flags.election_winner) return;
   const isCandidate = Boolean(state.flags.candidate) && !state.flags.withdrawn;
-  const field: readonly Candidate[] = isCandidate ? CANDIDATES : ['lucas', 'solano'];
+  const field: readonly Candidate[] = !isCandidate ? ['lucas', 'solano']
+    : state.flags.candidate === 'cp' ? ['lara', 'solano'] : CANDIDATES;
   const order = tally(state, field);
   const total = field.reduce<number>((sum, id) => sum + Number(state.flags['election.total.' + id]), 0);
   if (field.length === 3 && Number(state.flags['election.total.' + order[0]!]) <= total / 2) {

@@ -10,75 +10,140 @@ chapter: 4
 turn: 2
 scheduled: true
 required: false
-when: "done.p2-celia"
 ---
-
-⚙️ Personal arc (DECISIONS: the mother may die during term 1 — NOT yet). Celia is hospitalised with a diabetic complication. She recovers, more fragile. Choices cross into politics: privilege vs. public hospital (and the press), time spent (PT), Dara's ministry. If `celia_doctor` (chapter 2), the illness is caught earlier and is milder.
 
 ## opening
 
-Amanda wakes you at five in the morning with the phone in her hand.
+Amanda calls shortly before the morning appointments begin.
 
-> **Amanda Troes:** "It's your mother. She's in Katanaí General. Ivone found her on the kitchen floor last night. She's conscious. The doctors say it's her diabetes, and an infection in her foot that nobody treated."
+> `[flag: celia_ill = true]` **Amanda Troes:** "Your father called the residence. Your mother is at Katanaí General. She's conscious, and he's with her. He asked me to let you know."
 
-You fly to Katanaí before seven. Katanaí General is the largest public hospital in Ibicuí. Your mother is in a ward with eleven other women. A curtain has been put around her bed since the guards arrived.
+1. **"Make time for me to go."** `→ ward`
+2. **"Put me through to the ward."** `→ telephone`
+3. **"Ask my father to call when there's news."** `→ message`
 
-> **Celia Vento:** "You came in the plane. Everyone will know."
+## telephone
 
-> "Everyone already knows, Mum."
+Your father answers from a chair beside the bed. He asks you to wait while Celia puts her glasses down and takes the telephone.
 
-1. **"How do you feel?"**
-   ↳ > **Celia Vento:** "Tired. Annoyed. Hungry. The food here is worse than mine."
-2. **"Why didn't you tell anyone about your foot?"**
-   ↳ > **Celia Vento:** "Because it was a foot."
-3. **Hold her hand and say nothing**
-   ↳ She falls asleep after a few minutes. Her hand stays in yours.
+> **Celia Vento:** "I can hear you. Your father keeps holding the phone too far away. They want me to stay until they've read the results."
 
-## doctor
+1. **"Would you like me to come?"** `→ ward`
+   ? She tells you when visiting hours begin. "Bring him something to read if you do. He finished the paper before breakfast."
+2. **"I'll call again tomorrow."** `[flag: celia_ward_call_status = 1]` `→ next-day`
+   ? She asks whether you will call before or after lunch. You agree on after lunch.
+3. **"Ask Dad to tell me when the doctors have read them."** `→ END`
+   ? She passes him the telephone so he can hear the request himself.
 
-The doctor in charge, Dr. Lúcia Ramos, is a young woman who has been on duty for twenty hours. She speaks to you in the corridor.
+## message
 
-> **Lúcia Ramos:** "Your mother will recover, Madam President. The infection is under control. But her diabetes has been badly managed for years, and her heart isn't strong. She'll need regular care from now on, and she should not live alone."
+Amanda writes down the ward number.
 
-Owin Dara arrives an hour later. He came on the first flight from the capital.
+> **Amanda Troes:** "I'll ask him to ring me directly. I'll give him the number for your office too."
 
-> **Owin Dara:** "I can have her moved to the military hospital in the capital today. Private room, the best specialists. Nobody would blame you."
+→ END
 
-1. **"Move her to the capital."** `[dara loyalty +1]` `[flag: celia_privileged = true]` `[flag: voice += 1]` `[approval -2 @ ibicui]`
-   ↳ > **Celia Vento:** "I'm not going in a military plane like a general."
-   ↳ She goes. She complains the whole way.
-   ↳ *Any daughter would do it. That you are president doesn't change that.*
-2. **"She stays here, like everyone else in this ward. Send a specialist here instead."** `[dara loyalty +1]` `[approval +2 @ ibicui]` `[flag: celia_public_ward = true]` `[flag: path_hold += 1]`
-   ↳ > **Owin Dara:** "I'll send two. And I'll look at why this ward has one nurse for twelve women."
-3. **"Ask her what she wants."** `[celia loyalty +2]` `[flag: celia_public_ward = true]`
-   ↳ > **Celia Vento:** "I want to go home. Since you won't let me, I'll stay here. These women have been very kind."
+## ward
+
+`[flag: seen_celia_ill = true]` At the hospital, you find your father sitting beside Celia's bed. He stands when you enter and gives up his chair.
+
+Celia is watching the television mounted on the opposite wall.
+
+> **Celia Vento:** "I told him there was no need to call you. He doesn't listen."
+
+1. **"How are you feeling?"** `→ conversation`
+2. **Take her hand.** `→ conversation`
+3. **Ask your father what the doctors have said.** `→ conversation`
+
+## conversation
+
+> **Celia Vento:** "Better than yesterday. They keep telling me I need to rest, and then somebody comes in to ask me another question."
+
+A doctor comes to the bed and introduces herself. She explains that Celia is stable, and the medical team wants to complete several assessments before she goes home.
+
+1. **"What will she need when she leaves?"** `→ care`
+2. **"Could she receive treatment closer to our residence?"** `→ transfer`
+3. **"Let's ask her what she would prefer."** `→ preference`
+
+## care
+
+> **Doctor:** "We expect her to need follow-up appointments. I'll explain the options to your parents once we have the results."
+
+→ preference
+
+## transfer
+
+> **Doctor:** "I can discuss the options with your mother. Before we arrange anything, we would need to know which service could take over her care."
+
+→ preference
+
+## preference
+
+> **Celia Vento:** "I would like to go home when they let me. Your father has already brought half the house here."
+
+Your father looks down at a bag containing several books, a cardigan and a flask.
+
+1. **"If there's additional care you want, I can offer to pay for it."** `[flag: celia_private_care_intent = true]` `→ time`
+   ? > **Celia Vento:** "Let me hear what the doctor says first."
+2. **"Please ask the team to arrange follow-up through this hospital."** `[flag: celia_public_ward = true]` `→ time`
+   ? The doctor makes a note for the team. She says she will speak to Celia once the assessments are complete.
+3. **"Would you both consider a temporary stay at the residence?"** `[flag: celia_move_offer_status = 2]` `→ residence`
+4. **"I want to ask Dara about getting her seen sooner."** `→ dara`
+5. **"I'll leave the arrangements with you, Mum."** `[celia loyalty +1]` `→ time`
+
+## residence
+
+Celia looks at your father.
+
+> **Celia Vento:** "We will talk about it. I don't want him travelling all the way back here every time he needs something from the house."
+
+→ time
+
+## dara
+
+Dara speaks with you in the corridor.
+
+> **Owin Dara:** "I can ask whether a specialist is available. If you want me to change the order in which people are seen, someone else could have to wait."
+
+1. **"Ask through the usual clinical process."** `[flag: celia_specialist_requested = true]` `→ time`
+   ? Dara says he will ask the ward to identify the appropriate specialty.
+2. **"Find out if she can be seen sooner, even if someone has to wait."** `[flag: celia_preference_requested = true]` `→ time`
+   ? > **Owin Dara:** "I'll take the request to the clinical lead. I don't have an appointment to offer you."
+3. **"Leave her care with her team."** `→ time`
 
 ## time
 
-> **Amanda Troes:** "You have the Treasury on Thursday and a cabinet meeting on Friday. I can move them."
+Amanda waits until the doctor and your father have stepped away.
 
-1. **"Move everything. I'm staying until she goes home."** `[cost: 2 PT]` `[celia loyalty +3]` `[amanda loyalty +1]` `[flag: stayed_with_celia = true]`
-   ↳ You stay four days. You sleep in a chair. On the third day your mother asks the nurses to bring you a blanket, "because she won't ask".
-2. **"I'll stay today and come back at the weekend."** `[cost: 1 PT]` `[celia loyalty +1]`
-   ↳ > **Celia Vento:** "Go. The country is waiting. I'm only your mother."
-3. **"I have to go back tonight. Amanda will stay with her."** `[amanda loyalty -1]` `[flag: path_harden += 1]`
-   ↳ > **Amanda Troes:** "I'll stay. I'll call you every evening."
-   ↳ Your mother says nothing when you leave.
+> **Amanda Troes:** "We can rearrange some of your appointments. Let me know how much time you want to set aside."
 
-## after
+1. **Stay for the remainder of the day.** `[cost: 1 PT]` `[flag: stayed_with_celia = true]` `[celia loyalty +2]` `→ stay`
+2. **Spend a little longer with your parents, then return to work.** `→ goodbye`
 
-> **Amanda Troes:** "The doctor said she shouldn't live alone any more."
+## stay
 
-1. **"Then I'll ask her again to come to the capital."** `[flag: mother_asked_to_move = true]`
-   ↳ `[if: flag.stayed_with_celia]` > **Celia Vento:** "For a few weeks. Only until my foot is better. Then I'm going home."
-   ↳ `[if: !flag.stayed_with_celia]` > **Celia Vento:** "No. Ivone will look in on me."
-2. **"I'll pay a carer to live with her in Vila Tamarin."** `[celia loyalty +1]` `[flag: celia_carer = true]`
-   ↳ > **Celia Vento:** "A stranger in my house. Well. If she can cook."
-3. **"Marco and the neighbours will help. I'll ask them."** `[marco loyalty +1]` `[flag: celia_neighbours = true]`
-   ↳ Marco answers the phone on the first ring. "Of course," he says. "We already are."
+Later, your father goes home to collect some clothes. Celia asks you to change the television channel. A repeat of an old comedy is playing.
 
-## close
+For a while, the two of you watch it together.
 
-1. **Leave the hospital** `[flag: seen_celia_ill = true]` `[flag: celia_ill = true]`
+→ goodbye
 
-→ END
+## goodbye
+
+Celia raises a hand as you prepare to leave.
+
+> **Celia Vento:** "Tell your brother he still has my baking dish. He said he would bring it back two weeks ago."
+
+1. **"I'll remind him."** `→ END`
+2. **"I'll call you tomorrow, after lunch."** `[flag: celia_ward_call_status = 1]` `→ next-day`
+   ? > **Celia Vento:** "All right. Your father should be here by then."
+
+## next-day
+
+The next day, Amanda sets the ward number on your desk before she goes to lunch.
+
+1. **Make the call after lunch.** `[cost: 1 PT]` `[flag: celia_ward_call_status = 2]` `[celia loyalty +1]` `→ END`
+   ? Amanda checks whether the ward can take the call before transferring it. Celia answers after a moment.
+   ? > **Celia Vento:** "You called. They haven't finished the tests yet. Your father has gone home to get a clean shirt."
+2. **Go to your next meeting.** `[flag: celia_ward_call_status = 3]` `→ END`
+   ? The afternoon meetings run through the agreed time. When you return, the card with the ward number is still beside the telephone.

@@ -78,9 +78,19 @@ Amanda rubs the crease out of an envelope with her thumb. Outside, the guard bri
 
 > **Amanda Troes:** "Do you want me to stay a little longer?"
 
-1. **"Yes. Tell me about your day."**
+1. **"Yes. Tell me about your day."** `[flag: amanda_private_contact = true]`
    ↳ Amanda sets the envelope down. She tells you who stopped her on the way home, and what they talked about after they had finished talking about you.
 2. **"Go home. I'll see you in the morning."**
    ↳ She gathers her things slowly enough that you could change your mind.
+
+→ family-call
+
+## family-call
+
+`[if: done.p2-celia || flag.mother_visits_promised]` Your phone lights up. Celia has sent a message asking whether you can speak next time you have an afternoon free.
+
+1. **"Tell her I'll call when the offices reopen."** `[show if: done.p2-celia || flag.mother_visits_promised]` `[flag: celia_call_status = 1]` `→ END`
+   ? She writes back that she will keep the telephone nearby after lunch.
+2. **"Leave the phone on the table."** `[show if: done.p2-celia || flag.mother_visits_promised]` `→ END`
 
 → END

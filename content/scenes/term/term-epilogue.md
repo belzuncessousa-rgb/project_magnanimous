@@ -3,6 +3,7 @@ id: term-epilogue
 title: "The Last Page"
 kind: briefing
 location: capital
+chief_of_staff: true
 required: true
 scheduled: false
 when: "flag.term_ending"
@@ -20,6 +21,8 @@ turn: 3
 > `[if: flag.term_ending == 'defeated']` **Caio Mertens:** "The commission has named the winner. Their office is waiting by the telephone."
 
 > `[if: flag.term_ending == 'handover']` **Livia Harvan:** "The signed handover notice is on the first page. The transfer date is printed underneath."
+
+> `[if: flag.term_ending == 'removed']` **Renata Salgado:** "The removal took effect at the time on the notice. The acting office has its copy."
 
 > `[if: flag.term_ending == 'resigned']` **Renata Salgado:** "The clerk recorded when your signature ceased to bind the office. I've separated the committee's exhibits from the files the acting president needs today."
 
@@ -39,9 +42,19 @@ Amanda sets a last folder on the corner of your desk.
 
 > **Amanda Troes:** "This one can stay here until you’re ready. I’ve put the letters people answered in the back."
 
-1. **"Leave the signed papers for the first meeting."** `[show if: flag.term_ending == 'reelected']` `→ diary`
+1. **"Leave the signed papers for the first meeting."** `[show if: flag.term_ending == 'reelected']` `→ new-term`
 2. **"Put the outstanding requests at the front of the handover."** `[show if: flag.term_ending != 'reelected']` `→ requests`
 3. **"Read the certified election return."** `[show if: flag.election_winner]` `[once]` `[open: election-result]` `→ opening`
+
+## new-term
+
+> `[if: flag.late_family_visit == true && flag.celia_call_status == 2]` **Celia Vento:** "When you have another afternoon, give me a ring. I'll leave your father to his own telephone this time."
+
+`[if: flag.amanda_lunch == 'attended']` There's a message from Amanda on your own phone. The café has started serving the sandwiches she used to order.
+
+`[if: flag.marco_kitchen_help]` A note from Marco is tucked under the diary. You left your coat on the hook at the kitchen. He has moved it away from the steam.
+
+→ diary
 
 ## diary
 
@@ -53,18 +66,45 @@ Livia leaves the diary open. A staff member brings in the same jug of water as y
 
 You move the requests to the front, with the reply envelopes tucked behind them. The desk clerk initials the transfer sheet and turns it so that you can read the time.
 
-1. **"I'll go home for dinner."** `[show if: flag.late_family_visit == true]` `[flag: epilogue_personal = family]` `→ family`
-2. **"Ask Amanda if she wants to walk out with me."** `[show if: done.p3-year-end]` `[flag: epilogue_personal = amanda]` `→ walk`
-3. **"Leave the folder with the clerk."** `→ END`
+1. **"I'll go home for lunch."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_free_to_travel) && flag.late_family_visit == true]` `[flag: epilogue_personal = family]` `→ family`
+2. **"I'll take Amanda's call this afternoon."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_private_contact_available) && (flag.amanda_private_contact || flag.amanda_lunch == 'attended')]` `[flag: epilogue_personal = amanda]` `→ amanda`
+3. **"Ask about working at the constituency office."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover') && flag.candidate == 'pm' && opinion.pm >= 0]` `→ constituency`
+4. **"Leave the folder with the clerk."** `→ END`
 
 ## family
 
-Your mother has set one plate more than the number of chairs. When you lift it to move it, she says she knows and asks you to leave it where it is.
+Someone has moved the sugar bowl to make room for another plate. Your mother brings lunch over from the stove.
 
-→ END
+> **Celia Vento:** "Are you working on Monday? I was going to ask if you'd come with me to an appointment."
 
-## walk
+1. **"Tell me what time it is."** `→ END`
+   ? She looks for the appointment card while you pass the bread.
+2. **"Let's talk about it after lunch."** `→ END`
+   ? She sets the dish down and asks you to serve yourself.
 
-Amanda meets you at the door with her bag over her shoulder. Outside she asks, as she did before the inauguration, whether you want to take the long way home.
+## amanda
 
-→ END
+Amanda calls in the afternoon. You can hear her closing a window before she speaks.
+
+> **Amanda Troes:** "Are you free on Thursday? I have the afternoon. We could have lunch somewhere neither of us has to reserve a room."
+
+1. **"Yes. Pick somewhere."** `→ END`
+   ? > **Amanda Troes:** "All right. I'll send you the address."
+2. **"I can't Thursday. What about next week?"** `→ END`
+   ? You hear her reach for something on the desk. "Let me check."
+3. **"I need some time. I'll call you."** `→ END`
+   ? > **Amanda Troes:** "Of course."
+   ? She waits a moment before hanging up.
+
+## constituency
+
+The person at reception has left your name off the list of people receiving visitors. He turns the list around when you arrive.
+
+> **Receptionist:** "They've asked whether you want to start seeing people here next week. I said I ought to ask you first."
+
+1. **"Put me down for Tuesday afternoon."** `[flag: epilogue_personal = constituency]` `→ END`
+   ? He checks the room schedule and writes your name down for Tuesday. There is room for three appointments.
+2. **"I'd rather work on the programme."** `[flag: epilogue_personal = programme]` `→ END`
+   ? He gives you the address of the person coordinating it and asks whether you want an introduction.
+3. **"Keep me off the list."** `→ END`
+   ? > **Receptionist:** "All right. I'll tell them to use the ordinary appointments."

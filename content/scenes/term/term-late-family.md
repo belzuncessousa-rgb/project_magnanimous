@@ -1,12 +1,12 @@
 ---
 id: term-late-family
 title: "Saturday Lunch"
-kind: briefing
-location: ibicui
+kind: personal
+location: vila-tamarin
 required: false
 scheduled: true
-when: "done.p2-celia"
-background: president-office
+when: "done.p1-tamarin || done.p2-celia || flag.celia_ill || flag.celia_call_status"
+background: tamarin-kitchen
 portraits: [celia]
 chapter: 7
 turn: 2
@@ -14,11 +14,65 @@ turn: 2
 
 ## opening
 
-The door to the kitchen is held open with one of the chairs. Celia calls from the back room.
+When you arrive, two places are set at the kitchen table and a third plate is still on the counter. Your father is asking whether the person who brought you would like something to eat.
 
-> **Celia Vento:** "If you’ve come to see whether we have enough chairs, we don’t. You can take mine until your father remembers where he put the other one."
+Your sister takes the third plate and sets it down.
 
-1. **"Stay and help set the table."** `[flag: late_family_visit = true]` `[celia loyalty +1]`
-   ↳ > **Celia Vento:** "The plates are in the cupboard. Leave room for whoever comes in last."
-2. **"Ask to come back another day."** `[flag: late_family_visit = deferred]`
-   ↳ > **Celia Vento:** "Call me before you leave the office. I’ll tell you whether we’re here."
+> **Sister:** "Before everyone asks you about the government, can you pass me the bread?"
+
+1. **"How has everyone been?"** `[flag: late_family_visit = true]` `→ plates`
+   ? She tells you about an interview she went to and asks whether you have time to hear how it went.
+2. **"I can stay a little longer today."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `[celia loyalty +1]` `→ plates`
+   ? Your father goes to put more water on. "Good. I made enough for somebody to come back for a second plate."
+3. **"I have to be back at the palace after lunch."** `[flag: late_family_visit = true]` `→ plates`
+   ? Your sister looks at the clock and sits down. "Then we'd better start."
+
+## plates
+
+> `[if: flag.celia_call_status == 2]` **Celia Vento:** "Could you hear me properly last time? Your father put the telephone on the table for both of us. I could hear him better than I could hear you."
+
+> `[if: !flag.celia_call_status && flag.celia_ward_call_status == 2]` **Celia Vento:** "I was glad you rang the ward that day. Your father came back with two clean shirts and nothing for me to read."
+
+> `[if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` **Celia Vento:** "I kept the telephone beside me that afternoon. I would have liked to hear your voice."
+
+`[if: !flag.celia_call_status && !flag.celia_ward_call_status]` Celia asks whether anyone has brought back her baking dish. Your brother says he washed it and forgot to put it in the car. She tells him to leave it by his keys when he gets home.
+
+1. **"I'm sorry I missed you. Tell me what you wanted to say."** `[show if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` `[celia loyalty +1]` `→ follow-up`
+   ? > **Celia Vento:** "I wanted to ask when you last took a day off. Your father says you wouldn't tell me even if you had."
+2. **"Can we leave the call for another day?"** `[show if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` `→ follow-up`
+   ? Celia nods and carries the empty bread basket to the counter.
+3. **"Help me with the plates, Mum."** `[show if: flag.celia_call_status != 1 && flag.celia_call_status != 3 && (flag.celia_call_status || flag.celia_ward_call_status != 3)]` `→ follow-up`
+
+## follow-up
+
+`[if: flag.celia_move_offer_status == 2]` `→ residence`
+
+→ after-lunch
+
+## residence
+
+Celia asks your father to check the dates on the back of her clinic card.
+
+> **Celia Vento:** "We talked about staying at the residence. We could come for a couple of weeks if there was a room for both of us and the clinic could keep my appointments."
+
+> **Father:** "We should know the dates before we pack anything."
+
+1. **"Keep the offer open while you check with the clinic."** `→ after-lunch`
+   ? Celia takes back the card. "We'll decide when we know the dates."
+2. **"Let's leave the accommodation as it is, then."** `[flag: celia_move_offer_status = 4]` `→ after-lunch`
+   ? Her father puts the card back in his wallet. "That's all right. We know which clinic to call."
+
+## after-lunch
+
+> `[if: flag.celia_public_ward || flag.celia_privileged || flag.celia_private_care_intent]` **Celia Vento:** "I still have the number from the ward. If there's anything I want to ask them, I can ring myself."
+
+> `[if: flag.celia_neighbours]` **Celia Vento:** "Marco came by with bread and saw I already had a loaf. He left his anyway and took mine for the kitchen."
+
+Your sister waits until your father has taken the plates into the kitchen. She takes a folded notice out of her bag.
+
+> **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
+
+1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ END`
+   ? She opens the confirmation on her phone. "Here it is. They gave me two numbers. Which one do you think they mean?"
+2. **"I'd leave the application with them."** `[flag: sister_application = independent]` `→ END`
+   ? She folds the notice and puts it away. "All right. I'll try the office once more in the morning."

@@ -11,6 +11,7 @@ import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, Tur
 import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
 import { activateMandates, advanceTermRecords, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff } from './term';
+import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue, withCurrentOfficeholders } from './term-story';
 import type { Scene } from '../scene/types';
 
 export interface Edition {
@@ -79,7 +80,7 @@ export class Game {
   isAvailable(sc: Scene): boolean {
     const s = this.state;
     if (s.ended || s.completedScenes.includes(sc.id)) return false;
-    if (this.fullTerm && s.flags.term_ending) return sc.id === 'term-epilogue';
+    if (this.fullTerm && s.flags.term_ending) return sc.id === termEpilogue(String(s.flags.term_ending));
     // unlocked by a `→ scene:<id>` jump from a finished scene: available now, played from the map
     if (s.flags[`unlocked.${sc.id}`]) return test(s, sc.meta.when, { sceneId: sc.id });
     const td = this.turnDef();
@@ -155,7 +156,8 @@ export class Game {
   startScene(id: string, opts: RunnerOptions = {}): SceneRunner {
     const sc = this.scene(id);
     if (!sc) throw new Error(`Unknown scene ${id}`);
-    return new SceneRunner(sc, this.state, opts);
+    const acting = this.state.flags.acting_chief_of_staff && sc.meta.extra.chief_of_staff === true;
+    return new SceneRunner(acting ? withCurrentOfficeholders(sc) : sc, this.state, opts);
   }
 
   /** Mark a scene played. A chained `→ scene:<id>` is not auto-played: it becomes available on the map. */
@@ -167,6 +169,7 @@ export class Game {
     this.state.flags[`seen_${id.replace(/-/g, '_')}`] = true;
     if (!this.fullTerm) return;
     recordTermDecision(this.state, id);
+    finishStoryEncounter(this.state, id);
     const flags = this.state.flags;
     if (id === 'term-budget-vote') {
       const margin = flags['vote.term_budget.margin'];
@@ -175,11 +178,11 @@ export class Game {
     if (id === 'term-first-allocation' || id === 'term-final-allocation' || id.startsWith('term-mandate-')) {
       activateMandates(this.state, this.content);
     }
-    if (id === 'term-election') {
+    if (id === 'term-election' || id === 'term-last-afternoon') {
       resolveElection(this.state);
     }
     if (id === 'term-runoff') resolveRunoff(this.state);
-    if (id === 'term-epilogue') this.state.ended = true;
+    if (flags.term_ending && id === termEpilogue(String(flags.term_ending))) this.state.ended = true;
   }
 
   // ---------------------------------------------------------------- turn flow
@@ -187,7 +190,10 @@ export class Game {
   /** Prepare the current turn: date label, pop-ups. Called on new game and after each end turn. */
   startTurn(): void {
     const td = this.turnDef();
-    if (this.fullTerm) advanceTermRecords(this.state);
+    if (this.fullTerm) {
+      advanceTermRecords(this.state);
+      prepareStoryTurn(this.state);
+    }
     if (td) this.state.dateLabel = td.date;
     else if (!this.state.dateLabel) this.state.dateLabel = `Chapter ${this.state.chapter} · Turn ${this.state.turn}`;
     this.state.activePopups = this.selectPopups().map((p) => p.id);
@@ -274,6 +280,7 @@ export class Game {
     simulateTurn(this.state);
     budgetTurn(this.state, this.content.ministries);
     const firedCrises = evaluateCrises(this.state, this.content.crises);
+    if (this.fullTerm) recordStoryCrises(this.state, firedCrises);
     this.advance();
     if (!this.state.ended) this.startTurn();
     return { edition, firedCrises, ended: this.state.ended };

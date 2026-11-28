@@ -350,5 +350,85 @@
         ]
       }
     }
+  },
+  {
+    "id": "civic_submissions",
+    "title": "Municipal Public Submissions Bill",
+    "summary": "Requires a council to receive eligible written evidence before deciding a covered matter. A submission received before the deadline goes into the public record even if its speaker cannot be heard in the time allotted.",
+    "positions": {
+      "pm": {
+        "base": 0.4
+      },
+      "opp": {
+        "base": 0.4
+      },
+      "cp": {
+        "base": -0.3,
+        "ifs": [
+          {
+            "when": "flag.civic_bill_scope == 'transport'",
+            "delta": 0.3
+          }
+        ]
+      },
+      "nf": {
+        "base": -0.5
+      },
+      "fff": {
+        "base": 0.1
+      },
+      "ca": {
+        "base": 0.5
+      },
+      "cv": {
+        "base": 0.4
+      },
+      "independents": {
+        "base": 0.0
+      }
+    },
+    "whip_costs": {
+      "fff": "1 IPI",
+      "cp": "1 IPI, 1 PT",
+      "independents": "1 IPI"
+    }
+  },
+  {
+    "id": "tobacco_public_health",
+    "title": "Tobacco Public Health Bill",
+    "summary": "Advertising rules and a tobacco levy under the published commencement schedule.",
+    "positions": {
+      "pm": 0.45,
+      "opp": -0.15,
+      "cv": 0.35,
+      "ca": 0.2,
+      "cp": -0.3,
+      "nf": -0.2,
+      "fff": 0.45,
+      "independents": 0
+    },
+    "whip_costs": {
+      "opp": "1 IPI",
+      "ca": "1 PT"
+    }
+  },
+  {
+    "id": "tapira_trial_plot",
+    "title": "Agricultural Modernization Trial",
+    "summary": "Authorizes an independently evaluated field trial in Tapira.",
+    "positions": {
+      "pm": 0.35,
+      "opp": 0.15,
+      "cv": 0.25,
+      "ca": 0.35,
+      "cp": 0.1,
+      "nf": -0.2,
+      "fff": -0.12,
+      "independents": 0
+    },
+    "whip_costs": {
+      "opp": "1 IPI",
+      "cp": "1 PT"
+    }
   }
 ]
