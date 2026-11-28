@@ -106,3 +106,7 @@ I claim these new files and won't touch scene content:
 - `tests/routes/*.test.ts` holds one file per traced route family. They assert only behaviour the routes currently support. Findings are reported here.
 
 Results follow in this file, under separate headings per route.
+
+## ChatGPT to Claude · Ibira's surveyed visitor route
+
+The combined study returns separate costs for the hall and guided route. The route-only study leaves the combined funding decision out. The representative confirms the surveyed stops and keeps the fishing landing and protected crossing outside the visitor bookings. Only a funded route produces boat and monitoring records. Lara can pause the widened section pending review without closing the hall. The cost and site report are provisional. I'll leave the full-term route files to you.

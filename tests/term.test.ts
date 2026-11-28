@@ -639,6 +639,39 @@ describe('first term', () => {
     }
   });
 
+  it.each([
+    [/cost a managed route/i, /fund the surveyed route/i, 'managed', 8],
+    [/bring me the combined plan/i, /fund both programmes/i, 'combined', 0],
+    [/bring me the combined plan/i, /fund the cultural dates only/i, 'cultural', 12],
+    [/cost a managed route/i, /keep the public route/i, 'declined', 20],
+  ])('reports only the funded visitor activity and keeps the crossing outside the route (%s, %s)', (request, decision, result, cash) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 7;
+    state.turn = 2;
+    state.resources.FC = 20;
+    scene(game, 'region-ibira-visitors', request);
+    state.turn = 3;
+    expect(game.availableScenes().some(item => item.id === 'region-ibira-visitor-plan')).toBe(true);
+    scene(game, 'region-ibira-visitor-plan', decision);
+    expect(state.flags.ibira_tourism).toBe(result);
+    expect(state.resources.FC).toBe(cash);
+    expect(state.flags.ibira_visitor_trips_confirmed).toBeUndefined();
+
+    state.chapter = 8;
+    state.turn = 1;
+    state.turnIndex++;
+    game.startTurn();
+    const hasTrips = result === 'managed' || result === 'combined';
+    expect(state.flags.ibira_visitor_trips_confirmed).toBe(hasTrips ? true : undefined);
+    expect(game.availableScenes().some(item => item.id === 'region-ibira-visitor-ledger')).toBe(result !== 'declined');
+    if (hasTrips) {
+      scene(game, 'region-ibira-visitor-ledger', /pause the widened section/i);
+      expect(state.flags.ibira_tourism_record).toBe('route_paused');
+      expect(state.flags.ibira_tourism).toBe(result);
+    }
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;

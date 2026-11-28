@@ -29,3 +29,5 @@ The tourism officer shows you the hall's booking sheet. The groups on it have ag
    ? > **Tourism officer:** "We will make it clear what each part costs on its own."
 3. **"Leave the money for other priorities."** `[flag: ibira_tourism = declined]`
    ? > **Tourism officer:** "I will tell the groups there is no new programme this season."
+4. **"Cost a managed route that stays outside the protected crossing."** `[flag: ibira_tourism = route_estimate]`
+   ? The guide marks a turn-back point. The representative asks to see the survey before any boat is booked.

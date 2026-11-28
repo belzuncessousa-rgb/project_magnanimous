@@ -29,6 +29,7 @@ export function prepareStoryTurn(state: GameState): void {
     flags.mognagna_coast = 'lease_operating';
   }
   if (flags.mognagna_access_check_due === state.turnIndex) flags.mognagna_booking_record = 'access_restored';
+  if (flags.ibira_visitor_start_due === state.turnIndex) flags.ibira_visitor_trips_confirmed = true;
   if (state.chapter === 6 && state.turn >= 2 && flags.fiscal_payment_instruction === 'revised_terms_requested') {
     flags.fund_deferral_offer ??= scheduledDebtPrincipal(state);
   }
@@ -65,6 +66,9 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'region-mognagna-bookings' && flags.mognagna_booking_record === 'access_notice') {
     flags.mognagna_access_check_due = state.turnIndex + 1;
+  }
+  if (id === 'region-ibira-visitor-plan' && (flags.ibira_tourism === 'managed' || flags.ibira_tourism === 'combined')) {
+    flags.ibira_visitor_start_due = state.turnIndex + 1;
   }
   if (id === 'institution-tobacco-vote' && flags['vote.tobacco_public_health'] === 'passed') {
     flags.tobacco_commencement = state.turnIndex + (flags.tobacco_draft_action === 'cost_transition' ? 2 : 1);

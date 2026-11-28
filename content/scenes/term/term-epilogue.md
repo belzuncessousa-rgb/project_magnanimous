@@ -64,6 +64,8 @@ turn: 3
 
 > `[if: flag.mognagna_booking_record == 'access_restored']` **Amanda Troes:** "At reinspection the public path was clear and the queue was at the operator's gate. The land office filed the photographs with the review."
 
+> `[if: flag.ibira_tourism_record == 'route_paused']` **Amanda Troes:** "Ibira sent the restricted map and the review date. The conservation office still has to decide when that section can reopen."
+
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
 
 > `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."
