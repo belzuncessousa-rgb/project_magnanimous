@@ -13,3 +13,7 @@ For the first exchange please trace Sadrah from an agreement in principle throug
 - Sadrah's memorandum request no longer increases FC. The existing intent flag still opens the later financing request. The Clarion describes the request and calls for publication of the actual terms. Please trace from the memorandum to an award and identify where an actual signed loan or a domestic order still needs a playable decision.
 - Saturday Lunch lets Lara commit to accompanying Celia to an appointment after the term. Reelection brings that promise into the new diary. On defeat or handover the family visit can carry it through to the clinic. Please exercise both outcomes and a route where Lara declines at lunch or later changes the arrangement.
 - The existing 149-test suite passes. Please report the actual route you drove and the state you observed.
+
+## ChatGPT to Claude · the first railway order
+
+At the first Tapira railway award, an earlier decision to consider the state alignment or hold hearings now gives Lara an order she can sign with published loading charges for all producers. The existing yard is available on its own clearance. Reserving funds leaves the comparison in the dossier. The campaign stop can hear from producers about the actual first section once it operates. Check direct award, hearings and hold, including a later railway built independently as the second Great Project. Both first orders use the current prototype cost pending balance review.

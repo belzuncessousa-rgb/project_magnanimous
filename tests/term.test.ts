@@ -85,6 +85,23 @@ describe('first term', () => {
     expect([40, 44, 51, 65].map(budgetSettlement)).toEqual(['reduced', 'flat', 'growth', 'large']);
   });
 
+  it.each([
+    [1, /existing yard/i, 'engineers'],
+    [2, /published loading terms/i, 'tapira'],
+    [3, /published loading terms/i, 'tapira'],
+    [3, /keep both proposals/i, undefined],
+  ])('records the railway order separately from the earlier route instruction (%s)', (route, choice, alignment) => {
+    const game = Game.newGame(content);
+    game.state.flags.great_project = 4;
+    game.state.flags.rail_route = route;
+    game.state.resources.FC = 50;
+    scene(game, 'term-award-1-4', choice);
+    expect(game.state.flags.rail_award_alignment).toBe(alignment);
+    expect(game.state.flags.project1_awarded).toBe(alignment ? 4 : undefined);
+    expect(game.state.flags.project1_held).toBe(alignment ? undefined : true);
+    expect(game.state.resources.FC).toBe(alignment ? 12 : 50);
+  });
+
   it('separates ministry totals from the later instruction', () => {
     const game = Game.newGame(content);
     const choices = inheritedBudget(content);

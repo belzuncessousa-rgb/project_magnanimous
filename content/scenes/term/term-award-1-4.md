@@ -14,11 +14,17 @@ turn: 3
 
 ## opening
 
-> **Tobias Marne:** "The junction can come into use ahead of the full line. We still need a route the local offices can act on."
+> **Tobias Marne:** "We can open the junction ahead of the full line. The engineers' plan uses the existing yard. Tapira's proposal puts the loading point closer to the warehouses, including the governor's."
 
-1. **"Sign the work order."** `[cost: 38 FC]` `[flag: project1_awarded = 4]`
-   ↳ > **Tobias Marne:** "I’ll send the order to the site. The first inspection is still ahead of us."
-2. **"Return the estimate for revision."** `[flag: project1_held = true]`
-   ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."
-3. **"Reserve the capital."** `[flag: project1_held = true]`
-   ↳ > **Tobias Marne:** "I’ll tell the site there is no order to begin."
+> `[if: flag.rail_route == 3]` **Tobias Marne:** "The towns that came to the hearing asked for the same loading terms as the big warehouses. The yard operator agreed. Those terms are in Tapira's copy."
+
+> `[if: flag.rail_route == 2]` **Tobias Marne:** "The state sent us its land and cost papers. Its yard operator will sign if the order includes published loading charges for every producer."
+
+> `[if: flag.rail_route != 2 && flag.rail_route != 3]` **Tobias Marne:** "The engineers have clearance for the existing yard. Tapira's proposal would need a separate review of access and land."
+
+1. **"Sign the work order for the existing yard."** `[cost: 38 FC]` `[flag: project1_awarded = 4]` `[flag: rail_award_alignment = engineers]`
+   ↳ > **Tobias Marne:** "I'll give the towns the stops and access points this order covers."
+2. **"Sign Tapira's alignment with the published loading terms."** `[show if: flag.rail_route == 2 || flag.rail_route == 3]` `[cost: 38 FC]` `[flag: project1_awarded = 4]` `[flag: rail_award_alignment = tapira]`
+   ↳ > **Tobias Marne:** "I'll send the access terms with the order. The operator has to put up the same schedule at both entrances."
+3. **"Keep both proposals open for a later investment decision."** `[flag: project1_held = true]`
+   ↳ > **Alexander Fontes:** "I'll keep the capital available. Planning will put the comparison in the dossier."
