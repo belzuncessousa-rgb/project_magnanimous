@@ -145,3 +145,25 @@
   /* stack follows the padding (padding % is of width; top % is of height, so 6.2% of width = 9.3% of height) */
   .dossier-manila .dossier-stack { top: calc(9.3% + 8px); left: 3.4%; right: calc(3.4% + 150px); }
 }
+
+/* Author 2026-11-28 16:42: no "1 / 1" counter. Page turns are ink arrows drawn at the paper's left and right edges;
+   the page number is printed on the paper, bottom right. Same for case, papers and manila. */
+.dossier-paper { position: relative; z-index: 1; grid-column: 1; grid-row: 1; display: grid; min-height: 0; }
+.dossier-paper > .dossier-sheet { grid-column: 1; grid-row: 1; min-height: 0; }
+.dossier-paper > .dossier-turn {
+  position: absolute; z-index: 2; top: 50%; width: 46px; height: 34px; margin-top: -17px; padding: 0; border: 0; border-radius: 0;
+  background: none; color: #24365f; opacity: .72; cursor: pointer; transition: opacity .15s, transform .15s;
+}
+.dossier-paper > .dossier-prev { left: 8px; }
+.dossier-paper > .dossier-next { right: 8px; }
+.dossier-paper > .dossier-turn svg { display: block; width: 100%; height: 100%; }
+.dossier-paper > .dossier-turn:hover, .dossier-paper > .dossier-turn:focus-visible { opacity: 1; outline: none; background: none; }
+.dossier-paper > .dossier-prev:hover, .dossier-paper > .dossier-prev:focus-visible { transform: translateX(-3px); }
+.dossier-paper > .dossier-next:hover, .dossier-paper > .dossier-next:focus-visible { transform: translateX(3px); }
+.dossier-paper > .dossier-turn[hidden] { display: none; }
+.dossier-paper > .dossier-folio {
+  position: absolute; z-index: 2; right: 26px; bottom: 16px; color: #5c5442; text-shadow: none;
+  font: italic 14px/1 'Source Serif 4', Georgia, serif; pointer-events: none;
+}
+.dossier-foot { justify-content: flex-end; }
+@media (max-width: 700px) { .dossier-paper { grid-row: 2; } }

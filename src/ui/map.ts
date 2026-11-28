@@ -58,9 +58,9 @@ const MAP_FRAMES = {
 } as const;
 const KUNASAI_ZOOM = 1.48;
 /** strategy-table-background.png: size and the inner edge of its painted glass display, in image pixels. */
-const DESK_ART = { file: 'strategy-table-background.png', w: 1672, h: 941, rail: 86, railX: 165, glass: { x0: 48, y0: 137, x1: 1123, y1: 791, r: 26 } } as const;
+const DESK_ART = { file: 'strategy-table-background.png', w: 1672, h: 941, rail: 86, railX: 165, brail: { y0: 842, y1: 941, xEnd: 1520 }, glass: { x0: 48, y0: 137, x1: 1123, y1: 791, r: 26 } } as const;
 /** Ultrawide desk (G-10, ChatGPT): used from 2.1:1 up, stretched to fill (≤ ~4 %) so no rail or glass is cropped. */
-const DESK_ART_WIDE = { file: 'strategy-table-background-ultrawide.png', w: 1881, h: 836, rail: 76, railX: 150, glass: { x0: 39, y0: 105, x1: 1004, y1: 705, r: 24 } } as const;
+const DESK_ART_WIDE = { file: 'strategy-table-background-ultrawide.png', w: 1881, h: 836, rail: 76, railX: 150, brail: { y0: 752, y1: 835, xEnd: 1745 }, glass: { x0: 39, y0: 105, x1: 1004, y1: 705, r: 24 } } as const;
 const WIDE_FROM = 2.1;
 /** public/map/sea-tile.png (1024×1024 px, painted by ChatGPT) in map units at the atlas painting's scale (1065 px ↔ 800 units). */
 const SEA_TILE = { w: 769, h: 769 } as const;
@@ -263,6 +263,14 @@ export class MapView {
     const rootStyle = document.documentElement.style;
     rootStyle.setProperty('--rail-x', `${Math.max(12, ox + art.railX * sx)}px`);
     rootStyle.setProperty('--rail-cy', `${railBottom - railTop >= 30 ? (railTop + railBottom) / 2 : 26}px`);
+    // Bottom leather rail (author 2026-11-28): End Turn is tooled into its right end like Menu and Actions on the top rail.
+    const bTop = oy + art.brail.y0 * sy;
+    const bBottom = Math.min(ch, oy + art.brail.y1 * sy);
+    const bEnd = Math.min(cw - 16, ox + art.brail.xEnd * sx);
+    const onRail = bBottom - bTop >= 30;
+    document.documentElement.toggleAttribute('data-brail', onRail);
+    rootStyle.setProperty('--brail-cy', `${(bTop + bBottom) / 2}px`);
+    rootStyle.setProperty('--brail-right', `${Math.max(16, cw - bEnd)}px`);
     requestAnimationFrame(() => this.fitTabletPreview());
   }
 

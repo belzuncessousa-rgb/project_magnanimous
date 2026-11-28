@@ -7,6 +7,7 @@ import { clear, h, initials, inlineMd, wait } from './dom';
 import { costText } from './format';
 import { dialoguePortraitPose, resolveDialogueStage, type DialoguePose } from './dialogue-stage';
 import { loadPortrait } from './portraits';
+import { SEATED_SCALE } from './portrait-scale';
 import { sound } from './audio';
 
 export interface VNHooks {
@@ -146,6 +147,8 @@ export class VNView {
       const source = rightSlotPortrait ?? stem;
       if (slot === this.right && !rightSlotPortrait) img.classList.add('mirror-inward');
       fig.querySelector('.silhouette')!.append(img);
+      const scale = SEATED_SCALE[source] ?? SEATED_SCALE[stem];
+      if (pose === 'seated' && scale) img.style.setProperty('--fig-scale', String(scale));
       loadPortrait(img, [source, who.portrait], (i) => fig.classList.add(i === 0 ? 'has-master' : 'has-img'));
     }
     slot.append(fig);

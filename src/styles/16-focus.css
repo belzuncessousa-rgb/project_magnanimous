@@ -15,7 +15,7 @@ button:focus-visible { filter: brightness(1.08); }
   .np-device-body { border-radius: 7px; }
   .np-footer { min-height: 19px; padding-top: 7px; }
   .np-home { padding: 1.25rem .7rem .9rem; }
-  .np-app-grid { grid-template-columns: repeat(2, 76px); gap: 17px 28px; padding: 15px 22px; border-radius: 18px; }
+  .np-app-grid { grid-template-columns: repeat(2, 76px); gap: 17px 28px; padding: 15px 22px; }
   .np-app-icon { width: 54px; height: 54px; border-radius: 15px; font-size: 25px; }
   .np-app-count { right: 4px; }
   .np-appbar { min-height: 46px; margin-bottom: .8rem; }

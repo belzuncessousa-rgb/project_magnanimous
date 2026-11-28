@@ -346,3 +346,9 @@
 .np-device-body { background: #050607; }
 .np-wrap { border-color: #23282b; }
 .np-screen:has(.np-home) { background: #082519; }
+
+/* Author 2026-11-28 16:42: no rectangle behind the apps — the icons sit directly on the wallpaper like a tablet's
+   home screen. (Square app-tile art and the Social identity are with ChatGPT.) */
+.np-app-grid { border: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.np-app-grid .np-app-icon img { filter: drop-shadow(0 4px 8px #0008); }
+.np-app-grid .np-app-icon-button > :not(.np-app-icon) { text-shadow: 0 1px 3px #000c; }
