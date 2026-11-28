@@ -5,7 +5,7 @@ kind: personal
 location: capital
 required: false
 scheduled: false
-when: "flag.amanda_lunch == 'agreed'"
+when: "flag.amanda_lunch == 'agreed' && turn == 3"
 portraits: [amanda]
 chapter: 7
 turn: 3
@@ -32,7 +32,7 @@ Amanda has found a table by the window. She has ordered tea for herself. When th
 
 When the meal is finished, the waiter brings the bill and leaves it between the cups.
 
-1. **"I'd like to do this again."** `[flag: amanda_lunch = attended]` `[flag: amanda_private_contact = true]` `[amanda loyalty +1]` `→ END`
+1. **"I'd like to do this again."** `[flag: amanda_lunch = attended]` `[flag: amanda_private_contact = true]` `[flag: amanda_lunch_again = true]` `[amanda loyalty +1]` `→ END`
    ? > **Amanda Troes:** "So would I. Let me know when you've got another afternoon."
 2. **"I'm glad we had lunch. I'll let you get back to your day."** `[flag: amanda_lunch = attended]` `→ END`
    ? Amanda gathers the menus and puts them back between the salt and the sugar.

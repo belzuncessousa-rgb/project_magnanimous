@@ -206,6 +206,42 @@ describe('first term', () => {
   });
 
   it.each([
+    [/send diary changes to you/i, /keep thursday free/i, 'meeting', 1],
+    [/leave the names and dates in writing/i, /give the clerks a contact/i, 'referral', 2],
+  ])('carries Amanda’s work instruction without setting up a private lunch (%s)', (instruction, choice, result, remainingTime) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 7;
+    game.state.turn = 2;
+    game.state.resources.PT = 2;
+    scene(game, 'personal-amanda-office', new RegExp(`tell me what you need|${instruction.source}`, 'i'));
+    expect(game.state.flags.amanda_lunch).toBeUndefined();
+    game.state.turn = 3;
+    expect(game.availableScenes().some(item => item.id === 'personal-amanda-diary')).toBe(true);
+    scene(game, 'personal-amanda-diary', choice);
+    expect(game.state.flags.amanda_diary_result).toBe(result);
+    expect(game.state.resources.PT).toBe(remainingTime);
+    expect(game.state.flags.amanda_private_contact).toBeUndefined();
+  });
+
+  it('remembers a missed private lunch when Amanda calls after the handover', () => {
+    const game = Game.newGame(content);
+    game.state.chapter = 7;
+    game.state.turn = 2;
+    game.state.flags.amanda_private_contact = true;
+    scene(game, 'personal-amanda-office', /see you outside the palace|july works/i);
+    expect(game.state.flags.amanda_lunch).toBe('agreed');
+    expect(game.state.flags.amanda_diary_instruction).toBeUndefined();
+    game.state.chapter = 8;
+    game.state.turn = 1;
+    game.startTurn();
+    expect(game.state.flags.amanda_lunch).toBe('missed');
+    game.state.flags.term_ending = 'handover';
+    scene(game, 'term-epilogue', /take amanda's call|yes. pick somewhere/i);
+    expect(game.state.flags.amanda_epilogue_plan).toBe('thursday');
+    expect(game.state.flags.amanda_lunch).toBe('missed');
+  });
+
+  it.each([
     [/check the dates with both|book the room/i, 3, 1],
     [/keep the offer open while/i, 2, 2],
     [/leave the accommodation as it is/i, 4, 2],

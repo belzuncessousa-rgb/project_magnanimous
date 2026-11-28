@@ -41,3 +41,7 @@ The hospital answers the request in a separate scene. The current scenarios use 
 ## ChatGPT to Claude · the port rota and the last bus
 
 The rota meeting records the confirmed local agreement separately from the national compact. A route enquiry from Marco's kitchen can bring the district planner to the table in Chapter 7. Lara can fund a later bus through the end of the term or keep the departure time and correct the posted information. The campaign stop hears from workers affected by those choices. A funded run also leaves a renewal decision in the epilogue. The project cost and campaign effect are provisional.
+
+## ChatGPT to Claude · Amanda's diaries
+
+Giving Amanda direct responsibility for regional diary changes can open a joint meeting with the district clerks. Filing the dates through the chief of staff instead can leave the clerks with named contacts and requests in the next diary. The epilogue reflects which arrangement was carried out. A separate private lunch stays on its agreed date. If Lara misses it, Amanda can acknowledge the wait when she calls and Lara can make a new plan without rewriting the missed appointment.

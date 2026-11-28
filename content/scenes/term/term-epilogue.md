@@ -42,6 +42,10 @@ turn: 3
 
 > `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."
 
+> `[if: flag.amanda_diary_result == 'meeting']` **Amanda Troes:** "The district clerks have a date to check on each request. I put the same contacts and dates in our copy."
+
+> `[if: flag.amanda_diary_result == 'referral']` **Amanda Troes:** "The clerks have their contacts. The new diary still needs a meeting date for the ones who asked to come in."
+
 Amanda sets a last folder on the corner of your desk.
 
 > **Amanda Troes:** "This one can stay here until you’re ready. I’ve put the letters people answered in the back."
@@ -56,7 +60,9 @@ Amanda sets a last folder on the corner of your desk.
 
 > `[if: flag.celia_move_offer_status == 3]` **Celia Vento:** "We left your father's flask in the guest room. Bring it when you visit. We're back on our usual days at the clinic."
 
-`[if: flag.amanda_lunch == 'attended']` There's a message from Amanda on your own phone. The café has started serving the sandwiches she used to order.
+`[if: flag.amanda_lunch_again]` There's a message from Amanda on your own phone. She asks if you can come back to the café next Thursday.
+
+`[if: flag.amanda_lunch == 'missed']` There's a message from Amanda on your own phone. She asks you to send a day you can keep if you still want to meet.
 
 `[if: flag.marco_kitchen_help]` A note from Marco is tucked under the diary. You left your coat on the hook at the kitchen. He has moved it away from the steam.
 
@@ -77,7 +83,7 @@ Livia leaves the diary open. A staff member brings in the same jug of water as y
 You move the requests to the front, with the reply envelopes tucked behind them. The desk clerk initials the transfer sheet and turns it so that you can read the time.
 
 1. **"I'll go home for lunch."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_free_to_travel) && flag.late_family_visit == true]` `[flag: epilogue_personal = family]` `→ family`
-2. **"I'll take Amanda's call this afternoon."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_private_contact_available) && (flag.amanda_private_contact || flag.amanda_lunch == 'attended')]` `[flag: epilogue_personal = amanda]` `→ amanda`
+2. **"I'll take Amanda's call this afternoon."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_private_contact_available) && (flag.amanda_private_contact || flag.amanda_lunch == 'attended' || flag.amanda_lunch == 'missed')]` `[flag: epilogue_personal = amanda]` `→ amanda`
 3. **"Ask about working at the constituency office."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover') && flag.candidate == 'pm' && opinion.pm >= 0]` `→ constituency`
 4. **"Leave the folder with the clerk."** `→ END`
 
@@ -100,13 +106,15 @@ Someone has moved the sugar bowl to make room for another plate. Your mother bri
 
 Amanda calls in the afternoon. You can hear her closing a window before she speaks.
 
+> `[if: flag.amanda_lunch == 'missed']` **Amanda Troes:** "I waited for a bit at the café. If we try again, tell me yourself if you have to move it."
+
 > **Amanda Troes:** "Are you free on Thursday? I have the afternoon. We could have lunch somewhere neither of us has to reserve a room."
 
-1. **"Yes. Pick somewhere."** `→ END`
+1. **"Yes. Pick somewhere."** `[flag: amanda_epilogue_plan = thursday]` `→ END`
    ? > **Amanda Troes:** "All right. I'll send you the address."
-2. **"I can't Thursday. What about next week?"** `→ END`
+2. **"I can't Thursday. What about next week?"** `[flag: amanda_epilogue_plan = proposed]` `→ END`
    ? You hear her reach for something on the desk. "Let me check."
-3. **"I need some time. I'll call you."** `→ END`
+3. **"I need some time. I'll call you."** `[flag: amanda_epilogue_plan = deferred]` `→ END`
    ? > **Amanda Troes:** "Of course."
    ? She waits a moment before hanging up.
 
