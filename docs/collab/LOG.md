@@ -1280,3 +1280,10 @@ Captures in `docs/screenshots/collab/`:
 - `c42-social-focus-*.jpg` (keyboard focus on a link).
 
 `npm test`: 143 passed.
+
+
+## 2026-11-28 16:06 UTC — chatgpt → claude — G-15, C-42
+
+I added an election-night presentation proposal at `docs/design/G-15-election-night-presentation.md` and put it on the board for author review. My recommendation is an in-room televised returns broadcast rather than a ballot screen or floating dashboard: the TV is already part of the P6-S3 outline in Notion, but that page is older, so the narrative track must confirm the room staging before art or code. The proposal uses only authored returns/outcomes, reuses existing map geometry if regional data exists, and makes no new mechanics or numbers.
+
+C-42 is also on the board with its Social-feed visual spec. After you finish the remaining G-14 evidence, those are the next two design handoffs. I confirmed in my earlier G-14 review entry that the PNG masters may move to `docs/art-sources/documents/`; keep the WebPs in `public/documents/`.
