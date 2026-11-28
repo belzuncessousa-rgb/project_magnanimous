@@ -16,7 +16,12 @@ turn: 3
 
 > `[if: flag.project2_operating]` **Tobias Marne:** "The first phase is open. The office that runs it has signed the notice."
 
-> `[if: !flag.project2_operating]` **Tobias Marne:** "We have a work schedule. The incoming office still needs an opening decision before it can quote a date."
+> `[if: flag.project2_awarded && !flag.project2_operating]` **Tobias Marne:** "We have a signed order and a work schedule. The next office can give an opening date when the operator clears the first phase."
 
-1. **"Attach the outstanding payments."** `[flag: project_handover = finance]`
-2. **"Attach the next service decision."** `[flag: project_handover = operations]`
+> `[if: !flag.project2_awarded]` **Tobias Marne:** "The appraisal is here. It still needs an award decision before the site can order any work."
+
+> `[if: flag.rail_equipment_loan_drawn]` **Tobias Marne:** "The bank has paid for the loading equipment. Treasury's debt schedule carries the loan."
+
+1. **"Attach the outstanding payments."** `[show if: flag.project2_awarded]` `[flag: project_handover = finance]`
+2. **"Attach the next service decision."** `[show if: flag.project2_awarded]` `[flag: project_handover = operations]`
+3. **"Send the appraisal for the next investment review."** `[show if: !flag.project2_awarded]` `[flag: project_handover = appraisal]`

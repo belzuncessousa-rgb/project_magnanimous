@@ -18,9 +18,9 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 > **Resident:** "Everyone who spoke last time talked about the route. I want to know which connection we can actually use."
 
-> `[if: flag.project1_operating == 4 && flag.rail_award_alignment == 'tapira']` **Producer:** "The new yard has the same charges posted by both gates. Is it your office or the state that takes a complaint if the operator ignores them?"
+> `[if: (flag.project1_operating == 4 || flag.project2_operating == 4) && flag.rail_award_alignment == 'tapira']` **Producer:** "The new yard has the same charges posted by both gates. Is it your office or the state that takes a complaint if the operator ignores them?"
 
-> `[if: flag.project1_operating == 4 && flag.rail_award_alignment == 'engineers']` **Producer:** "We can use the old yard again. The trucks from our village still have to take the long road to get there."
+> `[if: (flag.project1_operating == 4 || flag.project2_operating == 4) && flag.rail_award_alignment == 'engineers']` **Producer:** "We can use the old yard again. The trucks from our village still have to take the long road to get there."
 
 > `[if: flag.great_project == 4 && flag.project1_held && flag.project2_operating != 4]` **Producer:** "Planning gave us two maps. The lorries are still leaving from the same place."
 

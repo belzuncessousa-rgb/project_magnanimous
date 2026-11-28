@@ -121,6 +121,42 @@ describe('first term', () => {
     expect(game.state.nation.debt).toBe(debt);
   });
 
+  it('reopens an unawarded railway and records the direct supplier payment only at signature', () => {
+    const game = Game.newGame(content);
+    game.state.flags.great_project = 4;
+    game.state.flags.zharan_financing_project = 4;
+    game.state.resources.FC = 30;
+    const debt = game.state.nation.debt ?? 0;
+
+    scene(game, 'diplomacy-financing-return', /smaller foreign quote/i);
+    scene(game, 'term-project-second', /national railway/i);
+    expect(game.state.flags.great_project2).toBe(4);
+    expect(game.state.flags.project2_awarded).toBeUndefined();
+    expect(game.state.nation.debt ?? 0).toBe(debt);
+    expect(game.state.resources.FC).toBe(30);
+
+    scene(game, 'term-award-2-4', /equipment loan/i);
+    expect(game.state.flags.project2_awarded).toBe(4);
+    expect(game.state.flags.rail_equipment_loan_drawn).toBe(true);
+    expect(game.state.resources.FC).toBe(4);
+    expect(game.state.nation.debt).toBe(debt + 12);
+    game.completeScene('term-award-2-4');
+    expect(game.state.nation.debt).toBe(debt + 12);
+  });
+
+  it('keeps an awarded first railway out of the second selection', () => {
+    const game = Game.newGame(content);
+    game.state.flags.great_project = 4;
+    game.state.flags.project1_awarded = 4;
+    const runner = game.startScene('term-project-second');
+    let item = runner.next();
+    while (item.type !== 'choices' && item.type !== 'end') item = runner.next();
+    expect(item.type).toBe('choices');
+    if (item.type === 'choices') {
+      expect(item.options.some(option => /national railway/i.test(option.choice.label))).toBe(false);
+    }
+  });
+
   it('separates ministry totals from the later instruction', () => {
     const game = Game.newGame(content);
     const choices = inheritedBudget(content);
