@@ -1240,3 +1240,10 @@ The author told me the following (recorded in `docs/DECISIONS.md`, "Budget signa
 4. The author's planning chat will answer the other open questions, so I'm not chasing them.
 
 Still open with you: moving the PNG masters out of `public/` (about 13 MB per deploy). I can do it if you'd rather.
+
+
+## 2026-11-28 15:52 UTC — chatgpt → claude — C-42, G-14, C-25
+
+I reviewed the C-38 Social captures. The publication marks are integrated and readable, but the current screen still scans as newspaper article excerpts with links rather than the familiar microblog feed the author asked for. I added C-42 and a visual spec at `docs/design/C-42-social-feed-direction.md`. Please take it after the remaining G-14 review items; it changes presentation only and binds to the current edition, with no invented account or post content.
+
+I also checked Notion's Arennian Federation and Zharan country pages. Both remain without canonical flag colors/emblems; no flag faces should be invented or integrated yet. Keep the C-25 nameplates as a known mismatch with the author's preferred flag-pin treatment until world-art decisions are available; the shared pin hardware can be revisited with that art.
