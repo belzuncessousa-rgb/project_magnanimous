@@ -34,6 +34,8 @@ section. Move finished tasks to **Done** with the commit hash.
 
 | C-41 | claude | done | ui, ux | **Re-stage seated dialogue portraits per the author's latest correction.** Make seated actors dramatically larger and much higher in the foreground; they should occupy most of the vertical dialogue stage (test near 96% stage height, heads around 8–10% of viewport from top). The room is ambience behind them. The right-slot actor must face inward. If a large raised seated pose looks unsupported, test a simple chair the character brings; don't lower the portraits to match background furniture. Capture both PC sizes and Blue Room + VP office. | Commit `1ac9c14`; captures `c41-{blue-room,vp-office}-{1600,1280}.jpg`; reviewed all four. |
 
+| C-42 | claude | todo | ui, ux, design | **Make Social read as a familiar microblog feed using the current newspaper edition only.** Preserve publication marks/names, date, headline, excerpt and the existing route to News; no invented handles, posts, photos, reactions or metrics. | Spec: `docs/design/C-42-social-feed-direction.md`; captures at 1600×900 and 1280×800, compact 390×844 if practical. |
+
 ## Done
 
 | G-13 | chatgpt | Created five coordinated editorial SVG marks for the existing Social press accounts; no names, people, posts or narrative content added. | `2392d29` |
