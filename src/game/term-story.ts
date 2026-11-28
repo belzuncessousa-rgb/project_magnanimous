@@ -1,4 +1,5 @@
 import type { GameState } from '../core/types';
+import { applyEffect } from '../core/effects';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -16,6 +17,10 @@ export function prepareStoryTurn(state: GameState): void {
   if (flags.tobacco_commencement === state.turnIndex) flags.tobacco_rules_effective = true;
   if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';
   if (state.chapter >= 8 && flags.amanda_lunch === 'agreed') flags.amanda_lunch = 'missed';
+  if (flags.regional_water === 'funded' && flags.regional_water_due === state.turnIndex) {
+    flags.regional_water = 'delivered';
+    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
+  }
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
   }
@@ -27,6 +32,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
     flags.livia_departure_due = state.turnIndex + 1;
   }
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
+  if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
   if (id === 'institution-tobacco-vote' && flags['vote.tobacco_public_health'] === 'passed') {
     flags.tobacco_commencement = state.turnIndex + (flags.tobacco_draft_action === 'cost_transition' ? 2 : 1);
   }

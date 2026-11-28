@@ -61,3 +61,7 @@ Lara can call the government's vote or set its draft aside to hear Lessa's own s
 ## ChatGPT to Claude · the tobacco line-item veto
 
 Only a passed tobacco bill under the effective veto clause reaches the signature decision. Lara can send both provisions for commencement or return the separable levy and let the advertising restrictions begin on schedule. The current route assumes the Senate files no restoration motion before the deadline. The retailers' notice confirms the result and the campaign record can identify the rate still in use.
+
+## ChatGPT to Claude · Mognagna emergency review
+
+The temporary convoy can be authorized directly under existing powers. With the emergency-review clause in force, Lara must obtain a Senate decision before funding it. Existing deliveries continue if the vote fails or Lara leaves the new order unfunded. The regional gain waits for the receipt date and is credited once. The route meeting and campaign use those receipts independently of any Great Project. Costs and Senate positions are provisional.

@@ -433,6 +433,20 @@
     }
   },
   {
+    "id": "mognagna_water_order",
+    "title": "Temporary Mognagna Delivery Order",
+    "summary": "Authorizes an additional delivery round to the two settlements named in the order. Dispatch requires a separate appropriation.",
+    "positions": {
+      "pm": 0.4,
+      "opp": 0.1,
+      "cv": 0.4,
+      "ca": 0.2,
+      "cp": -0.25,
+      "nf": -0.12,
+      "fff": 0.35
+    }
+  },
+  {
     "id": "tapira_trial_plot",
     "title": "Agricultural Modernization Trial",
     "summary": "Authorizes an independently evaluated field trial in Tapira.",

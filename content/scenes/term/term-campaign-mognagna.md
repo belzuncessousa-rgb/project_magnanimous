@@ -18,6 +18,10 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > **Resident:** "The office sent us a notice. Will it answer the families who are still waiting?"
 
+> `[if: flag.regional_water == 'delivered']` **Resident:** "We signed for the temporary trucks. We need to know who owns the regular route once the next dry season starts."
+
+> `[if: flag.regional_water == 'review_failed']` **Resident:** "Our stop was in the order that went to the Senate. We're still on the list of places the ordinary trucks miss."
+
 1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 3 || flag.project2_operating == 3]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 5]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`

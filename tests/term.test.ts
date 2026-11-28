@@ -372,6 +372,36 @@ describe('first term', () => {
     expect(state.flags.tobacco_rules_effective).toBe(party === 'pm' ? true : undefined);
   });
 
+  it.each([
+    [false, 'pm', /authorize the temporary delivery/i, 'funded', 10],
+    [true, 'pm', /send the temporary delivery|fund the delivery order/i, 'funded', 10],
+    [true, 'pm', /send the temporary delivery|keep the convoy on the list/i, 'held', 20],
+    [true, 'cp', /send the temporary delivery|keep the current deliveries/i, 'review_failed', 20],
+  ])('requires the effective Senate review and credits water delivery when it arrives (%s, %s, %s)', (review, party, choice, result, cash) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.resources.FC = 20;
+    state.flags.pec_emergency = 'review';
+    if (review) state.flags['constitution.emergency'] = 'review';
+    for (const actor of Object.values(state.actors)) {
+      if (actor.kind === 'party') actor.seats = actor.id === party ? 100 : 0;
+    }
+    const region = state.regions.mognagna!;
+    const livingBefore = region.col;
+    scene(game, 'term-regional-water', choice);
+    expect(state.flags['vote.mognagna_water_order']).toBe(review ? (party === 'pm' ? 'passed' : 'failed') : undefined);
+    expect(state.flags.regional_water).toBe(result);
+    expect(state.resources.FC).toBe(cash);
+    expect(region.col).toBe(livingBefore);
+
+    state.turnIndex++;
+    game.startTurn();
+    expect(state.flags.regional_water).toBe(result === 'funded' ? 'delivered' : result);
+    expect(region.col).toBe(livingBefore + (result === 'funded' ? 2 : 0));
+    game.startTurn();
+    expect(region.col).toBe(livingBefore + (result === 'funded' ? 2 : 0));
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;

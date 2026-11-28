@@ -17,6 +17,10 @@ The municipal engineer waits by the window while a clerk hands out copies of the
 
 > **Engineer:** “The first copy is ours. The drivers have been using the second one.”
 
+> `[if: flag.regional_water == 'delivered']` **Engineer:** "The temporary trucks have finished their round. Both settlements signed their receipts. These sheets are for the regular route that still has to run."
+
+> `[if: flag.regional_water == 'review_failed']` **Engineer:** "The temporary order stayed at the Senate. The trucks on today's sheet are the ones we already had authority to send."
+
 > **Lara:** “Who added the two stops?”
 
 > **Representative:** “They asked the estate office. The people there know which houses have been waiting.”
