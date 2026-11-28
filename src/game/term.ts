@@ -115,10 +115,14 @@ export function recordTermDecision(state: GameState, id: string): void {
     state.flags.pec_passed = true;
     state.flags.pec_due = state.turnIndex + 1;
   }
+  if (id === 'term-pec-vote' && state.flags['vote.term_lessa'] === 'passed') {
+    state.flags.lessa_motion_due = state.turnIndex + 1;
+  }
 }
 
 export function advanceTermRecords(state: GameState): void {
   const flags = state.flags;
+  if (flags.lessa_motion_due === state.turnIndex) flags['constitution.representation'] = 'population';
   if (flags.pec_due === state.turnIndex) {
     flags.pec_electoral_effective = flags.pec_electoral_proposed === true;
     for (const key of ['representation', 'authority', 'finance', 'veto', 'emergency', 'immunity']) {

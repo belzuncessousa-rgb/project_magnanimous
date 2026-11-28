@@ -16,7 +16,7 @@ turn: 1
 
 > **Augusta Lessa:** "The seat figures are on top. The delegations have brought their questions about money and authority separately. Which page do you want them to take home?"
 
-1. **"Keep the Senate’s state shares equal."** `[flag: pec_representation = equal]`
+1. **"Keep the current distribution of Senate seats."** `[flag: pec_representation = equal]`
 2. **"Weight the Senate by population."** `[flag: pec_representation = population]`
 3. **"Weight the Senate by GDP."** `[flag: pec_representation = output]`
 4. **"Leave the government out of Lessa’s motion."** `[flag: pec_representation = independent]` `→ end`
@@ -27,7 +27,7 @@ turn: 1
 
 1. **"Take up local powers and state finance."** `→ finance`
 2. **"Take up presidential powers and investigation."** `→ powers`
-3. **"Put the presidential count in the package."** `[show if: flag.reform_stance == 3 || approval@tekoku < 45]` `→ electoral`
+3. **"Consider an equal vote for each state in the presidential count."** `[show if: flag.pec_representation == 'equal' && (flag.reform_stance == 3 || approval@tekoku < 45)]` `→ electoral`
 4. **"File this draft."** `[flag: pec_ready = true]` `→ end`
 
 ## finance

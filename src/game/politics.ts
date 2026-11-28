@@ -164,9 +164,10 @@ export function projectVote(state: GameState, bill: Bill, deals: Record<string, 
   }
   parties.sort((x, y) => y.seats - x.seats);
   const yes = yesSeats(parties);
-  const required = bill.id === 'term_pec' ? 60 : VOTE.majority;
+  const constitutional = bill.id === 'term_pec' || bill.id === 'term_lessa';
+  const required = constitutional ? 60 : VOTE.majority;
   const outlook = yes >= required + 5 ? 'Likely to pass' : yes >= required ? 'On a knife edge' :
-    bill.id !== 'term_pec' && yes >= VOTE.wateredFrom ? 'Short - they may water it down' : 'Likely to fail';
+    !constitutional && yes >= VOTE.wateredFrom ? 'Short - they may water it down' : 'Likely to fail';
   return { parties, yes, outlook };
 }
 
@@ -202,7 +203,8 @@ export function resolveVote(state: GameState, bill: Bill, deals: Record<string, 
     for (const [k, v] of Object.entries(d.flags ?? {})) state.flags[k] = v;
     for (const k of d.increments ?? []) state.flags[k] = (Number(state.flags[k]) || 0) + 1;
   }
-  const result: VoteResult = bill.id === 'term_pec' ? (yes >= 60 ? 'passed' : 'failed') :
+  const constitutional = bill.id === 'term_pec' || bill.id === 'term_lessa';
+  const result: VoteResult = constitutional ? (yes >= 60 ? 'passed' : 'failed') :
     yes >= VOTE.majority ? 'passed' : yes >= VOTE.wateredFrom ? 'watered' : 'failed';
   state.flags[`vote.${bill.id}`] = result;
   state.flags[`vote.${bill.id}.margin`] = yes - 50;

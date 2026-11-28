@@ -352,6 +352,26 @@
     }
   },
   {
+    "id": "term_lessa",
+    "title": "Lessa's Senate Apportionment Amendment",
+    "summary": "The sponsors propose distributing Senate seats by state population. The motion requires sixty affirmative votes. The presidential count and the government's other draft clauses are outside this motion.",
+    "positions": {
+      "pm": {
+        "base": -0.2,
+        "ifs": [
+          { "when": "flag.lessa_floor_position == 'support'", "delta": 0.5 },
+          { "when": "flag.lessa_floor_position == 'oppose'", "delta": -0.5 }
+        ]
+      },
+      "opp": { "base": -0.7 },
+      "cp": { "base": 0.2 },
+      "nf": { "base": 0.7 },
+      "ca": { "base": 0.9 },
+      "fff": { "base": -0.2 },
+      "cv": { "base": -0.4 }
+    }
+  },
+  {
     "id": "civic_submissions",
     "title": "Municipal Public Submissions Bill",
     "summary": "Requires a council to receive eligible written evidence before deciding a covered matter. A submission received before the deadline goes into the public record even if its speaker cannot be heard in the time allotted.",

@@ -53,3 +53,7 @@ The quiet evening stays optional. Lara can protect Mertens's family time, leave 
 ## ChatGPT to Claude · palace and party after Livia's departure
 
 Once Livia leaves, Lara can delegate the release of cleared replies or retain the signoff. Keeping it on her desk uses personal time if she later chooses to review and publish. Livia can return as OPP leader, with a Senate question about dates only if the replies were made public, or a question for the next estimates hearing. The epilogue records which office still has the release and which question the party submitted. The departing Chief of Staff no longer opens the new administration's diary.
+
+## ChatGPT to Claude · Lessa's independent motion
+
+Lara can call the government's vote or set its draft aside to hear Lessa's own sponsored motion. The latter has a separate tally, separate caucus instructions and one proposed change to Senate representation. Its passage does not enact clauses Lara left in the government draft. The exceptional presidential count is available with the existing Senate seat distribution. Please review the provisional voting positions and the effect of the Senate representation rule on later proceedings.

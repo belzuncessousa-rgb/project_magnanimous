@@ -14,8 +14,20 @@ turn: 1
 
 ## opening
 
-> **Livia Harvan:** "The clerk has one version. The Senate votes on the complete text."
+> `[if: flag.pec_ready]` **Livia Harvan:** "The clerk has the government's text. The Senate votes on that package as a whole."
+
+> `[if: !flag.pec_ready]` **Livia Harvan:** "The government has no text on the order paper."
+
+> `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "The sponsors kept the change to the Senate seat count. The transfers and presidential clauses stayed with the government papers."
 
 1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]`
-2. **"Let Lessa take her own text to the floor."** `[show if: flag.pec_representation == 'independent']` `[flag: pec_representation = population]` `[vote: term_pec]`
+2. **"Hear Lessa's motion if the government sets its draft aside."** `[show if: flag.pec_representation == 'independent' || flag.lessa_met || done.p1-lessa-visit]` `[flag: pec_withdrawn = true]` `→ lessa`
 3. **"Let the current rules stand."** `[flag: pec_withdrawn = true]`
+
+## lessa
+
+> **Augusta Lessa:** "The clerk accepted our sponsors' signatures. This motion would distribute Senate seats by population. The presidential count stays as it is."
+
+1. **"Ask our bench to support the sponsors' motion."** `[flag: lessa_floor_position = support]` `[vote: term_lessa]`
+2. **"Leave our bench free to vote on her text."** `[flag: lessa_floor_position = free]` `[vote: term_lessa]`
+3. **"Tell the clerk we oppose the motion."** `[flag: lessa_floor_position = oppose]` `[vote: term_lessa]`

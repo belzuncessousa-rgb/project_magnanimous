@@ -9,7 +9,7 @@ import { recordStoryCrises } from '../src/game/term-story';
 
 const content = loadContent();
 
-function scene(game: Game, id: string, prefer: RegExp) {
+function scene(game: Game, id: string, prefer: RegExp | ((label: string) => boolean)) {
   const runner = game.startScene(id);
   for (let step = 0; step < 5_000; step++) {
     const item = runner.next();
@@ -20,7 +20,7 @@ function scene(game: Game, id: string, prefer: RegExp) {
     }
     if (item.type === 'choices') {
       const choices = item.options.filter(option => option.affordable && !option.locked);
-      const chosen = choices.find(option => prefer.test(option.choice.label))
+      const chosen = choices.find(option => typeof prefer === 'function' ? prefer(option.choice.label) : prefer.test(option.choice.label))
         ?? choices.find(option => /finish|enough|leave|return|continue|keep|ready|file this/i.test(option.choice.label))
         ?? choices[0];
       expect(chosen, id + ':' + runner.currentBeat).toBeDefined();
@@ -308,6 +308,45 @@ describe('first term', () => {
     expect(game.state.flags['initiative.public_health']).toBe(true);
     choices.health = { tier: 'cut' };
     expect(commitMinistryTotals(game.state, content, choices, true)).toBe(false);
+  });
+
+  it.each([
+    ['ca', 'passed'],
+    ['opp', 'failed'],
+  ])('votes on Lessa’s independent text without carrying over package clauses (%s)', (controllingParty, result) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.flags.pec_ready = true;
+    state.flags.lessa_met = true;
+    state.flags.pec_finance = 'retention';
+    state.flags.pec_electoral_proposed = true;
+    for (const actor of Object.values(state.actors)) {
+      if (actor.kind === 'party') actor.seats = actor.id === controllingParty ? 100 : 0;
+    }
+
+    scene(game, 'term-pec-vote', /hear lessa's motion|support the sponsors/i);
+    expect(state.flags['vote.term_lessa']).toBe(result);
+    expect(state.flags['vote.term_pec']).toBeUndefined();
+    expect(state.flags.pec_withdrawn).toBe(true);
+    expect(state.flags['constitution.representation']).toBeUndefined();
+    state.turnIndex++;
+    advanceTermRecords(state);
+    expect(state.flags['constitution.representation']).toBe(result === 'passed' ? 'population' : undefined);
+    expect(state.flags['constitution.finance']).toBeUndefined();
+    expect(state.flags.pec_electoral_effective).toBeUndefined();
+  });
+
+  it.each([
+    [/keep the current distribution/i, 'equal', true],
+    [/weight the senate by population/i, 'population', undefined],
+  ])('offers the exceptional presidential count only while retaining the Senate distribution (%s)', (representation, result, presidential) => {
+    const game = Game.newGame(content);
+    game.state.flags.reform_stance = 3;
+    scene(game, 'term-pec-draft', label => representation.test(label) ||
+      /include equal state votes|file this draft/i.test(label) ||
+      (game.state.flags.pec_electoral_proposed === undefined && /consider an equal vote/i.test(label)));
+    expect(game.state.flags.pec_representation).toBe(result);
+    expect(game.state.flags.pec_electoral_proposed).toBe(presidential);
   });
 
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
