@@ -433,6 +433,20 @@
     }
   },
   {
+    "id": "avros_records_permission",
+    "title": "Permission for the Avros Records Notice",
+    "summary": "Authorizes a compulsory notice for the specific correspondence listed in the sealed referral. The motion concerns access to records.",
+    "positions": {
+      "pm": -0.35,
+      "opp": -0.2,
+      "ca": 0.6,
+      "cv": 0.45,
+      "cp": 0.15,
+      "nf": 0.1,
+      "fff": 0.25
+    }
+  },
+  {
     "id": "mognagna_water_order",
     "title": "Temporary Mognagna Delivery Order",
     "summary": "Authorizes an additional delivery round to the two settlements named in the order. Dispatch requires a separate appropriation.",

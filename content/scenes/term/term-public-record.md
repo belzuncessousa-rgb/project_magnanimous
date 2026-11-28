@@ -21,6 +21,8 @@ turn: 1
 
 > `[if: flag.tobacco_signature == 'levy_returned' && flag.tobacco_rules_effective]` **Livia Harvan:** "Health has the advertising notice. Treasury is still collecting at the old rate."
 
+> `[if: flag.avros_notice_public]` **Livia Harvan:** "The press office has the registrar's statement about the stayed notice. Any further disclosure goes through the referral office."
+
 > `[if: flag.mertens_petition_result == 'public_register']` **Livia Harvan:** "I can give the press the reference for the Senate reply. The offices have their own list of the cases still open."
 
 > `[if: flag.mertens_petition_result == 'district_contacts']` **Livia Harvan:** "I put the districts' contacts with the case list. The named offices can receive those requests when the next diary opens."

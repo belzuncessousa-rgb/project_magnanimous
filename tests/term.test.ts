@@ -350,6 +350,23 @@ describe('first term', () => {
   });
 
   it.each([
+    [/call the vote/i, 'passed'],
+    [/let the current rules stand/i, undefined],
+  ])('ends the scene when Lara votes on the package or lets it lapse (%s)', (choice, result) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.flags.lessa_met = true;
+    state.flags.pec_ready = true;
+    state.flags.pec_representation = 'population';
+    for (const actor of Object.values(state.actors)) {
+      if (actor.kind === 'party') actor.seats = actor.id === 'ca' ? 100 : 0;
+    }
+    scene(game, 'term-pec-vote', choice);
+    expect(state.flags['vote.term_pec']).toBe(result);
+    expect(state.flags['vote.term_lessa']).toBeUndefined();
+  });
+
+  it.each([
     [true, 'pm', /return the levy/i, 'levy_returned'],
     [true, 'pm', /send the approved text/i, 'approved'],
     [false, 'pm', /return the levy/i, undefined],
@@ -400,6 +417,28 @@ describe('first term', () => {
     expect(region.col).toBe(livingBefore + (result === 'funded' ? 2 : 0));
     game.startTurn();
     expect(region.col).toBe(livingBefore + (result === 'funded' ? 2 : 0));
+  });
+
+  it.each([
+    [false, 'ca', /ask the senate/i, undefined],
+    [true, 'ca', /ask the senate|give the receiving office/i, 'authorized'],
+    [true, 'pm', /ask the senate|file the ruling/i, 'refused'],
+    [true, 'ca', /give the press the procedural status/i, 'stayed'],
+  ])('applies Senate protection only to the compulsory records notice (%s, %s, %s)', (effective, party, choice, result) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.flags.pec_immunity = 'senate';
+    if (effective) state.flags['constitution.immunity'] = 'senate';
+    state.flags.accountant_review = 'referral';
+    state.flags.crisis_avros = true;
+    for (const actor of Object.values(state.actors)) {
+      if (actor.kind === 'party') actor.seats = actor.id === party ? 100 : 0;
+    }
+    scene(game, 'institution-registrar', new RegExp(`read counsel's ruling|${choice.source}`, 'i'));
+    expect(state.flags.avros_notice_status).toBe(result);
+    expect(state.flags.avros_notice_public).toBe(result === 'stayed' ? true : undefined);
+    expect(state.flags.avros_charged).toBeUndefined();
+    expect(state.flags.hearing_requested).toBeUndefined();
   });
 
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {

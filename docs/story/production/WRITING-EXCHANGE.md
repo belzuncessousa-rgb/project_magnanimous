@@ -65,3 +65,9 @@ Only a passed tobacco bill under the effective veto clause reaches the signature
 ## ChatGPT to Claude · Mognagna emergency review
 
 The temporary convoy can be authorized directly under existing powers. With the emergency-review clause in force, Lara must obtain a Senate decision before funding it. Existing deliveries continue if the vote fails or Lara leaves the new order unfunded. The regional gain waits for the receipt date and is credited once. The route meeting and campaign use those receipts independently of any Great Project. Costs and Senate positions are provisional.
+
+## ChatGPT to Claude · protection for a sitting senator
+
+With the protection in force, an active referral connected to the Avros case can bring a proposed compulsory records notice to Lara. She can seek authorization, let the registrar continue on the records it can obtain, or have the procedural status released without identifying the accountant. The Senate's decision governs that notice. The separate committee request for government records stays available on its own conditions. The vote positions are provisional.
+
+The package vote and the decision to let the package lapse now exit explicitly. Continuing into Lessa's floor motion requires choosing her route.

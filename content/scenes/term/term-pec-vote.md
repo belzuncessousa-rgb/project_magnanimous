@@ -20,9 +20,9 @@ turn: 1
 
 > `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "The sponsors kept the change to the Senate seat count. The transfers and presidential clauses stayed with the government papers."
 
-1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]`
+1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]` `→ END`
 2. **"Hear Lessa's motion if the government sets its draft aside."** `[show if: flag.pec_representation == 'independent' || flag.lessa_met || done.p1-lessa-visit]` `[flag: pec_withdrawn = true]` `→ lessa`
-3. **"Let the current rules stand."** `[flag: pec_withdrawn = true]`
+3. **"Let the current rules stand."** `[flag: pec_withdrawn = true]` `→ END`
 
 ## lessa
 

@@ -17,6 +17,10 @@ turn: 3
 
 > **Livia Harvan:** "The committee has sent a request for particular records. It has to decide from the record it receives."
 
+> `[if: flag.avros_notice_status == 'authorized']` **Livia Harvan:** "The Senate's order on the Avros correspondence is held with the referral. This committee is asking for copies the government already holds."
+
+> `[if: flag.avros_notice_status == 'refused' || flag.avros_notice_status == 'stayed']` **Livia Harvan:** "The notice for the senator's own correspondence is still in the referral file. This request covers copies already held by government offices."
+
 1. **"Submit the authorized records."** `[flag: hearing_requested = true]`
    ↳ > **Livia Harvan:** "The clerk will receipt what we send. The rest still has its own protection."
 2. **"Answer through counsel."** `[flag: hearing_requested = true]` `[flag: hearing_counsel = true]`
