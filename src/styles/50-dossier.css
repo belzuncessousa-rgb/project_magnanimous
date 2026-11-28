@@ -137,3 +137,11 @@
 .dossier-case .dossier-cover::after { display: none; }
 .dossier-manila .dossier-cover { background: center / 100% 100% no-repeat url('/documents/project-folder-open.webp'); box-shadow: none; filter: drop-shadow(0 26px 40px #020907b0); }
 .dossier-case .dossier-sheet, .dossier-manila .dossier-sheet { background: #fbf8ee center / cover url('/documents/paper-texture.webp'); }
+
+/* G-14 review: the open manila folder keeps the art's natural 3:2 ratio on PC instead of stretching to the case box. */
+@media (min-width: 701px) {
+  .dossier-manila .dossier-object { width: min(1170px, 94vw, calc(90dvh * 1.5)); height: auto; aspect-ratio: 3 / 2; padding: 6.2% 3.4% 2.2% 3.4%; }
+  .dossier-manila .dossier-cover { background-size: 100% 100%; }
+  /* stack follows the padding (padding % is of width; top % is of height, so 6.2% of width = 9.3% of height) */
+  .dossier-manila .dossier-stack { top: calc(9.3% + 8px); left: 3.4%; right: calc(3.4% + 150px); }
+}

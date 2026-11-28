@@ -16,7 +16,8 @@
   transform: translateX(-50%); object-fit: contain;
 }
 .vn .portrait .has-master .silhouette img.mirror-inward { transform: translateX(-50%) scaleX(-1); }
-/* C-41 (reopened 2026-11-28): seated figures scaled against the whole viewport. The head line stays where it was
-   (~6% below the top bar); the figure grows ~19% and the lower body crops off the bottom of the screen. */
-.vn .portrait[data-pose="seated"] .has-master .silhouette img { height: 112%; bottom: -18%; }
+/* C-41 (reopened twice, 2026-11-28): seated figures placed against the whole viewport. Masters are cropped at the
+   crown, so the image top IS the head line: pin it at 6.5% of the viewport (the silhouette box starts 54px down) and
+   let the lower body crop off the bottom of the screen. */
+.vn .portrait[data-pose="seated"] .has-master .silhouette img { top: calc(6.5vh - 54px); bottom: auto; height: 118%; }
 .vn .portrait[data-pose="standing"] .has-master .silhouette img { height: 94%; }
