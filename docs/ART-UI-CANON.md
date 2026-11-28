@@ -99,7 +99,7 @@ Backgrounds: public/backgrounds/<background-id>.webp. Character masters: public/
 - Full implementation brief: `docs/design/G-11-offmap-flag-tokens-and-country-labels.md`.
 
 ## Seated dialogue portraits — FINAL (author, confirmed to Claude at ~02:40 and ~03:45 UTC; reiterated in this chat after his 03:50 UTC log entry on 2026-11-28; exact chat timestamp unavailable)
-- Seated figures stay BIG and HIGH in the foreground slots (heads in the upper third). The room is backdrop. Do NOT lower them.
-- The right-slot figure always faces inward. No matching chairs or room overlays; if ever needed, characters bring their own chair.
+- Seated figures stay BIG and HIGH in the foreground slots and should occupy most of the dialogue stage height; test near 96% of stage height, with heads around 8–10% down from the viewport top. The room is ambience behind them. Do NOT lower the portraits to match background furniture.
+- The right-slot figure always faces inward. Matching room chairs and overlays are unnecessary. If a raised seated pose needs support, a simple chair belonging to that character is acceptable; do not let it reduce the figure's size or height.
 - The author's latest wording emphasized putting them “way, way upper” and keeping the right-hand side mirrored toward the centre. Any earlier “lower seated figures” note elsewhere is superseded.
 
