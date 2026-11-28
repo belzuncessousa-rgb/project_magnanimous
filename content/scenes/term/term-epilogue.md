@@ -46,6 +46,8 @@ turn: 3
 
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
+> `[if: flag.arenza_customs_operating]` **Celeste Aroun:** "Both customs offices have begun publishing the waiting times. The next office has the reporting calendar and the contact for corrections."
+
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
 
 > `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."

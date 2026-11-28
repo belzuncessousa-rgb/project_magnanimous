@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadContent } from '../src/content/loader';
 import { validateContent } from '../src/content/validate';
 import { Game } from '../src/game/game';
@@ -487,6 +487,49 @@ describe('first term', () => {
     if (effective) game.state.flags['constitution.finance'] = 'equalization';
     scene(game, 'term-final-forecast', /send the protected payment schedule/i);
     expect(game.state.flags.equalization_schedule_shared).toBe(effective ? true : undefined);
+  });
+
+  it.each([
+    [0.1, 'arguedas', 'wait'],
+    [0.9, 'leiva', 'public'],
+  ])('keeps Arenza’s certified result separate from installation and the commission (%s)', (roll, winner, reply) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.flags.arenza_terms = 'signed';
+    state.flags.arenza_commission_reply = reply;
+    state.chapter = 7;
+    state.turn = 1;
+    const random = vi.spyOn(Math, 'random').mockReturnValue(roll);
+    try {
+      game.startTurn();
+      expect(state.flags.arenza_election_certified).toBe(winner);
+      expect(state.flags.arenza_government).toBeUndefined();
+      expect(game.availableScenes().some(item => item.id === 'diplomacy-arenza-delegation')).toBe(false);
+      random.mockReturnValue(1 - roll);
+      state.turn = 2;
+      game.startTurn();
+    } finally {
+      random.mockRestore();
+    }
+    expect(state.flags.arenza_government).toBe(winner);
+    expect(state.flags.arenza_terms).toBe('signed');
+    expect(game.availableScenes().some(item => item.id === 'diplomacy-arenza-delegation')).toBe(true);
+    scene(game, 'diplomacy-arenza-delegation', /ask for a proposal/i);
+    state.turn = 3;
+    expect(game.availableScenes().some(item => item.id === 'diplomacy-arenza-customs')).toBe(winner === 'arguedas');
+  });
+
+  it('starts the customs pilot only after both signatures and the reporting date', () => {
+    const game = Game.newGame(content);
+    game.state.flags.arenza_government = 'arguedas';
+    game.state.flags.arenza_terms = 'signed';
+    game.state.flags.arenza_delegation_reply = 'customs_request';
+    scene(game, 'diplomacy-arenza-customs', /sign the waiting-time pilot/i);
+    expect(game.state.flags.arenza_customs_signed).toBe(true);
+    expect(game.state.flags.arenza_customs_operating).toBeUndefined();
+    game.state.turnIndex++;
+    game.startTurn();
+    expect(game.state.flags.arenza_customs_operating).toBe(true);
   });
 
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {

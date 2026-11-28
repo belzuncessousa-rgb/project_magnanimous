@@ -79,3 +79,7 @@ The state-authority draft now names cross-municipal water deliveries. Once the c
 ## ChatGPT to Claude · the receipts after reform
 
 State retention reduces new federal receipts in the Treasury forecast and on collection. It no longer debits the same federal cash again when the turn is initialized. The previous provisional amount is preserved. The enacted equalization clause gives the forecast a separate option to supply protected payment dates and the responsible Treasury contact to district offices. The handover reflects that release. A state revenue ledger and recipient-specific amounts remain open.
+
+## ChatGPT to Claude · Arenza certifies its result
+
+Arenza's election is certified independently of Lara's reply to Arguedas. The next window installs the government and makes the delegation available where diplomatic contact warrants it. The signed commission survives either result. A returned Arguedas can authorize a separate waiting-time pilot. Inés Leiva continues existing dates and limits the agenda. The pilot requires both signatures and begins at its own reporting date. Leiva's name and the election odds are provisional. Formal treaty ratification and accession remain open.
