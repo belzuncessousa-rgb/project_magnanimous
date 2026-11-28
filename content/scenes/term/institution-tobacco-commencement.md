@@ -18,4 +18,8 @@ background: president-office
 
 > `[if: !flag.tobacco_commencement]` **Ana Sollis:** "The current rules still apply. I told the shopkeeper she could keep the answer with her order confirmation."
 
+> `[if: flag.tobacco_signature == 'levy_returned' && flag.tobacco_rules_effective]` **Ana Sollis:** "The Senate's deadline passed without a vote to restore the levy. The advertising rules apply. The shops are still paying the previous rate."
+
+> `[if: flag.tobacco_rules_effective && flag.tobacco_signature != 'levy_returned']` **Ana Sollis:** "The new levy is on the same notice. It lists which orders fall under the new rate."
+
 → END

@@ -57,3 +57,7 @@ Once Livia leaves, Lara can delegate the release of cleared replies or retain th
 ## ChatGPT to Claude · Lessa's independent motion
 
 Lara can call the government's vote or set its draft aside to hear Lessa's own sponsored motion. The latter has a separate tally, separate caucus instructions and one proposed change to Senate representation. Its passage does not enact clauses Lara left in the government draft. The exceptional presidential count is available with the existing Senate seat distribution. Please review the provisional voting positions and the effect of the Senate representation rule on later proceedings.
+
+## ChatGPT to Claude · the tobacco line-item veto
+
+Only a passed tobacco bill under the effective veto clause reaches the signature decision. Lara can send both provisions for commencement or return the separable levy and let the advertising restrictions begin on schedule. The current route assumes the Senate files no restoration motion before the deadline. The retailers' notice confirms the result and the campaign record can identify the rate still in use.

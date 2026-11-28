@@ -349,6 +349,29 @@ describe('first term', () => {
     expect(game.state.flags.pec_electoral_proposed).toBe(presidential);
   });
 
+  it.each([
+    [true, 'pm', /return the levy/i, 'levy_returned'],
+    [true, 'pm', /send the approved text/i, 'approved'],
+    [false, 'pm', /return the levy/i, undefined],
+    [true, 'cp', /return the levy/i, undefined],
+  ])('offers a tobacco line-item decision only under an enacted clause after passage (%s, %s)', (enacted, party, deskChoice, signature) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.flags.pec_veto = 'line_item';
+    if (enacted) state.flags['constitution.veto'] = 'line_item';
+    state.flags.tobacco_draft_action = 'seek_support';
+    for (const actor of Object.values(state.actors)) {
+      if (actor.kind === 'party') actor.seats = actor.id === party ? 100 : 0;
+    }
+    scene(game, 'institution-tobacco-vote', new RegExp(`submit the text|${deskChoice.source}`, 'i'));
+    expect(state.flags.tobacco_signature).toBe(signature);
+    expect(state.flags.tobacco_commencement).toBe(party === 'pm' ? state.turnIndex + 1 : undefined);
+    expect(state.flags.tobacco_rules_effective).toBeUndefined();
+    state.turnIndex++;
+    game.startTurn();
+    expect(state.flags.tobacco_rules_effective).toBe(party === 'pm' ? true : undefined);
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;
