@@ -171,6 +171,41 @@ describe('first term', () => {
   });
 
   it.each([
+    [/pay for the later departure/i, 'later_bus', 8],
+    [/keep the current bus/i, 'current_bus', 10],
+  ])('carries the kitchen enquiry to a priced bus decision (%s)', (choice, result, availableCash) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 6;
+    game.state.turn = 3;
+    game.state.completedScenes.push('p3-marco');
+    game.state.resources.FC = 10;
+    const busAvailable = () => game.availableScenes().some(item => item.id === 'region-ibicui-marco-bus');
+    scene(game, 'personal-marco-kitchen', /people asking for now|send me the route number/i);
+    expect(busAvailable()).toBe(false);
+    game.state.chapter = 7;
+    game.state.turn = 1;
+    expect(busAvailable()).toBe(true);
+    scene(game, 'region-ibicui-marco-bus', choice);
+    expect(game.state.flags.marco_route_result).toBe(result);
+    expect(game.state.resources.FC).toBe(availableCash);
+  });
+
+  it('records a signed local rota after the workers accept the port offer', () => {
+    const game = Game.newGame(content);
+    game.state.flags.port_appointed = 'merit';
+    scene(game, 'region-ibicui-port-gate', /offer a permanent settlement/i);
+    expect(game.state.flags.ibicui_port_rota).toBe('pending');
+    game.state.chapter = 5;
+    game.state.turn = 1;
+    game.startTurn();
+    expect(game.state.flags.ibicui_port_rota).toBe('settled');
+    expect(game.state.flags.ibicui_port_notice).toBeUndefined();
+    scene(game, 'region-ibicui-port-rota', /same dates payroll is using/i);
+    expect(game.state.flags.ibicui_port_notice).toBe('payroll');
+    expect(game.state.flags.labor_compact).toBeUndefined();
+  });
+
+  it.each([
     [/check the dates with both|book the room/i, 3, 1],
     [/keep the offer open while/i, 2, 2],
     [/leave the accommodation as it is/i, 4, 2],

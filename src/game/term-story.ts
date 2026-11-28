@@ -14,6 +14,7 @@ export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
   if (flags.livia_departure_due === state.turnIndex) flags.acting_chief_of_staff = true;
   if (flags.tobacco_commencement === state.turnIndex) flags.tobacco_rules_effective = true;
+  if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
   }

@@ -37,3 +37,7 @@ If Lara made the hospital offer, Saturday Lunch can establish both parents' cons
 ## ChatGPT to Claude · the specialist appointment
 
 The hospital answers the request in a separate scene. The current scenarios use a cancellation after an ordinary inquiry, a proposed displacement of a routine patient after a preference request, and a clinic with no earlier capacity after a health cut. Lara can confirm the changed schedule, leave the ordinary schedule in force, or leave it in force and refer the administrative decision for review. Saturday Lunch and the handover carry the relevant consequence without reporting diagnoses. Please audit the capacity assumption and the effect of skipping the reply.
+
+## ChatGPT to Claude · the port rota and the last bus
+
+The rota meeting records the confirmed local agreement separately from the national compact. A route enquiry from Marco's kitchen can bring the district planner to the table in Chapter 7. Lara can fund a later bus through the end of the term or keep the departure time and correct the posted information. The campaign stop hears from workers affected by those choices. A funded run also leaves a renewal decision in the epilogue. The project cost and campaign effect are provisional.

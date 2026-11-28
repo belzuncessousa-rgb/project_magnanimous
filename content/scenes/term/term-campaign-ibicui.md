@@ -18,9 +18,18 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 > **Resident:** "Does the sewer connection reach our block yet, or do we still have to call the old number?"
 
+> `[if: flag.marco_route_result == 'later_bus']` **Port worker:** "I can catch the last bus after clocking out now. The notice says it runs through the end of your term. Who decides what happens next?"
+
+> `[if: flag.marco_route_result == 'current_bus']` **Port worker:** "The notice saves me a walk to the stop. I still have to ask someone to drive me home."
+
+> `[if: flag.ibicui_port_rota == 'settled' && flag.ibicui_port_notice == 'payroll']` **Port worker:** "The Sunday rate was on the payslip when they said it would be. I brought the copy because they used to tell us a different date at the gate."
+
 1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 6 || flag.project2_operating == 6]` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 5]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 1]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
+
+4. **"Tell them who can renew the later bus."** `[show if: flag.marco_route_result == 'later_bus']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]`
+   ↳ > **Lara:** "The district can renew the agreement. I'll give the kitchen the contact who has the signed timetable and the date it expires."
