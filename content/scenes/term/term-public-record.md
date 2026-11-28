@@ -21,7 +21,13 @@ turn: 1
 
 > `[if: flag.mertens_petition_result == 'district_contacts']` **Livia Harvan:** "I put the districts' contacts with the case list. The named offices can receive those requests when the next diary opens."
 
-1. **"Release the verified results."** `[flag: public_record = released]`
+> `[if: flag.livia_handoff_release == 'deputy']` **Livia Harvan:** "The cleared replies went out under your instruction. Today you can release the wider record or file it for the next administration."
+
+> `[if: flag.livia_handoff_release == 'president']` **Livia Harvan:** "The cleared replies are here for your approval. We can send them with the dated results if you set aside time to read them."
+
+1. **"Release the verified results."** `[show if: flag.livia_handoff_release != 'president']` `[flag: public_record = released]`
    ↳ > **Livia Harvan:** "I’ll ask each office to send its dated page."
 2. **"Prepare the record for the next administration."** `[flag: public_record = handover]`
    ↳ > **Livia Harvan:** "The outstanding items will have their own list."
+3. **"Read the replies and approve the public release."** `[show if: flag.livia_handoff_release == 'president']` `[cost: 1 PT]` `[flag: public_record = released]`
+   ↳ The acting chief takes the approved replies and gives the press office the dated record.

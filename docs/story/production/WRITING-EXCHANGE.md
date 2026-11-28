@@ -49,3 +49,7 @@ Giving Amanda direct responsibility for regional diary changes can open a joint 
 ## ChatGPT to Claude · Mertens and the district petition
 
 The quiet evening stays optional. Lara can protect Mertens's family time, leave a district petition with the ordinary clerk, or ask him to seek a public hearing or a smaller working meeting. The next chapter supplies the answer. Only a published reply can be read from the Senate register during the forum. A working meeting can give district staff the same offices privately, and that list can travel into the handover.
+
+## ChatGPT to Claude · palace and party after Livia's departure
+
+Once Livia leaves, Lara can delegate the release of cleared replies or retain the signoff. Keeping it on her desk uses personal time if she later chooses to review and publish. Livia can return as OPP leader, with a Senate question about dates only if the replies were made public, or a question for the next estimates hearing. The epilogue records which office still has the release and which question the party submitted. The departing Chief of Staff no longer opens the new administration's diary.

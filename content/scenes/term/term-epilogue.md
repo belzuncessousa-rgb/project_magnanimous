@@ -52,6 +52,12 @@ turn: 3
 
 > `[if: flag.amanda_diary_result == 'referral']` **Amanda Troes:** "The clerks have their contacts. The new diary still needs a meeting date for the ones who asked to come in."
 
+> `[if: flag.livia_handoff_release == 'president' && flag.public_record == 'handover']` **Amanda Troes:** "The signed replies are in the file. The incoming office still has to give the release its approval."
+
+> `[if: flag.livia_opp_agenda == 'replies']` **Caio Mertens:** "The Senate clerk has the OPP's question on the ministries' reply dates. The party will put it from its own bench."
+
+> `[if: flag.livia_opp_agenda == 'estimates']` **Caio Mertens:** "Livia left the Treasury question for the estimates hearing. It's in the party's submission."
+
 Amanda sets a last folder on the corner of your desk.
 
 > **Amanda Troes:** "This one can stay here until you’re ready. I’ve put the letters people answered in the back."
@@ -80,7 +86,7 @@ Amanda sets a last folder on the corner of your desk.
 
 ## diary
 
-Livia leaves the diary open. A staff member brings in the same jug of water as yesterday and asks whether you want the blinds drawn before the meeting.
+The chief of staff leaves the diary open. A staff member brings in the same jug of water as yesterday and asks whether you want the blinds drawn before the meeting.
 
 → END
 

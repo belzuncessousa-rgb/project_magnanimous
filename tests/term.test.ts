@@ -355,6 +355,29 @@ describe('first term', () => {
     expect(encounter.scene.meta.portraits).not.toContain('livia');
   });
 
+  it.each([
+    [/release the signed replies once/i, /release the verified results/i, /follow the published reply dates/i, 'deputy', 'replies', 2],
+    [/bring the release to me/i, /read the replies and approve/i, /follow the published reply dates/i, 'president', 'replies', 1],
+    [/bring the release to me/i, /prepare the record for the next administration/i, /follow the published reply dates|save the question for the estimates/i, 'president', 'estimates', 2],
+  ])('keeps palace release authority separate from the party agenda (%s)', (instructions, record, agenda, office, result, remainingTime) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 8;
+    game.state.turn = 1;
+    game.state.resources.PT = 2;
+    game.state.flags.livia_departure_signed = true;
+    game.state.flags.opp_party_leader = 'livia';
+    game.state.flags.acting_chief_of_staff = true;
+    scene(game, 'party-livia-handoff', instructions);
+    scene(game, 'term-public-record', record);
+    expect(game.state.flags.livia_handoff_release).toBe(office);
+    expect(game.state.resources.PT).toBe(remainingTime);
+
+    game.state.turn = 2;
+    expect(game.availableScenes().some(item => item.id === 'party-livia-first-agenda')).toBe(true);
+    scene(game, 'party-livia-first-agenda', agenda);
+    expect(game.state.flags.livia_opp_agenda).toBe(result);
+  });
+
   it('uses the retained Guard only for the survival it changes', () => {
     const game = Game.newGame(content);
     game.state.flags.palace_attempts = 1;

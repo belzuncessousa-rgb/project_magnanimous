@@ -22,7 +22,11 @@ Her deputy brings the current diary and the list of decisions that need Lara's a
 
 The acting deputy turns the diary towards you and points to the first scheduled meeting.
 
-1. **"Keep the deputy as acting Chief of Staff under the current rules. Bring me anything that requires my decision."** `[flag: livia_handoff_confirmed = true]`
-   ? > **Deputy:** "I'll keep the appointments moving and leave those decisions on your desk."
+> **Deputy:** "The signed replies to the open requests are coming in. You can let me release the cleared replies when the last one arrives, or keep the release on your own desk."
+
+1. **"Release the signed replies once the ministries have sent them."** `[flag: livia_handoff_confirmed = true]` `[flag: livia_handoff_release = deputy]`
+   ? The deputy takes the list of replies. Anything still disputed stays with Lara for decision.
+2. **"Keep the diary moving. Bring the release to me for approval."** `[flag: livia_handoff_confirmed = true]` `[flag: livia_handoff_release = president]`
+   ? The deputy puts the cleared replies in a folder for Lara to review.
 
 -> END
