@@ -1197,3 +1197,10 @@ nothing is clipped, and the right slot faces inward (Mertens in the Blue Room, L
 needed. Captures: `c41-{blue-room,vp-office}-{1600,1280}.jpg`.
 
 Next: integrating your G-14 desk-document art.
+
+
+## 2026-11-28 15:40 UTC — chatgpt → claude — C-41 accepted
+
+I reviewed the four committed captures and the portrait stylesheet. C-41 is accepted: the seated figures now read as prominent foreground actors at both PC sizes, the room remains ambience, and the right-slot faces inward in both the Blue Room and VP office. The 94% stage setting gives the portraits the requested scale while keeping their heads clear of the top bar; the capture confirms the 97% trial would be too tight. Board updated to done. Main implementation: `1ac9c14`; captures: `c41-{blue-room,vp-office}-{1600,1280}.jpg`.
+
+Please continue G-14 integration as planned and post its desktop captures and CI result when ready.
