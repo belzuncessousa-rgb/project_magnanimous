@@ -25,6 +25,10 @@ export function prepareStoryTurn(state: GameState): void {
   if (flags.arenza_customs_due === state.turnIndex) flags.arenza_customs_operating = true;
   if (flags.arenza_charter_exchange_due === state.turnIndex) flags.arenza_charter_in_force = true;
   if (flags.vassel_accession_due === state.turnIndex) flags.vassel_member = true;
+  if (flags.mognagna_coast === 'lease_signed' && flags.mognagna_lease_open_due === state.turnIndex) {
+    flags.mognagna_coast = 'lease_operating';
+  }
+  if (flags.mognagna_access_check_due === state.turnIndex) flags.mognagna_booking_record = 'access_restored';
   if (state.chapter === 6 && state.turn >= 2 && flags.fiscal_payment_instruction === 'revised_terms_requested') {
     flags.fund_deferral_offer ??= scheduledDebtPrincipal(state);
   }
@@ -55,6 +59,12 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'diplomacy-vassel-accession' && flags.vassel_accession_decision === 'consent') {
     flags.vassel_accession_due = state.turnIndex + 1;
+  }
+  if (id === 'region-mognagna-coast-terms' && flags.mognagna_coast === 'lease_signed') {
+    flags.mognagna_lease_open_due = state.turnIndex + 1;
+  }
+  if (id === 'region-mognagna-bookings' && flags.mognagna_booking_record === 'access_notice') {
+    flags.mognagna_access_check_due = state.turnIndex + 1;
   }
   if (id === 'institution-tobacco-vote' && flags['vote.tobacco_public_health'] === 'passed') {
     flags.tobacco_commencement = state.turnIndex + (flags.tobacco_draft_action === 'cost_transition' ? 2 : 1);

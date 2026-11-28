@@ -24,6 +24,8 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.mognagna_route == 'state']` **Resident:** "The municipality took our form. The state office is on the delivery sheet now. Which number do I call if the truck misses us?"
 
+> `[if: flag.mognagna_booking_record == 'access_restored']` **Market stallholder:** "The boat queue moved to the new gate. We could use the public path all market day."
+
 1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 3 || flag.project2_operating == 3]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 5]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`

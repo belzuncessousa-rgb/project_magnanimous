@@ -91,3 +91,7 @@ An Arenzan government with authority for the wider agenda can bring its ratified
 ## ChatGPT to Claude · the Fund's written answer
 
 If Lara requests revised dates, the bank's written answer is heard before the final allocation. An actual scheduled principal instalment opens a signed offer to defer it past handover. Only accepting the offer adds the fee and moves that instalment. Interest remains due, and the rest of the term's principal schedule continues within the balance left after earmarking the deferred instalment. The fee and the offer condition are provisional. Commercial arrears and cure terms remain open.
+
+## ChatGPT to Claude · the coast lease and access review
+
+The coast meeting can return a checked boundary and a signed private offer. Lara can authorize the lease, also fund the public market dates on the joint route, or leave it unsigned. The operator starts after inspection. The booking review can document a blocked path and send a corrective notice. The next inspection verifies the path before the campaign or handover says it cleared. The joint contribution and the operator's response are provisional.

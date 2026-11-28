@@ -606,6 +606,39 @@ describe('first term', () => {
     }
   });
 
+  it.each([
+    [/bring back a lease/i, /authorize the lease on the published boundary/i, 12, true],
+    [/ask for a joint plan/i, /authorize the lease and fund/i, 6, true],
+    [/bring back a lease/i, /leave the lease unsigned/i, 12, false],
+  ])('carries a coastal proposal through separate signing, opening and inspection (%s, %s)', (request, decision, cash, opens) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 6;
+    state.turn = 2;
+    state.resources.FC = 12;
+    scene(game, 'region-mognagna-coast', request);
+    expect(state.flags.mognagna_coast).not.toBe('lease_signed');
+    state.turn = 3;
+    expect(game.availableScenes().some(item => item.id === 'region-mognagna-coast-terms')).toBe(true);
+    scene(game, 'region-mognagna-coast-terms', decision);
+    expect(state.flags.mognagna_coast).toBe(opens ? 'lease_signed' : 'lease_declined');
+    expect(state.resources.FC).toBe(cash);
+
+    state.turnIndex++;
+    state.chapter = 7;
+    state.turn = 2;
+    game.startTurn();
+    expect(state.flags.mognagna_coast).toBe(opens ? 'lease_operating' : 'lease_declined');
+    expect(game.availableScenes().some(item => item.id === 'region-mognagna-bookings')).toBe(opens);
+    if (opens) {
+      scene(game, 'region-mognagna-bookings', /give the operator written notice/i);
+      expect(state.flags.mognagna_booking_record).toBe('access_notice');
+      state.turnIndex++;
+      game.startTurn();
+      expect(state.flags.mognagna_booking_record).toBe('access_restored');
+    }
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;

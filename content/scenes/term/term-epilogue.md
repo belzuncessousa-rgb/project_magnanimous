@@ -58,6 +58,12 @@ turn: 3
 
 > `[if: flag.vassel_accession_due && !flag.vassel_member]` **Celeste Aroun:** "The council has both members' consents. Vassel's accession still waits for its instrument."
 
+> `[if: flag.mognagna_coast == 'lease_operating']` **Amanda Troes:** "The coastal lease file has the public boundary, the first sailings, and the date of the land office's next review."
+
+> `[if: flag.mognagna_booking_record == 'access_notice']` **Amanda Troes:** "The land office sent the notice on the blocked path. The next inspector has the queue plan and the date to check that the path is clear."
+
+> `[if: flag.mognagna_booking_record == 'access_restored']` **Amanda Troes:** "At reinspection the public path was clear and the queue was at the operator's gate. The land office filed the photographs with the review."
+
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
 
 > `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."

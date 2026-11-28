@@ -31,3 +31,5 @@ The finance officer confirms surveyed road and landing access for the municipal 
    ? The association, investor and municipality agree to prepare a costed version. The access boundaries remain under review.
 3. **"Leave the coast under its current arrangements."** `[flag: mognagna_coast = existing]`
    ? The officer turns the estimates over and marks them received.
+4. **"Bring back a lease that protects the public path and local hiring."** `[flag: mognagna_coast = lease_review]`
+   ? The finance officer asks the land office to check the boundaries. The investor takes the conditions back to the operator.
