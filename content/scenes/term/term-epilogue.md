@@ -50,6 +50,8 @@ Amanda sets a last folder on the corner of your desk.
 
 > `[if: flag.late_family_visit == true && flag.celia_call_status == 2]` **Celia Vento:** "When you have another afternoon, give me a ring. I'll leave your father to his own telephone this time."
 
+> `[if: flag.celia_move_offer_status == 3]` **Celia Vento:** "We left your father's flask in the guest room. Bring it when you visit. We're back on our usual days at the clinic."
+
 `[if: flag.amanda_lunch == 'attended']` There's a message from Amanda on your own phone. The café has started serving the sandwiches she used to order.
 
 `[if: flag.marco_kitchen_help]` A note from Marco is tucked under the diary. You left your coat on the hook at the kitchen. He has moved it away from the steam.
@@ -78,6 +80,8 @@ You move the requests to the front, with the reply envelopes tucked behind them.
 ## family
 
 Someone has moved the sugar bowl to make room for another plate. Your mother brings lunch over from the stove.
+
+> `[if: flag.celia_move_offer_status == 3]` **Celia Vento:** "When we got home from the residence, your father still had the clinic card in his coat. He was sure he'd left it with you."
 
 > `[if: flag.celia_clinic_commitment == 'promised']` **Celia Vento:** "The clinic gave me Monday morning. Can I tell them you'll be with me?"
 

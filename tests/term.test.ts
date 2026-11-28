@@ -170,6 +170,21 @@ describe('first term', () => {
     expect(game.state.flags.candidate).toBe('pm');
   });
 
+  it.each([
+    [/check the dates with both|book the room/i, 3, 1],
+    [/keep the offer open while/i, 2, 2],
+    [/leave the accommodation as it is/i, 4, 2],
+  ])('settles the hospital residence offer at Saturday Lunch (%s)', (choice, status, remainingTime) => {
+    const game = Game.newGame(content);
+    scene(game, 'p3-celia-ill', /make time for me to go|consider a temporary stay/i);
+    expect(game.state.flags.celia_move_offer_status).toBe(2);
+    game.state.resources.PT = 2;
+
+    scene(game, 'term-late-family', choice);
+    expect(game.state.flags.celia_move_offer_status).toBe(status);
+    expect(game.state.resources.PT).toBe(remainingTime);
+  });
+
   it('separates ministry totals from the later instruction', () => {
     const game = Game.newGame(content);
     const choices = inheritedBudget(content);

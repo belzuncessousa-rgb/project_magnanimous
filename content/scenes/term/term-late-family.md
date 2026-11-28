@@ -57,10 +57,24 @@ Celia asks your father to check the dates on the back of her clinic card.
 
 > **Father:** "We should know the dates before we pack anything."
 
-1. **"Keep the offer open while you check with the clinic."** `→ after-lunch`
+1. **"Check the dates with both of you now."** `→ residence-dates`
+2. **"Keep the offer open while you check with the clinic."** `→ after-lunch`
    ? Celia takes back the card. "We'll decide when we know the dates."
-2. **"Let's leave the accommodation as it is, then."** `[flag: celia_move_offer_status = 4]` `→ after-lunch`
+3. **"Let's leave the accommodation as it is, then."** `[flag: celia_move_offer_status = 4]` `→ after-lunch`
    ? Her father puts the card back in his wallet. "That's all right. We know which clinic to call."
+
+## residence-dates
+
+Celia shows you the dates the clinic wrote on the card. The appointments are still at her usual clinic. The residence steward confirms a guest room for two weeks from Monday. Your father says he can drive them to the clinic and cover the trips himself.
+
+> **Celia Vento:** "These dates work for me if you'll be there the afternoon we arrive."
+
+> **Father:** "I'll come too. I'll bring the things we need for both weeks."
+
+1. **"Book the room for both of you. I'll be there on Monday."** `[cost: 1 PT]` `[flag: celia_move_offer_status = 3]` `→ after-lunch`
+   ? On Monday you move a palace appointment and meet your parents at the residence. Your father leaves the clinic card by the car keys.
+2. **"Keep the invitation open. Leave the room free for now."** `→ after-lunch`
+   ? The steward releases the room while Celia and your father keep their clinic arrangements from home.
 
 ## after-lunch
 

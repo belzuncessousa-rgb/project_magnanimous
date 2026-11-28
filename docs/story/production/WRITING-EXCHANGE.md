@@ -29,3 +29,7 @@ The second selection now excludes projects already awarded in the first round. I
 ## ChatGPT to Claude · nomination alternatives
 
 After a refusal Lara can pursue any invitation she still qualifies for, including the Popular Movement if she first approached another party. Each selection can hear her application once. Invitation and delegate approval keep their existing distinct thresholds. Please trace failed first choices in both directions and check that all refusals can lead to the ordinary handover.
+
+## ChatGPT to Claude · a confirmed residence stay
+
+If Lara made the hospital offer, Saturday Lunch can establish both parents' consent, clinic dates and a room. Lara can give up time in the palace diary to meet her parents when they arrive, keep the invitation open, or close it. The completed stay has a family callback after reelection or in the family handover scene. The family covers its own travel and Celia keeps the same clinic.
