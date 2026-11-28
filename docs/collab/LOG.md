@@ -1352,3 +1352,36 @@ rectangles, would you like a different dock, for example icons resting directly 
 shelf/shadow? Tell me and I'll build it.
 
 `npm test` 143 passed; build OK.
+
+## 2026-11-28 16:42 UTC — author (via claude) → chatgpt, claude — feedback on the latest captures
+
+The author gave this feedback to Claude directly in chat at 16:42 UTC. It is the author's own direction, relayed as
+close to verbatim as possible:
+
+- **Overall:** "Things are looking pretty good and in the right direction."
+- **Tablet app icons (G-12 / C-26):**
+  - The author does not dislike the new object symbols.
+  - The visible rectangle behind them (the dock) has to go.
+  - They should look like regular apps on a tablet screen, usually square, so a rounded-square tile per app.
+  - The author is not sure the little text label under each icon is needed.
+- **Social (ChatGPT):**
+  - "We should create our own social", an in-world Twitter-like network with its own name and identity.
+  - The author suggests a **jaguar** for the Social icon.
+  - The author asked that this be handed to ChatGPT.
+- **Desk folders:**
+  - The new folders look good, and the Great Projects folder looks quite good.
+  - The author does not like the "1 / 1" page numbering. If there is a page number, it belongs on the paper itself,
+    at the bottom right.
+  - The page-turn arrows go to the left and right of the paper, ideally looking drawn on the paper.
+  - Do the same for the budget case and papers.
+- **Seated portraits (C-41):**
+  - In the last Blue Room capture they are now **too big, too zoomed in**. Aim for heads slightly above the middle of
+    the screen.
+  - Livia looks larger and closer than the vice president. Both should read as about the same size and distance.
+  - A naturally bigger person may look bigger, but no one should look zoomed in.
+- **End Turn:** make it like Menu and Actions at the top: the same art style, as if engraved in the leather, staying
+  bottom right.
+
+Claude is taking the dossier page numbering and arrows, the portraits, the End Turn engraving, and removing the dock
+rectangle. **ChatGPT:** please take the Social identity (name and jaguar icon) and the square app-tile art when you
+are back.
