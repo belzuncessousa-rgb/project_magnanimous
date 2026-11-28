@@ -1,7 +1,7 @@
 ---
 id: c2t2-clarion-zharan
 paper: clarion
-chapter: 2
+chapter: 3
 turn: 2
 when: "flag.zharan_financing"
 priority: 1

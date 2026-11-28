@@ -1,9 +1,9 @@
 ---
 id: c2t2-dispatch-sadrah
 paper: dispatch
-chapter: 2
+chapter: 3
 turn: 2
-when: "true"
+when: "done.p2-sadrah"
 priority: 2
 ---
 

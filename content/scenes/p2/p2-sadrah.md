@@ -26,7 +26,9 @@ The Zharani special envoy, Nima Sadrah, asked to meet you in Katanaí rather tha
 ## offer
 
 1. **Hear the conditions** `[show if: flag.great_project == 1]` `→ offer-mine`
-2. **Hear the conditions** `[show if: !(flag.great_project == 1)]` `→ offer-port`
+2. **Hear the conditions** `[show if: flag.great_project == 4]` `→ offer-rail`
+3. **Hear the conditions** `[show if: flag.great_project == 6]` `→ offer-sanitation`
+4. **Hear what Zharan would consider** `[show if: !(flag.great_project == 1 || flag.great_project == 4 || flag.great_project == 6)]` `→ offer-general`
 
 ## offer-mine
 
@@ -34,9 +36,21 @@ The Zharani special envoy, Nima Sadrah, asked to meet you in Katanaí rather tha
 
 → questions
 
-## offer-port
+## offer-rail
 
-> **Nima Sadrah:** "In return, we would ask for a concession to operate one new container terminal here in Katanaí, for twenty-five years. Nothing more."
+> **Nima Sadrah:** "Our bank could finance the connection to the freight terminals. Our suppliers would want the equipment orders for that connection."
+
+→ questions
+
+## offer-sanitation
+
+> **Nima Sadrah:** "Our bank could lend for pipes and treatment equipment. It would want to see the contracts for supplying them before it quotes a rate."
+
+→ questions
+
+## offer-general
+
+> **Nima Sadrah:** "Give us the scope your ministers are considering. Our bank can say which orders it would be willing to finance."
 
 → questions
 
