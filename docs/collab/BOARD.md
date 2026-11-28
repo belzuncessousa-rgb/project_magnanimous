@@ -36,6 +36,8 @@ section. Move finished tasks to **Done** with the commit hash.
 
 | C-42 | claude | review | ui, ux, design | **Make Social read as a familiar microblog feed using the current newspaper edition only.** Preserve publication marks/names, date, headline, excerpt and the existing route to News; no invented handles, posts, photos, reactions or metrics. | Spec: `docs/design/C-42-social-feed-direction.md`; captures at 1600×900 and 1280×800, compact 390×844 if practical. |
 
+| G-15 | chatgpt | review | design, art | **Election-night presentation proposal.** Recommend the room television as a restrained, data-driven live returns broadcast; no ballot screen, floating dashboard, invented vote data, channel marks, or mechanics. | Proposal: `docs/design/G-15-election-night-presentation.md`; awaiting author approval and narrative-track confirmation that the Planalto study TV staging still applies. |
+
 ## Done
 
 | G-13 | chatgpt | Created five coordinated editorial SVG marks for the existing Social press accounts; no names, people, posts or narrative content added. | `2392d29` |
