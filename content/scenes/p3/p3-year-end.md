@@ -20,7 +20,7 @@ Most of the offices have emptied by the time Mertens comes to see you. He has br
 
 1. **"Thank you. Enjoy the break."** `→ residence`
 2. **"What will you be doing?"** `→ plans`
-3. **"Let's review the priorities when the Senate returns."** `→ residence`
+3. **"Leave the list. Let's decide what the Senate can take up when it returns."** `→ senate-return`
 
 ## plans
 
@@ -30,7 +30,19 @@ He considers this for a moment.
 
 > **Mertens:** I imagine that promise will last until lunch.
 
-→ residence
+1. **"I'll tell our office to hold the Senate papers until you're back."** `[flag: mertens_break_protected = true]` `→ residence`
+2. **"Before you go, can we decide what the Senate can take up next?"** `→ senate-return`
+
+## senate-return
+
+> **Caio Mertens:** "Three district delegations sent the same petition. Their residents write to ministries and get sent back to the district. I can ask the Senate clerk to call an open committee session when we return, or get the delegations and ministries around one table first."
+
+1. **"Ask for a public committee session."** `[flag: mertens_petition_route = hearing]` `→ residence`
+   ? Mertens marks the petition for the committee clerk. The signatories will get the invitation if the chair agrees.
+2. **"Bring the delegations and ministries together first."** `[flag: mertens_petition_route = working_meeting]` `→ residence`
+   ? Mertens makes a note of which delegations can speak for the signatories. He will need the ministries to agree to the meeting.
+3. **"Leave the petition with the ordinary clerk."** `→ residence`
+   ? Mertens leaves the petition on the list of matters awaiting an agenda.
 
 ## residence
 
@@ -54,7 +66,7 @@ Amanda puts the public notices next to the letters.
 
 > `[if: flag.pec_passed]` **Amanda Troes:** "I've marked the date on the Senate return. The offices will have to issue their own notices."
 
-> `[if: !flag.pec_passed]` **Amanda Troes:** "I've put the papers in the order the Senate received them. The signature you were hoping for won't be on the last page."
+> `[if: !flag.pec_passed]` **Amanda Troes:** "I've put the papers in the order the Senate received them. The offices still use the existing rules."
 
 1. **"Keep the announcements with the latest replies."** `[flag: midpoint_record = checked]` `→ letters`
 2. **"That's enough for tonight."** `→ evening`

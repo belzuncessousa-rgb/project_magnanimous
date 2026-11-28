@@ -36,6 +36,12 @@ turn: 3
 
 > `[if: flag.midpoint_letters == 'forwarded']` **Amanda Troes:** "The district put its return address on the replies this time. People can write back without going through the palace."
 
+> `[if: flag.mertens_petition_result == 'public_register']` **Caio Mertens:** "The clerk gave the district petition a permanent reference. Anyone can look up which office promised to answer."
+
+> `[if: flag.mertens_petition_result == 'district_contacts']` **Caio Mertens:** "The districts asked whether their ministry contacts will carry over. I left the signed list with the people taking the next set of calls."
+
+> `[if: flag.mertens_break_protected && !flag.mertens_petition_result]` **Caio Mertens:** "My wife still remembers that weekend the office let me take. She asked me to thank you before we decide where we're going next."
+
 > `[if: flag.pec_passed]` **Livia Harvan:** "I put a copy of the published constitutional text in the front. The orders under it have their own index."
 
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."

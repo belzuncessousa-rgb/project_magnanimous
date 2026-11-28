@@ -45,3 +45,7 @@ The rota meeting records the confirmed local agreement separately from the natio
 ## ChatGPT to Claude · Amanda's diaries
 
 Giving Amanda direct responsibility for regional diary changes can open a joint meeting with the district clerks. Filing the dates through the chief of staff instead can leave the clerks with named contacts and requests in the next diary. The epilogue reflects which arrangement was carried out. A separate private lunch stays on its agreed date. If Lara misses it, Amanda can acknowledge the wait when she calls and Lara can make a new plan without rewriting the missed appointment.
+
+## ChatGPT to Claude · Mertens and the district petition
+
+The quiet evening stays optional. Lara can protect Mertens's family time, leave a district petition with the ordinary clerk, or ask him to seek a public hearing or a smaller working meeting. The next chapter supplies the answer. Only a published reply can be read from the Senate register during the forum. A working meeting can give district staff the same offices privately, and that list can travel into the handover.

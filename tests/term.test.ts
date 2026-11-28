@@ -242,6 +242,25 @@ describe('first term', () => {
   });
 
   it.each([
+    [/ask for a public committee session/i, /send the ministries/i, 'public_register', true],
+    [/bring the delegations and ministries/i, /put the named contacts/i, 'district_contacts', false],
+  ])('carries the district petition into the public record only when published (%s)', (route, decision, result, publicAnswer) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 4;
+    game.state.turn = 3;
+    const replyAvailable = () => game.availableScenes().some(item => item.id === 'institution-mertens-petition');
+    scene(game, 'p3-year-end', new RegExp(`leave the list|${route.source}`, 'i'));
+    expect(replyAvailable()).toBe(false);
+    game.state.chapter = 5;
+    game.state.turn = 1;
+    expect(replyAvailable()).toBe(true);
+    scene(game, 'institution-mertens-petition', decision);
+    expect(game.state.flags.mertens_petition_result).toBe(result);
+    scene(game, 'term-forum', /responsible offices from the senate register/i);
+    expect(game.state.flags.forum_authority === 'register').toBe(publicAnswer);
+  });
+
+  it.each([
     [/check the dates with both|book the room/i, 3, 1],
     [/keep the offer open while/i, 2, 2],
     [/leave the accommodation as it is/i, 4, 2],
