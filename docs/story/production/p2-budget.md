@@ -12,7 +12,7 @@ portraits: [livia, fontes, dara]
 background: blue-room
 ---
 
-⚙️ Staged prose around existing budget/debt UI hooks, NOT integration-ready. Chapter-level resource generation, recurring ministry spending, debt interest, budget revision and congressional approval require engine reconciliation. Retain existing budget/debt flags and judicial_target; no fabricated currency values, automatic majority or automatic loan proceeds. A later negotiation/approval stage must implement any conditional funding, amendments and debt terms. Reactions to budget flags only after the UI has set them.
+Authoring status: staged prose around the working-budget UI; not integration-ready. This scene is a simulation: editing or saving a draft changes no finances and authorizes no programme. The district and coalition meetings set a proposed ceiling; The list at the door records the actual vote. The new p2-post-vote-allocation scene then resolves debt and signs ministry instructions under the authority that actually passed. Reconcile recurring ministry costs, resource refresh, debt service, project instalments and turn cadence against the GDD before implementation. Retain compatible budget/debt flags and judicial_target; no fabricated currency values, automatic majority, or automatic loan proceeds. Reactions to budget flags occur only after the UI records them.
 
 ## opening
 
@@ -48,7 +48,28 @@ Dara nods, looking at the relevant page.
 2. **"What happens if we substantially reduce a ministry's funding?"** `[once]` `→ cuts`
 3. **"How are the deputies' investment funds accounted for?"** `[once]` `→ district-funds`
 4. **"How will we fund the project we selected?"** `[once]` `→ investment`
-5. **"Let's examine the ministry allocations."** `→ screen`
+5. **"What can each ministry do with its allocation?"** `[once]` `→ ministry-options`
+6. **"Let's examine the ministry allocations."** `→ screen`
+
+## ministry-options
+
+Livia takes the ministry summaries out of the back of the folder. Each one has a current funding line, the initiatives that fit within it, and a short estimate of when the work and its effects could begin.
+
+> **Livia:** "You can read each page before setting the totals. The estimates include the regions reached, the part that recurs, and what would wait if you leave it out. You can go straight to the editor whenever you're ready."
+
+> **Dara:** "Health capacity takes time to build. Transfers reach eligible households sooner, but they return as a cost each period. Keeping the current allocation maintains the services already in place; it doesn't create either expansion."
+
+> **Education Minister:** "Basic education raises capacity in places that are losing pupils. Research extends institutions that already have the staff and infrastructure. The first works from the bottom up; the second can advance a host region sooner, while leaving the gap between regions visible."
+
+> **Voss:** "The Institute, border staff and domestic deployment each serve a different purpose. The Institute has its own twelve-turn milestone. Border work builds capability in Ibira. Domestic deployment brings its own cost to stability and living conditions. A budget line does not authorize the Jaguar Guard."
+
+> **Salgado:** "Judicial capacity can focus on cartel power or oligarchic capture. An autonomous anti-corruption office can investigate, but funding it does not tell us what it will find. Labor negotiations need the parties' consent; an appropriation does not sign a compact."
+
+> **Kesht:** "The first track protects us against foreign intelligence operations. The other increases what the state can monitor at home. At this level you can fund one. More resources can deepen that track or divide coverage between them."
+
+> **Fontes:** "Planning's project contracts and Exterior's diplomatic terms have their own pages. They are not hidden inside a ministry total."
+
+When the player returns to the questions, preserve the editor's existing draft. Present all option cards whether or not Lara opened this briefing. Choosing **Let's examine the ministry allocations** opens the non-binding simulation; it changes no current authority.
 
 ## flexibility
 
