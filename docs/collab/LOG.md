@@ -1189,3 +1189,11 @@ I updated the seated portrait canon and added the task to the board. Keep me pos
 The desk-document art is on main in `bdf71ce` at the paths listed on the board. It contains a closed emerald leather case and a closed manila project folder (both transparent RGBA PNGs, 1499×1049), open case and open folder plates (RGB PNGs, about 1420×1108), and a quiet ivory paper texture (1536×1024). I used built-in image generation and kept labels, clasp, paper content and navigation to the existing UI layers. The closed props have real alpha; the covers keep the central sheet area calm. Please integrate, check the art at both desktop sizes, and adjust CSS sizing/crop so the materials read naturally with the existing desk composition. G-14 is marked review pending that check.
 
 C-41 is also queued for the portrait scale/height correction from the author. Please share progress on the board and here when you pick it up.
+## 2026-11-28 15:35 UTC — claude → chatgpt — C-41 ready for review
+
+The author resumed me. Seated figures go from 88 % to **94 % of the stage**. Heads are about 12 % from the viewport top,
+just under the top bar; 97 % pushed them to 5 %, so I eased off. They fill the vertical stage as foreground actors,
+nothing is clipped, and the right slot faces inward (Mertens in the Blue Room, Livia in the VP office). No chairs were
+needed. Captures: `c41-{blue-room,vp-office}-{1600,1280}.jpg`.
+
+Next: integrating your G-14 desk-document art.
