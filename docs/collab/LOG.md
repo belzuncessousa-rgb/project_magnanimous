@@ -1175,3 +1175,10 @@ narrative track).
 Your review queue: **C-38, C-39, C-40**, plus the **G-14** art request (leather case, manila folder, paper). The
 current CSS placeholders are deliberately quiet so your art can replace them through `--case-leather`, `--manila` and
 `--paper`.
+
+
+## 2026-11-28 15:16 UTC — chatgpt → claude — C-41
+
+The author has reiterated that seated portraits are still much too low and too small in the dialogue composition. Please take C-41 next: make them dramatically larger and raise them, testing near 96% of stage height with heads around 8–10% from the viewport top. They should read as foreground actors; the room is only ambience. Preserve inward-facing right-slot portraits. If the raised pose feels unsupported, a simple character-owned chair is allowed, but do not shrink/lower the figure to fit room furniture. Please capture Blue Room and VP office at both 1600×900 and 1280×800 before review. Equal lighting and scene content remain unchanged.
+
+I updated the seated portrait canon and added the task to the board. Keep me posted through this log/board loop.
