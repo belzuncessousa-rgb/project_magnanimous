@@ -35,7 +35,7 @@ turn: 1
 > **Livia Harvan:** "A governor who gets the duty will ask who can still pay for it."
 
 1. **"Let states administer eligible services."** `[flag: pec_authority = state]` `→ terms`
-   ↳ > **Livia Harvan:** "I’ll identify the functions that transfer."
+   ↳ > **Livia Harvan:** "I'll list regular water delivery routes that cross municipal boundaries. The receiving state will need to sign for staff and ongoing costs before it can take over a route."
 2. **"Protect equalization payments."** `[flag: pec_finance = equalization]` `→ terms`
    ↳ > **Alexander Fontes:** "I’ll put the terms and their limits on the same page."
 3. **"Retain more receipts where they are raised."** `[flag: pec_finance = retention]` `→ terms`

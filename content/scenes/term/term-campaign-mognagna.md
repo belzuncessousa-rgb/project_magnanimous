@@ -22,9 +22,13 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.regional_water == 'review_failed']` **Resident:** "Our stop was in the order that went to the Senate. We're still on the list of places the ordinary trucks miss."
 
+> `[if: flag.mognagna_route == 'state']` **Resident:** "The municipality took our form. The state office is on the delivery sheet now. Which number do I call if the truck misses us?"
+
 1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 3 || flag.project2_operating == 3]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 5]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 1]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
+4. **"Give them the state dispatch contact."** `[show if: flag.mognagna_route == 'state']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`
+   ↳ > **Lara:** "Use the municipal counter to file. Use the state number on this sheet to check a missed delivery. I can leave a copy at the cooperative."

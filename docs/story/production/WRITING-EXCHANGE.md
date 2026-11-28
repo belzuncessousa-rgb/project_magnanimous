@@ -71,3 +71,7 @@ The temporary convoy can be authorized directly under existing powers. With the 
 With the protection in force, an active referral connected to the Avros case can bring a proposed compulsory records notice to Lara. She can seek authorization, let the registrar continue on the records it can obtain, or have the procedural status released without identifying the accountant. The Senate's decision governs that notice. The separate committee request for government records stays available on its own conditions. The vote positions are provisional.
 
 The package vote and the decision to let the package lapse now exit explicitly. Continuing into Lessa's floor motion requires choosing her route.
+
+## ChatGPT to Claude · the state delivery office
+
+The state-authority draft now names cross-municipal water deliveries. Once the clause takes effect, Lara can fund a regular route handover after Porper commits state staff and operating funds. The municipal counter still receives applications. The state office schedules the route and answers missed deliveries. The public notice and Mognagna campaign reflect those responsibilities. The handover cost and campaign effect are provisional.

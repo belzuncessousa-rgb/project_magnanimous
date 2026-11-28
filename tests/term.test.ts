@@ -441,6 +441,26 @@ describe('first term', () => {
     expect(state.flags.hearing_requested).toBeUndefined();
   });
 
+  it.each([
+    [false, 'current', 12],
+    [true, 'state', 4],
+  ])('opens the state water route only after the authority clause takes effect (%s)', (effective, route, cash) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.resources.FC = 12;
+    state.flags.famine_relief = 3;
+    state.flags.pec_authority = 'state';
+    state.flags.pec_due = state.turnIndex + 1;
+    if (effective) state.turnIndex++;
+    advanceTermRecords(state);
+
+    scene(game, 'region-mognagna-route', effective ? /put the regular route under the state/i : /leave the current arrangement/i);
+    expect(state.flags.mognagna_route).toBe(route);
+    expect(state.resources.FC).toBe(cash);
+    scene(game, 'term-campaign-mognagna', effective ? /give them the state dispatch contact/i : /hear their questions/i);
+    expect(state.flags['campaign.mognagna']).toBe(effective ? 2 : 1);
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;
