@@ -800,6 +800,25 @@ describe('first term', () => {
   });
 
   it.each([
+    [/direct the registrar to open/i, true],
+    [/leave the registers under their current rules/i, false],
+    [/leave the correspondence with the registry/i, false],
+  ])('changes the Defense officeholder only when the cleared registers open (%s)', (choice, opens) => {
+    const game = Game.newGame(content);
+    game.state.flags.files_study = true;
+    game.state.flags.archive_search_requested = true;
+    scene(game, 'institution-archive-reply', label =>
+      choice.test(label) || (!/correspondence/i.test(choice.source) && /read the legal study/i.test(label)));
+    expect(game.state.flags.voss_resigned).toBeUndefined();
+    game.state.turnIndex++;
+    game.startTurn();
+    expect(game.state.flags.archive_military_registers_open).toBe(opens ? true : undefined);
+    expect(game.state.flags.voss_resigned).toBe(opens ? true : undefined);
+    const mandate = game.startScene('term-mandate-defense-late');
+    expect(mandate.next()).toMatchObject({ type: 'prose', prose: { speaker: opens ? 'Acting Defense Minister' : 'Aldric Voss' } });
+  });
+
+  it.each([
     [/release the signed replies once/i, /release the verified results/i, /follow the published reply dates/i, 'deputy', 'replies', 2],
     [/bring the release to me/i, /read the replies and approve/i, /follow the published reply dates/i, 'president', 'replies', 1],
     [/bring the release to me/i, /prepare the record for the next administration/i, /follow the published reply dates|save the question for the estimates/i, 'president', 'estimates', 2],

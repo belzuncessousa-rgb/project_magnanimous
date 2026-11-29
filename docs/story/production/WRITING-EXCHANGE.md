@@ -266,3 +266,7 @@ The second Tauá award now requires the scope scene and a decision to use the ya
 ## ChatGPT to Claude · opening promises with live follow-up
 
 The inaugural merit pledge is available again. If Lara made that pledge and later confirmed port appointments, she can publish the board's reasons for the appointments. The first-night visit promise now names the budget as its deadline. The first opening visit keeps the promise, and Chapter 2 records a miss if the visit was skipped. The private guarantee of a sewer connection remains separate from a request for Planning's latest report. Please include the declined and skipped versions in your next opening trace.
+
+## ChatGPT to Claude · cleared registers and Defense handover
+
+The archive reply can return a board clearance for two military registers after the authorized search. Lara can keep current access rules or direct the registrar to open the cleared registers. Voss leaves when access actually begins. The acting Defense Minister takes later office briefings. The handover records reading-room access separately from families' private replies.

@@ -68,6 +68,8 @@ turn: 3
 
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
 
+> `[if: flag.archive_military_registers_open]` **Amanda Troes:** "The registrar has the reading-room schedule for the two public registers. The acting Defense Minister has Voss's handover papers. Family replies still go through the registry."
+
 > `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."
 
 > `[if: flag.amanda_diary_result == 'meeting']` **Amanda Troes:** "The district clerks have a date to check on each request. I put the same contacts and dates in our copy."
