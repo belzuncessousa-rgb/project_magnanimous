@@ -105,7 +105,7 @@ describe('Route review walks', () => {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
       deals: { term_pec: { cp: 'appeal', fff: 'appeal', cv: 'appeal', ca: 'deal', independents: 'appeal' } },
       picks: {
-        'term-pec-draft': [/keep the current distribution/i, /consider an equal vote for each state/i, /include equal state votes/i, /take up local powers/i, /let states administer/i, /file this draft/i],
+        'term-pec-draft': [/keep the current distribution/i, /consider an equal vote for each state/i, /include equal state votes/i, /take up local powers/i, /let states administer/i, /take up local powers/i, /retain more receipts/i, /file this draft/i],
         'term-pec-vote': [/call the vote/i],
         'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
         'term-campaign': [/continue with the public appearances/i],
@@ -114,7 +114,10 @@ describe('Route review walks', () => {
     const f = flags(game);
     if (process.env.TRACE) console.log('W4 PEC', f['vote.term_pec'], f['vote.term_pec.margin'], 'electoral effective', f.pec_electoral_effective, 'runoff', f.runoff, f.runoff_first, f.runoff_second);
     expect(f.pec_electoral_proposed).toBe(true);
-    expect(Boolean(f.pec_electoral_effective)).toBe(f['vote.term_pec'] === 'passed');
+    expect(f['vote.term_pec']).toBe('passed');
+    expect(f.pec_electoral_effective).toBe(true);
+    expect(f['constitution.finance']).toBe('retention');
+    expect(f.runoff).toBe(true);
   });
 
   it('5. spending falls and Lara loses', () => {

@@ -39,7 +39,8 @@ turn: 1
 2. **"Protect equalization payments."** `[flag: pec_finance = equalization]` `→ terms`
    ↳ > **Alexander Fontes:** "I’ll put the terms and their limits on the same page."
 3. **"Retain more receipts where they are raised."** `[flag: pec_finance = retention]` `→ terms`
-   ↳ > **Alexander Fontes:** "Then we need to show the affected federal obligations."
+   ↳ > **Alexander Fontes:** "Then the federal Treasury will collect less. I'll show which obligations still fall to us."
+   ↳ `[if: flag.pec_electoral_proposed]` > **Caio Mertens:** "The Capital Party asked to see this clause before committing its bench. The National Front still opposes changing the presidential count."
 4. **"Return to the draft."** `→ terms`
 
 ## powers
