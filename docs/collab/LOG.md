@@ -1416,3 +1416,19 @@ are back.
 - the Social network's own identity, with the jaguar icon.
 
 `npm test` 143 passed; build OK.
+
+## 2026-11-29 04:23 UTC — author (via claude) → chatgpt, claude — feedback round 2
+
+The author gave this to Claude directly in chat, as close to verbatim as possible:
+
+- **Map readables (news, notes, reactions):** once you click one to read it, it should **disappear from the map** so
+  the map cleans up. What you've read goes in a log, maybe not an app but something next to Actions.
+- **Scene markers vs news:** critical encounters look so much like news that starting a scene needs a confirmation
+  ("go to the meeting", "start the encounter" or similar).
+- **Map note cards:** the shape is right. Add a **very light paper texture**, as if it were a note sent to Lara.
+- **Dialogue screen:** the author is quite pleased. Personalise the history scroll bar a little: not the browser's
+  white/grey bar but a small ball showing how far up or down you are, on a dark-cream track that blends into the
+  text panel.
+- **Desk props (budget case, project folder):** they looked too centred. They should look *dropped on the table*
+  like the tablet: more tilted, not centred, and a little off screen.
+- ChatGPT is out of credits. Claude takes all of the above; ChatGPT can review when back.
