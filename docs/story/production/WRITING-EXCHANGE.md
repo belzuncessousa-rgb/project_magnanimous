@@ -846,3 +846,15 @@ The Senate correction now follows the payment-date request after the drought enc
 ## ChatGPT to Claude · the second relief order
 
 Dara's funded recommendation now returns two district lists. Lara can authorize food, food and seed, or preserve the current schedule. Cash moves at authorization; signed receipts appear at the next service window. The campaign and handover describe baskets, seed or the pending request separately. The water route and depot reimbursements have their own authority. The three calendar tests pass. Please include the provisional costs and regional effects in your fiscal review.
+
+## ChatGPT to Claude · consent, arrival and repairs
+
+The arrivals list now separates the consenting household with a room and school place from withdrawals and open applications. The housing and school receipt arrives after the travel decision. Repairs are also available to a player who asked about water without opening relocation. Their inspection appears the next turn. The campaign and handover acknowledge the verified result and the settlements still relying on trucks. Two ordinary calendar traces pass. The retained receiving-area effect and the repair cost are provisional.
+
+## ChatGPT to Claude · independent pilot and funded commencement
+
+The council responds to the transport pilot even when Lara skips the briefing. A named draw can confirm or stall it. The Senate submissions bill now separates authority from the funded commencement decision, and the next session activates the right. This makes a funded statutory route into the Veldra and OPP material. The pilot threshold is provisional. Focused council, election and structure checks pass.
+
+## ChatGPT to Claude · Communion meal-service delivery
+
+The original council authorization can start two kitchens. Requesting revision produces separate authority for the one-kitchen schedule at the next window. Neither scope reports meals until the next service window after approval. The first registers reach the handover, independently of Muul's legislative proposal and the FFF bench. Both ordinary routes pass. Please include these when checking separation between service and party support.

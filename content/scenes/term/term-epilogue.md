@@ -56,6 +56,8 @@ turn: 3
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "I put a copy of the published constitutional text in the front. The orders under it have their own index."
 
+> `[if: flag.vote.civic_submissions == 'passed' && !flag.civic_right_in_force]` **Livia Harvan:** "The Senate approved the submissions bill. The clerk still needs a commencement notice before councils use it."
+
 > `[if: flag.reform_second_vote && !flag.lessa_second_sitting_closed]` **Amanda Troes:** "The sponsors still have our promise of a sitting. Their motion has no recorded vote."
 
 > `[if: flag.lessa_second_sitting_closed == 'withdrawn']` **Amanda Troes:** "The sponsors filed our withdrawal alongside the order paper."
@@ -69,6 +71,12 @@ turn: 3
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
 > `[if: flag.labor_compact]` **Amanda Troes:** "The inspectorate has the registered pay agreement and the names of the contractors it covers."
+
+> `[if: flag.communion_service_operating == 'two_kitchens']` **Amanda Troes:** "The municipality has the first meal registers from both kitchens. The other sites remain on the equipment list."
+
+> `[if: flag.communion_service_operating == 'market_kitchen']` **Amanda Troes:** "The Communion filed the first market-kitchen register. The second kitchen stayed with the municipality."
+
+> `[if: flag.communion_service_decision == 3]` **Amanda Troes:** "The revised Communion schedule is still in the file. The municipal kitchens have their existing instructions."
 
 > `[if: flag.initiative.labor_compact && !flag.labor_compact]` **Amanda Troes:** "Justice has the contractor and union papers. The existing payroll rules still apply."
 
@@ -91,6 +99,12 @@ turn: 3
 > `[if: flag.fiscal_relief_delivered == 'food_and_seed']` **Amanda Troes:** "Two districts sent receipts for baskets and seed. The next team has the dates for the planting reports."
 
 > `[if: flag.fiscal_relief_delivered == 'food']` **Amanda Troes:** "Two districts signed for the additional baskets. The cooperative seed requests are still on file."
+
+> `[if: flag.mognagna_arrival_result == 'confirmed']` **Amanda Troes:** "The receiving office confirmed one household arrived, collected its room key, and enrolled its child. The other applications stayed with the district."
+
+> `[if: flag.mognagna_arrivals == 'waiting' || flag.mognagna_arrival_result == 'awaiting_authority']` **Amanda Troes:** "The receiving office still owes a confirmation. The households remain on their current relief lists."
+
+> `[if: flag.mognagna_repair_result == 'operating']` **Amanda Troes:** "The engineer certified both repaired water points. The dispatch office keeps the trucks on the schedule for settlements beyond them."
 
 > `[if: (flag.fiscal_relief_instruction == 'budget_review' || flag.fiscal_relief_instruction == 'costed_scope') && !flag.fiscal_relief_delivered]` **Amanda Troes:** "The districts' additional relief request is still in the papers. The depot has its current schedule."
 

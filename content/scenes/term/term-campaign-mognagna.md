@@ -18,6 +18,8 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > **Resident:** "The office sent us a notice. Will it answer the families who are still waiting?"
 
+> `[if: flag.mognagna_repair_result == 'operating']` **Resident:** "Both repaired taps are open. My sister's village is past the second one. She still needs the truck."
+
 > `[if: flag.fiscal_relief_delivered == 'food_and_seed']` **Grower:** "The depot has our receipt for the baskets and the seed. We can tell you what arrived. We haven't had the harvest yet."
 
 > `[if: flag.fiscal_relief_delivered == 'food']` **Grower:** "The depot had the baskets. The cooperative sent me back with the same receipt for the seed application."

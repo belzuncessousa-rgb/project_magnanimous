@@ -69,7 +69,7 @@ At the separate appointment, the representative lays out a list of kitchens alre
 
 > **Representative:** "These are the places we can serve now. The other kitchens need equipment. The agreement says who can apply and how the municipality will check the deliveries."
 
-1. **"Approve the eligible service agreement on these terms."** `[show if: flag.communion_service_authorized && flag.communion_service_appropriated]` `[flag: communion_service_decision = 1]` `-> centre-hub`
+1. **"Approve the eligible service agreement on these terms."** `[show if: flag.communion_service_authorized && flag.communion_service_appropriated]` `[flag: communion_service_decision = 1]` `[flag: communion_service_scope = two_kitchens]` `-> centre-hub`
    ↳ The municipality issues the start notice for the two approved sites under its own meal-services appropriation.
 2. **"Return the proposal for revised terms."** `[flag: communion_service_decision = 3]` `-> centre-hub`
    ↳ The representative takes the marked copy.

@@ -4,7 +4,7 @@ title: "The Arrivals List"
 kind: briefing
 location: mognagna
 required: false
-when: "flag.mognagna_relocation == 'offered'"
+when: "flag.mognagna_relocation == 'offered' || flag.mognagna_relocation == 'water_review'"
 background: president-office
 portraits: []
 chapter: 6
@@ -13,19 +13,19 @@ turn: 2
 
 ## opening
 
-The clerk places two lists on the meeting table. One holds the households that asked for travel and school information. The other records the places each receiving municipality can consider. A town administrator from Tekoku has joined by telephone and is waiting while the clerk checks a child's school year against the available places.
+`[if: flag.mognagna_relocation == 'offered']` The clerk places the applications next to the receiving town's list of rooms and school places. A town administrator from Tekoku is on the telephone.
 
-> **Clerk:** “These families asked for an estimate. Three have completed the application. Two have asked for another week.”
+> `[if: flag.mognagna_relocation == 'offered']` **Clerk:** "One family signed for a room and a school place. Another withdrew this morning. The rest are still on the information list. We've kept each household on the relief rolls until any move is confirmed."
 
-> **Administrator:** “I can confirm the rooms and school places on this sheet. If more families arrive, I have to come back to you.”
+> `[if: flag.mognagna_relocation == 'offered']` **Administrator:** "I can confirm one room and one school place for this departure. The written offer expires after it."
 
-A resident who applied is holding the information packet. She points to the departure date printed on the last page.
+> **Municipal engineer:** "Nine billion would restore the two public water points where the crews already have access. The delivery route will still be needed while they work."
 
-> **Resident:** “My husband has work there. We can go if the school confirms the place. If it doesn't, we'd rather wait.”
-
-1. **"Approve the confirmed moves, with the school and housing conditions attached."** `[flag: mognagna_arrivals = approved]` `[col -1 @ tekoku]`
-   ↳ The clerk checks each family's written consent before issuing travel support. At the next check, the receiving office confirms one arrival with the school place and the room it listed. The clerk leaves the other applications open.
-2. **"Wait for the outstanding families and bring me the revised capacity."** `[flag: mognagna_arrivals = waiting]`
+1. **"Approve the confirmed moves, with the school and housing conditions attached."** `[show if: flag.mognagna_relocation == 'offered']` `[flag: mognagna_arrivals = approved]`
+   ↳ The clerk authorizes travel for the consenting household against the receiving office's written offer.
+2. **"Wait for the outstanding families and bring me the revised capacity."** `[show if: flag.mognagna_relocation == 'offered']` `[flag: mognagna_arrivals = waiting]`
    ↳ The clerk contacts the families and the receiving offices. She keeps the travel payments on hold.
-3. **"Pause relocation and fund the first water repairs."** `[cost: 9 FC]` `[flag: mognagna_arrivals = repairs]`
-   ↳ The clerk tells applicants that no move has been arranged. The engineer gives the first repair schedule to the water office.
+3. **"Fund the first water repairs."** `[cost: 9 FC]` `[flag: mognagna_arrivals = repairs]`
+   ↳ The engineer gives the work order to the water office. The clerk keeps relief and delivery requests on their existing lists.
+4. **"Keep the current delivery schedule."** `[flag: mognagna_arrivals = held]`
+   ↳ The clerk leaves the new requests on file and sends the office the current list.

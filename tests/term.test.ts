@@ -1014,6 +1014,29 @@ describe('first term', () => {
     expect(game.state.flags.acting_chief_of_staff).toBe(true);
   });
 
+  it.each([[0.1, 'civic_pilot_stalled'], [0.8, 'civic_pilot_operating']] as const)('resolves a municipal pilot request at the next window (%s)', (roll, result) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 3;
+    game.state.turn = 2;
+    game.state.flags.civic_pilot_requested = true;
+    game.state.flags['roll.municipal_transport_pilot'] = roll;
+    game.startTurn();
+    expect(game.state.flags[result]).toBe(true);
+  });
+
+  it('commences the right to file transport evidence after the funded Senate bill', () => {
+    const game = Game.newGame(content);
+    game.state.chapter = 3;
+    game.state.turn = 2;
+    game.state.flags.civic_bill_scope = 'transport';
+    scene(game, 'party-civic-record', /compare the bill|file the transport version|fund commencement for the transport/i);
+    expect(game.state.flags['vote.civic_submissions']).toBe('passed');
+    expect(game.state.flags.civic_right_in_force).toBeUndefined();
+    game.state.turnIndex++;
+    game.startTurn();
+    expect(game.state.flags.civic_right_in_force).toBe(true);
+  });
+
   it.each([
     [undefined, false, 'independent'],
     ['government_position', true, 'fff'],
