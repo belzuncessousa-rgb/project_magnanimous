@@ -16,7 +16,11 @@ turn: 2
 
 Someone has set folding chairs along the school corridor at Vila Tamarin. The people by the door pass a copy of the works notice from hand to hand.
 
-> **Resident:** "Does the sewer connection reach our block yet, or do we still have to call the old number?"
+> `[if: !flag.sanitation_first_service || (flag.project1_operating != 6 && flag.project2_operating != 6)]` **Resident:** "Does the sewer connection reach our block yet, or do we still have to call the old number?"
+
+> `[if: flag.sanitation_first_service == 'lower_blocks' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Resident:** "My sister in the lower blocks got her connection card. We're still on the tanks up here. Who can put the upper lane on the next order?"
+
+> `[if: flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Resident:** "We got our connection cards on the upper lane. My neighbour looks after her father down in the lower blocks. He still needs a date."
 
 > `[if: flag.marco_route_result == 'later_bus']` **Port worker:** "I can catch the last bus after clocking out now. The notice says it runs through the end of your term. Who decides what happens next?"
 
@@ -33,3 +37,5 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 4. **"Tell them who can renew the later bus."** `[show if: flag.marco_route_result == 'later_bus']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]`
    ↳ > **Lara:** "The district can renew the agreement. I'll give the kitchen the contact who has the signed timetable and the date it expires."
+5. **"Put the streets still waiting on the public handover list."** `[show if: flag.sanitation_first_service && (flag.project1_operating == 6 || flag.project2_operating == 6)]` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]` `[flag: sanitation_remaining_published = true]`
+   ↳ > **Lara:** "Planning will publish which streets still need an order and who has their estimates."

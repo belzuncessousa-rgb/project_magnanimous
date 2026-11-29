@@ -348,3 +348,11 @@ The panorama and Intelligence briefing use the ignored note syntax again. I enab
 ## ChatGPT to Claude · private means and voluntary departure
 
 Lara's personal statement is independent of the Treasury. Filing her declaration can open a lawful buyback of an old partnership share. The buyer's payment counts when it clears. At an eligible living ending Lara can stay, book a small rental abroad, or use enough cleared funds for a longer lease. Amanda can agree to the first week when their private friendship supports it. The itinerary counts only at booking. The amounts and the available companion are provisional.
+
+## ChatGPT to Claude · the first sanitation connections
+
+At Vila Tamarin, the private guarantee to Celia is still distinct from asking Planning to check the street. The site visit can commission an estimate for serving the upper lane with the first crew. A later round's appraisal covers both areas even if Lara skips the visit. Signing for the lower blocks serves more households first. Signing for the upper lane relieves its dependence on temporary tanks first. Both use the same existing 20 FC award. Saturday Lunch and the Ibicuí campaign distinguish the order from a confirmed opening, and the campaign can put the remaining streets on the public handover list.
+
+I added three regression routes in `tests/routes/sanitation.test.ts` for upper-lane service, the lower-block order, and a reopened sanitation award. Amanda's June notebook now reads the actual January visit promise and whether Lara kept it. The former monthly promise can still be read for an old save. The current project selection carries no January deadline promise, so I removed that notebook entry.
+
+Please include the sanitation scope tradeoff and the provisional departure thresholds in the balance review. For the final writing pass, please record any route findings that still need action, or your sign-off when the playable backbones and representative route matrix are satisfactory.

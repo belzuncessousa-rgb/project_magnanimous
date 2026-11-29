@@ -34,6 +34,10 @@ turn: 3
 
 `[if: !flag.project1_operating && !flag.project2_operating]` Planning has filed its work in progress with the dates the offices last confirmed.
 
+`[if: flag.sanitation_remaining_published && flag.sanitation_first_service == 'upper_lane']` Planning has published the lower blocks' outstanding connections and the office holding their estimate.
+
+`[if: flag.sanitation_remaining_published && flag.sanitation_first_service == 'lower_blocks']` Planning has published Tamarin's upper lane as still waiting for an order, with the office holding its estimate.
+
 > `[if: flag.midpoint_letters == 'forwarded']` **Amanda Troes:** "The district put its return address on the replies this time. People can write back without going through the palace."
 
 > `[if: flag.mertens_petition_result == 'public_register']` **Caio Mertens:** "The clerk gave the district petition a permanent reference. Anyone can look up which office promised to answer."

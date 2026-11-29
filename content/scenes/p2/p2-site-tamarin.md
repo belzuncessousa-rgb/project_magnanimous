@@ -114,6 +114,8 @@ Marne asks the engineer to locate Vila Tamarin on the plan.
    ↳ > **Tobias Marne:** "Then we should establish a reliable schedule and explain it to the residents."
 2. **"Make sure it is assessed alongside the other streets."**
    ↳ > **Tobias Marne:** "Of course."
+3. **"Bring me an estimate for putting Tamarin's upper lane into the first order."** `[flag: tamarin_first_phase_estimate = true]`
+   ↳ > **Tobias Marne:** "We'll compare it with the lower blocks. The same crew can do either in the first phase."
 
 → questions
 

@@ -88,6 +88,14 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_neighbours]` **Celia Vento:** "Marco came by with bread and saw I already had a loaf. He left his anyway and took mine for the kitchen."
 
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
+
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'lower_blocks']` **Celia Vento:** "The order gives the lower blocks. Ivone asks me every week when our street will get its own order, because I told her what you said."
+
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && flag.project1_operating != 6 && flag.project2_operating != 6]` **Celia Vento:** "The site office put our street on the order. We still use the tank. I'll tell Ivone when the utility says we can switch over."
+
+> `[if: flag.mother_street_guaranteed && !flag.sanitation_first_service && flag.project1_awarded != 6 && flag.project2_awarded != 6]` **Celia Vento:** "Ivone went back to the utility about the promise. She came home with a date for the next tank delivery."
+
 Your sister waits until your father has taken the plates into the kitchen. She takes a folded notice out of her bag.
 
 > **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
