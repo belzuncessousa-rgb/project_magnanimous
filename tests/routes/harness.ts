@@ -24,6 +24,9 @@ export interface Route {
   hear?: RegExp;
   /** whip deals struck in the vote screen, per bill: { billId: { partyId: dealId } } (default: none) */
   deals?: Record<string, Record<string, string>>;
+  /** ministry tiers set at the desk: `first` overrides the inherited tiers at the first signature; `final` overrides the
+   *  signed tiers at the final allocation (default: sign what is already in force) */
+  budget?: { first?: Record<string, 'cut' | 'low' | 'regular'>; final?: Record<string, 'cut' | 'low' | 'regular'> };
 }
 
 export interface Step {
@@ -109,9 +112,12 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
       } else if (item.arg === 'debt') {
         applyDebtPolicy(state, 3, 0);
       } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {
+        const final = item.arg === 'budget-final';
         const choices = inheritedBudget(content);
-        if (item.arg === 'budget-sign' && state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
-        if (!commitMinistryTotals(state, content, choices, item.arg === 'budget-final')) warnings.push(`${id}: budget not signed`);
+        if (final) for (const m of content.ministries) { const t = state.flags['budget.' + m.id]; if (typeof t === 'string') choices[m.id] = { tier: t as 'low' }; }
+        else if (state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
+        for (const [m, tier] of Object.entries((final ? route.budget?.final : route.budget?.first) ?? {})) choices[m] = { tier };
+        if (!commitMinistryTotals(state, content, choices, final)) warnings.push(`${id}: budget not signed`);
       }
     }
   }
