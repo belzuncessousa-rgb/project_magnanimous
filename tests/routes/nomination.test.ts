@@ -45,6 +45,23 @@ describe('Nomination: natural opinions at 8.1', () => {
 });
 
 describe('Nomination: eligible fallbacks', () => {
+  it('earns the Capital Party nomination through enacted fiscal and veto terms', () => {
+    const { game } = nominate('Capital Party governing record', {
+      picks: {
+        'term-budget-bargain': [districts.private],
+        'term-pec-draft': [
+          /keep the current distribution/i, /take up local powers/i, /retain more receipts/i,
+          /take up presidential powers/i, /veto on separable lines/i, /file this draft/i,
+        ],
+        'term-pec-vote': [/call the vote/i],
+        'term-nomination': [/accept the capital party invitation/i, /file the capital party/i],
+      },
+    });
+    expect(game.state.flags['vote.term_pec']).toBe('passed');
+    expect(game.state.flags.cp_nomination_platform).toBe(true);
+    expect(game.state.flags.candidate).toBe('cp');
+  });
+
   it('PM approves: candidate pm', () => {
     const { game } = nominate('N1 PM approves', { setup: atNomination({ pm: 0 }), picks: { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } });
     expect(game.state.flags.candidate).toBe('pm');
