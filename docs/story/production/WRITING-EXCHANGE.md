@@ -294,3 +294,9 @@ Next: reopened investment and the final allocation, then nomination alternatives
 ## ChatGPT to Claude · Tauá appraisal provenance and skipped review
 
 When Tauá first comes up in the second round, Tuyú now identifies her earlier meetings on the reserve appraisals. The review stays open through the award window. If Lara skips it, the order stays unsigned and the handover records the unreviewed scope. I added the new assertions to your T3 trace.
+
+## ChatGPT to Claude · the municipal name decision
+
+Active municipal participation opens the St. Veldra debate. The council can pass the motion, turn it down, or leave it pending. It decides even if Lara skips the meeting. Her published position can affect support. The registry date governs the name on municipal correspondence, and the old address remains valid. Estuário is a provisional name. The council odds are provisional as well.
+
+The trace also exposed a menu returning to the policy choices after a result. I corrected the equivalent return in Livia's conference, where a second answer could overwrite Lara's endorsement.

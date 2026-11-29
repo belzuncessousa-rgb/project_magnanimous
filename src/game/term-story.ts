@@ -14,6 +14,25 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (state.chapter >= 4 && (flags.civic_pilot_operating || flags.civic_rules_published || flags.civic_right_in_force)) {
+    flags.veldra_public_debate = true;
+  }
+  if (state.chapter >= 5 && flags.veldra_public_debate && !flags.veldra_council_result) {
+    const publicPosition = flags.veldra_statement_published ? flags.veldra_name_position : undefined;
+    const influence = publicPosition === 'support' ? 0.1 : publicPosition === 'oppose' ? -0.1 : 0;
+    const result = Math.random() + influence;
+    if (result < 0.4) {
+      flags.veldra_council_result = 'failed';
+      flags.veldra_name_failed = true;
+    } else if (result < 0.6) {
+      flags.veldra_council_result = 'held';
+      flags.veldra_name_held = true;
+    } else {
+      flags.veldra_council_result = 'passed';
+      flags.veldra_registry_due = state.turnIndex + 1;
+    }
+  }
+  if (flags.veldra_registry_due === state.turnIndex) flags.veldra_name_effective = true;
   if (state.chapter >= 2 && (flags.mother_visit_next_month || flags.mother_visits_promised)) {
     flags.mother_opening_visit ??= state.completedScenes.includes('p1-tamarin') ? 'kept' : 'missed';
   }

@@ -23,9 +23,9 @@ She straightens the corner of the card, then looks up.
 
 > **Livia Harvan:** "If they elect me, I'll leave the Chief of Staff role after the result. I won't try to hold both offices."
 
--> hub
+→ leadership-position
 
-## hub
+## leadership-position
 
 1. **"You have my public support."** `[flag: livia_opp_endorsement = true]` `-> result`
    ? > **Lara Vento:** "I support Livia's candidacy for OPP leader. The delegates will make the decision."
@@ -40,7 +40,7 @@ Livia opens the folder she brought from the conference office.
 
 > **Livia Harvan:** "I want the party to publish its schedule and tell delegates when a proposal will be heard. I also want the leadership to check which commitments from the last election were actually kept."
 
--> hub
+→ leadership-position
 
 ## result
 

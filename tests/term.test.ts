@@ -754,6 +754,47 @@ describe('first term', () => {
     }
   });
 
+  it.each([
+    [0.58, /support changing the name|you may circulate/i, 'passed'],
+    [0.58, /support changing the name|keep this between us/i, 'held'],
+    [0.2, undefined, 'failed'],
+  ])('records Veldra’s council outcome independently of the palace scene (%s, %s)', (roll, choice, result) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 4;
+    state.turn = 3;
+    state.flags.civic_pilot_operating = true;
+    game.startTurn();
+    expect(state.flags.veldra_public_debate).toBe(true);
+    expect(game.availableScenes().some(item => item.id === 'party-veldra-envelopes')).toBe(true);
+    if (choice) {
+      scene(game, 'party-veldra-envelopes', choice);
+      expect(state.flags.veldra_name_position).toBe('support');
+      expect(state.flags.veldra_statement_published).toBe(result === 'passed' ? true : undefined);
+    }
+
+    state.chapter = 5;
+    state.turn = 1;
+    state.turnIndex++;
+    const random = vi.spyOn(Math, 'random').mockReturnValue(roll);
+    try {
+      game.startTurn();
+      expect(state.flags.veldra_council_result).toBe(result);
+      expect(state.flags.veldra_name_effective).toBeUndefined();
+      random.mockReturnValue(1 - roll);
+      state.turn = 2;
+      state.turnIndex++;
+      game.startTurn();
+    } finally {
+      random.mockRestore();
+    }
+    expect(state.flags.veldra_council_result).toBe(result);
+    expect(state.flags.veldra_name_effective).toBe(result === 'passed' ? true : undefined);
+    expect(game.availableScenes().some(item => item.id === 'party-veldra-record')).toBe(true);
+    scene(game, 'party-veldra-record', /valid address forms|standing address instructions/i);
+    expect(state.flags.veldra_address_notice).toBe(true);
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;
@@ -797,6 +838,15 @@ describe('first term', () => {
     const encounter = game.startScene('term-public-record');
     expect(encounter.next()).toMatchObject({ type: 'prose', prose: { speaker: 'Acting Chief of Staff' } });
     expect(encounter.scene.meta.portraits).not.toContain('livia');
+  });
+
+  it('keeps Lara’s choice of endorsement on the way to Livia’s conference result', () => {
+    const game = Game.newGame(content);
+    game.state.flags.opp_ballot_result = 'deferred';
+    scene(game, 'party-livia-conference', /you have my public support/i);
+    expect(game.state.flags.livia_opp_endorsement).toBe(true);
+    expect(game.state.flags.livia_ballot_status).toBe('deferred');
+    expect(game.state.flags.livia_departure_signed).toBeUndefined();
   });
 
   it.each([
