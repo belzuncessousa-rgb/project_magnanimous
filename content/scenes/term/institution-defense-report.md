@@ -7,6 +7,7 @@ required: false
 when: "flag.first_budget_signed && done.p1-defense-jaguars"
 background: president-office
 portraits: [voss]
+defense_office: true
 chapter: 4
 turn: 1
 ---

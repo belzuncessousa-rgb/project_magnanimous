@@ -18,6 +18,15 @@ export function prepareStoryTurn(state: GameState): void {
     flags.mother_opening_visit ??= state.completedScenes.includes('p1-tamarin') ? 'kept' : 'missed';
   }
   if (flags.livia_departure_due === state.turnIndex) flags.acting_chief_of_staff = true;
+  if (flags.archive_military_release_due === state.turnIndex) {
+    flags.archive_military_registers_open = true;
+    flags.voss_resigned = true;
+  }
+  if ((state.chapter > 6 || (state.chapter === 6 && state.turn > 1)) &&
+      flags.great_project2 === 1 && !flags.project2_awarded && !flags.taua_second_scope) {
+    flags.taua_second_scope = 'unreviewed';
+    flags.project2_held = true;
+  }
   if (flags.tobacco_commencement === state.turnIndex) flags.tobacco_rules_effective = true;
   if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';
   if (state.chapter >= 8 && flags.amanda_lunch === 'agreed') flags.amanda_lunch = 'missed';
@@ -47,6 +56,9 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'institution-archive-reply' && flags.archive_military_release_ordered) {
+    flags.archive_military_release_due = state.turnIndex + 1;
+  }
   if (id === 'term-epilogue' && flags.celia_clinic_commitment === 'promised') flags.celia_clinic_commitment = 'missed';
   if (flags.livia_departure_signed && flags.livia_departure_due === undefined) {
     flags.livia_departure_due = state.turnIndex + 1;
@@ -94,13 +106,22 @@ export function recordStoryCrises(state: GameState, fired: readonly string[]): v
   }
 }
 
-export function withCurrentOfficeholders(scene: Scene): Scene {
-  const speech = (prose: Prose): Prose => prose.speaker === 'Livia Harvan' || prose.speaker === 'Livia'
-    ? { ...prose, speaker: 'Acting Chief of Staff' }
-    : prose;
+export function withCurrentOfficeholders(scene: Scene, actingChief: boolean, actingDefense: boolean): Scene {
+  const speech = (prose: Prose): Prose => {
+    if (actingChief && (prose.speaker === 'Livia Harvan' || prose.speaker === 'Livia')) {
+      return { ...prose, speaker: 'Acting Chief of Staff' };
+    }
+    if (actingDefense && prose.speaker === 'Aldric Voss') {
+      return { ...prose, speaker: 'Acting Defense Minister' };
+    }
+    return prose;
+  };
   return {
     ...scene,
-    meta: { ...scene.meta, portraits: scene.meta.portraits.filter(id => id !== 'livia') },
+    meta: {
+      ...scene.meta,
+      portraits: scene.meta.portraits.filter(id => !(actingChief && id === 'livia') && !(actingDefense && id === 'voss')),
+    },
     beats: scene.beats.map(beat => ({ ...beat, steps: beat.steps.map(step => {
       if (step.type === 'prose') return { ...step, prose: speech(step.prose) };
       if (step.type === 'choices') return { ...step, choices: step.choices.map(choice => ({ ...choice, after: choice.after.map(speech) })) };

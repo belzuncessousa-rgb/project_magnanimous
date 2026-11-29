@@ -1,6 +1,6 @@
 ---
 id: term-mandate-defense-late
-title: "Aldric Voss — Final instructions"
+title: "Defense — Final instructions"
 kind: briefing
 location: capital
 required: false
@@ -8,6 +8,7 @@ scheduled: true
 when: "flag.second_budget_signed && flag.mandate_open.defense"
 background: president-office
 portraits: []
+defense_office: true
 chapter: 6
 turn: 2
 ---

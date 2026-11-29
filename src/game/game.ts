@@ -156,8 +156,9 @@ export class Game {
   startScene(id: string, opts: RunnerOptions = {}): SceneRunner {
     const sc = this.scene(id);
     if (!sc) throw new Error(`Unknown scene ${id}`);
-    const acting = this.state.flags.acting_chief_of_staff && sc.meta.extra.chief_of_staff === true;
-    return new SceneRunner(acting ? withCurrentOfficeholders(sc) : sc, this.state, opts);
+    const actingChief = this.state.flags.acting_chief_of_staff === true && sc.meta.extra.chief_of_staff === true;
+    const actingDefense = this.state.flags.voss_resigned === true && sc.meta.extra.defense_office === true;
+    return new SceneRunner(actingChief || actingDefense ? withCurrentOfficeholders(sc, actingChief, actingDefense) : sc, this.state, opts);
   }
 
   /** Mark a scene played. A chained `→ scene:<id>` is not auto-played: it becomes available on the map. */
