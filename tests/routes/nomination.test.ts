@@ -45,6 +45,48 @@ describe('Nomination: natural opinions at 8.1', () => {
 });
 
 describe('Nomination: eligible fallbacks', () => {
+  it('lets Lara turn to an earned Capital Party invitation after her own bench refuses', () => {
+    const { game, steps } = nominate('Avros delegates refuse → Capital Party', {
+      deals: { term_budget: { opp: 'medium-fc' } },
+      hear: /district delegates voted against/i,
+      picks: {
+        'term-budget-bargain': [districts.private],
+        'p1-justice-briefing': [/open it/i],
+        'p1-great-project': [/rare earths/i],
+        'p2-contractor': [/the national consortium/i],
+        'term-award-1-1': [/cleared yard/i],
+        'term-mandate-justice': [/staff the anti-corruption department/i],
+        'p3-crisis-avros': [/here is the government's position/i, /vote to lift his immunity/i],
+        'institution-accountant': [/refer the records/i],
+        'term-pec-draft': [
+          /keep the current distribution/i, /take up local powers/i, /retain more receipts/i,
+          /take up presidential powers/i, /veto on separable lines/i, /file this draft/i,
+        ],
+        'term-pec-vote': [/call the vote/i],
+        'term-nomination': [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i],
+      },
+    });
+    expect(steps.find(step => step.scene === 'term-nomination')?.heard.join()).toMatch(/district delegates voted against/i);
+    expect(game.state.flags.candidate).toBe('cp');
+  });
+
+  it('earns the Capital Party nomination through enacted fiscal and veto terms', () => {
+    const { game } = nominate('Capital Party governing record', {
+      picks: {
+        'term-budget-bargain': [districts.private],
+        'term-pec-draft': [
+          /keep the current distribution/i, /take up local powers/i, /retain more receipts/i,
+          /take up presidential powers/i, /veto on separable lines/i, /file this draft/i,
+        ],
+        'term-pec-vote': [/call the vote/i],
+        'term-nomination': [/accept the capital party invitation/i, /file the capital party/i],
+      },
+    });
+    expect(game.state.flags['vote.term_pec']).toBe('passed');
+    expect(game.state.flags.cp_nomination_platform).toBe(true);
+    expect(game.state.flags.candidate).toBe('cp');
+  });
+
   it('PM approves: candidate pm', () => {
     const { game } = nominate('N1 PM approves', { setup: atNomination({ pm: 0 }), picks: { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } });
     expect(game.state.flags.candidate).toBe('pm');

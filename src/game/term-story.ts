@@ -16,6 +16,10 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (state.chapter === 8 && state.turn === 1 && flags.term_districts === 'private' &&
+      flags['constitution.finance'] === 'retention' && flags['constitution.veto'] === 'line_item') {
+    flags.cp_nomination_platform = true;
+  }
   if (flags.tekoku_heritage_due === state.turnIndex && !flags.tekoku_external_jurisdiction &&
       (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_delivered = flags.tekoku_heritage;
