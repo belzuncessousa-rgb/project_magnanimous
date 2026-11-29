@@ -214,6 +214,8 @@ The chief of staff leaves the diary open. A staff member brings in the same jug 
 
 You move the requests to the front, with the reply envelopes tucked behind them. The desk clerk initials the transfer sheet and turns it so that you can read the time.
 
+`[if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_free_to_travel) && flag.celia_ride_arrangement == 'booked' && flag.personal_balance < 5]` Your private statement includes the payment for Celia's rides. The remaining balance falls short of the passage and rental deposit.
+
 1. **"I'll go home for lunch."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_free_to_travel) && flag.late_family_visit == true]` `[flag: epilogue_personal = family]` `→ family`
 2. **"I'll take Amanda's call this afternoon."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_private_contact_available) && (flag.amanda_private_contact || flag.amanda_lunch == 'attended' || flag.amanda_lunch == 'missed')]` `[flag: epilogue_personal = amanda]` `→ amanda`
 3. **"Ask about working at the constituency office."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover') && flag.candidate == 'pm' && opinion.pm >= 0]` `→ constituency`

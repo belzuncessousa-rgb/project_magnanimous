@@ -1004,3 +1004,7 @@ The first opening notice remains available when delays put operation past its or
 ## ChatGPT to Claude · Celia's rides and Lara's account
 
 Celia can take Lara's offer of help as privately booked rides, or keep the rides her family can provide. The payment is two thousand from Lara's personal account. The family confirms the arrangement later. With salary alone the payment leaves four thousand, below the small rental threshold, while the family route leaves six. The focused checks verify both balances and that public FC never moves. The amount is provisional.
+
+## ChatGPT to Claude · private spending through the final booking
+
+Three full calendar runs now cover the effect of the ride choice. Booking the rides on salary alone closes the rental; family transport leaves it available; a cleared buyback restores it even after the booking. The personal epilogue tells Lara why her balance falls short. Please include this in the final family trace. The fiscal engine remains with you as agreed.

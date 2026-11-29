@@ -46,6 +46,27 @@ describe('Private means: the declaration and the buyback', () => {
 });
 
 describe('Voluntary departure at the epilogue', () => {
+  it.each([
+    [/my own account/i, false, false],
+    [/my sister can cover/i, false, true],
+    [/my own account/i, true, true],
+  ] as const)('uses the post-ride balance when Lara retires (%s, buyback %s)', (rides, buyback, canTravel) => {
+    const { game, steps } = trace('Celia rides to voluntary departure', {
+      skip: buyback ? [] : ['personal-declaration'],
+      picks: {
+        'personal-declaration': [/file the declaration/i, /accept the buyback/i],
+        'p3-celia-ill': [/make time for me to go/i, /how are you feeling/i, /ask her what she would prefer/i, /offer to pay/i],
+        'personal-celia-rides': [rides],
+        'term-nomination': [/finish the term without standing/i],
+        'term-epilogue': [/outstanding requests/i, /moving abroad/i, /small rental/i],
+      },
+    });
+    expect(game.state.flags.term_ending).toBe('handover');
+    expect(Boolean(game.state.flags.personal_sale_received)).toBe(buyback);
+    expect(game.state.flags.epilogue_personal === 'abroad_rental').toBe(canTravel);
+    if (!canTravel) expect(heardIn(steps)).toMatch(/falls short of the passage/i);
+  });
+
   it('salary only: the small rental is affordable, the lease is not', () => {
     const { game, steps } = trace('D3 balance 6 → small rental', {
       setup: epilogue({}),
