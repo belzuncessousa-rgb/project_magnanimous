@@ -75,11 +75,11 @@ export function decide(state: GameState, t: ElectionTuning): { winner: C; runoff
 }
 
 export function rates(t: ElectionTuning) {
-  const out: Record<string, { n: number; wins: number; min: number; max: number }> = {};
+  const out: Record<string, { n: number; wins: number; min: number; max: number; lucas: number; solano: number }> = {};
   for (const { family, state } of collect()) {
     const r = decide(state, t);
-    const o = (out[family] ??= { n: 0, wins: 0, min: 1, max: 0 });
-    o.n++; if (r.winner === 'lara') o.wins++;
+    const o = (out[family] ??= { n: 0, wins: 0, min: 1, max: 0, lucas: 0, solano: 0 });
+    o.n++; if (r.winner === 'lara') o.wins++; else o[r.winner]++;
     o.min = Math.min(o.min, r.share); o.max = Math.max(o.max, r.share);
   }
   return out;
@@ -90,7 +90,7 @@ describe('Election calibration', () => {
     const r = rates(ELECTION_TUNING);
     if (process.env.TRACE) {
       console.log('| Family | routes | reelected | rate | Lara share range |\n|---|---|---|---|---|');
-      for (const [fam, o] of Object.entries(r)) console.log(`| ${fam} | ${o.n} | ${o.wins} | ${Math.round(100 * o.wins / o.n)}% | ${(100 * o.min).toFixed(0)}–${(100 * o.max).toFixed(0)}% |`);
+      for (const [fam, o] of Object.entries(r)) console.log(`| ${fam} | ${o.n} | ${o.wins} | ${Math.round(100 * o.wins / o.n)}% | ${(100 * o.min).toFixed(0)}–${(100 * o.max).toFixed(0)}% | ${o.lucas} / ${o.solano} |`);
       for (const { family, name, state } of collect()) {
         const d = decide(state, ELECTION_TUNING);
         console.log(`ROW ${family} | ${name} | ${d.winner}${d.runoff ? ' (runoff)' : ''} | ${(100 * d.share).toFixed(1)}% | candidate ${state.flags.candidate} corruption ${state.flags.corruption ?? 0} crisis_avros ${!!state.flags.crisis_avros}`);
@@ -102,7 +102,7 @@ describe('Election calibration', () => {
 
 describe('Election calibration search (run with CALIBRATE=1)', () => {
   it.runIf(!!process.env.CALIBRATE)('coordinate search toward the targets', () => {
-    const targets: Record<string, number> = { good: 0.75, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, scandal: 0.1 };
+    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, scandal: 0.05 };
     const loss = (t: ElectionTuning) => { const r = rates(t); return Object.entries(targets).reduce((s, [k, v]) => s + (r[k] ? (r[k]!.wins / r[k]!.n - v) ** 2 : 0), 0); };
     let t: ElectionTuning = { ...ELECTION_TUNING, candidacy: { ...ELECTION_TUNING.candidacy } };
     const knobs: [string, number[]][] = [
@@ -116,6 +116,10 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       ['scandalPublic', [4, 6, 8, 10, 12, 16, 20]],
       ['scandalPerCorruption', [0.5, 1, 1.5, 2, 3]],
       ['cv', [-20, -16, -12, -9, -7, -5, -3, 0]],
+      ['lucasOffset', [-4, -2, 0, 2, 4, 6]],
+      ['solanoOffset', [-6, -4, -2, 0, 2]],
+      ['tiltEconomy', [0, 0.6, 1.2, 2, 3]],
+      ['tiltSocial', [0, 0.75, 1.5, 2.5, 4]],
     ];
     const set = (t: ElectionTuning, k: string, v: number): ElectionTuning => k === 'cv' ? { ...t, candidacy: { ...t.candidacy, cv: v } } : { ...t, [k]: v };
     let best = loss(t);
@@ -123,8 +127,8 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       for (const [k, values] of knobs)
         for (const v of values) { const c = set(t, k, v); const l = loss(c); if (l < best - 1e-9) { best = l; t = c; } }
     const r = rates(t);
-    console.log('BEST', JSON.stringify({ laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalition: t.coalition, coalitionMax: t.coalitionMax, scandalPublic: t.scandalPublic, scandalPerCorruption: t.scandalPerCorruption, cv: t.candidacy.cv }), 'loss', best.toFixed(4));
-    for (const [k, o] of Object.entries(r)) console.log(`RATE ${k} ${o.wins}/${o.n} = ${Math.round(100 * o.wins / o.n)}% (target ${Math.round(100 * (targets[k] ?? 0))}%) share ${(100 * o.min).toFixed(0)}–${(100 * o.max).toFixed(0)}%`);
+    console.log('BEST', JSON.stringify({ lucasOffset: t.lucasOffset, solanoOffset: t.solanoOffset, tiltEconomy: t.tiltEconomy, tiltSocial: t.tiltSocial, laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalition: t.coalition, coalitionMax: t.coalitionMax, scandalPublic: t.scandalPublic, scandalPerCorruption: t.scandalPerCorruption, cv: t.candidacy.cv }), 'loss', best.toFixed(4));
+    for (const [k, o] of Object.entries(r)) console.log(`RATE ${k} ${o.wins}/${o.n} = ${Math.round(100 * o.wins / o.n)}% (target ${Math.round(100 * (targets[k] ?? 0))}%) share ${(100 * o.min).toFixed(0)}–${(100 * o.max).toFixed(0)}% losses lucas/solano ${o.lucas}/${o.solano}`);
     expect(best).toBeGreaterThanOrEqual(0);
   }, 900000);
 });

@@ -16,12 +16,12 @@ import { AXES } from '../core/tuning';
 export const ELECTION_TUNING = {
   base: 30,
   /** Lara's base relative to the rivals' */
-  laraOffset: -7,
+  laraOffset: -4,
   /** each rival's party machine, relative to the shared base (0 = compass fit alone decides) */
   lucasOffset: 0,
   solanoOffset: 0,
-  /** points lost per unit of compass penalty (penalty ranges ~3–25) */
-  align: 0.8,
+  /** points lost per unit of compass penalty (penalty ranges ~3–25); rivals get their own votes in every state */
+  align: 1,
   /** points per CoL point gained in the state since the start of the term, capped */
   col: 0.7,
   colCap: 16,
@@ -29,8 +29,8 @@ export const ELECTION_TUNING = {
   approval: 0.4,
   approvalCap: 6,
   /** points per coalition concession or partnership (see coalitionCount), capped at coalitionMax concessions */
-  coalition: 1.5,
-  coalitionMax: 4,
+  coalition: 1.25,
+  coalitionMax: 3,
   /** public scandal */
   scandalPerCorruption: 3,
   scandalPublic: 8,
@@ -40,6 +40,13 @@ export const ELECTION_TUNING = {
   campaign: 0.35,
   /** rival party popularity: points per unit of 'popularity.<party>' */
   popularity: 1.5,
+  /** the term's record tilts which rival gains: a poor economy helps Lucas (Capital Party); poor living conditions or
+   *  worse foreign relations help Solano (National Front). Points per unit of shortfall, each capped. */
+  tiltEconomy: 1.2,
+  tiltArrears: 0.08,
+  tiltSocial: 1.5,
+  tiltForeign: 1.5,
+  tiltCap: 8,
   /** compass drift per turn: fraction of the gap closed per CoL point gained (or lost) that turn */
   drift: 0.06,
   driftMaxPerTurn: 0.05,
@@ -73,6 +80,28 @@ export function scandal(state: GameState, t: ElectionTuning = ELECTION_TUNING): 
   return num(f.corruption) * t.scandalPerCorruption + (publicCase ? t.scandalPublic : 0);
 }
 
+/** How the term went, nationally, for the rival tilt. */
+export function termRecord(state: GameState) {
+  const f = state.flags;
+  const regions = Object.values(state.regions);
+  const pop = regions.reduce((sum, r) => sum + r.population, 0) || 1;
+  const output = regions.reduce((sum, r) => sum + r.output, 0);
+  const output0 = regions.reduce((sum, r) => sum + num(f['baseline.output.' + r.id] ?? r.output), 0) || 1;
+  const col = regions.reduce((sum, r) => sum + (r.col - num(f['baseline.col.' + r.id] ?? r.col)) * r.population, 0) / pop;
+  const countries = Object.values(state.countries).filter(c => !c.context && typeof f['baseline.relation.' + c.id] === 'number');
+  const relation = countries.length ? countries.reduce((sum, c) => sum + c.relation - num(f['baseline.relation.' + c.id]), 0) / countries.length : 0;
+  return { gdpPct: (output / output0 - 1) * 100, arrears: num(f.arrears), col, relation };
+}
+
+/** Flat tilt toward each rival from the term's record (only shortfalls count). */
+export function rivalTilt(state: GameState, t: ElectionTuning = ELECTION_TUNING): { lucas: number; solano: number } {
+  const r = termRecord(state);
+  return {
+    lucas: clamp(Math.max(0, -r.gdpPct) * t.tiltEconomy + r.arrears * t.tiltArrears, 0, t.tiltCap),
+    solano: clamp(Math.max(0, -r.col) * t.tiltSocial + Math.max(0, -r.relation) * t.tiltForeign, 0, t.tiltCap),
+  };
+}
+
 export interface RegionScores { lara: number; lucas: number; solano: number }
 
 export function regionScores(state: GameState, region: Region, t: ElectionTuning = ELECTION_TUNING): RegionScores {
@@ -90,8 +119,9 @@ export function regionScores(state: GameState, region: Region, t: ElectionTuning
     + candidacy
     + campaign * t.campaign;
   const cpPopularity = num(f['popularity.cp']) - (f.cp_wing_registered ? 2 : 0);
-  const lucas = t.base + t.lucasOffset + fit(state.actors.cp?.compass) + cpPopularity * t.popularity;
-  const solano = t.base + t.solanoOffset + fit(state.actors.nf?.compass) + num(f['popularity.nf']) * t.popularity;
+  const tilt = rivalTilt(state, t);
+  const lucas = t.base + t.lucasOffset + fit(state.actors.cp?.compass) + cpPopularity * t.popularity + tilt.lucas;
+  const solano = t.base + t.solanoOffset + fit(state.actors.nf?.compass) + num(f['popularity.nf']) * t.popularity + tilt.solano;
   return { lara, lucas, solano };
 }
 

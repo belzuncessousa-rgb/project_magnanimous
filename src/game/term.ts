@@ -95,6 +95,9 @@ export function initializeTerm(state: GameState): void {
     state.flags['baseline.output.' + region.id] ??= region.output;
     state.flags['baseline.approval.' + region.id] ??= region.approval;
   }
+  for (const country of Object.values(state.countries)) {
+    if (!country.context) state.flags['baseline.relation.' + country.id] ??= country.relation;
+  }
 }
 
 export function recordTermDecision(state: GameState, id: string): void {
