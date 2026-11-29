@@ -56,6 +56,8 @@ turn: 3
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "I put a copy of the published constitutional text in the front. The orders under it have their own index."
 
+> `[if: flag.vote.civic_submissions == 'passed' && !flag.civic_right_in_force]` **Livia Harvan:** "The Senate approved the submissions bill. The clerk still needs a commencement notice before councils use it."
+
 > `[if: flag.reform_second_vote && !flag.lessa_second_sitting_closed]` **Amanda Troes:** "The sponsors still have our promise of a sitting. Their motion has no recorded vote."
 
 > `[if: flag.lessa_second_sitting_closed == 'withdrawn']` **Amanda Troes:** "The sponsors filed our withdrawal alongside the order paper."

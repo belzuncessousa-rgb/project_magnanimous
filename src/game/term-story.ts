@@ -16,6 +16,12 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if ((state.chapter > 3 || (state.chapter === 3 && state.turn >= 2)) &&
+      flags.civic_pilot_requested && !flags.civic_pilot_operating && !flags.civic_pilot_stalled) {
+    if (storyRoll(state, 'municipal_transport_pilot') < 0.25) flags.civic_pilot_stalled = true;
+    else flags.civic_pilot_operating = true;
+  }
+  if (flags.civic_commencement_due === state.turnIndex) flags.civic_right_in_force = true;
   if (flags.mognagna_arrivals_due === state.turnIndex) {
     if (flags.mognagna_arrivals === 'approved') {
       flags.mognagna_arrival_result = flags.tekoku_external_jurisdiction ? 'awaiting_authority' : 'confirmed';
@@ -169,6 +175,9 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'party-civic-record' && flags.civic_commencement_notice && flags['vote.civic_submissions'] === 'passed') {
+    flags.civic_commencement_due = state.turnIndex + 1;
+  }
   if (id === 'region-mognagna-arrivals' && (flags.mognagna_arrivals === 'approved' || flags.mognagna_arrivals === 'repairs')) {
     flags.mognagna_arrivals_due = state.turnIndex + 1;
   }

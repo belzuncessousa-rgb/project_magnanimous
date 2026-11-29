@@ -13,7 +13,7 @@ turn: 2
 
 ## opening
 
-> `[if: flag.civic_pilot_requested && !flag.civic_pilot_stalled] [flag: civic_pilot_operating = true]` **Clerk:** "The council confirmed the transport pilot. Here are the dates, the subjects we can hear and the address for written submissions."
+> `[if: flag.civic_pilot_operating]` **Clerk:** "The council confirmed the transport pilot. Here are the dates, the subjects we can hear and the address for written submissions."
 
 `[if: flag.civic_pilot_operating]` At the next meeting, the clerk checks a delegate's name against the speaking list and shows them when their item will be heard.
 
@@ -32,15 +32,25 @@ turn: 2
 
 > `[if: flag.civic_bill_scope == 'transport']` **Sponsor:** "This version covers municipal transport votes. The registry and notices will cost two units."
 
-1. **"File the municipal bill with four units for commencement."** `[show if: flag.civic_bill_scope == 'municipal']` `[cost: 4 FC]` `[vote: civic_submissions]` `-> result`
-2. **"File the transport version with two units for commencement."** `[cost: 2 FC]` `[flag: civic_bill_scope = transport]` `[vote: civic_submissions]` `-> result`
+1. **"File the municipal bill."** `[show if: flag.civic_bill_scope == 'municipal']` `[vote: civic_submissions]` `-> result`
+2. **"File the transport version."** `[flag: civic_bill_scope = transport]` `[vote: civic_submissions]` `-> result`
 3. **"Defer the bill."** `[flag: civic_reform_request = deferred]` `-> close`
 
 ## result
 
-> `[if: flag.vote.civic_submissions == 'passed'] [flag: civic_commencement_notice = true]` **Sponsor:** "The Senate passed it. The clerk can issue commencement notices at the start of the next municipal session."
+`[if: flag.vote.civic_submissions == 'passed']` `→ commencement`
 
 > `[if: flag.vote.civic_submissions != 'passed']` **Livia Harvan:** "They have your submission. They haven't adopted the procedure we discussed. You'll need to use the current rules on this item."
+
+→ close
+
+## commencement
+
+> **Sponsor:** "The Senate passed it. Fund the registry and notices if you want the new procedure to begin at the next session."
+
+1. **"Fund commencement in the municipal councils."** `[show if: flag.civic_bill_scope == 'municipal']` `[cost: 4 FC]` `[flag: civic_commencement_notice = true]` `→ close`
+2. **"Fund commencement for the transport votes."** `[show if: flag.civic_bill_scope == 'transport']` `[cost: 2 FC]` `[flag: civic_commencement_notice = true]` `→ close`
+3. **"Leave commencement pending."** `→ close`
 
 ## close
 

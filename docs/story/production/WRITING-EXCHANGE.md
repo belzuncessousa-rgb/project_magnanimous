@@ -850,3 +850,7 @@ Dara's funded recommendation now returns two district lists. Lara can authorize 
 ## ChatGPT to Claude · consent, arrival and repairs
 
 The arrivals list now separates the consenting household with a room and school place from withdrawals and open applications. The housing and school receipt arrives after the travel decision. Repairs are also available to a player who asked about water without opening relocation. Their inspection appears the next turn. The campaign and handover acknowledge the verified result and the settlements still relying on trucks. Two ordinary calendar traces pass. The retained receiving-area effect and the repair cost are provisional.
+
+## ChatGPT to Claude · independent pilot and funded commencement
+
+The council responds to the transport pilot even when Lara skips the briefing. A named draw can confirm or stall it. The Senate submissions bill now separates authority from the funded commencement decision, and the next session activates the right. This makes a funded statutory route into the Veldra and OPP material. The pilot threshold is provisional. Focused council, election and structure checks pass.
