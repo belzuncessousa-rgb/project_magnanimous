@@ -24,7 +24,7 @@ export const ELECTION_TUNING = {
   align: 0.9,
   /** points per CoL point gained in the state since the start of the term, capped */
   col: 0.7,
-  colCap: 16,
+  colCap: 6,
   /** points per approval point above the state's starting approval, capped */
   approval: 0.4,
   approvalCap: 6,
@@ -38,7 +38,13 @@ export const ELECTION_TUNING = {
   scandalPerCorruption: 3,
   scandalPublic: 8,
   /** standing for a party outside the PM base */
-  candidacy: { pm: 0, cv: -5, cp: -9 } as Record<string, number>,
+  candidacy: { pm: 0, cv: -7, cp: -9 } as Record<string, number>,
+  /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
+  cvBlend: 0.3,
+  /** the CV candidacy penalty shrinks with Lara's national record (CoL gain and approval gain), up to cvReliefCap */
+  cvReliefCol: 0.6,
+  cvReliefApproval: 0.4,
+  cvReliefCap: 6,
   /** campaign points are scaled down so they only tip close races */
   campaign: 0.35,
   /** rival party popularity: points per unit of 'popularity.<party>' */
@@ -113,6 +119,19 @@ export function submission(state: GameState): number {
   return Math.max(0, degrees.reduce((sum, d) => sum + d, 0));
 }
 
+function blend(a: Compass, b: Compass, share: number): Compass {
+  const out = { ...a };
+  for (const ax of AXES) out[ax] = (a[ax] ?? 0) * (1 - share) + (b[ax] ?? 0) * share;
+  return out;
+}
+
+/** Population-weighted approval gain over the term. */
+function nationalApprovalGain(state: GameState): number {
+  const regions = Object.values(state.regions);
+  const pop = regions.reduce((sum, r) => sum + r.population, 0) || 1;
+  return regions.reduce((sum, r) => sum + (r.approval - num(state.flags['baseline.approval.' + r.id] ?? r.approval)) * r.population, 0) / pop;
+}
+
 /** How the term went, nationally, for the rival tilt. */
 export function termRecord(state: GameState) {
   const f = state.flags;
@@ -138,12 +157,16 @@ export interface RegionScores { lara: number; lucas: number; solano: number }
 export function regionScores(state: GameState, region: Region, t: ElectionTuning = ELECTION_TUNING): RegionScores {
   const f = state.flags;
   const fit = (compass: Compass | undefined) => -t.align * alignmentPenalty(compass ?? state.compass, region.compass, region.relevance);
+  const runsCv = f.candidate === 'cv';
+  const laraCompass = runsCv && state.actors.cv?.compass ? blend(state.compass, state.actors.cv.compass, t.cvBlend) : state.compass;
   const colGain = region.col - num(f['baseline.col.' + region.id] ?? region.col);
   const approvalGain = region.approval - num(f['baseline.approval.' + region.id] ?? region.approval);
   const campaign = num(f['campaign.' + region.id]);
-  const candidacy = t.candidacy[String(f.candidate ?? 'pm')] ?? 0;
-  const growth = clamp(termRecord(state).gdpPct * t.economy, -t.economyCap, t.economyCap);
-  const lara = t.base + t.laraOffset + fit(state.compass)
+  const record = termRecord(state);
+  const cvRelief = runsCv ? clamp(Math.max(0, record.col) * t.cvReliefCol + Math.max(0, nationalApprovalGain(state)) * t.cvReliefApproval, 0, t.cvReliefCap) : 0;
+  const candidacy = (t.candidacy[String(f.candidate ?? 'pm')] ?? 0) + cvRelief;
+  const growth = clamp(record.gdpPct * t.economy, -t.economyCap, t.economyCap);
+  const lara = t.base + t.laraOffset + fit(laraCompass)
     + clamp(colGain * t.col, -t.colCap, t.colCap)
     + clamp(approvalGain * t.approval, -t.approvalCap, t.approvalCap)
     + growth
