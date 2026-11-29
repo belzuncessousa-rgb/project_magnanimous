@@ -1,6 +1,6 @@
 # First-term story route review
 
-These are editorial walkthroughs using known outcomes and qualitative conditions. The eight-chapter calendar supplies the scene windows. Each row identifies the state that allows the next scene to play and the limit on what that scene can claim. The engine still needs dispatch, numerical values and verification with saves.
+These walkthroughs specify the intended eight-chapter story. Each row identifies the state that allows the next scene to play and the limit on what that scene can claim. The current engine walks are in [walks.test.ts](../../../tests/routes/walks.test.ts). Run them with `TRACE=1` to see the choices, changes and endings. Walks 1, 2, 3 and 5 verify the flat, large, growth and reduced ceilings respectively. Walk 2 requires the accountant's actual referral and the registrar's response. Walk 4 requires the effective equal-state rule and runoff. Walk 7 begins with ordinary political choices that lead to the Avros bargain and a separate resignation.
 
 ## 1. A government that keeps services open
 

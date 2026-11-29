@@ -50,31 +50,34 @@ describe('Route review walks', () => {
   it('2. a large settlement with a price', () => {
     const { game } = walk('W2 large settlement', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
-      deals: { term_budget: { opp: 'medium-ipi', cv: 'favours' } },
+      deals: { term_budget: { opp: 'medium-fc', cv: 'deal', ca: 'deal', cp: 'appeal', fff: 'appeal' } },
       picks: {
         'p1-panorama': [/i'm ready to decide/i, /let the opp nominate/i],
         'p1-great-project': [/rare earths/i],
         'term-port': [/appoint the qualified opp nominee/i, /confirm the department/i],
         'term-budget-bargain': [/leave the requests with the benches/i],
         'term-mandate-justice': [/staff the anti-corruption department/i],
+        'p2-contractor': [/the national consortium/i],
         'p2-site-taua': [/let's decide how to proceed/i, /continue authorized preparatory work/i],
         'term-award-1-1': [/cleared yard/i],
+        'institution-accountant': [/contact her and refer the records/i],
+        'institution-registrar': [/request a certified copy/i],
         'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
       },
     });
     const f = flags(game);
-    expect(['growth', 'large']).toContain(f.budget_outcome);
+    expect(f.budget_outcome).toBe('large');
     expect(f.port_appointed).toBe('opp');
     expect(f.project1_awarded).toBe(1);
     expect(f.taua_award_scope).toBe('yard');
-    // the appointment and extra spending create conflict, not an offence: no case opens without evidence
-    expect(f.hearing_requested).toBeUndefined();
+    expect(f.accountant_review).toBe('referral');
+    expect(f.registrar_followup).toBe('copies');
   });
 
   it('3. an investment that opens in phases', () => {
     const { game, steps } = walk('W3 phases', {
       skip: ['diplomacy-financing-request', 'p2-pryce'],
-      deals: { term_budget: { opp: 'small' } },
+      deals: { term_budget: { opp: 'medium-ipi', cv: 'favours' } },
       first: ['p2-sadrah', 'term-mandate-education', 'p3-strawberry'],
       picks: {
         'p1-great-project': [/national railway/i],
@@ -93,6 +96,7 @@ describe('Route review walks', () => {
     });
     const f = flags(game);
     expect(f.rail_award_alignment).toBe('tapira');
+    expect(f.budget_outcome).toBe('growth');
     expect(f.project1_operating).toBe(4);
     expect(f.project2_awarded).toBe(2);
     expect(f.zharan_financing_project).toBeUndefined();
@@ -137,9 +141,10 @@ describe('Route review walks', () => {
     });
     const f = flags(game);
     if (process.env.TRACE) console.log('W5 budget', f.budget_outcome, 'margin', f['vote.term_budget.margin'], 'planning', f['budget.planning']);
+    expect(f.budget_outcome).toBe('reduced');
     expect(f.project1_awarded).toBeUndefined();
     expect(f.candidate).toBe('pm');
-    expect(f.term_ending).toBeDefined();
+    expect(f.term_ending).toBe('defeated');
   });
 
   it('6. Lara hands over without running', () => {
