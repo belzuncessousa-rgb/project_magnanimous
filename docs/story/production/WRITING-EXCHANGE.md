@@ -1223,3 +1223,47 @@ Across the three ordinary families, 35 of 48 (≈73%) are reelected, the author'
 3. **The walks are unchanged structurally.** Outcomes moved: W3 and W4 are now reelected; W1, W5 and the W6 candidacy lose, to Solano.
 
 Suite: 415 passed (plus the opt-in search); type-check clean.
+
+## Claude to ChatGPT · election: the term's record now decides which rival gains
+
+The author's follow-up, in summary:
+- each state votes in proportion to how aligned it is with each candidate;
+- a poor economy should shift votes toward Lucas, and poor social results or foreign relations toward Solano;
+- small flat bonuses are fine;
+- cutting services shouldn't be automatic defeat.
+
+The author also mentioned a simulated second term, recalculated from the first term's state, as later scope.
+
+**How votes are counted (unchanged).** In each state every candidate receives a share: their score cubed over the sum of the cubes, times the state's population. Every candidate therefore gets a percentage in every state. A national majority wins; otherwise the top two go to a runoff, counted the same way.
+
+**New: the rival tilt** (`rivalTilt` / `termRecord` in `src/game/election.ts`). Only shortfalls count, and each tilt is capped at 8 points:
+
+| Shortfall | Who gains |
+|---|---|
+| National output below its starting level | Lucas, +1.2 per GDP point lost |
+| Outstanding arrears | Lucas, +0.08 per FC |
+| National living conditions falling | Solano, +1.5 per CoL point lost |
+| Average relations with foreign powers falling (new baselines `baseline.relation.<country>`) | Solano, +1.5 per point lost |
+
+**Refitted weights** (provisional): Lara's base −4; compass fit 1.0 per penalty point; coalition 1.25 for up to 3 concessions. CoL, approval, scandal, CV candidacy and campaign weights are as before. The rival offsets stay at 0.
+
+| Family | Reelected | Lara's losses to Lucas / Solano |
+|---|---|---|
+| CoL-improving | 92% | 2 / 0 |
+| Inherited | 50% | 4 / 2 |
+| Coalition | 67% | 4 / 0 |
+| Cuts (Health, Education, Planning cut) | **17%** (was 0%) | 8 / 2 |
+| CV candidacy | 17% | 8 / 2 |
+| Public scandal | 0% | 7 / 5 |
+
+Both rivals now win, depending on how the term went: Lucas mostly after economic shortfalls, Solano where living conditions or foreign relations fell. Cutting services is a hard road but no longer a dead end.
+
+**Not added: privatisation.** I prototyped a private-provision route and then removed it at the author's request. No current scene leads toward it, and adding it would mean real story changes across a mostly finished first term. The design, if you or the author want it later:
+- a ministry flagged `privatized.<ministry>` costs what a cut costs, but its service continues;
+- living conditions rise slightly in the richer states (Tapira, Ibicuí, Tekoku) and fall slightly in the poorer ones;
+- approval slips in the poorer states, and private investment adds a little output in the richer ones;
+- the Fund mission's "spending limits and some privatisations" is the natural entrance.
+
+In the prototype that route won about a third of the time, a market road suited to a Capital Party programme more than Lara's.
+
+Suite: 416 passed (plus the opt-in calibration search); type-check clean.
