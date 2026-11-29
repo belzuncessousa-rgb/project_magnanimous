@@ -31,7 +31,9 @@ export function commitMinistryTotals(state: GameState, content: ContentBundle, c
   const base = budgetCostPerTurn(content.ministries, inheritedBudget(content));
   const previous = Number(state.flags.budget_signed_total ?? base);
   const extra = total - previous;
-  if (final ? extra < 0 || extra * 9 > availableFC(state) : total > ministryCeiling(state, content)) return false;
+  // an addition is charged at the end of this turn and every remaining turn of the calendar
+  const turnsLeft = Math.max(1, content.chapters.reduce((sum, chapter) => sum + chapter.turns.length, 0) - state.turnIndex + 1);
+  if (final ? extra < 0 || extra * turnsLeft > availableFC(state) : total > ministryCeiling(state, content)) return false;
   for (const ministry of content.ministries) {
     const tier = choices[ministry.id]?.tier;
     if (!tier || !ministry.tiers[tier]) return false;
