@@ -158,17 +158,20 @@ describe('Route review walks', () => {
     expect(played).not.toContain('term-election');
   });
 
-  it('7. an inquiry ends the term early (fixture: Avros crisis fired, corruption 3)', () => {
+  it('7. the Avros bargain leads to an inquiry and an early resignation', () => {
     const { game, played } = walk('W7 inquiry → resignation', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
-      setup: g => {
-        const end = g.endTurn.bind(g);
-        g.endTurn = () => { if (g.state.chapter === 7 && g.state.turn === 2) Object.assign(g.state.flags, { crisis_avros: true, corruption: 3 }); return end(); };
-      },
       first: ['term-case'],
-      picks: { 'term-case': [/submit the authorized records/i], 'term-hearing': [/sign the notice of resignation/i] },
+      picks: {
+        'p1-justice-briefing': [/open it/i],
+        'term-mandate-justice': [/staff the anti-corruption department/i],
+        'p3-crisis-avros': [/here is the government's position/i, /ask avros to resign as bench leader/i],
+        'term-case': [/submit the authorized records/i],
+        'term-hearing': [/sign the notice of resignation/i],
+      },
     });
     const f = flags(game);
+    expect(f.avros_outcome).toBe(3);
     expect(f.term_ending).toBe('resigned');
     expect(played).not.toContain('term-election');
     expect(played).not.toContain('term-nomination');
