@@ -16,11 +16,15 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (state.chapter === 4 && state.turn === 2 && flags.anticorruption_formed) flags.centre_audit_substantiated = true;
+  if (flags.centre_audit_reply_due === state.turnIndex) flags.centre_audit_reply_ready = true;
   if (flags.communion_service_revision_due === state.turnIndex &&
       flags.communion_service_authorized && flags.communion_service_appropriated) {
     flags.communion_service_revised_ready = true;
   }
-  if (flags.communion_service_start_due === state.turnIndex) flags.communion_service_operating = flags.communion_service_scope;
+  if (flags.communion_service_start_due === state.turnIndex && flags.communion_service_scope !== undefined) {
+    flags.communion_service_operating = flags.communion_service_scope;
+  }
   if ((state.chapter > 3 || (state.chapter === 3 && state.turn >= 2)) &&
       flags.civic_pilot_requested && !flags.civic_pilot_operating && !flags.civic_pilot_stalled) {
     if (storyRoll(state, 'municipal_transport_pilot') < 0.25) flags.civic_pilot_stalled = true;
@@ -180,6 +184,10 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'party-fff-centre' &&
+      (flags.centre_audit_referral === 'referred' || flags.centre_audit_referral === 'evidence_requested')) {
+    flags.centre_audit_reply_due = state.turnIndex + 1;
+  }
   if (id === 'party-fff-centre' && flags.communion_service_decision === 3) {
     flags.communion_service_revision_due = state.turnIndex + 1;
   }

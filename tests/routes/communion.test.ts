@@ -19,3 +19,22 @@ describe('Communion meal services', () => {
     expect(opened?.scene).toBe('(end of turn)');
   });
 });
+
+describe('Community centre audit', () => {
+  it.each([
+    [/refer the documented question/i, /issued a recovery notice/i],
+    [/ask for the missing records/i, /no recovery notice/i],
+  ] as const)('reports what the municipal auditor did after %s', (decision, report) => {
+    const { game, steps } = runRoute({
+      hear: /recovery notice/,
+      picks: {
+        'term-mandate-justice': [/staff the anti-corruption department/i],
+        'party-fff-centre': [/review the records renata/i, decision, /finish the meeting/i],
+        'party-centre-audit-reply': [/publish the procedural update/i],
+      },
+    });
+    expect(game.state.flags.centre_audit_substantiated).toBe(true);
+    expect(game.state.flags.centre_audit_reply).toBe('published');
+    expect(steps.find(step => step.scene === 'party-centre-audit-reply')?.heard.join()).toMatch(report);
+  });
+});

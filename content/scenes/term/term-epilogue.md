@@ -78,6 +78,10 @@ turn: 3
 
 > `[if: flag.communion_service_decision == 3]` **Amanda Troes:** "The revised Communion schedule is still in the file. The municipal kitchens have their existing instructions."
 
+> `[if: flag.centre_audit_reply_ready && flag.centre_audit_referral == 'referred']` **Amanda Troes:** "The municipal auditor issued a recovery notice for the duplicate payment. The next office still needs the supplier's reply and the Treasury receipt."
+
+> `[if: flag.centre_audit_reply_ready && flag.centre_audit_referral == 'evidence_requested']` **Amanda Troes:** "The audit office has a copy of the dispatch sheet. The request for the original is still open."
+
 > `[if: flag.initiative.labor_compact && !flag.labor_compact]` **Amanda Troes:** "Justice has the contractor and union papers. The existing payroll rules still apply."
 
 > `[if: flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."
