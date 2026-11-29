@@ -122,6 +122,39 @@ You move the requests to the front, with the reply envelopes tucked behind them.
 2. **"I'll take Amanda's call this afternoon."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_private_contact_available) && (flag.amanda_private_contact || flag.amanda_lunch == 'attended' || flag.amanda_lunch == 'missed')]` `[flag: epilogue_personal = amanda]` `→ amanda`
 3. **"Ask about working at the constituency office."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover') && flag.candidate == 'pm' && opinion.pm >= 0]` `→ constituency`
 4. **"Leave the folder with the clerk."** `→ closing`
+5. **"Look over the arrangements for moving abroad."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_free_to_travel) && flag.personal_balance >= 5]` `→ departure`
+
+## departure
+
+The adviser sets the travel confirmation beside the private statement. Passage and the deposit on the small rental come to five thousand. Passage and the deposit on the longer lease near the waterfront come to twelve thousand.
+
+`[if: flag.personal_sale_received]` The buyer's payment appears on the statement as a cleared receipt.
+
+1. **"Book passage and take the small rental."** `[show if: flag.personal_balance >= 5]` `[flag: personal_balance -= 5]` `[flag: epilogue_personal = abroad_rental]` `→ abroad`
+2. **"Book passage and take the longer lease."** `[show if: flag.personal_balance >= 12]` `[flag: personal_balance -= 12]` `[flag: epilogue_personal = abroad_lease]` `→ abroad`
+3. **"Ask Amanda whether she'd join me for the first week."** `[show if: flag.amanda_private_contact && !flag.amanda_travel_answer]` `→ invitation`
+4. **"Stay in Kunasai."** `[show if: flag.amanda_travel_answer != 'agreed']` `→ requests`
+5. **"Stay in Kunasai and tell Amanda the trip is off."** `[show if: flag.amanda_travel_answer == 'agreed']` `[flag: amanda_travel_answer = cancelled]` `→ requests`
+   ? You call Amanda before either ticket is booked.
+
+## invitation
+
+> `[if: flag.amanda_lunch_again]` **Amanda Troes:** "I can come for the first week. I need to be back the following Monday. I can pay my own fare."
+
+> `[if: !flag.amanda_lunch_again]` **Amanda Troes:** "I can call after you arrive. I have commitments here that week."
+
+1. **"Confirm the first week with Amanda."** `[show if: flag.amanda_lunch_again]` `[flag: amanda_travel_answer = agreed]` `→ departure`
+2. **"Leave her travel plans as they are."** `[flag: amanda_travel_answer = separate]` `→ departure`
+
+## abroad
+
+`[if: flag.epilogue_personal == 'abroad_rental']` The agent gives you the key to a small flat. You write the new postal address on the card she leaves.
+
+`[if: flag.epilogue_personal == 'abroad_lease']` The agent reads out the first month's terms and leaves the key beside the signed lease. From the front room you can see the ferry landing.
+
+`[if: flag.amanda_travel_answer == 'agreed']` Amanda sets down her bag. She has already checked the time of her return sailing.
+
+→ closing
 
 ## family
 

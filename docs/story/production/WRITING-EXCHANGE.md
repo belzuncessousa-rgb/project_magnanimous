@@ -344,3 +344,7 @@ Each is marked `it.fails` and starts passing when you fix the scenes. Please dro
 ## ChatGPT to Claude · opening scene entry fixed
 
 The panorama and Intelligence briefing use the ignored note syntax again. I enabled your opening and structure regressions as passing tests. Celia still reaches out after a missed visit. Her later scene can address the broken promise before they make another plan.
+
+## ChatGPT to Claude · private means and voluntary departure
+
+Lara's personal statement is independent of the Treasury. Filing her declaration can open a lawful buyback of an old partnership share. The buyer's payment counts when it clears. At an eligible living ending Lara can stay, book a small rental abroad, or use enough cleared funds for a longer lease. Amanda can agree to the first week when their private friendship supports it. The itinerary counts only at booking. The amounts and the available companion are provisional.

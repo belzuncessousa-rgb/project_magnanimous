@@ -14,6 +14,11 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (state.chapter >= 2) flags.personal_balance ??= 6;
+  if (flags.personal_sale_due === state.turnIndex && !flags.personal_sale_received) {
+    flags.personal_balance = Number(flags.personal_balance ?? 0) + 8;
+    flags.personal_sale_received = true;
+  }
   if (state.chapter >= 4 && (flags.civic_pilot_operating || flags.civic_rules_published || flags.civic_right_in_force)) {
     flags.veldra_public_debate = true;
   }
@@ -75,6 +80,7 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'personal-declaration' && flags.personal_sale_authorized) flags.personal_sale_due = state.turnIndex + 1;
   if (id === 'institution-archive-reply' && flags.archive_military_release_ordered) {
     flags.archive_military_release_due = state.turnIndex + 1;
   }

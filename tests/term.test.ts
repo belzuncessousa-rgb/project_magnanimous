@@ -795,6 +795,47 @@ describe('first term', () => {
     expect(state.flags.veldra_address_notice).toBe(true);
   });
 
+  it.each([
+    [false, 'abroad_rental', 1],
+    [true, 'abroad_lease', 2],
+  ])('funds the departure from Lara’s own cleared balance (%s)', (sells, housing, balance) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    const treasury = state.resources.FC;
+    state.chapter = 2;
+    game.startTurn();
+    if (sells) {
+      scene(game, 'personal-declaration', /file the declaration|accept the buyback/i);
+      expect(state.flags.personal_balance).toBe(6);
+      state.turnIndex++;
+      game.startTurn();
+      expect(state.flags.personal_sale_received).toBe(true);
+      expect(state.flags.personal_balance).toBe(14);
+    }
+
+    state.flags.term_ending = 'handover';
+    state.flags.amanda_private_contact = true;
+    state.flags.amanda_lunch_again = true;
+    const booking = sells ? /take the longer lease/i : /take the small rental/i;
+    scene(game, 'term-epilogue', label =>
+      /look over the arrangements|join me for the first week|confirm the first week/i.test(label) ||
+      (state.flags.amanda_travel_answer === 'agreed' && booking.test(label)));
+    expect(state.flags.amanda_travel_answer).toBe('agreed');
+    expect(state.flags.epilogue_personal).toBe(housing);
+    expect(state.flags.term_ending).toBe('handover');
+    expect(state.flags.personal_balance).toBe(balance);
+    expect(state.resources.FC).toBe(treasury);
+  });
+
+  it('keeps an overseas booking closed when travel has not been cleared', () => {
+    const game = Game.newGame(content);
+    game.state.flags.term_ending = 'removed';
+    game.state.flags.personal_balance = 14;
+    scene(game, 'term-epilogue', /look over the arrangements|leave the folder/i);
+    expect(game.state.flags.epilogue_personal).toBeUndefined();
+    expect(game.state.flags.personal_balance).toBe(14);
+  });
+
   it('uses the enacted state-count rule and holds a runoff on a split return', () => {
     const game = Game.newGame(content);
     const { state } = game;
