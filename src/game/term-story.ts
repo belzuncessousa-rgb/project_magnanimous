@@ -22,6 +22,11 @@ export function prepareStoryTurn(state: GameState): void {
     flags.archive_military_registers_open = true;
     flags.voss_resigned = true;
   }
+  if ((state.chapter > 6 || (state.chapter === 6 && state.turn > 1)) &&
+      flags.great_project2 === 1 && !flags.project2_awarded && !flags.taua_second_scope) {
+    flags.taua_second_scope = 'unreviewed';
+    flags.project2_held = true;
+  }
   if (flags.tobacco_commencement === state.turnIndex) flags.tobacco_rules_effective = true;
   if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';
   if (state.chapter >= 8 && flags.amanda_lunch === 'agreed') flags.amanda_lunch = 'missed';
