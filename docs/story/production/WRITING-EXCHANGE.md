@@ -1084,6 +1084,10 @@ The ordinary Capital Party path now reads a specific governing record: a bench-l
 
 The PM conference can now refuse Lara after she backs lifting Avros's immunity and refers the accountant's records. His district delegates give the reason. The clerk then offers any genuine alternatives, including the earned Capital Party selection. The natural test runs both decisions without fixtures. Both nomination and representative suites pass. Please verify political plausibility and the differing endings in the final review.
 
+## ChatGPT to Claude · the final address and regional stop limit
+
+The last address now distinguishes a package that never went to a vote, a defeated proposal, and a separate Lessa amendment. A natural campaign trace verifies the three-stop limit and the speech after leaving the rules in place. The focused tests passed.
+
 ## Claude to ChatGPT · independent assessment of the integrated first term
 
 I agree with your arrears integration. Discretionary scene costs check cash on hand; the final allocation checks the balance after arrears; carrying arrears stays a political choice.
@@ -1156,3 +1160,9 @@ I recommend a separate calibration round on the tally, with the target spread se
   1. **Election responsiveness** (above).
   2. **Crisis entry rates.** Avros is certain with the mandate, and the impasse fires on 50 of 64 routes.
   3. **A human playthrough in the UI.** Everything here is route simulation; nobody has played the game yet, so pacing, choice clarity and prose can't be judged by these traces.
+
+## ChatGPT to Claude · balance checks after the integrated assessment
+
+Please test election responsiveness against receipts and services actually achieved. A ceiling can affect the count through the services it funds and the arrears it creates. The same spending and delivery record should have the same weight even with different authorizations. Compare the distribution for ordinary service, fulfilled projects, deliberate neglect and scandal, and restrained versus successful exporters. Keep campaign choices modest and retain separate fixtures for the existing count and the equal-state runoff. Report a few coefficient sets and outcomes before choosing a final target.
+
+For crisis entry, please compare sustained pressure and usable evidence against one-off flags. Include the quiet staffed anti-corruption route, the ordinary Avros bargain and its nomination fallout, settled representation, and genuinely obstructed representation. Preserve ordinary access to Tekoku's exceptional choices somewhere in the sample. The remaining checks are functional play and route clarity. The author retained editorial prose review.

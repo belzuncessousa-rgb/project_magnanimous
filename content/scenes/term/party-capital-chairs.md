@@ -25,7 +25,7 @@ He gives you a copy of the statements his group has sent to the leadership. The 
 
 > **Vando Trembolo:** "The measure is yours to decide. We need to know what it says before we decide what we tell the party."
 
-> `[if: flag.fff_cp_offer || flag.fff_bill_position == 'submitted' && seats.fff > 0] [flag: fff_cp_offer = true]` **Vando Trembolo:** "They've offered to put our proposal before their conference. They want us to stand on their programme."
+> `[if: (flag.fff_cp_offer || flag.fff_bill_position == 'submitted') && seats.fff > 0] [flag: fff_cp_offer = true]` **Vando Trembolo:** "They've offered to put our proposal before their conference. They want us to stand on their programme."
 
 1. **"I'll discuss the measure with the full bench."** `[flag: cp_agriculture_response = full_bench]`
    ↳ Trembolo asks for the text the leadership will see.
