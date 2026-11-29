@@ -119,7 +119,7 @@ You move the requests to the front, with the reply envelopes tucked behind them.
 1. **"I'll go home for lunch."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_free_to_travel) && flag.late_family_visit == true]` `[flag: epilogue_personal = family]` `→ family`
 2. **"I'll take Amanda's call this afternoon."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_private_contact_available) && (flag.amanda_private_contact || flag.amanda_lunch == 'attended' || flag.amanda_lunch == 'missed')]` `[flag: epilogue_personal = amanda]` `→ amanda`
 3. **"Ask about working at the constituency office."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover') && flag.candidate == 'pm' && opinion.pm >= 0]` `→ constituency`
-4. **"Leave the folder with the clerk."** `→ END`
+4. **"Leave the folder with the clerk."** `→ closing`
 
 ## family
 
@@ -129,12 +129,13 @@ Someone has moved the sugar bowl to make room for another plate. Your mother bri
 
 > `[if: flag.celia_clinic_commitment == 'promised']` **Celia Vento:** "The clinic gave me Monday morning. Can I tell them you'll be with me?"
 
-> `[if: flag.celia_clinic_commitment != 'promised']` **Celia Vento:** "Are you working on Monday? I was going to ask if you'd come with me to an appointment."
+> `[if: flag.celia_clinic_commitment == 'declined']` **Celia Vento:** "Your sister checked her shift and said she can come on Monday. We've told the clinic."
 
-1. **"I'll be there. Tell me what time it is."** `[flag: celia_clinic_commitment = kept]` `→ END`
+1. **"I'll be there. Tell me what time it is."** `[show if: flag.celia_clinic_commitment == 'promised']` `[flag: celia_clinic_commitment = kept]` `→ END`
    ? On Monday you take a seat beside her. When the nurse calls her name, Celia turns to you and waits for you to get up.
-2. **"Ask my sister if she can go with you."** `[flag: celia_clinic_commitment = released]` `→ END`
+2. **"Ask my sister if she can go with you."** `[show if: flag.celia_clinic_commitment == 'promised']` `[flag: celia_clinic_commitment = released]` `→ END`
    ? She finds your sister's number in the book by the phone. The clinic still has Monday written down.
+3. **"Stay for lunch."** `[show if: flag.celia_clinic_commitment != 'promised']` `→ END`
 
 ## amanda
 
@@ -144,11 +145,11 @@ Amanda calls in the afternoon. You can hear her closing a window before she spea
 
 > **Amanda Troes:** "Are you free on Thursday? I have the afternoon. We could have lunch somewhere neither of us has to reserve a room."
 
-1. **"Yes. Pick somewhere."** `[flag: amanda_epilogue_plan = thursday]` `→ END`
+1. **"Yes. Pick somewhere."** `[flag: amanda_epilogue_plan = thursday]` `→ closing`
    ? > **Amanda Troes:** "All right. I'll send you the address."
-2. **"I can't Thursday. What about next week?"** `[flag: amanda_epilogue_plan = proposed]` `→ END`
+2. **"I can't Thursday. What about next week?"** `[flag: amanda_epilogue_plan = proposed]` `→ closing`
    ? You hear her reach for something on the desk. "Let me check."
-3. **"I need some time. I'll call you."** `[flag: amanda_epilogue_plan = deferred]` `→ END`
+3. **"I need some time. I'll call you."** `[flag: amanda_epilogue_plan = deferred]` `→ closing`
    ? > **Amanda Troes:** "Of course."
    ? She waits a moment before hanging up.
 
@@ -158,9 +159,15 @@ The person at reception has left your name off the list of people receiving visi
 
 > **Receptionist:** "They've asked whether you want to start seeing people here next week. I said I ought to ask you first."
 
-1. **"Put me down for Tuesday afternoon."** `[flag: epilogue_personal = constituency]` `→ END`
+1. **"Put me down for Tuesday afternoon."** `[flag: epilogue_personal = constituency]` `→ closing`
    ? He checks the room schedule and writes your name down for Tuesday. There is room for three appointments.
-2. **"I'd rather work on the programme."** `[flag: epilogue_personal = programme]` `→ END`
+2. **"I'd rather work on the programme."** `[flag: epilogue_personal = programme]` `→ closing`
    ? He gives you the address of the person coordinating it and asks whether you want an introduction.
-3. **"Keep me off the list."** `→ END`
+3. **"Keep me off the list."** `→ closing`
    ? > **Receptionist:** "All right. I'll tell them to use the ordinary appointments."
+
+## closing
+
+`[if: flag.celia_clinic_commitment == 'promised']` On Monday, Celia sends a message after the appointment. She made other arrangements that morning.
+
+→ END

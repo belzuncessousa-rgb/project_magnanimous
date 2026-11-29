@@ -44,6 +44,7 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'term-epilogue' && flags.celia_clinic_commitment === 'promised') flags.celia_clinic_commitment = 'missed';
   if (flags.livia_departure_signed && flags.livia_departure_due === undefined) {
     flags.livia_departure_due = state.turnIndex + 1;
   }

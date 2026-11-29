@@ -84,6 +84,8 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_priority_decision == 2 || flag.celia_priority_decision == 3]` **Celia Vento:** "I went on the day they first gave me. The clinic sends any changes straight to me now."
 
+> `[if: flag.celia_preference_requested && !flag.celia_specialist_priority_status]` **Celia Vento:** "The clinic kept my original date. They sent me the confirmation at home."
+
 > `[if: flag.celia_neighbours]` **Celia Vento:** "Marco came by with bread and saw I already had a loaf. He left his anyway and took mine for the kitchen."
 
 Your sister waits until your father has taken the plates into the kitchen. She takes a folded notice out of her bag.
@@ -101,5 +103,5 @@ Your sister waits until your father has taken the plates into the kitchen. She t
 
 1. **"Send me the date. I'll come with you."** `[flag: celia_clinic_commitment = promised]` `→ END`
    ? Celia writes down the number she should give the clinic.
-2. **"Ask someone who can keep the morning free."** `→ END`
+2. **"Ask someone who can keep the morning free."** `[flag: celia_clinic_commitment = declined]` `→ END`
    ? Your sister offers to check her shifts. Celia says the clinic can hold the appointment until they have spoken.

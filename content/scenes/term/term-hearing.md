@@ -19,5 +19,5 @@ turn: 1
 
 1. **"Answer the evidence at the hearing."** `[flag: hearing_answered = true]`
    ↳ > **Committee clerk:** "I’ll send you the same exhibits the committee has."
-2. **"Sign the notice of resignation."** `[flag: term_ending = resigned]`
+2. **"Sign the notice of resignation."** `[flag: term_ending = resigned]` `[flag: ending_free_to_travel = true]` `[flag: ending_private_contact_available = true]`
    ↳ > **Committee clerk:** "I’ll give the clerk the effective time and the name of the office entitled to receive it."

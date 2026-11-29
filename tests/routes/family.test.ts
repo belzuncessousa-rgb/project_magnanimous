@@ -44,7 +44,7 @@ describe('Celia: from the admission to the private epilogue', () => {
   });
 
   it('clinic promise at lunch, handover, but Lara leaves the folder with the clerk', () => {
-    trace('F3 promise at lunch → handover → clerk', {
+    const { game } = trace('F3 promise at lunch → handover → clerk', {
       picks: {
         ...retire,
         'p3-celia-ill': [...visit, /ask dara/i, /usual clinical process/i],
@@ -52,10 +52,11 @@ describe('Celia: from the admission to the private epilogue', () => {
         'term-epilogue': [/outstanding requests/i, /leave the folder/i],
       },
     });
+    expect(game.state.flags.celia_clinic_commitment).toBe('missed');
   });
 
   it('Lara declines the appointment at lunch, then retires and goes home', () => {
-    trace('F4 declined at lunch → handover → family lunch', {
+    const { game } = trace('F4 declined at lunch → handover → family lunch', {
       picks: {
         ...retire,
         'p3-celia-ill': [...visit, /leave the arrangements with you/i],
@@ -63,6 +64,7 @@ describe('Celia: from the admission to the private epilogue', () => {
         'term-epilogue': [/outstanding requests/i, /go home for lunch/i, /i'll be there/i],
       },
     });
+    expect(game.state.flags.celia_clinic_commitment).toBe('declined');
   });
 
   it('preference request, specialist reply keeps the earlier date', () => {

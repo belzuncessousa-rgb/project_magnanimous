@@ -294,7 +294,8 @@ describe('first term', () => {
   });
 
   it.each([
-    [/usual clinical process/i, 'held', /keep the date the clinic/i, 1, undefined],
+    [/usual clinical process/i, 'expanded', /keep the date the clinic/i, 1, undefined],
+    [/usual clinical process/i, 'held', /keep the date the clinic/i, 3, undefined],
     [/even if someone has to wait/i, 'cut', /keep the date the clinic/i, 3, undefined],
     [/even if someone has to wait/i, 'held', /keep celia's earlier date/i, 2, 1],
     [/even if someone has to wait/i, 'held', /back in the ordinary order/i, 2, 2],
@@ -304,6 +305,7 @@ describe('first term', () => {
     game.state.chapter = 4;
     game.state.turn = 2;
     game.state.flags['budget.health'] = health;
+    if (health === 'expanded') game.state.flags['initiative.public_health'] = true;
     const replyAvailable = () => game.availableScenes().some(item => item.id === 'personal-specialist-appointment');
     scene(game, 'p3-celia-ill', new RegExp(`make time for me to go|ask dara|${request.source}`, 'i'));
     expect(replyAvailable()).toBe(false);
@@ -314,6 +316,25 @@ describe('first term', () => {
     scene(game, 'personal-specialist-appointment', choice);
     expect(game.state.flags.celia_specialist_priority_status).toBe(status);
     expect(game.state.flags.celia_priority_decision).toBe(decision);
+  });
+
+  it.each([
+    ['term-hearing', /sign the notice of resignation/i, 'resigned'],
+    ['term-hearing-finding', /./, 'removed'],
+  ])('preserves private contact after a civilian Senate transfer (%s)', (encounter, choice, ending) => {
+    const game = Game.newGame(content);
+    game.state.flags.corruption = 5;
+    game.state.actors.pm!.loyalty = -3;
+    game.state.actors.opp!.loyalty = -1;
+    game.state.flags.late_family_visit = true;
+    game.state.flags.amanda_private_contact = true;
+    game.state.flags.celia_clinic_commitment = 'promised';
+    scene(game, encounter, choice);
+    expect(game.state.flags.term_ending).toBe(ending);
+    expect(game.state.flags.ending_free_to_travel).toBe(true);
+    expect(game.state.flags.ending_private_contact_available).toBe(true);
+    scene(game, 'term-epilogue', /go home for lunch|i'll be there/i);
+    expect(game.state.flags.celia_clinic_commitment).toBe('kept');
   });
 
   it('separates ministry totals from the later instruction', () => {
