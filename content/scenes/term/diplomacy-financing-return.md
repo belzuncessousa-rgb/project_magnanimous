@@ -27,3 +27,5 @@ Fontes has crossed out the space on the cover sheet where the Treasury usually r
    ↳ > **Tobias Marne:** "I'll check the estimate against the money we have and the work the site can clear. We'll bring you an order only for the section that meets both."
 3. **"Close the financing request and reserve the capital."** `[flag: project_financing_followup = reserve]` `[flag: project1_held = true]`
    ↳ Fontes returns the unsigned schedules and takes the current work order out of the signature folder.
+4. **"Send the equipment-only offer to the first rail award."** `[show if: flag.great_project == 4 && flag.zharan_financing_project == 4 && flag.zharan_financing]` `[flag: project_financing_followup = early_equipment]`
+   ↳ > **Alexander Fontes:** "Sadrah's bank has priced the equipment at 12.0 billion on its supplier schedule. Put that offer beside the domestic order. We can still choose either at signature."

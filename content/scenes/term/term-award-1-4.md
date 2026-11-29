@@ -28,3 +28,5 @@ turn: 3
    ↳ > **Tobias Marne:** "I'll send the access terms with the order. The operator has to put up the same schedule at both entrances."
 3. **"Keep the railway unsigned for a later investment decision."** `[flag: project1_held = true]`
    ↳ > **Alexander Fontes:** "I'll keep the capital available. Planning will file the clearance we already have and the work each alternative still needs."
+4. **"Sign the existing yard with the Zharani equipment loan."** `[show if: flag.project_financing_followup == 'early_equipment']` `[cost: 26 FC]` `[flag: project1_awarded = 4]` `[flag: rail_award_alignment = engineers]` `[flag: rail_equipment_loan_signed = true]`
+   ↳ > **Alexander Fontes:** "The bank pays its named supplier. We take on the 12.0 billion debt at signature. The contract covers the cleared yard and its loading equipment."

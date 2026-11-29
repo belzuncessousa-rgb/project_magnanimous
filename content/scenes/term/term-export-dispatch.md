@@ -7,8 +7,6 @@ required: false
 when: "flag.rail_export_dispatched"
 background: president-office
 portraits: [marne]
-chapter: 7
-turn: 2
 ---
 
 ## opening

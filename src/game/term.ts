@@ -107,7 +107,8 @@ export function recordTermDecision(state: GameState, id: string): void {
   if (award && state.flags['project' + award[1] + '_awarded']) {
     state.flags['project' + award[1] + '_due'] = state.turnIndex + 2;
   }
-  if (id === 'term-award-2-4' && state.flags.rail_equipment_loan_signed && !state.flags.rail_equipment_loan_drawn) {
+  if ((id === 'term-award-1-4' || id === 'term-award-2-4') &&
+      state.flags.rail_equipment_loan_signed && !state.flags.rail_equipment_loan_drawn) {
     // The bank pays the equipment supplier directly when the order takes effect.
     state.nation.debt = (state.nation.debt ?? 0) + 12;
     state.flags.rail_equipment_loan_drawn = true;

@@ -7,8 +7,6 @@ required: false
 when: "(flag.project1_operating == 4 || flag.project2_operating == 4) && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed')"
 background: president-office
 portraits: [aroun, marne]
-chapter: 7
-turn: 1
 ---
 
 ## opening

@@ -101,7 +101,7 @@ describe('Term-end GDP with the staged export route', () => {
   });
 });
 
-// The railway export route through the real scenes (term-export-order 7.1, term-export-dispatch 7.2).
+// The railway export route through the real scenes as soon as rail capacity and an agreement exist.
 describe('Term-end GDP through the railway export scenes', () => {
   const zharan = {
     'p1-great-project': [/national railway/i],
@@ -118,6 +118,7 @@ describe('Term-end GDP through the railway export scenes', () => {
     'term-arenza': [/sign the shared operating arrangements/i],
   };
   const cases: [string, Route][] = [
+    ['First rail award → reserved slots, retained', { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'], picks: { ...zharan, 'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i], 'term-export-order': [/zharani order with reserved/i], 'term-export-dispatch': [/keep the reserved export schedule/i] } }],
     ['Zharani loan → reserved slots, retained', { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'], picks: { ...zharan, 'term-export-order': [/zharani order with reserved/i], 'term-export-dispatch': [/keep the reserved export schedule/i] } }],
     ['Zharani loan → reserved slots, released after the cooperatives', { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'], picks: { ...zharan, 'term-export-order': [/zharani order with reserved/i], 'term-export-dispatch': [/accept one shared departure/i] } }],
     ['Zharani loan → order declined', { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order'], picks: { ...zharan, 'term-export-order': [/keep the yard on its current schedule/i] } }],
@@ -131,6 +132,6 @@ describe('Term-end GDP through the railway export scenes', () => {
       rows.push(`| ${name} | ${(100 * s.growth).toFixed(1)}% | ${s.col.toFixed(1)} | ${s.approval.toFixed(1)} | ${turns} |`);
     }
     if (process.env.TRACE) console.log('| Route | GDP growth | Δ living conditions | approval | export turns |\n|---|---|---|---|---|\n' + rows.join('\n'));
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(5);
   });
 });

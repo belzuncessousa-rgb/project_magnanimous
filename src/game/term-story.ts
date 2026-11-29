@@ -16,8 +16,8 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
-  exportTurn(state);
   if (!flags.term_ending && flags.rail_export_dispatch_due === state.turnIndex) flags.rail_export_dispatched = true;
+  if (!flags.term_ending) exportTurn(state);
   if (state.chapter >= 2) flags.personal_balance ??= 6;
   if (flags.personal_sale_due === state.turnIndex && !flags.personal_sale_received) {
     flags.personal_balance = Number(flags.personal_balance ?? 0) + 8;

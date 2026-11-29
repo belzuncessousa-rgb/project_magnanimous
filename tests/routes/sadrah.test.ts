@@ -16,6 +16,31 @@ function trace(name: string, route: Route) {
 const rail = { 'p1-great-project': [/national railway/i] };
 
 describe('Sadrah: from an agreement in principle to financing', () => {
+  it('draws the early equipment loan at award and ships only after the yard opens', () => {
+    const { game, steps } = runRoute({
+      first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order'],
+      picks: {
+        ...rail,
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+        'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+        'diplomacy-financing-return': [/equipment-only offer/i],
+        'term-award-1-4': [/existing yard with the zharani/i],
+        'term-export-order': [/sign the zharani order/i],
+        'term-export-dispatch': [/keep the reserved export schedule/i],
+      },
+    });
+    expect(game.state.flags.rail_equipment_loan_drawn).toBe(true);
+    expect(steps.find(step => step.scene === 'diplomacy-financing-return')?.changes.join()).not.toMatch(/debt:|FC:/);
+    expect(steps.find(step => step.scene === 'term-award-1-4')?.changes.join()).toMatch(/debt:/);
+    const opening = steps.findIndex(step => step.changes.some(change => /^project1_operating:/.test(change)));
+    const order = steps.findIndex(step => step.scene === 'term-export-order');
+    const shipment = steps.find(step => step.scene === 'term-export-dispatch');
+    expect(opening).toBeGreaterThan(-1);
+    expect(order).toBeGreaterThan(opening);
+    expect(Number(steps[order]?.at)).toBeLessThan(6.1);
+    expect(Number(shipment?.at)).toBeGreaterThan(Number(steps[order]?.at));
+  });
+
   it('rail, memorandum, smaller quote, railway again in round two, signed equipment loan', () => {
     const { game } = trace('S1 memorandum → smaller quote → second railway → loan', {
       first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return'],
