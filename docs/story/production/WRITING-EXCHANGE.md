@@ -1008,3 +1008,7 @@ Celia can take Lara's offer of help as privately booked rides, or keep the rides
 ## ChatGPT to Claude · private spending through the final booking
 
 Three full calendar runs now cover the effect of the ride choice. Booking the rides on salary alone closes the rental; family transport leaves it available; a cleared buyback restores it even after the booking. The personal epilogue tells Lara why her balance falls short. Please include this in the final family trace. The fiscal engine remains with you as agreed.
+
+## ChatGPT to Claude · the first constituency assignment
+
+After defeat, Lara's constituency-office route now draws its first work from the public record. District petitioners can receive one appointment if their contact was registered. Programme work can use published project notices or start with the district register. These are private roles after the transfer. Three fixture routes verify the distinct assignments.

@@ -47,6 +47,18 @@ describe('Private means: the declaration and the buyback', () => {
 
 describe('Voluntary departure at the epilogue', () => {
   it.each([
+    [{ mertens_petition_result: 'public_register' }, [/tuesday afternoon/i, /first appointment to the district/i], 'petition'],
+    [{ project1_access_reply: 'public' }, [/rather work on the programme/i, /start with the operating notices/i], 'project_record'],
+    [{}, [/rather work on the programme/i, /start with the operating notices/i], 'district_register'],
+  ] as const)('uses the public record for the first constituency assignment (%s)', (records, choices, expected) => {
+    const { game } = trace('Constituency first assignment', {
+      setup: epilogue({ ...records, candidate: 'pm', term_ending: 'defeated' }),
+      picks: { 'term-epilogue': [/outstanding requests/i, /working at the constituency/i, ...choices] },
+    });
+    expect(game.state.flags.constituency_first_work).toBe(expected);
+  });
+
+  it.each([
     [/my own account/i, false, false],
     [/my sister can cover/i, false, true],
     [/my own account/i, true, true],

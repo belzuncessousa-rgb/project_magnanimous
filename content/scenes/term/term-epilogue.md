@@ -292,12 +292,30 @@ The person at reception has left your name off the list of people receiving visi
 
 > **Receptionist:** "They've asked whether you want to start seeing people here next week. I said I ought to ask you first."
 
-1. **"Put me down for Tuesday afternoon."** `[flag: epilogue_personal = constituency]` `→ closing`
+1. **"Put me down for Tuesday afternoon."** `[flag: epilogue_personal = constituency]` `→ constituency-appointments`
    ↳ He checks the room schedule and writes your name down for Tuesday. There is room for three appointments.
-2. **"I'd rather work on the programme."** `[flag: epilogue_personal = programme]` `→ closing`
-   ↳ He gives you the address of the person coordinating it and asks whether you want an introduction.
+2. **"I'd rather work on the programme."** `[flag: epilogue_personal = programme]` `→ constituency-programme`
+   ↳ The receptionist calls the coordinator, who brings over the public work list.
 3. **"Keep me off the list."** `→ closing`
    ↳ > **Receptionist:** "All right. I'll tell them to use the ordinary appointments."
+
+## constituency-appointments
+
+> **Receptionist:** "I can leave the three appointments open to the district, or give the first one to a group already waiting for an answer."
+
+1. **"Offer the first appointment to the district petitioners."** `[show if: flag.mertens_petition_result == 'public_register' || flag.mertens_petition_result == 'district_contacts']` `[flag: constituency_first_work = petition]` `→ closing`
+   ↳ He calls the signatories using the address they gave the district. The other two appointments stay open.
+2. **"Keep all three appointments on the ordinary list."** `[flag: constituency_first_work = appointments]` `→ closing`
+   ↳ He posts the times at the counter. The clerks will book them in the order people ask.
+
+## constituency-programme
+
+> **Coordinator:** "I need someone to check the first page against what the offices have already published."
+
+1. **"Start with the operating notices and the streets still waiting."** `[show if: flag.project1_public || flag.project1_access_reply == 'public' || flag.sanitation_remaining_published]` `[flag: constituency_first_work = project_record]` `→ closing`
+   ↳ You agree to use the public copies. The coordinator puts the first working session in the diary.
+2. **"Start with the questions already lodged at this office."** `[flag: constituency_first_work = district_register]` `→ closing`
+   ↳ The coordinator assigns you the district list and arranges a meeting with its clerk.
 
 ## closing
 
