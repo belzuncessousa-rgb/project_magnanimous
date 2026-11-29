@@ -26,5 +26,5 @@ turn: 3
    ↳ > **Tobias Marne:** "I'll give the towns the stops and access points this order covers."
 2. **"Sign Tapira's alignment with the published loading terms."** `[show if: flag.rail_route == 2 || flag.rail_route == 3]` `[cost: 38 FC]` `[flag: project1_awarded = 4]` `[flag: rail_award_alignment = tapira]`
    ↳ > **Tobias Marne:** "I'll send the access terms with the order. The operator has to put up the same schedule at both entrances."
-3. **"Keep both proposals open for a later investment decision."** `[flag: project1_held = true]`
-   ↳ > **Alexander Fontes:** "I'll keep the capital available. Planning will put the comparison in the dossier."
+3. **"Keep the railway unsigned for a later investment decision."** `[flag: project1_held = true]`
+   ↳ > **Alexander Fontes:** "I'll keep the capital available. Planning will file the clearance we already have and the work each alternative still needs."

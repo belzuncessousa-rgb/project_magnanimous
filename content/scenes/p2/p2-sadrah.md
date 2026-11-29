@@ -75,7 +75,7 @@ The Zharani special envoy, Nima Sadrah, asked to meet you in Katanaí rather tha
 2. **"We'll study it. No commitments yet."** `[zharan relation +1]` `[aroun loyalty +1]` `[flag: zharan_financing_studied = true]`
    ↳ > **Nima Sadrah:** "Of course. We are in no hurry."
 3. **"Thank you, but Kunasai will finance this itself."** `[zharan relation -1]` `[+1 IDEN]` `[nf opinion +1]` `[fontes loyalty -1]`
-   ↳ > **Nima Sadrah:** "I understand. The offer remains open. Offers from Zharan usually do."
+   ↳ > **Nima Sadrah:** "I understand. I'll tell the bank to close this discussion."
 
 ## close
 

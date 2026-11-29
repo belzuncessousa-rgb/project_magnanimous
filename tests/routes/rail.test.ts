@@ -52,7 +52,7 @@ describe('Railway: the first order after the site decision', () => {
   });
 
   it('hearings, hold, railway again at the second selection, Tapira order in round two', () => {
-    const { game, steps } = trace('R4 hearings → hold → second railway → Tapira', railRoute('hearings', [/keep both proposals open/i], {
+    const { game, steps } = trace('R4 hearings → hold → second railway → Tapira', railRoute('hearings', [/keep the railway unsigned/i], {
       'term-project-second': [/national railway/i],
       'term-award-2-4': [/tapira's alignment/i],
     }));
@@ -63,7 +63,7 @@ describe('Railway: the first order after the site decision', () => {
   });
 
   it('engineers, hold, a different second project: the campaign stop reports no order', () => {
-    const { game, steps } = trace('R5 engineers → hold → sanitation in round two', railRoute('engineers', [/keep both proposals open/i], {
+    const { game, steps } = trace('R5 engineers → hold → sanitation in round two', railRoute('engineers', [/keep the railway unsigned/i], {
       'term-project-second': [/housing and sanitation/i],
     }));
     expect(game.state.flags.project1_held).toBe(true);

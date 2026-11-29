@@ -18,6 +18,8 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > **Resident:** "What did you agree with the people whose land the work crosses?"
 
+> `[if: flag.taua_award_scope == 'yard' && (flag.project1_operating == 1 || flag.project2_operating == 1)]` **Resident:** "The yard is working. The third landing still has its own hearing. We want the next office to keep it on the list."
+
 > `[if: flag.ibira_visitor_trips_confirmed]` **Guide:** "The tourist boat stopped at the town landing. The fishing landing and the protected crossing stayed off the route."
 
 > `[if: flag.ibira_tourism_record == 'route_paused']` **Guide:** "We've sent people the review date for the widened section. The families who booked for that walk can ask the guide office for the updated map."

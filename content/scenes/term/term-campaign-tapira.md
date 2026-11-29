@@ -22,7 +22,7 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 > `[if: (flag.project1_operating == 4 || flag.project2_operating == 4) && flag.rail_award_alignment == 'engineers']` **Producer:** "We can use the old yard again. The trucks from our village still have to take the long road to get there."
 
-> `[if: flag.great_project == 4 && flag.project1_held && flag.project2_operating != 4]` **Producer:** "Planning gave us two maps. The lorries are still leaving from the same place."
+> `[if: flag.great_project == 4 && flag.project1_held && flag.project2_awarded != 4]` **Producer:** "Planning gave us two maps. The lorries are still leaving from the same place."
 
 1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 4 || flag.project2_operating == 4]` `[flag: campaign_count += 1]` `[flag: campaign.tapira += 5]`
    ↳ > **Lara:** "The opening notice lists the stops in service and the office that handles access complaints. I'll leave a copy with the hall."

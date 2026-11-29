@@ -14,9 +14,9 @@ turn: 3
 
 ## opening
 
-> **Tobias Marne:** "The survey can tell us where the work could begin. It can’t tell us what the communities will agree to."
+> **Tobias Marne:** "The title office cleared the old loading yard. Tuyú brought the two communities' signed access terms for that parcel. The third landing still has a hearing to come, so its road stays off this order."
 
-1. **"Sign the work order."** `[cost: 36 FC]` `[flag: project1_awarded = 1]`
+1. **"Sign the work order for the cleared yard."** `[cost: 36 FC]` `[flag: project1_awarded = 1]` `[flag: taua_award_scope = yard]`
    ↳ > **Tobias Marne:** "I’ll send the order to the site. The first inspection is still ahead of us."
 2. **"Return the estimate for revision."** `[flag: project1_held = true]`
    ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."

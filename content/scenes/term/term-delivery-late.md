@@ -20,6 +20,8 @@ turn: 3
 
 > `[if: !flag.project2_awarded]` **Tobias Marne:** "The appraisal is here. It still needs an award decision before the site can order any work."
 
+> `[if: flag.taua_second_scope == 'hearing']` **Tobias Marne:** "The order stayed unsigned. The title office has the third landing's request for a hearing."
+
 > `[if: flag.rail_equipment_loan_drawn]` **Tobias Marne:** "The bank has paid for the loading equipment. Treasury's debt schedule carries the loan."
 
 1. **"Attach the outstanding payments."** `[show if: flag.project2_awarded]` `[flag: project_handover = finance]`

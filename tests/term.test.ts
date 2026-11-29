@@ -107,7 +107,7 @@ describe('first term', () => {
     [1, /existing yard/i, 'engineers'],
     [2, /published loading terms/i, 'tapira'],
     [3, /published loading terms/i, 'tapira'],
-    [3, /keep both proposals/i, undefined],
+    [3, /keep the railway unsigned/i, undefined],
   ])('records the railway order separately from the earlier route instruction (%s)', (route, choice, alignment) => {
     const game = Game.newGame(content);
     game.state.flags.great_project = 4;
@@ -173,6 +173,28 @@ describe('first term', () => {
     if (item.type === 'choices') {
       expect(item.options.some(option => /national railway/i.test(option.choice.label))).toBe(false);
     }
+  });
+
+  it.each([
+    [/use the cleared yard/i, true],
+    [/keep the work order on hold/i, false],
+  ])('limits the second Tauá award to the co-signed parcel (%s)', (choice, authorized) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 6;
+    state.turn = 1;
+    state.flags.project1_awarded = 6;
+    state.flags.great_project2 = 1;
+    state.resources.FC = 50;
+    const canAward = () => game.availableScenes().some(item => item.id === 'term-award-2-1');
+    expect(canAward()).toBe(false);
+
+    scene(game, 'region-taua-second-scope', choice);
+    expect(canAward()).toBe(authorized);
+    if (authorized) scene(game, 'term-award-2-1', /sign the work order/i);
+    expect(state.flags.project2_awarded).toBe(authorized ? 1 : undefined);
+    expect(state.flags.taua_award_scope).toBe(authorized ? 'yard' : undefined);
+    expect(state.resources.FC).toBe(authorized ? 14 : 50);
   });
 
   it('allows Lara to enter the Popular Movement selection after a Vanguard rejection', () => {
