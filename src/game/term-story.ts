@@ -16,6 +16,7 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (flags.celia_neighbour_due === state.turnIndex) flags.celia_neighbours = true;
   if (state.chapter === 4 && state.turn === 2 && flags.anticorruption_formed) flags.centre_audit_substantiated = true;
   if (flags.centre_audit_reply_due === state.turnIndex) flags.centre_audit_reply_ready = true;
   if (flags.communion_service_revision_due === state.turnIndex &&
@@ -182,6 +183,7 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'p3-celia-ill' && flags.celia_neighbour_request) flags.celia_neighbour_due = state.turnIndex + 1;
   if (id === 'party-fff-centre' &&
       (flags.centre_audit_referral === 'referred' || flags.centre_audit_referral === 'evidence_requested')) {
     flags.centre_audit_reply_due = state.turnIndex + 1;

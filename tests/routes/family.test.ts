@@ -18,6 +18,16 @@ const run = { 'term-nomination': [/popular movement/i] };
 const retire = { 'term-nomination': [/finish the term without standing/i] };
 
 describe('Celia: from the admission to the private epilogue', () => {
+  it('confirms the delivery Celia asked Marco to make', () => {
+    const { game, steps } = trace('Friday bread', {
+      hear: /Ivone/,
+      picks: { ...retire, 'p3-celia-ill': [...visit, /ask marco to bring/i] },
+    });
+    expect(game.state.flags.celia_neighbours).toBe(true);
+    expect(steps.find(step => step.scene === 'personal-marco-kitchen')?.heard.join()).toMatch(/left friday's bread/i);
+    expect(steps.find(step => step.scene === 'term-late-family')?.heard.join()).toMatch(/ivone had the loaf/i);
+  });
+
   it('ordinary specialist request, clinic promise at lunch, candidate route', () => {
     const { game } = trace('F1 usual process → promise at lunch → candidate', {
       picks: {

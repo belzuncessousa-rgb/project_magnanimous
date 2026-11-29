@@ -86,7 +86,7 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_preference_requested && !flag.celia_specialist_priority_status]` **Celia Vento:** "The clinic kept my original date. They sent me the confirmation at home."
 
-> `[if: flag.celia_neighbours]` **Celia Vento:** "Marco came by with bread and saw I already had a loaf. He left his anyway and took mine for the kitchen."
+> `[if: flag.celia_neighbours]` **Celia Vento:** "Ivone had the loaf waiting when your father got back. Marco offered to keep bringing one on Fridays. I told him I'd call him when we need it."
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
 

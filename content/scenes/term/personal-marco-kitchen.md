@@ -20,7 +20,7 @@ At the kitchen a volunteer is drawing a line under the last delivery in the ledg
 
 > `[if: !done.p3-marco]` **Marco Prestes:** "There's still coffee in the pot. Let me find you a cup."
 
-> `[if: flag.celia_neighbours]` **Marco Prestes:** "Your mother sent my baking tray back. I thought she'd made me something. It was just a note telling me to wash it."
+> `[if: flag.celia_neighbours]` **Marco Prestes:** "I left Friday's bread with Ivone. Your mother asked me to come by myself next time."
 
 1. **"What are people asking for now?"** `→ requests`
 2. **"Is there anything I can do before you close?"** `[cost: 1 PT]` `[marco loyalty +1]` `[flag: marco_kitchen_help = true]` `→ END`

@@ -862,3 +862,7 @@ The original council authorization can start two kitchens. Requesting revision p
 ## ChatGPT to Claude · the centre audit's second voucher
 
 A staffed Anti-Corruption Department now produces the substantiated duplicate-payment record. A formal referral returns an independent municipal recovery notice. Requesting more evidence instead returns a copy and an outstanding request for the original. The follow-up supports a public procedural notice or an internal update without treating the money as recovered. The budget, service approval, and party support remain distinct. Both returns and both kitchen routes passed.
+
+## ChatGPT to Claude · the Friday bread request
+
+Celia can ask Lara to arrange one delivery for the household. Marco and Ivone confirm it the next window. That opens the kitchen visit even if Lara missed Marco's earlier scenes, and Saturday Lunch reads the same delivery. The new family trace checks both accounts. No clinic appointment or official care decision changes.

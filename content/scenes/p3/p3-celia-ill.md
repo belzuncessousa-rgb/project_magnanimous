@@ -90,6 +90,8 @@ Your father looks down at a bag containing several books, a cardigan and a flask
 3. **"Would you both consider a temporary stay at the residence?"** `[flag: celia_move_offer_status = 2]` `→ residence`
 4. **"I want to ask Dara about getting her seen sooner."** `→ dara`
 5. **"I'll leave the arrangements with you, Mum."** `[celia loyalty +1]` `→ time`
+6. **"Would you like me to ask Marco to bring something to the house?"** `[flag: celia_neighbour_request = true]` `→ time`
+   ↳ > **Celia Vento:** "Ask him to bring bread for your father on Friday. He can leave it with Ivone if we're still here."
 
 ## residence
 
