@@ -17,12 +17,15 @@ import { VNView } from './vn';
 import { sound } from './audio';
 import { labelOf, laraPortraitStems, stepLook, type LaraLook } from './lara';
 import { loadPortrait } from './portraits';
+import { resolveDialogueStage } from './dialogue-stage';
 
 export class App {
   private game: Game | null = null;
   private settings: Settings = loadSettings();
   private map: MapView;
   private hud = new Hud();
+  /** readable whose paper card is open (its map pin stays until the card closes) */
+  private openCardId: string | null = null;
   private vn: VNView;
   private layer = h('div', { class: 'ui-layer', hidden: true });
   private sidebar = h('aside', { class: 'sidebar paper' });
@@ -47,7 +50,7 @@ export class App {
   ) {
     this.map = new MapView(geo, {
       onSelect: (id, x, y) => this.showInfo(id, x, y),
-      onMarker: (id) => void this.playScene(id),
+      onMarker: (id, x, y) => this.confirmScene(id, x, y),
       onTarget: (id) => this.finishTargeting(id),
       onBackground: () => { this.hideInfo(); this.hideCard(); },
       onReadable: (id, x, y) => this.showReadable(id, x, y),
@@ -72,7 +75,8 @@ export class App {
 
     const topLeft = h('div', { class: 'top-left', role: 'group', 'aria-label': 'Game controls' },
       h('button', { class: 'btn ghost', onclick: () => this.openMenu() }, 'Menu'),
-      h('button', { class: 'btn ghost', 'data-ui': 'actions', 'data-tip': 'Free actions: rallies, envoys, calls — they cost resources', onclick: () => this.toggleSidebar() }, 'Actions'));
+      h('button', { class: 'btn ghost', 'data-ui': 'actions', 'data-tip': 'Free actions: rallies, envoys, calls — they cost resources', onclick: () => this.toggleSidebar() }, 'Actions'),
+      h('button', { class: 'btn ghost', 'data-ui': 'notes', 'data-tip': 'Notes you have read', onclick: () => this.openNotes() }, 'Notes'));
     this.endBtn.dataset.ui = 'end-turn';
     this.endBtn.addEventListener('click', () => {
       if (this.endBtn.getAttribute('aria-disabled') === 'true') {
@@ -408,7 +412,8 @@ export class App {
     }));
     this.map.setMarkers(markers);
     this.map.setToasts(
-      g.activePopups().map((p) => ({ id: `${g.state.turnIndex}:${p.id}`, title: p.title, kind: p.kind, read: g.isRead(p.id), at: this.map.locate(p.location) ?? this.map.locate('capital')! })),
+      // Author 2026-11-29: a note leaves the map once read (it stays open while its card is up); Notes keeps them all.
+      g.activePopups().filter((p) => !g.isRead(p.id) || p.id === this.openCardId).map((p) => ({ id: `${g.state.turnIndex}:${p.id}`, title: p.title, kind: p.kind, read: g.isRead(p.id), at: this.map.locate(p.location) ?? this.map.locate('capital')! })),
     );
     // end turn
     const pending = g.pendingRequired().length;
@@ -567,6 +572,7 @@ export class App {
     if (!g || this.busy) return;
     const p = g.readPopup(id);
     if (!p) return;
+    this.openCardId = id;
     this.hideInfo();
     clear(this.card);
     const KIND: Record<string, string> = { reaction: 'Reaction', note: 'Note', report: 'Report', incident: 'Incident', popup: 'Dispatch' };
@@ -591,7 +597,62 @@ export class App {
   }
 
   private hideCard() {
+    const wasOpen = this.openCardId;
     this.card.hidden = true;
+    this.openCardId = null;
+    if (wasOpen) this.refresh();
+  }
+
+  /**
+   * Author 2026-11-29: scene markers and notes look alike on the map, so a marker first shows a small paper invitation;
+   * the scene starts only from its button.
+   */
+  private confirmScene(id: string, x: number, y: number) {
+    const g = this.game;
+    if (!g || this.busy) return;
+    const sc = g.scene(id);
+    if (!sc) return;
+    sound.play('document-open');
+    this.hideInfo();
+    this.openCardId = null;
+    clear(this.card);
+    const crisis = sc.meta.kind === 'crisis';
+    const room = resolveDialogueStage(sc.meta, 'lara').label;
+    const go = h('button', { class: 'btn primary invite-go', onclick: () => { this.hideCard(); void this.playScene(id); } }, crisis ? 'Go to the crisis' : 'Go to the meeting');
+    this.card.className = `readable-card paper kind-invite${crisis ? ' is-crisis' : ''}`;
+    this.card.append(
+      h('div', { class: 'info-head' },
+        h('div', {}, h('div', { class: 'info-sub' }, crisis ? 'Crisis' : g.isRequired(sc) ? 'Meeting · required' : 'Meeting'), h('h3', {}, sc.meta.title)),
+        h('button', { class: 'x', 'aria-label': 'Close', onclick: () => this.hideCard() }, '×')),
+      room ? h('p', { class: 'invite-place' }, room) : '',
+      h('div', { class: 'invite-actions' }, h('button', { class: 'btn ghost invite-later', onclick: () => this.hideCard() }, 'Not now'), go));
+    this.card.hidden = false;
+    const w = this.card.offsetWidth;
+    const height = this.card.offsetHeight;
+    this.card.style.left = `${Math.min(window.innerWidth - w - 16, Math.max(16, x + 16))}px`;
+    this.card.style.top = `${Math.min(window.innerHeight - height - 16, Math.max(16, y - 30))}px`;
+    go.focus();
+  }
+
+  /** Author 2026-11-29: everything read so far, newest first; a row reopens its paper card. */
+  private openNotes() {
+    const g = this.game;
+    if (!g) return;
+    sound.play('ui-confirm');
+    const order = [...g.state.activePopups, ...[...g.state.shownPopups].reverse()];
+    const seen = new Set<string>();
+    const items = order.filter((pid) => !seen.has(pid) && (seen.add(pid), true))
+      .map((pid) => g.popup(pid)).filter((p): p is NonNullable<typeof p> => !!p && p.kind !== 'report' && g.isRead(p.id));
+    const KIND: Record<string, string> = { reaction: 'Reaction', note: 'Note', incident: 'Incident', popup: 'Dispatch' };
+    let m: HTMLElement;
+    const body = h('div', { class: 'notes-log' },
+      items.length
+        ? h('ul', { class: 'notes-list' }, ...items.map((p) => h('li', {},
+          h('button', { class: 'notes-row', onclick: () => { m.remove(); this.showReadable(p.id, window.innerWidth / 2 - 160, window.innerHeight / 2 - 120); } },
+            h('span', { class: 'notes-kind' }, KIND[p.kind] ?? 'Note'), h('span', { class: 'notes-title' }, p.title ?? 'Untitled'),
+            p.from ? h('span', { class: 'notes-from' }, p.from) : ''))))
+        : h('p', { class: 'notes-empty' }, 'Nothing read yet.'));
+    m = this.modal('Notes', body);
   }
 
   private tutorialDone(): boolean {

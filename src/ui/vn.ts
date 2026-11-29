@@ -7,6 +7,7 @@ import { clear, h, initials, inlineMd, wait } from './dom';
 import { costText } from './format';
 import { dialoguePortraitPose, resolveDialogueStage, type DialoguePose } from './dialogue-stage';
 import { loadPortrait } from './portraits';
+import { attachScrollBall } from './scroll-ball';
 import { SEATED_SCALE } from './portrait-scale';
 import { sound } from './audio';
 
@@ -77,6 +78,7 @@ export class VNView {
     this.log.tabIndex = 0;
     const column = h('div', { class: 'vn-column paper' }, this.roomLabel, this.titleEl, this.latest, this.log);
     this.el = h('div', { class: 'vn', hidden: true }, this.background, this.topbar, this.left, column, this.right);
+    attachScrollBall(this.log, column);
     this.log.addEventListener('scroll', () => {
       this.followLog = this.log.scrollHeight - this.log.clientHeight - this.log.scrollTop < 48;
       this.latest.hidden = this.followLog;

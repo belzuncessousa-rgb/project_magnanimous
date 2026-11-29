@@ -95,3 +95,19 @@
 .vn .blk.speech.speech-cont > .speaker { display: none; }
 .vn .blk.speech > .speaker { color: var(--speaker-color, #1f5a47); }
 .vn .blk.speech-player::before { background: #b99a60; }
+
+/* Author 2026-11-29: the history scroll indicator is a small ball on a dark-cream track that blends into the text
+   panel (src/ui/scroll-ball.ts), not the browser's grey bar. */
+.vn .vn-column { position: relative; }
+.vn .vn-log.has-scroll-ball { scrollbar-width: none; }
+.vn .vn-log.has-scroll-ball::-webkit-scrollbar { display: none; }
+.scroll-ball-track { position: absolute; z-index: 2; width: 12px; margin-left: -6px; cursor: pointer; touch-action: none; }
+.scroll-ball-track[hidden] { display: none; }
+.scroll-ball-track::before { content: ''; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: #d8caa6; }
+.scroll-ball {
+  position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9bf86, #a8894f 60%, #7d6436); box-shadow: 0 1px 2px #5c4a2a66;
+  transition: transform .08s linear, background .15s;
+}
+.scroll-ball-track:hover .scroll-ball, .scroll-ball-track.dragging .scroll-ball { background: radial-gradient(circle at 35% 30%, #f0d79c, #b8964f 60%, #8f6e33); }
+.scroll-ball-track.dragging .scroll-ball { transition: none; }

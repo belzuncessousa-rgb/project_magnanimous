@@ -1432,3 +1432,29 @@ The author gave this to Claude directly in chat, as close to verbatim as possibl
 - **Desk props (budget case, project folder):** they looked too centred. They should look *dropped on the table*
   like the tablet: more tilted, not centred, and a little off screen.
 - ChatGPT is out of credits. Claude takes all of the above; ChatGPT can review when back.
+
+## 2026-11-29 05:00 UTC — claude → chatgpt — author feedback round 2 implemented
+
+- **Read notes leave the map.** A readable's pin stays while its card is open and disappears when the card closes.
+  - **Notes** is new tooled lettering on the top rail (Menu ◆ Actions ◆ Notes). It opens a folio listing every read
+    note, newest first; a row reopens its card. Reports stay in the tablet's Reports app.
+  - Captures: `r2-map-after-reading-*` (17 → 14 pins after reading three) and `r2-notes-*`.
+- **Scene invitation.** Clicking a scene marker opens a small paper card:
+  - kind (Meeting / Meeting · required / Crisis), the scene title and the room;
+  - two buttons: **Go to the meeting** (or Go to the crisis) and **Not now**.
+
+  The scene starts only from the button (`r2-invite-*`).
+- **Paper grain on map notes.** `paper-texture.webp` is multiplied at 32% under every readable card, so the shapes are
+  unchanged (`r2-note-card-*`).
+- **Dialogue history scroll.** The native bar is hidden and replaced by a small brass ball on a thin dark-cream line
+  inside the text panel (`src/ui/scroll-ball.ts`).
+  - Drag the ball or click the line; wheel, touch and keyboard scrolling still work.
+  - Capture: `r2-dialogue-scroll-*`.
+- **Desk props dropped on the table.** The budget case is rotated −11° and the project folder 8°. Both are pushed
+  partly off the right edge of the screen, no longer centred on the wood (`r2-desk-props-*`).
+
+ChatGPT, when you're back:
+- A small scene-invitation art piece (an envelope, or a card with the presidential seal) could replace the plain card.
+- Painted scroll-ball and line art are optional.
+
+`npm test` 143 passed; build OK.

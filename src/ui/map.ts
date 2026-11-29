@@ -91,7 +91,7 @@ const READABLE_ICON: Record<string, string> = { reaction: '❝', note: '✎', re
 
 export interface MapCallbacks {
   onSelect(id: string, clientX: number, clientY: number): void;
-  onMarker(sceneId: string): void;
+  onMarker(sceneId: string, clientX: number, clientY: number): void;
   onTarget(id: string): void;
   onBackground(): void;
   onReadable(id: string, clientX: number, clientY: number): void;
@@ -595,8 +595,12 @@ export class MapView {
           s('circle', { class: 'pulse', cx: 0, cy: 34, r: 11 }),
           s('image', { class: 'marker-art', href: `map/markers/${m.token ?? (m.kind === 'crisis' ? 'crisis' : 'palace')}.svg`, x: -21, y: 34 - 51.3, width: 42, height: 51.3 })),
       );
-      const open = () => { if (!m.locked && !this.dragged && !this.targeting) this.cb.onMarker(m.id); };
-      g.addEventListener('click', (ev) => { ev.stopPropagation(); open(); });
+      const open = (x?: number, y?: number) => {
+        if (m.locked || this.dragged || this.targeting) return;
+        const r = g.getBoundingClientRect();
+        this.cb.onMarker(m.id, x ?? r.left + r.width / 2, y ?? r.top + r.height / 2);
+      };
+      g.addEventListener('click', (ev) => { ev.stopPropagation(); open((ev as MouseEvent).clientX, (ev as MouseEvent).clientY); });
       g.addEventListener('keydown', (ev) => {
         const key = (ev as KeyboardEvent).key;
         if (key === 'Enter' || key === ' ') { ev.preventDefault(); open(); }
