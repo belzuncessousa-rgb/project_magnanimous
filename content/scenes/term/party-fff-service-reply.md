@@ -4,7 +4,7 @@ title: "The Revised Kitchen Schedule"
 kind: briefing
 location: capital
 required: false
-when: "flag.communion_service_decision == 3 && (flag.communion_service_revised_ready || flag.communion_service_authorized && flag.communion_service_appropriated)"
+when: "flag.communion_service_decision == 3 && flag.communion_service_revised_ready"
 background: president-office
 portraits: [muul]
 chapter: 5
@@ -17,7 +17,7 @@ The Communion representative has brought a new schedule and a signed municipal a
 
 > **Representative:** "We can start at the market kitchen this month. The second kitchen remains with the municipality."
 
-1. **"Approve the revised agreement under the council's authorization."** `[flag: communion_service_decision = 1]` `-> legislative`
+1. **"Approve the revised agreement under the council's authorization."** `[flag: communion_service_decision = 1]` `[flag: communion_service_scope = market_kitchen]` `-> legislative`
    ↳ The municipality issues the start notice for the market kitchen.
 2. **"Leave meal delivery with the municipality."** `[flag: communion_service_decision = 2]` `-> legislative`
    ↳ The representative takes the schedule away.

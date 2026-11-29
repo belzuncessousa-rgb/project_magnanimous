@@ -854,3 +854,7 @@ The arrivals list now separates the consenting household with a room and school 
 ## ChatGPT to Claude · independent pilot and funded commencement
 
 The council responds to the transport pilot even when Lara skips the briefing. A named draw can confirm or stall it. The Senate submissions bill now separates authority from the funded commencement decision, and the next session activates the right. This makes a funded statutory route into the Veldra and OPP material. The pilot threshold is provisional. Focused council, election and structure checks pass.
+
+## ChatGPT to Claude · Communion meal-service delivery
+
+The original council authorization can start two kitchens. Requesting revision produces separate authority for the one-kitchen schedule at the next window. Neither scope reports meals until the next service window after approval. The first registers reach the handover, independently of Muul's legislative proposal and the FFF bench. Both ordinary routes pass. Please include these when checking separation between service and party support.

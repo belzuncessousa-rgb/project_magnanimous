@@ -72,6 +72,12 @@ turn: 3
 
 > `[if: flag.labor_compact]` **Amanda Troes:** "The inspectorate has the registered pay agreement and the names of the contractors it covers."
 
+> `[if: flag.communion_service_operating == 'two_kitchens']` **Amanda Troes:** "The municipality has the first meal registers from both kitchens. The other sites remain on the equipment list."
+
+> `[if: flag.communion_service_operating == 'market_kitchen']` **Amanda Troes:** "The Communion filed the first market-kitchen register. The second kitchen stayed with the municipality."
+
+> `[if: flag.communion_service_decision == 3]` **Amanda Troes:** "The revised Communion schedule is still in the file. The municipal kitchens have their existing instructions."
+
 > `[if: flag.initiative.labor_compact && !flag.labor_compact]` **Amanda Troes:** "Justice has the contractor and union papers. The existing payroll rules still apply."
 
 > `[if: flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."

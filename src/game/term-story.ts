@@ -16,6 +16,11 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (flags.communion_service_revision_due === state.turnIndex &&
+      flags.communion_service_authorized && flags.communion_service_appropriated) {
+    flags.communion_service_revised_ready = true;
+  }
+  if (flags.communion_service_start_due === state.turnIndex) flags.communion_service_operating = flags.communion_service_scope;
   if ((state.chapter > 3 || (state.chapter === 3 && state.turn >= 2)) &&
       flags.civic_pilot_requested && !flags.civic_pilot_operating && !flags.civic_pilot_stalled) {
     if (storyRoll(state, 'municipal_transport_pilot') < 0.25) flags.civic_pilot_stalled = true;
@@ -175,6 +180,12 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'party-fff-centre' && flags.communion_service_decision === 3) {
+    flags.communion_service_revision_due = state.turnIndex + 1;
+  }
+  if ((id === 'party-fff-centre' || id === 'party-fff-service-reply') && flags.communion_service_scope) {
+    flags.communion_service_start_due = state.turnIndex + 1;
+  }
   if (id === 'party-civic-record' && flags.civic_commencement_notice && flags['vote.civic_submissions'] === 'passed') {
     flags.civic_commencement_due = state.turnIndex + 1;
   }
