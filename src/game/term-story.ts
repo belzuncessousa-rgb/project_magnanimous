@@ -14,6 +14,9 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (state.chapter >= 2 && (flags.mother_visit_next_month || flags.mother_visits_promised)) {
+    flags.mother_opening_visit ??= state.completedScenes.includes('p1-tamarin') ? 'kept' : 'missed';
+  }
   if (flags.livia_departure_due === state.turnIndex) flags.acting_chief_of_staff = true;
   if (flags.tobacco_commencement === state.turnIndex) flags.tobacco_rules_effective = true;
   if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';

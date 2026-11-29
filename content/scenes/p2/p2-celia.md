@@ -78,11 +78,11 @@ Marco comes in at four, with bread from the kitchen.
 
 It is getting dark.
 
-1. **Stay for dinner** `[cost: 1 PT]` `[celia loyalty +2]` `[marco loyalty +1]` `[flag: stayed_for_dinner = true]` `[show if: flag.mother_visits_promised]`
-   ↳ You stay until nine. Your mother eats more than she has all week, Ivone says.
-2. **Stay for dinner** `[celia loyalty +2]` `[flag: stayed_for_dinner = true]` `[show if: !flag.mother_visits_promised]`
+> `[if: flag.mother_opening_visit == 'missed']` **Celia Vento:** "I left an afternoon free before the budget. Next time, tell me if you can't come."
+
+1. **Stay for dinner** `[celia loyalty +2]` `[flag: stayed_for_dinner = true]`
    ↳ You stay until nine. Your mother talks about your father for the first time in years.
-3. **Leave before dinner. There's work in the morning.** `[celia loyalty -1]` `[flag: path_harden += 1]`
+2. **Leave before dinner. There's work in the morning.** `[celia loyalty -1]` `[flag: path_harden += 1]`
    ↳ > **Celia Vento:** "Go. Presidents have work."
 
 ## close

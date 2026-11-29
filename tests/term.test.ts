@@ -86,6 +86,28 @@ describe('first term', () => {
     expect([40, 44, 51, 65].map(budgetSettlement)).toEqual(['reduced', 'flat', 'growth', 'large']);
   });
 
+  it('can publish the appointment assessment after the inaugural merit pledge', () => {
+    const game = Game.newGame(content);
+    scene(game, 'p1-inauguration', /public appointments will be made on merit/i);
+    expect(game.state.flags.promised_integrity).toBe(true);
+    scene(game, 'term-port', /use the independent shortlist|publish the board's reasons/i);
+    expect(game.state.flags.port_assessment_public).toBe(true);
+  });
+
+  it.each([true, false])('remembers whether Lara kept her opening visit promise (%s)', kept => {
+    const game = Game.newGame(content);
+    scene(game, 'p1-first-night', /come and see you before the budget/i);
+    expect(game.state.flags.mother_visit_next_month).toBe(true);
+    if (kept) {
+      scene(game, 'p1-tamarin', /i said i'd visit before the budget|make sure the street/i);
+      expect(game.state.flags.mother_street_guaranteed).toBe(true);
+    }
+    game.state.chapter = 2;
+    game.state.turn = 1;
+    game.startTurn();
+    expect(game.state.flags.mother_opening_visit).toBe(kept ? 'kept' : 'missed');
+  });
+
   it.each([
     [1, /appoint the qualified opp nominee|confirm the department/i, 'opp', 'confirmed', 0.37],
     [2, /appoin[t] the qualified opp nominee|use the independent shortlist|confirm the department/i, 'merit', 'confirmed', 0.1],

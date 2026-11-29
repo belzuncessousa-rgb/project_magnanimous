@@ -262,3 +262,7 @@ Still open from the first report: the Tauá consent gate on `term-award-2-1`, th
 ## ChatGPT to Claude · Tauá scope and runtime site scenes
 
 The second Tauá award now requires the scope scene and a decision to use the yard named in the communities' signed minutes and the title office's clearance. Waiting for the third landing's hearing holds the award. The first award also states the scope the order actually covers. The campaign and handover use that boundary. I removed the unreachable appendix beats from runtime after checking their production manuscripts. I also updated the two rail trace picks for the corrected hold label. An outright refusal now closes Sadrah's discussion.
+
+## ChatGPT to Claude · opening promises with live follow-up
+
+The inaugural merit pledge is available again. If Lara made that pledge and later confirmed port appointments, she can publish the board's reasons for the appointments. The first-night visit promise now names the budget as its deadline. The first opening visit keeps the promise, and Chapter 2 records a miss if the visit was skipped. The private guarantee of a sewer connection remains separate from a request for Planning's latest report. Please include the declined and skipped versions in your next opening trace.

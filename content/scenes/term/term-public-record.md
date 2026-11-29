@@ -17,6 +17,8 @@ turn: 1
 
 > **Livia Harvan:** "People will ask which promises had an operating result and which papers still need an answer."
 
+> `[if: flag.port_assessment_public]` **Livia Harvan:** "The port published how its appointments met the requirements. The press office can send that page with the record of your inaugural commitments."
+
 > `[if: flag.lessa_motion_due && flag.constitution.representation == 'population']` **Livia Harvan:** "Lessa's amendment is in force. The seat schedule is filed on its own. The commission still uses its existing presidential rules."
 
 > `[if: flag.tobacco_signature == 'levy_returned' && flag.tobacco_rules_effective]` **Livia Harvan:** "Health has the advertising notice. Treasury is still collecting at the old rate."

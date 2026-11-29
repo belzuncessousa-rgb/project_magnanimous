@@ -13,8 +13,6 @@ required: false
 ---
 
 ⚙️ Personal scene. Celia and Marco in Vila Tamarin, the Katanaí periphery where Luz's sewer stops. Celia's savings (keep / give to Marco's kitchen / pay for the street) can become news. Marco describes the strike that may come (chapter-3 Ibicuí strikes meter) and says where he will stand.
-⚙️ If `mother_visits_promised`, this is the first monthly visit (from chapter 2 those cost PT; this one is free).
-
 ## opening
 
 Vila Tamarin is a neighbourhood on the hills above Katanaí. The streets are too narrow for the official cars, so the convoy stops at the bottom and you walk up with Amanda and two guards.
@@ -27,9 +25,9 @@ Celia is waiting at her gate. She is wearing her best blouse.
 
 > **Celia Vento:** "You walked up the hill. Good. People should see you can still walk."
 
-1. **"I said every month. This is the first visit."** `[show if: flag.mother_visits_promised]`
-   ↳ > **Celia Vento:** "It's the twenty-sixth. I'll count it."
-2. **"I had a free afternoon and I wanted to spend it here."** `[show if: !flag.mother_visits_promised]`
+1. **"I said I'd visit before the budget."** `[show if: flag.mother_visit_next_month || flag.mother_visits_promised]`
+   ↳ > **Celia Vento:** "I left this afternoon free when you sent the date."
+2. **"I had a free afternoon and I wanted to spend it here."** `[show if: !flag.mother_visit_next_month && !flag.mother_visits_promised]`
    ↳ > **Celia Vento:** "Presidents don't have free afternoons. Somebody arranged this one. Thank them."
 3. **Hug her in front of the street**
    ↳ She lets you, briefly, then takes you inside. The coffee has been ready since eight.
@@ -49,7 +47,7 @@ The kitchen is small. The calendar on the wall comes from the pharmacy.
 1. **"Keep your money, Mum. This is the government's job."** `[celia loyalty -1]` `[flag: celia_savings = 1]` `[flag: path_hold += 1]`
    ↳ > **Celia Vento:** "The government has had forty years. I'm seventy-four."
    ↳ She puts the envelope back in the biscuit tin, but leaves the tin on the table.
-2. **"Give it to Marco's kitchen instead. I'll make sure the street gets its sewer."** `[celia loyalty +1]` `[marco loyalty +1]` `[flag: celia_savings = 2]` `[flag: promised_mother_street = true]`
+2. **"Give it to Marco's kitchen instead. I'll make sure the street gets its sewer."** `[celia loyalty +1]` `[marco loyalty +1]` `[flag: celia_savings = 2]` `[flag: promised_mother_street = true]` `[flag: mother_street_guaranteed = true]`
    ↳ > **Celia Vento:** "From you. Not from Corvel, not from Tercilio. I'll tell Ivone."
    ↳ *Now the whole street will know you promised.*
 3. **"It's your money. If you want to pay for the street, pay for it."** `[celia loyalty +2]` `[flag: celia_savings = 3]` `[flag: voice += 1]`

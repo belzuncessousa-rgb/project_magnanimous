@@ -262,7 +262,7 @@ You hear someone speaking in the background.
 
 1. **"I'll try to visit when I can."**
    ↳ > **Celia Vento:** "Whenever you have time, Lara."
-2. **"I'll come and see you next month."** `[flag: mother_visit_next_month = true]`
+2. **"I'll come and see you before the budget."** `[flag: mother_visit_next_month = true]`
    ↳ > **Celia Vento:** "That would be lovely. Let us know when you know the date."
 3. **"Give everyone my love. Good night."**
    ↳ > **Celia Vento:** "Good night, dear."
