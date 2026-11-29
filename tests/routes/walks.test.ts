@@ -1,0 +1,173 @@
+import { describe, expect, it } from 'vitest';
+import { formatTrace, runRoute, type Route, type Trace } from './harness';
+import type { Game } from '../../src/game/game';
+
+// The seven walks of docs/story/production/FIRST-TERM-ROUTE-REVIEW.md, played through the real calendar.
+// Each asserts the walk's continuity check and prints outcome, decisive choices, effects and consequences with TRACE=1.
+
+const relevant = /inauguration|panorama|great-project|budget|allocation|port|award|project-second|pec|nomination|campaign$|election|runoff|epilogue|last-afternoon|case|hearing|public-record|delivery/;
+
+function walk(name: string, route: Route): Trace {
+  const result = runRoute({ hear: /opened|operating|appointment|unfinished|handover|signed|reelect|resign|count|state votes|record/i, ...route });
+  if (process.env.TRACE) {
+    const f = result.game.state.flags;
+    console.log(`\n### ${name}\n\n${formatTrace(result, s => relevant.test(s.scene))}\n`);
+    console.log(`OUTCOME ${name}: ending ${f.term_ending ?? '—'}; winner ${f.election_winner ?? '—'}; budget ${f.budget_outcome ?? '—'}; projects ${f.project1_awarded ?? '—'}/${f.project2_awarded ?? '—'} operating ${f.project1_operating ?? '—'}/${f.project2_operating ?? '—'}; FC ${Math.round(result.game.state.resources.FC)}; debt ${Math.round(result.game.state.nation.debt ?? 0)}; warnings ${result.warnings.length}`);
+  }
+  return result;
+}
+
+const flags = (g: Game) => g.state.flags;
+
+describe('Route review walks', () => {
+  it('1. a government that keeps services open', () => {
+    const { game, played } = walk('W1 services open', {
+      deals: { term_budget: { opp: 'small' } },
+      skip: ['p2-fund-mission', 'diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
+      picks: {
+        'p1-panorama': [/i'm ready to decide/i, /keep the director independent/i],
+        'p1-great-project': [/housing and sanitation/i],
+        'term-port': [/independent shortlist/i, /confirm the department/i],
+        'term-budget-bargain': [/keep the money in the national programme/i],
+        'term-award-1-6': [/lower blocks/i],
+        'term-pec-vote': [/let the current rules stand/i],
+        'term-project-second': [/leave the capital uncommitted/i],
+        'term-final-allocation': [/keep the balance in reserve/i],
+        'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
+        'term-campaign': [/continue with the public appearances/i],
+      },
+    });
+    const f = flags(game);
+    expect(f.budget_outcome).toBe('flat');
+    expect(f.project1_operating).toBe(6);
+    expect(f.great_project2).toBe(0);
+    expect(f.second_budget_reserved).toBe(true);
+    expect(played).not.toContain('p2-fund-mission');
+    expect(game.state.nation.debt ?? 0).toBeLessThanOrEqual(game.state.flags['baseline.debt'] as number ?? Infinity);
+    expect(f.candidate).toBe('pm');
+  });
+
+  it('2. a large settlement with a price', () => {
+    const { game } = walk('W2 large settlement', {
+      skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
+      deals: { term_budget: { opp: 'medium-ipi', cv: 'favours' } },
+      picks: {
+        'p1-panorama': [/i'm ready to decide/i, /let the opp nominate/i],
+        'p1-great-project': [/rare earths/i],
+        'term-port': [/appoint the qualified opp nominee/i, /confirm the department/i],
+        'term-budget-bargain': [/leave the requests with the benches/i],
+        'term-mandate-justice': [/staff the anti-corruption department/i],
+        'p2-site-taua': [/let's decide how to proceed/i, /continue authorized preparatory work/i],
+        'term-award-1-1': [/cleared yard/i],
+        'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
+      },
+    });
+    const f = flags(game);
+    expect(['growth', 'large']).toContain(f.budget_outcome);
+    expect(f.port_appointed).toBe('opp');
+    expect(f.project1_awarded).toBe(1);
+    expect(f.taua_award_scope).toBe('yard');
+    // the appointment and extra spending create conflict, not an offence: no case opens without evidence
+    expect(f.hearing_requested).toBeUndefined();
+  });
+
+  it('3. an investment that opens in phases', () => {
+    const { game, steps } = walk('W3 phases', {
+      skip: ['diplomacy-financing-request', 'p2-pryce'],
+      deals: { term_budget: { opp: 'small' } },
+      first: ['p2-sadrah', 'term-mandate-education', 'p3-strawberry'],
+      picks: {
+        'p1-great-project': [/national railway/i],
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /finance this itself/i],
+        'p2-site-rail': [/establish the direction/i, /hold consultations/i],
+        'term-award-1-4': [/tapira's alignment/i],
+        'p3-project-incident': [/hear what happened/i, /full investigation/i],
+        'term-mandate-education': [/fund research and higher education/i],
+        'p3-strawberry': [/research partnership with the universities/i],
+        'term-project-second': [/technology and university hub/i],
+        'term-award-2-2': [/sign the work order/i],
+        'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
+        'term-campaign': [/continue with the public appearances/i],
+        'term-final-address': [/speak about the government's record/i, /tell them what has opened/i],
+      },
+    });
+    const f = flags(game);
+    expect(f.rail_award_alignment).toBe('tapira');
+    expect(f.project1_operating).toBe(4);
+    expect(f.project2_awarded).toBe(2);
+    expect(f.zharan_financing_project).toBeUndefined();
+    // the project is awarded once per round: one charge at each signature
+    expect(steps.filter(s => /^term-award-/.test(s.scene) && s.changes.some(c => c.startsWith('FC:'))).length).toBe(2);
+  });
+
+  it('4. the representation bargain changes election night', () => {
+    const { game } = walk('W4 representation bargain', {
+      skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
+      deals: { term_pec: { cp: 'appeal', fff: 'appeal', cv: 'appeal', ca: 'deal', independents: 'appeal' } },
+      picks: {
+        'term-pec-draft': [/keep the current distribution/i, /consider an equal vote for each state/i, /include equal state votes/i, /take up local powers/i, /let states administer/i, /file this draft/i],
+        'term-pec-vote': [/call the vote/i],
+        'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
+        'term-campaign': [/continue with the public appearances/i],
+      },
+    });
+    const f = flags(game);
+    if (process.env.TRACE) console.log('W4 PEC', f['vote.term_pec'], f['vote.term_pec.margin'], 'electoral effective', f.pec_electoral_effective, 'runoff', f.runoff, f.runoff_first, f.runoff_second);
+    expect(f.pec_electoral_proposed).toBe(true);
+    expect(Boolean(f.pec_electoral_effective)).toBe(f['vote.term_pec'] === 'passed');
+  });
+
+  it('5. spending falls and Lara loses', () => {
+    const { game } = walk('W5 spending falls', {
+      skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
+      picks: {
+        'p1-panorama': [/i'm ready to decide/i, /no political appointments/i],
+        'p1-great-project': [/rare earths/i],
+        'term-port': [/independent shortlist/i],
+        'term-budget-bargain': [/keep the money in the national programme/i],
+        'term-award-1-1': [/reserve the capital/i],
+        'term-project-second': [/leave the capital uncommitted/i],
+        'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
+        'term-campaign': [/continue with the public appearances/i],
+      },
+      budget: { first: { planning: 'cut' } },
+    });
+    const f = flags(game);
+    if (process.env.TRACE) console.log('W5 budget', f.budget_outcome, 'margin', f['vote.term_budget.margin'], 'planning', f['budget.planning']);
+    expect(f.project1_awarded).toBeUndefined();
+    expect(f.candidate).toBe('pm');
+    expect(f.term_ending).toBeDefined();
+  });
+
+  it('6. Lara hands over without running', () => {
+    const { game, played } = walk('W6 handover', {
+      skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
+      picks: {
+        'p3-celia-ill': [/make time for me to go/i, /how are you feeling/i],
+        'term-nomination': [/finish the term without standing/i],
+        'term-epilogue': [/outstanding requests/i, /go home for lunch/i],
+      },
+    });
+    const f = flags(game);
+    expect(f.retired).toBe(true);
+    expect(f.term_ending).toBe('handover');
+    expect(played.filter(id => /^term-campaign-/.test(id))).toEqual([]);
+    expect(played).not.toContain('term-election');
+  });
+
+  it('7. an inquiry ends the term early (fixture: Avros crisis fired, corruption 3)', () => {
+    const { game, played } = walk('W7 inquiry → resignation', {
+      skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
+      setup: g => {
+        const end = g.endTurn.bind(g);
+        g.endTurn = () => { if (g.state.chapter === 7 && g.state.turn === 2) Object.assign(g.state.flags, { crisis_avros: true, corruption: 3 }); return end(); };
+      },
+      first: ['term-case'],
+      picks: { 'term-case': [/submit the authorized records/i], 'term-hearing': [/sign the notice of resignation/i] },
+    });
+    const f = flags(game);
+    expect(f.term_ending).toBe('resigned');
+    expect(played).not.toContain('term-election');
+    expect(played).not.toContain('term-nomination');
+  });
+});

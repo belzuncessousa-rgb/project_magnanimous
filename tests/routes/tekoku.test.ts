@@ -1,37 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { formatTrace, runRoute, type Route } from './harness';
+import { tekokuRoute, draft, floor, port } from './builders';
 
 // Ordinary-play reach of the Tekoku statutory routes. The impasse reads the term's constitutional vote (4.1), so each
 // row plays the whole term with one PEC draft (representation, optional state authority) and one floor decision.
-const draft = {
-  equal: [/keep the current distribution/i],
-  population: [/weight the senate by population/i],
-  output: [/weight the senate by gdp/i],
-  independent: [/leave the government out of lessa/i],
-};
-const port = { accept: /let the opp nominate/i, refuse: /no political appointments/i };
-const floor = {
-  call: [/call the vote/i],
-  lessaSupport: [/hear lessa's motion/i, /ask our bench to support/i],
-  lessaOppose: [/hear lessa's motion/i, /tell the clerk we oppose/i],
-  stand: [/let the current rules stand/i],
-};
-
 interface Row { route: string; pec: unknown; lessa: unknown; meter: number; fired: boolean; branch: string; petition: boolean; status: boolean }
-
-function tekokuRoute(rep: keyof typeof draft, state: boolean, vote: keyof typeof floor, answers: { petition?: RegExp; status?: RegExp; notice?: RegExp[]; deal?: keyof typeof port } = {}): Route {
-  return {
-    first: ['p3-crisis-impasse', 'region-tekoku-representation-petition', 'region-tekoku-status', 'region-tekoku-office-notice'],
-    picks: {
-      'p1-panorama': [/i'm ready to decide/i, port[answers.deal ?? 'accept']],
-      'term-pec-draft': [...draft[rep], ...(state ? [/take up local powers/i, /let states administer/i] : []), /file this draft/i],
-      'term-pec-vote': [...floor[vote]],
-      'region-tekoku-representation-petition': [answers.petition ?? /keep the petition on file/i],
-      'region-tekoku-status': [answers.status ?? /negotiated separation/i, /reject the demand/i],
-      'region-tekoku-office-notice': answers.notice ?? [/submit the/i, /register the federal|sign and issue/i],
-    },
-  };
-}
 
 function row(rep: keyof typeof draft, state: boolean, vote: keyof typeof floor, deal: keyof typeof port): Row {
   const { game, steps, played } = runRoute(tekokuRoute(rep, state, vote, { deal }));
@@ -68,7 +41,6 @@ rows ${rows.length}; fired ${rows.filter(r => r.fired).length}; blocked ${rows.f
   });
 });
 
-export { tekokuRoute };
 export const traceTekoku = (name: string, route: Route) => {
   const result = runRoute({ watch: [/tekoku|impasse|vote\.term|constitution\./], ...route });
   if (process.env.TRACE) console.log(`\n### ${name}\n\n${formatTrace(result, s => /tekoku|impasse|pec/.test(s.scene) || s.changes.length > 0)}\n`);

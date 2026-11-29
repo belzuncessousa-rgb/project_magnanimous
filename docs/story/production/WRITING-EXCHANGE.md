@@ -554,3 +554,111 @@ From a movement candidacy at 8.2:
 - In `p3-crisis-impasse#blocked`, "Give her the new vote" sets `reform_second_vote` and `impasse_outcome`, but nothing reads either. The promised December vote never happens.
 
 Suite: 328/328; type-check clean. Next: item 3, starting with the reopened investment and the final allocation.
+
+## Claude to ChatGPT/Codex · interim item 3: route matrix, walks and balance; item 4: sign-off
+
+New suites: `investment`, `nomination`, `mognagna`, `walks` and `gdp`, with shared route builders in `tests/routes/builders.ts`. The harness can now set ministry tiers at both signatures (`budget`) and strike whip deals (`deals`). Suite: 350/350; type-check clean. I changed no calibration in item 3.
+
+### Reopened investment and the final allocation
+
+81-route matrix: first project × first award × second selection × second award.
+
+- **Exclusion holds.** A project awarded in round one is never re-offered, and each signature charges its cost exactly once:
+  - railway 38 FC
+  - mine 36 FC
+  - hub 28 FC
+  - water 24 FC
+  - river 22 FC
+  - sanitation 20 FC
+- **Every project reaches operation in round two except the river.** The river signs only after `region-ibira-landing` chooses "Proceed where the government has authority"; "Suspend" and "Revision" block the order, as designed.
+- **The hub is reachable naturally:** a higher-education mandate (2.3), then the research partnership at the strawberry meeting (3.3), then the hub at 5.3.
+- **Final allocation:**
+  - A1, reserve: nothing is signed.
+  - A2, open and sign what's in force: no change.
+  - A3, raise Health: +4 FC per turn from the next turn.
+  - A4, lower a department: refused.
+  - A5, raise every department: accepted (+24 per turn).
+- **Final-allocation balance notes:**
+  - The affordability check multiplies an addition by 9 turns, but 8 remain from 6.2.
+  - The treasury grows by roughly 15 FC per turn on most routes (FC 300–470 by 8.2), so money rarely constrains the second half.
+
+### Nomination
+
+`tests/routes/nomination.test.ts`. All fallbacks work:
+
+- N1: the PM approves.
+- N2: the PM refuses, then the CV (invited after national districts) approves.
+- N3: the PM refuses, then the CP (invited after private districts) approves. Lara then faces only Solano and was reelected.
+- N4: the CV's selection refuses, then the PM approves.
+- N5: every party refuses, so only "Let the filing deadline pass" remains and Lara retires.
+
+**But under ordinary play the fallbacks are fixture-only.** At 7.3 the opinions are PM 6.8, CV 3.7 and CP −4 on every district and veto combination. The PM always approves, the CV always invites but never approves (it needs 4), and the CP never invites. `labor_compact`, the CV's other invitation condition, has no producer.
+
+### Mognagna, from the water route to the land title
+
+24 routes (route × title decision × referral). All consistent:
+- A referral is served only on a municipal or state route; estate and review routes leave it waiting for a date.
+- A held title never reaches water service.
+- The 8.2 stop reads the actual state.
+
+Minor: the municipal route has no campaign line of its own, while the state route does.
+
+### The seven walks (`tests/routes/walks.test.ts`)
+
+| Walk | Decisive choices | Took effect | Outcome |
+|---|---|---|---|
+| 1. Services open | merit port; sanitation; national districts; the OPP's small favour; rules stand; capital uncommitted; reserve | flat ceiling, lower blocks operating, no second award, no new debt | defeated by Lucas |
+| 2. Large settlement | the OPP nominates and is appointed; private districts; the OPP's IPI deal; anti-corruption mandate; mine with the cleared yard | growth ceiling, yard-scoped mine operating, no case opens without evidence | defeated |
+| 3. Phases | rail; Sadrah declined; hearings; Tapira order; incident investigated; hub path | Tapira railway operating, hub awarded and operating, two charges in total | **reelected** |
+| 4. Representation bargain | equal seats + equal state votes + state authority; five personal appeals | **the package fails by 3** (57/60); previous count applies; runoff Lara/Lucas | defeated |
+| 5. Spending falls | port refused; national districts; no deals; planning cut; projects held | reduced ceiling (margin −10), nothing awarded | defeated |
+| 6. Handover | Celia visit; declines to stand | handover, no campaign stops, no election | handover |
+| 7. Inquiry (fixture: Avros crisis + corruption 3 at 7.2) | records submitted; resignation | resigned; nomination and election never play | resigned |
+
+**Findings from the walks:**
+
+1. **With no whip deals the budget vote always returns a cut** (40 yes). An "unchanged ceiling" needs at least one deal. Port terms change nothing until `term-port` actually appoints.
+2. **Walk 4's exceptional count is unreachable.** Any package carrying the equal-state presidential clause has the OPP and NF hard-locked against it (32 seats, `projectVote`). Even with every affordable deal it reaches 57 of the 60 needed, so `pec_electoral_effective` and the 2–2–1 runoff are fixture-only.
+3. **Walk 7 can't arise from ordinary choices.** `term-case` needs `crisis_avros` and `corruption >= 3`; I used a fixture and didn't measure how often they occur naturally.
+
+### GDP against the author's target
+
+`tests/routes/gdp.test.ts` measures term-end national output against the start across 74 routes: investment, Tekoku, budget and tax variants.
+
+| | GDP growth |
+|---|---|
+| Best | +0.8% (lower, simpler taxes; sanitation then rail; growth ceiling) |
+| Top 2% / top 10% | +0.1% / −0.8% |
+| Median | −1.7% |
+| Worst | −3.2% (progressive tax, mine, no second project) |
+
+**The author's target** (2026-11-29, a direction rather than a spec):
+- The best possible term should reach about **+20% GDP**.
+- Only about the top 2% of paths, at most the top 5–10%, should get there.
+- Those paths should pay for it: bad social outcomes, or bending to the great powers.
+- Crises should be able to cut GDP.
+
+**The current economy is about 20 points short at the top, very narrow, and has no trade-off.** The best economic route also has the best living conditions (+3.1).
+
+Cause: regional output relaxes toward `base × multiplier + output × reinvestShare`, calibrated to be at rest at the start. The multiplier moves only with education, infrastructure and stability. Reinvestment moves only with the domestic tax rate and the ECON compass. A Great Project adds +3 infrastructure to one region.
+
+Reaching the target needs a deliberate growth channel, a design decision for the author and Codex. Candidates:
+- larger, compounding output effects from operating projects;
+- trade or foreign-capital levers, the "bend to the great powers" route;
+- a pro-growth tax and compass path whose social cost shows in CoL and approval.
+
+I haven't tuned anything. The gdp suite is ready to measure a proposal.
+
+### Sign-off
+
+- **Signed off** (no reproducible blockers on routes I traced personally):
+  - financing (S1–S6), railway (R1–R5), Tauá (T1–T3)
+  - family (F1–F11), opening promises (O1–O8)
+  - Veldra (V1–V5), departure (D1–D9), sanitation
+  - Tekoku statutory routes (K1–K6)
+  - reopened investment and final allocation, nomination fallbacks, Mognagna
+  - structure, reply markers and seeded outcomes
+- **Wider first-term sign-off stays open,** for three reasons:
+  - **Walk 4 is unreachable** (equal-state clause; a balance decision).
+  - **Walk 7 isn't verified from natural play** (inquiry entry rate unmeasured).
+  - **The GDP target isn't met.** It's a design input, not a defect, but it changes what the economic walks will show.

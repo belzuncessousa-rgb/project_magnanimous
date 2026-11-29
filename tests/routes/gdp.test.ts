@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import { runRoute, type Route } from './harness';
+import { investmentRoute, tekokuRoute } from './builders';
+import type { GameState } from '../../src/core/types';
+
+// Term-end GDP (sum of regional output) against the author's target: best case about +20%, reached only by the top ~2%
+// of paths, at a social or sovereignty cost. Measures the routes already built in this suite; no tuning here.
+const output = (s: GameState) => Object.values(s.regions).reduce((sum, r) => sum + r.output, 0);
+const weighted = (s: GameState, key: 'col' | 'approval') => {
+  const regions = Object.values(s.regions);
+  const pop = regions.reduce((sum, r) => sum + r.population, 0);
+  return regions.reduce((sum, r) => sum + r[key] * r.population, 0) / pop;
+};
+
+interface Sample { name: string; growth: number; col: number; approval: number }
+
+function measure(name: string, route: Route): Sample {
+  let start = 0, col0 = 0;
+  const { game } = runRoute({ ...route, setup: g => { route.setup?.(g); start = output(g.state); col0 = weighted(g.state, 'col'); } });
+  return { name, growth: output(game.state) / start - 1, col: weighted(game.state, 'col') - col0, approval: weighted(game.state, 'approval') };
+}
+
+describe('Term-end GDP distribution', () => {
+  it('across the investment and Tekoku route families', () => {
+    const samples: Sample[] = [];
+    for (const p1 of ['mine', 'rail', 'sanitation'] as const)
+      for (const a1 of ['sign', 'hold'] as const)
+        for (const p2 of ['mine', 'water', 'rail', 'river', 'sanitation', 'none'] as const)
+          samples.push(measure(`invest ${p1}/${a1} → ${p2}`, investmentRoute(p1, a1, p2, 'sign')));
+    for (const rep of ['equal', 'population', 'independent'] as const)
+      for (const state of [false, true])
+        for (const vote of ['call', 'lessaOppose', 'stand'] as const)
+          samples.push(measure(`tekoku ${rep}${state ? '+state' : ''}/${vote}`, tekokuRoute(rep, state, vote, {})));
+    for (const [d, deals] of Object.entries({ none: {}, small: { opp: 'small' }, growth: { opp: 'medium-ipi' }, large: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' } }))
+      for (const tier of ['low', 'regular'] as const)
+        samples.push(measure(`budget ${d}, ministries ${tier}`, { deals: { term_budget: deals as Record<string, string> }, budget: { first: tier === 'regular' ? { planning: 'regular', education: 'regular' } : {} } }));
+    // the strongest economic levers: tax direction (whipped through with the OPP's ministry deal) × budget settlement × investments
+    const tax = { progressive: /higher taxes on high incomes/i, lower: /lower and simpler taxes/i, loopholes: /close the loopholes/i, none: /no reform this year/i };
+    for (const [t, re] of Object.entries(tax))
+      for (const [p1, p2] of [['rail', 'water'], ['sanitation', 'rail'], ['mine', 'none']] as const)
+        samples.push(measure(`tax ${t}, ${p1} → ${p2}, growth budget`, investmentRoute(p1, 'sign', p2, 'sign', {
+          deals: { term_budget: { opp: 'medium-ipi' }, tax_reform: { opp: 'high' } },
+          picks: { 'p3-tax-reform': [/here's what we'll propose/i, re] },
+        })));
+    samples.sort((a, b) => b.growth - a.growth);
+    const pct = (q: number) => samples[Math.min(samples.length - 1, Math.floor(q * samples.length))]!.growth;
+    if (process.env.TRACE) {
+      const f = (x: number) => `${(100 * x).toFixed(1)}%`;
+      console.log(`samples ${samples.length}; best ${f(samples[0]!.growth)}; top 2% ${f(pct(0.02))}; top 10% ${f(pct(0.1))}; median ${f(pct(0.5))}; worst ${f(samples[samples.length - 1]!.growth)}`);
+      console.log('| Route | GDP growth | Δ living conditions | approval |\n|---|---|---|---|');
+      for (const s of [...samples.slice(0, 6), ...samples.slice(-3)]) console.log(`| ${s.name} | ${f(s.growth)} | ${s.col.toFixed(1)} | ${s.approval.toFixed(1)} |`);
+    }
+    expect(samples.length).toBeGreaterThan(50);
+  });
+});

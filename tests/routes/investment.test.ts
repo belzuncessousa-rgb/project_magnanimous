@@ -1,39 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatTrace, runRoute, type Route } from './harness';
-
-// Reopened investment and the final allocation: first project × first award × second selection × second award.
-const first = { mine: /rare earths/i, rail: /national railway/i, sanitation: /housing and sanitation/i } as const;
-const firstAward: Record<keyof typeof first, { sign: RegExp[]; hold: RegExp[] }> = {
-  mine: { sign: [/sign the work order/i], hold: [/reserve the capital/i] },
-  rail: { sign: [/existing yard/i], hold: [/keep the railway unsigned/i] },
-  sanitation: { sign: [/lower blocks/i, /sign the work order/i], hold: [/reserve the capital/i] },
-};
-const second = {
-  mine: /rare earths/i, hub: /technology and university hub/i, water: /mognagna water/i, rail: /national railway/i,
-  river: /ibira river network/i, sanitation: /housing and sanitation/i, none: /leave the capital uncommitted/i,
-} as const;
-const ids = { mine: 1, hub: 2, water: 3, rail: 4, river: 5, sanitation: 6, none: 0 } as const;
-
-export interface InvestmentRow {
-  route: string; offered: string; second: unknown; award2: string; fc: string; operating: string; finalFC: string; warnings: number;
-}
-
-export function investmentRoute(p1: keyof typeof first, a1: 'sign' | 'hold', p2: keyof typeof second, a2: 'sign' | 'hold', extra: Route = {}): Route {
-  return {
-    skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
-    first: ['p2-site-taua', 'region-taua-second-scope', 'term-final-allocation'],
-    ...extra,
-    picks: {
-      'p1-great-project': [first[p1]],
-      'p2-site-taua': [/let's decide how to proceed/i, /continue authorized preparatory work/i],
-      [`term-award-1-${ids[p1 as keyof typeof ids]}`]: firstAward[p1][a1],
-      'term-project-second': [second[p2]],
-      'region-taua-second-scope': [/use the cleared yard/i],
-      [`term-award-2-${ids[p2]}`]: a2 === 'sign' ? [/sign the work order|sign tapira|existing yard|lower blocks|agreed landings/i] : [/reserve the capital/i],
-      ...extra.picks,
-    },
-  };
-}
+import { investmentRoute, second, first, ids, type InvestmentRow } from './builders';
 
 function row(p1: keyof typeof first, a1: 'sign' | 'hold', p2: keyof typeof second, a2: 'sign' | 'hold'): InvestmentRow {
   const { game, steps, warnings } = runRoute(investmentRoute(p1, a1, p2, a2));
