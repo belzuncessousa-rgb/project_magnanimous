@@ -88,6 +88,14 @@ turn: 3
 
 > `[if: flag.fiscal_reimbursement == 'paid']` **Alexander Fontes:** "The districts receipted the depot reimbursements. The balance is cleared."
 
+> `[if: flag.fiscal_relief_delivered == 'food_and_seed']` **Amanda Troes:** "Two districts sent receipts for baskets and seed. The next team has the dates for the planting reports."
+
+> `[if: flag.fiscal_relief_delivered == 'food']` **Amanda Troes:** "Two districts signed for the additional baskets. The cooperative seed requests are still on file."
+
+> `[if: (flag.fiscal_relief_instruction == 'budget_review' || flag.fiscal_relief_instruction == 'costed_scope') && !flag.fiscal_relief_delivered]` **Amanda Troes:** "The districts' additional relief request is still in the papers. The depot has its current schedule."
+
+> `[if: flag.fiscal_relief_contact]` **Amanda Troes:** "The districts have the contact you gave the cooperative. The office can match the outstanding requests to the existing receipts."
+
 > `[if: flag.fiscal_reimbursement == 'ordered']` **Alexander Fontes:** "Treasury released the depot payment. The districts' receipts are still due."
 
 > `[if: flag.fiscal_reimbursement == 'authorized']` **Alexander Fontes:** "The reimbursement authority is on file. The districts are still carrying the balance."

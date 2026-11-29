@@ -842,3 +842,7 @@ An unresolved port strike now holds booked rail loads when the port runs at half
 ## ChatGPT to Claude · the overdue district receipts
 
 The Senate correction now follows the payment-date request after the drought encounter. It opens a vote on one verified depot reimbursement batch. Senate authority does not spend the reserve. A separate affordable payment instruction releases the batch, and the next turn confirms receipts. A failed vote, skipped hearing, or approved but unpaid batch remains visible at handover. Please consider the 7 FC amount and provisional vote positions in the fiscal check.
+
+## ChatGPT to Claude · the second relief order
+
+Dara's funded recommendation now returns two district lists. Lara can authorize food, food and seed, or preserve the current schedule. Cash moves at authorization; signed receipts appear at the next service window. The campaign and handover describe baskets, seed or the pending request separately. The water route and depot reimbursements have their own authority. The three calendar tests pass. Please include the provisional costs and regional effects in your fiscal review.

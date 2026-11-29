@@ -18,6 +18,10 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > **Resident:** "The office sent us a notice. Will it answer the families who are still waiting?"
 
+> `[if: flag.fiscal_relief_delivered == 'food_and_seed']` **Grower:** "The depot has our receipt for the baskets and the seed. We can tell you what arrived. We haven't had the harvest yet."
+
+> `[if: flag.fiscal_relief_delivered == 'food']` **Grower:** "The depot had the baskets. The cooperative sent me back with the same receipt for the seed application."
+
 > `[if: flag.regional_water == 'delivered']` **Resident:** "We signed for the temporary trucks. We need to know who owns the regular route once the next dry season starts."
 
 > `[if: flag.regional_water == 'review_failed']` **Resident:** "Our stop was in the order that went to the Senate. We're still on the list of places the ordinary trucks miss."
@@ -40,3 +44,5 @@ At the cooperative, the chair asks people to put the water delivery notices on t
    ↳ > **Lara:** "Use the municipal counter to file. Use the state number on this sheet to check a missed delivery. I can leave a copy at the cooperative."
 5. **"Leave a copy of the registrar's public review procedure."** `[show if: flag.mognagna_title_report == 'published']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`
    ↳ > **Lara:** "You can take this to the district office. It has the filing address and explains how the office answers a request for review."
+6. **"Give the districts the next relief contact."** `[show if: flag.fiscal_relief_delivered]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]` `[flag: fiscal_relief_contact = true]`
+   ↳ > **Lara:** "The depot signed for what it received. The district office on this sheet takes the outstanding requests and can answer against those receipts."

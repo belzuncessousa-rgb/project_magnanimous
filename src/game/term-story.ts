@@ -152,6 +152,7 @@ export function prepareStoryTurn(state: GameState): void {
     flags.regional_water = 'delivered';
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
   }
+  if (flags.fiscal_relief_due === state.turnIndex) flags.fiscal_relief_delivered = flags.fiscal_relief_order;
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
   }
@@ -175,6 +176,9 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
   if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
+  if (id === 'fiscal-relief-order' && (flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
+    flags.fiscal_relief_due = state.turnIndex + 1;
+  }
   if (id === 'fiscal-bank-reply' && flags.fiscal_bank_instruction === 'signed_deferral') {
     flags.fund_deferral_turn = state.turnIndex;
     flags.fund_deferred_principal = flags.fund_deferral_offer ?? 0;
