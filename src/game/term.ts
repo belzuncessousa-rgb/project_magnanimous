@@ -1,3 +1,4 @@
+import { regionScores } from './election';
 import { availableFC } from '../core/arrears';
 import type { ContentBundle } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
@@ -75,17 +76,7 @@ function ranked(scores: Record<Candidate, number>, field: readonly Candidate[]):
 function tally(state: GameState, field: readonly Candidate[]): Candidate[] {
   const totals = { lara: 0, lucas: 0, solano: 0 };
   for (const region of domesticRegions(state)) {
-    const own = alignmentPenalty(state.compass, region.compass, region.relevance);
-    const livingConditions = Math.min(8, Math.max(-8, (region.col - Number(state.flags['baseline.col.' + region.id] ?? region.col)) * .7));
-    const output = Math.min(5, Math.max(-5, (region.output / Math.max(1, Number(state.flags['baseline.output.' + region.id] ?? region.output)) - 1) * 20));
-    const campaign = Number(state.flags['campaign.' + region.id] ?? 0);
-    const localReception = campaign > 0 ? Math.min(3, Math.max(-3, (livingConditions + output) * .4)) : 0;
-    const lara = 28 + region.approval * .43 - own * .35 + livingConditions + output + campaign + localReception;
-    const scores = {
-      lara,
-      lucas: 45 + (region.id === 'tapira' || region.id === 'ibicui' ? 6 : 0),
-      solano: 43 + (region.id === 'tekoku' ? 16 : 0),
-    };
+    const scores = regionScores(state, region);
     if (state.flags.pec_electoral_effective) totals[ranked(scores, field)[0]!] += 1;
     else for (const candidate of field) totals[candidate] += Math.max(1, scores[candidate]) ** 3 /
       field.reduce((sum, id) => sum + Math.max(1, scores[id]) ** 3, 0) * region.population;
@@ -102,6 +93,7 @@ export function initializeTerm(state: GameState): void {
   for (const region of Object.values(state.regions)) {
     state.flags['baseline.col.' + region.id] ??= region.col;
     state.flags['baseline.output.' + region.id] ??= region.output;
+    state.flags['baseline.approval.' + region.id] ??= region.approval;
   }
 }
 

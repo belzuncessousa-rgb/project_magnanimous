@@ -89,3 +89,13 @@ describe('Inherited department charges and deficits in the full term', () => {
     expect(f['budget.health']).toBe('regular');
   });
 });
+
+describe('State isolation between games', () => {
+  it('a finished term does not change the next new game\'s state compasses', async () => {
+    const { runRoute: run } = await import('./harness');
+    const before = JSON.stringify(Object.values(Game.newGame(content).state.regions).map(r => r.compass));
+    run({ picks: { 'term-mandate-health': [/staff additional clinics/i] } });
+    const after = JSON.stringify(Object.values(Game.newGame(content).state.regions).map(r => r.compass));
+    expect(after).toBe(before);
+  });
+});

@@ -98,7 +98,7 @@ export function createState(world: WorldInput): GameState {
       col: 0,
       popSensitivity: ri.popSensitivity ?? TUNING.region.popSensitivityDefault,
       welfareSensitivity: ri.welfareSensitivity ?? TUNING.region.welfareSensitivityDefault,
-      compass: ri.compass,
+      compass: ri.compass ? { ...ri.compass } : undefined, // a copy: drift and effects must not touch the content
       relevance: ri.relevance,
       base: { approval: 0, stability: 0, output: 0, education: 0, col: 0 },
       prevOutputPerCapita: 0,
@@ -118,7 +118,7 @@ export function createState(world: WorldInput): GameState {
       military: ci.military,
       culturalPower: ci.culturalPower,
       culturalInfluence: ci.culturalInfluence ?? 0,
-      compass: ci.compass,
+      compass: ci.compass ? { ...ci.compass } : undefined, // a copy: drift and effects must not touch the content
       relevance: ci.relevance,
       diploSensitivity: ci.diploSensitivity,
       embargo: !!ci.embargo,
@@ -139,7 +139,7 @@ export function createState(world: WorldInput): GameState {
       suspicion: ai.suspicion,
       capacity: ai.capacity,
       seats: ai.seats,
-      compass: ai.compass,
+      compass: ai.compass ? { ...ai.compass } : undefined, // a copy: drift and effects must not touch the content
       relevance: ai.relevance,
       sensitivity: ai.sensitivity,
       ipi: ai.ipi ?? ai.kind !== 'faction',
