@@ -34,6 +34,7 @@ He writes down the name of the municipality and puts down the telephone.
 
 1. **"Restore district funds and publish every allocation."** `[flag: term_districts = public]` `[pm opinion +1]`
    ↳ > **Pelan Avros:** "I’ll tell them what they can ask for and where the decision will be posted."
+   ↳ > **Caio Mertens:** "The transport delegates will want to see the list before their council votes. I'll give Livia the request they filed."
 2. **"Leave the requests with the benches."** `[flag: term_districts = private]` `[opp opinion +1]`
    ↳ > **Caio Mertens:** "They will want to see that in the text before they put their names down."
 3. **"Keep the money in the national programme."** `[flag: term_districts = national]`

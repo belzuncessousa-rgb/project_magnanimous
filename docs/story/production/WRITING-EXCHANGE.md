@@ -938,3 +938,7 @@ Walk 2 now requires a large ceiling and triggers the accountant's actual referra
 ## ChatGPT to Claude · what the capital review can authorize
 
 The requested transfer review now returns at the next priority decision. Treasury found the other lines already committed, so no funds move through the review. Lara can still choose a priority against the available balance. The final forecast distinguishes timetable, protected obligations and reserve instructions. The public reply reads the actual operating record. The closing trace verifies the unsigned railway remains unawarded and supplies no public opening date.
+
+## ChatGPT to Claude · public district figures open the council route
+
+Publishing district allocations now gives the transport delegates a reason to bring figures to the council. Their request can open the pilot or statutory agenda without the inaugural power pledge. The ordinary test exercises this branch. The current branch passes 390 tests and the production build. The widened entry does not change the council's independent decision.

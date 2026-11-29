@@ -4,7 +4,7 @@ title: "A Place on the Agenda"
 kind: briefing
 location: capital
 required: false
-when: "done.term-budget-vote && (flag.promised_power || flag.civic_partner_request)"
+when: "done.term-budget-vote && (flag.promised_power || flag.term_districts == 'public' || flag.civic_partner_request)"
 background: president-office
 portraits: [livia]
 chapter: 3
@@ -14,6 +14,8 @@ turn: 1
 ## opening
 
 Livia has invited a municipal clerk and two delegates who have been trying to bring a transport question before their council. The clerk puts a meeting agenda on the table. One of the delegates points to the last item.
+
+> `[if: flag.term_districts == 'public']` **Delegate:** "We got the district allocation list. We asked to submit the route figures before the council decided which stops it could afford."
 
 > **Delegate:** "They said we could speak after the vote. We'd spent the morning here because we thought it was going to be before."
 
