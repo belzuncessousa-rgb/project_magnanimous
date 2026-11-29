@@ -28,8 +28,8 @@ The justice officer lays out three files. A family at the old crossing has a reg
 The registrar lays a signed application from both parties beside the map. The estate has agreed to sell the third plot at the survey boundary. The responsible office can register it once it verifies both signatures and the payment receipt. The other families have separate files.
 
 1. **"Fund the registry, legal assistance and independent hearings."** `[cost: 12 FC]` `[flag: mognagna_title = hearings]`
-   ? The justice officer publishes the offices, process and first filing date.
+   ↳ The justice officer publishes the offices, process and first filing date.
 2. **"Advance the filed voluntary transfer under current law."** `[flag: mognagna_title = voluntary]`
-   ? The registrar forwards the application to the office that verifies the signatures. The other claims stay on the register.
+   ↳ The registrar forwards the application to the office that verifies the signatures. The other claims stay on the register.
 3. **"Hold the question until the legal and fiscal review is complete."** `[flag: mognagna_title = held]`
-   ? The clerk gives each claimant a receipt and lists which office will return with the missing authority or cost.
+   ↳ The clerk gives each claimant a receipt and lists which office will return with the missing authority or cost.

@@ -24,9 +24,9 @@ At the kitchen a volunteer is drawing a line under the last delivery in the ledg
 
 1. **"What are people asking for now?"** `→ requests`
 2. **"Is there anything I can do before you close?"** `[cost: 1 PT]` `[marco loyalty +1]` `[flag: marco_kitchen_help = true]` `→ END`
-   ? Marco gives you a clean towel. He washes and you dry. The volunteer asks whether the two of you can hear her reading the numbers from the ledger.
+   ↳ Marco gives you a clean towel. He washes and you dry. The volunteer asks whether the two of you can hear her reading the numbers from the ledger.
 3. **"I'll let you get on with closing."** `→ END`
-   ? Marco takes your cup before you can look for somewhere to put it.
+   ↳ Marco takes your cup before you can look for somewhere to put it.
 
 ## requests
 
@@ -35,6 +35,6 @@ Marco takes a folded bus timetable from beside the ledger. Someone has written t
 > **Marco Prestes:** "They ask me where the last bus stops. I can tell them where it stopped yesterday."
 
 1. **"Send me the route number so the district office can check it."** `[flag: marco_route_enquiry = true]` `→ END`
-   ? Marco copies the number onto a clean sheet and writes down the stop the volunteer uses.
+   ↳ Marco copies the number onto a clean sheet and writes down the stop the volunteer uses.
 2. **"Leave it with the kitchen for now."** `→ END`
-   ? He folds the timetable along the old crease and slides it back under the ledger.
+   ↳ He folds the timetable along the old crease and slides it back under the ledger.

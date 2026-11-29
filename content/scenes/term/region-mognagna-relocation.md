@@ -26,8 +26,8 @@ The municipal engineer sets down a second map, this one showing water points tha
 The ministry's estimate separates travel and settling support from housing, school places, and local services in each receiving town. Those costs would fall on different budgets. The receiving municipalities have agreed to review applications, not to accept an unlimited number of arrivals. The clerk has brought two forms: one to request more information, and one to register interest without committing to move.
 
 1. **"Fund a voluntary relocation offer and ask each receiving town for a capacity limit."** `[cost: 10 FC]` `[flag: mognagna_relocation = offered]`
-   ? > **Clerk:** "We will record interest first. The receiving towns will tell us how many households they can actually take."
+   ↳ > **Clerk:** "We will record interest first. The receiving towns will tell us how many households they can actually take."
 2. **"Keep people in place and bring me a costed water network."** `[flag: mognagna_relocation = water_review]`
-   ? > **Engineer:** "I will separate the construction schedule from the deliveries people need now."
+   ↳ > **Engineer:** "I will separate the construction schedule from the deliveries people need now."
 3. **"Keep the present relief and delivery arrangements."** `[flag: mognagna_relocation = existing]`
-   ? > **Clerk:** "I will ask the towns to keep the lists current."
+   ↳ > **Clerk:** "I will ask the towns to keep the lists current."

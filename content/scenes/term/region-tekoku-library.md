@@ -22,8 +22,8 @@ The library director has cleared the long table for two proposals. An organizer 
 The director shows the festival programme with its confirmed bookings. The curator sets a separate staffing ledger under the collection list, with the loan terms and the schools that have asked to visit.
 
 1. **"Fund the festival grant."** `[cost: 7 FC]` `[flag: tekoku_heritage = festival]`
-   ? The organizer returns with a schedule and the groups that agree to take part.
+   ↳ The organizer returns with a schedule and the groups that agree to take part.
 2. **"Fund the museum and school programme."** `[cost: 12 FC]` `[flag: tekoku_heritage = museum]`
-   ? The curator returns with the operating cost, named staff and the schools that have confirmed visits.
+   ↳ The curator returns with the operating cost, named staff and the schools that have confirmed visits.
 3. **"Leave the proposals with the library."** `[flag: tekoku_heritage = held]`
-   ? The director gives each organizer a receipt and records that no allocation was made.
+   ↳ The director gives each organizer a receipt and records that no allocation was made.

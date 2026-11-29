@@ -33,9 +33,9 @@ The mayor takes the minutes from him. "We can answer that before the hearing. Th
 2. **"What do you want people to hear before the vote?"** `[once]` `-> witnesses`
 3. **"I support changing the name through the city's procedure."** `[flag: veldra_name_position = support]` `-> statement`
 4. **"I will use St. Veldra. I oppose the change."** `[flag: veldra_name_position = oppose]` `[flag: veldra_statement_published = true]` `-> end`
-   ? > **Petition councillor:** "I'll ask for your statement to be entered with the submissions. We still intend to bring the question to the hearing."
+   ↳ > **Petition councillor:** "I'll ask for your statement to be entered with the submissions. We still intend to bring the question to the hearing."
 5. **"The city can decide. I won't take a position."** `[flag: veldra_name_position = local]` `-> end`
-   ? The mayor asks the clerk to send Lara the hearing notice anyway. Both groups continue their campaign.
+   ↳ The mayor asks the clerk to send Lara the hearing notice anyway. Both groups continue their campaign.
 
 ## authority
 

@@ -4,11 +4,9 @@ title: "The City's Decision"
 kind: briefing
 location: ibicui
 required: false
-when: "flag.veldra_name_effective || flag.veldra_name_failed || flag.veldra_name_held"
+when: "(chapter > 5 || (chapter == 5 && turn >= 2)) && (flag.veldra_name_effective || flag.veldra_name_failed || flag.veldra_name_held)"
 background: president-office
 portraits: []
-chapter: 5
-turn: 2
 ---
 
 ## opening
@@ -20,6 +18,6 @@ turn: 2
 > `[if: flag.veldra_name_held && !flag.veldra_name_failed && !flag.veldra_name_effective]` **Clerk:** "The council has asked the registry for guidance on existing documents. The name stays in use while they wait for an answer."
 
 1. **"Send both valid address forms to the federal offices."** `[show if: flag.veldra_name_effective]` `[flag: veldra_address_notice = true]`
-   ? The clerk sends the registry date and postal instructions. No one needs to replace a document to receive a reply.
+   ↳ The clerk sends the registry date and postal instructions. No one needs to replace a document to receive a reply.
 2. **"Keep the council record with the standing address instructions."** `[show if: !flag.veldra_name_effective]` `[flag: veldra_address_notice = true]`
-   ? The clerk files the result and sends a copy to the federal offices that asked when the address would change.
+   ↳ The clerk files the result and sends a copy to the federal offices that asked when the address would change.

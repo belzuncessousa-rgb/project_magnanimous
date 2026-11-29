@@ -26,10 +26,10 @@ He places the resolution beside the photograph.
 > `[if: flag.tekoku_representation_answer == 'hearing']` **Governor:** "The assembly held its members on the joint board after your office gave us a date. I can bring back terms for the committee to consider."
 
 1. **"Negotiate powers and funding inside the federation."** `[flag: tekoku_status_talks = powers]`
-   ? The governor marks the relevant provisions and asks the assembly for a negotiating mandate.
+   ↳ The governor marks the relevant provisions and asks the assembly for a negotiating mandate.
 2. **"Address the port and services with the existing powers."** `[flag: tekoku_status_talks = services]`
-   ? The governor agrees to consult on the projects. The assembly keeps its resolution on the order paper.
+   ↳ The governor agrees to consult on the projects. The assembly keeps its resolution on the order paper.
 3. **"Reject the demand."** `[flag: tekoku_status_talks = rejected]`
-   ? The delegation leaves with the written response.
+   ↳ The delegation leaves with the written response.
 4. **"Ask what a negotiated separation would require."** `[show if: approval@tekoku <= 20 && (stability@tekoku <= 70 || flag.tekoku_joint_board_suspended)]` `[flag: tekoku_status_talks = separation]`
-   ? > **Governor:** "I'll ask the assembly to vote on a transition text. The port and pensions offices will have to show how they would keep working."
+   ↳ > **Governor:** "I'll ask the assembly to vote on a transition text. The port and pensions offices will have to show how they would keep working."

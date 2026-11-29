@@ -28,9 +28,9 @@ He takes a seat near the back. People continue talking while the last chairs are
 The service begins when the volunteer returns from the hall and closes the door. Afterward, Ezequiel thanks Lara for coming. He asks whether she would like to stay for tea in the hall.
 
 1. **"I'll stay for tea."** `[flag: tabernacle_visit_status = 2]` `[flag: promised_tabernacle_visit = false]` `-> end`
-   ? The volunteer pours a cup and asks whether you take sugar. Ezequiel introduces you to two people who helped organize the service. They speak about the community meals and the price of cooking gas.
+   ↳ The volunteer pours a cup and asks whether you take sugar. Ezequiel introduces you to two people who helped organize the service. They speak about the community meals and the price of cooking gas.
 2. **"Thank you for having me. I should get back to the office."** `[flag: tabernacle_visit_status = 2]` `[flag: promised_tabernacle_visit = false]` `-> end`
-   ? > **Pastor Ezequiel:** "Of course. You can come back another Sunday if you like."
+   ↳ > **Pastor Ezequiel:** "Of course. You can come back another Sunday if you like."
 
 ## reschedule
 

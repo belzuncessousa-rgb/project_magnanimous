@@ -20,10 +20,10 @@ The director meets you near the staff entrance. Someone has taped a copy of the 
 > `[if: flag.ibicui_port_rota == 'existing']` **Director:** "The delegate has asked for the next meeting before the following schedule goes up."
 
 1. **"Give the workers the same dates payroll is using."** `[show if: flag.ibicui_port_rota == 'settled' || flag.ibicui_port_rota == 'pending']` `[flag: ibicui_port_rota = settled]` `[flag: ibicui_port_notice = payroll]` `[unions opinion +1]`
-   ? The director gives her the first payroll date under the signed agreement. The delegate takes the rota down long enough to attach the notice.
+   ↳ The director gives her the first payroll date under the signed agreement. The delegate takes the rota down long enough to attach the notice.
 2. **"Keep Wednesday's meeting."** `[show if: flag.ibicui_port_rota == 'temporary']` `[flag: ibicui_port_notice = mediation]`
-   ? > **Delegate:** "I will tell the members when they come in this evening."
+   ↳ > **Delegate:** "I will tell the members when they come in this evening."
 3. **"Post the schedule the port can confirm."** `[show if: flag.ibicui_port_rota != 'settled' && flag.ibicui_port_rota != 'pending']` `[flag: ibicui_port_notice = schedule]`
-   ? The director sends the confirmed departures and the office responsible for the next update.
+   ↳ The director sends the confirmed departures and the office responsible for the next update.
 4. **"Post the signed rota with the usual notices."** `[show if: flag.ibicui_port_rota == 'settled' || flag.ibicui_port_rota == 'pending']` `[flag: ibicui_port_rota = settled]` `[flag: ibicui_port_notice = schedule]`
-   ? The director sends the signed rota to the gate. Payroll will give workers the dates when it processes the new rates.
+   ↳ The director sends the signed rota to the gate. Payroll will give workers the dates when it processes the new rates.

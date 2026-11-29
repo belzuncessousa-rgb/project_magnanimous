@@ -22,8 +22,8 @@ The community representative asks the official beside you to move the map closer
 > **Representative:** “They spoke to the town hall. We found out when the surveyors arrived.”
 
 1. **"Suspend this part until the territory and access are settled."** `[flag: ibira_landing = suspended]`
-   ? > **Representative:** "Bring it back here before anyone marks the ground again."
+   ↳ > **Representative:** "Bring it back here before anyone marks the ground again."
 2. **"Offer a revised concession with access and environmental conditions."** `[flag: ibira_landing = revision]`
-   ? > **Representative:** "We will review the map when it comes back. This is not our agreement yet."
+   ↳ > **Representative:** "We will review the map when it comes back. This is not our agreement yet."
 3. **"Proceed where the government has authority."** `[flag: ibira_landing = excluded]`
-   ? > **Official:** "I will show which sections are clear and which remain contested."
+   ↳ > **Official:** "I will show which sections are clear and which remain contested."

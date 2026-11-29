@@ -26,6 +26,6 @@ The financial officer has left the government forms in one folder and put your n
 > **Financial officer:** "Your old firm has offered eight thousand to buy back your partnership share. The registrar cleared the sale and will record the proceeds only when they arrive. You can keep the share instead."
 
 1. **"Accept the buyback and report the proceeds when paid."** `[flag: personal_sale_authorized = true]` `→ END`
-   ? The officer sends the signed acceptance. The buyer has confirmed the payment for the next statement.
+   ↳ The officer sends the signed acceptance. The buyer has confirmed the payment for the next statement.
 2. **"Keep the share."** `→ END`
-   ? The officer files the existing holding with the declaration.
+   ↳ The officer files the existing holding with the declaration.

@@ -44,11 +44,11 @@ Muul takes a chair beside the window. The volunteer sits at the other end of the
 ## application
 
 1. **"Ask the municipality to decide the application under its current rules."** `[flag: centre_grant_request = municipal]` `-> centre-hub`
-   ? The clerk gives the current eligibility form and the date of the next review.
+   ↳ The clerk gives the current eligibility form and the date of the next review.
 2. **"Bring me a costed programme open to eligible providers."** `[flag: centre_grant_request = costed]` `-> centre-hub`
-   ? Livia asks the municipality to estimate the amount, number of centres and staffing needed.
+   ↳ Livia asks the municipality to estimate the amount, number of centres and staffing needed.
 3. **"Keep the current funding process."** `[flag: centre_grant_request = existing]` `-> centre-hub`
-   ? Muul takes the application back.
+   ↳ Muul takes the application back.
 
 ## records
 
@@ -57,11 +57,11 @@ Renata joins the table with a copy of the record that can be released. She lists
 > **Renata Salgado:** "This is what the office has received. I can tell you what the record supports and what it still cannot establish."
 
 1. **"Refer the documented question to the proper authority."** `[flag: centre_audit_referral = referred]` `-> centre-hub`
-   ? Renata sends the records the authority may lawfully receive and lists any material withheld under the rules.
+   ↳ Renata sends the records the authority may lawfully receive and lists any material withheld under the rules.
 2. **"Ask for the missing records before referring it."** `[flag: centre_audit_referral = evidence_requested]` `-> centre-hub`
-   ? Renata requests the listed records and gives Lara the next review date.
+   ↳ Renata requests the listed records and gives Lara the next review date.
 3. **"Do not make a referral now."** `[flag: centre_audit_referral = none]` `-> centre-hub`
-   ? Renata records that no referral was authorized.
+   ↳ Renata records that no referral was authorized.
 
 ## service
 
@@ -70,11 +70,11 @@ At the separate appointment, the representative lays out a list of kitchens alre
 > **Representative:** "These are the places we can serve now. The other kitchens need equipment. The agreement says who can apply and how the municipality will check the deliveries."
 
 1. **"Approve the eligible service agreement on these terms."** `[show if: flag.communion_service_authorized && flag.communion_service_appropriated]` `[flag: communion_service_decision = 1]` `-> centre-hub`
-   ? The municipality issues the start notice for the two approved sites under its own meal-services appropriation.
+   ↳ The municipality issues the start notice for the two approved sites under its own meal-services appropriation.
 2. **"Return the proposal for revised terms."** `[flag: communion_service_decision = 3]` `-> centre-hub`
-   ? The representative takes the marked copy.
+   ↳ The representative takes the marked copy.
 3. **"Leave meal delivery with the municipality."** `[flag: communion_service_decision = 2]` `-> centre-hub`
-   ? The representative closes the proposal folder. Existing public services continue under their current authority.
+   ↳ The representative closes the proposal folder. Existing public services continue under their current authority.
 
 ## fff
 
@@ -85,11 +85,11 @@ Muul puts the meal record aside and opens the FFF proposal. It names the grant a
 > **Kerner Muul:** "Two units from the next services appropriation for municipal meal centres. Applicants would need to admit anyone and file a monthly register of meals served."
 
 1. **"Put the costed grant in the legislative agreement."** `[flag: fff_bill_position = submitted]` `[flag: fff_negotiating_relationship = true]` `-> centre-hub`
-   ? Muul takes the text to his bench. He says he can report its decision after the senators have read the bill.
+   ↳ Muul takes the text to his bench. He says he can report its decision after the senators have read the bill.
 2. **"Bring back a programme any eligible provider can use."** `[flag: fff_bill_position = revise]` `[flag: fff_negotiating_relationship = true]` `-> centre-hub`
-   ? Muul asks whether the municipalities can administer it and which appropriation would pay for it.
+   ↳ Muul asks whether the municipalities can administer it and which appropriation would pay for it.
 3. **"Keep the grant and the bill separate."** `[flag: fff_bill_position = separate]` `-> centre-hub`
-   ? Muul takes his proposal back to the FFF. The centre can still apply under the public funding process.
+   ↳ Muul takes his proposal back to the FFF. The centre can still apply under the public funding process.
 
 ## finish
 
@@ -97,6 +97,6 @@ Muul puts the meal record aside and opens the FFF proposal. It names the grant a
 
 1. **"Thank you. I'll review the documents we discussed."**
 2. **"Let's finish here."**
-   ? The volunteers clear the table for the children's session.
+   ↳ The volunteers clear the table for the children's session.
 
 -> END

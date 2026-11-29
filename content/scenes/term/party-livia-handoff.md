@@ -25,8 +25,8 @@ The acting deputy turns the diary towards you and points to the first scheduled 
 > **Deputy:** "The signed replies to the open requests are coming in. You can let me release the cleared replies when the last one arrives, or keep the release on your own desk."
 
 1. **"Release the signed replies once the ministries have sent them."** `[flag: livia_handoff_confirmed = true]` `[flag: livia_handoff_release = deputy]`
-   ? The deputy takes the list of replies. Anything still disputed stays with Lara for decision.
+   ↳ The deputy takes the list of replies. Anything still disputed stays with Lara for decision.
 2. **"Keep the diary moving. Bring the release to me for approval."** `[flag: livia_handoff_confirmed = true]` `[flag: livia_handoff_release = president]`
-   ? The deputy puts the cleared replies in a folder for Lara to review.
+   ↳ The deputy puts the cleared replies in a folder for Lara to review.
 
 -> END

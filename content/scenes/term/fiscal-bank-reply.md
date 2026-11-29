@@ -21,8 +21,8 @@ Fontes lays the Fund's written answer beside the Treasury ledger. The payment no
 > `[if: !(flag.fund_deferral_offer > 0)]` **Alexander Fontes:** "The Fund declined to revise the dates. The letter confirms the account for the scheduled payment."
 
 1. **"Keep the current schedule and bring me the next balance."** `[flag: fiscal_bank_instruction = current]`
-   ? Fontes puts the reply in the Treasury file with the payment notice.
+   ↳ Fontes puts the reply in the Treasury file with the payment notice.
 2. **"Ask counsel to go over the written terms and the next deadline."** `[flag: fiscal_bank_instruction = counsel]`
-   ? Fontes gives counsel the agreement and keeps the payment instruction in the Treasury file.
+   ↳ Fontes gives counsel the agreement and keeps the payment instruction in the Treasury file.
 3. **"Sign the one-instalment deferral."** `[show if: flag.fund_deferral_offer > 0]` `[flag: fiscal_bank_instruction = signed_deferral]`
-   ? Fontes registers both signatures. Treasury will send the interest payment on the original date and put the deferred principal in the handover schedule.
+   ↳ Fontes registers both signatures. Treasury will send the interest payment on the original date and put the deferred principal in the handover schedule.

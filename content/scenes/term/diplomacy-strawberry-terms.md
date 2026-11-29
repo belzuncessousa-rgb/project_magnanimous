@@ -22,10 +22,10 @@ The Federation has sent Aroun a trade proposal. She puts its schedule beside Str
 > **Helena Kaval:** "The university can keep the teaching programme under its existing agreement. Its budget doesn't include any extra investment from Strawberry."
 
 1. **"Submit the twelve-month pilot for review as offered."** `[flag: market_access_instruction = offered]`
-   ? > **Celeste Aroun:** "I'll send the original text back and ask which approvals their ministry needs."
+   ↳ > **Celeste Aroun:** "I'll send the original text back and ask which approvals their ministry needs."
 2. **"Ask for a six-month phase-in, reciprocal access and a review at month nine."** `[flag: market_access_instruction = counter]`
-   ? Aroun reads those three points back before she sends the reply.
+   ↳ Aroun reads those three points back before she sends the reply.
 3. **"Ask for a separate university and training agreement."** `[flag: market_access_instruction = sever]`
-   ? Aroun returns the handset schedule unsigned and asks which training provisions the Federation can carry separately.
+   ↳ Aroun returns the handset schedule unsigned and asks which training provisions the Federation can carry separately.
 4. **"Decline the pilot."** `[flag: market_access_instruction = decline]`
-   ? Works turns back to the dates his suppliers already use.
+   ↳ Works turns back to the dates his suppliers already use.

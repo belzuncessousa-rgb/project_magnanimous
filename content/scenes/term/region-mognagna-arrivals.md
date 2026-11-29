@@ -24,8 +24,8 @@ A resident who applied is holding the information packet. She points to the depa
 > **Resident:** “My husband has work there. We can go if the school confirms the place. If it doesn't, we'd rather wait.”
 
 1. **"Approve the confirmed moves, with the school and housing conditions attached."** `[flag: mognagna_arrivals = approved]` `[col -1 @ tekoku]`
-   ? The clerk checks each family's written consent before issuing travel support. At the next check, the receiving office confirms one arrival with the school place and the room it listed. The clerk leaves the other applications open.
+   ↳ The clerk checks each family's written consent before issuing travel support. At the next check, the receiving office confirms one arrival with the school place and the room it listed. The clerk leaves the other applications open.
 2. **"Wait for the outstanding families and bring me the revised capacity."** `[flag: mognagna_arrivals = waiting]`
-   ? The clerk contacts the families and the receiving offices. She keeps the travel payments on hold.
+   ↳ The clerk contacts the families and the receiving offices. She keeps the travel payments on hold.
 3. **"Pause relocation and fund the first water repairs."** `[cost: 9 FC]` `[flag: mognagna_arrivals = repairs]`
-   ? The clerk tells applicants that no move has been arranged. The engineer gives the first repair schedule to the water office.
+   ↳ The clerk tells applicants that no move has been arranged. The engineer gives the first repair schedule to the water office.

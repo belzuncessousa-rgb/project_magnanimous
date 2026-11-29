@@ -24,12 +24,12 @@ Aroun opens the Federation's written reply beside the copy she sent. Works has t
 > **Martin Works:** "I'll wait for the trade office's effective date before I change what we tell suppliers."
 
 1. **"Circulate the matching pilot text for legislative approval."** `[show if: flag.market_access_instruction == 'offered']` `[flag: market_access_reply = legislate]`
-   ? Aroun sends the same text to both governments' legislative offices.
+   ↳ Aroun sends the same text to both governments' legislative offices.
 2. **"Send the original pilot for legislative approval."** `[show if: flag.market_access_instruction == 'counter']` `[flag: market_access_reply = original]`
-   ? Aroun takes out the original twelve-month schedule and asks the embassy to check its approval timetable.
+   ↳ Aroun takes out the original twelve-month schedule and asks the embassy to check its approval timetable.
 3. **"Go back on reciprocity before circulating any text."** `[show if: flag.market_access_instruction == 'counter']` `[flag: market_access_reply = reciprocity]`
-   ? Aroun asks for a reciprocal exemption for the same finished handsets, on the same dates.
+   ↳ Aroun asks for a reciprocal exemption for the same finished handsets, on the same dates.
 4. **"Send the exchanges and training text to the education ministries."** `[show if: flag.market_access_instruction == 'sever']` `[flag: market_access_reply = training_review]`
-   ? Kaval clips a request for the number of funded places to the separate agreement.
+   ↳ Kaval clips a request for the number of funded places to the separate agreement.
 5. **"Close these talks."** `[flag: market_access_reply = close]`
-   ? Aroun tells the Federation that Kunasai will proceed under the current rules.
+   ↳ Aroun tells the Federation that Kunasai will proceed under the current rules.

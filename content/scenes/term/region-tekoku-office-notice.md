@@ -41,7 +41,7 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 4. **"Keep the current authority and send the offices their instructions."** `[flag: tekoku_status_notice = services]` `→ interim`
 5. **"Keep contesting the claim."** `[show if: flag.tekoku_assembly_return != 'services']` `[flag: tekoku_status_notice = contested]` `→ interim`
 6. **"Seek revisions while the current authority stays in place."** `[show if: flag.tekoku_assembly_return != 'services' && flag.tekoku_assembly_return != 'contested']` `[flag: tekoku_status_notice = talks]` `→ interim`
-   ? The governor takes the text back to the assembly committee. The clerk keeps the current instructions for both desks.
+   ↳ The governor takes the text back to the assembly committee. The clerk keeps the current instructions for both desks.
 
 ## federal-return
 
@@ -69,7 +69,7 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 > **Clerk:** "The transfer clause keeps the sitting Senate's credentials through the end of this session. The electoral commission closes the federal presidential roll here when the transfer takes effect."
 
 1. **"Sign and issue the dated transfer notice."** `[flag: tekoku_status_notice = separation_signed]` `→ END`
-   ? Lara tells the clerk to leave today's instructions up until the new service period. The transfer date goes on both copies.
+   ↳ Lara tells the clerk to leave today's instructions up until the new service period. The transfer date goes on both copies.
 2. **"Keep the instrument here."** `[flag: tekoku_status_notice = held]` `→ interim`
 
 ## refused

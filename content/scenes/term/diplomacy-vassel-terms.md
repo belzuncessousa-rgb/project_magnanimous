@@ -20,6 +20,6 @@ Aroun puts the commission's appointment list beside Vassel's letter. The Vasseli
 > **Celeste Aroun:** "The Arenzan commission covers trade and customs between our two countries. I can ask Vassel to negotiate the port service directly with us."
 
 1. **"Ask for a separate service agreement covering those calls."** `[flag: vassel_port_instruction = separate_agreement]`
-   ? The delegate asks the Vasseli port authority which operators can commit to both days.
+   ↳ The delegate asks the Vasseli port authority which operators can commit to both days.
 2. **"Share the timetable and keep the agreements as they stand."** `[flag: vassel_port_instruction = timetable_only]`
-   ? Aroun clips the existing timetable to the reply. The operators keep running the departures already confirmed.
+   ↳ Aroun clips the existing timetable to the reply. The operators keep running the departures already confirmed.

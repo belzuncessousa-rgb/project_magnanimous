@@ -46,6 +46,6 @@ turn: 1
 > **Livia Harvan:** "The press asked how we applied the promise in your address. The board can publish its reasons for the appointments it made, or leave the assessments in the register for inspection."
 
 1. **"Publish the board's reasons with the appointments."** `[flag: port_assessment_public = true]` `→ END`
-   ? The board releases the criteria and the approved candidates' relevant qualifications.
+   ↳ The board releases the criteria and the approved candidates' relevant qualifications.
 2. **"Keep the board's assessment in its register."** `→ END`
-   ? The board leaves the reasons available for inspection under its ordinary procedure.
+   ↳ The board leaves the reasons available for inspection under its ordinary procedure.

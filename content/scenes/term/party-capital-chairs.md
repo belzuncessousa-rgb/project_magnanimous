@@ -28,10 +28,10 @@ He gives you a copy of the statements his group has sent to the leadership. The 
 > `[if: flag.fff_cp_offer || flag.fff_bill_position == 'submitted' && seats.fff > 0] [flag: fff_cp_offer = true]` **Vando Trembolo:** "They've offered to put our proposal before their conference. They want us to stand on their programme."
 
 1. **"I'll discuss the measure with the full bench."** `[flag: cp_agriculture_response = full_bench]`
-   ? Trembolo asks for the text the leadership will see.
+   ↳ Trembolo asks for the text the leadership will see.
 2. **"Bring me a proposal your group can actually support."** `[flag: cp_agriculture_response = signed_proposal]`
-   ? Trembolo agrees to return with signatures or a tally.
+   ↳ Trembolo agrees to return with signatures or a tally.
 3. **"The government's position stands."** `[flag: cp_agriculture_response = government_position]`
-   ? > **Vando Trembolo:** "Then I'll tell them we have an answer. They can decide who they want speaking for them next week."
+   ↳ > **Vando Trembolo:** "Then I'll tell them we have an answer. They can decide who they want speaking for them next week."
 
 -> END

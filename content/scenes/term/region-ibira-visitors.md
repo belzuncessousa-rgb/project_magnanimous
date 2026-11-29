@@ -24,10 +24,10 @@ A recognized representative points to the third map. “That crossing is not inc
 The tourism officer shows you the hall's booking sheet. The groups on it have agreed to the first two dates. Staff have walked the public route from the working town landing with the guides. The hall and access road can be staffed for the agreed hours.
 
 1. **"Fund the cultural programme and let local participants set the calendar."** `[cost: 8 FC]` `[flag: ibira_tourism = cultural]`
-   ? > **Tourism officer:** "I will ask each group to confirm its dates before we publish them."
+   ↳ > **Tourism officer:** "I will ask each group to confirm its dates before we publish them."
 2. **"Bring me the combined plan."** `[flag: ibira_tourism = estimate]`
-   ? > **Tourism officer:** "We will make it clear what each part costs on its own."
+   ↳ > **Tourism officer:** "We will make it clear what each part costs on its own."
 3. **"Leave the money for other priorities."** `[flag: ibira_tourism = declined]`
-   ? > **Tourism officer:** "I will tell the groups there is no new programme this season."
+   ↳ > **Tourism officer:** "I will tell the groups there is no new programme this season."
 4. **"Cost a managed route that stays outside the protected crossing."** `[flag: ibira_tourism = route_estimate]`
-   ? The guide marks a turn-back point. The representative asks to see the survey before any boat is booked.
+   ↳ The guide marks a turn-back point. The representative asks to see the survey before any boat is booked.

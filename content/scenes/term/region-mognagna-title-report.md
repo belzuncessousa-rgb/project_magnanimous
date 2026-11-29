@@ -22,11 +22,11 @@ The registrar places the three files beside the old map. Copies of the household
 > `[if: flag.mognagna_title_resolution == 'held']` **Registrar:** "All three receipts are on file. The old register still governs the holdings. I can give each applicant the ordinary filing dates."
 
 1. **"Publish the permitted findings and the review procedure."** `[show if: flag.mognagna_title_resolution != 'held']` `[flag: mognagna_title_report = published]` `→ service`
-   ? The registrar posts the procedure and a summary at the district office. The file with the households' details stays at the registry.
+   ↳ The registrar posts the procedure and a summary at the district office. The file with the households' details stays at the registry.
 2. **"Ask Justice for a separate estimate for the remaining claims."** `[flag: mognagna_title_report = review]` `→ service`
-   ? The officer puts the unfinished docket on the next estimates list. She sends the ordinary filing dates to the households in the meantime.
+   ↳ The officer puts the unfinished docket on the next estimates list. She sends the ordinary filing dates to the households in the meantime.
 3. **"Give each household its written update."** `[flag: mognagna_title_report = filed]` `→ service`
-   ? The registrar sends each household the notice or receipt for its own file.
+   ↳ The registrar sends each household the notice or receipt for its own file.
 
 ## service
 
@@ -41,6 +41,6 @@ The registrar places the three files beside the old map. Copies of the household
 > `[if: !flag.mognagna_route]` **Registrar:** "The district can take the registered address. It has no dispatch date for the household."
 
 1. **"Offer to send their confirmation to the public counter."** `[flag: mognagna_title_water = referred]` `→ END`
-   ? The engineer obtains the household's consent and gives it a receipt. The dispatch office will answer on the next list.
+   ↳ The engineer obtains the household's consent and gives it a receipt. The dispatch office will answer on the next list.
 2. **"Give the household a copy so it can decide whether to file."** `[flag: mognagna_title_water = private_copy]` `→ END`
-   ? The registrar puts the proof in the household's envelope and addresses it to the claimant.
+   ↳ The registrar puts the proof in the household's envelope and addresses it to the claimant.

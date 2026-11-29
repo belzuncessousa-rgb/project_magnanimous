@@ -24,8 +24,8 @@ Kesht places an envelope beside Salgado's folder. She leaves it where he put it 
 > `[if: flag.informants == 3]` **Renata Salgado:** "The transfer changed who can touch the files now. It didn't establish what happened before then."
 
 1. **"Ask Justice to review the material it can receive."** `[flag: kesht_review_action = review]`
-   ? > **Renata Salgado:** "I'll obtain a registry number. The receiving office will decide if the papers warrant a case."
+   ↳ > **Renata Salgado:** "I'll obtain a registry number. The receiving office will decide if the papers warrant a case."
 2. **"Record what's missing and keep the request open."** `[flag: kesht_review_action = outstanding]`
-   ? Kesht marks the outstanding request on the cover sheet.
+   ↳ Kesht marks the outstanding request on the cover sheet.
 3. **"Close the executive review."** `[flag: kesht_review_action = close]`
-   ? > **Renata Salgado:** "I'll record your decision. Any office that already holds evidence will still have its own file."
+   ↳ > **Renata Salgado:** "I'll record your decision. Any office that already holds evidence will still have its own file."

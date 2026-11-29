@@ -25,16 +25,16 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 
 1. **"Accept the endorsement on the written terms."** `-> announcement`
 2. **"Ask them to endorse the published programme."** `[flag: fff_endorsement_counteroffer = true]` `-> end`
-   ? He takes another copy of Lara's programme to submit to the party.
+   ↳ He takes another copy of Lara's programme to submit to the party.
 3. **"Continue without their endorsement."** `[flag: fff_endorsement_declined = true]` `-> end`
-   ? > **Kerner Muul:** "I'll tell our conference we didn't reach an agreement."
+   ↳ > **Kerner Muul:** "I'll tell our conference we didn't reach an agreement."
 
 ## announcement
 
 > **Campaign aide:** "The statement commits you to submitting the appropriation. The Senate would still have to pass it. Muul can read the joint statement outside when you give the word."
 
 1. **"Issue the statement."** `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[flag: campaign.tapira += 2]`
-   ? Muul reads the approved statement to the press.
+   ↳ Muul reads the approved statement to the press.
 2. **"Hold the statement."** `[flag: fff_endorsement_declined = true]`
 
 ## end

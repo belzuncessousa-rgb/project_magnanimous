@@ -33,7 +33,7 @@ Livia looks at the length of the agenda. "What do you want the office to do when
 > **Clerk:** "Our standing rules allow a pilot. We can use our existing staff for the transport items next month. Other councils would have to agree for themselves."
 
 1. **"Ask your council to try it on transport."** `[flag: civic_pilot_requested = true]`
-   ? > **Livia Harvan:** "I'll ask the clerk to send the dates and the submission address when the council confirms."
+   ↳ > **Livia Harvan:** "I'll ask the clerk to send the dates and the submission address when the council confirms."
 2. **"Leave the procedure as it is."** `[flag: civic_reform_request = local]`
 
 -> end

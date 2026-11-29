@@ -22,6 +22,6 @@ Lara reads the heading. The measurements come from two districts. The engineer a
 > **Engineer:** "Both stations show a change. We have not established where it came from. The growers still need to know what they can use this week."
 
 1. **"Give the users the confirmed restrictions and hours."** `[flag: tapira_water_notice = posted]`
-   ? > **Engineer:** "I will tell them when we expect to check again. The upstream office can give us its own dates."
+   ↳ > **Engineer:** "I will tell them when we expect to check again. The upstream office can give us its own dates."
 2. **"Share the two districts' reports and keep monitoring."** `[flag: tapira_water_notice = monitoring]`
-   ? The engineer records where each report has gone.
+   ↳ The engineer records where each report has gone.

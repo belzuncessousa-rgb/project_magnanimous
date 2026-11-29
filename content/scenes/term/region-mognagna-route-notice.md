@@ -22,6 +22,6 @@ The clerk looks through the applications. She takes out a request with a receipt
 > `[if: flag.project1_operating == 3 || flag.project2_operating == 3]` **Engineer:** "The collection hours are on this one. The drivers are still using the separate schedule for villages beyond the network."
 
 1. **"Publish where people can collect water and file requests."** `[flag: mognagna_route_notice = published]` `[approval +1 @ mognagna]`
-   ? The clerk checks which offices can answer each request before sending the notice.
+   ↳ The clerk checks which offices can answer each request before sending the notice.
 2. **"Keep the uncovered villages on the next delivery list."** `[flag: mognagna_route_notice = outstanding]`
-   ? The engineer marks the villages still waiting for a truck.
+   ↳ The engineer marks the villages still waiting for a truck.

@@ -19,6 +19,6 @@ Aroun sets down the Arenzan signature and the commission's test sheet. It lists 
 > **Celeste Aroun:** "They've signed for one pilot. Each office will publish the same weekly figures from the next reporting date. We can sign this copy or keep the current procedures and leave the pilot unsigned."
 
 1. **"Sign the waiting-time pilot."** `[flag: arenza_customs_signed = true]`
-   ? Aroun registers both signatures and gives each customs office the reporting date.
+   ↳ Aroun registers both signatures and gives each customs office the reporting date.
 2. **"Keep the current procedures."**
-   ? Aroun returns the unsigned copy. The next scheduled commission meeting stays on the calendar.
+   ↳ Aroun returns the unsigned copy. The next scheduled commission meeting stays on the calendar.

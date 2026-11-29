@@ -32,6 +32,6 @@ The clerk delivers the Senate's approved text before the signature deadline. The
 > **Renata Salgado:** "The levy is a separate line under the veto provision. You can return it without reopening the restrictions on advertising. The Senate will have a chance to restore the levy before the clerk publishes the final schedule."
 
 1. **"Send the approved text for commencement."** `[flag: tobacco_signature = approved]` `→ END`
-   ? The clerk passes both commencement clauses to the shops' offices and Treasury.
+   ↳ The clerk passes both commencement clauses to the shops' offices and Treasury.
 2. **"Return the levy. Leave the advertising restrictions in the bill."** `[flag: tobacco_signature = levy_returned]` `→ END`
-   ? Treasury tells the shops to keep using the current levy schedule until the Senate's deadline. The clerk sends the advertising provisions to Dara on their own.
+   ↳ Treasury tells the shops to keep using the current levy schedule until the Senate's deadline. The clerk sends the advertising provisions to Dara on their own.

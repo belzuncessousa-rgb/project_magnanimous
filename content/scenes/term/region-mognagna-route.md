@@ -34,10 +34,10 @@ The same applicant has filed a boundary correction with the district registrar. 
 > `[if: flag.constitution.authority == 'state']` **Engineer:** "Porper has signed for drivers and depot staff from the state budget. Under the new clause his office can schedule across municipal boundaries. We can keep the counter here for requests. The handover estimate is 8.0 billion."
 
 1. **"Transfer the route to the public offices."** `[cost: 8 FC]` `[flag: mognagna_route = municipal]`
-   ? > **Lara:** "Give the municipality the funded route and the list of requests. People should be able to submit them here."
+   ↳ > **Lara:** "Give the municipality the funded route and the list of requests. People should be able to submit them here."
 2. **"Leave the current arrangement in place."** `[flag: mognagna_route = current]`
-   ? > **Lara:** "Keep the current deliveries running. Give the municipality a copy of each list."
+   ↳ > **Lara:** "Keep the current deliveries running. Give the municipality a copy of each list."
 3. **"Keep a municipal review and right of appeal."** `[flag: mognagna_route = review]`
-   ? The representative waits while the engineer adds the proposed clause. The clerk keeps taking requests while the estate considers it.
+   ↳ The representative waits while the engineer adds the proposed clause. The clerk keeps taking requests while the estate considers it.
 4. **"Fund the handover and put the regular route under the state water office."** `[show if: flag.constitution.authority == 'state']` `[cost: 8 FC]` `[flag: mognagna_route = state]`
-   ? The state logs the handover and takes responsibility for the schedule. The municipality keeps its applications and sends the delivery list to the state dispatch office.
+   ↳ The state logs the handover and takes responsibility for the schedule. The municipality keeps its applications and sends the delivery list to the state dispatch office.

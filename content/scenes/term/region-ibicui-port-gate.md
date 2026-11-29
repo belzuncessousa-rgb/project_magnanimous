@@ -22,8 +22,8 @@ The port office has brought the loading schedule. The workers' delegate has a co
 > `[if: flag.port_appointed == 'acting' || !flag.port_appointed]` **Acting director:** "My delegation covers the rota for this week. The board will have to sign anything permanent."
 
 1. **"Agree a temporary schedule while Labour mediates."** `[flag: ibicui_port_rota = temporary]`
-   ? The delegate checks the hours and pay. Both sides sign the Sunday schedule and give Labour a copy.
+   ↳ The delegate checks the hours and pay. Both sides sign the Sunday schedule and give Labour a copy.
 2. **"Keep the port operating under the existing agreement."** `[flag: ibicui_port_rota = existing]`
-   ? The director asks the operators to report departures and any changes before the next shift.
+   ↳ The director asks the operators to report departures and any changes before the next shift.
 3. **"Offer a permanent settlement within the port's budget."** `[show if: flag.port_appointed == 'merit' || flag.port_appointed == 'opp']` `[flag: ibicui_port_rota = pending]`
-   ? The delegate takes the terms to the members before the port makes its announcement.
+   ↳ The delegate takes the terms to the members before the port makes its announcement.

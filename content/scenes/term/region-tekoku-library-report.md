@@ -19,6 +19,6 @@ The library director puts a visitor sheet on the table.
 > `[if: flag.tekoku_heritage == 'festival']` **Festival organizer:** "We had the stage until ten. The last group finished before the hall closed."
 
 1. **"Review the results before another allocation."** `[flag: tekoku_heritage_report = review]` `[approval +1 @ tekoku]`
-   ? The director supplies the attendance, school visits, staffing and costs.
+   ↳ The director supplies the attendance, school visits, staffing and costs.
 2. **"Close the funded period."** `[flag: tekoku_heritage_report = closed]`
-   ? The office pays confirmed obligations and records the end date.
+   ↳ The office pays confirmed obligations and records the end date.

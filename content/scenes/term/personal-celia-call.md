@@ -19,6 +19,6 @@ Amanda checks the day's appointments. She leaves you the telephone and shuts the
 > **Celia Vento:** "You made it. Your father said you might be busy until late."
 
 1. **"Is Dad there?"** `[cost: 1 PT]` `[flag: celia_call_status = 2]` `[celia loyalty +1]` `→ END`
-   ? Your father takes the phone long enough to tell you what he has been doing. Celia asks for it back before he begins another story.
+   ↳ Your father takes the phone long enough to tell you what he has been doing. Celia asks for it back before he begins another story.
 2. **"I wanted to hear your voice. I won't keep you."** `[cost: 1 PT]` `[flag: celia_call_status = 2]` `[celia loyalty +1]` `→ END`
-   ? Celia says she has dinner to finish and asks you to call when you have time.
+   ↳ Celia says she has dinner to finish and asks you to call when you have time.

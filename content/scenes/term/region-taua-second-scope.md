@@ -21,6 +21,6 @@ Tuyú puts the council minutes next to the revised survey. Two communities signe
 > **Tobias Marne:** "I can bring a work order for the yard alone. Any expansion needs a new decision from the communities and the title office."
 
 1. **"Use the cleared yard as the limit of the work order."** `[flag: taua_second_scope = yard]`
-   ? Marne sends the marked parcel and access conditions to the contract office. Tuyú keeps the hearing request with the excluded map.
+   ↳ Marne sends the marked parcel and access conditions to the contract office. Tuyú keeps the hearing request with the excluded map.
 2. **"Keep the work order on hold for the third landing's hearing."** `[flag: taua_second_scope = hearing]` `[flag: project2_held = true]`
-   ? The contract office keeps the order unsigned. Tuyú sends the hearing request through the title office.
+   ↳ The contract office keeps the order unsigned. Tuyú sends the hearing request through the title office.

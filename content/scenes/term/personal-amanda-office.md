@@ -35,11 +35,11 @@ She taps one date.
 > **Amanda Troes:** "Can you tell the regional offices when they should come to me? I'd rather they heard it from you once."
 
 1. **"I'll tell them to send diary changes to you."** `[flag: amanda_diary_instruction = direct]` `→ schedule`
-   ? You dictate a note with the number they can use to reach her. Amanda adds the hours when someone can answer it.
+   ↳ You dictate a note with the number they can use to reach her. Amanda adds the hours when someone can answer it.
 2. **"Leave the names and dates in writing."** `[flag: amanda_diary_instruction = record]` `→ schedule`
-   ? Amanda lists the meetings and sends the record to the Chief of Staff's office.
+   ↳ Amanda lists the meetings and sends the record to the Chief of Staff's office.
 3. **"I can't make that commitment today."** `→ schedule`
-   ? > **Amanda Troes:** "All right. I'll keep the appointments as they are until I hear from you."
+   ↳ > **Amanda Troes:** "All right. I'll keep the appointments as they are until I hear from you."
 
 ## schedule
 
@@ -55,5 +55,5 @@ Amanda opens the diary and goes through the dates with you.
 > `[if: turn != 2 || (!flag.amanda_private_contact && loyalty.amanda < 7)]` **Amanda Troes:** "Give me a little time. I'll tell you when I'm ready."
 
 1. **"July works. I'll send you a message."** `[show if: turn == 2 && (flag.amanda_private_contact || loyalty.amanda >= 7)]` `[flag: amanda_lunch = agreed]` `→ END`
-   ? You send the message yourself. Amanda replies with a day and the address. You put both in your own diary.
+   ↳ You send the message yourself. Amanda replies with a day and the address. You put both in your own diary.
 2. **"Let me know when you have an afternoon free."** `→ END`

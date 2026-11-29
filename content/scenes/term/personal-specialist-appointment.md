@@ -24,8 +24,8 @@ Dara brings the appointments office's written reply. The clinic has given Celia 
 
 1. **"Keep the date the clinic offered."** `[show if: flag.celia_specialist_priority_status == 1 || flag.celia_specialist_priority_status == 3]` `→ END`
 2. **"Keep Celia's earlier date."** `[show if: flag.celia_specialist_priority_status == 2]` `[flag: celia_priority_decision = 1]` `→ END`
-   ? The appointments office issues the revised schedule and sends the other patient the later date.
+   ↳ The appointments office issues the revised schedule and sends the other patient the later date.
 3. **"Ask the clinic to put her back in the ordinary order."** `[show if: flag.celia_specialist_priority_status == 2]` `[flag: celia_priority_decision = 2]` `→ END`
-   ? The clinic confirms Celia's original date and tells Dara it will contact the other patient itself.
+   ↳ The clinic confirms Celia's original date and tells Dara it will contact the other patient itself.
 4. **"Return her to the ordinary list and send the appointment record to Renata."** `[show if: flag.celia_specialist_priority_status == 2]` `[flag: celia_priority_decision = 3]` `→ END`
-   ? The clinic keeps Celia's original date. Dara forwards the proposed changes and the instructions that prompted them. The file carries no patient names.
+   ↳ The clinic keeps Celia's original date. Dara forwards the proposed changes and the instructions that prompted them. The file carries no patient names.

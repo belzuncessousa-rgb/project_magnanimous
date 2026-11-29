@@ -22,7 +22,7 @@ Aroun lays the Arenzan ratification instrument beside the existing commission pa
 
 1. **"Submit the charter to the Senate."** `[vote: arenza_trade_charter]` `→ senate-return`
 2. **"Keep our work under the bilateral commission."** `[flag: arenza_charter_decision = bilateral]` `→ END`
-   ? Aroun sends the next appointment back to the commission offices.
+   ↳ Aroun sends the next appointment back to the commission offices.
 
 ## senate-return
 
@@ -37,6 +37,6 @@ Aroun lays the Arenzan ratification instrument beside the existing commission pa
 > **Celeste Aroun:** "The Senate assented to the same text Arenza approved. We can register our instrument for exchange."
 
 1. **"Register our instrument with the embassy."** `[flag: arenza_charter_decision = ratified]` `→ END`
-   ? Aroun gives the embassy the date for the exchange.
+   ↳ Aroun gives the embassy the date for the exchange.
 2. **"Keep the instrument here for now."** `[flag: arenza_charter_decision = held]` `→ END`
-   ? The Senate's return goes on file. The commission keeps its appointments under the existing agreement.
+   ↳ The Senate's return goes on file. The commission keeps its appointments under the existing agreement.

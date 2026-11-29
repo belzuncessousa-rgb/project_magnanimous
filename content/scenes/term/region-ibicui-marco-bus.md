@@ -21,6 +21,6 @@ The district bus planner puts the operator's closing sheet next to the port's cu
 > `[if: flag.ibicui_port_rota != 'settled']` **Marco Prestes:** "If the port changes the hours again, tell the district to check the new sheet before it prints another timetable."
 
 1. **"Pay for the later departure through the end of the term."** `[cost: 2 FC]` `[flag: marco_route_result = later_bus]`
-   ? The planner and the operator sign the change. Marco takes two copies of the effective date, one for the kitchen and one for the gate.
+   ↳ The planner and the operator sign the change. Marco takes two copies of the effective date, one for the kitchen and one for the gate.
 2. **"Keep the current bus and post the actual departure at the gate."** `[flag: marco_route_result = current_bus]`
-   ? The planner updates the notice. The kitchen volunteer tells Marco which evenings she will still need a lift.
+   ↳ The planner updates the notice. The kitchen volunteer tells Marco which evenings she will still need a lift.

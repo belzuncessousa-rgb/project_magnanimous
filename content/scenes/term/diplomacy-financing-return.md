@@ -22,8 +22,8 @@ Fontes has crossed out the space on the cover sheet where the Treasury usually r
 > **Alexander Fontes:** "I can give you the domestic estimate. Any award still needs an appropriation and a site we can use."
 
 1. **"Ask for a smaller foreign quote and hold this round's award."** `[flag: project_financing_followup = smaller_quote]` `[flag: project1_held = true]`
-   ? > **Alexander Fontes:** "I'll tell the lenders which orders to price. Planning can bring back any usable figures for the next investment decision."
+   ↳ > **Alexander Fontes:** "I'll tell the lenders which orders to price. Planning can bring back any usable figures for the next investment decision."
 2. **"Send the domestic estimate to the award review."** `[flag: project_financing_followup = domestic]`
-   ? > **Tobias Marne:** "I'll check the estimate against the money we have and the work the site can clear. We'll bring you an order only for the section that meets both."
+   ↳ > **Tobias Marne:** "I'll check the estimate against the money we have and the work the site can clear. We'll bring you an order only for the section that meets both."
 3. **"Close the financing request and reserve the capital."** `[flag: project_financing_followup = reserve]` `[flag: project1_held = true]`
-   ? Fontes returns the unsigned schedules and takes the current work order out of the signature folder.
+   ↳ Fontes returns the unsigned schedules and takes the current work order out of the signature folder.

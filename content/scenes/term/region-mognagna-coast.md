@@ -26,10 +26,10 @@ The investor turns to the map. The proposed boat landing crosses a path that loc
 The finance officer confirms surveyed road and landing access for the municipal season. Her estimate includes a bus each market day, a shelter, public facilities and the association roster. She keeps the proposed private lease on the other side of the table.
 
 1. **"Fund a locally run visitor season."** `[cost: 10 FC]` `[flag: mognagna_coast = local]`
-   ? The association confirms the first two market dates. The finance officer files the bus and shelter costs with the municipal office.
+   ↳ The association confirms the first two market dates. The finance officer files the bus and shelter costs with the municipal office.
 2. **"Ask for a joint plan and compare who carries the operating cost."** `[flag: mognagna_coast = estimate]`
-   ? The association, investor and municipality agree to prepare a costed version. The access boundaries remain under review.
+   ↳ The association, investor and municipality agree to prepare a costed version. The access boundaries remain under review.
 3. **"Leave the coast under its current arrangements."** `[flag: mognagna_coast = existing]`
-   ? The officer turns the estimates over and marks them received.
+   ↳ The officer turns the estimates over and marks them received.
 4. **"Bring back a lease that protects the public path and local hiring."** `[flag: mognagna_coast = lease_review]`
-   ? The finance officer asks the land office to check the boundaries. The investor takes the conditions back to the operator.
+   ↳ The finance officer asks the land office to check the boundaries. The investor takes the conditions back to the operator.

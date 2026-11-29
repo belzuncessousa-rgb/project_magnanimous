@@ -24,8 +24,8 @@ The producer looks at the letter again.
 The irrigation engineer places the estimate beside the bank letter. It covers repairs to the public cooperative intake and the connections already on the district's register. Nine credits would cover the listed repairs under the current planting authority. The engineer is waiting for the inspection before she can give a date for the water.
 
 1. **"Approve the listed scope from available authority."** `[cost: 9 FC]` `[flag: tapira_intake_repairs = authorized]`
-   ? The officer sends the work instruction for the listed connections.
+   ↳ The officer sends the work instruction for the listed connections.
 2. **"Defer the measure until after this harvest."** `[flag: tapira_intake_repairs = deferred]`
-   ? The officer writes the next confirmed review date.
+   ↳ The officer writes the next confirmed review date.
 3. **"Decline the proposal."** `[flag: tapira_intake_repairs = declined]`
-   ? The officer removes the estimate from the pending budget.
+   ↳ The officer removes the estimate from the pending budget.

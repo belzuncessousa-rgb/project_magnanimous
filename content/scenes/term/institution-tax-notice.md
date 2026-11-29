@@ -22,8 +22,8 @@ A clerk at the revenue office has put two sample forms on the counter. She helps
 > `[if: flag.tax_reformed == 3]` **Revenue Clerk:** "The people who received a notice want to know where to bring the supporting records."
 
 1. **"Give district offices the same instructions."** `[flag: tax_notice_action = 1]`
-   ? The clerk puts the dates and the office addresses on one sheet for the district counters.
+   ↳ The clerk puts the dates and the office addresses on one sheet for the district counters.
 2. **"Cost some help for people having trouble filing."** `[flag: tax_notice_action = 2]`
-   ? Fontes asks which offices have the longest waits and what it would cost to give them more hours.
+   ↳ Fontes asks which offices have the longest waits and what it would cost to give them more hours.
 3. **"Bring the first cleared receipts to the budget review."** `[flag: tax_notice_action = 3]`
-   ? > **Alexander Fontes:** "I'll put the baseline beside the receipts. Anything still due goes in the forecast."
+   ↳ > **Alexander Fontes:** "I'll put the baseline beside the receipts. Anything still due goes in the forecast."

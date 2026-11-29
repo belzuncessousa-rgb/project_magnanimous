@@ -20,6 +20,6 @@ At the landing, the community representative is waiting for the boat with a canv
 > `[if: flag.ibira_landing == 'excluded']` **Clerk:** "The works notice ends at this line. The landing is outside it."
 
 1. **"Record the current decision and the office responsible for review."** `[flag: ibira_landing_notice = posted]`
-   ? The clerk writes the review office on the notice.
+   ↳ The clerk writes the review office on the notice.
 2. **"Ask the ministry to review work outside the disputed area."** `[show if: flag.ibira_landing == 'excluded']` `[flag: ibira_landing_notice = review]`
-   ? The clerk sends the map for review.
+   ↳ The clerk sends the map for review.

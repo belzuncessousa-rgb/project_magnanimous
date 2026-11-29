@@ -38,11 +38,11 @@ He considers this for a moment.
 > **Caio Mertens:** "Three district delegations sent the same petition. Their residents write to ministries and get sent back to the district. I can ask the Senate clerk to call an open committee session when we return, or get the delegations and ministries around one table first."
 
 1. **"Ask for a public committee session."** `[flag: mertens_petition_route = hearing]` `→ residence`
-   ? Mertens marks the petition for the committee clerk. The signatories will get the invitation if the chair agrees.
+   ↳ Mertens marks the petition for the committee clerk. The signatories will get the invitation if the chair agrees.
 2. **"Bring the delegations and ministries together first."** `[flag: mertens_petition_route = working_meeting]` `→ residence`
-   ? Mertens makes a note of which delegations can speak for the signatories. He will need the ministries to agree to the meeting.
+   ↳ Mertens makes a note of which delegations can speak for the signatories. He will need the ministries to agree to the meeting.
 3. **"Leave the petition with the ordinary clerk."** `→ residence`
-   ? Mertens leaves the petition on the list of matters awaiting an agenda.
+   ↳ Mertens leaves the petition on the list of matters awaiting an agenda.
 
 ## residence
 
@@ -102,7 +102,7 @@ Amanda rubs the crease out of an envelope with her thumb. Outside, the guard bri
 `[if: done.p2-celia || flag.mother_opening_visit]` Your phone lights up. Celia has sent a message asking whether you can speak next time you have an afternoon free.
 
 1. **"Tell her I'll call when the offices reopen."** `[show if: done.p2-celia || flag.mother_opening_visit]` `[flag: celia_call_status = 1]` `→ END`
-   ? She writes back that she will keep the telephone nearby after lunch.
+   ↳ She writes back that she will keep the telephone nearby after lunch.
 2. **"Leave the phone on the table."** `[show if: done.p2-celia || flag.mother_opening_visit]` `→ END`
 
 → END

@@ -28,10 +28,10 @@ She straightens the corner of the card, then looks up.
 ## leadership-position
 
 1. **"You have my public support."** `[flag: livia_opp_endorsement = true]` `-> result`
-   ? > **Lara Vento:** "I support Livia's candidacy for OPP leader. The delegates will make the decision."
+   ↳ > **Lara Vento:** "I support Livia's candidacy for OPP leader. The delegates will make the decision."
 2. **"I'll keep out of the party's ballot."** `[flag: livia_opp_endorsement = false]` `-> result`
-   ? Livia closes the folder.
-   ? > **Livia Harvan:** "That's your decision. I'll make my case to the delegates."
+   ↳ Livia closes the folder.
+   ↳ > **Livia Harvan:** "That's your decision. I'll make my case to the delegates."
 3. **"What would you change as leader?"** `[once]` `-> programme`
 
 ## programme

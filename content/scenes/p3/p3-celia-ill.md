@@ -29,11 +29,11 @@ Your father answers from a chair beside the bed. He asks you to wait while Celia
 > **Celia Vento:** "I can hear you. Your father keeps holding the phone too far away. They want me to stay until they've read the results."
 
 1. **"Would you like me to come?"** `→ ward`
-   ? She tells you when visiting hours begin. "Bring him something to read if you do. He finished the paper before breakfast."
+   ↳ She tells you when visiting hours begin. "Bring him something to read if you do. He finished the paper before breakfast."
 2. **"I'll call again tomorrow."** `[flag: celia_ward_call_status = 1]` `→ next-day`
-   ? She asks whether you will call before or after lunch. You agree on after lunch.
+   ↳ She asks whether you will call before or after lunch. You agree on after lunch.
 3. **"Ask Dad to tell me when the doctors have read them."** `→ END`
-   ? She passes him the telephone so he can hear the request himself.
+   ↳ She passes him the telephone so he can hear the request himself.
 
 ## message
 
@@ -84,9 +84,9 @@ A doctor comes to the bed and introduces herself. She explains that Celia is sta
 Your father looks down at a bag containing several books, a cardigan and a flask.
 
 1. **"If there's additional care you want, I can offer to pay for it."** `[flag: celia_private_care_intent = true]` `→ time`
-   ? > **Celia Vento:** "Let me hear what the doctor says first."
+   ↳ > **Celia Vento:** "Let me hear what the doctor says first."
 2. **"Please ask the team to arrange follow-up through this hospital."** `[flag: celia_public_ward = true]` `→ time`
-   ? The doctor makes a note for the team. She says she will speak to Celia once the assessments are complete.
+   ↳ The doctor makes a note for the team. She says she will speak to Celia once the assessments are complete.
 3. **"Would you both consider a temporary stay at the residence?"** `[flag: celia_move_offer_status = 2]` `→ residence`
 4. **"I want to ask Dara about getting her seen sooner."** `→ dara`
 5. **"I'll leave the arrangements with you, Mum."** `[celia loyalty +1]` `→ time`
@@ -106,9 +106,9 @@ Dara speaks with you in the corridor.
 > **Owin Dara:** "I can ask whether a specialist is available. If you want me to change the order in which people are seen, someone else could have to wait."
 
 1. **"Ask through the usual clinical process."** `[flag: celia_specialist_requested = true]` `→ time`
-   ? Dara says he will ask the ward to identify the appropriate specialty.
+   ↳ Dara says he will ask the ward to identify the appropriate specialty.
 2. **"Find out if she can be seen sooner, even if someone has to wait."** `[flag: celia_preference_requested = true]` `→ time`
-   ? > **Owin Dara:** "I'll take the request to the clinical lead. I don't have an appointment to offer you."
+   ↳ > **Owin Dara:** "I'll take the request to the clinical lead. I don't have an appointment to offer you."
 3. **"Leave her care with her team."** `→ time`
 
 ## time
@@ -136,14 +136,14 @@ Celia raises a hand as you prepare to leave.
 
 1. **"I'll remind him."** `→ END`
 2. **"I'll call you tomorrow, after lunch."** `[flag: celia_ward_call_status = 1]` `→ next-day`
-   ? > **Celia Vento:** "All right. Your father should be here by then."
+   ↳ > **Celia Vento:** "All right. Your father should be here by then."
 
 ## next-day
 
 The next day, Amanda sets the ward number on your desk before she goes to lunch.
 
 1. **Make the call after lunch.** `[cost: 1 PT]` `[flag: celia_ward_call_status = 2]` `[celia loyalty +1]` `→ END`
-   ? Amanda checks whether the ward can take the call before transferring it. Celia answers after a moment.
-   ? > **Celia Vento:** "You called. They haven't finished the tests yet. Your father has gone home to get a clean shirt."
+   ↳ Amanda checks whether the ward can take the call before transferring it. Celia answers after a moment.
+   ↳ > **Celia Vento:** "You called. They haven't finished the tests yet. Your father has gone home to get a clean shirt."
 2. **Go to your next meeting.** `[flag: celia_ward_call_status = 3]` `→ END`
-   ? The afternoon meetings run through the agreed time. When you return, the card with the ward number is still beside the telephone.
+   ↳ The afternoon meetings run through the agreed time. When you return, the card with the ward number is still beside the telephone.

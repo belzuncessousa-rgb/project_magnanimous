@@ -24,6 +24,6 @@ The port clerk calls from the counter. The original notice is in front of her. S
 > `[if: flag.tekoku_external_jurisdiction && flag.tekoku_heritage]` **Clerk:** "The library will send any invoices that fell due under its old grant. The new authority will decide on the next edition."
 
 1. **"Send the confirmed instructions to federal pensions and passenger desks."** `[flag: tekoku_transition_circulated = true]`
-   ? The clerk gives Amanda a contact for questions on existing pensions and travel papers. The same contact goes on the federal notice.
+   ↳ The clerk gives Amanda a contact for questions on existing pensions and travel papers. The same contact goes on the federal notice.
 2. **"File the clerk's account with the agreement."**
-   ? Amanda files the two copies so the next office can see when the counter changed its instructions.
+   ↳ Amanda files the two copies so the next office can see when the counter changed its instructions.

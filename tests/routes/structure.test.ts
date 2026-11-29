@@ -26,6 +26,22 @@ function unreachable(beats: Beat[]): string[] {
   return beats.filter(beat => !reach.has(beat.id)).map(beat => beat.id);
 }
 
+/** prose blocks (narration, speech, choice replies) anywhere in a scene */
+function proseTexts(node: unknown, out: string[] = []): string[] {
+  if (!node || typeof node !== 'object') return out;
+  const prose = node as { role?: unknown; text?: unknown };
+  if (typeof prose.role === 'string' && typeof prose.text === 'string') out.push(prose.text);
+  for (const value of Object.values(node)) proseTexts(value, out);
+  return out;
+}
+
+describe('Scene text', () => {
+  it('no player-facing line starts with a stray "?" reply marker', () => {
+    const found = scenes.flatMap(scene => proseTexts(scene.beats).filter(text => /^\?\s/.test(text)).map(text => `${scene.id}: ${text.slice(0, 60)}`));
+    expect(found).toEqual([]);
+  });
+});
+
 describe('Scene structure (runner rules)', () => {
   it('every beat of every runtime scene can be reached', () => {
     const found = scenes.flatMap(scene => unreachable(scene.beats).map(beat => `${scene.id}#${beat}`));

@@ -27,8 +27,8 @@ Fontes holds the expenditure summary upright while an assistant takes the other 
 > **Livia Harvan:** "Put any item that needs a vote on the last page. The responsible office can see which decision is still ahead of them."
 
 1. **"Protect the schedule of existing obligations."** `[flag: fiscal_estimate_instruction = protect]`
-   ? > **Alexander Fontes:** "I'll ask the departments which proposed starts can wait and bring you any gap I can't cover."
+   ↳ > **Alexander Fontes:** "I'll ask the departments which proposed starts can wait and bring you any gap I can't cover."
 2. **"Find a lawful transfer for the pending capital priority."** `[show if: flag.great_project >= 1 && !flag.project1_awarded && FC > 0]` `[flag: fiscal_estimate_instruction = transfer_review]`
-   ? > **Livia Harvan:** "Bring me the source, the amount, and the authorization each office would need."
+   ↳ > **Livia Harvan:** "Bring me the source, the amount, and the authorization each office would need."
 3. **"Keep the available balance in reserve."** `[show if: FC > 0]` `[flag: fiscal_estimate_instruction = reserve]`
-   ? > **Alexander Fontes:** "I'll carry that balance into the final forecast before we agree another start date."
+   ↳ > **Alexander Fontes:** "I'll carry that balance into the final forecast before we agree another start date."
