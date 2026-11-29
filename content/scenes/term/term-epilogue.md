@@ -54,6 +54,16 @@ turn: 3
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "I put a copy of the published constitutional text in the front. The orders under it have their own index."
 
+> `[if: flag.reform_second_vote && !flag.lessa_second_sitting_closed]` **Amanda Troes:** "The sponsors still have our promise of a sitting. Their motion has no recorded vote."
+
+> `[if: flag.lessa_second_sitting_closed == 'withdrawn']` **Amanda Troes:** "The sponsors filed our withdrawal alongside the order paper."
+
+> `[if: flag.vote.term_lessa_return == 'failed']` **Amanda Troes:** "The second division list went to the sponsors. The existing seat schedule stayed in force."
+
+> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'population']` **Amanda Troes:** "The clerk registered the population schedule after the second vote. The handover has the new seat list."
+
+> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation != 'population']` **Amanda Troes:** "The second vote carried. The clerk has the new seat schedule for registration."
+
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
 > `[if: flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."
