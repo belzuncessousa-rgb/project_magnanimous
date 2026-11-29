@@ -85,3 +85,37 @@ describe('Nomination: eligible fallbacks', () => {
     expect(game.state.flags.candidate).toBeUndefined();
   });
 });
+
+describe('Nomination: natural fallback rate across varied routes', () => {
+  it('PM / CV / CP opinions at 7.3 and which fallbacks the scene would offer', async () => {
+    const { investmentRoute, tekokuRoute } = await import('./builders');
+    const routes: [string, Route][] = [];
+    for (const [p1, p2] of [['rail', 'mine'], ['mine', 'none'], ['sanitation', 'rail']] as const)
+      for (const [d, re] of Object.entries(districts))
+        routes.push([`invest ${p1}→${p2}, ${d} districts`, investmentRoute(p1, 'sign', p2, 'sign', { picks: { 'term-budget-bargain': [re] } })]);
+    for (const rep of ['equal', 'population', 'independent'] as const)
+      for (const vote of ['call', 'lessaOppose', 'stand'] as const) routes.push([`tekoku ${rep}/${vote}`, tekokuRoute(rep, false, vote, {})]);
+    for (const port of [/let the opp nominate/i, /no political appointments/i])
+      for (const tax of [/higher taxes on high incomes/i, /lower and simpler taxes/i])
+        routes.push([`port ${port.source.slice(0, 12)}, tax ${tax.source.slice(0, 12)}`, { picks: { 'p1-panorama': [/i'm ready to decide/i, port], 'p3-tax-reform': [/here's what we'll propose/i, tax] } }]);
+    const rows: string[] = [];
+    let pmRefuses = 0, cvInvites = 0, cvApproves = 0, cpInvites = 0;
+    for (const [name, route] of routes) {
+      const o: Record<string, number> = {};
+      const { game } = runRoute({ ...route, until: 7.3, setup: g => { const end = g.endTurn.bind(g); g.endTurn = () => { if (g.state.chapter === 7 && g.state.turn === 3) for (const id of ['pm', 'cv', 'cp']) o[id] = g.state.actors[id]!.loyalty; return end(); }; } });
+      const f = game.state.flags;
+      const cvIn = o.cv! >= 3 && (f.term_districts === 'national' || !!f.labor_compact);
+      const cpIn = o.cp! >= 4 && (f.term_districts === 'private' || f.pec_veto === 'line_item');
+      if (o.pm! < -4) pmRefuses++;
+      if (cvIn) cvInvites++;
+      if (cvIn && o.cv! >= 4) cvApproves++;
+      if (cpIn) cpInvites++;
+      rows.push(`| ${name} | ${o.pm!.toFixed(1)} | ${o.cv!.toFixed(1)} | ${o.cp!.toFixed(1)} | ${cvIn ? 'yes' : '—'} | ${cpIn ? 'yes' : '—'} |`);
+    }
+    if (process.env.TRACE) {
+      console.log('| Route | PM | CV | CP | CV invites | CP invites |\n|---|---|---|---|---|---|\n' + rows.join('\n'));
+      console.log(`\nroutes ${routes.length}; PM refuses ${pmRefuses}; CV invites ${cvInvites} (approves ${cvApproves}); CP invites ${cpInvites}`);
+    }
+    expect(routes.length).toBeGreaterThan(20);
+  });
+});
