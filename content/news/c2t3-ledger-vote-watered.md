@@ -3,10 +3,10 @@ id: c2t3-ledger-vote-watered
 paper: ledger
 chapter: 2
 turn: 3
-when: "(flag.vote.term_lessa == 'watered' || (flag.vote.term_pec == 'watered' && (flag.pec_representation == 'population' || flag.pec_representation == 'output')))"
+when: "flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed"
 priority: 1
 ---
 
-# A Compromise on the Senate
+# Senate Approves Equal State Votes for President
 
-Congress approved a reduced version of the Lessa motion: two additional senators for Ibicuí and one for Tekoku, with no state losing its seats. Senator Lessa called it 'a beginning, and an insult'.
+The government package gives each state one vote in the presidential count once the law takes effect. The existing distribution of Senate seats remains in place.
