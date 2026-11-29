@@ -88,6 +88,10 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_neighbours]` **Celia Vento:** "Ivone had the loaf waiting when your father got back. Marco offered to keep bringing one on Fridays. I told him I'd call him when we need it."
 
+> `[if: flag.celia_ride_arrangement == 'booked']` **Celia Vento:** "The driver took me on the dates we booked. When the clinic moved one, he called me and we sorted it out."
+
+> `[if: flag.celia_ride_arrangement == 'family']` **Celia Vento:** "Your sister took me on her days off. Your father put the other trips on his calendar."
+
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'lower_blocks']` **Celia Vento:** "The order gives the lower blocks. Ivone asks me every week when our street will get its own order, because I told her what you said."

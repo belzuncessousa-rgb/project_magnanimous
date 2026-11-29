@@ -18,6 +18,23 @@ const run = { 'term-nomination': [/popular movement/i] };
 const retire = { 'term-nomination': [/finish the term without standing/i] };
 
 describe('Celia: from the admission to the private epilogue', () => {
+  it.each([
+    [/my own account/i, 'booked', 4],
+    [/my sister can cover/i, 'family', 6],
+  ] as const)('keeps the optional rides on the family account (%s)', (choice, arrangement, balance) => {
+    const { game, steps } = trace('Celia chooses transport', {
+      skip: ['personal-declaration'],
+      hear: /dates we booked|took me on her days off/i,
+      picks: { ...retire, 'p3-celia-ill': [...visit, /offer to pay/i], 'personal-celia-rides': [choice] },
+    });
+    expect(game.state.flags.celia_ride_arrangement).toBe(arrangement);
+    expect(game.state.flags.personal_balance).toBe(balance);
+    expect(steps.find(step => step.scene === 'personal-celia-rides')?.changes.some(change => change.startsWith('FC:'))).toBe(false);
+    expect(steps.find(step => step.scene === 'term-late-family')?.heard.join()).toMatch(
+      arrangement === 'booked' ? /dates we booked/i : /took me on her days off/i,
+    );
+  });
+
   it('confirms the delivery Celia asked Marco to make', () => {
     const { game, steps } = trace('Friday bread', {
       hear: /Ivone/,

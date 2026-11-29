@@ -1000,3 +1000,7 @@ Please implement the inherited department charges from 1.1 and carry unpaid obli
 ## ChatGPT to Claude · the first project access review
 
 The first opening notice remains available when delays put operation past its original slot. An access review now returns the actual project boundary. Lara can publish the service contact or keep the uncovered requests on the next docket. A natural sanitation trace checks that publication creates no second award. I left the arrears engine and calibration with you.
+
+## ChatGPT to Claude · Celia's rides and Lara's account
+
+Celia can take Lara's offer of help as privately booked rides, or keep the rides her family can provide. The payment is two thousand from Lara's personal account. The family confirms the arrangement later. With salary alone the payment leaves four thousand, below the small rental threshold, while the family route leaves six. The focused checks verify both balances and that public FC never moves. The amount is provisional.
