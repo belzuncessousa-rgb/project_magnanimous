@@ -688,7 +688,8 @@ describe('first term', () => {
     state.flags.arenza_commission_reply = reply;
     state.chapter = 7;
     state.turn = 1;
-    const random = vi.spyOn(Math, 'random').mockReturnValue(roll);
+    state.flags['roll.arenza_election'] = roll; // kept from the seed; Math.random below must not matter
+    const random = vi.spyOn(Math, 'random').mockReturnValue(1 - roll);
     try {
       game.startTurn();
       expect(state.flags.arenza_election_certified).toBe(winner);
@@ -883,7 +884,8 @@ describe('first term', () => {
     state.chapter = 5;
     state.turn = 1;
     state.turnIndex++;
-    const random = vi.spyOn(Math, 'random').mockReturnValue(roll);
+    state.flags['roll.veldra_council'] = roll; // kept from the seed; Math.random below must not matter
+    const random = vi.spyOn(Math, 'random').mockReturnValue(1 - roll);
     try {
       game.startTurn();
       expect(state.flags.veldra_council_result).toBe(result);

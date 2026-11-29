@@ -1,13 +1,14 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { formatTrace, runRoute, type Route } from './harness';
 
 const watch = [/veldra/];
 const relevant = (scene: string) => /veldra|public-record/.test(scene);
 const hear = /Veldra|Estuário|registry|address|motion|minutes/i;
 
+/** Plays the route with the council's roll fixed (the outcome is drawn once from the seed and kept in `roll.veldra_council`). */
 function trace(name: string, roll: number, route: Route) {
-  vi.spyOn(Math, 'random').mockReturnValue(roll);
-  const result = runRoute({ watch, hear, until: 8.1, ...route });
+  const setup = route.setup;
+  const result = runRoute({ watch, hear, until: 8.1, ...route, setup: game => { setup?.(game); game.state.flags['roll.veldra_council'] = roll; } });
   if (process.env.TRACE) {
     console.log(`\n### ${name}\n\n${formatTrace(result, step => relevant(step.scene) || step.scene === '(end of turn)')}\n`);
     console.log(`missed: ${result.missed.filter(relevant).join(', ') || '—'}; warnings: ${result.warnings.join(' | ') || '—'}`);
@@ -22,7 +23,6 @@ const fromChapter = (chapter: number): Route['setup'] => game => {
   game.state.flags.civic_pilot_operating = true;
 };
 
-afterEach(() => vi.restoreAllMocks());
 
 describe('St. Veldra: the council decides the name', () => {
   it('published support, motion carries, registry date, both address forms', () => {

@@ -120,4 +120,6 @@ export interface GameState {
   cooldowns: Record<string, number>;
   freeActionsUsed: Record<string, number>;
   ended: boolean;
+  /** per-game seed for named story outcomes (see core/rng.ts); absent in saves written before seeds existed */
+  seed?: number;
 }

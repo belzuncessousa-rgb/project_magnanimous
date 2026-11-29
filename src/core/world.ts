@@ -1,4 +1,5 @@
 import { actorAliases } from './ids';
+import { newSeed } from './rng';
 import { AXES, TUNING } from './tuning';
 import {
   calibrateActor,
@@ -173,6 +174,7 @@ export function createState(world: WorldInput): GameState {
     cooldowns: {},
     freeActionsUsed: {},
     ended: false,
+    seed: newSeed(),
   };
   for (const r of Object.values(regions)) calibrateRegion(state, r);
   for (const c of Object.values(countries)) calibrateCountry(state, c);

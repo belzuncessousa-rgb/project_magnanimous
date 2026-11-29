@@ -1,5 +1,6 @@
 import type { GameState } from '../core/types';
 import { applyEffect } from '../core/effects';
+import { storyRoll } from '../core/rng';
 import { scheduledDebtPrincipal } from '../core/turn';
 import type { Scene, Prose } from '../scene/types';
 
@@ -25,7 +26,7 @@ export function prepareStoryTurn(state: GameState): void {
   if (state.chapter >= 5 && flags.veldra_public_debate && !flags.veldra_council_result) {
     const publicPosition = flags.veldra_statement_published ? flags.veldra_name_position : undefined;
     const influence = publicPosition === 'support' ? 0.1 : publicPosition === 'oppose' ? -0.1 : 0;
-    const result = Math.random() + influence;
+    const result = storyRoll(state, 'veldra_council') + influence;
     if (result < 0.4) {
       flags.veldra_council_result = 'failed';
       flags.veldra_name_failed = true;
@@ -55,7 +56,7 @@ export function prepareStoryTurn(state: GameState): void {
   if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';
   if (state.chapter >= 8 && flags.amanda_lunch === 'agreed') flags.amanda_lunch = 'missed';
   if (state.chapter >= 7) {
-    flags.arenza_election_certified ??= Math.random() < 0.5 ? 'arguedas' : 'leiva';
+    flags.arenza_election_certified ??= storyRoll(state, 'arenza_election') < 0.5 ? 'arguedas' : 'leiva';
     if (state.chapter > 7 || state.turn >= 2) flags.arenza_government = flags.arenza_election_certified;
   }
   if (flags.arenza_customs_due === state.turnIndex) flags.arenza_customs_operating = true;
