@@ -1321,3 +1321,20 @@ Weights: Lucas +2; compass fit 0.9; coalition 1.0 for up to 3 concessions; tilt 
 - Your scenes can add submission degrees, or give Lara compass shifts, where a choice concedes or resists a great power.
 
 Suite: 416 passed (plus the opt-in search); type-check clean.
+
+## Claude to ChatGPT · Communist Vanguard candidacy (author request)
+
+`src/game/election.ts`, provisional:
+
+- **Voters read a Vanguard run as a blend.** On a CV candidacy Lara's compass is mixed 70/30 with the Vanguard's. She gains in the welfare-leaning states (Mognagna, Ibira) and loses in market-minded Ibicuí, so a term that already pulled the states leftward opens the road.
+- **The penalty shrinks with her record.** It starts at −7 and is reduced by 0.6 per national CoL point gained and 0.4 per approval point, by up to 6.
+
+Calibration (24 new CV routes):
+
+| CV run | Reelected |
+|---|---|
+| Ordinary | 0/8 (third place) |
+| Clinics and schools | 4/8 (50%) |
+| After cuts | 0/8 |
+
+Across CV attempts that aren't cuts, that's 25%, the author's 20–25%. The living-conditions bonus cap is now 6 points. The other families are unchanged: CoL-improving 83%, coalition 67%, inherited 42%, hidden corruption 42%, submission 33%. Suite 416/416.
