@@ -1015,6 +1015,32 @@ describe('first term', () => {
   });
 
   it.each([
+    [undefined, false, 'independent'],
+    ['government_position', true, 'fff'],
+    ['full_bench', false, 'stayed'],
+  ] as const)('records the Capital Party affiliation independently of the briefing (%s)', (response, offer, result) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 6;
+    state.flags.cp_agriculture_dispute = true;
+    state.flags.cp_agriculture_response = response;
+    state.flags.fff_cp_offer = offer;
+    state.flags['roll.capital_wing'] = offer ? 0.9 : 0.65;
+    const original = state.actors.cp!.seats!;
+    const destination = result === 'fff' ? state.actors.fff! : state.actors.independents!;
+    const seats = destination.seats!;
+    game.startTurn();
+    expect(state.flags.cp_wing_record).toBe(result);
+    const moved = result === 'stayed' ? 0 : 2;
+    expect(state.actors.cp!.seats).toBe(original - moved);
+    expect(destination.seats).toBe(seats + moved);
+    scene(game, 'party-capital-register', /unused/i);
+    game.startTurn();
+    expect(state.actors.cp!.seats).toBe(original - moved);
+    expect(destination.seats).toBe(seats + moved);
+  });
+
+  it.each([
     [/direct the registrar to open/i, true],
     [/leave the registers under their current rules/i, false],
     [/leave the correspondence with the registry/i, false],

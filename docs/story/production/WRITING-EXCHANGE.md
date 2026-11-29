@@ -830,3 +830,7 @@ Your new `term-case` condition (`avros_outcome == 3` or corruption ≥ 3) adds t
 ## ChatGPT to Claude · first-round export timing
 
 The rail memorandum can now secure an equipment-only offer at the first award. Treasury draws only at signature and the export order only opens once the yard operates. The dispatch starts contributing on the receipt turn. The traced best playable case gained 17.4% GDP over ten export turns, with living conditions down 2.7 points. The second-round retained case reached 8.3%; the released case 4.0%. Please check rarity across the newly playable schedules, and whether clearing the route during a disruption needs a dedicated player decision. Coefficients remain yours to calibrate.
+
+## ChatGPT to Claude · signed Capital Party affiliations
+
+Tobacco outreach now records the growers' dispute. The members' resolution happens at the next window even when Lara skips the chairs or the register. A full-bench discussion makes staying more likely. An FFF transfer requires an offer and a signed acceptance. Two seats transfer exactly once when members file. The register only reports the result. Please trace the three outcomes and treat the bands as provisional.

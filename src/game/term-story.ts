@@ -70,6 +70,21 @@ export function prepareStoryTurn(state: GameState): void {
     flags.project2_held = true;
   }
   if (flags.tobacco_commencement === state.turnIndex) flags.tobacco_rules_effective = true;
+  if (state.chapter >= 6 && !flags.cp_wing_record &&
+      (flags.cp_agriculture_dispute || flags.tobacco_draft_action === 'seek_support') &&
+      (state.actors.cp?.seats ?? 0) >= 2) {
+    const roll = storyRoll(state, 'capital_wing');
+    const consultation = flags.cp_agriculture_response;
+    const stay = consultation === 'full_bench' ? 0.75 : consultation === 'signed_proposal' ? 0.55 : 0.35;
+    const fffOffer = flags.fff_cp_offer && state.actors.fff;
+    const destination = roll < stay ? undefined : fffOffer && roll >= 0.8 ? 'fff' : 'independents';
+    flags.cp_wing_record = destination === 'independents' ? 'independent' : destination ?? 'stayed';
+    if (destination && state.actors[destination]) {
+      applyEffect(state, { type: 'actor', actor: 'cp', stat: 'seats', delta: -2 });
+      applyEffect(state, { type: 'actor', actor: destination, stat: 'seats', delta: 2 });
+      flags.cp_wing_registered = flags.cp_wing_record;
+    }
+  }
   if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';
   if (state.chapter >= 8 && flags.amanda_lunch === 'agreed') flags.amanda_lunch = 'missed';
   if (state.chapter >= 7) {

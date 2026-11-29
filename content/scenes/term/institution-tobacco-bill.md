@@ -19,7 +19,7 @@ Deputy Ana Sollis has put her bill on the table beside a letter from a shopkeepe
 
 > **Owin Dara:** "This draft restricts tobacco advertising and raises the tobacco tax. The health offices can explain why we want the changes. The shops will need the dates from the final text."
 
-1. **"Ask the benches what support this draft has."** `[flag: tobacco_draft_action = seek_support]`
+1. **"Ask the benches what support this draft has."** `[flag: tobacco_draft_action = seek_support]` `[flag: cp_agriculture_dispute = true]`
    ↳ > **Ana Sollis:** "I'll give them this version. If anyone asks for a change, I'll bring it back before a text goes to the clerk."
 2. **"Cost a longer transition before we seek support."** `[flag: tobacco_draft_action = cost_transition]`
    ↳ Dara marks the two commencement clauses. He asks the Treasury to give him the estimated receipts for each date.
