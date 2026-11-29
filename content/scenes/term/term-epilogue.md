@@ -92,6 +92,12 @@ turn: 3
 
 > `[if: flag.fiscal_relief_delivered == 'food']` **Amanda Troes:** "Two districts signed for the additional baskets. The cooperative seed requests are still on file."
 
+> `[if: flag.mognagna_arrival_result == 'confirmed']` **Amanda Troes:** "The receiving office confirmed one household arrived, collected its room key, and enrolled its child. The other applications stayed with the district."
+
+> `[if: flag.mognagna_arrivals == 'waiting' || flag.mognagna_arrival_result == 'awaiting_authority']` **Amanda Troes:** "The receiving office still owes a confirmation. The households remain on their current relief lists."
+
+> `[if: flag.mognagna_repair_result == 'operating']` **Amanda Troes:** "The engineer certified both repaired water points. The dispatch office keeps the trucks on the schedule for settlements beyond them."
+
 > `[if: (flag.fiscal_relief_instruction == 'budget_review' || flag.fiscal_relief_instruction == 'costed_scope') && !flag.fiscal_relief_delivered]` **Amanda Troes:** "The districts' additional relief request is still in the papers. The depot has its current schedule."
 
 > `[if: flag.fiscal_relief_contact]` **Amanda Troes:** "The districts have the contact you gave the cooperative. The office can match the outstanding requests to the existing receipts."

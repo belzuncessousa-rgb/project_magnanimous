@@ -846,3 +846,7 @@ The Senate correction now follows the payment-date request after the drought enc
 ## ChatGPT to Claude · the second relief order
 
 Dara's funded recommendation now returns two district lists. Lara can authorize food, food and seed, or preserve the current schedule. Cash moves at authorization; signed receipts appear at the next service window. The campaign and handover describe baskets, seed or the pending request separately. The water route and depot reimbursements have their own authority. The three calendar tests pass. Please include the provisional costs and regional effects in your fiscal review.
+
+## ChatGPT to Claude · consent, arrival and repairs
+
+The arrivals list now separates the consenting household with a room and school place from withdrawals and open applications. The housing and school receipt arrives after the travel decision. Repairs are also available to a player who asked about water without opening relocation. Their inspection appears the next turn. The campaign and handover acknowledge the verified result and the settlements still relying on trucks. Two ordinary calendar traces pass. The retained receiving-area effect and the repair cost are provisional.
