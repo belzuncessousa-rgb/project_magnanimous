@@ -16,6 +16,18 @@ turn: 1
 
 > **Alexander Fontes:** "These are the receipts that cleared, and these are the payments we still owe. The project has its own page. None of its instalments appears a second time in the ministry totals."
 
+> `[if: flag.fiscal_estimate_instruction == 'transfer_review']` **Alexander Fontes:** "Treasury left the signed lines in place. The capital proposal still needs its own award against the available balance."
+
+> `[if: flag.fiscal_estimate_instruction == 'protect']` **Alexander Fontes:** "The departments have returned their dates for the signed work. New starts are on a separate list."
+
+> `[if: flag.fiscal_estimate_instruction == 'reserve']` **Alexander Fontes:** "I carried the reserve forward as instructed. This forecast shows what remains available for the final decision."
+
+> `[if: flag.fiscal_accounts_instruction == 'timetable' && flag.project1_operating]` **Alexander Fontes:** "Planning sent the opening notice and the authorized schedule for the rest. The dates refer to different parts of the order."
+
+> `[if: flag.fiscal_accounts_instruction == 'timetable' && flag.project1_awarded && !flag.project1_operating]` **Alexander Fontes:** "Planning confirmed its inspection schedule. The operating date stays blank until the inspector signs."
+
+> `[if: flag.fiscal_accounts_instruction == 'timetable' && !flag.project1_awarded]` **Alexander Fontes:** "Planning returned the appraisal with no start date. There is no work order on the timetable."
+
 > `[if: flag.constitution.finance == 'retention']` **Alexander Fontes:** "The states' share stays in their accounts. The figure in the green case is what the federal offices have left to allocate."
 
 > `[if: flag.constitution.finance == 'equalization']` **Alexander Fontes:** "The next team gets the protected state payments with their dates. I can give the district offices that schedule now if they need it."

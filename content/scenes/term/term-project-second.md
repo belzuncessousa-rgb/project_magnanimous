@@ -18,6 +18,8 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > **Tobias Marne:** "We can give an office a priority today. The work order comes when the price, access and financing are settled."
 
+> `[if: flag.fiscal_estimate_instruction == 'transfer_review']` **Alexander Fontes:** "I checked the transfer against the signed schedules. The other lines belong to commitments already in force. The balance can go to a new award under this review. It can't be moved out of those commitments."
+
 > `[if: flag.project1_held && flag.project_financing_followup == 'smaller_quote' && flag.zharan_financing_project == 4]` **Alexander Fontes:** "If you reopen the railway, we'll bring the domestic estimate and the bank's signed offer for the smaller equipment order."
 
 > `[if: flag.project1_held && flag.project_financing_followup == 'smaller_quote' && flag.zharan_financing_project != 4]` **Alexander Fontes:** "The lender's smaller quote never reached signature. If you reopen the appraisal, we'll bring the domestic estimate."
