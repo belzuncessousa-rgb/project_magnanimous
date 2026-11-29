@@ -1,0 +1,156 @@
+// Route harness: plays a whole term through the real calendar with a scripted choice list per scene and records what changed.
+import { loadContent } from '../../src/content/loader';
+import { Game } from '../../src/game/game';
+import { applyDebtPolicy } from '../../src/game/debt';
+import { resolveVote } from '../../src/game/politics';
+import { commitMinistryTotals, inheritedBudget } from '../../src/game/term';
+
+export const content = loadContent();
+
+export interface Route {
+  /** per scene: preferences tried in order; the first that matches an offered option is taken and consumed */
+  picks?: Record<string, RegExp[]>;
+  /** optional scenes never opened (required scenes always play) */
+  skip?: (string | RegExp)[];
+  /** optional scenes opened before others whenever available, in this order */
+  first?: string[];
+  /** flag names (or patterns) to report; default is every flag except bookkeeping */
+  watch?: (string | RegExp)[];
+  /** state changes applied before the first turn, for fixtures the calendar cannot reach on its own */
+  setup?: (game: Game) => void;
+  /** last chapter.turn to play, e.g. 3.3; default plays to the end of the term */
+  until?: number;
+}
+
+export interface Step {
+  at: string;
+  scene: string;
+  choices: string[];
+  changes: string[];
+}
+
+export interface Trace {
+  game: Game;
+  steps: Step[];
+  warnings: string[];
+  /** scenes that were available at some point but never played */
+  missed: string[];
+  played: string[];
+}
+
+const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.)/;
+const EXIT = /finish|enough|leave|return|continue|keep|ready|file this|walk|close/i;
+
+function matches(list: (string | RegExp)[] | undefined, value: string): boolean {
+  return !!list?.some(item => (typeof item === 'string' ? item === value : item.test(value)));
+}
+
+function snapshot(game: Game): Record<string, unknown> {
+  return { ...game.state.flags, 'FC': game.state.resources.FC, 'debt': game.state.nation.debt ?? 0 };
+}
+
+function diff(before: Record<string, unknown>, after: Record<string, unknown>, route: Route): string[] {
+  const out: string[] = [];
+  for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (before[key] === after[key]) continue;
+    const watched = route.watch ? matches(route.watch, key) || key === 'FC' || key === 'debt' : !BOOKKEEPING.test(key);
+    if (!watched) continue;
+    const fmt = (v: unknown) => (typeof v === 'number' ? String(Math.round(v * 10) / 10) : JSON.stringify(v));
+    out.push(`${key}: ${before[key] === undefined ? '∅' : fmt(before[key])} → ${after[key] === undefined ? '∅' : fmt(after[key])}`);
+  }
+  return out;
+}
+
+function playScene(game: Game, id: string, route: Route, picks: Record<string, RegExp[]>, warnings: string[]): string[] {
+  const runner = game.startScene(id);
+  const taken: string[] = [];
+  const repeats = new Map<string, number>();
+  for (let step = 0; step < 5000; step++) {
+    const item = runner.next();
+    if (item.type === 'end') {
+      warnings.push(...runner.warnings.map(w => `${id}: ${w}`));
+      game.completeScene(id, item.nextScene);
+      return taken;
+    }
+    if (item.type === 'choices') {
+      const options = item.options.filter(option => option.affordable && !option.locked);
+      if (!options.length) {
+        warnings.push(`${id}: no affordable option at ${runner.currentBeat}`);
+        runner.choose(item.options[0]!.index);
+        continue;
+      }
+      const prefs = picks[id] ?? [];
+      let chosen = undefined as (typeof options)[number] | undefined;
+      for (let i = 0; i < prefs.length && !chosen; i++) {
+        chosen = options.find(option => prefs[i]!.test(option.choice.label));
+        if (chosen) prefs.splice(i, 1);
+      }
+      const fresh = options.filter(option => (repeats.get(option.choice.label) ?? 0) < 2);
+      const pool = fresh.length ? fresh : options;
+      chosen ??= pool.find(option => EXIT.test(option.choice.label)) ?? pool[0]!;
+      repeats.set(chosen.choice.label, (repeats.get(chosen.choice.label) ?? 0) + 1);
+      taken.push(chosen.choice.label.replace(/\s+/g, ' ').slice(0, 90));
+      runner.choose(chosen.index);
+    }
+    if (item.type === 'ui') {
+      const state = game.state;
+      if (item.action === 'vote') {
+        const bill = content.bills.find(candidate => candidate.id === item.arg);
+        if (bill) resolveVote(state, bill, {});
+      } else if (item.arg === 'debt') {
+        applyDebtPolicy(state, 3, 0);
+      } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {
+        const choices = inheritedBudget(content);
+        if (item.arg === 'budget-sign' && state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
+        if (!commitMinistryTotals(state, content, choices, item.arg === 'budget-final')) warnings.push(`${id}: budget not signed`);
+      }
+    }
+  }
+  throw new Error(`Scene ${id} did not finish (at ${runner.currentBeat}); last choices: ${taken.slice(-4).join(' | ')}; counts: ${JSON.stringify([...repeats])}`);
+}
+
+export function runRoute(route: Route): Trace {
+  const game = Game.newGame(content);
+  route.setup?.(game);
+  const picks: Record<string, RegExp[]> = Object.fromEntries(Object.entries(route.picks ?? {}).map(([k, v]) => [k, [...v]]));
+  const steps: Step[] = [];
+  const warnings: string[] = [];
+  const seenAvailable = new Set<string>();
+  for (let turn = 0; turn < 30 && !game.state.ended; turn++) {
+    const at = `${game.state.chapter}.${game.state.turn}`;
+    if (route.until !== undefined && Number(at) > route.until) break;
+    for (let i = 0; i < 80 && !game.state.ended; i++) {
+      const available = game.availableScenes().filter(scene => !game.isLocked(scene));
+      for (const scene of available) seenAvailable.add(scene.id);
+      const optional = available.filter(scene => !matches(route.skip, scene.id));
+      const rank = (id: string) => (route.first?.includes(id) ? route.first.indexOf(id) : 999);
+      optional.sort((a, b) => rank(a.id) - rank(b.id));
+      const next = game.forcedScene()
+        ?? available.find(scene => game.isRequired(scene) && rank(scene.id) < 999)
+        ?? (optional[0] && rank(optional[0].id) < 999 ? optional[0] : undefined)
+        ?? available.find(scene => game.isRequired(scene))
+        ?? optional[0];
+      if (!next) break;
+      const before = snapshot(game);
+      const choices = playScene(game, next.id, route, picks, warnings);
+      steps.push({ at, scene: next.id, choices, changes: diff(before, snapshot(game), route) });
+    }
+    if (game.state.ended) break;
+    const before = snapshot(game);
+    game.endTurn();
+    const changes = diff(before, snapshot(game), route).filter(change => !/^(FC|debt):/.test(change));
+    if (changes.length) steps.push({ at, scene: '(end of turn)', choices: [], changes });
+  }
+  const played = game.state.completedScenes;
+  return { game, steps, warnings, played, missed: [...seenAvailable].filter(id => !played.includes(id)) };
+}
+
+/** Markdown table of a trace, for the writing exchange. */
+export function formatTrace(trace: Trace, only?: (step: Step) => boolean): string {
+  const rows = trace.steps.filter(step => (only ? only(step) : step.changes.length > 0));
+  const lines = ['| Turn | Scene | Choices | State changes |', '|---|---|---|---|'];
+  for (const step of rows) {
+    lines.push(`| ${step.at} | ${step.scene} | ${step.choices.join(' / ') || '—'} | ${step.changes.join('; ') || '—'} |`);
+  }
+  return lines.join('\n');
+}
