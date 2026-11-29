@@ -80,6 +80,20 @@ turn: 3
 
 > `[if: flag.mognagna_booking_record == 'access_restored']` **Amanda Troes:** "At reinspection the public path was clear and the queue was at the operator's gate. The land office filed the photographs with the review."
 
+> `[if: flag.mognagna_title_resolution == 'heard']` **Amanda Troes:** "The crossing boundary was corrected. The registry has sent out the review dates. The proposed sale still has its own file."
+
+> `[if: flag.mognagna_title_resolution == 'registered']` **Amanda Troes:** "The voluntary sale is on the register. The other two files have their old reference numbers."
+
+> `[if: flag.mognagna_title_resolution == 'held' || (flag.mognagna_title && !flag.mognagna_title_resolution)]` **Amanda Troes:** "The three land applications are in the district register. The current map still applies."
+
+> `[if: done.region-mognagna-route && !flag.mognagna_title]` **Amanda Troes:** "The boundary correction that came up at the water meeting still has its filing number. The district is working from the old map."
+
+> `[if: flag.mognagna_title_report == 'review']` **Amanda Troes:** "Justice still owes the estimate for the next docket. I've left the request on the next team's list."
+
+> `[if: flag.mognagna_title_water == 'served']` **Amanda Troes:** "The water office logged the first collection under the confirmed address."
+
+> `[if: flag.mognagna_title_water == 'referred' || flag.mognagna_title_water == 'waiting']` **Amanda Troes:** "The district received the parcel confirmation. The household is still waiting for its first collection date."
+
 > `[if: flag.ibira_tourism_record == 'route_paused']` **Amanda Troes:** "Ibira sent the restricted map and the review date. The conservation office still has to decide when that section can reopen."
 
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."

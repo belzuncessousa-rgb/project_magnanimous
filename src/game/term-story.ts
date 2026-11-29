@@ -93,6 +93,15 @@ export function prepareStoryTurn(state: GameState): void {
     flags.mognagna_coast = 'lease_operating';
   }
   if (flags.mognagna_access_check_due === state.turnIndex) flags.mognagna_booking_record = 'access_restored';
+  if (flags.mognagna_title && !flags.mognagna_title_resolution &&
+      (flags.mognagna_title_due === state.turnIndex ||
+        (flags.mognagna_title_due === undefined && (state.chapter > 7 || (state.chapter === 7 && state.turn >= 3))))) {
+    flags.mognagna_title_resolution = flags.mognagna_title === 'hearings' ? 'heard'
+      : flags.mognagna_title === 'voluntary' ? 'registered' : 'held';
+  }
+  if (flags.mognagna_title_water_due === state.turnIndex && flags.mognagna_title_water === 'referred') {
+    flags.mognagna_title_water = flags.mognagna_route === 'municipal' || flags.mognagna_route === 'state' ? 'served' : 'waiting';
+  }
   if (flags.ibira_visitor_start_due === state.turnIndex) flags.ibira_visitor_trips_confirmed = true;
   if (state.chapter === 6 && state.turn >= 2 && flags.fiscal_payment_instruction === 'revised_terms_requested') {
     flags.fund_deferral_offer ??= scheduledDebtPrincipal(state);
@@ -139,6 +148,10 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'region-mognagna-bookings' && flags.mognagna_booking_record === 'access_notice') {
     flags.mognagna_access_check_due = state.turnIndex + 1;
+  }
+  if (id === 'region-mognagna-land-register' && flags.mognagna_title) flags.mognagna_title_due = state.turnIndex + 2;
+  if (id === 'region-mognagna-title-report' && flags.mognagna_title_water === 'referred') {
+    flags.mognagna_title_water_due = state.turnIndex + 1;
   }
   if (id === 'region-ibira-visitor-plan' && (flags.ibira_tourism === 'managed' || flags.ibira_tourism === 'combined')) {
     flags.ibira_visitor_start_due = state.turnIndex + 1;

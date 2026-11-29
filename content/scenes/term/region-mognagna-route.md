@@ -29,6 +29,8 @@ The clerk looks through the applications. She takes out a request with a receipt
 
 > **Clerk:** “This one came here first. It's still waiting. They were told to take it to the estate office as well.”
 
+The same applicant has filed a boundary correction with the district registrar. The estate's survey puts her plot on its holding. Her household has an older registration for the plot. The registrar has issued a receipt to both sides.
+
 > `[if: flag.constitution.authority == 'state']` **Engineer:** "Porper has signed for drivers and depot staff from the state budget. Under the new clause his office can schedule across municipal boundaries. We can keep the counter here for requests. The handover estimate is 8.0 billion."
 
 1. **"Transfer the route to the public offices."** `[cost: 8 FC]` `[flag: mognagna_route = municipal]`

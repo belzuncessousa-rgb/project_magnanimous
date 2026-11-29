@@ -4,7 +4,7 @@ title: "The Title on the Table"
 kind: briefing
 location: mognagna
 required: false
-when: "done.region-mognagna-route"
+when: "done.region-mognagna-route || (flag.initiative.judicial && done.p2-dry-season)"
 background: president-office
 portraits: []
 chapter: 6
@@ -21,9 +21,11 @@ The district registrar has brought the public copy of the land map. Several parc
 
 > **Estate representative:** “Then the process should be the same for every holding. There are plots on this map where the register is older than the road.”
 
-The justice officer has costed an independent registry team, legal assistance for claimants, and enough hearings to work through the first set of applications. A separate legal review says some transfers could proceed under current law; others would require new authority. The landowners' association has asked to meet the government before a bill is introduced. The affected residents ask whether their claims will stay on the register if Lara leaves the meeting without a decision.
+The justice officer lays out three files. A family at the old crossing has a registration whose boundary differs from the estate map. A second household is asking whether rent receipts can establish title. The third hopes to buy the land it works and wants the estate to sell. The district panel can correct the register under existing law and hear the receipts case. It has no power to order a sale.
 
-The registrar lays a signed application from both parties beside the map. It covers one parcel with surveyed boundaries. The responsible office can register the voluntary transfer under current law once it checks the final signatures.
+> **Justice officer:** "Twelve billion pays for the independent registry team, notices and legal assistance for the first docket. The panel will issue its own findings. Each side can seek review."
+
+The registrar lays a signed application from both parties beside the map. The estate has agreed to sell the third plot at the survey boundary. The responsible office can register it once it verifies both signatures and the payment receipt. The other families have separate files.
 
 1. **"Fund the registry, legal assistance and independent hearings."** `[cost: 12 FC]` `[flag: mognagna_title = hearings]`
    ? The justice officer publishes the offices, process and first filing date.
