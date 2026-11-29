@@ -62,7 +62,7 @@ These walkthroughs specify the intended eight-chapter story. Each row identifies
 | Window | Walkthrough |
 |---|---|
 | 1–7 | Keep a family contact choice and a supported personal follow-up. Give the campaign office a genuine governing record even if Lara leaves some promises and work unfinished. |
-| 8 | Decline to stand in [The nomination](TERM-ENDINGS.md#the-nomination). In the alternate fixture, Lara's registered withdrawal is accepted. Both reach [A last afternoon](TERM-ENDINGS.md#a-last-afternoon), without candidate-only appearances. The effective transfer waits for a confirmed successor and date. |
+| 8 | Decline to stand in [The nomination](TERM-ENDINGS.md#the-nomination), or register and file a withdrawal before the deadline. Both reach [A last afternoon](TERM-ENDINGS.md#a-last-afternoon). Stopping appearances while staying on the ballot instead reaches the candidate count. The effective transfer waits for a confirmed successor and date. |
 | Epilogues | Present a public handover independent of any family reconciliation. Bring Amanda or a relative only when the player's relationship and their own availability support it. |
 
 ## 7. An inquiry ends the term early

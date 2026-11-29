@@ -163,6 +163,25 @@ describe('Route review walks', () => {
     expect(played).not.toContain('term-election');
   });
 
+  it.each([
+    [/file the withdrawal/i, true],
+    [/end the appearances/i, false],
+  ] as const)('distinguishes a withdrawn ballot from a stopped campaign (%s)', (decision, withdrawn) => {
+    const { game, played } = walk('W6 registered candidacy', {
+      picks: {
+        'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
+        'term-campaign': [decision],
+      },
+    });
+    const f = flags(game);
+    expect(f.candidate).toBe('pm');
+    expect(Boolean(f.withdrawn)).toBe(withdrawn);
+    expect(played.includes('term-last-afternoon')).toBe(withdrawn);
+    expect(played.includes('term-election')).toBe(!withdrawn);
+    expect(played.some(id => id.startsWith('term-campaign-'))).toBe(false);
+    expect(f.term_ending === 'handover').toBe(withdrawn);
+  });
+
   it('7. the Avros bargain leads to an inquiry and an early resignation', () => {
     const { game, played } = walk('W7 inquiry → resignation', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
