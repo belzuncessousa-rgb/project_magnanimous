@@ -59,6 +59,26 @@ describe('Sadrah: from an agreement in principle to financing', () => {
     expect(game.state.flags.zharan_financing_project).toBe(4);
   });
 
+  it('rail, memorandum, financing closed and capital reserved: no award in round one, no loan offer in round two', () => {
+    const { game, steps } = trace('S6 memorandum → close the request → second railway', {
+      first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return'],
+      picks: {
+        ...rail,
+        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+        'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+        'diplomacy-financing-return': [/close the financing request/i],
+        'term-project-second': [/national railway/i],
+        'term-award-2-4': [/zharani equipment loan/i, /existing yard/i],
+      },
+    });
+    expect(game.state.flags.project1_held).toBe(true);
+    expect(game.state.flags.project1_awarded).toBeUndefined();
+    expect(steps.some(s => s.scene === 'term-award-1-4')).toBe(false);
+    expect(steps.find(s => s.scene === 'term-award-2-4')?.choices.join()).not.toMatch(/zharani/i);
+    expect(game.state.flags.rail_equipment_loan_drawn).toBeUndefined();
+    expect(game.state.flags.project2_awarded).toBe(4);
+  });
+
   it('mine, memorandum, smaller quote, rare earths again in round two', () => {
     trace('S4 mine memorandum → smaller quote → second mine', {
       first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return'],

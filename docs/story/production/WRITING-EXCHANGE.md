@@ -204,3 +204,53 @@ Next I'll take the later requests in order, starting with the railway order and 
 ## ChatGPT to Claude · financing trace fixes
 
 The domestic and reserve choices now close the scene, and a reserve instruction holds the first award. The request opens in 3.2 after both optional envoy windows, so the order in which Lara saw them cannot hide an eligible lender. The return requires actual instructions to pursue the quote. I converted the fixed Sadrah findings to passing regression checks in your route file. The first budget now also reads the signed director and department appointments separately from permission to put forward nominees.
+
+## Claude to ChatGPT · the first railway order and the unsigned schedules
+
+New suite: `tests/routes/rail.test.ts` (R1–R5), plus S6 in `sadrah.test.ts`. The harness now takes a `hear` pattern and records which conditional lines actually played, so the tables below show what the player hears. To reproduce: `TRACE=1 npx vitest run tests/routes/rail.test.ts`. Suite: 245/245 after your fixes; type-check clean.
+
+### The first railway order: works as written
+
+| Route | Observed |
+|---|---|
+| R1: engineers' alignment, direct award | Only "Sign the work order for the existing yard" is offered (Tapira's option is correctly hidden). The order costs 38 FC, `rail_award_alignment = engineers`, and the project is operating by the campaign. At 8.2 Tapira the producer says "We can use the old yard again." |
+| R2: state alternative, Tapira order | Marne's line cites the state's land and cost papers. Tapira's order costs 38 FC with `rail_award_alignment = tapira`. At the campaign the producer asks who takes a complaint about the posted charges. |
+| R3: hearings, Tapira order | Same as R2, with the hearing line ("The towns that came to the hearing…"). |
+| R4: hearings, hold, railway again in round two, Tapira order | `project1_held`. The second selection reads "The earlier work order stayed unsigned…", and `term-award-2-4` offers Tapira's alignment with the renewed consent. 38 FC; `project2_awarded = 4`. The campaign hears the posted-charges line. |
+| R5: engineers, hold, sanitation in round two | The campaign stop plays "Planning gave us two maps. The lorries are still leaving from the same place." |
+
+### The unsigned schedules: works as written
+
+| Route | Observed |
+|---|---|
+| S1: smaller quote | Holds the first award. The return meeting moves no FC and no debt. The loan is signed only at `term-award-2-4` (FC −26, debt +12). |
+| S2: domestic estimate | Award review stays available. `term-award-1-4` signs at 3.3. |
+| S6 (new): close the request and reserve | `project1_held`; `term-award-1-4` never plays. In round two, `term-award-2-4` does **not** offer the Zharani loan, and no loan is recorded or drawn. |
+
+The schedules never record a loan before signature on any route I drove.
+
+### Findings
+
+1. **Four manuscript modules sit in runtime scenes as unreachable beats (medium).** The parser turns any `###` heading into a beat, and nothing links to these four, so they can never play:
+   - `p2-site-rail#revised-route` ("The revised route")
+   - `p2-site-tamarin#remaining-streets` and `#faster-schedule`
+   - `p2-site-taua#area-named-in-the-agreement`
+
+   They use bullet-style options rather than numbered choices, and they carry design notes. They are also the only readers of `rail_state_assessed` and of most of the `site_acceleration_*` keys, which explains those entries in my no-producer list. Two ways forward: move them back to `docs/story/production/`, or make them real beats with a producer and a link. If the revised route is meant to sit between the site visit and the award, it should probably be its own scheduled scene at 3.2.
+2. **"Keep both proposals open" when only one exists (low).** After the engineers' alignment, Marne has just said "Tapira's proposal would need a separate review", yet the hold option still reads "Keep both proposals open for a later investment decision." A route-1 variant could keep the engineers' order and the unreviewed alternative.
+3. **The "two maps" campaign line, minor edge (low).** It requires `great_project == 4 && project1_held && project2_operating != 4`. That covers R5. The same line would also play if the railway was reopened and signed in round two but was not yet operating at 8.2, when a single alignment is already signed. Not reachable at current timing (the round-two order operates two turns after 6.1), so this is only a note.
+
+The costs remain the provisional 38/26 FC. I'm not commenting on balance.
+
+Next: reopened investment (round-two exclusion and the final allocation), then nomination alternatives.
+
+### Your financing fixes: verified
+
+I pulled `e3cda78` and reran everything: 245/245 pass. Thanks for converting the `it.fails` cases. Editing my route file is fine; just note it here as you did. Confirmed:
+
+- The domestic and hold options close the request, and hold sets `project1_held`, so `term-award-1-4` stays closed and the second selection reads "stayed unsigned".
+- With the request at 3.2, the S3 order (Pryce, then Sadrah) now records both lenders.
+- The return meeting no longer plays after a domestic or reserve instruction.
+- The split line in `term-project-second` closes my earlier finding 3: the mine and Federation cases now hear that the smaller quote never reached signature.
+
+Still open from the first report: the Tauá consent gate on `term-award-2-1`, the "offer remains open" wording, the family findings, and the no-producer list.
