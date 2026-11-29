@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import { content, runRoute, type Route } from './harness';
+import { ceilings, investmentRoute, ledger } from './builders';
+import { Game } from '../../src/game/game';
+import { availableFC, chargeObligation, settleArrears } from '../../src/core/arrears';
+import { budgetCostPerTurn } from '../../src/game/politics';
+import { inheritedBudget } from '../../src/game/term';
+
+const large = { health: 'regular', education: 'regular', planning: 'regular', justice: 'regular' } as const;
+
+describe('Arrears ledger', () => {
+  it('pays from cash and carries only the shortfall, once', () => {
+    const { state } = Game.newGame(content);
+    state.resources.FC = 10;
+    chargeObligation(state, 25, 'departments');
+    expect(state.resources.FC).toBe(0);
+    expect(state.flags.arrears).toBe(15);
+    expect(state.flags['arrears.departments']).toBe(15);
+    expect(availableFC(state)).toBe(-15);
+    chargeObligation(state, 5, 'debt');
+    expect(state.flags.arrears).toBe(20);
+    expect(state.flags.arrears_incurred_total).toBe(20);
+  });
+
+  it('repays only when settlement is instructed, and only from cleared cash', () => {
+    const { state } = Game.newGame(content);
+    Object.assign(state.flags, { arrears: 20, 'arrears.departments': 20 });
+    state.resources.FC = 50;
+    expect(settleArrears(state)).toBe(0);
+    state.flags.arrears_settlement = 'pay';
+    state.resources.FC = 12;
+    expect(settleArrears(state)).toBe(12);
+    expect(state.flags.arrears).toBe(8);
+    expect(state.flags.arrears_repaid_total).toBe(12);
+    expect(state.flags['arrears.departments']).toBeCloseTo(8);
+    state.resources.FC = 0;
+    expect(settleArrears(state)).toBe(0);
+  });
+});
+
+describe('Inherited department charges and deficits in the full term', () => {
+  it('the inherited totals are paid from the first turn', () => {
+    const { rows } = ledger({ until: 1.3 });
+    const inherited = budgetCostPerTurn(content.ministries, inheritedBudget(content));
+    expect(inherited).toBe(23);
+    // FC after 1.1 = opening balance + one turn of net income less the inherited totals
+    const net = rows[1]!.fc - rows[0]!.fc;
+    const expected = rows[0]!.revenue - rows[0]!.fixed - rows[0]!.interest - rows[0]!.principal - inherited;
+    expect(Math.abs(net - expected)).toBeLessThan(2);
+    expect(net).toBeLessThan(rows[0]!.revenue - rows[0]!.fixed - rows[0]!.interest - 15);
+  });
+
+  it('an overspending route builds arrears instead of spending for free, and keeps its signed records', () => {
+    const route: Route = investmentRoute('rail', 'sign', 'water', 'sign', { deals: { term_budget: ceilings.large! }, budget: { first: { ...large } } });
+    const obligations: number[] = [];
+    const { game } = runRoute({
+      ...route,
+      setup: g => {
+        const end = g.endTurn.bind(g);
+        g.endTurn = () => { const owedBefore = Number(g.state.flags.arrears ?? 0); const r = end(); obligations.push(Number(g.state.flags.arrears ?? 0) - owedBefore); return r; };
+      },
+    });
+    const f = game.state.flags;
+    expect(game.state.resources.FC).toBeGreaterThanOrEqual(0);
+    expect(Number(f.arrears ?? 0)).toBeGreaterThan(0);
+    expect(f.arrears).toBeCloseTo(Number(f['arrears.departments'] ?? 0) + Number(f['arrears.debt'] ?? 0) + Number(f['arrears.state'] ?? 0));
+    expect(f.arrears_incurred_total).toBeCloseTo(Number(f.arrears) + Number(f.arrears_repaid_total ?? 0));
+    expect(f.project1_awarded).toBe(4);
+    expect(f['budget.health']).toBe('regular');
+  });
+});

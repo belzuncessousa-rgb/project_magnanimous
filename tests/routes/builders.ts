@@ -1,5 +1,8 @@
 // Route builders shared by several suites (kept out of test files so importing them does not re-run those suites).
-import type { Route } from './harness';
+import { content, runRoute, type Route } from './harness';
+import { debtInterestDue, scheduledDebtPrincipal, taxRevenue } from '../../src/core/turn';
+import { budgetCostPerTurn, currentBudget } from '../../src/game/politics';
+import type { Game } from '../../src/game/game';
 
 // Reopened investment and the final allocation: first project × first award × second selection × second award.
 export const first = { mine: /rare earths/i, rail: /national railway/i, sanitation: /housing and sanitation/i } as const;
@@ -62,5 +65,38 @@ export function tekokuRoute(rep: keyof typeof draft, state: boolean, vote: keyof
       'region-tekoku-office-notice': answers.notice ?? [/submit the/i, /register the federal|sign and issue/i],
     },
   };
+}
+
+
+// Fiscal ledger: the balance and its components at each turn end, and the whip deals that produce each budget ceiling.
+// "Room" at an award window = FC on hand when the award scene opens (3.3 and 6.1).
+export const ceilings: Record<string, Record<string, string>> = {
+  reduced: {},
+  flat: { opp: 'small' },
+  growth: { opp: 'medium-ipi' },
+  large: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' },
+};
+
+export interface Ledger { at: string; fc: number; revenue: number; fixed: number; interest: number; principal: number; ministries: number }
+
+export function ledger(route: Route): { game: Game; rows: Ledger[] } {
+  const rows: Ledger[] = [];
+  const { game } = runRoute({
+    ...route,
+    setup: g => {
+      route.setup?.(g);
+      const end = g.endTurn.bind(g);
+      g.endTurn = () => {
+        const s = g.state;
+        const pop = Object.values(s.regions).reduce((sum, r) => sum + r.population, 0);
+        rows.push({
+          at: `${s.chapter}.${s.turn}`, fc: s.resources.FC, revenue: taxRevenue(s), fixed: pop * s.nation.costPerCapita,
+          interest: debtInterestDue(s), principal: scheduledDebtPrincipal(s), ministries: budgetCostPerTurn(content.ministries, currentBudget(s, content.ministries)),
+        });
+        return end();
+      };
+    },
+  });
+  return { game, rows };
 }
 
