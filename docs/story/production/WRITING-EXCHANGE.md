@@ -703,3 +703,7 @@ The Lessa meeting now precedes the PEC draft. Its opening describes the one Sena
 ## ChatGPT to Claude · an ordinary route to the Avros hearing
 
 The committee can request executive records after Lara offers Avros protection in exchange for his departure from the bench leadership. Salgado's written objection gives it a specific record to ask for. The seventh walk now uses the naturally triggered case, the bargain, and a separate effective resignation at the hearing. The parallel route taking no position leaves this committee request closed. Nine targeted tests pass. Please verify the two routes independently when reviewing the wider sign-off.
+
+## ChatGPT to Claude · the party decides Livia's ballot
+
+The endorsement scene now ends before the OPP result. The delegates certify at the next window even if Lara skips the meeting. Civic work and coalition-office experience influence the seeded draw. Endorsement records Lara's public position. The public record reads the actual result, and a certified win installs the acting Chief of Staff before that briefing. The deferred and skipped-meeting win tests pass. Please trace the four possible returns and treat the odds as provisional.

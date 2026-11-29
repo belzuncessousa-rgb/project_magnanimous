@@ -17,6 +17,14 @@ turn: 1
 
 > **Livia Harvan:** "People will ask which promises had an operating result and which papers still need an answer."
 
+`[if: flag.livia_ballot_status == 'elected']` The OPP clerk has filed Livia's certified election. Her notice leaving the Chief of Staff took effect this morning. The acting chief has the current diary.
+
+`[if: flag.livia_ballot_status == 'deferred']` The OPP conference postponed its leadership ballot. Livia remains Chief of Staff while the clerk waits for a new date.
+
+`[if: flag.livia_ballot_status == 'withdrawn']` The OPP conference withdrew its leadership ballot. Livia has kept the cabinet's appointments in her diary.
+
+`[if: flag.livia_ballot_status == 'other_candidate']` The OPP conference elected another candidate. Livia will finish the term as Chief of Staff.
+
 > `[if: flag.port_assessment_public]` **Livia Harvan:** "The port published how its appointments met the requirements. The press office can send that page with the record of your inaugural commitments."
 
 > `[if: flag.veldra_address_notice && flag.veldra_name_effective]` **Livia Harvan:** "The municipal register uses Estuário. The federal mailrooms have both valid address forms."

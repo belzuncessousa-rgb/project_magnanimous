@@ -992,11 +992,26 @@ describe('first term', () => {
 
   it('keeps Lara’s choice of endorsement on the way to Livia’s conference result', () => {
     const game = Game.newGame(content);
-    game.state.flags.opp_ballot_result = 'deferred';
+    game.state.flags['roll.opp_leadership'] = 0.18;
+    game.state.flags.civic_right_in_force = true;
     scene(game, 'party-livia-conference', /you have my public support/i);
     expect(game.state.flags.livia_opp_endorsement).toBe(true);
+    expect(game.state.flags.livia_ballot_status).toBeUndefined();
+    game.state.chapter = 8;
+    game.startTurn();
     expect(game.state.flags.livia_ballot_status).toBe('deferred');
     expect(game.state.flags.livia_departure_signed).toBeUndefined();
+  });
+
+  it('certifies Livia’s win even if Lara skips the optional conference', () => {
+    const game = Game.newGame(content);
+    game.state.flags['roll.opp_leadership'] = 0.35;
+    game.state.flags['initiative.coalition_office'] = true;
+    game.state.chapter = 8;
+    game.startTurn();
+    expect(game.state.flags.livia_ballot_status).toBe('elected');
+    expect(game.state.flags.opp_party_leader).toBe('livia');
+    expect(game.state.flags.acting_chief_of_staff).toBe(true);
   });
 
   it.each([

@@ -44,6 +44,20 @@ export function prepareStoryTurn(state: GameState): void {
     flags.mother_opening_visit ??= state.completedScenes.includes('p1-tamarin') ? 'kept' : 'missed';
   }
   if (flags.livia_departure_due === state.turnIndex) flags.acting_chief_of_staff = true;
+  const liviaCivicRecord = flags.civic_pilot_operating || flags.civic_right_in_force;
+  if (state.chapter >= 8 && !flags.livia_ballot_status && (state.actors.opp?.seats ?? 0) > 0 &&
+      (liviaCivicRecord || flags['initiative.coalition_office'] || flags.opp_livia_constituency)) {
+    const roll = storyRoll(state, 'opp_leadership');
+    const support = (liviaCivicRecord ? 0.2 : 0) + (flags['initiative.coalition_office'] ? 0.2 : 0);
+    flags.opp_ballot_result ??= roll < 0.1 ? 'withdrawn' : roll < 0.25 ? 'deferred' : roll < 0.45 + support ? 'livia' : 'other_candidate';
+    flags.livia_ballot_status = flags.opp_ballot_result === 'livia' ? 'elected' : flags.opp_ballot_result;
+    if (flags.opp_ballot_result === 'livia') {
+      flags.opp_party_leader = 'livia';
+      flags.livia_departure_signed = true;
+      flags.livia_departure_due = state.turnIndex;
+      flags.acting_chief_of_staff = true;
+    }
+  }
   if (flags.archive_military_release_due === state.turnIndex) {
     flags.archive_military_registers_open = true;
     flags.voss_resigned = true;
