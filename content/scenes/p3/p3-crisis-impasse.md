@@ -9,7 +9,7 @@ portraits: [mertens, livia, lessa]
 background: congress-gallery
 ---
 
-⚙️ Crisis (content/crises.json `impasse`): the representation impasse. If the reform failed (or Lessa was refused), Lessa's bloc obstructs Congress; if the reform passed, the losers (PM deputies from Mognagna and Ibira, the OPP) obstruct its ratification. Routed by reform_result. Sets impasse_outcome.
+⚙️ Crisis (content/crises.json `impasse`): the representation impasse. If the term's representation proposal was rejected or displaced, Lessa's bloc obstructs Congress; if a redistribution took effect (constitution.representation population or output), the losers (PM deputies from Mognagna and Ibira, the OPP) obstruct it. Routed by constitution.representation. Sets impasse_outcome.
 
 ## opening
 
@@ -17,8 +17,8 @@ In October, Congress stops working. Every vote is delayed by procedural motions,
 
 Mertens comes to see you with Livia.
 
-1. **Hear the situation** `[show if: !(flag.reform_result == 1 || flag.reform_result == 2)]` `→ blocked`
-2. **Hear the situation** `[show if: flag.reform_result == 1 || flag.reform_result == 2]` `→ backlash`
+1. **Hear the situation** `[show if: !(flag.constitution.representation == 'population' || flag.constitution.representation == 'output')]` `→ blocked`
+2. **Hear the situation** `[show if: flag.constitution.representation == 'population' || flag.constitution.representation == 'output']` `→ backlash`
 
 ## blocked
 

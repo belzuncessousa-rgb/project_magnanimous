@@ -22,6 +22,8 @@ export interface Route {
   until?: number;
   /** prose lines (speaker: text) to record when shown, for checking conditional lines */
   hear?: RegExp;
+  /** whip deals struck in the vote screen, per bill: { billId: { partyId: dealId } } (default: none) */
+  deals?: Record<string, Record<string, string>>;
 }
 
 export interface Step {
@@ -103,7 +105,7 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
       const state = game.state;
       if (item.action === 'vote') {
         const bill = content.bills.find(candidate => candidate.id === item.arg);
-        if (bill) resolveVote(state, bill, {});
+        if (bill) resolveVote(state, bill, route.deals?.[bill.id] ?? {});
       } else if (item.arg === 'debt') {
         applyDebtPolicy(state, 3, 0);
       } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {

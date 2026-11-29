@@ -75,7 +75,7 @@
     "scene": "p3-crisis-impasse",
     "threshold": 7,
     "from_chapter": 3,
-    "note": "Representation impasse. Either Lessa's bloc obstructs (reform failed / refused) or the losers obstruct (reform passed). The decentralisation substitute defuses it.",
+    "note": "Representation impasse, read from the term's constitutional vote (4.1). Lessa's bloc obstructs when the representation proposal is rejected or displaced (motion failed, package with redistribution failed, government kept equal seats or let the rules stand without hearing the motion); the losers obstruct when a redistribution takes effect. Enacted state authority relieves it. Calibration (provisional, Claude 2026-11-29): rejected +5, displaced +4 (fires only with other friction, e.g. port terms refused or deferred), backlash +4.5, state authority -3; replaces the retired p2-reform-vote terms.",
     "signals": [
       {
         "at": 0.6,
@@ -84,19 +84,19 @@
     ],
     "pressure": [
       {
-        "expr": "flag.reform_failed",
+        "expr": "flag.vote.term_lessa == 'failed' || (flag.vote.term_pec == 'failed' && (flag.pec_representation == 'population' || flag.pec_representation == 'output'))",
+        "weight": 5
+      },
+      {
+        "expr": "(flag.pec_withdrawn && !flag.vote.term_lessa) || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'equal')",
         "weight": 4
       },
       {
-        "expr": "flag.reform_result == 1",
-        "weight": 3
+        "expr": "flag.constitution.representation == 'population' || flag.constitution.representation == 'output'",
+        "weight": 4.5
       },
       {
-        "expr": "flag.reform_result == 2",
-        "weight": 2
-      },
-      {
-        "expr": "flag.reform_result == 4 || flag.reform_result == 5",
+        "expr": "flag.constitution.authority == 'state'",
         "weight": -3
       },
       {

@@ -3,7 +3,7 @@ id: c2t3-ledger-vote-watered
 paper: ledger
 chapter: 2
 turn: 3
-when: "flag.reform_result == 2"
+when: "(flag.vote.term_lessa == 'watered' || (flag.vote.term_pec == 'watered' && (flag.pec_representation == 'population' || flag.pec_representation == 'output')))"
 priority: 1
 ---
 

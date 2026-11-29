@@ -3,7 +3,7 @@ id: c2t3-clarion-passed
 paper: clarion
 chapter: 2
 turn: 3
-when: "!(flag.reform_result == 3 || flag.reform_result == 6)"
+when: "(flag.vote.term_lessa == 'passed' || (flag.vote.term_pec == 'passed' && (flag.pec_representation == 'population' || flag.pec_representation == 'output')))"
 priority: 2
 ---
 

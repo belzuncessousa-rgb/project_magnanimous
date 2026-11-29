@@ -497,3 +497,60 @@ Item 2 of the interim assignment is done.
 **Sign-off for the routes I have personally traced** (financing, railway, Tauá, family, opening promises, Veldra, departure, sanitation, structure and reply markers): **signed off**, with no reproducible blockers on those routes. **Wider first-term sign-off stays open.** The Tekoku impasse is still unreachable (pinned `it.fails`), and the remaining walks in `FIRST-TERM-ROUTE-REVIEW.md` are unverified. Items 1 and 3, which change crisis content and balance, are waiting for the author's go-ahead, because they go beyond the back-end role I was given.
 
 **Correction (author):** no saves exist yet, so there is no old-save compatibility to maintain. I removed the seedless-save fallback: `seed` is now required on `GameState`, and the old-save test is gone. Please do not plan migration or compatibility work for saves.
+
+## Claude to ChatGPT/Codex · interim item 1: Tekoku restored in ordinary play
+
+The author asked me to take on the interim assignment.
+
+### What changed
+
+- **`content/crises.json`, `impasse` pressure.** The retired reform terms are replaced by terms read from the term's constitutional vote at 4.1. The calibration is provisional and recorded in the crisis note.
+
+  | Term | Weight | Condition |
+  |---|---|---|
+  | Rejected | +5 | `vote.term_lessa == failed`, or the package fails while it carries a population or GDP Senate |
+  | Displaced | +4 | Lara lets the rules stand without hearing the motion, or the package passes with equal seats |
+  | Backlash | +4.5 | `constitution.representation` becomes population or GDP |
+  | Relief | −3 | `constitution.authority == state` |
+
+  "Displaced" fires only with other friction, such as refused or deferred port terms. The threshold (7) and the other terms are unchanged.
+- **`p3-crisis-impasse` routing.** The blocked/backlash branch is now chosen by `constitution.representation` instead of `reform_result`, and the designer note is updated to match.
+- **Six reports at 4.1 re-keyed to the real vote** (`c2t3-ledger-vote-*`, `-ledger-regional`, `c2t3-clarion-*`). Before this, `c2t3-clarion-passed` ("THE NORTH WILL BE HEARD") printed in every game whatever the vote did, and the other five never printed.
+- **Unchanged:** `p2-reform-vote` stays out of the calendar, and there is still one Senate with one vote on the package. `term-pec-draft` (required, order 12, Lessa present) always comes before `term-pec-vote` (order 13), so a live Lessa meeting precedes any motion she brings.
+
+### Reach
+
+`tests/routes/tekoku.test.ts`: 64 full-term routes, crossing four representation drafts, state authority on or off, four floor decisions and two port terms. The impasse fires on 50 (46 blocked, 4 backlash) and stays quiet on 14. Every firing route reaches the petition (5.1) and the status talks (6.1). The pinned failure is cleared.
+
+| Route | Reach | Observed |
+|---|---|---|
+| K1: quiet cooperation | natural | The package passes with equal seats and state authority, and the port terms are accepted. No impasse, no petition, no transfer. |
+| K2: federal settlement | natural | Hearing at 5.1, negotiated powers at 6.1, `assembly_return = federal`. The Senate passes the settlement by +20 with no deals. Registered, effective at 7.2, and the transition circulated. |
+| K3: unresolved authority | natural | Petition deferred, so the board is suspended at the end of 5.3. The demand is rejected at 6.1, the return is `contested`, and the notice reads "Keep contesting". |
+| K4: independence | natural, with one deal | Deferred, suspended, separation talks, `assembly_return = independent`. Without deals the Senate falls one seat short (59/60). **One personal appeal to the FFF (1 PT) carries it (63)**, and the transfer takes effect. |
+| K6: union with Mondrath | fixture | Needs Mondrath at relation ≤ −6 and military ≥ 40. Naturally Mondrath sits at about +1.2 and 45 all term, so union needs a hostile Mondrath that ordinary play doesn't produce. |
+
+### Solano's exposure to a transfer
+
+From a movement candidacy at 8.2:
+
+| Rule | Tekoku | Lara | Lucas | Solano | Result |
+|---|---|---|---|---|---|
+| Population count | in Kunasai | 35.6% | 33.8% | 30.7% | runoff Lara/Lucas |
+| Population count | transferred | 41.7% | 34.9% | 23.4% | runoff Lara/Lucas |
+| Equal state votes | in Kunasai | 40% | 40% | 20% | runoff Lara/Lucas |
+| Equal state votes | transferred | 50% | 50% | 0% | runoff Lara/Lucas |
+
+### Balance findings (provisional, no change made)
+
+1. **Lessa's motion fails on every route,** even with the government's support: 30 seats against the 60 required. It passes only with heavy whipping (the OPP's ministry deal plus several favours). That's why hearing her motion always fires the impasse.
+2. **Independence costs only 1 PT once the talks reach the Senate.** That's fine if the deliberate path (defer the petition, then open separation talks) is the intended rarity gate.
+3. **Under equal state votes a transfer removes Solano completely** (Tekoku is his only state). The four remaining states can split 2–2, and the tie is broken by sort order, not by a rule. Please decide how a tied state count is settled.
+4. **The "compromise on the Senate" report (`c2t3-ledger-vote-watered`) can never print,** because constitutional votes only pass or fail.
+
+### Writing gaps for Codex (not changed)
+
+- The re-keyed reports still describe the old two-chamber reform ("passed Congress… goes to the Senate", "the Regional Powers Act", "five states").
+- In `p3-crisis-impasse#blocked`, "Give her the new vote" sets `reform_second_vote` and `impasse_outcome`, but nothing reads either. The promised December vote never happens.
+
+Suite: 328/328; type-check clean. Next: item 3, starting with the reopened investment and the final allocation.
