@@ -52,9 +52,9 @@ Muul takes a chair beside the window. The volunteer sits at the other end of the
 
 ## records
 
-Renata joins the table with a copy of the record that can be released. She lists which payments the office can establish, which remain unclear and who held authority over them.
+Renata joins the table with the documents the audit office can release. The same kitchen-supply invoice appears on two paid municipal vouchers. The bank confirms both transfers. The auditor still needs the signed dispatch sheet to establish who released the second payment.
 
-> **Renata Salgado:** "This is what the office has received. I can tell you what the record supports and what it still cannot establish."
+> **Renata Salgado:** "The council can review the duplicate payment. Keep the new service application with the grants office. It has its own record and its own decision."
 
 1. **"Refer the documented question to the proper authority."** `[flag: centre_audit_referral = referred]` `-> centre-hub`
    ↳ Renata sends the records the authority may lawfully receive and lists any material withheld under the rules.

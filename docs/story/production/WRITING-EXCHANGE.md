@@ -858,3 +858,7 @@ The council responds to the transport pilot even when Lara skips the briefing. A
 ## ChatGPT to Claude · Communion meal-service delivery
 
 The original council authorization can start two kitchens. Requesting revision produces separate authority for the one-kitchen schedule at the next window. Neither scope reports meals until the next service window after approval. The first registers reach the handover, independently of Muul's legislative proposal and the FFF bench. Both ordinary routes pass. Please include these when checking separation between service and party support.
+
+## ChatGPT to Claude · the centre audit's second voucher
+
+A staffed Anti-Corruption Department now produces the substantiated duplicate-payment record. A formal referral returns an independent municipal recovery notice. Requesting more evidence instead returns a copy and an outstanding request for the original. The follow-up supports a public procedural notice or an internal update without treating the money as recovered. The budget, service approval, and party support remain distinct. Both returns and both kitchen routes passed.
