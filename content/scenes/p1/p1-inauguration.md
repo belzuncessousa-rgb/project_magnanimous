@@ -75,6 +75,8 @@ You step out into the sun. The crowd filling Plateau Square starts cheering. It 
    ↳ > "And that growth will bring opportunity to every worker."
 3. **"We will bring real change for the true powerhouse of this country: the people!"** `[flag: promised_power = true]`
    ↳ > "This is our country, and everyone who works in it should share in what it produces."
+4. **"Public appointments will be made on merit."** `[flag: promised_integrity = true]`
+   ↳ > "When we name someone to serve the public, we will show the qualifications on which we made the decision."
 
 ## address | The Address
 

@@ -99,10 +99,10 @@ Amanda rubs the crease out of an envelope with her thumb. Outside, the guard bri
 
 ## family-call
 
-`[if: done.p2-celia || flag.mother_visits_promised]` Your phone lights up. Celia has sent a message asking whether you can speak next time you have an afternoon free.
+`[if: done.p2-celia || flag.mother_opening_visit]` Your phone lights up. Celia has sent a message asking whether you can speak next time you have an afternoon free.
 
-1. **"Tell her I'll call when the offices reopen."** `[show if: done.p2-celia || flag.mother_visits_promised]` `[flag: celia_call_status = 1]` `→ END`
+1. **"Tell her I'll call when the offices reopen."** `[show if: done.p2-celia || flag.mother_opening_visit]` `[flag: celia_call_status = 1]` `→ END`
    ? She writes back that she will keep the telephone nearby after lunch.
-2. **"Leave the phone on the table."** `[show if: done.p2-celia || flag.mother_visits_promised]` `→ END`
+2. **"Leave the phone on the table."** `[show if: done.p2-celia || flag.mother_opening_visit]` `→ END`
 
 → END
