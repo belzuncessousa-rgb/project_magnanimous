@@ -16,7 +16,13 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
-  if (!flags.term_ending && flags.rail_export_dispatch_due === state.turnIndex) flags.rail_export_dispatched = true;
+  if (flags.rail_export_order === 'reserved' || flags.rail_export_order === 'shared') {
+    flags.rail_export_suspended = Boolean(flags.strike_unresolved && !flags.rail_export_port_clearance);
+    if (!flags.term_ending && !flags.rail_export_suspended && typeof flags.rail_export_dispatch_due === 'number' &&
+        flags.rail_export_dispatch_due <= state.turnIndex) {
+      flags.rail_export_dispatched = true;
+    }
+  }
   if (!flags.term_ending) exportTurn(state);
   if (state.chapter >= 2) flags.personal_balance ??= 6;
   if (flags.personal_sale_due === state.turnIndex && !flags.personal_sale_received) {

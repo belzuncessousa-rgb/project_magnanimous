@@ -16,6 +16,28 @@ function trace(name: string, route: Route) {
 const rail = { 'p1-great-project': [/national railway/i] };
 
 describe('Sadrah: from an agreement in principle to financing', () => {
+  it.each([
+    [/register the shared window/i, true],
+    [/wait for a berth/i, false],
+  ] as const)('keeps loads off the export tally until the port clears them (%s)', (choice, cleared) => {
+    const { game, steps } = runRoute({
+      setup: game => {
+        game.state.chapter = 5;
+        game.state.flags.project1_operating = 4;
+        game.state.flags.rail_equipment_loan_drawn = true;
+        game.state.flags.strike_unresolved = true;
+      },
+      picks: {
+        'term-export-order': [/sign the zharani order/i],
+        'term-export-port-clearance': [choice],
+      },
+    });
+    expect(steps.some(step => step.scene === 'term-export-port-clearance')).toBe(true);
+    expect(Boolean(game.state.flags.rail_export_dispatched)).toBe(cleared);
+    expect(Number(game.state.flags.export_turns ?? 0) > 0).toBe(cleared);
+    expect(game.state.flags.rail_export_suspended).toBe(!cleared);
+  });
+
   it('draws the early equipment loan at award and ships only after the yard opens', () => {
     const { game, steps } = runRoute({
       first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order'],
@@ -25,6 +47,7 @@ describe('Sadrah: from an agreement in principle to financing', () => {
         'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
         'diplomacy-financing-return': [/equipment-only offer/i],
         'term-award-1-4': [/existing yard with the zharani/i],
+        'p3-crisis-strikes': [/i'll decree what the treasury can pay/i],
         'term-export-order': [/sign the zharani order/i],
         'term-export-dispatch': [/keep the reserved export schedule/i],
       },
@@ -51,6 +74,7 @@ describe('Sadrah: from an agreement in principle to financing', () => {
         'diplomacy-financing-return': [/smaller foreign quote/i],
         'term-project-second': [/national railway/i],
         'term-award-2-4': [/zharani equipment loan/i],
+        'p3-crisis-strikes': [/i'll decree what the treasury can pay/i],
         'term-export-order': [/sign the zharani order/i],
         'term-export-dispatch': [/accept one shared departure/i],
       },

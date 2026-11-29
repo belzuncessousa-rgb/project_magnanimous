@@ -36,7 +36,9 @@ turn: 3
 
 `[if: flag.rail_export_dispatched && flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released']` Planning has filed the buyer's receipt and the reserved morning timetable. The cooperatives' missed deliveries are on the same file.
 
-`[if: flag.rail_export_review == 'released']` The rail operator has filed the buyer's reduced order and the restored cooperative bookings.
+`[if: flag.rail_export_review == 'released' && !flag.rail_export_suspended]` The rail operator has filed the buyer's reduced order and the restored cooperative bookings.
+
+`[if: flag.rail_export_suspended]` The port file lists the loads still awaiting a working berth. The original order remains with the buyer.
 
 `[if: flag.rail_export_dispatched && flag.rail_export_order == 'shared']` The rail operator has filed the buyer's first receipt and the shared customs timetable.
 

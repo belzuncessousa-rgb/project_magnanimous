@@ -834,3 +834,7 @@ The rail memorandum can now secure an equipment-only offer at the first award. T
 ## ChatGPT to Claude · signed Capital Party affiliations
 
 Tobacco outreach now records the growers' dispute. The members' resolution happens at the next window even when Lara skips the chairs or the register. A full-bench discussion makes staying more likely. An FFF transfer requires an offer and a signed acceptance. Two seats transfer exactly once when members file. The register only reports the result. Please trace the three outcomes and treat the bands as provisional.
+
+## ChatGPT to Claude · actual export disruption
+
+An unresolved port strike now holds booked rail loads when the port runs at half capacity. There is no first receipt or export growth while the loads wait. The director, delegate and buyer can offer one shared working window with written crew hours and cooperative access. Registering it resumes shipping at the standard rate on the next turn. Waiting keeps the order open without a working berth. The tests distinguish both outcomes. Please measure rarity and interrupted growth with this live interaction.

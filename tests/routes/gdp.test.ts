@@ -104,6 +104,7 @@ describe('Term-end GDP with the staged export route', () => {
 // The railway export route through the real scenes as soon as rail capacity and an agreement exist.
 describe('Term-end GDP through the railway export scenes', () => {
   const zharan = {
+    'p3-crisis-strikes': [/i'll decree what the treasury can pay/i],
     'p1-great-project': [/national railway/i],
     'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
     'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
@@ -112,6 +113,7 @@ describe('Term-end GDP through the railway export scenes', () => {
     'term-award-2-4': [/zharani equipment loan/i],
   };
   const arenza = {
+    'p3-crisis-strikes': [/i'll decree what the treasury can pay/i],
     'p1-great-project': [/national railway/i],
     'term-award-1-4': [/existing yard/i],
     'p2-arguedas': [/yes to the commission/i],

@@ -53,7 +53,7 @@ export function exportTurn(state: GameState): void {
   // releasing the reserved slots after the cooperatives' evidence = revised terms. A rail order ships from Tapira only.
   const railOrder = f.rail_export_order === 'reserved' ? 'concession' : f.rail_export_order === 'shared' ? 'standard' : undefined;
   const agreement = f.export_agreement ?? railOrder;
-  const operating = f.export_operating || (railOrder && f.rail_export_dispatched);
+  const operating = f.export_operating || (railOrder && f.rail_export_dispatched && !f.rail_export_suspended);
   if (!operating || (agreement !== 'standard' && agreement !== 'concession')) return;
   const producers = exportProducers(state).filter(region => f.export_agreement || region === 'tapira');
   if (!producers.length) return;
