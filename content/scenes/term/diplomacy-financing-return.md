@@ -8,7 +8,7 @@ background: president-office
 portraits: [fontes, marne]
 chapter: 3
 turn: 2
-when: "(flag.pryce_financing_project == flag.great_project || flag.zharan_financing_project == flag.great_project) && flag.great_project >= 1 && !flag.project1_awarded && !flag.project1_held"
+when: "(flag.pryce_financing_project == flag.great_project || flag.zharan_financing_project == flag.great_project) && flag.great_project >= 1 && !flag.project1_awarded && !flag.project1_held && (!flag.project_financing_instruction || flag.project_financing_instruction == 'request')"
 ---
 
 ## opening

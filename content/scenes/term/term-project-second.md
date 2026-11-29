@@ -18,7 +18,9 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > **Tobias Marne:** "We can give an office a priority today. The work order comes when the price, access and financing are settled."
 
-> `[if: flag.project1_held && flag.project_financing_followup == 'smaller_quote']` **Alexander Fontes:** "If you reopen the appraisal today, we'll bring the domestic estimate and any signed offer that came back for the smaller order."
+> `[if: flag.project1_held && flag.project_financing_followup == 'smaller_quote' && flag.zharan_financing_project == 4]` **Alexander Fontes:** "If you reopen the railway, we'll bring the domestic estimate and the bank's signed offer for the smaller equipment order."
+
+> `[if: flag.project1_held && flag.project_financing_followup == 'smaller_quote' && flag.zharan_financing_project != 4]` **Alexander Fontes:** "The lender's smaller quote never reached signature. If you reopen the appraisal, we'll bring the domestic estimate."
 
 > `[if: flag.project1_held && flag.project_financing_followup != 'smaller_quote']` **Alexander Fontes:** "The earlier work order stayed unsigned. You can put that appraisal back on the list without paying for any work we didn't order."
 

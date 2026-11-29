@@ -45,8 +45,8 @@ describe('Sadrah: from an agreement in principle to financing', () => {
     expect(game.state.flags.project1_awarded).toBe(4);
   });
 
-  it('the Pryce meeting and the financing request before Sadrah', () => {
-    trace('S3 Pryce and request before Sadrah', {
+  it('lets Lara approach both lenders after meeting Pryce first', () => {
+    const { game } = trace('S3 Pryce first, then request both offers', {
       first: ['p2-pryce', 'diplomacy-financing-request', 'p2-sadrah', 'diplomacy-financing-return'],
       picks: {
         ...rail,
@@ -55,6 +55,8 @@ describe('Sadrah: from an agreement in principle to financing', () => {
       },
       until: 6.3,
     });
+    expect(game.state.flags.pryce_financing_project).toBe(4);
+    expect(game.state.flags.zharan_financing_project).toBe(4);
   });
 
   it('mine, memorandum, smaller quote, rare earths again in round two', () => {
@@ -73,30 +75,18 @@ describe('Sadrah: from an agreement in principle to financing', () => {
 
 });
 
-// Known findings, reported in WRITING-EXCHANGE.md. Each test fails today; when the scene is fixed it starts passing and `it.fails` must be dropped.
-describe('Sadrah findings', () => {
-  it.fails.each([/domestic estimate/i, /hold the financing decision/i])('the financing request can end after %s (declined envoy, no Pryce)', (choice) => {
-    trace('S5 declined at the envoy meeting', {
+describe('Sadrah regressions', () => {
+  it.each([[/domestic estimate/i, 'domestic'], [/hold the financing decision/i, 'reserve']])('the financing request can end after %s (declined envoy, no Pryce)', (choice, instruction) => {
+    const { game } = trace('S5 declined at the envoy meeting', {
       first: ['p2-sadrah', 'diplomacy-financing-request'],
       picks: {
         ...rail,
         'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /finance this itself/i],
         'diplomacy-financing-request': [choice],
       },
-      until: 3.1,
-    });
-  });
-
-  it.fails('meeting Pryce and opening the request before Sadrah still lets Lara ask for Zharan terms', () => {
-    const { game } = trace('S3b order check', {
-      first: ['p2-pryce', 'diplomacy-financing-request', 'p2-sadrah'],
-      picks: {
-        ...rail,
-        'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
-        'diplomacy-financing-request': [/complete offer/i, /pryce for the federation/i, /treasury follow up/i],
-      },
       until: 3.3,
     });
-    expect(game.state.flags.zharan_financing_project).toBe(4);
+    expect(game.state.flags.project_financing_instruction).toBe(instruction);
+    expect(game.state.flags.zharan_financing_project).toBeUndefined();
   });
 });

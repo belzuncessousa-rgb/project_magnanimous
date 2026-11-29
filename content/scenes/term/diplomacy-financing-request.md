@@ -7,7 +7,7 @@ required: false
 background: president-office
 portraits: [fontes, marne, aroun]
 chapter: 3
-turn: 1
+turn: 2
 when: "flag.great_project >= 1 && (done.p2-pryce || done.p2-sadrah) && !flag.project1_awarded && !flag.project1_held"
 ---
 
@@ -19,11 +19,11 @@ Fontes puts the domestic estimate under a paperweight. Beside it lies the record
 
 > `[if: flag.zharan_financing]` **Celeste Aroun:** "Sadrah promised a memorandum. I'll ask which orders their bank would actually finance and whether its supplier requirement can be priced separately."
 
-1. **"Ask for a complete offer."** `→ lenders`
-2. **"Work from the domestic estimate."** `[flag: project_financing_instruction = domestic]`
+1. **"Ask for a complete offer."** `[show if: done.p2-pryce || (done.p2-sadrah && (flag.zharan_financing || flag.zharan_financing_studied))]` `→ lenders`
+2. **"Work from the domestic estimate."** `[flag: project_financing_instruction = domestic]` `→ END`
    ? > **Alexander Fontes:** "I'll ask Marne for the work we can support from existing authority. If the first section is too expensive, he'll bring back a smaller one."
-3. **"Hold the financing decision."** `[flag: project_financing_instruction = reserve]`
-   ? > **Tobias Marne:** "I'll keep the estimate open. Sign the work order only after you've settled its funding."
+3. **"Hold the financing decision and this round's award."** `[flag: project_financing_instruction = reserve]` `[flag: project1_held = true]` `→ END`
+   ? > **Tobias Marne:** "I'll keep the estimate open for the next investment review."
 
 ## lenders
 
