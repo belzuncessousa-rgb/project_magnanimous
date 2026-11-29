@@ -1,6 +1,7 @@
 import type { GameState } from '../core/types';
 import { applyEffect } from '../core/effects';
 import { storyRoll } from '../core/rng';
+import { exportTurn } from './exports';
 import { scheduledDebtPrincipal } from '../core/turn';
 import type { Scene, Prose } from '../scene/types';
 
@@ -15,6 +16,7 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  exportTurn(state);
   if (state.chapter >= 2) flags.personal_balance ??= 6;
   if (flags.personal_sale_due === state.turnIndex && !flags.personal_sale_received) {
     flags.personal_balance = Number(flags.personal_balance ?? 0) + 8;

@@ -53,3 +53,50 @@ describe('Term-end GDP distribution', () => {
     expect(samples.length).toBeGreaterThan(50);
   });
 });
+
+// The staged export route (src/game/exports.ts). Until the agreement, order and terms scenes exist, these fixtures set
+// their flags at plausible points: agreement and signed order at 5.1 (shipping from 5.2), terms decision at 7.1,
+// and a two-turn disruption of the producer in Chapter 6.
+type Agreement = 'none' | 'standard' | 'concession';
+function exportFixture(agreement: Agreement, terms: 'retained' | 'revised', disrupted: boolean): Route['setup'] {
+  return g => {
+    const start = g.startTurn.bind(g);
+    g.startTurn = () => {
+      const s = g.state, f = s.flags, at = `${s.chapter}.${s.turn}`;
+      if (agreement !== 'none' && at === '5.1') Object.assign(f, { export_agreement: agreement, export_order: 'signed' });
+      if (at === '7.1' && agreement === 'concession' && terms === 'revised') f.export_terms = 'revised';
+      for (const region of ['tapira', 'ibira']) {
+        if (disrupted && s.chapter === 6 && s.turn <= 2) f['export_disrupted.' + region] = true;
+        else delete f['export_disrupted.' + region];
+      }
+      return start();
+    };
+  };
+}
+
+describe('Term-end GDP with the staged export route', () => {
+  it('distribution across capacity, agreement, terms and disruption', () => {
+    const projects = [['rail', 'mine'], ['mine', 'rail'], ['rail', 'river'], ['rail', 'none'], ['mine', 'none'], ['sanitation', 'water'], ['sanitation', 'rail']] as const;
+    const samples: (Sample & { exportTurns: number })[] = [];
+    for (const [p1, p2] of projects)
+      for (const agreement of ['none', 'standard', 'concession'] as const)
+        for (const terms of agreement === 'concession' ? (['retained', 'revised'] as const) : (['retained'] as const))
+          for (const disrupted of agreement === 'none' ? [false] : [false, true]) {
+            let turns = 0;
+            const route = investmentRoute(p1, 'sign', p2, 'sign', { deals: { term_budget: { opp: 'medium-ipi' } } });
+            const base = exportFixture(agreement, terms, disrupted);
+            const s = measure(`${p1} → ${p2}, ${agreement}${agreement === 'concession' ? ` (${terms})` : ''}${disrupted ? ', disrupted' : ''}`, { ...route, setup: g => { base?.(g); const end = g.endTurn.bind(g); g.endTurn = () => { turns = Number(g.state.flags.export_turns ?? 0); return end(); }; } });
+            samples.push({ ...s, exportTurns: turns });
+          }
+    samples.sort((a, b) => b.growth - a.growth);
+    if (process.env.TRACE) {
+      const f = (x: number) => `${(100 * x).toFixed(1)}%`;
+      console.log('| Route | GDP growth | Δ living conditions | approval | export turns |\n|---|---|---|---|---|');
+      for (const s of samples) console.log(`| ${s.name} | ${f(s.growth)} | ${s.col.toFixed(1)} | ${s.approval.toFixed(1)} | ${s.exportTurns} |`);
+    }
+    const best = samples[0]!;
+    expect(best.name).toMatch(/concession \(retained\)/);
+    // service-first routes are untouched by the export channel
+    expect(samples.filter(s => s.name.startsWith('sanitation → water')).map(s => s.growth.toFixed(4)).every((g, _, a) => g === a[0])).toBe(true);
+  });
+});
