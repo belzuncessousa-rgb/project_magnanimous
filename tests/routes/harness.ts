@@ -20,6 +20,8 @@ export interface Route {
   setup?: (game: Game) => void;
   /** last chapter.turn to play, e.g. 3.3; default plays to the end of the term */
   until?: number;
+  /** prose lines (speaker: text) to record when shown, for checking conditional lines */
+  hear?: RegExp;
 }
 
 export interface Step {
@@ -27,6 +29,7 @@ export interface Step {
   scene: string;
   choices: string[];
   changes: string[];
+  heard: string[];
 }
 
 export interface Trace {
@@ -61,12 +64,16 @@ function diff(before: Record<string, unknown>, after: Record<string, unknown>, r
   return out;
 }
 
-function playScene(game: Game, id: string, route: Route, picks: Record<string, RegExp[]>, warnings: string[]): string[] {
+function playScene(game: Game, id: string, route: Route, picks: Record<string, RegExp[]>, warnings: string[], heard: string[] = []): string[] {
   const runner = game.startScene(id);
   const taken: string[] = [];
   const repeats = new Map<string, number>();
   for (let step = 0; step < 5000; step++) {
     const item = runner.next();
+    if (item.type === 'prose' && route.hear) {
+      const line = `${item.prose.speaker ? item.prose.speaker + ': ' : ''}${item.prose.text}`;
+      if (route.hear.test(line)) heard.push(line.slice(0, 120));
+    }
     if (item.type === 'end') {
       warnings.push(...runner.warnings.map(w => `${id}: ${w}`));
       game.completeScene(id, item.nextScene);
@@ -132,14 +139,15 @@ export function runRoute(route: Route): Trace {
         ?? optional[0];
       if (!next) break;
       const before = snapshot(game);
-      const choices = playScene(game, next.id, route, picks, warnings);
-      steps.push({ at, scene: next.id, choices, changes: diff(before, snapshot(game), route) });
+      const heard: string[] = [];
+      const choices = playScene(game, next.id, route, picks, warnings, heard);
+      steps.push({ at, scene: next.id, choices, changes: diff(before, snapshot(game), route), heard });
     }
     if (game.state.ended) break;
     const before = snapshot(game);
     game.endTurn();
     const changes = diff(before, snapshot(game), route).filter(change => !/^(FC|debt):/.test(change));
-    if (changes.length) steps.push({ at, scene: '(end of turn)', choices: [], changes });
+    if (changes.length) steps.push({ at, scene: '(end of turn)', choices: [], changes, heard: [] });
   }
   const played = game.state.completedScenes;
   return { game, steps, warnings, played, missed: [...seenAvailable].filter(id => !played.includes(id)) };
@@ -150,7 +158,8 @@ export function formatTrace(trace: Trace, only?: (step: Step) => boolean): strin
   const rows = trace.steps.filter(step => (only ? only(step) : step.changes.length > 0));
   const lines = ['| Turn | Scene | Choices | State changes |', '|---|---|---|---|'];
   for (const step of rows) {
-    lines.push(`| ${step.at} | ${step.scene} | ${step.choices.join(' / ') || '—'} | ${step.changes.join('; ') || '—'} |`);
+    const heard = step.heard.length ? `<br>heard: ${step.heard.join(' / ')}` : '';
+    lines.push(`| ${step.at} | ${step.scene} | ${step.choices.join(' / ') || '—'} | ${step.changes.join('; ') || '—'}${heard} |`);
   }
   return lines.join('\n');
 }
