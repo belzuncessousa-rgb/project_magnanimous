@@ -17,6 +17,10 @@ turn: 1
 
 > **Livia Harvan:** "People will ask which promises had an operating result and which papers still need an answer."
 
+> `[if: flag.fiscal_accounts_instruction == 'public_reply' && (flag.project1_operating || flag.project2_operating)]` **Livia Harvan:** "The reply gives the verified opening and the office responsible for the schedules. The other requests are still listed by their actual status."
+
+> `[if: flag.fiscal_accounts_instruction == 'public_reply' && !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "The reply lists the requests and their offices. It gives no opening date for a service that hasn't passed inspection."
+
 `[if: flag.livia_ballot_status == 'elected']` The OPP clerk has filed Livia's certified election. Her notice leaving the Chief of Staff took effect this morning. The acting chief has the current diary.
 
 `[if: flag.livia_ballot_status == 'deferred']` The OPP conference postponed its leadership ballot. Livia remains Chief of Staff while the clerk waits for a new date.
