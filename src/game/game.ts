@@ -6,9 +6,7 @@ import { domesticRegions, test } from '../core/query';
 import { TUNING } from '../core/tuning';
 import { simulateTurn } from '../core/turn';
 import type { GameState } from '../core/types';
-import { createState, STATE_VERSION } from '../core/world';
-import { ensureSeed } from '../core/rng';
-import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, TurnDef } from '../content/schema';
+import { createState, STATE_VERSION } from '../core/world';import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, TurnDef } from '../content/schema';
 import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
 import { activateMandates, advanceTermRecords, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff } from './term';
@@ -51,7 +49,6 @@ export class Game {
   static fromState(content: ContentBundle, state: GameState): Game {
     if (state.version !== STATE_VERSION) throw new Error('Incompatible save');
     state.activePopups ??= [];
-    ensureSeed(state);
     const game = new Game(content, state);
     if (game.fullTerm) initializeTerm(state);
     return game;

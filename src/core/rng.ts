@@ -25,23 +25,12 @@ export function newSeed(): number {
   return Math.floor(Math.random() * 4294967296) >>> 0;
 }
 
-/**
- * Give a save without a seed (written before seeds existed) a stable one. It is derived from the save's own contents,
- * so loading the same file always yields the same seed; once saved again, it is kept.
- */
-export function ensureSeed(state: GameState): number {
-  if (typeof state.seed !== 'number') {
-    state.seed = hashString(`${state.dateLabel}|${state.turnIndex}|${state.completedScenes.join(',')}`);
-  }
-  return state.seed;
-}
-
 /** The named outcome's value in [0, 1), drawn from the game's seed the first time it is asked for. */
 export function storyRoll(state: GameState, name: string): number {
   const key = 'roll.' + name;
   const kept = state.flags[key];
   if (typeof kept === 'number') return kept;
-  const value = unit(ensureSeed(state) ^ hashString(name));
+  const value = unit(state.seed ^ hashString(name));
   state.flags[key] = value;
   return value;
 }

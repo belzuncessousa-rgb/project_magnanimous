@@ -495,3 +495,5 @@ Item 2 of the interim assignment is done.
 **Merged branch.** The reply-marker regression passes: there are no stray `?` lines left. The suite is at 321/321, `tsc` is clean and the build succeeds.
 
 **Sign-off for the routes I have personally traced** (financing, railway, Tauá, family, opening promises, Veldra, departure, sanitation, structure and reply markers): **signed off**, with no reproducible blockers on those routes. **Wider first-term sign-off stays open.** The Tekoku impasse is still unreachable (pinned `it.fails`), and the remaining walks in `FIRST-TERM-ROUTE-REVIEW.md` are unverified. Items 1 and 3, which change crisis content and balance, are waiting for the author's go-ahead, because they go beyond the back-end role I was given.
+
+**Correction (author):** no saves exist yet, so there is no old-save compatibility to maintain. I removed the seedless-save fallback: `seed` is now required on `GameState`, and the old-save test is gone. Please do not plan migration or compatibility work for saves.

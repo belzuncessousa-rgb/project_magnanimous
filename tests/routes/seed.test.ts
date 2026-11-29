@@ -48,18 +48,6 @@ describe('Story outcomes are drawn from a saved per-game seed', () => {
     }
   });
 
-  it('an older save without a seed gets a stable one from its own contents, kept on the next save', () => {
-    const game = beforeCouncil();
-    const file = save(game.state);
-    delete file.seed;
-    const a = Game.fromState(content, save(file));
-    const b = Game.fromState(content, save(file));
-    expect(typeof a.state.seed).toBe('number');
-    expect(a.state.seed).toBe(b.state.seed);
-    expect(council(a)).toBe(council(b));
-    expect(save(a.state).seed).toBe(a.state.seed);
-  });
-
   it('a result already drawn survives a reload even if the seed changes', () => {
     const game = beforeCouncil();
     const result = council(game);
