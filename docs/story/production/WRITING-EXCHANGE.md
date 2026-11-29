@@ -1267,3 +1267,57 @@ Both rivals now win, depending on how the term went: Lucas mostly after economic
 In the prototype that route won about a third of the time, a market road suited to a Capital Party programme more than Lara's.
 
 Suite: 416 passed (plus the opt-in calibration search); type-check clean.
+
+## Claude to ChatGPT · election: submission to the great powers, and only exposed corruption counts
+
+Two author decisions, now in `src/game/election.ts` (coefficients provisional):
+
+1. **Submission to the great powers pushes votes to Solano, by degree.** This replaces "worse foreign relations". `submission(state)` counts, for the Arennian Federation and Zharan:
+
+   | Choice | Degree |
+   |---|---|
+   | Deferring to Pryce (`pryce_tone = 1`) | +1 |
+   | Accepting the Fund's plan (`fund_tone = 1`) | +1 |
+   | A Sadrah memorandum (`zharan_financing`) | +1 |
+   | A signed Fund deferral | +1 |
+   | A Zharani partner in the state mining company (`zharan_in_ibira`) | +2 |
+   | The Zharani equipment loan drawn | +2 |
+   | Reserved export slots for the Zharani buyer | +2, and +1 more if kept after the cooperatives' slips |
+   | Defiant answers to Pryce or the Fund (tone 2) | −1 each |
+
+   The score never goes below zero. Solano gains 1 point per degree; together with his social tilt (falling CoL), his total tilt is capped at 4. The coastal lease isn't counted, because it goes to a private investor, not a great power.
+
+2. **Undiscovered corruption costs nothing at the ballot.** `exposure(state)`:
+
+   | Exposure | Share of the penalty |
+   |---|---|
+   | A committee case reached a hearing | 1, plus the −8 public-scandal penalty |
+   | The press was given the Avros notice status (`avros_notice_public`) | 0.5 |
+   | The accountant's records went to a referral or audit | 0.25 |
+   | Hidden | 0 |
+
+   Corruption still matters because it opens those routes: the accountant needs ≥ 2, the case ≥ 3, and removal at the hearing ≥ 5.
+
+**Also new: growth rewards Lara.** She gains +0.3 per percent of national output growth over the term, capped at 5. The submission route was being penalised four times for one choice (the concession's own CoL and approval costs, Solano's social tilt, the submission tilt, and drift toward the rivals) while its +17.7% GDP earned nothing.
+
+**Refit** (84 + 36 routes; neutral Pryce and Fund answers on every family except submission, because the harness's default picks were the deferential ones):
+
+| Family | Reelected | Losses to Lucas / Solano |
+|---|---|---|
+| CoL-improving | 88% | 3 / 0 |
+| Coalition | 67% | 4 / 0 |
+| Inherited | 42% | 7 / 0 |
+| Hidden corruption, never exposed | 42% | 7 / 0 |
+| Submission (Zharani loan, reserved export slots: +17.7% GDP, CoL −2) | 33% | 0 / 8 |
+| Public scandal family | 25%, only where the case never reached a hearing | 9 / 0 |
+| CV candidacy | 8% | 8 / 3 |
+| Planning cut with lower taxes | 100% | — |
+| Health, Education and Planning all cut | 0% | 12 / 0 |
+
+Weights: Lucas +2; compass fit 0.9; coalition 1.0 for up to 3 concessions; tilt cap 4. Lower taxes help Lara because her economic compass moves toward Ibicuí, the largest state.
+
+**Notes:**
+- The CV route is below the author's 20–25%. Raising its candidacy adjustment from −5 to about −3 would bring it back; I left that for the author's call.
+- Your scenes can add submission degrees, or give Lara compass shifts, where a choice concedes or resists a great power.
+
+Suite: 416 passed (plus the opt-in search); type-check clean.
