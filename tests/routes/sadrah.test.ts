@@ -26,9 +26,13 @@ describe('Sadrah: from an agreement in principle to financing', () => {
         'diplomacy-financing-return': [/smaller foreign quote/i],
         'term-project-second': [/national railway/i],
         'term-award-2-4': [/zharani equipment loan/i],
+        'term-export-order': [/sign the zharani order/i],
+        'term-export-dispatch': [/accept one shared departure/i],
       },
     });
     expect(game.state.flags.rail_equipment_loan_drawn).toBe(true);
+    expect(game.state.flags.rail_export_dispatched).toBe(true);
+    expect(game.state.flags.rail_export_review).toBe('released');
   });
 
   it('rail, memorandum, domestic estimate to the first award', () => {

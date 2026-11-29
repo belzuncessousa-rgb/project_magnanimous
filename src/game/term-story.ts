@@ -15,6 +15,7 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (!flags.term_ending && flags.rail_export_dispatch_due === state.turnIndex) flags.rail_export_dispatched = true;
   if (state.chapter >= 2) flags.personal_balance ??= 6;
   if (flags.personal_sale_due === state.turnIndex && !flags.personal_sale_received) {
     flags.personal_balance = Number(flags.personal_balance ?? 0) + 8;
@@ -118,6 +119,9 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'term-export-order' && (flags.rail_export_order === 'reserved' || flags.rail_export_order === 'shared')) {
+    flags.rail_export_dispatch_due = state.turnIndex + 1;
+  }
   if (id === 'personal-declaration' && flags.personal_sale_authorized) flags.personal_sale_due = state.turnIndex + 1;
   if (id === 'institution-archive-reply' && flags.archive_military_release_ordered) {
     flags.archive_military_release_due = state.turnIndex + 1;
