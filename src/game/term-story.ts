@@ -177,7 +177,16 @@ export function prepareStoryTurn(state: GameState): void {
     flags.regional_water = 'delivered';
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
   }
-  if (flags.fiscal_relief_due === state.turnIndex && flags.fiscal_relief_order !== undefined) flags.fiscal_relief_delivered = flags.fiscal_relief_order;
+  if (!flags.fiscal_relief_delivered && flags.fiscal_relief_due === state.turnIndex &&
+      (flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
+    flags.fiscal_relief_delivered = flags.fiscal_relief_order;
+    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'approval', delta: 1 });
+    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'stability', delta: 1 });
+  }
+  if (state.chapter >= 6 && flags.fiscal_relief_delivered === 'food_and_seed' && !flags.fiscal_relief_seed_planted) {
+    flags.fiscal_relief_seed_planted = true;
+    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 1 });
+  }
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
   }

@@ -100,7 +100,9 @@ turn: 3
 
 > `[if: flag.fiscal_reimbursement == 'paid']` **Alexander Fontes:** "The districts receipted the depot reimbursements. The balance is cleared."
 
-> `[if: flag.fiscal_relief_delivered == 'food_and_seed']` **Amanda Troes:** "Two districts sent receipts for baskets and seed. The next team has the dates for the planting reports."
+> `[if: flag.fiscal_relief_delivered == 'food_and_seed' && !flag.fiscal_relief_seed_planted]` **Amanda Troes:** "Two districts sent receipts for baskets and seed. The next team has the dates for the planting reports."
+
+> `[if: flag.fiscal_relief_seed_planted]` **Amanda Troes:** "The cooperative filed the planted acreage for the districts that received seed. The harvest figures are still due."
 
 > `[if: flag.fiscal_relief_delivered == 'food']` **Amanda Troes:** "Two districts signed for the additional baskets. The cooperative seed requests are still on file."
 

@@ -20,7 +20,9 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.mognagna_repair_result == 'operating']` **Resident:** "Both repaired taps are open. My sister's village is past the second one. She still needs the truck."
 
-> `[if: flag.fiscal_relief_delivered == 'food_and_seed']` **Grower:** "The depot has our receipt for the baskets and the seed. We can tell you what arrived. We haven't had the harvest yet."
+> `[if: flag.fiscal_relief_seed_planted]` **Grower:** "The baskets got us through to planting. The cooperative used the seed on the plots it had water for. Ask us about the harvest when it's in."
+
+> `[if: flag.fiscal_relief_delivered == 'food_and_seed' && !flag.fiscal_relief_seed_planted]` **Grower:** "The depot has our receipt for the baskets and the seed. The cooperative still has to report where it could plant."
 
 > `[if: flag.fiscal_relief_delivered == 'food']` **Grower:** "The depot had the baskets. The cooperative sent me back with the same receipt for the seed application."
 
