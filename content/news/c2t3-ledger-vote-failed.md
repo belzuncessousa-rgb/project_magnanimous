@@ -9,4 +9,4 @@ priority: 1
 
 # Representation Reform Defeated
 
-Congress rejected the government's position on representation this week. Senator Lessa has announced she will continue the campaign. In Tekoku and Ibicuí, the result was received badly.
+The proposed change in Senate seat distribution fell short of the votes needed. The current seat schedule stays in force.

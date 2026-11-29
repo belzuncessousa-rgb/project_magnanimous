@@ -9,19 +9,19 @@ background: vp-office
 chapter: 4
 turn: 1
 scheduled: true
+order: 11
 ---
 
-⚙️ Representation reform push (DECISIONS topic 4). Lessa has filed her motion; it will be voted in July (p2-reform-vote, closing of turn 3). Mertens conducts and counts. Lara sets the government's final position (reform_stance), and can free the PM bench to vote by conscience. OPP's redline is any electoral change.
+⚙️ Initial government position before the PEC draft and the Senate floor decision.
 
 ## opening
 
-It is May. Senator Lessa's motion was formally filed in Congress last week. It has the signatures of every deputy from Tekoku, the Civic Alliance, the National Front and about half of the Capital Party.
+Senator Lessa's motion was filed last week. It has signatures from Tekoku's senators, the Civic Alliance, the National Front and about half of the Capital Party.
 
 Mertens has asked to see you about it, with Livia.
 
-> **Caio Mertens:** "Madam President. The motion goes to a vote in July. Congress votes on it because it changes the federal pact; if it passes, the Senate itself has to ratify it, and the Senate will. Lessa has made sure of that."
+> **Caio Mertens:** "The Senate can take up Lessa's motion on its own, or hear a government package instead. I need your opening position before we talk terms."
 
-> **Caio Mertens:** "So the decision is in Congress, and the government's position will decide it. I'd like to know what that position is."
 
 → count
 
