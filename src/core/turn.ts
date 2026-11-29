@@ -2,7 +2,7 @@
 // tax effects (taxation-system.md) and resources (resources.md).
 import { AXES, TUNING, clamp, driftToward } from './tuning';
 import type { Actor, Country, GameState, Region } from './types';
-import { nationalAvg } from './query';
+import { domesticRegions, nationalAvg } from './query';
 import { alignmentPenalty, interstateRelevance } from './alignment';
 
 const T = TUNING;
@@ -165,13 +165,13 @@ export function formulaPT(state: GameState): number {
 }
 
 export function taxRevenue(state: GameState): number {
-  const output = Object.values(state.regions).reduce((s, r) => s + r.output, 0);
+  const output = nationalAvg(state, 'output');
   const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0);
   return output * state.taxes.domestic + trade * state.taxes.trade;
 }
 
 export function rawFC(state: GameState): number {
-  const pop = Object.values(state.regions).reduce((s, r) => s + r.population, 0);
+  const pop = nationalAvg(state, 'population');
   return taxRevenue(state) - pop * state.nation.costPerCapita - (state.nation.debtInterest ?? 0);
 }
 
@@ -208,7 +208,7 @@ export function refreshResources(state: GameState): void {
 
 /** Full end-of-turn simulation step (does not advance chapter/turn counters). */
 export function simulateTurn(state: GameState): void {
-  for (const r of Object.values(state.regions)) updateRegion(state, r);
+  for (const r of domesticRegions(state)) updateRegion(state, r);
   for (const c of Object.values(state.countries)) updateCountry(state, c);
   for (const a of Object.values(state.actors)) updateActor(state, a);
   for (const k of Object.keys(state.cooldowns)) {

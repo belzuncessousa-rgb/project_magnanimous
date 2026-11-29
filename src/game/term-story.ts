@@ -61,6 +61,34 @@ export function prepareStoryTurn(state: GameState): void {
   if (flags.arenza_customs_due === state.turnIndex) flags.arenza_customs_operating = true;
   if (flags.arenza_charter_exchange_due === state.turnIndex) flags.arenza_charter_in_force = true;
   if (flags.vassel_accession_due === state.turnIndex) flags.vassel_member = true;
+  const tekoku = state.regions.tekoku;
+  if (tekoku && state.chapter === 6 && state.turn === 1 && flags.tekoku_representation_answer === 'deferred' && tekoku.approval <= 20) {
+    flags.tekoku_joint_board_suspended = true;
+  }
+  if (tekoku && state.chapter >= 7 && flags.tekoku_status_talks && !flags.tekoku_assembly_return) {
+    const sustained = tekoku.approval <= 20 && (tekoku.stability <= 70 || flags.tekoku_joint_board_suspended);
+    const { mondrath } = state.countries;
+    if (flags.tekoku_status_talks === 'powers' && (tekoku.approval <= 30 || flags['constitution.authority'] === 'state')) {
+      flags.tekoku_assembly_return = 'federal';
+    } else if (flags.tekoku_status_talks === 'separation' && sustained) {
+      const unionConsent = mondrath && mondrath.relation <= -6 && mondrath.military >= 40;
+      flags.tekoku_assembly_return = unionConsent ? 'union' : 'independent';
+    } else if (flags.tekoku_status_talks === 'rejected' && sustained) {
+      flags.tekoku_assembly_return = 'contested';
+    } else {
+      flags.tekoku_assembly_return = 'services';
+    }
+  }
+  if (flags.tekoku_agreement_due === state.turnIndex) {
+    if (flags.tekoku_status_notice === 'federal_signed') {
+      flags.tekoku_federal_settlement_effective = true;
+      delete flags.tekoku_joint_board_suspended;
+    }
+    if (flags.tekoku_status_notice === 'separation_signed' &&
+        (flags.tekoku_assembly_return === 'independent' || flags.tekoku_assembly_return === 'union')) {
+      flags.tekoku_external_jurisdiction = flags.tekoku_assembly_return;
+    }
+  }
   if (flags.mognagna_coast === 'lease_signed' && flags.mognagna_lease_open_due === state.turnIndex) {
     flags.mognagna_coast = 'lease_operating';
   }
@@ -101,6 +129,10 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'diplomacy-vassel-accession' && flags.vassel_accession_decision === 'consent') {
     flags.vassel_accession_due = state.turnIndex + 1;
+  }
+  if (id === 'region-tekoku-office-notice' &&
+      (flags.tekoku_status_notice === 'federal_signed' || flags.tekoku_status_notice === 'separation_signed')) {
+    flags.tekoku_agreement_due = state.turnIndex + 1;
   }
   if (id === 'region-mognagna-coast-terms' && flags.mognagna_coast === 'lease_signed') {
     flags.mognagna_lease_open_due = state.turnIndex + 1;

@@ -1,6 +1,6 @@
 import type { Expr } from './expr';
 import { isAllRegions, normId, resolveActor, resolveCountry, resolveRegion } from './ids';
-import { test, type ResolveExtra } from './query';
+import { domesticRegions, test, type ResolveExtra } from './query';
 import { AXES, TUNING, clamp, type Axis } from './tuning';
 import type { FlagValue, GameState, RegionIndex, ResourceId } from './types';
 
@@ -43,11 +43,11 @@ function sub(name: string, ctx: ApplyContext): string {
 }
 
 export function regionIds(state: GameState, regions: string[] | 'all', ctx: ApplyContext = {}): string[] {
-  if (regions === 'all') return Object.keys(state.regions);
+  if (regions === 'all') return domesticRegions(state).map(region => region.id);
   const out: string[] = [];
   for (const raw of regions) {
     const name = sub(raw, ctx);
-    if (isAllRegions(name)) return Object.keys(state.regions);
+    if (isAllRegions(name)) return domesticRegions(state).map(region => region.id);
     const id = resolveRegion(state, name);
     if (id) out.push(id);
     else ctx.warn?.(`Unknown region '${raw}'`);
