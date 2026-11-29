@@ -247,6 +247,10 @@
             "delta": 0.27
           },
           {
+            "when": "flag.port_staff_decision == 'confirmed'",
+            "delta": 0.1
+          },
+          {
             "when": "flag.term_districts == \"private\"",
             "delta": 0.25
           }

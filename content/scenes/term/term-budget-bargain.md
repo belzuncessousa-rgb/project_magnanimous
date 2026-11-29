@@ -22,6 +22,12 @@ He writes down the name of the municipality and puts down the telephone.
 
 > **Pelan Avros:** "I have a senator asking about two closed classrooms. Your people can give the municipality a date even if the answer is no."
 
+> `[if: flag.port_appointed == 'opp']` **Caio Mertens:** "Odel has the director's appointment. He's prepared to discuss the ceiling. He still wants to see the district terms."
+
+> `[if: flag.port_appointed != 'opp' && flag.port_staff_decision == 'confirmed']` **Caio Mertens:** "Odel saw which department candidates cleared. He knows the director was the board's choice. He'll talk to his bench when he sees the ceiling."
+
+> `[if: flag.opp_price_1 == 1 && flag.port_appointed != 'opp' && flag.port_staff_decision != 'confirmed']` **Caio Mertens:** "Odel sent the names. He's still waiting for an appointment he can take back to the bench."
+
 → terms
 
 ## terms

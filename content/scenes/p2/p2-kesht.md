@@ -29,8 +29,8 @@ The Ministry of Intelligence has no sign on its building. Kesht receives you in 
 ## questions
 
 1. **"The Port Authority? Who appointed him?"** `[once]` `→ questions`
-   ↳ `[if: flag.opp_port_authority]` > **Darian Kesht:** "He's the new director's deputy. The new director is the OPP's appointee. I don't believe the director knows. I'm not certain."
-   ↳ `[if: !flag.opp_port_authority]` > **Darian Kesht:** "He has been there for six years. He survived three directors."
+   ↳ `[if: flag.port_appointed == 'opp']` > **Darian Kesht:** "He's the new director's deputy. The new director is the OPP's appointee. I don't believe the director knows. I'm not certain."
+   ↳ `[if: flag.port_appointed != 'opp']` > **Darian Kesht:** "He has been there for six years. He survived three directors."
 2. **"Why did Livia keep postponing this meeting?"** `[once]` `→ questions`
    ↳ > **Darian Kesht:** "Ask her. My guess is that she likes to know what you know before you know it."
    ↳ `[if: compass.STRUCT <= -3]` > **Darian Kesht:** "And because you have said, more than once, that the state should be small and should step back. My service hopes you'll make an exception for us. A state that steps back too far stops being able to protect anyone."

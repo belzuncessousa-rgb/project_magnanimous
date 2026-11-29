@@ -324,7 +324,7 @@ Livia closes the folder on her lap.
 
 ## port-decision
 
-1. **"Let the OPP nominate all forty officials and the director."** `[flag: opp_price_1 = 1]` `[flag: opp_port_authority = true]` `→ port-accept`
+1. **"Let the OPP nominate all forty officials and the director."** `[flag: opp_price_1 = 1]` `→ port-accept`
 2. **"Keep the director independent. Consider the other nominees on merit."** `[flag: opp_price_1 = 2]` `→ port-compromise`
 3. **"No political appointments at the port."** `[flag: opp_price_1 = 3]` `→ port-refuse`
 4. **"No agreement until we've negotiated the budget."** `[flag: opp_price_1 = 4]` `→ port-defer`

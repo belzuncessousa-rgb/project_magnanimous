@@ -3,7 +3,7 @@ import { loadContent } from '../src/content/loader';
 import { validateContent } from '../src/content/validate';
 import { Game } from '../src/game/game';
 import { applyDebtPolicy, debtPreview } from '../src/game/debt';
-import { resolveVote } from '../src/game/politics';
+import { projectVote, resolveVote } from '../src/game/politics';
 import { activateMandates, advanceTermRecords, budgetSettlement, commitMinistryTotals, inheritedBudget, resolveElection, resolveRunoff } from '../src/game/term';
 import { recordStoryCrises } from '../src/game/term-story';
 import { debtService, formulaFC, refreshResources } from '../src/core/turn';
@@ -84,6 +84,23 @@ describe('first term', () => {
 
   it('distinguishes the four Senate budget outcomes', () => {
     expect([40, 44, 51, 65].map(budgetSettlement)).toEqual(['reduced', 'flat', 'growth', 'large']);
+  });
+
+  it.each([
+    [1, /appoint the qualified opp nominee|confirm the department/i, 'opp', 'confirmed', 0.37],
+    [2, /appoin[t] the qualified opp nominee|use the independent shortlist|confirm the department/i, 'merit', 'confirmed', 0.1],
+    [1, /keep the acting director|hold the department appointments/i, 'acting', 'held', 0],
+    [4, /keep the acting director/i, 'acting', undefined, 0],
+  ])('uses confirmed appointments instead of nomination permission in the budget projection (%s, %s)', (promise, choice, director, staff, support) => {
+    const game = Game.newGame(content);
+    const bill = content.bills.find(item => item.id === 'term_budget')!;
+    game.state.flags.opp_price_1 = promise;
+    const oppPosition = () => projectVote(game.state, bill).parties.find(item => item.party === 'opp')!.position;
+    const before = oppPosition();
+    scene(game, 'term-port', choice);
+    expect(game.state.flags.port_appointed).toBe(director);
+    expect(game.state.flags.port_staff_decision).toBe(staff);
+    expect(oppPosition() - before).toBeCloseTo(support);
   });
 
   it.each([
