@@ -17,6 +17,8 @@ turn: 1
 
 > **Livia Harvan:** "People will ask which promises had an operating result and which papers still need an answer."
 
+> `[if: flag.project1_access_reply == 'public']` **Livia Harvan:** "The district offices have posted the exact area served by the first order, with the contact for people outside it."
+
 > `[if: flag.fiscal_accounts_instruction == 'public_reply' && (flag.project1_operating || flag.project2_operating)]` **Livia Harvan:** "The reply gives the verified opening and the office responsible for the schedules. The other requests are still listed by their actual status."
 
 > `[if: flag.fiscal_accounts_instruction == 'public_reply' && !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "The reply lists the requests and their offices. It gives no opening date for a service that hasn't passed inspection."

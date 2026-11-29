@@ -4,12 +4,9 @@ title: "A Section in Use"
 kind: briefing
 location: capital
 required: false
-scheduled: true
-when: "flag.project1_operating"
+when: "flag.project1_operating && (chapter > 4 || (chapter == 4 && turn >= 3))"
 background: president-office
 portraits: [marne, livia]
-chapter: 4
-turn: 3
 ---
 
 ## opening

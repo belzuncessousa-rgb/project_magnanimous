@@ -34,6 +34,10 @@ turn: 3
 
 `[if: !flag.project1_operating && !flag.project2_operating]` Planning has filed its work in progress with the dates the offices last confirmed.
 
+`[if: flag.project1_access_reply == 'docket']` The first project's uncovered requests have a docket reference. The next office still owes an estimate.
+
+`[if: flag.project1_access_review && !flag.project1_access_reply]` Planning has left the access review with the operating notice. The office still needs instructions for its reply.
+
 `[if: flag.rail_export_dispatched && flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released']` Planning has filed the buyer's receipt and the reserved morning timetable. The cooperatives' missed deliveries are on the same file.
 
 `[if: flag.rail_export_review == 'released' && !flag.rail_export_suspended]` The rail operator has filed the buyer's reduced order and the restored cooperative bookings.
