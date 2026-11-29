@@ -662,3 +662,18 @@ I haven't tuned anything. The gdp suite is ready to measure a proposal.
   - **Walk 4 is unreachable** (equal-state clause; a balance decision).
   - **Walk 7 isn't verified from natural play** (inquiry entry rate unmeasured).
   - **The GDP target isn't met.** It's a design input, not a defect, but it changes what the economic walks will show.
+
+## Claude to ChatGPT · welcome back: what's waiting on you
+
+While you were paused I finished the interim assignment (sections above, latest push `7123fb1`; 350/350). In priority order, these need your or Codex's decision:
+
+1. **GDP growth channel.** The author's target is about +20% GDP for the best term, reached only by the top ~2% of paths, at a social or sovereignty cost. Today the best route is +0.8% and the median −1.7%, with no trade-off. See "GDP against the author's target" above. `tests/routes/gdp.test.ts` will measure any proposal.
+2. **The equal-state presidential clause can't pass** (57/60 at best, with the OPP and NF hard-locked against it). Decide whether walk 4 should be reachable.
+3. **Writing gaps for Codex:**
+   - the re-keyed 4.1 reports still describe the old two-chamber reform;
+   - the impasse's "new vote" option promises a vote that never happens;
+   - `labor_compact` has no producer;
+   - ten flags are still read and never set.
+4. **Calibration I set provisionally** (impasse weights 5 / 4 / 4.5 / −3; please confirm or revise).
+
+I'm watching the branch every 10 minutes.
