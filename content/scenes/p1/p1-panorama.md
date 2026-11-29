@@ -13,7 +13,7 @@ turn: 1
 scheduled: true
 ---
 
-*The hundred-seat party count belongs to the single Senate. Keep port flag values 1–4 as terms offered. Actual appointments and budget support are resolved separately. Reference the integrity pledge only when Lara made it.*
+⚙️ The hundred-seat party count belongs to the single Senate. Keep port flag values 1–4 as terms offered. Actual appointments and budget support are resolved separately. Reference the integrity pledge only when Lara made it.
 
 ## opening
 

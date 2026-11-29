@@ -10,7 +10,7 @@ order: 1
 required: true
 ---
 
-*Before the first budget simulation. Always available with the ministry briefings, including when Kesht has no case to discuss. This meeting records attendance only. Lara chooses the actual mandate after the Senate vote, debt decision and signature of her department totals.*
+⚙️ Before the first budget simulation. Always available with the ministry briefings, including when Kesht has no case to discuss. This meeting records attendance only. Lara chooses the actual mandate after the Senate vote, debt decision and signature of her department totals.
 
 ## briefing
 

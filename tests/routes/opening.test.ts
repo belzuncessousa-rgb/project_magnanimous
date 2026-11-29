@@ -53,10 +53,8 @@ describe('Opening promises: the merit pledge', () => {
   });
 });
 
-// Known finding (WRITING-EXCHANGE.md, opening trace): p1-panorama ends inside its italic designer-note preamble, so
-// seen_panorama is never set and p1-tutorial and p1-first-night never open. Drop `.fails` when the scene is fixed.
 describe('Chapter 1 calendar', () => {
-  it.fails('plays the panorama, the tutorial and the first night', () => {
+  it('plays the panorama, the tutorial and the first night', () => {
     const { steps, game } = trace('C1 chapter one', { until: 1.1 });
     const played = steps.map(s => s.scene);
     expect(played).toEqual(expect.arrayContaining(['p1-panorama', 'p1-tutorial', 'p1-first-night']));
@@ -64,14 +62,14 @@ describe('Chapter 1 calendar', () => {
     expect(game.state.flags.opp_price_1).toBeDefined();
   });
 
-  it.fails('the intelligence briefing reaches its briefing beat', () => {
+  it('the intelligence briefing reaches its briefing beat', () => {
     const { steps } = trace('C2 intelligence briefing', { first: ['p2-intelligence-briefing'], until: 3.3 });
     expect(steps.find(s => s.scene === 'p2-intelligence-briefing')?.choices.length).toBeGreaterThan(0);
   });
 });
 
 describe('Opening promises: the visit before the budget', () => {
-  it.fails('promised and kept at Tamarin (blocked: first night never opens)', () => {
+  it('promised and kept at Tamarin', () => {
     const { game, steps } = trace('O4 visit promised → Tamarin visited', {
       picks: { ...noMerit, 'p1-first-night': [/before the budget/i], 'p1-tamarin': [/i said i'd visit/i] },
     });
@@ -80,7 +78,7 @@ describe('Opening promises: the visit before the budget', () => {
     expect(heardIn(steps, 'p2-celia')).not.toMatch(/tell me if you can't come/i);
   });
 
-  it.fails('promised and skipped: Chapter 2 records the miss, Celia says so (blocked: first night never opens)', () => {
+  it('promised and skipped: Chapter 2 records the miss, Celia says so', () => {
     const { game, steps } = trace('O5 visit promised → Tamarin skipped', {
       skip: ['p1-tamarin'],
       picks: { ...noMerit, 'p1-first-night': [/before the budget/i] },

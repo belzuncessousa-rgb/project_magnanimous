@@ -27,9 +27,7 @@ function unreachable(beats: Beat[]): string[] {
 }
 
 describe('Scene structure (runner rules)', () => {
-  // Known finding: p1-panorama and p2-intelligence-briefing end inside an italic designer-note preamble.
-  // Drop `.fails` once their preambles are ⚙️ notes (which the parser drops) or removed.
-  it.fails('every beat of every runtime scene can be reached', () => {
+  it('every beat of every runtime scene can be reached', () => {
     const found = scenes.flatMap(scene => unreachable(scene.beats).map(beat => `${scene.id}#${beat}`));
     expect(found).toEqual([]);
   });
