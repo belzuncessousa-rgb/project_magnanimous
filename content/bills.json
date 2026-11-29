@@ -451,6 +451,36 @@
     }
   },
   {
+    "id": "tekoku_federal_settlement",
+    "title": "Tekoku Federal Settlement",
+    "summary": "Authorizes the Tekoku registry to take new applications under the existing regional allocation. Federal pensions and travel papers remain in force. Passage requires sixty affirmative votes and the agreement takes effect after registration.",
+    "positions": {
+      "pm": 0.45,
+      "opp": -0.15,
+      "cp": 0.4,
+      "nf": 0.4,
+      "fff": -0.1,
+      "ca": 0.7,
+      "cv": -0.25,
+      "independents": 0.1
+    }
+  },
+  {
+    "id": "tekoku_separation",
+    "title": "Tekoku Transfer Agreement",
+    "summary": "Assents to the transfer text approved by the Tekoku Assembly. Kunasai remains responsible for pensions already awarded. Passage requires sixty affirmative votes. Jurisdiction changes on the date in the signed notice.",
+    "positions": {
+      "pm": 0.15,
+      "opp": -0.8,
+      "cp": 0.4,
+      "nf": -0.65,
+      "fff": -0.25,
+      "ca": 0.65,
+      "cv": 0.15,
+      "independents": 0.15
+    }
+  },
+  {
     "id": "avros_records_permission",
     "title": "Permission for the Avros Records Notice",
     "summary": "Authorizes a compulsory notice for the specific correspondence listed in the sealed referral. The motion concerns access to records.",

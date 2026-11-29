@@ -4,9 +4,14 @@ import { AXES } from './tuning';
 import type { GameState, Region, RegionIndex } from './types';
 import { REGION_INDICES } from './types';
 
+export function domesticRegions(state: GameState): Region[] {
+  const regions = Object.values(state.regions);
+  return state.flags.tekoku_external_jurisdiction ? regions.filter(region => region.id !== 'tekoku') : regions;
+}
+
 /** Population-weighted national average of a regional index. */
 export function nationalAvg(state: GameState, index: RegionIndex): number {
-  const regions = Object.values(state.regions);
+  const regions = domesticRegions(state);
   if (regions.length === 0) return 0;
   if (index === 'population') return regions.reduce((s, r) => s + r.population, 0);
   if (index === 'output') return regions.reduce((s, r) => s + r.output, 0);

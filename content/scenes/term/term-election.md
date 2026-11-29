@@ -18,4 +18,6 @@ when: "flag.candidate && !flag.withdrawn"
 
 > **Livia Harvan:** "The commission has closed the poll. It will put the official return on the desk when the count is confirmed."
 
+> `[if: flag.tekoku_external_jurisdiction]` **Livia Harvan:** "The certification covers the states still in Kunasai. Tekoku's federal register closed on the transfer date."
+
 1. **"Wait for the return."**

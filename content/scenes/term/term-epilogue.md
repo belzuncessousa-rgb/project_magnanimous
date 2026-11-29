@@ -50,6 +50,18 @@ turn: 3
 
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
+> `[if: flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."
+
+> `[if: flag.tekoku_external_jurisdiction == 'independent']` **Amanda Troes:** "Tekoku's own registry is open. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
+
+> `[if: flag.tekoku_external_jurisdiction == 'union']` **Amanda Troes:** "Mondrath has taken over the Tekoku passenger desks. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
+
+> `[if: flag.tekoku_assembly_return == 'contested']` **Amanda Troes:** "The desks are still giving different instructions. The port clerk sent us the hours and the papers each desk has been taking."
+
+> `[if: flag.tekoku_joint_board_suspended && !flag.tekoku_external_jurisdiction && flag.tekoku_assembly_return != 'contested']` **Amanda Troes:** "Tekoku's seats on the joint appointments board are still vacant. The port sent us the shifts it can cover with the staff it has."
+
+> `[if: (flag.tekoku_assembly_return == 'federal' || flag.tekoku_assembly_return == 'independent' || flag.tekoku_assembly_return == 'union') && !flag.tekoku_external_jurisdiction && !flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "The assembly's text is in the handover. The federal offices are still working under the current instructions."
+
 > `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The Fund moved one principal instalment to the first payment after the handover. The new balance and the confirmed date are on Treasury's first page."
 
 > `[if: flag.arenza_customs_operating]` **Celeste Aroun:** "Both customs offices have begun publishing the waiting times. The next office has the reporting calendar and the contact for corrections."

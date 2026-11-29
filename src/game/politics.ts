@@ -144,6 +144,10 @@ export function whipOptions(bill: Bill, party: string): WhipDeal[] {
   return deals;
 }
 
+function constitutionalVote(bill: Bill): boolean {
+  return ['term_pec', 'term_lessa', 'tekoku_federal_settlement', 'tekoku_separation'].includes(bill.id);
+}
+
 export function projectVote(state: GameState, bill: Bill, deals: Record<string, string> = {}): VoteProjection {
   const parties: PartyProjection[] = [];
   for (const a of Object.values(state.actors)) {
@@ -164,7 +168,7 @@ export function projectVote(state: GameState, bill: Bill, deals: Record<string, 
   }
   parties.sort((x, y) => y.seats - x.seats);
   const yes = yesSeats(parties);
-  const constitutional = bill.id === 'term_pec' || bill.id === 'term_lessa';
+  const constitutional = constitutionalVote(bill);
   const required = constitutional ? 60 : VOTE.majority;
   const outlook = yes >= required + 5 ? 'Likely to pass' : yes >= required ? 'On a knife edge' :
     !constitutional && yes >= VOTE.wateredFrom ? 'Short - they may water it down' : 'Likely to fail';
@@ -203,7 +207,7 @@ export function resolveVote(state: GameState, bill: Bill, deals: Record<string, 
     for (const [k, v] of Object.entries(d.flags ?? {})) state.flags[k] = v;
     for (const k of d.increments ?? []) state.flags[k] = (Number(state.flags[k]) || 0) + 1;
   }
-  const constitutional = bill.id === 'term_pec' || bill.id === 'term_lessa';
+  const constitutional = constitutionalVote(bill);
   const result: VoteResult = constitutional ? (yes >= 60 ? 'passed' : 'failed') :
     yes >= VOTE.majority ? 'passed' : yes >= VOTE.wateredFrom ? 'watered' : 'failed';
   state.flags[`vote.${bill.id}`] = result;

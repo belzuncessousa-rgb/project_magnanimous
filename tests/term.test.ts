@@ -10,7 +10,7 @@ import { debtService, formulaFC, refreshResources } from '../src/core/turn';
 
 const content = loadContent();
 
-function scene(game: Game, id: string, prefer: RegExp | ((label: string) => boolean)) {
+function scene(game: Game, id: string, prefer: RegExp | ((label: string) => boolean), deals: Record<string, string> = {}) {
   const runner = game.startScene(id);
   for (let step = 0; step < 5_000; step++) {
     const item = runner.next();
@@ -31,7 +31,7 @@ function scene(game: Game, id: string, prefer: RegExp | ((label: string) => bool
       if (item.action === 'vote') {
         const bill = content.bills.find(candidate => candidate.id === item.arg);
         expect(bill).toBeDefined();
-        resolveVote(game.state, bill!, {});
+        resolveVote(game.state, bill!, deals);
       } else if (item.arg === 'debt') {
         applyDebtPolicy(game.state, 3, 0);
       } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {
@@ -45,6 +45,113 @@ function scene(game: Game, id: string, prefer: RegExp | ((label: string) => bool
   }
   throw new Error(`Scene ${id} did not finish (at ${runner.currentBeat})`);
 }
+
+describe('Tekoku status', () => {
+  function statusConference(choice: RegExp, approval = 10, stability = 60, relation = -2) {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 6;
+    state.turn = 1;
+    state.flags.crisis_impasse = true;
+    state.regions.tekoku!.approval = approval;
+    state.regions.tekoku!.stability = stability;
+    state.countries.mondrath!.relation = relation;
+    game.startTurn();
+    expect(game.availableScenes().some(item => item.id === 'region-tekoku-status')).toBe(true);
+    scene(game, 'region-tekoku-status', choice);
+    state.chapter = 7;
+    state.turnIndex++;
+    game.startTurn();
+    expect(game.availableScenes().some(item => item.id === 'region-tekoku-office-notice')).toBe(true);
+    return game;
+  }
+
+  it.each([
+    ['independent', -2, /submit the independence agreement/i],
+    ['union', -7, /submit the union agreement/i],
+  ])('changes electoral and fiscal jurisdiction only after the signed %s transfer begins', (form, relation, submit) => {
+    const game = statusConference(/negotiated separation/i, 10, 60, relation);
+    const { state } = game;
+    expect(state.flags.tekoku_assembly_return).toBe(form);
+    const income = formulaFC(state);
+    const { population, output } = state.regions.tekoku!;
+    scene(game, 'region-tekoku-office-notice', label => submit.test(label) || /sign and issue/i.test(label), { fff: 'appeal' });
+    expect(state.flags['vote.tekoku_separation']).toBe('passed');
+    expect(state.flags.tekoku_external_jurisdiction).toBeUndefined();
+    expect(formulaFC(state)).toBe(income);
+    expect(state.flags.term_ending).toBeUndefined();
+
+    state.turn++;
+    state.turnIndex++;
+    game.startTurn();
+    expect(state.flags.tekoku_external_jurisdiction).toBe(form);
+    expect(formulaFC(state)).toBeCloseTo(income - output * state.taxes.domestic + population * state.nation.costPerCapita);
+    expect(game.availableScenes().some(item => item.id === 'region-tekoku-transition')).toBe(true);
+    scene(game, 'region-tekoku-transition', /send the confirmed instructions/i);
+    expect(state.flags.tekoku_transition_circulated).toBe(true);
+
+    state.chapter = 8;
+    state.turn = 2;
+    state.flags.campaign_active = true;
+    expect(game.availableScenes().some(item => item.id === 'term-campaign-tekoku')).toBe(false);
+    state.flags.pec_electoral_effective = true;
+    resolveElection(state);
+    const counted = Number(state.flags['election.total.lucas']) + Number(state.flags['election.total.solano']);
+    expect(counted).toBe(Object.keys(state.regions).length - 1);
+  });
+
+  it('leaves Tekoku in the federation if the Senate withholds assent', () => {
+    const game = statusConference(/negotiated separation/i);
+    scene(game, 'region-tekoku-office-notice', /submit the independence agreement|send the vote/i);
+    expect(game.state.flags['vote.tekoku_separation']).toBe('failed');
+    expect(game.state.flags.tekoku_status_notice).toBe('refused');
+    expect(game.state.flags.tekoku_agreement_due).toBeUndefined();
+    expect(game.state.flags.tekoku_external_jurisdiction).toBeUndefined();
+  });
+
+  it.each([
+    ['set a date', /give the assembly a date/i, false],
+    ['deferred', /without setting a date/i, true],
+  ])('uses the earlier petition response when stability is still high (%s)', (_label, choice, suspended) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    state.chapter = 5;
+    state.flags.crisis_impasse = true;
+    state.regions.tekoku!.approval = 10;
+    state.regions.tekoku!.stability = 95;
+    game.startTurn();
+    expect(game.availableScenes().some(item => item.id === 'region-tekoku-representation-petition')).toBe(true);
+    scene(game, 'region-tekoku-representation-petition', choice);
+    state.chapter++;
+    state.turnIndex++;
+    game.startTurn();
+    expect(Boolean(state.flags.tekoku_joint_board_suspended)).toBe(suspended);
+    scene(game, 'region-tekoku-status', /negotiated separation/i);
+    expect(state.flags.tekoku_status_talks === 'separation').toBe(suspended);
+  });
+
+  it('registers the federal settlement without removing Tekoku from Kunasai', () => {
+    const game = statusConference(/negotiate powers and funding/i, 15, 95);
+    const { state } = game;
+    scene(game, 'region-tekoku-office-notice', /submit the settlement|register the federal settlement/i);
+    expect(state.flags['vote.tekoku_federal_settlement']).toBe('passed');
+    expect(state.flags.tekoku_federal_settlement_effective).toBeUndefined();
+    state.turn++;
+    state.turnIndex++;
+    game.startTurn();
+    expect(state.flags.tekoku_federal_settlement_effective).toBe(true);
+    expect(state.flags.tekoku_external_jurisdiction).toBeUndefined();
+  });
+
+  it('records competing desks without recognizing a transfer', () => {
+    const game = statusConference(/reject the demand/i);
+    scene(game, 'region-tekoku-office-notice', /keep contesting/i);
+    expect(game.state.flags.tekoku_assembly_return).toBe('contested');
+    expect(game.state.flags.tekoku_status_notice).toBe('contested');
+    expect(game.state.flags.tekoku_agreement_due).toBeUndefined();
+    expect(game.state.flags.term_ending).toBeUndefined();
+  });
+});
 
 describe('first term', () => {
   it('loads every scheduled encounter across 24 turns', () => {

@@ -1,6 +1,7 @@
 import type { ContentBundle } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
 import { applyEffects, applyEffect } from '../core/effects';
+import { domesticRegions } from '../core/query';
 import type { GameState } from '../core/types';
 import { budgetCostPerTurn, type BudgetChoice } from './politics';
 
@@ -70,7 +71,7 @@ function ranked(scores: Record<Candidate, number>, field: readonly Candidate[]):
 
 function tally(state: GameState, field: readonly Candidate[]): Candidate[] {
   const totals = { lara: 0, lucas: 0, solano: 0 };
-  for (const region of Object.values(state.regions)) {
+  for (const region of domesticRegions(state)) {
     const own = alignmentPenalty(state.compass, region.compass, region.relevance);
     const livingConditions = Math.min(8, Math.max(-8, (region.col - Number(state.flags['baseline.col.' + region.id] ?? region.col)) * .7));
     const output = Math.min(5, Math.max(-5, (region.output / Math.max(1, Number(state.flags['baseline.output.' + region.id] ?? region.output)) - 1) * 20));

@@ -2,7 +2,7 @@
 import { evaluateCrises } from '../core/crisis';
 import { applyEffects, canAfford, pay } from '../core/effects';
 import { normId, resolveCountry, resolveRegion } from '../core/ids';
-import { test } from '../core/query';
+import { domesticRegions, test } from '../core/query';
 import { TUNING } from '../core/tuning';
 import { simulateTurn } from '../core/turn';
 import type { GameState } from '../core/types';
@@ -319,12 +319,13 @@ export class Game {
   }
 
   validTargets(a: FreeAction, geometryIds: { regions: string[]; countries: string[] }): string[] {
-    const regions = geometryIds.regions.filter((id) => !!resolveRegion(this.state, id));
+    const domestic = domesticRegions(this.state);
+    const regions = geometryIds.regions.filter(id => domestic.some(region => region.id === resolveRegion(this.state, id)));
     const countries = geometryIds.countries.filter((id) => !!resolveCountry(this.state, id));
     if (a.targets === 'regions') return regions;
     if (a.targets === 'countries') return countries;
     if (a.targets === 'any') return [...regions, ...countries];
-    return a.targets.filter((id) => regions.includes(id) || countries.includes(id) || resolveRegion(this.state, id) || resolveCountry(this.state, id));
+    return a.targets.filter(id => domestic.some(region => region.id === resolveRegion(this.state, id)) || resolveCountry(this.state, id));
   }
 
   /** Perform a free action. Returns the result text (no numbers) or null if not possible. */
@@ -333,6 +334,7 @@ export class Game {
     if (!view || !view.available) return null;
     const a = view.action;
     if (a.targeted && !target) return null;
+    if (target && this.state.flags.tekoku_external_jurisdiction && resolveRegion(this.state, target) === 'tekoku') return null;
     pay(this.state, a.cost);
     applyEffects(this.state, a.effects, { target, vars: target ? { target } : undefined });
     if (a.cooldown > 0) this.state.cooldowns[a.id] = a.cooldown;

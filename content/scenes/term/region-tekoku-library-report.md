@@ -4,7 +4,7 @@ title: "The Room in Use"
 kind: briefing
 location: tekoku
 required: false
-when: "flag.tekoku_heritage == 'festival' || flag.tekoku_heritage == 'museum'"
+when: "!flag.tekoku_external_jurisdiction && (flag.tekoku_heritage == 'festival' || flag.tekoku_heritage == 'museum')"
 background: president-office
 portraits: []
 chapter: 7

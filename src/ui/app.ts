@@ -1,5 +1,6 @@
 // Top-level UI controller: title ↔ rest state (map) ↔ VN mode ↔ presidential tablet.
 import { resolveCountry, resolveRegion } from '../core/ids';
+import { domesticRegions } from '../core/query';
 import type { ContentBundle, FreeAction, Popup } from '../content/schema';
 import { validateContent } from '../content/validate';
 import { Game, type Edition } from '../game/game';
@@ -416,7 +417,7 @@ export class App {
     const rid = resolveRegion(st, id);
     const cid = rid ? undefined : resolveCountry(st, id);
     if (id === 'kunasai') {
-      const regions = Object.values(st.regions);
+      const regions = domesticRegions(st);
       title = 'Kunasai';
       sub = 'Republic · national overview';
       rows.push(['Regions', String(regions.length)],
@@ -425,7 +426,9 @@ export class App {
     } else if (rid) {
       const r = st.regions[rid]!;
       title = r.name;
-      sub = 'Region of Kunasai';
+      sub = rid === 'tekoku' && st.flags.tekoku_external_jurisdiction
+        ? (st.flags.tekoku_external_jurisdiction === 'union' ? 'Under Mondrath jurisdiction' : 'Independent republic')
+        : 'Region of Kunasai';
       rows.push(['Approval', pct1(r.approval)], ['Stability', `${stabilityWord(r.stability)} (${int(r.stability)})`], ['Conditions of living', int(r.col)],
         ['Education', int(r.education)], ['Infrastructure', int(r.infrastructure)], ['Economic output', `${money(r.output)} / month`], ['Population', millions(r.population)]);
     } else if (cid) {
