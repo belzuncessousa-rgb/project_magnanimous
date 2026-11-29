@@ -152,7 +152,7 @@ export function prepareStoryTurn(state: GameState): void {
     flags.regional_water = 'delivered';
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
   }
-  if (flags.fiscal_relief_due === state.turnIndex) flags.fiscal_relief_delivered = flags.fiscal_relief_order;
+  if (flags.fiscal_relief_due === state.turnIndex && flags.fiscal_relief_order !== undefined) flags.fiscal_relief_delivered = flags.fiscal_relief_order;
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
   }

@@ -137,3 +137,43 @@ describe('Term-end GDP through the railway export scenes', () => {
     expect(rows).toHaveLength(5);
   });
 });
+
+// Rarity and interrupted growth across the playable export schedules and the port strike.
+describe('Export schedules × port strike', () => {
+  const early = {
+    'p1-great-project': [/national railway/i],
+    'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+    'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+    'diplomacy-financing-return': [/equipment-only offer/i],
+    'term-award-1-4': [/existing yard with the zharani/i],
+    'term-export-order': [/sign the zharani order/i],
+  };
+  const strike = {
+    decree: [/here is what we'll do/i, /decree what the treasury can pay/i],
+    force: [/here is what we'll do/i, /reopen the port/i],
+    unresolved: [/here is what we'll do/i, /emergency package/i, /keep trying/i],
+  };
+  const first = ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-port-clearance', 'term-export-dispatch'];
+  it('measures each schedule', () => {
+    const rows: string[] = [];
+    for (const review of ['retain', 'release'] as const)
+      for (const [s, picks] of Object.entries(strike))
+        for (const clearance of s === 'unresolved' ? (['register', 'wait'] as const) : ([undefined] as const)) {
+          const name = `early reserved, ${review}, strike ${s}${clearance ? `, clearance ${clearance}` : ''}`;
+          let turns = 0, fired = false, unresolved = false;
+          const route: Route = {
+            first,
+            picks: {
+              ...early, 'p3-crisis-strikes': picks,
+              'term-export-dispatch': [review === 'retain' ? /keep the reserved export schedule/i : /accept one shared departure/i, /send the shared timetable/i],
+              'term-export-port-clearance': [clearance === 'register' ? /register the shared window/i : /wait for a berth/i],
+            },
+            setup: g => { const end = g.endTurn.bind(g); g.endTurn = () => { turns = Number(g.state.flags.export_turns ?? 0); fired ||= !!g.state.flags.crisis_strikes; unresolved ||= !!g.state.flags.strike_unresolved; return end(); }; },
+          };
+          const m = measure(name, route);
+          rows.push(`| ${name} | ${fired ? 'yes' : '—'} | ${unresolved ? 'yes' : '—'} | ${(100 * m.growth).toFixed(1)}% | ${m.col.toFixed(1)} | ${m.approval.toFixed(1)} | ${turns} |`);
+        }
+    if (process.env.TRACE) console.log('| Schedule | strike fired | unresolved | GDP | ΔCoL | approval | export turns |\n|---|---|---|---|---|---|---|\n' + rows.join('\n'));
+    expect(rows.length).toBe(8);
+  });
+});
