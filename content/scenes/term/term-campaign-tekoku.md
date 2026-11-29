@@ -22,6 +22,10 @@ The chair at the chamber of commerce lets the people from the university put the
 
 > `[if: flag.tekoku_assembly_return == 'contested']` **Resident:** "Both desks were open yesterday. They sent my daughter home twice for a different form each time."
 
+> `[if: flag.tekoku_heritage_report == 'schools']` **Teacher:** "We have the dates for the next loans. Can the school use the same contact to arrange a visit?"
+
+> `[if: flag.tekoku_heritage_report == 'next_edition']` **Organizer:** "We sent the cost of another festival. The groups are asking when they should hold their dates."
+
 1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 2 || flag.project2_operating == 2]` `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 5]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 2]`

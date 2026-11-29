@@ -16,6 +16,10 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (flags.tekoku_heritage_due === state.turnIndex && !flags.tekoku_external_jurisdiction &&
+      (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
+    flags.tekoku_heritage_delivered = flags.tekoku_heritage;
+  }
   if (flags.celia_neighbour_due === state.turnIndex) flags.celia_neighbours = true;
   if (state.chapter === 4 && state.turn === 2 && flags.anticorruption_formed) flags.centre_audit_substantiated = true;
   if (flags.centre_audit_reply_due === state.turnIndex) flags.centre_audit_reply_ready = true;
@@ -194,6 +198,9 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'region-tekoku-library' && (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
+    flags.tekoku_heritage_due = state.turnIndex + 1;
+  }
   if (id === 'p3-celia-ill' && flags.celia_neighbour_request) flags.celia_neighbour_due = state.turnIndex + 1;
   if (id === 'party-fff-centre' &&
       (flags.centre_audit_referral === 'referred' || flags.centre_audit_referral === 'evidence_requested')) {

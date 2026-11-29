@@ -86,6 +86,10 @@ turn: 3
 
 > `[if: flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."
 
+> `[if: flag.tekoku_heritage_delivered == 'museum' && !flag.tekoku_external_jurisdiction]` **Amanda Troes:** "The library has the school-loan register and the librarian's dates for the funded period."
+
+> `[if: flag.tekoku_heritage_report == 'next_edition' && !flag.tekoku_external_jurisdiction]` **Amanda Troes:** "The festival closed its first edition. A second still needs a budget decision."
+
 > `[if: flag.tekoku_external_jurisdiction == 'independent']` **Amanda Troes:** "Tekoku's own registry is open. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
 
 > `[if: flag.tekoku_external_jurisdiction == 'union']` **Amanda Troes:** "Mondrath has taken over the Tekoku passenger desks. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
