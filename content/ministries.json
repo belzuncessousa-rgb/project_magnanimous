@@ -34,7 +34,7 @@
         "effects_per_turn": "[avros suspicion +3] [vando suspicion +3] [cartels suspicion +2]", "once": "[flag: anticorruption_formed = true] [salgado capacity +5] [ca opinion +1] [avros loyalty -2]" },
       { "id": "labor_compact", "name": "Labour Rights and Compact",
         "summary": "A formal negotiation with the unions on wages and rights. Reduces the risk of strikes in Katanaí.",
-        "effects_per_turn": "[col +0.5 @ ibicui] [unions opinion +0.3]", "once": "[+1 WELF] [cv opinion +1] [cp opinion -1] [business opinion -1] [flag: labor_compact = true]" }
+        "effects_per_turn": "[if: flag.labor_compact] [col +0.5 @ ibicui] [unions opinion +0.3]" }
     ]
   },
   {
