@@ -8,13 +8,17 @@ import type { GameState } from '../../src/core/types';
 //   regular routes that improved living conditions ≈ 70% reelection; coalition builders similar;
 //   unique alignments (CV) ≈ 20–25%; cuts and scandal low; the campaign only tips close races.
 // Each route is played once to the start of 8.3 and its state saved; the tally is then evaluated offline.
-const stand = { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i], 'term-campaign': [/continue with the public appearances/i] };
+// neutral answers to the great powers unless a family is about submission (the harness's default picks are deferential)
+const stand = {
+  'term-nomination': [/seek the popular movement/i, /file the popular movement/i], 'term-campaign': [/continue with the public appearances/i],
+  'p2-pryce': [/here is our position/i, /we'll talk to everyone/i], 'p2-fund-mission': [/i'll give you our position/i, /we need easier terms/i],
+};
 const project = { sanitation: /housing and sanitation/i, rail: /national railway/i, mine: /rare earths/i, none: /leave the capital uncommitted/i };
 const tax = { lower: /lower and simpler taxes/i, none: /no reform this year/i, progressive: /higher taxes on high incomes/i };
 const services = { 'term-mandate-health': [/staff additional clinics/i], 'term-mandate-education': [/expand basic education/i] };
 const transfers = { 'term-mandate-health': [/expand household transfers/i], 'term-mandate-education': [/expand basic education/i] };
 
-type Family = 'good' | 'regular' | 'coalition' | 'cuts' | 'cv' | 'scandal';
+type Family = 'good' | 'regular' | 'coalition' | 'cuts' | 'austerity' | 'cv' | 'scandal' | 'hidden' | 'submission';
 function sample(): { family: Family; name: string; route: Route }[] {
   const out: { family: Family; name: string; route: Route }[] = [];
   for (const [p, pre] of Object.entries(project))
@@ -29,6 +33,18 @@ function sample(): { family: Family; name: string; route: Route }[] {
       } });
       out.push({ family: 'cuts', name: `cuts, ${p}, tax ${t}`, route: { budget: { first: { health: 'cut', planning: 'cut', education: 'cut' } }, picks: { ...stand, ...base, 'term-budget-bargain': [/keep the money in the national programme/i] } } });
       out.push({ family: 'cv', name: `CV candidacy, ${p}, tax ${t === 'progressive' ? 'progressive' : 'progressive (required)'}`, route: { picks: { ...base, 'p3-tax-reform': [/here's what we'll propose/i, tax.progressive], 'term-budget-bargain': [/keep the money in the national programme/i], 'term-nomination': [/communist vanguard invitation/i, /file the communist vanguard/i], 'term-campaign': stand['term-campaign'], ...(t === 'lower' ? services : {}) }, budget: t === 'lower' ? { first: { health: 'regular', education: 'regular' } } : undefined, deals: t === 'lower' ? { term_budget: { opp: 'medium-ipi' } } : undefined } });
+      out.push({ family: 'austerity', name: `planning cut, lower taxes, ${p}, tax lower`, route: { deals: { term_budget: { opp: 'small' } }, budget: { first: { planning: 'cut' } }, picks: { ...stand, ...base, 'p3-tax-reform': [/here's what we'll propose/i, tax.lower] } } });
+      out.push({ family: 'hidden', name: `hidden corruption, ${p}, tax ${t}`, route: {
+        deals: { term_budget: { opp: 'medium-fc' } },
+        picks: { ...stand, ...base, 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-mandate-justice': [/keep the current instructions/i], 'institution-accountant': [/acknowledge receipt/i] },
+      } });
+      out.push({ family: 'submission', name: `Zharani loan, reserved export slots, ${p === 'none' ? 'rail' : p}, tax ${t}`, route: {
+        first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
+        picks: { ...stand, 'p3-tax-reform': [/here's what we'll propose/i, tre], 'p1-great-project': [/national railway/i], 'p2-pryce': [/here is our position/i, /important partner/i], 'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
+          'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+          'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i], 'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i],
+          'term-export-order': [/sign the zharani order/i], 'term-export-dispatch': [/keep the reserved export schedule/i] },
+      } });
       out.push({ family: 'scandal', name: `scandal, ${p}, tax ${t}`, route: {
         deals: { term_budget: { opp: 'medium-fc' } }, first: ['term-mandate-justice', 'p3-crisis-avros', 'term-case'],
         picks: { ...stand, ...base, 'term-mandate-justice': [/staff the anti-corruption department/i], 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-case': [/submit the authorized records/i], 'term-hearing': [/answer the evidence/i] },
@@ -102,8 +118,14 @@ describe('Election calibration', () => {
 
 describe('Election calibration search (run with CALIBRATE=1)', () => {
   it.runIf(!!process.env.CALIBRATE)('coordinate search toward the targets', () => {
-    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, scandal: 0.05 };
-    const loss = (t: ElectionTuning) => { const r = rates(t); return Object.entries(targets).reduce((s, [k, v]) => s + (r[k] ? (r[k]!.wins / r[k]!.n - v) ** 2 : 0), 0); };
+    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, scandal: 0.05, hidden: 0.45, submission: 0.25 };
+    const loss = (t: ElectionTuning) => {
+      const r = rates(t);
+      const fit = Object.entries(targets).reduce((s, [k, v]) => s + (r[k] ? (r[k]!.wins / r[k]!.n - v) ** 2 : 0), 0);
+      // soft target: Lara's losses split between the rivals (Lucas share of losses ≈ 0.5)
+      const lucas = Object.values(r).reduce((s, o) => s + o.lucas, 0), solano = Object.values(r).reduce((s, o) => s + o.solano, 0);
+      return fit + 0.3 * ((lucas + solano ? lucas / (lucas + solano) : 0.5) - 0.5) ** 2;
+    };
     let t: ElectionTuning = { ...ELECTION_TUNING, candidacy: { ...ELECTION_TUNING.candidacy } };
     const knobs: [string, number[]][] = [
       ['laraOffset', Array.from({ length: 41 }, (_, i) => -20 + i)],
@@ -116,10 +138,14 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       ['scandalPublic', [4, 6, 8, 10, 12, 16, 20]],
       ['scandalPerCorruption', [0.5, 1, 1.5, 2, 3]],
       ['cv', [-20, -16, -12, -9, -7, -5, -3, 0]],
-      ['lucasOffset', [-4, -2, 0, 2, 4, 6]],
+      ['lucasOffset', [-4, -2, 0, 2, 4, 6, 8, 10]],
       ['solanoOffset', [-6, -4, -2, 0, 2]],
       ['tiltEconomy', [0, 0.6, 1.2, 2, 3]],
       ['tiltSocial', [0, 0.75, 1.5, 2.5, 4]],
+      ['tiltForeign', [0, 0.25, 0.5, 0.75, 1, 1.5]],
+      ['economy', [0, 0.15, 0.3, 0.5, 0.8, 1.2]],
+      ['economyCap', [3, 5, 8, 12]],
+      ['tiltCap', [4, 6, 8, 10]],
     ];
     const set = (t: ElectionTuning, k: string, v: number): ElectionTuning => k === 'cv' ? { ...t, candidacy: { ...t.candidacy, cv: v } } : { ...t, [k]: v };
     let best = loss(t);
@@ -127,7 +153,7 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       for (const [k, values] of knobs)
         for (const v of values) { const c = set(t, k, v); const l = loss(c); if (l < best - 1e-9) { best = l; t = c; } }
     const r = rates(t);
-    console.log('BEST', JSON.stringify({ lucasOffset: t.lucasOffset, solanoOffset: t.solanoOffset, tiltEconomy: t.tiltEconomy, tiltSocial: t.tiltSocial, laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalition: t.coalition, coalitionMax: t.coalitionMax, scandalPublic: t.scandalPublic, scandalPerCorruption: t.scandalPerCorruption, cv: t.candidacy.cv }), 'loss', best.toFixed(4));
+    console.log('BEST', JSON.stringify({ lucasOffset: t.lucasOffset, solanoOffset: t.solanoOffset, tiltEconomy: t.tiltEconomy, tiltSocial: t.tiltSocial, tiltForeign: t.tiltForeign, tiltCap: t.tiltCap, economy: t.economy, economyCap: t.economyCap, laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalition: t.coalition, coalitionMax: t.coalitionMax, scandalPublic: t.scandalPublic, scandalPerCorruption: t.scandalPerCorruption, cv: t.candidacy.cv }), 'loss', best.toFixed(4));
     for (const [k, o] of Object.entries(r)) console.log(`RATE ${k} ${o.wins}/${o.n} = ${Math.round(100 * o.wins / o.n)}% (target ${Math.round(100 * (targets[k] ?? 0))}%) share ${(100 * o.min).toFixed(0)}–${(100 * o.max).toFixed(0)}% losses lucas/solano ${o.lucas}/${o.solano}`);
     expect(best).toBeGreaterThanOrEqual(0);
   }, 900000);

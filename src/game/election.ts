@@ -2,7 +2,7 @@
 //
 // Each candidate's score in a state comes from how well their compass fits the state's compass (weighted by the
 // state's relevance), plus what the term did there. For Lara that means mainly the change in living conditions; her
-// approval, coalition breadth, a public scandal and the party she stands for add or subtract; the campaign only tips
+// approval, economic growth, coalition breadth, exposed corruption and the party she stands for add or subtract; the campaign only tips
 // close races. Lucas (Capital Party) and Solano (National Front) are scored on their parties' compasses plus their
 // parties' popularity (flags 'popularity.cp' / 'popularity.nf', 0 by default; scenes can change them).
 //
@@ -18,18 +18,21 @@ export const ELECTION_TUNING = {
   /** Lara's base relative to the rivals' */
   laraOffset: -4,
   /** each rival's party machine, relative to the shared base (0 = compass fit alone decides) */
-  lucasOffset: 0,
+  lucasOffset: 2,
   solanoOffset: 0,
   /** points lost per unit of compass penalty (penalty ranges ~3–25); rivals get their own votes in every state */
-  align: 1,
+  align: 0.9,
   /** points per CoL point gained in the state since the start of the term, capped */
   col: 0.7,
   colCap: 16,
   /** points per approval point above the state's starting approval, capped */
   approval: 0.4,
   approvalCap: 6,
+  /** points per percent of national output growth over the term (voters reward a growing economy), capped */
+  economy: 0.3,
+  economyCap: 5,
   /** points per coalition concession or partnership (see coalitionCount), capped at coalitionMax concessions */
-  coalition: 1.25,
+  coalition: 1,
   coalitionMax: 3,
   /** public scandal */
   scandalPerCorruption: 3,
@@ -41,12 +44,13 @@ export const ELECTION_TUNING = {
   /** rival party popularity: points per unit of 'popularity.<party>' */
   popularity: 1.5,
   /** the term's record tilts which rival gains: a poor economy helps Lucas (Capital Party); poor living conditions or
-   *  worse foreign relations help Solano (National Front). Points per unit of shortfall, each capped. */
+   *  submission to the great powers help Solano (National Front). Points per unit, each capped. */
   tiltEconomy: 1.2,
   tiltArrears: 0.08,
   tiltSocial: 1.5,
-  tiltForeign: 1.5,
-  tiltCap: 8,
+  /** per degree of submission to the great powers (see submission) */
+  tiltForeign: 1,
+  tiltCap: 4,
   /** compass drift per turn: fraction of the gap closed per CoL point gained (or lost) that turn */
   drift: 0.06,
   driftMaxPerTurn: 0.05,
@@ -73,11 +77,40 @@ export function coalitionCount(state: GameState): number {
   ].filter(Boolean).length;
 }
 
-/** Public scandal: corruption the public can see, and an inquiry that reached a hearing. */
-export function scandal(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
+/**
+ * How much of Lara's corruption the public can see (0 = hidden). Undiscovered corruption costs nothing at the ballot;
+ * it matters because it opens the routes that expose it (the accountant's records at 2, the committee case at 3).
+ */
+export function exposure(state: GameState): number {
   const f = state.flags;
-  const publicCase = !!f.crisis_avros && (!!f.hearing_requested || !!f.hearing_answered);
-  return num(f.corruption) * t.scandalPerCorruption + (publicCase ? t.scandalPublic : 0);
+  if (f.crisis_avros && (f.hearing_requested || f.hearing_answered)) return 1;
+  if (f.avros_notice_public) return 0.5;
+  if (f.accountant_review === 'referral' || f.accountant_review === 'audit') return 0.25;
+  return 0;
+}
+
+/** Ballot cost of exposed corruption; a case that reached a hearing adds the public-scandal penalty. */
+export function scandal(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
+  const e = exposure(state);
+  return num(state.flags.corruption) * t.scandalPerCorruption * e + (e >= 1 ? t.scandalPublic : 0);
+}
+
+/**
+ * Degrees of submission to the great powers (the Arennian Federation and Zharan). Deference and concessions count;
+ * open defiance offsets them but never goes below zero.
+ */
+export function submission(state: GameState): number {
+  const f = state.flags;
+  const degrees = [
+    f.pryce_tone === 1 ? 1 : f.pryce_tone === 2 ? -1 : 0,          // deference to the Federation's ambassador
+    f.fund_tone === 1 ? 1 : f.fund_tone === 2 ? -1 : 0,            // accepting the Fund's plan as offered
+    f.zharan_financing ? 1 : 0,                                     // a memorandum on Zharani terms
+    f.fiscal_bank_instruction === 'signed_deferral' || f.fund_deferral_turn ? 1 : 0,
+    f.zharan_in_ibira ? 2 : 0,                                      // a Zharani partner in the state mining company
+    f.rail_equipment_loan_drawn ? 2 : 0,                            // the Zharani equipment loan, named supplier
+    f.rail_export_order === 'reserved' ? 2 + (f.rail_export_review === 'retained' ? 1 : 0) : 0,
+  ];
+  return Math.max(0, degrees.reduce((sum, d) => sum + d, 0));
 }
 
 /** How the term went, nationally, for the rival tilt. */
@@ -88,9 +121,7 @@ export function termRecord(state: GameState) {
   const output = regions.reduce((sum, r) => sum + r.output, 0);
   const output0 = regions.reduce((sum, r) => sum + num(f['baseline.output.' + r.id] ?? r.output), 0) || 1;
   const col = regions.reduce((sum, r) => sum + (r.col - num(f['baseline.col.' + r.id] ?? r.col)) * r.population, 0) / pop;
-  const countries = Object.values(state.countries).filter(c => !c.context && typeof f['baseline.relation.' + c.id] === 'number');
-  const relation = countries.length ? countries.reduce((sum, c) => sum + c.relation - num(f['baseline.relation.' + c.id]), 0) / countries.length : 0;
-  return { gdpPct: (output / output0 - 1) * 100, arrears: num(f.arrears), col, relation };
+  return { gdpPct: (output / output0 - 1) * 100, arrears: num(f.arrears), col, submission: submission(state) };
 }
 
 /** Flat tilt toward each rival from the term's record (only shortfalls count). */
@@ -98,7 +129,7 @@ export function rivalTilt(state: GameState, t: ElectionTuning = ELECTION_TUNING)
   const r = termRecord(state);
   return {
     lucas: clamp(Math.max(0, -r.gdpPct) * t.tiltEconomy + r.arrears * t.tiltArrears, 0, t.tiltCap),
-    solano: clamp(Math.max(0, -r.col) * t.tiltSocial + Math.max(0, -r.relation) * t.tiltForeign, 0, t.tiltCap),
+    solano: clamp(Math.max(0, -r.col) * t.tiltSocial + r.submission * t.tiltForeign, 0, t.tiltCap),
   };
 }
 
@@ -111,9 +142,11 @@ export function regionScores(state: GameState, region: Region, t: ElectionTuning
   const approvalGain = region.approval - num(f['baseline.approval.' + region.id] ?? region.approval);
   const campaign = num(f['campaign.' + region.id]);
   const candidacy = t.candidacy[String(f.candidate ?? 'pm')] ?? 0;
+  const growth = clamp(termRecord(state).gdpPct * t.economy, -t.economyCap, t.economyCap);
   const lara = t.base + t.laraOffset + fit(state.compass)
     + clamp(colGain * t.col, -t.colCap, t.colCap)
     + clamp(approvalGain * t.approval, -t.approvalCap, t.approvalCap)
+    + growth
     + Math.min(coalitionCount(state), t.coalitionMax) * t.coalition
     - scandal(state, t)
     + candidacy
