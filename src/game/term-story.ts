@@ -23,7 +23,9 @@ export function prepareStoryTurn(state: GameState): void {
       flags.communion_service_authorized && flags.communion_service_appropriated) {
     flags.communion_service_revised_ready = true;
   }
-  if (flags.communion_service_start_due === state.turnIndex) flags.communion_service_operating = flags.communion_service_scope;
+  if (flags.communion_service_start_due === state.turnIndex && flags.communion_service_scope !== undefined) {
+    flags.communion_service_operating = flags.communion_service_scope;
+  }
   if ((state.chapter > 3 || (state.chapter === 3 && state.turn >= 2)) &&
       flags.civic_pilot_requested && !flags.civic_pilot_operating && !flags.civic_pilot_stalled) {
     if (storyRoll(state, 'municipal_transport_pilot') < 0.25) flags.civic_pilot_stalled = true;
@@ -175,7 +177,7 @@ export function prepareStoryTurn(state: GameState): void {
     flags.regional_water = 'delivered';
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
   }
-  if (flags.fiscal_relief_due === state.turnIndex) flags.fiscal_relief_delivered = flags.fiscal_relief_order;
+  if (flags.fiscal_relief_due === state.turnIndex && flags.fiscal_relief_order !== undefined) flags.fiscal_relief_delivered = flags.fiscal_relief_order;
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
   }
