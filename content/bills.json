@@ -376,6 +376,14 @@
     }
   },
   {
+    "id": "term_lessa_return",
+    "title": "Refiled Senate Apportionment Amendment",
+    "summary": "Allocates Senate seats by state population. Sixty affirmative votes are required. The presidential count remains under its existing rules.",
+    "positions": {
+      "pm": 0.3, "opp": -0.7, "cp": 0.2, "nf": 0.7, "ca": 0.9, "fff": -0.2, "cv": -0.4
+    }
+  },
+  {
     "id": "civic_submissions",
     "title": "Municipal Public Submissions Bill",
     "summary": "Requires a council to receive eligible written evidence before deciding a covered matter. A submission received before the deadline goes into the public record even if its speaker cannot be heard in the time allotted.",

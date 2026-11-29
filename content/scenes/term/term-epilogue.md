@@ -34,6 +34,12 @@ turn: 3
 
 `[if: !flag.project1_operating && !flag.project2_operating]` Planning has filed its work in progress with the dates the offices last confirmed.
 
+`[if: flag.rail_export_dispatched && flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released']` Planning has filed the buyer's receipt and the reserved morning timetable. The cooperatives' missed deliveries are on the same file.
+
+`[if: flag.rail_export_review == 'released']` The rail operator has filed the buyer's reduced order and the restored cooperative bookings.
+
+`[if: flag.rail_export_dispatched && flag.rail_export_order == 'shared']` The rail operator has filed the buyer's first receipt and the shared customs timetable.
+
 `[if: flag.sanitation_remaining_published && flag.sanitation_first_service == 'upper_lane']` Planning has published the lower blocks' outstanding connections and the office holding their estimate.
 
 `[if: flag.sanitation_remaining_published && flag.sanitation_first_service == 'lower_blocks']` Planning has published Tamarin's upper lane as still waiting for an order, with the office holding its estimate.
@@ -48,7 +54,21 @@ turn: 3
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "I put a copy of the published constitutional text in the front. The orders under it have their own index."
 
+> `[if: flag.reform_second_vote && !flag.lessa_second_sitting_closed]` **Amanda Troes:** "The sponsors still have our promise of a sitting. Their motion has no recorded vote."
+
+> `[if: flag.lessa_second_sitting_closed == 'withdrawn']` **Amanda Troes:** "The sponsors filed our withdrawal alongside the order paper."
+
+> `[if: flag.vote.term_lessa_return == 'failed']` **Amanda Troes:** "The second division list went to the sponsors. The existing seat schedule stayed in force."
+
+> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'population']` **Amanda Troes:** "The clerk registered the population schedule after the second vote. The handover has the new seat list."
+
+> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation != 'population']` **Amanda Troes:** "The second vote carried. The clerk has the new seat schedule for registration."
+
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
+
+> `[if: flag.labor_compact]` **Amanda Troes:** "The inspectorate has the registered pay agreement and the names of the contractors it covers."
+
+> `[if: flag.initiative.labor_compact && !flag.labor_compact]` **Amanda Troes:** "Justice has the contractor and union papers. The existing payroll rules still apply."
 
 > `[if: flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."
 

@@ -100,3 +100,37 @@ describe('Term-end GDP with the staged export route', () => {
     expect(samples.filter(s => s.name.startsWith('sanitation → water')).map(s => s.growth.toFixed(4)).every((g, _, a) => g === a[0])).toBe(true);
   });
 });
+
+// The railway export route through the real scenes (term-export-order 7.1, term-export-dispatch 7.2).
+describe('Term-end GDP through the railway export scenes', () => {
+  const zharan = {
+    'p1-great-project': [/national railway/i],
+    'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i],
+    'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+    'diplomacy-financing-return': [/smaller foreign quote/i],
+    'term-project-second': [/national railway/i],
+    'term-award-2-4': [/zharani equipment loan/i],
+  };
+  const arenza = {
+    'p1-great-project': [/national railway/i],
+    'term-award-1-4': [/existing yard/i],
+    'p2-arguedas': [/yes to the commission/i],
+    'term-arenza': [/sign the shared operating arrangements/i],
+  };
+  const cases: [string, Route][] = [
+    ['Zharani loan → reserved slots, retained', { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'], picks: { ...zharan, 'term-export-order': [/zharani order with reserved/i], 'term-export-dispatch': [/keep the reserved export schedule/i] } }],
+    ['Zharani loan → reserved slots, released after the cooperatives', { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'], picks: { ...zharan, 'term-export-order': [/zharani order with reserved/i], 'term-export-dispatch': [/accept one shared departure/i] } }],
+    ['Zharani loan → order declined', { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order'], picks: { ...zharan, 'term-export-order': [/keep the yard on its current schedule/i] } }],
+    ['Arenza terms → shared departures', { first: ['p2-arguedas', 'term-arenza', 'term-export-order', 'term-export-dispatch'], picks: { ...arenza, 'term-export-order': [/arenzan order on the shared schedule/i], 'term-export-dispatch': [/send the shared timetable/i] } }],
+  ];
+  it('measures each case', () => {
+    const rows: string[] = [];
+    for (const [name, route] of cases) {
+      let turns = 0;
+      const s = measure(name, { ...route, setup: g => { const end = g.endTurn.bind(g); g.endTurn = () => { turns = Number(g.state.flags.export_turns ?? 0); return end(); }; } });
+      rows.push(`| ${name} | ${(100 * s.growth).toFixed(1)}% | ${s.col.toFixed(1)} | ${s.approval.toFixed(1)} | ${turns} |`);
+    }
+    if (process.env.TRACE) console.log('| Route | GDP growth | Δ living conditions | approval | export turns |\n|---|---|---|---|---|\n' + rows.join('\n'));
+    expect(rows).toHaveLength(4);
+  });
+});

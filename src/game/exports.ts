@@ -7,7 +7,7 @@
 //                 (flags.export_dispatch_due), after which flags.export_operating = true.
 // While operating, each producing region and the shipping port (Ibicuí) grow every turn. A commercial concession doubles
 // the rate but costs living conditions and approval nationally while its terms are retained; flags.export_terms =
-// 'revised' returns to the standard rate and ends the cost. flags['export_disrupted.<region>'] (producer or port) skips
+// 'revised' returns to the standard rate and ends the cost. The railway order scenes feed the same contract (see below). flags['export_disrupted.<region>'] (producer or port) skips
 // that region's gain for the turn. Locally financed service-first projects (water, sanitation, hub) are unaffected.
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
@@ -48,10 +48,17 @@ export function exportTurn(state: GameState): void {
   const f = state.flags;
   if (f.export_order === 'signed' && f.export_dispatch_due === undefined) f.export_dispatch_due = state.turnIndex + 1;
   if (f.export_dispatch_due !== undefined && state.turnIndex >= Number(f.export_dispatch_due)) f.export_operating = true;
-  if (!f.export_operating || (f.export_agreement !== 'standard' && f.export_agreement !== 'concession')) return;
-  const producers = exportProducers(state);
+  // The railway order scenes (term-export-order / term-export-dispatch) map onto the generic contract:
+  // reserved slots = concession, shared departures = standard; the dispatch is the first operating shipment;
+  // releasing the reserved slots after the cooperatives' evidence = revised terms. A rail order ships from Tapira only.
+  const railOrder = f.rail_export_order === 'reserved' ? 'concession' : f.rail_export_order === 'shared' ? 'standard' : undefined;
+  const agreement = f.export_agreement ?? railOrder;
+  const operating = f.export_operating || (railOrder && f.rail_export_dispatched);
+  if (!operating || (agreement !== 'standard' && agreement !== 'concession')) return;
+  const producers = exportProducers(state).filter(region => f.export_agreement || region === 'tapira');
   if (!producers.length) return;
-  const concession = f.export_agreement === 'concession' && f.export_terms !== 'revised';
+  const revised = f.export_terms === 'revised' || f.rail_export_review === 'released';
+  const concession = agreement === 'concession' && !revised;
   const k = concession ? EXPORT_TUNING.concessionMultiplier : 1;
   for (const region of producers) grow(state, region, EXPORT_TUNING.producerRate * k);
   if (!producers.some(region => f['export_disrupted.' + region])) grow(state, EXPORT_TUNING.port, EXPORT_TUNING.portRate * k);

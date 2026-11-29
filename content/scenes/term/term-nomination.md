@@ -22,6 +22,7 @@ Avros has written the names of three delegates on the back of the agenda. He lea
 1. **"Seek the Popular Movement nomination."** `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
 2. **"Accept the Communist Vanguard invitation to enter its selection."** `[show if: opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
    ↳ > **Ziara Keln:** "The conference authorized us to discuss a nomination. The programme is here, with the clauses members will not trade away."
+   ↳ `[if: flag.labor_compact]` > **Ziara Keln:** "The delegates have the registered pay agreement. They want to know whether you'll keep inspectors on it after the election."
 3. **"Accept the Capital Party invitation to enter its selection."** `[show if: opinion.cp >= 4 && (flag.term_districts == 'private' || flag.pec_veto == 'line_item')]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`
    ↳ > **Capital Party delegate:** "The invitation came from the members authorized to put your name forward. They'll need your answer before they vote."
 4. **"Finish the term without standing."** `[flag: retired = true]` `→ END`

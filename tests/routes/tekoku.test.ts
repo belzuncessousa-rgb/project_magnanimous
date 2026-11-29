@@ -52,6 +52,22 @@ const blocked = tekokuRoute('equal', false, 'lessaOppose', {});
 const at = (steps: { scene: string; choices: string[] }[], scene: string) => steps.find(s => s.scene === scene)?.choices.join(' / ') ?? '—';
 
 describe('Tekoku: statutory routes', () => {
+  it('honours the impasse promise with a separate vote on the refiled schedule', () => {
+    const { game } = traceTekoku('promised second sitting', {
+      ...blocked,
+      deals: { term_lessa_return: { fff: 'favours' } },
+      picks: {
+        ...blocked.picks,
+        'p3-crisis-impasse': [/give her the new vote/i],
+        'term-lessa-return': [/keep the promise/i],
+      },
+    });
+    expect(game.state.flags['vote.term_lessa']).toBe('failed');
+    expect(game.state.flags['vote.term_lessa_return']).toBe('passed');
+    expect(game.state.flags['constitution.representation']).toBe('population');
+    expect(game.state.flags.pec_electoral_effective).not.toBe(true);
+  });
+
   it('quiet cooperation: the package passes with state authority, no impasse, no petition', () => {
     const { game, played } = traceTekoku('K1 cooperation', tekokuRoute('equal', true, 'call', { deal: 'accept' }));
     expect(game.state.crisis.impasse?.fired).toBe(false);

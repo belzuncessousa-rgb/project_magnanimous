@@ -119,6 +119,12 @@ export function recordTermDecision(state: GameState, id: string): void {
   if (id === 'term-pec-vote' && state.flags['vote.term_lessa'] === 'passed') {
     state.flags.lessa_motion_due = state.turnIndex + 1;
   }
+  if (id === 'p3-crisis-impasse' && state.flags.reform_second_vote) {
+    state.flags.lessa_second_sitting_due = state.turnIndex + 1;
+  }
+  if (id === 'term-lessa-return' && state.flags['vote.term_lessa_return'] === 'passed') {
+    state.flags.lessa_motion_due = state.turnIndex + 1;
+  }
 }
 
 export function advanceTermRecords(state: GameState): void {

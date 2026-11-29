@@ -29,7 +29,7 @@ Mertens comes to see you with Livia.
 > **Caio Mertens:** "In Atiaiaba there are demonstrations every weekend. Solano speaks at most of them."
 
 1. **"Give her the new vote, and the government supports her this time."** `[flag: impasse_outcome = 1]` `[flag: reform_second_vote = true]` `[approval +4 @ tekoku, ibicui]` `[approval -4 @ mognagna, ibira]` `[opp opinion -2]` `[lessa loyalty +3]` `[pm opinion -1]`
-   ↳ > **Caio Mertens:** "Then it will pass in December. The OPP will remember the date."
+   ↳ > **Caio Mertens:** "I'll have the sponsors refile their motion at the next sitting. I'll count the votes again. Odel has already asked to see the date."
 2. **"Offer a constitutional commission to study representation for a year."** `[cost: 2 IPI]` `[flag: impasse_outcome = 2]` `[lessa loyalty +1]` `[stability +2 @ tekoku]`
    ↳ > **Livia Harvan:** "She'll accept, because it's a victory she can announce. She'll also know it's a delay."
 3. **"Wait them out. The public will tire of a closed Congress before we do."** `[flag: impasse_outcome = 3]` `[stability -4 @ tekoku]` `[approval -3 @ tekoku]` `[nf opinion -1]` `[flag: path_harden += 1]`

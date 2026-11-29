@@ -145,7 +145,7 @@ export function whipOptions(bill: Bill, party: string): WhipDeal[] {
 }
 
 function constitutionalVote(bill: Bill): boolean {
-  return ['term_pec', 'term_lessa', 'tekoku_federal_settlement', 'tekoku_separation'].includes(bill.id);
+  return ['term_pec', 'term_lessa', 'term_lessa_return', 'tekoku_federal_settlement', 'tekoku_separation'].includes(bill.id);
 }
 
 export function projectVote(state: GameState, bill: Bill, deals: Record<string, string> = {}): VoteProjection {
