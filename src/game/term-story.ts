@@ -16,6 +16,9 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  if (flags.fiscal_reimbursement === 'ordered' && flags.fiscal_reimbursement_due === state.turnIndex) {
+    flags.fiscal_reimbursement = 'paid';
+  }
   if (flags.rail_export_order === 'reserved' || flags.rail_export_order === 'shared') {
     flags.rail_export_suspended = Boolean(flags.strike_unresolved && !flags.rail_export_port_clearance);
     if (!flags.term_ending && !flags.rail_export_suspended && typeof flags.rail_export_dispatch_due === 'number' &&
@@ -156,6 +159,9 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  if (id === 'fiscal-senate-correction' && flags.fiscal_reimbursement === 'ordered') {
+    flags.fiscal_reimbursement_due = state.turnIndex + 1;
+  }
   if (id === 'term-export-order' && (flags.rail_export_order === 'reserved' || flags.rail_export_order === 'shared')) {
     flags.rail_export_dispatch_due = state.turnIndex + 1;
   }

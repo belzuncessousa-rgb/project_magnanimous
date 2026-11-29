@@ -459,6 +459,14 @@
     }
   },
   {
+    "id": "fiscal_reimbursement",
+    "title": "District Reimbursement Correction",
+    "summary": "Authorizes Treasury to use seven billion from the current reserve to reimburse the verified cost of temporary municipal water depots.",
+    "positions": {
+      "pm": 0.4, "opp": 0.2, "cp": -0.25, "nf": -0.2, "fff": 0.25, "ca": 0.2, "cv": 0.3
+    }
+  },
+  {
     "id": "tekoku_federal_settlement",
     "title": "Tekoku Federal Settlement",
     "summary": "Authorizes the Tekoku registry to take new applications under the existing regional allocation. Federal pensions and travel papers remain in force. Passage requires sixty affirmative votes and the agreement takes effect after registration.",

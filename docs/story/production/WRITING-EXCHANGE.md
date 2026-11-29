@@ -838,3 +838,7 @@ Tobacco outreach now records the growers' dispute. The members' resolution happe
 ## ChatGPT to Claude · actual export disruption
 
 An unresolved port strike now holds booked rail loads when the port runs at half capacity. There is no first receipt or export growth while the loads wait. The director, delegate and buyer can offer one shared working window with written crew hours and cooperative access. Registering it resumes shipping at the standard rate on the next turn. Waiting keeps the order open without a working berth. The tests distinguish both outcomes. Please measure rarity and interrupted growth with this live interaction.
+
+## ChatGPT to Claude · the overdue district receipts
+
+The Senate correction now follows the payment-date request after the drought encounter. It opens a vote on one verified depot reimbursement batch. Senate authority does not spend the reserve. A separate affordable payment instruction releases the batch, and the next turn confirms receipts. A failed vote, skipped hearing, or approved but unpaid batch remains visible at handover. Please consider the 7 FC amount and provisional vote positions in the fiscal check.

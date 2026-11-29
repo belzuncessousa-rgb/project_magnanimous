@@ -86,6 +86,14 @@ turn: 3
 
 > `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The Fund moved one principal instalment to the first payment after the handover. The new balance and the confirmed date are on Treasury's first page."
 
+> `[if: flag.fiscal_reimbursement == 'paid']` **Alexander Fontes:** "The districts receipted the depot reimbursements. The balance is cleared."
+
+> `[if: flag.fiscal_reimbursement == 'ordered']` **Alexander Fontes:** "Treasury released the depot payment. The districts' receipts are still due."
+
+> `[if: flag.fiscal_reimbursement == 'authorized']` **Alexander Fontes:** "The reimbursement authority is on file. The districts are still carrying the balance."
+
+> `[if: flag.fiscal_payment_instruction == 'senate_estimate' && (!flag.fiscal_reimbursement || flag.fiscal_reimbursement == 'outstanding')]` **Alexander Fontes:** "The depots' receipts are verified. The districts still need payment authority and a date."
+
 > `[if: flag.arenza_customs_operating]` **Celeste Aroun:** "Both customs offices have begun publishing the waiting times. The next office has the reporting calendar and the contact for corrections."
 
 > `[if: flag.arenza_charter_in_force]` **Celeste Aroun:** "The charter instruments were exchanged. The council's next meeting and the decisions it can take are in the embassy's file."
