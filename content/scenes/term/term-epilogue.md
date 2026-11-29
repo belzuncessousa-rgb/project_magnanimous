@@ -106,6 +106,12 @@ turn: 3
 
 > `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The Fund moved one principal instalment to the first payment after the handover. The new balance and the confirmed date are on Treasury's first page."
 
+> `[if: flag.arrears > 0]` **Alexander Fontes:** "The next Treasury has the outstanding balances and the offices we owe. The current payment schedule is on a separate page."
+
+> `[if: flag.arrears_repaid_total > 0 && !(flag.arrears > 0)]` **Alexander Fontes:** "The Treasury has receipts for the repayments. The overdue balance is cleared."
+
+> `[if: flag.arrears_repaid_total > 0 && flag.arrears > 0]` **Alexander Fontes:** "Treasury's receipts are attached to the part we paid. The ledger carries the rest."
+
 > `[if: flag.fiscal_reimbursement == 'paid']` **Alexander Fontes:** "The districts receipted the depot reimbursements. The balance is cleared."
 
 > `[if: flag.fiscal_relief_delivered == 'food_and_seed' && !flag.fiscal_relief_seed_planted]` **Amanda Troes:** "Two districts sent receipts for baskets and seed. The next team has the dates for the planting reports."

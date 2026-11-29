@@ -278,7 +278,7 @@ export class Game {
   endTurn(): EndTurnResult {
     const edition = this.collectEdition();
     simulateTurn(this.state);
-    budgetTurn(this.state, this.content.ministries);
+    budgetTurn(this.state, this.content.ministries, this.fullTerm);
     const firedCrises = evaluateCrises(this.state, this.content.crises);
     if (this.fullTerm) recordStoryCrises(this.state, firedCrises);
     this.advance();

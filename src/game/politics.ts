@@ -1,4 +1,5 @@
 // Budget (content/ministries.json) and Congress votes (content/bills.json). Pure, no DOM.
+import { chargeObligation, settleArrears } from '../core/arrears';
 import { applyEffects, canAfford, pay, type ResourceAmounts } from '../core/effects';
 import { test } from '../core/query';
 import { actorPenalty } from '../core/turn';
@@ -60,9 +61,14 @@ export function applyBudget(state: GameState, ministries: Ministry[], choices: R
 }
 
 /** Turn update: deduct FC per turn and apply recurring tier + initiative effects. */
-export function budgetTurn(state: GameState, ministries: Ministry[]): void {
+export function budgetTurn(state: GameState, ministries: Ministry[], inherited = false): void {
   const choices = currentBudget(state, ministries);
-  state.resources.FC = Math.max(0, state.resources.FC - budgetCostPerTurn(ministries, choices));
+  // full term: the inherited department totals are in force (and paid) from the first turn, before Lara signs any
+  if (inherited && !state.flags.first_budget_signed) {
+    for (const m of ministries) choices[m.id] ??= { tier: m.tiers.low ? 'low' : 'cut' };
+  }
+  chargeObligation(state, budgetCostPerTurn(ministries, choices), 'departments');
+  settleArrears(state);
   for (const m of ministries) {
     const c = choices[m.id];
     if (!c) continue;

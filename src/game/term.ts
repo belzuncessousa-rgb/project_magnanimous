@@ -1,3 +1,4 @@
+import { availableFC } from '../core/arrears';
 import type { ContentBundle } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
 import { applyEffects, applyEffect } from '../core/effects';
@@ -30,7 +31,7 @@ export function commitMinistryTotals(state: GameState, content: ContentBundle, c
   const base = budgetCostPerTurn(content.ministries, inheritedBudget(content));
   const previous = Number(state.flags.budget_signed_total ?? base);
   const extra = total - previous;
-  if (final ? extra < 0 || extra * 9 > state.resources.FC : total > ministryCeiling(state, content)) return false;
+  if (final ? extra < 0 || extra * 9 > availableFC(state) : total > ministryCeiling(state, content)) return false;
   for (const ministry of content.ministries) {
     const tier = choices[ministry.id]?.tier;
     if (!tier || !ministry.tiers[tier]) return false;

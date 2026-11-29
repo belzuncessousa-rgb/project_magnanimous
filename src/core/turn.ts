@@ -3,6 +3,7 @@
 import { AXES, TUNING, clamp, driftToward } from './tuning';
 import type { Actor, Country, GameState, Region } from './types';
 import { domesticRegions, nationalAvg } from './query';
+import { chargeObligation } from './arrears';
 import { alignmentPenalty, interstateRelevance } from './alignment';
 
 const T = TUNING;
@@ -201,7 +202,14 @@ export function refreshResources(state: GameState): void {
   const r = state.resources;
   const service = debtService(state);
   r.PT = formulaPT(state) + Math.floor(r.PT * R.PT.carry);
-  r.FC = Math.max(0, r.FC * R.FC.carry + formulaFC(state) - service.interest - service.principal);
+  // income first; a negative balance and any debt service the cash cannot cover go into the arrears ledger
+  r.FC = r.FC * R.FC.carry + formulaFC(state);
+  if (r.FC < 0) {
+    const shortfall = -r.FC;
+    r.FC = 0;
+    chargeObligation(state, shortfall, 'state');
+  }
+  chargeObligation(state, service.interest + service.principal, 'debt');
   r.IPI = Math.min(R.IPI.max * 2, formulaIPI(state) + Math.floor(r.IPI * R.IPI.carry));
   r.EPI = Math.min(R.EPI.max * 2, formulaEPI(state) + Math.floor(r.EPI * R.EPI.carry));
 }

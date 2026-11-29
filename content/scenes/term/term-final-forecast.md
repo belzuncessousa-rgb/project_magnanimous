@@ -16,6 +16,8 @@ turn: 1
 
 > **Alexander Fontes:** "These are the receipts that cleared, and these are the payments we still owe. The project has its own page. None of its instalments appears a second time in the ministry totals."
 
+> `[if: flag.arrears > 0]` **Alexander Fontes:** "The overdue balance is on its own page. The case leaves room for it before it shows what we can add to departments."
+
 > `[if: flag.fiscal_estimate_instruction == 'transfer_review']` **Alexander Fontes:** "Treasury left the signed lines in place. The capital proposal still needs its own award against the available balance."
 
 > `[if: flag.fiscal_estimate_instruction == 'protect']` **Alexander Fontes:** "The departments have returned their dates for the signed work. New starts are on a separate list."
