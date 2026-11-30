@@ -6,6 +6,7 @@ import { refreshResources } from '../../src/core/turn';
 import type { GameState } from '../../src/core/types';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { Game } from '../../src/game/game';
+import { GROWTH_TUNING, nationalGrowth } from '../../src/game/growth';
 import { budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
 import {
   allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, mandateRoom, planningStep, reserveAllocation, termTurnsLeft,
@@ -356,5 +357,33 @@ describe('Late instructions follow the room, not the 6.2 signature (D6)', () => 
   it('nothing is offered late while no total pays for a programme', () => {
     const { played } = runRoute({ ...base, picks: { 'term-final-allocation': [/open the final allocation/i] } });
     expect(played.filter(id => /^term-mandate-.*-late$/.test(id))).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Step 3 (R2): expanded Health and Education totals, the state-led line's sink.
+
+describe('Expanded Health and Education totals (R2)', () => {
+  it('cost 12.0 and 9.0 a turn and carry their own growth terms', () => {
+    const tier = (id: string) => content.ministries.find(m => m.id === id)!.tiers.high;
+    expect(tier('health')?.fc).toBe(12);
+    expect(tier('education')?.fc).toBe(9);
+    expect(GROWTH_TUNING.health.high).toBe(0.15);
+    expect(GROWTH_TUNING.education.high).toBe(0.2);
+    const { state } = Game.newGame(content);
+    const base = nationalGrowth(state).rate;
+    state.flags['budget.health'] = 'high';
+    state.flags['budget.education'] = 'high';
+    expect(nationalGrowth(state).rate).toBeCloseTo(base + 0.35);
+  });
+
+  it('an expanded Health total starts both programmes in one sitting', () => {
+    const { game, steps, warnings } = runRoute({
+      until: 2.3, deals: { term_budget: large }, budget: { first: { health: 'high', education: 'high' } }, picks: structuredClone(everyProgramme),
+    });
+    expect(warnings.filter(w => /budget/.test(w))).toEqual([]);
+    expect(game.state.flags.budget_signed_total).toBe(37);
+    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toHaveLength(2);
+    expect(running(game.state.flags)).toEqual(['basic_education', 'foreign_shielding', 'higher_ed', 'public_health', 'transfers']);
   });
 });

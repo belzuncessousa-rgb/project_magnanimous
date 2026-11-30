@@ -74,11 +74,12 @@
   },
   {
     "id": "health", "name": "Health & Social Programmes", "minister": "Owin Dara",
-    "note": "GDD Health page. Cutting the ministry crosses Dara's redline (transfers in Mognagna).",
+    "note": "GDD Health page. Cutting the ministry crosses Dara's redline (transfers in Mognagna). High tier (budget dossier R2): the state line's sink; it pays for both programmes (term.ts mandateRoom) and its growth term is GROWTH_TUNING.health.high.",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[dara loyalty -2] [pm opinion -0.5] [approval -1 @ mognagna, ibira] [flag: transfers_cut = true]" },
       "low": { "fc_per_turn": 4, "effects": "" },
-      "regular": { "fc_per_turn": 8, "effects": "[dara loyalty +0.3]" }
+      "regular": { "fc_per_turn": 8, "effects": "[dara loyalty +0.3]" },
+      "high": { "fc_per_turn": 12, "effects": "[dara loyalty +0.5]" }
     },
     "initiatives": [
       { "id": "public_health", "name": "Public Health System",
@@ -91,11 +92,12 @@
   },
   {
     "id": "education", "name": "Education", "minister": "Helena Kaval",
-    "note": "GDD Education page.",
+    "note": "GDD Education page. High tier (budget dossier R2): pays for both programmes; growth term GROWTH_TUNING.education.high.",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[kaval loyalty -1] [ca opinion -0.5]" },
       "low": { "fc_per_turn": 3, "effects": "" },
-      "regular": { "fc_per_turn": 6, "effects": "[kaval loyalty +0.3]" }
+      "regular": { "fc_per_turn": 6, "effects": "[kaval loyalty +0.3]" },
+      "high": { "fc_per_turn": 9, "effects": "[kaval loyalty +0.5]" }
     },
     "initiatives": [
       { "id": "basic_education", "name": "Basic Education Expansion",

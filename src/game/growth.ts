@@ -18,8 +18,9 @@ import type { GameState } from '../core/types';
 export const GROWTH_TUNING = {
   trend: 0.6,
   planning: { cut: -0.25, low: 0, regular: 0.3, high: 0.45 } as Record<string, number>,
-  health: { cut: -0.1, low: 0, regular: 0.05 } as Record<string, number>,
-  education: { cut: -0.1, low: 0, regular: 0.1 } as Record<string, number>,
+  /** the high tiers (budget dossier R2, economy-state T3) are the state-led line's sink: 12.0 and 9.0 a turn */
+  health: { cut: -0.1, low: 0, regular: 0.05, high: 0.15 } as Record<string, number>,
+  education: { cut: -0.1, low: 0, regular: 0.1, high: 0.2 } as Record<string, number>,
   /** % per turn per point of education gained in the region this term */
   educationGain: 0.03,
   /** % per turn per point of stability above (or below) the region's start of term */
