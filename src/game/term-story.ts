@@ -183,7 +183,7 @@ export function prepareStoryTurn(state: GameState): void {
       : flags.mognagna_title === 'voluntary' ? 'registered' : 'held';
   }
   if (flags.mognagna_title_water_due === state.turnIndex && flags.mognagna_title_water === 'referred') {
-    flags.mognagna_title_water = flags.mognagna_route === 'municipal' || flags.mognagna_route === 'state' ? 'served' : 'waiting';
+    flags.mognagna_title_water = ['municipal', 'state', 'shared'].includes(String(flags.mognagna_route)) ? 'served' : 'waiting';
   }
   if (flags.ibira_visitor_start_due === state.turnIndex) flags.ibira_visitor_trips_confirmed = true;
   if (state.chapter === 6 && state.turn >= 2 && flags.fiscal_payment_instruction === 'revised_terms_requested') {

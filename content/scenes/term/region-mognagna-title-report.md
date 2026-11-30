@@ -34,7 +34,7 @@ The registrar places the three files beside the old map. Copies of the household
 
 > **Registrar:** "The household with the confirmed plot has asked to use it on the regular water application. I can send the parcel confirmation to the public counter if the household agrees."
 
-> `[if: flag.mognagna_route == 'municipal' || flag.mognagna_route == 'state']` **Registrar:** "The public operators can check the address against the next run. They have room for one more collection on this route."
+> `[if: flag.mognagna_route == 'municipal' || flag.mognagna_route == 'state' || flag.mognagna_route == 'shared']` **Registrar:** "The public operators can check the address against the next run. They have room for one more collection on this route."
 
 > `[if: flag.mognagna_route == 'current' || flag.mognagna_route == 'review']` **Registrar:** "The estate still supplies the dispatch list. The district can take the registered address, then someone will have to check whether the next run can include it."
 

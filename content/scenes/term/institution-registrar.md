@@ -23,7 +23,7 @@ Salgado checks the registrar's copy against the accountant's original receipt. O
    ↳ Salgado marks the address where the accounts office can answer and gives the clerk the receipt number for the accountant's reply.
 2. **"File the registrar's reply and keep the record open."** `[flag: registrar_followup = file]` `→ END`
    ↳ The clerk attaches the list of outstanding records so the next person can see what the office is waiting for.
-3. **"Read counsel's ruling on the proposed notice to Senator Avros."** `[show if: flag.constitution.immunity == 'senate' && flag.accountant_review == 'referral' && flag.crisis_avros && !flag.avros_charged]` `→ protection`
+3. **"Read counsel's ruling on the proposed notice to Senator Avros."** `[show if: (flag.constitution.immunity == 'senate' || flag.constitution.immunity == 'both') && flag.accountant_review == 'referral' && flag.crisis_avros && !flag.avros_charged]` `→ protection`
 
 ## protection
 

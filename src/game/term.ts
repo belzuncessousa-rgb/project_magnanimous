@@ -301,6 +301,132 @@ export function chapterStartStaff(state: GameState): void {
 /** The seat schedule Lessa's motion enacts (term_lessa and term_lessa_return): seats by each state's output. */
 export const LESSA_SCHEDULE = 'output';
 
+export type SeatSchedule = 'equal' | 'output' | 'population';
+
+/**
+ * The three Senate seat schedules and what enacting each one does (_MERGED-PROPOSAL.md section A).
+ * - `states`: seats per state, 100 in all.
+ * - `parties`: the change in each bench's seats against the equal schedule (mechanics-pec.md R2), applied through the
+ *   ordinary seats effect so every later vote counts the new Senate. Each row sums to zero.
+ * - `approval` / `stability`: the regions' answer at commencement (representation-parties.md R3; small 2, medium 4,
+ *   large 6).
+ * - `drift`: the states that lose federal money when it follows the new weights. Without a transfer safeguard or
+ *   equalization their Conditions of Living fall a little every chapter for the rest of the term.
+ */
+export const SEAT_SCHEDULES: Record<SeatSchedule, {
+  states: Record<string, number>; parties: Record<string, number>; approval: Record<string, number>;
+  stability: Record<string, number>; drift: string[];
+}> = {
+  equal: {
+    states: { ibicui: 20, mognagna: 20, tekoku: 20, tapira: 20, ibira: 20 },
+    parties: {},
+    // the current schedule confirmed by a passed package
+    approval: { tapira: 2, ibira: 2, ibicui: -2 },
+    stability: {},
+    drift: [],
+  },
+  output: {
+    states: { ibicui: 48, tapira: 20, tekoku: 19, mognagna: 9, ibira: 4 },
+    parties: { pm: -3, opp: 1, cp: 2, fff: -2, ca: 3, cv: -2, independents: 1 },
+    approval: { ibicui: 4, mognagna: -4, ibira: -6 },
+    stability: { ibira: -2 },
+    drift: ['mognagna', 'ibira'],
+  },
+  population: {
+    states: { ibicui: 35, mognagna: 25, tekoku: 18, tapira: 11, ibira: 11 },
+    parties: { pm: 3, cp: -3, fff: -1, independents: 1 },
+    approval: { ibicui: 4, mognagna: 2, tekoku: -2, tapira: -4, ibira: -4 },
+    stability: {},
+    drift: ['tapira', 'ibira'],
+  },
+};
+
+/** What the other enacted clauses do in the regions and to the benches at commencement and every chapter after
+ *  (mechanics-pec.md section 7.1, last column; the money side of state finance is in core/turn.ts formulaFC). */
+export const CLAUSE_EFFECTS = {
+  /** one vote per state, at commencement (representation-parties.md R3); replaces the "current schedule confirmed" answer */
+  countApproval: { tapira: 2, ibira: 2, ibicui: -4 } as Record<string, number>,
+  /** state finance, at commencement */
+  retentionApproval: { tekoku: 1, ibicui: 1, tapira: 1 } as Record<string, number>,
+  equalizationApproval: { tekoku: -1 } as Record<string, number>,
+  /** state finance, Conditions of Living per chapter in the states that live on transfers */
+  transferStates: ['mognagna', 'ibira'],
+  retentionCol: -0.5,
+  equalizationCol: 0.5,
+  /** a seat schedule without a transfer safeguard or equalization: Conditions of Living per chapter in its `drift` states */
+  scheduleCol: -0.5,
+  /** presidential immunity (alone or with the senators'): the Civic Alliance's opinion at commencement */
+  presidentImmunityCa: -1,
+};
+
+function seatSchedule(value: unknown): SeatSchedule | undefined {
+  return value === 'equal' || value === 'output' || value === 'population' ? value : undefined;
+}
+
+function regionDeltas(state: GameState, index: 'approval' | 'stability' | 'col', deltas: Record<string, number>): void {
+  for (const [region, delta] of Object.entries(deltas)) {
+    if (state.regions[region] && delta) applyEffect(state, { type: 'region', regions: [region], index, delta });
+  }
+}
+
+/**
+ * A seat schedule takes effect: the benches' seats move to it (from whichever schedule was in force), and the regions
+ * answer once. `confirmed` is false when a package that keeps equal seats carries another rule that the regions
+ * answer instead (one vote per state).
+ */
+export function enactSeatSchedule(state: GameState, schedule: SeatSchedule, answer = true): void {
+  const flags = state.flags;
+  const before = seatSchedule(flags['constitution.seats_applied']) ?? 'equal';
+  const parties = new Set([...Object.keys(SEAT_SCHEDULES[before].parties), ...Object.keys(SEAT_SCHEDULES[schedule].parties)]);
+  for (const party of parties) {
+    const delta = (SEAT_SCHEDULES[schedule].parties[party] ?? 0) - (SEAT_SCHEDULES[before].parties[party] ?? 0);
+    if (delta && state.actors[party]) applyEffect(state, { type: 'actor', actor: party, stat: 'seats', delta });
+  }
+  flags['constitution.representation'] = schedule;
+  flags['constitution.seats_applied'] = schedule;
+  if (answer) {
+    regionDeltas(state, 'approval', SEAT_SCHEDULES[schedule].approval);
+    regionDeltas(state, 'stability', SEAT_SCHEDULES[schedule].stability);
+  }
+}
+
+/** The constitutional package takes effect: every filed clause is copied to `constitution.<name>` and does its work. */
+function commencePackage(state: GameState): void {
+  const flags = state.flags;
+  flags.pec_electoral_effective = flags.pec_electoral_proposed === true;
+  // draft flag pec_<name> -> constitution.<name>; 'emergency' is the decrees area (content/bills.json term_pec)
+  for (const key of ['authority', 'finance', 'veto', 'emergency', 'immunity', 'service']) {
+    const value = flags['pec_' + key];
+    if (typeof value === 'string') flags['constitution.' + key] = value;
+  }
+  // 'independent' means the government filed no seat clause: the schedule in force stays as it is
+  const schedule = seatSchedule(flags.pec_representation);
+  if (schedule) enactSeatSchedule(state, schedule, !(schedule === 'equal' && flags.pec_electoral_effective));
+  if (flags.pec_electoral_effective) regionDeltas(state, 'approval', CLAUSE_EFFECTS.countApproval);
+  if (flags['constitution.finance'] === 'retention') regionDeltas(state, 'approval', CLAUSE_EFFECTS.retentionApproval);
+  if (flags['constitution.finance'] === 'equalization') regionDeltas(state, 'approval', CLAUSE_EFFECTS.equalizationApproval);
+  if ((flags['constitution.immunity'] === 'president' || flags['constitution.immunity'] === 'both') && state.actors.ca) {
+    applyEffect(state, { type: 'actor', actor: 'ca', stat: 'loyalty', delta: CLAUSE_EFFECTS.presidentImmunityCa });
+  }
+}
+
+/**
+ * Once per chapter, at the start of its second turn, in every chapter that begins after a commencement: federal money
+ * follows the enacted rules. The second turn leaves the first one for the transfer safeguard (term-constitution-commencement).
+ */
+function constitutionChapterEffects(state: GameState): void {
+  const flags = state.flags;
+  const since = flags['constitution.commenced_chapter'];
+  if (typeof since !== 'number' || state.turn !== 2 || state.chapter <= since || flags['constitution.drift_chapter'] === state.chapter) return;
+  flags['constitution.drift_chapter'] = state.chapter;
+  const col = (regions: string[], delta: number) => regionDeltas(state, 'col', Object.fromEntries(regions.map(r => [r, delta])));
+  const finance = flags['constitution.finance'];
+  const schedule = seatSchedule(flags['constitution.seats_applied']);
+  if (schedule && !flags.transfer_safeguard && finance !== 'equalization') col(SEAT_SCHEDULES[schedule].drift, CLAUSE_EFFECTS.scheduleCol);
+  if (finance === 'retention') col(CLAUSE_EFFECTS.transferStates, CLAUSE_EFFECTS.retentionCol);
+  if (finance === 'equalization') col(CLAUSE_EFFECTS.transferStates, CLAUSE_EFFECTS.equalizationCol);
+}
+
 export function advanceTermRecords(state: GameState): void {
   const flags = state.flags;
   chapterStartStaff(state);
@@ -308,14 +434,15 @@ export function advanceTermRecords(state: GameState): void {
   const handover = { finance: 'owed', operations: 'running', appraisal: 'pending' }[String(flags.project_handover)];
   if (handover) flags['legacy.handover'] = handover;
   // Lessa's motion is the schedule by GDP (content/bills.json term_lessa). Readers test the enacted value.
-  if (flags.lessa_motion_due === state.turnIndex) flags['constitution.representation'] = LESSA_SCHEDULE;
-  if (flags.pec_due === state.turnIndex) {
-    flags.pec_electoral_effective = flags.pec_electoral_proposed === true;
-    for (const key of ['representation', 'authority', 'finance', 'veto', 'emergency', 'immunity']) {
-      const value = flags['pec_' + key];
-      if (typeof value === 'string') flags['constitution.' + key] = value;
-    }
+  if (flags.lessa_motion_due === state.turnIndex) {
+    enactSeatSchedule(state, LESSA_SCHEDULE);
+    flags['constitution.commenced_chapter'] = state.chapter;
   }
+  if (flags.pec_due === state.turnIndex) {
+    commencePackage(state);
+    flags['constitution.commenced_chapter'] = state.chapter;
+  }
+  constitutionChapterEffects(state);
   if (flags.project_inspection_requested) {
     for (const round of [1, 2]) {
       if (flags['project' + round + '_awarded'] && !flags['project' + round + '_operating']) {

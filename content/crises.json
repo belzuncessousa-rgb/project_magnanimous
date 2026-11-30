@@ -108,6 +108,10 @@
         "weight": -3
       },
       {
+        "expr": "flag.constitution.authority == 'shared' || (flag.pec_passed && flag.pec_authority == 'shared')",
+        "weight": -1.5
+      },
+      {
         "expr": "20 - approval@tekoku",
         "weight": 0.15
       },

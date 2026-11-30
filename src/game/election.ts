@@ -93,9 +93,12 @@ export function coalitionCount(state: GameState): number {
  */
 export function exposure(state: GameState): number {
   const f = state.flags;
-  if (f.crisis_avros && (f.hearing_requested || f.hearing_answered)) return 1;
-  if (f.avros_notice_public) return 0.5;
-  if (f.accountant_review === 'referral' || f.accountant_review === 'audit') return 0.25;
+  // enacted presidential immunity (alone or with the senators'): while Lara is in office her own file cannot be
+  // opened, so half as much of it reaches the public
+  const immunity = f['constitution.immunity'] === 'president' || f['constitution.immunity'] === 'both' ? 0.5 : 1;
+  if (f.crisis_avros && (f.hearing_requested || f.hearing_answered)) return 1 * immunity;
+  if (f.avros_notice_public) return 0.5 * immunity;
+  if (f.accountant_review === 'referral' || f.accountant_review === 'audit') return 0.25 * immunity;
   return 0;
 }
 

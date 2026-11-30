@@ -7,6 +7,9 @@ import { Game } from '../../src/game/game';
 import {
   admittedDeals, CONSTITUTIONAL, dealsCost, favoursLeft, filedClauses, immovableParties, projectVote, redLines, resolveVote, whipOptions,
 } from '../../src/game/politics';
+import { advanceTermRecords, SEAT_SCHEDULES } from '../../src/game/term';
+import { exposure } from '../../src/game/election';
+import { formulaFC } from '../../src/core/turn';
 
 // Permanent checks for the constitutional package (docs/story/arcs/mechanics-pec.md, "Review of merged proposal,
 // draft 1", as adopted by _MERGED-PROPOSAL.md section A), in the order the rules were built.
@@ -343,5 +346,235 @@ describe('Constitutional votes: each bench\'s opinion of Lara reaches its stance
     expect(position(lessa, 'nf', 4) - position(lessa, 'nf', 0)).toBeCloseTo(0.12);
     const tax = content.bills.find(b => b.id === 'tax_reform')!;
     expect(position(tax, 'nf', 10)).toBeCloseTo(position(tax, 'nf', 0));
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ commencement
+
+/** Plays one scene on a prepared state, taking the first offered option that matches. */
+function play(game: Game, id: string, prefer: RegExp): string[] {
+  const runner = game.startScene(id);
+  const offered: string[] = [];
+  for (let step = 0; step < 2000; step++) {
+    const item = runner.next();
+    if (item.type === 'end') { expect(runner.warnings, id).toEqual([]); game.completeScene(id, item.nextScene); return offered; }
+    if (item.type === 'choices') {
+      const options = item.options.filter(option => option.affordable && !option.locked);
+      offered.push(...options.map(option => option.choice.label));
+      const chosen = options.find(option => prefer.test(option.choice.label)) ?? options[0]!;
+      runner.choose(chosen.index);
+    }
+    if (item.type === 'ui' && item.action === 'vote') resolveVote(game.state, content.bills.find(b => b.id === item.arg)!, {});
+  }
+  throw new Error(`${id} did not finish`);
+}
+
+const seatsOf = (state: GameState) => Object.fromEntries(Object.values(state.actors).filter(a => a.kind === 'party').map(a => [a.id, a.seats ?? 0]));
+const totalSeats = (state: GameState) => Object.values(seatsOf(state)).reduce((sum, seats) => sum + seats, 0);
+const approvals = (state: GameState) => Object.fromEntries(Object.values(state.regions).map(r => [r.id, r.approval]));
+const START_SEATS = { pm: 24, opp: 20, cp: 17, nf: 12, fff: 9, ca: 8, cv: 6, independents: 4 };
+const GDP_SEATS = { pm: 21, opp: 21, cp: 19, nf: 12, fff: 7, ca: 11, cv: 4, independents: 5 };
+const POPULATION_SEATS = { pm: 27, opp: 20, cp: 14, nf: 12, fff: 8, ca: 8, cv: 6, independents: 5 };
+
+/** A package that has passed, one turn before it takes effect; `commence` moves to that turn. */
+function passed(p: Package): GameState {
+  const state = withPackage(fresh(), p);
+  state.flags.pec_passed = true;
+  state.flags.pec_due = state.turnIndex + 1;
+  for (const region of Object.values(state.regions)) { region.approval = 50; region.stability = 50; }
+  return state;
+}
+function commence(state: GameState): GameState {
+  state.turnIndex++;
+  advanceTermRecords(state);
+  return state;
+}
+const moved = (after: Record<string, number>, before: Record<string, number>) =>
+  Object.fromEntries(Object.keys(after).map(k => [k, Math.round((after[k]! - before[k]!) * 100) / 100] as const).filter(([, d]) => d !== 0));
+
+describe('Commencement: the enacted seat schedule changes the Senate', () => {
+  it('each schedule gives one hundred seats and each row of party changes sums to zero', () => {
+    for (const [name, schedule] of Object.entries(SEAT_SCHEDULES)) {
+      expect(Object.values(schedule.states).reduce((a, b) => a + b, 0), name).toBe(100);
+      expect(Object.values(schedule.parties).reduce((a, b) => a + b, 0), name).toBe(0);
+    }
+    expect(SEAT_SCHEDULES.output.states).toEqual({ ibicui: 48, tapira: 20, tekoku: 19, mognagna: 9, ibira: 4 });
+    expect(SEAT_SCHEDULES.population.states).toEqual({ ibicui: 35, mognagna: 25, tekoku: 18, tapira: 11, ibira: 11 });
+    expect(seatsOf(fresh())).toEqual(START_SEATS);
+  });
+
+  it.each([
+    ['output', GDP_SEATS],
+    ['population', POPULATION_SEATS],
+    ['equal', START_SEATS],
+  ] as const)('a package by %s writes the value and moves the benches; the Senate stays at 100', (seats, expected) => {
+    const state = commence(passed({ seats }));
+    expect(state.flags['constitution.representation']).toBe(seats);
+    expect(seatsOf(state)).toEqual(expected);
+    expect(totalSeats(state)).toBe(100);
+    // commencement happens once: later turns do not move the benches again
+    state.turnIndex++; advanceTermRecords(state);
+    expect(seatsOf(state)).toEqual(expected);
+  });
+
+  it('the motion writes output and the GDP seat changes', () => {
+    const state = fresh();
+    state.flags.lessa_motion_due = state.turnIndex + 1;
+    commence(state);
+    expect(state.flags['constitution.representation']).toBe('output');
+    expect(seatsOf(state)).toEqual(GDP_SEATS);
+    expect(totalSeats(state)).toBe(100);
+  });
+
+  it('a later package replaces the schedule in force instead of adding to it', () => {
+    const state = fresh();
+    state.flags.lessa_motion_due = state.turnIndex + 1;
+    commence(state);
+    Object.assign(state.flags, withPackage(state, { seats: 'population' }).flags, { pec_due: state.turnIndex + 1 });
+    commence(state);
+    expect(state.flags['constitution.representation']).toBe('population');
+    expect(seatsOf(state)).toEqual(POPULATION_SEATS);
+    expect(totalSeats(state)).toBe(100);
+  });
+
+  it('a package that files no seat clause leaves the schedule alone', () => {
+    const state = passed({ finance: 'retention' });
+    state.flags.pec_representation = 'independent';
+    commence(state);
+    expect(state.flags['constitution.representation']).toBeUndefined();
+    expect(seatsOf(state)).toEqual(START_SEATS);
+    expect(state.flags['constitution.finance']).toBe('retention');
+  });
+
+  it('the enacted Senate is the one later constitutional votes count', () => {
+    const state = commence(passed({ seats: 'output' }));
+    state.flags.lessa_floor_position = 'support';
+    const rows = Object.fromEntries(projectVote(state, lessaReturn, {}).parties.map(p => [p.party, p.seats]));
+    expect(rows).toEqual(GDP_SEATS);
+  });
+});
+
+describe('Commencement: the regions answer', () => {
+  const answer = (p: Package) => { const state = passed(p); const before = approvals(state); commence(state); return { state, approval: moved(approvals(state), before) }; };
+
+  it('by population: Ibicuí and Mognagna gain, Tekoku, Tapira and Ibira lose', () => {
+    expect(answer({ seats: 'population' }).approval).toEqual({ ibicui: 4, mognagna: 2, tekoku: -2, tapira: -4, ibira: -4 });
+  });
+
+  it('by GDP: Ibicuí gains, Mognagna loses, Ibira loses most and its stability with it', () => {
+    const { state, approval } = answer({ seats: 'output' });
+    expect(approval).toEqual({ ibicui: 4, mognagna: -4, ibira: -6 });
+    expect(state.regions.ibira!.stability).toBe(48);
+    expect(state.regions.tapira!.stability).toBe(50);
+  });
+
+  it('the current schedule confirmed: Tapira and Ibira a little up, Ibicuí a little down', () => {
+    expect(answer({ seats: 'equal' }).approval).toEqual({ tapira: 2, ibira: 2, ibicui: -2 });
+  });
+
+  it('one vote per state: Tapira and Ibira a little up, Ibicuí down, in place of the confirmation', () => {
+    const { state, approval } = answer({ seats: 'equal', count: true });
+    expect(state.flags.pec_electoral_effective).toBe(true);
+    expect(approval).toEqual({ tapira: 2, ibira: 2, ibicui: -4 });
+  });
+
+  it('state finance: retention pleases the states that pay, equalization costs Tekoku', () => {
+    expect(answer({ seats: 'equal', finance: 'retention' }).approval).toEqual({ tapira: 3, ibira: 2, ibicui: -1, tekoku: 1 });
+    expect(answer({ seats: 'equal', finance: 'equalization' }).approval).toEqual({ tapira: 2, ibira: 2, ibicui: -2, tekoku: -1 });
+  });
+});
+
+describe('Enacted clauses: money follows the rules', () => {
+  /** Conditions of Living change over the two chapters after commencement (three turns a chapter). */
+  const drift = (p: Package, safeguard = false) => {
+    const state = commence(passed(p));
+    if (safeguard) state.flags.transfer_safeguard = true;
+    const before = Object.fromEntries(Object.values(state.regions).map(r => [r.id, r.col]));
+    const from = state.chapter;
+    for (let chapter = from + 1; chapter <= from + 2; chapter++) {
+      for (const turn of [1, 2, 3]) {
+        state.chapter = chapter; state.turn = turn; state.turnIndex++;
+        advanceTermRecords(state);
+      }
+    }
+    return moved(Object.fromEntries(Object.values(state.regions).map(r => [r.id, r.col])), before);
+  };
+
+  it('a seat schedule without a safeguard: the states that lose weight lose a little every chapter', () => {
+    expect(drift({ seats: 'output' })).toEqual({ mognagna: -1, ibira: -1 });
+    expect(drift({ seats: 'population' })).toEqual({ tapira: -1, ibira: -1 });
+    expect(drift({ seats: 'equal' })).toEqual({});
+  });
+
+  it('a transfer safeguard or equalization stops it', () => {
+    expect(drift({ seats: 'output' }, true)).toEqual({});
+    expect(drift({ seats: 'population' }, true)).toEqual({});
+    // equalization: no drift, and the transfer states gain
+    expect(drift({ seats: 'output', finance: 'equalization' })).toEqual({ mognagna: 1, ibira: 1 });
+  });
+
+  it('retention takes from the transfer states every chapter, on top of a schedule', () => {
+    expect(drift({ seats: 'equal', finance: 'retention' })).toEqual({ mognagna: -1, ibira: -1 });
+    expect(drift({ seats: 'output', finance: 'retention' })).toEqual({ mognagna: -2, ibira: -2 });
+  });
+
+  it('retention costs the Treasury 2.0 a turn and equalization 1.0', () => {
+    const base = formulaFC(commence(passed({ seats: 'equal' })));
+    expect(formulaFC(commence(passed({ seats: 'equal', finance: 'retention' }))) - base).toBeCloseTo(-2);
+    expect(formulaFC(commence(passed({ seats: 'equal', finance: 'equalization' }))) - base).toBeCloseTo(-1);
+  });
+});
+
+describe('Enacted clauses: the new alternatives have consumers', () => {
+  it('presidential immunity halves what the public can see and costs the opinion of the Civic Alliance', () => {
+    for (const immunity of ['president', 'both'] as const) {
+      const state = passed({ immunity });
+      const ca = state.actors.ca!.loyalty;
+      commence(state);
+      expect(state.flags['constitution.immunity']).toBe(immunity);
+      expect(state.actors.ca!.loyalty).toBe(ca - 1);
+      state.flags.avros_notice_public = true;
+      expect(exposure(state)).toBe(0.25);
+      state.flags.crisis_avros = true; state.flags.hearing_requested = true;
+      expect(exposure(state)).toBe(0.5);
+    }
+    const plain = commence(passed({ immunity: 'senate' }));
+    plain.flags.avros_notice_public = true;
+    expect(exposure(plain)).toBe(0.5);
+  });
+
+  it('restricted veto: the tobacco levy cannot be returned', () => {
+    const game = Game.newGame(content);
+    game.state.flags['constitution.veto'] = 'restricted';
+    game.state.flags.tobacco_draft_action = 'seek_support';
+    for (const actor of Object.values(game.state.actors)) if (actor.kind === 'party') actor.seats = actor.id === 'pm' ? 100 : 0;
+    const offered = play(game, 'institution-tobacco-vote', /submit the text|return the levy/i);
+    expect(offered.join('\n')).not.toMatch(/return the levy/i);
+    expect(game.state.flags.tobacco_signature).toBe('approved');
+  });
+
+  it('restricted decrees: no temporary water order, only the list for an ordinary allocation', () => {
+    const game = Game.newGame(content);
+    game.state.flags['constitution.emergency'] = 'restricted';
+    game.state.resources.FC = 50;
+    const offered = play(game, 'term-regional-water', /authorize the temporary|send the temporary|ordinary allocation/i);
+    expect(offered.join('\n')).not.toMatch(/authorize the temporary|send the temporary/i);
+    expect(game.state.flags.regional_water).toBe('held');
+    expect(game.state.resources.FC).toBe(50);
+    expect(game.state.flags['vote.mognagna_water_order']).toBeUndefined();
+  });
+
+  it('shared authority: the Mognagna route can be shared at half the state handover', () => {
+    const game = Game.newGame(content);
+    game.state.flags['constitution.authority'] = 'shared';
+    game.state.resources.FC = 50;
+    const offered = play(game, 'region-mognagna-route', /shared between the state/i);
+    expect(offered.join('\n')).not.toMatch(/under the state water office/i);
+    expect(game.state.flags.mognagna_route).toBe('shared');
+    expect(game.state.resources.FC).toBe(46);
+  });
+
+  it('the merit clause is enacted under its own name', () => {
+    expect(commence(passed({ service: 'merit' })).flags['constitution.service']).toBe('merit');
   });
 });

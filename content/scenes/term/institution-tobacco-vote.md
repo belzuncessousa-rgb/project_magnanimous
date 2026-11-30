@@ -23,7 +23,18 @@ background: president-office
 
 `[if: flag.vote.tobacco_public_health == 'passed' && flag.constitution.veto == 'line_item']` `→ desk`
 
+`[if: flag.vote.tobacco_public_health == 'passed' && flag.constitution.veto == 'restricted']` `→ desk-restricted`
+
 → END
+
+## desk-restricted
+
+⚙️ Restricted veto in force (`constitution.veto == 'restricted'`): Lara cannot return the levy, and the Senate could override any return. One line from Salgado, one signature. Flat, procedural.
+
+> **Renata Salgado:** "Under the new clause you cannot return the levy on its own, and the Senate can override a returned bill. The text goes to commencement as the Senate approved it."
+
+1. **"Send the approved text for commencement."** `[flag: tobacco_signature = approved]` `→ END`
+   ↳ The clerk passes both commencement clauses to the shops' offices and Treasury.
 
 ## desk
 

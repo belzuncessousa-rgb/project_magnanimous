@@ -190,7 +190,10 @@ export function rawFC(state: GameState): number {
 
 export function formulaFC(state: GameState): number {
   // money in bn per turn before debt service (can be negative in a deficit)
-  const retainedByStates = state.flags['constitution.finance'] === 'retention' ? 2 : 0;
+  // enacted state finance (constitutional package): retention leaves 2.0 a turn with the states that raise it,
+  // protected equalization payments commit 1.0 a turn
+  const finance = state.flags['constitution.finance'];
+  const retainedByStates = finance === 'retention' ? 2 : finance === 'equalization' ? 1 : 0;
   return rawFC(state) - retainedByStates;
 }
 

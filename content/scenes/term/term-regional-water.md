@@ -20,9 +20,14 @@ turn: 1
 
 > `[if: flag.constitution.emergency == 'review']` **Counsel:** "The new rule sends this temporary order to the Senate. Trucks on the ordinary schedule can still leave while the clerk has the order."
 
-1. **"Authorize the temporary delivery order."** `[show if: flag.constitution.emergency != 'review']` `[cost: 10 FC]` `[flag: regional_water = funded]` `→ dispatch`
+⚙️ Restricted decrees in force (`constitution.emergency == 'restricted'`): there is no temporary order at all. The convoy can only wait for an ordinary allocation. Counsel says it once, plainly.
+
+> `[if: flag.constitution.emergency == 'restricted']` **Counsel:** "The new rule leaves no temporary order to sign. The convoy needs an ordinary allocation. Trucks on the ordinary schedule can still leave."
+
+1. **"Authorize the temporary delivery order."** `[show if: flag.constitution.emergency != 'review' && flag.constitution.emergency != 'restricted']` `[cost: 10 FC]` `[flag: regional_water = funded]` `→ dispatch`
 2. **"Send the temporary delivery order to the Senate."** `[show if: flag.constitution.emergency == 'review']` `[vote: mognagna_water_order]` `→ senate-return`
-3. **"Leave the existing schedule in place."** `[flag: regional_water = held]` `→ held`
+3. **"Keep the convoy on the list for the ordinary allocation."** `[show if: flag.constitution.emergency == 'restricted']` `[flag: regional_water = held]` `→ held`
+4. **"Leave the existing schedule in place."** `[flag: regional_water = held]` `→ held`
 
 ## senate-return
 
