@@ -21,7 +21,7 @@ export const EXPORT_TUNING = {
   portRate: 0.016,
   concessionMultiplier: 1.7,
   /** per-turn national cost while concession terms are retained */
-  concessionCol: -0.5,
+  concessionCol: -0.4,
   concessionApproval: -0.5,
 } as const;
 

@@ -65,6 +65,10 @@
         "weight": -4
       },
       {
+        "expr": "flag.initiative.public_health",
+        "weight": -1
+      },
+      {
         "expr": "flag.port_talks",
         "weight": -1.5
       },

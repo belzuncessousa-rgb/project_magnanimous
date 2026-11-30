@@ -69,7 +69,7 @@
         "effects_per_turn": "[flag: project_progress += 1]", "once": "[flag: project_started = true]" },
       { "id": "municipal_works", "name": "Municipal works programme",
         "summary": "Small roads, drainage and repairs requested by mayors across the country. Popular with deputies.",
-        "effects_per_turn": "[infrastructure +0.5 @ mognagna, ibira] [pm opinion +0.2] [opp opinion +0.2]", "once": "" }
+        "effects_per_turn": "[infrastructure +0.5 @ mognagna, ibira, ibicui] [pm opinion +0.2] [opp opinion +0.2]", "once": "" }
     ]
   },
   {

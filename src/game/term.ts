@@ -101,7 +101,11 @@ export function initializeTerm(state: GameState): void {
 export function recordTermDecision(state: GameState, id: string): void {
   const award = /^term-award-(1|2)-\d+$/.exec(id);
   if (award && state.flags['project' + award[1] + '_awarded']) {
-    state.flags['project' + award[1] + '_due'] = state.turnIndex + 2;
+    // works take two turns in round 1 and one in the smaller round 2; the contractor sets the pace:
+    // the national consortium (contractor 1, project_progress) is a turn faster, an open tender (3) a turn slower
+    const base = award[1] === '1' ? 2 : 1;
+    const pace = state.flags.contractor === 1 || Number(state.flags.project_progress ?? 0) > 0 ? -1 : state.flags.contractor === 3 ? 1 : 0;
+    state.flags['project' + award[1] + '_due'] = state.turnIndex + Math.max(1, base + pace);
   }
   if ((id === 'term-award-1-4' || id === 'term-award-2-4') &&
       state.flags.rail_equipment_loan_signed && !state.flags.rail_equipment_loan_drawn) {

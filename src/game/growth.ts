@@ -30,10 +30,18 @@ export const GROWTH_TUNING = {
   /** % per turn per 1% of debt above the inherited balance, capped */
   borrowing: 0.035,
   borrowingCap: 1.0,
-  /** % per turn in the region of an operating Great Project; and nationally while one is under construction */
-  projectOperating: 0.3,
-  /** % per turn nationally for each operating Great Project (supply chains, jobs): keeps a project in a small state worth building */
-  projectSpillover: 0.15,
+  /** Great Projects are different visions, not one ladder (author, 2026-11-29): % per turn in the host state (local) and
+   *  nationally (spillover) while operating. Extraction and transport pay in output; water and sanitation pay in living
+   *  conditions (term.ts PROJECT_PAYOFFS) and social peace (the strike meter), with little output of their own. */
+  projects: {
+    1: { local: 0.9, spillover: 0.3 },   // rare earths, Ibira
+    2: { local: 0.4, spillover: 0.15 },  // technology hub, Tekoku (plus education)
+    3: { local: 0.2, spillover: 0.1 },   // Mognagna water
+    4: { local: 0.4, spillover: 0.2 },   // railway, Tapira (plus exports)
+    5: { local: 0.6, spillover: 0.2 },   // Ibira river network
+    6: { local: 0.1, spillover: 0.05 },  // housing and sanitation, Ibicuí
+  } as Record<number, { local: number; spillover: number }>,
+  /** % per turn nationally while a project is under construction */
   projectConstruction: 0.1,
   /** crisis shock (% once, national) and drag (% per turn for dragTurns turns) */
   crisisShock: 2,
@@ -103,15 +111,19 @@ export function growthTurn(state: GameState): void {
   // tests of unrelated fiscal or electoral arithmetic can hold the economy still
   if (f['growth.paused']) return;
   const { rate, extractive } = nationalGrowth(state);
-  const operating = new Set<string>();
-  let open = 0;
-  for (const round of [1, 2]) { const site = SITES[Number(f['project' + round + '_operating'])]; if (site) { operating.add(site); open++; } }
+  const localBonus: Record<string, number> = {};
+  let spillover = 0;
+  for (const round of [1, 2]) {
+    const pid = Number(f['project' + round + '_operating']);
+    const site = SITES[pid], p = G.projects[pid];
+    if (site && p) { localBonus[site] = (localBonus[site] ?? 0) + p.local; spillover += p.spillover; }
+  }
   for (const [id, r] of Object.entries(state.regions)) {
     const edu0 = baseline(state, 'education.' + id, r.education);
     const stab0 = baseline(state, 'stability.' + id, r.stability);
     const local = Math.max(0, r.education - edu0) * G.educationGain + (r.stability - stab0) * G.stabilityGain
-      + (operating.has(id) ? G.projectOperating : 0);
-    scale(state, id, rate + local + open * G.projectSpillover);
+      + (localBonus[id] ?? 0);
+    scale(state, id, rate + local + spillover);
   }
   if (extractive > 0) applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: -G.extractiveCol * extractive });
   f['growth.turns'] = Number(f['growth.turns'] ?? 0) + 1;
