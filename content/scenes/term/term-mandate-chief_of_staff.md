@@ -16,6 +16,10 @@ turn: 3
 
 > **Livia Harvan:** "I have two things the office could take on. We can leave both pending if you prefer."
 
+⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
+
+> **Livia Harvan:** "Either one takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+
 → instructions
 
 ## instructions

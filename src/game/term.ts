@@ -7,6 +7,7 @@ import { domesticRegions } from '../core/query';
 import { TUNING } from '../core/tuning';
 import { scheduledDebtPrincipal } from '../core/turn';
 import type { GameState } from '../core/types';
+import type { Choice, Scene } from '../scene/types';
 import { budgetCostPerTurn, type BudgetChoice } from './politics';
 
 const CANDIDATES = ['lara', 'lucas', 'solano'] as const;
@@ -147,6 +148,23 @@ export function mandateRoom(ministry: Ministry, tier: Tier): number {
 
 function runningProgrammes(state: GameState, ministry: Ministry): number {
   return ministry.initiatives.filter(i => state.flags['initiative.' + i.id]).length;
+}
+
+/**
+ * Budget dossier R4 (canon "common entry cost"): starting a programme costs a one-time amount on top of the department
+ * total, TUNING.budget.programmeStartCost. The mandate scenes carry no number of their own for the charge: every option
+ * that gives a programme instruction (`[flag: mandate.<id> = true]`) gets the cost here, so the choice shows it, is
+ * disabled when the Treasury cannot pay it, and charges it when taken.
+ */
+export function withProgrammeStartCost(scene: Scene, cost = TUNING.budget.programmeStartCost): Scene {
+  const starts = (choice: Choice) => choice.effects.some(e => e.effect.type === 'flag' && e.effect.name.startsWith('mandate.'));
+  return {
+    ...scene,
+    beats: scene.beats.map(beat => ({ ...beat, steps: beat.steps.map(step => step.type !== 'choices' ? step : {
+      ...step,
+      choices: step.choices.map(choice => starts(choice) ? { ...choice, cost: { ...choice.cost, FC: (choice.cost.FC ?? 0) + cost } } : choice),
+    }) })),
+  };
 }
 
 /** "Let the existing authority stand" at 2.2: the ceiling vote is owed until it returns with the first results. */

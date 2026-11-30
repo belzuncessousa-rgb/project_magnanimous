@@ -16,6 +16,10 @@ turn: 3
 
 > **Helena Kaval:** "The schools have sent their vacancies. The research offices have sent their own requests."
 
+⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
+
+> **Helena Kaval:** "Either one takes a one-time 5.0 to start. After that it runs inside the total you signed."
+
 → instructions
 
 ## instructions

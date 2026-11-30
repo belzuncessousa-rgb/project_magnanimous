@@ -11,7 +11,7 @@ import { GROWTH_TUNING, nationalGrowth } from '../../src/game/growth';
 import { benchDebt, budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
 import {
   activateMandates, advanceTermRecords, allocationRefusal, allocationRefusalText, allocationRoom, budgetSettlement, chapterStartStaff, commitMinistryTotals,
-  inheritedBudget, mandateRoom, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft,
+  inheritedBudget, mandateRoom, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft, withProgrammeStartCost,
 } from '../../src/game/term';
 
 // Permanent checks for the budget rules of docs/story/arcs/mechanics-budget.md (section 7 and the draft 1 review),
@@ -710,5 +710,60 @@ describe('Chief of Staff and the Planning works office', () => {
     advanceTermRecords(state);
     expect(state.flags.project1_accelerated).toBe(true);
     expect(state.flags.project1_operating).toBe(4);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Step 6 (R4): a programme has a one-time start cost.
+
+describe('Programme start cost (R4)', () => {
+  const cost = TUNING.budget.programmeStartCost;
+  const fcSpent = (step: { changes: string[] } | undefined) => {
+    const change = step?.changes.find(c => c.startsWith('FC: '));
+    if (!change) return 0;
+    const [from, to] = change.slice(4).split(' → ').map(Number);
+    return Math.round((from! - to!) * 10) / 10;
+  };
+
+  it('is 5.0, and every minister says the same figure before the choice', () => {
+    expect(cost).toBe(5);
+    const mandates = content.scenes.filter(s => s.id.startsWith('term-mandate-'));
+    expect(mandates).toHaveLength(14);
+    for (const scene of mandates) {
+      expect(JSON.stringify(scene.beats[0]), scene.id).toContain(`one-time ${cost.toFixed(1)}`);
+      // the scene files carry no charge of their own: the engine adds it from the tuning constant
+      const options = scene.beats.flatMap(b => b.steps).flatMap(s => (s.type === 'choices' ? s.choices : []));
+      expect(options.every(o => !o.cost.FC), scene.id).toBe(true);
+      const charged = withProgrammeStartCost(scene).beats.flatMap(b => b.steps).flatMap(s => (s.type === 'choices' ? s.choices : []));
+      for (const option of charged) expect(option.cost.FC ?? 0, `${scene.id}: ${option.label}`).toBe(/^"?(keep|leave)/i.test(option.label) ? 0 : cost);
+    }
+  });
+
+  it('is charged once for each programme started, when the instruction is given', () => {
+    const { steps, game } = runRoute({
+      until: 2.3, deals: { term_budget: large }, budget: { first: { health: 'regular', planning: 'high', intelligence: 'cut' } },
+      picks: { ...structuredClone(everyProgramme), 'term-mandate-defense': [/keep the current instructions/i] },
+    });
+    expect(fcSpent(steps.find(s => s.scene === 'term-mandate-health'))).toBe(cost);
+    expect(fcSpent(steps.find(s => s.scene === 'term-mandate-planning'))).toBe(2 * cost);
+    expect(running(game.state.flags)).toEqual(['great_project_works', 'municipal_works', 'public_health']);
+  });
+
+  it('keeping the current instructions costs nothing', () => {
+    const { steps } = runRoute({ until: 2.3, deals: { term_budget: large }, budget: { first: { health: 'regular' } }, picks: { 'term-mandate-health': [/keep the current instructions/i], 'term-mandate-intelligence': [/keep the current instructions/i] } });
+    expect(fcSpent(steps.find(s => s.scene === 'term-mandate-health'))).toBe(0);
+  });
+
+  it('a Treasury that cannot pay it cannot start the programme, and the room stays open', () => {
+    const { game, steps } = runRoute({
+      until: 2.3, deals: { term_budget: large }, budget: { first: { health: 'high' } }, skip: [/^term-mandate-(?!health$)/],
+      picks: { 'term-mandate-health': [/additional clinics/i, /household transfers/i] },
+      setup: g => { const start = g.startScene.bind(g); g.startScene = (id, o) => { if (id === 'term-mandate-health') g.state.resources.FC = cost + 1; return start(id, o); }; },
+    });
+    // the first programme is paid for; the second option is then disabled
+    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toEqual(['"Staff additional clinics"', '"Leave the other instructions as they are."']);
+    expect(running(game.state.flags)).toEqual(['public_health']);
+    expect(game.state.flags['mandate_left.health']).toBe(1);
+    expect(game.state.flags['mandate_open.health']).toBe(true);
   });
 });

@@ -9,7 +9,7 @@ import type { GameState } from '../core/types';
 import { createState, STATE_VERSION } from '../core/world';import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, TurnDef } from '../content/schema';
 import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
-import { activateMandates, advanceTermRecords, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote } from './term';
+import { activateMandates, advanceTermRecords, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
 import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue, withCurrentOfficeholders } from './term-story';
 import type { Scene } from '../scene/types';
 
@@ -157,7 +157,9 @@ export class Game {
     if (!sc) throw new Error(`Unknown scene ${id}`);
     const actingChief = this.state.flags.acting_chief_of_staff === true && sc.meta.extra.chief_of_staff === true;
     const actingDefense = this.state.flags.voss_resigned === true && sc.meta.extra.defense_office === true;
-    return new SceneRunner(actingChief || actingDefense ? withCurrentOfficeholders(sc, actingChief, actingDefense) : sc, this.state, opts);
+    const played = actingChief || actingDefense ? withCurrentOfficeholders(sc, actingChief, actingDefense) : sc;
+    // a minister's instructions: each programme started carries the one-time start cost (R4)
+    return new SceneRunner(this.fullTerm && id.startsWith('term-mandate-') ? withProgrammeStartCost(played) : played, this.state, opts);
   }
 
   /** Mark a scene played. A chained `→ scene:<id>` is not auto-played: it becomes available on the map. */

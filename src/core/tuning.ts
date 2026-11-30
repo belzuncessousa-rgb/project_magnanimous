@@ -107,6 +107,8 @@ export const TUNING = {
     taxCredit: { 1: 6, 2: -4, 3: 3 } as Record<number, number>,
     /** IPI added at the start of each chapter while the Chief of Staff total is increased */
     chiefOfStaffIPI: 1,
+    /** one-time cost (bn) of starting a ministry programme, charged when the instruction is given (R4; tune 3.0 to 6.0) */
+    programmeStartCost: 5,
   },
 
   /** Alignment (src/core/alignment.ts): penalty = Σ w·|player − entity|^exponent / Σ|w|; each use subtracts

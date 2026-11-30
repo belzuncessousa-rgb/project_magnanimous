@@ -13,6 +13,10 @@ portraits: []
 
 > **Renata Salgado:** "Tell me what work you want the additional capacity to do. The terms will have to leave room for an independent decision."
 
+⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
+
+> **Renata Salgado:** "Each of them takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+
 → instructions
 
 ## instructions

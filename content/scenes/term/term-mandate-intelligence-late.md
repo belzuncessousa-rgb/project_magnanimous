@@ -13,6 +13,10 @@ portraits: []
 
 > **Darian Kesht:** "I can put analysts on foreign operations or monitoring here. Each file needs its own instructions."
 
+⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
+
+> **Darian Kesht:** "Either file takes a one-time 5.0 to open. After that it runs inside the total you signed."
+
 → instructions
 
 ## instructions
