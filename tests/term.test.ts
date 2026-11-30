@@ -192,7 +192,7 @@ describe('first term', () => {
   });
 
   it('distinguishes the four Senate budget outcomes', () => {
-    expect([47, 48, 59, 70].map(budgetSettlement)).toEqual(['reduced', 'flat', 'growth', 'large']);
+    expect([47, 48, 52, 53, 69, 70].map(budgetSettlement)).toEqual(['reduced', 'flat', 'flat', 'growth', 'growth', 'large']);
   });
 
   it('can publish the appointment assessment after the inaugural merit pledge', () => {

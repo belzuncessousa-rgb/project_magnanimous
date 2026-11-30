@@ -34,7 +34,9 @@ describe('Term-end GDP distribution', () => {
           samples.push(measure(`tekoku ${rep}${state ? '+state' : ''}/${vote}`, tekokuRoute(rep, state, vote, {})));
     for (const [d, deals] of Object.entries({ none: {}, small: { opp: 'small' }, growth: { opp: 'medium-ipi' }, large: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' } }))
       for (const tier of ['low', 'regular'] as const)
-        samples.push(measure(`budget ${d}, ministries ${tier}`, { deals: { term_budget: deals as Record<string, string> }, budget: { first: tier === 'regular' ? { planning: 'regular', education: 'regular' } : {} } }));
+        // without a deal the ceiling is unchanged (D4): the two raises are paid by a swap, three departments cut
+        samples.push(measure(`budget ${d}, ministries ${tier}`, { deals: { term_budget: deals as Record<string, string> }, budget: { first: tier === 'low' ? {}
+          : d === 'none' ? { planning: 'regular', education: 'regular', defense: 'cut', intelligence: 'cut', chief_of_staff: 'cut' } : { planning: 'regular', education: 'regular' } } }));
     // the strongest economic levers: tax direction (whipped through with the OPP's ministry deal) × budget settlement × investments
     const tax = { progressive: /higher taxes on high incomes/i, lower: /lower and simpler taxes/i, loopholes: /close the loopholes/i, none: /no reform this year/i };
     for (const [t, re] of Object.entries(tax))

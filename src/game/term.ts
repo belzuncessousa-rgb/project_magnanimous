@@ -14,10 +14,13 @@ const CANDIDATES = ['lara', 'lucas', 'solano'] as const;
 type Candidate = typeof CANDIDATES[number];
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
-  // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the tiers sit higher than a bare majority
-  if (yes < 48) return 'reduced';
-  if (yes < 59) return 'flat';
-  return yes < 70 ? 'growth' : 'large';
+  // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the tiers sit apart from a bare majority.
+  // The thresholds (TUNING.budget.ceilingVotes) put a president who strikes one or two cheap deals on 'growth':
+  // 'flat' and 'reduced' need a refusal to deal, 'large' needs most benches bought.
+  const votes = TUNING.budget.ceilingVotes;
+  if (yes < votes.flat) return 'reduced';
+  if (yes < votes.growth) return 'flat';
+  return yes < votes.large ? 'growth' : 'large';
 }
 
 export function inheritedBudget(content: ContentBundle): Record<string, BudgetChoice> {
@@ -27,8 +30,7 @@ export function inheritedBudget(content: ContentBundle): Record<string, BudgetCh
 export function ministryCeiling(state: GameState, content: ContentBundle): number {
   const baseline = budgetCostPerTurn(content.ministries, inheritedBudget(content));
   const outcome = state.flags.budget_outcome;
-  return Math.max(0, baseline + (outcome === 'reduced' ? -3 : outcome === 'growth' ? 8 : outcome === 'large' ? 18 : 0)
-    + Number(state.flags.budget_credit ?? 0));
+  return Math.max(0, baseline + (TUNING.budget.ceiling[String(outcome)] ?? 0) + Number(state.flags.budget_credit ?? 0));
 }
 
 /** Turns still to be charged, the current one included: an addition signed now is paid at the end of this turn and of every later one. */

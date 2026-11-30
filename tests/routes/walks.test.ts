@@ -38,7 +38,8 @@ describe('Route review walks', () => {
       },
     });
     const f = flags(game);
-    expect(f.budget_outcome).toBe('flat');
+    // D4: one small favour to the OPP is ordinary bargaining, and ordinary bargaining lands on an increased ceiling
+    expect(f.budget_outcome).toBe('growth');
     expect(f.project1_operating).toBe(6);
     expect(f.great_project2).toBe(0);
     expect(f.second_budget_reserved).toBe(true);

@@ -8,10 +8,10 @@ import type { GameState } from '../../src/core/types';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { Game } from '../../src/game/game';
 import { GROWTH_TUNING, nationalGrowth } from '../../src/game/growth';
-import { benchDebt, budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
+import { benchDebt, budgetCostPerTurn, projectVote, type BudgetChoice } from '../../src/game/politics';
 import {
   activateMandates, advanceTermRecords, allocationRefusal, allocationRefusalText, allocationRoom, budgetSettlement, chapterStartStaff, commitMinistryTotals,
-  inheritedBudget, mandateRoom, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft, withProgrammeStartCost,
+  inheritedBudget, mandateRoom, ministryCeiling, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft, withProgrammeStartCost,
 } from '../../src/game/term';
 
 // Permanent checks for the budget rules of docs/story/arcs/mechanics-budget.md (section 7 and the draft 1 review),
@@ -396,7 +396,8 @@ describe('Expanded Health and Education totals (R2)', () => {
 // Step 4 (R5): the windows respect the Senate ceiling; the tax reform writes credit.
 
 describe('The windows respect the Senate ceiling (R5)', () => {
-  const quiet: Route = { deals: { term_budget: { opp: 'small' } }, picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } };
+  // an unchanged ceiling: since D4 it needs a president who strikes no deal at all (one small favour is 'growth')
+  const quiet: Route = { deals: { term_budget: {} }, picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } };
   const reform = (direction: RegExp, deals: Record<string, string>): Route => ({ ...quiet, deals: { ...quiet.deals, tax_reform: deals }, picks: { ...quiet.picks, 'p3-tax-reform': [/here's what we'll propose/i, direction] } });
 
   it('with cash to spare the room is the ceiling plus 5.0, at 5.1 and at 6.2 alike', () => {
@@ -588,8 +589,8 @@ describe('Arrears are heard the turn after the first shortfall (R8)', () => {
 
 describe('Rooms and balances are said in money', () => {
   it('the working papers name the four rooms; the final case reads the mid-term reserve and warns before a reserve', () => {
-    const { steps, game } = runRoute({ hear: /8\.0 or 18\.0|kept the mid-term balance|nothing new starts|5\.0 a turn above/i, deals: { term_budget: { opp: 'small' } } });
-    expect(steps.find(s => s.scene === 'term-budget-draft')!.heard.join()).toMatch(/3\.0 a turn.*8\.0 or 18\.0/);
+    const { steps, game } = runRoute({ hear: /14\.0 or 24\.0|kept the mid-term balance|nothing new starts|5\.0 a turn above/i, deals: { term_budget: { opp: 'small' } } });
+    expect(steps.find(s => s.scene === 'term-budget-draft')!.heard.join()).toMatch(/3\.0 a turn.*14\.0 or 24\.0/);
     expect(game.state.flags.midterm_budget_reserved).toBe(true);
     const last = steps.find(s => s.scene === 'term-final-allocation')!.heard.join(' | ');
     expect(last).toMatch(/kept the mid-term balance/i);
@@ -765,5 +766,67 @@ describe('Programme start cost (R4)', () => {
     expect(running(game.state.flags)).toEqual(['public_health']);
     expect(game.state.flags['mandate_left.health']).toBe(1);
     expect(game.state.flags['mandate_open.health']).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Author's direction D4: what the Senate vote gives, and which president gets which outcome.
+
+describe('Senate ceiling outcomes (D4)', () => {
+  const bill = content.bills.find(b => b.id === 'term_budget')!;
+  const port = {
+    accept: { 'p1-panorama': [/i'm ready to decide/i, /let the opp nominate/i], 'term-port': [/appoint the qualified opp nominee/i, /confirm the department/i] },
+    merit: { 'p1-panorama': [/i'm ready to decide/i, /keep the director independent/i], 'term-port': [/independent shortlist/i, /confirm the department/i] },
+    refuse: { 'p1-panorama': [/i'm ready to decide/i, /no political appointments/i], 'term-port': [/keep the acting director/i] },
+  };
+  const districts = { public: /restore district funds/i, private: /leave the requests with the benches/i, national: /keep the money in the national programme/i };
+  /** the Senate as it stands at 2.2, before the vote is called, for one answer at the port and one on the districts */
+  const before = (p: keyof typeof port, d: keyof typeof districts): GameState =>
+    runRoute({ until: 2.2, picks: { ...structuredClone(port[p]), 'term-budget-bargain': [districts[d]], 'term-budget-vote': [/let the existing authority/i] } }).game.state;
+  const outcome = (state: GameState, deals: Record<string, string>) => budgetSettlement(projectVote(state, bill, deals).yes);
+
+  it('the four outcomes are -3.0, 0, +14.0 and +24.0 a turn against the inherited 23.0', () => {
+    const { state } = Game.newGame(content);
+    const room = (o: string) => { state.flags.budget_outcome = o; return ministryCeiling(state, content); };
+    expect(['reduced', 'flat', 'growth', 'large'].map(room)).toEqual([20, 23, 37, 47]);
+    expect(TUNING.budget.ceiling).toEqual({ reduced: -3, flat: 0, growth: 14, large: 24 });
+  });
+
+  it('no deal at all: unchanged, or reduced when the port was refused too', () => {
+    for (const d of ['public', 'private', 'national'] as const) expect(outcome(before('merit', d), {})).toBe('flat');
+    // the hard line: no appointment at the port, nothing left with the benches, no deal on the floor
+    for (const d of ['public', 'national'] as const) expect(outcome(before('refuse', d), {})).toBe('reduced');
+    expect(['flat', 'reduced']).toContain(outcome(before('refuse', 'private'), {}));
+  });
+
+  it('the usual concessions land on increased', () => {
+    const usual: Record<string, string>[] = [
+      { opp: 'small' }, { opp: 'small', ca: 'appeal' }, { opp: 'small', cv: 'appeal', ca: 'appeal' }, { opp: 'medium-ipi' }, { opp: 'medium-ipi', ca: 'deal' },
+    ];
+    for (const p of ['accept', 'merit'] as const)
+      for (const d of ['public', 'private', 'national'] as const) {
+        const state = before(p, d);
+        for (const deals of usual) expect(`${p}/${d}/${JSON.stringify(deals)}: ${outcome(state, deals)}`).toMatch(/: growth$/);
+      }
+    // a president who refused the port but deals on the floor still gets room
+    expect(outcome(before('refuse', 'public'), { opp: 'small', ca: 'appeal' })).toBe('growth');
+  });
+
+  it('buying most of the benches lands on increased substantially', () => {
+    const expensive: Record<string, string>[] = [
+      { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' },
+      { opp: 'medium-fc', cv: 'favours', ca: 'appeal', cp: 'appeal', fff: 'appeal' },
+      { opp: 'high', cv: 'deal', ca: 'deal', cp: 'appeal', nf: 'appeal', fff: 'appeal', independents: 'swing' },
+    ];
+    for (const p of ['accept', 'merit', 'refuse'] as const) {
+      const state = before(p, 'public');
+      for (const deals of expensive) expect(outcome(state, deals)).toBe('large');
+    }
+  });
+
+  it('Mertens says before the vote what a hard line costs and what bargaining buys', () => {
+    const { steps } = runRoute({ until: 2.2, hear: /ordinary agreements|agree with no one|cut the ceiling|buy most of the benches/i });
+    const heard = steps.find(s => s.scene === 'term-budget-bargain')!.heard.join(' | ');
+    for (const line of [/ordinary agreements/i, /agree with no one/i, /cut the ceiling/i, /buy most of the benches/i]) expect(heard).toMatch(line);
   });
 });

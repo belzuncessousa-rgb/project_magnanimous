@@ -98,6 +98,14 @@ export const TUNING = {
 
   /** The green case (src/game/term.ts allocationRoom) and the debt screen's effect on it. */
   budget: {
+    /** The Senate's vote on the spending ceiling (author's direction D4). Per turn, against the inherited totals (23.0):
+     *  reduced = a hard line, deals refused; flat = no real compromise, nothing new without a swap; growth = the
+     *  ordinary result of ordinary bargaining, at least half the ministries raised one tier; large = skilful or
+     *  expensive bargaining. Swapping one ministry for another stays allowed on every outcome. */
+    ceiling: { reduced: -3, flat: 0, growth: 14, large: 24 } as Record<string, number>,
+    /** yes votes (of 100) from which each outcome starts; below `flat` the ceiling is reduced. Measured at 2.2
+     *  (tests/routes/economy-shape.test.ts): no deals 43 to 51, one or two cheap deals 53 to 65, every bench bought 70 to 77. */
+    ceilingVotes: { flat: 48, growth: 53, large: 70 },
     /** share of the per-turn principal payment taken off the room at the 5.1 and 6.2 windows */
     paydownDebitShare: 0.5,
     /** per turn, what a window (5.1 or 6.2) may sign above the Senate ceiling; the same at both, not cumulative */

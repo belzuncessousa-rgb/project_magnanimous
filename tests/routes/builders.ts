@@ -70,6 +70,8 @@ export function tekokuRoute(rep: keyof typeof draft, state: boolean, vote: keyof
 
 // Fiscal ledger: the balance and its components at each turn end, and the whip deals that produce each budget ceiling.
 // "Room" at an award window = FC on hand when the award scene opens (3.3 and 6.1).
+// The keys name deal sets, not outcomes: since the D4 thresholds (TUNING.budget.ceilingVotes) no deals gives an unchanged
+// ceiling on the harness's default port answer, one small favour or a real concession gives 'growth', and the last set 'large'.
 export const ceilings: Record<string, Record<string, string>> = {
   reduced: {},
   flat: { opp: 'small' },

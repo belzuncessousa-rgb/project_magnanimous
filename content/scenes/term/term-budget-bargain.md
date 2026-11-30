@@ -50,6 +50,16 @@ He writes down the name of the municipality and puts down the telephone.
 
 ## close
 
+⚙️ What the vote will cost or buy, in words (Claude, skeleton; author's direction D4). Mertens says it before the vote screen opens. Must convey: a president who makes the usual small agreements with two or three benches gets more room; one who agrees with nobody gets no more than she has, and then every new thing is paid by cutting another department; one who has also refused the benches what they asked earlier (the port, the districts) will see the ceiling cut; buying most of the benches gets the most room and leaves the most owed. No vote counts and no thresholds. Tone: Mertens counting aloud, practical, not a warning.
+
+> **Caio Mertens:** "Before the clerk calls it. Two or three ordinary agreements with the benches and the Senate gives you room to raise several departments."
+
+> **Caio Mertens:** "Agree with no one and you keep what you inherited. Then anything new is paid by cutting something else."
+
+> **Caio Mertens:** "Refuse them here after refusing them at the port, and they will cut the ceiling. You would have to close something to stay inside it."
+
+> **Caio Mertens:** "Buy most of the benches and you get the most room. You will also owe the most, and they will come to collect."
+
 Avros folds the page with the name of the municipality showing. Mertens takes his coat from the back of the chair.
 
 → END
