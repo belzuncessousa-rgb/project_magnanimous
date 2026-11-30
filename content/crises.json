@@ -200,7 +200,7 @@
     "id": "palace_incident_return",
     "scene": "term-palace-return",
     "threshold": 1,
-    "when": "chapter >= 6 && done.term-palace-incident && flag.cartels_provoked && capacity.cartels >= 65 && (approval < 40 || opinion.pm <= -3)",
+    "when": "chapter >= 6 && done.term-palace-incident && flag.cartels_provoked && capacity.cartels >= 65 && (approval < 48 || opinion.pm <= 2)",
     "pressure": [
       {
         "expr": "1",
@@ -212,7 +212,7 @@
     "id": "palace_incident_last",
     "scene": "term-palace-last-report",
     "threshold": 1,
-    "when": "chapter >= 7 && done.term-palace-return && capacity.cartels >= 65 && approval < 35 && opinion.pm < 0",
+    "when": "chapter >= 7 && done.term-palace-return && capacity.cartels >= 65 && approval < 47 && opinion.pm < 4",
     "pressure": [
       {
         "expr": "1",
@@ -224,7 +224,7 @@
     "id": "civilian_authority",
     "scene": "term-civilian-authority",
     "threshold": 1,
-    "when": "chapter >= 5 && capacity.armed_forces >= 60 && opinion.armed_forces <= -5 && opinion.pm < 0 && approval < 45",
+    "when": "chapter >= 5 && capacity.armed_forces >= 60 && approval < 48 && (opinion.armed_forces <= -3 || (flag.jaguars_defunded && flag.budget.defense == 'cut'))",
     "pressure": [
       {
         "expr": "1",
@@ -236,7 +236,7 @@
     "id": "strait_escalation",
     "scene": "term-strait-crisis",
     "threshold": 1,
-    "when": "chapter >= 5 && done.p2-mondrath && relation.mondrath <= -5 && aggressiveness.mondrath >= 50",
+    "when": "chapter >= 5 && done.p2-mondrath && relation.mondrath <= -5 && aggressiveness.mondrath >= 4",
     "pressure": [
       {
         "expr": "1",

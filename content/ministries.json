@@ -6,7 +6,7 @@
       "cut": { "fc_per_turn": 0, "effects": "[voss loyalty -1] [armed_forces opinion -0.5] [voss capacity -3]" },
       "low": { "fc_per_turn": 3, "effects": "[voss loyalty -0.3]" },
       "regular": { "fc_per_turn": 6, "effects": "[voss loyalty +0.3]" },
-      "high": { "fc_per_turn": 10, "effects": "[voss loyalty +0.5] [cartels capacity -2] [stability +0.5 @ ibira] [col -0.3 @ ibira] [flag: domestic_security = true]" }
+      "high": { "fc_per_turn": 10, "effects": "[voss loyalty +0.5] [cartels capacity -2] [stability +0.5 @ ibira] [col -0.3 @ ibira] [mondrath aggressiveness_rv +0.3] [mondrath relation -0.3] [flag: domestic_security = true]" }
     },
     "initiatives": [
       { "id": "ballistics_institute", "name": "Ballistics Institute of Technology",

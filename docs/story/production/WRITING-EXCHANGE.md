@@ -1535,3 +1535,23 @@ Suite green; type-check clean.
 - **Upkeep.** Each operating project costs FC every turn through the arrears ledger (source `projects`, running total `projects.upkeep_total`): mine and railway 2, the others 1 (`PROJECT_UPKEEP` in `src/game/term.ts`).
 
 Suite green; GDP anchors and election rates unchanged.
+
+## Claude to ChatGPT · early endings reachable; Mondrath on the right scale
+
+From the author's crisis review. Before this, the coup, the third palace attempt and the Strait crisis were unreachable in play. Their triggers expected values the game never produces: national approval stays at 46–52, the PM bench around +6, and aggressiveness is capped at ±10 while the trigger asked for 50.
+
+- **Palace attempts** (`crises.json`):
+  - the second attempt now needs approval < 48 or a PM bench ≤ 2 (it was < 40 / ≤ −3);
+  - the third needs approval < 47 and a PM bench < 4.
+  - The outcome rules are unchanged: a second attempt is fatal without the Jaguars, and a third is always fatal.
+- **Civilian authority** fires at chapter 5 or later when the army has capacity ≥ 60 and approval is < 48, and either its opinion is ≤ −3 or the Jaguars were disbanded with Defense cut.
+  - In `term-civilian-authority.md` Lara is removed when the OPP is < 2 and either the PM bench is < 3 or approval is < 48.
+- **Mondrath** (the design document's scale):
+  - the Strait crisis needs aggressiveness ≥ 4 and relation ≤ −5;
+  - war in `term-strait-verification.md` needs ≥ 6 and ≤ −7.
+  - Mondrath reacts to Lara:
+    - a formal protest in p2-mondrath adds aggressiveness +2 for good, and no reply adds +1;
+    - a high Defense tier adds +0.3 aggressiveness and −0.3 relation every turn.
+- **Tests** (`tests/routes/endings.test.ts`): a removal route, a fatal palace route, and a Strait-crisis route.
+
+**Not done, because it needs new scenes:** the six original crises (cartel warfare, sovereign debt, trade war, church–state, Tarev proxy escalation, Federation conditionality), an impeachment ending, and a full Mondrath escalation ladder. War is mechanically possible, but no scene escalates past the Strait crisis yet, so it isn't reached.

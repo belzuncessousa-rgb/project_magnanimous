@@ -37,11 +37,11 @@ Celeste Aroun brings you a letter delivered by the Mondrathi embassy that mornin
 
 1. **"A short, polite acknowledgement. Nothing more."** `[aroun loyalty +1]` `[flag: mondrath_reply = 1]`
    ↳ > **Celeste Aroun:** "They'll read it as acceptance. That's probably what they hoped for."
-2. **"A formal protest. Kunasai expects to be consulted."** `[mondrath relation -1]` `[+1 IDEN]` `[nf opinion +1]` `[flag: mondrath_reply = 2]`
+2. **"A formal protest. Kunasai expects to be consulted."** `[mondrath relation -1]` `[mondrath aggressiveness_rv +2]` `[+1 IDEN]` `[nf opinion +1]` `[flag: mondrath_reply = 2]`
    ↳ > **Celeste Aroun:** "They'll answer in three weeks, more coldly. It won't change the fees."
 3. **"Propose talks on the Strait, together with Vassel."** `[cost: 1 EPI]` `[mondrath relation +1]` `[flag: mondrath_reply = 3]`
    ↳ > **Celeste Aroun:** "Mondrath dislikes meetings. But it dislikes being left out of one even more. I'll write to Vassel."
-4. **"Don't reply at all."** `[mondrath relation -1]` `[flag: mondrath_reply = 0]`
+4. **"Don't reply at all."** `[mondrath relation -1]` `[mondrath aggressiveness_rv +1]` `[flag: mondrath_reply = 0]`
    ↳ > **Celeste Aroun:** "Silence is also an answer. In Mondrath's case, they may prefer it."
 
 ## close

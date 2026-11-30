@@ -24,8 +24,8 @@ The Chief of Staff hands you the statement the broadcaster has received. They ke
 
 ## response
 
-> `[if: opinion.pm >= 0 || opinion.opp >= 2]` **Clerk:** "The senators have confirmed a session. The civil offices will receive their instruction from the presiding officer."
+> `[if: opinion.opp >= 2 || (opinion.pm >= 3 && approval >= 48)]` **Clerk:** "The senators have confirmed a session. The civil offices will receive their instruction from the presiding officer."
 
-> `[if: opinion.pm < 0 && opinion.opp < 2]` `[flag: term_ending = removed]` **Clerk:** "The ministries have stopped taking instructions from this office. I have their replies and the time they took effect."
+> `[if: opinion.opp < 2 && (opinion.pm < 3 || approval < 48)]` `[flag: term_ending = removed]` **Clerk:** "The ministries have stopped taking instructions from this office. I have their replies and the time they took effect."
 
 → END
