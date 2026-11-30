@@ -179,6 +179,35 @@ All nineteen specialists reviewed draft 1; their replies are the sections "Revie
 - `foreignStance()` values: `bloc` (with `partnership_stage`), `federation`, `zharan`, `limited`, `dependent`, `balanced`; the quiet president gets a named position; the Mondrath addendum is a separate output.
 - Departures: Voss does not leave in the "retire Cazal" branch; Salgado's exit belongs only to the own-file beat. Amanda is not covered by the acting-minister mechanism.
 
+## D2. Author addition after draft 2: the Capital Party at the table
+
+Lucas Belzens (party leader) negotiates the constitutional package for the Capital Party in person, with Vando Trembolo (bench leader, Tapira) beside him. This replaces Lessa or Mertens relaying the party's position, and it is Lucas's presence before chapter 8.
+
+- **4.1 bench round (`p2-reform-push`)**: Lucas and Vando sit for the Capital Party. Their split is the party's stance on each text: GDP suits both (Ibicuí +28, Tapira keeps 20); population divides them (Lucas for, Ibicuí +15; Vando against, Tapira −9); one vote per state reverses them (Vando for, Tapira's weight doubles; Lucas will not sign, Ibicuí falls from 36% to 20%). Retention is what Vando asks for in exchange. Lessa stays as the motion's sponsor, a Capital Party senator who answers to neither of them comfortably.
+- **5.2 second reading (`term-lessa-return`)**: the same pair returns if one vote per state is on the table; Lucas names it as his red line himself.
+- What Lara concedes or refuses to Lucas here writes `rival.lucas.charge` and moves `popularity.cp`, so the forum at 8.2 reuses an exchange the player has seen. `party-capital-chairs` (5.3) stays Vando's agriculture scene; Lucas need not be forced into it.
+- Add `belzens` and `vando` to the portraits of both scenes.
+
+## D3. Author addition: Lucas and Solano as people the player comes to know
+
+Lucas Belzens and Edvar Solano are the future playable presidents. The author wants the player to form an emotional link with them during Lara's term: a few social or personal encounters each, hosted in scenes that already exist, without exaggeration. Canon to respect: Lara beat Solano in the runoff (working result 56–44); both rivals have their own objectives and can cooperate with Lara on specific issues; Lucas is liberal and modernising, close to the Civic Alliance, more at home with urban interests; Solano "blames the outside" and leans to Veldran purism while Daur blames the inside. Their private lives are not yet written: each beat below carries a designer note asking the author and ChatGPT for the personal detail.
+
+Each warm or cold choice moves one small counter, `bond.lucas` or `bond.solano` (0 to 3). Readers: the tone of the election-night call, the handover image, one epilogue line each, and one act of restraint or cooperation per rival (Lucas tempers one Capital Party objection at the second reading; Solano calls off the harder speakers at the rally). No ballot effect.
+
+| Slot | Host scene | Lucas Belzens | Edvar Solano |
+|---|---|---|---|
+| 1.1 | map readables after the inauguration | A handwritten note: correct, a little dry, one sentence that is not politics. | The man she beat six weeks ago sends two lines and attends the ceremony; the handshake is the first image of him. |
+| 3.2 | `p2-arguedas` (state dinner for Arenza's president) | Seated beside Lara by protocol. Same city, opposite ends of it. Optional conversation; she can be curious, formal or sharp. | — |
+| 3.2–3.3 | `party-nf-solano` | — | Before Daur arrives there are ten minutes alone: what losing was like, and why he did not leave politics. Then the political meeting as specified. |
+| 4.1 | `p2-reform-push` (bench round) | With Vando for the Capital Party (section D2). | — |
+| 4.2 | `p3-celia-ill` | A private call: his family's physician, offered without conditions. Accept, thank and decline, or refuse curtly. An accepted kindness is remembered by both (`lucas_favour`), and the corruption arc may read it as a favour received. | — |
+| 6.3 | `personal-celia-farewell` (only if Celia has died) | Sends a letter that mentions the physician if she accepted him. | Comes in person, stands at the back, speaks to Lara's father, not to her. |
+| 7.2 | `term-families-close` | — | When the registers were opened or a compact made: Lara finds him there, privately. One exchange about what his own family did or lost in those years. He says in public the opposite of what his party says. |
+| 8.2 | `term-forum` green room; `term-other-lectern` | The charge from the table at 4.1, in person. | The green room: the two candidates of the last runoff, alone again before the cameras. |
+| 8.3 | `term-election` / `term-runoff` / `term-last-afternoon` | The call on election night, in whichever direction it goes; if he wins, he comes for the handover folder himself. | The same. If Lara retires or loses, the last image of the term includes the successor, not only the clerk. |
+
+Each of these is optional or a short section; none adds a scene file.
+
 ## E. Build order
 
 1. Calendar dates, news and readable timing, crisis rules (B).
