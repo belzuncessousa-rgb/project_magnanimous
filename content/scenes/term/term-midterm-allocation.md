@@ -18,6 +18,10 @@ turn: 1
 
 > **Alexander Fontes:** "The balance has grown since the first allocation. You can add to a department now if every remaining turn can pay for it. The second project award comes in the autumn and will need its share."
 
+⚙️ R5 skeleton line (Claude, for the writer). Must convey: the Senate ceiling of the first budget still applies at this review, with 5.0 a turn more than it allowed then; what was borrowed and what the tax law changed are counted in it. Tone: Fontes, exact, no drama.
+
+> **Alexander Fontes:** "The Senate's ceiling still stands. This review may go 5.0 a turn above it. The case counts what we borrowed and what the tax law changed."
+
 1. **"Open the allocation."** `[open: budget-final]`
 2. **"Keep the balance for the second project."** `[flag: midterm_budget_reserved = true]`
    ↳ > **Alexander Fontes:** "I'll leave it uncommitted."

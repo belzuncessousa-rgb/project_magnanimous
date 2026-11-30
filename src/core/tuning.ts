@@ -100,6 +100,11 @@ export const TUNING = {
   budget: {
     /** share of the per-turn principal payment taken off the room at the 5.1 and 6.2 windows */
     paydownDebitShare: 0.5,
+    /** per turn, what a window (5.1 or 6.2) may sign above the Senate ceiling; the same at both, not cumulative */
+    windowHeadroom: 5,
+    /** per turn, written to budget_credit when the tax reform is enacted, by `tax_reformed`
+     *  (1 progressive, 2 lower and simpler, 3 loopholes); halved when it passed with amendments */
+    taxCredit: { 1: 6, 2: -4, 3: 3 } as Record<number, number>,
   },
 
   /** Alignment (src/core/alignment.ts): penalty = Σ w·|player − entity|^exponent / Σ|w|; each use subtracts

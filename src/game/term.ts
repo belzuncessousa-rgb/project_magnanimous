@@ -51,27 +51,39 @@ export interface AllocationRoom {
   room: number;
   /** the total in force (inherited before the first signature); a window never signs below it */
   signed: number;
-  /** what sets the room: the Senate ceiling at the first signature, the cash on hand at the windows */
+  /** what sets the room: the Senate's authority, or (at the windows) the cash on hand when that is lower */
   limit: 'ceiling' | 'cash';
   /** per turn, taken off a window's room while principal is being paid (already inside `room`) */
   paydownDebit: number;
+}
+
+/** The Senate's authority at a green case: the ceiling (inherited totals, the vote's outcome, borrowing and tax credit),
+ *  plus a fixed headroom at the 5.1 and 6.2 windows. The headroom is the same at both windows and does not add up:
+ *  on an unchanged ceiling the two reviews together can add 5.0 a turn, so an expanded Planning total at 6.2 needs a
+ *  growth ceiling, a loan or a tax reform (budget dossier R5 and its measured effect). */
+export function senateAuthority(state: GameState, content: ContentBundle, final: boolean): number {
+  return ministryCeiling(state, content) + (final ? TUNING.budget.windowHeadroom : 0);
 }
 
 /**
  * The one rule for the green case, read by the screen (src/ui/term-budget.ts) and by commitMinistryTotals, so the
  * screen never shows room the signature refuses.
  * - First signature: the Senate ceiling (inherited totals, the vote's outcome, borrowing credit). Cash is not checked.
- * - Windows (5.1 and 6.2): the signed total plus what the cash on hand, after arrears, pays for every remaining turn.
+ * - Windows (5.1 and 6.2), budget dossier R5: the lower of
+ *     cash:      the signed total plus what the cash on hand, after arrears, pays for every remaining turn, and
+ *     authority: the same ceiling plus 5.0 at a window, with the credit borrowing and the tax reform wrote.
  *   Paying principal takes half the per-turn principal off that room, but never below the signed total plus one
- *   Planning step (or the cash room, when that is lower). Signing what is already in force is always accepted.
+ *   Planning step (or the room itself, when that is lower). Signing what is already in force is always accepted.
  */
 export function allocationRoom(state: GameState, content: ContentBundle, final: boolean): AllocationRoom {
   const signed = Number(state.flags.budget_signed_total ?? budgetCostPerTurn(content.ministries, inheritedBudget(content)));
-  if (!final) return { room: ministryCeiling(state, content), signed, limit: 'ceiling', paydownDebit: 0 };
+  const authority = senateAuthority(state, content, final);
+  if (!final) return { room: authority, signed, limit: 'ceiling', paydownDebit: 0 };
   const cash = signed + Math.max(0, availableFC(state)) / termTurnsLeft(state, content);
+  const gross = Math.max(signed, Math.min(cash, authority));
   const debit = scheduledDebtPrincipal(state) * TUNING.budget.paydownDebitShare;
-  const room = Math.max(signed, Math.min(cash, signed + planningStep(content)), cash - debit);
-  return { room, signed, limit: 'cash', paydownDebit: cash - room };
+  const room = Math.max(signed, Math.min(gross, signed + planningStep(content)), gross - debit);
+  return { room, signed, limit: cash <= authority ? 'cash' : 'ceiling', paydownDebit: gross - room };
 }
 
 export type AllocationRefusal = 'tier' | 'lowered' | 'ceiling' | 'cash';
@@ -92,9 +104,9 @@ export function allocationRefusal(state: GameState, content: ContentBundle, choi
 export function allocationRefusalText(reason: AllocationRefusal, state: GameState, content: ContentBundle, final: boolean): string {
   if (reason === 'tier') return 'A department has no total on its page';
   if (reason === 'lowered') return 'A signed department total cannot be lowered';
-  if (reason === 'ceiling') return 'Above the ceiling the Senate voted';
-  return allocationRoom(state, content, final).paydownDebit > 0
-    ? 'The balance cannot pay this every remaining turn beside the principal payments'
+  const paying = allocationRoom(state, content, final).paydownDebit > 0;
+  if (reason === 'ceiling') return paying ? 'Above the ceiling the Senate voted, with the principal payments set aside' : 'Above the ceiling the Senate voted';
+  return paying ? 'The balance cannot pay this every remaining turn beside the principal payments'
     : arrears(state) > 0 ? 'The balance cannot pay this every remaining turn after the overdue payments'
     : 'The balance cannot pay this every remaining turn';
 }
@@ -213,6 +225,14 @@ export function recordTermDecision(state: GameState, id: string): void {
     // The bank pays the equipment supplier directly when the order takes effect.
     state.nation.debt = (state.nation.debt ?? 0) + 12;
     state.flags.rail_equipment_loan_drawn = true;
+  }
+  if (id === 'p3-tax-reform' && state.flags.tax_reformed && state.flags.tax_credit === undefined) {
+    // budget dossier R5 (economy-state T6): the reform moves the spending authority of the next green case.
+    // A reform passed with amendments applied half the rates and writes half the credit.
+    const whole = TUNING.budget.taxCredit[Number(state.flags.tax_reformed)] ?? 0;
+    const credit = state.flags['vote.tax_reform'] === 'watered' ? whole / 2 : whole;
+    state.flags.tax_credit = credit;
+    state.flags.budget_credit = Number(state.flags.budget_credit ?? 0) + credit;
   }
   if (id === 'term-pec-vote' && state.flags['vote.term_pec'] === 'passed') {
     state.flags.pec_passed = true;

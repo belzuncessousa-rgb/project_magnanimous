@@ -9,7 +9,7 @@ import { Game } from '../../src/game/game';
 import { GROWTH_TUNING, nationalGrowth } from '../../src/game/growth';
 import { budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
 import {
-  allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, mandateRoom, planningStep, reserveAllocation, termTurnsLeft,
+  allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, mandateRoom, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft,
 } from '../../src/game/term';
 
 // Permanent checks for the budget rules of docs/story/arcs/mechanics-budget.md (section 7 and the draft 1 review),
@@ -132,6 +132,7 @@ describe('One room for the green case screen and the engine', () => {
 
   it('a window counts overdue payments against the cash and still accepts what is already signed', () => {
     const state = structuredClone(cases['term-midterm-allocation']!);
+    state.flags.budget_outcome = 'large'; // so the cash, not the Senate's authority, sets the room
     const before = allocationRoom(state, content, true).room;
     state.flags.arrears = 30;
     const after = allocationRoom(state, content, true);
@@ -212,6 +213,7 @@ describe('Borrowing credit and paydown debit', () => {
     const state = structuredClone(atGreenCases({ deals: { term_budget: { opp: 'small' } }, until: 5.1 })['term-midterm-allocation']!);
     const step = planningStep(content);
     expect(step).toBe(5);
+    state.flags.budget_outcome = 'large'; // so the cash, not the Senate's authority, sets the room
     const free = allocationRoom(state, content, true);
     expect(free.paydownDebit).toBe(0);
     expect(free.room - free.signed).toBeGreaterThan(step + 2);
@@ -385,5 +387,81 @@ describe('Expanded Health and Education totals (R2)', () => {
     expect(game.state.flags.budget_signed_total).toBe(37);
     expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toHaveLength(2);
     expect(running(game.state.flags)).toEqual(['basic_education', 'foreign_shielding', 'higher_ed', 'public_health', 'transfers']);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Step 4 (R5): the windows respect the Senate ceiling; the tax reform writes credit.
+
+describe('The windows respect the Senate ceiling (R5)', () => {
+  const quiet: Route = { deals: { term_budget: { opp: 'small' } }, picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } };
+  const reform = (direction: RegExp, deals: Record<string, string>): Route => ({ ...quiet, deals: { ...quiet.deals, tax_reform: deals }, picks: { ...quiet.picks, 'p3-tax-reform': [/here's what we'll propose/i, direction] } });
+
+  it('with cash to spare the room is the ceiling plus 5.0, at 5.1 and at 6.2 alike', () => {
+    const cases = atGreenCases(quiet);
+    for (const id of ['term-midterm-allocation', 'term-final-allocation']) {
+      const state = cases[id]!;
+      expect(state.flags.budget_outcome).toBe('flat');
+      const { room, signed, limit } = allocationRoom(state, content, true);
+      expect(signed).toBe(23);
+      expect(room).toBe(28);
+      expect(limit).toBe('ceiling');
+      expect(signed + state.resources.FC / termTurnsLeft(state, content)).toBeGreaterThan(30);
+    }
+    // an expanded Planning total at 6.2 is refused on an unchanged ceiling, with the Senate named as the reason
+    const last = cases['term-final-allocation']!;
+    const high = { ...inheritedBudget(content), planning: { tier: 'high' as const } };
+    expect(allocationRefusal(last, content, high, true)).toBe('ceiling');
+    expect(allocationRefusalText('ceiling', last, content, true)).toMatch(/Senate/);
+    // a growth ceiling allows it
+    const growth = structuredClone(last);
+    growth.flags.budget_outcome = 'growth';
+    expect(allocationRefusal(growth, content, high, true)).toBeNull();
+  });
+
+  it('a thin balance still binds below the ceiling', () => {
+    const state = structuredClone(atGreenCases({ ...quiet, until: 5.1 })['term-midterm-allocation']!);
+    state.resources.FC = 2 * termTurnsLeft(state, content);
+    const { room, limit } = allocationRoom(state, content, true);
+    expect(room).toBeCloseTo(25);
+    expect(limit).toBe('cash');
+  });
+
+  it.each([
+    ['progressive, passed', /higher taxes on high incomes/i, { opp: 'high' }, 1, 6],
+    ['loopholes, passed', /close the loopholes/i, { opp: 'high' }, 3, 3],
+    ['lower and simpler, passed', /lower and simpler taxes/i, { opp: 'high' }, 2, -4],
+  ] as const)('the tax reform writes credit: %s', (_name, direction, deals, kind, credit) => {
+    const state = atGreenCases({ ...reform(direction, deals), until: 5.1 })['term-midterm-allocation']!;
+    expect(state.flags.tax_reformed).toBe(kind);
+    const whole = state.flags['vote.tax_reform'] === 'passed';
+    expect(state.flags.tax_credit).toBe(whole ? credit : credit / 2);
+    expect(state.flags.budget_credit).toBe(whole ? credit : credit / 2);
+    expect(senateAuthority(state, content, true)).toBe(28 + (whole ? credit : credit / 2));
+    const { room, signed } = allocationRoom(state, content, true);
+    // the tax cut leaves less authority than the review's headroom, and may leave no cash at all
+    expect(room).toBeLessThanOrEqual(Math.max(signed, 28 + (whole ? credit : credit / 2)));
+    if (kind === 1 && whole) {
+      // with the reform, Health and Education can both be expanded at 5.1 (+11.0 a turn); without it they cannot
+      const services = { ...inheritedBudget(content), health: { tier: 'high' as const }, education: { tier: 'regular' as const } };
+      expect(allocationRefusal(state, content, services, true)).toBeNull();
+      const bare = structuredClone(state);
+      delete bare.flags.budget_credit;
+      expect(allocationRefusal(bare, content, services, true)).toBe('ceiling');
+    }
+  });
+
+  it('a failed reform writes no credit, an amended one half, and the credit is written once', () => {
+    const { state } = Game.newGame(content);
+    state.flags.tax_failed = true;
+    state.flags['vote.tax_reform'] = 'failed';
+    recordTermDecision(state, 'p3-tax-reform');
+    expect(state.flags.budget_credit).toBeUndefined();
+    const amended = Game.newGame(content).state;
+    Object.assign(amended.flags, { tax_reformed: 1, 'vote.tax_reform': 'watered', budget_credit: 2 });
+    recordTermDecision(amended, 'p3-tax-reform');
+    recordTermDecision(amended, 'p3-tax-reform');
+    expect(amended.flags.tax_credit).toBe(3);
+    expect(amended.flags.budget_credit).toBe(5);
   });
 });
