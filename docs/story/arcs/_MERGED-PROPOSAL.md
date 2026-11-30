@@ -208,6 +208,45 @@ Each warm or cold choice moves one small counter, `bond.lucas` or `bond.solano` 
 
 Each of these is optional or a short section; none adds a scene file.
 
+## D4. Author direction on the economy (after the first budget re-measure)
+
+The first re-measure gave the market line +38% GDP with 389 of arrears and no cash, and the state-led line +32% GDP, far higher living conditions and 499 unspent. The author rejects that shape:
+
+1. **The market line must show clearly the strongest growth**, and it must not end insolvent by construction. Lower rates on a larger economy collect about the same: the tax cut costs revenue for a few turns and then recovers to roughly the baseline through growth. Its price is paid in living conditions, services and the poor regions, not in unpaid bills.
+2. **The state-led line buys living conditions, not the same growth.** It should spend what it raises (no cash pile) and carry its cost as debt, interest and business confidence.
+3. **The budget must not stop the player from playing.** On the ordinary outcome of the Senate vote (ceiling unchanged) Lara can fund at least half of the seven ministries above their inherited total. The Senate vote decides how much more, not whether anything is possible. Cash and the Great Projects are what force choices.
+4. Arrears stay as a warning light for a government that overspends or borrows carelessly, heard from Fontes the turn after the first shortfall; no coherent line should live in them.
+
+Working targets for the joint tuning pass (end of term, coherent play): quiet about +15–20% GDP; state-led +25–30% GDP with the highest living conditions and cash at 7.3 under 100; market +50–60% GDP with living conditions near the quiet line, arrears near zero and revenue per turn within about 5% of the quiet line by chapter 6. No line beats another on growth, living conditions and votes together.
+
+Ceiling steps to implement (inherited totals 23.0 a turn; one step to the next tier costs 2.0 to 5.0 per ministry). The author refined point 3: having to swap, cutting one ministry to fund another, is a legitimate situation but it is the **bad outcome of the Senate session**, the price of a president who would not compromise or took a hard line. Swapping stays allowed on every outcome.
+
+| Senate outcome | How Lara gets it | Ceiling against inherited | What it allows |
+|---|---|---|---|
+| Reduced | Hard line, deals refused, benches offended | −3 | Something must be cut; any new programme is paid by a second cut |
+| Unchanged | No real compromise | 0 | Nothing new without a swap |
+| Increased | The ordinary result of ordinary bargaining | about +14 | At least half the ministries raised one tier |
+| Increased substantially | Skilful or expensive bargaining | about +24 | Most ministries raised, or a few expanded |
+
+So the amounts for "increased" and "increased substantially" rise (from +8 and +18), and the vote thresholds in `budgetSettlement` are retuned so that a president who makes the usual concessions lands on "increased", while "unchanged" and "reduced" need a refusal to deal. Mertens says this before the vote, in words. Re-measure with the start cost and the Great Project prices before fixing the numbers.
+
+## D5. Author direction: the ideological compass as the test of every arc
+
+Given by the author after the package stage. It governs all scene work from here on.
+
+1. **Two reasons for a scene to exist.** (a) It makes the world real: novelty, how the country works, who a person is. Such a scene needs no ripples. (b) It is a political decision, and then it should move Lara on one or more compass axes (ECON, WELF, IDEN, FORCE, STRUCT, RELIG). The economy is the standing exception: it is a large part of the presidency and touches several axes anyway. Special arcs (the cartels) need not be built around an axis, though handling them moves some.
+2. **Coverage test.** Count the decisions per axis and per chapter. An axis nobody can move, or a chapter where nothing moves, is a gap; a subject that takes most of the decisions is over-weighted. Measured on 2026-11-30 after the package stage: choices carrying a compass shift exist in only 27 scenes; ECON 9, WELF 11, IDEN 15, FORCE 8, STRUCT 11, RELIG 2; almost all in chapters 1 to 4 and none in chapters 5, 7 and 8. Every skeleton written from now on marks its political choices with their axis and direction, and the back half of the term and the RELIG and FORCE axes get the most new decisions.
+3. **Direction is not effectiveness.** A choice moves the compass by what Lara tries to do. Whether it works is decided separately by coherence: measures that reinforce each other produce results, half measures that pull against each other do not. Not investing in an area is also a choice and leaves that axis where it was.
+4. **The states answer results.** When a decision moves Lara along an axis, the states that decision affects move on the same axis, in proportion: toward her direction when they experience a good result (output, living conditions), away from it when the result is bad. A statist measure that lowers output or living conditions in a state pushes that state toward the market. This is the main channel for changing state compasses and opinions; authored events that move them directly remain possible but are the exception.
+5. **Half of each axis.** From her starting point Lara can travel about one side of each important axis in one term. Some extremes are out of her reach by design; Lucas and Solano start elsewhere and will reach others.
+6. **The middle must be good.** Paths that keep the axes near the centre are open to every president and will be played most, so they must be interesting in themselves.
+7. **Lara's two strong paths**, both aligned with where she starts and both fully reachable:
+   - **Communist**: hard to do and powerful. It must feel like a real change of who holds power in the country even though it is reached democratically, and it sets up a possible revolution in a second term.
+   - **Welfare state**: strongly democratic, with wealth well distributed.
+8. **Corruption** has two valid, non-exclusive roads: for personal enrichment, and as a tool to get her politics implemented.
+
+Consequences for the build: the election and compass stage implements point 4 per axis (today the states drift only on living conditions, toward Lara or toward the best-fitting rival); the scene stage applies points 1, 2, 5, 6 and 7; a coverage table by axis and chapter is regenerated after each scene batch and kept in `docs/story/arcs/_COMPASS-COVERAGE.md`.
+
 ## E. Build order
 
 1. Calendar dates, news and readable timing, crisis rules (B).
