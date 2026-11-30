@@ -16,7 +16,7 @@ turn: 1
 
 > **Tobias Marne:** "The host can take the first intake if the industry placements are confirmed."
 
-1. **"Sign the work order."** `[cost: 28 FC]` `[flag: project2_awarded = 2]`
+1. **"Sign the work order."** `[cost: 50 FC]` `[flag: project2_awarded = 2]`
    ↳ > **Tobias Marne:** "I’ll send the order to the site. The first inspection is still ahead of us."
 2. **"Return the estimate for revision."** `[flag: project2_held = true]`
    ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."

@@ -30,7 +30,8 @@ export interface Route {
   strike?: 'avert' | 'refuse';
   /** what the debt screen commits each time it opens (default: status quo) */
   debt?: { policy: 1 | 2 | 3; amount: number };
-  budget?: { first?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; final?: Record<string, 'cut' | 'low' | 'regular' | 'high'> };
+  /** first allocation (2.3), mid-term window (5.1, `term-midterm-allocation`) and final allocation (6.2) */
+  budget?: { first?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; mid?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; final?: Record<string, 'cut' | 'low' | 'regular' | 'high'> };
 }
 
 export interface Step {
@@ -120,7 +121,8 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
         const choices = inheritedBudget(content);
         if (final) for (const m of content.ministries) { const t = state.flags['budget.' + m.id]; if (typeof t === 'string') choices[m.id] = { tier: t as 'low' }; }
         else if (state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
-        for (const [m, tier] of Object.entries((final ? route.budget?.final : route.budget?.first) ?? {})) choices[m] = { tier };
+        const plan = !final ? route.budget?.first : id === 'term-midterm-allocation' ? route.budget?.mid : route.budget?.final;
+        for (const [m, tier] of Object.entries(plan ?? {})) choices[m] = { tier };
         if (!commitMinistryTotals(state, content, choices, final)) warnings.push(`${id}: budget not signed`);
       }
     }
@@ -132,6 +134,7 @@ export function runRoute(route: Route): Trace {
   const game = Game.newGame(content);
   route.setup?.(game);
   const picks: Record<string, RegExp[]> = Object.fromEntries(Object.entries(route.picks ?? {}).map(([k, v]) => [k, [...v]]));
+  if (route.budget?.mid && !picks['term-midterm-allocation']) picks['term-midterm-allocation'] = [/open the allocation/i];
   if (route.strike && !picks['p3-marco']) picks['p3-marco'] = [/here's what i can do now/i, route.strike === 'avert' ? /temporary housing/i : /what's in the budget/i];
   const steps: Step[] = [];
   const warnings: string[] = [];

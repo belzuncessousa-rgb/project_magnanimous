@@ -91,7 +91,8 @@ describe('Inherited department charges and deficits in the full term', () => {
     expect(Number(f.arrears ?? 0)).toBeGreaterThan(0);
     expect(f.arrears).toBeCloseTo(Number(f['arrears.departments'] ?? 0) + Number(f['arrears.debt'] ?? 0) + Number(f['arrears.state'] ?? 0) + Number(f['arrears.projects'] ?? 0));
     expect(f.arrears_incurred_total).toBeCloseTo(Number(f.arrears) + Number(f.arrears_repaid_total ?? 0));
-    expect(f.project1_awarded).toBe(4);
+    // funding every ministry leaves no room for the railway award (author: a player cannot fund everything)
+    expect(f.project1_awarded).toBeUndefined();
     expect(f['budget.health']).toBe('regular');
   });
 

@@ -243,12 +243,12 @@ describe('first term', () => {
     const game = Game.newGame(content);
     game.state.flags.great_project = 4;
     game.state.flags.rail_route = route;
-    game.state.resources.FC = 50;
+    game.state.resources.FC = 80;
     scene(game, 'term-award-1-4', choice);
     expect(game.state.flags.rail_award_alignment).toBe(alignment);
     expect(game.state.flags.project1_awarded).toBe(alignment ? 4 : undefined);
     expect(game.state.flags.project1_held).toBe(alignment ? undefined : true);
-    expect(game.state.resources.FC).toBe(alignment ? 12 : 50);
+    expect(game.state.resources.FC).toBe(alignment ? 15 : 80);
   });
 
   it.each([
@@ -274,7 +274,7 @@ describe('first term', () => {
     const game = Game.newGame(content);
     game.state.flags.great_project = 4;
     game.state.flags.zharan_financing_project = 4;
-    game.state.resources.FC = 30;
+    game.state.resources.FC = 60;
     const debt = game.state.nation.debt ?? 0;
 
     scene(game, 'diplomacy-financing-return', /smaller foreign quote/i);
@@ -282,12 +282,12 @@ describe('first term', () => {
     expect(game.state.flags.great_project2).toBe(4);
     expect(game.state.flags.project2_awarded).toBeUndefined();
     expect(game.state.nation.debt ?? 0).toBe(debt);
-    expect(game.state.resources.FC).toBe(30);
+    expect(game.state.resources.FC).toBe(60);
 
     scene(game, 'term-award-2-4', /equipment loan/i);
     expect(game.state.flags.project2_awarded).toBe(4);
     expect(game.state.flags.rail_equipment_loan_drawn).toBe(true);
-    expect(game.state.resources.FC).toBe(4);
+    expect(game.state.resources.FC).toBe(13);
     expect(game.state.nation.debt).toBe(debt + 12);
     game.completeScene('term-award-2-4');
     expect(game.state.nation.debt).toBe(debt + 12);
@@ -316,7 +316,7 @@ describe('first term', () => {
     state.turn = 1;
     state.flags.project1_awarded = 6;
     state.flags.great_project2 = 1;
-    state.resources.FC = 50;
+    state.resources.FC = 80;
     const canAward = () => game.availableScenes().some(item => item.id === 'term-award-2-1');
     expect(canAward()).toBe(false);
 
@@ -325,7 +325,7 @@ describe('first term', () => {
     if (authorized) scene(game, 'term-award-2-1', /sign the work order/i);
     expect(state.flags.project2_awarded).toBe(authorized ? 1 : undefined);
     expect(state.flags.taua_award_scope).toBe(authorized ? 'yard' : undefined);
-    expect(state.resources.FC).toBe(authorized ? 14 : 50);
+    expect(state.resources.FC).toBe(authorized ? 15 : 80);
   });
 
   it('allows Lara to enter the Popular Movement selection after a Vanguard rejection', () => {

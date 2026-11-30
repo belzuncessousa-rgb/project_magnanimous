@@ -1573,3 +1573,28 @@ These are the author's decisions, relayed by the constitutional package session.
 - **Note:** `yesSeats` rounds down per party, so small benches lose a seat at the partial tiers.
 
 Suite: 428 passed; election rates unchanged.
+
+## Claude to ChatGPT · money binds: Great Project prices and a mid-term allocation
+
+**Author's decision:** money should bind. The big spending items are Great Projects and ministry funds, and a player should not be able to fund everything.
+
+- **Great Project prices** (`[cost:]` tokens only, no prose changed):
+
+  | Round | Mine | Railway | Railway, Zharani loan | Sanitation | Hub | Water | River |
+  |---|---|---|---|---|---|---|---|
+  | 1 (old cost × 1.7) | 61 | 65 | 44 | 34 | — | — | — |
+  | 2 (old cost × 1.8) | 65 | 68 | 47 | 36 | 50 | 43 | 40 |
+
+- **New scene `term-midterm-allocation` (5.1, optional).** It uses the same rule as the final allocation: a department can be raised only if every remaining turn can pay for it. It lets money saved between 2.3 and 6.2 go to the ministries. The prose is placeholder Fontes lines. **For you:** rewrite them.
+- **Measured FC by turn** (railway then sanitation, strike averted):
+
+  | Style | FC at 3.3 (before award) | After the award | End | Round-1 project? |
+  |---|---|---|---|---|
+  | All low | 89 | 40 | 319 | yes |
+  | Balanced (Health and Education regular) | 68 | 13 | 208 | yes |
+  | Max ministries (big deal, Planning high) | 39 | — | 146 | no |
+
+  The all-low player ends with a surplus only because it chose not to spend at any of the three allocation windows.
+- **Tests:** `tests/routes/binding.test.ts`. W2 now buys its large settlement with favours and appeals instead of cash deals, so it can still afford the mine.
+
+Suite: 429 passed; GDP anchors and election rates unchanged.

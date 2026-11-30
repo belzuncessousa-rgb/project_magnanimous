@@ -50,7 +50,7 @@ describe('Route review walks', () => {
   it('2. a large settlement with a price', () => {
     const { game } = walk('W2 large settlement', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
-      deals: { term_budget: { opp: 'medium-fc', cv: 'deal', ca: 'deal', cp: 'appeal', fff: 'appeal' } },
+      deals: { term_budget: { opp: 'medium-fc', cv: 'favours', ca: 'appeal', cp: 'appeal', fff: 'appeal' } },
       picks: {
         'p1-panorama': [/i'm ready to decide/i, /let the opp nominate/i],
         'p1-great-project': [/rare earths/i],
