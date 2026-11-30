@@ -47,7 +47,9 @@ describe('Nomination: natural opinions at 8.1', () => {
 describe('Nomination: eligible fallbacks', () => {
   it('lets Lara turn to an earned Capital Party invitation after her own bench refuses', () => {
     const { game, steps } = nominate('Avros delegates refuse → Capital Party', {
-      deals: { term_budget: { opp: 'medium-fc' } },
+      // the clause table (mechanics-pec R3): retention with the line-item veto no longer passes on its own. Personal
+      // appeals to the President's own bench and to the Capital Party carry it
+      deals: { term_budget: { opp: 'medium-fc' }, term_pec: { pm: 'appeal', cp: 'appeal' } },
       // R1: the anti-corruption department needs an increased Justice total. It is paid for by reducing two other
       // departments, so the mine award at 3.3 still fits (a player cannot fund everything)
       budget: { first: { justice: 'regular', defense: 'cut', chief_of_staff: 'cut' } },
@@ -75,6 +77,8 @@ describe('Nomination: eligible fallbacks', () => {
 
   it('earns the Capital Party nomination through enacted fiscal and veto terms', () => {
     const { game } = nominate('Capital Party governing record', {
+      // the clause table (mechanics-pec R3): the OPP and the PM lean against this text, so it needs two appeals
+      deals: { term_pec: { pm: 'appeal', cp: 'appeal' } },
       picks: {
         'term-budget-bargain': [districts.private],
         'term-pec-draft': [

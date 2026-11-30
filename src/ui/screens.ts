@@ -164,7 +164,7 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
         table.append(
           h('div', { class: `vote-row stance-${row.stance}` },
             h('div', { class: 'vote-party' }, h('strong', {}, row.name), h('span', { class: 'vote-seats' }, `${row.seats} seats`)),
-            h('div', { class: 'vote-stance' }, STANCE_WORD[row.stance]),
+            h('div', { class: 'vote-stance' }, row.reason ? `${STANCE_WORD[row.stance]}: ${row.reason}` : STANCE_WORD[row.stance]),
             h('div', { class: 'vote-deals' },
               ...opts.map((d) => {
                 const on = deals[row.party] === d.id;

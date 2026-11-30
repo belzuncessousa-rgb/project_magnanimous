@@ -5,7 +5,7 @@ import { test } from '../core/query';
 import { actorPenalty } from '../core/turn';
 import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
-import type { Bill, Ministry, Tier } from '../content/schema';
+import type { Bill, BillClauseAlternative, BillClauseArea, Ministry, Tier } from '../content/schema';
 
 // ------------------------------------------------------------------------------------------------ budget
 
@@ -102,8 +102,10 @@ export interface PartyProjection {
   seats: number;
   position: number;
   stance: Stance;
-  /** fixed by the bill's terms (e.g. OPP and NF against the presidential-count clause): no deal can move it */
+  /** fixed by a red line in the bill's terms (e.g. the OPP against any seat change): no deal can move it */
   immovable?: boolean;
+  /** the red line in words, for the vote screen row ("Against: the seat change") */
+  reason?: string;
 }
 
 export interface VoteProjection {
@@ -136,9 +138,34 @@ export function stanceOf(p: number): Stance {
 
 export const STANCE_WORD: Record<Stance, string> = { for: 'For', leaning: 'Leaning for', undecided: 'Undecided', leaning_against: 'Leaning against', against: 'Against' };
 
+export interface FiledClause { area: BillClauseArea; alternative: BillClauseAlternative }
+
+/** The alternative filed in each clause area of a bill, read from the area's draft flag. The first alternative of an
+ *  area is the current rule: it is what an unset or unknown flag value means, and it is left out unless `all`. */
+export function filedClauses(state: GameState, bill: Bill, all = false): FiledClause[] {
+  const out: FiledClause[] = [];
+  for (const area of bill.clauses ?? []) {
+    const value = state.flags[area.flag];
+    const filed = area.alternatives.slice(1).find(a => value !== undefined && (a.value === value || String(a.value) === String(value)));
+    if (filed) out.push({ area, alternative: filed });
+    else if (all && area.alternatives[0]) out.push({ area, alternative: area.alternatives[0] });
+  }
+  return out;
+}
+
+/** Red lines in force: per bench, the reason in words. A bill can carry one on the whole text (`red`, Lessa's
+ *  motion) and one per filed clause alternative (the constitutional package, content/bills.json `term_pec`). */
+export function redLines(state: GameState, bill: Bill): Record<string, string> {
+  const out: Record<string, string> = { ...(bill.red ?? {}) };
+  for (const { alternative } of filedClauses(state, bill)) {
+    for (const [party, reason] of Object.entries(alternative.red)) out[party] ??= reason;
+  }
+  return out;
+}
+
 /** Parties a bill's own terms fix in place, so no deal is offered or charged. */
 export function immovableParties(state: GameState, bill: Bill): string[] {
-  return bill.id === 'term_pec' && state.flags.pec_electoral_proposed ? ['opp', 'nf'] : [];
+  return Object.keys(redLines(state, bill));
 }
 
 /** Whip deals on offer for a party. OPP prices follow the GDD: small = IPI, medium = more IPI or FC (corruption),
@@ -184,15 +211,20 @@ function constitutionalVote(bill: Bill): boolean {
 
 export function projectVote(state: GameState, bill: Bill, deals: Record<string, string> = {}): VoteProjection {
   const parties: PartyProjection[] = [];
+  const red = redLines(state, bill);
+  const filed = filedClauses(state, bill);
   for (const a of Object.values(state.actors)) {
     if (a.kind !== 'party' || !a.seats) continue;
-    if (immovableParties(state, bill).includes(a.id)) {
-      parties.push({ party: a.id, name: a.name, seats: a.seats, position: -1, stance: 'against', immovable: true });
+    const reason = red[a.id];
+    if (reason !== undefined) {
+      parties.push({ party: a.id, name: a.name, seats: a.seats, position: -1, stance: 'against', immovable: true, reason });
       continue;
     }
     const pos = bill.positions[a.id] ?? { base: 0, ifs: [] };
     let p = pos.base;
     for (const f of pos.ifs) if (test(state, f.when)) p += f.delta;
+    // each filed clause moves the bench by its entry in the bill's clause table
+    for (const { alternative } of filed) p += alternative.positions[a.id] ?? 0;
     // alignment: moving toward the party's compass since the start of the game wins support, away loses it
     if (a.alignStart !== undefined) p += TUNING.alignment.kVote * (a.alignStart - actorPenalty(state, a));
     const dealId = deals[a.id];

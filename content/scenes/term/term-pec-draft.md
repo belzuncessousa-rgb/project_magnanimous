@@ -12,6 +12,8 @@ chapter: 4
 turn: 1
 ---
 
+⚙️ Draft flags and the clause table (content/bills.json `term_pec`, `clauses`). Each area writes one draft flag; older flag names are kept. seats → `pec_representation` (equal / output / population; `independent` = no government text); count → `pec_electoral_proposed` (true); authority → `pec_authority` (shared / state); finance → `pec_finance` (retention / equalization); veto → `pec_veto` (line_item / restricted); decrees → `pec_emergency` (review / restricted); immunity → `pec_immunity` (senate / president / both); service → `pec_service` (merit). At commencement each is copied to `constitution.<name>` (src/game/term.ts).
+
 ## opening
 
 > **Augusta Lessa:** "The seat figures are on top. The delegations have brought their questions about money and authority separately. Which page do you want them to take home?"
@@ -40,7 +42,7 @@ turn: 1
    ↳ > **Alexander Fontes:** "I’ll put the terms and their limits on the same page."
 3. **"Retain more receipts where they are raised."** `[flag: pec_finance = retention]` `→ terms`
    ↳ > **Alexander Fontes:** "Then the federal Treasury will collect less. I'll show which obligations still fall to us."
-   ↳ `[if: flag.pec_electoral_proposed]` > **Caio Mertens:** "The Capital Party asked to see this clause before committing its bench. The National Front still opposes changing the presidential count."
+   ↳ `[if: flag.pec_electoral_proposed]` > **Caio Mertens:** "The Capital Party asked to see this clause before committing its bench. It still won't sign a change to the presidential count, and neither will Odel."
 4. **"Return to the draft."** `→ terms`
 
 ## powers

@@ -108,7 +108,7 @@ describe('Route review walks', () => {
     expect(steps.filter(s => /^term-award-/.test(s.scene) && s.changes.some(c => c.startsWith('FC:'))).length).toBe(2);
   });
 
-  it('4. the representation bargain changes election night', () => {
+  it('4. the representation bargain: one vote per state does not pass at 4.1', () => {
     const { game } = walk('W4 representation bargain', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
       deals: { term_pec: { pm: 'appeal', cp: 'appeal', fff: 'appeal', cv: 'appeal', independents: 'swing' } },
@@ -122,13 +122,11 @@ describe('Route review walks', () => {
     const f = flags(game);
     if (process.env.TRACE) console.log('W4 PEC', f['vote.term_pec'], f['vote.term_pec.margin'], 'electoral effective', f.pec_electoral_effective, 'runoff', f.runoff, f.runoff_first, f.runoff_second);
     expect(f.pec_electoral_proposed).toBe(true);
-    expect(f['vote.term_pec']).toBe('passed');
-    expect(f.pec_electoral_effective).toBe(true);
-    expect(f['constitution.finance']).toBe('retention');
-    // election night counts states, not people: each candidate's total is a whole number of states (first round)
-    const totals = ['lara', 'lucas', 'solano'].map(id => Number(f['election.total.' + id] ?? 0));
-    expect(totals.every(Number.isInteger)).toBe(true);
-    expect(totals.reduce((a, b) => a + b, 0)).toBe(Object.keys(game.state.regions).length);
+    // clause table (mechanics-pec R3): one vote per state is a red line for the OPP and the Capital Party and a strong
+    // objection for the Civic Alliance, so a 4.1 package that carries it fails and nothing in it takes effect
+    expect(f['vote.term_pec']).toBe('failed');
+    expect(f.pec_electoral_effective).not.toBe(true);
+    expect(f['constitution.finance']).toBeUndefined();
   });
 
   it('5. spending falls and Lara loses', () => {
