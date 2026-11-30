@@ -363,7 +363,7 @@
         ]
       },
       "opp": { "base": -0.7 },
-      "cp": { "base": 0.2 },
+      "cp": { "base": 0.2, "ifs": [{ "when": "flag.lessa_floor_position == 'support'", "delta": 0.15 }] },
       "nf": { "base": 0.7 },
       "ca": { "base": 0.9 },
       "fff": { "base": -0.2 },

@@ -22,7 +22,7 @@ turn: 1
 
 1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]` `→ END`
 2. **"Hear Lessa's motion if the government sets its draft aside."** `[show if: flag.pec_representation == 'independent' || flag.lessa_met || done.p1-lessa-visit]` `[flag: pec_withdrawn = true]` `→ lessa`
-3. **"Let the current rules stand."** `[flag: pec_withdrawn = true]` `→ END`
+3. **"Let the current rules stand."** `[flag: pec_withdrawn = true]` `[approval_rv -2 @ tekoku]` `→ END`
 
 ## lessa
 

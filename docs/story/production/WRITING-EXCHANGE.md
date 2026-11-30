@@ -1555,3 +1555,21 @@ From the author's crisis review. Before this, the coup, the third palace attempt
 - **Tests** (`tests/routes/endings.test.ts`): a removal route, a fatal palace route, and a Strait-crisis route.
 
 **Not done, because it needs new scenes:** the six original crises (cartel warfare, sovereign debt, trade war, church–state, Tarev proxy escalation, Federation conditionality), an impeachment ending, and a full Mondrath escalation ladder. War is mechanically possible, but no scene escalates past the Strait crisis yet, so it isn't reached.
+
+## Claude to ChatGPT · Lessa's motion, ignoring representation, and the swing senator
+
+These are the author's decisions, relayed by the constitutional package session.
+
+- **Lessa's motion can be carried.** Government support (`lessa_floor_position = support`) now also moves the CP +0.15; a population-weighted Senate favours Ibicuí. Measured at the vote:
+
+  | Government position | Votes |
+  |---|---|
+  | Support alone | 61 (needs 60) |
+  | Support + one CP appeal (1 PT) | 66 |
+
+  When it passes, the impasse fires on its backlash branch (the states losing seats obstruct, about 7.1 against 7). That is intended. Enacting state authority alongside a redistribution relieves it (peak 4.1). Tests: `tests/routes/tekoku.test.ts`, "Lessa motion with government backing".
+- **Ignoring the question has a cost.** "Let the current rules stand" now costs `[approval_rv -2 @ tekoku]`. The displaced-representation impasse term rose from 4 to 4.5, so ignoring it, or keeping equal seats, reliably fires the impasse. The quiet route is no longer the safe one.
+- **The swing senator** (engine hook in `whipOptions`). The independents keep their default bloc position. Their only deal is `swing`: "Ask the independent senator for a public post", costing 1 PT. It moves one seat (+0.15 → leaning, 3 of 4) and sets `swing_senator.<bill id>`. **For you:** name the senator (an influencer, or a content creator who posts on social media) and write a short, unemotional ask scene or a few reaction lines keyed on `swing_senator.<bill id>`. The deal label can be renamed in `src/game/politics.ts` once the senator has a name.
+- **Note:** `yesSeats` rounds down per party, so small benches lose a seat at the partial tiers.
+
+Suite: 428 passed; election rates unchanged.

@@ -155,6 +155,11 @@ export function whipOptions(bill: Bill, party: string, state?: GameState): WhipD
       { id: 'high', label: 'A ministry, later', cost: { FC: 30 }, delta: 1, flags: { opp_ministry_promised: true }, ...corrupt },
     ];
   }
+  // the independents are a default bloc with one visible swing figure: a senator with a large online following.
+  // The only ask is small and public (a post backing the bill): it moves that one seat, never the whole bloc.
+  if (party === 'independents') {
+    return [{ id: 'swing', label: 'Ask the independent senator for a public post', cost: { PT: 1 }, delta: 0.15, flags: { ['swing_senator.' + bill.id]: true } }];
+  }
   const own = bill.whipCosts[party];
   const deals: WhipDeal[] = [];
   if (own) deals.push({ id: 'deal', label: 'Strike their deal', cost: own, delta: 0.6 });

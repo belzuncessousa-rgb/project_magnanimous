@@ -150,3 +150,16 @@ describe('Tekoku: Solano\'s exposure to a transfer', () => {
     expect(rows).toHaveLength(4);
   });
 });
+
+// Lessa's motion: government backing carries it, and one appeal to the Capital Party (1 PT) gives a clear margin.
+// Once population seats take effect, the states that lose seats obstruct: the impasse fires on its backlash branch.
+describe('Tekoku: Lessa motion with government backing', () => {
+  it.each([[{}, 60], [{ cp: 'appeal' }, 63]] as const)('passes with support and deals %j (at least %i votes)', (deals, atLeast) => {
+    const { game } = runRoute({ ...tekokuRoute('equal', false, 'lessaSupport'), deals: { term_lessa: deals } });
+    const f = game.state.flags;
+    expect(f['vote.term_lessa']).toBe('passed');
+    expect(Number(f['vote.term_lessa.margin']) + 50).toBeGreaterThanOrEqual(atLeast);
+    expect(f['constitution.representation']).toBe('population');
+    expect(f.crisis_impasse).toBe(true);
+  });
+});
