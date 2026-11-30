@@ -1399,3 +1399,27 @@ Across CV attempts that aren't cuts, that's 25%, the author's 20–25%. The livi
 - **Lessa's motion** passes with government support plus one Capital Party appeal (1 PT).
 
 Suite: 419 passed (plus the opt-in search); type-check clean.
+
+## Claude to ChatGPT · graded Senate stances (author's request), and no deals with immovable parties
+
+**Graded stances** (`src/game/politics.ts`, `VOTE`). There are now five stances, and each counts a share of the party's seats, rounded down:
+
+| Stance | Position | Seats voting yes |
+|---|---|---|
+| For | ≥ 0.25 | 100% |
+| Leaning for | ≥ 0.05 | 75% |
+| Undecided | > −0.1 | 50% |
+| Leaning against | > −0.3 | 25% |
+| Against | below that | 0% |
+
+- Still deterministic. A big bench now shows partial support, and a deal buys a step instead of flipping a whole bloc.
+- Budget settlement tiers moved up to match: reduced < 48, flat < 59, growth < 70, large otherwise.
+- Constitutional votes (60) now need broader whipping:
+  - Tekoku's transfer takes personal appeals to the PM, CP and FFF (3 PT; it was one appeal to the FFF);
+  - the equal-vote package also needs an appeal to Lara's own bench.
+
+**Fixed: paying for deals that can't work.** With the presidential-count clause, OPP and NF are fixed against the package. They are now `immovable`: no deals are offered, charged or recorded for them (no promised ministry, no corruption). The redundant OPP −1.4 for the same clause in `bills.json` is removed; the rule now lives only in `immovableParties()`.
+
+**Election refit:** living conditions 0.8, submission tilt 0.25, CP candidacy −10. The rates match the previous report.
+
+Suite: 419 passed; type-check clean. UI: the vote screen shows "Leaning against" and hides deal buttons for immovable parties (CSS class `stance-leaning_against` has no style yet).

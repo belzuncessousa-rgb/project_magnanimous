@@ -76,7 +76,7 @@ describe('Tekoku status', () => {
     expect(state.flags.tekoku_assembly_return).toBe(form);
     const income = formulaFC(state);
     const { population, output } = state.regions.tekoku!;
-    scene(game, 'region-tekoku-office-notice', label => submit.test(label) || /sign and issue/i.test(label), { fff: 'appeal' });
+    scene(game, 'region-tekoku-office-notice', label => submit.test(label) || /sign and issue/i.test(label), { pm: 'appeal', cp: 'appeal', fff: 'appeal' });
     expect(state.flags['vote.tekoku_separation']).toBe('passed');
     expect(state.flags.tekoku_external_jurisdiction).toBeUndefined();
     expect(formulaFC(state)).toBe(income);
@@ -192,7 +192,7 @@ describe('first term', () => {
   });
 
   it('distinguishes the four Senate budget outcomes', () => {
-    expect([40, 44, 51, 65].map(budgetSettlement)).toEqual(['reduced', 'flat', 'growth', 'large']);
+    expect([47, 48, 59, 70].map(budgetSettlement)).toEqual(['reduced', 'flat', 'growth', 'large']);
   });
 
   it('can publish the appointment assessment after the inaugural merit pledge', () => {

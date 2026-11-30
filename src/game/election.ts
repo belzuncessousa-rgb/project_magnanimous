@@ -23,7 +23,7 @@ export const ELECTION_TUNING = {
   /** points lost per unit of compass penalty (penalty ranges ~3–25); rivals get their own votes in every state */
   align: 1.1,
   /** points per CoL point gained in the state since the start of the term, capped */
-  col: 0.7,
+  col: 0.8,
   colCap: 6,
   /** points per approval point above the state's starting approval, capped */
   approval: 0.4,
@@ -40,7 +40,7 @@ export const ELECTION_TUNING = {
   scandalPerCorruption: 3,
   scandalPublic: 8,
   /** standing for a party outside the PM base */
-  candidacy: { pm: 0, cv: -7, cp: -12 } as Record<string, number>,
+  candidacy: { pm: 0, cv: -7, cp: -10 } as Record<string, number>,
   /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */
   cpBlend: 0.5,
   /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
@@ -59,7 +59,7 @@ export const ELECTION_TUNING = {
   tiltArrears: 0.08,
   tiltSocial: 1.5,
   /** per degree of submission to the great powers (see submission) */
-  tiltForeign: 0.5,
+  tiltForeign: 0.25,
   tiltCap: 4,
   /** compass drift per turn: fraction of the gap closed per CoL point gained (or lost) that turn */
   drift: 0.06,

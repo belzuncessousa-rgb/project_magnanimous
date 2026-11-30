@@ -11,9 +11,10 @@ const CANDIDATES = ['lara', 'lucas', 'solano'] as const;
 type Candidate = typeof CANDIDATES[number];
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
-  if (yes < 44) return 'reduced';
-  if (yes < 51) return 'flat';
-  return yes < 65 ? 'growth' : 'large';
+  // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the tiers sit higher than a bare majority
+  if (yes < 48) return 'reduced';
+  if (yes < 59) return 'flat';
+  return yes < 70 ? 'growth' : 'large';
 }
 
 export function inheritedBudget(content: ContentBundle): Record<string, BudgetChoice> {

@@ -82,7 +82,7 @@ export function budgetTurn(state: GameState, ministries: Ministry[], inherited =
 
 // ------------------------------------------------------------------------------------------------ votes
 
-export type Stance = 'for' | 'leaning' | 'undecided' | 'against';
+export type Stance = 'for' | 'leaning' | 'undecided' | 'leaning_against' | 'against';
 
 export interface WhipDeal {
   id: string;
@@ -102,6 +102,8 @@ export interface PartyProjection {
   seats: number;
   position: number;
   stance: Stance;
+  /** fixed by the bill's terms (e.g. OPP and NF against the presidential-count clause): no deal can move it */
+  immovable?: boolean;
 }
 
 export interface VoteProjection {
@@ -115,23 +117,34 @@ export type VoteResult = 'passed' | 'watered' | 'failed';
 export const VOTE = {
   majority: 51,
   wateredFrom: 44,
-  forAt: 0.5,
-  leaningAt: 0.15,
-  undecidedAt: -0.15,
+  forAt: 0.25,
+  leaningAt: 0.05,
+  undecidedAt: -0.1,
+  againstAt: -0.3,
+  /** graded stances (author, 2026-11-29): the share of a party's seats that votes yes. Deterministic, no randomness:
+   *  a big bench shows partial support, and a deal buys a step rather than flipping the whole bloc. */
+  yesShare: { for: 1, leaning: 0.75, undecided: 0.5, leaning_against: 0.25, against: 0 } as Record<Stance, number>,
 };
 
 export function stanceOf(p: number): Stance {
   if (p >= VOTE.forAt) return 'for';
   if (p >= VOTE.leaningAt) return 'leaning';
   if (p > VOTE.undecidedAt) return 'undecided';
+  if (p > VOTE.againstAt) return 'leaning_against';
   return 'against';
 }
 
-export const STANCE_WORD: Record<Stance, string> = { for: 'For', leaning: 'Leaning for', undecided: 'Undecided', against: 'Against' };
+export const STANCE_WORD: Record<Stance, string> = { for: 'For', leaning: 'Leaning for', undecided: 'Undecided', leaning_against: 'Leaning against', against: 'Against' };
+
+/** Parties a bill's own terms fix in place, so no deal is offered or charged. */
+export function immovableParties(state: GameState, bill: Bill): string[] {
+  return bill.id === 'term_pec' && state.flags.pec_electoral_proposed ? ['opp', 'nf'] : [];
+}
 
 /** Whip deals on offer for a party. OPP prices follow the GDD: small = IPI, medium = more IPI or FC (corruption),
  *  high = FC + the promise of a ministry. */
-export function whipOptions(bill: Bill, party: string): WhipDeal[] {
+export function whipOptions(bill: Bill, party: string, state?: GameState): WhipDeal[] {
+  if (state && immovableParties(state, bill).includes(party)) return [];
   const corrupt = { increments: ['corruption', 'voice', 'path_corrupt'] };
   if (party === 'opp') {
     const small = bill.whipCosts.opp ?? { IPI: 1 };
@@ -158,8 +171,8 @@ export function projectVote(state: GameState, bill: Bill, deals: Record<string, 
   const parties: PartyProjection[] = [];
   for (const a of Object.values(state.actors)) {
     if (a.kind !== 'party' || !a.seats) continue;
-    if (bill.id === 'term_pec' && state.flags.pec_electoral_proposed && ['opp', 'nf'].includes(a.id)) {
-      parties.push({ party: a.id, name: a.name, seats: a.seats, position: -1, stance: 'against' });
+    if (immovableParties(state, bill).includes(a.id)) {
+      parties.push({ party: a.id, name: a.name, seats: a.seats, position: -1, stance: 'against', immovable: true });
       continue;
     }
     const pos = bill.positions[a.id] ?? { base: 0, ifs: [] };
@@ -181,20 +194,15 @@ export function projectVote(state: GameState, bill: Bill, deals: Record<string, 
   return { parties, yes, outlook };
 }
 
-/** for + leaning vote yes; undecided split down the middle. */
+/** Each party contributes its stance's share of seats (VOTE.yesShare), rounded down. */
 export function yesSeats(parties: PartyProjection[]): number {
-  let yes = 0;
-  for (const p of parties) {
-    if (p.stance === 'for' || p.stance === 'leaning') yes += p.seats;
-    else if (p.stance === 'undecided') yes += Math.floor(p.seats / 2);
-  }
-  return yes;
+  return parties.reduce((yes, p) => yes + Math.floor(p.seats * VOTE.yesShare[p.stance] + 1e-9), 0);
 }
 
-export function dealsCost(bill: Bill, deals: Record<string, string>): ResourceAmounts {
+export function dealsCost(bill: Bill, deals: Record<string, string>, state?: GameState): ResourceAmounts {
   const total: ResourceAmounts = {};
   for (const [party, id] of Object.entries(deals)) {
-    const d = whipOptions(bill, party).find((x) => x.id === id);
+    const d = whipOptions(bill, party, state).find((x) => x.id === id);
     if (!d) continue;
     for (const [k, v] of Object.entries(d.cost)) total[k as keyof ResourceAmounts] = (total[k as keyof ResourceAmounts] ?? 0) + (v ?? 0);
   }
@@ -203,12 +211,13 @@ export function dealsCost(bill: Bill, deals: Record<string, string>): ResourceAm
 
 /** Pay for the deals, apply their flags, resolve and write `vote.<id>` / `vote.<id>.margin`. Null if unaffordable. */
 export function resolveVote(state: GameState, bill: Bill, deals: Record<string, string>): { result: VoteResult; yes: number; margin: number } | null {
-  const cost = dealsCost(bill, deals);
+  const cost = dealsCost(bill, deals, state);
   if (!canAfford(state, cost)) return null;
   const { yes } = projectVote(state, bill, deals);
   pay(state, cost);
   for (const [party, id] of Object.entries(deals)) {
-    const d = whipOptions(bill, party).find((x) => x.id === id);
+    // a deal with a party the bill's terms fix in place is never offered, charged or recorded
+    const d = whipOptions(bill, party, state).find((x) => x.id === id);
     if (!d) continue;
     for (const [k, v] of Object.entries(d.flags ?? {})) state.flags[k] = v;
     for (const k of d.increments ?? []) state.flags[k] = (Number(state.flags[k]) || 0) + 1;

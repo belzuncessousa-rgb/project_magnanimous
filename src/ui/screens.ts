@@ -160,7 +160,7 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
       const p = projectVote(state, bill, deals);
       clear(table);
       for (const row of p.parties) {
-        const opts = whipOptions(bill, row.party);
+        const opts = whipOptions(bill, row.party, state);
         table.append(
           h('div', { class: `vote-row stance-${row.stance}` },
             h('div', { class: 'vote-party' }, h('strong', {}, row.name), h('span', { class: 'vote-seats' }, `${row.seats} seats`)),
@@ -177,7 +177,7 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
               }))));
       }
       outlook.textContent = p.outlook;
-      const cost = dealsCost(bill, deals);
+      const cost = dealsCost(bill, deals, state);
       const ok = canAfford(state, cost);
       spend.textContent = Object.keys(deals).length ? `Deals: ${costText(cost)}${ok ? '' : ' — more than you have'}` : 'No deals struck';
       spend.classList.toggle('over', !ok);

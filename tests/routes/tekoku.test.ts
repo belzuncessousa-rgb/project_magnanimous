@@ -101,10 +101,10 @@ describe('Tekoku: transfer with a whip deal', () => {
   it.each([
     ['independence', {}, 'independent'],
     ['union (fixture: Mondrath hostile and armed before the assembly returns)', { mondrath: true }, 'union'],
-  ] as const)('%s: one personal appeal to the FFF (1 PT) carries the Senate and the transfer takes effect', (_name, opts, form) => {
+  ] as const)('%s: personal appeals to the PM, CP and FFF (3 PT) carry the Senate and the transfer takes effect', (_name, opts, form) => {
     const route: Route = {
       ...blocked,
-      deals: { tekoku_separation: { fff: 'appeal' } },
+      deals: { tekoku_separation: { pm: 'appeal', cp: 'appeal', fff: 'appeal' } },
       setup: g => {
         if (!('mondrath' in opts)) return;
         const end = g.endTurn.bind(g);

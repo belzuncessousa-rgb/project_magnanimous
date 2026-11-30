@@ -301,12 +301,7 @@
       },
       "opp": {
         "base": 0.28,
-        "ifs": [
-          {
-            "when": "flag.pec_electoral_proposed",
-            "delta": -1.4
-          }
-        ]
+        "ifs": []
       },
       "ca": {
         "base": 0.02,
