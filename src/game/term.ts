@@ -1,6 +1,6 @@
 import { regionScores } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
-import type { ContentBundle } from '../content/schema';
+import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
 import { applyEffects, applyEffect } from '../core/effects';
 import { domesticRegions } from '../core/query';
@@ -101,15 +101,50 @@ export function allocationRefusalText(reason: AllocationRefusal, state: GameStat
 
 export function commitMinistryTotals(state: GameState, content: ContentBundle, choices: Record<string, BudgetChoice>, final = false): boolean {
   if (allocationRefusal(state, content, choices, final)) return false;
+  const window = allocationWindow(state, final);
   for (const ministry of content.ministries) {
     const tier = choices[ministry.id]!.tier;
     state.flags['budget.' + ministry.id] = tier;
-    state.flags['mandate_room.' + ministry.id] = tier === 'cut' ? 0 : tier === 'low' ? 1 : ministry.initiatives.length;
+    // programmes never lapse: the room is never set below what is already running
+    state.flags['mandate_room.' + ministry.id] = Math.max(mandateRoom(ministry, tier), runningProgrammes(state, ministry));
   }
   state.flags.budget_signed_total = budgetCostPerTurn(content.ministries, choices);
-  const window = allocationWindow(state, final);
   state.flags[window === 'first' ? 'first_budget_signed' : window === 'mid' ? 'midterm_budget_signed' : 'second_budget_signed'] = true;
+  refreshMandateRoom(state, content);
+  // a signature that leaves a minister with room brings that minister back for instructions, also when the same
+  // meeting was already held under an earlier signature (2.3 then 3.1 after a deferral; 5.1 then 6.2)
+  for (const ministry of content.ministries) {
+    if (!state.flags['mandate_open.' + ministry.id]) continue;
+    const meeting = 'term-mandate-' + ministry.id + (window === 'first' ? '' : '-late');
+    state.completedScenes = state.completedScenes.filter(id => id !== meeting);
+  }
   return true;
+}
+
+/**
+ * Programmes a department total pays for (budget dossier R1, canon "Two budget allocations"): a reduced total none;
+ * the inherited total none, except Intelligence, which keeps one track at unchanged funding; an increased total one;
+ * an expanded total all of them.
+ */
+export function mandateRoom(ministry: Ministry, tier: Tier): number {
+  if (tier === 'high') return ministry.initiatives.length;
+  if (tier === 'regular') return Math.min(1, ministry.initiatives.length);
+  if (tier === 'low') return ministry.id === 'intelligence' ? Math.min(1, ministry.initiatives.length) : 0;
+  return 0;
+}
+
+function runningProgrammes(state: GameState, ministry: Ministry): number {
+  return ministry.initiatives.filter(i => state.flags['initiative.' + i.id]).length;
+}
+
+/** Derived flags the mandate scenes read: mandate_left.<m> (programmes the signed total still pays for) and
+ *  mandate_open.<m> (any left). The scenes count mandate_left down as instructions are given within one sitting. */
+export function refreshMandateRoom(state: GameState, content: ContentBundle): void {
+  for (const ministry of content.ministries) {
+    const left = Math.max(0, Number(state.flags['mandate_room.' + ministry.id] ?? 0) - runningProgrammes(state, ministry));
+    state.flags['mandate_left.' + ministry.id] = left;
+    state.flags['mandate_open.' + ministry.id] = left > 0;
+  }
 }
 
 /** "Keep in reserve" at a window: the mid-term window and the final allocation each write their own flag. */
@@ -131,8 +166,8 @@ export function activateMandates(state: GameState, content: ContentBundle): void
       applyEffects(state, initiative.once);
       available--;
     }
-    state.flags['mandate_open.' + ministry.id] = available > 0;
   }
+  refreshMandateRoom(state, content);
 }
 
 function ranked(scores: Record<Candidate, number>, field: readonly Candidate[]): Candidate[] {

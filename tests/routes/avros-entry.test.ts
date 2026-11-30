@@ -19,7 +19,10 @@ function avrosRoute(mandate: boolean, leads: boolean, level: keyof typeof corrup
   return {
     skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
     first: ['term-mandate-justice', 'p1-justice-briefing', 'p1-treasury-briefing', 'p3-crisis-avros', 'term-case'],
-    deals: deal ? { term_budget: { opp: 'medium-fc' } } : {},
+    // R1: the anti-corruption department needs an increased Justice total; without the FC deal the room for it is
+    // bought with the clean concession
+    deals: deal ? { term_budget: { opp: 'medium-fc' } } : mandate ? { term_budget: { opp: 'medium-ipi' } } : {},
+    budget: mandate ? { first: { justice: 'regular' } } : undefined,
     picks: {
       'p1-great-project': [/national railway/i],
       'term-mandate-justice': mandate ? [/staff the anti-corruption department/i] : [/keep the current instructions/i],

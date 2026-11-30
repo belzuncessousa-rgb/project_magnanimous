@@ -51,6 +51,9 @@ describe('Route review walks', () => {
     const { game } = walk('W2 large settlement', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
       deals: { term_budget: { opp: 'medium-fc', cv: 'favours', ca: 'appeal', cp: 'appeal', fff: 'appeal' } },
+      // R1: the anti-corruption department needs an increased Justice total. It is paid for by reducing two other
+      // departments, so the mine award at 3.3 still fits (a player cannot fund everything)
+      budget: { first: { justice: 'regular', defense: 'cut', chief_of_staff: 'cut' } },
       picks: {
         'p1-panorama': [/i'm ready to decide/i, /let the opp nominate/i],
         'p1-great-project': [/rare earths/i],
@@ -78,6 +81,7 @@ describe('Route review walks', () => {
     const { game, steps } = walk('W3 phases', {
       skip: ['diplomacy-financing-request', 'p2-pryce'],
       deals: { term_budget: { opp: 'medium-ipi', cv: 'favours' } },
+      budget: { first: { education: 'regular' } }, // R1: the research programme needs an increased Education total
       first: ['p2-sadrah', 'term-mandate-education', 'p3-strawberry'],
       picks: {
         'p1-great-project': [/national railway/i],
@@ -189,6 +193,8 @@ describe('Route review walks', () => {
     const { game, played } = walk('W7 inquiry → resignation', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
       first: ['term-case'],
+      // R1: the anti-corruption department needs an increased Justice total, and the total needs room under the ceiling
+      deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { justice: 'regular' } },
       picks: {
         'p1-justice-briefing': [/open it/i],
         'term-mandate-justice': [/staff the anti-corruption department/i],

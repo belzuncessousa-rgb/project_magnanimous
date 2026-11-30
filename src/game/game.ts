@@ -175,7 +175,7 @@ export class Game {
       const margin = flags['vote.term_budget.margin'];
       flags.budget_outcome = typeof margin === 'number' ? budgetSettlement(margin + 50) : 'flat';
     }
-    if (id === 'term-first-allocation' || id === 'term-final-allocation' || id.startsWith('term-mandate-')) {
+    if (id === 'term-first-allocation' || id === 'term-midterm-allocation' || id === 'term-final-allocation' || id.startsWith('term-mandate-')) {
       activateMandates(this.state, this.content);
     }
     if (id === 'term-election' || id === 'term-last-afternoon') {

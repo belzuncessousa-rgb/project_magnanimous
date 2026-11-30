@@ -8,7 +8,7 @@ import { applyDebtPolicy } from '../../src/game/debt';
 import { Game } from '../../src/game/game';
 import { budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
 import {
-  allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, planningStep, reserveAllocation, termTurnsLeft,
+  allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, mandateRoom, planningStep, reserveAllocation, termTurnsLeft,
 } from '../../src/game/term';
 
 // Permanent checks for the budget rules of docs/story/arcs/mechanics-budget.md (section 7 and the draft 1 review),
@@ -253,5 +253,108 @@ describe('Borrowing credit and paydown debit', () => {
     const { game } = runRoute({ picks: { 'term-debt': [/direct some of the balance to principal/i] }, debt: { policy: 1, amount: 1000 }, deals: { term_budget: { opp: 'small' } } });
     expect(Number(game.state.flags.arrears_incurred_total ?? 0)).toBe(0);
     expect(game.state.nation.debt!).toBeLessThan(1100);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Step 2 (R1 + R3, D1, D6): programmes need money; a sitting with a minister loops while the signed total pays for more.
+
+const everyProgramme: Record<string, RegExp[]> = {
+  'term-mandate-defense': [/ballistics institute/i, /border staff/i],
+  'term-mandate-justice': [/judicial capacity/i, /anti-corruption/i, /compact negotiations/i],
+  'term-mandate-intelligence': [/foreign shielding/i, /domestic monitoring/i],
+  'term-mandate-planning': [/municipal works/i, /great project office|faster/i],
+  'term-mandate-health': [/additional clinics/i, /household transfers/i],
+  'term-mandate-education': [/basic education/i, /research and higher education/i],
+  'term-mandate-chief_of_staff': [/coalition office/i, /cultural fund/i],
+};
+const late = (picks: Record<string, RegExp[]>) => Object.fromEntries(Object.entries(picks).map(([id, list]) => [id + '-late', list]));
+const running = (flags: Record<string, unknown>) => content.ministries.flatMap(m => m.initiatives.filter(i => flags['initiative.' + i.id]).map(i => i.id)).sort();
+const large = { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' };
+
+describe('Programmes need an increased department total (R1)', () => {
+  it('mandateRoom: reduced none, inherited none except Intelligence, increased one, expanded all', () => {
+    for (const m of content.ministries) {
+      expect(mandateRoom(m, 'cut')).toBe(0);
+      expect(mandateRoom(m, 'low')).toBe(m.id === 'intelligence' ? 1 : 0);
+      expect(mandateRoom(m, 'regular')).toBe(1);
+      expect(mandateRoom(m, 'high')).toBe(m.initiatives.length);
+    }
+  });
+
+  it('the inherited totals start no programme, except one at Intelligence', () => {
+    const { game, played } = runRoute({ until: 2.3, deals: { term_budget: { opp: 'small' } }, picks: structuredClone(everyProgramme) });
+    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual(['term-mandate-intelligence']);
+    expect(running(game.state.flags)).toEqual(['foreign_shielding']);
+    expect(game.state.flags['mandate_open.intelligence']).toBe(false);
+  });
+
+  it('a reduced Intelligence total starts nothing', () => {
+    const { game, played } = runRoute({ until: 2.3, deals: { term_budget: { opp: 'small' } }, budget: { first: { intelligence: 'cut' } }, picks: structuredClone(everyProgramme) });
+    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual([]);
+    expect(running(game.state.flags)).toEqual([]);
+  });
+
+  it('an increased total starts one programme and an expanded total all of them, in one sitting', () => {
+    const { game, steps } = runRoute({
+      until: 2.3, deals: { term_budget: large },
+      budget: { first: { health: 'regular', planning: 'high', intelligence: 'cut' } },
+      picks: structuredClone(everyProgramme),
+    });
+    expect(game.state.flags.budget_outcome).toBe('large');
+    expect(running(game.state.flags)).toEqual(['great_project_works', 'municipal_works', 'public_health']);
+    // Health: one pick and the sitting ends; Planning: the scene comes back for the second
+    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toHaveLength(1);
+    expect(steps.find(s => s.scene === 'term-mandate-planning')!.choices).toHaveLength(2);
+    expect(steps.filter(s => s.scene === 'term-mandate-planning')).toHaveLength(1);
+    expect(game.state.flags['mandate_left.health']).toBe(0);
+    expect(game.state.flags['mandate_left.planning']).toBe(0);
+  });
+
+  it('a sitting can stop with room left, and the room is kept', () => {
+    const { game } = runRoute({
+      until: 2.3, deals: { term_budget: large }, budget: { first: { planning: 'high' } },
+      picks: { 'term-mandate-planning': [/municipal works/i, /leave the other instructions/i], 'term-mandate-intelligence': [/keep the current instructions/i] },
+    });
+    expect(running(game.state.flags)).toEqual(['municipal_works']);
+    expect(game.state.flags['mandate_left.planning']).toBe(1);
+    expect(game.state.flags['mandate_open.planning']).toBe(true);
+  });
+});
+
+describe('Late instructions follow the room, not the 6.2 signature (D6)', () => {
+  const base: Route = { deals: { term_budget: { opp: 'small' } }, skip: [/^term-mandate-intelligence/] };
+
+  it('a raise at 5.1 brings the minister that turn', () => {
+    const { game, steps } = runRoute({ ...base, until: 5.1, budget: { mid: { health: 'regular' } }, picks: late(structuredClone(everyProgramme)) });
+    expect(game.state.flags.midterm_budget_signed).toBe(true);
+    expect(steps.find(s => s.scene === 'term-mandate-health-late')?.at).toBe('5.1');
+    expect(running(game.state.flags)).toEqual(['public_health']);
+  });
+
+  it('keeping the 6.2 balance in reserve does not forfeit room already paid for', () => {
+    const { game, steps } = runRoute({
+      ...base, deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular' } },
+      skip: [/^term-mandate-intelligence/, 'term-mandate-health'],
+      picks: { 'term-final-allocation': [/keep the balance in reserve/i], ...late(structuredClone(everyProgramme)) },
+    });
+    expect(game.state.flags.second_budget_reserved).toBe(true);
+    expect(game.state.flags.second_budget_signed).toBeUndefined();
+    expect(steps.find(s => s.scene === 'term-mandate-health-late')?.at).toBe('6.2');
+    expect(game.state.flags['initiative.public_health']).toBe(true);
+  });
+
+  it('a second raise at 6.2 brings the same minister back', () => {
+    const { game, steps } = runRoute({
+      ...base, budget: { mid: { planning: 'regular' }, final: { planning: 'high' } },
+      picks: { 'term-final-allocation': [/open the final allocation/i], ...late(structuredClone(everyProgramme)) },
+    });
+    expect(steps.filter(s => s.scene === 'term-mandate-planning-late').map(s => s.at)).toEqual(['5.1', '6.2']);
+    expect(running(game.state.flags)).toEqual(['great_project_works', 'municipal_works']);
+  });
+
+  it('nothing is offered late while no total pays for a programme', () => {
+    const { played } = runRoute({ ...base, picks: { 'term-final-allocation': [/open the final allocation/i] } });
+    expect(played.filter(id => /^term-mandate-.*-late$/.test(id))).toEqual([]);
   });
 });

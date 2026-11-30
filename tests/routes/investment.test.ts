@@ -93,6 +93,8 @@ describe('The technology hub at the second selection', () => {
   it('higher-education mandate → strawberry research partnership → hub offered and signed', () => {
     const { game, steps } = traceInvestment('H1 hub', investmentRoute('rail', 'sign', 'hub', 'sign', {
       first: ['term-mandate-education', 'p3-strawberry'],
+      // R1: the research programme needs an increased Education total, and the total needs room under the ceiling
+      deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { education: 'regular' } },
       picks: { 'term-mandate-education': [/fund research and higher education/i], 'p3-strawberry': [/research partnership with the universities/i] },
     }));
     expect(game.state.flags['initiative.higher_ed']).toBe(true);

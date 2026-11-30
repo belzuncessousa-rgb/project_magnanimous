@@ -7,6 +7,8 @@ describe('Communion meal services', () => {
     [/return the proposal/i, 'market_kitchen'],
   ] as const)('records the authorized scope and its later opening (%s)', (choice, scope) => {
     const { game, steps } = runRoute({
+      // R1: a programme needs an increased department total, and the total needs room under the ceiling
+      deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular' } },
       picks: {
         'term-mandate-health': [/expand household transfers/i],
         'party-fff-centre': [/consider the communion/i, choice, /leave the centre/i],
@@ -27,6 +29,8 @@ describe('Community centre audit', () => {
   ] as const)('reports what the municipal auditor did after %s', (decision, report) => {
     const { game, steps } = runRoute({
       hear: /recovery notice/,
+      // R1: a programme needs an increased department total, and the total needs room under the ceiling
+      deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { justice: 'regular' } },
       picks: {
         'term-mandate-justice': [/staff the anti-corruption department/i],
         'party-fff-centre': [/review the records renata/i, decision, /finish the meeting/i],

@@ -48,6 +48,9 @@ describe('Nomination: eligible fallbacks', () => {
   it('lets Lara turn to an earned Capital Party invitation after her own bench refuses', () => {
     const { game, steps } = nominate('Avros delegates refuse → Capital Party', {
       deals: { term_budget: { opp: 'medium-fc' } },
+      // R1: the anti-corruption department needs an increased Justice total. It is paid for by reducing two other
+      // departments, so the mine award at 3.3 still fits (a player cannot fund everything)
+      budget: { first: { justice: 'regular', defense: 'cut', chief_of_staff: 'cut' } },
       hear: /district delegates voted against/i,
       picks: {
         'term-budget-bargain': [districts.private],

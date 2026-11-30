@@ -7,6 +7,8 @@ describe('The labour compact', () => {
     [/keep the existing rules/i, false],
   ] as const)('distinguishes funding talks from registering an agreement (%s)', (decision, signed) => {
     const { game, steps } = runRoute({
+      // R1: a programme needs an increased department total, and the total needs room under the ceiling
+      deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { justice: 'regular' } },
       picks: {
         'term-mandate-justice': [/open compact negotiations/i],
         'term-labor-compact': [decision],

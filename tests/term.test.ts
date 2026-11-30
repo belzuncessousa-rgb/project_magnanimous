@@ -493,6 +493,9 @@ describe('first term', () => {
   it('separates ministry totals from the later instruction', () => {
     const game = Game.newGame(content);
     const choices = inheritedBudget(content);
+    game.state.flags.budget_outcome = 'growth';
+    // R1: the inherited Health total pays for no new programme; an increased total pays for one
+    choices.health = { tier: 'regular' };
     expect(commitMinistryTotals(game.state, content, choices)).toBe(true);
     expect(game.state.flags['initiative.public_health']).toBeUndefined();
     game.state.flags['mandate.public_health'] = true;

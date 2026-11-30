@@ -46,6 +46,7 @@ function sample(): { family: Family; name: string; route: Route }[] {
       } });
       out.push({ family: 'scandal', name: `scandal, ${p}, tax ${t}`, route: {
         deals: { term_budget: { opp: 'medium-fc' } }, first: ['term-mandate-justice', 'p3-crisis-avros', 'term-case'],
+        budget: { first: { justice: 'regular' } }, // R1: the anti-corruption department needs an increased Justice total
         picks: { ...stand, ...base, 'term-mandate-justice': [/staff the anti-corruption department/i], 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-case': [/submit the authorized records/i], 'term-hearing': [/answer the evidence/i] },
       } });
     }

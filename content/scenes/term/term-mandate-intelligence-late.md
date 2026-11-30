@@ -4,21 +4,40 @@ title: "Darian Kesht — Final instructions"
 kind: briefing
 location: capital
 required: false
-scheduled: true
-when: "flag.second_budget_signed && flag.mandate_open.intelligence"
+when: "chapter >= 5 && flag.mandate_open.intelligence && (flag.midterm_budget_signed || done.term-final-allocation)"
 background: president-office
 portraits: []
-chapter: 6
-turn: 2
 ---
 
 ## opening
 
 > **Darian Kesht:** "I can put analysts on foreign operations or monitoring here. Each file needs its own instructions."
 
-1. **"Staff the foreign shielding unit"** `[show if: !flag.initiative.foreign_shielding]` `[flag: mandate.foreign_shielding = true]`
+→ instructions
+
+## instructions
+
+⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.intelligence`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
+
+1. **"Staff the foreign shielding unit"** `[show if: !flag.initiative.foreign_shielding && !flag.mandate.foreign_shielding]` `[flag: mandate.foreign_shielding = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
    ↳ > **Darian Kesht:** "I’ll begin with what our own offices can corroborate."
-2. **"Staff the domestic monitoring unit"** `[show if: !flag.initiative.domestic_monitoring]` `[flag: mandate.domestic_monitoring = true]`
+2. **"Staff the domestic monitoring unit"** `[show if: !flag.initiative.domestic_monitoring && !flag.mandate.domestic_monitoring]` `[flag: mandate.domestic_monitoring = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
    ↳ > **Darian Kesht:** "I’ll give the team the limits of what it can ask for."
-3. **"Keep the current instructions."**
+3. **"Keep the current instructions."** `[show if: !(flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring)]` `→ END`
    ↳ > **Darian Kesht:** "I’ll leave the existing work on its schedule."
+4. **"Leave the other instructions as they are."** `[show if: flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring]` `→ END`
+   ↳ > **Darian Kesht:** "I’ll open the file you named."
+
+## more
+
+`[if: flag.mandate_left.intelligence > 0]` `→ again`
+
+→ END
+
+## again
+
+⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
+
+> **Darian Kesht:** "The total you signed leaves room for the other file."
+
+→ instructions

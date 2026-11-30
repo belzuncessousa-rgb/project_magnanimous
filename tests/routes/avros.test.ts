@@ -7,6 +7,8 @@ describe('The Avros case', () => {
     [/takes no position/i, false],
   ] as const)('opens the committee request after the bargain (%s)', (decision, inquiry) => {
     const { game, played } = runRoute({
+      // R1: a programme needs an increased department total, and the total needs room under the ceiling
+      deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { justice: 'regular' } },
       picks: {
         'p1-justice-briefing': [/open it/i],
         'term-mandate-justice': [/staff the anti-corruption department/i],

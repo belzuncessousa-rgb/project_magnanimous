@@ -4,22 +4,41 @@ title: "Defense — Final instructions"
 kind: briefing
 location: capital
 required: false
-scheduled: true
-when: "flag.second_budget_signed && flag.mandate_open.defense"
+when: "chapter >= 5 && flag.mandate_open.defense && (flag.midterm_budget_signed || done.term-final-allocation)"
 background: president-office
 portraits: []
 defense_office: true
-chapter: 6
-turn: 2
 ---
 
 ## opening
 
 > **Aldric Voss:** "The border posts and the Institute need different people. I can give you a schedule for either."
 
-1. **"Fund the Ballistics Institute"** `[show if: !flag.initiative.ballistics_institute]` `[flag: mandate.ballistics_institute = true]`
+→ instructions
+
+## instructions
+
+⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.defense`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
+
+1. **"Fund the Ballistics Institute"** `[show if: !flag.initiative.ballistics_institute && !flag.mandate.ballistics_institute]` `[flag: mandate.ballistics_institute = true]` `[flag: mandate_left.defense -= 1]` `→ more`
    ↳ > **Aldric Voss:** "I’ll bring you the host and the first cohort."
-2. **"Modernise the border staff"** `[show if: !flag.initiative.border_staff]` `[flag: mandate.border_staff = true]`
+2. **"Modernise the border staff"** `[show if: !flag.initiative.border_staff && !flag.mandate.border_staff]` `[flag: mandate.border_staff = true]` `[flag: mandate_left.defense -= 1]` `→ more`
    ↳ > **Aldric Voss:** "I’ll ask the posts to confirm who can use the equipment."
-3. **"Keep the current instructions."**
+3. **"Keep the current instructions."** `[show if: !(flag.mandate.ballistics_institute || flag.mandate.border_staff)]` `→ END`
    ↳ > **Aldric Voss:** "I’ll leave the existing work on its schedule."
+4. **"Leave the other instructions as they are."** `[show if: flag.mandate.ballistics_institute || flag.mandate.border_staff]` `→ END`
+   ↳ > **Aldric Voss:** "I’ll start with what you have given me."
+
+## more
+
+`[if: flag.mandate_left.defense > 0]` `→ again`
+
+→ END
+
+## again
+
+⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
+
+> **Aldric Voss:** "The total you signed covers both. I can take the second instruction now."
+
+→ instructions
