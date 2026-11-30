@@ -151,14 +151,14 @@ body.vn-active .map-toasts, .map.dim .map-toasts { display: none; }
 /* Final game board corrections: full sea, readable geography and a usable tablet on phones. */
 .map-svg .sea { display: inline !important; }
 .map-svg .labels { display: inline !important; }
-.view-political .political-border-underlay,
-.view-political .political-borders,
-.view-political .national-outline,
-.view-terrain .terrain-borders { display: inline !important; }
-.map-svg .political-border-underlay path { stroke: #082d2b; stroke-width: 2; opacity: .34; }
-.map-svg .political-borders path { stroke: #e8d6ad; stroke-width: 1.2; opacity: .86; }
-.map-svg .national-outline path { stroke-width: 1.8; }
-.map-svg .terrain-borders .border-internal { stroke: #183c32; stroke-width: 1.6; opacity: .76; }
+/* Author 2026-11-30: every border is drawn in both views. International lines are strong (dark ink over a pale
+   halo); state lines inside Kunasai are thinner and dashed. (Kunasai's outline is part of the international set.) */
+.map-svg .political-border-underlay,
+.map-svg .political-borders,
+.map-svg .terrain-borders { display: inline !important; }
+.map-svg .political-border-underlay path { stroke: #f3e6c4; stroke-width: 4.2; opacity: .45; }
+.map-svg .political-borders path { stroke: #2b2418; stroke-width: 1.7; opacity: .85; }
+.map-svg .terrain-borders .border-internal { stroke: #2b2418; stroke-width: 1.3; stroke-dasharray: 6 4; opacity: .78; }
 .map-svg .label-country { font-size: 20px; }
 .map-svg .label-canal { font-size: 17px; }
 .view-terrain .label-country { display: none; }
@@ -547,3 +547,23 @@ body.vn-active .desk-project, .map.dim .desk-project { display: none; }
 .notes-from { color: #6d6857; font: italic 13px 'Source Serif 4', Georgia, serif; }
 .notes-row:focus-visible .notes-title { text-decoration: underline; text-underline-offset: 3px; }
 .notes-empty { margin: .5rem 0; color: #6d6857; font: italic 15px 'Source Serif 4', Georgia, serif; }
+
+/* Author 2026-11-30: scene markers are game tokens standing on the map — larger, on a cast base with a ground
+   shadow — so they no longer read like the paper notes. (Painted token art can replace these later.) */
+.marker .marker-shadow { fill: #04100b; opacity: .45; filter: blur(2px); }
+.marker .marker-base { fill: #6f5530; stroke: #f0d58b; stroke-width: 1; }
+.marker.locked .marker-base { fill: #4a4a42; stroke: #8f8f80; }
+
+/* Author 2026-11-30: tooltips are small torn notebook slips (ruled, red margin) instead of green rectangles. */
+.ui-layer .ui-tip, .ui-tip, .map-tooltip {
+  border: 0; border-radius: 0; padding: 5px 10px 6px 18px; max-width: 260px;
+  color: #1f2f57; font: 500 13px/20px 'Source Serif 4', Georgia, serif; letter-spacing: 0; white-space: normal;
+  background:
+    linear-gradient(90deg, transparent 10px, #c4554a88 10px, #c4554a88 11px, transparent 11px),
+    repeating-linear-gradient(180deg, transparent 0 19px, #7f9bc044 19px 20px),
+    #fbf7ea;
+  box-shadow: 0 1px 1px #0000002e, 0 6px 14px #04100b55;
+  transform: rotate(-1deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 88% 97%, 74% 100%, 58% 97%, 42% 100%, 26% 97%, 12% 100%, 0 97%);
+}
+.map-tooltip { white-space: nowrap; }

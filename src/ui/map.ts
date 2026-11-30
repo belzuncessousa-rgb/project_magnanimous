@@ -22,7 +22,7 @@ export interface Geometry {
   viewBox: { x: number; y: number; w: number; h: number };
   regions: GeoShape[];
   borders?: BorderLine[];
-  points: Record<string, { name: string; at: Pt }>;
+  points: Record<string, { name: string; at: Pt; kind?: string }>;
 }
 
 /** Countries that are not drawn on the map get an edge chip (DECISIONS: Federation south, Zharan east). */
@@ -87,6 +87,7 @@ export interface MapToast {
   at: Pt;
 }
 
+const NATURAL_FEATURES = new Set(['mognagna-sertao', 'tapira-mines', 'upper-ibira', 'taua-hills']);
 const READABLE_ICON: Record<string, string> = { reaction: '❝', note: '✎', report: '▤', incident: '!', popup: '◉' };
 
 export interface MapCallbacks {
@@ -133,6 +134,12 @@ export class MapView {
   private toasts: MapToast[] = [];
   private markerPos: Pt[] = [];
   private dismissed = new Set<string>();
+  private toastEls = new Map<string, HTMLElement>();
+  /** screen-pixel offset of each pin from its anchor, from the last full declutter */
+  private toastOffsets = new Map<string, Pt>();
+  private solvedZoom = 0;
+  private resolveTimer = 0;
+  private markerKey = '';
   private dragged = false;
   private targeting: Set<string> | null = null;
   private view: 'terrain' | 'political' = 'terrain';
@@ -406,7 +413,9 @@ export class MapView {
     const coastBorders = s('g', { class: 'coast-borders' },
       ...borderLines.filter((b) => b.type === 'coast').map((b) => s('path', { d: linePath(b.line) })));
     coastBorders.setAttribute('mask', 'url(#atlas-land-mask)');
-    const international = borderLines.filter((b) => b.type === 'international' && !b.between.some((id) => kunasaiRegionIds.has(id)));
+    // Author 2026-11-30: every border is drawn (state lines inside Kunasai AND all international lines, Kunasai's own
+    // included) in both views; international lines are stronger than state lines.
+    const international = borderLines.filter((b) => b.type === 'international');
     const politicalBorderUnderlay = landMasked('political-border-underlay',
       ...international.map((b) => s('path', { d: linePath(b.line) })));
     const politicalBorders = landMasked('political-borders',
@@ -488,11 +497,11 @@ export class MapView {
             s('path', { d: 'M0,-7 L2,-2 L7,-2 L3,1.5 L4.5,7 L0,3.8 L-4.5,7 L-3,1.5 L-7,-2 L-2,-2Z' }),
             s('text', { class: 'label label-point', x: 10, y: 4 }, p.name)),
         );
-      } else {
+      } else if (p.kind === 'city' || (p.kind === 'place' && !NATURAL_FEATURES.has(id))) {
+        // Author 2026-11-30: settlements only — no names of terrain features (highlands, rivers, hills, straits, gulfs).
         labels.append(s('text', { class: 'label label-water', x: p.at[0], y: p.at[1] }, p.name));
       }
     }
-    labels.append(s('text', { class: 'label label-water', x: 160, y: 600 }, 'Gulf of Katanaí'));
     const planningGrid = s('rect', { class: 'planning-grid', x: -3000, y: -3000, width: 7000, height: 7000, fill: 'url(#planning-grid)', 'aria-hidden': 'true' });
     this.svg.append(defs, sea, atlasArt, planningGrid, terrain, terrainBorders, political, coastBorders, politicalBorderUnderlay, politicalBorders, nationalOutline, this.hotLayer, offmap, labels);
     this.svg.addEventListener('click', (ev) => {
@@ -574,6 +583,9 @@ export class MapView {
   }
 
   setMarkers(markers: MarkerSpec[]) {
+    const key = JSON.stringify(markers);
+    if (key === this.markerKey) return; // unchanged: keep the drawn markers (no re-render on every refresh)
+    this.markerKey = key;
     clear(this.markerLayer);
     // fan markers sharing an anchor out, then relax so none overlap
     const placed = fanOut(markers.map((m) => m.at), 60, 34);
@@ -592,8 +604,12 @@ export class MapView {
         s('g', { class: 'marker-body' },
           // invisible hit target, beacon where the tip lands, then ChatGPT's sculpted object pin (72×88, tip = anchor)
           s('circle', { class: 'marker-hit', cx: 0, cy: 8, r: 24 }),
-          s('circle', { class: 'pulse', cx: 0, cy: 34, r: 11 }),
-          s('image', { class: 'marker-art', href: `map/markers/${m.token ?? (m.kind === 'crisis' ? 'crisis' : 'palace')}.svg`, x: -21, y: 34 - 51.3, width: 42, height: 51.3 })),
+          // Author 2026-11-30: scene markers read as game tokens standing on the map (bigger, on a cast base with a
+          // ground shadow), clearly apart from the flat paper notes.
+          s('ellipse', { class: 'marker-shadow', cx: 3, cy: 35, rx: 19, ry: 5.5 }),
+          s('circle', { class: 'pulse', cx: 0, cy: 34, r: 13 }),
+          s('ellipse', { class: 'marker-base', cx: 0, cy: 33, rx: 15, ry: 4.6 }),
+          s('image', { class: 'marker-art', href: `map/markers/${m.token ?? (m.kind === 'crisis' ? 'crisis' : 'palace')}.svg`, x: -26, y: 33 - 63.6, width: 52, height: 63.6 })),
       );
       const open = (x?: number, y?: number) => {
         if (m.locked || this.dragged || this.targeting) return;
@@ -618,44 +634,90 @@ export class MapView {
     this.renderToasts();
   }
 
+  /**
+   * Author 2026-11-30: pins must not re-render or jump. Pins are kept by id (a refresh only adds or removes what
+   * changed); their decluttered offsets are solved once and then simply carried along while the map pans. A full
+   * re-solve happens only when a pin is added or after zooming settles.
+   */
   private renderToasts() {
-    clear(this.toastLayer);
+    const ids = new Set(this.toasts.map((t) => t.id));
+    for (const [id, el] of this.toastEls) {
+      if (!ids.has(id)) { el.remove(); this.toastEls.delete(id); this.toastOffsets.delete(id); }
+    }
+    let added = false;
     // many items at once: icon-only pins, titles on hover (the agenda lists them too)
     this.toastLayer.classList.toggle('compact', this.toasts.length > 6);
     for (const t of this.toasts) {
+      const tip = `${t.title ?? 'Report'}${t.read ? ' (read)' : ''}`;
+      const existing = this.toastEls.get(t.id);
+      if (existing) {
+        existing.classList.toggle('read', t.read);
+        existing.dataset.tip = tip;
+        continue;
+      }
       // a small titled pin; click opens the paper card (App)
-      const el = h('button', { class: `map-toast kind-${t.kind}${t.read ? ' read' : ''}`, 'data-id': t.id, 'data-tip': `${t.title ?? 'Report'}${t.read ? ' (read)' : ''}`, 'aria-label': t.title ?? 'Report' },
+      const el = h('button', { class: `map-toast kind-${t.kind}${t.read ? ' read' : ''}`, 'data-id': t.id, 'data-tip': tip, 'aria-label': t.title ?? 'Report' },
         h('span', { class: 'toast-icon' }, READABLE_ICON[t.kind] ?? '◉'),
         h('span', { class: 'toast-title' }, t.title ?? 'Report'));
       el.addEventListener('click', (ev) => {
         ev.stopPropagation();
         this.cb.onReadable(t.id.replace(/^\d+:/, ''), (ev as MouseEvent).clientX, (ev as MouseEvent).clientY);
       });
+      this.toastEls.set(t.id, el);
       this.toastLayer.append(el);
+      added = true;
     }
-    this.declutterLabels();
-    this.layoutToasts();
+    if (added) {
+      this.declutterLabels();
+      this.solveToasts();
+    } else this.placeToasts();
   }
 
+  /** View changed (pan/zoom) or markers changed: carry pins along; re-solve only once a zoom has settled. */
   private layoutToasts() {
-    const els = [...this.toastLayer.children] as HTMLElement[];
+    this.placeToasts();
+    const zoom = this.base.w / this.vb.w;
+    if (this.toastEls.size && Math.abs(zoom - this.solvedZoom) / Math.max(zoom, 1e-6) > 0.004) {
+      window.clearTimeout(this.resolveTimer);
+      this.resolveTimer = window.setTimeout(() => this.solveToasts(), 220);
+    }
+  }
+
+  /** Position every pin at its anchor plus its solved offset; pins carried outside the glass are hidden. */
+  private placeToasts() {
+    const glass = this.glassRect();
+    for (const t of this.toasts) {
+      const el = this.toastEls.get(t.id);
+      if (!el) continue;
+      const c = this.toScreen(t.at);
+      const off = this.toastOffsets.get(t.id) ?? [-(el.offsetWidth || 24) / 2, 12];
+      const x = c.x + off[0];
+      const y = c.y + off[1];
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      const w = el.offsetWidth || 24;
+      const hgt = el.offsetHeight || 24;
+      const out = !!glass && (x < glass.x || y < glass.y || x + w > glass.x + glass.w || y + hgt > glass.y + glass.h);
+      el.style.visibility = out ? 'hidden' : '';
+    }
+  }
+
+  /** Full declutter: markers and labels are obstacles (screen space), pins slide until free. */
+  private solveToasts() {
+    const els = this.toasts.map((t) => this.toastEls.get(t.id)).filter((el): el is HTMLElement => !!el);
     if (!els.length) return;
-    // markers are obstacles (screen space), pins slide until free
     const obstacles: Rect[] = this.markerPos.map((p) => {
       const c = this.toScreen(p);
       const zoom = this.base.w / this.vb.w;
       const r = 27 * this.screenScale() / zoom;
       return { x: c.x - r, y: c.y - r, w: 2 * r, h: 2 * r };
     });
-    const pins = els.map((el, i) => {
-      const c = this.toScreen(this.toasts[i]!.at);
-      return { at: [c.x, c.y] as Pt, w: el.offsetWidth || 160, h: el.offsetHeight || 24 };
-    });
+    const anchors = this.toasts.map((t) => this.toScreen(t.at));
+    const pins = els.map((el, i) => ({ at: [anchors[i]!.x, anchors[i]!.y] as Pt, w: el.offsetWidth || 160, h: el.offsetHeight || 24 }));
     const pos = stackPins(pins, [...obstacles, ...this.labelRects()], 3, this.glassRect());
-    els.forEach((el, i) => {
-      el.style.left = `${pos[i]![0]}px`;
-      el.style.top = `${pos[i]![1]}px`;
-    });
+    this.toasts.forEach((t, i) => this.toastOffsets.set(t.id, [pos[i]![0] - anchors[i]!.x, pos[i]![1] - anchors[i]!.y]));
+    this.solvedZoom = this.base.w / this.vb.w;
+    this.placeToasts();
   }
 
   /**

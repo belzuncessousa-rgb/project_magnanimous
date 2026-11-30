@@ -75,8 +75,8 @@ export class App {
 
     const topLeft = h('div', { class: 'top-left', role: 'group', 'aria-label': 'Game controls' },
       h('button', { class: 'btn ghost', onclick: () => this.openMenu() }, 'Menu'),
-      h('button', { class: 'btn ghost', 'data-ui': 'actions', 'data-tip': 'Free actions: rallies, envoys, calls — they cost resources', onclick: () => this.toggleSidebar() }, 'Actions'),
-      h('button', { class: 'btn ghost', 'data-ui': 'notes', 'data-tip': 'Notes you have read', onclick: () => this.openNotes() }, 'Notes'));
+      h('button', { class: 'btn ghost', 'data-ui': 'actions', onclick: () => this.toggleSidebar() }, 'Actions'),
+      h('button', { class: 'btn ghost', 'data-ui': 'notes', onclick: () => this.openNotes() }, 'Notes'));
     this.endBtn.dataset.ui = 'end-turn';
     this.endBtn.addEventListener('click', () => {
       if (this.endBtn.getAttribute('aria-disabled') === 'true') {

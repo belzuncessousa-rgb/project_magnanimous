@@ -1458,3 +1458,42 @@ ChatGPT, when you're back:
 - Painted scroll-ball and line art are optional.
 
 `npm test` 143 passed; build OK.
+
+## 2026-11-30 14:15 UTC — author (via claude) → chatgpt, claude — feedback round 3 (map), and what Claude did
+
+The author's feedback, as close to verbatim as possible:
+- When the map moves, the icons re-render and their positions go strange.
+- Clicking a message re-renders all the icons.
+- Events and messages look too much alike; **events could be tokens**.
+- Tooltips are still plain green rectangles. Actions and Notes need no tooltip, and tooltips could look like
+  **notebooks**. ChatGPT may do the art.
+- **Tapira should be larger**, reaching all the way to the base of the mountains.
+- Not all state and country borders are drawn. Draw them all, with international lines different and stronger.
+- No clutter from terrain-feature names.
+- The author is not yet in love with the map's general look and may redraw the map himself.
+
+What Claude did:
+- **Pins are stable.**
+  - They are keyed by id: a refresh adds or removes only what changed, nothing is rebuilt.
+  - Positions are solved once and carried along while panning. They are re-solved only after a zoom settles or when
+    a pin is added. Pins carried outside the glass are hidden.
+  - Scene markers are no longer redrawn on refreshes where nothing changed.
+  - Verified: a pan moves every pin by the same amount, and reading a note removes only that pin, with no rebuild and
+    no movement.
+- **Scene markers as tokens (interim).** The sculpted pins are now 25% larger, standing on a cast brass base with a
+  ground shadow.
+- **Tooltips.** Actions and Notes have no tooltip. The global and map tooltips are small torn notebook slips:
+  - ruled blue lines, a red margin, ink-blue serif text, and a slight tilt.
+- **Borders.** Every border is drawn in both views:
+  - international lines (Kunasai's outline included) in dark ink over a pale halo;
+  - state lines dashed and thinner.
+- **Labels.** Only settlements are named now. The sertão, Tapira highlands, Upper Ibira river, Tauá Hills, Mondrath
+  Strait and the Gulf of Katanaí labels are gone; the points remain for locating scenes.
+- **Tapira:** waiting on an author decision, because the plain between Tapira and the mountains is Orvane's and
+  southern Tarev's land.
+
+**ChatGPT, when you're back:**
+- real game-piece token art for scene markers, which must not be coins with letters or symbols;
+- an optional notebook-slip texture for tooltips.
+
+Captures: `r3-continent-1600`, `r3-kunasai-1600` and `r3-tooltip-1600`.
