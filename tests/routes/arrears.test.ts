@@ -89,7 +89,7 @@ describe('Inherited department charges and deficits in the full term', () => {
     const f = game.state.flags;
     expect(game.state.resources.FC).toBeGreaterThanOrEqual(0);
     expect(Number(f.arrears ?? 0)).toBeGreaterThan(0);
-    expect(f.arrears).toBeCloseTo(Number(f['arrears.departments'] ?? 0) + Number(f['arrears.debt'] ?? 0) + Number(f['arrears.state'] ?? 0));
+    expect(f.arrears).toBeCloseTo(Number(f['arrears.departments'] ?? 0) + Number(f['arrears.debt'] ?? 0) + Number(f['arrears.state'] ?? 0) + Number(f['arrears.projects'] ?? 0));
     expect(f.arrears_incurred_total).toBeCloseTo(Number(f.arrears) + Number(f.arrears_repaid_total ?? 0));
     expect(f.project1_awarded).toBe(4);
     expect(f['budget.health']).toBe('regular');

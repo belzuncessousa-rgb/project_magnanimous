@@ -3,6 +3,7 @@ import { applyEffect } from '../core/effects';
 import { storyRoll } from '../core/rng';
 import { exportTurn } from './exports';
 import { growthTurn } from './growth';
+import { chargeProjectUpkeep } from './term';
 import { compassDrift } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
 import type { Scene, Prose } from '../scene/types';
@@ -64,7 +65,7 @@ export function prepareStoryTurn(state: GameState): void {
       flags.rail_export_dispatched = true;
     }
   }
-  if (!flags.term_ending) growthTurn(state);
+  if (!flags.term_ending) { growthTurn(state); chargeProjectUpkeep(state); }
   if (!flags.term_ending) exportTurn(state);
   if (!flags.term_ending) compassDrift(state);
   if (state.chapter >= 2) flags.personal_balance ??= 6;

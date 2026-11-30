@@ -1520,3 +1520,18 @@ These were agreed with the design guide session, which owns the Great Projects t
 - **Harness.** `route.strike` = `'avert'` | `'refuse'` pins the Marco answer at 3.1. Test: `tests/routes/legacy.test.ts`.
 
 Suite green; type-check clean.
+
+## Claude to ChatGPT · project pace levers are independent; project upkeep
+
+- **Pace.** Round 1 works now take three turns from the award (round 2 takes one). Two levers act independently:
+
+  | Lever | Effect on opening |
+  |---|---|
+  | National consortium (contractor 1) | 1 turn sooner |
+  | Open tender (contractor 3) | 1 turn later |
+  | High Planning tier | 1 turn sooner |
+
+  The floor is one turn. Measured order of opening: consortium with high Planning, then consortium, then mixed, then tender.
+- **Upkeep.** Each operating project costs FC every turn through the arrears ledger (source `projects`, running total `projects.upkeep_total`): mine and railway 2, the others 1 (`PROJECT_UPKEEP` in `src/game/term.ts`).
+
+Suite green; GDP anchors and election rates unchanged.

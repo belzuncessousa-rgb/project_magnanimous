@@ -1,5 +1,5 @@
 import { regionScores } from './election';
-import { availableFC } from '../core/arrears';
+import { availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
 import { applyEffects, applyEffect } from '../core/effects';
@@ -101,13 +101,11 @@ export function initializeTerm(state: GameState): void {
 export function recordTermDecision(state: GameState, id: string): void {
   const award = /^term-award-(1|2)-\d+$/.exec(id);
   if (award && state.flags['project' + award[1] + '_awarded']) {
-    // works take two turns in round 1 and one in the smaller round 2; the contractor sets the pace: the national
-    // consortium (contractor 1) is a turn faster, an open tender (3) a turn slower. A faster contractor uses the one-turn
-    // acceleration that a high Planning tier would otherwise give, so the two never stack. (project_progress counts funded
-    // works every turn, so it is not a pace signal.)
-    const base = award[1] === '1' ? 2 : 1;
+    // works take three turns in round 1 and one in the smaller round 2. Two independent levers set the pace: the
+    // contractor (national consortium = 1 turn faster, open tender = 1 slower) and a high Planning tier (1 faster, applied
+    // in advanceTermRecords). project_progress counts funded works every turn, so it is a story flag, not a pace signal.
+    const base = award[1] === '1' ? 3 : 1;
     const pace = state.flags.contractor === 1 ? -1 : state.flags.contractor === 3 ? 1 : 0;
-    if (pace < 0) state.flags['project' + award[1] + '_accelerated'] = true;
     state.flags['project' + award[1] + '_due'] = state.turnIndex + Math.max(1, base + pace);
   }
   if ((id === 'term-award-1-4' || id === 'term-award-2-4') &&
@@ -183,6 +181,17 @@ export function advanceTermRecords(state: GameState): void {
     applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: 2 });
     for (const e of PROJECT_PAYOFFS[id] ?? []) applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta: e.delta });
   }
+}
+
+/** Upkeep per turn of each operating Great Project (FC), charged through the arrears ledger (PROVISIONAL). */
+export const PROJECT_UPKEEP: Record<number, number> = { 1: 2, 2: 1, 3: 1, 4: 2, 5: 1, 6: 1 };
+
+export function chargeProjectUpkeep(state: GameState): void {
+  let due = 0;
+  for (const round of [1, 2]) due += PROJECT_UPKEEP[Number(state.flags['project' + round + '_operating'])] ?? 0;
+  if (due <= 0) return;
+  state.flags['projects.upkeep_total'] = Number(state.flags['projects.upkeep_total'] ?? 0) + due;
+  chargeObligation(state, due, 'projects');
 }
 
 /** What each Great Project gives its region on opening, beyond infrastructure and approval (PROVISIONAL, Claude 2026-11-29).
