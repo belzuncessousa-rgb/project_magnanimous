@@ -55,7 +55,10 @@ export function prepareStoryTurn(state: GameState): void {
     flags.fiscal_reimbursement = 'paid';
   }
   if (flags.rail_export_order === 'reserved' || flags.rail_export_order === 'shared') {
-    flags.rail_export_suspended = Boolean(flags.strike_unresolved && !flags.rail_export_port_clearance);
+    // waiting for a berth is slow, not permanent: the port assigns one three turns after the decision
+    if (flags.rail_export_port_decision === 'wait' && typeof flags.rail_export_berth_due !== 'number') flags.rail_export_berth_due = state.turnIndex + 3;
+    if (typeof flags.rail_export_berth_due === 'number' && state.turnIndex >= flags.rail_export_berth_due) flags.rail_export_berth_assigned = true;
+    flags.rail_export_suspended = Boolean(flags.strike_unresolved && !flags.rail_export_port_clearance && !flags.rail_export_berth_assigned);
     if (!flags.term_ending && !flags.rail_export_suspended && typeof flags.rail_export_dispatch_due === 'number' &&
         flags.rail_export_dispatch_due <= state.turnIndex) {
       flags.rail_export_dispatched = true;
@@ -88,13 +91,13 @@ export function prepareStoryTurn(state: GameState): void {
     }
   }
   if (flags.veldra_registry_due === state.turnIndex) flags.veldra_name_effective = true;
-  if (state.chapter >= 2 && (flags.mother_visit_next_month || flags.mother_visits_promised)) {
+  if (state.chapter >= 2 && flags.mother_visit_next_month) {
     flags.mother_opening_visit ??= state.completedScenes.includes('p1-tamarin') ? 'kept' : 'missed';
   }
   if (flags.livia_departure_due === state.turnIndex) flags.acting_chief_of_staff = true;
   const liviaCivicRecord = flags.civic_pilot_operating || flags.civic_right_in_force;
   if (state.chapter >= 8 && !flags.livia_ballot_status && (state.actors.opp?.seats ?? 0) > 0 &&
-      (liviaCivicRecord || flags['initiative.coalition_office'] || flags.opp_livia_constituency)) {
+      (liviaCivicRecord || flags['initiative.coalition_office'])) {
     const roll = storyRoll(state, 'opp_leadership');
     const support = (liviaCivicRecord ? 0.2 : 0) + (flags['initiative.coalition_office'] ? 0.2 : 0);
     flags.opp_ballot_result ??= roll < 0.1 ? 'withdrawn' : roll < 0.25 ? 'deferred' : roll < 0.45 + support ? 'livia' : 'other_candidate';

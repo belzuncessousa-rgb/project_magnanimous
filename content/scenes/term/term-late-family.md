@@ -78,7 +78,7 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 ## after-lunch
 
-> `[if: flag.celia_public_ward || flag.celia_privileged || flag.celia_private_care_intent]` **Celia Vento:** "I still have the number from the ward. If there's anything I want to ask them, I can ring myself."
+> `[if: flag.celia_public_ward || flag.celia_private_care_intent]` **Celia Vento:** "I still have the number from the ward. If there's anything I want to ask them, I can ring myself."
 
 > `[if: flag.celia_priority_decision == 1]` **Celia Vento:** "They told me someone else had to wait a week. Next time I'd like you to call me before you call the appointments office."
 

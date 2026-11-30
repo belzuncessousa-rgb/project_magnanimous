@@ -25,9 +25,9 @@ Celia is waiting at her gate. She is wearing her best blouse.
 
 > **Celia Vento:** "You walked up the hill. Good. People should see you can still walk."
 
-1. **"I said I'd visit before the budget."** `[show if: flag.mother_visit_next_month || flag.mother_visits_promised]`
+1. **"I said I'd visit before the budget."** `[show if: flag.mother_visit_next_month]`
    ↳ > **Celia Vento:** "I left this afternoon free when you sent the date."
-2. **"I had a free afternoon and I wanted to spend it here."** `[show if: !flag.mother_visit_next_month && !flag.mother_visits_promised]`
+2. **"I had a free afternoon and I wanted to spend it here."** `[show if: !flag.mother_visit_next_month]`
    ↳ > **Celia Vento:** "Presidents don't have free afternoons. Somebody arranged this one. Thank them."
 3. **Hug her in front of the street**
    ↳ She lets you, briefly, then takes you inside. The coffee has been ready since eight.

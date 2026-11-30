@@ -18,7 +18,7 @@ const tax = { lower: /lower and simpler taxes/i, none: /no reform this year/i, p
 const services = { 'term-mandate-health': [/staff additional clinics/i], 'term-mandate-education': [/expand basic education/i] };
 const transfers = { 'term-mandate-health': [/expand household transfers/i], 'term-mandate-education': [/expand basic education/i] };
 
-type Family = 'good' | 'regular' | 'coalition' | 'cuts' | 'austerity' | 'cv' | 'cvStrong' | 'cvCuts' | 'scandal' | 'hidden' | 'submission';
+type Family = 'good' | 'regular' | 'coalition' | 'cuts' | 'austerity' | 'cv' | 'cvStrong' | 'cvCuts' | 'cp' | 'scandal' | 'hidden' | 'submission';
 function sample(): { family: Family; name: string; route: Route }[] {
   const out: { family: Family; name: string; route: Route }[] = [];
   for (const [p, pre] of Object.entries(project))
@@ -57,6 +57,19 @@ function sample(): { family: Family; name: string; route: Route }[] {
       out.push({ family: 'cvStrong', name: `CV, clinics + schools, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'regular', education: 'regular' } }, picks: { ...cvBase, ...services, 'p1-great-project': [pre] } } });
       out.push({ family: 'cvCuts', name: `CV, cuts, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'cut', planning: 'cut', education: 'cut' } }, picks: { ...cvBase, 'p1-great-project': [pre] } } });
     }
+  // Capital Party candidacies: the invitation opens on the platform (private districts, revenue retention, line-item veto)
+  const cpPlatform = {
+    'p3-tax-reform': [/here's what we'll propose/i, tax.lower], 'term-budget-bargain': [/leave the requests with the benches/i],
+    'term-pec-draft': [/keep the current distribution/i, /take up local powers/i, /retain more receipts/i, /take up presidential powers/i, /allow a veto on separable lines/i, /file this draft/i],
+    'term-pec-vote': [/call the vote/i], 'term-nomination': [/capital party/i, /file the capital party/i],
+    'term-campaign': stand['term-campaign'], 'p2-pryce': stand['p2-pryce'], 'p2-fund-mission': stand['p2-fund-mission'],
+  };
+  for (const [p, pre] of Object.entries(project))
+    for (const [b, budget] of Object.entries<Record<string, 'regular'>>({ inherited: {}, services: { health: 'regular', education: 'regular' } }))
+      out.push({ family: 'cp', name: `CP, ${b}, ${p}`, route: {
+        deals: { term_budget: { opp: 'medium-ipi' }, tax_reform: { opp: 'high' }, term_pec: { cp: 'appeal', nf: 'appeal', fff: 'appeal', ca: 'deal', independents: 'appeal' } },
+        budget: { first: budget }, picks: { ...cpPlatform, ...(b === 'services' ? services : {}), 'p1-great-project': [pre] },
+      } });
   return out;
 }
 
@@ -125,7 +138,7 @@ describe('Election calibration', () => {
 
 describe('Election calibration search (run with CALIBRATE=1)', () => {
   it.runIf(!!process.env.CALIBRATE)('coordinate search toward the targets', () => {
-    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, cvStrong: 0.55, cvCuts: 0.02, scandal: 0.05, hidden: 0.45, submission: 0.25 };
+    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, cvStrong: 0.55, cvCuts: 0.02, cp: 0.22, scandal: 0.05, hidden: 0.45, submission: 0.25 };
     const loss = (t: ElectionTuning) => {
       const r = rates(t);
       const fit = Object.entries(targets).reduce((s, [k, v]) => s + (r[k] ? (r[k]!.wins / r[k]!.n - v) ** 2 : 0), 0);
@@ -146,6 +159,7 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       ['scandalPerCorruption', [0.5, 1, 1.5, 2, 3]],
       ['cv', [-14, -12, -10, -9, -8, -7, -6, -5, -4, -3]],
       ['cvBlend', [0, 0.15, 0.3, 0.45, 0.6]],
+      ['cp', [-14, -12, -10, -9, -8, -7, -6, -5, -4, -3, -2, 0]],
       ['cvReliefCol', [0, 0.3, 0.6, 1, 1.5]],
       ['cvReliefCap', [2, 4, 6, 8, 10]],
       ['lucasOffset', [-4, -2, 0, 2, 4, 6, 8, 10]],
@@ -159,13 +173,13 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       ['economyReference', [0, 3, 6, 9, 12, 15]],
       ['tiltCap', [4, 6, 8, 10]],
     ];
-    const set = (t: ElectionTuning, k: string, v: number): ElectionTuning => k === 'cv' ? { ...t, candidacy: { ...t.candidacy, cv: v } } : { ...t, [k]: v };
+    const set = (t: ElectionTuning, k: string, v: number): ElectionTuning => k === 'cv' || k === 'cp' ? { ...t, candidacy: { ...t.candidacy, [k]: v } } : { ...t, [k]: v };
     let best = loss(t);
     for (let round = 0; round < 6; round++)
       for (const [k, values] of knobs)
         for (const v of values) { const c = set(t, k, v); const l = loss(c); if (l < best - 1e-9) { best = l; t = c; } }
     const r = rates(t);
-    console.log('BEST', JSON.stringify({ lucasOffset: t.lucasOffset, solanoOffset: t.solanoOffset, tiltEconomy: t.tiltEconomy, tiltSocial: t.tiltSocial, tiltForeign: t.tiltForeign, tiltCap: t.tiltCap, economy: t.economy, economyCap: t.economyCap, economyReference: t.economyReference, laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalition: t.coalition, coalitionMax: t.coalitionMax, scandalPublic: t.scandalPublic, scandalPerCorruption: t.scandalPerCorruption, cv: t.candidacy.cv, cvBlend: t.cvBlend, cvReliefCol: t.cvReliefCol, cvReliefCap: t.cvReliefCap }), 'loss', best.toFixed(4));
+    console.log('BEST', JSON.stringify({ lucasOffset: t.lucasOffset, solanoOffset: t.solanoOffset, tiltEconomy: t.tiltEconomy, tiltSocial: t.tiltSocial, tiltForeign: t.tiltForeign, tiltCap: t.tiltCap, economy: t.economy, economyCap: t.economyCap, economyReference: t.economyReference, laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalition: t.coalition, coalitionMax: t.coalitionMax, scandalPublic: t.scandalPublic, scandalPerCorruption: t.scandalPerCorruption, cv: t.candidacy.cv, cp: t.candidacy.cp, cvBlend: t.cvBlend, cvReliefCol: t.cvReliefCol, cvReliefCap: t.cvReliefCap }), 'loss', best.toFixed(4));
     for (const [k, o] of Object.entries(r)) console.log(`RATE ${k} ${o.wins}/${o.n} = ${Math.round(100 * o.wins / o.n)}% (target ${Math.round(100 * (targets[k] ?? 0))}%) share ${(100 * o.min).toFixed(0)}–${(100 * o.max).toFixed(0)}% losses lucas/solano ${o.lucas}/${o.solano}`);
     expect(best).toBeGreaterThanOrEqual(0);
   }, 900000);

@@ -19,7 +19,7 @@ describe('Sadrah: from an agreement in principle to financing', () => {
   it.each([
     [/register the shared window/i, true],
     [/wait for a berth/i, false],
-  ] as const)('keeps loads off the export tally until the port clears them (%s)', (choice, cleared) => {
+  ] as const)('keeps loads off the export tally until the port clears them (%s)', (choice, registered) => {
     const { game, steps } = runRoute({
       setup: game => {
         game.state.chapter = 5;
@@ -33,9 +33,21 @@ describe('Sadrah: from an agreement in principle to financing', () => {
       },
     });
     expect(steps.some(step => step.scene === 'term-export-port-clearance')).toBe(true);
-    expect(Boolean(game.state.flags.rail_export_dispatched)).toBe(cleared);
-    expect(Number(game.state.flags.export_turns ?? 0) > 0).toBe(cleared);
-    expect(game.state.flags.rail_export_suspended).toBe(!cleared);
+    // waiting is slower, not permanent: the port assigns a berth three turns after the decision
+    const f = game.state.flags;
+    expect(Boolean(f.rail_export_port_clearance)).toBe(registered);
+    expect(Boolean(f.rail_export_berth_assigned)).toBe(!registered);
+    expect(f.rail_export_dispatched).toBe(true);
+    expect(Number(f.export_turns ?? 0)).toBeGreaterThan(0);
+    expect(f.rail_export_suspended).toBe(false);
+  });
+
+  it('ships fewer turns after waiting for a berth than after registering the shared window', () => {
+    const turns = (choice: RegExp) => Number(runRoute({
+      setup: game => { game.state.chapter = 5; Object.assign(game.state.flags, { project1_operating: 4, rail_equipment_loan_drawn: true, strike_unresolved: true }); },
+      picks: { 'term-export-order': [/sign the zharani order/i], 'term-export-port-clearance': [choice] },
+    }).game.state.flags.export_turns ?? 0);
+    expect(turns(/wait for a berth/i)).toBeLessThan(turns(/register the shared window/i));
   });
 
   it('draws the early equipment loan at award and ships only after the yard opens', () => {

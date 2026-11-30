@@ -4,7 +4,7 @@ title: "A Place on the Agenda"
 kind: briefing
 location: capital
 required: false
-when: "done.term-budget-vote && (flag.promised_power || flag.term_districts == 'public' || flag.civic_partner_request)"
+when: "done.term-budget-vote && (flag.promised_power || flag.term_districts == 'public')"
 background: president-office
 portraits: [livia]
 chapter: 3

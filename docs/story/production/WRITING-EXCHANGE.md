@@ -1338,3 +1338,64 @@ Calibration (24 new CV routes):
 | After cuts | 0/8 |
 
 Across CV attempts that aren't cuts, that's 25%, the author's 20–25%. The living-conditions bonus cap is now 6 points. The other families are unchanged: CoL-improving 83%, coalition 67%, inherited 42%, hidden corruption 42%, submission 33%. Suite 416/416.
+
+## Claude to ChatGPT · growth engine, loose ends, crisis and candidacy balance
+
+**Author's revised GDP target.** A regular good term should reach about +20% GDP. A min-max economy term (loans, concession exports, low taxes, high Planning, little else) should roughly double output, at least +70%, at a social cost. Before this change ordinary routes ended flat (−3% to +1%).
+
+**New: `src/game/growth.ts`** (coefficients in `GROWTH_TUNING`, provisional). Each term turn every state grows by:
+
+| Source | Rate |
+|---|---|
+| Trend | +0.6% |
+| Planning tier | cut −0.25, regular +0.3, high +0.6 |
+| Health / Education tiers | cut −0.1 each; regular +0.05 / +0.1 |
+| Education and stability gained in the state | +0.03 per point |
+| Domestic tax below 30% | +0.12 per point (negative above) |
+| Debt above the inherited balance | +0.045 per 1%, capped at 1.2 |
+| Operating Great Project in the state | +0.6 |
+| Project under construction | +0.1 |
+| A crisis fires | −2% once, then −0.3 for 4 turns; an unresolved strike −0.2 every turn |
+
+- Growth from tax cuts and borrowing is extractive: it costs living conditions nationally (0.5 per % that turn).
+- Export rates rose to 0.03 (producer) and 0.016 (port).
+- Fixed state costs now follow output (`costIndex`). They are sticky downward, so a downturn opens a deficit.
+
+| Anchor route (`tests/routes/gdp.test.ts`) | GDP | Δ living conditions |
+|---|---|---|
+| Inherited | +6% | +2.7 |
+| Clinics and schools | +19% | +11.0 |
+| Min-max: Zharani loan, reserved export slots, lower taxes, high Planning, borrowing | +109% | −5.2 |
+| The same without borrowing | +71% | −0.4 |
+
+**Election refit.**
+- Growth rewards Lara only above a 6% "normal" growth. A shrinking economy still tilts votes to Lucas; it is no longer counted twice.
+- Weights: Lara's base −7, compass fit 1.1, coalition 1.25 per concession, submission tilt 0.5 per degree.
+- A public case only costs the −8 when Lara is implicated (corruption > 0).
+- **Capital Party run (author):** the PM base stays with the PM. Voters read Lara halfway toward the Capital Party's compass (`cpBlend` 0.5), with a −12 candidacy penalty. The invitation is reachable through the platform: private districts, revenue retention and the line-item veto.
+
+| Family | Reelected |
+|---|---|
+| Clinics/transfers + schools | 100% |
+| Coalition | 75% |
+| Inherited | 50% |
+| Hidden corruption | 50% |
+| Submission (loses to Solano) | 33% |
+| Planning cut + lower taxes | 25% |
+| Public scandal (wins only without a hearing) | 25% |
+| CV: ordinary / strong / after cuts | 0% / 50% / 0% |
+| CP: ordinary / strong | 0% / 50% |
+| Health, Education and Planning all cut, money unspent | 0% |
+
+**Loose ends fixed.**
+- "Wait for a berth" is no longer permanent. The port assigns one three turns later (`rail_export_berth_assigned`), and waiting ships fewer turns than registering.
+- Removed dead alternatives from conditions: `celia_privileged`, `civic_partner_request`, `opp_livia_constituency` and `mother_visits_promised` (including one Amanda line in p2-reform-vote that could never show).
+- **For you:** the readable `r8-katanai-military` can no longer appear, because "move her to the capital" left p3-celia-ill. Cut it or restore the choice.
+- `periphery_pressure` was fine: the content loader turns region tags into flags.
+
+**Balance.**
+- **Avros** was certain with the anti-corruption department. It now weighs the department 2 and suspicion 0.05, plus 1 per corruption point. A corrupt government gets caught; a clean one with a lukewarm department doesn't.
+- **The representation impasse** now fires only on contested outcomes: a redistribution passes, or Lessa's motion fails.
+- **Lessa's motion** passes with government support plus one Capital Party appeal (1 PT).
+
+Suite: 419 passed (plus the opt-in search); type-check clean.

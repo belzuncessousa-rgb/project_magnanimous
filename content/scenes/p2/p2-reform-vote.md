@@ -61,7 +61,6 @@ She has a new notebook. The first one is full.
    ↳ `[if: flag.promised_no_hunger]` > **Amanda Troes:** "January, Sugar Bay. 'Nobody in Mognagna will go hungry while I'm in office.'"
    ↳ `[if: flag.mother_visit_next_month && flag.mother_opening_visit == 'kept']` > **Amanda Troes:** "You told Celia you'd visit before the budget. We went up to Tamarin that afternoon."
    ↳ `[if: flag.mother_visit_next_month && flag.mother_opening_visit == 'missed']` > **Amanda Troes:** "You told Celia you'd visit before the budget. The budget went in before we made it to Tamarin."
-   ↳ `[if: flag.mother_visits_promised && !flag.mother_visit_next_month]` > **Amanda Troes:** "January, the first night. 'Every month, Mum.'"
    ↳ > **Amanda Troes:** "I'll read you the rest at the end of the year."
 3. **"Not tonight, Amanda."**
    ↳ She puts the notebook back in her bag.

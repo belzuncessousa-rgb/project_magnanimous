@@ -40,7 +40,9 @@ export const ELECTION_TUNING = {
   scandalPerCorruption: 3,
   scandalPublic: 8,
   /** standing for a party outside the PM base */
-  candidacy: { pm: 0, cv: -7, cp: -9 } as Record<string, number>,
+  candidacy: { pm: 0, cv: -7, cp: -12 } as Record<string, number>,
+  /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */
+  cpBlend: 0.5,
   /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
   cvBlend: 0.3,
   /** the CV candidacy penalty shrinks with Lara's national record (CoL gain and approval gain), up to cvReliefCap */
@@ -100,7 +102,9 @@ export function exposure(state: GameState): number {
 /** Ballot cost of exposed corruption; a case that reached a hearing adds the public-scandal penalty. */
 export function scandal(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
   const e = exposure(state);
-  return num(state.flags.corruption) * t.scandalPerCorruption * e + (e >= 1 ? t.scandalPublic : 0);
+  const corruption = num(state.flags.corruption);
+  // a public case only sinks a president it implicates: a clean Lara whose own department exposed Avros is not punished
+  return corruption * t.scandalPerCorruption * e + (e >= 1 && corruption > 0 ? t.scandalPublic : 0);
 }
 
 /**
@@ -160,7 +164,11 @@ export function regionScores(state: GameState, region: Region, t: ElectionTuning
   const f = state.flags;
   const fit = (compass: Compass | undefined) => -t.align * alignmentPenalty(compass ?? state.compass, region.compass, region.relevance);
   const runsCv = f.candidate === 'cv';
-  const laraCompass = runsCv && state.actors.cv?.compass ? blend(state.compass, state.actors.cv.compass, t.cvBlend) : state.compass;
+  const runsCp = f.candidate === 'cp';
+  // a party switch: voters read Lara partly through her new party's programme. On a CP run most of the PM stays with
+  // the PM (author, 2026-11-29), so she is judged halfway to the CP compass and pays the candidacy penalty for the lost base.
+  const laraCompass = runsCv && state.actors.cv?.compass ? blend(state.compass, state.actors.cv.compass, t.cvBlend)
+    : runsCp && state.actors.cp?.compass ? blend(state.compass, state.actors.cp.compass, t.cpBlend) : state.compass;
   const colGain = region.col - num(f['baseline.col.' + region.id] ?? region.col);
   const approvalGain = region.approval - num(f['baseline.approval.' + region.id] ?? region.approval);
   const campaign = num(f['campaign.' + region.id]);

@@ -130,7 +130,7 @@
     "scene": "p3-crisis-avros",
     "threshold": 9,
     "when": "chapter >= 3 && flag.anticorruption_formed",
-    "note": "Avros scandal. Only if Salgado's Anti-Corruption Department was funded (DECISIONS).",
+    "note": "Avros scandal. Only if Salgado's Anti-Corruption Department was funded (DECISIONS). Calibration (Claude 2026-11-29): the department weighs 2 and suspicion 0.05, so the case fires where the government is compromised (envelope, Corvel's file, amendments) or Salgado is loyal and well resourced; a clean term with a lukewarm department need not reach it. The government's own corruption adds 1 per point: the department finds what exists.",
     "signals": [
       {
         "at": 0.6,
@@ -140,11 +140,15 @@
     "pressure": [
       {
         "expr": "flag.initiative.anticorruption",
-        "weight": 4
+        "weight": 2
       },
       {
         "expr": "suspicion.avros",
-        "weight": 0.1
+        "weight": 0.05
+      },
+      {
+        "expr": "flag.corruption",
+        "weight": 1
       },
       {
         "expr": "loyalty.salgado",

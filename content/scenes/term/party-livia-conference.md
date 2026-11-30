@@ -4,7 +4,7 @@ title: "Livia's Conference"
 kind: briefing
 location: capital
 required: false
-when: "seats.opp > 0 && (flag.civic_pilot_operating || flag.civic_right_in_force || flag.initiative.coalition_office || flag.opp_livia_constituency)"
+when: "seats.opp > 0 && (flag.civic_pilot_operating || flag.civic_right_in_force || flag.initiative.coalition_office)"
 background: president-office
 portraits: [livia]
 chapter: 7
