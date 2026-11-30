@@ -17,7 +17,7 @@ import type { GameState } from '../core/types';
 
 export const GROWTH_TUNING = {
   trend: 0.6,
-  planning: { cut: -0.25, low: 0, regular: 0.3, high: 0.6 } as Record<string, number>,
+  planning: { cut: -0.25, low: 0, regular: 0.3, high: 0.45 } as Record<string, number>,
   health: { cut: -0.1, low: 0, regular: 0.05 } as Record<string, number>,
   education: { cut: -0.1, low: 0, regular: 0.1 } as Record<string, number>,
   /** % per turn per point of education gained in the region this term */
@@ -25,13 +25,15 @@ export const GROWTH_TUNING = {
   /** % per turn per point of stability above (or below) the region's start of term */
   stabilityGain: 0.03,
   /** % per turn per percentage point of domestic tax below the reference (negative above it) */
-  taxPerPoint: 0.12,
+  taxPerPoint: 0.09,
   taxReference: 0.3,
   /** % per turn per 1% of debt above the inherited balance, capped */
-  borrowing: 0.045,
-  borrowingCap: 1.2,
+  borrowing: 0.035,
+  borrowingCap: 1.0,
   /** % per turn in the region of an operating Great Project; and nationally while one is under construction */
-  projectOperating: 0.6,
+  projectOperating: 0.3,
+  /** % per turn nationally for each operating Great Project (supply chains, jobs): keeps a project in a small state worth building */
+  projectSpillover: 0.15,
   projectConstruction: 0.1,
   /** crisis shock (% once, national) and drag (% per turn for dragTurns turns) */
   crisisShock: 2,
@@ -102,13 +104,14 @@ export function growthTurn(state: GameState): void {
   if (f['growth.paused']) return;
   const { rate, extractive } = nationalGrowth(state);
   const operating = new Set<string>();
-  for (const round of [1, 2]) { const site = SITES[Number(f['project' + round + '_operating'])]; if (site) operating.add(site); }
+  let open = 0;
+  for (const round of [1, 2]) { const site = SITES[Number(f['project' + round + '_operating'])]; if (site) { operating.add(site); open++; } }
   for (const [id, r] of Object.entries(state.regions)) {
     const edu0 = baseline(state, 'education.' + id, r.education);
     const stab0 = baseline(state, 'stability.' + id, r.stability);
     const local = Math.max(0, r.education - edu0) * G.educationGain + (r.stability - stab0) * G.stabilityGain
       + (operating.has(id) ? G.projectOperating : 0);
-    scale(state, id, rate + local);
+    scale(state, id, rate + local + open * G.projectSpillover);
   }
   if (extractive > 0) applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: -G.extractiveCol * extractive });
   f['growth.turns'] = Number(f['growth.turns'] ?? 0) + 1;

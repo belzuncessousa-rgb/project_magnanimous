@@ -71,7 +71,8 @@ describe('Inherited department charges and deficits in the full term', () => {
   });
 
   it('an overspending route builds arrears instead of spending for free, and keeps its signed records', () => {
-    const route: Route = investmentRoute('rail', 'sign', 'water', 'sign', { deals: { term_budget: ceilings.large! }, budget: { first: { ...large } } });
+    // the hard-line answer to Marco keeps the 20 FC of palliatives in the treasury for the award
+    const route: Route = investmentRoute('rail', 'sign', 'water', 'sign', { deals: { term_budget: ceilings.large! }, budget: { first: { ...large } }, picks: { 'p3-marco': [/here's what i can do now/i, /what's in the budget/i] } });
     const obligations: number[] = [];
     const { game } = runRoute({
       ...route,

@@ -138,7 +138,7 @@ describe('Election calibration', () => {
 
 describe('Election calibration search (run with CALIBRATE=1)', () => {
   it.runIf(!!process.env.CALIBRATE)('coordinate search toward the targets', () => {
-    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, cvStrong: 0.55, cvCuts: 0.02, cp: 0.22, scandal: 0.05, hidden: 0.45, submission: 0.25 };
+    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, cvStrong: 0.55, cvCuts: 0.02, cp: 0.22, austerity: 0.25, scandal: 0.05, hidden: 0.45, submission: 0.25 };
     const loss = (t: ElectionTuning) => {
       const r = rates(t);
       const fit = Object.entries(targets).reduce((s, [k, v]) => s + (r[k] ? (r[k]!.wins / r[k]!.n - v) ** 2 : 0), 0);

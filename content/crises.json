@@ -14,19 +14,27 @@
     "pressure": [
       {
         "expr": "flag.periphery_pressure",
-        "weight": 3
+        "weight": 4.5
       },
       {
         "expr": "70 - col@ibicui",
         "weight": 0.3
       },
       {
-        "expr": "!flag.labor_compact",
+        "expr": "!flag.labor_compact && !flag.initiative.labor_compact",
         "weight": 3
+      },
+      {
+        "expr": "flag.initiative.labor_compact && !flag.labor_compact",
+        "weight": 1.5
       },
       {
         "expr": "!(flag.great_project == 6)",
         "weight": 2
+      },
+      {
+        "expr": "flag.project1_awarded == 6",
+        "weight": -1
       },
       {
         "expr": "flag.transfers_cut",
@@ -63,10 +71,6 @@
       {
         "expr": "flag.site_visits",
         "weight": -1
-      },
-      {
-        "expr": "flag.marco_deadline && !flag.labor_compact",
-        "weight": 1
       }
     ]
   },

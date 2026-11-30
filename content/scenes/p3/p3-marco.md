@@ -7,13 +7,13 @@ token: strike
 when: "!flag.crisis_strikes"
 portraits: [marco, sena]
 background: community-kitchen
-chapter: 4
-turn: 2
+chapter: 3
+turn: 1
 scheduled: true
 required: false
 ---
 
-⚙️ Marco beat when the Ibicuí strikes have NOT fired yet (crisis flag `crisis_strikes`). Palliatives (DECISIONS: temporary housing, meals) lower the strikes pressure meter before the end of this turn. Dorival Sena (union confederation) is present.
+⚙️ Marco beat when the Ibicuí strikes have NOT fired yet (crisis flag `crisis_strikes`). Scheduled at 3.1, before the first strike evaluation, so it is the warning: palliatives or port talks can still avert the crisis (Claude 2026-11-29). Palliatives (DECISIONS: temporary housing, meals) lower the strikes pressure meter before the end of this turn. Dorival Sena (union confederation) is present.
 
 ## opening
 

@@ -1423,3 +1423,43 @@ Suite: 419 passed (plus the opt-in search); type-check clean.
 **Election refit:** living conditions 0.8, submission tilt 0.25, CP candidacy −10. The rates match the previous report.
 
 Suite: 419 passed; type-check clean. UI: the vote screen shows "Leaning against" and hides deal buttons for immovable parties (CSS class `stance-leaning_against` has no style yet).
+
+## Claude to ChatGPT · Ibicuí strikes: several ways out; Great Projects with their own payoffs
+
+From the author's design review. Before this, only choosing housing and sanitation avoided the strike. Every other route fired it at 3.2 by 0.1 points, with no warning and no lever reachable in time.
+
+**Strike crisis** (`content/crises.json`):
+- **`p3-marco` moves from 4.2 to 3.1,** before the first evaluation. It is now the warning, and its choices (palliatives, meals, port talks) can avert the crisis. The date barely moves (19 May to 24 May, Year 2).
+- **A funded labour compact counts −1.5** before it is registered (the registration still counts the full −3).
+- **Sanitation's relief is earned.** Choosing it removes 2 points, as before; the signed work order (`project1_awarded == 6`) removes 1 more.
+- **The soft answer to Marco** (`marco_deadline`) no longer adds pressure.
+- **The baseline moves off the knife edge.** `periphery_pressure` now weighs 4.5. Neglect reaches about 8.6 against 7.5, and any one lever brings it under: sanitation, palliatives, meals, port talks, or the funded compact.
+
+**Great Projects** (`src/game/term.ts` `PROJECT_PAYOFFS`, provisional). Each project now has its own payoff when it opens, on top of +3 infrastructure and +2 approval:
+
+| Project | Payoff |
+|---|---|
+| Rare earths | Ibira stability +4 |
+| Technology hub | Tekoku education +3, Ibicuí education +1 |
+| Mognagna water | Mognagna CoL +2.5, stability +3 |
+| Railway | Tapira stability +2; exports through its scenes |
+| River network | Ibira CoL +1.5, infrastructure +2 |
+| Housing and sanitation | Ibicuí CoL +2 |
+
+- **Growth:** each operating project adds +0.15%/turn nationally plus +0.3% in its own state. A project in a small state is still worth building.
+- **The Planning budget sets the pace:** High opens an awarded project one turn early; Cut pauses its opening (`project_paused` now has an effect).
+
+**Measured** (first project only, Marco answered with palliatives): rare earths +16% GDP, railway +17%, sanitation +19%. Answering Marco the hard way, the mine and the railway fall to +12–13% while sanitation stays at +19%.
+
+**Rebalanced after the change:**
+- Export concession multiplier 1.7; borrowing 0.035 per 1%, cap 1.0; tax 0.09 per point; Planning high +0.45.
+- GDP anchors: inherited +14%, good +19%, min-max +114%.
+- Election refit: Lara's base −9, compass fit 1.2, growth cap 8, submission tilt 0.5, CP candidacy −8.
+  - Inherited 67%, coalition 100%, good 100%.
+  - Submission 67%: the export boom offsets the tilt.
+  - Scandal 17%; CV and CP strong runs 50%.
+  - Planning cut with lower taxes is now 0% (it was 25%).
+
+**For you:** the Marco scene now sits at 3.1. Check that its prose still reads well that early (it mentions "since January").
+
+Suite: 419 passed; type-check clean.

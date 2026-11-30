@@ -143,7 +143,8 @@
             "p2-site-taua",
             "p2-site-rail",
             "p2-site-tamarin",
-            "term-results"
+            "term-results",
+            "p3-marco"
           ]
         },
         {
@@ -214,7 +215,6 @@
           "date": "19 May · Year 2",
           "scenes": [
             "p3-tax-reform",
-            "p3-marco",
             "p3-celia-ill"
           ],
           "news": [

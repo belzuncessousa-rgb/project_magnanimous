@@ -145,7 +145,18 @@ export function advanceTermRecords(state: GameState): void {
   const sites = [null, 'ibira', 'tekoku', 'mognagna', 'tapira', 'ibira', 'ibicui'];
   for (const round of [1, 2]) {
     const project = 'project' + round;
+    // the Planning budget sets the pace: a high tier opens an awarded project one turn early, a cut tier pauses the works
+    if (flags[project + '_awarded'] && !flags[project + '_operating'] && flags['budget.planning'] === 'high' &&
+        flags[project + '_due'] === state.turnIndex + 1 && !flags[project + '_accelerated']) {
+      flags[project + '_accelerated'] = true;
+      flags[project + '_due'] = state.turnIndex;
+    }
     if (flags[project + '_due'] !== state.turnIndex) continue;
+    if (flags[project + '_awarded'] && flags['budget.planning'] === 'cut') {
+      flags[project + '_due'] = state.turnIndex + 1;
+      flags.project_paused = true;
+      continue;
+    }
     if (round === 1 && flags.project_delayed && !flags[project + '_schedule_revised']) {
       flags[project + '_schedule_revised'] = true;
       flags[project + '_due'] = state.turnIndex + 2;
@@ -158,8 +169,20 @@ export function advanceTermRecords(state: GameState): void {
     if (id === 6) flags.luz_works_resumed = true;
     applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: 3 });
     applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: 2 });
+    for (const e of PROJECT_PAYOFFS[id] ?? []) applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta: e.delta });
   }
 }
+
+/** What each Great Project gives its region on opening, beyond infrastructure and approval (PROVISIONAL, Claude 2026-11-29).
+ *  Growth comes separately (src/game/growth.ts projectOperating, and the railway's export scenes). */
+export const PROJECT_PAYOFFS: Record<number, { region: string; index: 'col' | 'stability' | 'education' | 'infrastructure'; delta: number }[]> = {
+  1: [{ region: 'ibira', index: 'stability', delta: 4 }],                                         // rare earths: jobs and order
+  2: [{ region: 'tekoku', index: 'education', delta: 3 }, { region: 'ibicui', index: 'education', delta: 1 }], // technology hub
+  3: [{ region: 'mognagna', index: 'col', delta: 2.5 }, { region: 'mognagna', index: 'stability', delta: 3 }], // water
+  4: [{ region: 'tapira', index: 'stability', delta: 2 }],                                        // railway (exports via scenes)
+  5: [{ region: 'ibira', index: 'col', delta: 1.5 }, { region: 'ibira', index: 'infrastructure', delta: 2 }],   // river network
+  6: [{ region: 'ibicui', index: 'col', delta: 2 }],                                             // housing and sanitation
+};
 
 export function resolveElection(state: GameState): void {
   if (state.flags.election_winner) return;

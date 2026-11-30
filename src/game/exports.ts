@@ -19,7 +19,7 @@ export const EXPORT_TUNING = {
   /** per-turn output growth while shipping (fraction) */
   producerRate: 0.03,
   portRate: 0.016,
-  concessionMultiplier: 2,
+  concessionMultiplier: 1.7,
   /** per-turn national cost while concession terms are retained */
   concessionCol: -0.5,
   concessionApproval: -0.5,

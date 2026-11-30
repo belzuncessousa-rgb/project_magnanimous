@@ -16,12 +16,12 @@ import { AXES } from '../core/tuning';
 export const ELECTION_TUNING = {
   base: 30,
   /** Lara's base relative to the rivals' */
-  laraOffset: -7,
+  laraOffset: -9,
   /** each rival's party machine, relative to the shared base (0 = compass fit alone decides) */
   lucasOffset: 2,
   solanoOffset: 0,
   /** points lost per unit of compass penalty (penalty ranges ~3–25); rivals get their own votes in every state */
-  align: 1.1,
+  align: 1.2,
   /** points per CoL point gained in the state since the start of the term, capped */
   col: 0.8,
   colCap: 6,
@@ -30,7 +30,7 @@ export const ELECTION_TUNING = {
   approvalCap: 6,
   /** points per percent of national output growth over the term (voters reward a growing economy), capped */
   economy: 0.3,
-  economyCap: 5,
+  economyCap: 8,
   /** the growth voters take for granted (%, src/game/growth.ts): only growth above it rewards Lara (a shrinking economy tilts to Lucas) */
   economyReference: 6,
   /** points per coalition concession or partnership (see coalitionCount), capped at coalitionMax concessions */
@@ -40,7 +40,7 @@ export const ELECTION_TUNING = {
   scandalPerCorruption: 3,
   scandalPublic: 8,
   /** standing for a party outside the PM base */
-  candidacy: { pm: 0, cv: -7, cp: -10 } as Record<string, number>,
+  candidacy: { pm: 0, cv: -7, cp: -8 } as Record<string, number>,
   /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */
   cpBlend: 0.5,
   /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
@@ -59,7 +59,7 @@ export const ELECTION_TUNING = {
   tiltArrears: 0.08,
   tiltSocial: 1.5,
   /** per degree of submission to the great powers (see submission) */
-  tiltForeign: 0.25,
+  tiltForeign: 0.5,
   tiltCap: 4,
   /** compass drift per turn: fraction of the gap closed per CoL point gained (or lost) that turn */
   drift: 0.06,
