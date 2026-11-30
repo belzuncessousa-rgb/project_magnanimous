@@ -61,7 +61,7 @@ function sample(): { family: Family; name: string; route: Route }[] {
   // Capital Party candidacies: the invitation opens on the platform (private districts, revenue retention, line-item veto)
   const cpPlatform = {
     'p3-tax-reform': [/here's what we'll propose/i, tax.lower], 'term-budget-bargain': [/leave the requests with the benches/i],
-    'term-pec-draft': [/keep the current distribution/i, /take up local powers/i, /retain more receipts/i, /take up presidential powers/i, /allow a veto on separable lines/i, /file this draft/i],
+    'term-pec-draft': [/keep the current distribution/i, /take up state finance/i, /retain more receipts/i, /take up the veto/i, /allow a veto on separable lines/i, /file this draft/i],
     'term-pec-vote': [/call the vote/i], 'term-nomination': [/capital party/i, /file the capital party/i],
     'term-campaign': stand['term-campaign'], 'p2-pryce': stand['p2-pryce'], 'p2-fund-mission': stand['p2-fund-mission'],
   };

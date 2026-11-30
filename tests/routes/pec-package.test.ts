@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
 import { tekokuRoute } from './builders';
+import {
+  cheapest, draftPicks, measure, OUTCOMES, packagesOf, pec, stateAt, withPackage, type Outcome, type OutcomeSummary, type Package,
+} from './pec-space';
 import type { GameState } from '../../src/core/types';
 import type { Bill } from '../../src/content/schema';
 import { Game } from '../../src/game/game';
@@ -14,35 +17,6 @@ import { crisisPressure } from '../../src/core/crisis';
 
 // Permanent checks for the constitutional package (docs/story/arcs/mechanics-pec.md, "Review of merged proposal,
 // draft 1", as adopted by _MERGED-PROPOSAL.md section A), in the order the rules were built.
-
-export const pec = content.bills.find(b => b.id === 'term_pec')!;
-
-/** A package as the draft flags the scenes write (see the note on `term_pec` in content/bills.json). */
-export interface Package {
-  seats?: 'equal' | 'output' | 'population';
-  count?: boolean;
-  authority?: 'shared' | 'state';
-  finance?: 'retention' | 'equalization';
-  veto?: 'line_item' | 'restricted';
-  decrees?: 'review' | 'restricted';
-  immunity?: 'senate' | 'president' | 'both';
-  service?: 'merit';
-}
-
-export function withPackage(state: GameState, p: Package): GameState {
-  const s: GameState = JSON.parse(JSON.stringify(state));
-  for (const key of Object.keys(s.flags)) if (/^pec_/.test(key)) delete s.flags[key];
-  s.flags.pec_representation = p.seats ?? 'equal';
-  if (p.count) s.flags.pec_electoral_proposed = true;
-  if (p.authority) s.flags.pec_authority = p.authority;
-  if (p.finance) s.flags.pec_finance = p.finance;
-  if (p.veto) s.flags.pec_veto = p.veto;
-  if (p.decrees) s.flags.pec_emergency = p.decrees;
-  if (p.immunity) s.flags.pec_immunity = p.immunity;
-  if (p.service) s.flags.pec_service = p.service;
-  s.flags.pec_ready = true;
-  return s;
-}
 
 const fresh = () => Game.newGame(content).state;
 
@@ -731,5 +705,357 @@ describe('Exits: the vote screen of the package', () => {
     expect(game.state.flags.pec_draft_returned).toBe(true);
     expect(game.state.flags.pec_redraft).toBeUndefined();
     expect(game.state.flags['vote.term_pec']).toMatch(/passed|failed/);
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ the negotiation, played
+
+const call = tekokuRoute('equal', false, 'call');
+/** The state the vote screen reads at the 4.1 sitting, with the Alliance's clause promised at 3.3 or not. */
+const sitting = {
+  plain: stateAt('term-pec-vote', { ...call, until: 4.1, picks: { ...call.picks, ...draftPicks({}) } }),
+  merit: stateAt('term-pec-vote', { ...call, until: 4.1, picks: { ...call.picks, ...draftPicks({ service: 'merit' }) } }),
+};
+const sittingFor = (pkg: Package) => (pkg.service ? sitting.merit : sitting.plain);
+const space = Object.fromEntries(OUTCOMES.map(outcome => [outcome, measure(sitting.plain, outcome, sittingFor)])) as Record<Outcome, OutcomeSummary>;
+
+/** Plays a package through the real scenes to the end of the 4.1 turn. */
+function sit(pkg: Package, deals: Record<string, string>) {
+  return runRoute({ ...call, until: 4.1, picks: { ...call.picks, ...draftPicks(pkg) }, deals: { term_pec: deals } });
+}
+
+describe('The package space, measured on an ordinary route at the 4.1 sitting', () => {
+  it('prints the summary table; every outcome is reachable, equal seats is the cheapest, no seat change is free', () => {
+    const name = { equal: 'equal seats', output: 'seats by GDP', population: 'seats by population', count: 'one vote per state' };
+    const lines = ['| Outcome | packages | pass with no deal | passable with what Lara holds | cheapest | ceiling |', '|---|---|---|---|---|---|'];
+    for (const outcome of OUTCOMES) {
+      const m = space[outcome];
+      const c = m.cheapest;
+      const filed = c ? Object.entries(c.pkg).filter(([key, value]) => value && key !== 'seats' && key !== 'count').map(([key, value]) => `${key} ${value}`).join(', ') || 'no other clause' : '';
+      const price = c ? (c.carried.cost === 0 ? 'free' : `${c.carried.price.IPI ?? 0} IPI, ${c.carried.price.PT ?? 0} PT (${Object.entries(c.carried.deals).map(([party, deal]) => `${party} ${deal}`).join(', ')})`) : '';
+      lines.push(`| ${name[outcome]} | ${m.packages} | ${m.free} | ${m.passable} | ${c ? `${price}: ${filed}` : 'none'} | ${m.ceiling} |`);
+    }
+    console.log(`resources at the sitting: IPI ${sitting.plain.resources.IPI}, PT ${sitting.plain.resources.PT}\n` + lines.join('\n'));
+    for (const outcome of OUTCOMES) {
+      expect(space[outcome].packages, outcome).toBe(648);
+      expect(space[outcome].passable, outcome).toBeGreaterThan(0);
+      expect(space[outcome].passable, outcome).toBeLessThanOrEqual(648);
+      expect(space[outcome].ceiling, outcome).toBeGreaterThanOrEqual(60);
+    }
+    // no outcome is free for a seat change, nor for the count
+    for (const outcome of ['output', 'population', 'count'] as const) {
+      expect(space[outcome].free, outcome).toBe(0);
+      expect(space[outcome].cheapest!.carried.cost, outcome).toBeGreaterThan(0);
+      // and none is so easy that every text passes
+      expect(space[outcome].passable, outcome).toBeLessThan(space.equal.passable);
+    }
+    // equal seats is the cheapest outcome
+    expect(space.equal.free).toBeGreaterThan(0);
+    for (const outcome of ['output', 'population', 'count'] as const) {
+      expect(space.equal.cheapest!.carried.cost).toBeLessThan(space[outcome].cheapest!.carried.cost);
+    }
+    // but equal seats is not automatic either: some equal-seats texts need a deal
+    expect(space.equal.free).toBeLessThan(space.equal.packages);
+  });
+
+  it.each(['equal', 'output', 'population'] as const)('%s: the cheapest text passes through the real scenes with its deals', outcome => {
+    const { pkg, carried } = space[outcome].cheapest!;
+    const { game, warnings } = sit(pkg, carried.deals);
+    expect(warnings.filter(w => /term-pec/.test(w))).toEqual([]);
+    const flags = game.state.flags;
+    expect(flags.pec_representation).toBe(pkg.seats);
+    expect(flags['vote.term_pec']).toBe('passed');
+    expect(Number(flags['vote.term_pec.margin']) + 50).toBe(carried.yes);
+    // commencement at the start of the next turn
+    expect(flags['constitution.representation']).toBe(pkg.seats);
+    expect(totalSeats(game.state)).toBe(100);
+    for (const party of Object.keys(carried.deals)) expect(flags['bench_debt.' + party], party).toBeDefined();
+  });
+
+  it.each(['output', 'population'] as const)('%s: the same text fails by another route (no deals, or the wrong bench)', outcome => {
+    const { pkg, carried } = space[outcome].cheapest!;
+    const bare = sit(pkg, {}).game.state.flags;
+    expect(bare['vote.term_pec']).toBe('failed');
+    expect(bare['constitution.representation']).toBeUndefined();
+    expect(bare.pec_passed).toBeUndefined();
+    // asking the benches the text's own red lines fix in place buys nothing
+    const fixed = Object.fromEntries(immovableParties(withPackage(sitting.plain, pkg), pec).map(party => [party, 'favours']));
+    const wasted = sit(pkg, fixed);
+    expect(wasted.game.state.flags['vote.term_pec']).toBe('failed');
+    expect(wasted.warnings.join('\n')).toMatch(/no deal 'favours' for opp on term_pec/);
+    expect(Object.keys(carried.deals).length).toBeGreaterThan(0);
+  });
+
+  it('equal seats: an easy text passes with no deal, and a loaded one fails without them', () => {
+    const easy = packagesOf('equal').find(pkg => cheapest(withPackage(sittingFor(pkg), pkg))?.cost === 0)!;
+    expect(sit(easy, {}).game.state.flags['vote.term_pec']).toBe('passed');
+    const loaded = packagesOf('equal').find(pkg => (cheapest(withPackage(sittingFor(pkg), pkg))?.cost ?? 0) > 0)!;
+    const carried = cheapest(withPackage(sittingFor(loaded), loaded))!;
+    expect(sit(loaded, {}).game.state.flags['vote.term_pec']).toBe('failed');
+    expect(sit(loaded, carried.deals).game.state.flags['vote.term_pec']).toBe('passed');
+  });
+
+  it('one vote per state is not on the drafting table at 4.1', () => {
+    const game = Game.newGame(content);
+    game.state.flags.crisis_impasse = true;
+    game.state.flags.ca_terms = 'merit';
+    const { offered } = listen(game, 'term-pec-draft', /keep the current distribution|file this draft/i);
+    expect(offered.join('\n')).not.toMatch(/presidential vote|vote for each state|equal state votes/i);
+    expect(game.state.flags.pec_electoral_proposed).toBeUndefined();
+    expect(offered.join('\n')).toMatch(/selection rule/i);
+  });
+
+  it('every area of the drafting table can be set back to the current rule', () => {
+    const game = Game.newGame(content);
+    Object.assign(game.state.flags, withPackage(game.state, { authority: 'state', finance: 'retention', veto: 'line_item', decrees: 'review', immunity: 'senate', service: 'merit' }).flags, { ca_terms: 'merit' });
+    expect(filedClauses(game.state, pec)).toHaveLength(6);
+    const runner = game.startScene('term-pec-draft');
+    const areas = [/take up local powers/i, /take up state finance/i, /take up the veto/i, /take up temporary orders/i, /take up immunity/i, /take up the alliance's selection rule/i];
+    let hubs = 0;
+    for (let step = 0; step < 500; step++) {
+      const item = runner.next();
+      if (item.type === 'end') break;
+      if (item.type !== 'choices') continue;
+      const labels = item.options.map(option => option.choice.label);
+      // locked options are hidden, never greyed
+      expect(item.options.every(option => !option.locked), labels.join(' | ')).toBe(true);
+      const pick = (re: RegExp) => runner.choose(item.options.find(option => re.test(option.choice.label))!.index);
+      if (labels.some(label => /keep the current distribution/i.test(label))) pick(/keep the current distribution/i);
+      else if (labels.some(label => /keep the current rule/i.test(label))) { hubs++; pick(/keep the current rule/i); }
+      else if (areas.length) pick(areas.shift()!);
+      else pick(/file this draft/i);
+    }
+    expect(hubs).toBe(6);
+    expect(filedClauses(game.state, pec)).toHaveLength(0);
+    expect(game.state.flags.pec_ready).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ the second reading
+
+/** A status-quo text defeated at 4.1 on a route that refused the port terms: the impasse fires and is waited out. */
+const afterImpasse: Route = (() => {
+  const base = tekokuRoute('equal', false, 'call', { deal: 'refuse' });
+  return { ...base, picks: { ...base.picks, 'party-ca-terms': [/selection rule goes in/i], 'p3-crisis-impasse': [/hear the situation/i, /wait them out/i] } };
+})();
+const COUNT_TEXT = [/open the government's text/i, /consider one presidential vote/i, /include one presidential vote/i,
+  /take up the alliance's selection rule/i, /include the selection rule/i, /take up local powers/i, /let states administer/i, /call the vote on this text/i];
+
+describe('The second reading (5.2, hosted in term-lessa-return)', () => {
+  it('one vote per state after the impasse: passes by an affordable route, fails by another, and changes the count', () => {
+    const picks = { ...afterImpasse.picks, 'term-lessa-return': COUNT_TEXT };
+    const open = stateAt('term-lessa-return', { ...afterImpasse, until: 5.2, picks: { ...afterImpasse.picks } });
+    expect(open.flags.crisis_impasse).toBe(true);
+    expect(open.chapter + open.turn / 10).toBe(5.2);
+    const filed = withPackage(open, { seats: 'equal', count: true, authority: 'state', service: 'merit' });
+    for (const key of ['pec_veto', 'pec_emergency', 'pec_immunity', 'pec_finance']) if (open.flags[key] !== undefined) filed.flags[key] = open.flags[key]!;
+    const carried = cheapest(filed);
+    expect(carried, 'no affordable route to one vote per state at 5.2').not.toBeNull();
+    expect(carried!.cost).toBeGreaterThan(0);
+    console.log(`one vote per state at the second reading: ${carried!.yes} yes with ${JSON.stringify(carried!.deals)} (IPI ${carried!.price.IPI}, PT ${carried!.price.PT}); Lara holds IPI ${open.resources.IPI}, PT ${open.resources.PT}`);
+
+    const won = runRoute({ ...afterImpasse, until: 5.3, picks: { ...picks, 'term-lessa-return': [...COUNT_TEXT] }, deals: { term_pec: carried!.deals }, hear: /Lucas Belzens|Vando Trembolo|Livia Harvan: (Tekoku is Solano|One vote for each state)/ });
+    const flags = won.game.state.flags;
+    expect(flags['vote.term_pec']).toBe('passed');
+    expect(Number(flags['vote.term_pec.margin']) + 50).toBe(carried!.yes);
+    expect(flags.pec_passed).toBe(true);
+    expect(flags.pec_electoral_effective).toBe(true);
+    expect(flags['constitution.representation']).toBe('equal');
+    expect(flags['constitution.service']).toBe('merit');
+    expect(flags.lessa_second_sitting_closed).toBe('voted');
+    // Livia's read comes first, then the Capital Party in person, Lucas with his red line
+    const heard = won.steps.find(step => step.scene === 'term-lessa-return')!.heard.join('\n');
+    expect(heard).toMatch(/Livia Harvan: One vote for each state/);
+    expect(heard).toMatch(/Livia Harvan: Tekoku is Solano/);
+    expect(heard).toMatch(/Lucas Belzens: .*I will say it to you myself/);
+    expect(heard).toMatch(/Vando Trembolo/);
+
+    const lost = runRoute({ ...afterImpasse, until: 5.3, picks: { ...picks, 'term-lessa-return': [...COUNT_TEXT] } }).game.state.flags;
+    expect(lost['vote.term_pec']).toBe('failed');
+    expect(lost.pec_passed).toBeUndefined();
+    expect(lost.pec_electoral_effective).not.toBe(true);
+  });
+
+  it('the red lines on the count hold at the second reading', () => {
+    const open = stateAt('term-lessa-return', { ...afterImpasse, until: 5.2 });
+    const filed = withPackage(open, { seats: 'equal', count: true, service: 'merit' });
+    filed.resources.IPI = 20; filed.resources.PT = 20;
+    redLineHolds(pec, filed, 'opp', 'the presidential count');
+    redLineHolds(pec, filed, 'cp', 'one vote per state');
+    // the Civic Alliance objects strongly but is not fixed: it can be asked
+    expect(whipOptions(pec, 'ca', filed).length).toBeGreaterThan(0);
+  });
+
+  it('deferral leads to the second reading, where the held text can pass and take effect', () => {
+    const base = tekokuRoute('equal', true, 'call');
+    const held: Route = { ...base, picks: { ...base.picks, 'term-pec-vote': [/hold the package/i] } };
+    const open = stateAt('term-lessa-return', { ...held, until: 5.2 });
+    expect(open.flags.pec_deferred).toBe(true);
+    expect(open.flags['vote.term_pec']).toBeUndefined();
+    const carried = cheapest(withPackage(open, { seats: 'equal', authority: 'state' }));
+    expect(carried).not.toBeNull();
+
+    const { game, played, steps } = runRoute({ ...held, until: 5.3, picks: { ...held.picks, 'term-lessa-return': [/open the government's text/i, /call the vote on this text/i] }, deals: { term_pec: carried!.deals } });
+    expect(played).toContain('term-lessa-return');
+    expect(steps.find(step => step.scene === 'term-lessa-return')!.at).toBe('5.2');
+    const flags = game.state.flags;
+    expect(flags['vote.term_pec']).toBe('passed');
+    expect(flags.pec_passed).toBe(true);
+    expect(flags['constitution.authority']).toBe('state');
+    expect(flags['constitution.representation']).toBe('equal');
+    // without the crisis, one vote per state is not on the paper
+    expect(open.flags.crisis_impasse).toBeUndefined();
+    const table = Game.fromState(content, JSON.parse(JSON.stringify(open))).startScene('term-lessa-return');
+    const labels: string[][] = [];
+    for (let step = 0; step < 50 && labels.length < 2; step++) {
+      const item = table.next();
+      if (item.type !== 'choices') continue;
+      labels.push(item.options.map(option => option.choice.label));
+      if (labels.length === 1) table.choose(item.options.find(option => /open the government's text/i.test(option.choice.label))!.index);
+    }
+    expect(labels[1]!.join('\n')).toMatch(/call the vote on this text/i);
+    expect(labels[1]!.join('\n')).not.toMatch(/presidential vote/i);
+  });
+
+  it('is not offered once a package has passed, and a route that never reopened the question does not see it', () => {
+    const passedAt41 = runRoute({ ...tekokuRoute('equal', true, 'call'), until: 5.3 });
+    expect(passedAt41.game.state.flags.pec_passed).toBe(true);
+    expect(passedAt41.played).not.toContain('term-lessa-return');
+    expect(passedAt41.missed).not.toContain('term-lessa-return');
+  });
+
+  it('the file can be left closed: the sitting lapses and nothing takes effect', () => {
+    const { game, played } = runRoute({ ...afterImpasse, until: 5.3, picks: { ...afterImpasse.picks, 'term-lessa-return': [/leave the file closed/i] } });
+    expect(played).toContain('term-lessa-return');
+    expect(game.state.flags.pec_second_lapsed).toBe(true);
+    expect(game.state.flags.lessa_second_sitting_closed).toBe('lapsed');
+    expect(game.state.flags.pec_passed).toBeUndefined();
+  });
+
+  it('"Back to the draft" at the second reading replays the sitting once', () => {
+    // the one return of the term is still unused when no package went to the floor at 4.1 (the text was held)
+    const base = tekokuRoute('equal', true, 'call');
+    const { game, steps } = runRoute({ ...base, until: 5.2, redraft: true, picks: { ...base.picks, 'term-pec-vote': [/hold the package/i], 'term-lessa-return': [/open the government's text/i, /call the vote on this text/i, /open the government's text/i, /call the vote on this text/i] } });
+    expect(steps.filter(step => step.scene === 'term-lessa-return')).toHaveLength(2);
+    expect(game.state.flags.pec_draft_returned).toBe(true);
+    expect(game.state.flags.lessa_second_sitting_closed).toBe('voted');
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ scenes and calendar
+
+describe('Scenes of the constitutional package', () => {
+  const slot = (id: string) => content.chapters.flatMap(c => c.turns.filter(t => t.scenes.includes(id)).map(t => `${c.id}.${t.turn}`));
+
+  it('the new scenes are in the calendar at their slots, and nothing in the content warns', () => {
+    expect(slot('party-ca-terms')).toEqual(['3.3']);
+    expect(slot('term-constitution-commencement')).toEqual(['5.1']);
+    expect(slot('term-lessa-return')).toEqual(['5.2']);
+    expect(content.warnings).toEqual([]);
+  });
+
+  it("party-ca-terms plays once on every route while the Alliance holds seats, and writes the Alliance's price", () => {
+    const { game, played, steps } = runRoute({ until: 3.3, hear: /donations to churches/ });
+    expect(played.filter(id => id === 'party-ca-terms')).toHaveLength(1);
+    expect(game.state.flags.ca_terms).toBe('none');
+    expect(steps.find(step => step.scene === 'party-ca-terms')!.heard.join('\n')).toMatch(/At a later sitting the Alliance will file a clause/);
+    const required = Game.newGame(content);
+    expect(required.isRequired(required.scene('party-ca-terms')!)).toBe(true);
+    // without Alliance senators the scene has nobody to send
+    const none = runRoute({ until: 3.3, setup: g => { g.state.actors.ca!.seats = 0; } });
+    expect(none.played).not.toContain('party-ca-terms');
+    expect(none.missed).not.toContain('party-ca-terms');
+  });
+
+  it.each([
+    [/selection rule goes in/i, 'merit'], [/education commitment/i, 'education'], [/makes no promise today/i, 'none'],
+  ] as const)('the three answers to the Alliance (%s)', (pick, value) => {
+    const game = Game.newGame(content);
+    game.state.resources.IPI = 2;
+    listen(game, 'party-ca-terms', pick);
+    expect(game.state.flags.ca_terms).toBe(value);
+  });
+
+  it('the bench round: the Capital Party sits in person and Lara\'s answer to Lucas becomes his charge', () => {
+    for (const [pick, charge, popularity] of [[/retention goes in/i, 'none', -1], [/cannot give up those receipts/i, 'taxes', 1], [/won't redraw the senate/i, 'seats', 1], [/presidential count may have to change/i, 'count', 1]] as const) {
+      const game = Game.newGame(content);
+      game.state.flags.reform_stance = 1;
+      const runner = game.startScene('p2-reform-push');
+      const heard: string[] = [];
+      for (let step = 0; step < 500; step++) {
+        const item = runner.next();
+        if (item.type === 'prose') heard.push(`${item.prose.speaker ?? ''}: ${item.prose.text}`);
+        if (item.type === 'end') break;
+        if (item.type !== 'choices') continue;
+        const options = item.options;
+        const chosen = options.find(option => pick.test(option.choice.label)) ?? options.find(option => /the government opposes it/i.test(option.choice.label)) ?? options[0]!;
+        runner.choose(chosen.index);
+      }
+      const text = heard.join('\n');
+      expect(game.state.flags['rival.lucas.charge']).toBe(charge);
+      expect(game.state.flags['popularity.cp']).toBe(popularity);
+      // the split of the Capital Party, in their own mouths
+      expect(text).toMatch(/Lucas Belzens: .*By population Ibicuí gains fifteen/);
+      expect(text).toMatch(/Vando Trembolo: .*By population I do not/);
+      expect(text).toMatch(/Lucas Belzens: .*I will not sign that/);
+      expect(text).toMatch(/Vando Trembolo: .*states keep more of what they raise/);
+      // Mertens carries the Front's red line in its own words; Livia names Trembolo of Tapira
+      expect(text).toMatch(/The Front will not sign a text that puts Tekoku behind Mognagna/);
+      expect(text).toMatch(/Governor Trembolo of Tapira/);
+      // the 1.2 reply stays where it was written, and the 4.1 position reads it
+      expect(game.state.flags.reform_stance).toBe(1);
+      expect(game.state.flags.reform_position).toBe(3);
+      expect(text).toMatch(/Augusta Lessa: .*In January you were open/);
+    }
+    const scene = Game.newGame(content).scene('p2-reform-push')!;
+    expect(scene.meta.portraits).toEqual(expect.arrayContaining(['belzens', 'vando']));
+    expect(Game.newGame(content).scene('term-lessa-return')!.meta.portraits).toEqual(expect.arrayContaining(['belzens', 'vando']));
+  });
+
+  it.each([
+    ['population', /Arturo Trembolo: /, /Marcia Gaciarez/],
+    ['output', /Marcia Gaciarez: .*four senators/, /Arturo Trembolo/],
+  ] as const)('commencement by %s: the right governor is on the telephone and the safeguard is the one choice', (schedule, on, off) => {
+    for (const [pick, safeguard] of [[/write transfer safeguards/i, true], [/apply the schedule as written/i, false]] as const) {
+      const game = Game.newGame(content);
+      game.state.flags.pec_passed = true;
+      game.state.flags['constitution.representation'] = schedule;
+      game.state.resources.IPI = 2;
+      const { heard } = listen(game, 'term-constitution-commencement', pick);
+      expect(heard).toMatch(on);
+      expect(heard).not.toMatch(off);
+      expect(game.state.flags.transfer_safeguard).toBe(safeguard);
+    }
+  });
+
+  it('commencement plays only when its gate holds', () => {
+    const game = Game.newGame(content);
+    game.state.chapter = 5; game.state.turn = 1;
+    const scene = game.scene('term-constitution-commencement')!;
+    expect(game.isAvailable(scene)).toBe(false);
+    expect(game.isRequired(scene)).toBe(false);
+    game.state.flags.pec_withdrawn = true;
+    expect(game.isAvailable(scene)).toBe(true);
+    const { heard } = listen(game, 'term-constitution-commencement', /thank the clerk/i);
+    expect(heard).toMatch(/Nothing has been registered/);
+  });
+
+  it('late lines read the enacted rules', () => {
+    const lines = (id: string, flags: Record<string, unknown>, pick: RegExp) => {
+      const game = Game.newGame(content);
+      Object.assign(game.state.flags, flags);
+      return listen(game, id, pick);
+    };
+    expect(lines('term-election', { candidate: 'pm', pec_electoral_effective: true }, /wait for the return/i).heard).toMatch(/counts states, not votes/);
+    expect(lines('term-election', { candidate: 'pm' }, /wait for the return/i).heard).not.toMatch(/counts states/);
+    // the Capital Party's invitation reads the enacted veto, not the draft
+    const invited = (flags: Record<string, unknown>) => {
+      const game = Game.newGame(content);
+      game.state.actors.cp!.loyalty = 6;
+      Object.assign(game.state.flags, flags);
+      return listen(game, 'term-nomination', /seek the popular movement/i).offered.join('\n');
+    };
+    expect(invited({ pec_veto: 'line_item' })).not.toMatch(/capital party invitation/i);
+    expect(invited({ 'constitution.veto': 'line_item' })).toMatch(/capital party invitation/i);
   });
 });

@@ -137,6 +137,17 @@ player spend IPI/FC/PT on whip deals per party (OPP prices per GDD: small=IPI, m
 high=FC + ministry promise), then resolves. Result flag `vote.<bill-id> = passed|watered|failed`, and
 `vote.<bill-id>.margin` = yes seats − 50.
 
+Constitutional texts (`term_pec`, `term_lessa`, `term_lessa_return`, the Tekoku bills) need sixty yes votes and
+follow three more rules (`CONSTITUTIONAL` in src/game/politics.ts): favours on at most two benches per vote, each
+bench's opinion of Lara added to its position (0.03 a point, capped at 0.15), and red lines.
+- `red: { <party>: "<reason>" }` on a bill fixes that bench against the whole text. No deal is offered to it and the
+  vote screen row reads "Against: <reason>".
+- `clauses: { <area>: { flag: "<draft flag>", alternatives: { <id>: { label, value?, positions: { <party>: delta |
+  { red: "<reason>" } } } } } }` is the clause table of the constitutional package. The first alternative of an area
+  is the current rule. A scene files an alternative by writing the area's draft flag (`value` defaults to the
+  alternative id); the filed alternative moves each bench by its delta or fixes it with a red line. The vote screen
+  lists the filed clauses (`label`, one line each) and offers "Back to the draft" once in the term.
+
 ### Crises
 `content/crises.json`: `[{ id, scene, threshold, from_chapter?, signals: [{ at, readable }], pressure: [{ expr, weight }] }]`
 — pressure is recomputed each turn update as Σ weight·value(expr); crossing `threshold` makes `scene` available

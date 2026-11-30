@@ -108,25 +108,38 @@ describe('Route review walks', () => {
     expect(steps.filter(s => /^term-award-/.test(s.scene) && s.changes.some(c => c.startsWith('FC:'))).length).toBe(2);
   });
 
-  it('4. the representation bargain: one vote per state does not pass at 4.1', () => {
-    const { game } = walk('W4 representation bargain', {
+  it('4. the representation bargain changes election night', () => {
+    // One vote per state moved to the second reading (5.2): it is offered only after the impasse. Lara promises the
+    // Civic Alliance its selection rule at 3.3, lets the rules stand at 4.1, waits out the blocked Senate, and files
+    // the count beside equal seats, state authority and the Alliance's clause at the second reading.
+    const { game, played, steps } = walk('W4 representation bargain', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
-      deals: { term_pec: { pm: 'appeal', cp: 'appeal', fff: 'appeal', cv: 'appeal', independents: 'swing' } },
+      deals: { term_pec: { pm: 'favours', ca: 'favours', cv: 'appeal', nf: 'appeal', fff: 'appeal', independents: 'swing' } },
       picks: {
-        'term-pec-draft': [/keep the current distribution/i, /consider an equal vote for each state/i, /include equal state votes/i, /take up local powers/i, /let states administer/i, /take up local powers/i, /retain more receipts/i, /file this draft/i],
-        'term-pec-vote': [/call the vote/i],
+        'p1-panorama': [/i'm ready to decide/i, /no political appointments/i],
+        'party-ca-terms': [/selection rule goes in/i],
+        'term-pec-vote': [/let the current rules stand/i],
+        'p3-crisis-impasse': [/hear the situation/i, /wait them out/i],
+        'term-lessa-return': [/open the government's text/i, /consider one presidential vote/i, /include one presidential vote/i,
+          /take up the alliance's selection rule/i, /include the selection rule/i, /take up local powers/i, /let states administer/i, /call the vote on this text/i],
         'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
         'term-campaign': [/continue with the public appearances/i],
       },
     });
     const f = flags(game);
     if (process.env.TRACE) console.log('W4 PEC', f['vote.term_pec'], f['vote.term_pec.margin'], 'electoral effective', f.pec_electoral_effective, 'runoff', f.runoff, f.runoff_first, f.runoff_second);
+    expect(f.crisis_impasse).toBe(true);
+    expect(played).toContain('term-lessa-return');
+    expect(steps.find(s => s.scene === 'term-lessa-return')!.at).toBe('5.2');
     expect(f.pec_electoral_proposed).toBe(true);
-    // clause table (mechanics-pec R3): one vote per state is a red line for the OPP and the Capital Party and a strong
-    // objection for the Civic Alliance, so a 4.1 package that carries it fails and nothing in it takes effect
-    expect(f['vote.term_pec']).toBe('failed');
-    expect(f.pec_electoral_effective).not.toBe(true);
-    expect(f['constitution.finance']).toBeUndefined();
+    expect(f['vote.term_pec']).toBe('passed');
+    expect(f.pec_electoral_effective).toBe(true);
+    expect(f['constitution.authority']).toBe('state');
+    expect(f['constitution.service']).toBe('merit');
+    // election night counts states, not people: each candidate's total is a whole number of states (first round)
+    const totals = ['lara', 'lucas', 'solano'].map(id => Number(f['election.total.' + id] ?? 0));
+    expect(totals.every(Number.isInteger)).toBe(true);
+    expect(totals.reduce((a, b) => a + b, 0)).toBe(Object.keys(game.state.regions).length);
   });
 
   it('5. spending falls and Lara loses', () => {

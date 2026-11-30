@@ -533,16 +533,17 @@ describe('first term', () => {
   });
 
   it.each([
-    [/keep the current distribution/i, 'equal', true],
-    [/weight the senate by population/i, 'population', undefined],
-  ])('offers the exceptional presidential count only while retaining the Senate distribution (%s)', (representation, result, presidential) => {
+    [/keep the current distribution/i, 'equal'],
+    [/weight the senate by population/i, 'population'],
+  ])('does not offer the presidential count at the drafting table: it belongs to the second reading (%s)', (representation, result) => {
+    // rule change: one vote per state is offered only at the second reading (term-lessa-return, 5.2) and only after
+    // the impasse; tests/routes/pec-package.test.ts holds that side
     const game = Game.newGame(content);
     game.state.flags.reform_stance = 3;
-    scene(game, 'term-pec-draft', label => representation.test(label) ||
-      /include equal state votes|file this draft/i.test(label) ||
-      (game.state.flags.pec_electoral_proposed === undefined && /consider an equal vote/i.test(label)));
+    game.state.flags.crisis_impasse = true;
+    scene(game, 'term-pec-draft', label => representation.test(label) || /include equal state votes|presidential vote|file this draft/i.test(label));
     expect(game.state.flags.pec_representation).toBe(result);
-    expect(game.state.flags.pec_electoral_proposed).toBe(presidential);
+    expect(game.state.flags.pec_electoral_proposed).toBeUndefined();
   });
 
   it.each([

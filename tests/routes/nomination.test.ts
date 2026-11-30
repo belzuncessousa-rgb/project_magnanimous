@@ -34,7 +34,7 @@ describe('Nomination: natural opinions at 8.1', () => {
         const opinions: string[] = [];
         runRoute({
           until: 8.1,
-          picks: { 'term-budget-bargain': [re], 'term-pec-draft': veto ? [/take up presidential powers/i, /veto on separable lines/i, /file this draft/i] : [] },
+          picks: { 'term-budget-bargain': [re], 'term-pec-draft': veto ? [/take up the veto/i, /veto on separable lines/i, /file this draft/i] : [] },
           setup: g => { const end = g.endTurn.bind(g); g.endTurn = () => { if (g.state.chapter === 7 && g.state.turn === 3) opinions.push(['pm', 'cv', 'cp'].map(id => `${id} ${Math.round(g.state.actors[id]!.loyalty * 10) / 10}`).join(', ')); return end(); }; },
         });
         rows.push(`| ${d} | ${veto ? 'line-item veto' : '—'} | ${opinions.join('')} |`);
@@ -64,8 +64,8 @@ describe('Nomination: eligible fallbacks', () => {
         'p3-crisis-avros': [/here is the government's position/i, /vote to lift his immunity/i],
         'institution-accountant': [/refer the records/i],
         'term-pec-draft': [
-          /keep the current distribution/i, /take up local powers/i, /retain more receipts/i,
-          /take up presidential powers/i, /veto on separable lines/i, /file this draft/i,
+          /keep the current distribution/i, /take up state finance/i, /retain more receipts/i,
+          /take up the veto/i, /veto on separable lines/i, /file this draft/i,
         ],
         'term-pec-vote': [/call the vote/i],
         'term-nomination': [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i],
@@ -82,8 +82,8 @@ describe('Nomination: eligible fallbacks', () => {
       picks: {
         'term-budget-bargain': [districts.private],
         'term-pec-draft': [
-          /keep the current distribution/i, /take up local powers/i, /retain more receipts/i,
-          /take up presidential powers/i, /veto on separable lines/i, /file this draft/i,
+          /keep the current distribution/i, /take up state finance/i, /retain more receipts/i,
+          /take up the veto/i, /veto on separable lines/i, /file this draft/i,
         ],
         'term-pec-vote': [/call the vote/i],
         'term-nomination': [/accept the capital party invitation/i, /file the capital party/i],
@@ -154,7 +154,7 @@ describe('Nomination: natural fallback rate across varied routes', () => {
       const { game } = runRoute({ ...route, until: 7.3, setup: g => { const end = g.endTurn.bind(g); g.endTurn = () => { if (g.state.chapter === 7 && g.state.turn === 3) for (const id of ['pm', 'cv', 'cp']) o[id] = g.state.actors[id]!.loyalty; return end(); }; } });
       const f = game.state.flags;
       const cvIn = o.cv! >= 3 && (f.term_districts === 'national' || !!f.labor_compact);
-      const cpIn = o.cp! >= 4 && (f.term_districts === 'private' || f.pec_veto === 'line_item');
+      const cpIn = o.cp! >= 4 && (f.term_districts === 'private' || f['constitution.veto'] === 'line_item');
       if (o.pm! < -4) pmRefuses++;
       if (cvIn) cvInvites++;
       if (cvIn && o.cv! >= 4) cvApproves++;

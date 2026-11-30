@@ -65,13 +65,14 @@ Mertens comes to see you with Livia.
 
 > **Caio Mertens:** "The schedule by population passed, and now the losers are fighting back. Vando Trembolo's Tapira senators are blocking the regulations that would put it into effect. Ibira's senators are with them, ours and the Vanguard's."
 
+⚙️ `impasse_outcome = 8` is Tapira's price. Reader still to build: `party-capital-chairs` (5.3), where Vando collects it.
+
 > **Livia Harvan:** "Tapira and Ibira go from twenty seats to eleven each. Trembolo says the farms feed a country that has just voted to stop listening to them. Governor Gaciarez has sent the same message from Ibira in fewer words."
 
 1. **"Compensate the two states: a regional development fund, written into law."** `[cost: 20 FC]` `[flag: impasse_outcome = 5]` `[approval +4 @ tapira, ibira]` `[cp opinion +1]` `[pm opinion +1]`
    ↳ > **Caio Mertens:** "That will bring Ibira back. Trembolo will take the money and say it was owed."
 2. **"Ask Trembolo what Tapira wants in exchange."** `[cost: 2 IPI]` `[flag: impasse_outcome = 8]` `[cp opinion +2]`
    ↳ > **Livia Harvan:** "He will ask for the agriculture schedule and a hearing on what the states keep. He will ask in writing."
-   ↳ ⚙️ `impasse_outcome = 8`: Tapira's price. Reader still to build: `party-capital-chairs` (5.3), where Vando collects it.
 3. **"The schedule is law. I won't buy it a second time."** `[flag: impasse_outcome = 7]` `[cp opinion -2]` `[approval -3 @ tapira, ibira]` `[lessa loyalty +1]` `[flag: path_hold += 1]`
    ↳ > **Caio Mertens:** "Then it will take months. The courts will have to settle it."
 

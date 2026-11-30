@@ -183,6 +183,7 @@
           "date": "8 November · Year 1",
           "scenes": [
             "p2-files",
+            "party-ca-terms",
             "p2-festival",
             "p3-strawberry",
             "term-award-1-1",
@@ -214,7 +215,6 @@
           ],
           "news": [
             "c2t3-ledger-vote-passed",
-            "c2t3-ledger-vote-watered",
             "c2t3-ledger-vote-failed",
             "c2t3-ledger-regional",
             "c2t3-clarion-vote",
@@ -274,6 +274,7 @@
           "turn": 1,
           "date": "4 February · Year 3",
           "scenes": [
+            "term-constitution-commencement",
             "term-midterm-allocation",
             "term-archives",
             "term-regional-water"
@@ -283,6 +284,7 @@
           "turn": 2,
           "date": "27 April · Year 3",
           "scenes": [
+            "term-lessa-return",
             "term-tapira",
             "term-tekoku"
           ]

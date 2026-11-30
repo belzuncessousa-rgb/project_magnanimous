@@ -74,6 +74,44 @@ turn: 3
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "I put a copy of the published constitutional text in the front. The orders under it have their own index."
 
+⚙️ One line per enacted constitutional area (`constitution.*`, the count as `pec_electoral_effective`), each a plain record of what the next office inherits. Skeleton lines; no judgement.
+
+> `[if: flag.pec_passed && flag.constitution.representation == 'output']` **Livia Harvan:** "The Senate sits by state output. Ibicuí holds forty-eight seats and Ibira four."
+
+> `[if: flag.pec_passed && flag.constitution.representation == 'population']` **Livia Harvan:** "The Senate sits by population. Ibicuí holds thirty-five seats, and Tapira and Ibira eleven each."
+
+> `[if: flag.pec_passed && flag.constitution.representation == 'equal' && !flag.pec_electoral_effective]` **Livia Harvan:** "The package confirmed twenty seats for each state. Senator Lessa's motion is still in the clerk's drawer."
+
+> `[if: flag.vote.term_lessa == 'passed' && flag.constitution.representation == 'output']` **Amanda Troes:** "Lessa's amendment carried at its first sitting. The schedule by state output is in the handover."
+
+> `[if: flag.pec_electoral_effective]` **Livia Harvan:** "The presidential count is one vote for each state. The commission has reprinted its forms."
+
+> `[if: flag.constitution.authority == 'state']` **Livia Harvan:** "The states administer the eligible services. Each handover has its own file."
+
+> `[if: flag.constitution.authority == 'shared']` **Livia Harvan:** "Eligible services are shared between the states and the federal offices. Each route has two signatures."
+
+> `[if: flag.constitution.finance == 'retention']` **Livia Harvan:** "The states keep the larger share of what they raise. The federal estimate starts from what is left."
+
+> `[if: flag.constitution.finance == 'equalization']` **Livia Harvan:** "The equalization payments are protected in the text. They are the first line of the next budget."
+
+> `[if: flag.constitution.veto == 'line_item']` **Livia Harvan:** "The next president can return one line of a bill and sign the rest."
+
+> `[if: flag.constitution.veto == 'restricted']` **Livia Harvan:** "The Senate can override a bill the next president returns."
+
+> `[if: flag.constitution.emergency == 'review']` **Livia Harvan:** "Temporary orders go to the Senate for review."
+
+> `[if: flag.constitution.emergency == 'restricted']` **Livia Harvan:** "There are no temporary orders any more. Urgent spending waits for an allocation."
+
+> `[if: flag.constitution.immunity == 'senate']` **Livia Harvan:** "Sitting senators are protected from investigative steps the Senate has not authorized."
+
+> `[if: flag.constitution.immunity == 'president']` **Livia Harvan:** "The President is protected from investigation while in office. That protection ends with the term."
+
+> `[if: flag.constitution.immunity == 'both']` **Livia Harvan:** "Senators and the President are both protected from investigation while they hold office."
+
+> `[if: flag.constitution.service == 'merit']` **Livia Harvan:** "Senior offices are filled by competitive selection. The first lists are published."
+
+> `[if: flag.pec_second_lapsed]` **Amanda Troes:** "The constitutional sitting closed without a text. The file goes to the next office with the sponsors' signatures."
+
 > `[if: flag.vote.civic_submissions == 'passed' && !flag.civic_right_in_force]` **Livia Harvan:** "The Senate approved the submissions bill. The clerk still needs a commencement notice before councils use it."
 
 > `[if: flag.reform_second_vote && !flag.lessa_second_sitting_closed]` **Amanda Troes:** "The sponsors still have our promise of a sitting. Their motion has no recorded vote."

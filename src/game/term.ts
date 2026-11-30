@@ -288,11 +288,13 @@ export function recordTermDecision(state: GameState, id: string): void {
   if (id === 'term-pec-vote' && state.flags['vote.term_lessa'] === 'passed') {
     state.flags.lessa_motion_due = state.turnIndex + 1;
   }
-  if (id === 'p3-crisis-impasse' && state.flags.reform_second_vote) {
-    state.flags.lessa_second_sitting_due = state.turnIndex + 1;
-  }
   if (id === 'term-lessa-return' && state.flags['vote.term_lessa_return'] === 'passed') {
     state.flags.lessa_motion_due = state.turnIndex + 1;
+  }
+  // the second reading (5.2 or later, hosted in term-lessa-return): a package passed there takes effect the next turn
+  if (id === 'term-lessa-return' && state.flags.pec_second_reading && state.flags['vote.term_pec'] === 'passed' && !state.flags.pec_passed) {
+    state.flags.pec_passed = true;
+    state.flags.pec_due = state.turnIndex + 1;
   }
 }
 
@@ -403,9 +405,10 @@ function commencePackage(state: GameState): void {
   const flags = state.flags;
   flags.pec_electoral_effective = flags.pec_electoral_proposed === true;
   // draft flag pec_<name> -> constitution.<name>; 'emergency' is the decrees area (content/bills.json term_pec)
+  // "keep the current rule" (federal / current) files nothing: the rule in force stays as it is
   for (const key of ['authority', 'finance', 'veto', 'emergency', 'immunity', 'service']) {
     const value = flags['pec_' + key];
-    if (typeof value === 'string') flags['constitution.' + key] = value;
+    if (typeof value === 'string' && value !== 'current' && value !== 'federal') flags['constitution.' + key] = value;
   }
   // 'independent' means the government filed no seat clause: the schedule in force stays as it is
   const schedule = seatSchedule(flags.pec_representation);
