@@ -32,7 +32,7 @@ The President of Congress reads the result. There is shouting from the Tekoku be
    ↳ > **Caio Mertens:** "It goes to the Senate now. It will pass there. Odel will call me tonight."
 2. **The motion passes in a weakened form** `[show if: flag.vote.senate_reform == 'watered']` `[approval +2 @ ibicui, tekoku]` `[approval -2 @ mognagna, ibira]` `[opp opinion -1]` `[flag: reform_result = 2]` `→ after`
    ↳ > **Caio Mertens:** "An amendment saved it: two more senators for Ibicuí and one for Tekoku, and nobody loses any. Everyone will say they won. Lessa will say she was robbed."
-3. **The motion fails** `[show if: flag.vote.senate_reform == 'failed']` `[approval -3 @ ibicui, tekoku]` `[approval +2 @ mognagna, ibira]` `[lessa loyalty -1]` `[nf opinion -1]` `[flag: reform_result = 3]` `[flag: reform_failed = true]` `→ after`
+3. **The motion fails** `[show if: flag.vote.senate_reform != 'passed' && flag.vote.senate_reform != 'watered']` `[approval -3 @ ibicui, tekoku]` `[approval +2 @ mognagna, ibira]` `[lessa loyalty -1]` `[nf opinion -1]` `[flag: reform_result = 3]` `[flag: reform_failed = true]` `→ after`
    ↳ Lessa leaves the gallery before the result is read out in full.
    ↳ > **Livia Harvan:** "She'll be on television in an hour. She'll say this isn't over."
 
@@ -42,7 +42,7 @@ The President of Congress reads the result. There is shouting from the Tekoku be
    ↳ > **Caio Mertens:** "The governors will be calling to thank you all week. Lessa will call it a bribe to the states. She'll also have nothing left to campaign on, for a while."
 2. **It passes in a weakened form** `[show if: flag.vote.decentralisation_pact == 'watered']` `[approval +1 @ all]` `[flag: reform_result = 5]` `→ after`
    ↳ > **Caio Mertens:** "They kept the powers and cut the money. It's a start."
-3. **It fails** `[show if: flag.vote.decentralisation_pact == 'failed']` `[approval -2 @ ibicui, tekoku]` `[flag: reform_result = 6]` `[flag: reform_failed = true]` `→ after`
+3. **It fails** `[show if: flag.vote.decentralisation_pact != 'passed' && flag.vote.decentralisation_pact != 'watered']` `[approval -2 @ ibicui, tekoku]` `[flag: reform_result = 6]` `[flag: reform_failed = true]` `→ after`
    ↳ > **Livia Harvan:** "Lessa will refile her own motion in the autumn. Now nobody can say the government offered an alternative that worked."
 
 ## after

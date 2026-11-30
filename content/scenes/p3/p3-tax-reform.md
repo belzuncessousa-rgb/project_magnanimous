@@ -56,7 +56,7 @@ It is September. The first year's accounts are almost closed. Fontes asks for a 
 
 1. **The reform passes** `[show if: flag.vote.tax_reform == 'passed']` `→ applied`
 2. **It passes with amendments** `[show if: flag.vote.tax_reform == 'watered']` `→ applied-half`
-3. **It fails** `[show if: flag.vote.tax_reform == 'failed']` `[fontes loyalty -1]` `[flag: tax_failed = true]` `→ close`
+3. **It fails** `[show if: flag.vote.tax_reform != 'passed' && flag.vote.tax_reform != 'watered']` `[fontes loyalty -1]` `[flag: tax_failed = true]` `→ close`
    ↳ > **Caio Mertens:** "It failed. We can try again next year with a different version."
 
 ## applied

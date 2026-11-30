@@ -2,7 +2,8 @@
 import { loadContent } from '../../src/content/loader';
 import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
-import { resolveVote } from '../../src/game/politics';
+import { canAfford } from '../../src/core/effects';
+import { dealsCost, resolveVote, whipOptions } from '../../src/game/politics';
 import { commitMinistryTotals, inheritedBudget } from '../../src/game/term';
 
 export const content = loadContent();
@@ -113,17 +114,40 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
       const state = game.state;
       if (item.action === 'vote') {
         const bill = content.bills.find(candidate => candidate.id === item.arg);
-        if (bill) resolveVote(state, bill, route.deals?.[bill.id] ?? {});
+        if (bill) {
+          // the vote screen offers only the deals this bench has on this bill and refuses a set the Treasury cannot pay:
+          // a route asking for either is reported, and the vote is called without those deals so a result is always written
+          const asked = route.deals?.[bill.id] ?? {};
+          let deals: Record<string, string> = {};
+          for (const [party, deal] of Object.entries(asked)) {
+            if (whipOptions(bill, party, state).some(option => option.id === deal)) deals[party] = deal;
+            else warnings.push(`${id}: no deal '${deal}' for ${party} on ${bill.id}; voting without it`);
+          }
+          if (!canAfford(state, dealsCost(bill, deals, state))) {
+            warnings.push(`${id}: deals on ${bill.id} unaffordable (${Object.entries(deals).map(([party, deal]) => `${party}:${deal}`).join(', ')}); voting without deals`);
+            deals = {};
+          }
+          if (!resolveVote(state, bill, deals)) warnings.push(`${id}: vote on ${bill.id} not resolved`);
+        }
       } else if (item.arg === 'debt') {
         applyDebtPolicy(state, route.debt?.policy ?? 3, route.debt?.amount ?? 0);
       } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {
         const final = item.arg === 'budget-final';
         const choices = inheritedBudget(content);
         if (final) for (const m of content.ministries) { const t = state.flags['budget.' + m.id]; if (typeof t === 'string') choices[m.id] = { tier: t as 'low' }; }
-        else if (state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
+        // default for a route with no plan of its own: a reduced ceiling is met by cutting Planning
+        else if (state.flags.budget_outcome === 'reduced' && !route.budget?.first) choices.planning = { tier: 'cut' };
         const plan = !final ? route.budget?.first : id === 'term-midterm-allocation' ? route.budget?.mid : route.budget?.final;
         for (const [m, tier] of Object.entries(plan ?? {})) choices[m] = { tier };
-        if (!commitMinistryTotals(state, content, choices, final)) warnings.push(`${id}: budget not signed`);
+        if (!commitMinistryTotals(state, content, choices, final)) {
+          warnings.push(`${id}: budget not signed`);
+          // the first green case cannot be left unsigned in the game: a refused plan falls back to the harness default
+          if (!final) {
+            const fallback = inheritedBudget(content);
+            if (state.flags.budget_outcome === 'reduced') fallback.planning = { tier: 'cut' };
+            if (commitMinistryTotals(state, content, fallback, false)) warnings.push(`${id}: signed the default totals instead`);
+          }
+        }
       }
     }
   }

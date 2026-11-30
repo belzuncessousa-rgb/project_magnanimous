@@ -107,7 +107,7 @@ describe('Route review walks', () => {
   it('4. the representation bargain changes election night', () => {
     const { game } = walk('W4 representation bargain', {
       skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
-      deals: { term_pec: { pm: 'appeal', cp: 'appeal', fff: 'appeal', cv: 'appeal', ca: 'deal', independents: 'swing' } },
+      deals: { term_pec: { pm: 'appeal', cp: 'appeal', fff: 'appeal', cv: 'appeal', independents: 'swing' } },
       picks: {
         'term-pec-draft': [/keep the current distribution/i, /consider an equal vote for each state/i, /include equal state votes/i, /take up local powers/i, /let states administer/i, /take up local powers/i, /retain more receipts/i, /file this draft/i],
         'term-pec-vote': [/call the vote/i],

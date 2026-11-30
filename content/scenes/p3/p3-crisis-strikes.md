@@ -70,7 +70,7 @@ You speak for twenty minutes, without a microphone, to the people nearest you. T
    ↳ > **Caio Mertens:** "It passed. By a hair, but it passed."
 2. **It passes, reduced** `[show if: flag.vote.strike_package == 'watered']` `[col +1 @ ibicui]` `[unions opinion +1]` `[flag: strike_outcome = 1]` `→ marco`
    ↳ > **Caio Mertens:** "They cut the wage supplement. Housing and buses survived."
-3. **It fails** `[show if: flag.vote.strike_package == 'failed']` `[unions opinion -2]` `[approval -3 @ ibicui]` `[flag: strike_outcome = 4]` `→ unresolved`
+3. **It fails** `[show if: flag.vote.strike_package != 'passed' && flag.vote.strike_package != 'watered']` `[unions opinion -2]` `[approval -3 @ ibicui]` `[flag: strike_outcome = 4]` `→ unresolved`
    ↳ > **Caio Mertens:** "It failed. The strikers will hear it on the radio before you can tell them."
 
 ## marco

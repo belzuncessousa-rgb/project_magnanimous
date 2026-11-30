@@ -67,7 +67,7 @@ function sample(): { family: Family; name: string; route: Route }[] {
   for (const [p, pre] of Object.entries(project))
     for (const [b, budget] of Object.entries<Record<string, 'regular'>>({ inherited: {}, services: { health: 'regular', education: 'regular' } }))
       out.push({ family: 'cp', name: `CP, ${b}, ${p}`, route: {
-        deals: { term_budget: { opp: 'medium-ipi' }, tax_reform: { opp: 'high' }, term_pec: { cp: 'appeal', nf: 'appeal', fff: 'appeal', ca: 'deal', independents: 'swing' } },
+        deals: { term_budget: { opp: 'medium-ipi' }, tax_reform: { opp: 'high' }, term_pec: { cp: 'appeal', nf: 'appeal', fff: 'appeal', independents: 'swing' } },
         budget: { first: budget }, picks: { ...cpPlatform, ...(b === 'services' ? services : {}), 'p1-great-project': [pre] },
       } });
   return out;
