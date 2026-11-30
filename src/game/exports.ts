@@ -17,8 +17,8 @@ export const EXPORT_TUNING = {
   capacity: { 1: 'ibira', 4: 'tapira', 5: 'ibira' } as Record<number, string>,
   port: 'ibicui',
   /** per-turn output growth while shipping (fraction) */
-  producerRate: 0.018,
-  portRate: 0.009,
+  producerRate: 0.03,
+  portRate: 0.016,
   concessionMultiplier: 2,
   /** per-turn national cost while concession terms are retained */
   concessionCol: -0.5,

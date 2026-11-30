@@ -1,0 +1,115 @@
+// Term growth engine (PROVISIONAL, Claude 2026-11-29; author's targets in memory project-gdp-target):
+//   a regular good term ≈ +20% GDP; a min-max economy term (cares about nothing else, leans on loans) ≈ 2×.
+//
+// Every term turn each region's output (and its rest value) grows by a rate in % per turn:
+//   trend                         the economy's own momentum
+//   + Planning tier               public works (cut pauses them, high accelerates)
+//   + Health / Education tiers    human capital (cuts hurt)
+//   + education and stability     relative to the region's start of term
+//   + taxes                       lower domestic tax → more private investment (and the reverse)
+//   + borrowing                   debt above the inherited balance, spent: a loan-fuelled boom while it lasts
+//   + operating Great Project     in its own region
+//   − crises                      a one-off shock when one fires, then a drag for a few turns; an unresolved strike drags
+// The staged export channel (exports.ts) adds on top. Growth from tax cuts, borrowing and concession exports is
+// "extractive": it does not reach ordinary households evenly, so it costs living conditions in proportion.
+import { applyEffect } from '../core/effects';
+import type { GameState } from '../core/types';
+
+export const GROWTH_TUNING = {
+  trend: 0.6,
+  planning: { cut: -0.25, low: 0, regular: 0.3, high: 0.6 } as Record<string, number>,
+  health: { cut: -0.1, low: 0, regular: 0.05 } as Record<string, number>,
+  education: { cut: -0.1, low: 0, regular: 0.1 } as Record<string, number>,
+  /** % per turn per point of education gained in the region this term */
+  educationGain: 0.03,
+  /** % per turn per point of stability above (or below) the region's start of term */
+  stabilityGain: 0.03,
+  /** % per turn per percentage point of domestic tax below the reference (negative above it) */
+  taxPerPoint: 0.12,
+  taxReference: 0.3,
+  /** % per turn per 1% of debt above the inherited balance, capped */
+  borrowing: 0.045,
+  borrowingCap: 1.2,
+  /** % per turn in the region of an operating Great Project; and nationally while one is under construction */
+  projectOperating: 0.6,
+  projectConstruction: 0.1,
+  /** crisis shock (% once, national) and drag (% per turn for dragTurns turns) */
+  crisisShock: 2,
+  crisisDrag: 0.3,
+  crisisDragTurns: 4,
+  strikeUnresolvedDrag: 0.2,
+  /** CoL lost per turn, nationally, per % of extractive growth that turn */
+  extractiveCol: 0.5,
+} as const;
+
+const SITES: Record<number, string> = { 1: 'ibira', 2: 'tekoku', 3: 'mognagna', 4: 'tapira', 5: 'ibira', 6: 'ibicui' };
+
+/** Total output, for the fiscal cost index and reports. */
+export function nationalOutput(state: GameState): number {
+  return Object.values(state.regions).reduce((s, r) => s + r.output, 0);
+}
+
+function baseline(state: GameState, key: string, value: number): number {
+  const k = 'baseline.' + key;
+  if (typeof state.flags[k] !== 'number') state.flags[k] = value;
+  return Number(state.flags[k]);
+}
+
+function scale(state: GameState, regionId: string, pct: number): void {
+  const r = state.regions[regionId];
+  if (!r || pct === 0) return;
+  const k = Math.max(0.5, 1 + pct / 100);
+  r.output *= k;
+  r.base.output *= k;
+}
+
+/** National component (%) and its extractive share, for this turn. */
+export function nationalGrowth(state: GameState): { rate: number; extractive: number; parts: Record<string, number> } {
+  const G = GROWTH_TUNING, f = state.flags;
+  const tier = (m: string, table: Record<string, number>) => table[String(f['budget.' + m] ?? 'low')] ?? 0;
+  const parts: Record<string, number> = {
+    trend: G.trend,
+    planning: tier('planning', G.planning),
+    health: tier('health', G.health),
+    education: tier('education', G.education),
+    taxes: (G.taxReference - state.taxes.domestic) * 100 * G.taxPerPoint,
+  };
+  const debt0 = baseline(state, 'debt', state.nation.debt ?? 0);
+  const over = debt0 > 0 ? ((state.nation.debt ?? 0) - debt0) / debt0 * 100 : 0;
+  parts.borrowing = Math.min(G.borrowingCap, Math.max(0, over) * G.borrowing);
+  const building = [1, 2].some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']) && f['budget.planning'] !== 'cut';
+  parts.construction = building ? G.projectConstruction : 0;
+  // crises: shock on the turn the flag first appears, then a drag
+  let crisis = 0;
+  for (const id of Object.keys(state.crisis)) {
+    if (!state.crisis[id]!.fired) continue;
+    const k = 'growth.crisis_turn.' + id;
+    if (typeof f[k] !== 'number') { f[k] = state.turnIndex; crisis -= G.crisisShock; }
+    const since = state.turnIndex - Number(f[k]);
+    if (since < G.crisisDragTurns) crisis -= G.crisisDrag;
+  }
+  if (f.strike_unresolved) crisis -= G.strikeUnresolvedDrag;
+  parts.crises = crisis;
+  const rate = Object.values(parts).reduce((s, v) => s + v, 0);
+  const extractive = Math.max(0, parts.taxes!) + parts.borrowing!;
+  return { rate, extractive, parts };
+}
+
+/** Called at the start of every term turn (before the export channel). */
+export function growthTurn(state: GameState): void {
+  const G = GROWTH_TUNING, f = state.flags;
+  // tests of unrelated fiscal or electoral arithmetic can hold the economy still
+  if (f['growth.paused']) return;
+  const { rate, extractive } = nationalGrowth(state);
+  const operating = new Set<string>();
+  for (const round of [1, 2]) { const site = SITES[Number(f['project' + round + '_operating'])]; if (site) operating.add(site); }
+  for (const [id, r] of Object.entries(state.regions)) {
+    const edu0 = baseline(state, 'education.' + id, r.education);
+    const stab0 = baseline(state, 'stability.' + id, r.stability);
+    const local = Math.max(0, r.education - edu0) * G.educationGain + (r.stability - stab0) * G.stabilityGain
+      + (operating.has(id) ? G.projectOperating : 0);
+    scale(state, id, rate + local);
+  }
+  if (extractive > 0) applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: -G.extractiveCol * extractive });
+  f['growth.turns'] = Number(f['growth.turns'] ?? 0) + 1;
+}

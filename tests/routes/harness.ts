@@ -26,7 +26,9 @@ export interface Route {
   deals?: Record<string, Record<string, string>>;
   /** ministry tiers set at the desk: `first` overrides the inherited tiers at the first signature; `final` overrides the
    *  signed tiers at the final allocation (default: sign what is already in force) */
-  budget?: { first?: Record<string, 'cut' | 'low' | 'regular'>; final?: Record<string, 'cut' | 'low' | 'regular'> };
+  /** what the debt screen commits each time it opens (default: status quo) */
+  debt?: { policy: 1 | 2 | 3; amount: number };
+  budget?: { first?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; final?: Record<string, 'cut' | 'low' | 'regular' | 'high'> };
 }
 
 export interface Step {
@@ -46,7 +48,7 @@ export interface Trace {
   played: string[];
 }
 
-const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.|roll\.)/;
+const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.|roll\.|baseline\.|growth\.)/;
 const EXIT = /finish|enough|leave|return|continue|keep|ready|file this|walk|close/i;
 
 function matches(list: (string | RegExp)[] | undefined, value: string): boolean {
@@ -110,7 +112,7 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
         const bill = content.bills.find(candidate => candidate.id === item.arg);
         if (bill) resolveVote(state, bill, route.deals?.[bill.id] ?? {});
       } else if (item.arg === 'debt') {
-        applyDebtPolicy(state, 3, 0);
+        applyDebtPolicy(state, route.debt?.policy ?? 3, route.debt?.amount ?? 0);
       } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {
         const final = item.arg === 'budget-final';
         const choices = inheritedBudget(content);

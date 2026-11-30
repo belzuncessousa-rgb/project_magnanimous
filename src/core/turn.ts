@@ -171,9 +171,21 @@ export function taxRevenue(state: GameState): number {
   return output * state.taxes.domestic + trade * state.taxes.trade;
 }
 
+/** Fixed state costs follow the economy (wages, procurement): domestic output now / the same regions' output at inauguration,
+ *  to TUNING.resources.costElasticity. */
+export function costIndex(state: GameState): number {
+  const base = state.nation.baseOutputs;
+  if (!base) return 1;
+  const regions = domesticRegions(state);
+  const then = regions.reduce((s, r) => s + (base[r.id] ?? r.output), 0);
+  const now = regions.reduce((s, r) => s + r.output, 0);
+  // sticky downward: a shrinking economy does not shrink wages and pensions, so a downturn opens a deficit
+  return then > 0 ? Math.pow(Math.max(1, now / then), T.resources.costElasticity) : 1;
+}
+
 export function rawFC(state: GameState): number {
   const pop = nationalAvg(state, 'population');
-  return taxRevenue(state) - pop * state.nation.costPerCapita - (state.nation.debtInterest ?? 0);
+  return taxRevenue(state) - pop * state.nation.costPerCapita * costIndex(state) - (state.nation.debtInterest ?? 0);
 }
 
 export function formulaFC(state: GameState): number {

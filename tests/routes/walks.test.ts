@@ -121,7 +121,10 @@ describe('Route review walks', () => {
     expect(f['vote.term_pec']).toBe('passed');
     expect(f.pec_electoral_effective).toBe(true);
     expect(f['constitution.finance']).toBe('retention');
-    expect(f.runoff).toBe(true);
+    // election night counts states, not people: each candidate's total is a whole number of states (first round)
+    const totals = ['lara', 'lucas', 'solano'].map(id => Number(f['election.total.' + id] ?? 0));
+    expect(totals.every(Number.isInteger)).toBe(true);
+    expect(totals.reduce((a, b) => a + b, 0)).toBe(Object.keys(game.state.regions).length);
   });
 
   it('5. spending falls and Lara loses', () => {

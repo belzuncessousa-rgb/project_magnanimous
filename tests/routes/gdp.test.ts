@@ -3,8 +3,9 @@ import { runRoute, type Route } from './harness';
 import { investmentRoute, tekokuRoute } from './builders';
 import type { GameState } from '../../src/core/types';
 
-// Term-end GDP (sum of regional output) against the author's target: best case about +20%, reached only by the top ~2%
-// of paths, at a social or sovereignty cost. Measures the routes already built in this suite; no tuning here.
+// Term-end GDP (sum of regional output) against the author's targets (memory: project-gdp-target, revised 2026-11-29):
+// a regular good term ≈ +20%; a min-max economy term (loans, concession exports, low taxes, high Planning) ≈ 2×,
+// at least +70%, at a social or sovereignty cost. Growth engine: src/game/growth.ts; exports: src/game/exports.ts.
 const output = (s: GameState) => Object.values(s.regions).reduce((sum, r) => sum + r.output, 0);
 const weighted = (s: GameState, key: 'col' | 'approval') => {
   const regions = Object.values(s.regions);
@@ -175,5 +176,40 @@ describe('Export schedules × port strike', () => {
         }
     if (process.env.TRACE) console.log('| Schedule | strike fired | unresolved | GDP | ΔCoL | approval | export turns |\n|---|---|---|---|---|---|---|\n' + rows.join('\n'));
     expect(rows.length).toBe(8);
+  });
+});
+
+// The author's two anchor routes, with loose bounds so later tuning keeps them in range.
+describe('GDP targets: regular good term and min-max economy term', () => {
+  const stand = {
+    'term-nomination': [/seek the popular movement/i, /file the popular movement/i], 'term-campaign': [/continue with the public appearances/i],
+    'p2-pryce': [/here is our position/i, /we'll talk to everyone/i], 'p2-fund-mission': [/i'll give you our position/i, /we need easier terms/i],
+  };
+  const zharan = {
+    'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i], 'p1-great-project': [/national railway/i],
+    'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+    'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i],
+    'term-export-order': [/sign the zharani order/i], 'term-export-dispatch': [/keep the reserved export schedule/i],
+  };
+  const routes: Record<string, Route> = {
+    inherited: { deals: { term_budget: { opp: 'small' } }, picks: { ...stand, 'p1-great-project': [/national railway/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } },
+    good: { deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular', education: 'regular' } },
+      picks: { ...stand, 'term-mandate-health': [/staff additional clinics/i], 'term-mandate-education': [/expand basic education/i], 'p1-great-project': [/national railway/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } },
+    minmax: { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
+      debt: { policy: 2, amount: 1000 }, deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, tax_reform: { opp: 'high' } },
+      budget: { first: { planning: 'high', education: 'regular' } },
+      picks: { ...stand, ...zharan, 'p2-budget': [/we borrow more/i], 'term-debt': [/draw on the fund offer/i], 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler taxes/i] } },
+  };
+  it('lands each anchor in its band', () => {
+    const r = Object.fromEntries(Object.entries(routes).map(([name, route]) => [name, measure(name, route)]));
+    if (process.env.TRACE) for (const s of Object.values(r)) console.log(`${s.name}: GDP ${(100 * s.growth).toFixed(1)}%, ΔCoL ${s.col.toFixed(1)}`);
+    expect(r.good!.growth).toBeGreaterThan(0.12);
+    expect(r.good!.growth).toBeLessThan(0.3);
+    expect(r.inherited!.growth).toBeLessThan(r.good!.growth);
+    expect(r.minmax!.growth).toBeGreaterThan(0.7);
+    expect(r.minmax!.growth).toBeLessThan(1.4);
+    // the min-max term is socially costly; the good term improves living conditions
+    expect(r.minmax!.col).toBeLessThan(0);
+    expect(r.good!.col).toBeGreaterThan(3);
   });
 });

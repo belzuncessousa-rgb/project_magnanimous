@@ -56,6 +56,7 @@ describe('Tekoku status', () => {
     state.regions.tekoku!.approval = approval;
     state.regions.tekoku!.stability = stability;
     state.countries.mondrath!.relation = relation;
+    state.flags['growth.paused'] = true; // compares fiscal formulas across turns
     game.startTurn();
     expect(game.availableScenes().some(item => item.id === 'region-tekoku-status')).toBe(true);
     scene(game, 'region-tekoku-status', choice);
@@ -85,7 +86,8 @@ describe('Tekoku status', () => {
     state.turnIndex++;
     game.startTurn();
     expect(state.flags.tekoku_external_jurisdiction).toBe(form);
-    expect(formulaFC(state)).toBeCloseTo(income - output * state.taxes.domestic + population * state.nation.costPerCapita);
+    // fixed costs are indexed to the remaining states' output (costIndex), so allow a fraction of a billion
+    expect(formulaFC(state)).toBeCloseTo(income - output * state.taxes.domestic + population * state.nation.costPerCapita, 0);
     expect(game.availableScenes().some(item => item.id === 'region-tekoku-transition')).toBe(true);
     scene(game, 'region-tekoku-transition', /send the confirmed instructions/i);
     expect(state.flags.tekoku_transition_circulated).toBe(true);
@@ -657,6 +659,7 @@ describe('first term', () => {
     const { state } = game;
     state.flags.pec_finance = 'retention';
     state.flags.pec_due = state.turnIndex + 1;
+    state.flags['growth.paused'] = true; // compares fiscal formulas across turns
     expect(formulaFC(state)).toBe(formulaFC(baseline));
     const cash = state.resources.FC;
     state.turnIndex++;

@@ -185,6 +185,7 @@ export function createState(world: WorldInput): GameState {
   const pop = Object.values(regions).reduce((s, r) => s + r.population, 0);
   const startInterest = world.nation?.debtInterest ?? revenue * TUNING.resources.debtInterestShare;
   state.nation.baseRevenue = revenue;
+  state.nation.baseOutputs = Object.fromEntries(Object.values(regions).map(r => [r.id, r.output]));
   state.nation.debtInterest = 0; // interest is paid from the balance each turn (see debtService)
   state.nation.costPerCapita = pop > 0 ? (revenue * TUNING.resources.baseCostShare) / pop : 0;
   state.nation.debt = startInterest / TUNING.debt.interestRatePerTurn;

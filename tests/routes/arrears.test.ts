@@ -76,6 +76,11 @@ describe('Inherited department charges and deficits in the full term', () => {
     const { game } = runRoute({
       ...route,
       setup: g => {
+        // the margin is thin: with the growth engine (src/game/growth.ts) a +17% term funds this budget (next test),
+        // so hold the economy still and lower revenue after the award (domestic tax −2 points from 4.1) to make the deficit unambiguous
+        g.state.flags['growth.paused'] = true;
+        const start = g.startTurn.bind(g);
+        g.startTurn = () => { const r = start(); if (g.state.chapter === 4 && g.state.turn === 1) g.state.taxes.domestic -= 0.02; return r; };
         const end = g.endTurn.bind(g);
         g.endTurn = () => { const owedBefore = Number(g.state.flags.arrears ?? 0); const r = end(); obligations.push(Number(g.state.flags.arrears ?? 0) - owedBefore); return r; };
       },
@@ -87,6 +92,13 @@ describe('Inherited department charges and deficits in the full term', () => {
     expect(f.arrears_incurred_total).toBeCloseTo(Number(f.arrears) + Number(f.arrears_repaid_total ?? 0));
     expect(f.project1_awarded).toBe(4);
     expect(f['budget.health']).toBe('regular');
+  });
+
+  it('the same budget stays solvent when the economy grows', () => {
+    const route: Route = investmentRoute('rail', 'sign', 'water', 'sign', { deals: { term_budget: ceilings.large! }, budget: { first: { ...large } } });
+    const { game } = runRoute(route);
+    expect(Number(game.state.flags.arrears ?? 0)).toBe(0);
+    expect(Number(game.state.flags['growth.turns'])).toBeGreaterThan(20);
   });
 });
 

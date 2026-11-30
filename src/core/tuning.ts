@@ -72,6 +72,8 @@ export const TUNING = {
      *  Fixed state costs (salaries, pensions, running costs) = this share of the initial revenue, held per capita.
      *  0.81 leaves ≈ 35 bn/turn of discretionary money after debt interest with the GDD data. */
     baseCostShare: 0.81,
+    /** fixed costs scale with output^this (src/game/growth.ts): 1 = growth widens fiscal room only in proportion */
+    costElasticity: 1,
     /** inherited debt interest as a share of the initial tax revenue (DECISIONS: ≈ 11%) */
     debtInterestShare: 0.11,
     /** treasury cash at inauguration, bn */
