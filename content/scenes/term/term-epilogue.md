@@ -34,6 +34,12 @@ turn: 3
 
 `[if: !flag.project1_operating && !flag.project2_operating]` Planning has filed its work in progress with the dates the offices last confirmed.
 
+`[if: flag.legacy.handover == 'owed']` The second project's outstanding payments are attached to the handover. The next Treasury inherits the bill.
+
+`[if: flag.legacy.handover == 'running']` The second project's next service decision is attached. The next office inherits a works site that is already running.
+
+`[if: flag.legacy.handover == 'pending']` The appraisal for the next investment is attached. The next office starts the review from Planning's figures.
+
 `[if: flag.project1_access_reply == 'docket']` The first project's uncovered requests have a docket reference. The next office still owes an estimate.
 
 `[if: flag.project1_access_review && !flag.project1_access_reply]` Planning has left the access review with the operating notice. The office still needs instructions for its reply.

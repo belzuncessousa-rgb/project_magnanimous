@@ -26,6 +26,8 @@ export interface Route {
   deals?: Record<string, Record<string, string>>;
   /** ministry tiers set at the desk: `first` overrides the inherited tiers at the first signature; `final` overrides the
    *  signed tiers at the final allocation (default: sign what is already in force) */
+  /** the Marco warning at 3.1: 'avert' buys the palliatives, 'refuse' lets the Ibicuí strikes fire (default: the harness's first pick) */
+  strike?: 'avert' | 'refuse';
   /** what the debt screen commits each time it opens (default: status quo) */
   debt?: { policy: 1 | 2 | 3; amount: number };
   budget?: { first?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; final?: Record<string, 'cut' | 'low' | 'regular' | 'high'> };
@@ -130,6 +132,7 @@ export function runRoute(route: Route): Trace {
   const game = Game.newGame(content);
   route.setup?.(game);
   const picks: Record<string, RegExp[]> = Object.fromEntries(Object.entries(route.picks ?? {}).map(([k, v]) => [k, [...v]]));
+  if (route.strike && !picks['p3-marco']) picks['p3-marco'] = [/here's what i can do now/i, route.strike === 'avert' ? /temporary housing/i : /what's in the budget/i];
   const steps: Step[] = [];
   const warnings: string[] = [];
   const seenAvailable = new Set<string>();

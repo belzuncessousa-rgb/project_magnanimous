@@ -101,10 +101,13 @@ export function initializeTerm(state: GameState): void {
 export function recordTermDecision(state: GameState, id: string): void {
   const award = /^term-award-(1|2)-\d+$/.exec(id);
   if (award && state.flags['project' + award[1] + '_awarded']) {
-    // works take two turns in round 1 and one in the smaller round 2; the contractor sets the pace:
-    // the national consortium (contractor 1, project_progress) is a turn faster, an open tender (3) a turn slower
+    // works take two turns in round 1 and one in the smaller round 2; the contractor sets the pace: the national
+    // consortium (contractor 1) is a turn faster, an open tender (3) a turn slower. A faster contractor uses the one-turn
+    // acceleration that a high Planning tier would otherwise give, so the two never stack. (project_progress counts funded
+    // works every turn, so it is not a pace signal.)
     const base = award[1] === '1' ? 2 : 1;
-    const pace = state.flags.contractor === 1 || Number(state.flags.project_progress ?? 0) > 0 ? -1 : state.flags.contractor === 3 ? 1 : 0;
+    const pace = state.flags.contractor === 1 ? -1 : state.flags.contractor === 3 ? 1 : 0;
+    if (pace < 0) state.flags['project' + award[1] + '_accelerated'] = true;
     state.flags['project' + award[1] + '_due'] = state.turnIndex + Math.max(1, base + pace);
   }
   if ((id === 'term-award-1-4' || id === 'term-award-2-4') &&
@@ -130,6 +133,9 @@ export function recordTermDecision(state: GameState, id: string): void {
 
 export function advanceTermRecords(state: GameState): void {
   const flags = state.flags;
+  // second-term inheritance of the unfinished second project (term-delivery-late): owed payments, a running service, or a pending appraisal
+  const handover = { finance: 'owed', operations: 'running', appraisal: 'pending' }[String(flags.project_handover)];
+  if (handover) flags['legacy.handover'] = handover;
   if (flags.lessa_motion_due === state.turnIndex) flags['constitution.representation'] = 'population';
   if (flags.pec_due === state.turnIndex) {
     flags.pec_electoral_effective = flags.pec_electoral_proposed === true;
@@ -170,6 +176,8 @@ export function advanceTermRecords(state: GameState): void {
     const region = sites[id];
     if (!region) continue;
     flags[project + '_operating'] = id;
+    // second-term inheritance: what the next office takes over
+    flags['legacy.project' + id] = true;
     if (id === 6) flags.luz_works_resumed = true;
     applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: 3 });
     applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: 2 });
