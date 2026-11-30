@@ -40,6 +40,14 @@ turn: 3
 
 `[if: flag.legacy.handover == 'pending']` The appraisal for the next investment is attached. The next office starts the review from Planning's figures.
 
+`[if: flag.address_projects]` The final address named the works already open. Planning has filed the same list, so the next office can be held to the published areas.
+
+`[if: flag.interview_record == 'requests']` Asked who holds the files still waiting, you answered with the handover list. The next office starts from each request and the office that has it.
+
+`[if: flag.interview_record == 'delivery']` Asked the same question, you gave the operating notice. The addresses the first phase covers are public, and the places still waiting are on their own page.
+
+`[if: flag.interview_record == 'dates']` Asked the same question, you stayed with the announced dates. The interviewer's second question went unanswered on air.
+
 `[if: flag.project1_access_reply == 'docket']` The first project's uncovered requests have a docket reference. The next office still owes an estimate.
 
 `[if: flag.project1_access_review && !flag.project1_access_reply]` Planning has left the access review with the operating notice. The office still needs instructions for its reply.
