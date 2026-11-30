@@ -135,7 +135,7 @@
       "turns": [
         {
           "turn": 1,
-          "date": "24 May · Year 2",
+          "date": "24 May · Year 1",
           "scenes": [
             "p2-contractor",
             "p2-pryce",
@@ -149,7 +149,7 @@
         },
         {
           "turn": 2,
-          "date": "17 July · Year 2",
+          "date": "17 July · Year 1",
           "scenes": [
             "p2-dry-season",
             "p2-celia",
@@ -172,7 +172,7 @@
         },
         {
           "turn": 3,
-          "date": "8 November · Year 2",
+          "date": "8 November · Year 1",
           "scenes": [
             "p2-files",
             "p2-festival",
@@ -180,6 +180,13 @@
             "term-award-1-1",
             "term-award-1-4",
             "term-award-1-6"
+          ],
+          "news": [
+            "c3t3-ledger-year",
+            "c3t3-clarion-year",
+            "c3t3-voice-year",
+            "c3t3-dispatch-year",
+            "c3t3-canopy-year"
           ]
         }
       ]
@@ -212,7 +219,7 @@
         },
         {
           "turn": 2,
-          "date": "19 May · Year 2",
+          "date": "16 September · Year 2",
           "scenes": [
             "p3-tax-reform",
             "p3-celia-ill"
@@ -246,12 +253,7 @@
             "c3t2-ledger-avros",
             "c3t2-voice-celia",
             "c3t2-dispatch-fund",
-            "c3t2-canopy-rains",
-            "c3t3-ledger-year",
-            "c3t3-clarion-year",
-            "c3t3-voice-year",
-            "c3t3-dispatch-year",
-            "c3t3-canopy-year"
+            "c3t2-canopy-rains"
           ]
         }
       ]

@@ -194,7 +194,8 @@
         "expr": "1",
         "weight": 1
       }
-    ]
+    ],
+    "terminal": true
   },
   {
     "id": "palace_incident_return",
@@ -206,7 +207,9 @@
         "expr": "1",
         "weight": 1
       }
-    ]
+    ],
+    "terminal": true,
+    "continuation": true
   },
   {
     "id": "palace_incident_last",
@@ -218,7 +221,9 @@
         "expr": "1",
         "weight": 1
       }
-    ]
+    ],
+    "terminal": true,
+    "continuation": true
   },
   {
     "id": "civilian_authority",
@@ -230,19 +235,21 @@
         "expr": "1",
         "weight": 1
       }
-    ]
+    ],
+    "terminal": true
   },
   {
     "id": "strait_escalation",
     "scene": "term-strait-crisis",
     "threshold": 1,
-    "when": "chapter >= 5 && done.p2-mondrath && relation.mondrath <= -5 && aggressiveness.mondrath >= 4",
+    "when": "chapter >= 5 && done.p2-mondrath && relation.mondrath <= -4 && aggressiveness.mondrath >= 4",
     "pressure": [
       {
         "expr": "1",
         "weight": 1
       }
-    ]
+    ],
+    "terminal": true
   },
   {
     "id": "strait_verification",
@@ -254,6 +261,8 @@
         "expr": "1",
         "weight": 1
       }
-    ]
+    ],
+    "terminal": true,
+    "continuation": true
   }
 ]

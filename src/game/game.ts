@@ -253,8 +253,10 @@ export class Game {
       const it = find(ref);
       if (it && (it.repeat || !s.printedNews.includes(it.id)) && test(s, it.when)) add(it);
     }
+    // an item listed in the calendar prints only at its listed slot, whatever slot its own front matter carries
+    const listedAnywhere = new Set(this.content.chapters.flatMap((c) => c.turns.flatMap((t) => (t.news ?? []).map((ref) => (typeof ref === 'string' ? ref : ref.id)))));
     for (const it of this.content.news) {
-      if (it.queuedOnly) continue;
+      if (it.queuedOnly || listedAnywhere.has(it.id)) continue;
       if (!it.repeat && s.printedNews.includes(it.id)) continue;
       const timed = it.chapter !== undefined || it.turn !== undefined;
       if (timed) {

@@ -394,8 +394,8 @@
   },
   {
     "id": "i5-atiaiaba-rally",
-    "chapter": 2,
-    "turn": 2,
+    "chapter": 3,
+    "turn": 3,
     "location": "atiaiaba",
     "kind": "incident",
     "title": "Rally for the Lessa motion",
@@ -414,7 +414,7 @@
   },
   {
     "id": "i5-sertao-departures",
-    "chapter": 2,
+    "chapter": 3,
     "turn": 2,
     "location": "mognagna-sertao",
     "kind": "incident",
@@ -487,8 +487,8 @@
   },
   {
     "id": "i6-strait-ships",
-    "chapter": 2,
-    "turn": 3,
+    "chapter": 3,
+    "turn": 2,
     "location": "strait",
     "kind": "incident",
     "title": "Queues in the Strait",
@@ -529,8 +529,8 @@
   },
   {
     "id": "i7-night-buses",
-    "chapter": 3,
-    "turn": 1,
+    "chapter": 4,
+    "turn": 2,
     "location": "katanai",
     "kind": "incident",
     "title": "Night buses withdrawn",
@@ -539,8 +539,8 @@
   },
   {
     "id": "i7-atiaiaba-protest",
-    "chapter": 3,
-    "turn": 1,
+    "chapter": 4,
+    "turn": 2,
     "location": "atiaiaba",
     "kind": "incident",
     "title": "Weekend protest in Atiaiaba",
@@ -643,7 +643,7 @@
   },
   {
     "id": "i9-port",
-    "chapter": 3,
+    "chapter": 4,
     "turn": 3,
     "location": "katanai",
     "kind": "incident",

@@ -115,6 +115,18 @@ export const TUNING = {
   crisis: {
     /** fraction of threshold at which signal pop-ups/news are queued (unless a crisis defines its own) */
     signalFraction: 0.6,
+    /** crises that may fire at one turn end; the others wait, unfired, for a later turn */
+    maxPerTurn: 1,
+    /** quiet turns required after an ordinary (non-terminal) crisis before the next one */
+    cooldownTurns: 1,
+    /** at most this many ordinary crises across the late chapters (inclusive range) */
+    lateFromChapter: 5,
+    lateToChapter: 7,
+    lateMax: 3,
+    /** turn ends ("chapter.turn") at which no ordinary crisis fires: it would land on the final allocation (6.2) or beside the count (8.3) */
+    quietTurnEnds: ['6.1', '8.2'] as string[],
+    /** from this chapter on no new terminal chain starts; continuations of a chain already under way still fire */
+    noNewTerminalFromChapter: 8,
   },
 
   /** scene kinds that must be completed before "End turn" unlocks */

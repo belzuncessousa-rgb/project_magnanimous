@@ -497,6 +497,8 @@ export function normalizeCrises(raw: unknown): CrisisDef[] {
       ? { popups: strList((pick(c, 'signals') as Obj).popups), news: newsRefs((pick(c, 'signals') as Obj).news) }
       : undefined,
     flags: isObj(pick(c, 'flags')) ? (pick(c, 'flags') as Record<string, boolean>) : undefined,
+    terminal: pick(c, 'terminal') === true,
+    continuation: pick(c, 'continuation') === true,
   }));
 }
 

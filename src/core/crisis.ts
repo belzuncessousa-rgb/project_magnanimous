@@ -31,6 +31,10 @@ export interface CrisisDef {
   steps?: { at: number; publish: string[] }[];
   /** extra flags set when the crisis fires */
   flags?: Record<string, boolean | number | string>;
+  /** can end the term (palace chain, coup, Strait, legitimacy): outranks every ordinary crisis in the queue */
+  terminal?: boolean;
+  /** later link of a terminal chain: may still fire in chapter 8, where no new chain may start */
+  continuation?: boolean;
 }
 
 export function crisisPressure(state: GameState, def: CrisisDef): number {
@@ -43,9 +47,20 @@ export function crisisFlag(id: string): string {
   return `crisis_${id}`;
 }
 
-/** Evaluate all crises at end of turn. Returns ids that fired this turn. */
+/** Evaluate all crises at end of turn. Returns ids that fired this turn.
+ *
+ *  Rhythm rules (docs/story/arcs/_MERGED-PROPOSAL.md, draft 2 section B):
+ *  - at most `TUNING.crisis.maxPerTurn` crises fire per turn end; the rest wait with their flags unset
+ *    and are retested when their turn comes;
+ *  - the queue is ordered by meter ÷ threshold, terminal crises first;
+ *  - an ordinary crisis needs a quiet turn after the previous one, is capped across chapters 5–7,
+ *    and never fires at the turn ends listed in `TUNING.crisis.quietTurnEnds`;
+ *  - no terminal chain starts in chapter 8 (continuations still fire);
+ *  - nothing is evaluated once the term has ended. */
 export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
-  const fired: string[] = [];
+  if (state.flags.term_ending) return [];
+  const C = TUNING.crisis;
+  const ready: { def: CrisisDef; ratio: number }[] = [];
   for (const def of defs) {
     const c = (state.crisis[def.id] ??= { meter: 0, fired: false, signalled: false });
     c.steps ??= [];
@@ -56,7 +71,7 @@ export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
     else c.meter = Math.max(0, p);
     const signalAt =
       def.signalAt === undefined
-        ? def.threshold * TUNING.crisis.signalFraction
+        ? def.threshold * C.signalFraction
         : def.signalAt <= 1
           ? def.threshold * def.signalAt
           : def.signalAt;
@@ -71,15 +86,39 @@ export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
       }
     });
     if (c.meter >= def.threshold) {
-      c.fired = true;
-      state.flags[crisisFlag(def.id)] = true;
-      for (const [k, v] of Object.entries(def.flags ?? {})) state.flags[k] = v;
-      fired.push(def.id);
+      ready.push({ def, ratio: def.threshold > 0 ? c.meter / def.threshold : c.meter });
     } else if (!c.signalled && c.meter >= signalAt) {
       c.signalled = true;
       for (const p of def.signals?.popups ?? []) if (!state.popupQueue.includes(p)) state.popupQueue.push(p);
       for (const n of def.signals?.news ?? []) state.newsQueue.push(n);
     }
+  }
+  // stable sort: terminal first, then the fullest meter relative to its threshold, then file order
+  ready.sort((a, b) => Number(!!b.def.terminal) - Number(!!a.def.terminal) || b.ratio - a.ratio);
+  const slot = `${state.chapter}.${state.turn}`;
+  const quietEnd = (C.quietTurnEnds as readonly string[]).includes(slot);
+  const last = typeof state.flags['crisis.last_ordinary_turn'] === 'number' ? (state.flags['crisis.last_ordinary_turn'] as number) : -99;
+  const late = typeof state.flags['crisis.late_count'] === 'number' ? (state.flags['crisis.late_count'] as number) : 0;
+  const inLate = state.chapter >= C.lateFromChapter && state.chapter <= C.lateToChapter;
+  const fired: string[] = [];
+  for (const { def } of ready) {
+    if (fired.length >= C.maxPerTurn) break;
+    if (def.terminal) {
+      if (state.chapter >= C.noNewTerminalFromChapter && !def.continuation) continue;
+    } else {
+      if (quietEnd) continue;
+      if (state.turnIndex - last <= C.cooldownTurns) continue;
+      if (inLate && late >= C.lateMax) continue;
+    }
+    const c = state.crisis[def.id]!;
+    c.fired = true;
+    state.flags[crisisFlag(def.id)] = true;
+    for (const [k, v] of Object.entries(def.flags ?? {})) state.flags[k] = v;
+    if (!def.terminal) {
+      state.flags['crisis.last_ordinary_turn'] = state.turnIndex;
+      if (inLate) state.flags['crisis.late_count'] = late + 1;
+    }
+    fired.push(def.id);
   }
   return fired;
 }
