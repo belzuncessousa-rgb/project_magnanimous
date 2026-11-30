@@ -8,6 +8,7 @@
 //   + education and stability     relative to the region's start of term
 //   + taxes                       lower domestic tax → more private investment (and the reverse)
 //   + borrowing                   debt above the inherited balance, spent: a loan-fuelled boom while it lasts
+//   + confidence                  the business sector's opinion against where it stood at the start of the term
 //   + operating Great Project     in its own region
 //   − crises                      a one-off shock when one fires, then a drag for a few turns; an unresolved strike drags
 // The staged export channel (exports.ts) adds on top. Growth from tax cuts, borrowing and concession exports is
@@ -31,6 +32,11 @@ export const GROWTH_TUNING = {
   /** % per turn per 1% of debt above the inherited balance, capped */
   borrowing: 0.035,
   borrowingCap: 1.0,
+  /** business confidence (economy-state T1): % per turn per point of the business sector's opinion above (or below)
+   *  its value at the start of the term, capped either way. The sector has a compass (content/world.json), so its
+   *  opinion rests where Lara's economic line puts it: a state-led government carries this cost for the whole term. */
+  confidence: 0.05,
+  confidenceCap: 0.4,
   /** Great Projects are different visions, not one ladder (author, 2026-11-29): % per turn in the host state (local) and
    *  nationally (spillover) while operating. Extraction and transport pay in output; water and sanitation pay in living
    *  conditions (term.ts PROJECT_PAYOFFS) and social peace (the strike meter), with little output of their own. */
@@ -88,6 +94,10 @@ export function nationalGrowth(state: GameState): { rate: number; extractive: nu
   const debt0 = baseline(state, 'debt', state.nation.debt ?? 0);
   const over = debt0 > 0 ? ((state.nation.debt ?? 0) - debt0) / debt0 * 100 : 0;
   parts.borrowing = Math.min(G.borrowingCap, Math.max(0, over) * G.borrowing);
+  const business = state.actors.business;
+  parts.confidence = business
+    ? Math.max(-G.confidenceCap, Math.min(G.confidenceCap, (business.loyalty - baseline(state, 'opinion.business', business.loyalty)) * G.confidence))
+    : 0;
   const building = [1, 2].some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']) && f['budget.planning'] !== 'cut';
   parts.construction = building ? G.projectConstruction : 0;
   // crises: shock on the turn the flag first appears, then a drag

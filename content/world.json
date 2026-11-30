@@ -626,7 +626,23 @@
       "capacity": 60,
       "suspicion": 15,
       "face": "brandt",
-      "note": "Values new."
+      "compass": {
+        "ECON": -6,
+        "WELF": -3,
+        "IDEN": 0,
+        "FORCE": 0,
+        "STRUCT": 0,
+        "RELIG": 0
+      },
+      "relevance": {
+        "ECON": 1,
+        "WELF": 0.5,
+        "IDEN": 0,
+        "FORCE": 0,
+        "STRUCT": 0,
+        "RELIG": 0
+      },
+      "note": "Values new. Compass from economy-state.md T1 (the GDD page leaves it empty): with it, the sector's opinion rests where Lara's economic line puts it instead of decaying back to -1. Read by growth.ts (confidence)."
     },
     {
       "id": "unions",
@@ -635,7 +651,23 @@
       "capacity": 55,
       "suspicion": 5,
       "face": "sena",
-      "note": "Values new."
+      "compass": {
+        "ECON": 5,
+        "WELF": 6,
+        "IDEN": 0,
+        "FORCE": -2,
+        "STRUCT": -4,
+        "RELIG": 0
+      },
+      "relevance": {
+        "ECON": 0.7,
+        "WELF": 0.7,
+        "IDEN": 0,
+        "FORCE": 0.2,
+        "STRUCT": 0.3,
+        "RELIG": 0
+      },
+      "note": "Values new. Compass from economy-state.md T1 (the GDD page leaves it empty)."
     },
     {
       "id": "indigenous",
