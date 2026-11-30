@@ -580,8 +580,11 @@ export class App {
     this.layer.classList.add('hidden-ui');
     let closingDone = false;
     try {
-      if (id === 'term-first-allocation' || id === 'term-final-allocation') {
-        await showTermBudget(this.root, g, id === 'term-first-allocation' ? 'budget-sign' : 'budget-final');
+      if (id === 'term-first-allocation' && !g.state.flags.budget_deferred) {
+        // the first green case opens straight onto its pages. It plays as a scene when the ceiling vote was deferred
+        // (Fontes says which authority the pages carry), and the final allocation always does: Fontes has things to
+        // say before the reserve (what a reserve leaves untouched, what was kept at the mid-term review)
+        await showTermBudget(this.root, g, 'budget-sign');
         g.completeScene(id);
       } else {
         // One scene at a time. A scene jump unlocks the next marker on the map.

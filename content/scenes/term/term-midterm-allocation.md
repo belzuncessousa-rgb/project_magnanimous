@@ -22,6 +22,10 @@ turn: 1
 
 > **Alexander Fontes:** "The Senate's ceiling still stands. This review may go 5.0 a turn above it. The case counts what we borrowed and what the tax law changed."
 
+⚙️ Bench debts (Claude, skeleton). Shown when any whip deal or appeal bought the first ceiling (`bench_debt.any`; one flag per bench, `bench_debt.<party>` = appeal / deal / money / ministry). Must convey: the benches will ask for what they were promised before the final allocation, so keep room for it. Collection itself is a later scene (6.2). Tone: a warning given once, without numbers.
+
+> `[if: flag.bench_debt.any]` **Alexander Fontes:** "The benches that gave us the ceiling will ask for what they were promised before the final allocation. Leave room for it."
+
 1. **"Open the allocation."** `[open: budget-final]`
 2. **"Keep the balance for the second project."** `[flag: midterm_budget_reserved = true]`
    ↳ > **Alexander Fontes:** "I'll leave it uncommitted."

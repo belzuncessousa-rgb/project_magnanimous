@@ -22,8 +22,10 @@ turn: 3
 
 ⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.planning`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
 
-1. **"Staff the Great Project office"** `[show if: !flag.initiative.great_project_works && !flag.mandate.great_project_works]` `[flag: mandate.great_project_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
-   ↳ > **Tobias Marne:** "The office can prepare the orders. The award still needs its own authority."
+⚙️ Pace lever (Claude, skeleton; budget dossier 7b-8). This programme replaces the inert "Staff the Great Project office": an awarded Great Project opens one turn sooner while it runs. It no longer comes with an expanded Planning total. Must convey: faster works, and that the award itself is still a separate decision. Tone: Marne, practical.
+
+1. **"Put the Great Project works on a faster schedule"** `[show if: !flag.initiative.great_project_works && !flag.mandate.great_project_works]` `[flag: mandate.great_project_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
+   ↳ > **Tobias Marne:** "The works office will keep the site a turn ahead. The award still needs its own authority."
 2. **"Back the municipal works programme"** `[show if: !flag.initiative.municipal_works && !flag.mandate.municipal_works]` `[flag: mandate.municipal_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
    ↳ > **Tobias Marne:** "I’ll begin with the municipalities that have supplied a costed request."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.great_project_works || flag.mandate.municipal_works)]` `→ END`

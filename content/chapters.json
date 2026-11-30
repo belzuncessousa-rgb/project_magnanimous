@@ -144,7 +144,15 @@
             "p2-site-rail",
             "p2-site-tamarin",
             "term-results",
-            "p3-marco"
+            "p3-marco",
+            "term-first-allocation",
+            "term-mandate-health",
+            "term-mandate-education",
+            "term-mandate-defense",
+            "term-mandate-justice",
+            "term-mandate-intelligence",
+            "term-mandate-planning",
+            "term-mandate-chief_of_staff"
           ]
         },
         {

@@ -6,6 +6,7 @@ location: capital
 required: true
 scheduled: true
 order: 2
+when: "chapter == 2 || (flag.budget_deferred && done.term-results)"
 background: president-office
 portraits: [fontes]
 chapter: 2
@@ -13,6 +14,12 @@ turn: 3
 ---
 
 ## opening
+
+⚙️ Deferral (Claude, skeleton). When the ceiling vote was left standing at 2.2 this case opens twice: at 2.3 under the standing authority, with no new programme allowed, and again at 3.1 the turn the Senate has voted (engine: returnBudgetVote). The two lines below must convey which of the two this is. Tone: Fontes, plain.
+
+> `[if: flag.budget_deferred && !flag.budget_vote_returned]` **Alexander Fontes:** "These are the totals the standing authority allows. No new programme starts until the Senate has voted."
+
+> `[if: flag.budget_vote_returned]` **Alexander Fontes:** "The Senate has voted. These pages carry the new ceiling, and you can sign the totals again."
 
 > **Alexander Fontes:** "The totals are on the pages inside. The ministers will come to you for their instructions after you sign."
 

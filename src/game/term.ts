@@ -149,11 +149,32 @@ function runningProgrammes(state: GameState, ministry: Ministry): number {
   return ministry.initiatives.filter(i => state.flags['initiative.' + i.id]).length;
 }
 
+/** "Let the existing authority stand" at 2.2: the ceiling vote is owed until it returns with the first results. */
+export function budgetVotePending(state: GameState): boolean {
+  return state.flags.budget_deferred === true && !state.flags.budget_vote_returned;
+}
+
+/**
+ * The deferred ceiling vote, taken inside term-results (3.1): the outcome is set from the count, new programmes are
+ * no longer blocked, and the first green case goes back on the desk that turn (term-first-allocation is offered
+ * again; the ministers follow once it is signed).
+ */
+export function returnBudgetVote(state: GameState, content: ContentBundle): void {
+  const margin = state.flags['vote.term_budget.margin'];
+  if (!budgetVotePending(state) || typeof margin !== 'number') return;
+  state.flags.budget_outcome = budgetSettlement(margin + 50);
+  state.flags.budget_vote_returned = true;
+  state.completedScenes = state.completedScenes.filter(id => id !== 'term-first-allocation');
+  refreshMandateRoom(state, content);
+}
+
 /** Derived flags the mandate scenes read: mandate_left.<m> (programmes the signed total still pays for) and
  *  mandate_open.<m> (any left). The scenes count mandate_left down as instructions are given within one sitting. */
 export function refreshMandateRoom(state: GameState, content: ContentBundle): void {
+  // a deferred ceiling vote blocks every new programme until the vote returns (3.1, inside term-results)
+  const blocked = budgetVotePending(state);
   for (const ministry of content.ministries) {
-    const left = Math.max(0, Number(state.flags['mandate_room.' + ministry.id] ?? 0) - runningProgrammes(state, ministry));
+    const left = blocked ? 0 : Math.max(0, Number(state.flags['mandate_room.' + ministry.id] ?? 0) - runningProgrammes(state, ministry));
     state.flags['mandate_left.' + ministry.id] = left;
     state.flags['mandate_open.' + ministry.id] = left > 0;
   }
@@ -166,7 +187,7 @@ export function reserveAllocation(state: GameState): void {
 
 export function activateMandates(state: GameState, content: ContentBundle): void {
   for (const ministry of content.ministries) {
-    let available = Number(state.flags['mandate_room.' + ministry.id] ?? 0);
+    let available = budgetVotePending(state) ? 0 : Number(state.flags['mandate_room.' + ministry.id] ?? 0);
     available -= ministry.initiatives.filter(i => state.flags['initiative.' + i.id]).length;
     for (const initiative of ministry.initiatives) {
       const id = initiative.id;
@@ -214,8 +235,8 @@ export function recordTermDecision(state: GameState, id: string): void {
   const award = /^term-award-(1|2)-\d+$/.exec(id);
   if (award && state.flags['project' + award[1] + '_awarded']) {
     // works take three turns in round 1 and one in the smaller round 2. Two independent levers set the pace: the
-    // contractor (national consortium = 1 turn faster, open tender = 1 slower) and a high Planning tier (1 faster, applied
-    // in advanceTermRecords). project_progress counts funded works every turn, so it is a story flag, not a pace signal.
+    // contractor (national consortium = 1 turn faster, open tender = 1 slower) and the Great Project works office, a
+    // Planning programme (1 faster, applied in advanceTermRecords). project_progress counts funded works every turn, so it is a story flag, not a pace signal.
     const base = award[1] === '1' ? 3 : 1;
     const pace = state.flags.contractor === 1 ? -1 : state.flags.contractor === 3 ? 1 : 0;
     state.flags['project' + award[1] + '_due'] = state.turnIndex + Math.max(1, base + pace);
@@ -249,8 +270,19 @@ export function recordTermDecision(state: GameState, id: string): void {
   }
 }
 
+/** Chief of Staff at an increased total: one more IPI at the start of each chapter (budget dossier R7, Chief of Staff
+ *  line only), once per chapter. Called at the start of every turn. */
+export function chapterStartStaff(state: GameState): void {
+  const flags = state.flags;
+  if (state.turn !== 1 || flags.staff_ipi_chapter === state.chapter) return;
+  if (!flags.first_budget_signed || !['regular', 'high'].includes(String(flags['budget.chief_of_staff']))) return;
+  flags.staff_ipi_chapter = state.chapter;
+  state.resources.IPI = Math.min(TUNING.resources.IPI.max * 2, state.resources.IPI + TUNING.budget.chiefOfStaffIPI);
+}
+
 export function advanceTermRecords(state: GameState): void {
   const flags = state.flags;
+  chapterStartStaff(state);
   // second-term inheritance of the unfinished second project (term-delivery-late): owed payments, a running service, or a pending appraisal
   const handover = { finance: 'owed', operations: 'running', appraisal: 'pending' }[String(flags.project_handover)];
   if (handover) flags['legacy.handover'] = handover;
@@ -273,8 +305,9 @@ export function advanceTermRecords(state: GameState): void {
   const sites = [null, 'ibira', 'tekoku', 'mognagna', 'tapira', 'ibira', 'ibicui'];
   for (const round of [1, 2]) {
     const project = 'project' + round;
-    // the Planning budget sets the pace: a high tier opens an awarded project one turn early, a cut tier pauses the works
-    if (flags[project + '_awarded'] && !flags[project + '_operating'] && flags['budget.planning'] === 'high' &&
+    // pace: the Great Project works office (a Planning programme, initiative.great_project_works) opens an awarded
+    // project one turn early; a cut Planning total pauses the works. The Planning tier itself no longer sets the pace.
+    if (flags[project + '_awarded'] && !flags[project + '_operating'] && flags['initiative.great_project_works'] &&
         flags[project + '_due'] === state.turnIndex + 1 && !flags[project + '_accelerated']) {
       flags[project + '_accelerated'] = true;
       flags[project + '_due'] = state.turnIndex;

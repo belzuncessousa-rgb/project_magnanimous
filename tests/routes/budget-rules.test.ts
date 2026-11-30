@@ -2,14 +2,16 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
+import { TUNING } from '../../src/core/tuning';
 import { refreshResources } from '../../src/core/turn';
 import type { GameState } from '../../src/core/types';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { Game } from '../../src/game/game';
 import { GROWTH_TUNING, nationalGrowth } from '../../src/game/growth';
-import { budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
+import { benchDebt, budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
 import {
-  allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, mandateRoom, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft,
+  activateMandates, advanceTermRecords, allocationRefusal, allocationRefusalText, allocationRoom, budgetSettlement, chapterStartStaff, commitMinistryTotals,
+  inheritedBudget, mandateRoom, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft,
 } from '../../src/game/term';
 
 // Permanent checks for the budget rules of docs/story/arcs/mechanics-budget.md (section 7 and the draft 1 review),
@@ -463,5 +465,250 @@ describe('The windows respect the Senate ceiling (R5)', () => {
     recordTermDecision(amended, 'p3-tax-reform');
     expect(amended.flags.tax_credit).toBe(3);
     expect(amended.flags.budget_credit).toBe(5);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Step 5: scene rules (deferral, bench debts, arrears timing, legibility lines, Chief of Staff, the pace lever).
+
+describe('Deferring the ceiling vote', () => {
+  const defer = (extra: Route = {}): Route => ({
+    ...extra,
+    picks: { 'term-budget-vote': [/let the existing authority stand/i], ...structuredClone(everyProgramme), ...extra.picks },
+  });
+
+  it('blocks every new programme at 2.3, Intelligence included', () => {
+    const { game, played, steps } = runRoute(defer({ until: 2.3, hear: /no new programme starts/i }));
+    const f = game.state.flags;
+    expect(f.budget_deferred).toBe(true);
+    expect(f.budget_outcome).toBe('flat');
+    expect(f.first_budget_signed).toBe(true);
+    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual([]);
+    expect(running(f)).toEqual([]);
+    expect(f['mandate_room.intelligence']).toBe(1);
+    expect(f['mandate_open.intelligence']).toBe(false);
+    expect(steps.find(s => s.scene === 'term-budget-vote')!.heard.join()).toMatch(/no new programme starts until the senate votes/i);
+    expect(steps.find(s => s.scene === 'term-first-allocation')!.heard.join()).toMatch(/no new programme starts until the senate has voted/i);
+    // a programme cannot be forced in while the vote is owed
+    f['mandate.foreign_shielding'] = true;
+    activateMandates(game.state, content);
+    expect(f['initiative.foreign_shielding']).toBeUndefined();
+  });
+
+  it('the vote returns inside term-results at 3.1 and the green case reopens that turn', () => {
+    const { game, steps, warnings } = runRoute(defer({
+      until: 3.1, deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular' } },
+      picks: { 'term-budget-bargain': [/leave the requests with the benches/i] },
+    }));
+    const f = game.state.flags;
+    const results = steps.find(s => s.scene === 'term-results')!;
+    expect(results.at).toBe('3.1');
+    expect(results.choices.join()).toMatch(/call the senate vote/i);
+    expect(f.budget_vote_returned).toBe(true);
+    expect(f.budget_outcome).toBe(budgetSettlement(Number(f['vote.term_budget.margin']) + 50));
+    expect(f.budget_outcome).toBe('growth');
+    // the case is signed twice: under the standing authority, then under the voted ceiling
+    expect(steps.filter(s => s.scene === 'term-first-allocation').map(s => s.at)).toEqual(['2.3', '3.1']);
+    expect(steps.findIndex(s => s.scene === 'term-first-allocation' && s.at === '3.1')).toBeGreaterThan(steps.indexOf(results));
+    expect(warnings.filter(w => /budget not signed/.test(w))).toHaveLength(1); // the 2.3 plan did not fit the standing authority
+    expect(f['budget.health']).toBe('regular');
+    // the ministers follow that same turn
+    expect(steps.find(s => s.scene === 'term-mandate-health')?.at).toBe('3.1');
+    expect(steps.find(s => s.scene === 'term-mandate-intelligence')?.at).toBe('3.1');
+    expect(running(f)).toEqual(['foreign_shielding', 'public_health']);
+  });
+
+  it('is not a free flat ceiling: a vote that would have cut the room still cuts it at 3.1', () => {
+    const { game } = runRoute(defer({
+      until: 3.1,
+      picks: { 'p1-panorama': [/i'm ready to decide/i, /no political appointments/i], 'term-port': [/independent shortlist/i], 'term-budget-bargain': [/keep the money in the national programme/i] },
+    }));
+    const f = game.state.flags;
+    expect(f.budget_outcome).toBe('reduced');
+    expect(f.budget_signed_total).toBeLessThanOrEqual(20);
+  });
+
+  it('a route that calls the vote at 2.2 never sees the returning vote or a second case', () => {
+    const { game, steps } = runRoute({ until: 3.1, deals: { term_budget: { opp: 'small' } } });
+    expect(game.state.flags.budget_deferred).toBeUndefined();
+    expect(steps.find(s => s.scene === 'term-results')!.choices.join()).not.toMatch(/senate vote/i);
+    expect(steps.filter(s => s.scene === 'term-first-allocation')).toHaveLength(1);
+  });
+});
+
+describe('What the ceiling was bought with stays owed', () => {
+  it('each deal or appeal on the spending ceiling writes bench_debt.<party>', () => {
+    const { game, steps } = runRoute({
+      until: 5.1, hear: /benches that gave us the ceiling/i,
+      deals: { term_budget: { opp: 'medium-fc', cp: 'appeal', ca: 'deal', independents: 'swing' }, tax_reform: { fff: 'deal' } },
+      picks: { 'p3-tax-reform': [/here's what we'll propose/i, /close the loopholes/i] },
+    });
+    const f = game.state.flags;
+    expect(f['bench_debt.opp']).toBe('money');
+    expect(f['bench_debt.cp']).toBe('appeal');
+    expect(f['bench_debt.ca']).toBe('deal');
+    expect(f['bench_debt.independents']).toBe('appeal');
+    expect(f['bench_debt.fff']).toBeUndefined(); // a deal on another bill is not a budget debt
+    expect(f['bench_debt.any']).toBe(true);
+    expect(benchDebt('high')).toBe('ministry');
+    expect(benchDebt('favours')).toBe('deal');
+    expect(steps.find(s => s.scene === 'term-midterm-allocation')!.heard).toHaveLength(1);
+  });
+
+  it('no deal, no debt and no warning at 5.1', () => {
+    const { game, steps } = runRoute({ until: 5.1, hear: /benches that gave us the ceiling/i });
+    expect(Object.keys(game.state.flags).filter(k => k.startsWith('bench_debt'))).toEqual([]);
+    expect(steps.find(s => s.scene === 'term-midterm-allocation')!.heard).toEqual([]);
+  });
+});
+
+describe('Arrears are heard the turn after the first shortfall (R8)', () => {
+  it('the tax cut: Fontes brings the overdue balance one turn after it appears, not at 6.1', () => {
+    let firstShortfall = '';
+    const order: string[] = [];
+    const { steps } = runRoute({
+      deals: { term_budget: { opp: 'small' }, tax_reform: { opp: 'high' } },
+      picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler taxes/i], 'fiscal-arrears-settlement': [/carry the balance forward/i] },
+      until: 6.1,
+      setup: g => {
+        const end = g.endTurn.bind(g);
+        g.endTurn = () => { const at = `${g.state.chapter}.${g.state.turn}`; order.push(at); const r = end(); if (!firstShortfall && Number(g.state.flags.arrears ?? 0) > 0) firstShortfall = at; return r; };
+      },
+    });
+    expect(firstShortfall).not.toBe('');
+    const heardAt = steps.find(s => s.scene === 'fiscal-arrears-settlement')?.at;
+    expect(heardAt).toBe(order[order.indexOf(firstShortfall) + 1]);
+    expect(Number(heardAt)).toBeLessThan(6);
+  });
+
+  it('a solvent term never plays it', () => {
+    expect(runRoute({ deals: { term_budget: { opp: 'small' } } }).played).not.toContain('fiscal-arrears-settlement');
+  });
+});
+
+describe('Rooms and balances are said in money', () => {
+  it('the working papers name the four rooms; the final case reads the mid-term reserve and warns before a reserve', () => {
+    const { steps, game } = runRoute({ hear: /8\.0 or 18\.0|kept the mid-term balance|nothing new starts|5\.0 a turn above/i, deals: { term_budget: { opp: 'small' } } });
+    expect(steps.find(s => s.scene === 'term-budget-draft')!.heard.join()).toMatch(/3\.0 a turn.*8\.0 or 18\.0/);
+    expect(game.state.flags.midterm_budget_reserved).toBe(true);
+    const last = steps.find(s => s.scene === 'term-final-allocation')!.heard.join(' | ');
+    expect(last).toMatch(/kept the mid-term balance/i);
+    expect(last).toMatch(/5\.0 a turn above/i);
+    expect(last).toMatch(/nothing new starts/i);
+    expect(steps.find(s => s.scene === 'term-midterm-allocation')!.heard.join()).toMatch(/5\.0 a turn above/i);
+  });
+
+  it('the final case does not mention a mid-term reserve that was not made', () => {
+    const { steps } = runRoute({ hear: /kept the mid-term balance/i, deals: { term_budget: { opp: 'small' } }, budget: { mid: { health: 'regular' } } });
+    expect(steps.find(s => s.scene === 'term-final-allocation')!.heard).toEqual([]);
+  });
+
+  it.each([
+    [/higher taxes on high incomes/i, /42\.0 more each turn.*6\.0 a turn of new room/],
+    [/lower and simpler taxes/i, /8\.0 short.*overdue list.*loses 4\.0/],
+    [/close the loopholes/i, /14\.0 more each turn.*3\.0 a turn of new room/],
+  ])('the tax notice gives the balance in money (%s)', (direction, line) => {
+    const { steps, game } = runRoute({
+      until: 4.3, hear: /each turn|a turn/i, deals: { term_budget: { opp: 'small' }, tax_reform: { opp: 'high' } },
+      picks: { 'p3-tax-reform': [/here's what we'll propose/i, direction] },
+    });
+    expect(game.state.flags['vote.tax_reform']).toBe('passed');
+    const heard = steps.find(s => s.scene === 'institution-tax-notice')!.heard;
+    expect(heard).toHaveLength(1);
+    expect(heard[0]).toMatch(/^Alexander Fontes/);
+  });
+
+  it('the full notice lines match the engine credit', () => {
+    const { steps } = runRoute({
+      until: 4.3, hear: /new room|loses/i, deals: { term_budget: { opp: 'small' }, tax_reform: { opp: 'high' } },
+      picks: { 'p3-tax-reform': [/here's what we'll propose/i, /higher taxes on high incomes/i] },
+    });
+    // the harness records the first 120 characters of a line: check the credit against the scene text itself
+    const text = content.scenes.find(s => s.id === 'institution-tax-notice')!;
+    const all = JSON.stringify(text);
+    for (const [kind, credit] of Object.entries(TUNING.budget.taxCredit)) {
+      expect(all, `reform ${kind} passed`).toContain(`${Math.abs(credit).toFixed(1)} a turn of ${credit > 0 ? 'new room' : 'room'}`);
+      expect(all, `reform ${kind} amended`).toContain(`${Math.abs(credit / 2).toFixed(1)} a turn of ${credit > 0 ? 'new room' : 'room'}`);
+    }
+    expect(steps.some(s => s.scene === 'institution-tax-notice')).toBe(true);
+  });
+});
+
+describe('First results for every funded programme', () => {
+  it('Planning, Education and Intelligence report at 3.1 beside Health', () => {
+    const { steps } = runRoute({
+      until: 3.1, hear: /./, deals: { term_budget: large },
+      budget: { first: { planning: 'regular', education: 'regular', health: 'regular' } },
+      picks: { 'term-mandate-planning': [/municipal works/i], 'term-mandate-education': [/research and higher education/i], 'term-mandate-health': [/additional clinics/i], 'term-mandate-intelligence': [/foreign shielding/i] },
+    });
+    const heard = steps.find(s => s.scene === 'term-results')!.heard.join('\n');
+    expect(heard).toMatch(/Tobias Marne: .*municipal orders/);
+    expect(heard).toMatch(/Helena Kaval: .*grants/);
+    expect(heard).toMatch(/Darian Kesht: .*foreign file/);
+    expect(heard).toMatch(/Owin Dara: .*rota/);
+    expect(heard).not.toMatch(/behind on payments|works office|monitoring unit|closed two desks/);
+  });
+
+  it('reduced totals and overdue payments are reported too', () => {
+    const { steps } = runRoute({
+      until: 3.1, hear: /./, deals: { term_budget: { opp: 'small' } }, budget: { first: { education: 'cut', intelligence: 'cut' } },
+      setup: g => { const st = g.startTurn.bind(g); g.startTurn = () => { const r = st(); if (g.state.chapter === 3) Object.assign(g.state.flags, { arrears: 4, 'arrears.departments': 4, arrears_last_turn: g.state.turnIndex - 1 }); return r; }; },
+      picks: { 'fiscal-arrears-settlement': [/carry the balance forward/i] },
+    });
+    const heard = steps.find(s => s.scene === 'term-results')!.heard.join('\n');
+    expect(heard).toMatch(/merged classes/);
+    expect(heard).toMatch(/closed two desks/);
+    expect(heard).toMatch(/Alexander Fontes: .*behind on payments/);
+  });
+});
+
+describe('Chief of Staff and the Planning works office', () => {
+  it('an increased Chief of Staff total gives one IPI at the start of each chapter, once', () => {
+    const { state } = Game.newGame(content);
+    state.chapter = 3; state.turn = 1;
+    Object.assign(state.flags, { first_budget_signed: true, 'budget.chief_of_staff': 'regular' });
+    const ipi = state.resources.IPI;
+    chapterStartStaff(state);
+    chapterStartStaff(state);
+    expect(state.resources.IPI).toBe(ipi + 1);
+    state.turn = 2;
+    delete state.flags.staff_ipi_chapter;
+    chapterStartStaff(state);
+    expect(state.resources.IPI).toBe(ipi + 1);
+    state.chapter = 4; state.turn = 1;
+    state.flags['budget.chief_of_staff'] = 'low';
+    chapterStartStaff(state);
+    expect(state.resources.IPI).toBe(ipi + 1);
+    state.flags['budget.chief_of_staff'] = 'regular';
+    chapterStartStaff(state);
+    expect(state.resources.IPI).toBe(ipi + 2);
+  });
+
+  it('through the calendar: six chapter starts after the 2.3 signature', () => {
+    const ipi = (tier: 'low' | 'regular') => {
+      const seen: number[] = [];
+      runRoute({
+        deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { chief_of_staff: tier } }, skip: [/^term-mandate-/],
+        setup: g => { const st = g.startTurn.bind(g); g.startTurn = () => { const before = g.state.resources.IPI; const r = st(); if (g.state.turn === 1 && g.state.chapter >= 3) seen.push(g.state.resources.IPI - before); return r; }; },
+      });
+      return seen;
+    };
+    expect(ipi('low')).toEqual([0, 0, 0, 0, 0, 0]);
+    expect(ipi('regular')).toEqual([1, 1, 1, 1, 1, 1]);
+  });
+
+  it('an expanded Planning total no longer speeds the works or adds corruption; the works office is the pace lever', () => {
+    const planning = content.ministries.find(m => m.id === 'planning')!;
+    expect(JSON.stringify(planning.tiers.high!.effects)).not.toMatch(/corruption|project_progress/);
+    expect(JSON.stringify(planning.initiatives.find(i => i.id === 'great_project_works')!.perTurn)).toMatch(/project_irregularities/);
+    const { state } = Game.newGame(content);
+    Object.assign(state.flags, { project1_awarded: 4, project1_due: state.turnIndex + 1, 'budget.planning': 'high' });
+    advanceTermRecords(state);
+    expect(state.flags.project1_due).toBe(state.turnIndex + 1);
+    expect(state.flags.project1_operating).toBeUndefined();
+    state.flags['initiative.great_project_works'] = true;
+    advanceTermRecords(state);
+    expect(state.flags.project1_accelerated).toBe(true);
+    expect(state.flags.project1_operating).toBe(4);
   });
 });

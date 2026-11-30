@@ -105,6 +105,8 @@ export const TUNING = {
     /** per turn, written to budget_credit when the tax reform is enacted, by `tax_reformed`
      *  (1 progressive, 2 lower and simpler, 3 loopholes); halved when it passed with amendments */
     taxCredit: { 1: 6, 2: -4, 3: 3 } as Record<number, number>,
+    /** IPI added at the start of each chapter while the Chief of Staff total is increased */
+    chiefOfStaffIPI: 1,
   },
 
   /** Alignment (src/core/alignment.ts): penalty = Σ w·|player − entity|^exponent / Σ|w|; each use subtracts

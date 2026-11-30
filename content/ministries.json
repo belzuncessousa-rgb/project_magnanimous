@@ -56,17 +56,17 @@
   },
   {
     "id": "planning", "name": "Planning & Development", "minister": "Tobias Marne",
-    "note": "Round 2 decision: in term 1 the Planning budget pays for the great project chosen in chapter 1 plus municipal works. High tier = accelerated schedule. Cutting Planning pauses the great project.",
+    "note": "Round 2 decision: in term 1 the Planning budget pays for the great project chosen in chapter 1 plus municipal works. Cutting Planning pauses the great project. The pace lever is the programme great_project_works (one turn faster for awarded works, term.ts advanceTermRecords), not the high tier, which keeps its growth term only (growth.ts).",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[marne loyalty -1] [opp opinion -0.5] [flag: project_paused = true]" },
       "low": { "fc_per_turn": 5, "effects": "" },
       "regular": { "fc_per_turn": 10, "effects": "[marne loyalty +0.3]" },
-      "high": { "fc_per_turn": 15, "effects": "[marne loyalty +0.5] [flag: project_progress += 1] [flag: corruption += 0.2]" }
+      "high": { "fc_per_turn": 15, "effects": "[marne loyalty +0.5]" }
     },
     "initiatives": [
-      { "id": "great_project_works", "name": "The great project",
-        "summary": "Construction of the project chosen in January, at normal pace.",
-        "effects_per_turn": "[flag: project_progress += 1]", "once": "[flag: project_started = true]" },
+      { "id": "great_project_works", "name": "Great Project works office",
+        "summary": "Staff who keep an awarded Great Project on a faster schedule: its works open one turn sooner. project_irregularities is the trace speed leaves; nothing reads it yet.",
+        "effects_per_turn": "[flag: project_progress += 1] [flag: project_irregularities += 0.2]", "once": "[flag: project_started = true]" },
       { "id": "municipal_works", "name": "Municipal works programme",
         "summary": "Small roads, drainage and repairs requested by mayors across the country. Popular with deputies.",
         "effects_per_turn": "[infrastructure +0.5 @ mognagna, ibira, ibicui] [pm opinion +0.2] [opp opinion +0.2]", "once": "" }
@@ -110,7 +110,7 @@
   },
   {
     "id": "chief_of_staff", "name": "Chief of Staff", "minister": "Livia Harvan",
-    "note": "GDD leaves Chief of Staff initiatives undefined; these two are new (round 2).",
+    "note": "GDD leaves Chief of Staff initiatives undefined; these two are new (round 2). Regular tier: +1 IPI at the start of each chapter (term.ts chapterStartStaff, TUNING.budget.chiefOfStaffIPI).",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[livia loyalty -0.5]" },
       "low": { "fc_per_turn": 2, "effects": "" },

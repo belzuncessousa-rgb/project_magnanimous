@@ -3,11 +3,13 @@ id: fiscal-arrears-settlement
 title: "The Unpaid Balance"
 kind: briefing
 location: capital
-required: false
-when: "chapter >= 6 && flag.arrears > 0"
+required: true
+when: "flag.arrears > 0 && turnIndex > flag.arrears_last_turn"
 background: president-office
 portraits: [fontes]
 ---
+
+⚙️ Timing (budget dossier R8): this plays the turn after the first shortfall, whenever that is, and is required, so the player hears about overdue payments when they start and not at 6.1. The prose below was written for chapter 6 and still holds earlier.
 
 ## opening
 

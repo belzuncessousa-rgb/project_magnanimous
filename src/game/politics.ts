@@ -168,6 +168,16 @@ export function whipOptions(bill: Bill, party: string, state?: GameState): WhipD
   return deals;
 }
 
+/** What a whip deal on the spending ceiling leaves owed to its bench: `appeal` (a personal appeal, the independent
+ *  senator's public post), `deal` (their own deal, favours called in, a concession), `money` (district money),
+ *  `ministry` (a ministry promised). */
+export function benchDebt(dealId: string): 'appeal' | 'deal' | 'money' | 'ministry' {
+  if (dealId === 'appeal' || dealId === 'swing') return 'appeal';
+  if (dealId === 'medium-fc') return 'money';
+  if (dealId === 'high') return 'ministry';
+  return 'deal';
+}
+
 function constitutionalVote(bill: Bill): boolean {
   return ['term_pec', 'term_lessa', 'term_lessa_return', 'tekoku_federal_settlement', 'tekoku_separation'].includes(bill.id);
 }
@@ -226,6 +236,11 @@ export function resolveVote(state: GameState, bill: Bill, deals: Record<string, 
     if (!d) continue;
     for (const [k, v] of Object.entries(d.flags ?? {})) state.flags[k] = v;
     for (const k of d.increments ?? []) state.flags[k] = (Number(state.flags[k]) || 0) + 1;
+    // what the ceiling was bought with stays owed to that bench (collected before the final allocation, a later stage)
+    if (bill.id === 'term_budget') {
+      state.flags['bench_debt.' + party] = benchDebt(id);
+      state.flags['bench_debt.any'] = true;
+    }
   }
   const constitutional = constitutionalVote(bill);
   const result: VoteResult = constitutional ? (yes >= 60 ? 'passed' : 'failed') :

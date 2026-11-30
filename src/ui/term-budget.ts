@@ -60,7 +60,8 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
       // the working papers are only a proposal: they are compared with the room but never refused
       const refusal = allocationRefusal(state, content, choices, final);
       sign.disabled = !draft && refusal !== null;
-      summary.textContent = refusal ? `${bn(total)} per turn · ${allocationRefusalText(refusal, state, content, final)}` :
+      summary.textContent = draft ? `${bn(total)} per turn · Senate room not yet set` :
+        refusal ? `${bn(total)} per turn · ${allocationRefusalText(refusal, state, content, final)}` :
         `${bn(total)} per turn · ${bn(Math.max(0, ceiling - total))} remaining`;
       prior.disabled = page === 0;
       next.disabled = page === ministries.length - 1;
