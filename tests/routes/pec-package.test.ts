@@ -5,11 +5,12 @@ import type { GameState } from '../../src/core/types';
 import type { Bill } from '../../src/content/schema';
 import { Game } from '../../src/game/game';
 import {
-  admittedDeals, CONSTITUTIONAL, dealsCost, favoursLeft, filedClauses, immovableParties, projectVote, redLines, resolveVote, whipOptions,
+  admittedDeals, canReturnToDraft, CONSTITUTIONAL, dealsCost, favoursLeft, filedClauses, immovableParties, projectVote, redLines, resolveVote, returnToDraft, whipOptions,
 } from '../../src/game/politics';
 import { advanceTermRecords, SEAT_SCHEDULES } from '../../src/game/term';
 import { exposure } from '../../src/game/election';
 import { formulaFC } from '../../src/core/turn';
+import { crisisPressure } from '../../src/core/crisis';
 
 // Permanent checks for the constitutional package (docs/story/arcs/mechanics-pec.md, "Review of merged proposal,
 // draft 1", as adopted by _MERGED-PROPOSAL.md section A), in the order the rules were built.
@@ -576,5 +577,159 @@ describe('Enacted clauses: the new alternatives have consumers', () => {
 
   it('the merit clause is enacted under its own name', () => {
     expect(commence(passed({ service: 'merit' })).flags['constitution.service']).toBe('merit');
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ exits
+
+/** Plays one scene and returns what was said (speaker: text) and what was offered. */
+function listen(game: Game, id: string, prefer: RegExp): { heard: string; offered: string[] } {
+  const runner = game.startScene(id);
+  const heard: string[] = [];
+  const offered: string[] = [];
+  for (let step = 0; step < 2000; step++) {
+    const item = runner.next();
+    if (item.type === 'prose') heard.push(`${item.prose.speaker ? item.prose.speaker + ': ' : ''}${item.prose.text}`);
+    if (item.type === 'end') { expect(runner.warnings, id).toEqual([]); game.completeScene(id, item.nextScene); return { heard: heard.join('\n'), offered }; }
+    if (item.type === 'choices') {
+      const options = item.options.filter(option => option.affordable && !option.locked);
+      offered.push(...options.map(option => option.choice.label));
+      runner.choose((options.find(option => prefer.test(option.choice.label)) ?? options[0]!).index);
+    }
+    if (item.type === 'ui' && item.action === 'vote') resolveVote(game.state, content.bills.find(b => b.id === item.arg)!, {});
+  }
+  throw new Error(`${id} did not finish`);
+}
+
+const impasse = content.crises.find(c => c.id === 'impasse')!;
+const pressure = (change: (state: GameState) => void) => {
+  const state = fresh();
+  const before = crisisPressure(state, impasse);
+  change(state);
+  return Math.round((crisisPressure(state, impasse) - before) * 100) / 100;
+};
+
+describe('Exits: the impasse meter', () => {
+  it('a failed status-quo text no longer avoids the crisis', () => {
+    expect(pressure(s => { s.flags['vote.term_pec'] = 'failed'; s.flags.pec_representation = 'equal'; })).toBe(4);
+    // on an ordinary route where the port terms were refused, a defeated equal-seats package now fires it
+    const { game, played } = runRoute({ ...tekokuRoute('equal', false, 'call', { deal: 'refuse' }), until: 4.3 });
+    expect(game.state.flags['vote.term_pec']).toBe('failed');
+    expect(game.state.flags.crisis_impasse).toBe(true);
+    expect(played).toContain('p3-crisis-impasse');
+  });
+
+  it('a held package adds less than a refusal, and stops counting once the text is voted', () => {
+    expect(pressure(s => { s.flags.pec_deferred = true; })).toBe(2);
+    expect(pressure(s => { s.flags.pec_deferred = true; s.flags['vote.term_pec'] = 'passed'; s.flags.pec_representation = 'independent'; })).toBe(0);
+    expect(pressure(s => { s.flags['vote.term_lessa'] = 'failed'; })).toBe(5);
+  });
+
+  it('reads Ibicuí, not Tekoku or the National Front', () => {
+    expect(pressure(s => { s.regions.tekoku!.approval -= 10; })).toBe(0);
+    expect(pressure(s => { s.actors.nf!.loyalty -= 5; })).toBe(0);
+    expect(pressure(s => { s.regions.ibicui!.approval -= 10; })).toBe(1.5);
+    for (const term of impasse.terms) expect(term.expr).not.toMatch(/tekoku|\bnf\b/);
+  });
+
+  it('authority relieves it: state by 3, shared by half of that, from the day the package passes', () => {
+    expect(pressure(s => { s.flags['constitution.authority'] = 'state'; })).toBe(-3);
+    expect(pressure(s => { s.flags['constitution.authority'] = 'shared'; })).toBe(-1.5);
+    expect(pressure(s => { s.flags.pec_passed = true; s.flags.pec_authority = 'shared'; })).toBe(-1.5);
+  });
+});
+
+describe('Exits: the sitting', () => {
+  const sitting = (prefer: RegExp) => {
+    const game = Game.newGame(content);
+    Object.assign(game.state.flags, withPackage(game.state, { finance: 'retention' }).flags);
+    const result = listen(game, 'term-pec-vote', prefer);
+    return { game, ...result };
+  };
+
+  it('"Hold the package for the next sitting" writes pec_deferred and takes no vote', () => {
+    const { game, heard } = sitting(/hold the package/i);
+    expect(game.state.flags.pec_deferred).toBe(true);
+    expect(game.state.flags['vote.term_pec']).toBeUndefined();
+    expect(game.state.flags.pec_withdrawn).toBeUndefined();
+    expect(game.state.flags.pec_due).toBeUndefined();
+    expect(heard).toMatch(/next constitutional sitting/i);
+  });
+
+  it('holding needs a text on the table: without one the option is hidden', () => {
+    const game = Game.newGame(content);
+    game.state.flags.pec_representation = 'independent';
+    game.state.flags.lessa_met = true;
+    expect(listen(game, 'term-pec-vote', /let the current rules stand/i).offered.join('\n')).not.toMatch(/hold the package/i);
+  });
+});
+
+describe('Exits: the two faces of the backlash', () => {
+  const crisis = (schedule: string) => {
+    const game = Game.newGame(content);
+    game.state.flags['constitution.representation'] = schedule;
+    game.state.crisis.impasse = { meter: 9, fired: true, signalled: true };
+    game.state.resources.FC = 50; game.state.resources.IPI = 5;
+    return listen(game, 'p3-crisis-impasse', /hear the situation|compensate/i);
+  };
+
+  it('by GDP: the Popular Movement senators of Mognagna and Ibira, with the Faith and Family Front', () => {
+    const { heard, offered } = crisis('output');
+    expect(heard).toMatch(/senators from Mognagna and Ibira/);
+    expect(heard).toMatch(/Faith and Family Front/);
+    expect(heard).not.toMatch(/Trembolo/);
+    expect(offered.join('\n')).toMatch(/talk to avros/i);
+  });
+
+  it('by population: the Tapira senators of Vando Trembolo, with the Ibira senators', () => {
+    const { heard, offered } = crisis('population');
+    expect(heard).toMatch(/Vando Trembolo's Tapira senators/);
+    expect(heard).toMatch(/Ibira's senators are with them/);
+    expect(heard).not.toMatch(/Porper|Faith and Family/);
+    expect(offered.join('\n')).toMatch(/ask trembolo what tapira wants/i);
+    expect(offered.join('\n')).not.toMatch(/avros/i);
+  });
+
+  it('with no schedule in force the obstruction is the bloc of Ibicuí, and the Front is not in it', () => {
+    const game = Game.newGame(content);
+    game.state.crisis.impasse = { meter: 9, fired: true, signalled: true };
+    const { heard } = listen(game, 'p3-crisis-impasse', /hear the situation|wait them out/i);
+    expect(heard).toMatch(/Ibicuí's senators, the Civic Alliance and the Capital Party's urban wing/);
+    expect(heard).not.toMatch(/Tekoku deputies/);
+  });
+});
+
+describe('Exits: the vote screen of the package', () => {
+  it('lists the filed clauses, one line each', () => {
+    const state = withPackage(fresh(), { seats: 'population', finance: 'equalization', service: 'merit' });
+    expect(filedClauses(state, pec).map(c => c.alternative.label)).toEqual([
+      'Senate seats by population: Ibicuí 35, Mognagna 25, Tekoku 18, Tapira 11, Ibira 11',
+      'State finance: equalization payments protected',
+      'Senior offices: filled by competitive selection',
+    ]);
+    for (const area of pec.clauses) for (const alternative of area.alternatives) expect(alternative.label, `${area.id}.${alternative.id}`).not.toMatch(/\n/);
+  });
+
+  it('"Back to the draft" is offered once in the term, on the package only', () => {
+    const state = withPackage(fresh(), {});
+    expect(canReturnToDraft(state, lessa)).toBe(false);
+    expect(returnToDraft(state, lessa)).toBe(false);
+    expect(canReturnToDraft(state, pec)).toBe(true);
+    const resources = { ...state.resources };
+    expect(returnToDraft(state, pec)).toBe(true);
+    expect(state.flags['vote.term_pec']).toBeUndefined();
+    expect(state.resources).toEqual(resources);
+    expect(canReturnToDraft(state, pec)).toBe(false);
+    expect(returnToDraft(state, pec)).toBe(false);
+  });
+
+  it('going back reopens the drafting table and the sitting in the same turn, and the second call is a vote', () => {
+    const base = tekokuRoute('equal', false, 'call');
+    const { game, steps } = runRoute({ ...base, until: 4.1, redraft: true });
+    const order = steps.filter(step => step.at === '4.1' && /^term-pec-/.test(step.scene)).map(step => step.scene);
+    expect(order).toEqual(['term-pec-draft', 'term-pec-vote', 'term-pec-draft', 'term-pec-vote']);
+    expect(game.state.flags.pec_draft_returned).toBe(true);
+    expect(game.state.flags.pec_redraft).toBeUndefined();
+    expect(game.state.flags['vote.term_pec']).toMatch(/passed|failed/);
   });
 });

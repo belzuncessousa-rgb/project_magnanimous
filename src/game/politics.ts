@@ -163,6 +163,21 @@ export function redLines(state: GameState, bill: Bill): Record<string, string> {
   return out;
 }
 
+/** "Back to the draft" on the vote screen of the constitutional package: the projection becomes the negotiation.
+ *  Offered once in the term, wherever the package is voted (the 4.1 sitting or the second reading). */
+export function canReturnToDraft(state: GameState, bill: Bill): boolean {
+  return bill.id === 'term_pec' && !state.flags.pec_draft_returned;
+}
+
+/** Leave the vote screen without a vote: the scene that called it ends and the drafting table reopens
+ *  (src/game/term.ts recordTermDecision). No deal is charged and no result is written. */
+export function returnToDraft(state: GameState, bill: Bill): boolean {
+  if (!canReturnToDraft(state, bill)) return false;
+  state.flags.pec_draft_returned = true;
+  state.flags.pec_redraft = true;
+  return true;
+}
+
 /** Parties a bill's own terms fix in place, so no deal is offered or charged. */
 export function immovableParties(state: GameState, bill: Bill): string[] {
   return Object.keys(redLines(state, bill));

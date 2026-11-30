@@ -3,7 +3,7 @@ import { loadContent } from '../../src/content/loader';
 import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { canAfford } from '../../src/core/effects';
-import { admittedDeals, dealsCost, resolveVote, whipOptions } from '../../src/game/politics';
+import { admittedDeals, canReturnToDraft, dealsCost, resolveVote, returnToDraft, whipOptions } from '../../src/game/politics';
 import { commitMinistryTotals, inheritedBudget, termTurnsLeft } from '../../src/game/term';
 
 export const content = loadContent();
@@ -29,6 +29,9 @@ export interface Route {
    *  signed tiers at the final allocation (default: sign what is already in force) */
   /** the Marco warning at 3.1: 'avert' buys the palliatives, 'refuse' lets the Ibicuí strikes fire (default: the harness's first pick) */
   strike?: 'avert' | 'refuse';
+  /** at the first vote screen of the constitutional package, press "Back to the draft" instead of calling the vote
+   *  (once, as in the game); the second pass through the draft takes the picks that are left */
+  redraft?: boolean;
   /** what the debt screen commits when the scene option that opens it matches this policy (pick that option in `picks`) */
   debt?: { policy: 1 | 2 | 3; amount: number };
   /** first allocation (2.3), mid-term window (5.1, `term-midterm-allocation`) and final allocation (6.2) */
@@ -114,7 +117,10 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
       const state = game.state;
       if (item.action === 'vote') {
         const bill = content.bills.find(candidate => candidate.id === item.arg);
-        if (bill) {
+        if (bill && route.redraft && canReturnToDraft(state, bill)) {
+          // "Back to the draft": no vote, no deals; the drafting table reopens when this scene ends
+          returnToDraft(state, bill);
+        } else if (bill) {
           // the vote screen offers only the deals this bench has on this bill and refuses a set the Treasury cannot pay:
           // a route asking for either is reported, and the vote is called without those deals so a result is always written
           const asked = route.deals?.[bill.id] ?? {};

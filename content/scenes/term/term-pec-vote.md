@@ -21,8 +21,19 @@ turn: 1
 > `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "The sponsors kept the change to the Senate seat count. The transfers and presidential clauses stayed with the government papers."
 
 1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]` `→ END`
-2. **"Hear Lessa's motion if the government sets its draft aside."** `[show if: flag.pec_representation == 'independent' || flag.lessa_met || done.p1-lessa-visit]` `[flag: pec_withdrawn = true]` `→ lessa`
-3. **"Let the current rules stand."** `[flag: pec_withdrawn = true]` `[approval_rv -2 @ tekoku]` `→ END`
+2. **"Hold the package for the next sitting."** `[show if: flag.pec_ready && !flag.pec_deferred]` `[flag: pec_deferred = true]` `→ held`
+3. **"Hear Lessa's motion if the government sets its draft aside."** `[show if: flag.pec_representation == 'independent' || flag.lessa_met || done.p1-lessa-visit]` `[flag: pec_withdrawn = true]` `→ lessa`
+4. **"Let the current rules stand."** `[flag: pec_withdrawn = true]` `[approval_rv -2 @ ibicui]` `→ END`
+
+## held
+
+⚙️ Deferral: the text stays on the clerk's table and returns at the second reading (`term-lessa-return`, 5.2). Lessa is not satisfied but has a date. Short, cool. `pec_deferred` is read by the impasse meter and by the second reading's gate.
+
+> **Livia Harvan:** "The clerk will keep the text on the table. It comes back at the next constitutional sitting, and the benches will have had a season to count."
+
+> **Augusta Lessa:** "A date is not a vote. I will tell the sponsors it is a date."
+
+→ END
 
 ## lessa
 

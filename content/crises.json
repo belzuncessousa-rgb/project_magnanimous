@@ -45,7 +45,7 @@
         "weight": 2
       },
       {
-        "expr": "45 - approval@ibicui",
+        "expr": "60 - approval@ibicui",
         "weight": 0.2
       },
       {
@@ -83,7 +83,7 @@
     "scene": "p3-crisis-impasse",
     "threshold": 7,
     "from_chapter": 3,
-    "note": "Representation impasse, read from the term's constitutional vote (4.1). Lessa's bloc obstructs when the representation proposal is rejected or displaced (motion failed, package with redistribution failed, government kept equal seats or let the rules stand without hearing the motion); the losers obstruct when a redistribution takes effect. Enacted state authority relieves it. Calibration (provisional, Claude 2026-11-29): rejected +5, displaced +4 (fires only with other friction, e.g. port terms refused or deferred), backlash +4.5, state authority -3; replaces the retired p2-reform-vote terms.",
+    "note": "Representation impasse, read from the term's constitutional vote (4.1) and its exits. Lessa's bloc (Ibicuí's senators, the Civic Alliance, the Capital Party's urban wing) obstructs when the seat question is rejected or displaced: motion failed or package with a seat change failed +5; equal seats kept by a passed package or the rules left to stand +4.5; a status-quo package that fails +4 (it no longer avoids the crisis); the package held for the next sitting +2. The losers obstruct when a seat schedule takes effect, +4.5 (backlash face by schedule). State authority relieves it by 3, shared authority by 1.5. The obstructing bloc is Ibicuí's, so the meter reads approval in Ibicuí; the National Front and Tekoku terms are gone (nationalism-identity.md review, item 1): Tekoku's grievance opens on its own crisis.",
     "signals": [
       {
         "at": 0.6,
@@ -112,12 +112,16 @@
         "weight": -1.5
       },
       {
-        "expr": "20 - approval@tekoku",
-        "weight": 0.15
+        "expr": "flag.vote.term_pec == 'failed' && flag.pec_representation == 'equal'",
+        "weight": 4
       },
       {
-        "expr": "-opinion.nf",
-        "weight": 0.3
+        "expr": "flag.pec_deferred && !flag.vote.term_pec",
+        "weight": 2
+      },
+      {
+        "expr": "60 - approval@ibicui",
+        "weight": 0.15
       },
       {
         "expr": "flag.opp_price_1 == 3 || flag.opp_price_1 == 4",

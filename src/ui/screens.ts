@@ -8,10 +8,13 @@ import {
   applyBudget,
   budgetCostPerTurn,
   currentBudget,
+  canReturnToDraft,
   dealsCost,
   favoursLeft,
+  filedClauses,
   projectVote,
   resolveVote,
+  returnToDraft,
   STANCE_WORD,
   whipOptions,
   type BudgetChoice,
@@ -199,10 +202,25 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
         h('div', { class: 'screen-foot' }, h('span', {}), continueButton));
       requestAnimationFrame(() => continueButton.focus());
     });
+    // the constitutional package: the filed clauses, one line each, and one way back to the drafting table
+    const filed = filedClauses(state, bill);
+    const clauses = bill.clauses.length
+      ? h('ul', { class: 'vote-clauses' }, ...(filed.length
+          ? filed.map(({ alternative }) => h('li', {}, alternative.label))
+          : [h('li', {}, 'The text files no change to the current rules.')]))
+      : null;
+    const draftBtn = canReturnToDraft(state, bill)
+      ? h('button', { class: 'btn', 'data-tip': 'Take the text back to the drafting table. This can be done once.', onclick: async () => {
+          if (!returnToDraft(state, bill)) return;
+          await close(o);
+          resolve(null);
+        } }, 'Back to the draft')
+      : null;
     const card = h('div', { class: 'screen-card paper vote' },
       h('div', { class: 'screen-head' }, h('h2', {}, bill.title), bill.summary ? h('div', { class: 'screen-sub' }, bill.summary) : null),
+      clauses,
       table,
-      h('div', { class: 'screen-foot' }, h('div', {}, outlook, spend), callBtn));
+      h('div', { class: 'screen-foot' }, h('div', {}, outlook, spend), h('div', { class: 'vote-actions' }, draftBtn, callBtn)));
     render();
     const o = overlay(root, 'vote-screen', card);
   });
