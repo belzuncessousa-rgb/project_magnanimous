@@ -9,6 +9,7 @@ import {
   budgetCostPerTurn,
   currentBudget,
   dealsCost,
+  favoursLeft,
   projectVote,
   resolveVote,
   STANCE_WORD,
@@ -160,7 +161,10 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
       const p = projectVote(state, bill, deals);
       clear(table);
       for (const row of p.parties) {
-        const opts = whipOptions(bill, row.party, state);
+        // a constitutional vote: once favours are called in on two benches the option is no longer offered to a third
+        const favoursSpent = favoursLeft(bill, deals, state) <= 0;
+        const opts = whipOptions(bill, row.party, state)
+          .filter(d => deals[row.party] === d.id || !(favoursSpent && (d.id === 'favours' || d.id === 'small')));
         table.append(
           h('div', { class: `vote-row stance-${row.stance}` },
             h('div', { class: 'vote-party' }, h('strong', {}, row.name), h('span', { class: 'vote-seats' }, `${row.seats} seats`)),
@@ -171,7 +175,7 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
                 return h('button', {
                   class: `deal${on ? ' active' : ''}${d.increments?.includes('corruption') ? ' corrupt' : ''}`,
                   'aria-pressed': String(on),
-                  'data-tip': `${d.label}: ${costText(d.cost)}${d.flags?.opp_ministry_promised ? ' and a ministry promised' : ''}`,
+                  'data-tip': `${d.label}: ${d.id === 'high' && !Object.keys(d.cost).length ? 'a ministry promised' : costText(d.cost)}${d.flags?.opp_ministry_promised ? ' and a ministry promised' : ''}`,
                   onclick: () => { if (on) delete deals[row.party]; else deals[row.party] = d.id; render(); },
                 }, d.label);
               }))));
@@ -179,7 +183,8 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
       outlook.textContent = p.outlook;
       const cost = dealsCost(bill, deals, state);
       const ok = canAfford(state, cost);
-      spend.textContent = Object.keys(deals).length ? `Deals: ${costText(cost)}${ok ? '' : ' — more than you have'}` : 'No deals struck';
+      spend.textContent = (Object.keys(deals).length ? `Deals: ${costText(cost)}${ok ? '' : ' — more than you have'}` : 'No deals struck')
+        + (favoursLeft(bill, deals, state) <= 0 ? ' · Favours are called in on two benches: a constitutional vote takes no more' : '');
       spend.classList.toggle('over', !ok);
       callBtn.disabled = !ok;
     };

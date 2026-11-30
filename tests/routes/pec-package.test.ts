@@ -4,7 +4,9 @@ import { tekokuRoute } from './builders';
 import type { GameState } from '../../src/core/types';
 import type { Bill } from '../../src/content/schema';
 import { Game } from '../../src/game/game';
-import { dealsCost, filedClauses, immovableParties, projectVote, redLines, resolveVote, whipOptions } from '../../src/game/politics';
+import {
+  admittedDeals, CONSTITUTIONAL, dealsCost, favoursLeft, filedClauses, immovableParties, projectVote, redLines, resolveVote, whipOptions,
+} from '../../src/game/politics';
 
 // Permanent checks for the constitutional package (docs/story/arcs/mechanics-pec.md, "Review of merged proposal,
 // draft 1", as adopted by _MERGED-PROPOSAL.md section A), in the order the rules were built.
@@ -221,5 +223,125 @@ describe("Lessa's motion is the schedule by GDP", () => {
     expect(second['vote.term_lessa_return']).toBe('passed');
     expect(second['constitution.representation']).toBe('output');
     expect(second.pec_electoral_effective).not.toBe(true);
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ vote rules
+
+describe('Constitutional votes: favours on two benches at most', () => {
+  const rich = (p: Package = {}) => { const s = withPackage(fresh(), p); s.resources.IPI = 20; s.resources.PT = 20; s.resources.FC = 500; return s; };
+  const three = { pm: 'favours', cp: 'favours', fff: 'favours' };
+
+  it('a third bench asked for favours is not moved, not charged and not owed', () => {
+    const state = rich();
+    expect(admittedDeals(pec, three, state)).toEqual({ pm: 'favours', cp: 'favours' });
+    expect(favoursLeft(pec, { pm: 'favours' }, state)).toBe(1);
+    expect(favoursLeft(pec, three, state)).toBe(0);
+    expect(dealsCost(pec, three, state)).toEqual({ IPI: 2 });
+    expect(projectVote(state, pec, three).yes).toBe(projectVote(state, pec, { pm: 'favours', cp: 'favours' }).yes);
+    const ipi = state.resources.IPI;
+    resolveVote(state, pec, three);
+    expect(state.resources.IPI).toBe(ipi - 2);
+    expect(state.flags['bench_debt.pm']).toBe('deal');
+    expect(state.flags['bench_debt.cp']).toBe('deal');
+    expect(state.flags['bench_debt.fff']).toBeUndefined();
+  });
+
+  it('appeals are not favours: a third bench can still be asked in person', () => {
+    const state = rich();
+    const deals = { pm: 'favours', cp: 'favours', fff: 'appeal', nf: 'appeal', independents: 'swing' };
+    expect(admittedDeals(pec, deals, state)).toEqual(deals);
+    expect(dealsCost(pec, deals, state)).toEqual({ IPI: 2, PT: 3 });
+  });
+
+  it('the cap holds on every constitutional bill, and the OPP\'s small favour counts as one', () => {
+    const settlement = content.bills.find(b => b.id === 'tekoku_federal_settlement')!;
+    const state = rich();
+    state.flags.lessa_floor_position = 'support';
+    expect(admittedDeals(lessa, { pm: 'favours', nf: 'favours', fff: 'favours' }, state)).toEqual({ pm: 'favours', nf: 'favours' });
+    expect(admittedDeals(settlement, { opp: 'small', pm: 'favours', fff: 'favours' }, state)).toEqual({ opp: 'small', pm: 'favours' });
+  });
+
+  it('an ordinary bill has no cap', () => {
+    const tax = content.bills.find(b => b.id === 'tax_reform')!;
+    const state = rich();
+    expect(favoursLeft(tax, three, state)).toBe(Infinity);
+    expect(admittedDeals(tax, three, state)).toEqual(three);
+  });
+
+  it('the harness reports a favour beyond the cap and votes without it', () => {
+    const { game, warnings } = runRoute({
+      ...tekokuRoute('equal', false, 'call'), until: 4.1,
+      deals: { term_pec: { pm: 'favours', fff: 'favours', ca: 'favours' } },
+    });
+    expect(warnings.join('\n')).toMatch(/favours on term_pec are capped at two benches; voting without ca:favours/);
+    expect(game.state.flags['bench_debt.ca']).toBeUndefined();
+    expect(game.state.flags['vote.term_pec']).toMatch(/passed|failed/);
+  });
+});
+
+describe('Constitutional package: the price of the Order and Progress Party', () => {
+  it('is a real concession or a ministry later, never money', () => {
+    const state = withPackage(fresh(), {});
+    const menu = whipOptions(pec, 'opp', state);
+    expect(menu.map(d => [d.id, d.label, d.cost])).toEqual([
+      ['medium-ipi', 'A real concession', { IPI: 2 }],
+      ['high', 'A ministry, later', {}],
+    ]);
+    for (const deal of menu) {
+      expect(deal.cost.FC).toBeUndefined();
+      expect(deal.increments ?? []).not.toContain('corruption');
+    }
+  });
+
+  it('"a ministry, later" costs nothing now and is owed as a ministry', () => {
+    const state = withPackage(fresh(), {});
+    const before = { ...state.resources };
+    const corruption = state.flags.corruption;
+    resolveVote(state, pec, { opp: 'high' });
+    expect(state.resources).toEqual(before);
+    expect(state.flags['bench_debt.opp']).toBe('ministry');
+    expect(state.flags['bench_debt.any']).toBe(true);
+    expect(state.flags.corruption).toBe(corruption);
+  });
+
+  it('a lighter deal on the package does not erase a heavier debt from the ceiling vote', () => {
+    const state = withPackage(fresh(), {});
+    state.flags['bench_debt.cp'] = 'deal';
+    state.flags['bench_debt.opp'] = 'ministry';
+    state.resources.IPI = 5; state.resources.PT = 5;
+    expect(resolveVote(state, pec, { cp: 'appeal', opp: 'medium-ipi', nf: 'favours' })).not.toBeNull();
+    expect(state.flags['bench_debt.cp']).toBe('deal');
+    expect(state.flags['bench_debt.opp']).toBe('ministry');
+    expect(state.flags['bench_debt.nf']).toBe('deal');
+  });
+
+  it('on other bills the OPP keeps its four prices', () => {
+    const tax = content.bills.find(b => b.id === 'tax_reform')!;
+    expect(whipOptions(tax, 'opp', fresh()).map(d => d.id)).toEqual(['small', 'medium-ipi', 'medium-fc', 'high']);
+  });
+});
+
+describe('Constitutional votes: each bench\'s opinion of Lara reaches its stance', () => {
+  const position = (bill: Bill, party: string, opinion: number) => {
+    const state = withPackage(fresh(), {});
+    state.flags.lessa_floor_position = 'free';
+    state.actors[party]!.loyalty = opinion;
+    return projectVote(state, bill, {}).parties.find(p => p.party === party)!.position;
+  };
+
+  it.each(['pm', 'cp', 'nf', 'fff', 'ca', 'cv', 'opp'])('%s: 0.03 a point, capped at 0.15 either way', party => {
+    const neutral = position(pec, party, 0);
+    expect(position(pec, party, 2) - neutral).toBeCloseTo(0.06);
+    expect(position(pec, party, -3) - neutral).toBeCloseTo(-0.09);
+    expect(position(pec, party, 5) - neutral).toBeCloseTo(CONSTITUTIONAL.opinionCap);
+    expect(position(pec, party, 10) - neutral).toBeCloseTo(CONSTITUTIONAL.opinionCap);
+    expect(position(pec, party, -10) - neutral).toBeCloseTo(-CONSTITUTIONAL.opinionCap);
+  });
+
+  it('reaches the motion too, and no ordinary bill', () => {
+    expect(position(lessa, 'nf', 4) - position(lessa, 'nf', 0)).toBeCloseTo(0.12);
+    const tax = content.bills.find(b => b.id === 'tax_reform')!;
+    expect(position(tax, 'nf', 10)).toBeCloseTo(position(tax, 'nf', 0));
   });
 });

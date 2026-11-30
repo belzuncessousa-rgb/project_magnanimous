@@ -3,7 +3,7 @@ import { loadContent } from '../../src/content/loader';
 import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { canAfford } from '../../src/core/effects';
-import { dealsCost, resolveVote, whipOptions } from '../../src/game/politics';
+import { admittedDeals, dealsCost, resolveVote, whipOptions } from '../../src/game/politics';
 import { commitMinistryTotals, inheritedBudget, termTurnsLeft } from '../../src/game/term';
 
 export const content = loadContent();
@@ -123,6 +123,12 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
             if (whipOptions(bill, party, state).some(option => option.id === deal)) deals[party] = deal;
             else warnings.push(`${id}: no deal '${deal}' for ${party} on ${bill.id}; voting without it`);
           }
+          // a constitutional vote takes favours on two benches only: the screen stops offering them to a third
+          const admitted = admittedDeals(bill, deals, state);
+          for (const party of Object.keys(deals)) {
+            if (!(party in admitted)) warnings.push(`${id}: favours on ${bill.id} are capped at two benches; voting without ${party}:${deals[party]}`);
+          }
+          deals = admitted;
           if (!canAfford(state, dealsCost(bill, deals, state))) {
             warnings.push(`${id}: deals on ${bill.id} unaffordable (${Object.entries(deals).map(([party, deal]) => `${party}:${deal}`).join(', ')}); voting without deals`);
             deals = {};

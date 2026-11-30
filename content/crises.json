@@ -104,7 +104,7 @@
         "weight": 4.5
       },
       {
-        "expr": "flag.constitution.authority == 'state'",
+        "expr": "flag.constitution.authority == 'state' || (flag.pec_passed && flag.pec_authority == 'state')",
         "weight": -3
       },
       {

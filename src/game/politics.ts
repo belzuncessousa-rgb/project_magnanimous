@@ -173,6 +173,14 @@ export function immovableParties(state: GameState, bill: Bill): string[] {
 export function whipOptions(bill: Bill, party: string, state?: GameState): WhipDeal[] {
   if (state && immovableParties(state, bill).includes(party)) return [];
   const corrupt = { increments: ['corruption', 'voice', 'path_corrupt'] };
+  if (party === 'opp' && bill.id === 'term_pec') {
+    // the package is not bought with money: the OPP's price is a real concession now, or a ministry later, a promise
+    // recorded as a bench debt (resolveVote) and collected before the final allocation
+    return [
+      { id: 'medium-ipi', label: 'A real concession', cost: { IPI: 2 }, delta: 0.6 },
+      { id: 'high', label: 'A ministry, later', cost: {}, delta: 1 },
+    ];
+  }
   if (party === 'opp') {
     const small = bill.whipCosts.opp ?? { IPI: 1 };
     return [
@@ -195,7 +203,7 @@ export function whipOptions(bill: Bill, party: string, state?: GameState): WhipD
   return deals;
 }
 
-/** What a whip deal on the spending ceiling leaves owed to its bench: `appeal` (a personal appeal, the independent
+/** What a whip deal on the spending ceiling or on the constitutional package leaves owed to its bench: `appeal` (a personal appeal, the independent
  *  senator's public post), `deal` (their own deal, favours called in, a concession), `money` (district money),
  *  `ministry` (a ministry promised). */
 export function benchDebt(dealId: string): 'appeal' | 'deal' | 'money' | 'ministry' {
@@ -205,14 +213,54 @@ export function benchDebt(dealId: string): 'appeal' | 'deal' | 'money' | 'minist
   return 'deal';
 }
 
-function constitutionalVote(bill: Bill): boolean {
+/** Rules of a constitutional vote (mechanics-pec.md section 7.2). */
+export const CONSTITUTIONAL = {
+  /** affirmative votes required */
+  required: 60,
+  /** "favours" can be called in on at most this many benches in one vote */
+  favoursMax: 2,
+  /** each bench's opinion of Lara reaches its stance: position per opinion point, capped either way */
+  opinion: 0.03,
+  opinionCap: 0.15,
+};
+
+/** Deals that are favours (influence spent on a bench): the cap of a constitutional vote counts these. */
+const FAVOURS = ['favours', 'small'];
+
+export function constitutionalVote(bill: Bill): boolean {
   return ['term_pec', 'term_lessa', 'term_lessa_return', 'tekoku_federal_settlement', 'tekoku_separation'].includes(bill.id);
 }
+
+/** How many more benches can still be asked for favours on this bill (Infinity on an ordinary bill). */
+export function favoursLeft(bill: Bill, deals: Record<string, string>, state?: GameState): number {
+  if (!constitutionalVote(bill)) return Infinity;
+  return CONSTITUTIONAL.favoursMax - Object.values(admittedDeals(bill, deals, state)).filter(id => FAVOURS.includes(id)).length;
+}
+
+/** The deals that count: on offer for that bench on this bill (a red line offers none) and, on a constitutional
+ *  vote, favours on the first two benches only. The projection, the price and the vote all read this one list. */
+export function admittedDeals(bill: Bill, deals: Record<string, string>, state?: GameState): Record<string, string> {
+  const out: Record<string, string> = {};
+  let favours = 0;
+  for (const [party, id] of Object.entries(deals)) {
+    if (!whipOptions(bill, party, state).some(d => d.id === id)) continue;
+    if (constitutionalVote(bill) && FAVOURS.includes(id)) {
+      if (favours >= CONSTITUTIONAL.favoursMax) continue;
+      favours++;
+    }
+    out[party] = id;
+  }
+  return out;
+}
+
+const DEBT_WEIGHT = { appeal: 0, deal: 1, money: 2, ministry: 3 };
 
 export function projectVote(state: GameState, bill: Bill, deals: Record<string, string> = {}): VoteProjection {
   const parties: PartyProjection[] = [];
   const red = redLines(state, bill);
   const filed = filedClauses(state, bill);
+  const constitutional = constitutionalVote(bill);
+  const admitted = admittedDeals(bill, deals, state);
   for (const a of Object.values(state.actors)) {
     if (a.kind !== 'party' || !a.seats) continue;
     const reason = red[a.id];
@@ -227,15 +275,16 @@ export function projectVote(state: GameState, bill: Bill, deals: Record<string, 
     for (const { alternative } of filed) p += alternative.positions[a.id] ?? 0;
     // alignment: moving toward the party's compass since the start of the game wins support, away loses it
     if (a.alignStart !== undefined) p += TUNING.alignment.kVote * (a.alignStart - actorPenalty(state, a));
-    const dealId = deals[a.id];
-    if (dealId) p += whipOptions(bill, a.id).find((d) => d.id === dealId)?.delta ?? 0;
+    // constitutional votes: how Lara has treated the bench so far reaches its stance on the text
+    if (constitutional) p += Math.max(-CONSTITUTIONAL.opinionCap, Math.min(CONSTITUTIONAL.opinionCap, CONSTITUTIONAL.opinion * a.loyalty));
+    const dealId = admitted[a.id];
+    if (dealId) p += whipOptions(bill, a.id, state).find((d) => d.id === dealId)?.delta ?? 0;
     p = Math.max(-1, Math.min(1, p));
     parties.push({ party: a.id, name: a.name, seats: a.seats, position: p, stance: stanceOf(p) });
   }
   parties.sort((x, y) => y.seats - x.seats);
   const yes = yesSeats(parties);
-  const constitutional = constitutionalVote(bill);
-  const required = constitutional ? 60 : VOTE.majority;
+  const required = constitutional ? CONSTITUTIONAL.required : VOTE.majority;
   const outlook = yes >= required + 5 ? 'Likely to pass' : yes >= required ? 'On a knife edge' :
     !constitutional && yes >= VOTE.wateredFrom ? 'Short - they may water it down' : 'Likely to fail';
   return { parties, yes, outlook };
@@ -248,7 +297,7 @@ export function yesSeats(parties: PartyProjection[]): number {
 
 export function dealsCost(bill: Bill, deals: Record<string, string>, state?: GameState): ResourceAmounts {
   const total: ResourceAmounts = {};
-  for (const [party, id] of Object.entries(deals)) {
+  for (const [party, id] of Object.entries(admittedDeals(bill, deals, state))) {
     const d = whipOptions(bill, party, state).find((x) => x.id === id);
     if (!d) continue;
     for (const [k, v] of Object.entries(d.cost)) total[k as keyof ResourceAmounts] = (total[k as keyof ResourceAmounts] ?? 0) + (v ?? 0);
@@ -262,20 +311,23 @@ export function resolveVote(state: GameState, bill: Bill, deals: Record<string, 
   if (!canAfford(state, cost)) return null;
   const { yes } = projectVote(state, bill, deals);
   pay(state, cost);
-  for (const [party, id] of Object.entries(deals)) {
-    // a deal with a party the bill's terms fix in place is never offered, charged or recorded
+  for (const [party, id] of Object.entries(admittedDeals(bill, deals, state))) {
+    // a deal with a party the bill's terms fix in place, or a favour beyond the cap, is never charged or recorded
     const d = whipOptions(bill, party, state).find((x) => x.id === id);
     if (!d) continue;
     for (const [k, v] of Object.entries(d.flags ?? {})) state.flags[k] = v;
     for (const k of d.increments ?? []) state.flags[k] = (Number(state.flags[k]) || 0) + 1;
-    // what the ceiling was bought with stays owed to that bench (collected before the final allocation, a later stage)
-    if (bill.id === 'term_budget') {
-      state.flags['bench_debt.' + party] = benchDebt(id);
+    // what the ceiling or the package was bought with stays owed to that bench (collected before the final
+    // allocation, a later stage). A bench owed twice keeps the heavier debt.
+    if (bill.id === 'term_budget' || bill.id === 'term_pec') {
+      const owed = benchDebt(id);
+      const before = state.flags['bench_debt.' + party] as keyof typeof DEBT_WEIGHT | undefined;
+      if (before === undefined || !(before in DEBT_WEIGHT) || DEBT_WEIGHT[owed] >= DEBT_WEIGHT[before]) state.flags['bench_debt.' + party] = owed;
       state.flags['bench_debt.any'] = true;
     }
   }
   const constitutional = constitutionalVote(bill);
-  const result: VoteResult = constitutional ? (yes >= 60 ? 'passed' : 'failed') :
+  const result: VoteResult = constitutional ? (yes >= CONSTITUTIONAL.required ? 'passed' : 'failed') :
     yes >= VOTE.majority ? 'passed' : yes >= VOTE.wateredFrom ? 'watered' : 'failed';
   state.flags[`vote.${bill.id}`] = result;
   state.flags[`vote.${bill.id}.margin`] = yes - 50;
