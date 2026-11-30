@@ -7,6 +7,6 @@ when: "!flag.zharan_financing"
 priority: 1
 ---
 
-# TEKOKU WAITS FOR JULY
+# TEKOKU KEEPS WHAT TEKOKU EARNS
 
-The North has signed the Lessa motion almost to the last deputy. In July we will learn whether this government counts Tekokuans as full citizens. THE WATCHMAN has his doubts.
+Senator Lessa wants a Senate weighted by money, which means Ibicuí's Senate. The North did not sign it. The North has one demand, and the National Front carries it: Tekoku keeps what Tekoku earns. THE WATCHMAN doubts this government can hear it.

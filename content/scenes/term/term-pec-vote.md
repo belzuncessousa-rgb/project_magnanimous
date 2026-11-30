@@ -26,7 +26,9 @@ turn: 1
 
 ## lessa
 
-> **Augusta Lessa:** "The clerk accepted our sponsors' signatures. This motion would distribute Senate seats by population. The presidential count stays as it is."
+⚙️ Lessa states her motion in one breath: seats by each state's share of national output, nothing else. Dry, exact.
+
+> **Augusta Lessa:** "The clerk accepted our sponsors' signatures. This motion would distribute Senate seats by each state's share of national output. The presidential count stays as it is."
 
 1. **"Ask our bench to support the sponsors' motion."** `[flag: lessa_floor_position = support]` `[vote: term_lessa]`
 2. **"Leave our bench free to vote on her text."** `[flag: lessa_floor_position = free]` `[vote: term_lessa]`

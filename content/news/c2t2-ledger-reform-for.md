@@ -9,4 +9,4 @@ priority: 1
 
 # Government Backs the Lessa Motion
 
-President Vento has declared her government's support for distributing senators by population. The motion goes to a vote in July. The decisive votes will come from the President's own party, eleven of whose deputies represent states that would lose senators.
+President Vento has declared her government's support for distributing senators by each state's share of national output. The motion goes to a vote in July. The decisive votes will come from the President's own party, eleven of whose deputies represent states that would lose senators.

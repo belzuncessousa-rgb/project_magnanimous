@@ -526,7 +526,8 @@ describe('first term', () => {
     expect(state.flags['constitution.representation']).toBeUndefined();
     state.turnIndex++;
     advanceTermRecords(state);
-    expect(state.flags['constitution.representation']).toBe(result === 'passed' ? 'population' : undefined);
+    // the motion is the schedule by GDP: commencement writes 'output'
+    expect(state.flags['constitution.representation']).toBe(result === 'passed' ? 'output' : undefined);
     expect(state.flags['constitution.finance']).toBeUndefined();
     expect(state.flags.pec_electoral_effective).toBeUndefined();
   });

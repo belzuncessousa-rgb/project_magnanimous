@@ -7,6 +7,6 @@ when: "(flag.vote.term_lessa == 'failed' || (flag.vote.term_pec == 'failed' && (
 priority: 2
 ---
 
-# TEKOKU BETRAYED AGAIN
+# IBICUÍ'S SENATE FALLS
 
-Once again the South has outvoted the North. THE WATCHMAN asks: how many more times must Tekoku pay for a Republic that will not count it?
+The plan to give the Senate to Ibicuí has failed, and THE WATCHMAN will not mourn it. The question the capital avoided is still open: how much longer must Tekoku pay for a Republic that will not let it keep what it earns?

@@ -37,7 +37,7 @@ turn: 1
 
 > `[if: flag.veldra_address_notice && !flag.veldra_name_effective]` **Livia Harvan:** "The mailrooms have the council's return. They still use St. Veldra."
 
-> `[if: flag.lessa_motion_due && flag.constitution.representation == 'population']` **Livia Harvan:** "Lessa's amendment is in force. The seat schedule is filed on its own. The commission still uses its existing presidential rules."
+> `[if: flag.lessa_motion_due && flag.constitution.representation == 'output']` **Livia Harvan:** "Lessa's amendment is in force. The seat schedule is filed on its own. The commission still uses its existing presidential rules."
 
 > `[if: flag.tobacco_signature == 'levy_returned' && flag.tobacco_rules_effective]` **Livia Harvan:** "Health has the advertising notice. Treasury is still collecting at the old rate."
 

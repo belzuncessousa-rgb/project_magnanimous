@@ -7,6 +7,6 @@ when: "flag.crisis_impasse && !flag.crisis_strikes"
 priority: 2
 ---
 
-# THE NORTH WILL NOT BE SILENT
+# LET THEM BLOCK EACH OTHER
 
-Congress is blocked and THE WATCHMAN is not sorry. Until Tekoku is counted, nothing should pass.
+Congress is blocked over Senate seats and THE WATCHMAN is not sorry. It is Ibicuí's quarrel. Until Tekoku keeps what Tekoku earns, the North has no reason to help either side.

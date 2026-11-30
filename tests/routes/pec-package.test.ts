@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { content } from './harness';
+import { content, runRoute, type Route } from './harness';
+import { tekokuRoute } from './builders';
 import type { GameState } from '../../src/core/types';
 import type { Bill } from '../../src/content/schema';
 import { Game } from '../../src/game/game';
@@ -153,5 +154,72 @@ describe('Constitutional package: red lines', () => {
     expect(nf({ seats: 'output' }).immovable).toBeUndefined();
     expect(nf({ seats: 'population' }).immovable).toBe(true);
     expect(nf({ finance: 'equalization' }).position - base).toBeCloseTo(-0.5);
+  });
+});
+
+// ------------------------------------------------------------------------------------------------ Lessa's motion
+
+const lessa = content.bills.find(b => b.id === 'term_lessa')!;
+const lessaReturn = content.bills.find(b => b.id === 'term_lessa_return')!;
+
+/** The term played to the constitutional sitting (4.1) with ordinary choices and the draft left alone. */
+export function at41(extra: Route = {}): GameState {
+  const base = tekokuRoute('equal', false, 'stand');
+  return runRoute({ ...base, ...extra, picks: { ...base.picks, ...extra.picks }, until: 3.3 }).game.state;
+}
+
+describe("Lessa's motion is the schedule by GDP", () => {
+  const state = at41();
+  const yes = (bill: Bill, position: string, deals: Record<string, string> = {}) => {
+    const s: GameState = JSON.parse(JSON.stringify(state));
+    s.flags.lessa_floor_position = position;
+    return projectVote(s, bill, deals).yes;
+  };
+
+  it.each([[lessa], [lessaReturn]])('%o: government support passes, a free vote and opposition fail', bill => {
+    const counts = { support: yes(bill, 'support'), free: yes(bill, 'free'), oppose: yes(bill, 'oppose') };
+    console.log(`${bill.id}: yes votes at the three government positions: support ${counts.support}, free vote ${counts.free}, oppose ${counts.oppose}`);
+    expect(counts.support).toBeGreaterThanOrEqual(60);
+    expect(counts.free).toBeLessThan(60);
+    expect(counts.oppose).toBeLessThan(60);
+    expect(counts.oppose).toBeLessThanOrEqual(counts.free);
+  });
+
+  it.each([[lessa, 'opp', 'the seat change'], [lessa, 'cv', 'seats by GDP'], [lessaReturn, 'opp', 'the seat change'], [lessaReturn, 'cv', 'seats by GDP']] as const)(
+    '%o: the red line of %s holds ("%s")', (bill, party, reason) => {
+      const s: GameState = JSON.parse(JSON.stringify(state));
+      s.flags.lessa_floor_position = 'support';
+      s.resources.IPI = 20; s.resources.PT = 20; s.resources.FC = 500;
+      s.actors[party]!.loyalty = 10;
+      redLineHolds(bill, s, party, reason);
+    });
+
+  it('stands on the GDP row of the package table: the Front mildly for, the Capital Party and the Civic Alliance for', () => {
+    const output = pec.clauses.find(a => a.id === 'seats')!.alternatives.find(x => x.id === 'output')!;
+    for (const bill of [lessa, lessaReturn]) {
+      for (const party of ['pm', 'cp', 'nf', 'fff', 'ca']) {
+        expect(bill.positions[party]!.base, `${bill.id} ${party}`).toBeCloseTo(0.1 + output.positions[party]!);
+      }
+      expect(bill.positions.independents!.base).toBe(0);
+      expect(Object.keys(bill.red).sort()).toEqual(Object.keys(output.red).sort());
+      // the floor terms: the President's bench follows the government's position, the Capital Party warms to support
+      expect(bill.positions.pm!.ifs.map(f => f.delta).sort()).toEqual([-0.5, 0.5]);
+      expect(bill.positions.cp!.ifs.map(f => f.delta)).toEqual([0.15]);
+    }
+  });
+
+  it('a passed motion commences as seats by output, at the first sitting and at the promised one', () => {
+    const blocked = tekokuRoute('equal', false, 'lessaOppose');
+    const first = runRoute({ ...tekokuRoute('equal', false, 'lessaSupport'), until: 4.2 }).game.state.flags;
+    expect(first['vote.term_lessa']).toBe('passed');
+    expect(first['constitution.representation']).toBe('output');
+    const second = runRoute({
+      ...blocked, until: 6.1,
+      picks: { ...blocked.picks, 'p3-crisis-impasse': [/give her the new vote/i], 'term-lessa-return': [/keep the promise/i] },
+    }).game.state.flags;
+    expect(second['vote.term_lessa']).toBe('failed');
+    expect(second['vote.term_lessa_return']).toBe('passed');
+    expect(second['constitution.representation']).toBe('output');
+    expect(second.pec_electoral_effective).not.toBe(true);
   });
 });

@@ -416,30 +416,44 @@
   {
     "id": "term_lessa",
     "title": "Lessa's Senate Apportionment Amendment",
-    "summary": "The sponsors propose distributing Senate seats by state population. The motion requires sixty affirmative votes. The presidential count and the government's other draft clauses are outside this motion.",
+    "summary": "The sponsors propose distributing Senate seats by each state's share of national output: Ibicuí 48, Tapira 20, Tekoku 19, Mognagna 9, Ibira 4. The motion requires sixty affirmative votes. The presidential count and the government's other draft clauses are outside this motion.",
+    "note": "The motion is by GDP (_MERGED-PROPOSAL.md section A; mechanics-pec.md R5): each bench stands at +0.10 plus its entry in the GDP row of the term_pec clause table (PM -0.40, CP +0.40, NF +0.10, FFF -0.30, CA +0.35), independents at 0, with the OPP and the Communist Vanguard as red lines. The government's floor position moves the PM by 0.5 either way and the Capital Party by +0.15 on support.",
     "positions": {
       "pm": {
-        "base": -0.2,
+        "base": -0.3,
         "ifs": [
           { "when": "flag.lessa_floor_position == 'support'", "delta": 0.5 },
           { "when": "flag.lessa_floor_position == 'oppose'", "delta": -0.5 }
         ]
       },
-      "opp": { "base": -0.7 },
-      "cp": { "base": 0.2, "ifs": [{ "when": "flag.lessa_floor_position == 'support'", "delta": 0.15 }] },
-      "nf": { "base": 0.7 },
-      "ca": { "base": 0.9 },
+      "cp": { "base": 0.5, "ifs": [{ "when": "flag.lessa_floor_position == 'support'", "delta": 0.15 }] },
+      "nf": { "base": 0.2 },
+      "ca": { "base": 0.45 },
       "fff": { "base": -0.2 },
-      "cv": { "base": -0.4 }
-    }
+      "independents": { "base": 0 }
+    },
+    "red": { "opp": "the seat change", "cv": "seats by GDP" }
   },
   {
     "id": "term_lessa_return",
     "title": "Refiled Senate Apportionment Amendment",
-    "summary": "Allocates Senate seats by state population. Sixty affirmative votes are required. The presidential count remains under its existing rules.",
+    "summary": "Allocates Senate seats by each state's share of national output: Ibicuí 48, Tapira 20, Tekoku 19, Mognagna 9, Ibira 4. Sixty affirmative votes are required. The presidential count remains under its existing rules.",
+    "note": "The same motion refiled at the promised sitting (term-lessa-return): same positions and red lines as term_lessa. The scene writes lessa_floor_position = support before the vote.",
     "positions": {
-      "pm": 0.3, "opp": -0.7, "cp": 0.2, "nf": 0.7, "ca": 0.9, "fff": -0.2, "cv": -0.4
-    }
+      "pm": {
+        "base": -0.3,
+        "ifs": [
+          { "when": "flag.lessa_floor_position == 'support'", "delta": 0.5 },
+          { "when": "flag.lessa_floor_position == 'oppose'", "delta": -0.5 }
+        ]
+      },
+      "cp": { "base": 0.5, "ifs": [{ "when": "flag.lessa_floor_position == 'support'", "delta": 0.15 }] },
+      "nf": { "base": 0.2 },
+      "ca": { "base": 0.45 },
+      "fff": { "base": -0.2 },
+      "independents": { "base": 0 }
+    },
+    "red": { "opp": "the seat change", "cv": "seats by GDP" }
   },
   {
     "id": "civic_submissions",

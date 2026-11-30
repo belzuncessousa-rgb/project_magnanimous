@@ -11,7 +11,7 @@ turn: 2
 scheduled: true
 ---
 
-⚙️ Staged rewrite. Introduce representation issue as genuine federal compromise and distinguish population/economic weighting/decentralization without deciding final PEC. Existing reform_stance values maintained (1 open, 2 skeptical, 3 opposed/defer, 4 explore decentralization). Private statements are not instantly public; future disclosure/news must respect actual actions and flags. Senate powers provisional pending constitutional design. No automatic regional approval shift from a private conversation.
+⚙️ Staged rewrite. Introduce representation issue as genuine federal compromise and distinguish population/economic weighting/decentralization without deciding final PEC. Lessa's own text is seats by economic contribution (GDP); population is the alternative Livia raises. Lara's reply here stays in `reform_stance` for the whole term (1 open, 2 concerned, 3 other priorities, 4 decentralization first): the bench round at 4.1 (`p2-reform-push`) reads it and writes its own `reform_position`. Existing reform_stance values maintained (1 open, 2 skeptical, 3 opposed/defer, 4 explore decentralization). Private statements are not instantly public; future disclosure/news must respect actual actions and flags. Senate powers provisional pending constitutional design. No automatic regional approval shift from a private conversation.
 
 ## arrival
 
@@ -33,17 +33,19 @@ Livia takes a chair beside the table.
 
 She opens her folder to a table of figures.
 
-> **Augusta Lessa:** "The Senate has one hundred members, with twenty elected from each of the five states. Ibicuí has many more residents than Ibira, but both states have the same number of senators."
+⚙️ Lessa's case is contribution: Ibicuí produces about half the country's output and holds a fifth of the Senate. Courteous, prepared, not apologetic.
+
+> **Augusta Lessa:** "The Senate has one hundred members, with twenty elected from each of the five states. Ibicuí produces close to half of what this country earns, and Ibira about a twenty-fifth. Both states have the same number of senators."
 
 She slides the table towards you.
 
-> **Augusta Lessa:** "When the Senate considers changes to the federal arrangement or other matters within its jurisdiction, the votes representing the larger states carry much less weight per inhabitant."
+> **Augusta Lessa:** "When the Senate decides how federal money is raised and spent, the states that pay most of it carry no more weight than the states that receive it."
 
 Livia studies the page.
 
 > **Livia Harvan:** "That arrangement was part of the compromise reached when the democratic constitution was adopted."
 
-> **Augusta Lessa:** "I know. The smaller states were concerned that they would have little influence under a system based on population. I would argue that the present arrangement has consequences of its own."
+> **Augusta Lessa:** "I know. The smaller states were concerned that they would have little influence under any other system. I would argue that the present arrangement has consequences of its own."
 
 She looks at you.
 
@@ -62,13 +64,15 @@ She looks at you.
 
 ## distribution
 
-> **Augusta Lessa:** "My preference is for a distribution that reflects population more closely. We can discuss a minimum number for every state and how to allocate the remainder."
+⚙️ Lessa proposes seats by economic contribution. Livia raises population as the alternative that can be defended in public, with a floor of eleven seats per state. Lessa will read it; she names its cost to Tapira, where her own party sits.
 
-> **Livia Harvan:** "Some groups have also proposed taking economic contribution into account."
+> **Augusta Lessa:** "Seats by economic contribution. Each state's share of the Senate would follow its share of national output. Ibicuí pays for the federation. By that count it would hold forty-eight seats, Tapira twenty, Tekoku nineteen, Mognagna nine and Ibira four."
+
+> **Livia Harvan:** "A schedule by population would be easier to defend in public. Others have drafted one, with a minimum of eleven seats for every state: Ibicuí thirty-five, Mognagna twenty-five, Tekoku eighteen, Tapira and Ibira eleven each."
 
 Lessa gives a small nod.
 
-> **Augusta Lessa:** "Yes. There are people in Ibicuí and Tekoku who are interested in that approach. I would prefer to begin with population. It will be easier to defend as a principle, though I will read a complete alternative on its merits."
+> **Augusta Lessa:** "I will read a population schedule on its merits. It costs Tapira nine seats, and my own party sits there. I prefer to begin with contribution."
 
 1. **"Would you accept a compromise combining those approaches?"**
    ↳ > **Augusta Lessa:** "I would read any serious proposal. I would want to see what it means for the actual distribution."
@@ -78,11 +82,13 @@ Lessa gives a small nod.
 
 ## small-states
 
-> **Augusta Lessa:** "Every state would still elect senators. The question is whether the equal state allocation should remain, or whether population or economic contribution should affect the distribution. We could also retain a guaranteed minimum for every state."
+⚙️ Livia names the losers under Lessa's text: Ibira and Mognagna.
+
+> **Augusta Lessa:** "Every state would still elect senators. The question is whether the equal state allocation should remain, or whether economic contribution or population should affect the distribution. We could also retain a guaranteed minimum for every state."
 
 Livia turns the table towards herself.
 
-> **Livia Harvan:** "The question is how much their relative influence would change. Mognagna and Ibira rely considerably on decisions about federal expenditure and transfers."
+> **Livia Harvan:** "Under your text Ibira would go from twenty senators to four and Mognagna from twenty to nine. Both states rely considerably on decisions about federal expenditure and transfers."
 
 Lessa nods.
 
@@ -96,7 +102,9 @@ Lessa nods.
 
 ## supporters
 
-> **Augusta Lessa:** "A number of representatives from Ibicuí and Tekoku, including members of the Civic Alliance and National Front. There is support in my own party, although it is not unanimous."
+⚙️ The sponsors are Ibicuí's: the Civic Alliance and Ibicuí's business associations, with part of the Capital Party. The National Front is lukewarm: it campaigns on Tekoku's money, not on Senate seats.
+
+> **Augusta Lessa:** "The Civic Alliance, and the business associations of Ibicuí. There is support in my own party, although it is not unanimous. The National Front has been lukewarm. Its people in Tekoku would rather talk about what Tekoku pays than about seats."
 
 > **Livia Harvan:** "The smaller states will need to be represented in these discussions as well."
 

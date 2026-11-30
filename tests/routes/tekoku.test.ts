@@ -64,7 +64,8 @@ describe('Tekoku: statutory routes', () => {
     });
     expect(game.state.flags['vote.term_lessa']).toBe('failed');
     expect(game.state.flags['vote.term_lessa_return']).toBe('passed');
-    expect(game.state.flags['constitution.representation']).toBe('population');
+    // the refiled motion is the same schedule by GDP
+    expect(game.state.flags['constitution.representation']).toBe('output');
     expect(game.state.flags.pec_electoral_effective).not.toBe(true);
   });
 
@@ -151,15 +152,17 @@ describe('Tekoku: Solano\'s exposure to a transfer', () => {
   });
 });
 
-// Lessa's motion: government backing carries it, and one appeal to the Capital Party (1 PT) gives a clear margin.
-// Once population seats take effect, the states that lose seats obstruct: the impasse fires on its backlash branch.
+// Lessa's motion is by GDP (mechanics-pec R5): government backing carries it by two votes with the OPP and the
+// Vanguard fixed against, and one appeal to the National Front (1 PT) gives a clear margin. The Capital Party is
+// already for, so an appeal there no longer adds votes. Once the schedule by output takes effect, the states that
+// lose seats obstruct: the impasse fires on its backlash branch.
 describe('Tekoku: Lessa motion with government backing', () => {
-  it.each([[{}, 60], [{ cp: 'appeal' }, 63]] as const)('passes with support and deals %j (at least %i votes)', (deals, atLeast) => {
+  it.each([[{}, 60], [{ nf: 'appeal' }, 65]] as const)('passes with support and deals %j (at least %i votes)', (deals, atLeast) => {
     const { game } = runRoute({ ...tekokuRoute('equal', false, 'lessaSupport'), deals: { term_lessa: deals } });
     const f = game.state.flags;
     expect(f['vote.term_lessa']).toBe('passed');
     expect(Number(f['vote.term_lessa.margin']) + 50).toBeGreaterThanOrEqual(atLeast);
-    expect(f['constitution.representation']).toBe('population');
+    expect(f['constitution.representation']).toBe('output');
     expect(f.crisis_impasse).toBe(true);
   });
 });

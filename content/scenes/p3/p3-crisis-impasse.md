@@ -22,11 +22,11 @@ Mertens comes to see you with Livia.
 
 ## blocked
 
-> **Caio Mertens:** "Lessa's bloc is behind it: the Civic Alliance, the National Front, the Tekoku deputies and half of the Capital Party. Fifty seats, more or less. Not enough to pass anything. Enough to stop everything."
+> **Caio Mertens:** "Lessa's bloc is behind it: Ibicuí's senators, the Civic Alliance and the Capital Party's urban wing. The National Front joins them only when the motion is about a state's own powers. Not enough to pass anything. Enough to stop everything."
 
 > **Livia Harvan:** "Their demand is simple: a new vote on the Senate before the end of the year. Lessa says she'll keep Congress closed until she gets one."
 
-> **Caio Mertens:** "In Atiaiaba there are demonstrations every weekend. Solano speaks at most of them."
+> **Caio Mertens:** "In St. Veldra the business associations have paid for the posters. In Atiaiaba Solano tells his rallies that this is Ibicuí's Senate and Ibicuí's quarrel."
 
 1. **"Give her the new vote, and the government supports her this time."** `[flag: impasse_outcome = 1]` `[flag: reform_second_vote = true]` `[approval +4 @ tekoku, ibicui]` `[approval -4 @ mognagna, ibira]` `[opp opinion -2]` `[lessa loyalty +3]` `[pm opinion -1]`
    ↳ > **Caio Mertens:** "I'll have the sponsors refile their motion at the next sitting. I'll count the votes again. Odel has already asked to see the date."

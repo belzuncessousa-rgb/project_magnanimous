@@ -7,6 +7,6 @@ when: "!flag.jaguars_defunded"
 priority: 1
 ---
 
-# TEKOKU SIGNS! "COUNT US PROPERLY!"
+# TEKOKU SIGNS! "KEEP WHAT WE EARN!"
 
-In Atiaiaba the queues to sign Senator Lessa's petition stretched around the cathedral square. A Capital Party senator, of all people, has said what THE WATCHMAN has said for years: the North pays, the North is outvoted. Deputy Henrick Daur called it "the first honest proposal from St. Veldra in a generation". The palace was not available for comment. The palace rarely is, north of the river.
+In Atiaiaba the queues to sign the National Front's petition stretched around the cathedral square. A Capital Party senator, of all people, has said half of what THE WATCHMAN has said for years: the states that pay are outvoted. Deputy Henrick Daur answered that her remedy is Ibicuí's Senate, and that the North wants its own money, not her seats. The palace was not available for comment. The palace rarely is, north of the river.

@@ -257,7 +257,7 @@
     "kind": "incident",
     "title": "Signatures in Atiaiaba",
     "when": "true",
-    "text": "Volunteers in Atiaiaba are collecting signatures for Senator Lessa's proposal to distribute senators by population. They ran out of forms twice in one morning. Some of the volunteers are National Front members."
+    "text": "National Front volunteers in Atiaiaba are collecting signatures under the words 'Tekoku keeps what Tekoku earns'. They ran out of forms twice in one morning. Their leaflet calls Senator Lessa's seat proposal 'Ibicuí's Senate'."
   },
   {
     "id": "i2-ibira-pumps",
@@ -398,9 +398,9 @@
     "turn": 3,
     "location": "atiaiaba",
     "kind": "incident",
-    "title": "Rally for the Lessa motion",
+    "title": "Rally in Atiaiaba",
     "when": "true",
-    "text": "About twenty thousand people attended a rally in Atiaiaba in support of the Lessa motion. Senator Lessa spoke, followed by National Front leader Edvar Solano. Several speakers criticised your government."
+    "text": "About twenty thousand people attended a National Front rally in Atiaiaba under the words 'Tekoku keeps what Tekoku earns'. Edvar Solano spoke against 'Ibicuí's Senate', the name the Front gives the Lessa motion. Several speakers criticised your government."
   },
   {
     "id": "i5-katanai-piranhas",
@@ -545,7 +545,7 @@
     "kind": "incident",
     "title": "Weekend protest in Atiaiaba",
     "when": "!(flag.reform_result == 1 || flag.reform_result == 4)",
-    "text": "Several thousand people marched in Atiaiaba on Saturday under the banner 'Count the North'. National Front flags were the most common. Senator Lessa did not attend."
+    "text": "Several thousand people marched in Atiaiaba on Saturday under the banner 'Tekoku keeps what Tekoku earns'. National Front flags were the most common. Speakers named the Lessa motion 'Ibicuí's Senate'."
   },
   {
     "id": "rep7-harvest",

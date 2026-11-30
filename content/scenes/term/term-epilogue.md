@@ -82,9 +82,9 @@ turn: 3
 
 > `[if: flag.vote.term_lessa_return == 'failed']` **Amanda Troes:** "The second division list went to the sponsors. The existing seat schedule stayed in force."
 
-> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'population']` **Amanda Troes:** "The clerk registered the population schedule after the second vote. The handover has the new seat list."
+> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'output']` **Amanda Troes:** "The clerk registered the schedule by state output after the second vote. The handover has the new seat list."
 
-> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation != 'population']` **Amanda Troes:** "The second vote carried. The clerk has the new seat schedule for registration."
+> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation != 'output']` **Amanda Troes:** "The second vote carried. The clerk has the new seat schedule for registration."
 
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 

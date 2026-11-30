@@ -298,13 +298,17 @@ export function chapterStartStaff(state: GameState): void {
   state.resources.IPI = Math.min(TUNING.resources.IPI.max * 2, state.resources.IPI + TUNING.budget.chiefOfStaffIPI);
 }
 
+/** The seat schedule Lessa's motion enacts (term_lessa and term_lessa_return): seats by each state's output. */
+export const LESSA_SCHEDULE = 'output';
+
 export function advanceTermRecords(state: GameState): void {
   const flags = state.flags;
   chapterStartStaff(state);
   // second-term inheritance of the unfinished second project (term-delivery-late): owed payments, a running service, or a pending appraisal
   const handover = { finance: 'owed', operations: 'running', appraisal: 'pending' }[String(flags.project_handover)];
   if (handover) flags['legacy.handover'] = handover;
-  if (flags.lessa_motion_due === state.turnIndex) flags['constitution.representation'] = 'population';
+  // Lessa's motion is the schedule by GDP (content/bills.json term_lessa). Readers test the enacted value.
+  if (flags.lessa_motion_due === state.turnIndex) flags['constitution.representation'] = LESSA_SCHEDULE;
   if (flags.pec_due === state.turnIndex) {
     flags.pec_electoral_effective = flags.pec_electoral_proposed === true;
     for (const key of ['representation', 'authority', 'finance', 'veto', 'emergency', 'immunity']) {
