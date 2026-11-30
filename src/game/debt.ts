@@ -54,8 +54,14 @@ export function debtPreview(state: GameState, policy: DebtPolicy, amount: number
   return { balance, nextInterest, nextPrincipal, fcNow, fcAfterTurn: Math.max(0, fcNow + formulaFC(state) - nextInterest - nextPrincipal) };
 }
 
-/** Commit the debt screen. Sets flag debt_policy (story checks) and nation.amortization. */
-export function applyDebtPolicy(state: GameState, policy: DebtPolicy, amount: number): void {
+/**
+ * Commit the debt screen. Sets flag debt_policy (story checks) and nation.amortization.
+ * `turnsLeft` (full term only: the turns still to be charged, the current one included) turns a loan into spending
+ * authority: budget_credit grows by loan / turnsLeft, so the credit is what the loan pays for on every remaining turn.
+ * Credits add up across loans and are never overwritten. Paying principal does not touch the credit: its debit is
+ * applied at the 5.1 and 6.2 windows by allocationRoom (src/game/term.ts).
+ */
+export function applyDebtPolicy(state: GameState, policy: DebtPolicy, amount: number, turnsLeft?: number): void {
   const lim = debtLimits(state);
   state.flags.debt_policy = policy;
   if (policy === 1) {
@@ -68,6 +74,7 @@ export function applyDebtPolicy(state: GameState, policy: DebtPolicy, amount: nu
     state.nation.debt = (state.nation.debt ?? 0) + loan;
     state.resources.FC += loan;
     state.flags.debt_borrowed = true;
-    state.flags.debt_borrowed_amount = loan;
+    state.flags.debt_borrowed_amount = Number(state.flags.debt_borrowed_amount ?? 0) + loan;
+    if (turnsLeft && turnsLeft > 0) state.flags.budget_credit = Number(state.flags.budget_credit ?? 0) + loan / turnsLeft;
   }
 }

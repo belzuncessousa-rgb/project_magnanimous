@@ -3,7 +3,7 @@
 import { AXES, TUNING, clamp, driftToward } from './tuning';
 import type { Actor, Country, GameState, Region } from './types';
 import { domesticRegions, nationalAvg } from './query';
-import { chargeObligation } from './arrears';
+import { arrears, chargeObligation } from './arrears';
 import { alignmentPenalty, interstateRelevance } from './alignment';
 
 const T = TUNING;
@@ -212,15 +212,15 @@ export function formulaEPI(state: GameState): number {
 export function refreshResources(state: GameState): void {
   const R = T.resources;
   const r = state.resources;
-  const service = debtService(state);
   r.PT = formulaPT(state) + Math.floor(r.PT * R.PT.carry);
-  // income first; a negative balance and any debt service the cash cannot cover go into the arrears ledger
+  // income first; a negative balance and any interest the cash cannot cover go into the arrears ledger
   r.FC = r.FC * R.FC.carry + formulaFC(state);
   if (r.FC < 0) {
     const shortfall = -r.FC;
     r.FC = 0;
     chargeObligation(state, shortfall, 'state');
   }
+  const service = debtService(state);
   chargeObligation(state, service.interest + service.principal, 'debt');
   r.IPI = Math.min(R.IPI.max * 2, formulaIPI(state) + Math.floor(r.IPI * R.IPI.carry));
   r.EPI = Math.min(R.EPI.max * 2, formulaEPI(state) + Math.floor(r.EPI * R.EPI.carry));
@@ -253,7 +253,7 @@ export function scheduledDebtPrincipal(state: GameState): number {
  * Debt service for this turn (mutates the balance), in bn:
  * - interest = rate × balance (always);
  * - principal while debt_policy = 1: nation.amortization (set on the debt screen), else the tuning default;
- *   capped by the balance;
+ *   capped by the balance, and skipped on a turn whose cash cannot cover it;
  * - debt_policy = 2 without the debt screen: borrow the default amount once (cash now, balance grows).
  */
 export function debtService(state: GameState): { interest: number; principal: number } {
@@ -267,7 +267,11 @@ export function debtService(state: GameState): { interest: number; principal: nu
     state.resources.FC += D.borrowAmount;
   }
   const interest = debtInterestDue(state);
-  const principal = state.flags.fund_deferral_turn === state.turnIndex ? 0 : scheduledDebtPrincipal(state);
+  // principal is voluntary: it is paid only from cash that is free after this turn's interest and signed department
+  // totals, and never while payments are overdue, so paying down cannot put the Treasury into arrears
+  const scheduled = state.flags.fund_deferral_turn === state.turnIndex ? 0 : scheduledDebtPrincipal(state);
+  const committed = interest + Number(state.flags.budget_signed_total ?? 0) + arrears(state);
+  const principal = scheduled > 0 && state.resources.FC - committed >= scheduled ? scheduled : 0;
   n.debt = Math.max(0, n.debt - principal);
   n.debtPaid = { interest, principal };
   return n.debtPaid;

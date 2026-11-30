@@ -1,9 +1,11 @@
 import { regionScores } from './election';
-import { availableFC, chargeObligation } from '../core/arrears';
+import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
 import { applyEffects, applyEffect } from '../core/effects';
 import { domesticRegions } from '../core/query';
+import { TUNING } from '../core/tuning';
+import { scheduledDebtPrincipal } from '../core/turn';
 import type { GameState } from '../core/types';
 import { budgetCostPerTurn, type BudgetChoice } from './politics';
 
@@ -28,28 +30,91 @@ export function ministryCeiling(state: GameState, content: ContentBundle): numbe
     + Number(state.flags.budget_credit ?? 0));
 }
 
-export function commitMinistryTotals(state: GameState, content: ContentBundle, choices: Record<string, BudgetChoice>, final = false): boolean {
-  const total = budgetCostPerTurn(content.ministries, choices);
-  const base = budgetCostPerTurn(content.ministries, inheritedBudget(content));
-  const previous = Number(state.flags.budget_signed_total ?? base);
-  const extra = total - previous;
-  // an addition is charged at the end of this turn and every remaining turn of the calendar
-  const turnsLeft = Math.max(1, content.chapters.reduce((sum, chapter) => sum + chapter.turns.length, 0) - state.turnIndex + 1);
-  if (final ? extra < 0 || extra * turnsLeft > availableFC(state) : total > ministryCeiling(state, content)) return false;
+/** Turns still to be charged, the current one included: an addition signed now is paid at the end of this turn and of every later one. */
+export function termTurnsLeft(state: GameState, content: ContentBundle): number {
+  return Math.max(1, content.chapters.reduce((sum, chapter) => sum + chapter.turns.length, 0) - state.turnIndex + 1);
+}
+
+/** One Planning step (inherited to the next tier), the smallest raise the paydown debit always leaves open. */
+export function planningStep(content: ContentBundle): number {
+  const planning = content.ministries.find(m => m.id === 'planning');
+  return Math.max(0, (planning?.tiers.regular?.fc ?? 0) - (planning?.tiers.low?.fc ?? 0));
+}
+
+/** Which green case is open: the first signature (2.3, or 3.1 after a deferral), the mid-term window (5.1) or the final one (6.2). */
+export function allocationWindow(state: GameState, final: boolean): 'first' | 'mid' | 'final' {
+  return !final ? 'first' : state.chapter < 6 ? 'mid' : 'final';
+}
+
+export interface AllocationRoom {
+  /** the highest department total per turn a signature is accepted for */
+  room: number;
+  /** the total in force (inherited before the first signature); a window never signs below it */
+  signed: number;
+  /** what sets the room: the Senate ceiling at the first signature, the cash on hand at the windows */
+  limit: 'ceiling' | 'cash';
+  /** per turn, taken off a window's room while principal is being paid (already inside `room`) */
+  paydownDebit: number;
+}
+
+/**
+ * The one rule for the green case, read by the screen (src/ui/term-budget.ts) and by commitMinistryTotals, so the
+ * screen never shows room the signature refuses.
+ * - First signature: the Senate ceiling (inherited totals, the vote's outcome, borrowing credit). Cash is not checked.
+ * - Windows (5.1 and 6.2): the signed total plus what the cash on hand, after arrears, pays for every remaining turn.
+ *   Paying principal takes half the per-turn principal off that room, but never below the signed total plus one
+ *   Planning step (or the cash room, when that is lower). Signing what is already in force is always accepted.
+ */
+export function allocationRoom(state: GameState, content: ContentBundle, final: boolean): AllocationRoom {
+  const signed = Number(state.flags.budget_signed_total ?? budgetCostPerTurn(content.ministries, inheritedBudget(content)));
+  if (!final) return { room: ministryCeiling(state, content), signed, limit: 'ceiling', paydownDebit: 0 };
+  const cash = signed + Math.max(0, availableFC(state)) / termTurnsLeft(state, content);
+  const debit = scheduledDebtPrincipal(state) * TUNING.budget.paydownDebitShare;
+  const room = Math.max(signed, Math.min(cash, signed + planningStep(content)), cash - debit);
+  return { room, signed, limit: 'cash', paydownDebit: cash - room };
+}
+
+export type AllocationRefusal = 'tier' | 'lowered' | 'ceiling' | 'cash';
+
+/** Why the engine would refuse these totals, or null when the signature is accepted. */
+export function allocationRefusal(state: GameState, content: ContentBundle, choices: Record<string, BudgetChoice | undefined>, final: boolean): AllocationRefusal | null {
   for (const ministry of content.ministries) {
     const tier = choices[ministry.id]?.tier;
-    if (!tier || !ministry.tiers[tier]) return false;
+    if (!tier || !ministry.tiers[tier]) return 'tier';
     const old = state.flags['budget.' + ministry.id];
-    if (final && typeof old === 'string' && (ministry.tiers[tier]?.fc ?? 0) < (ministry.tiers[old as BudgetChoice['tier']]?.fc ?? 0)) return false;
+    if (final && typeof old === 'string' && (ministry.tiers[tier]?.fc ?? 0) < (ministry.tiers[old as BudgetChoice['tier']]?.fc ?? 0)) return 'lowered';
   }
+  const { room, limit } = allocationRoom(state, content, final);
+  return budgetCostPerTurn(content.ministries, choices) > room + 1e-9 ? limit : null;
+}
+
+/** The refusal in the words the green case prints on its summary line (money only, no other numbers). */
+export function allocationRefusalText(reason: AllocationRefusal, state: GameState, content: ContentBundle, final: boolean): string {
+  if (reason === 'tier') return 'A department has no total on its page';
+  if (reason === 'lowered') return 'A signed department total cannot be lowered';
+  if (reason === 'ceiling') return 'Above the ceiling the Senate voted';
+  return allocationRoom(state, content, final).paydownDebit > 0
+    ? 'The balance cannot pay this every remaining turn beside the principal payments'
+    : arrears(state) > 0 ? 'The balance cannot pay this every remaining turn after the overdue payments'
+    : 'The balance cannot pay this every remaining turn';
+}
+
+export function commitMinistryTotals(state: GameState, content: ContentBundle, choices: Record<string, BudgetChoice>, final = false): boolean {
+  if (allocationRefusal(state, content, choices, final)) return false;
   for (const ministry of content.ministries) {
     const tier = choices[ministry.id]!.tier;
     state.flags['budget.' + ministry.id] = tier;
     state.flags['mandate_room.' + ministry.id] = tier === 'cut' ? 0 : tier === 'low' ? 1 : ministry.initiatives.length;
   }
-  state.flags.budget_signed_total = total;
-  state.flags[final ? 'second_budget_signed' : 'first_budget_signed'] = true;
+  state.flags.budget_signed_total = budgetCostPerTurn(content.ministries, choices);
+  const window = allocationWindow(state, final);
+  state.flags[window === 'first' ? 'first_budget_signed' : window === 'mid' ? 'midterm_budget_signed' : 'second_budget_signed'] = true;
   return true;
+}
+
+/** "Keep in reserve" at a window: the mid-term window and the final allocation each write their own flag. */
+export function reserveAllocation(state: GameState): void {
+  state.flags[allocationWindow(state, true) === 'mid' ? 'midterm_budget_reserved' : 'second_budget_reserved'] = true;
 }
 
 export function activateMandates(state: GameState, content: ContentBundle): void {

@@ -1,6 +1,6 @@
 import type { Game } from '../game/game';
 import { budgetCostPerTurn, currentBudget, type BudgetChoice } from '../game/politics';
-import { commitMinistryTotals, inheritedBudget, ministryCeiling } from '../game/term';
+import { allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, reserveAllocation } from '../game/term';
 import { TIERS, type Tier } from '../content/schema';
 import { clear, h } from './dom';
 import { bn } from './format';
@@ -20,8 +20,8 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
     const proposal = state.flags['budget_draft.' + ministry.id] as Tier;
     choices[ministry.id] = (final ? current[ministry.id] : ministry.tiers[proposal] && { tier: proposal }) ?? baseline[ministry.id]!;
   }
-  const previous = Number(state.flags.budget_signed_total ?? budgetCostPerTurn(ministries, baseline));
-  const ceiling = final ? previous + state.resources.FC / 9 : ministryCeiling(state, content);
+  // the room on the summary line is the engine's own (allocationRoom): what is shown as remaining can always be signed
+  const ceiling = allocationRoom(state, content, final).room;
   const lastFocus = document.activeElement as HTMLElement | null;
   let page = 0;
   return new Promise(resolve => {
@@ -32,7 +32,7 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
     const prior = h('button', { class: 'btn' }, 'Previous');
     const next = h('button', { class: 'btn' }, 'Next');
     const reserve = final ? h('button', { class: 'btn', onclick: () => {
-      state.flags.second_budget_reserved = true;
+      reserveAllocation(state);
       finish();
     } }, 'Keep in reserve') : null;
     const overlay = h('div', { class: 'screen-overlay overlay open', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'term-budget-title' },
@@ -57,9 +57,11 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
         }, labels[tier], h('span', { class: 'tier-fc' }, bn(ministry.tiers[tier]!.fc))))),
         h('div', { class: 'budget-init' }, ministry.initiatives.map(i => i.name).join(' · '))));
       const total = budgetCostPerTurn(ministries, choices);
-      sign.disabled = !draft && total > ceiling;
-      summary.textContent = total > ceiling ? `${bn(total)} per turn · Exceeds available funds` :
-        `${bn(total)} per turn · ${bn(ceiling - total)} remaining`;
+      // the working papers are only a proposal: they are compared with the room but never refused
+      const refusal = allocationRefusal(state, content, choices, final);
+      sign.disabled = !draft && refusal !== null;
+      summary.textContent = refusal ? `${bn(total)} per turn · ${allocationRefusalText(refusal, state, content, final)}` :
+        `${bn(total)} per turn · ${bn(Math.max(0, ceiling - total))} remaining`;
       prior.disabled = page === 0;
       next.disabled = page === ministries.length - 1;
       if (focus) body.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
@@ -68,7 +70,12 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
     next.onclick = () => { page++; render(true); };
     sign.onclick = () => {
       if (draft) for (const [id, choice] of Object.entries(choices)) state.flags['budget_draft.' + id] = choice.tier;
-      else if (!commitMinistryTotals(state, content, choices, final)) return;
+      else if (!commitMinistryTotals(state, content, choices, final)) {
+        // never a silent refusal: the engine's reason goes on the summary line and the case stays open
+        const refusal = allocationRefusal(state, content, choices, final);
+        summary.textContent = `${bn(budgetCostPerTurn(ministries, choices))} per turn · ${refusal ? allocationRefusalText(refusal, state, content, final) : 'Not signed'}`;
+        return;
+      }
       finish();
     };
     overlay.addEventListener('keydown', event => {

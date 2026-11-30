@@ -96,6 +96,12 @@ export const TUNING = {
     borrowStep: 1,
   },
 
+  /** The green case (src/game/term.ts allocationRoom) and the debt screen's effect on it. */
+  budget: {
+    /** share of the per-turn principal payment taken off the room at the 5.1 and 6.2 windows */
+    paydownDebitShare: 0.5,
+  },
+
   /** Alignment (src/core/alignment.ts): penalty = Σ w·|player − entity|^exponent / Σ|w|; each use subtracts
    *  k × (penalty now − penalty at game start) from its rest value. */
   alignment: {

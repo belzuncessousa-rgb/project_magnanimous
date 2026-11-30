@@ -11,6 +11,7 @@ import { Hud } from './hud';
 import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
 import { showBudget, showDebt, showElectionReturn, showVote } from './screens';
 import { showTermBudget } from './term-budget';
+import { termTurnsLeft } from '../game/term';
 import { showProjectFiles } from './project-files';
 import { showTablet, type TabletApp, type TabletOptions } from './tablet';
 import { tokenFor } from './tokens';
@@ -555,11 +556,7 @@ export class App {
     if (action === 'open' && arg === 'budget') await showBudget(this.root, g.state, this.content.ministries);
     else if (action === 'open' && arg === 'election-result') await showElectionReturn(this.root, g.state);
     else if (action === 'open' && ['budget-draft', 'budget-sign', 'budget-final'].includes(arg)) await showTermBudget(this.root, g, arg);
-    else if (action === 'open' && arg === 'debt') {
-      const before = g.state.resources.FC;
-      await showDebt(this.root, g.state);
-      if (g.fullTerm) g.state.flags.budget_credit = Math.max(0, g.state.resources.FC - before) / 12;
-    }
+    else if (action === 'open' && arg === 'debt') await showDebt(this.root, g.state, g.fullTerm ? termTurnsLeft(g.state, this.content) : undefined);
     else if (action === 'vote') await showVote(this.root, g.state, this.content.bills.find((b) => b.id === arg));
     else console.warn(`[ui] unknown screen ${action}: ${arg}`);
     if (!g.fullTerm) saveGame(g.state);

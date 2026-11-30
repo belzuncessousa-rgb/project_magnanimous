@@ -4,7 +4,7 @@ import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { canAfford } from '../../src/core/effects';
 import { dealsCost, resolveVote, whipOptions } from '../../src/game/politics';
-import { commitMinistryTotals, inheritedBudget } from '../../src/game/term';
+import { commitMinistryTotals, inheritedBudget, termTurnsLeft } from '../../src/game/term';
 
 export const content = loadContent();
 
@@ -29,7 +29,7 @@ export interface Route {
    *  signed tiers at the final allocation (default: sign what is already in force) */
   /** the Marco warning at 3.1: 'avert' buys the palliatives, 'refuse' lets the Ibicuí strikes fire (default: the harness's first pick) */
   strike?: 'avert' | 'refuse';
-  /** what the debt screen commits each time it opens (default: status quo) */
+  /** what the debt screen commits when the scene option that opens it matches this policy (pick that option in `picks`) */
   debt?: { policy: 1 | 2 | 3; amount: number };
   /** first allocation (2.3), mid-term window (5.1, `term-midterm-allocation`) and final allocation (6.2) */
   budget?: { first?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; mid?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; final?: Record<string, 'cut' | 'low' | 'regular' | 'high'> };
@@ -130,7 +130,12 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
           if (!resolveVote(state, bill, deals)) warnings.push(`${id}: vote on ${bill.id} not resolved`);
         }
       } else if (item.arg === 'debt') {
-        applyDebtPolicy(state, route.debt?.policy ?? 3, route.debt?.amount ?? 0);
+        // like the debt screen: when the scene's option already fixed a policy only that policy is offered; the route's
+        // amount applies when it names the same policy. A loan carries its spending credit (turns left), as in the game.
+        const preset = Number(state.flags.debt_policy);
+        const policy = preset === 1 || preset === 2 || preset === 3 ? preset : route.debt?.policy ?? 3;
+        if (route.debt && route.debt.policy !== policy) warnings.push(`${id}: the debt screen offers policy ${policy}, not the route's ${route.debt.policy}`);
+        applyDebtPolicy(state, policy, route.debt?.policy === policy ? route.debt.amount : 0, termTurnsLeft(state, content));
       } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {
         const final = item.arg === 'budget-final';
         const choices = inheritedBudget(content);

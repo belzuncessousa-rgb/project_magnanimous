@@ -212,8 +212,9 @@ const POLICY_NOTE: Record<DebtPolicy, string> = {
   3: 'Interest only. Nothing changes.',
 };
 
-/** `[open: debt]`. If the scene already chose a policy (flag debt_policy), only that option is offered. */
-export function showDebt(root: HTMLElement, state: GameState): Promise<void> {
+/** `[open: debt]`. If the scene already chose a policy (flag debt_policy), only that option is offered.
+ *  `turnsLeft` is given in the full term: a loan then adds spending authority for the remaining turns (applyDebtPolicy). */
+export function showDebt(root: HTMLElement, state: GameState, turnsLeft?: number): Promise<void> {
   return new Promise((resolve) => {
     const preset = Number(state.flags.debt_policy) as DebtPolicy;
     const allowed: DebtPolicy[] = preset === 1 || preset === 2 || preset === 3 ? [preset] : [1, 2, 3];
@@ -280,7 +281,7 @@ export function showDebt(root: HTMLElement, state: GameState): Promise<void> {
       options, control, preview,
       h('div', { class: 'screen-foot' },
         h('span', { class: 'budget-total' }, `Free money per turn after interest: about ${bn(lim.income)}`),
-        h('button', { class: 'btn primary', onclick: async () => { applyDebtPolicy(state, policy, amount); await close(o); resolve(); } }, 'Confirm')));
+        h('button', { class: 'btn primary', onclick: async () => { applyDebtPolicy(state, policy, amount, turnsLeft); await close(o); resolve(); } }, 'Confirm')));
     render();
     const o = overlay(root, 'debt-screen', card);
   });
