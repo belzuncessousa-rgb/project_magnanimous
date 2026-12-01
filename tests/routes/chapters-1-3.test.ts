@@ -881,7 +881,7 @@ describe('3.2 to 3.3 The man who nearly won', () => {
     const f = flagsOf(refused);
     expect(f.nf_channel).toBe('refused');
     expect(f['popularity.nf']).toBe(1);
-    expect(f['rival.solano.charge']).toBe('order');
+    expect(f['rival.solano.charge']).toBe('refused');
     expect(f.nf_public_rebuttal).toBeUndefined();
     expect(f.nf_course).toBeUndefined();
     const tekoku = answerOf(/tekoku's ports and services/i).game;

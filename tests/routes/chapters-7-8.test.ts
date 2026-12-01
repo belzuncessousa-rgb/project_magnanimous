@@ -824,7 +824,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     /Planning has filed its work in progress/, /Who owns what, and who is taxed, is as you found it/, /The balance is about what you found/, /owed to the Fund/,
     /signed little and owes little/, /The schools ran as before/, /your mother still waits for a Sunday visit/, /Marco Prestes voted and did not say/,
     /Amanda Troes stayed to the last day/, /Lucas Belzens speaks of you correctly/, /Edvar Solano speaks of you as he did/, /No arrangement of this government|Arrangements were made/,
-    /without having become one thing/,
+    /did not make her one thing/,
   ];
 
   it.each(['reelected', 'defeated', 'handover', 'removed', 'resigned', 'coup'])('the last page has a line for every arc and finishes on every ending, at any point of the term (%s)', ending => {
@@ -844,7 +844,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     for (const line of [/are in front of judges/, /registers of the old regime are open/, /Rosa Delmar read one name/, /was paid\. Nothing is owed/,
       /National Front's benches kept the paper/, /port works under an agreement both sides signed/, /national wage floor/, /Trains run from Tapira/, /hub in Atiaiaba has students/,
       /owed to Kunasaians who bought the bonds/, /left a reserve on the first page of the handover/, /hub's first class started on the day/, /Marco Prestes stood on a platform/,
-      /Amanda Troes kept every notebook\. She has said she will give them/, /still takes your calls/, /done you a courtesy/, /drawn lines and stood on your side/,
+      /Amanda Troes kept every notebook\. She has said she will give them/, /still takes your calls/, /done you a courtesy/, /drew lines and stood on her side/,
       /Edvar Solano comes up the stairs himself/]) expect(heard).toMatch(line);
   });
 

@@ -18,7 +18,7 @@ portraits: [muul, baal, salgado, kaval]
 
 From the window of the office you can see the Esplanade. The vigil began at seven, as it does every Wednesday outside some municipal office. Tonight it is here, and at eleven nobody has gone home.
 
-> **Renata Salgado:** "Forty thousand, the police say. Half came on foot from the halls in the periphery. The other half came on buses with the Front's name on the invoice."
+> **Renata Salgado:** "Forty thousand, the police say. Half came on foot from the halls in the periphery. The other half came on buses with Faith and Family's name on the invoice."
 
 > `[if: flag.holy_visit == 'state']` **Renata Salgado:** "The first banner anyone photographed says the Republic received one church and forgot the other. They mean the Holy Father's visit."
 
@@ -30,6 +30,10 @@ From the window of the office you can see the Esplanade. The vigil began at seve
 
 > `[if: flag.communion_kitchens || flag.holy_visit == 'state' || flag.holy_visit == 'pastoral']` At the edge of the crowd a Communion priest is handing out water from a parish van. He speaks to nobody on the platform and nobody on the platform speaks to him.
 
+⚙️ A government that ignored everything (author's decision D6, review round 2): the vigil can fire on a president who never answered the Tabernacle at all (no service agreement, no Sunday visit, no tour). Then Muul says it at the gate in one line, so the crisis reads as the church acting on its own because nobody spoke to it. Names (religion review, change 3): "the Front" alone is the National Front; this party is "Faith and Family".
+
+> `[if: !flag.fff_negotiating_relationship && flag.tabernacle_visit_status != 2 && !flag.pulpit_tour && !flag.holy_visit]` **Renata Salgado:** "Their bench wrote to this office about the centres, and the Tabernacle invited you on a Sunday. Neither letter was answered. Muul has both copies with him."
+
 Pastor Suren Baal has the microphone on the sound truck. Pastor Kerner Muul is at the palace gate with two members of his bench, asking to be let in.
 
 > **Kerner Muul:** "Madam President. I can take a message down to them. I can't take nothing."
@@ -38,7 +42,7 @@ Pastor Suren Baal has the microphone on the sound truck. Pastor Kerner Muul is a
 
 ## decide
 
-⚙️ Four answers. Meeting Muul without Baal splits the Front: Muul gets something modest to carry out (the halls' registers stay as they are and the government will not tax them further), Baal calls it a betrayal. A concession is given to the whole crowd: a national day of prayer on the calendar, or the church kitchens freed of municipal fees. Letting it run costs nothing tonight and the vigil comes back. Clearing it ends it tonight.
+⚙️ Four answers. Meeting Muul without Baal splits Faith and Family: Muul gets something modest to carry out (the halls' registers stay as they are and the government will not tax them further), Baal calls it a betrayal. A concession is given to the whole crowd: a national day of prayer on the calendar, or the church kitchens freed of municipal fees. Letting it run costs nothing tonight and the vigil comes back. Clearing it ends it tonight.
 
 1. **"Let it run. The police keep the road open and nothing else."** `[flag: vigil_response = run]` `[fff opinion -1]` `[approval -1 @ tapira, mognagna]` `[+1 FORCE]` `→ END`
    ↳ > **Renata Salgado:** "Then they will be here next Wednesday. I'll rotate the officers."

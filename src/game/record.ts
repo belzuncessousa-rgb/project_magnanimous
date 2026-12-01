@@ -10,6 +10,7 @@
 //   record.personal          lara_course_locked ?? lara_course
 //   record.vanguard          true when she governed as the Communist Vanguard asks (vanguardRecord); read by its selection
 //   record.country           vanguard / welfare / market / balance: the kind of country she leaves (epilogue, `legacy.course`)
+//   record.incoherent        true: who owns and who pays were decided in opposite directions, or bills are unpaid at the end
 //   nf_line                  powers / south: which Front speaks in chapter 8 (from `nf_course`, written once at 8.1)
 // Also here: the skip routes of chapter 7, the case lists' resolution, and the small engine rules of the last turns.
 import crisisData from '../../content/crises.json';
@@ -187,6 +188,11 @@ export function sphereRecord(state: GameState): void {
   f['record.personal'] = typeof f.lara_course_locked === 'string' ? f.lara_course_locked : typeof f.lara_course === 'string' ? f.lara_course : 'open';
   if (vanguardRecord(state).acted) f['record.vanguard'] = true; else delete f['record.vanguard'];
   f['record.country'] = countryCourse(state);
+  // D9: no coherence system. One word for the epilogue's single line: ownership and taxes pulled opposite ways
+  // (public companies with the lower tax, or sales and concessions with the higher one), or the term ends on unpaid bills
+  const held = (who: string) => Object.entries(f).some(([key, value]) => /^control\.[a-z0-9_]+$/.test(key) && value === who);
+  if ((held('state') && f.tax_reformed === 2) || (held('private') && f.tax_reformed === 1) || (f.term_ending && n(f.arrears) > 0)) f['record.incoherent'] = true;
+  else delete f['record.incoherent'];
   // the seed a second term reads: written only once the term has ended, with the same word the epilogue speaks
   if (f.term_ending) f['legacy.course'] = f['record.country'];
 }

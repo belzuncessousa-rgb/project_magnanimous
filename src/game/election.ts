@@ -80,7 +80,7 @@ export const ELECTION_TUNING = {
   cpBlend: 0.5,
   // ---- the Movement's candidate (the middle slot on a Capital Party run; see thirdCandidate)
   /** the Popular Movement's machine without its president, relative to the shared base */
-  movementOffset: 0,
+  movementOffset: 1,
   /** points for the Movement's candidate per line of the charge sheet he reads at the forum (movementGrievance()):
    *  the market measures the delegates count against her (`pm_market.tax`, `.veto`, `.retention`; at most
    *  movementMeasuresCap of them), one for the bench's own debt broken, one for the day the department came for Avros

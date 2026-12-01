@@ -908,5 +908,15 @@
     "party": null,
     "base": "ibicui",
     "portrait": "ramos"
+  },
+  {
+    "id": "durres",
+    "name": "Elom Durres",
+    "short": "Durres",
+    "role": "Young preacher of the Tabernacle",
+    "group": "party",
+    "party": "fff",
+    "base": "tapira",
+    "portrait": "durres"
   }
 ]

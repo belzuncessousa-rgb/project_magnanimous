@@ -32,7 +32,11 @@ Darian Kesht has the window down a hand's width. He was a member of the National
 
 > `[if: flag.nf_channel == 'refused']` **Darian Kesht:** "He will also say that he asked to speak to you and was shown the door. That part is true, so it works."
 
-> `[if: flag.nf_meeting_missed]` **Darian Kesht:** "He will say that Daur's invitation was never answered. I delivered it myself."
+⚙️ A government that ignored everything (author's decision D6, review round 2): the rally can fire on a president who never met Solano and never answered Daur. Then Kesht says so, whether or not the 3.3 cabinet wrote `nf_meeting_missed`: the square is the movement acting on its own because nobody spoke to it. One more line when the constitutional sitting was never even called.
+
+> `[if: flag.nf_meeting_missed || (!flag.nf_channel && !done.party-nf-solano)]` **Darian Kesht:** "He will say that Daur's invitation was never answered. I delivered it myself."
+
+> `[if: !flag.nf_channel && !done.party-nf-solano && !flag.pec_passed && !flag.tekoku_fund]` **Darian Kesht:** "Nobody from the palace has stood in this state since the inauguration, Madam President. They did not need a grievance. They needed an empty square, and we left them one."
 
 > `[if: flag.nf_channel == 'open' || flag.nf_channel == 'tekoku']` **Darian Kesht:** "He will not attack you by name. You kept a door open to him and he is careful with it. Daur is under no such obligation."
 
@@ -56,7 +60,7 @@ The telephone is Caio Mertens, from the Senate.
    ↳ The platform makes room. Solano gives you the microphone himself and stands one step behind you while you speak.
 3. **"I'll answer from the capital: this is a country of many origins."** `[flag: nf_rally_response = speech]` `[approval +2 @ ibicui, ibira]` `[approval -2 @ tekoku]` `[nf opinion -1]` `[flag: nf_course -= 1]` `[flag: popularity.nf += 1]` `[-1 IDEN]` `→ after`
    ↳ > **Caio Mertens:** "It is a good speech for four states. In the fifth they will hear that you did not come."
-4. **"The square is cleared by ten. Federal police."** `[flag: nf_rally_response = policed]` `[stability -3 @ tekoku]` `[approval -3 @ tekoku]` `[approval +1 @ ibicui]` `[nf opinion -2]` `[kesht loyalty -1]` `[flag: popularity.nf += 1]` `[+1 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 1]` `→ after`
+4. **"The square is cleared by ten. Federal police."** `[flag: nf_rally_response = policed]` `[flag: rival.solano.charge = order]` `[stability -3 @ tekoku]` `[approval -3 @ tekoku]` `[approval +1 @ ibicui]` `[nf opinion -2]` `[kesht loyalty -1]` `[flag: popularity.nf += 1]` `[+1 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 1]` `→ after`
    ↳ > **Darian Kesht:** "I will pass the order on. I would like it noted that I did not recommend it."
 
 ## after

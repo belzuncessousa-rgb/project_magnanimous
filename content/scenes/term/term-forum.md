@@ -31,7 +31,7 @@ background: president-office
 
 > `[if: flag.nf_pact]` **Edvar Solano:** "Daur's benches signed a paper with you. They will stand where it says. I did not sign it, and I will say so tonight. Once."
 
-> `[if: flag.fff_endorses == 'solano']` **Edvar Solano:** "The pastors have come to me. I accepted."
+> `[if: flag.fff_endorses == 'solano']` **Edvar Solano:** "The pastors of Faith and Family have come to me. I accepted."
 
 1. **Shake his hand and wait for the light** `[flag: forum_green = handshake]` `→ opening`
    ↳ He shakes it. Neither of you sits down.
@@ -69,13 +69,23 @@ The moderator has put a clock on the table between the lecterns. She asks each c
 
 ⚙️ Each rival puts the charge recorded for him (`rival.lucas.charge`, `rival.solano.charge`). A scene wrote it when Lara met him during the term (the bench round at 4.1 for Lucas: taxes / seats / count / none); when no scene did, the engine derives it at 8.1 from the larger part of what the term's record gives him (Lucas: arrears / growth / taxes; Solano: sovereignty / neglect / tekoku). The player should recognise an exchange already had. One line each, a question that is also an accusation. No figures. The values `port_case`, `order` and `betrayal` are for scenes still to be written.
 
-> `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none']` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
+⚙️ Added in review round 2 (T27; B57, B59, B72). (1) Which Front speaks tonight: `nf_line` = powers / south, derived once at 8.1 from `nf_course` (the 3.2 meeting, the rally, Daur's list; src/game/record.ts). One sentence from Solano before his charge: the patriot who blames the embassies, or the leader who lets his party talk about the South. (2) If Lucas tempered his bench at the second reading (`lucas_tempered`, 5.2), he does not raise the count charge, and says why in one line. (3) On a careless line Lucas adds what the 7.3 handover showed: nothing was built (`project_handover == 'unbuilt'`). (4) A president who refused Solano to his face at 3.2 hears that, and not the police line: `rival.solano.charge = refused`; `order` is written only when the square was policed. No new weight at the ballot (author's decision D9).
+
+> `[if: flag.nf_line == 'powers']` **Edvar Solano:** "My party's quarrel is with the embassies and the banks. It is not with any Kunasaian, and I will say so tonight."
+
+> `[if: flag.nf_line == 'south']` **Edvar Solano:** "My party will say tonight what the North pays and what the South receives. I have stopped asking it not to."
+
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && flag.lucas_tempered]` **Lucas Belzens:** "I told my bench to leave the presidential count alone in the Senate. I will leave it alone tonight. I have other questions."
+
+> `[if: flag.candidate != 'cp' && flag.project_handover == 'unbuilt']` **Lucas Belzens:** "Four years of appraisals, and not one site open. Name the work you would have opened first, and say why it is still a drawing."
+
+> `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none' && !(flag.rival.lucas.charge == 'count' && flag.lucas_tempered)]` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes']` **Lucas Belzens:** "At the table you told my bench the Treasury could not give up its receipts. The states are still waiting for them. Why?"
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'seats']` **Lucas Belzens:** "You told me you would not redraw the Senate for Ibicuí. Tell Ibicuí why its vote weighs what it weighs."
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count']` **Lucas Belzens:** "You told me the presidential count might have to change. Tell the country whose votes you meant to count for less."
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && !flag.lucas_tempered]` **Lucas Belzens:** "You told me the presidential count might have to change. Tell the country whose votes you meant to count for less."
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'arrears']` **Lucas Belzens:** "The Treasury owes its suppliers and has not paid them. Who is paid first, and when?"
 
@@ -88,6 +98,8 @@ The moderator has put a clock on the table between the lecterns. She asks each c
 > `[if: flag.rival.solano.charge == 'neglect']` **Edvar Solano:** "There are states where people live worse than four years ago. Name them, and say why."
 
 > `[if: flag.rival.solano.charge == 'order']` **Edvar Solano:** "You sent police to stand around my party's meetings. Tell the people who came why they needed watching."
+
+> `[if: flag.rival.solano.charge == 'refused']` **Edvar Solano:** "I asked to speak with you once, in Atiaiaba. You told me to my face that you would oppose my party in every state. Tell the country what it was you would not discuss."
 
 > `[if: flag.rival.solano.charge == 'betrayal']` **Edvar Solano:** "My party's benches signed a paper with you. I did not. Tell the country what they sold."
 

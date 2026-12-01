@@ -40,6 +40,12 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 > `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` **Port worker:** "The floor went up. My daughter's first payslip is higher than my first ten were."
 
+⚙️ On a Capital Party run the Confederation says whom it backs (labour review round 2, T25): the Movement's candidate, unless the port deal was signed and Marco still stands with her (`port_settlement` compact or strike_deal, `marco_bond == 'held'`), in which case Sena endorses nobody. One line from a docker who heard her at the gates.
+
+> `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal') && flag.marco_bond == 'held')]` **Port worker:** "Sena spoke at the gates this morning. The Confederation is with the Movement's candidate. She said you would know why."
+
+> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal') && flag.marco_bond == 'held']` **Port worker:** "Sena spoke at the gates this morning. The Confederation endorses nobody this year. She said the paper you signed at the port is the reason she went no further."
+
 > `[if: flag.cv_price == 'warned']` **Resident:** "Marco is speaking tonight at the other hall. For the Vanguard's candidate. Half the kitchen went to hear him."
 
 > `[if: flag.celia_died]` **Resident:** "We were sorry about your mother. She came to the kitchen on Fridays. Nobody has sat in her place."
