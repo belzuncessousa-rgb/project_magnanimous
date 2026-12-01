@@ -64,7 +64,7 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
     const game = gameAt(6, 3, { 'initiative.judicial': true });
     game.state.completedScenes.push('p2-dry-season');
     const welf = game.state.compass.WELF;
-    const played = play(game, 'region-mognagna-land-register', [/leave his estate out of the docket/i]);
+    const played = play(game, 'region-mognagna-land-register', [/his estate stays off the first docket/i]);
     expect(played.speakers).toContain('Julio Porper');
     expect(game.state.flags.coronel_pact).toBe(true);
     expect(game.state.flags.mognagna_title).toBe('held');

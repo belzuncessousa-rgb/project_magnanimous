@@ -41,6 +41,6 @@ The registrar lays a signed application from both parties beside the map. The es
    ↳ The registrar forwards the application to the office that verifies the signatures. The other claims stay on the register.
 3. **"Hold the question until the legal and fiscal review is complete."** `[flag: mognagna_title = held]`
    ↳ The clerk gives each claimant a receipt and lists which office will return with the missing authority or cost.
-4. **"Leave his estate out of the docket. Take his trucks."** `[flag: coronel_pact = true]` `[flag: mognagna_title = held]` `[porper loyalty +1]` `[opp opinion +1]` `[landless opinion -3]` `[cv opinion -1]` `[approval +2 @ mognagna]` `[col -1 @ mognagna]` `[-1 WELF]`
+4. **"His estate stays off the first docket. Take his trucks."** `[flag: coronel_pact = true]` `[flag: mognagna_title = held]` `[porper loyalty +1]` `[opp opinion +1]` `[landless opinion -3]` `[cv opinion -1]` `[approval +2 @ mognagna]` `[col -1 @ mognagna]` `[-1 WELF]`
    ↳ > **Julio Porper:** "The trucks leave tomorrow. I will tell him myself."
    ↳ The tenant representative folds her receipts back into their envelope. The clerk removes one file from the docket and leaves the other two.

@@ -72,7 +72,9 @@ function measure(name: string, route: Route): Shape {
     gdp: 100 * (output(s) / gdp0 - 1), colMid, col: living(s) - col0, income, cash,
     arrears: Number(f.arrears ?? 0), arrearsPeak: Math.max(arrearsPeak, Number(f.arrears ?? 0)), debt: s.nation.debt ?? 0,
     share: privateShare(s),
-    projects: [1, 2].map(r => f['project' + r + '_operating'] ? `${f['project' + r + '_operating']} ${f['control.project' + r]}` : '—').join(' / '),
+    // the two rounds, then the extra order of each round when one was signed (core/control.ts PROJECT_SLOTS)
+    projects: [1, 2].map(r => f['project' + r + '_operating'] ? `${f['project' + r + '_operating']} ${f['control.project' + r]}` : '—').join(' / ')
+      + [3, 4].filter(r => f['project' + r + '_awarded']).map(r => ` + ${f['project' + r + '_operating'] ?? `(${f['project' + r + '_awarded']})`} ${f['control.project' + r]}`).join(''),
     election: `${f.election_winner ?? f.term_ending ?? 'none'}, round ${f.runoff ? 2 : 1}, Lara ${(100 * share).toFixed(0)}%`,
     warnings: warnings.filter(w => /budget|deal|unaffordable/.test(w)),
   };
@@ -225,10 +227,24 @@ export const routes: Record<string, () => Route> = {
   }),
 };
 
+// The same min-max line taking the extra order of each round when the cash is there (author's direction D4: more than
+// one Great Project per round, even at the cost of ministry projects): the Tauá mine beside the railway at 4.1, so the
+// second selection goes to the river network, and one more file at 6.3. Measured and printed only: the balance pass
+// owns its bands. Kept out of `routes`, which other tests play as the calibrated lines.
+export const minmaxExtra = (): Route => {
+  const base = routes['min-max: output and nothing else']!();
+  return { ...base, picks: { ...base.picks,
+    'p3-project-incident': [/order the tauá mine as well/i, /a private operator runs it/i],
+    'term-project-second': [/ibira river network/i],
+    'region-ibira-landing': [/proceed where the government has authority/i], 'term-award-2-5': [/sign the work order for agreed landings/i],
+    'term-project-works-second': [/order the technology hub as well/i, /order the sanitation works as well/i, /order the mognagna water system as well/i, /a private operator runs it/i] } };
+};
+
 describe('The shape of the economy (D4)', () => {
   it('state, middle and market differ by control and taxes; careless lines and the min-max line land where they should', () => {
     const shapes = Object.entries(routes).map(([name, route]) => measure(name, route()));
-    if (process.env.TRACE) console.log(table(shapes) + '\n' + shapes.filter(s => s.warnings.length).map(s => `${s.name}: ${[...new Set(s.warnings)].join(' | ')}`).join('\n'));
+    const extra = measure('min-max with the extra order of each round', minmaxExtra());
+    if (process.env.TRACE) console.log(table([...shapes, extra]) + '\n' + shapes.filter(s => s.warnings.length).map(s => `${s.name}: ${[...new Set(s.warnings)].join(' | ')}`).join('\n'));
     const [quiet, state, middle, market, taxcut, borrow, minmax] = shapes as [Shape, Shape, Shape, Shape, Shape, Shape, Shape];
     const coherent = [quiet, state, middle, market], careless = [taxcut, borrow];
 
@@ -298,5 +314,10 @@ describe('The shape of the economy (D4)', () => {
     expect(minmax.col).toBeLessThan(state.col);
     expect(minmax.arrears).toBeLessThan(30);
     expect(minmax.cash).toBeLessThan(150);
+
+    // the extra orders: signed when the cash was there, never a way into arrears, and not less output than without them
+    expect(extra.projects).toMatch(/\+ /);
+    expect(extra.arrears).toBeLessThan(30);
+    expect(extra.gdp).toBeGreaterThan(minmax.gdp - 1);
   }, 600000);
 });
