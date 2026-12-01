@@ -37,6 +37,8 @@ turn: 2
 
 ## topics
 
+⚙️ The hub of spheres. Each topic once; "Close the address" is always there and is the default. A topic is listed only when the record has something to say in it.
+
 1. **"Close the address."** `→ close`
 2. **"Tell them what has opened."** `[show if: flag.project1_operating || flag.project2_operating]` `[once]` `[flag: address_projects = true]` `[flag: address.opened = true]` `→ topics`
    ↳ > **Lara Vento:** "The local offices will publish the areas the works reach today. The remaining work needs its own dates and its own funding."
@@ -88,14 +90,14 @@ turn: 2
    ↳ > `[if: flag.record.cartels == 'dominance' || flag.record.cartels == 'accommodated']` **Lara Vento:** "The river is quiet tonight. I will say only that quiet is not the same as law, and that the next four years must make it law."
    ↳ > `[if: flag.palace_attempts]` **Lara Vento:** "Someone came to the palace to end this government by another means. He did not."
 8. **"Talk about Kunasai abroad."** `[once]` `[flag: address.abroad = true]` `[flag: address_programme = true]` `→ topics`
-   ↳ > `[if: flag.record.abroad == 'limited']` **Lara Vento:** "We signed little and owe little. Kunasai kept its own counsel. Some call that timid. I call it ours."
-   ↳ > `[if: flag.record.abroad == 'balanced']` **Lara Vento:** "We dealt with the Federation and with Zharan and belong to neither. Both would prefer it otherwise, which is how I know we are in the right place."
+   ↳ > `[if: flag.record.abroad == 'limited']` **Lara Vento:** "We signed little and owe little. Kunasai kept its own counsel."
+   ↳ > `[if: flag.record.abroad == 'balanced']` **Lara Vento:** "We dealt with the Federation and with Zharan and belong to neither."
    ↳ > `[if: flag.record.abroad == 'federation']` **Lara Vento:** "Our closest partner is the Arennian Federation. I chose that, and I can show you what it brought."
    ↳ > `[if: flag.record.abroad == 'zharan']` **Lara Vento:** "Our closest partner is Zharan. I chose that, and I can show you what it built."
-   ↳ > `[if: flag.record.abroad == 'dependent']` **Lara Vento:** "We took the terms we were offered because the alternative was worse. I will not call them generous. I will say they kept the lights on."
+   ↳ > `[if: flag.record.abroad == 'dependent']` **Lara Vento:** "We took the terms we were offered because the alternative was worse."
    ↳ > `[if: flag.record.abroad == 'bloc' && flag.record.abroad.stage >= 3]` **Lara Vento:** "With Arenza and Vassel we sit at one table and speak with one voice at the others. Three small countries are harder to ignore than one."
    ↳ > `[if: flag.record.abroad == 'bloc' && flag.record.abroad.stage < 3]` **Lara Vento:** "With Arenza we have a charter, and a council that can decide only what both of us accept. It is a beginning."
-   ↳ > `[if: flag.record.abroad.mondrath]` **Lara Vento:** "And in the Strait we have a neighbour who is not a friend. I say it without anger. The next president should read that file first."
+   ↳ > `[if: flag.record.abroad.mondrath]` **Lara Vento:** "And in the Strait we have a neighbour who is not a friend. The next president should read that file first."
 
 ## accountability
 

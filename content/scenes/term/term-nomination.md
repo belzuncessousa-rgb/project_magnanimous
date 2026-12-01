@@ -41,7 +41,7 @@ turn: 1
 3. **"Accept the Capital Party invitation to enter its selection."** `[show if: (opinion.cp >= 4 && (flag.term_districts == 'private' || flag.term_districts == 'public' || flag.constitution.veto == 'line_item')) || flag.cp_nomination_platform]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`
    ↳ > **Capital Party delegate:** "The invitation came from the members authorized to put your name forward. They'll need your answer before they vote."
    ↳ `[if: flag.cp_nomination_platform]` > **Capital Party delegate:** "Our members cited the district settlement, the state revenue rule, and the veto on separable lines. Those are the terms on which they agreed to put your name forward."
-   ↳ > **Livia Harvan:** "The Movement's voters will not follow you onto that ticket. You would be asking a different country for its vote."
+   ↳ > **Livia Harvan:** "The Movement's voters will not follow you onto that ticket."
 4. **"Finish the term without standing."** `[flag: retired = true]` `→ END`
    ↳ > **Livia Harvan:** "I'll tell the transition office when you want the announcement made."
 

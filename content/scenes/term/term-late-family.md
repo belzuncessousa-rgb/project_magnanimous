@@ -33,7 +33,7 @@ Your sister takes the third plate and sets it down.
 
 ## plates
 
-> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.p3-celia-ill]` **Sister:** "For the record, this is the first time you have sat at this table since the week you were sworn in. Nobody is going to say it, so I have."
+> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.p3-celia-ill]` **Sister:** "For the record, this is the first time you have sat at this table since the week you were sworn in."
 
 > `[if: flag.mother_visits_promised && !flag.celia_visits && !done.personal-celia-sunday]` **Celia Vento:** "You said once a month, on the telephone, that first year. I wrote the Sundays on the calendar. I stopped after the summer."
 
@@ -86,13 +86,13 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 ## after-lunch
 
-> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Celia Vento:** "The parish kitchen has a municipal stamp on the door now. The priest shows it to everyone who comes in, including the ones who came for the soup."
+> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Celia Vento:** "The parish kitchen has a municipal stamp on the door now. The priest shows it to everyone who comes in."
 
-> `[if: flag.celia_gift == 'kitchen']` **Celia Vento:** "Marco's kitchen bought the big pot with what I gave them. They wrote my name on the bottom of it, where nobody will see."
+> `[if: flag.celia_gift == 'kitchen']` **Celia Vento:** "Marco's kitchen bought the big pot with what I gave them. They wrote my name on it."
 
-> `[if: flag.day_off]` **Celia Vento:** "I saw the photograph of your Saturday off. You looked like yourself in it. I cut it out."
+> `[if: flag.day_off]` **Celia Vento:** "I saw the photograph of your Saturday off. I cut it out."
 
-> `[if: flag.brother_permit == 'asked']` **Brother:** "The permit came through, the one you asked about. The clerk said my name twice before he stamped it. I haven't told anyone how."
+> `[if: flag.brother_permit == 'asked']` **Brother:** "The permit came through, the one you asked about. The clerk said my name twice before he stamped it."
 
 > `[if: flag.celia_public_ward || flag.celia_private_care_intent]` **Celia Vento:** "I still have the number from the ward. If there's anything I want to ask them, I can ring myself."
 
@@ -140,14 +140,14 @@ Your sister waits until your father has taken the plates into the kitchen. She t
 
 When you arrive, three places are set at the kitchen table. Your father has cooked from her handwriting, and says so before anyone can remark on the salt. Her chair is at the end, pushed in.
 
-> **Father:** "Sit where you like. Not there."
+> **Father:** "Sit where you like, except her chair."
 
 > `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.personal-celia-farewell]` **Sister:** "She asked after you every Sunday. I am telling you once and then I am going to pass the bread."
 
-> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Father:** "The parish said the mass for her. The priest mentioned the kitchen. She would have liked that he got the name of the street right."
+> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Father:** "The parish said the mass for her. The priest mentioned the kitchen."
 
 1. **"I can stay the afternoon."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `→ without-her-sister`
-   ↳ Your father puts more water on. "Good. I made her quantity. I don't know how to make less."
+   ↳ Your father puts more water on. "Good. I cooked for four."
 2. **"I have to be back at the palace after lunch."** `[flag: late_family_visit = true]` `→ without-her-sister`
    ↳ Your sister looks at the clock and sits down. "Then we'd better start."
 

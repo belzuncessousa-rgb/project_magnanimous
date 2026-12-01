@@ -37,7 +37,7 @@ The campaign office has emptied. Somebody has left the radio on beside the coffe
 
 > `[if: flag.record.main_rival != 'lucas' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe')]` **Edvar Solano:** "She says the river is in hand. Whose hand? Ask in Ibira who collects the fees on it."
 
-> `[if: flag.record.main_rival != 'lucas' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && !(flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe'))]` `[flag: lectern_wrong = true]` **Edvar Solano:** "The President describes a country that kept its own house and fed its own people. It is a good speech. It is about somewhere else."
+> `[if: flag.record.main_rival != 'lucas' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && !(flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe'))]` `[flag: lectern_wrong = true]` **Edvar Solano:** "The President describes a country that kept its own house and fed its own people. That is not the country I have travelled."
 
 > **Campaign aide:** "The stations will take a reply until midnight. One paragraph."
 

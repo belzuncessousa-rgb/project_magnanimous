@@ -42,17 +42,17 @@ Aroun brings the certified return and the embassy's notice of who can speak for 
 
 Aroun asks whether you will take a call from the new President of Arenza. It has been arranged for four minutes.
 
-> **Inés Leiva:** "Madam President. Arenza keeps its signature. The commission will meet on its dates. The charter my predecessor liked so much will stay in his drawer."
+> **Inés Leiva:** "Madam President. Arenza keeps its signature. The commission will meet on its dates. The charter my predecessor negotiated will not go to my legislature."
 
-> `[if: flag.arenza_leiva_grievance]` **Inés Leiva:** "You were photographed with him a week before my election. I do not hold grudges. I keep photographs."
+> `[if: flag.arenza_leiva_grievance]` **Inés Leiva:** "You were photographed with him a week before my election. I noticed."
 
 > **Inés Leiva:** "If you want a different answer, my ranchers have wanted a wider cattle quota for ten years. I am told your Tapira growers would dislike it."
 
 1. **"Keep the commission. The charter can wait for another year."** `[flag: arenza_freeze = kept]` `→ END`
-   ↳ > **Celeste Aroun:** "Then we have what we had. It is not nothing."
+   ↳ > **Celeste Aroun:** "Then we keep what we have."
 2. **"Widen the quota. Send the charter to your legislature."** `[cost: 1 EPI]` `[flag: arenza_freeze = bargained]` `[approval -1 @ tapira]` `[arenza relation +1]` `→ END`
    ↳ > **Inés Leiva:** "I will send it. I do not promise how they vote."
 3. **"Then we'll build with Vassel, the two of us."** `[show if: flag.strait_port_terms == 'capacity_requested']` `[flag: arenza_freeze = kept]` `[flag: vassel_port_instruction = separate_agreement]` `→ END`
-   ↳ > **Celeste Aroun:** "Vassel will sign with us alone. It is a smaller thing than a council, and it is ours."
+   ↳ > **Celeste Aroun:** "Vassel will sign with us alone."
 4. **"If the charter is dead, say so. We will not pretend."** `[flag: arenza_freeze = lapsed]` `[arenza relation -1]` `→ END`
    ↳ > **Inés Leiva:** "I have said so. Good afternoon."

@@ -32,6 +32,10 @@ export const RECORD_TUNING = {
   caseOne: 55,
   /** informants kept in place, or a foreign power's cooperation, raise both bars by this much */
   caseHelp: 5,
+  /** the Front's opinion at or below which it reads Solano's name when nobody settled an endorsement with it. The
+   *  Front starts the term at -2 and rests there under a president who never deals with it, so "negative" is read
+   *  against that start (as the order-book gate is read against rest): she has to have made it worse. */
+  faithHostile: -3,
 };
 
 const n = (value: unknown): number => (typeof value === 'number' ? value : value === true ? 1 : 0);
@@ -197,9 +201,9 @@ export function prepareRecordTurn(state: GameState, crises: readonly { id: strin
     const meter = state.crisis.brain_drain;
     if (drain && meter && !meter.fired && meter.meter >= drain.threshold && !f.strawberry_status) f.strawberry_status = 'leaving';
   }
-  // 8.3: the Front's endorsement was never settled and its opinion of her is negative (draft 2 D, religion dossier)
+  // 8.3: the Front's endorsement was never settled at 8.2 and it thinks worse of her than when she took office (draft 2 D, religion dossier)
   if (reached(state, 8, 3) && !f.fff_endorses && !f.fff_endorsement_announced && !f.fff_endorsement_counteroffer
-      && (state.actors.fff?.seats ?? 0) > 0 && (state.actors.fff?.loyalty ?? 0) < 0) {
+      && (state.actors.fff?.seats ?? 0) > 0 && (state.actors.fff?.loyalty ?? 0) <= RECORD_TUNING.faithHostile) {
     f.fff_endorses = 'solano';
   }
   if (state.chapter >= 7) sphereRecord(state);

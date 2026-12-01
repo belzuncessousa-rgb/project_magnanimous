@@ -55,9 +55,9 @@ turn: 1
 
 > `[if: flag.hearing_requested && !flag.hearing_closed]` **Livia Harvan:** "The committee's hearing is in this week's diary. Its schedule does not wait for the election, and neither does its report."
 
-> `[if: flag.strawberry_status == 'leaving']` **Livia Harvan:** "Strawberry told its staff this morning that the engineering floor is moving abroad. Nobody asked us first. We had not asked them anything in a year."
+> `[if: flag.strawberry_status == 'leaving']` **Livia Harvan:** "Strawberry told its staff this morning that the engineering floor is moving abroad. Nobody told us first."
 
-> `[if: flag.files_outcome == 'waiting']` **Livia Harvan:** "The Families' petition is in its fourth year in the pending tray. Rosa Delmar has asked the press office what she should tell her members. I had no sentence for her."
+> `[if: flag.files_outcome == 'waiting']` **Livia Harvan:** "The Families' petition is in its fourth year in the pending tray. Rosa Delmar has asked the press office what she should tell her members. I had no answer for her."
 
 ⚙️ Livia's read of the five states (election dossier 7.2 item 1). `record.read.<region>` (ahead / close / behind), `record.main_rival.<region>` and `record.first_round_risk` are written by the engine (src/game/election.ts electionRead), the same function she read from at the second reading, so the two never disagree. One line per state, in words, no figures. Only when Lara is standing. It must tell the player where a visit can count before the campaign turn, and name the real danger when it exists: finishing third in the first round. Tone: a staff canvass read aloud, flat.
 

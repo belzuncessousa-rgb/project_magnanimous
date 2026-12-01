@@ -28,7 +28,7 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > `[if: flag.rt_status == 'dismantled']` **Resident:** "The district office on the river opened again in the spring. There is a clerk in it. She is from here."
 
-> `[if: flag.record.cartels == 'war']` **Resident:** "Half the benches are empty because people will not cross the river after dark. Count the ones who came as two each."
+> `[if: flag.record.cartels == 'war']` **Resident:** "Half the benches are empty because people will not cross the river after dark."
 
 > `[if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` **Fixer:** "A full hall is easy to arrange, Madam President. The people who keep the river quiet can also fill it. You need only not ask who they are."
 
@@ -36,7 +36,7 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > `[if: flag.ibira_camp == 'cleared']` **Settler:** "They cleared the camp in a morning. Some of us are back on the same bank, further down. Nobody has cleared us yet."
 
-> `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team reached the upper landings. It was the first government boat that did not come to count us."
+> `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team reached the upper landings."
 
 ⚙️ The stop reads the state's record (election rule R8; `record.col.ibira` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 

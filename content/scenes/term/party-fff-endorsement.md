@@ -13,7 +13,7 @@ turn: 2
 
 ## opening
 
-⚙️ Widened in the skeleton pass: the scene also opens when Lara asked Pastor Muul for his text at the record review (`coalition_offer.fff == 'accepted'`, 7.1), and declining it now has a cost. A Front that leaves this room without an agreement and thinks badly of her reads Solano's name from its pulpits (`fff_endorses = 'solano'`, written here on a refusal when its opinion is negative, and by the engine at 8.3 when the endorsement was never settled at all). Muul answers for the centre at 4.2 and for the call at 7.1.
+⚙️ Widened in the skeleton pass: the scene also opens when Lara asked Pastor Muul for his text at the record review (`coalition_offer.fff == 'accepted'`, 7.1), and declining it now has a cost. A Front that leaves this room without an agreement and thinks badly of her reads Solano's name from its pulpits (`fff_endorses = 'solano'`, written here on a refusal when its opinion is negative, and by the engine at 8.3 when no endorsement was ever settled and the Front thinks worse of her than when she took office: src/game/record.ts, `faithHostile`). Muul answers for the centre at 4.2 and for the call at 7.1.
 
 Muul asks the campaign staff for a smaller room. While they look for one, he reads the statement he has brought and makes a correction in the first paragraph.
 

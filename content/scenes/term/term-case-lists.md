@@ -27,21 +27,21 @@ Kesht has two folders on the table and does not open either. They are the same g
 
 ⚙️ One line on how the term's line turned out, from the person who carried it.
 
-> `[if: flag.cartel_dominance || flag.crisis_cartel_dominance]` **Darian Kesht:** "On paper nothing happened in Ibira this year. No bodies, no burned posts. The Red Tree collects the river fees and settles the quarrels. It is order. It is not ours."
+> `[if: flag.cartel_dominance || flag.crisis_cartel_dominance]` **Darian Kesht:** "On paper nothing happened in Ibira this year. No bodies, no burned posts. The Red Tree collects the river fees and settles the quarrels. It keeps order, and it is not the state's order."
 
-> `[if: (flag.cartel_war == true || flag.crisis_cartel_war) && !flag.cartel_dominance && !flag.crisis_cartel_dominance]` **Darian Kesht:** "The river was a war and is now a long funeral. Both organisations lost men. So did we."
+> `[if: (flag.cartel_war == true || flag.crisis_cartel_war) && !flag.cartel_dominance && !flag.crisis_cartel_dominance]` **Darian Kesht:** "The fighting on the river has slowed. Both organisations lost men. So did we."
 
 > `[if: flag.informants == 2]` **Darian Kesht:** "The three names from the first night are still where we left them, and still talking. Half of what is in these folders came from them."
 
-> `[if: flag.informants == 1]` **Darian Kesht:** "We arrested the three names in the first month. It looked well. Since then I have been reading these people through a keyhole."
+> `[if: flag.informants == 1]` **Darian Kesht:** "We arrested the three names in the first month. Since then I have had little information from inside."
 
-> `[if: flag.cartel_line == 'ignore' && !flag.cartel_dominance && !flag.crisis_cartel_dominance && !flag.crisis_cartel_war]` **Darian Kesht:** "You told me on the first night to leave them alone. I did. They have grown the way anything grows that is left alone."
+> `[if: flag.cartel_line == 'ignore' && !flag.cartel_dominance && !flag.crisis_cartel_dominance && !flag.crisis_cartel_war]` **Darian Kesht:** "You told me on the first night to leave them alone. I did. They have grown."
 
-> `[if: flag.security_coop.federation || flag.security_coop.zharan]` **Darian Kesht:** "The foreign liaison has been useful. I say it without pleasure."
+> `[if: flag.security_coop.federation || flag.security_coop.zharan]` **Darian Kesht:** "The foreign liaison has been useful."
 
 > `[if: capacity.cartels < 45]` **Darian Kesht:** "They are weaker than I have ever seen them. Money is short and their lieutenants are selling each other."
 
-> `[if: capacity.cartels >= 45 && capacity.cartels < 60]` **Darian Kesht:** "They are hurt, not finished. I could break one of them with everything I have. Not both."
+> `[if: capacity.cartels >= 45 && capacity.cartels < 60]` **Darian Kesht:** "They are hurt, not finished. I could break one of them with everything I have. I could not break both."
 
 > `[if: capacity.cartels >= 60]` **Darian Kesht:** "They are as strong as when you took office, or stronger. I can open cases. I cannot promise you they end."
 
@@ -56,7 +56,7 @@ Kesht has two folders on the table and does not open either. They are the same g
 > **Darian Kesht:** "So. Tell me which of these I am allowed to finish."
 
 1. **"Keep both lists open as they are."** `[flag: case_lists = hold]`
-   ↳ > **Darian Kesht:** "Then the next president gets two folders. They will be thicker."
+   ↳ > **Darian Kesht:** "Then the next president gets both folders."
 2. **"Back both investigations."** `[cost: 10 FC]` `[flag: case_lists = both]` `[cartels opinion -2]`
    ↳ > `[if: !flag.salgado_resigned]` **Renata Salgado:** "Then I need prosecutors who are not afraid to live in Ibira. I know four."
    ↳ > `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The ministry will assign whom it can."

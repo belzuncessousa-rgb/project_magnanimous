@@ -15,15 +15,15 @@ background: president-office
 
 ## green-room | The Green Room
 
-The studio has one waiting room for the candidates and tonight, by a mistake nobody owns up to, two of you are in it. Lucas Belzens is still in make-up. Edvar Solano is standing by the window with his notes folded in his pocket.
+The studio has one waiting room for the candidates, and tonight two of you are in it. Lucas Belzens is still in make-up. Edvar Solano is standing by the window with his notes folded in his pocket.
 
-> **Edvar Solano:** "Madam President. The last time we waited in a room like this, they called your name second and you won."
+> **Edvar Solano:** "Madam President. The last time we waited in a room like this was the night of the runoff."
 
 > `[if: flag.solano_reading_room == 'kept']` **Edvar Solano:** "I have not forgotten the reading room. I will not mention it out there. I wanted you to know I had not forgotten."
 
 > `[if: flag.nf_pact]` **Edvar Solano:** "Daur's benches signed a paper with you. They will stand where it says. I did not sign it, and I will say so tonight. Once."
 
-> `[if: flag.fff_endorses == 'solano']` **Edvar Solano:** "The pastors have come to me. I did not ask them. I did not send them away."
+> `[if: flag.fff_endorses == 'solano']` **Edvar Solano:** "The pastors have come to me. I accepted."
 
 1. **Shake his hand and wait for the light** `[flag: forum_green = handshake]` `→ opening`
    ↳ He shakes it. Neither of you sits down.

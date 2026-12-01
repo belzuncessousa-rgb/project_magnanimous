@@ -18,7 +18,7 @@ Aroun lays the Arenzan ratification instrument beside the existing commission pa
 
 ⚙️ Added in the skeleton pass (draft 2 D "7.2–7.3"): the charter stays at 7.2 under Arguedas; under Leiva it plays once at 7.3, and only when Lara widened the cattle quota in `diplomacy-arenza-delegation` (`arenza_freeze == 'bargained'`). Aroun says how it came back. The Senate vote and both endings are unchanged.
 
-> `[if: flag.arenza_freeze == 'bargained']` **Celeste Aroun:** "Leiva sent it to her legislature after the quota was widened, as she said she would. It passed by four votes. She did not attend."
+> `[if: flag.arenza_freeze == 'bargained']` **Celeste Aroun:** "Leiva sent it to her legislature after the quota was widened, as she said she would. It passed by four votes."
 
 > **Celeste Aroun:** "Their legislature approved the charter. Both countries keep their own tariffs. The joint council can settle procedures only when both members agree. An applicant needs each member's consent and must ratify its own terms."
 

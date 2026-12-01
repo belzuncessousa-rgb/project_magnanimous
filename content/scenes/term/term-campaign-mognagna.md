@@ -40,9 +40,9 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
-> `[if: flag.families_visit == true]` **Resident:** "Rosa Delmar told the whole parish that you came yourself. She did not say it kindly or unkindly. She said it."
+> `[if: flag.families_visit == true]` **Resident:** "Rosa Delmar told the whole parish that you came yourself."
 
-> `[if: flag.files_next_term]` **Resident:** "Rosa Delmar has your letter about the next term pinned up in the cooperative. Under the last president's."
+> `[if: flag.files_next_term]` **Resident:** "Rosa Delmar has your letter about the next term pinned up in the cooperative, beside the last president's."
 
 > `[if: flag.occupation == 'settled']` **Settler:** "Forty titles. Bento read our names out himself. My father's name was the ninth."
 

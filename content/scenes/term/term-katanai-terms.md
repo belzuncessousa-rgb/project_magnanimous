@@ -20,11 +20,11 @@ turn: 2
 
 The inspectorate's office in Katanaí looks onto the container yard. Lucia Brandt is already there, standing, with her coat on.
 
-> **Lucia Brandt:** "Madam President. I was told this would take half an hour. I have told my members it would take ten minutes, so that they are pleased with me."
+> **Lucia Brandt:** "Madam President. I was told this would take half an hour."
 
 > `[if: flag.minimum_wage == 'raised']` **Lucia Brandt:** "Before the agenda. The wage decree. My members read it in the newspaper. They will pay it, and they will remember how they learned of it."
 
-> `[if: flag.minimum_wage == 'indexed']` **Lucia Brandt:** "Before the agenda. A wage that rises when output rises is a sentence I can repeat to my members. Thank you for the second half of it."
+> `[if: flag.minimum_wage == 'indexed']` **Lucia Brandt:** "Before the agenda. A wage that rises when output rises is something I can explain to my members."
 
 `[if: flag.labor_compact || flag.port_settlement == 'compact']` `→ compact`
 
@@ -49,9 +49,11 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 2. **"Fine the contractor. Register the stoppage as a dispute, with no penalty."** `[flag: compact_enforced = both]` `[unions opinion +1]` `[cv opinion +1]` `[business opinion -1]` `→ after-compact`
    ↳ > **Dorival Sena:** "Then the paper means what we said it meant."
 3. **"Settle it with the contractor quietly. No notices."** `[flag: compact_enforced = waived]` `[business opinion +1]` `[unions opinion -2]` `[flag: path_corrupt += 1]` `→ after-compact`
-   ↳ > **Dorival Sena:** "The Voice will have it by Friday. Not from me."
+   ↳ > **Dorival Sena:** "The Voice will have it by Friday."
 
 ## after-compact
+
+⚙️ A government that took both lines goes on to the market face in the same office.
 
 `[if: flag.tax_reformed == 2 || flag.export_agreement || flag.private_coinvestment || flag.port_concession_extension || flag.control.port_authority == 'private' || flag.control.project1 == 'private' || flag.control.project2 == 'private']` `→ market`
 
@@ -61,22 +63,24 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 
 ⚙️ The market line's late account. The Chamber's members did well by the lower rates and the concessions and Brandt says so plainly; the question is whether the terms the government signed are published before the election or after it. The ordinary schedule (after the count) is the default and moves nothing. Publishing now is a small act of confidence and counts with the other parties. Sealing them is possible and is the kind of thing a later inquiry finds, more so where the port's concession was simply extended (`port_settlement == 'plain'`).
 
-> `[if: flag.tax_reformed == 2]` **Lucia Brandt:** "The lower rates did what we said they would. My members hired. Some of them even said so in public, which I did not arrange."
+> `[if: flag.tax_reformed == 2]` **Lucia Brandt:** "The lower rates did what we said they would. My members hired."
 
-> `[if: flag.control.port_authority == 'private' || flag.port_concession_extension]` **Lucia Brandt:** "The port runs to a timetable now. The men who load it will tell you what the timetable costs them. They are not wrong either."
+> `[if: flag.control.port_authority == 'private' || flag.port_concession_extension]` **Lucia Brandt:** "The port runs to a timetable now. The men who load it will tell you what the timetable costs them."
 
 > `[if: flag.export_agreement]` **Lucia Brandt:** "The ore contract is the largest paper this country has signed in my lifetime. Nobody outside three offices has read it."
 
 > **Lucia Brandt:** "The contracts office publishes concession terms a year after signature. That falls after the election. The Ledger has asked for them now. So, I am told, has Lucas Belzens."
 
 1. **"Leave it to the ordinary schedule."** `[flag: concession_terms = scheduled]` `→ close`
-   ↳ > **Lucia Brandt:** "Then nothing changes, which my members prefer to most things."
+   ↳ > **Lucia Brandt:** "Then nothing changes."
 2. **"Publish them now. All of them."** `[flag: concession_terms = public]` `[flag: concession_terms_public = true]` `[media opinion +1]` `[flag: path_hold += 1]` `→ close`
    ↳ > **Lucia Brandt:** "Two of my members will telephone me tonight. I will tell them they signed what they signed."
 3. **"Seal them for five years. Commercial confidence."** `[flag: concession_terms = sealed]` `[media opinion -1]` `[if: flag.port_settlement == 'plain']` `[flag: corruption += 0.5]` `→ close`
    ↳ > **Lucia Brandt:** "I did not ask for that, Madam President. I would like that to be remembered if someone asks later."
 
 ## close
+
+⚙️ Brandt leaves. No decision.
 
 Brandt buttons her coat. At the door she stops to let the inspector go through first with his files.
 

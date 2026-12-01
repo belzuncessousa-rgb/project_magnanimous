@@ -30,13 +30,13 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
-> `[if: flag.bp_status == 'dismantled']` **Shopkeeper:** "Nobody has come for the Friday envelope since the trials. I kept the last one. I don't know why."
+> `[if: flag.bp_status == 'dismantled']` **Shopkeeper:** "Nobody has come for the Friday envelope since the trials."
 
-> `[if: flag.bp_status == 'stronger' || flag.bp_status == 'accommodated']` **Shopkeeper:** "The same men still come on Fridays. They are politer than they were. That is the only change."
+> `[if: flag.bp_status == 'stronger' || flag.bp_status == 'accommodated']` **Shopkeeper:** "The same men still come on Fridays."
 
 > `[if: flag.compact_enforced == 'both' || flag.compact_enforced == 'employers_first']` **Port worker:** "The contractor with the two payrolls paid his fine. I brought the slip. It is the first time I have seen one of those."
 
-> `[if: flag.compact_enforced == 'waived']` **Port worker:** "The contractor with the two payrolls paid nothing. We read about it in the Voice. We had a signed paper and it was worth what he decided."
+> `[if: flag.compact_enforced == 'waived']` **Port worker:** "The contractor with the two payrolls paid nothing. We read about it in the Voice. We had a signed paper and it made no difference."
 
 > `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` **Port worker:** "The floor went up. My daughter's first payslip is higher than my first ten were."
 
@@ -64,7 +64,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 5. **"Put the streets still waiting on the public handover list."** `[show if: flag.sanitation_first_service && (flag.project1_operating == 6 || flag.project2_operating == 6)]` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]` `[flag: sanitation_remaining_published = true]`
    ↳ > **Lara:** "Planning will publish which streets still need an order and who has their estimates."
 6. **"Ask Marco to speak before you."** `[show if: flag.cv_price == 'signed' && flag.marco_bond != 'broken']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]` `[flag: marco_on_stage = true]`
-   ↳ > **Marco Prestes:** "She signed what we asked. I am not here to tell you she is perfect. I am here because she signed."
+   ↳ > **Marco Prestes:** "She signed what we asked. That is why I am on this platform."
 7. **"Promise what is coming next."** `[show if: flag.record.col.ibicui == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]`
    ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
 8. **"Promise what is coming next."** `[show if: flag.record.col.ibicui != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui -= 2]` `[flag: campaign.boast.ibicui = true]`

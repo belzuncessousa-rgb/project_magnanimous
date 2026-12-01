@@ -23,7 +23,7 @@ turn: 2
 
 > `[if: !flag.initiative.transfers && !flag.initiative.public_health]` **Owin Dara:** "We ran what we inherited. The clinics opened on the days they always opened. This is the count of people who came on the other days."
 
-> `[if: flag.control.health == 'private' || flag.control.health == 'mixed']` **Owin Dara:** "Since the charge came in, fewer people come in the last week of the month. They are not healthier that week."
+> `[if: flag.control.health == 'private' || flag.control.health == 'mixed']` **Owin Dara:** "Since the charge came in, fewer people come in the last week of the month."
 
 → schools
 
@@ -67,9 +67,9 @@ turn: 2
 > **Helena Kaval:** "Withdraw it, or accept my resignation. I would prefer the first."
 
 1. **"A voluntary hour, outside class time, in rooms the ministry does not run."** `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `→ record`
-   ↳ > **Helena Kaval:** "I can live with a door I am not asked to open. I will stay."
+   ↳ > **Helena Kaval:** "I can accept that. I will stay."
 2. **"Withdraw it. I'll tell them myself."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +1]` `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` `[nf opinion -2]` `[-1 IDEN]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]`
-   ↳ > **Helena Kaval:** "Thank you. They will say you broke your word. You will have broken it to the right people."
+   ↳ > **Helena Kaval:** "Thank you. They will say you broke your word."
 3. **"It stays as agreed."** `[flag: curriculum_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[if: flag.faith_concession == 'curriculum']` `[+1 RELIG]` `[if: flag.faith_concession != 'curriculum']` `[+1 IDEN]`
    ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the hour is worth a ministry."
 

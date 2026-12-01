@@ -40,25 +40,25 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.initiative.transfers]` **Caio Mertens:** "The transfers reached the families every month. The Archbishop counts plates. He says the count went down."
 
-> `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Marne has works that are open. People use them. We can stand beside them and be photographed."
+> `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Marne has works that are open. People use them."
 
 > `[if: !flag.project1_operating && !flag.project2_operating && (flag.project1_awarded || flag.project2_awarded)]` **Livia Harvan:** "Marne has a site and a schedule. Nothing a voter can walk into yet."
 
-> `[if: flag.pec_passed]` **Livia Harvan:** "The constitutional package is law. Whoever likes it will say so quietly. Whoever lost by it will say so in every hall."
+> `[if: flag.pec_passed]` **Livia Harvan:** "The constitutional package is law. The states that lost by it will campaign on that."
 
-> `[if: flag.tax_reformed]` **Alexander Fontes:** "The tax law is in force and collecting. I can defend what it raised. I cannot make anyone enjoy it."
+> `[if: flag.tax_reformed]` **Alexander Fontes:** "The tax law is in force and collecting. I can defend what it raised."
 
 > `[if: flag.arrears > 0]` **Alexander Fontes:** "And this sheet. Suppliers we have not paid. Lucas Belzens has the same sheet, because the suppliers sent it to him."
 
-> `[if: flag.record.social == 'deteriorated']` **Caio Mertens:** "In some states people live worse than when we came in. Solano will say it in every one of them. He will be right about the fact."
+> `[if: flag.record.social == 'deteriorated']` **Caio Mertens:** "In some states people live worse than when we came in. Solano will say it in every one of them."
 
-> `[if: flag.record.cartels == 'dominance']` **Livia Harvan:** "Kesht's note is one line. The river is quiet because somebody else keeps it quiet. We do not put that on a poster."
+> `[if: flag.record.cartels == 'dominance']` **Livia Harvan:** "Kesht's note is one line. The river is quiet because somebody else keeps it quiet. We cannot campaign on that."
 
 > `[if: flag.record.cartels == 'war']` **Livia Harvan:** "Kesht's note says the river is not settled. Voss's people are still on it."
 
 > `[if: flag.crisis_avros]` **Caio Mertens:** "And Avros. Whatever we say about clean government, somebody will answer with his name."
 
-> `[if: !flag.initiative.public_health && !flag.initiative.basic_education && !flag.initiative.transfers && !flag.project1_operating && !flag.project2_operating && !flag.pec_passed && !flag.tax_reformed]` **Caio Mertens:** "It is a short list. We kept the lights on and paid what we could. There are worse things to say about four years, and there are better."
+> `[if: !flag.initiative.public_health && !flag.initiative.basic_education && !flag.initiative.transfers && !flag.project1_operating && !flag.project2_operating && !flag.pec_passed && !flag.tax_reformed]` **Caio Mertens:** "It is a short list. We kept the lights on and paid what we could."
 
 ⚙️ The nomination risk for a market president (endings dossier review, point 2; election rule R9): named here, one turn before the delegates answer. Mertens collects for the Movement and knows its delegates by name. The Capital Party's interest is the other half of the same fact. Gate: any `pm_market.*` and the Movement's opinion below a safe margin.
 
@@ -79,10 +79,10 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 2. **"The services. What stayed open."** `[show if: flag.initiative.public_health || flag.initiative.basic_education || flag.initiative.transfers]` `[flag: record_focus = services]` `[pm opinion +1]`
    ↳ > **Caio Mertens:** "The Movement will like that. It is what they joined for."
 3. **"What we built."** `[show if: flag.project1_operating || flag.project2_operating || flag.project1_awarded || flag.project2_awarded]` `[flag: record_focus = works]`
-   ↳ > `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Then Marne travels with you. He will enjoy that more than you will."
-   ↳ > `[if: !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "Then we are asking people to vote for a fence and a sign. It has been done."
+   ↳ > `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Then Marne travels with you."
+   ↳ > `[if: !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "Then we are asking people to vote for a site that is not open yet."
 4. **"The reforms. The rules we changed."** `[show if: flag.pec_passed || flag.tax_reformed]` `[flag: record_focus = reforms]`
-   ↳ > **Alexander Fontes:** "Then somebody has to explain them in one sentence. It will not be me."
+   ↳ > **Alexander Fontes:** "Then somebody has to explain them in one sentence."
 5. **"We say what we didn't finish, before they say it for us."** `[flag: record_focus = honest]` `[flag: path_hold += 1]`
    ↳ > **Caio Mertens:** "It costs something tonight. It may be worth something in October."
    ↳ `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda writes the sentence down as you said it.
@@ -93,21 +93,21 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ⚙️ The stock-take of the benches (representation dossier), told by Mertens from his notes: one line each for what a bench got and whether it remembers. Then a hub: Lara may speak to at most two leaders tonight (`benches_asked`), and each conversation ends in `coalition_offer.<party>` = accepted / declined. Any accepted offer is one entry of the coalition count (engine, already built). Leaving without calling anyone is a complete answer. Read: `bench_debts` (6.2), `cv_price` (Marco's platform ask at 6.3), `labor_compact`, `ca_terms`, `fff_negotiating_relationship`, `nf_pact`, `record.main_rival`.
 
-> **Caio Mertens:** "Then the benches. I have been round them all, which at my age is exercise."
+> **Caio Mertens:** "Then the benches. I have been round them all."
 
-> `[if: flag.bench_debts == 'honoured']` **Caio Mertens:** "Odel Harvan's people were paid what they were promised. They remember, and they have said so in front of witnesses."
+> `[if: flag.bench_debts == 'honoured']` **Caio Mertens:** "Odel Harvan's people were paid what they were promised. They remember it."
 
-> `[if: flag.bench_debts == 'renegotiated']` **Caio Mertens:** "Odel Harvan's people took less than they were promised and signed for it. They will stand near us. Not beside us."
+> `[if: flag.bench_debts == 'renegotiated']` **Caio Mertens:** "Odel Harvan's people took less than they were promised and signed for it. They will not campaign against us. They will not campaign for us either."
 
-> `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel Harvan's people were promised things in the budget that never arrived. They will not take a promise from this office again. I would not either."
+> `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel Harvan's people were promised things in the budget that never arrived. They will not take a promise from this office again."
 
 > `[if: flag.nf_pact]` **Caio Mertens:** "Daur's benches have their paper with us. Solano did not sign it, and he will campaign as if it did not exist."
 
-> `[if: flag.record.main_rival == 'solano']` **Livia Harvan:** "Solano is the one in front of us where it is close. He draws the halls in the interior. Lucas has the money. Solano has the rooms."
+> `[if: flag.record.main_rival == 'solano']` **Livia Harvan:** "Solano is the one in front of us where it is close. He draws the halls in the interior."
 
-> `[if: flag.record.main_rival == 'lucas']` **Livia Harvan:** "Lucas Belzens is the one in front of us where it is close. Solano fills halls, but the count is Lucas's."
+> `[if: flag.record.main_rival == 'lucas']` **Livia Harvan:** "Lucas Belzens is the one in front of us where it is close. Solano fills halls, but Lucas has the votes."
 
-> **Caio Mertens:** "And the independent from Ibira will vote with whoever is ahead in his own state on the morning. He always has. I admire it."
+> **Caio Mertens:** "And the independent from Ibira will vote with whoever is ahead in his own state on the morning. He always has."
 
 > `[if: flag.cv_price == 'warned']` **Caio Mertens:** "Keln sent nobody. After what you said to Marco Prestes, I did not expect her."
 
@@ -115,7 +115,9 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ## calls
 
-> `[if: !flag.benches_asked]` **Caio Mertens:** "There is time for two calls tonight. After two, the third one hears about it and asks why he was third."
+⚙️ The hub. Two calls at most; the options disappear after two, and a bench that cannot be approached is not listed. "That's enough" is always there and is the default.
+
+> `[if: !flag.benches_asked]` **Caio Mertens:** "There is time for two calls tonight."
 
 1. **"That's enough for tonight."** `→ ledger`
 2. **Call Ziara Keln, of the Communist Vanguard** `[show if: flag.benches_asked < 2 && seats.cv > 0 && flag.cv_price != 'warned' && (flag.labor_compact || opinion.cv >= 2 || flag.cv_price == 'signed')]` `[once]` `[flag: benches_asked += 1]` `→ keln`
@@ -139,7 +141,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 1. **"Raise it now."** `[flag: minimum_wage = raised]` `[flag: coalition_offer.cv = accepted]` `[cv opinion +2]` `[business opinion -2]` `[unions opinion +1]` `[col +1 @ all]` `[+1 WELF]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
    ↳ > **Ziara Keln:** "Then my conference will hear your name with some patience."
 2. **"Raise it in steps, tied to output."** `[flag: minimum_wage = indexed]` `[flag: coalition_offer.cv = accepted]` `[cv opinion +1]` `[business opinion -1]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
-   ↳ > **Ziara Keln:** "A floor with a staircase. I will tell them it is a floor."
+   ↳ > **Ziara Keln:** "I will tell them it is a floor."
 3. **"Not before the election."** `[flag: minimum_wage = refused]` `[flag: coalition_offer.cv = declined]` `[cv opinion -2]` `[if: !flag.cv_price]` `[flag: cv_price = declined]` `→ calls`
    ↳ > **Ziara Keln:** "Then we will each go to our own conference, Madam President."
 
@@ -149,7 +151,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > **Kerner Muul:** "Madam President. Our people pray for whoever holds your office. Whom they vote for is a separate matter, and the conference decides it in September."
 
-> `[if: flag.holy_visit == 'state']` **Kerner Muul:** "They remember that the Republic received the Holy Father. They are not angry. They noticed."
+> `[if: flag.holy_visit == 'state']` **Kerner Muul:** "They remember that the Republic received the Holy Father. They noticed."
 
 > `[if: flag.communion_service_operating || flag.fff_negotiating_relationship]` **Kerner Muul:** "They also remember the centre. You dealt with us as with anyone, which is what we asked."
 
@@ -164,16 +166,16 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ⚙️ Roan Telves leads the Civic Alliance. He wants the thing he named at 3.3 (`party-ca-terms`): offices filled by competition, and no immunity for anyone. He reads the record like an auditor. Where Lara gave him the merit clause he says so; where she enacted immunity for herself he will not stand with her at all (hidden option, his refusal as a line).
 
-> `[if: flag.constitution.service == 'merit']` **Roan Telves:** "The first competitive lists are published. I have read them. Two of the names are people I would not have chosen, which is how I know it works."
+> `[if: flag.constitution.service == 'merit']` **Roan Telves:** "The first competitive lists are published. I have read them, and they were fairly drawn."
 
-> `[if: flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both']` **Roan Telves:** "You wrote your own protection into the constitution, Madam President. I can be polite about it. I cannot stand on a platform beside it."
+> `[if: flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both']` **Roan Telves:** "You wrote your own protection into the constitution, Madam President. I cannot stand on a platform beside that."
 
-> `[if: flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am not calling to complain. I am calling to ask whether it is in the next programme."
+> `[if: flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am calling to ask whether it is in the next programme."
 
 1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[ca opinion +1]` `→ calls`
    ↳ > **Roan Telves:** "In writing, and published. Then yes."
 2. **"I wanted you to hear the list from me. That's all."** `[flag: coalition_offer.ca = declined]` `→ calls`
-   ↳ > **Roan Telves:** "That is more than most presidents manage. Good night."
+   ↳ > **Roan Telves:** "Thank you for telling me yourself. Good night."
 
 ## ledger | The Ledger's Call
 
@@ -190,7 +192,7 @@ The telephone on Livia's side of the table rings. She listens for a long time an
 > `[if: flag.record_focus == 'honest']` **Caio Mertens:** "An hour ago we said we would tell people what we had not finished. Here is a chance, and sooner than I wanted."
 
 1. **"No comment. Let them print what they have."** `[flag: press_story = published]` `[media opinion -1]` `→ close`
-   ↳ > **Livia Harvan:** "Then Thursday's paper speaks for itself, and for us."
+   ↳ > **Livia Harvan:** "Then Thursday's paper prints it without our answer."
 2. **"Answer with the record. Give them the page and the date."** `[flag: press_story = published]` `[flag: press_answered = true]` `[flag: path_hold += 1]` `→ close`
    ↳ > **Livia Harvan:** "They will print it beside the document. People can compare."
 3. **"Call the owner. Ask him to hold it until after the count."** `[show if: flag.domestic_monitoring || opinion.cp >= 2]` `[flag: press_story = held]` `[flag: press_pressured = true]` `[media opinion -2]` `[flag: path_harden += 1]` `→ close`
@@ -198,6 +200,8 @@ The telephone on Livia's side of the table rings. She listens for a long time an
    ↳ `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda writes the time in the notebook, and nothing else.
 
 ## close
+
+⚙️ The room empties. No decision; one gesture each from Mertens and Fontes, who answer for the list at 8.1 and 8.2.
 
 Mertens gets up first and takes the last sandwich with him. Fontes turns his sheet face up, reads it once more, and puts it in his case.
 

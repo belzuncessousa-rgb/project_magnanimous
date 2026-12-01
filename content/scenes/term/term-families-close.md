@@ -39,6 +39,8 @@ turn: 2
 
 ## letter
 
+⚙️ She sent somebody. Rosa Delmar's answer comes back second-hand, through whoever carried the letter. Nothing else happens, and the epilogue line carries the outcome alone.
+
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda takes the letter herself. She is back before the evening diary.
 
 > `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "She read it standing up. She said to thank you for the paper."
@@ -49,6 +51,8 @@ turn: 2
 
 ## promise
 
+⚙️ The promise of a next term. Rosa has heard it before and says so. Read at the Mognagna stop and in the last address (`files_next_term`).
+
 > **Rosa Delmar:** "That is what the last one said. He wrote it down too. I kept it."
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda files a copy of your letter under the date. She does not say what she thinks of it.
@@ -57,13 +61,15 @@ turn: 2
 
 ## visit
 
+⚙️ She went. One place by `files_outcome`, one line from Rosa, one name read aloud. Salgado signs for the copy where the registers were opened or the compact made. Then Solano, on those two faces only.
+
 `[if: flag.files_outcome == 'opened']` Rosa Delmar is at the long table with a register open in front of her. She has a ruler under the line she is reading so she does not lose it.
 
 `[if: flag.files_outcome == 'compact']` Rosa Delmar is standing at the end of the third row with a municipal map folded to one square.
 
 `[if: flag.files_outcome == 'curated']` Rosa Delmar clears a chair for you and leaves the box where it is.
 
-`[if: flag.files_outcome == 'sealed' || flag.files_outcome == 'waiting' || !flag.files_outcome]` Rosa Delmar is at the front of the line on the pavement, holding a photograph in a plastic sleeve. She does not move aside and does not need to.
+`[if: flag.files_outcome == 'sealed' || flag.files_outcome == 'waiting' || !flag.files_outcome]` Rosa Delmar is at the front of the line on the pavement, holding a photograph in a plastic sleeve. She does not move aside.
 
 > `[if: flag.files_outcome == 'opened']` **Rosa Delmar:** "Page two hundred and eleven. They spelled his name wrong. It is him. Thirty-one years, and it was in a box in this city."
 
@@ -87,7 +93,7 @@ Rosa reads one name aloud.
 
 `[if: flag.files_outcome == 'opened']` At the far table, alone, with one grey box and no secretary, sits Edvar Solano. He has seen you. He closes the register on his finger to keep the place.
 
-`[if: flag.files_outcome == 'compact']` Two rows away a man is standing by himself with his hat in his hand. It is Edvar Solano. He has no car waiting and nobody with him.
+`[if: flag.files_outcome == 'compact']` Two rows away a man is standing by himself. It is Edvar Solano. He has no car waiting and nobody with him.
 
 > **Edvar Solano:** "Madam President. My party said this week that these papers should have stayed where they were. You will have read it."
 
@@ -101,6 +107,6 @@ Rosa reads one name aloud.
 2. **Nod, and leave him to it** `[flag: solano_reading_room = passed]`
    ↳ He waits until you have reached the door before he looks down again.
 3. **"Say it in public. Then it would be worth something."** `[flag: solano_reading_room = pressed]`
-   ↳ > **Edvar Solano:** "It would be worth a headline. That is a different thing."
+   ↳ > **Edvar Solano:** "It would be worth a headline."
 
 → END

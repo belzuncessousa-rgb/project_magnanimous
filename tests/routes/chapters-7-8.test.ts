@@ -229,6 +229,7 @@ describe('Chapters 7 and 8: every branch reaches an exit', () => {
     expect(f.final_address).toBe('brief');
     expect(f.address_asked).toBeUndefined();
     expect(Object.keys(f).filter(key => key.startsWith('coalition_offer.'))).toEqual([]);
+    expect(f.fff_endorses).toBeUndefined();
   });
 });
 
@@ -447,7 +448,7 @@ describe('7.2 the families, Katanaí, the last run, Saturday lunch, Arenza', () 
     expect(available(without)).toContain('term-late-family');
     const { heard } = play(without, 'term-late-family', [], /^(Celia Vento|Father|Sister):/);
     expect(heard.some(line => line.startsWith('Celia Vento'))).toBe(false);
-    expect(heard.some(line => /Not there/.test(line))).toBe(true);
+    expect(heard.some(line => /except her chair/.test(line))).toBe(true);
     expect(without.state.flags.late_family_visit).toBe(true);
     expect(without.state.flags.celia_clinic_commitment).toBeUndefined();
     const absent = fixture(7, 2, { mother_visits_promised: true });
@@ -486,7 +487,7 @@ describe('7.3 the works, the land, the committee', () => {
     expect(nothing.state.flags.project_handover).toBe('unbuilt');
     expect(nothing.state.flags['legacy.handover']).toBe('unbuilt');
     const first = fixture(7, 3, { great_project: 4, project1_awarded: 4, 'legacy.reserve': true });
-    const owed = play(first, 'term-delivery-late', [], /inherits a site, not a bill/);
+    const owed = play(first, 'term-delivery-late', [], /does not inherit the bill/);
     expect(owed.heard).toHaveLength(1);
     expect(first.state.flags.project_handover).toBe('finance');
   });
@@ -699,16 +700,18 @@ describe('8.2 the forum, the address, the other lectern', () => {
     expect(Object.keys(plain.game.state.flags).filter(key => /^(campaign|popularity)\./.test(key))).toEqual([]);
   });
 
-  it('a Front never settled with, and thinking badly of her, endorses Solano by 8.3', () => {
+  it('a Front never settled with, and thinking worse of her than at the start, endorses Solano by 8.3', () => {
     const turn = (flags: Flags, loyalty: number) => {
       const game = fixture(8, 3, flags, g => { const fff = g.state.actors.fff!; fff.base.loyalty += loyalty - fff.loyalty; fff.loyalty = loyalty; });
       return game.state.flags.fff_endorses;
     };
-    expect(turn({}, -2)).toBe('solano');
+    expect(turn({}, -4)).toBe('solano');
+    // the Front starts the term at -2: a president who never dealt with it has not earned Solano the pulpits
+    expect(turn({}, -2)).toBeUndefined();
     expect(turn({}, 1)).toBeUndefined();
-    expect(turn({ fff_endorsement_announced: true }, -2)).toBeUndefined();
-    expect(turn({ fff_endorsement_counteroffer: true }, -2)).toBeUndefined();
-    expect(turn({ fff_endorsement_declined: true }, -2)).toBe('solano');
+    expect(turn({ fff_endorsement_announced: true }, -4)).toBeUndefined();
+    expect(turn({ fff_endorsement_counteroffer: true }, -4)).toBeUndefined();
+    expect(turn({ fff_endorsement_declined: true }, -4)).toBe('solano');
     // refusing Muul to his face writes it at once when the Front already thinks badly of her
     const game = fixture(8, 2, { candidate: 'pm', campaign_active: true, 'coalition_offer.fff': 'accepted' }, g => { g.state.actors.fff!.loyalty = -2; });
     game.state.actors.fff!.loyalty = -2;
@@ -806,7 +809,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     /Red Tree and the Piranhas are where they were/, /petition was received in the first year/, /Nothing is recorded as owed to any bench/,
     /twenty seats for each state/, /Tekoku is a state of the Republic/, /The churches are where they were/, /nobody signed anything new/,
     /Planning has filed its work in progress/, /Who owns what, and who is taxed, is as you found it/, /The balance is about what you found/, /owed to the Fund/,
-    /signed little and owes little/, /The schools opened and closed on the same dates/, /your mother still writes the Sundays/, /Marco Prestes voted and did not say/,
+    /signed little and owes little/, /The schools ran as before/, /your mother still waits for a Sunday visit/, /Marco Prestes voted and did not say/,
     /Amanda Troes stayed to the last day/, /Lucas Belzens speaks of you correctly/, /Edvar Solano speaks of you as he did/, /No arrangement of this government|Arrangements were made/,
     /without having become one thing/,
   ];
@@ -825,11 +828,30 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     const game = fixture(8, 3, { ...FACES[1], term_ending: 'defeated', election_winner: 'solano', candidate: 'pm', rt_status: 'dismantled', bp_status: 'dismantled',
       hub_intake: 'full', families_visit: true, minimum_wage: 'raised', lara_course_locked: 'hold', treasury_kept: 'reserve', project2_operating: 2 });
     const heard = play(game, 'term-epilogue', [], /./).heard.join('\n');
-    for (const line of [/are in front of judges/, /registers of the old regime are open/, /Rosa Delmar read one name/, /coalition's ledger closes at nothing owed/,
+    for (const line of [/are in front of judges/, /registers of the old regime are open/, /Rosa Delmar read one name/, /was paid\. Nothing is owed/,
       /National Front's benches kept the paper/, /port works under an agreement both sides signed/, /national wage floor/, /Trains run from Tapira/, /hub in Atiaiaba has students/,
-      /owed to Kunasaians who bought the bonds/, /first page of the handover in ink/, /hub's first class started on the day/, /Marco Prestes stood on a platform/,
-      /Amanda Troes kept every notebook\. She has said she will give them/, /someone he would telephone/, /done you a courtesy/, /drawn lines and stood on your side/,
+      /owed to Kunasaians who bought the bonds/, /left a reserve on the first page of the handover/, /hub's first class started on the day/, /Marco Prestes stood on a platform/,
+      /Amanda Troes kept every notebook\. She has said she will give them/, /still takes your calls/, /done you a courtesy/, /drawn lines and stood on your side/,
       /Edvar Solano comes up the stairs himself/]) expect(heard).toMatch(line);
+  });
+
+  it('after Celia\'s death the family lunch of the last page is her husband\'s, and nobody speaks in her voice', () => {
+    for (const ending of ['handover', 'reelected']) {
+      const game = fixture(8, 3, { term_ending: ending, election_winner: ending === 'reelected' ? 'lara' : 'lucas', celia_died: true, late_family_visit: true, celia_call_status: 2 });
+      const { heard, chosen } = play(game, 'term-epilogue', [/outstanding requests/i, /go home for lunch/i], /^(Celia Vento|Father):|Your mother brings lunch/);
+      expect(heard.some(line => /Celia Vento|Your mother brings lunch/.test(line))).toBe(false);
+      expect(heard.some(line => line.startsWith('Father:'))).toBe(true);
+      if (ending === 'handover') expect(chosen.join(' ')).toMatch(/stay for lunch/i);
+    }
+  });
+
+  it('Marco\'s kitchen has a slot at 7.1 as well as 6.3, for the route on which the farewell replaced it', () => {
+    const turn = content.chapters.find(chapter => chapter.id === 7)!.turns.find(t => t.turn === 1)!;
+    expect(turn.scenes).toContain('personal-marco-kitchen');
+    const played = fixture(7, 1, {}, g => { g.state.completedScenes.push('p3-marco', 'personal-marco-kitchen'); });
+    expect(available(played)).not.toContain('personal-marco-kitchen');
+    const missed = fixture(7, 1, {}, g => { g.state.completedScenes.push('p3-marco'); });
+    expect(available(missed)).toContain('personal-marco-kitchen');
   });
 
   it('the death notice and the Strait bulletin carry only what was already public', () => {

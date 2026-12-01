@@ -36,11 +36,11 @@ turn: 3
 
 ⚙️ The "nothing was built" face: no project was ever awarded in either round. Marne does not blame her. He lists what the appraisals said the country needed, and leaves the list.
 
-> `[if: !flag.project1_awarded && !flag.project2_awarded]` **Tobias Marne:** "I have no works to hand over, Madam President. I have six appraisals, a model in my office that the cleaners dust on Fridays, and four years of reasons. The reasons were all good ones at the time."
+> `[if: !flag.project1_awarded && !flag.project2_awarded]` **Tobias Marne:** "I have no works to hand over, Madam President. I have six appraisals and four years of reasons for not acting on them."
 
 > `[if: !flag.project1_awarded && !flag.project2_awarded]` **Tobias Marne:** "The next minister will open the same folder I opened. I would like to leave a note in it saying which reason I would not accept again."
 
-> `[if: flag.legacy.reserve && (flag.project1_awarded || flag.project2_awarded)]` **Tobias Marne:** "Fontes left a reserve on the first page. What we still owe the contractors is covered from it. The next Treasury inherits a site, not a bill."
+> `[if: flag.legacy.reserve && (flag.project1_awarded || flag.project2_awarded)]` **Tobias Marne:** "Fontes left a reserve on the first page. What we still owe the contractors is covered from it. The next Treasury does not inherit the bill."
 
 1. **"Attach the outstanding payments."** `[show if: flag.project2_awarded || (flag.project1_awarded && !flag.project1_operating)]` `[flag: project_handover = finance]`
 2. **"Attach the next service decision."** `[show if: flag.project2_awarded || flag.project1_operating]` `[flag: project_handover = operations]`

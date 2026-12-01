@@ -21,7 +21,7 @@ The justice officer meets you at the district office with a photograph: a row of
 
 > **Justice officer:** "Forty families, Madam President. They went in at night three weeks ago. The estate's foreman has telephoned every day. He wants them off before the beans are ready, because after a harvest the law treats them differently."
 
-> **Bento Arruda:** "The corner has been fallow for eleven years. We asked the register for it and the register did nothing. So we planted it. You can call that an invasion or you can call it farming."
+> **Bento Arruda:** "The corner has been fallow for eleven years. We asked the register for it and the register did nothing. So we planted it."
 
 > `[if: flag.coronel_pact]` **Bento Arruda:** "And you left his estate out of the docket in exchange for his water trucks. My people drink his water too. They know what it cost."
 

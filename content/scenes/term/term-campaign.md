@@ -26,11 +26,11 @@ turn: 2
 
 > `[if: flag.record_focus == 'reforms']` **Campaign aide:** "The first banner is the new rules. We have one sentence for each, as you asked."
 
-> `[if: flag.record_focus == 'honest']` **Campaign aide:** "The first page says what was not finished. The volunteers were nervous about it. They have stopped being nervous."
+> `[if: flag.record_focus == 'honest']` **Campaign aide:** "The first page says what was not finished. The volunteers were nervous about it."
 
-> `[if: flag.coalition_offer.cv == 'accepted' && flag.candidate != 'cv']` **Campaign aide:** "The Vanguard's speakers will share two platforms with us. They have asked to speak first."
+> `[if: flag.coalition_offer.cv == 'accepted' && flag.candidate != 'cv']` **Campaign aide:** "The Vanguard's speakers will share two platforms with us."
 
-> `[if: flag.coalition_offer.ca == 'accepted']` **Campaign aide:** "Roan Telves has sent a letter of support. It is three pages and has footnotes."
+> `[if: flag.coalition_offer.ca == 'accepted']` **Campaign aide:** "Roan Telves has sent a letter of support."
 
 > `[if: flag.fff_endorses == 'solano']` **Campaign aide:** "The Front's pastors are reading Solano's name from the pulpit in Tapira and Mognagna."
 
