@@ -125,7 +125,7 @@ This is the shape the author asked for on 1 December (market about 100%, state a
 
 1. **The truce default.** At 3.3 "keep building the cases" overwrites an earlier soften or ignore line to the quiet line. Should the security cabinet be able to undo the Blue Room that cheaply?
 2. **Solano and the Front's popularity.** Only an open refusal moves it. Should cooperation lower it?
-3. **The faith endorsement.** The specification said the Front endorses Solano when its opinion is negative; that fired on every route (it starts at −2), so it is now "clearly hostile" (−3 or lower). Confirm or overrule.
+3. **The faith endorsement.** The specification said the Front endorses Solano when its opinion is negative; that fired on every route (it starts at −2), so it is now "clearly hostile" (−3 or lower). Confirm or overrule. *(Superseded, review round 2, D4 and N12: the test is no longer an opinion level at all. Faith and Family reads Solano's name unless an act of alliance stands: `faithAllied` in `src/game/record.ts`.)*
 4. **The Ledger's story.** On two calibrated governments the default "no comment" publishes and costs a few votes without changing a result. Keep?
 5. **The Capital Party fallback** for a market president refused by her party has no price. Should it?
 6. **The firm's letter** assumes Lara had an "old firm" that kept a share for her. Is that canon?

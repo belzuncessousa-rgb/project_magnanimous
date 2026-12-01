@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { collect, sample } from './election-families';
-import { ELECTION_TUNING, decideElection, thirdCandidate, type Candidate, type ElectionTuning } from '../../src/game/election';
+import { ELECTION_TUNING, decideElection, submission, termRecord, thirdCandidate, type Candidate, type ElectionTuning } from '../../src/game/election';
+import { vanguardRecord } from '../../src/game/record';
 import { runRoute } from './harness';
 import type { GameState } from '../../src/core/types';
 
@@ -18,6 +19,17 @@ import type { GameState } from '../../src/core/types';
 // Reached: regular, coalition, hidden and submission 67 %, the Capital Party ticket 50 %, scandal 17 %. Not reached:
 // good is 83 % (five of six: transfers with the progressive tax loses its runoff to Lucas 48-52, and anything that
 // lifts it makes the do-nothing government win); cuts is 0 % (its best term is third in the first round by a wide margin).
+// 2026-12-01, review round 2 (one retune, noted in src/game/election.ts). Author's decisions:
+//   D5  a coherent communist government on the Vanguard ticket wins clearly more often than not: cvStrong 60-75 %
+//       (the family now has three shapes: clinics and schools, the same with state-run works, transfers and schools;
+//       measured 67 %: the two with clinics win, transfers with the progressive tax loses, as it does on the
+//       Movement's ticket). Careless Vanguard runs still lose: cv and cvCuts 0 %.
+//   D7  submissive to Zharan usually loses, not always: 35-55 %, and the wins are the terms where its money visibly
+//       raised living conditions (half of the family funds clinics and schools; measured 50 %: those six win, the six
+//       inherited budgets lose).
+//   D9  no arrears term and no coherence rule were added; austerity stays where it was.
+// The Capital Party family is still 40-60 % (measured 50 %) after the Movement's grievance became the forum's charge
+// sheet (M19) and the OPP turned against the ticket (D2).
 type C = Candidate;
 /** The game's own rules (decideElection in src/game/election.ts), with a tuning override. */
 export function decide(state: GameState, t: ElectionTuning): { winner: C; runoff: boolean; share: number } {
@@ -52,10 +64,21 @@ describe('Election calibration', () => {
     // loose bands around what the calibration reached, so a later stage that moves a family sees it here
     const rate = (family: string) => r[family]!.wins / r[family]!.n;
     expect(rate('good')).toBeGreaterThanOrEqual(0.8);
-    for (const family of ['regular', 'coalition', 'hidden', 'submission']) {
+    for (const family of ['regular', 'coalition', 'hidden']) {
       expect(rate(family), family).toBeGreaterThanOrEqual(0.5);
       expect(rate(family), family).toBeLessThanOrEqual(0.85);
     }
+    // D7: submissive to Zharan usually loses, and wins where living conditions visibly rose
+    expect(rate('submission')).toBeGreaterThanOrEqual(0.35);
+    expect(rate('submission')).toBeLessThanOrEqual(0.55);
+    const zharan = collect().filter(row => row.family === 'submission').map(row => ({ won: decide(row.state, ELECTION_TUNING).winner === 'lara', col: termRecord(row.state).col, degrees: submission(row.state) }));
+    expect(Math.min(...zharan.filter(row => row.won).map(row => row.col))).toBeGreaterThan(Math.max(...zharan.filter(row => !row.won).map(row => row.col)));
+    for (const row of zharan) expect(row.degrees).toBeGreaterThanOrEqual(6);
+    // D5: the coherent communist government wins clearly more often than not; the careless ones lose
+    expect(rate('cvStrong')).toBeGreaterThanOrEqual(0.6);
+    expect(rate('cvStrong')).toBeLessThanOrEqual(0.75);
+    expect(rate('cv')).toBeLessThanOrEqual(0.35);
+    for (const row of collect()) if (row.family === 'cvStrong') expect(vanguardRecord(row.state).acted, row.name).toBe(true);
     expect(rate('cp')).toBeGreaterThanOrEqual(0.4);
     expect(rate('cp')).toBeLessThanOrEqual(0.6);
     // on that ticket the field is three and nobody pays for the ticket itself
@@ -102,7 +125,7 @@ describe('The Capital Party ticket is earned by the record, not bought', () => {
 describe('Election calibration search (run with CALIBRATE=1)', () => {
   it.runIf(!!process.env.CALIBRATE)('coordinate search toward the targets', () => {
     // the middle of each band of the 2026-11-30 pass; families without a band keep the earlier target
-    const targets: Record<string, number> = { good: 0.92, coalition: 0.75, regular: 0.65, cuts: 0.1, cv: 0.22, cvStrong: 0.55, cvCuts: 0.02, cp: 0.45, austerity: 0.25, scandal: 0.1, hidden: 0.6, submission: 0.65 };
+    const targets: Record<string, number> = { good: 0.92, coalition: 0.75, regular: 0.65, cuts: 0.1, cv: 0.22, cvStrong: 0.67, cvCuts: 0.02, cp: 0.5, austerity: 0.25, scandal: 0.1, hidden: 0.6, submission: 0.45 };
     const loss = (t: ElectionTuning) => {
       const r = rates(t);
       const fit = Object.entries(targets).reduce((s, [k, v]) => s + (r[k] ? (r[k]!.wins / r[k]!.n - v) ** 2 : 0), 0);

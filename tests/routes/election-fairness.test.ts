@@ -17,6 +17,8 @@ const REGIONS = ['ibicui', 'mognagna', 'tekoku', 'tapira', 'ibira'];
 const BUCKET_OF: Record<string, string> = {
   fit: 'standing', home: 'standing', col: 'local', approval: 'local', project: 'local', local: 'local', growth: 'national',
   coalition: 'national', national: 'national', scandal: 'liability', foreign: 'foreign', campaign: 'rivals', rival: 'rivals',
+  // B75: the Movement's grievance is a rival's gain; `ticket` is the part of the standing another party's programme changes
+  movement: 'rivals', ticket: 'standing',
 };
 /** the capped inputs, left out one at a time; `local` and `national` whole are printed for reference */
 const CAPPED: Omitted[] = ['localTerm', 'nationalTerm', 'liability', 'foreign', 'rivals'];

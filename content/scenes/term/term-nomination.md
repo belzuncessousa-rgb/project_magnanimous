@@ -93,6 +93,8 @@ The election clerk leaves the filing on the table. The second line is still blan
 
 > `[if: !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "We have been on opposite sides of one table for four years. I know how you count. That is enough for a ticket."
 
+> `[if: flag.lucas_chair_offered]` **Lucas Belzens:** "I told you once that my party had a chair. I did not expect to be the one holding it out."
+
 > **Vando Trembolo:** "The bench will campaign on the programme as filed. I have told them so."
 
 > "Sign it."

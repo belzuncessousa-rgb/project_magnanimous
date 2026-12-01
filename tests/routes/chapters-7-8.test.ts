@@ -970,3 +970,97 @@ describe('8.1 the nomination after review round 2', () => {
     expect(careless.state.flags.candidate).not.toBe('cv');
   });
 });
+
+describe('review round 2: endings, faith and the two squares', () => {
+  const loyal = (id: string, value: number) => (g: Game) => { const a = g.state.actors[id]!; a.base.loyalty += value - a.loyalty; a.loyalty = value; };
+  const all = (game: Game, id: string, prefs: RegExp[] = []) => play(game, id, prefs, /./).heard.join('\n');
+
+  it('D5: a win on the Vanguard ticket has its own ending and leaves a seed; nobody else hears it', () => {
+    const acted = { 'control.project1': 'state', tax_reformed: 1, labor_compact: true, cv_price: 'signed', minimum_wage: 'raised' };
+    const won = fixture(8, 3, { ...acted, candidate: 'cv', cv_terms: 'ministries', term_ending: 'reelected', election_winner: 'lara' });
+    const heard = all(won, 'term-epilogue');
+    for (const line of [/stood on the Communist Vanguard's ticket and was elected/, /already in public hands/, /had already signed their paper/, /two names, for Justice and for Defense/,
+      /You did it with a ballot box/, /Marco Prestes has pinned the return/, /it moved by a vote/]) expect(heard).toMatch(line);
+    expect(won.state.flags).toMatchObject({ 'legacy.vanguard': true, 'record.country': 'vanguard', 'legacy.course': 'vanguard' });
+    const one = fixture(8, 3, { ...acted, candidate: 'cv', cv_terms: 'labour', term_ending: 'reelected', election_winner: 'lara' });
+    expect(all(one, 'term-epilogue')).toMatch(/one name, for Justice, Interior and Labour/);
+    // a defeat on that ticket, and a win on any other, do not get the block
+    for (const flags of [{ ...acted, candidate: 'cv', term_ending: 'defeated', election_winner: 'solano' }, { ...acted, candidate: 'pm', term_ending: 'reelected', election_winner: 'lara' }] as Flags[]) {
+      const other = fixture(8, 3, flags);
+      expect(all(other, 'term-epilogue')).not.toMatch(/Communist Vanguard's ticket|ballot box/);
+      expect(other.state.flags['legacy.vanguard']).toBeUndefined();
+    }
+  });
+
+  it('T30 and D9: the last page names the kind of country, and tells an incoherent government when the bill arrives', () => {
+    const country = (flags: Flags) => { const game = fixture(8, 3, { term_ending: 'handover', election_winner: 'lucas', ...flags }); const heard = all(game, 'term-epilogue'); return { heard, flags: game.state.flags }; };
+    const median = country({});
+    expect(median.heard).toMatch(/kept its balance/);
+    expect(median.flags['legacy.course']).toBe('balance');
+    expect(median.heard).not.toMatch(/bill arrives in the next term/);
+    expect(country({ 'control.port_authority': 'private', tax_reformed: 2, export_agreement: 'concession' }).heard).toMatch(/decided by those who own and invest/);
+    // who owns and who pays decided in opposite directions: one line, no system
+    for (const flags of [{ 'control.project1': 'state', tax_reformed: 2 }, { 'control.port_authority': 'private', tax_reformed: 1 }, { arrears: 120 }] as Flags[])
+      expect(country(flags).heard, JSON.stringify(flags)).toMatch(/The bill arrives in the next term/);
+    expect(country({ 'control.project1': 'state', tax_reformed: 1 }).heard).not.toMatch(/bill arrives in the next term/);
+    // the course is Amanda's line on the first page, not the narrator's verdict
+    expect(country({ lara_course_locked: 'corrupt' }).heard).toMatch(/in Amanda's hand: "The rules moved where she leaned on them/);
+    expect(country({ lara_course_locked: 'corrupt' }).heard).not.toMatch(/You leave these four years/);
+  });
+
+  it('B29 and B30: the two resignations open differently, and a ticket forced off the ballot says so', () => {
+    expect(all(fixture(8, 1, { term_ending: 'resigned', resignation_reason: 'delegation' }), 'term-epilogue')).toMatch(/Caio Mertens: The Senate's clerk recorded the hour/);
+    expect(all(fixture(8, 1, { term_ending: 'resigned', resignation_reason: 'delegation' }), 'term-epilogue')).not.toMatch(/committee's exhibits/);
+    expect(all(fixture(8, 1, { term_ending: 'resigned', resignation_reason: 'hearing' }), 'term-epilogue')).toMatch(/committee's exhibits/);
+    const gone = all(fixture(8, 3, { candidate: 'cp', running_mate: 'lucas', withdrawn: true, term_ending: 'handover', election_winner: 'lucas', opp_ticket: 'turned' }), 'term-epilogue');
+    expect(gone).toMatch(/Lucas Belzens stood in his own/);
+    expect(gone).not.toMatch(/gone back to his party|ran its own name against you/);
+    expect(gone).toMatch(/OPP carried the Movement's posters/);
+  });
+
+  it('D4: the endorsement opens on an act, Durres is in the room after the tour, and the last page calls the party by its name', () => {
+    const open = (flags: Flags) => available(fixture(8, 2, { candidate: 'pm', campaign_active: true, ...flags }));
+    expect(open({})).not.toContain('party-fff-endorsement');
+    for (const act of [{ pulpit_tour: true, faith_concession: 'holiday' }, { muul_bridge: true }, { 'coalition_offer.fff': 'accepted' }] as Flags[]) expect(open(act)).toContain('party-fff-endorsement');
+    const tour = fixture(8, 2, { candidate: 'pm', campaign_active: true, pulpit_tour: true, faith_concession: 'curriculum', curriculum_answer: 'voluntary' });
+    const heard = all(tour, 'party-fff-endorsement', [/ask them to endorse the published programme/i]);
+    expect(heard).toMatch(/Elom Durres: Eleven churches/);
+    expect(heard).toMatch(/promise half kept/);
+    // a counteroffer is not an act, but the tour was: the pastors do not go to Solano
+    tour.state.chapter = 8; tour.state.turn = 3; prepareRecordTurn(tour.state);
+    expect(tour.state.flags.fff_endorses).toBeUndefined();
+    const last = all(fixture(8, 3, { term_ending: 'defeated', election_winner: 'solano', candidate: 'pm', fff_endorses: 'solano', nf_line: 'south', vigil_response: 'cleared' }), 'term-epilogue');
+    expect(last).toMatch(/Faith and Family's pastors read Solano's name/);
+    expect(last).not.toMatch(/The Front's pastors/);
+    expect(last).toMatch(/a Front that talks about the South/);
+    expect(last).toMatch(/Esplanade was cleared once/);
+    expect(last).not.toMatch(/The churches are where they were/);
+    // the Communion's payoff at the Mognagna stop
+    const parish = fixture(8, 2, { candidate: 'pm', campaign_active: true, holy_visit: 'state' }, loyal('communion', 2));
+    const stop = play(parish, 'term-campaign-mognagna', [/thank the parish kitchens/i], /Parish vicar/);
+    expect(stop.chosen.join()).toMatch(/parish kitchens/i);
+    expect(parish.state.flags).toMatchObject({ communion_stood: true, 'campaign.mognagna': 3 });
+    const none = fixture(8, 2, { candidate: 'pm', campaign_active: true }, loyal('communion', 2));
+    expect(play(none, 'term-campaign-mognagna', [/thank the parish kitchens/i]).chosen.join()).not.toMatch(/parish kitchens/i);
+  });
+
+  it('D6: the rally and the vigil read correctly on a government that ignored everything', () => {
+    const quiet = fixture(5, 2, {});
+    const square = all(quiet, 'term-nf-rally');
+    expect(square).toMatch(/Daur's invitation was never answered/);
+    expect(square).toMatch(/They needed an empty square, and we left them one/);
+    expect(square).toMatch(/nothing in force that Tekoku can spend or decide/);
+    const met = fixture(5, 2, { nf_channel: 'open' });
+    met.state.completedScenes.push('party-nf-solano');
+    expect(all(met, 'term-nf-rally')).not.toMatch(/never answered|empty square/);
+    const vigil = all(fixture(5, 2, {}), 'term-crisis-vigil');
+    expect(vigil).toMatch(/Neither letter was answered/);
+    expect(vigil).toMatch(/Faith and Family's name on the invoice/);
+    expect(vigil).toMatch(/we opened no classroom this term/);
+    expect(all(fixture(5, 2, { fff_negotiating_relationship: true, 'initiative.basic_education': true }), 'term-crisis-vigil')).not.toMatch(/Neither letter was answered/);
+    // B59: only a policed square gives Solano the police line; a refusal to his face gives him that
+    const policed = fixture(5, 2, {});
+    play(policed, 'term-nf-rally', [/square is cleared by ten/i]);
+    expect(policed.state.flags['rival.solano.charge']).toBe('order');
+  });
+});

@@ -32,14 +32,18 @@ export function sample(): { family: Family; name: string; route: Route }[] {
         deals: { term_budget: { opp: 'medium-fc' } },
         picks: { ...stand, ...base, 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-mandate-justice': [/keep the current instructions/i], 'institution-accountant': [/acknowledge receipt/i] },
       } });
-      out.push({ family: 'submission', name: `Zharani loan, reserved export slots, ${p === 'none' ? 'rail' : p}, tax ${t}`, route: {
+      // D7 (review round 2): half of the family spends on clinics and schools, so the family shows whether Zharan's
+      // money visibly improved living conditions: those terms should be the ones that win
+      const lives = p === 'rail' || p === 'none';
+      out.push({ family: 'submission', name: `Zharani loan, reserved export slots, ${lives ? 'clinics + schools' : 'inherited'}, ${p === 'none' ? 'rail' : p}, tax ${t}`, route: {
+        ...(lives ? { deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular' as const, education: 'regular' as const } } } : {}),
         first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
         // the Zharani equipment loan is lent to the state: the railway it buys is a state company
         control: { project1: 'state' },
         picks: { ...stand, 'p3-tax-reform': [/here's what we'll propose/i, tre], 'p1-great-project': [/national railway/i], 'p2-pryce': [/here is our position/i, /important partner/i], 'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
           'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
           'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i], 'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i],
-          'term-export-order': [/sign the zharani order/i], 'term-export-dispatch': [/keep the reserved export schedule/i] },
+          'term-export-order': [/sign the zharani order/i], 'term-export-dispatch': [/keep the reserved export schedule/i], ...(lives ? services : {}) },
       } });
       out.push({ family: 'scandal', name: `scandal, ${p}, tax ${t}`, route: {
         deals: { term_budget: { opp: 'medium-fc' } }, first: ['term-mandate-justice', 'p3-crisis-avros', 'term-case'],
@@ -53,6 +57,9 @@ export function sample(): { family: Family; name: string; route: Route }[] {
     for (const [d, deals] of Object.entries({ small: { opp: 'small' }, growth: { opp: 'medium-ipi' } })) {
       out.push({ family: 'cv', name: `CV, inherited, ${p}, ${d}`, route: { deals: { term_budget: deals }, picks: { ...cvBase, 'p1-great-project': [pre] } } });
       out.push({ family: 'cvStrong', name: `CV, clinics + schools, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'regular', education: 'regular' } }, picks: { ...cvBase, ...services, 'p1-great-project': [pre] } } });
+      // D5 (review round 2): the coherent communist government has more than one shape, so the family has a rate
+      out.push({ family: 'cvStrong', name: `CV, clinics + schools, state-run works, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'regular', education: 'regular' } }, control: { project1: 'state' }, picks: { ...cvBase, ...services, 'p1-great-project': [pre] } } });
+      out.push({ family: 'cvStrong', name: `CV, transfers + schools, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'regular', education: 'regular' } }, picks: { ...cvBase, ...transfers, 'p1-great-project': [pre] } } });
       out.push({ family: 'cvCuts', name: `CV, cuts, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'cut', planning: 'cut', education: 'cut' } }, picks: { ...cvBase, 'p1-great-project': [pre] } } });
     }
   // Capital Party candidacies: the invitation opens on the platform (private districts, revenue retention, line-item veto)

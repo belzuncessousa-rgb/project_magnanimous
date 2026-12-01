@@ -3,7 +3,7 @@ import { content, runRoute } from './harness';
 import { Game } from '../../src/game/game';
 import {
   ELECTION_TUNING as T, campaignRecord, candidateName, movementGrievance, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
-  electionRead, fieldScores, regionScores, termRecord, thirdCandidate,
+  defiance, electionRead, fieldScores, regionScores, rivalTilt, submission, submissionParts, termRecord, thirdCandidate,
 } from '../../src/game/election';
 import { alignmentPenalty } from '../../src/core/alignment';
 import { marketMeasure, resolveElection, resolveRunoff } from '../../src/game/term';
@@ -316,7 +316,7 @@ describe('R9 nomination tension', () => {
     // Lara eliminated: Solano against the Movement's candidate, and neither end of the call is "lucas"
     const out = base();
     hers(out, ['ibicui', 'mognagna', 'tapira', 'ibira']);
-    out.flags.corruption = 4; out.flags.crisis_avros = true; out.flags.hearing_requested = true;
+    out.flags.corruption = 3; out.flags.crisis_avros = true; out.flags.hearing_requested = true;
     const third = decideElection(out);
     expect(third.first.order[2]).toBe('lara');
     expect(third.runoff).toBe(true);
@@ -376,5 +376,48 @@ describe('R9 nomination tension', () => {
     const none = runRoute({ until: 8.1, hear: /before you ask the movement/i, picks: { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } });
     expect(none.steps.flatMap(step => step.heard)).toHaveLength(0);
     expect(none.game.state.flags.candidate).toBe('pm');
+  });
+});
+
+describe('Review round 2: the foreign record (D7, M20) and the read of the second round (T28)', () => {
+  it('one table: the concessions of chapters 4 and 5 count, each power is floored by itself, and defiance takes part of Solano\'s charge', () => {
+    const parts = (flags: Record<string, string | number | boolean>) => submissionParts(fresh(flags).state);
+    expect(parts({})).toEqual({ federation: 0, zharan: 0 });
+    // Federation: the ore's first refusal 2, conceding to Pryce 1, full cooperation 1, its technology 1, creditor 1 (+1 granted), the sale list 1
+    expect(parts({ ore_offtake: 'concession', pryce_position: 'concede', 'security_coop.federation': 'full', tech_partner: 'federation', debt_creditor: 'federation', creditor_answer: 'granted', fund_privatisation: true }).federation).toBe(8);
+    // Zharan: the lease 2, full cooperation 1, its technology 1, the harvest order 1, creditor 1
+    expect(parts({ zharan_port: 'lease', 'security_coop.zharan': 'full', tech_partner: 'zharan', zharan_trade: 'mognagna', debt_creditor: 'zharan' }).zharan).toBe(6);
+    // the middle is a position: the bargain, the berth and limited cooperation count nothing
+    expect(parts({ pryce_position: 'bargain', pryce_bargain: true, zharan_port: 'berth', 'security_coop.federation': 'limited', 'security_coop.zharan': 'limited' })).toEqual({ federation: 0, zharan: 0 });
+    // a refusal to one power never cancels a lease to the other
+    const mixed = fresh({ pryce_position: 'refuse', pryce_tone: 2, zharan_port: 'lease' }).state;
+    expect(submissionParts(mixed)).toEqual({ federation: -2, zharan: 2 });
+    expect(submission(mixed)).toBe(2);
+    expect(defiance(mixed)).toBe(2);
+    // defiance: a president who refused both powers has taken Solano's charge (his foreign term goes below zero, to -1.5 at most)
+    const defiant = fresh({ pryce_position: 'refuse', pryce_tone: 2, fund_tone: 2, zharan_port: 'refused' }).state;
+    expect(submission(defiant)).toBe(0);
+    expect(rivalTilt(defiant).parts.foreign).toBeCloseTo(-T.defianceCap * T.tiltForeign);
+    expect(rivalTilt(fresh({ zharan_port: 'lease', zharan_in_ibira: true, rail_equipment_loan_drawn: true, debt_creditor: 'zharan', zharan_financing: true }).state).parts.foreign).toBe(T.tiltForeignCap);
+  });
+
+  it('the read says how a second round would go, and against whom', () => {
+    const game = fresh({ candidate: 'pm' });
+    const { state } = game;
+    state.chapter = 8; state.turn = 1;
+    electionRead(state);
+    const result = decideElection(state);
+    if (result.runoff && result.qualifiers!.includes('lara')) {
+      expect(['safe', 'close', 'at_risk']).toContain(state.flags['record.runoff_read']);
+      expect(state.flags['record.runoff_rival']).toBe(candidateWord(state, result.qualifiers!.find(id => id !== 'lara')!));
+      expect(state.flags['record.runoff_read'] === 'at_risk').toBe(result.laraShare < 0.5 - T.runoffReadClose);
+    } else {
+      expect(state.flags['record.runoff_read']).toBeUndefined();
+    }
+    // a scandal that sinks her before the second round: no second-round read is kept
+    Object.assign(state.flags, { corruption: 6, crisis_avros: true, hearing_requested: true });
+    electionRead(state);
+    const sunk = decideElection(state);
+    if (!sunk.runoff || !sunk.qualifiers!.includes('lara')) expect(state.flags['record.runoff_read']).toBeUndefined();
   });
 });

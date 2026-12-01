@@ -24,6 +24,16 @@ import { AXES, TUNING, type Axis } from '../core/tuning';
 // against the route families (tests/routes/election-calibration.test.ts, CALIBRATE=1) and the 25 governments
 // (tests/routes/election-fairness.test.ts). Changed in that pass: economyCap 8 -> 6, scandalPerCorruption 3 -> 1.5,
 // tiltCap 4 -> 5.
+// Retuned 2026-12-01, once, for review round 2 (author's decisions D5 and D7; M19, M20), against the same families:
+//   candidacy.cv -7 -> -5  a coherent communist government on the Vanguard ticket wins clearly more often than not
+//                          (cvStrong 67 %); its relief (living conditions and approval) is unchanged, so a careless
+//                          Vanguard run still loses (cv and cvCuts 0 %);
+//   tiltForeignCap 3 -> 4  the concessions of chapters 4 and 5 now count, so a government submissive to Zharan usually
+//                          loses, and wins where its money visibly raised living conditions (submission 50 %: the
+//                          terms with clinics and schools win, the inherited budgets lose);
+//   movementOffset 0 -> 1  the Movement's grievance stopped being a constant 3 (it is the forum's charge sheet now and
+//                          sits at 1 or 2 on the measured routes); the machine it keeps without its president makes up
+//                          the difference, and the Capital Party family stays at 50 %.
 export const ELECTION_TUNING = {
   base: 30,
   /** Lara's base relative to the rivals' */
@@ -75,7 +85,7 @@ export const ELECTION_TUNING = {
 
   /** standing for a party outside the PM base. The Capital Party ticket has no price as such (author, 2026-12-01):
    *  she earned her place on it, and the base she left is counted as a real rival (see "the Movement's candidate") */
-  candidacy: { pm: 0, cv: -7, cp: 0 } as Record<string, number>,
+  candidacy: { pm: 0, cv: -5, cp: 0 } as Record<string, number>,
   /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */
   cpBlend: 0.5,
   // ---- the Movement's candidate (the middle slot on a Capital Party run; see thirdCandidate)
@@ -135,8 +145,8 @@ export const ELECTION_TUNING = {
   // ---- bucket 4: foreign
   /** per degree of submission to the great powers (see submission); enters Solano's tilt only, under its own cap */
   tiltForeign: 0.5,
-  tiltForeignCap: 3,
-  /** degrees of open defiance that count against Solano's foreign term (so its range is -1.5..+3) */
+  tiltForeignCap: 4,
+  /** degrees of open defiance that count against Solano's foreign term (so its range is -1.5..+4) */
   defianceCap: 3,
 
   // ---- nomination (term-nomination reads the party opinions; the gate itself, opinion.pm >= 0, is in the scene)

@@ -70,6 +70,12 @@ Vando Trembolo has brought three chairs' worth of senators and left two of them 
 
 > `[if: flag.planting_order && !flag.tapira_bailout]` **Vando Trembolo:** "The planting measure reached the farms. It was the smaller thing we asked for. It arrived, which is more than I usually report."
 
+⚙️ Added in review round 2 (B71, B17). Vando collects Tapira's price for ending the Senate impasse (`impasse_outcome == 8`, the 4.x crisis): one line, so that bargain has a person who comes back for it. And when the five-year rule on investment taxes was already given to the chambers (`business_pact`, 4.3), Lucas says he cannot charge her on taxes.
+
+> `[if: flag.impasse_outcome == 8]` **Vando Trembolo:** "When the Senate was stuck you asked me what Tapira wanted, and I told you. I have come to see whether it is in this year's case. My growers ask me every week."
+
+> `[if: flag.business_pact]` **Lucas Belzens:** "You have already given the chambers five years without a new tax on investment, in writing. I cannot charge you with what you signed, and I will not pretend to."
+
 > `[if: flag.tax_reformed == 2]` **Lucas Belzens:** "You lowered the rates and simplified the code. My party would have done the same and will say so. We will also say who pays for the smaller state, since you have not."
 
 > `[if: flag.tax_reformed == 1]` **Lucas Belzens:** "You raised the rates on the people who employ the rest. They are my voters, and they have stopped investing while they wait to see what you do next."
@@ -90,13 +96,28 @@ Vando Trembolo has brought three chairs' worth of senators and left two of them 
 
 > `[if: !(flag.arrears > 0)]` **Lucas Belzens:** "Tell the firms of this country that there will be no new taxes before the election. One sentence, in public. If you say it, I cannot campaign on their fear. If you do not, I will."
 
-1. **"You'll have my answer in the campaign."** `→ END`
+1. **"You'll have my answer in the campaign."** `→ last-word`
    ↳ > **Lucas Belzens:** "Then I will ask again where more people are listening. Thank you for the chair."
-2. **"Publish the list. Every supplier, every date."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = none]` `[flag: arrears_published = true]` `[flag: popularity.cp -= 1]` `[cp opinion +1]` `[business opinion +1]` `[fontes loyalty -1]` `[-1 STRUCT]` `→ END`
+2. **"Publish the list. Every supplier, every date."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = none]` `[flag: arrears_published = true]` `[flag: popularity.cp -= 1]` `[cp opinion +1]` `[business opinion +1]` `[fontes loyalty -1]` `[-1 STRUCT]` `→ last-word`
    ↳ > **Lucas Belzens:** "Good. I will say you did it before I asked twice. I will also read the total."
-3. **"The Treasury's books are not your campaign leaflet."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = arrears]` `[flag: popularity.cp += 1]` `→ END`
+3. **"The Treasury's books are not your campaign leaflet."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = arrears]` `[flag: popularity.cp += 1]` `→ last-word`
    ↳ > **Lucas Belzens:** "Then you have told me what my first question at the forum is."
-4. **"No new taxes before the election. I'll say it this week."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = none]` `[flag: no_new_taxes_pledge = true]` `[flag: popularity.cp -= 1]` `[cp opinion +1]` `[business opinion +2]` `[unions opinion -1]` `[-1 ECON]` `→ END`
+4. **"No new taxes before the election. I'll say it this week."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = none]` `[flag: no_new_taxes_pledge = true]` `[flag: popularity.cp -= 1]` `[cp opinion +1]` `[business opinion +2]` `[unions opinion -1]` `[-1 ECON]` `→ last-word`
    ↳ > **Lucas Belzens:** "Then I lose a speech and my voters gain a year. I can live with that. Vando, you heard it."
-5. **"I won't tie the Treasury's hands for your campaign."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = taxes]` `[flag: popularity.cp += 1]` `→ END`
+5. **"I won't tie the Treasury's hands for your campaign."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = taxes]` `[flag: popularity.cp += 1]` `→ last-word`
    ↳ > **Lucas Belzens:** "Then I will tell them you were asked and declined. That is all I need to say."
+
+## last-word | Before He Goes
+
+⚙️ Lucas's ask for the ticket has an earlier beat (economy-market and representation reviews, round 2: T11, B18). Only for a president whose course his party can read as its own (the lower-and-simpler reform, the investment rule, or a Capital Party that already thinks well of her); everyone else leaves by the door. He does not offer the ticket: he says where a chair stands if her own party ever closes its door, which is what happens at 8.1 to a market president. Her answer moves `bond.lucas`, which the nomination, the forum and the epilogue read; it moves no vote. NEUTRAL SKELETON: politics only, nothing about Lucas's private life (author's decision D10; personal detail: author and ChatGPT).
+
+`[if: !(flag.tax_reformed == 2 || flag.business_pact || opinion.cp >= 2)]` `→ END`
+
+Lucas Belzens stops at the door and lets Trembolo go ahead of him.
+
+> **Lucas Belzens:** "One more thing, and it is not a charge. A year from now your delegates will read your record aloud. If they close their door on it, my party has a chair. I will say that once and not again."
+
+1. **"I have a party, Senator."** `→ END`
+   ↳ > **Lucas Belzens:** "So have I. Good afternoon, Madam President."
+2. **"I'll remember who said it."** `[flag: bond.lucas += 1]` `[flag: lucas_chair_offered = true]` `→ END`
+   ↳ > **Lucas Belzens:** "That is all I asked."

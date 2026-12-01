@@ -75,17 +75,17 @@ The moderator has put a clock on the table between the lecterns. She asks each c
 
 > `[if: flag.nf_line == 'south']` **Edvar Solano:** "My party will say tonight what the North pays and what the South receives. I have stopped asking it not to."
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && flag.lucas_tempered]` **Lucas Belzens:** "I told my bench to leave the presidential count alone in the Senate. I will leave it alone tonight. I have other questions."
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && flag.lucas_tempered == true]` **Lucas Belzens:** "I told my bench to leave the presidential count alone in the Senate. I will leave it alone tonight. I have other questions."
 
 > `[if: flag.candidate != 'cp' && flag.project_handover == 'unbuilt']` **Lucas Belzens:** "Four years of appraisals, and not one site open. Name the work you would have opened first, and say why it is still a drawing."
 
-> `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none' && !(flag.rival.lucas.charge == 'count' && flag.lucas_tempered)]` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
+> `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none' && !(flag.rival.lucas.charge == 'count' && flag.lucas_tempered == true)]` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes']` **Lucas Belzens:** "At the table you told my bench the Treasury could not give up its receipts. The states are still waiting for them. Why?"
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'seats']` **Lucas Belzens:** "You told me you would not redraw the Senate for Ibicuí. Tell Ibicuí why its vote weighs what it weighs."
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && !flag.lucas_tempered]` **Lucas Belzens:** "You told me the presidential count might have to change. Tell the country whose votes you meant to count for less."
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && flag.lucas_tempered != true]` **Lucas Belzens:** "You told me the presidential count might have to change. Tell the country whose votes you meant to count for less."
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'arrears']` **Lucas Belzens:** "The Treasury owes its suppliers and has not paid them. Who is paid first, and when?"
 
