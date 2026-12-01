@@ -340,3 +340,39 @@ The petition text changes from "representation and joint appointments" to revenu
 ### 4. Nothing wrong about my proposal beyond the items above
 
 Section 4 renames `domestic_bond` to `debt_bonds` and `archive_curated` to `files_outcome = curated`. Both are accepted. `nf_course`, `nf_line`, `nf_channel` and `nf_pact` are unaffected.
+
+## Review round 2 (skeleton at cd6f6fa, 1 December)
+
+Verdict: **satisfied with the listed fixes.** The chain now runs from the 3.2 meeting to the epilogue on every stance. These four gaps remain.
+
+1. **`nf_course` is written and never read.** It is written by `party-nf-solano`, `term-nf-rally` and `party-nf-terms`. No `nf_line` is computed, and the green room, the forum, `term-other-lectern` and the epilogue all ignore it. This flag was meant to carry canon's patriot-versus-Veldran-purist fork, which today exists only as dialogue. Smallest fix:
+   - `term-story` derives `nf_line` once at 8.1;
+   - the forum's `opening` gives Solano one line by `nf_line`;
+   - the epilogue's Front block gets two lines: "a Front that talks about the powers" or "a Front that talks about the South".
+2. **`nf_meeting_missed` is read and never written.** `term-nf-rally` reads it. Write it at the end of 3.3 when Kesht passed on the invitation (`p2-files` `invitation` section) and `!done.party-nf-solano`. That also makes the meter's never-met term readable to the player in a person's mouth (Kesht).
+3. **The refusal's forum charge is wrong.** `rival.solano.charge = order` is written by the refusal at 3.2, but its forum line is about police at his meetings. That only fits `nf_rally_response == 'policed'`. Fix: the refusal writes a new value, `refused`, with a forum line about saying it to his face. Only policing writes `order`.
+4. **`party-nf-terms`'s "leave the page with Caio" has no next scene.** Daur promises "the same page in March", but the scene's window closes with chapter 6. Either widen it to 7.1 when `nf_channel` is still `open` or `tekoku`, or make the option set `nf_channel = declined` with Daur's line changed.
+
+Ordering on the mobilization meter (never met +2.5, refused +1): the order is right in principle, but the gap is too wide. Refusing Solano to his face is the more provocative act, yet it leaves the square further away than staying silent, and it already pays out through `popularity.nf` and the forum charge. Recommend refused **+2**, and keep never met at +2.5. Fighting openly then costs about as much as ignoring, and talking to him stays the only cheap path, which is the point. Signal it at 0.6 through Kesht (fix 2).
+
+Solano's presence, without counting the news:
+- the panorama (1.1);
+- the 3.2 meeting;
+- Kesht's report (3.3);
+- the rally (crisis only);
+- the reading room (7.2, files opened or compact only);
+- the green room and forum (8.2);
+- the other lectern (8.2, main rival only);
+- the election-night call.
+
+A quiet player who skips the meeting meets him in person only at 8.2 if the rally never fires. With the +2.5 the rally usually fires, so that is acceptable.
+
+**Personal-detail check**: two lines go beyond politics and should be marked for the author:
+- `party-nf-solano` "He is taller than he looks on a platform" (physical);
+- `term-families-close` "I came to read one name", which implies a family tie to the registers.
+
+Keep the second if the author wants it. It is a strong beat, but it decides part of his past. Henrick Daur "in politics before the Front had a name" fits the GDD (he founded it).
+
+**Canon note outside my arc**: the content calls Mondrath's ruler "the Archduke" (11 files). The Mondrath GDD says "the Duke". This is for the foreign-regional specialist to confirm with the author.
+
+**Still open from earlier rounds**: the St. Veldra debate still opens only on Livia's civic route (`party-veldra-envelopes` `when`), and Lara's published stance still moves the council roll by only ±0.1 (`term-story.ts:102`). The meter reads the name, so the ripple exists. Widen the gate to `crisis_nf_mobilization || compass.IDEN <= -3` so the question reaches a non-civic president.

@@ -288,3 +288,61 @@ Two merge placements break the guarantees. The first is where the guard review s
 - §2 5.1 "`term-palace-return` gains the guard review": wrong slot (that crisis is chapter 6 or later) and wrong scene; see repair 1.
 - §2 6.2 "otherwise NEW `term-barracks-warning` fires later on its own" is right in intent. It needs the shared flag in repair 2 to be true in code.
 - §3 "Survival: one counter, one owner (armed-forces)" and the §4 flag names (`coup`, `authority_survived`, `files_outcome = curated`) match my proposal. `removal_kind` and `command_crisis_survived` from endings-reachability are correctly dropped.
+
+## Review round 2 (skeleton pass, commit cd6f6fa)
+
+Read-only review of the built skeleton: `p1-justice-briefing`, `p1-defense-jaguars`, `p2-files` (3.3 cabinet), `institution-defense-report` (4.1), `term-archives`, `institution-archive-*` (5.x), `term-files-reckoning` (6.1), `term-mandate-defense-late` and `term-barracks-warning` (6.2+), `term-civilian-authority`, the palace chain with `src/game/security.ts`, `src/game/chapter-six.ts`, `term-families-close` (7.2), and the end reads (campaign, address, epilogue, memorial). Checked against `crises.json` › `civilian_authority`.
+
+**Verdict: satisfied with the listed fixes.**
+
+### 1. The chain, end to end
+
+The petition and the Guard (1.2) lead to the cabinet's position, where Cazal is named on the hard routes (3.3). Then come the commanders' lunch and the guard detail (4.1), the registry and the registers (5.1–5.2), the reckoning with one of five outcomes (6.1), Voss and then Cazal (6.2+), the coup or its failure (6.3–7.2), Rosa (7.2), the Mognagna stop and the address (8.2), and the epilogue, memorial and Strait bulletin lines. Every stance reaches every beat. The ignoring route gets the leak, then `waiting`, Rosa's letter and the pending-tray line.
+
+The one weak link is a person: a quiet government first meets Cazal at the warning. His only earlier traces are two conditional mentions (3.3 if FORCE ≤ −3 or the Guard was disbanded; 4.1 if the army is heavy).
+
+### 2. Do the decisions come back?
+
+Mostly yes, through people:
+- Voss reads his "not this year" at 6.1.
+- Salgado reads the study or the statement.
+- Rosa answers each outcome at 6.1 and again at 7.2.
+- The opened and compact outcomes reach the address and the epilogue.
+- A retired Cazal cannot sign the coup statement.
+- The reinforced detail is named by Kesht at the attempt.
+
+FORCE moves the intended way: disbanding −1, opening −1, sealing +1, conceding +1, retiring Cazal −1 with +1 STRUCT, and keeping the Guard +1. The 3.3 decision moves no axis, which is acceptable for a seed.
+
+**Paid-off promises that are not paid:**
+- `files_guarantee`: the note says it is read at 7.2, but no reader exists.
+- `curated_release`: the note says it is the hook for the 7.3 case, but no reader exists.
+- `jaguars_trimmed`, `archive_reply`, `archive_search_reply` and `archive_military_release_held` are still dead.
+
+### 3. Wrong or against the rules
+
+- `term-barracks-warning` and the mandate section: Cazal says "6.0 to the ministry". That is a bare number in player text. Write the money in words, as other scenes do.
+- The `term-families-close` note says the petition was "received at 3.3". It was received at 1.2; 3.3 is the cabinet.
+- The warning text is duplicated in two files ("keep the two texts in step"). This is a drift risk, not a bug.
+
+### 4. The coup questions
+
+- **A careful government avoids it without knowing the rules.**
+  - A quiet route (Guard kept, regular Defense, ordinary approval) sits near 2–3 and is never warned.
+  - A cut Defense alone reaches about 5: it is warned, and conceding, retiring Cazal or a loyal Voss's delegation each defuse it.
+- **A reckless government sees it coming.** The officers'-clubs readable comes at 3, the Clarion follows, then Voss in a corridor, then Cazal asking for three things.
+- **The trap is the honest files route.** Opening at 6.1 adds +3 for the registers and +1 for Voss gone, and loses Voss's −1.5. The meter reaches about 6.5 at the very moment Lara loses delegation as an answer and loyal Voss as a support. If she then picks "I've heard you, leave it with me", the coup comes at 6.3, and she needs three of the five supports still possible. That is challenging and warned, so it is defensible. But the non-committal first option reads as prudence and does nothing. Fix 2 below says so aloud, without changing the numbers.
+- **The reckoning pays off 3.3.** It reads every 3.3 position and the 1.2 word to Voss. Salgado's own file at the same table is the right mirror (the law applied to the army and then to the presidency), but the two do not touch. Fix 1 connects them.
+
+### 5. Three changes first (tie, not build)
+
+1. **Make the 6.1 decision follow Lara into the next rooms.**
+   - In `term-files-reckoning` › `own-file`, add one Salgado line keyed to `files_outcome`. Opened or compact: "This morning you asked the officers to accept a file. This one is yours." Sealed or curated: "This morning you closed one file. I'm asking you not to close this one."
+   - In `term-families-close`, read `files_guarantee`: Rosa has heard that a letter promises no officer will be named.
+   - In `term-case` (7.3), read `curated_release`: the missing pages are one of the case's sources.
+   - Three lines and two reads; no new flag.
+2. **Make "leave it with me" an answer the player can understand.** In `term-barracks-warning` › `end` and the mandate twin, when `barracks_answer` is unset, Voss says on the stairs that hearing a general is not an answer and that the colonels will read the silence. Same in the opener's variant with the acting minister. The numbers stay; the warning becomes complete.
+3. **Put Cazal in a room before he asks.**
+   - In `institution-defense-report` › the lunch option ("I'll listen to them myself"), Cazal is the chief who speaks.
+   - In the quiet face, Voss names him once.
+   - The 4.1 Guard beat reads `jaguars_trimmed` (the same officers without the halberds), so the flag goes live.
+   - The dead registry flags (`archive_reply`, `archive_search_reply`, `archive_military_release_held`) should either get one line each in the 6.1 reckoning opening (Rosa's family meeting, the traceable replies, the held order) or be deleted.

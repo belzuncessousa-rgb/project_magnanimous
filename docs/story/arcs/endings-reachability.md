@@ -443,3 +443,92 @@ Two remaining holes:
 - **8.2:** forum host (other lectern merged), up to three stops, address and interview: six for a thorough candidate, within budget. A retiring Lara has only the address and the interview, which is fine.
 - **8.3:** election or last afternoon (now with the archive box), runoff and epilogue: within budget.
 - No ending scene puts a turn over budget. The legitimacy crisis at 6.1 joins `term-files-reckoning`, the awards and `term-final-forecast`. Pacing should confirm that 6.1 stays under six interactions when the delegation fires.
+
+## Review of the skeleton pass, round 2
+
+Reviewed on 1 December 2026 at commit `cd6f6fa`, read-only.
+
+**Verdict: satisfied with the listed fixes.** The three most important points:
+1. The two resignations share one epilogue opening. Resigning to the Senate delegation reads the hearing's line about "the committee's exhibits".
+2. A withdrawn Capital Party ticket prints two false lines.
+3. The Strait war is reachable only by a deliberate route, and no test checks it.
+
+**Method.**
+- 40 random walks through the whole term (seeds 200–239), from a scratch vitest file kept outside the repository.
+- One re-run of `tests/routes/election-calibration.test.ts` with tracing on.
+
+Random walks play carelessly, so they measure the early endings. The calibration measures the elections.
+
+### 1. Each ending
+
+| Ending | Reached on an ordinary route | Warned a turn ahead | Epilogue |
+|---|---|---|---|
+| Reelected, Popular Movement ticket | Yes. Calibration: good 24/24, regular, coalition and hidden corruption 8/12 each | Livia's read of the states at 8.1 (`term-public-record`) | Full |
+| Reelected, Communist Vanguard ticket | Only with clinics, schools and a growth budget (cvStrong 4/8); cv and cvCuts 0/8 | Same | No line names the Vanguard ticket |
+| Reelected, Capital Party ticket | cp 4/8 (services budget) | Same | Lucas's vice-presidential oath line, correct |
+| Defeated by Lucas or Solano | Yes (cuts, scandal, cv families) | Same | Full: state-by-state reasons and the winner named |
+| Defeated by the Movement | Yes: the Capital Party ticket with the inherited budget loses 4/8 to the Movement's candidate | Same | Holds (section 4) |
+| Retirement / handover | 18/40 walks | — (her own choice) | Full, with the election-night call by `bond.*` |
+| Removal (Senate) | 5/40 walks | Committee request at 7.3 (`term-case`, three sources), hearing at 8.1 | Salgado's opening, distinct |
+| Resignation at the hearing | 9/40 walks | Same | Correct |
+| Resignation to the Senate delegation | Seed 210 | Mertens alone a turn earlier (`term-senate-warning`, `legitimacy_warned`) | **Wrong opening**: `resignation_reason` is written in both scenes and read nowhere, so the delegation route plays Salgado's hearing line |
+| Coup | 5/40 walks | `barracks_warned` a turn earlier at least, never before 6.3 | Own opening in `term-civilian-authority` (Mertens installed by the Senate), distinct from removal |
+| Fatal attempt | 3/40 walks | Kesht at the guard review: "they will come back… I can't promise you the second time ends like the first" | `term-memorial` with the already-public subset, as intended |
+| Strait war | **0/40 walks**; `endings.test.ts` asserts only the crisis | Strait crisis, then verification at a later turn end | One radio bulletin, Aroun's beat and the public subset |
+| Tekoku separation | 0/40 walks (`tekoku.test.ts` covers it) | Assembly return, then the Senate vote | Has a line. Not a term ending: the term continues and the count certifies the remaining states, as canon wants |
+
+**No epilogue line for survived crises:**
+- a coup survived (`authority_survived`, read only by `record.democracy` in the address);
+- the delegation refused or settled by a programme (`delegation_answer`);
+- palace attempts survived (`palace_incident_outcome` survived / guard / safeguard);
+- the Front's rally (`crisis_nf_mobilization`);
+- the faith vigil (`crisis_faith_unrest`);
+- the Strait mediated (`strait_crisis_resolved`).
+
+Their record otherwise survives only in the address spheres.
+
+### 2. Unreachable, accidental or indistinguishable
+
+- **Reachable only on purpose:** the Strait war. Mediation succeeds whenever `relation.vassel >= 0 || mondrath_reply == 3`, which holds on almost every route. War then needs the player to choose "verify" over mediation and to have pushed Mondrath to relation ≤ −7 and aggressiveness ≥ 6.
+- **Indistinguishable:** the two resignations (section 1).
+- **Election fairness, new since the first dossier:** the austerity family (Planning cut, lower taxes) now wins 12/12 (share 59–60%); it lost 12/12 before. A careless market line is now rewarded. The cuts family still loses 12/12 (8 to Lucas, 4 to Solano); scandal wins 1/12.
+
+### 3. The author's three paths
+
+- **Communist** (hard, powerful, a second-term revolution in view).
+  - Present: the state-economy direction line, the wage floor, Marco's platform line, coalition offers.
+  - Missing: no line says that power changed hands, none names a Vanguard ticket or a governing coalition with the Vanguard, and no flag seeds the second-term revolution.
+- **Democratic welfare state.** It reads only in fragments: schools, works, files opened, and the personal "hold" line. `record.social` and `record.democracy` are spoken in the address and the record review, never in the epilogue, so the welfare state is never named at the end.
+- **Median.** The "neither sold nor taken over" line works. The personal default "You leave these four years without having become one thing" reads as a failure. That contradicts the author's note that median paths are worth playing (`AUTHOR-DIRECTION-2026-11-30.md`, answer 12).
+
+### 4. Capital Party ticket and defeat to the Movement
+
+**Holds on a contested Capital Party run:**
+- `term-election` and the epilogue say which states "stayed with the Movement";
+- the return names Pelan Avros, or the bench leader when he is charged or gone;
+- Avros, or the bench leader, comes up the stairs at the handover;
+- the Lucas line follows the result and `bond.lucas`;
+- "The Popular Movement ran its own name against you" shows only when the Movement did not win;
+- the constituency option (`candidate == 'pm'`) is hidden.
+
+**Breaks on withdrawal after a Capital Party filing.** `electionField` becomes Lucas against Solano, and `thirdCandidate` returns `cp`. Then:
+- `[if: flag.candidate == 'cp' && flag.term_ending != 'reelected' …]` says Lucas "stood second on your ticket… gone back to his party" while he may be president-elect;
+- "The Popular Movement ran its own name against you" prints although the Movement fielded nobody.
+
+Fix: gate both on `!flag.withdrawn`, and add one line for a withdrawn ticket in which Lucas runs in his own name. Still unwritten, as `_HANDOFF.md` §6 notes: what becomes of Vice-President Mertens on that ticket.
+
+### 5. The three changes I would make first
+
+All three tie existing flags together; none is a new system.
+
+1. **Fix the false openings.**
+   - Read `resignation_reason` in the `term-epilogue` opening: Mertens or the Senate clerk for `delegation`, Salgado for `hearing`.
+   - Add the `!flag.withdrawn` gates from section 4.
+2. **One closing line about the kind of country.**
+   - Key it to existing record flags (`record.economy_direction`, `record.social`, `record.democracy`, plus `candidate == 'cv'`, `coalition_offer.cv` or the wage floor). It names one of three images: the communist shift of power, the welfare democracy, or the median government that kept the balance.
+   - Write the same value to `legacy.course` for a second term.
+   - Reword the "open" personal line so it is not a failure.
+   - Add the six single lines for survived crises listed in section 1.
+3. **Make the Strait war earned through diplomacy.**
+   - Make mediation succeed when the neighbours stand with Kunasai (`arenza_charter_in_force`, `vassel_member`, or `relation.vassel >= 2`), not by default. Neglecting the neighbours then becomes the ordinary road to war.
+   - Assert `term_ending == 'war'` on the deliberate route in `tests/routes/endings.test.ts`.

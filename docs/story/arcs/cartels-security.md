@@ -228,3 +228,31 @@ f. **The 6 + security combo scene is gone** (`term-project-combo` is not in sect
 - My dossier named the Arennian envoy "Arruda". That was my error: `arruda` is Bento Arruda (`content/characters.json:773`, landless faction face, `content/world.json:655`). The merge's correction is right.
 - Section 2 at 5.2 says the dominance mayor "appears if dominance fires". Dominance can fire at 5.1 or as late as 6.x, so the 5.2/6.1 Ibira visit must read `cartel_dominance` when it is set, and the crisis scene must reuse the same mayor if it fires after the visit.
 - Nothing else is wrong about the repo or my proposal. Chapter 3 moving into Year 1 leaves the war at no earlier than Year 3 (5.1), which is still consistent with DECISIONS.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** First: a won war is recorded as an ongoing war. Second: a town taken back after dominance may still read as dominance. Third: during a war the Tarev border question never plays.
+
+**1. Complete?** Mostly. The chain from the Blue Room (1.1), Kesht's list (2.1), the security cabinet (3.3), the war or dominance crisis (5.x) and the case lists (7.2) to the campaign stops, the address and the epilogue is closed. Three links are broken:
+- **A won war reads as war.** `security.ts:67` writes `cartel_war = 'won'`, but `record.ts:103` and `:167` test `cartel_war_outcome`, which nothing writes. Once the crisis has fired, `crisis_cartel_war` keeps `record.cartels` at `'war'`, so the epilogue says "the river is still fought over" and the address speaks of an ongoing war. The case lists also never apply the war-won rule, so winning the war alone dismantles neither organisation.
+- **Taking a town back may not undo dominance.** "Take it back" in `term-cartel-dominance` does not write `cartel_dominance`, but if `crisis_cartel_dominance` stays set after the crisis fires (I found no code that clears it), `record.ts` (lines 101, 121, 161) still returns dominance, a "captured" corruption record and both organisations "stronger".
+- **The Tarev border question is lost during a war.** `diplomacy-tarev-border` is gated `!crisis_cartel_war`, and `term-cartel-war` has no Tarev beat, so `tarev_outcome` is never written during a war. The merged plan made it the war's second beat.
+
+**2. Does a person come back with each decision?** Yes for the 1.1 line, the informants, the truce answers, the toll and the case lists. Several flags are not read:
+- Never read: `cartel_cases_late`, `cartel_retracted` and `cartel_order_names` (Kesht's eleven names at the dominance scene).
+- Read with no writer: `cartel_toll_refused` (the war meter's +2). Stopping the toll writes `cartels_provoked` instead.
+- Police against army (`cartel_war_response`) is heard only in the news. On the Ibira visit, `term-dry-river:29` says the boats come "when the army says they can" even when Lara chose the police.
+
+**3. Wrong against canon or the calendar**
+- `term-cartel-truce` says "the arrests in April" and the "three names of April". Kesht's meeting is 2.1, on 4 March.
+- `term-case-lists` has the names and folders coming from "the first night", and Kesht saying "you told me on the first night to leave them alone". At 1.1 Livia gave the briefing and Kesht gave no details; the names came at 2.1.
+- `term-cartel-war` is located `upper-ibira` but plays as a capital meeting (background `president-office`, reports on the table).
+
+**4. First three changes**
+1. Change the war-won test at `record.ts:103` and `:167` to `cartel_war === 'won'`, and add one won-war line each to `term-epilogue` and `term-final-address` (the river reopened, the dead named). In `record.ts:101` and `:161`, ignore the crisis flag when `dominance_retaken` is set.
+2. Use the late files at the case lists. `cartel_cases_late` should lower the bar in `resolveCaseLists` by `caseHelp`, with one line from Salgado (the first year's files are still thin). `cartel_order_names` should raise it the same way, read by Kesht ("the eleven names from Porto Jari"). That is question (a): Salgado at the case lists reads `cartel_cases_late`.
+3. Give the war its middle beat from scenes that already exist. Open `diplomacy-tarev-border` during a war as the war's second beat; Voss and the Tarev envoy are already in Ibira. In `term-dry-river` and `region-ibira-landing`, split the mayor's war line by `cartel_war_response`. Then the seven war turns have one person between 5.1 and 7.2, not only the news.
+
+**(b) Length of the war and the palace chain.** About seven turns with the army is acceptable: it ends near 7.2, which suits the case lists. With police and courts it is never won, as Salgado warns in the scene. The palace chain stops once cartel capacity falls below 60, so it only runs early in the war; that is fine. The real problem is after a truce: `cartels_provoked` stays true, and `palace_incident_last` has no cartel gate at all, so they can still try to kill her after she made a deal. Add `cartel_war != 'truce' && !cartel_accommodation` to all three links.
+
+**(c) Do the three routes satisfy?** Dominance does: the mayor, Tuyú, Salgado's phone call and the campaign fixer, with its epilogue line. The patient route does: the case lists, the reopened district office, and the Friday envelope that nobody collects. The war does not yet, until fixes 1 and 3: today it has no middle and no won ending.

@@ -371,3 +371,77 @@ Rough single-clause yes counts (current `term_pec` bases plus these deltas, no d
 1. `mechanics-pec` enumeration (§4.1, §4.7), with R1's red lines, R2's deltas and the two-bench favours cap.
 2. The impasse matrix in `tekoku.test.ts` (`TRACE=1`), target about two thirds firing, with the branch set by the stance.
 3. Election under each enacted schedule with the R2 seat deltas and the R3 commencement approvals (`elections.test.ts`, `mechanics-pec` `count.test.ts`). In particular, check whether one vote per state still hands Solano 9 of 45 routes once the Tapira and Ibira approvals move.
+
+## Review round 2 (commit cd6f6fa, 1 December)
+
+Read: `_HANDOFF.md`, the 1 December answers in `AUTHOR-DIRECTION-2026-11-30.md`, and the live scenes of this arc:
+- chapter 1: `p1-lessa-visit`;
+- chapter 3: `party-ca-terms`;
+- chapter 4: `p2-reform-push`, `term-pec-draft`, `term-pec-vote`, `p3-crisis-impasse`;
+- chapter 5: `term-constitution-commencement`, `term-lessa-return`;
+- chapters 6 to 8: `party-coalition-calendar`, `term-record-review`, `term-nomination`, `term-forum`.
+
+The engine files read were `politics.ts`, `election.ts`, `term.ts` and `chapter-six.ts`; the bill data was `bills.json` (`term_pec`, `term_lessa`).
+
+### Q1. The chain for each bench
+
+| Bench | First appearance | Asks | Paid or refused | Chapters 6–8 | Gap |
+|---|---|---|---|---|---|
+| PM | panorama 1.1, Avros 1.3 | district money, bench round 4.1 | debts 6.2 | the nomination, the Movement's candidate on a Capital Party run | No Senate consequence after Lara files for the Capital Party (Q6) |
+| OPP | panorama, port 2.1 | port, ministry later, the seat red line | debts 6.2 (`bench_debts`), ministry closed when broken | record review line | Mertens's place on a Capital Party ticket (Q6) |
+| CP | panorama, dinner 3.2, bench round 4.1 | GDP, retention; Vando against population | chairs 5.3, register 6.1, impasse 8 | the ticket with Lucas, the forum | `impasse_outcome = 8` has no reader (the note says `party-capital-chairs`; not built) |
+| NF | Solano 3.2, Daur 3.3 | "not behind Mognagna" | `party-nf-terms` 6.3 | record review line, rally meter | complete |
+| FFF | centre 4.2, donations 5.3 | authority, kitchens | Baal 6.2 | Muul call 7.1, endorsement 8.2 | complete |
+| CA | `party-ca-terms` 3.3 | merit clause or education | second reading, debts 6.2 | Telves call 7.1 | complete. `ca_terms = education` is never checked against the Education tier |
+| CV | panorama, `p2-celia` | equalization, the GDP red line | Marco 6.3 (`cv_price`) | Keln call 7.1, the nomination | complete |
+| Independents | panorama line | the swing post | none | one Mertens line at 7.1 | `swing_senator.*` still unread; acceptable as a minor bench |
+
+Lessa's chain is: 1.2 → 4.1 → impasse → 5.1 commencement (clerk) → 5.2 second reading → epilogue. **Missing link:** a package passed at the second reading commences at 5.3, after `term-constitution-commencement` (5.1) has already played. No person acknowledges the new rule until the clerk's line on election night.
+
+### Q2. Does each decision come back?
+
+- **Yes:** seat schedule, finance, authority, merit, count, impasse outcomes 5 and 7, the ministry promise, `ca_terms` (second reading, 7.1), `cv_price`, `coalition_offer.*`.
+- **No reader:**
+  - `lessa_unanswered`: my campaign line was not built.
+  - `lucas_tempered`: the scene note promises the forum and the epilogue; neither reads it.
+  - `running_mate`.
+  - `opp_ministry_honoured`.
+  - `impasse_outcome = 8`.
+  - `reform_stance_public`, `decentralisation_seed`, `swing_senator.*`.
+- **Compass:** the drafting table marks STRUCT in a sensible direction (devolution and Senate checks −, line-item veto and immunity +), WELF for equalization and GDP. Lessa's motion and the nomination carry no mark. Choosing the Capital Party ticket should move ECON toward the market; today it moves nothing. One mark on "File the Capital Party papers" would make the axis tell the story the delegates tell.
+
+### Q3. Wrong or against canon
+
+1. **A personal appeal is billed as a debt.** `politics.ts:351-356` writes `bench_debt.<party> = 'appeal'` and `bench_debt.any` for every deal on the budget or the package, including the 1 PT appeal and the independents' swing post. A president who only asked in person is presented at 6.2 with "your own bench, which never asks, has asked". Breaking that list costs the OPP −4 if the OPP was only appealed to. That contradicts canon §49 (betrayal requires a promise). **Fix:** do not record `appeal` (weight 0).
+2. **On a Capital Party run, the PM can still shield her.** The removal hearing (`term-hearing-finding.md:24`) and the coup supports (`term-civilian-authority.md:33`) count `opinion.pm >= 3` as a blocking minority. Filing for the Capital Party moves no PM opinion, so the Movement that runs Avros against her still shields her.
+3. **Stale prose:** `p3-crisis-impasse` still says "Congress", "In October", "your deputies" (opening and blocked branch).
+4. **The 6.2 list is all or nothing at a flat 8 FC,** whatever is owed. Acceptable for a skeleton. The balance pass should price it by the heaviest debt (`DEBT_WEIGHT`).
+
+### Q4. First three changes (tie-ins, no new systems)
+
+1. **`term-nomination.md`, "File the Capital Party papers" and `ticket`:**
+   - Add `[pm opinion -3]` `[-1 ECON]` to the filing. This one edit makes the Movement's bench an opposition bench for the rest of chapter 8: it no longer counts as a blocking minority at the hearing or among the coup supports, through rules that already exist.
+   - In `ticket`, after Lucas signs, add one Mertens line: "I am Vice President until the oath in January, and I will do the job until then. After that Odel will find a ticket that needs him." Key it on `bench_debts`: honoured, the OPP sits the campaign out; broken, "Odel's people will carry Avros's posters."
+   - Read `running_mate` in the epilogue's handover line ("Vice President-elect Belzens").
+2. **`term-lessa-return.md` outcome:** when `vote.term_pec == 'passed'` here, add one Livia line naming what commences next turn and how the count changes. This closes the 5.2 → 5.3 gap without moving the commencement scene. Also read `lucas_tempered` in `term-forum`, in the green-room line: Lucas does not raise the count charge if he tempered his bench.
+3. **`party-coalition-calendar.md` `departure`** (Dara):
+   - Tie his reason to the seat schedule. Under `constitution.representation == 'output'`: "Mognagna's party has one of its nine seats for me." Under population: "one of Mognagna's five new seats". Under the current schedule, today's line.
+   - The departure then reads as a consequence, not a filler.
+   - In `politics.ts`, appeals no longer create debts (Q3.1). A government that truly owes nothing then meets this face, which is the intended quiet-government beat.
+
+### Q5. The Capital Party ticket, with the fewest lines
+
+- **Mertens:** one line, as in Q4.1. He stays Vice President to the end of the term (no mechanism needed). The OPP's position follows `bench_debts`; no new flag.
+- **The Movement's bench in chapter 8:** `pm opinion -3` at filing. There are no ordinary votes in chapter 8, so the bench's behaviour lives only in the hearing and coup checks. Optional: one Avros or bench-clerk line in `term-forum` saying the bench "will sit with the opposition until December".
+- **Withdrawal after filing for the Capital Party** (`term-campaign` `withdrawn`): the engine already returns the field to Lucas against Solano (`thirdCandidate`). Add one clerk line: "The Movement has withdrawn its filing; its conference endorses nobody." There are three candidate slots, so Lucas and Avros cannot both stand.
+
+### Q6. Bench debts and Dara
+
+- The 6.2 collection reads right for a government that made promises: Odel's dated "later", Trembolo's line, Telves's posts.
+- It reads wrong for a government that only appealed in person (Q3.1).
+- Dara's near-mandatory departure is acceptable once appeals stop counting, and once his reason is tied to the seat schedule or the cut Health budget (Q4.3). "Keep him" stays valid.
+
+### Q7. Verdict
+
+Satisfied with the listed fixes. The seat arithmetic, red lines, second reading and count now tell one consistent story.
+

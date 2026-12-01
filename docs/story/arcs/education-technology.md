@@ -354,3 +354,52 @@ Without the repairs, the stances that break are **ignore** (repairs 1 and 2: the
 - **Section 2 at 2.3** ("hosts Veldmoor's twenty places") is correct. The `n4-veldmoor` readable stays as the seed. The 3.3 "researchers selected" readable needs `when: flag.veldmoor_exchange == 'accepted'`.
 - **Calendar move (section 1).** Chapter 3 moving to Year 1 does not change the arc. The Ballistics milestone is counted in turns (2.3 → 6.3) and stays the same.
 - **Section 0** (populations, GDP motion, Tekoku's money grievance): no effect on this arc. Tekoku's money and autonomy grievance and brain drain both feed `nf_mobilization`. Keep `strawberry_open` at +1 there and do not add `strawberry_status` a second time.
+
+---
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The three most important points: Kaval's unsent letter has no writer, so the ignore stance loses her return; Works's offer to move comes from Veldmoor, which contradicts canon; and nothing reads the voluntary hour, so as built the decision is empty. Read-only review; nothing changed.
+
+**1. Is the chain complete?**
+
+It is complete for three stances:
+- **Research and hub:** 1.3 → 2.3 → 3.3 → hub at 5.3 → 6.1 → intake at 7.1 → campaign lecturer → epilogue.
+- **Buy abroad:** Pryce, Sadrah or the academy → the crates at customs in the hub intake.
+- **Ignore:** the meter → Works's offer → campaign, final address and epilogue, with the 8.1 `leaving` fallback.
+
+Missing links:
+- **Kaval's letter.** `term-late-services` reads `kaval_letter == 'held'`, but nothing writes it. `institution-school-term` (5.2) is unchanged: it plays only when a programme is funded, has no cut face, and the student never appears even though the 1.3 `⚙️` promises her there.
+- **The student has no last line.** The epilogue does not read `grad_student`.
+- **The deferral is never answered.** "Investigate the dumping claim" only leads to a map note. Works never answers it, and neither the meter nor the hub gate counts it.
+- **The Ballistics twelve-turn milestone** is still not built.
+
+**2. Does each decision matter?**
+
+Mostly yes. The 1.3 speech now comes back four times, and the compass moves are consistent: tariff +ECON +IDEN, open market −ECON, retention +ECON, Veldmoor −IDEN. One defect: the basic-schools epilogue line is hidden whenever a hub or Strawberry line prints, so a president who built schools and a hub gets no school line.
+
+**3. What is wrong or contradicts canon**
+
+- **Works's offer comes from Veldmoor** (`diplomacy-strawberry-terms`, move beat). In canon the drain goes to Veldra and Moreya (`tekoku.md`), and Veldmoor is the standards partner (canon §40) offering the academy in the same term. Making it the poacher wipes out that role, and contradicts a player who signed the academy.
+- **The Veldmoor hub option shows on a refusal.** In `term-project-second` it is gated on `flag.veldmoor_terms`, which is also true after "declined".
+- **A voluntary hour lets the history syllabus through.** Once `curriculum_answer` is set, the National Front's history syllabus deal from 6.3 (`party-nf-terms` option 4) is never put to Kaval. She stays in office, silent, while a party writes history.
+- **Still open:** the tariff still raises the national trade tax (acknowledged as waiting for the joint tuning pass), and `market_access_reply` still has no reader.
+
+**4. The three changes I'd make first**
+
+1. **`institution-school-term` (5.2):** always plays. The cut face writes `kaval_letter = held` and offers the restore promise. Add one student line by `grad_student`. This ties the ignore stance to Kaval's 7.2 return.
+2. **`diplomacy-strawberry-terms` move beat:** the offer comes from a Moreyan firm, or from the dumping Arennian or Zharani brand after an open market. Works opens with the investigation's finding when `strawberry_trade_review` is set. That closes the deferral and joins the dumping claim to brain drain.
+3. **`term-epilogue`:** one line for the student, by `grad_student` crossed with `hub_intake` or `strawberry_status`. Make the basic-schools line independent of the others.
+
+**Kaval's voluntary hour**
+
+It is true to her. Her red line is the classroom, not the building: "A room after four o'clock, and no teacher of mine in it" is a reply she would give. But as built it empties the decision: nothing reads `voluntary`. Pastor Baal never comes back, and the epilogue is silent, even though she warns him it is "less than he was promised".
+
+Keep it, and give it a cost:
+- The Faith and Family Front's endorsement at 8.2 treats it as a half-kept promise.
+- One epilogue line records it.
+- The curriculum section reopens if the syllabus deal is made later.
+
+**Does the technology line end in something visible?**
+
+Yes. The hub intake reaches the campaign and the epilogue. Strawberry's fate reaches the address, campaign and epilogue, and the Canopy carries the drain signal and the hub. The academy is the exception: after Veldmoor's 7.3 answer it has no closing line of its own.

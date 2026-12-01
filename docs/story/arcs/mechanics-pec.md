@@ -593,3 +593,47 @@ Nine of 45 winners change, all from Lara to Solano. With the NF now **for** the 
    - Walk 4 at 5.2 in `walks.test.ts` (also drop its no-op `ca: 'deal'`).
    - The 45-route count comparison, after election package VF lands.
    - `election-calibration`, after the seat deltas, because `coalitionCount` reads `vote.term_pec`.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The package plays from start to finish, but the seat schedule, its headline clause, has the weakest consequences after 5.1. The bench debts from the package come due at 6.2 worded as budget debts. No files were changed.
+
+**(1) Is the chain complete?** Almost. The order is: the bench round at 4.1 (Lucas and Vando in person), the drafting table, the vote with "Back to the draft" or holding the text, the second reading at 5.2, commencement in `term.ts:470-525` (seats and party seats move, approvals and money change, a drift every chapter), then readers through to the epilogue. Three links are missing:
+- **Late or absent commencement scene.** A package passed at 4.1 takes effect at 4.2, but nothing tells the player until 5.1. A package passed at the 5.2 second reading never gets a commencement scene at all.
+- **The transfer safeguard is never answered.** Governors Trembolo and Gaciarez ask at commencement what happens to their money; nobody comes back to say. No campaign stop reads `seats_applied` or `transfer_safeguard`.
+- **`lessa_unanswered` has no reader.** The Ibicuí stop was meant to read it and doesn't.
+
+**(2) Does each decision matter?** Most enacted clauses get a person or a number in chapters 6–8:
+
+| Clause | Who comes back for it |
+|---|---|
+| Decrees | the Mognagna water convoy |
+| Veto | the tobacco vote, the Capital Party nomination |
+| Immunity | the registrar, Telves at 7.1, exposure halved |
+| Authority | the Mognagna route, the Tekoku registry, the Front's meter |
+| Retention | −2 FC a turn, Fontes, the Tekoku stop, the Front's meter, the Capital Party platform |
+| Merit selection | Odel at 6.2, Telves |
+| One vote per state | Livia on election night, the final address, Lucas's charge (true if the count was enacted) |
+
+Gaps:
+- **Seats after 5.1:** only the Front's rally and the epilogue mention them. The final address has no line for the population schedule. The party seat changes (PM +3 / CP −3 under population) are never said aloud, though every later vote counts them.
+- **Equalization** has no voice in the Mognagna or Ibira campaign stops.
+- **Compass:** nothing filed at the second reading carries a compass mark, including one vote per state. The population schedule moves nothing anywhere.
+
+**(3) What is wrong or contradicts canon?**
+- **Lucas's offer can contradict the paper.** `lucas-word` (the 5.2 gallery beat) still shows after one vote per state is on the paper, yet his offer is "if the count stays as it is".
+- **Lucas is silent on the held route.** At a second reading reached by holding the text without the impasse, he speaks only if his bond is 2 or more. He names his red line only on the impasse path.
+- **The +4 Capital Party opinion from Lucas's beat** can open the nomination gate (`opinion.cp >= 4`), which contradicts the handoff's "they move no vote". This is unmeasured.
+- **Mertens says Tekoku "keeps nineteen"** under GDP; it goes from 20 to 19.
+- **Dead lines:** `term-final-address.md:69` and `term-epilogue.md:195` assume a Lessa motion that isn't by GDP, which can no longer happen.
+
+**(4) The three changes I'd make first:**
+1. **Bring the seat schedule back in the campaign.** In `term-campaign-tapira`, `-ibira` and `-mognagna`, add one line keyed on `constitution.seats_applied` and `transfer_safeguard` that answers the governor's question. In `term-campaign-ibicui`, add Lessa's line for `lessa_unanswered`. At commencement, Livia names the party seat changes. Add a population line to the final address.
+2. **Make the 6.2 calendar name the package.** In `politics.ts:352`, record which bill each debt came from (`bench_debt_bill.<party>`). In `party-coalition-calendar`, give each owed bench a package line (Vando: "the farms voted your constitution for retention").
+3. **Tighten the second reading** (`term-lessa-return`):
+   - Gate `lucas-word` on `!flag.pec_electoral_proposed`.
+   - Give Lucas one line on every route, read from `rival.lucas.charge`.
+   - Use `pec_marked.*` for the filings at the second reading, and give the count a mark (−1 STRUCT).
+   - Play the commencement lines in the turn the package takes effect, not on a fixed 5.1 date.
+
+**(5) Bench round, Lucas and the election:** Lucas, Vando and the 6.2 debts are present, but 6.2 doesn't link back to 4.1. In the election, the player clearly feels the count, retention and immunity, partly feels authority and the veto, and barely feels the seat schedule.

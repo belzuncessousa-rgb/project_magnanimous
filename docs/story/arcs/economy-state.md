@@ -473,3 +473,45 @@ Fix the harness vote hazard and D5 first.
 7. **Planning high at 6.2 needs a reason:** it is refused on a route with no reform and only a left ceiling.
 8. **The strike reacts to choices:** E still fires the strike; S refusing Marco does not.
 9. **The lines are distinct:** S and M share at most the Fund draw among dominant picks, and each has a decision unique to its line in chapters 3, 4, 5 and 7.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The democratic welfare state plays from the inauguration to the epilogue. The Communist path reaches an election but has no ending of its own, and the state's service advantage over the middle line is not felt.
+
+**1. Is the path complete, and what link is missing?**
+
+The chain holds: the state inauguration address, the Fund draw at 2.3, who pays at the ministers' sittings, the contractor at 3.1, the progressive reform at 4.2, the order book at 4.3, the bonds at 5.1, state companies at the awards, the treasury visit at 7.1, Keln's price at 7.1, the compact held at 7.2, then the epilogue's state line.
+
+Two links are missing:
+- **The compact still registers only at 6.2.** The 4.2 port table sets `compact_partner` but not `labor_compact`, so the compact waits 11 turns after its mandate, then is tested one chapter later at 7.2.
+- **The Communist ticket has no outcome.** Nothing reads `candidate == 'cv'`: no epilogue line, no power, no seed for a second-term revolution. "Hard but powerful" is today the same state line with a −7 ballot penalty.
+
+**2. Does each decision matter?**
+
+Mostly yes. People come back for the decisions:
+- Brandt for the reform at 4.3.
+- Fontes for the bonds and at the 7.1 treasury visit.
+- Sena and the delegates at the port table.
+- Keln at the 7.1 record review.
+- The contractor case at 7.2, when the compact is held.
+
+ECON and WELF move the intended way: state companies +2 ECON, user charges −1 or −2, the reform +2 ECON and +1 WELF, the compact, the wage floor, the port delegates and the winter push +1 WELF each. Bonds move IDEN, not ECON, which is right. Business confidence is now built in `growth.ts`, so the cost reads.
+
+**3. What is wrong**
+
+- **The service advantage is a penalty, not a bonus.** In `TUNING.control.service`, a free service's "flat bonus" exists only as the living conditions lost when users start paying (−0.5 or −2 under mixed). The middle line funds the same `high` Health and Education tiers more cheaply and grows faster. Hence +18.8 against +18.2 living conditions.
+- **"More state money" is not visible.** Cash at 7.3 is 106 on the state line and 217 on the middle line. The extra income goes to project prices and the high tiers, which the middle line buys as well.
+- **The measured "state" route is not either of the author's two paths.** It builds the railway and the mine (output projects), has no compact, runs on the PM ticket, and gives free meals at 3.1. The welfare-state shape (sanitation then water, compact, transfers) and the Vanguard route are both unmeasured.
+
+**4. The three changes I would make first**
+
+1. **`content/scenes/term/region-ibicui-port-gate.md`, the `exemption` beat after the `compact` face.** Signing writes `labor_compact = true` at 4.2. `term-labor-compact` becomes the fallback, shown only when `compact_paused` is set or the table was skipped. The 7.2 contractor case, Keln's call and the strike meter then read a compact that has lived three years.
+2. **`src/core/tuning.ts`, `control.service.col.state`.** Change it from `{ rich: 0, poor: 0 }` to roughly `{ rich: 0.5, poor: 2 }` while the tier is regular or above. That is the author's flat bonus, in an existing table.
+   - Rerun `economy-shape` with two new routes: welfare (sanitation then water, compact, PM ticket) and Vanguard (the same with the CV ticket).
+   - Pass: the state line leads the middle line by at least 3 points of living conditions, GDP stays at 25–35%, and both new routes reach an ending.
+3. **The Vanguard's ending: `term-nomination` `answer` beat and `term-epilogue`.**
+   - At the nomination, Keln names the price: the ministries the Vanguard covets, Defense and Intelligence. The answer writes `cv_terms = ministries | programme`.
+   - The epilogue gets a `candidate == 'cv'` block that reads `minimum_wage`, `compact_enforced` and `record.economy_direction`, and sets `legacy.vanguard` as the second-term seed.
+   - No new system: it is the existing price beat and the existing legacy mechanism.
+
+**5. Verdict:** satisfied with the listed fixes.

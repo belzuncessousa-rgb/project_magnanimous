@@ -249,3 +249,42 @@ Verdict: **whole, with four small repairs.** Every personal stance (hold, harden
 ### 4–5. Numbers and measurements
 
 These are unchanged by section 0: `leaseCost` 24, salary +1 per chapter from 3, consultancy +10, `celia_health` chance from about 5% to about 35%. After implementation, rerun the departure and family route tests (`tests/routes/departure.test.ts`, `family.test.ts`). Add one walk per course, checking that the 4.3 reading and the 6.2 variant match it, and one walk where Celia dies, checking that the bus and the platform ask still play at 7.1.
+
+## Review of the skeleton pass, round 2 (commit cd6f6fa)
+
+Verdict: **satisfied with the listed fixes.** The chain now runs from the first night to the epilogue on every route: the 2.2 call, 3.2 Sunday, 4.2 ward, 4.3 reading, 5.3 Sunday or the day off, 6.2 roll, 6.3 crossroads or funeral, 7.1 review, 7.2 lunch, and the epilogue. `lara_course` is recomputed every turn (`src/game/course.ts`). Celia lives unless she was neglected (`src/game/celia.ts`). Every later family line has a version without her. Amanda's status is read by her office, the review, the hearing, the epilogue and the memorial.
+
+### Missing or broken links
+
+1. **The old firm is not canon, and it appears twice.** The 4.3 letter (`p3-year-end` `## firm-letter`) and the 2.1 buyback (`personal-declaration` `## holdings`, `personal_sale_*`) both assume a law partnership. Canon ("13–14", NARRATIVE-CANON) gives prosecutor, legal-aid NGO, senator. The texts that name the firm: `term-files-reckoning:155`, `term-hearing-finding:22`, `term-record-review:192`, and `term-epilogue:623` ("the buyer's payment").
+2. **The Lucas letter at the funeral misfires.** `personal-celia-farewell:61` tests `flag.lucas_favour`, which is also true when she declined or refused the physician. The letter then thanks her for "the physician he sent". It should test `== 'accepted'`.
+3. **Two care choices do not reach Celia's health.** The roll ignores `celia_private_care_paid` (the 4.3 care answer) and `lucas_favour == 'accepted'` (the physician). Both are decisions about her care that a person later names.
+4. **`personal-celia-call` was not changed.** It is still hidden at PT 0, and both answers cost 1 PT. That breaks "personal scenes cost no PT to watch".
+5. **`brother_permit` has no political reader.** The family-call note promises the Ledger at 7.1 and a Voice or Clarion item from chapter 4. Neither exists; only the 7.2 lunch reads it.
+
+### Canon
+
+- The epilogue's course sentences (`term-epilogue:527–533`, for example "bent the rules where it served you") are a narrator's verdict on Lara's motives. Canon's foundational direction says do not impose motives or moral labels; the player learns from people. The same judgment belongs in Amanda's last folder, a few lines below, in her words: what she wrote down, not what Lara is.
+- `p3-celia-ill:134`, Lucas's "family has a physician who has looked after us for many years", is small invented family detail for Lucas. Keep the beat, and mark the detail for the author or ChatGPT as with the other D3 beats. He is also addressed as "Senator" (`:140`); confirm his office.
+- The father, brother and sister speak without character entries, as the handoff notes. That is acceptable under canon "10–12" (working proposal).
+
+### Replacement for the old firm: Mertens carries an offer from his Federation friends
+
+Canon facts used: `docs/gdd/04-characters/4.2-vice-presidents.md`, Mertens's hidden agenda ("undeclared contact with Arennian Federation financiers; not an agent, but the relationship exists"); BIBLE § Vice President ("a courier who regrets the weight of the parcel"); canon "46" (his passion is politics, not money; rigid refusal of his proposals alienates him); canon "09" (gifts and kickbacks as sources; the luxurious life abroad). Mertens already opens `p3-year-end`. Pryce's Federation visit is the turn before (4.2).
+
+- **Beat** (same section, same order, same gate): the envelope in Amanda's folder was left by Mertens on his way out to the family weekend: "He said you would know what it concerned." Inside is a note from a finance house in the Federation. When her term ends it would pay Lara for a seat on an advisory board, and it offers to open the account now. The first year can be paid at once, to her or toward her mother's care in the capital. Amanda: "I have put the date on it." Mertens profits nothing and says so in one line, if asked, at 6.2.
+- **Choices, same flags:**
+  - decline (`lara_offer = declined`; nothing more);
+  - decline and send it to Justice (`reported`; Salgado +1; **Mertens −2**, because his contact is now on a file);
+  - accept (`accepted`; `lara_benefit += 2`; `personal_balance += 10`, said to be "held in the Federation"; Mertens +1; Federation relation small +);
+  - let it pay for her care (`care`; `lara_benefit += 1`; `celia_private_care_paid`).
+- **Readers change their words only.** Salgado at 6.1: "A payment held for you abroad by a Federation finance house." Livia at 7.1 (OPP, a Harvan): "It concerns Caio's friends in the Federation. And an account." The hearing: "the account opened in the Federation". The epilogue departure: the account abroad pays the lease. `lara_benefit`, `lara_offer`, `personal_balance` and their thresholds stay as they are.
+- **The ties it buys:** the Vice President's hidden fact pays off, and the Federation arc gets a personal face. Holding the line costs Mertens, which is canon. The exile ending gets its money from abroad.
+- **The 2.1 buyback** becomes a legitimate investment from the prosecutor's years, a small fund the registrar values at 8.0, which she can keep or sell. Same flags, no new person. The epilogue line becomes "the sale of the fund appears as a cleared receipt".
+- **Fallback, if the author does not want Mertens's contact surfaced in term 1:** the Corvel Consortium (BIBLE; the 1.2 binder). It offers through the Vila Tamarin works to pay for her mother's care and the street connection, and a fee to the Ibicuí legal-aid NGO that would pay Lara after the term. Same flags, weaker ties.
+
+### First three changes
+
+1. `p3-year-end` `## firm-letter` and its four readers: Mertens's envelope, as above. Then `personal-declaration` `## holdings`: the prosecutor's fund.
+2. `src/game/celia.ts` `celiaRisk`: −1 for `celia_private_care_paid` and −1 for `lucas_favour == 'accepted'`. Fix `personal-celia-farewell:61` to `== 'accepted'`.
+3. `term-epilogue` 525–533: move the course sentence into Amanda's last folder, as what she wrote, and drop the narrator's verdict. Then free `personal-celia-call` (a no-PT "Just to say hello"; drop `PT >= 1`). Give `brother_permit == 'asked'` one Voice or Clarion item at 4.x, so the favour is seen by someone outside the family.

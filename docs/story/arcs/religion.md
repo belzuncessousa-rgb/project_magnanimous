@@ -200,3 +200,46 @@ Yes. No stance breaks outright. Two stances are at risk from the merge rules: th
 - Section 5's reason for keeping Baal at 6.2 is only true with the ordering repair above.
 - Section 1 moves chapter 3 to Year 1, but D1-2 still stands: `p2-celia` (3.2, 17 July) opens "It is a Sunday in May". Either the text says July, or 3.2 is dated in May.
 - Nothing else in the proposal about religion is wrong about the repo or about this dossier.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied, with three fixes.**
+1. Lara can become the Front's ally without acting, and the endorsement scene skips the pulpit path.
+2. The Communion side never gets a payoff.
+3. "The Front" means both the Faith and Family Front and the National Front in player-facing text.
+
+**1. Is the chain complete?** Yes, for every stance. Each one runs from the inaugural greeting and Celia, through the cathedral lunch (3.1), the centre (4.2), the visit (4.3) and the donations clause (5.3), to the vigil, Baal (6.2), Kaval, the endorsement and the epilogue. Kaval's ordering problem is repaired. Broken links:
+- `pulpit_tour` is read by nothing but a readable. The 8.2 endorsement only opens on `fff_negotiating_relationship || coalition_offer.fff`. So Baal's pulpit-tour president never gets the endorsement scene, though Baal's notes say Durres "returns at the endorsement".
+- Still dead: `centre_grant_request` (the notes claim 7.1 collects `costed`; nothing does), `church_donations_scope`, `muul_bridge_possible`, `pastor_photo_refused`, `fff_deal = donations` (deferred).
+- `vigil_response` is read only by the donations clause, so the epilogue never mentions the vigil.
+- `pastor_mandate_seeded` was never built.
+- The Communion faction's opinion is written five times and read nowhere.
+
+**2. Does each decision matter?** The compass directions are all right. Secular choices lower RELIG; courting raises it; meeting Muul moves nothing; clearing the Esplanade moves FORCE and STRUCT. People come back for most choices (Muul, Kaval, Telves, Salgado). The gaps:
+- The Communion stance gets no person back at all. It pays with the Faith and Family Front's hostility but earns nothing: no Mognagna campaign line, no line from Therecio.
+- The epilogue's default line ("No church was given state money…") shows even when parish kitchens run on municipal money, when church kitchens were freed of fees, or when a day of prayer was added.
+- There are no epilogue lines for the donations register, a cleared vigil, the holiday or Durres.
+
+**3. What is wrong or contradicts canon?**
+- `party-fff-baal`: the tour starts "in St. Veldra", which is in Ibicuí, but the tour is Tapira and Mognagna. Its notes date the endorsement 8.1; it is 8.2.
+- Elom Durres has no entry in `content/characters.json`.
+- `_HANDOFF.md` §7 item 3 still says the Solano threshold is "−3 or lower", but `record.ts` uses 0.
+- Nothing about Lucas or Solano is invented in this arc.
+
+**4. The three changes I would make first:**
+1. **Make an alliance an act, not an opinion level.** In `src/game/record.ts` (`faithAllied`), the Front stays with Lara if any of these is set: `fff_endorsement_announced`, `coalition_offer.fff == 'accepted'`, `pulpit_tour`, `muul_bridge`, `fff_deal`, or a `faith_concession` that wasn't withdrawn. Otherwise it reads Solano's name. Widen the `party-fff-endorsement` gate to include `pulpit_tour || muul_bridge`, and put Durres in the room on the tour path.
+2. **Give the Communion its answer.** In `term-campaign-mognagna`, Therecio's vicar or a parish line reads Communion opinion, `holy_visit` and `communion_kitchens`. In `term-epilogue`, fix the default line and add one line each, built from existing flags, for the register, the holiday, a cleared vigil and Durres.
+3. **Fix the names.** Keep "the Front" for the National Front only, and write "Faith and Family" in the Faith and Family Front's player-facing lines:
+   - `term-crisis-vigil:21`
+   - `term-campaign:35`
+   - `term-epilogue:359` and `:361` (line 355 is the National Front, two lines above)
+   - `term-record-review:150` (the heading)
+   - `p1-panorama:145`, which teaches "the Front is its party"
+
+   `term-files-reckoning:67` uses "the Front" for the National Front.
+
+**On the extra question.** Opinion at 0 or more is the wrong test. The Front starts at −2, and the personal Celia choices (photo +1, promise to visit +2) plus the Mognagna festival speech (+1) can reach 0 by chapter 3 with no political alliance at all. Meanwhile a counteroffer at 8.2 cancels the Solano reading at any opinion. With the act-based rule from change 1, both other presidents reach a coherent ending:
+- **Secular president:** the Front reads Solano's name in Tapira and Mognagna, and Lara gains fit in Ibira and Ibicuí. If basic schooling is funded, the vigil never fires.
+- **Communion-close president:** the state visit costs the Front's goodwill and sends its pastors to Solano. Today that president gets nothing back; change 2 adds the payoff.
+
+**Verdict in one line:** satisfied with the listed fixes.

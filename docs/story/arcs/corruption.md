@@ -279,3 +279,94 @@ Read against `_MERGED-PROPOSAL.md` (sections 0–6) and the corruption rows of `
 - `p3-year-end` hosting the consultancy: put the offer before Amanda's reading of the course, so her reading can see the answer; the Celia option needs `done.p3-celia-ill` (4.2), which holds at 4.3.
 - `institution-salgado-own-file` hosted in a required scene: keep its own gate (`!salgado_resigned`); the acting Justice minister must not inherit the conversation, because its point is the former colleague.
 - The merge does not mention `institution-kesht-referral` (4.1). By section 0's default its CHANGE stands; note that its Kesht line should name the Piranhas, not the Red Tree, once the cartels split the list.
+
+---
+
+## Review round 2 (commit cd6f6fa)
+
+Read `_HANDOFF.md`, the 1 December answers in `docs/AUTHOR-DIRECTION-2026-11-30.md`, and the arc's live scenes. I ran four probe routes through `tests/routes/harness.ts` from a scratch script; nothing in the repo changed.
+
+### Probe routes
+
+| Route | Result |
+|---|---|
+| Accept the 4.3 letter; Ledger "no comment" (default) | `press_story = published` → `case_source = press` → hearing → **removed** (PM 6.6, OPP 1.1, so no blocking minority) |
+| Same, with the department mandate picked | Same; the department was not formed on the default budget (the Justice tier does not allow it), so the own-file branch was not exercised naturally |
+| Quiet amendments, envelope opened, Avros bargain picked, no department | Crisis never fires; corruption 3, nothing exposed → ordinary **defeat** |
+
+### 1. Complete?
+
+Mostly. Seed (1.2 envelope, 1.3 bench, 2.1 port, 2.2 districts, 3.1 contractor) → crisis (from 3.2) → `term-bench-after-avros` (floating) → 4.3 offer → 6.1 own file → 7.1 Ledger → 7.3 case → 8.1 hearing → 8.2 finding → epilogue. Every link has a reader.
+
+Weak links:
+- **The enrichment road ends almost automatically.** One accepted letter, then the default "no comment", leads to removal unless the coalition holds a blocking minority. The only way to bury it is "call the owner", which needs `domestic_monitoring` or Capital Party opinion ≥ 2. The scandal cannot stay buried at a believable cost for most players.
+- **The political road without the department never reaches an ending of its own.** That is by design: it is the "hidden corruption" election family. But nothing between 4.3 and 8.3 reminds her it is there.
+- `accountant_buried` (the cost of burying the accountant) was not built.
+
+### 2. Do decisions matter?
+
+People do come back:
+- Avros at the aftermath and the nomination.
+- Salgado at 6.1.
+- Amanda at 4.3 and 6.2.
+- The Ledger at 7.1.
+- The clerk at 8.1 and 8.2.
+
+Compass marks:
+- The Avros crisis, the port, the accountant and the case carry none.
+- `term-files-reckoning` marks FORCE, which belongs to the files items, not the own-file beat.
+
+Recommendation: mark the own-file and press choices on STRUCT with the sign already used for the Jaguars and domestic monitoring. Folding the department and calling the owner move toward executive control. Cooperating, answering with the record and lifting immunity move the other way. The bench and contractor choices can stay unmarked (the dossier's "weak case").
+
+### 3. Wrong or against canon
+
+- **Lara never had a firm** (`NARRATIVE-CANON.md` "13–14": law, public prosecutor, NGO legal aid, senator). Five places assume one:
+  - `p3-year-end` firm-letter;
+  - `personal-declaration` holdings ("buy back your partnership share");
+  - `term-record-review` line 192;
+  - `term-hearing-finding` line 22;
+  - `personal-amanda-crossroads` note.
+
+  `term-files-reckoning` line 155 is neutral ("a firm that holds federal contracts").
+- The letter's gate includes `corruption >= 1`. Corruption is 1 or more on almost every route, so the gate is effectively always open.
+- "10.0 a year" and "eight thousand" are writer figures (balance pass).
+
+### 4. Replacement for the firm's letter (keeps every reader of `lara_benefit` / `lara_offer`)
+
+**The giver is Pelan Avros, through his cousin's company.** Both are canon and live:
+- the cousin's accounts in `p3-crisis-avros`;
+- the cousin's paving contract in `term-bench-after-avros`;
+- the Statists' creed in `pm-popular-movement.md` ("we grant ourselves a generous retirement").
+
+**At 4.3, inside Amanda's folder:**
+- Face A, while Avros still leads the bench (`!avros_charged && avros_outcome != 3`): a sealed envelope from Avros. It is the 1.2 envelope motif returned, now from him. The cousin's company has set aside "the President's share" of the works margin. It can be paid to her, or "toward whatever your mother needs".
+- Face B, if Avros is already gone and a contractor exists (`contractor == 1` or sanitation with Corvel): the Corvel director named in Salgado's Avros file makes the same offer.
+- If neither holds, there is no offer.
+
+The four choices, their flags and amounts stay as they are. Only the giver changes.
+
+**The tie that fixes the "automatic" problem.** The press gate for `lara_benefit` becomes "the network breaks": the Ledger gets the document only when one of these holds:
+- `avros_charged`;
+- `avros_outcome == 3`;
+- the cousin's firm was refused (`bench_after == 'refused'` in the aftermath);
+- `own_file`;
+- `amanda_status == 'witness'` or `'her_call'`.
+
+Until then Avros holds the receipt. Burying it then has a believable price that is already in the game: keep Avros in his chair (`shielded_avros`, the aftermath favour, Avros on the Movement ticket on the Capital Party route).
+
+**Lines to change** (flags unchanged):
+- `p3-crisis-avros` gains one line when `lara_offer == 'accepted'`: Salgado's bank records include a transfer from the cousin's account. Lifting immunity now risks her own file.
+- `term-record-review` 192: "It concerns Pelan Avros's cousin's company. And a payment to you."
+- `term-hearing-finding` 22: "The finding rests on the payment from that company."
+
+**`personal-declaration` holdings.** Replace the partnership buyback with an asset Lara can plausibly hold. Recommended: the sale of her flat in Ibicuí, now that she lives at the residence (a minimal invention, to confirm with the author). Keep the amount and `personal_sale_*`, so the clean exile money still works.
+
+**Market face (optional, no new scene).** If the 5.1 asset sales or the 7.2 concession terms are signed, the buyer's success fee can write `lara_benefit` through the same four choices, hosted in `term-katanai-terms`.
+
+### 5. Both roads to an ending
+
+- **Enrichment:** offer → own file or press → case → hearing → removal or resignation. It is playable today (the probe reached removal), and with the gate above it is no longer automatic. Exile on the money comes in the epilogue.
+- **Political ends:**
+  - Quiet amendments, deals, buying the impasse and the Avros bargain lead, with the department, to the bench case → resignation (`avros.test.ts`) or removal (corruption ≥ 4, or ≥ 3 with a published story).
+  - Without the department they lead only to the election (scandal by exposure).
+- The two roads add together in `corruptionUnits`, so they are not exclusive.

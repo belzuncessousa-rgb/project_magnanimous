@@ -492,3 +492,28 @@ The proposal states nothing wrong about the repo that I could find. One note: `t
 | Quiet baseline | unchanged reference (+19.2 % then) for the comparisons |
 
 The market line still works if it ends **above the quiet line on GDP by at least 8 points and above the state-led line on GDP**, **below the state-led line on CoL**, solvent when it took the lean-state or loophole route, able to build both projects, winnable on the PM or CP ticket, and still with the distinct map: it wins Ibicuí and loses Mognagna and Ibira.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The market path is complete and feels different in play, not only in the numbers. Its weak spots: the measured route settles the strike with the state's meals, careless lines are not punished at the ballot, and two market decisions have no person who comes back for them.
+
+**1. Complete from first decision to epilogue?** Yes. The chain runs from the inauguration speech ("unbind the hands") to the open tender (3.1) and Marco's "let the operators pay" with Brandt (3.1). It continues through the lower-and-simpler reform (4.2) and the gap face at 4.3: lean state plus a sale. Then the 5.1 sale or debt sitting, co-investment at 5.3, the export desk, and Katanaí's market face at 7.2. Lucas presses on arrears or taxes at 5.3, and Mertens warns at 7.1. The nomination follows, with the Capital Party as fallback, and the epilogue reads `port_settlement`.
+
+Missing link: no person comes back for `lean_state`. Its only effect is an immediate −1 living conditions and −2 approval in Mognagna and Ibira, then news. `business_pact` and `confidence_ignored` have no scene reader at all.
+
+**2. Does each decision matter?** Mostly yes, and the ECON axis moves the intended way. Every market option is ECON −1 or −2: the operators' lever, lean state, each sale, the pact, the no-new-taxes pledge and the reform. Marco, Brandt, Lucas, Mertens and the 7.2 Katanaí meeting each answer for a market decision. Exception: the measured market route (+96.9%) still uses `calm`, meaning state-paid meals at 3.1 and the federal emergency programme in the dry season. So the market answer to the strike is not what produces the market number.
+
+**3. What is wrong**
+- **Careless lines win comfortably** (rerun of `economy-shape`). State companies with a tax cut builds no project, carries 254 in arrears, and still wins round 1 with 60%. Concessions with a tax rise and borrowing wins with 71%, the best result of any line. They lose in the table but not at the ballot.
+- **Lucas as running mate ignores the relationship.** `running_mate = lucas` is set whatever `bond.lucas` is, and the Lucas of 5.3 has just attacked her on arrears or taxes. On the Popular Movement ticket the path arrives naturally, via the 7.1 warning and the delegates naming the tax law. The partnership itself needs one earlier beat. Mertens's fate on that ticket is also unwritten.
+- **The measured market line never takes the Capital Party route.** It keeps the Popular Movement ticket (66%), so the "Capital Party ticket 50%" figure is not tested on a coherent market line.
+
+**4. Three changes first** (tie existing things together):
+1. `tests/routes/economy-shape.test.ts`, market route: replace `calm` with `p3-marco` "let the operators pay" and the dry-season "state funds first". Assert GDP stays in 85–110 and the strike does not fire (or is settled at the port table). This proves the line works on its own answer.
+2. `term-record-review` (7.1) and `term-late-services` (7.2): add a Dara (or acting minister) line `[if: flag.lean_state]` naming the hours cut in Mognagna and Ibira. Make `party-capital-chairs` (5.3) read `business_pact`: the pledge is already given, so Lucas cannot charge on taxes and says so. One person comes back for each.
+3. `party-capital-chairs` (5.3): end it with Lucas's ask for the ticket (the "who stands with us" question), writing `bond.lucas`. Then `term-nomination` reads it: Lucas comes onto the ticket warm or with a condition, and Mertens gets one line. For careless lines, the 8.2 forum charge should read arrears and "nothing was built" through Lucas, the existing `rival.lucas.charge`, with real weight. Today the arrears tilt is capped at 4.
+
+**5. Extras**
+- **Does it feel different?** Yes. The cast is Brandt, Lucas, Pryce and the buyers' desk. It sells the port authority, the bank and concessions. The strain shows at 4.3: living conditions −0.6 against +5.3 on the state line, and Marco and the unions pull away.
+- **Is the incoherent mix punished enough?** Only in the books, not in votes; see point 3.
+- **Does the story lead to Lucas as running mate?** It leads to the Capital Party, not yet to Lucas personally; change 3 fixes that.

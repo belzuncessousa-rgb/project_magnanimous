@@ -262,3 +262,47 @@ WRITING-EXCHANGE line 1301 already warned that this route was punished four time
 - The debt table in section 2 of this dossier (hold, pay down, borrow): first at the decided `borrowMaxShareOfBalance` with `fund_conditions` applied, then each 5.1 option A–E2 on the hold route.
 - FC at 7.1 on each route, to check how often the creditor face fires.
 - `election-calibration`: the submission family should fall from 12/12 to the 60–70% target, and isolation routes should no longer beat the deferential ones by default.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The chain is complete. The weak link is the election: it does not count what Lara concedes in chapters 4 and 5, so the balance path is read as isolation, and the Federation lean is barely reachable.
+
+**1. Chain.** Every stance now runs from 2.1/3.1 (the Fund, Pryce, Sadrah) through 4.2 (Pryce's one position), 4.3 (the berth), 5.1 (eight ways to owe) and 5.3 (the financing hub), to 7.1, where the creditor face has priority as I asked. It then reaches the final address and the epilogue through `record.debt_holder` and `record.abroad`. Skipping either envoy has a carrier in `src/game/chapter-four.ts`. The missing link is the election input.
+
+**2. Does each decision matter?**
+- Yes for the people: each answer has someone who comes back for it (Fontes, Aroun, Sadrah, Pryce, the Fund mission, the savers, the National Front's meter).
+- Yes for the compass: it moves as intended (concessions −IDEN, ore and lease −ECON, refusals +IDEN, the middle moves nothing).
+- No for the ballot: `submissionParts()` (`src/game/election.ts:318`) still reads only the 3.1 tones, the deferral and the Zharani rail and mine items.
+
+The Federation side can therefore reach at most 3 degrees, all from chapters 2–3. The ore first refusal, conceding to Pryce, full security cooperation, the technology package, the Federation loan and the Fund sale list never count. The Zharan side misses the lease, the Zharani loan, its own security cooperation and its technology package.
+
+These must be read: `export_agreement == 'concession'` +2 Federation, `zharan_port == 'lease'` +2 Zharan, `debt_creditor` +2 to its side, `pryce_position == 'concede'` +1, `security_coop.*` full +1 per side, `tech_partner` +1 per side, `fund_privatisation` +1 Federation.
+
+The bargain and the berth should stay at 0, because the middle is a position. Then drop the `debt_creditor` and `security_coop` terms from `nf_mobilization` in `content/crises.json`; it already reads `submission_degree`, so keeping them would count those choices twice.
+
+**3. What is wrong**
+- **The balance path is judged as isolation.** `foreignMoney()` in `src/game/record.ts:53` ignores `pryce_bargain`, the berth and limited cooperation with both powers. A friend-of-all president who bargained at 4.2 and gave a berth at 4.3 gets `limited`, not `balanced`.
+- **The balance path is denied its reward at 5.3.** In `term-project-second.md`, the "Both powers" option is hidden whenever Lara both bargained with Pryce and gave Zharan the berth, even when both relations are good. The risk should apply only when a relation is below 3.
+- **Two spoken promises are not in the engine.** Sadrah (4.3) and the scene notes say Zharan's 5.1 rate depends on the port answer, and Pryce (4.2) says the bargain buys "a lower charge". `applyDebtSecond()` in `src/game/chapter-five.ts:74` uses a flat Zharan saving, and the bargain only removes the sale list.
+- **The Federation loan contradicts its own condition.** It asks for no Zharani firm in Ibira or the ports, but its ore-concession gate stays open after a thirty-year Zharani lease at Katanaí.
+
+**4. First three changes**
+1. **`submissionParts()`, `src/game/election.ts`:** read the new concessions listed above, remove the duplicate meter terms, then rerun `election-calibration`. The `dependentFrom: 7` threshold should be checked in the same pass.
+2. **Balance path:**
+   - `foreignStance()` / `foreignMoney()` in `src/game/record.ts`: a president who dealt with both powers (`pryce_bargain`, `zharan_port == 'berth'`, limited cooperation with both, `project2_financing == 'both'`) is `balanced`.
+   - `term-project-second.md`, option 5: hide it only when Lara used leverage on both powers and a relation is below 3.
+3. **`applyDebtSecond()`, `src/game/chapter-five.ts`:**
+   - Zharan saving by the 4.3 answer: lease 0.6, berth 0.5, refused 0.35.
+   - A small rate relief on the Fund rollover when `pryce_bargain` is set.
+   - In `term-debt-second`, hide the Federation option while `zharan_port == 'lease'`, with one line from Aroun saying why.
+
+**Is there a real balance path?** After these fixes, yes:
+- 4.2 bargain;
+- 4.3 berth;
+- 5.1 Fund rollover with no sale list and a lower rate, or Zharan at a middling rate;
+- 5.3 money from both powers;
+- read as `balanced` at the address and in the epilogue.
+
+Its risk is the 5.3 withdrawal when a relation sours. Today the path exists in the scenes but the engine reads it as isolation.
+
+**5.** Satisfied with the listed fixes.

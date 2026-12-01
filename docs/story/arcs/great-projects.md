@@ -326,3 +326,40 @@ Read against `_MERGED-PROPOSAL.md` (draft 1) and the Great Projects rows of `_PR
 - GDP anchors (`gdp.test.ts`): the river growth change and the mine stability gate.
 - Strike-meter rates with the award-based term.
 - Election rates with VF's operating-project term.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The most important point: three choices have nobody who comes back for them. Ore on the railway changes nothing in the engine. The forced Tauá consent is never seen again. The hub's ore share is never read.
+
+**(1) Is the chain complete?**
+Every project now runs from selection to the epilogue: pitch, site, operator, award, works incident, opening, buyer desk, record review, address and an epilogue line for each project.
+- **Mine combined with the railway:** `term-export-order` offers "ore by rail", which sets `ore_on_rail`. Only the buyer desk's reopen check reads that flag. `security.ts:43` still cuts Ibira's yield for the cartel toll, so the scene's promise "takes it off the cartels' river" is false.
+- **Mine combined with the hub:** `hub_ore_share` is never read, and no combination bonus exists.
+- **Water combined with the railway:** `zharan_trade` only pays out its one-time effects in the scene. `submission()` does not count it as submission to Zharan.
+- **River:** it has no buyer section. It only exports if an ore deal exists.
+
+**(2) Does each decision matter?**
+Mostly yes. Tuyú is in the room at the signature, Brandt answers at 7.2, Marco's post comes back, Works and Kaval return at the hub intake, and the cooperatives return at dispatch. The compass moves the intended way: a state company +2 ECON, a concession −2, a foreign partner −IDEN, the estates' keys feed Lara's corrupt course. Four gaps:
+- `ibira_consent_breach` has no reader. The 4.1 incident does not use it, although the `⚙️` note in `term-award-1-1` says it does.
+- The cisterns' keys (`water_keys`) never come back at the Mognagna campaign stop or in the epilogue.
+- `project_delayed_r2` and `hub_supplier` are written and never read.
+- `legacy.project<id>` is still never read.
+
+**(3) What is wrong or contradicts canon**
+- Rare-earth output still does not depend on Ibira's stability (canon in `DECISIONS.md`). Only the generic stability growth term applies.
+- A concession pays the state at signature, so a project is free for a market player. Money cannot be what limits a market player's extra picks.
+- Round-two prices still have the river as the second cheapest, although canon calls it the most expensive. That was deferred knowingly.
+
+**(4) First three changes**
+1. **`src/game/security.ts:43`:** skip the toll yield cut when `ore_on_rail == 'rail'`, and add a small Ibira export bonus. This ties the cartels, the railway and the mine together and makes mine+rail the combination players feel first.
+2. **`p3-project-incident`, mine branch at 4.1:** if `ibira_consent_breach` is set, Tuyú's councils stop the road and the Red Tree variant becomes more likely. Also have `term-campaign-ibira` read the flag.
+3. **`term-campaign-mognagna` and the epilogue's Mognagna line:** read `water_keys`. The well-keeper or the estate's agent speaks there; no new scene.
+
+**Extra picks: the simplest way.** `course.ts` already derives `project.<id>` from the round slots. Add one extra slot, `project3`, by extending the `[1, 2]` loops in `term.ts`, `growth.ts`, `exports.ts`, `control.ts` and `project-files.ts`. Then:
+- **Selection.** `p1-great-project` and `term-project-second` each get an optional "also prepare" that writes `great_project3`, offered only while slot 3 is free.
+- **Award.** One new shared scene, `term-award-extra`, plays in the same window and offers the operator choice. The existing award scenes stay as they are.
+- **What limits it.** Gate the extra pick on the Planning works office (`initiative.great_project_works`) and allow only a state company or a partnership. This makes ministry money the sacrifice, as the author asked, since a free concession cannot be the limit.
+
+That gives three projects. A fourth slot is the same mechanical step later.
+
+**Which combination first:** the mine with the railway, the two output projects, through fix 1.

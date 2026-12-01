@@ -361,6 +361,114 @@ Combine them in five buckets, each written once in `election.ts` and each with o
 5. **`election-calibration.test.ts`** with `CALIBRATE=1`, once, after all buckets exist. Not per arc.
 6. **Start-of-term poll**, which should stay near 10%. **Read accuracy:** at 8.1, `record.read.<region>` must agree with the 8.3 state leader in at least 80% of states across the set; otherwise the read misleads.
 
+## Review round 2: the skeleton pass (commit cd6f6fa)
+
+Read-only review, 1 December 2026, after the author's answers of the same day. I read `_HANDOFF.md`, the last section of the author direction, `src/game/election.ts`, `src/game/record.ts`, the chapter 8 scenes and the election tests. I measured with two scratch tests (deleted afterwards) and one run of `election-fairness.test.ts` with `TRACE=1`. No source, content or test file was changed.
+
+**Verdict: satisfied with the listed fixes.** The election works from the nomination to the count on every route I measured. The new Capital Party race is coherent, and the 8.1 read matches the first-round leader in 125 of 125 states. Three weak points remain: a lost state is never explained, the Movement's grievance is a constant, and the foreign record ignores the concessions of chapters 4 and 5.
+
+### 1. The three-way Capital Party race
+
+Measured on the eight Capital Party family routes plus P3 and P4 (two distinct records: "inherited" and "services"). L is Lara, M the Movement's candidate, N Solano.
+
+| Record | First round L / M / N | States carried | Runoff | Winner |
+|---|---|---|---|---|
+| inherited budget | 39 / 32 / 29 | L 1, N 3, M 1 | L v M, Lara 45-46% | Movement |
+| services | 50 / 23 / 27 | L 2-3, N 2-3 | none | Lara |
+
+Counterfactuals on the same states:
+
+| Change | inherited | services |
+|---|---|---|
+| grievance 0 (no market measures counted) | L v N runoff, Lara 55%: **wins** | round 1 at 55% |
+| grievance doubled (cap 6) | M v L, Lara 37% | L v M 50-51% |
+| movementOffset +2 | M v L, Lara 39-40% | L v M 53-54% |
+| no compass blend (cpBlend 0) | L v M 52%: **wins** | round 1 at 55% |
+| the same record on a Popular Movement run | L v Lucas 57%: wins | round 1 at 52-53% |
+| she withdraws after filing (Lucas v Solano) | Lucas 62% | Lucas 61-62% |
+
+What this says:
+
+- **The race is sound.** Every pairing that occurs is plausible. The record decides: the services budget wins in round 1, the inherited one leads round 1 and loses the runoff to the Movement once Solano's voters consolidate (+2, rule R2). The read, the forum and the count all name the Movement's candidate as `pm` consistently. `electionRead` runs again after the nomination (`game.ts:196`), so Livia's 8.1 read already describes the Capital Party field.
+- **The "platform" is not worth 2 to 4 points; it is a cost.** Reading Lara halfway to the Capital Party's compass gains her 1 to 3 points in Tekoku, Ibicuí and Ibira and costs her 6 to 10 in Mognagna and Tapira. Without the blend the inherited record wins. The same record on a Popular Movement run always wins. That is acceptable as the price of changing party: the author removed the flat price, not the compass, and P4 (refused by her own party) has no Popular Movement option anyway. The count must say so, though: today those two states are lost with reason `fit`, which has no line (see 2).
+- **The grievance is a constant.** The Capital Party's invitation needs the measures that write `pm_market.*`, so every measured Capital Party run has all three, and the grievance sits at its cap of 3. It decides the inherited routes: with 0 they win. The player never sees it move. Fix in section 5.
+- **Withdrawal after a Capital Party filing is not acceptable as it stands.** The ticket scene has the conference file the Movement's own candidate ("Then the conference sends me"). If she then withdraws, `thirdCandidate` drops him and Lucas, her running mate, beats Solano 62-38 on every route. A filed candidate disappears, and her running mate inherits a ticket the Movement had stood against. Smallest repair: `thirdCandidate` keeps `pm` when `candidate == 'cp'`, whether or not she withdrew. The ticket withdraws with her (Lucas included), and the field is the Movement's candidate against Solano. The successor rule needs no change: the Movement slot has no economy tilt, so the record names Solano when growth or arrears are not the issue. The withdrawal line in `term-campaign` and the epilogue then need a `pm` face.
+- Minor points. `tests/routes/election-fairness.test.ts` has no `movement` in `BUCKET_OF`, so a state decided by the grievance prints as `none`. The answer to Vice President Mertens on that ticket is still unwritten (story, not arithmetic).
+
+### 2. Does the player understand the vote?
+
+**Before the vote: mostly yes.**
+- The 8.1 read (`term-public-record`) agrees with the first-round state leader in 125 of 125 states, and in 91 of 91 of the states it called. The campaign briefing names the two closest states and the first-round danger.
+- **Gap:** nothing reads the second round. On the inherited Capital Party record Lara leads round 1, is told Ibicuí is hers and Ibira close, gets no warning, and loses the runoff 45-55. The G-set has the same shape whenever she leads a split field.
+- Smallest repair: in `electionRead`, also run `decideElection` and write `record.runoff_read` = `safe` / `close` / `at_risk`, plus `record.runoff_rival`, when the first round needs a second. Add one aide line in `term-campaign`, for example: "If it goes to a second count, Solano's voters go to one name."
+
+**After the vote: only when she wins a state.**
+- A state she carries gets "voted for what changed there" or "stayed with you".
+- A state she loses gets only the winner's name. The summary lines cover `scandal`, `foreign`, `rival`, `movement` and `campaign`, but not the reasons that decide most losses: `fit`, `home`, a negative `col` or `approval`, a missing `growth`. In the fairness table the closest state is decided by "standing" (fit or home) in 16 of 26 rows. On the Capital Party routes three of the five states are lost with `fit` or `home` and get no explanation.
+- Smallest repair: one line per lost-state reason, written once and reused by `term-election` and `term-runoff`, for example:
+  - `fit`: "{state} did not see itself in the programme."
+  - `home`: "{state} was never ours, and four years did not change that."
+  - `col`: "Living conditions fell there."
+- On a Capital Party run, `stateReason` should also split out a `ticket` reason (the part of `fit` that the blend changed): "{state} did not follow you to the Capital Party." The reasons already exist; only the lines are missing.
+
+### 3. Who wins or loses unfairly (25 governments, current code)
+
+Coherent governments win 15 of 17 and careless ones lose 6 of 9. Runoffs she wins are at 51-62%. The campaign decides 4 of 25. No capped term changes a winner except `foreign` (1) and `rivals` (4).
+
+| Government | Result | Why (from the breakdown) | Verdict |
+|---|---|---|---|
+| G5 reform by population (coherent) | third, 28% | `vote.term_pec = failed`, growth 4.6%, coalition 1 | **The fixture is stale**: the reform no longer passes, so it is not the record it claims. Repair the route, not the mechanic. |
+| G13 nationalist (coherent) | third, 30% | defiance is −2 Federation, but `submission()` floors at 0, so standing up to the powers earns nothing; IDEN costs her Ibicuí to Lucas; growth 5.3% | **unfair**: see section 4, "defiance" |
+| G17 borrow-and-spend (careless) | **wins round 1, 53%** | growth +40% and living conditions +11.6 give her about 12 points per state; arrears of 338 give Lucas only his tilt cap of 5 | **unfair**: arrears should cost her as well as feed Lucas |
+| G14 neglect Mognagna (careless) | wins the runoff, 62% | Mognagna's living conditions still rose by 1.3; the route does not neglect anyone in the numbers | the fixture's name, not the mechanic |
+| G16 austerity + tax cut (careless) | wins the runoff, 59% | growth 15%, living conditions +4.5 | acceptable: results were fine (direction is not effectiveness) |
+| G12 submissive to Zharan | wins the runoff, 53% | submission 8 degrees, foreign term at its cap of 3 | knife-edge, and section 4 will push it under: decide whether that family should lose |
+
+Repair for G17, tying arrears to what already exists: arrears enter Lara's `national` term (already capped at ±2), at −1 per 100 arrears. That gives −2 on G17 and nothing on a government that pays its bills. Add one `arrears` reason line ("The suppliers you did not pay voted too"). Then rerun: G17 should go to a runoff it can lose. If it still wins, the problem is in the economy (spending funded by arrears without a cost to living conditions), not in the election.
+
+### 4. `submission()` and `foreignStance()`: the new concessions
+
+Both functions read `submissionParts()`; `foreignStance()` also reads `foreignMoney()`. Adding the entries to `submissionParts()` therefore feeds the ballot (Solano's foreign tilt) and the verdict at once. Weights are on the existing scale (deference 1, a partner or a reserved export 2 to 3):
+
+| Flag | Power | Degrees | Reason |
+|---|---|---|---|
+| `export_agreement == 'concession'` / `ore_offtake == 'concession'` (the ore's first refusal; the whole output on their terms) | Federation | +2 | the mirror of Zharan's reserved export (+2) |
+| `pryce_position == 'concede'` | Federation | +1 | deference |
+| `pryce_position == 'bargain'` | none | 0 | a trade with other doors kept open: it belongs in `foreignMoney` / `balanced` |
+| `pryce_position == 'refuse'` | Federation | −1 | defiance |
+| `security_coop.federation == 'full'` / `security_coop.zharan == 'full'` | that power | +1 each | the joint post and extradition, or Morav's favour; `limited` counts 0 |
+| `zharan_port == 'lease'` | Zharan | +2 | thirty years and a terminal |
+| `zharan_port == 'berth'` | none | 0 | commercial and open to every line: `balanced` |
+| `zharan_port == 'refused'` | Zharan | −1 | defiance |
+| `debt_second == 'zharan'` / `'federation'` | that power | +1 | the creditor; the Zharani lease that comes with it already counts +2 |
+| `creditor_answer == 'granted'` | that creditor | +1 | the lane, or the troops at 7.1 |
+
+Two rules to change with it:
+
+1. **Floor each power, not the total.** Today `max(0, federation + zharan)` lets a refusal to Pryce cancel a thirty-year lease to Zharan (G17 is −2 Federation and +1 Zharan, so its submission is 0). Use `max(0, federation) + max(0, zharan)`.
+2. **Defiance is worth something.** The net defiance (the negative parts, at most 3 degrees) takes up to −1.5 off Solano's foreign term. That term's range becomes −1.5..+3, and it stays inside `rivalCap`. A president who refused both powers has taken Solano's charge. This is the G13 repair. `chargeContradicted('sovereignty')` already reads `submission == 0`, so the forum lets her correct him.
+
+Expected effect: the submissive families gain 2 to 4 degrees, but the foreign term is already at or near its cap of 3, so G11 and G12 move by at most 1.5 points per state. G12 (margin about 0.8) will probably flip to a loss. Decide with the author whether "submissive to Zharan" should lose. If yes, set the target for the submission family to 35-55% and stop calling it a knife-edge.
+
+### 5. The three changes I would make first
+
+1. **Explain losses as well as wins** (section 2). Add lines for the lost-state reasons `fit`, `home` and `col` (plus `ticket` on a Capital Party run, `arrears` after change 3), and a runoff read (`record.runoff_read`, `record.runoff_rival`) from the `decideElection` that already exists. Every number in the count then has a sentence before and after it. No new system.
+2. **Make the Movement's grievance the forum's own charge sheet.** Today it is a constant 3. Compute it from exactly the lines Avros speaks at the forum:
+   - the market measures (cap 2);
+   - +1 if the bench's debt was broken (`bench_debt.pm` with `bench_debts == 'broken'`);
+   - +1 if the government took no position when the department came for him (`avros_outcome == 2`);
+   - −1 if the bench's debts were honoured;
+   - cap 3.
+
+   Keep the Movement's candidate on the ballot after a Capital Party withdrawal (`thirdCandidate`). The number then moves with things the player did and heard about.
+3. **One foreign and fiscal record** (sections 3 and 4). Add the concessions of chapters 4 and 5 to `submissionParts()`, floor each power, let defiance take up to 1.5 off Solano's charge, and put arrears into Lara's `national` term at −1 per 100.
+
+Then rerun, in this order:
+- `election-fairness` (targets unchanged: coherent ≥ 15/17, careless lose ≥ 7/9);
+- `election-calibration` with `CALIBRATE=1`, once, including the Capital Party family (target 40-60%) and the submission family;
+- the Capital Party withdrawal route, which no test plays today;
+- the forum and lectern routes in `election-read.test.ts`.
+
 ## Appendix: scratch script
 
 Three files under `tests/scratch/mechanics-election/` (deleted). `collect.test.ts` plays every government and stores the 8.1/8.3 states as JSON; `analyze.test.ts` decomposes and runs the counterfactuals; `tune.test.ts` measures the variants. Run with `npx vitest run tests/scratch/mechanics-election/<file>`; collection takes about 6 s for 25 routes.

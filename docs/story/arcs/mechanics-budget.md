@@ -390,3 +390,33 @@ The cycle is whole: 2.1 the rooms in money, 2.2 the bargain and the debts, 2.3 d
 | 7 | Joint economy pass, then R7 and R9 | everything in section 4, plus the market, state and quiet lines of both econ dossiers |
 
 Rule for all steps: change engine and harness together, so route tests never measure a rule the game does not play.
+
+## Review of the skeleton pass, round 2
+
+**Satisfied with the listed fixes.** The chain is complete, but the 6.2 bench-debt price is too flat and too cheap, the 5.1 and 6.2 allocations still can't use spare cash, and the OPP's "a ministry, later" deal on the budget bill is paid twice. I made no edits and ran no measurements this round.
+
+**1. Is the chain complete?** Yes.
+- The chain runs 1.2 → 2.1 draft (the rooms named in money) → 2.2 bargain and vote (bench debts written) → 2.3 debt screen, green case, looping mandates with a start cost → 3.1 results and the returning vote → 4.2 tax credit → 4.3 tax notice → 5.1 second debt decision, then the mid-term case (sale, the Fund's ceiling, Fontes's warning about the benches) → 6.1 arrears voiced the turn after the first shortfall → 6.2 the coalition list (order −1) before the final case → 7.1 creditor or surplus → 7.3 delivery → address and epilogue. R1–R8 are in the engine, and one shared room function now feeds both the screen and the signature.
+- One link is thin: nothing in `record.*` describes what was funded. The address and the epilogue read individual programme flags; `record.social` names no tier.
+
+**2. Does each decision come back with a person?** Mostly.
+- Each way of owing at 5.1 returns with a creditor at 7.1. The surplus goes to Dara or Marne. Bench debts come back with Mertens and Odel and close the OPP's ministry offer.
+- The weak spot is honouring the bench list. It costs a flat 8.0, whether the list holds one free appeal or six benches including a promised ministry. With 200–300 unspent, honouring is never a decision.
+
+**3. What is wrong or contradicts canon.**
+- On the budget bill, the OPP's "a ministry, later" costs 30 FC at the vote **and** writes `bench_debt.opp = ministry`, so it is paid twice. On the constitutional package it is a promise only, which is the right model.
+- `term-debt-second` is titled "Five Ways to Owe" but offers eight.
+- The `⚙️` note in `term-debt.md` still says the Fund's ceiling is "reader still to build" and the second decision is "planned". Both now exist.
+
+**4. Three changes, first to last.**
+1. **Weight the honour price** in `party-coalition-calendar`. Use the existing `DEBT_WEIGHT` in `politics.ts`: about 2.0 per appeal plus 4.0 per deal, money or ministry step, roughly 6.0 to 20.0. Livia states the total. The quiet version through the district offices costs half.
+2. **Let the 5.1 and 6.2 allocations use spare cash** (the smallest change). Make `TUNING.budget.windowHeadroom` add up instead of repeating: +5.0 at 5.1 and +10.0 at 6.2. Read `midterm_budget_reserved` so a balance kept at 5.1 is spendable at 6.2. Also give "What the Treasury Kept" at 7.1 a larger push option, about 120.0, from 250 in cash. All of this uses existing scenes, and the Senate ceiling stays meaningful in years 1–2. It needs a rerun of `economy-shape.test.ts`; the aim is quiet and middle lines ending under about 100 unspent.
+3. **Remove the 30 FC from the budget bill's "a ministry, later" deal**, leaving the promise, so it is collected once, at 6.2.
+
+**Writers' figures** (all judged by ratio, none measured):
+- **The thirty-year lease at 25.0:** sane. It is under selling the whole port authority (40) and about half a turn of revenue. A range of 20 to 30 is fine.
+- **The port table, 12.0 for a whole-port pay scale and 6.0 to replace the decree:** sane next to the 10.0 and 20.0 offers at 3.1. A permanent scale could add 1.0 a turn, charged like project upkeep.
+- **Cazal's 6.0:** sane, a little over one step of Defense for a year.
+- **The bench list at 8.0:** the one figure I would change (fix 1).
+
+**The Fund's ceiling** is coherent: borrowed money pays for raised totals, not expanded ones, and bonds, easier terms or a paydown at 7.1 lift it.

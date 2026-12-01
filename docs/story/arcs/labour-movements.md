@@ -335,3 +335,24 @@ Keep port talks at −1 and 1 PT as in my dossier.
 | Compact | 2.3 → 4.2 talks face → registration → 7.2 Katanaí terms | `compact_partner`, `compact_enforced`, `cv_price` |
 | Breaks the strike | crisis force → port table amnesty or `held_out` → kitchen or farewell bond | `marco_bond`, nomination gate |
 | Sides with employers / Coronéis | port table `held_out` / `lapsed`; register `coronel_pact` → occupation → evict | `occupation`, `coronel_pact` |
+
+## Review round 2 (skeleton pass, commit cd6f6fa)
+
+Verdict: **satisfied with the listed fixes.** The strike now has a start, a middle and an end:
+- the kitchen at 3.1;
+- the crisis;
+- the port table with four faces;
+- the rota at 5.1;
+- the Katanaí terms at 7.2.
+
+Two later sittings also read the outcome: Keln at the 7.1 record review, then the nomination and the campaign. Marco's bond and `cv_price` are one thread from 6.3 to 8.2. The occupation sits inside the title report.
+
+Five problems remain:
+
+1. **`coronel_pact` has no writer.** The title report, Arruda's line and the epilogue all read it, but `region-mognagna-land-register` has only three options and the Coronel never appears. The stance of siding with the Coronéis does not exist. Fix: add the fourth option from the dossier ("leave his estate out of the docket; take his trucks") to the land register at 6.3, with Porper present.
+2. **The release contradicts the amnesty.** In `p3-crisis-strikes` § force, "Release him today" writes `marco_released` (Salgado releases all forty-one), but the port table's `charges` section and the kitchen's `arrested` branch read only `marco_arrested && !strike_amnesty`. Marco then says "nine days in the lock-up". Fix: the release writes `strike_amnesty = true`; `charges` skips when `marco_released`.
+3. **The lever's expiry is unfair as built.** With `leverTurns: 4`, a lever taken at 3.1 expires at the end of 4.2. The port table is offered "4.2 to 5.1", so a player who defers it to 5.1, as the gate allows, is struck without warning. The strike signal is once-only and is skipped when the meter jumps past it. Fix: `leverTurns` 5, so the window and the expiry agree. Sena also says one line at 4.1 (in `term-results` or a Voice item at 4.1 keyed to `turnIndex == strike_palliatives_until - 2`): "the housing ends this season." The warning comes from a person, and the rule then holds.
+4. **Tapira's crews never come back.** `tapira_bailout` is read only by news and readables. Neither `region-tapira-planting-estimate` nor `term-campaign-tapira` reads it. Fix: the 7.2 representative's opening line reads it ("paid Friday" / "still waiting"), and the Tapira stop gets one worker line.
+5. **The Movement side is silent on the Capital Party ticket.** Avros runs for the Popular Movement and only the Ledger and the epilogue notice. Fix: a Voice item at 8.1 (`candidate == 'cp'`) and one line at the Ibicuí stop in which Sena says whom the Confederation backs. He backs Avros unless `port_settlement` is a signed deal and `marco_bond == 'held'`, in which case the Confederation stays neutral.
+
+Marco carries the arc: he comes back at 1.3, 3.1, the strike, the port table, 6.3, 7.1 through Keln, the nomination, 8.2 on stage, and in the epilogue. The one hole: a market president (`port_settlement == 'wage_floor'`, a privatised port) is greeted warmly at 6.3, because only an arrest, a lapse or a refusal cools him. Add `port_settlement == 'wage_floor' || control.port_authority == 'private'` to the "ten minutes" opening.

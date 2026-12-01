@@ -352,3 +352,34 @@ New scenes per slot against my budget (section 7): 2.2 1 vs 0 (accepted, it is r
 - **Dates.** Section 1 of the plan matches my proposal. With 4.2 in September, the pool scenes of 4.1 now span seven months. That is fine, because they are not date-specific.
 - **Ambient layer.** The plan's rule matches section 5c (N4–N5). Free actions (N6) are not mentioned; the fifteen designed actions and canon 50 still stand unaddressed.
 - **Dead flags from my dossier.** `midterm_budget_reserved` still needs its reader. In the plan, `term-midterm-allocation` becomes the Treasury sitting, so the final forecast should read it.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The term works, but chapter 5 is overcrowded, Mognagna still has seven late-term scenes, and the new rule that "an ignored Front reaches the square" does not hold on the quiet route.
+
+I measured commit cd6f6fa with the harness on the quiet, market and state routes, plus a quiet player who plays only required scenes and a quiet player who skips Solano. Counts are scenes per turn for a player who opens everything offered.
+
+**1. Too crowded or too empty**
+- **5.1** has 6 on the quiet route and 9 on the state route. Fold `fiscal-revised-estimate` into the `term-debt-second` sitting. Open `term-constitution-commencement` (no choice in it writes anything) inside `term-lessa-return`. Keep the late mandates the mid-term window opens inside the green folder. Turn `region-ibicui-port-rota` into news.
+- **5.2** has 6–8. Merge `region-mognagna-relocation` and `-route` into one water visit.
+- **5.3** has 5–7. Make `party-capital-chairs` (writes nothing) Lucas's part of the financing hub in `term-project-second`.
+- **6.2** has 6–8. `region-mognagna-arrivals` and `-coast` and `region-tekoku-library` start new business in the "what comes due" turn. Move arrivals into `region-mognagna-land-register` (6.3), the library into `term-tekoku-results` (7.1), and make the coast optional.
+- **4.2** has 7 and **3.1–3.3** have 6–7, but those turns hold up. **6.1** (3) and **8.1** (2) are light, and that's acceptable.
+- **Merges still not built.** Mognagna has seven scenes from 5.2 to 7.3, and `region-mognagna-route-notice` was never folded into the title report. Amanda has four scenes in three turns: fold `personal-amanda-office` into the crossroads.
+- Every turn has a required scene.
+
+**2. Chapter questions and the taper**
+- Chapters 3, 4, 6 and 7–8 answer their question.
+- Chapter 5 asks three: the second reading, the donations bill, then build or sell. The folds above leave build or sell as its spine.
+- Chapter 6 tapers once the 6.2 regional business moves. Chapter 7 is consequences, with Amanda's scenes too dense. Chapter 8 is clean.
+
+**3. Crises on a quiet government**
+- **Too few, with warnings that never pay off.** The quiet route fires no crisis at all. The minimal quiet player gets only the port strike at 4.3, because the 4.2 port table was skipped.
+- The faith meter sits at 0.85 of its threshold, brain drain at 0.77–0.92 and the strike at 0.78. A quiet player reads both warning notes for several of these crises, and none of them fires.
+- **The Front rule as built is narrower than the author's words.** Skipping Solano leaves the Front's meter at 1.9 of 8. Skipping every optional scene leaves it at 0.89. The square comes only with deference to the powers and nothing done for Tekoku. A passed package that gives Tekoku revenue retention or state authority takes 3 off the meter.
+- The one-crisis rule, the cooldown and the quiet turn ends are in `TUNING` and behave as intended.
+
+**4. The three changes I would make first**
+1. **Fold chapter 5's notices into the sittings that already hold those people** (as in point 1). This ties debt, project and reform together instead of adding stops.
+2. **One visit per region per chapter from 5 to 7**, so each region's story is read in one place.
+3. **Make the warnings honest.** Either have the Front's crisis fire for a president who never met Solano, or tell the author the rule needs more than that. Then let a government that ignores everything get exactly one more crisis in chapters 5–7, from the meter nearest its threshold. Let the 7.1 `term-record-review` name the meters that came close ("the vigils grew") and who noticed, so the warnings feed the campaign.

@@ -342,3 +342,54 @@ This is accepted, provided three things stay true:
 - **"`term-arenza` made reachable" (6.3).** It is already listed in the calendar at 6.3 and reachable whenever `np_seed >= 1`. What it needs is my gate widening, so a quiet president hears Arguedas's reopening when `np_seed == 0 && relation.arenza >= 0`, plus the quota cost.
 - **Veldmoor at 2.3 (`veldmoor_exchange`).** It is compatible: the 4.2 academy should open with the places already taken when that flag is set, and the opening objection logic is unchanged.
 - **Silently accepted items** (please confirm): the `diplomacy-arenza-reply` endorsement and the weighted Arenza roll (5.2); the `p2-mondrath` skip route; the Vassel/Veldmoor accession scene; the Tekoku `union` gate `aggressiveness.mondrath >= 3`; the country compasses.
+
+## Review of the skeleton pass, round 2
+
+**Verdict: satisfied with the listed fixes.** The arc's openings and middles now connect. Three endpoints are still missing: the Strait crisis scene was never rebuilt, Veldmoor never gives its answer at 7.3, and Tarev's outcome is never read again.
+
+**1. Is each chain complete?**
+- **Mondrath:** the letter (3.2, the skip counts as silence), the note at 5.3 with three faces and a spoken warning, the meter, the crisis, then the address and the epilogue. **Missing link:** `term-strait-crisis` is unchanged. It still has two choices, is spoken by an unnamed "Foreign Minister", and mediation always works because Vassel's relation is a constant 1. Nothing writes `strait_outcome`, though `record.ts` and the note's ⚙️ (the "standoff") depend on it. So the addendum comes only from relation ≤ −5.
+- **Veldmoor:** the places at 2.3 lead to the academy at 4.2. The academy reads the places and names one objection taken from Lara's record. This is well built. **Missing:** nothing reads `veldmoor_condition`, `veldmoor_member` has no writer, and the 7.3 accession has no Veldmoor block. "Answer the objection" is a promise nobody collects.
+- **Tarev:** the stance is written once, by the first host (the Pryce or Sadrah hubs, or the Ibira visit). The border meter reads it, and the crisis scene opens with Aroun naming the bill for "pressure". **Missing:** nothing reads `tarev_outcome`, even though the scene promises the Ibira traders at the election, the creditor at 7.1 and the epilogue. If the Ibira host is the landing at 6.1, the stance can come after the crisis window opens at 5.3. That is tolerable.
+- **Arenza:** reachable on every route. 6.3 has a cold face, Leiva's branch is in the delegation at 7.2, and the Tapira campaign stop reads the quota. **Missing:** the election is still `storyRoll < 0.5` (`term-story.ts:162`). `arenza_commission_reply` and `arenza_terms = revision` are still read by nobody. Leiva's "build with Vassel" choice writes `vassel_port_instruction`, which nothing reads either.
+
+**2. Do the decisions matter?**
+- The compass moves as intended: the commission, the academy and the trade protocol −1 IDEN; the protest, the rebuke and declining +1 IDEN; pursuit across the river +1 FORCE and +1 IDEN.
+- A person comes back for almost every decision: Aroun, Kaval, the envoy, the Tapira producer.
+- The exceptions are the Strait crisis choice, the Tarev outcome and the Arenza campaign reply.
+
+**3. What is wrong or contradicts canon**
+- **War can come without its warning.** Only the tension face at 5.3 warns, and Defense high can push the relation to −7 after that turn. Gate the war on the standoff choice.
+- **`term-katanai-terms` (7.2) never mentions the Strait,** though Katanaí is the port that pays Mondrath's fees.
+
+**4. First three changes**
+1. **`term-strait-crisis`:** Aroun speaks. Each choice writes `strait_outcome`, and each is shown only when an earlier decision allows it:
+   - **mediated:** needs talks with Vassel at 3.2 or the review date accepted at 5.3 (`hold_charge_agreed`).
+   - **rerouted:** needs extra port capacity requested at 4.1 (`capacity_requested`), the Vassel agreement from Leiva's branch (`vassel_port_instruction`), or the railway.
+   - **conceded:** always available.
+   - **standoff:** always available; it is the only route to `term-strait-verification`, and so to war.
+2. **`diplomacy-vassel-accession` (7.3):** add a Veldmoor block for players who took the academy. If `veldmoor_condition` was kept (the files reckoning, the case lists or the Tauá scope, depending on the objection), it writes `veldmoor_member`; if not, the envoy declines and names the decision. Add one epilogue line each for `tarev_outcome` and Veldmoor.
+3. **`term-katanai-terms`:** Brandt's opening reads the fees (`mondrath_reply`), the review date, Vassel's evening calls and `strait_outcome`. Also weight the Arenza roll by decisions that already exist: `arenza_terms`, `arenza_commission_reply`, `arenza_lead_claimed` and the Arenza relation.
+
+**Strait meter, from decisions that already exist** (a threshold of about 5, signals at 0.3 and 0.6 using the n53 Dispatch items):
+
+| Input | Weight |
+|---|---|
+| Mondrath relation (negated) | 0.5 |
+| Mondrath aggressiveness | 0.6 |
+| `mondrath_reply`: protest | +1.5 |
+| `mondrath_reply`: silence, or `mondrath_unanswered` | +0.5 |
+| `mondrath_reply`: talks with Vassel | −1 |
+| `mondrath_note`: rebuke | +2 |
+| `mondrath_note`: unanswered | +0.5 |
+| `mondrath_note`: assure | −1 |
+| `mondrath_trade` | −1.5 |
+| `hold_charge_agreed` | −1.5 |
+| `compass.IDEN` | 0.25 |
+| `crisis_nf_mobilization` | +1 |
+| `tekoku_status_talks` | +1 |
+| `20 − approval@tekoku` | 0.08 |
+| `domestic_security` (Defense high) | +1 |
+| `vassel_member` | −1 |
+
+**5. Verdict:** satisfied with the listed fixes.
