@@ -73,12 +73,18 @@ export const ELECTION_TUNING = {
   /** exposure is multiplied by this when the anti-corruption department exists (it publishes what it finds), capped at 1 */
   exposureDepartment: 1.5,
 
-  /** standing for a party outside the PM base */
-  candidacy: { pm: 0, cv: -7, cp: -10 } as Record<string, number>,
-  /** share of the Capital Party ticket penalty that remains when its platform was earned (`cp_nomination_platform`) */
-  cpPlatformShare: 0.5,
+  /** standing for a party outside the PM base. The Capital Party ticket has no price as such (author, 2026-12-01):
+   *  she earned her place on it, and the base she left is counted as a real rival (see "the Movement's candidate") */
+  candidacy: { pm: 0, cv: -7, cp: 0 } as Record<string, number>,
   /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */
   cpBlend: 0.5,
+  // ---- the Movement's candidate (the middle slot on a Capital Party run; see thirdCandidate)
+  /** the Popular Movement's machine without its president, relative to the shared base */
+  movementOffset: 0,
+  /** points for the Movement's candidate per market measure the delegates count against her (`pm_market.tax`,
+   *  `.veto`, `.retention`), capped at movementGrievanceCap; inside rivalCap like every rival's gain */
+  movementGrievance: 1,
+  movementGrievanceCap: 3,
   /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
   cvBlend: 0.3,
   /** the CV candidacy penalty shrinks with Lara's national record (CoL gain and approval gain), up to cvReliefCap */
@@ -106,8 +112,10 @@ export const ELECTION_TUNING = {
   popularity: 1.5,
   popularityMin: -2,
   popularityMax: 3,
-  /** the Communion's endorsement of Solano (`fff_endorses == 'solano'`): points for him in Tapira and Mognagna */
-  faithEndorsement: 1.5,
+  /** the Faith and Family Front's endorsement of Solano (`fff_endorses == 'solano'`): points for him in Tapira and
+   *  Mognagna. It is the default since 1 December (the Front favours him unless Lara allied with it), so it is worth
+   *  less than when it was a punishment: 0.5, measured to leave every reelection band where it was. */
+  faithEndorsement: 0.5,
   /** popularity plus tilt (plus the endorsement) never gives a rival more than this in a state */
   rivalCap: 6,
   /** the term's record tilts which rival gains: a poor economy helps Lucas (Capital Party); poor living conditions or
@@ -149,6 +157,51 @@ export const ELECTION_TUNING = {
 export type ElectionTuning = typeof ELECTION_TUNING;
 export type Candidate = 'lara' | 'lucas' | 'solano';
 export const CANDIDATES: readonly Candidate[] = ['lara', 'lucas', 'solano'];
+
+// ---------------------------------------------------------------------------------------- the Movement's candidate
+//
+// Author's decision, 2026-12-01. When Lara files on the Capital Party ticket, Lucas Belzens is her running mate
+// (`running_mate = lucas`) and the Popular Movement runs its own candidate against her: Pelan Avros while he leads
+// the bench, otherwise the bench's new leader. The candidate ids do not change: on that route the middle slot
+// (`lucas`) IS the Movement's candidate, and everything written for scenes and screens calls that slot `pm`
+// (candidateWord): `record.third_candidate`, `record.main_rival*`, `record.states_leader`, `election.leader.*`,
+// `runoff_first` / `runoff_second`, `election_winner`, `election.runner_up`. His score (electionBreakdown):
+//   - the shared base plus movementOffset, and the fit of the Popular Movement's compass with each state;
+//   - no `popularity.cp` (Lucas is beside her: his standing neither helps nor hurts her) and no tilt from a poor
+//     economy or arrears (that charge was the Capital Party's, and the Capital Party is on her ticket);
+//   - `grievance`: what the delegates already count against a president who left, movementGrievance per enacted
+//     market measure (`pm_market.*`), capped at movementGrievanceCap and, like every rival's gain, inside rivalCap.
+// Lara herself pays no flat penalty for the ticket; she is still read halfway to the Capital Party's compass (cpBlend).
+// A president who files for the Capital Party and then withdraws leaves the ticket to Lucas: the field is Lucas and
+// Solano, as on every route where she does not stand.
+
+/** Who holds the middle slot of the field: Lucas Belzens for the Capital Party, or the Movement's candidate (`pm`). */
+export function thirdCandidate(state: GameState): 'cp' | 'pm' {
+  return state.flags.candidate === 'cp' && !state.flags.withdrawn ? 'pm' : 'cp';
+}
+
+/** The word scenes and flags use for a candidate: `lara`, `solano`, and `lucas` or `pm` for the middle slot. */
+export function candidateWord(state: GameState, id: Candidate): string {
+  return id === 'lucas' && thirdCandidate(state) === 'pm' ? 'pm' : id;
+}
+
+/** The slot a flag word names (the inverse of candidateWord). */
+export function candidateOf(word: unknown): Candidate | undefined {
+  return word === 'pm' ? 'lucas' : CANDIDATES.find(id => id === word);
+}
+
+/** The Movement's candidate is Pelan Avros while he leads the bench (the test the nomination scene uses). */
+export function movementCandidate(state: GameState): 'avros' | 'bench_leader' {
+  return state.flags.avros_charged || state.flags.avros_outcome === 3 ? 'bench_leader' : 'avros';
+}
+
+/** The name the return screen prints for a candidate. */
+export function candidateName(state: GameState, id: Candidate): string {
+  if (id === 'lara') return 'Lara Vento';
+  if (id === 'solano') return 'Edvar Solano';
+  if (thirdCandidate(state) === 'cp') return 'Lucas Belzens';
+  return movementCandidate(state) === 'avros' ? 'Pelan Avros' : "The Movement's bench leader";
+}
 /** The five buckets, as they can be left out of a count (tests/routes/election-fairness.test.ts). */
 export type Bucket = 'local' | 'national' | 'liability' | 'foreign' | 'rivals';
 /** What a measurement can leave out: a whole bucket, or only the capped term of bucket 1 or 2 (the `local` term, the
@@ -398,7 +451,8 @@ export interface StateBreakdown {
     liability: { scandal: number };
     campaign: { campaign: number };
   };
-  lucas: { base: number; fit: number; popularity: number; economy: number; arrears: number };
+  /** the middle slot: Lucas Belzens, or on a Capital Party run the Movement's candidate (then `grievance` is his only gain) */
+  lucas: { base: number; fit: number; popularity: number; economy: number; arrears: number; grievance: number };
   solano: { base: number; fit: number; popularity: number; social: number; foreign: number; faith: number };
 }
 
@@ -434,7 +488,9 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
   const runsCv = f.candidate === 'cv';
   const runsCp = f.candidate === 'cp';
   // a party switch: voters read Lara partly through her new party's programme. On a CP run most of the PM stays with
-  // the PM (author, 2026-11-29), so she is judged halfway to the CP compass and pays the candidacy penalty for the lost base.
+  // the PM (author, 2026-11-29), so she is judged halfway to the CP compass; the base she lost is the Movement's
+  // candidate, a real rival in the middle slot (author, 2026-12-01), and the ticket itself costs nothing.
+  const movement = thirdCandidate(state) === 'pm';
   const laraCompass = runsCv && state.actors.cv?.compass ? blend(state.compass, state.actors.cv.compass, t.cvBlend)
     : runsCp && state.actors.cp?.compass ? blend(state.compass, state.actors.cp.compass, t.cpBlend) : state.compass;
   const approvalGain = region.approval - num(f['baseline.approval.' + region.id] ?? region.approval);
@@ -448,8 +504,7 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
       standing: {
         base: t.base + t.laraOffset,
         fit: fit(laraCompass),
-        // the Capital Party ticket costs half when she earned its platform in office: its members chose her on her record
-        candidacy: (t.candidacy[String(f.candidate ?? 'pm')] ?? 0) * (runsCp && f.cp_nomination_platform ? t.cpPlatformShare : 1) + cvRelief,
+        candidacy: (t.candidacy[String(f.candidate ?? 'pm')] ?? 0) + cvRelief,
         // where she started: the states that were hers on inauguration day are still her base
         home: t.home * (num(f['baseline.approval.' + region.id] ?? t.homeReference) - t.homeReference),
       },
@@ -467,13 +522,22 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
       liability: { scandal: -scandal(state, t) },
       campaign: { campaign: clamp(num(f['campaign.' + region.id]), t.campaignMin, t.campaignMax) * t.campaign },
     },
-    lucas: {
+    lucas: movement ? {
+      // the Movement's candidate (see the comment block at thirdCandidate)
+      base: t.base + t.movementOffset,
+      fit: fit(state.actors.pm?.compass),
+      popularity: 0,
+      economy: 0,
+      arrears: 0,
+      grievance: Math.min(t.movementGrievanceCap, t.movementGrievance * ['tax', 'veto', 'retention'].filter(measure => f['pm_market.' + measure]).length),
+    } : {
       base: t.base + t.lucasOffset,
       fit: fit(state.actors.cp?.compass),
       // the rural wing leaving the Capital Party is one of the writers of his standing, inside the same clamp
       popularity: popularity(num(f['popularity.cp']) - (f.cp_wing_registered ? 2 : 0)),
       economy: tilt.parts.economy,
       arrears: tilt.parts.arrears,
+      grievance: 0,
     },
     solano: {
       base: t.base + t.solanoOffset,
@@ -481,7 +545,7 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
       popularity: popularity(num(f['popularity.nf'])),
       social: tilt.parts.social,
       foreign: tilt.parts.foreign,
-      // slot (religion arc): the Communion endorses Solano where the churches are strong
+      // slot (religion arc): the Faith and Family Front endorses Solano where its churches are strong
       faith: f.fff_endorses === 'solano' && (region.id === 'tapira' || region.id === 'mognagna') ? t.faithEndorsement : 0,
     },
   };
@@ -495,7 +559,7 @@ export function scoresOf(b: StateBreakdown, t: ElectionTuning = ELECTION_TUNING,
     + on('national') * (b.lara.national.growth + b.lara.national.coalition + on('nationalTerm') * b.lara.national.national)
     + on('liability') * sumOf(b.lara.liability) + on('rivals') * sumOf(b.lara.campaign);
   // tilt plus popularity is capped per rival
-  const lucas = b.lucas.base + b.lucas.fit + Math.min(t.rivalCap, on('rivals') * (b.lucas.popularity + b.lucas.economy + b.lucas.arrears));
+  const lucas = b.lucas.base + b.lucas.fit + Math.min(t.rivalCap, on('rivals') * (b.lucas.popularity + b.lucas.economy + b.lucas.arrears + b.lucas.grievance));
   const solano = b.solano.base + b.solano.fit
     + Math.min(t.rivalCap, on('rivals') * (b.solano.popularity + b.solano.social + b.solano.faith) + on('foreign') * b.solano.foreign);
   return { lara, lucas, solano };
@@ -529,10 +593,11 @@ export interface Tally {
   order: Candidate[];
 }
 
-/** The candidates on the first ballot: without Lara when she is not standing; without Lucas when she stands for his party. */
+/** The candidates on the first ballot: without Lara when she is not standing. When she stands for the Capital Party
+ *  the field is still three: the middle slot is the Movement's candidate (thirdCandidate). */
 export function electionField(state: GameState): Candidate[] {
   const standing = Boolean(state.flags.candidate) && !state.flags.withdrawn;
-  return !standing ? ['lucas', 'solano'] : state.flags.candidate === 'cp' ? ['lara', 'solano'] : [...CANDIDATES];
+  return standing ? [...CANDIDATES] : ['lucas', 'solano'];
 }
 
 /**
@@ -671,22 +736,25 @@ function chargeContradicted(state: GameState, charge: string, t: ElectionTuning)
  * reading (5.2) and at 8.1, the campaign office at 8.2 and the epilogue of an early ending, so they never disagree.
  * It assumes Lara stands (for the Popular Movement until she has filed for another party) and writes:
  *   record.read.<region>        ahead / close / behind: her margin over her stronger rival there, against readClose
- *   record.main_rival.<region>  lucas / solano
+ *   record.third_candidate      cp (Lucas Belzens) / pm (the Movement's candidate, on a Capital Party run)
+ *   record.main_rival.<region>  lucas / solano, or pm for the Movement's candidate (candidateWord)
  *   record.main_rival           the rival ahead of the other nationally
  *   record.closest.<region>     true in the two states where the margin is smallest (where a visit can count)
  *   record.first_round_risk     true when she is third in the three-way count
- *   record.states_leader        who would carry most states today (lara / lucas / solano / none), for one vote per state
+ *   record.states_leader        who would carry most states today (lara / lucas or pm / solano / none), for one vote per state
  *   record.col.<region>         rose / flat / fell (campaignRecord)
  *   rival.<id>.charge           only when no scene wrote one; record.charge_wrong.<id> when the record contradicts it
  */
 export function electionRead(state: GameState, t: ElectionTuning = ELECTION_TUNING): void {
   const f = state.flags;
-  const field: Candidate[] = f.candidate === 'cp' ? ['lara', 'solano'] : [...CANDIDATES];
+  const field: Candidate[] = [...CANDIDATES];
+  const movement = thirdCandidate(state) === 'pm';
+  f['record.third_candidate'] = thirdCandidate(state);
   const regions = domesticRegions(state);
   const margins = regions.map(region => ({ id: region.id, ...stateMargin(regionScores(state, region, t), field) }));
   for (const { id, rival, margin } of margins) {
     f['record.read.' + id] = margin > t.readClose ? 'ahead' : margin < -t.readClose ? 'behind' : 'close';
-    f['record.main_rival.' + id] = rival;
+    f['record.main_rival.' + id] = candidateWord(state, rival);
   }
   const closest = [...margins].sort((a, b) => Math.abs(a.margin) - Math.abs(b.margin)).slice(0, 2).map(m => m.id);
   for (const region of Object.values(state.regions)) {
@@ -696,15 +764,18 @@ export function electionRead(state: GameState, t: ElectionTuning = ELECTION_TUNI
     if (!regions.includes(region)) for (const key of ['read', 'main_rival', 'col']) delete f['record.' + key + '.' + region.id];
   }
   const count = countVotes({ ...state, flags: { ...f, pec_electoral_effective: false } }, field, { t });
-  f['record.main_rival'] = rivalsOf(field).sort((a, b) => count.votes[b] - count.votes[a])[0] ?? 'solano';
+  f['record.main_rival'] = candidateWord(state, rivalsOf(field).sort((a, b) => count.votes[b] - count.votes[a])[0] ?? 'solano');
   if (field.length === 3 && count.order[2] === 'lara') f['record.first_round_risk'] = true;
   else delete f['record.first_round_risk'];
   const carried: Record<Candidate, number> = { lara: 0, lucas: 0, solano: 0 };
   for (const leader of Object.values(count.leaders)) carried[leader] += 1;
-  f['record.states_leader'] = field.find(id => carried[id] > regions.length / 2) ?? 'none';
+  const ahead = field.find(id => carried[id] > regions.length / 2);
+  f['record.states_leader'] = ahead ? candidateWord(state, ahead) : 'none';
   campaignRecord(state, t);
   if (state.chapter >= 8) {
     for (const rival of ['lucas', 'solano'] as const) {
+      // Lucas brings no charge from her own ticket; the Movement's candidate answers for flags the scenes read directly
+      if (rival === 'lucas' && movement) { delete f['record.charge_wrong.lucas']; continue; }
       f['rival.' + rival + '.charge'] ??= derivedCharge(state, rival, t);
       const wrong = chargeContradicted(state, String(f['rival.' + rival + '.charge']), t);
       if (wrong) f['record.charge_wrong.' + rival] = true;
@@ -730,6 +801,8 @@ export function stateReason(b: StateBreakdown, rival: 'lucas' | 'solano', leads:
     scandal: b.lara.liability.scandal,
     campaign: b.lara.campaign.campaign,
     rival: -(other.popularity + (rival === 'lucas' ? b.lucas.economy + b.lucas.arrears : b.solano.social + b.solano.faith) + runoffRival),
+    // what the Movement's voters hold against a president who left (the middle slot on a Capital Party run)
+    movement: rival === 'lucas' ? -b.lucas.grievance : 0,
     foreign: rival === 'solano' ? -b.solano.foreign : 0,
   };
   const ranked = Object.entries(terms).sort((x, y) => (leads ? y[1] - x[1] : x[1] - y[1]));
@@ -739,7 +812,7 @@ export function stateReason(b: StateBreakdown, rival: 'lucas' | 'solano', leads:
 
 /**
  * Why each state voted as it did, for the runoff scene, the return screen and the epilogue. Written from one count:
- *   election.leader.<region>    who carried the state in that count
+ *   election.leader.<region>    who carried the state in that count (candidateWord: pm for the Movement's candidate)
  *   election.reason.<region>    the largest term in Lara's margin there (stateReason); only when she was in the count
  *   election.closest.<region>   true in the two states where her margin was smallest
  *   election.decisive.<region>  true in up to three states that weighed most in the result (population x margin of the vote)
@@ -751,7 +824,7 @@ export function writeElectionReasons(state: GameState, field: readonly Candidate
   for (const region of Object.values(state.regions)) for (const key of ['leader', 'reason', 'closest', 'decisive']) delete f['election.' + key + '.' + region.id];
   for (const region of domesticRegions(state)) {
     const scores = fieldScores(state, region, field, opts);
-    f['election.leader.' + region.id] = tally.leaders[region.id]!;
+    f['election.leader.' + region.id] = candidateWord(state, tally.leaders[region.id]!);
     const cubes = field.reduce((sum, id) => sum + Math.max(1, scores[id]) ** 3, 0);
     const shares = [...field].map(id => Math.max(1, scores[id]) ** 3 / cubes).sort((a, b) => b - a);
     const weight = region.population * (shares[0]! - (shares[1] ?? 0));

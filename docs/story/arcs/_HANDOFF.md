@@ -103,6 +103,7 @@ This is the shape the author asked for on 1 December (market about 100%, state a
 
 ## 6. What is weak
 
+- **The Capital Party ticket (changed 1 December).** Lucas Belzens is her running mate, the Popular Movement fields Pelan Avros or its bench leader, and the flat penalty is gone. Not written: what becomes of Vice President Caio Mertens on that ticket; and a president who files for the Capital Party and then withdraws leaves a Lucas-against-Solano race with no Movement candidate.
 - **Never opened in the app.** Layout, portraits and backgrounds of the new scenes are unchecked; several use placeholder backgrounds and unnamed speakers.
 - **Default answers decide measured results.** The harness takes an exit-like label or the first option. Several labels were worded around that, so a prose edit to a label can move a calibrated test. The revision should give routes explicit picks before the prose pass.
 - **Knife-edges.** The "submissive to Zharan" election family flips between two and one win in three on a small change in exports. The state line sits at the top of its band (+34.6% against "about 30").
@@ -115,10 +116,12 @@ This is the shape the author asked for on 1 December (market about 100%, state a
 - **The war is long** (about seven turns with the army) and the palace chain still runs during it.
 - **New names and unnamed faces** introduced by writers: Mayor Aurelio Jatobá of Porto Jari, Elom Durres, the Almeida estate, the Santa Fé landing, the Veldmoor envoy, the workers' delegate, the acting ministers, Lara's father as a speaker without a character entry, Amanda's job offer.
 - **`p2-festival`** stays at 3.3 (8 November); its text now says "this month" instead of the end of July. If the festival belongs in July, move the scene to 3.2.
-- **Ambient layer.** Chapters 7 and 8 news was written before the chapters 7–8 scenes were merged, so it keys on earlier facts and not on `record_focus`, `case_lists`, `creditor_answer`, `families_visit`, `concession_terms` or `fff_endorses`. Turns 2.1, 2.2 and 3.1 are thin. A paper can reach eight items in a strike edition (the target was six). `n81-ledger-ticket-cp` does not say whether Lucas still runs when Lara takes the Capital Party ticket. Invented details to check: the "First Regiment", the bridge over the Arvane, "berth nine", survey counts. The gate chains came from a generator that is not in the repository; when adding a variant to a slot keep its gate complementary to its siblings.
+- **Ambient layer.** Chapters 7 and 8 news was written before the chapters 7–8 scenes were merged, so it keys on earlier facts and not on `record_focus`, `case_lists`, `creditor_answer`, `families_visit`, `concession_terms` or `fff_endorses`. Turns 2.1, 2.2 and 3.1 are thin. A paper can reach eight items in a strike edition (the target was six). Invented details to check: the "First Regiment", the bridge over the Arvane, "berth nine", survey counts. The gate chains came from a generator that is not in the repository; when adding a variant to a slot keep its gate complementary to its siblings.
 - **`main` and this branch still do not merge cleanly.** That merge is a separate job.
 
 ## 7. Open questions for the author
+
+**Answered on 1 December: see the last section of `docs/AUTHOR-DIRECTION-2026-11-30.md`.** Still open: 6 (the firm's letter is not canon; with the specialists), 8 (figures, in the balance pass), 10 (personal detail, later).
 
 1. **The truce default.** At 3.3 "keep building the cases" overwrites an earlier soften or ignore line to the quiet line. Should the security cabinet be able to undo the Blue Room that cheaply?
 2. **Solano and the Front's popularity.** Only an open refusal moves it. Should cooperation lower it?

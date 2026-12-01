@@ -73,6 +73,10 @@ turn: 1
 
 > `[if: flag.candidate && flag.record.read.ibicui == 'behind' && flag.record.main_rival.ibicui == 'solano']` **Livia Harvan:** "Ibicuí is Solano's."
 
+> `[if: flag.candidate && flag.record.read.ibicui == 'close' && flag.record.main_rival.ibicui == 'pm']` **Livia Harvan:** "Ibicuí is close. The Movement is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.ibicui == 'behind' && flag.record.main_rival.ibicui == 'pm']` **Livia Harvan:** "Ibicuí is the Movement's."
+
 > `[if: flag.candidate && flag.record.read.mognagna == 'ahead']` **Livia Harvan:** "Mognagna is with you."
 
 > `[if: flag.candidate && flag.record.read.mognagna == 'close' && flag.record.main_rival.mognagna == 'lucas']` **Livia Harvan:** "Mognagna is close. Lucas is the one to beat there."
@@ -82,6 +86,10 @@ turn: 1
 > `[if: flag.candidate && flag.record.read.mognagna == 'behind' && flag.record.main_rival.mognagna == 'lucas']` **Livia Harvan:** "Mognagna is Lucas's."
 
 > `[if: flag.candidate && flag.record.read.mognagna == 'behind' && flag.record.main_rival.mognagna == 'solano']` **Livia Harvan:** "Mognagna is Solano's."
+
+> `[if: flag.candidate && flag.record.read.mognagna == 'close' && flag.record.main_rival.mognagna == 'pm']` **Livia Harvan:** "Mognagna is close. The Movement is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.mognagna == 'behind' && flag.record.main_rival.mognagna == 'pm']` **Livia Harvan:** "Mognagna is the Movement's."
 
 > `[if: flag.candidate && flag.record.read.tekoku == 'ahead']` **Livia Harvan:** "Tekoku is with you."
 
@@ -93,6 +101,10 @@ turn: 1
 
 > `[if: flag.candidate && flag.record.read.tekoku == 'behind' && flag.record.main_rival.tekoku == 'solano']` **Livia Harvan:** "Tekoku is Solano's."
 
+> `[if: flag.candidate && flag.record.read.tekoku == 'close' && flag.record.main_rival.tekoku == 'pm']` **Livia Harvan:** "Tekoku is close. The Movement is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.tekoku == 'behind' && flag.record.main_rival.tekoku == 'pm']` **Livia Harvan:** "Tekoku is the Movement's."
+
 > `[if: flag.candidate && flag.record.read.tapira == 'ahead']` **Livia Harvan:** "Tapira is with you."
 
 > `[if: flag.candidate && flag.record.read.tapira == 'close' && flag.record.main_rival.tapira == 'lucas']` **Livia Harvan:** "Tapira is close. Lucas is the one to beat there."
@@ -102,6 +114,10 @@ turn: 1
 > `[if: flag.candidate && flag.record.read.tapira == 'behind' && flag.record.main_rival.tapira == 'lucas']` **Livia Harvan:** "Tapira is Lucas's."
 
 > `[if: flag.candidate && flag.record.read.tapira == 'behind' && flag.record.main_rival.tapira == 'solano']` **Livia Harvan:** "Tapira is Solano's."
+
+> `[if: flag.candidate && flag.record.read.tapira == 'close' && flag.record.main_rival.tapira == 'pm']` **Livia Harvan:** "Tapira is close. The Movement is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.tapira == 'behind' && flag.record.main_rival.tapira == 'pm']` **Livia Harvan:** "Tapira is the Movement's."
 
 > `[if: flag.candidate && flag.record.read.ibira == 'ahead']` **Livia Harvan:** "Ibira is with you."
 
@@ -113,7 +129,17 @@ turn: 1
 
 > `[if: flag.candidate && flag.record.read.ibira == 'behind' && flag.record.main_rival.ibira == 'solano']` **Livia Harvan:** "Ibira is Solano's."
 
-> `[if: flag.candidate && flag.record.first_round_risk]` **Livia Harvan:** "If Lucas and Solano both hold their states, we may not reach the second round. That is the danger. Not the runoff."
+> `[if: flag.candidate && flag.record.read.ibira == 'close' && flag.record.main_rival.ibira == 'pm']` **Livia Harvan:** "Ibira is close. The Movement is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.ibira == 'behind' && flag.record.main_rival.ibira == 'pm']` **Livia Harvan:** "Ibira is the Movement's."
+
+> `[if: flag.candidate && flag.candidate != 'cp' && flag.record.first_round_risk]` **Livia Harvan:** "If Lucas and Solano both hold their states, we may not reach the second round. That is the danger. Not the runoff."
+
+⚙️ On a Capital Party run (author's decision, 1 December 2026) the read was rewritten when she filed: Lucas Belzens is on her ticket and the third candidate is the Movement's (`record.main_rival.<region> = pm`). Livia says once whose canvass this now is.
+
+> `[if: flag.candidate == 'cp']` **Livia Harvan:** "That is the Capital Party's canvass, with Lucas's people counting for us. The Movement's own candidate is in every one of those states."
+
+> `[if: flag.candidate == 'cp' && flag.record.first_round_risk]` **Livia Harvan:** "If the Movement and Solano both hold their states, we may not reach the second round. That is the danger. Not the runoff."
 
 1. **"Release the verified results."** `[show if: flag.livia_handoff_release != 'president']` `[flag: public_record = released]`
    ↳ > **Livia Harvan:** "I’ll ask each office to send its dated page."

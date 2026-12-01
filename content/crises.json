@@ -533,7 +533,7 @@
     "scene": "term-nf-rally",
     "threshold": 8,
     "from_chapter": 5,
-    "note": "The National Front in the square, and the door to Tekoku's separatism (nationalism-identity.md N2 and review items 1 and 2; _MERGED-PROPOSAL.md section A). Computed each turn end from 5.1, not accumulated. Tekoku's grievance is money and autonomy: a constitution without revenue retention and without state authority (or no package at all) +2, either of them in force -3, a seat schedule that lowers Tekoku +1.5. Submission to the powers (submission_degree, written every turn by src/game/chapter-five.ts) 0.6 a degree, plus what the second debt decision and the river cooperation added; domestic bonds and repudiation take from it. Also: the Veldra name in force, a cold Mondrath, the open Strawberry sale, the heritage file held, a refused channel to Solano, the Front's opinion, Tekoku's approval. A technology hub in Tekoku and a pact with the Front drain it. Calibration: a quiet government that deferred to both powers and changed nothing for Tekoku stands at about three quarters of the threshold and reads both signals; one more grievance (a refused channel, a new creditor, the sale list, a seat schedule, the Veldra name) brings the square.",
+    "note": "The National Front in the square, and the door to Tekoku's separatism (nationalism-identity.md N2 and review items 1 and 2; _MERGED-PROPOSAL.md section A). Computed each turn end from 5.1, not accumulated. Tekoku's grievance is money and autonomy: a constitution without revenue retention and without state authority (or no package at all) +2, either of them in force -3, a seat schedule that lowers Tekoku +1.5. Submission to the powers (submission_degree, written every turn by src/game/chapter-five.ts) 0.6 a degree, plus what the second debt decision and the river cooperation added; domestic bonds and repudiation take from it. Also: the Veldra name in force, a cold Mondrath, the open Strawberry sale, the heritage file held, a refused channel to Solano, the Front's opinion, Tekoku's approval. A technology hub in Tekoku and a pact with the Front drain it. The Front is an autonomous movement and grows where nobody speaks to it (author, 1 December): a president who never met Solano (no `nf_channel`) +2.5. Calibration: a quiet government that deferred to both powers and changed nothing for Tekoku stands at about three quarters of the threshold if it met Solano, and reaches the square if it never did; one more grievance (a refused channel, a new creditor, the sale list, a seat schedule, the Veldra name) brings it in any case.",
     "signals": [
       {
         "at": 0.3,
@@ -600,6 +600,10 @@
       {
         "expr": "flag.tekoku_heritage == 'held'",
         "weight": 0.5
+      },
+      {
+        "expr": "!flag.nf_channel",
+        "weight": 2.5
       },
       {
         "expr": "flag.nf_channel == 'refused'",

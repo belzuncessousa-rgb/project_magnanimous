@@ -1,4 +1,4 @@
-import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, countVotes, electionField, needsRunoff, writeElectionReasons, type Candidate, type Tally } from './election';
+import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, candidateOf, candidateWord, countVotes, electionField, needsRunoff, thirdCandidate, writeElectionReasons, type Candidate, type Tally } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
@@ -593,12 +593,14 @@ export function resolveElection(state: GameState): void {
   if (state.flags.election_winner) return;
   const field = electionField(state);
   const contested = field.includes('lara');
+  // the middle slot is the Movement's candidate on a Capital Party run: the flags below call him `pm` (candidateWord)
+  state.flags['record.third_candidate'] = thirdCandidate(state);
   const first = tally(state, field);
   if (needsRunoff(field, first)) {
     state.flags.runoff = true;
     state.flags.runoff_lara = first.order.slice(0, 2).includes('lara');
-    state.flags.runoff_first = first.order[0]!;
-    state.flags.runoff_second = first.order[1]!;
+    state.flags.runoff_first = candidateWord(state, first.order[0]!);
+    state.flags.runoff_second = candidateWord(state, first.order[1]!);
     return;
   }
   finishElection(state, first, contested);
@@ -606,7 +608,8 @@ export function resolveElection(state: GameState): void {
 
 export function resolveRunoff(state: GameState): void {
   if (state.flags.election_winner || !state.flags.runoff) return;
-  const field = CANDIDATES.filter(id => id === state.flags.runoff_first || id === state.flags.runoff_second);
+  const qualified = [candidateOf(state.flags.runoff_first), candidateOf(state.flags.runoff_second)];
+  const field = CANDIDATES.filter(id => qualified.includes(id));
   // "Stand on the programme" between the rounds counts in the two states where the first round was closest
   if (state.flags.runoff_statement === 'programme' && field.includes('lara') && !state.flags.campaign_stopped && !state.flags.runoff_statement_counted) {
     state.flags.runoff_statement_counted = true;
@@ -619,9 +622,9 @@ export function resolveRunoff(state: GameState): void {
 
 function finishElection(state: GameState, count: Tally, contested: boolean): void {
   const winner = count.order[0]!;
-  state.flags.election_winner = winner;
+  state.flags.election_winner = candidateWord(state, winner);
   // the candidate who came second in the deciding count: the other end of the election-night call
-  if (count.order[1]) state.flags['election.runner_up'] = count.order[1];
+  if (count.order[1]) state.flags['election.runner_up'] = candidateWord(state, count.order[1]);
   state.flags.term_ending = winner === 'lara' ? 'reelected' : contested ? 'defeated' : 'handover';
 }
 
@@ -639,6 +642,7 @@ export function applyForumAnswer(state: GameState): void {
   const answer = String(flags.forum_answer ?? '');
   if (!answer || flags.forum_answer_counted) return;
   flags.forum_answer_counted = true;
+  // `record.main_rival` may be `pm` (the Movement's candidate on a Capital Party run); the per-state flags use the same word
   const rival = answer === 'correct_lucas' ? 'lucas' : answer === 'correct_solano' ? 'solano' : String(flags['record.main_rival'] ?? 'solano');
   const points = answer.startsWith('correct_') ? 2 : answer === 'programme' ? 1 : answer === 'concede' ? -1 : 0;
   const closest = Object.values(state.regions).filter(region => flags['record.closest.' + region.id]);

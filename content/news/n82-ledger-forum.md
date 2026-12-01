@@ -3,7 +3,7 @@ id: n82-ledger-forum
 paper: ledger
 chapter: 8
 turn: 2
-when: "flag.forum_answer"
+when: "flag.forum_answer && !(flag.candidate == 'cp')"
 priority: 1
 # ⚙️ 8.2 term-forum: each rival puts the charge recorded for him (rival.lucas.charge, rival.solano.charge).
 ---

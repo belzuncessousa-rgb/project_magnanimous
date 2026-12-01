@@ -7,7 +7,7 @@ required: false
 scheduled: true
 when: "done.term-final-address && flag.candidate && !flag.withdrawn && !flag.campaign_stopped && (flag.address.economy || flag.address.accountability || flag.address.abroad || flag.address.services || flag.address.safety)"
 background: president-office
-portraits: [belzens, solano]
+portraits: [belzens, solano, avros]
 chapter: 8
 turn: 2
 ---
@@ -19,7 +19,17 @@ turn: 2
 
 The campaign office has emptied. Somebody has left the radio on beside the coffee machine, and the aide turns it up without asking.
 
-> **Campaign aide:** "He is answering you live. They gave him four minutes."
+> `[if: flag.record.main_rival != 'pm']` **Campaign aide:** "He is answering you live. They gave him four minutes."
+
+> `[if: flag.record.main_rival == 'pm']` **Campaign aide:** "The Movement's candidate is answering you live. Four minutes."
+
+⚙️ The Movement's candidate, when he is the main rival (`record.main_rival == 'pm'`: a Capital Party run, where Lucas Belzens is beside her and does not answer; author's decision, 1 December 2026). Pelan Avros while he leads the bench, otherwise the bench's new leader. One line: Avros takes the services she listed where conditions fell, else what the Movement got for its votes. Neither is a factual error, so no correction is offered. Engine (`finishRecordEncounter`): every rival who is not Lucas is counted alike, so an unanswered charge here still leaves the National Front a little better known; a pass for the revision if the Movement should gain instead.
+
+> `[if: flag.record.main_rival == 'pm' && !flag.avros_charged && flag.avros_outcome != 3 && flag.address.services && flag.record.social == 'deteriorated']` **Pelan Avros:** "She listed clinics tonight. The Movement's bench voted the money for every one of them. Ask in the queue outside whether it arrived."
+
+> `[if: flag.record.main_rival == 'pm' && !flag.avros_charged && flag.avros_outcome != 3 && !(flag.address.services && flag.record.social == 'deteriorated')]` **Pelan Avros:** "The President spoke tonight for the Capital Party, about four years the Movement's votes carried. She did not say what the Movement got for them. I am still waiting to hear."
+
+> `[if: flag.record.main_rival == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "The President spoke tonight for another party. The Movement's bench carried her budgets for four years. She did not say what it got for them."
 
 ⚙️ Lucas Belzens, when he is the main rival: one line, the first that applies.
 
@@ -31,13 +41,13 @@ The campaign office has emptied. Somebody has left the radio on beside the coffe
 
 ⚙️ Edvar Solano, when he is the main rival: one line, the first that applies.
 
-> `[if: flag.record.main_rival != 'lucas' && flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')]` **Edvar Solano:** "The President calls them partners. Read the papers she signed and tell me which of them a partner would have asked for."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')]` **Edvar Solano:** "The President calls them partners. Read the papers she signed and tell me which of them a partner would have asked for."
 
-> `[if: flag.record.main_rival != 'lucas' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && flag.address.services && flag.record.social == 'deteriorated']` **Edvar Solano:** "She listed clinics. Ask the people who stood in the queue outside them whether they live better than four years ago."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && flag.address.services && flag.record.social == 'deteriorated']` **Edvar Solano:** "She listed clinics. Ask the people who stood in the queue outside them whether they live better than four years ago."
 
-> `[if: flag.record.main_rival != 'lucas' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe')]` **Edvar Solano:** "She says the river is in hand. Whose hand? Ask in Ibira who collects the fees on it."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe')]` **Edvar Solano:** "She says the river is in hand. Whose hand? Ask in Ibira who collects the fees on it."
 
-> `[if: flag.record.main_rival != 'lucas' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && !(flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe'))]` `[flag: lectern_wrong = true]` **Edvar Solano:** "The President describes a country that kept its own house and fed its own people. That is not the country I have travelled."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && !(flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe'))]` `[flag: lectern_wrong = true]` **Edvar Solano:** "The President describes a country that kept its own house and fed its own people. That is not the country I have travelled."
 
 > **Campaign aide:** "The stations will take a reply until midnight. One paragraph."
 

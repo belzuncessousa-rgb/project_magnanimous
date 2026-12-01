@@ -1018,8 +1018,9 @@ describe('3.3 The river', () => {
     expect(flagsOf(cases.game).cartel_strike).toBeUndefined();
     expect(flagsOf(cases.game).cartel_retracted).toBeUndefined();
     const retracted = river(soften, /do nothing for now/i, /keep building the cases/i);
-    expect(flagsOf(retracted.game).cartel_line).toBe('quiet');
+    expect(flagsOf(retracted.game).cartel_line).toBe('ignore'); // one step, not a reset: the understanding is withdrawn, the files are still thin
     expect(flagsOf(retracted.game).cartel_accommodation).toBe(0);
+    expect(flagsOf(retracted.game).cartel_cases_late).toBe(true);
     expect(flagsOf(retracted.game).cartel_retracted).toBe(true);
     expect(heardIn(retracted, 'term-cartel-truce')).toMatch(/there is no understanding/i);
   });

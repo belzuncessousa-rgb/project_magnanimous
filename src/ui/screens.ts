@@ -21,6 +21,7 @@ import {
   type VoteResult,
 } from '../game/politics';
 import { applyDebtPolicy, debtLimits, debtPreview, type DebtPolicy } from '../game/debt';
+import { CANDIDATES, candidateName, candidateWord } from '../game/election';
 import { TUNING } from '../core/tuning';
 import { clear, h } from './dom';
 import { bn, costText as fmtCost, pct1 } from './format';
@@ -81,11 +82,8 @@ export function electionStateRows(state: GameState): { id: string; name: string;
 }
 
 export function showElectionReturn(root: HTMLElement, state: GameState): Promise<void> {
-  const candidates = [
-    { id: 'lara', name: 'Lara Vento' },
-    { id: 'lucas', name: 'Lucas Belzens' },
-    { id: 'solano', name: 'Edvar Solano' },
-  ].flatMap(candidate => {
+  // the middle slot is Lucas Belzens, or the Movement's candidate when Lara stands for the Capital Party
+  const candidates = CANDIDATES.map(id => ({ id, word: candidateWord(state, id), name: candidateName(state, id) })).flatMap(candidate => {
     const count = state.flags['election.total.' + candidate.id];
     return typeof count === 'number' ? [{ ...candidate, count }] : [];
   }).sort((first, second) => second.count - first.count);
@@ -93,14 +91,14 @@ export function showElectionReturn(root: HTMLElement, state: GameState): Promise
   const stateCount = state.flags.pec_electoral_effective;
   const certified = Boolean(state.flags.election_winner);
   // one row per state: who led there, in words. No shares.
-  const names: Record<string, string> = { lara: 'Lara Vento', lucas: 'Lucas Belzens', solano: 'Edvar Solano' };
+  const names: Record<string, string> = Object.fromEntries(CANDIDATES.map(id => [candidateWord(state, id), candidateName(state, id)]));
   const states = electionStateRows(state).map(row => ({ ...row, leader: names[row.leader] ?? row.leader }));
   return new Promise(resolve => {
     const dismiss = h('button', { class: 'btn primary', onclick: () => void close(dialog).then(resolve) }, 'Close');
     const dialog = overlay(root, 'election-return', h('div', { class: 'screen-card paper budget' },
       h('div', { class: 'screen-head' }, h('h2', {}, certified ? 'Certified Election Return' : 'First-Round Return')),
-      h('div', { class: 'budget-rows' }, ...candidates.map(({ id, name, count }) => h('div', { class: 'budget-row' },
-        h('div', { class: 'budget-name' }, h('strong', {}, name), state.flags.election_winner === id ? h('span', {}, 'Elected') : null),
+      h('div', { class: 'budget-rows' }, ...candidates.map(({ word, name, count }) => h('div', { class: 'budget-row' },
+        h('div', { class: 'budget-name' }, h('strong', {}, name), state.flags.election_winner === word ? h('span', {}, 'Elected') : null),
         h('span', {}, stateCount ? `${count} ${count === 1 ? 'state' : 'states'}` : pct1(count / total * 100))))),
       states.length ? h('div', { class: 'budget-rows election-states' }, ...states.map(({ id, name, leader }) => h('div', { class: 'budget-row', 'data-state': id },
         h('div', { class: 'budget-name' }, h('strong', {}, name)),

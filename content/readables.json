@@ -2081,9 +2081,31 @@
     "location": "st-veldra",
     "kind": "incident",
     "title": "The last rally in St. Veldra",
-    "note": "Lucas's closing rally: politics only.",
-    "when": "true",
+    "note": "Lucas's closing rally as a candidate: politics only. On a Capital Party run the ticket variant prints instead.",
+    "when": "!(flag.candidate == 'cp')",
     "text": "Lucas Belzens closed his campaign in the financial district of St. Veldra, at noon, so that people could attend in their lunch hour. He spoke for twenty minutes about the debt and thanked them for coming back to work on time."
+  },
+  {
+    "id": "m82-belzens-rally-ticket",
+    "chapter": 8,
+    "turn": 2,
+    "location": "st-veldra",
+    "kind": "incident",
+    "title": "The last rally in St. Veldra",
+    "note": "Capital Party run (author's decision, 1 December 2026): Lucas is her running mate and closes the ticket's campaign. Politics only.",
+    "when": "flag.candidate == 'cp'",
+    "text": "Lucas Belzens closed the Capital Party's campaign in the financial district of St. Veldra, at noon, so that people could attend in their lunch hour. He spoke for twenty minutes about the debt, asked for a vote for the President's name with his own beneath it, and thanked them for coming back to work on time."
+  },
+  {
+    "id": "m82-movement-rally",
+    "chapter": 8,
+    "turn": 2,
+    "location": "sugar-bay",
+    "kind": "incident",
+    "title": "The Movement's last rally",
+    "note": "Capital Party run (author's decision, 1 December 2026): the Popular Movement fields its own candidate against her (Avros, or the bench's new leader: not named here). Prints only on that route.",
+    "when": "flag.candidate == 'cp'",
+    "text": "The Popular Movement closed its own campaign in the market of Sugar Bay. Its candidate asked the square what the Movement got for four years of its votes, and waited for an answer. Some of the banners were the President's from four years ago, with the name painted over."
   },
   {
     "id": "m82-marco-broken",

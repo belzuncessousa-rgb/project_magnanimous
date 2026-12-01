@@ -24,6 +24,14 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: flag.tekoku_external_jurisdiction]` **Livia Harvan:** "The certification covers the states still in Kunasai. Tekoku's federal register closed on the transfer date."
 
+⚙️ On a Capital Party run Lucas Belzens, her running mate, waits for the return in her office (author's decision, 1 December 2026). One line, coloured by `bond.lucas`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
+
+`[if: flag.candidate == 'cp']` Lucas Belzens has come to wait for the return with you. He has brought his own copy of the state lists.
+
+> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Whatever the commission reads out, I do not regret the second line."
+
+> `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "My party's count has us close in two states. I will say no more until the commission does."
+
 ⚙️ The commission counts while the scene is open (`[open: election-count]`: the engine resolves the first round and the return screen opens with one row per state). What follows depends on the return: a second round is announced, or the election is decided tonight and the call comes.
 
 1. **"Wait for the return."** `[open: election-count]` `→ night`
@@ -44,6 +52,8 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: !flag.runoff && flag.election.leader.ibicui == 'lucas']` **Livia Harvan:** "Ibicuí went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.ibicui == 'pm']` **Livia Harvan:** "Ibicuí stayed with the Movement."
+
 > `[if: !flag.runoff && flag.election.leader.ibicui == 'solano']` **Livia Harvan:** "Ibicuí went to Solano."
 
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'lara' && (flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` **Livia Harvan:** "Mognagna voted for what changed there."
@@ -51,6 +61,8 @@ when: "flag.candidate && !flag.withdrawn"
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'lara' && !(flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` **Livia Harvan:** "Mognagna stayed with you."
 
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'lucas']` **Livia Harvan:** "Mognagna went to Lucas."
+
+> `[if: !flag.runoff && flag.election.leader.mognagna == 'pm']` **Livia Harvan:** "Mognagna stayed with the Movement."
 
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'solano']` **Livia Harvan:** "Mognagna went to Solano."
 
@@ -60,6 +72,8 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: !flag.runoff && flag.election.leader.tekoku == 'lucas']` **Livia Harvan:** "Tekoku went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.tekoku == 'pm']` **Livia Harvan:** "Tekoku stayed with the Movement."
+
 > `[if: !flag.runoff && flag.election.leader.tekoku == 'solano']` **Livia Harvan:** "Tekoku went to Solano."
 
 > `[if: !flag.runoff && flag.election.leader.tapira == 'lara' && (flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` **Livia Harvan:** "Tapira voted for what changed there."
@@ -67,6 +81,8 @@ when: "flag.candidate && !flag.withdrawn"
 > `[if: !flag.runoff && flag.election.leader.tapira == 'lara' && !(flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` **Livia Harvan:** "Tapira stayed with you."
 
 > `[if: !flag.runoff && flag.election.leader.tapira == 'lucas']` **Livia Harvan:** "Tapira went to Lucas."
+
+> `[if: !flag.runoff && flag.election.leader.tapira == 'pm']` **Livia Harvan:** "Tapira stayed with the Movement."
 
 > `[if: !flag.runoff && flag.election.leader.tapira == 'solano']` **Livia Harvan:** "Tapira went to Solano."
 
@@ -76,6 +92,8 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: !flag.runoff && flag.election.leader.ibira == 'lucas']` **Livia Harvan:** "Ibira went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.ibira == 'pm']` **Livia Harvan:** "Ibira stayed with the Movement."
+
 > `[if: !flag.runoff && flag.election.leader.ibira == 'solano']` **Livia Harvan:** "Ibira went to Solano."
 
 > `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'scandal' || flag.election.reason.mognagna == 'scandal' || flag.election.reason.tekoku == 'scandal' || flag.election.reason.tapira == 'scandal' || flag.election.reason.ibira == 'scandal')]` **Livia Harvan:** "Where you lost ground, the hearing is what people named."
@@ -83,6 +101,8 @@ when: "flag.candidate && !flag.withdrawn"
 > `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'foreign' || flag.election.reason.mognagna == 'foreign' || flag.election.reason.tekoku == 'foreign' || flag.election.reason.tapira == 'foreign' || flag.election.reason.ibira == 'foreign')]` **Livia Harvan:** "Where Solano gained, it was the foreign papers he talked about."
 
 > `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'rival' || flag.election.reason.mognagna == 'rival' || flag.election.reason.tekoku == 'rival' || flag.election.reason.tapira == 'rival' || flag.election.reason.ibira == 'rival')]` **Livia Harvan:** "Where the other side gained, it was their own standing, not your record."
+
+> `[if: !flag.runoff && flag.candidate == 'cp' && (flag.election.reason.ibicui == 'movement' || flag.election.reason.mognagna == 'movement' || flag.election.reason.tekoku == 'movement' || flag.election.reason.tapira == 'movement' || flag.election.reason.ibira == 'movement')]` **Livia Harvan:** "Where the Movement held, its people named the tax law and the clauses."
 
 > `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'campaign' || flag.election.reason.mognagna == 'campaign' || flag.election.reason.tekoku == 'campaign' || flag.election.reason.tapira == 'campaign' || flag.election.reason.ibira == 'campaign')]` **Livia Harvan:** "And in one state the campaign visit decided it."
 
@@ -105,6 +125,24 @@ when: "flag.candidate && !flag.withdrawn"
 > `[if: flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Thank you for calling yourself. I'll come for the folder in person, if you'll have me."
 
 > `[if: flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "Thank you, Madam President. My office will write to yours about the dates."
+
+⚙️ The call on a Capital Party run (author's decision, 1 December 2026): the other end of the line can be the Movement's candidate (`pm`), Pelan Avros while he leads the bench, otherwise the bench's new leader. Plain and short; there is no bond counter for him.
+
+`[if: flag.election_winner == 'lara' && flag.election.runner_up == 'pm']` The telephone rings before the commission has finished reading. The switchboard says it is the Movement's candidate.
+
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'pm' && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "Madam President. The Movement recognises the result. You will want its bench in the morning. Telephone me then."
+
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "Madam President. The Movement recognises the result. Congratulations."
+
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'pm']` **Lara Vento:** "Thank you for calling."
+
+`[if: flag.election_winner == 'pm']` You ask the switchboard for the Movement's candidate. The call is put through at once.
+
+> `[if: flag.election_winner == 'pm']` **Lara Vento:** "The commission has certified it. Congratulations. My office will have the handover ready."
+
+> `[if: flag.election_winner == 'pm' && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "Thank you, Madam President. I know where the office is."
+
+> `[if: flag.election_winner == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "Thank you, Madam President. My office will write to yours about the dates."
 
 `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano']` The telephone rings before the commission has finished reading. The switchboard says it is Edvar Solano.
 

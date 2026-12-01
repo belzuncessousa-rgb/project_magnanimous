@@ -30,6 +30,10 @@ turn: 3
 
 `[if: flag.election_winner == 'solano']` The certified return names Edvar Solano.
 
+`[if: flag.election_winner == 'pm' && !flag.avros_charged && flag.avros_outcome != 3]` The certified return names Pelan Avros, for the Popular Movement.
+
+`[if: flag.election_winner == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` The certified return names the leader of the Popular Movement's bench.
+
 ⚙️ The election-night call for a president who was not on the ballot (D3): she telephones the winner herself. Tone by `bond.lucas` / `bond.solano`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
 > `[if: flag.term_ending == 'handover' && flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Thank you for calling yourself, Lara. I'll come for the folder in person."
@@ -48,6 +52,8 @@ turn: 3
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'lucas']` Ibicuí stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'pm']` Ibicuí stayed with the Movement and its own candidate.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'solano']` Ibicuí went to Edvar Solano.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lara' && (flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` Mognagna voted for what changed there in four years.
@@ -55,6 +61,8 @@ turn: 3
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lara' && !(flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` Mognagna stayed with you.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lucas']` Mognagna stayed with Lucas Belzens.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'pm']` Mognagna stayed with the Movement and its own candidate.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'solano']` Mognagna went to Edvar Solano.
 
@@ -64,6 +72,8 @@ turn: 3
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'lucas']` Tekoku stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'pm']` Tekoku stayed with the Movement and its own candidate.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'solano']` Tekoku went to Edvar Solano.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'lara' && (flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` Tapira voted for what changed there in four years.
@@ -72,6 +82,8 @@ turn: 3
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'lucas']` Tapira stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'pm']` Tapira stayed with the Movement and its own candidate.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'solano']` Tapira went to Edvar Solano.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lara' && (flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` Ibira voted for what changed there in four years.
@@ -79,6 +91,8 @@ turn: 3
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lara' && !(flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` Ibira stayed with you.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lucas']` Ibira stayed with Lucas Belzens.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'pm']` Ibira stayed with the Movement and its own candidate.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'solano']` Ibira went to Edvar Solano.
 
@@ -480,9 +494,19 @@ turn: 3
 
 `[if: !flag.amanda_status || flag.amanda_status == 'stayed']` Amanda Troes stayed to the last day.
 
-`[if: flag.bond.lucas >= 2]` Lucas Belzens opposes you in public and still takes your calls.
+`[if: flag.candidate != 'cp' && flag.bond.lucas >= 2]` Lucas Belzens opposes you in public and still takes your calls.
 
-`[if: !(flag.bond.lucas >= 2)]` Lucas Belzens speaks of you correctly and briefly.
+`[if: flag.candidate != 'cp' && !(flag.bond.lucas >= 2)]` Lucas Belzens speaks of you correctly and briefly.
+
+⚙️ On a Capital Party run Lucas Belzens was her running mate (author's decision, 1 December 2026), and the Movement ran its own candidate against her. One line for him by the result and `bond.lucas`, one for the Movement. NEUTRAL SKELETON; personal detail: author and ChatGPT.
+
+`[if: flag.candidate == 'cp' && flag.term_ending == 'reelected']` Lucas Belzens will take the oath as Vice President on the same morning as you.
+
+`[if: flag.candidate == 'cp' && flag.term_ending != 'reelected' && flag.bond.lucas >= 2]` Lucas Belzens stood second on your ticket and has said he would do it again.
+
+`[if: flag.candidate == 'cp' && flag.term_ending != 'reelected' && !(flag.bond.lucas >= 2)]` Lucas Belzens stood second on your ticket. He has gone back to his party.
+
+`[if: flag.candidate == 'cp' && flag.election_winner != 'pm']` The Popular Movement ran its own name against you. Its bench sits where it sat, and has not said how it will vote.
 
 `[if: flag.bond.solano >= 2]` Edvar Solano attacks you in public. In private he has done you a courtesy.
 
@@ -567,6 +591,18 @@ You move the requests to the front, with the reply envelopes tucked behind them.
 > `[if: !flag.handover_seen && flag.election_winner == 'solano' && !(flag.bond.solano >= 2)]` **Edvar Solano:** "Madam President. I will take it from here."
 
 `[if: !flag.handover_seen && (flag.election_winner == 'lucas' || flag.election_winner == 'solano')]` You hand him the folder.
+
+⚙️ The successor on a Capital Party run can be the Movement's candidate (`election_winner == 'pm'`; author's decision, 1 December 2026): Pelan Avros while he leads the bench, otherwise the bench's new leader. Correct and short: the party she left takes the office back.
+
+`[if: !flag.handover_seen && flag.election_winner == 'pm' && !flag.avros_charged && flag.avros_outcome != 3]` On the day of the transfer Pelan Avros comes up the stairs himself. He does not need to be shown the way.
+
+> `[if: !flag.handover_seen && flag.election_winner == 'pm' && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "Madam President. The Movement will take it from here."
+
+`[if: !flag.handover_seen && flag.election_winner == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` On the day of the transfer the leader of the Movement's bench comes up the stairs with one clerk.
+
+> `[if: !flag.handover_seen && flag.election_winner == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "Madam President. Thank you for having it ready. My office will sign for it."
+
+`[if: !flag.handover_seen && flag.election_winner == 'pm']` You hand over the folder.
 
 `[if: !flag.handover_seen && !flag.election_winner]` Nobody comes for the folder. It waits on the clerk's desk in the anteroom for the acting office to send for it.
 

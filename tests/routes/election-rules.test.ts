@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { content, runRoute } from './harness';
 import { Game } from '../../src/game/game';
 import {
-  ELECTION_TUNING as T, campaignRecord, countVotes, decideElection, electionBreakdown, fieldScores, regionScores, termRecord,
+  ELECTION_TUNING as T, campaignRecord, candidateName, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
+  electionRead, fieldScores, regionScores, termRecord, thirdCandidate,
 } from '../../src/game/election';
+import { alignmentPenalty } from '../../src/core/alignment';
 import { marketMeasure, resolveElection, resolveRunoff } from '../../src/game/term';
 import type { GameState } from '../../src/core/types';
 
@@ -198,11 +200,121 @@ describe('R9 nomination tension', () => {
     expect(pm.base.loyalty).toBeCloseTo(before.base - 3 * T.pmMarketOpinion);
   });
 
-  it('the Capital Party ticket costs half when its platform was earned', () => {
-    const plain = fresh({ candidate: 'cp' }).state;
-    const earned = fresh({ candidate: 'cp', cp_nomination_platform: true }).state;
-    expect(lara(plain, 'ibicui').standing.candidacy).toBe(T.candidacy.cp);
-    expect(lara(earned, 'ibicui').standing.candidacy).toBe(T.candidacy.cp! * T.cpPlatformShare);
+  // Author's decision, 1 December 2026: the Capital Party ticket has no price as such. Lucas Belzens is her running
+  // mate and the Popular Movement runs its own candidate, who holds the middle slot of the field and is called `pm`.
+  it('the Capital Party ticket has no flat penalty, earned platform or not', () => {
+    for (const flags of [{ candidate: 'cp' }, { candidate: 'cp', cp_nomination_platform: true }, { candidate: 'cp', nomination_refused: 'market' }]) {
+      const { state } = fresh(flags);
+      for (const region of Object.keys(state.regions)) expect(lara(state, region).standing.candidacy).toBe(0);
+    }
+    expect(T.candidacy.cp).toBe(0);
+    // she is still read halfway to the Capital Party's compass
+    const pm = fresh().state, cp = fresh({ candidate: 'cp' }).state;
+    expect(lara(cp, 'ibicui').standing.fit).not.toBeCloseTo(lara(pm, 'ibicui').standing.fit);
+  });
+
+  it('on the Capital Party ticket the field is three, and the middle slot is the Movement\'s candidate', () => {
+    const { state } = fresh({ candidate: 'cp', 'popularity.cp': 3, arrears: 40, 'pm_market.tax': true, 'pm_market.veto': true });
+    expect(electionField(state)).toEqual(['lara', 'lucas', 'solano']);
+    expect(thirdCandidate(state)).toBe('pm');
+    expect(candidateWord(state, 'lucas')).toBe('pm');
+    expect(candidateName(state, 'lucas')).toBe('Pelan Avros');
+    expect(candidateName({ ...state, flags: { ...state.flags, avros_charged: true } }, 'lucas')).toBe('The Movement\'s bench leader');
+    const region = state.regions.mognagna!;
+    const slot = electionBreakdown(state, region).lucas;
+    // scored as the Movement's candidate: the Movement's compass, no Capital Party popularity, no tilt from the
+    // economy or arrears, and one point per market measure the delegates count against her (capped)
+    const other = electionBreakdown(fresh({ 'popularity.cp': 3, arrears: 40 }).state, region);
+    expect(slot.fit).toBeCloseTo(-T.align * alignmentPenalty(state.actors.pm!.compass!, region.compass, region.relevance));
+    expect(slot.fit).not.toBeCloseTo(other.lucas.fit);
+    expect(slot).toMatchObject({ base: T.base + T.movementOffset, popularity: 0, economy: 0, arrears: 0, grievance: 2 * T.movementGrievance });
+    expect(other.lucas.popularity).toBeGreaterThan(0);
+    expect(other.lucas.arrears).toBeGreaterThan(0);
+    expect(other.lucas.grievance).toBe(0);
+    state.flags['pm_market.retention'] = true;
+    expect(electionBreakdown(state, region).lucas.grievance).toBe(T.movementGrievanceCap);
+    // off that ticket nothing changed: Lucas Belzens holds the slot
+    expect(thirdCandidate(fresh().state)).toBe('cp');
+    expect(candidateName(fresh().state, 'lucas')).toBe('Lucas Belzens');
+    // a president who filed for the Capital Party and withdrew leaves the ticket to Lucas
+    const gone = fresh({ candidate: 'cp', withdrawn: true }).state;
+    expect(electionField(gone)).toEqual(['lucas', 'solano']);
+    expect(thirdCandidate(gone)).toBe('cp');
+  });
+
+  it('the read and the count call the Movement\'s candidate pm, never lucas', () => {
+    const game = fresh({ candidate: 'cp' });
+    const { state } = game;
+    state.chapter = 8; state.turn = 1;
+    // the Movement's candidate ahead in Mognagna, Ibira and Tapira, Solano in Tekoku
+    for (const id of ['mognagna', 'ibira', 'tapira']) state.regions[id]!.compass = { ...state.actors.pm!.compass! };
+    state.regions.tekoku!.compass = { ...state.actors.nf!.compass! };
+    electionRead(state);
+    expect(state.flags['record.third_candidate']).toBe('pm');
+    expect(state.flags['record.main_rival.mognagna']).toBe('pm');
+    expect(state.flags['record.main_rival.tekoku']).toBe('solano');
+    expect(state.flags['rival.lucas.charge']).toBeUndefined();
+    expect(state.flags['rival.solano.charge']).toBeDefined();
+    resolveElection(state);
+    if (state.flags.runoff) resolveRunoff(state);
+    const written = Object.entries(state.flags).filter(([key]) => /^(record\.(main_rival|states_leader|third_candidate)|election\.(leader|runner_up)|election_winner|runoff_(first|second))/.test(key));
+    expect(written.length).toBeGreaterThan(8);
+    for (const [key, value] of written) expect(value, key).not.toBe('lucas');
+    expect(state.flags['election.leader.mognagna']).toBe('pm');
+    expect(state.flags.election_winner).toBe('pm');
+    expect(state.flags.term_ending).toBe('defeated');
+    // on her own party's ticket the same flags say lucas
+    const own = fresh();
+    own.state.chapter = 8;
+    electionRead(own.state);
+    expect(own.state.flags['record.third_candidate']).toBe('cp');
+    for (const [key, value] of Object.entries(own.state.flags)) if (/^(record|election)\./.test(key)) expect(value, key).not.toBe('pm');
+  });
+
+  it('a runoff against the Movement\'s candidate, against Solano, and between the two without her', () => {
+    const base = () => {
+      const { state } = fresh({ candidate: 'cp' });
+      state.regions.tekoku!.compass = { ...state.actors.nf!.compass! };
+      return state;
+    };
+    const hers = (state: GameState, ids: string[]) => { for (const id of ids) { state.regions[id]!.compass = { ...state.compass }; state.flags['baseline.col.' + id] = state.regions[id]!.col - 10; } };
+    // Lara against the Movement's candidate: he consolidates the vote against the incumbent like any rival (R2)
+    const movement = base();
+    hers(movement, ['ibicui', 'mognagna', 'ibira']);
+    movement.regions.tapira!.compass = { ...movement.actors.pm!.compass! };
+    const decided = decideElection(movement);
+    expect(decided.runoff).toBe(true);
+    expect([...decided.qualifiers!].sort()).toEqual(['lara', 'lucas']);
+    const region = movement.regions.tapira!;
+    expect(fieldScores(movement, region, ['lara', 'lucas'], { runoff: true }).lucas - regionScores(movement, region).lucas).toBeCloseTo(T.runoffRival);
+    resolveElection(movement);
+    expect(movement.flags.runoff).toBe(true);
+    expect(movement.flags.runoff_lara).toBe(true);
+    expect([movement.flags.runoff_first, movement.flags.runoff_second].sort()).toEqual(['lara', 'pm']);
+    resolveRunoff(movement);
+    expect(movement.flags.election_winner).toBe(decided.winner === 'lucas' ? 'pm' : decided.winner);
+    expect(movement.flags['election.total.solano']).toBeUndefined();
+    expect(typeof movement.flags['election.total.lucas']).toBe('number');
+    // Lara against Solano: the Movement's candidate is third
+    const front = base();
+    hers(front, ['ibicui', 'mognagna', 'tapira', 'ibira']);
+    const second = decideElection(front);
+    expect(second.runoff).toBe(true);
+    expect([...second.qualifiers!].sort()).toEqual(['lara', 'solano']);
+    // Lara eliminated: Solano against the Movement's candidate, and neither end of the call is "lucas"
+    const out = base();
+    hers(out, ['ibicui', 'mognagna', 'tapira', 'ibira']);
+    out.flags.corruption = 4; out.flags.crisis_avros = true; out.flags.hearing_requested = true;
+    const third = decideElection(out);
+    expect(third.first.order[2]).toBe('lara');
+    expect(third.runoff).toBe(true);
+    expect([...third.qualifiers!].sort()).toEqual(['lucas', 'solano']);
+    resolveElection(out);
+    expect(out.flags.runoff_lara).toBe(false);
+    resolveRunoff(out);
+    expect(['pm', 'solano']).toContain(out.flags.election_winner);
+    expect(['pm', 'solano']).toContain(out.flags['election.runner_up']);
+    expect(out.flags.term_ending).toBe('defeated');
   });
 
   const platform = {

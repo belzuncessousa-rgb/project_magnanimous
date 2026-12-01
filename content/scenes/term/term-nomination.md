@@ -8,7 +8,7 @@ required: true
 scheduled: true
 order: 1
 background: president-office
-portraits: [avros, livia]
+portraits: [avros, livia, belzens]
 chapter: 8
 turn: 1
 ---
@@ -63,8 +63,34 @@ turn: 1
 
 1. **"File the Popular Movement papers."** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[flag: candidate = pm]` `→ END`
 2. **"File the Communist Vanguard papers."** `[show if: flag.nomination_requested == 'cv' && flag.nomination_approved]` `[flag: candidate = cv]` `→ END`
-3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `→ END`
+3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `[flag: running_mate = lucas]` `→ ticket`
 4. **"Let the filing deadline pass."** `[flag: nomination_closed = true]` `[flag: retired = true]` `→ END`
 5. **"Ask the Popular Movement to consider my name."** `[show if: !flag.nomination_tried.pm && !flag.nomination_approved]` `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
 6. **"Take up the Communist Vanguard's invitation."** `[show if: !flag.nomination_tried.cv && !flag.nomination_approved && flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted')]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
 7. **"Take up the Capital Party's invitation."** `[show if: !flag.nomination_tried.cp && !flag.nomination_approved && ((opinion.cp >= 4 && (flag.term_districts == 'private' || flag.term_districts == 'public' || flag.constitution.veto == 'line_item')) || flag.cp_nomination_platform || flag.nomination_refused == 'market')]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`
+
+## ticket | The Second Name
+
+⚙️ The Capital Party ticket (author's decision, 1 December 2026). She earned her place on it: the ticket has no price as such. Lucas Belzens, who would have been its candidate, takes the second place in person, as candidate for Vice President (`running_mate = lucas`). He and Vando Trembolo sat across the table from her at the bench round (4.1); one line is coloured by `bond.lucas`. Then the cost that is real: the Popular Movement does not sit the election out. It sends its own name against her, Pelan Avros while he leads the bench, otherwise the bench's new leader (`bench_leader`), and the engine counts him as the third candidate (`record.third_candidate = pm`, src/game/election.ts). NEUTRAL SKELETON: nothing about Lucas's private life or manner is invented. Personal detail: author and ChatGPT (what it costs him to stand second; what the two of them say once the clerk has left). Earlier decisions answered for: the bench round and the package (4.1), every warm or cold choice toward Lucas (`bond.lucas`), the Avros crisis. Later: the forum (8.2), where Lucas is beside her and the Movement's candidate holds the third lectern; the count; the epilogue.
+
+The election clerk leaves the filing on the table. The second line is still blank. Lucas Belzens has come to sign it himself. Vando Trembolo waits by the door.
+
+> **Lucas Belzens:** "My party's members put your name on the first line. I have come to put mine on the second."
+
+> `[if: flag.bond.lucas >= 2]` **Lucas Belzens:** "I would not do this for a candidate I had only read about. I have sat across a table from you."
+
+> `[if: !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "We have been on opposite sides of one table for four years. I know how you count. That is enough for a ticket."
+
+> **Vando Trembolo:** "The bench will campaign on the programme as filed. I have told them so."
+
+> "Sign it."
+
+⚙️ The Movement fields its own candidate. One line: who it is. Tone: a fact reported, not a threat.
+
+> `[if: !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "Then the conference sends me. Somebody has to ask you, in front of the country, what the Movement got for four years of its votes."
+
+> `[if: !flag.avros_charged && flag.avros_outcome != 3]` **Livia Harvan:** "He means it. The Movement will have its own name on the ballot, and it will be his."
+
+> `[if: flag.avros_charged || flag.avros_outcome == 3]` **Bench clerk:** "The conference has voted to send its own name against you. It is the bench's leader. The commission has the filing."
+
+→ END

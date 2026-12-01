@@ -229,7 +229,8 @@ describe('Chapters 7 and 8: every branch reaches an exit', () => {
     expect(f.final_address).toBe('brief');
     expect(f.address_asked).toBeUndefined();
     expect(Object.keys(f).filter(key => key.startsWith('coalition_offer.'))).toEqual([]);
-    expect(f.fff_endorses).toBeUndefined();
+    // the Faith and Family Front favours Solano when nobody allied with it (author, 1 December)
+    expect(f.fff_endorses).toBe('solano');
   });
 });
 
@@ -706,19 +707,21 @@ describe('8.2 the forum, the address, the other lectern', () => {
     expect(Object.keys(plain.game.state.flags).filter(key => /^(campaign|popularity)\./.test(key))).toEqual([]);
   });
 
-  it('a Front never settled with, and thinking worse of her than at the start, endorses Solano by 8.3', () => {
+  it('a Front never settled with endorses Solano by 8.3 unless she allied with it', () => {
     const turn = (flags: Flags, loyalty: number) => {
       const game = fixture(8, 3, flags, g => { const fff = g.state.actors.fff!; fff.base.loyalty += loyalty - fff.loyalty; fff.loyalty = loyalty; });
       return game.state.flags.fff_endorses;
     };
     expect(turn({}, -4)).toBe('solano');
-    // the Front starts the term at -2: a president who never dealt with it has not earned Solano the pulpits
-    expect(turn({}, -2)).toBeUndefined();
+    // the Front starts the term at -2 and favours Solano by default; lifting it out of the negative is the alliance
+    expect(turn({}, -2)).toBe('solano');
+    expect(turn({}, -1)).toBe('solano');
+    expect(turn({}, 0)).toBeUndefined();
     expect(turn({}, 1)).toBeUndefined();
     expect(turn({ fff_endorsement_announced: true }, -4)).toBeUndefined();
     expect(turn({ fff_endorsement_counteroffer: true }, -4)).toBeUndefined();
     expect(turn({ fff_endorsement_declined: true }, -4)).toBe('solano');
-    // refusing Muul to his face writes it at once when the Front already thinks badly of her
+    // refusing Muul to his face writes it at once
     const game = fixture(8, 2, { candidate: 'pm', campaign_active: true, 'coalition_offer.fff': 'accepted' }, g => { g.state.actors.fff!.loyalty = -2; });
     game.state.actors.fff!.loyalty = -2;
     expect(available(game)).toContain('party-fff-endorsement');

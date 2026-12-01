@@ -47,3 +47,19 @@ What the author decided or asked for during the arc audit and the first engine s
 - **The Senate budget vote.** "We shouldn't stop players from playing": the regular scenario should be able to fund at least half the ministries. Having to swap, and even with an increased budget defunding some to fund others, is possible, but being forced to swap should be the bad outcome of the Senate session, probably when Lara does not compromise or is hardline. The first scale (−3 / 0 / +14 / +24) felt too much either good or bad; worse options and better-spaced good ones were wanted if the added complexity is modest.
 - **Asset sales and who pays for services** are kept: clear mechanics that make clear paths for the economy and give the player more agency over the country they are building.
 - **Arrears** (unpaid bills carried on a ledger) should not be where a coherent government lives.
+
+## Answers to the handoff's open questions (1 December, after the skeleton pass)
+
+The twelve questions are in `docs/story/arcs/_HANDOFF.md`, section 7. The author's answers, and what was done with each:
+
+1. **The truce default** and 2. **Solano and the Front's popularity:** left to Claude. Decided: at the 3.3 security cabinet "keep building the cases" moves the cartel line one step toward the patient line and no further (after an understanding it only withdraws the understanding; the files stay thin). Cooperation with Solano does not lower the National Front's popularity; only an open refusal raises it.
+3. **The Faith and Family Front** (that is the party's name) "usually favours Solano, unless Lara actively allies with them". Built: with no endorsement settled, its pastors read Solano's name unless its opinion of her has been lifted out of the negative; declining its terms at 8.2 always sends it to Solano.
+4. **The Ledger's story** on a "no comment": keep.
+5. **The Capital Party ticket has no price.** She "earned its place" there; she allies with Lucas Belzens and has him as her candidate for Vice President.
+6. **The "old firm" letter is not canon.** To be checked with the specialists before it is replaced.
+7. **Coup survival** at three of six supports stays: "the game should be challenging; if it feels too easy we can think it over".
+8. **Figures invented by writers:** review in the balance pass.
+9. **Ignoring a movement can bring its crisis,** because it is the movement acting on its own to gain power. Built for the National Front (a president who never met Solano reaches the square); the Tabernacle's reach already grows by itself.
+10. **Lucas's and Solano's personal detail:** left as it is for now.
+11. **When Lara runs for the Capital Party, the Popular Movement fields its own candidate,** "probably the second in command in the party": Pelan Avros, or the bench's new leader if he is gone. Three candidates on that route.
+12. **Kaval's compromise:** left to Claude for now. Kept: a voluntary hour outside class time is a middle answer that keeps her, in line with median paths being worth playing.

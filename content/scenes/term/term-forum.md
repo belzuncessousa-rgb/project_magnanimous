@@ -7,7 +7,7 @@ chapter: 8
 turn: 2
 required: false
 when: "flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped"
-portraits: [belzens, solano]
+portraits: [belzens, solano, avros]
 background: president-office
 ---
 
@@ -15,7 +15,15 @@ background: president-office
 
 ## green-room | The Green Room
 
-The studio has one waiting room for the candidates, and tonight two of you are in it. Lucas Belzens is still in make-up. Edvar Solano is standing by the window with his notes folded in his pocket.
+`[if: flag.candidate != 'cp']` The studio has one waiting room for the candidates, and tonight two of you are in it. Lucas Belzens is still in make-up. Edvar Solano is standing by the window with his notes folded in his pocket.
+
+⚙️ The Capital Party ticket (author's decision, 1 December 2026): Lucas Belzens is her running mate and has no lectern tonight; the third lectern is the Popular Movement's. One line from Lucas at the door, coloured by `bond.lucas`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
+
+`[if: flag.candidate == 'cp']` The studio has one waiting room for the candidates, and tonight two of you are in it. The Movement's candidate is still in make-up. Lucas Belzens has walked you as far as the door: the second name on a ticket has no lectern. Edvar Solano is standing by the window with his notes folded in his pocket.
+
+> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Answer the Movement as you answered me across the table. I will be in the front row."
+
+> `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "I will be in the front row. The ticket's answers are the ones we filed."
 
 > **Edvar Solano:** "Madam President. The last time we waited in a room like this was the night of the runoff."
 
@@ -38,6 +46,24 @@ The studio has one waiting room for the candidates, and tonight two of you are i
 The moderator has put a clock on the table between the lecterns. She asks each candidate to wait for the light before answering. From your place you can see the last row of seats filling while she explains the rules.
 
 > `[if: flag.candidate != 'cp']` **Lucas Belzens:** "This tells an investor when a decision is expected. It doesn't tell an applicant when the office will answer. What are you prepared to publish about that?"
+
+⚙️ The third lectern on a Capital Party run: the Movement's candidate, Pelan Avros while he leads the bench (`!avros_charged && avros_outcome != 3`), otherwise the bench's new leader (unnamed). He brings no charge the engine derives. He answers for decisions that already happened and says what the Movement got for four years of its votes: the market measures its delegates counted (`pm_market.tax`, `.veto`, `.retention`), the bench's own request left unpaid (`bench_debt.pm` with `bench_debts = broken`) and, in Avros's mouth, the day the department came for him and the government took no position (`avros_outcome == 2`). One opening question, then only the lines that apply. None of it is a factual error, so no correction is offered: she stands on the programme, answers him, or concedes.
+
+> `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "For four years the Movement's bench voted this President's budgets. I counted those votes myself. Tonight she stands under another party's name. What did the Movement get for them?"
+
+> `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3 && flag.pm_market.tax]` **Pelan Avros:** "The tax law passed with the Capital Party's votes. Tell the people who elected you who pays less under it."
+
+> `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3 && (flag.pm_market.veto || flag.pm_market.retention)]` **Pelan Avros:** "The clauses went into the constitution with the other side of the chamber. My bench read them in the morning papers."
+
+> `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3 && flag.avros_outcome == 2]` **Pelan Avros:** "When the department came to the Senate for me, her government took no position. I have taken one tonight."
+
+> `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3 && flag.bench_debt.pm && flag.bench_debts == 'broken']` **Pelan Avros:** "My bench asked this government for one thing in four years. It was not paid."
+
+> `[if: flag.candidate == 'cp' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "The Movement's bench voted this President's budgets for four years. Tonight she stands under another party's name. What did the Movement get for its votes?"
+
+> `[if: flag.candidate == 'cp' && (flag.avros_charged || flag.avros_outcome == 3) && (flag.pm_market.tax || flag.pm_market.veto || flag.pm_market.retention)]` **Movement bench leader:** "The tax law and the clauses passed with the Capital Party's votes. Tell the people who elected you who asked for them."
+
+> `[if: flag.candidate == 'cp' && (flag.avros_charged || flag.avros_outcome == 3) && flag.bench_debt.pm && flag.bench_debts == 'broken']` **Movement bench leader:** "The bench asked this government for one thing in four years. It was not paid."
 
 > **Edvar Solano:** "People in Tekoku have heard what their local officials think. They'd like to know what the President is prepared to do, and which office has the authority to do it."
 
@@ -80,6 +106,8 @@ The moderator has put a clock on the table between the lecterns. She asks each c
    ↳ > **Lara Vento:** "The record says otherwise, and the record is public. I'll read the page."
 7. **"Concede the point and say what changes next term."** `[flag: forum_answer = concede]`
    ↳ > **Lara Vento:** "That is a fair charge. Here is what I would do differently."
+8. **"Answer the Movement: its votes built what is in the record."** `[show if: flag.candidate == 'cp']` `[flag: forum_answer = programme]`
+   ↳ > **Lara Vento:** "The Movement's votes built what is in the record. I did not leave that behind. I am standing on it."
 
 The moderator reads your answer back. When the red light goes out, the audience still waits for her to tell them they can stand.
 

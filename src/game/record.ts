@@ -32,10 +32,10 @@ export const RECORD_TUNING = {
   caseOne: 55,
   /** informants kept in place, or a foreign power's cooperation, raise both bars by this much */
   caseHelp: 5,
-  /** the Front's opinion at or below which it reads Solano's name when nobody settled an endorsement with it. The
-   *  Front starts the term at -2 and rests there under a president who never deals with it, so "negative" is read
-   *  against that start (as the order-book gate is read against rest): she has to have made it worse. */
-  faithHostile: -3,
+  /** the Faith and Family Front favours Solano by default (author, 1 December 2026): when nobody settled an
+   *  endorsement with it, its pastors read his name unless Lara actively allied with it. The Front starts the term
+   *  at -2, so an opinion at or above this line means she dealt with it and gave it something. */
+  faithAllied: 0,
 };
 
 const n = (value: unknown): number => (typeof value === 'number' ? value : value === true ? 1 : 0);
@@ -201,9 +201,9 @@ export function prepareRecordTurn(state: GameState, crises: readonly { id: strin
     const meter = state.crisis.brain_drain;
     if (drain && meter && !meter.fired && meter.meter >= drain.threshold && !f.strawberry_status) f.strawberry_status = 'leaving';
   }
-  // 8.3: the Front's endorsement was never settled at 8.2 and it thinks worse of her than when she took office (draft 2 D, religion dossier)
+  // 8.3: the Faith and Family Front's endorsement was never settled at 8.2: it favours Solano unless she allied with it (author, 1 December)
   if (reached(state, 8, 3) && !f.fff_endorses && !f.fff_endorsement_announced && !f.fff_endorsement_counteroffer
-      && (state.actors.fff?.seats ?? 0) > 0 && (state.actors.fff?.loyalty ?? 0) <= RECORD_TUNING.faithHostile) {
+      && (state.actors.fff?.seats ?? 0) > 0 && (state.actors.fff?.loyalty ?? 0) < RECORD_TUNING.faithAllied) {
     f.fff_endorses = 'solano';
   }
   if (state.chapter >= 7) sphereRecord(state);
@@ -227,14 +227,17 @@ export function finishRecordEncounter(state: GameState, id: string): void {
   if (id === 'term-case-lists') resolveCaseLists(state);
   if (id === 'term-other-lectern' && !f.lectern_counted) {
     f.lectern_counted = true;
-    const rival = f['record.main_rival'] === 'lucas' ? 'lucas' : 'solano';
+    // on the Capital Party ticket the third lectern is the Movement's candidate (`pm`): a correction is heard where he
+    // is the one to beat, and a charge left unanswered feeds nobody's party popularity
+    const main = f['record.main_rival'];
+    const rival = main === 'lucas' || main === 'pm' ? main : 'solano';
     if (f.lectern_answer === 'correct') {
       // a correction is heard in the closest state where that rival is the one to beat (as the forum answer is)
       const closest = Object.values(state.regions).filter(region => f['record.closest.' + region.id]);
       const target = closest.find(region => f['record.main_rival.' + region.id] === rival) ?? closest[0];
       if (target) f['campaign.' + target.id] = n(f['campaign.' + target.id]) + 1;
     }
-    if (f.lectern_answer === 'unanswered') {
+    if (f.lectern_answer === 'unanswered' && rival !== 'pm') {
       const key = 'popularity.' + (rival === 'lucas' ? 'cp' : 'nf');
       f[key] = n(f[key]) + 0.5;
     }

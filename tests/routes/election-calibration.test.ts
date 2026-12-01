@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { collect } from './election-families';
-import { ELECTION_TUNING, decideElection, type Candidate, type ElectionTuning } from '../../src/game/election';
+import { collect, sample } from './election-families';
+import { ELECTION_TUNING, decideElection, thirdCandidate, type Candidate, type ElectionTuning } from '../../src/game/election';
+import { runRoute } from './harness';
 import type { GameState } from '../../src/core/types';
 
 // Election calibration by route family. Targets for the pass of 2026-11-30 (after the economy stage, the five buckets,
 // package VF and the per-axis response of the states): good 85-100 %, regular 55-75 %, coalition 65-85 %, hidden
 // 50-70 %, submission 55-75 %, Capital Party ticket 30-60 %, scandal and cuts low.
+// 2026-12-01 (author's decision): the Capital Party ticket lost its flat penalty; Lucas Belzens is her running mate and
+// the Popular Movement's own candidate holds the middle slot (src/game/election.ts, "the Movement's candidate"). Target
+// for that family 40-60 %: measured 50 % before and after (four of eight: the terms with clinics and schools win the
+// runoff against Solano, the inherited budgets lose it to the Movement's candidate). No other family reads the change.
 // Each route is played once to the start of 8.3 and its state saved; the tally is then evaluated offline with the
 // game's own count. The families' routes are in ./election-families.
 // A family here is few distinct terms: the project chosen does not change the result on these routes, so each family
@@ -51,13 +56,46 @@ describe('Election calibration', () => {
       expect(rate(family), family).toBeGreaterThanOrEqual(0.5);
       expect(rate(family), family).toBeLessThanOrEqual(0.85);
     }
-    expect(rate('cp')).toBeGreaterThanOrEqual(0.3);
+    expect(rate('cp')).toBeGreaterThanOrEqual(0.4);
     expect(rate('cp')).toBeLessThanOrEqual(0.6);
+    // on that ticket the field is three and nobody pays for the ticket itself
+    for (const { family, state } of collect()) {
+      if (family !== 'cp') continue;
+      expect(decideElection(state).field).toEqual(['lara', 'lucas', 'solano']);
+      expect(thirdCandidate(state)).toBe('pm');
+    }
     for (const family of ['cuts', 'scandal', 'cvCuts']) expect(rate(family), family).toBeLessThanOrEqual(0.35);
     // a government that improved living conditions is reelected more often than one that only kept things running,
     // and that one more often than one that cut
     expect(rate('good')).toBeGreaterThan(rate('regular'));
     expect(rate('regular')).toBeGreaterThan(rate('cuts'));
+  }, 600000);
+});
+
+describe('The Capital Party ticket is earned by the record, not bought', () => {
+  it('refused for her programme, without the platform and on an inherited budget, she loses to the Movement by more', () => {
+    const { route } = sample().find(row => row.family === 'cp' && /inherited, rail/.test(row.name))!;
+    const election = (picks: NonNullable<typeof route.picks>) => {
+      const { game } = runRoute({ ...route, picks, until: 8.2 });
+      expect(game.state.flags.candidate).toBe('cp');
+      return { flags: game.state.flags, result: decideElection(game.state, { statement: true }) };
+    };
+    const earned = election(route.picks!);
+    // national districts: the Capital Party's platform is not earned, and her own delegates refuse her first
+    const unearned = election({ ...route.picks, 'term-budget-bargain': [/keep the money in the national programme/i],
+      'term-nomination': [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i] });
+    expect(earned.flags.cp_nomination_platform).toBe(true);
+    expect(unearned.flags.cp_nomination_platform).toBeUndefined();
+    expect(unearned.flags.nomination_refused).toBe('market');
+    for (const run of [earned, unearned]) {
+      expect(run.flags.running_mate).toBe('lucas');
+      expect(run.result.field).toHaveLength(3);
+      // the runoff is against the Movement's candidate (the middle slot), and a mediocre record loses it
+      expect([...run.result.qualifiers!].sort()).toEqual(['lara', 'lucas']);
+      expect(run.result.winner).toBe('lucas');
+    }
+    expect(unearned.result.laraShare).toBeLessThan(earned.result.laraShare - 0.02);
+    expect(unearned.result.first.votes.lara).toBeLessThan(earned.result.first.votes.lara);
   }, 600000);
 });
 

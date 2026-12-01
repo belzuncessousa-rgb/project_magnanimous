@@ -389,3 +389,112 @@ describe('Between the rounds and on the night', () => {
     expect(said(heard, /(voted for what changed there in four years|stayed with you|stayed with Lucas Belzens|went to Edvar Solano)/)).toHaveLength(decisive.length);
   });
 });
+
+// Author's decision, 1 December 2026: on the Capital Party ticket Lucas Belzens is her running mate and the Popular
+// Movement runs its own candidate (Pelan Avros, or the bench's new leader), who holds the third lectern.
+describe('The Capital Party ticket: Lucas beside her, the Movement against her', () => {
+  const file = [/accept the capital party invitation/i, /file the capital party/i];
+
+  it('at the nomination Lucas takes the second line in person and the Movement sends its own name', () => {
+    const game = at(8, 1, { cp_nomination_platform: true });
+    const { heard } = play(game, 'term-nomination', file);
+    const f = game.state.flags;
+    expect(f).toMatchObject({ candidate: 'cp', running_mate: 'lucas', 'record.third_candidate': 'pm' });
+    expect(said(heard, /^Lucas Belzens: My party's members put your name on the first line/)).toHaveLength(1);
+    expect(said(heard, /^Lucas Belzens: We have been on opposite sides/)).toHaveLength(1);
+    expect(said(heard, /^Pelan Avros: Then the conference sends me/)).toHaveLength(1);
+    expect(said(heard, /bench's leader/)).toHaveLength(0);
+    for (const region of REGIONS) expect(['pm', 'solano']).toContain(f['record.main_rival.' + region]);
+    // a bond colours his line; with Avros charged the bench's new leader is the name
+    const warm = at(8, 1, { cp_nomination_platform: true, 'bond.lucas': 2, avros_charged: true, avros_outcome: 1, bench_leader: 'reformer' });
+    const second = play(warm, 'term-nomination', file).heard;
+    expect(said(second, /I have sat across a table from you/)).toHaveLength(1);
+    expect(said(second, /^Pelan Avros:/)).toHaveLength(0);
+    expect(said(second, /^Bench clerk: The conference has voted to send its own name against you\. It is the bench's leader/)).toHaveLength(1);
+    // on her own party's ticket the beat does not play
+    const own = at(8, 1);
+    const third = play(own, 'term-nomination', [/seek the popular movement/i, /file the popular movement/i]).heard;
+    expect(own.state.flags.running_mate).toBeUndefined();
+    expect(said(third, /second/i)).toHaveLength(0);
+  });
+
+  it('at the forum Lucas has no lectern and the Movement\'s candidate answers for what already happened', () => {
+    const forum = (flags: Record<string, unknown>, picks: RegExp[] = []) => {
+      const game = at(8, 2, { candidate: 'cp', running_mate: 'lucas', campaign_active: true, ...flags });
+      electionRead(game.state);
+      return { game, ...play(game, 'term-forum', picks) };
+    };
+    const avros = forum({ 'rival.lucas.charge': 'taxes', 'pm_market.tax': true, 'pm_market.veto': true, avros_outcome: 2, 'bench_debt.pm': true, bench_debts: 'broken' });
+    expect(said(avros.heard, /^Lucas Belzens:/)).toHaveLength(1); // at the door, not at a lectern
+    expect(said(avros.heard, /front row/)).toHaveLength(1);
+    expect(said(avros.heard, /Treasury could not give up its receipts/)).toHaveLength(0);
+    expect(said(avros.heard, /^Pelan Avros:/)).toHaveLength(5);
+    expect(said(avros.heard, /What did the Movement get for them/)).toHaveLength(1);
+    expect(said(avros.heard, /took no position/)).toHaveLength(1);
+    expect(avros.offered[1]!.some(label => /lucas/i.test(label))).toBe(false);
+    expect(avros.offered[1]!.some(label => /answer the movement/i.test(label))).toBe(true);
+    // only what applies is said; with Avros gone the bench's leader stands there
+    const plain = forum({});
+    expect(said(plain.heard, /^Pelan Avros:/)).toHaveLength(1);
+    const leader = forum({ avros_outcome: 3, bench_leader: 'statist', 'pm_market.tax': true });
+    expect(said(leader.heard, /^Pelan Avros:/)).toHaveLength(0);
+    expect(said(leader.heard, /^Movement bench leader:/)).toHaveLength(2);
+    // the answer to the Movement counts as standing on the programme
+    const answered = forum({}, [/answer the movement/i]);
+    expect(answered.game.state.flags.forum_answer).toBe('programme');
+    expect(answered.game.state.flags['campaign.' + answered.game.state.flags.forum_state]).toBe(1);
+    // on her own ticket none of it plays
+    const own = at(8, 2, { candidate: 'pm', campaign_active: true });
+    electionRead(own.state);
+    const heard = play(own, 'term-forum').heard;
+    expect(said(heard, /Pelan Avros|Movement bench leader|front row/)).toHaveLength(0);
+  });
+
+  it('the count, the call and the handover name the Movement, never Lucas as a rival', () => {
+    // the Movement's candidate wins: Mognagna, Ibira and Tapira stay with the Movement
+    const lost = at(8, 3, { candidate: 'cp', running_mate: 'lucas', campaign_active: true });
+    for (const id of ['mognagna', 'ibira', 'tapira']) lost.state.regions[id]!.compass = { ...lost.state.actors.pm!.compass! };
+    give(lost.state, 'tekoku', 'solano');
+    const night = play(lost, 'term-election').heard;
+    if (lost.state.flags.runoff) night.push(...play(lost, 'term-runoff', [/stand on the programme|ask the transition office/i, /wait for the second return/i]).heard);
+    expect(lost.state.flags.election_winner).toBe('pm');
+    expect(said(night, /^Lucas Belzens:/)).toHaveLength(1); // beside her, waiting for the return
+    expect(said(night, /(went to|stayed with) Lucas/)).toHaveLength(0);
+    expect(said(night, /Mognagna (stayed with|went to) the Movement/).length).toBeGreaterThanOrEqual(1);
+    expect(said(night, /You ask the switchboard for the Movement's candidate/)).toHaveLength(1);
+    expect(said(night, /^Pelan Avros: Thank you, Madam President/)).toHaveLength(1);
+    const names = electionStateRows(lost.state).map(row => row.leader);
+    expect(names).toContain('pm');
+    expect(names).not.toContain('lucas');
+    const epilogue = play(lost, 'term-epilogue', [/put the outstanding requests/i]).heard;
+    expect(said(epilogue, /The certified return names Pelan Avros/)).toHaveLength(1);
+    expect(said(epilogue, /Pelan Avros comes up the stairs himself/)).toHaveLength(1);
+    expect(said(epilogue, /Lucas Belzens stood second on your ticket/)).toHaveLength(1);
+    expect(said(epilogue, /opposes you in public|speaks of you correctly/)).toHaveLength(0);
+    // she wins: the Movement's candidate telephones, and Lucas takes the oath beside her
+    const won = at(8, 3, { candidate: 'cp', running_mate: 'lucas', avros_charged: true, avros_outcome: 1 });
+    for (const region of REGIONS) give(won.state, region, 'lara');
+    const heard = play(won, 'term-election').heard;
+    if (won.state.flags.runoff) heard.push(...play(won, 'term-runoff', [/stand on the programme/i, /wait for the second return/i]).heard);
+    expect(won.state.flags.election_winner).toBe('lara');
+    if (won.state.flags['election.runner_up'] === 'pm') expect(said(heard, /^Movement bench leader: Madam President\. The Movement recognises the result/)).toHaveLength(1);
+    else expect(said(heard, /^Edvar Solano: Madam President\. My party recognises the result/)).toHaveLength(1);
+    expect(said(play(won, 'term-epilogue').heard, /Lucas Belzens will take the oath as Vice President/)).toHaveLength(1);
+  });
+
+  it('Livia\'s canvass at 8.1 and the answer from the other lectern follow the new field', () => {
+    const game = at(8, 1, { candidate: 'cp', running_mate: 'lucas' });
+    for (const id of ['mognagna', 'ibira']) game.state.regions[id]!.compass = { ...game.state.actors.pm!.compass! };
+    electionRead(game.state);
+    const { heard } = play(game, 'term-public-record');
+    expect(said(heard, /(Ibicuí|Mognagna|Tekoku|Tapira|Ibira) is (with you|close|the Movement's|Solano's)/)).toHaveLength(5);
+    expect(said(heard, /is Lucas's|Lucas is the one to beat|If Lucas and Solano/)).toHaveLength(0);
+    expect(said(heard, /Mognagna is (the Movement's|close\. The Movement is the one to beat there)/)).toHaveLength(1);
+    expect(said(heard, /with Lucas's people counting for us/)).toHaveLength(1);
+    const lectern = at(8, 2, { candidate: 'cp', campaign_active: true, 'record.main_rival': 'pm', 'address.economy': true });
+    const answer = play(lectern, 'term-other-lectern', [/let it stand/i]);
+    expect(said(answer.heard, /^Pelan Avros:/)).toHaveLength(1);
+    expect(said(answer.heard, /^(Lucas Belzens|Edvar Solano):/)).toHaveLength(0);
+    expect(answer.offered[0]!.some(label => /he has the fact wrong/i.test(label))).toBe(false);
+  });
+});
