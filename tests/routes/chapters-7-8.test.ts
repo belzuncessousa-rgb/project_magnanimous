@@ -601,7 +601,8 @@ describe('8.1 the hearing and the nomination', () => {
     const game = refused({});
     const { heard, chosen } = play(game, 'term-nomination', [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i], /statement names the tax law|The invitation is real|read the Movement's statement as a recommendation/);
     expect(heard).toHaveLength(3);
-    expect(chosen).toHaveLength(3);
+    // the three picks, and the plain answer at the ticket (the question about the bench's name for Planning is optional)
+    expect(chosen).toHaveLength(4);
     expect(game.state.flags.nomination_refused).toBe('market');
     expect(game.state.flags.cp_nomination_platform).toBeUndefined();
     expect(game.state.flags.candidate).toBe('cp');
