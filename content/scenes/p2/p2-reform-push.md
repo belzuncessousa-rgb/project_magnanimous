@@ -13,6 +13,7 @@ order: 11
 ---
 
 ⚙️ The bench round before the drafting table (`term-pec-draft`) and the sitting (`term-pec-vote`). Each bench says what it wants in the constitutional text and what it will not sign; the numbers behind this are the clause table in content/bills.json `term_pec`. Mertens speaks for the Order and Progress Party and the National Front, Livia for the governors, the Faith and Family Front and the Vanguard, Lucas Belzens and Vando Trembolo for the Capital Party in person, Lessa as sponsor and for the Civic Alliance. Writes `reform_position` (1 support, 2 free vote, 3 oppose, 4 substitute) and leaves Lara's 1.2 reply in `reform_stance` (1 open, 2 concerned, 3 other priorities, 4 decentralization first), which the positions below read. Writes `rival.lucas.charge` (taxes / seats / count / none) and moves `popularity.cp` by one.
+⚙️ Chapter question: which rules will you change, and for whom? This is the room where each bench says for whom. Earlier decisions answered for, each by the person who lives with it: the January reply to Lessa (`reform_stance`, Lessa); the budget votes she bought (`bench_debt.opp`: Mertens says Odel is already owed; `bench_debt.cp`: Vando says his bench is owed and is not collecting today); the dinner at 3.2 if she spoke to Lucas there (`bond.lucas`). Who answers later for what is said here: Lucas at the forum (8.2, `rival.lucas.charge`), the same pair at the second reading (5.2, `term-lessa-return`), Mertens at the coalition calendar (6.2). Compass: refusing retention to the Capital Party keeps the receipts at the centre (+1 STRUCT); supporting the motion -1 STRUCT; opposing it for the poor regions +1 WELF; the free vote moves nothing. Conceding retention and the substitute are the default answers of the measured routes and carry no mark here: the substitute's direction is marked by the clauses filed at the drafting table (see `_COMPASS-COVERAGE.md`, choices left unmarked).
 
 ## opening
 
@@ -42,6 +43,8 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 
 > **Caio Mertens:** "On everything else Odel has a price. A real concession now, or an office later. He prefers later. He likes to be owed."
 
+> `[if: flag.bench_debt.opp]` **Caio Mertens:** "He is already owed, since the budget. He mentioned it to me twice this week, kindly."
+
 > **Caio Mertens:** "The National Front. Daur asks for three things: Tekoku keeps more of its receipts, the states run their own services, and nobody touches emergency decrees. He will not say why he likes decrees."
 
 > **Caio Mertens:** "And he gave me one sentence to carry to you. 'The Front will not sign a text that puts Tekoku behind Mognagna.' A schedule by population does that: eighteen seats against twenty-five."
@@ -70,9 +73,11 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 
 ## bench-capital
 
-⚙️ The Capital Party in person: Lucas Belzens (party leader, Ibicuí) and Vando Trembolo (bench leader, Tapira). Their split is the party's stance on each text. GDP suits both. Population divides them: Lucas for, Vando against. One vote per state reverses them: Vando for, Lucas will not sign. Retention is what Vando asks for in exchange. Lucas is courteous and exact; Vando is blunt. Politics only: their private lives are not written here.
+⚙️ The Capital Party in person: Lucas Belzens (party leader, Ibicuí) and Vando Trembolo (bench leader, Tapira). Their split is the party's stance on each text. GDP suits both. Population divides them: Lucas for, Vando against. One vote per state reverses them: Vando for, Lucas will not sign. Retention is what Vando asks for in exchange. Lucas is courteous and exact; Vando is blunt. Politics only: their private lives are not written here (personal detail: author and ChatGPT). Vando answers for the budget vote when his bench was bought (`bench_debt.cp`); Lucas recalls the dinner at 3.2 when they spoke there (`bond.lucas`).
 
 Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for Ibicuí. Vando Trembolo leads its bench and sits for Tapira. Lessa comes in behind them and takes the chair nearest the door.
+
+> `[if: flag.bond.lucas >= 1]` **Lucas Belzens:** "We spoke at the dinner for President Arguedas. I will be as plain here as I was there."
 
 > **Lucas Belzens:** "Madam President. A Senate by output suits my whole party. Ibicuí goes from twenty seats to forty-eight, and Tapira keeps its twenty."
 
@@ -86,9 +91,11 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 
 > **Vando Trembolo:** "What I want is simple. The states keep more of what they raise. Put that in your text and I can bring the farms to almost anything else in it."
 
+> `[if: flag.bench_debt.cp]` **Vando Trembolo:** "My bench voted your budget and is owed for it. I am not collecting today. I am reminding you."
+
 1. **"Retention goes in the government's text. Tell your bench."** `[flag: rival.lucas.charge = none]` `[flag: popularity.cp -= 1]` `[cp opinion +1]`
    ↳ > **Lucas Belzens:** "Then we have less to argue about than I expected. I will say so, in public."
-2. **"The Treasury cannot give up those receipts."** `[flag: rival.lucas.charge = taxes]` `[flag: popularity.cp += 1]`
+2. **"The Treasury cannot give up those receipts."** `[flag: rival.lucas.charge = taxes]` `[flag: popularity.cp += 1]` `[+1 STRUCT]`
    ↳ > **Lucas Belzens:** "Then Ibicuí's taxes stay in the capital. I will say that too, in public."
 3. **"I won't redraw the Senate for Ibicuí."** `[flag: rival.lucas.charge = seats]` `[flag: popularity.cp += 1]`
    ↳ > **Lucas Belzens:** "A president from Ibicuí who leaves it a fifth of the Senate. People at home will ask me about that."

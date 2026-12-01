@@ -14,6 +14,8 @@ scheduled: true
 
 ⚙️ Chapter 3 opens with the Treasury's tax reform discussion (GDD Treasury standing theme: start of chapter 3, through Congress). Fontes explains, Mertens counts. `tax_direction` 1 progressive / 2 lower and simpler / 3 modest / 0 none. If a direction is chosen, `[vote: tax_reform]`; the tax change only applies if it passes (watered = half). Rates (author's direction D4; budget dossier R9, economy-market T2): progressive +2 points, lower and simpler -2 points and -1 on trade, loopholes +1 point. The lower-and-simpler reform also starts an investment response that builds turn by turn (src/game/growth.ts `reform`), so its revenue falls first and recovers with the larger economy; the progressive reform raises revenue at once and costs business confidence and some growth.
 
+⚙️ Chapter question: which rules will you change, and for whom? The tax law is the one rule of the chapter that every household and every firm meets. Fontes guards the Treasury and wants revenue he can count; Mertens counts benches and is tired; Livia keeps the calendar. Required: it is the turn's one fixed decision. Earlier decisions answered for: the budget votes she bought (`bench_debt.any`: Mertens says the benches that are owed will ask more), the Fund's conditions (`fund_conditions`: Fontes says which direction the Fund will read as compliance). Who answers later: the revenue clerk and Fontes after the reform (`institution-tax-notice`, 4.3: the gap, or the order book with Lucia Brandt), the mid-term green case (5.1), Lucas at the forum when she refused retention and raised taxes, the states at the ballot through their own output. Compass: higher taxes on high incomes and estates +2 ECON, +1 WELF; lower and simpler -2 ECON, -1 WELF; the loopholes and no reform move nothing.
+
 ## opening
 
 It is September. The first year's accounts are almost closed. Fontes asks for a meeting at the Treasury with Mertens and Livia.
@@ -25,6 +27,10 @@ It is September. The first year's accounts are almost closed. Fontes asks for a 
 > **Alexander Fontes:** "One: raise taxes on high incomes, large estates and inheritances. More revenue, and the burden falls on those who can pay. The Capital Party and business will fight it. Two: lower and simplify taxes, especially for companies. Less revenue at first, more investment later, if it works. Your own party will dislike it. Three: a modest change: close the loopholes everyone knows about, small adjustments. Less revenue gained, less resistance."
 
 > **Caio Mertens:** "Or no reform this year. Congress is tired, and so are we."
+
+> `[if: flag.bench_debt.any]` **Caio Mertens:** "And some benches are still owed for the budget. Whatever you choose, they will ask more this time."
+
+> `[if: flag.fund_conditions]` **Alexander Fontes:** "The Fund's conditions on last year's drawing are still in force. It will read the second direction as compliance and the first as a question."
 
 → questions
 
