@@ -45,7 +45,7 @@ Livia shows in Roan Telves, who leads the Civic Alliance, and Maria Curite, who 
 3. **"Keep your paper, Senator. The government makes no promise today."** `[flag: ca_terms = none]` `[ca opinion -1]` `→ donations`
    ↳ > **Roan Telves:** "Then we will vote on each clause as we read it. You have been told what we read for."
 
-⚙️ `ca_terms = education`: the Education total must be at least increased at the final allocation. Reader still to build: `party-coalition-calendar` (6.2), which checks it before the final allocation.
+⚙️ `ca_terms = education`: the Education total must be at least increased at the final allocation. Reader: Telves's call at the record review (`term-record-review`, 7.1), which checks it against the Education total of the final allocation.
 
 ## donations
 

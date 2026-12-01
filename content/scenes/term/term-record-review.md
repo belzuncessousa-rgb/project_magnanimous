@@ -99,6 +99,8 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.bench_debts == 'honoured']` **Caio Mertens:** "Odel Harvan's people were paid what they were promised. They remember it."
 
+> `[if: flag.opp_ministry_honoured]` **Caio Mertens:** "And Odel's man has had the regional works secretariat since September. Odel mentions the secretariat in every speech, and you in every second one."
+
 > `[if: flag.bench_debts == 'renegotiated']` **Caio Mertens:** "Odel Harvan's people took less than they were promised and signed for it. They will not campaign against us. They will not campaign for us either."
 
 > `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel Harvan's people were promised things in the budget that never arrived. They will not take a promise from this office again."
@@ -172,7 +174,13 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both']` **Roan Telves:** "You wrote your own protection into the constitution, Madam President. I cannot stand on a platform beside that."
 
-> `[if: flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am calling to ask whether it is in the next programme."
+⚙️ The Alliance's other price (representation review, round 2, B74): at 3.3 Lara may have promised the education commitment instead of the clause (`ca_terms = education`). Telves checks it against the Education total signed at the final allocation (`budget.education`).
+
+> `[if: flag.ca_terms == 'education' && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Roan Telves:** "You promised the Alliance the education commitment in place of our clause. I have read the last green case. It is there."
+
+> `[if: flag.ca_terms == 'education' && flag.budget.education != 'regular' && flag.budget.education != 'high']` **Roan Telves:** "You promised the Alliance the education commitment in place of our clause. I have read the last green case. It is not there."
+
+> `[if: flag.ca_terms != 'education' && flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am calling to ask whether it is in the next programme."
 
 1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[ca opinion +1]` `→ calls`
    ↳ > **Roan Telves:** "In writing, and published. Then yes."
