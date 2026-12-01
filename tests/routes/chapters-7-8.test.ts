@@ -298,6 +298,12 @@ describe('7.1 the record review', () => {
   });
 
   it('Amanda attends by her status, and the Ledger calls only when a paper exists', () => {
+    const phone = play(fixture(7, 1, { amanda_status: 'moved_on' }), 'term-record-review', [], /speaker telephone from her new office|asks how to spell Fontes/);
+    expect(phone.heard).toHaveLength(1);
+    expect(phone.heard[0]).toMatch(/speaker telephone/);
+    // her own office scene at 7.2 needs her still to be on the staff
+    expect(available(fixture(7, 2, {}, g => { g.state.completedScenes.push('p1-first-night'); }))).toContain('personal-amanda-office');
+    expect(available(fixture(7, 2, { amanda_status: 'resigned' }, g => { g.state.completedScenes.push('p1-first-night'); }))).not.toContain('personal-amanda-office');
     const here = play(fixture(7, 1, { amanda_status: 'witness' }), 'term-record-review', [], /Amanda Troes sits|chair at the end of the table is empty|The Ledger\. They have a document/);
     expect(here.heard.join(' ')).toMatch(/Amanda Troes sits/);
     expect(here.heard.join(' ')).not.toMatch(/Ledger/);

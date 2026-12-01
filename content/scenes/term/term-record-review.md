@@ -24,7 +24,9 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda Troes sits at the end of the table with the notebook she has kept since the first night.
 
-`[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` The chair at the end of the table is empty. A clerk from the secretariat takes the notes. He asks how to spell Fontes.
+`[if: flag.amanda_status == 'moved_on']` The chair at the end of the table is empty. Amanda Troes is on the speaker telephone from her new office. A clerk from the secretariat takes the notes.
+
+`[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged']` The chair at the end of the table is empty. A clerk from the secretariat takes the notes. He asks how to spell Fontes.
 
 > **Caio Mertens:** "A short list, Lara. People remember three things. If we give them nine they remember the one that went wrong."
 
