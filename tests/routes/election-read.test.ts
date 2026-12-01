@@ -271,7 +271,7 @@ describe('The reasons: why each state voted as it did', () => {
     // an operating project that is the whole local term is named as the project
     const built = at(8, 3, { candidate: 'pm', project1_operating: 4 }).state;
     const tapira = electionBreakdown(built, built.regions.tapira!);
-    const only = { ...tapira, lara: { ...tapira.lara, standing: { base: 21, fit: tapira.solano.fit, candidacy: 0, home: 0 }, local: { col: 0, approval: 0, local: tapira.lara.local.local }, national: { growth: 0, coalition: 0, national: 0 } } };
+    const only = { ...tapira, lara: { ...tapira.lara, standing: { base: 21, fit: tapira.solano.fit, ticket: 0, candidacy: 0, home: 0 }, local: { col: 0, approval: 0, local: tapira.lara.local.local }, national: { growth: 0, coalition: 0, national: 0 } } };
     expect(stateReason(only, 'solano', true)).toBe('project');
     // submission is Solano's gain and nobody else's
     const deferent = at(8, 3, { candidate: 'pm', zharan_in_ibira: true, rail_equipment_loan_drawn: true, rail_export_order: 'reserved' }).state;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { content, runRoute } from './harness';
 import { Game } from '../../src/game/game';
 import {
-  ELECTION_TUNING as T, campaignRecord, candidateName, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
+  ELECTION_TUNING as T, campaignRecord, candidateName, movementGrievance, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
   electionRead, fieldScores, regionScores, termRecord, thirdCandidate,
 } from '../../src/game/election';
 import { alignmentPenalty } from '../../src/core/alignment';
@@ -210,7 +210,10 @@ describe('R9 nomination tension', () => {
     expect(T.candidacy.cp).toBe(0);
     // she is still read halfway to the Capital Party's compass
     const pm = fresh().state, cp = fresh({ candidate: 'cp' }).state;
-    expect(lara(cp, 'ibicui').standing.fit).not.toBeCloseTo(lara(pm, 'ibicui').standing.fit);
+    // (`ticket` holds what the other party's programme changes in the fit, so a lost state can name it)
+    expect(lara(pm, 'ibicui').standing.ticket).toBe(0);
+    expect(Math.abs(lara(cp, 'ibicui').standing.ticket)).toBeGreaterThan(0.5);
+    expect(lara(cp, 'ibicui').standing.fit).toBeCloseTo(lara(pm, 'ibicui').standing.fit);
   });
 
   it('on the Capital Party ticket the field is three, and the middle slot is the Movement\'s candidate', () => {
@@ -231,15 +234,24 @@ describe('R9 nomination tension', () => {
     expect(other.lucas.popularity).toBeGreaterThan(0);
     expect(other.lucas.arrears).toBeGreaterThan(0);
     expect(other.lucas.grievance).toBe(0);
+    // M19: the grievance is the forum's charge sheet. The measures count twice at most; the bench's broken debt and
+    // the Avros day add a line each; debts honoured take one off; never below 0, never above the cap
     state.flags['pm_market.retention'] = true;
-    expect(electionBreakdown(state, region).lucas.grievance).toBe(T.movementGrievanceCap);
+    expect(electionBreakdown(state, region).lucas.grievance).toBe(T.movementMeasuresCap * T.movementGrievance);
+    Object.assign(state.flags, { bench_debts: 'honoured' });
+    expect(movementGrievance(state)).toBe(1);
+    Object.assign(state.flags, { bench_debts: 'broken', 'bench_debt.pm': 'deal', avros_outcome: 2 });
+    expect(movementGrievance(state)).toBe(T.movementGrievanceCap);
+    expect(movementGrievance(fresh({ candidate: 'cp', bench_debts: 'honoured' }).state)).toBe(0);
     // off that ticket nothing changed: Lucas Belzens holds the slot
     expect(thirdCandidate(fresh().state)).toBe('cp');
     expect(candidateName(fresh().state, 'lucas')).toBe('Lucas Belzens');
-    // a president who filed for the Capital Party and withdrew leaves the ticket to Lucas
+    // D3: no scene lets her withdraw after filing. Where a story event forces her name off the ballot (`withdrawn`),
+    // the field left behind on the Capital Party route is Lucas Belzens and Edvar Solano: the Movement's filing lapses
     const gone = fresh({ candidate: 'cp', withdrawn: true }).state;
     expect(electionField(gone)).toEqual(['lucas', 'solano']);
     expect(thirdCandidate(gone)).toBe('cp');
+    expect(candidateName(gone, 'lucas')).toBe('Lucas Belzens');
   });
 
   it('the read and the count call the Movement\'s candidate pm, never lucas', () => {

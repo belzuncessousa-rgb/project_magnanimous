@@ -9,7 +9,7 @@ import { Game } from '../../src/game/game';
 import { evaluateCrises, type CrisisDef } from '../../src/core/crisis';
 import { resolveVote } from '../../src/game/politics';
 import { countElection } from '../../src/game/term';
-import { RECORD_TUNING, caseSource, foreignStance, mondrathTension, partnershipStage, prepareRecordTurn, resolveCaseLists, sphereRecord } from '../../src/game/record';
+import { RECORD_TUNING, caseSource, faithAllied, foreignStance, mondrathTension, partnershipStage, prepareRecordTurn, resolveCaseLists, sphereRecord } from '../../src/game/record';
 import { createState } from '../../src/core/world';
 import type { GameState } from '../../src/core/types';
 
@@ -712,15 +712,18 @@ describe('8.2 the forum, the address, the other lectern', () => {
       const game = fixture(8, 3, flags, g => { const fff = g.state.actors.fff!; fff.base.loyalty += loyalty - fff.loyalty; fff.loyalty = loyalty; });
       return game.state.flags.fff_endorses;
     };
-    expect(turn({}, -4)).toBe('solano');
-    // the Front starts the term at -2 and favours Solano by default; lifting it out of the negative is the alliance
-    expect(turn({}, -2)).toBe('solano');
-    expect(turn({}, -1)).toBe('solano');
-    expect(turn({}, 0)).toBeUndefined();
-    expect(turn({}, 1)).toBeUndefined();
-    expect(turn({ fff_endorsement_announced: true }, -4)).toBeUndefined();
-    expect(turn({ fff_endorsement_counteroffer: true }, -4)).toBeUndefined();
+    // D4 (review round 2): an alliance is an act, not an opinion level. Whatever the Front thinks of her, its pastors
+    // read Solano's name unless one of the acts of the faith arc stands
+    for (const loyalty of [-4, -2, 0, 3]) expect(turn({}, loyalty), String(loyalty)).toBe('solano');
+    expect(turn({ fff_endorsement_counteroffer: true }, 3)).toBe('solano');
     expect(turn({ fff_endorsement_declined: true }, -4)).toBe('solano');
+    for (const act of [{ fff_endorsement_announced: true }, { 'coalition_offer.fff': 'accepted' }, { pulpit_tour: true, faith_concession: 'holiday' },
+      { muul_bridge: true }, { fff_deal: 'donations' }, { faith_concession: 'kitchens' }] as Flags[]) {
+      expect(turn(act, -4), JSON.stringify(act)).toBeUndefined();
+      expect(faithAllied(fixture(8, 3, act).state)).toBe(true);
+    }
+    // a concession taken back is no alliance, even after the tour
+    expect(turn({ pulpit_tour: true, faith_concession: 'withdrawn' }, 2)).toBe('solano');
     // refusing Muul to his face writes it at once
     const game = fixture(8, 2, { candidate: 'pm', campaign_active: true, 'coalition_offer.fff': 'accepted' }, g => { g.state.actors.fff!.loyalty = -2; });
     game.state.actors.fff!.loyalty = -2;
