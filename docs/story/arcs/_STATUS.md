@@ -47,7 +47,7 @@ Measured at the end of the pass: GDP over the term quiet +15.5%, state +34.6%, m
 - Flags written with no reader yet: `fff_deal = donations` (the free favour), `project_delayed_r2`, `public_credit`.
 - Screens and every new scene were type-checked and played by the harness, never opened in the app.
 - `main` (the UI track) and this branch do not merge cleanly (`src/core/turn.ts`, `src/ui/app.ts`, `src/ui/screens.ts` and several docs). That merge is a separate job.
-- Pushing from the cloud session was refused by GitHub (no push access for the session's account); the commits were handed to the author as a git bundle (`git fetch <bundle> story/first-term-backbones`, then fast-forward and push).
+- The cloud session could not push by itself; its commits were brought over by the author and are on `origin/story/first-term-backbones` (checked on 1 December: 1068 tests passing, build green).
 
 ## Flags written in chapters 1–3 that later chapters read
 
