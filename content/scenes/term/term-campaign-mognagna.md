@@ -38,6 +38,20 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.mognagna_title_water == 'waiting']` **Resident:** "The district took the papers for our plot. We still need a date on the delivery list."
 
+⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
+
+> `[if: flag.families_visit == true]` **Resident:** "Rosa Delmar told the whole parish that you came yourself."
+
+> `[if: flag.files_next_term]` **Resident:** "Rosa Delmar has your letter about the next term pinned up in the cooperative, beside the last president's."
+
+> `[if: flag.occupation == 'settled']` **Settler:** "Forty titles. Bento read our names out himself. My father's name was the ninth."
+
+> `[if: flag.occupation == 'evicted']` **Settler:** "They cleared the corner on a Thursday. The beans were a week from ready. The foreman's cattle ate them."
+
+> `[if: flag.initiative.basic_education]` **Teacher:** "I was posted here in your second year. I am still here. So are thirty-one children who used to walk to the next town."
+
+> `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team put a roof on the clinic at the crossing. We had asked three governments for it."
+
 ⚙️ The stop reads the state's record (election rule R8; `record.col.mognagna` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
 > `[if: flag.record.col.mognagna == 'fell']` **Resident:** "People here remember the dry season, and the one after it."

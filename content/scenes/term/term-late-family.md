@@ -5,7 +5,7 @@ kind: personal
 location: vila-tamarin
 required: false
 scheduled: true
-when: "done.p1-tamarin || done.p2-celia || flag.celia_ill || flag.celia_call_status"
+when: "done.p1-tamarin || done.p2-celia || flag.celia_ill || flag.celia_call_status || flag.mother_visits_promised || done.personal-family-call || flag.celia_died"
 background: tamarin-kitchen
 portraits: [celia]
 chapter: 7
@@ -13,6 +13,10 @@ turn: 2
 ---
 
 ## opening
+
+⚙️ Saturday lunch at Vila Tamarin, the last family table of the term (personal-arc dossier; draft 2 D "7.2–7.3"). Added in the skeleton pass: the version without Celia (`celia_died`, written by the engine from her health roll: the father hosts, see `without-her`), the absence line (a president who never came between the inauguration and today hears it from her sister, once, without a scene being made of it), one parish line (the Communion's kitchens or Celia's gift), and one line each for the day off and the brother's permit. The approved prose below is unchanged. Earlier decisions answered for: `celia_visits` (the visits kept or not), `mother_visits_promised` (2.2), `communion_kitchens` (3.1), `celia_gift` and `family_helped` (5.3), `day_off` (5.3), `brother_permit` (2.2). Later: `late_family_visit`, `sister_application` and `celia_clinic_commitment` are read in the epilogue.
+
+`[if: flag.celia_died]` `→ without-her`
 
 When you arrive, two places are set at the kitchen table and a third plate is still on the counter. Your father is asking whether the person who brought you would like something to eat.
 
@@ -28,6 +32,10 @@ Your sister takes the third plate and sets it down.
    ↳ Your sister looks at the clock and sits down. "Then we'd better start."
 
 ## plates
+
+> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.p3-celia-ill]` **Sister:** "For the record, this is the first time you have sat at this table since the week you were sworn in."
+
+> `[if: flag.mother_visits_promised && !flag.celia_visits && !done.personal-celia-sunday]` **Celia Vento:** "You said once a month, on the telephone, that first year. I wrote the Sundays on the calendar. I stopped after the summer."
 
 > `[if: flag.celia_call_status == 2]` **Celia Vento:** "Could you hear me properly last time? Your father put the telephone on the table for both of us. I could hear him better than I could hear you."
 
@@ -78,6 +86,14 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 ## after-lunch
 
+> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Celia Vento:** "The parish kitchen has a municipal stamp on the door now. The priest shows it to everyone who comes in."
+
+> `[if: flag.celia_gift == 'kitchen']` **Celia Vento:** "Marco's kitchen bought the big pot with what I gave them. They wrote my name on it."
+
+> `[if: flag.day_off]` **Celia Vento:** "I saw the photograph of your Saturday off. I cut it out."
+
+> `[if: flag.brother_permit == 'asked']` **Brother:** "The permit came through, the one you asked about. The clerk said my name twice before he stamped it."
+
 > `[if: flag.celia_public_ward || flag.celia_private_care_intent]` **Celia Vento:** "I still have the number from the ward. If there's anything I want to ask them, I can ring myself."
 
 > `[if: flag.celia_priority_decision == 1]` **Celia Vento:** "They told me someone else had to wait a week. Next time I'd like you to call me before you call the appointments office."
@@ -117,3 +133,31 @@ Your sister waits until your father has taken the plates into the kitchen. She t
    ↳ Celia writes down the number she should give the clinic.
 2. **"Ask someone who can keep the morning free."** `[flag: celia_clinic_commitment = declined]` `→ END`
    ↳ Your sister offers to check her shifts. Celia says the clinic can hold the appointment until they have spoken.
+
+## without-her | The Table Without Her
+
+⚙️ Celia died earlier in the term (`celia_died`). Her husband hosts. Nobody explains her absence; her chair is where it was. The sister's question and the absence line are kept; every line that needed Celia is gone, and the clinic promise is not asked. Short. Tone: a family doing the ordinary thing on purpose.
+
+When you arrive, three places are set at the kitchen table. Your father has cooked from her handwriting, and says so before anyone can remark on the salt. Her chair is at the end, pushed in.
+
+> **Father:** "Sit where you like, except her chair."
+
+> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.personal-celia-farewell]` **Sister:** "She asked after you every Sunday. I am telling you once and then I am going to pass the bread."
+
+> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Father:** "The parish said the mass for her. The priest mentioned the kitchen."
+
+1. **"I can stay the afternoon."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `→ without-her-sister`
+   ↳ Your father puts more water on. "Good. I cooked for four."
+2. **"I have to be back at the palace after lunch."** `[flag: late_family_visit = true]` `→ without-her-sister`
+   ↳ Your sister looks at the clock and sits down. "Then we'd better start."
+
+## without-her-sister
+
+Your sister waits until your father has taken the plates into the kitchen. She takes a folded notice out of her bag.
+
+> **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
+
+1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ END`
+   ↳ She opens the confirmation on her phone. "Here it is. They gave me two numbers. Which one do you think they mean?"
+2. **"I'd leave the application with them."** `[flag: sister_application = independent]` `→ END`
+   ↳ She folds the notice and puts it away. "All right. I'll try the office once more in the morning."

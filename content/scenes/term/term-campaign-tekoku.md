@@ -26,6 +26,20 @@ The chair at the chamber of commerce lets the people from the university put the
 
 > `[if: flag.tekoku_heritage_report == 'next_edition']` **Organizer:** "We sent the cost of another festival. The groups are asking when they should hold their dates."
 
+⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
+
+> `[if: flag.hub_intake == 'full']` **University lecturer:** "The hub's first class started on the day you said. I teach two of them. Our question is whether there is a second class."
+
+> `[if: flag.hub_intake == 'reduced' || flag.hub_intake == 'returnees']` **University lecturer:** "The hub opened in our borrowed rooms with a smaller class. Our question is when the others on the list are called."
+
+> `[if: flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated']` **University lecturer:** "Strawberry is moving its engineers abroad. Our graduates are asking us where they should send their applications now."
+
+> `[if: flag.strawberry_status == 'retained']` **University lecturer:** "Strawberry stayed. Our question is easier than it would have been: how many places next year."
+
+> `[if: flag.solano_restraint]` **Municipal official:** "The Front held its rally last week. The speakers were local. The ones who usually come from the capital did not."
+
+> `[if: flag.constitution.finance == 'retention']` **Municipal official:** "The state keeps more of what it raises now. People here noticed. They would like to know that it stays so."
+
 ⚙️ The stop reads the state's record (election rule R8; `record.col.tekoku` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
 > `[if: flag.record.col.tekoku == 'fell']` **Resident:** "Things got harder here in these four years. People kept count."

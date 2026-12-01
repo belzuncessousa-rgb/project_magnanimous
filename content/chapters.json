@@ -357,6 +357,10 @@
           "turn": 1,
           "date": "19 February · Year 4",
           "scenes": [
+            "term-record-review",
+            "term-treasury-late",
+            "term-hub-intake",
+            "personal-marco-kitchen",
             "term-tapira-results",
             "term-tekoku-results"
           ]
@@ -365,6 +369,9 @@
           "turn": 2,
           "date": "3 May · Year 4",
           "scenes": [
+            "term-case-lists",
+            "term-families-close",
+            "term-katanai-terms",
             "term-late-services",
             "term-late-family"
           ]
@@ -402,7 +409,8 @@
             "term-campaign-tapira",
             "term-campaign-ibira",
             "term-campaign",
-            "term-final-address"
+            "term-final-address",
+            "term-other-lectern"
           ]
         },
         {

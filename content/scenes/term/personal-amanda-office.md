@@ -5,7 +5,7 @@ kind: personal
 location: capital
 required: false
 scheduled: false
-when: "done.p1-first-night"
+when: "done.p1-first-night && flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on'"
 background: president-office
 portraits: [amanda]
 chapter: 7

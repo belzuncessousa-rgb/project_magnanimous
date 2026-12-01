@@ -24,6 +24,20 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > `[if: flag.ibira_tourism_record == 'route_paused']` **Guide:** "We've sent people the review date for the widened section. The families who booked for that walk can ask the guide office for the updated map."
 
+⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
+
+> `[if: flag.rt_status == 'dismantled']` **Resident:** "The district office on the river opened again in the spring. There is a clerk in it. She is from here."
+
+> `[if: flag.record.cartels == 'war']` **Resident:** "Half the benches are empty because people will not cross the river after dark."
+
+> `[if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` **Fixer:** "A full hall is easy to arrange, Madam President. The people who keep the river quiet can also fill it. You need only not ask who they are."
+
+> `[if: flag.ibira_camp == 'titled']` **Settler:** "We have the paper for the plot. My wife keeps it in the tin with the birth certificates."
+
+> `[if: flag.ibira_camp == 'cleared']` **Settler:** "They cleared the camp in a morning. Some of us are back on the same bank, further down. Nobody has cleared us yet."
+
+> `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team reached the upper landings."
+
 ⚙️ The stop reads the state's record (election rule R8; `record.col.ibira` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
 > `[if: flag.record.col.ibira == 'fell']` **Resident:** "Things got harder here in these four years. People kept count."
@@ -36,7 +50,9 @@ The meeting has waited for the boat from the far bank. The last passengers put t
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[flag: campaign.ibira += 1]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
-4. **"Promise what is coming next."** `[show if: flag.record.col.ibira == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 2]`
+4. **"Accept the help to fill the hall."** `[show if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 2]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: cartel_hall = true]`
+   ↳ By evening there is no room to stand. Nobody in the hall asks a question.
+5. **"Promise what is coming next."** `[show if: flag.record.col.ibira == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 2]`
    ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
-5. **"Promise what is coming next."** `[show if: flag.record.col.ibira != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibira -= 2]` `[flag: campaign.boast.ibira = true]`
+6. **"Promise what is coming next."** `[show if: flag.record.col.ibira != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibira -= 2]` `[flag: campaign.boast.ibira = true]`
    ↳ > **Resident:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"

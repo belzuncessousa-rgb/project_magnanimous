@@ -223,8 +223,8 @@ describe('R9 nomination tension', () => {
     expect(f['pm_market.retention']).toBe(true);
     expect(game.state.actors.pm!.loyalty).toBeLessThan(0);
     const scene = steps.find(step => step.scene === 'term-nomination')!;
-    // the risk is spoken before she asks, and the refusal names the programme
-    expect(scene.heard.join(' | ')).toMatch(/before you ask the movement/i);
+    // the risk is spoken one turn before she asks, at the record review (7.1), and the refusal names the programme
+    expect(steps.find(step => step.scene === 'term-record-review')!.heard.join(' | ')).toMatch(/before you ask the movement/i);
     expect(scene.heard.join(' | ')).toMatch(/statement names the tax law/i);
     expect(f.cp_nomination_platform).toBe(true);
     expect(f.candidate).toBe('cp');
@@ -250,7 +250,7 @@ describe('R9 nomination tension', () => {
     expect(taxOnly.game.state.actors.pm!.loyalty).toBeGreaterThanOrEqual(0);
     expect(taxOnly.game.state.flags.candidate).toBe('pm');
     const none = runRoute({ until: 8.1, hear: /before you ask the movement/i, picks: { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } });
-    expect(none.steps.find(step => step.scene === 'term-nomination')!.heard).toHaveLength(0);
+    expect(none.steps.flatMap(step => step.heard)).toHaveLength(0);
     expect(none.game.state.flags.candidate).toBe('pm');
   });
 });

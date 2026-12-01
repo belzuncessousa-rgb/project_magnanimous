@@ -34,7 +34,61 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: flag.runoff && !flag.runoff_lara]` **Livia Harvan:** "Nobody has a majority. The commission has called a second round. Your name is not in it."
 
-⚙️ The election-night call (author addition D3), for an election decided in the first round (a second round has its own call in `term-runoff`). Whoever lost calls whoever won: the rival calls Lara when she is elected; Lara calls the winner when she is not. A short exchange. Its warmth is gated on `bond.lucas` / `bond.solano` >= 2 (the counters the personal beats of the term will write; absent today, so the plain version plays). NEUTRAL SKELETON: nothing about either man's private life or manner is invented here; the author and ChatGPT supply the personal detail. If he wins, he says he will come for the handover folder himself (warm version only).
+⚙️ The count explained, state by state, when the election is decided tonight (draft 1, 8.3; election dossier 7.2 item 5). The same flags the second round reads: `election.leader.<region>` and `election.reason.<region>` (the largest single term in her margin there). One line per state, then one for a reason that ran through several. No figures. A second round has its own explanation in `term-runoff`.
+
+> `[if: !flag.runoff && flag.election_winner]` **Livia Harvan:** "It is decided tonight. State by state."
+
+> `[if: !flag.runoff && flag.election.leader.ibicui == 'lara' && (flag.election.reason.ibicui == 'col' || flag.election.reason.ibicui == 'approval' || flag.election.reason.ibicui == 'project' || flag.election.reason.ibicui == 'local')]` **Livia Harvan:** "Ibicuí voted for what changed there."
+
+> `[if: !flag.runoff && flag.election.leader.ibicui == 'lara' && !(flag.election.reason.ibicui == 'col' || flag.election.reason.ibicui == 'approval' || flag.election.reason.ibicui == 'project' || flag.election.reason.ibicui == 'local')]` **Livia Harvan:** "Ibicuí stayed with you."
+
+> `[if: !flag.runoff && flag.election.leader.ibicui == 'lucas']` **Livia Harvan:** "Ibicuí went to Lucas."
+
+> `[if: !flag.runoff && flag.election.leader.ibicui == 'solano']` **Livia Harvan:** "Ibicuí went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.mognagna == 'lara' && (flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` **Livia Harvan:** "Mognagna voted for what changed there."
+
+> `[if: !flag.runoff && flag.election.leader.mognagna == 'lara' && !(flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` **Livia Harvan:** "Mognagna stayed with you."
+
+> `[if: !flag.runoff && flag.election.leader.mognagna == 'lucas']` **Livia Harvan:** "Mognagna went to Lucas."
+
+> `[if: !flag.runoff && flag.election.leader.mognagna == 'solano']` **Livia Harvan:** "Mognagna went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.tekoku == 'lara' && (flag.election.reason.tekoku == 'col' || flag.election.reason.tekoku == 'approval' || flag.election.reason.tekoku == 'project' || flag.election.reason.tekoku == 'local')]` **Livia Harvan:** "Tekoku voted for what changed there."
+
+> `[if: !flag.runoff && flag.election.leader.tekoku == 'lara' && !(flag.election.reason.tekoku == 'col' || flag.election.reason.tekoku == 'approval' || flag.election.reason.tekoku == 'project' || flag.election.reason.tekoku == 'local')]` **Livia Harvan:** "Tekoku stayed with you."
+
+> `[if: !flag.runoff && flag.election.leader.tekoku == 'lucas']` **Livia Harvan:** "Tekoku went to Lucas."
+
+> `[if: !flag.runoff && flag.election.leader.tekoku == 'solano']` **Livia Harvan:** "Tekoku went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.tapira == 'lara' && (flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` **Livia Harvan:** "Tapira voted for what changed there."
+
+> `[if: !flag.runoff && flag.election.leader.tapira == 'lara' && !(flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` **Livia Harvan:** "Tapira stayed with you."
+
+> `[if: !flag.runoff && flag.election.leader.tapira == 'lucas']` **Livia Harvan:** "Tapira went to Lucas."
+
+> `[if: !flag.runoff && flag.election.leader.tapira == 'solano']` **Livia Harvan:** "Tapira went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.ibira == 'lara' && (flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` **Livia Harvan:** "Ibira voted for what changed there."
+
+> `[if: !flag.runoff && flag.election.leader.ibira == 'lara' && !(flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` **Livia Harvan:** "Ibira stayed with you."
+
+> `[if: !flag.runoff && flag.election.leader.ibira == 'lucas']` **Livia Harvan:** "Ibira went to Lucas."
+
+> `[if: !flag.runoff && flag.election.leader.ibira == 'solano']` **Livia Harvan:** "Ibira went to Solano."
+
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'scandal' || flag.election.reason.mognagna == 'scandal' || flag.election.reason.tekoku == 'scandal' || flag.election.reason.tapira == 'scandal' || flag.election.reason.ibira == 'scandal')]` **Livia Harvan:** "Where you lost ground, the hearing is what people named."
+
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'foreign' || flag.election.reason.mognagna == 'foreign' || flag.election.reason.tekoku == 'foreign' || flag.election.reason.tapira == 'foreign' || flag.election.reason.ibira == 'foreign')]` **Livia Harvan:** "Where Solano gained, it was the foreign papers he talked about."
+
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'rival' || flag.election.reason.mognagna == 'rival' || flag.election.reason.tekoku == 'rival' || flag.election.reason.tapira == 'rival' || flag.election.reason.ibira == 'rival')]` **Livia Harvan:** "Where the other side gained, it was their own standing, not your record."
+
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'campaign' || flag.election.reason.mognagna == 'campaign' || flag.election.reason.tekoku == 'campaign' || flag.election.reason.tapira == 'campaign' || flag.election.reason.ibira == 'campaign')]` **Livia Harvan:** "And in one state the campaign visit decided it."
+
+> `[if: !flag.runoff && flag.pec_electoral_effective]` **Livia Harvan:** "Each of those is one vote. That is the whole count."
+
+⚙️ The election-night call (author addition D3), for an election decided in the first round (a second round has its own call in `term-runoff`). Whoever lost calls whoever won: the rival calls Lara when she is elected; Lara calls the winner when she is not. A short exchange. Its warmth is gated on `bond.lucas` / `bond.solano` >= 2 (the counters the personal beats of the term will write; absent today, so the plain version plays). NEUTRAL SKELETON: nothing about either man's private life or manner is invented here; the author and ChatGPT supply the personal detail. If he wins, he comes for the handover folder himself: he says so on the telephone only in the warm version, and the visit is the last image of `term-epilogue` in both.
 
 `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas']` The telephone rings before the commission has finished reading. The switchboard says it is Lucas Belzens.
 
