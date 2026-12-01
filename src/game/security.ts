@@ -8,6 +8,7 @@
 // case lists (7.2), the strike meter's war term.
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
+import { PROJECT_SLOTS } from '../core/control';
 
 export const SECURITY_TUNING = {
   war: {
@@ -57,7 +58,7 @@ function warTurn(state: GameState): void {
   // boats and landings are shut every other turn
   f['export_disrupted.ibira'] = since % 2 === 0;
   f.cartel_war_disruption = true;
-  const building = [1, 2].some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']);
+  const building = PROJECT_SLOTS.some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']);
   if (building) {
     const paid = Math.min(W.escort, Math.max(0, state.resources.FC));
     state.resources.FC -= paid;

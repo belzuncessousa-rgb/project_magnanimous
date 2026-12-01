@@ -12,6 +12,20 @@ import { TUNING, clamp } from './tuning';
 import type { GameState, Region } from './types';
 
 export type Form = 'state' | 'mixed' | 'private';
+
+/**
+ * The slots a Great Project can stand in. Slots 1 and 2 are the two rounds (selected at 1.3 and 5.3, signed in
+ * `term-award-<round>-<id>`). Slots 3 and 4 are the extra order of each round (author's direction D4: a min-max player
+ * may take more than one Great Project per round when money is left, even at the cost of ministry projects): one more
+ * work order per round, offered only while the Treasury holds its whole price and paid in full from cash, whoever
+ * runs it afterwards (`p3-project-incident` at 4.1 for slot 3, `term-project-works-second` at 6.3 for slot 4). An extra
+ * order is signed in one act, so it has no selection or hold flags: `project<slot>_awarded`, `control.project<slot>`,
+ * `project<slot>_due` and `project<slot>_operating` only. Every per-project rule loops over these slots.
+ */
+export const PROJECT_SLOTS = [1, 2, 3, 4] as const;
+export const EXTRA_SLOTS = [3, 4] as const;
+/** The round whose prices and works pace a slot uses: the extra order of a round is priced like that round. */
+export const slotRound = (slot: number): number => (slot > 2 ? slot - 2 : slot);
 const FORMS: readonly string[] = ['state', 'mixed', 'private'];
 
 export function controlOf(state: GameState, thing: string): Form | undefined {
@@ -84,7 +98,7 @@ export function serviceColLevel(state: GameState, ministry: string, region: Regi
 export function privateShare(state: GameState): number {
   const C = TUNING.control, f = state.flags;
   let share = C.privateBaseline;
-  for (const round of [1, 2]) {
+  for (const round of PROJECT_SLOTS) {
     const form = projectForm(state, round);
     if (form) share += C.share.project[form] ?? 0;
   }
@@ -136,7 +150,7 @@ export function projectIncomePerTurn(project: number, form: Form | undefined): n
 /** Operating income this turn from every Great Project already operating. */
 export function projectIncome(state: GameState): number {
   let income = 0;
-  for (const round of [1, 2]) income += projectIncomePerTurn(Number(state.flags['project' + round + '_operating']), projectForm(state, round));
+  for (const round of PROJECT_SLOTS) income += projectIncomePerTurn(Number(state.flags['project' + round + '_operating']), projectForm(state, round));
   return income;
 }
 

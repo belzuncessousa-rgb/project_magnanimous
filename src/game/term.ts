@@ -2,7 +2,7 @@ import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, candidateOf, candidateWo
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
-import { projectFactor, serviceColLevel } from '../core/control';
+import { EXTRA_SLOTS, PROJECT_SLOTS, projectFactor, serviceColLevel, slotRound } from '../core/control';
 import { applyEffects, applyEffect } from '../core/effects';
 import { domesticRegions } from '../core/query';
 import { TUNING } from '../core/tuning';
@@ -292,19 +292,30 @@ export function initializeTerm(state: GameState): void {
   }
 }
 
+/** Turns the works of the project awarded in this slot take: three in round 1 and one in the smaller round 2, moved by the builder. */
+function worksTurns(state: GameState, slot: number): number {
+  const base = slotRound(slot) === 1 ? 3 : 1;
+  // The mine reads its own table (great-projects dossier, defect 5): the scene says the Zharani partner builds the
+  // road fast and the Arennian firm is slower to negotiate, so 3 is a turn faster there and 2 a turn slower.
+  const mine = state.flags['project' + slot + '_awarded'] === 1;
+  const builder = Number(state.flags.contractor);
+  const pace = mine ? (builder === 2 ? 1 : builder === 1 || builder === 3 ? -1 : 0) : builder === 1 ? -1 : builder === 3 ? 1 : 0;
+  return Math.max(1, base + pace);
+}
+
 export function recordTermDecision(state: GameState, id: string): void {
   const award = /^term-award-(1|2)-\d+$/.exec(id);
   if (award && state.flags['project' + award[1] + '_awarded']) {
     // works take three turns in round 1 and one in the smaller round 2. Two independent levers set the pace: the
     // contractor (national consortium = 1 turn faster, open tender = 1 slower) and the Great Project works office, a
     // Planning programme (1 faster, applied in advanceTermRecords). project_progress counts funded works every turn, so it is a story flag, not a pace signal.
-    const base = award[1] === '1' ? 3 : 1;
-    // The mine reads its own table (great-projects dossier, defect 5): the scene says the Zharani partner builds the
-    // road fast and the Arennian firm is slower to negotiate, so 3 is a turn faster there and 2 a turn slower.
-    const mine = state.flags['project' + award[1] + '_awarded'] === 1;
-    const builder = Number(state.flags.contractor);
-    const pace = mine ? (builder === 2 ? 1 : builder === 1 || builder === 3 ? -1 : 0) : builder === 1 ? -1 : builder === 3 ? 1 : 0;
-    state.flags['project' + award[1] + '_due'] = state.turnIndex + Math.max(1, base + pace);
+    state.flags['project' + award[1] + '_due'] = state.turnIndex + worksTurns(state, Number(award[1]));
+  }
+  // an extra order (slots 3 and 4, core/control.ts PROJECT_SLOTS) is signed inside another meeting: its works start
+  // the moment the flag is written, at the pace of its round
+  for (const slot of EXTRA_SLOTS) {
+    const key = 'project' + slot;
+    if (state.flags[key + '_awarded'] && state.flags[key + '_due'] === undefined) state.flags[key + '_due'] = state.turnIndex + worksTurns(state, slot);
   }
   if ((id === 'term-award-1-4' || id === 'term-award-2-4') &&
       state.flags.rail_equipment_loan_signed && !state.flags.rail_equipment_loan_drawn &&
@@ -524,7 +535,7 @@ export function advanceTermRecords(state: GameState): void {
   }
   constitutionChapterEffects(state);
   if (flags.project_inspection_requested) {
-    for (const round of [1, 2]) {
+    for (const round of PROJECT_SLOTS) {
       if (flags['project' + round + '_awarded'] && !flags['project' + round + '_operating']) {
         flags['project' + round + '_inspection'] = state.turnIndex;
       }
@@ -532,7 +543,7 @@ export function advanceTermRecords(state: GameState): void {
     delete flags.project_inspection_requested;
   }
   const sites = [null, 'ibira', 'tekoku', 'mognagna', 'tapira', 'ibira', 'ibicui'];
-  for (const round of [1, 2]) {
+  for (const round of PROJECT_SLOTS) {
     const project = 'project' + round;
     // pace: the Great Project works office (a Planning programme, initiative.great_project_works) opens an awarded
     // project one turn early; a cut Planning total pauses the works. The Planning tier itself no longer sets the pace.
@@ -572,7 +583,7 @@ export const PROJECT_UPKEEP: Record<number, number> = { 1: 2, 2: 1, 3: 1, 4: 2, 
 export function chargeProjectUpkeep(state: GameState): void {
   let due = 0;
   // the operator carries the upkeep: all of it under a state company, none of it under a concession
-  for (const round of [1, 2]) due += (PROJECT_UPKEEP[Number(state.flags['project' + round + '_operating'])] ?? 0) * projectFactor(state, round, 'upkeepShare');
+  for (const round of PROJECT_SLOTS) due += (PROJECT_UPKEEP[Number(state.flags['project' + round + '_operating'])] ?? 0) * projectFactor(state, round, 'upkeepShare');
   if (due <= 0) return;
   state.flags['projects.upkeep_total'] = Number(state.flags['projects.upkeep_total'] ?? 0) + due;
   chargeObligation(state, due, 'projects');

@@ -1,5 +1,6 @@
 // Lara's course, the tone of "the voice", the per-project state and the skip routes of chapter 3.
 // Small derived values the scenes read. None of them is shown to the player.
+import { EXTRA_SLOTS } from '../core/control';
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
 
@@ -97,11 +98,13 @@ export function syncProjectStates(state: GameState): void {
     const selected = Number(f[selection] ?? 0);
     if (selected >= 1 && selected <= 6) states[selected] = f[round + '_held'] ? 'held' : 'selected';
   }
-  for (const [, round] of rounds) {
+  // the extra order of each round (core/control.ts PROJECT_SLOTS) has no selection: it enters as awarded
+  const slots = [...rounds.map(([, round]) => round), ...EXTRA_SLOTS.map(slot => 'project' + slot)];
+  for (const round of slots) {
     const awarded = Number(f[round + '_awarded'] ?? 0);
     if (awarded >= 1 && awarded <= 6) states[awarded] = 'awarded';
   }
-  for (const [, round] of rounds) {
+  for (const round of slots) {
     const operating = Number(f[round + '_operating'] ?? 0);
     if (operating >= 1 && operating <= 6) states[operating] = 'operating';
   }
