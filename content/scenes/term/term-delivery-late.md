@@ -26,6 +26,14 @@ turn: 3
 
 > `[if: flag.project2_awarded && !flag.project2_operating]` **Tobias Marne:** "We have a signed order and a work schedule. The next office can give an opening date when the operator clears the first phase."
 
+⚙️ Two lines added in the revision pass (Claude, review round 2 B46 and the extra order of each round): the weeks lost when the second works were stopped at 6.3 (`project_delayed_r2`), and a work order signed beside a round's own (`project3_awarded`, `project4_awarded`).
+
+> `[if: flag.project_delayed_r2 && flag.project2_awarded]` **Tobias Marne:** "The second works lost weeks to the stop you ordered in the winter. I am not complaining. It is why the date on this page is later than the one I gave you."
+
+> `[if: (flag.project3_awarded && flag.project3_operating) || (flag.project4_awarded && flag.project4_operating)]` **Tobias Marne:** "The extra order is open as well. The Treasury paid for all of it, and it shows in what the ministries did not get."
+
+> `[if: (flag.project3_awarded && !flag.project3_operating) || (flag.project4_awarded && !flag.project4_operating)]` **Tobias Marne:** "The extra order is paid for and half built. The next office opens it."
+
 > `[if: flag.great_project2 && !flag.project2_awarded]` **Tobias Marne:** "The appraisal is here. It still needs an award decision before the site can order any work."
 
 > `[if: flag.taua_second_scope == 'hearing']` **Tobias Marne:** "The order stayed unsigned. The title office has the third landing's request for a hearing."

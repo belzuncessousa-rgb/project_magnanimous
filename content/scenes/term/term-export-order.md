@@ -4,7 +4,7 @@ title: "The Loading Schedule"
 kind: briefing
 location: capital
 required: false
-when: "((flag.project1_operating == 4 || flag.project2_operating == 4) && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow') && !flag.rail_export_order) || ((flag.project1_operating == 1 || flag.project2_operating == 1) && !flag.ore_offtake) || ((flag.project1_operating == 1 || flag.project2_operating == 1) && (flag.project1_operating == 4 || flag.project2_operating == 4) && !flag.ore_on_rail) || ((flag.project1_operating == 3 || flag.project2_operating == 3) && (flag.project1_operating == 4 || flag.project2_operating == 4) && done.p2-sadrah && !flag.zharan_trade)"
+when: "((flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow') && !flag.rail_export_order) || ((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !flag.ore_offtake) || ((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && !flag.ore_on_rail) || ((flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && done.p2-sadrah && !flag.zharan_trade)"
 background: president-office
 portraits: [aroun, marne, pryce, sadrah]
 ---
@@ -14,7 +14,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## opening
 
-`[if: (flag.project1_operating == 4 || flag.project2_operating == 4) && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow') && !flag.rail_export_order]` `→ rail`
+`[if: (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow') && !flag.rail_export_order]` `→ rail`
 
 → ore-gate
 
@@ -37,7 +37,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## ore-gate
 
-`[if: (flag.project1_operating == 1 || flag.project2_operating == 1) && !flag.ore_offtake]` `→ ore`
+`[if: (flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !flag.ore_offtake]` `→ ore`
 
 → ore-rail-gate
 
@@ -64,13 +64,13 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## ore-rail-gate
 
-`[if: (flag.project1_operating == 1 || flag.project2_operating == 1) && (flag.project1_operating == 4 || flag.project2_operating == 4) && !flag.ore_on_rail]` `→ ore-rail`
+`[if: (flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && !flag.ore_on_rail]` `→ ore-rail`
 
 → water-rail-gate
 
 ## ore-rail | Ore on the Railway
 
-⚙️ Mine and railway both open (great-projects combo 1+4). Ibira's ore can go down the river as it does, or by road to the railhead at Tapira and by rail to Katanaí, which is faster and takes it off the cartels' river. It needs the morning slots, which the cooperatives use. Marne wants it; the cooperatives' representative is the same grower the President met in Tapira. `ore_on_rail` = rail / river. Deferred: the passive bonus of the pair in the engine; here the choice moves infrastructure and Tapira's mood only.
+⚙️ Mine and railway both open (great-projects combo 1+4). Ibira's ore can go down the river as it does, or by road to the railhead at Tapira and by rail to Katanaí, which is faster and takes it off the cartels' river. It needs the morning slots, which the cooperatives use. Marne wants it; the cooperatives' representative is the same grower the President met in Tapira. `ore_on_rail` = rail / river. Engine (review round 2 B41, the one combination between output projects): with the ore on the railway Ibira ships more and the cartels' share on the river is no longer taken from it (src/game/exports.ts `oreOnRail`), which is what Marne's two lines promise; the cooperatives' lost mornings are the price. The gates read `project.<id>` beside the round flags so that a mine or a railway opened as an extra order reaches this desk.
 
 > **Tobias Marne:** "With the mine and the line both open, the ore need not use the river at all. Road to the railhead, rail to the port. Two days instead of nine. It needs loading slots in the morning."
 
@@ -83,7 +83,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## water-rail-gate
 
-`[if: (flag.project1_operating == 3 || flag.project2_operating == 3) && (flag.project1_operating == 4 || flag.project2_operating == 4) && done.p2-sadrah && !flag.zharan_trade]` `→ water-rail`
+`[if: (flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && done.p2-sadrah && !flag.zharan_trade]` `→ water-rail`
 
 → END
 

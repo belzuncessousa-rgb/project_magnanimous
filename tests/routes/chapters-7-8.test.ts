@@ -155,9 +155,12 @@ const faceSetup = (seed: number) => startAt(7, 1, FACES[seed % FACES.length]!, g
   game.state.resources.FC = seed % 3 === 0 ? 40 : 400;
   if (seed % 5 === 0) game.state.actors.pm!.base.loyalty -= 8;
   if (seed % 4 === 0) game.state.actors.cartels!.capacity = 35;
+  // the Front's service agreement of 4.2 on every other walk: the endorsement (8.2) needs it or the 7.1 call to Muul, and
+  // few random walks are still campaigning at 8.2, so the call alone left that scene to chance (revision pass)
+  if (seed % 2 === 1) game.state.flags.fff_negotiating_relationship = true;
 });
 
-const SEEDS = Array.from({ length: 180 }, (_, i) => i);
+const SEEDS = Array.from({ length: 240 }, (_, i) => i);
 let walks: Walk[] | undefined;
 const allWalks = () => (walks ??= SEEDS.map(seed => soundWalk(seed, 8, faceSetup(seed))));
 let shared: Walk[] | undefined;
@@ -185,7 +188,7 @@ const SECTIONS = [
 ];
 
 describe('Chapters 7 and 8: every branch reaches an exit', () => {
-  it('a hundred and eighty random walks from 7.1 finish every scene they open, with no runner warning', () => {
+  it('two hundred and forty random walks from 7.1 finish every scene they open, with no runner warning', () => {
     for (const walk of allWalks()) expect(walk.warnings).toEqual([]);
   });
 

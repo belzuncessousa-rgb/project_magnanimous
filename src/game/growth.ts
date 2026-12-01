@@ -17,7 +17,7 @@
 // and a Great Project's own terms by its operating form (state company lowest, concession highest).
 // The staged export channel (exports.ts) adds on top. Growth from tax cuts, borrowing and concession exports is
 // "extractive": it does not reach ordinary households evenly, so it costs living conditions in proportion.
-import { growthAmplifier, projectFactor } from '../core/control';
+import { PROJECT_SLOTS, growthAmplifier, projectFactor } from '../core/control';
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
 
@@ -124,7 +124,7 @@ export function nationalGrowth(state: GameState): { rate: number; extractive: nu
   parts.confidence = Math.max(-G.confidenceCap, Math.min(G.confidenceCap, felt * G.confidence));
   const since = f.tax_reformed === 2 && typeof f.tax_reform_turn === 'number' ? state.turnIndex - f.tax_reform_turn : 0;
   parts.reform = Math.min(G.reformCap, Math.max(0, since) * G.reformStep) * (f['vote.tax_reform'] === 'watered' ? 0.5 : 1);
-  const building = [1, 2].some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']) && f['budget.planning'] !== 'cut';
+  const building = PROJECT_SLOTS.some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']) && f['budget.planning'] !== 'cut';
   parts.construction = building ? G.projectConstruction : 0;
   // crises: shock on the turn the flag first appears, then a drag
   let crisis = 0;
@@ -152,7 +152,7 @@ export function growthTurn(state: GameState): void {
   const amplifier = growthAmplifier(state);
   const localBonus: Record<string, number> = {};
   let spillover = 0;
-  for (const round of [1, 2]) {
+  for (const round of PROJECT_SLOTS) {
     const pid = Number(f['project' + round + '_operating']);
     const site = SITES[pid], p = G.projects[pid];
     const form = projectFactor(state, round, 'growth');

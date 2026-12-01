@@ -12,7 +12,7 @@
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
 import { exportYieldFactor } from './security';
-import { projectFactor } from '../core/control';
+import { PROJECT_SLOTS, projectFactor } from '../core/control';
 
 export const EXPORT_TUNING = {
   /** projects whose operation gives a region export capacity, by project id */
@@ -25,12 +25,22 @@ export const EXPORT_TUNING = {
   /** per-turn national cost while concession terms are retained */
   concessionCol: -0.4,
   concessionApproval: -0.5,
+  /** The mine with the railway (review round 2 B41; the one combination between output projects): with both operating
+   *  and the ore sent by rail (`ore_on_rail == 'rail'`, decided at the buyers' desk, where Marne says "two days instead
+   *  of nine"), Ibira ships this much more, and the cartels' share on the river is not taken from it. */
+  oreOnRail: 1.15,
 } as const;
+
+/** The ore of an operating mine travels on an operating railway: off the river, and faster. */
+export function oreTravelsByRail(state: GameState): boolean {
+  const open = (id: number) => PROJECT_SLOTS.some(slot => Number(state.flags['project' + slot + '_operating']) === id);
+  return state.flags.ore_on_rail === 'rail' && open(1) && open(4);
+}
 
 /** Regions with export capacity from operating projects. */
 export function exportProducers(state: GameState): string[] {
   const out = new Set<string>();
-  for (const round of [1, 2]) {
+  for (const round of PROJECT_SLOTS) {
     const id = Number(state.flags['project' + round + '_operating']);
     const region = EXPORT_TUNING.capacity[id];
     if (region && state.regions[region]) out.add(region);
@@ -42,7 +52,7 @@ function grow(state: GameState, regionId: string, rate: number): void {
   const r = state.regions[regionId];
   if (!r || state.flags['export_disrupted.' + regionId]) return;
   // the cartels' toll on the upper river takes a share of the yield (security.ts); the project itself never fails
-  rate *= exportYieldFactor(state, regionId);
+  rate *= regionId === 'ibira' && oreTravelsByRail(state) ? EXPORT_TUNING.oreOnRail : exportYieldFactor(state, regionId);
   r.output *= 1 + rate;
   r.base.output *= 1 + rate;
 }
@@ -65,7 +75,7 @@ export function exportTurn(state: GameState): void {
   const concession = agreement === 'concession' && !revised;
   const k = concession ? EXPORT_TUNING.concessionMultiplier : 1;
   // who runs the project decides how much of its capacity is sold (TUNING.control.project.exportYield)
-  const form = (region: string) => Math.max(...[1, 2].filter(round => EXPORT_TUNING.capacity[Number(f['project' + round + '_operating'])] === region).map(round => projectFactor(state, round, 'exportYield')));
+  const form = (region: string) => Math.max(...PROJECT_SLOTS.filter(round => EXPORT_TUNING.capacity[Number(f['project' + round + '_operating'])] === region).map(round => projectFactor(state, round, 'exportYield')));
   for (const region of producers) grow(state, region, EXPORT_TUNING.producerRate * k * form(region));
   const portForm = producers.reduce((sum, region) => sum + form(region), 0) / producers.length;
   if (!producers.some(region => f['export_disrupted.' + region])) grow(state, EXPORT_TUNING.port, EXPORT_TUNING.portRate * k * portForm);

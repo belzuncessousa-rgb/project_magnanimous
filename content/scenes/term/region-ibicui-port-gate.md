@@ -43,7 +43,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 > `[if: flag.marco_stance == 'refused']` **Delegate:** "In May you told Marco the government could not buy every strike off. We remember the sentence. We would like to hear a different one."
 
-> `[if: !flag.marco_arrested]` **Marco Prestes:** "They will sign what they can read, Lara. Put the Sunday shift and the night bus in it, in numbers."
+> `[if: !flag.marco_arrested || flag.marco_released]` **Marco Prestes:** "They will sign what they can read, Lara. Put the Sunday shift and the night bus in it, in numbers."
 
 1. **"Put the settlement into the port's agreement. Both sides sign it here."** `[show if: flag.strike_outcome == 1 || flag.strike_outcome == 4 || !flag.strike_outcome]` `[flag: port_settlement = strike_deal]` `[flag: strike_unresolved = false]` `[flag: ibicui_port_rota = pending]` `[unions opinion +1]` `[business opinion -1]` `[col +1 @ ibicui]` `→ charges`
    ↳ The delegate reads the hours and the scale twice. Sena signs first. Brandt signs for the operators and asks for her copy.
@@ -58,9 +58,9 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 ## charges
 
-`[if: !flag.marco_arrested]` `→ close`
+`[if: !flag.marco_arrested || flag.marco_released]` `→ close`
 
-⚙️ Only after the port was reopened by force. Marco is not in the room: he is one of the forty-one. Salgado, who signs the prosecutor's budget, says what dropping the charges costs her. `strike_amnesty` is read in Marco's kitchen (6.3) and by the Vanguard at the record review.
+⚙️ Only after the port was reopened by force and the forty-one were kept (`marco_released` at the crisis already withdrew the charges and wrote the amnesty; review round 2 B48). Marco is not in the room: he is one of the forty-one. Salgado, who signs the prosecutor's budget, says what dropping the charges costs her. `strike_amnesty` is read in Marco's kitchen (6.3) and by the Vanguard at the record review.
 
 > **Delegate:** "Forty-one of ours are charged with obstructing a road. Marco Prestes is one of them. Nothing gets signed in good faith while that stands."
 

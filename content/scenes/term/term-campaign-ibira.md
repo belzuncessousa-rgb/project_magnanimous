@@ -20,6 +20,10 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > `[if: flag.taua_award_scope == 'yard' && (flag.project1_operating == 1 || flag.project2_operating == 1)]` **Resident:** "The yard is working. The third landing still has its own hearing. We want the next office to keep it on the list."
 
+⚙️ Tuyú's consent at the stop (Claude, review round 2 B44, T24): the full yard signed over two councils (`ibira_consent_breach`, `term-award-1-1`) is said to her face by Iracema Tuyú.
+
+> `[if: flag.ibira_consent_breach]` **Iracema Tuyú:** "You asked what we agreed. Two councils agreed to nothing, and the yard was signed over them. I have come to say that in a room where it is written down."
+
 > `[if: flag.ibira_visitor_trips_confirmed]` **Guide:** "The tourist boat stopped at the town landing. The fishing landing and the protected crossing stayed off the route."
 
 > `[if: flag.ibira_tourism_record == 'route_paused']` **Guide:** "We've sent people the review date for the widened section. The families who booked for that walk can ask the guide office for the updated map."

@@ -187,7 +187,8 @@ function returnAdvance(state: GameState): void {
 function reopenExportOrder(state: GameState): void {
   const f = state.flags;
   if (!state.completedScenes.includes('term-export-order')) return;
-  const open = (id: number) => f.project1_operating === id || f.project2_operating === id;
+  // `project.<id>` (course.ts) covers the extra order of each round as well as the two rounds
+  const open = (id: number) => f.project1_operating === id || f.project2_operating === id || f['project.' + id] === 'operating';
   const buyers = f.rail_equipment_loan_drawn || f.arenza_terms === 'signed' || f.arenza_terms === 'narrow';
   const item = (open(4) && buyers && !f.rail_export_order) || (open(1) && !f.ore_offtake) || (open(1) && open(4) && !f.ore_on_rail)
     || (open(3) && open(4) && state.completedScenes.includes('p2-sadrah') && !f.zharan_trade);
