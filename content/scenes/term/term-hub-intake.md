@@ -34,6 +34,16 @@ The east wing of the old monastery in Atiaiaba has new windows and no furniture 
 
 > `[if: flag.tech_partner != 'federation' && flag.tech_partner != 'zharan']` **Tobias Marne:** "The snag. Half the laboratory is in crates at Katanaí. Customs wants a fee, and the Treasury has not been asked for it."
 
+⚙️ Two earlier answers about the hub come back as things in the building (Claude, review round 2 B42, B46): the share of Tauá's ore reserved for it or sold whole (`hub_ore_share`, the second site at 6.1) and who supplied the machines (`hub_supplier`, the works of 6.3). Marne says them as stock on a floor; no judgement.
+
+> `[if: flag.hub_ore_share == 'reserved']` **Tobias Marne:** "The share of Tauá's ore you reserved is in the store room, in drums. The materials class will start on something dug in this country."
+
+> `[if: flag.hub_ore_share == 'export']` **Tobias Marne:** "The materials class has its first samples. We bought them back from the consortium that bought the ore from us. The students have noticed."
+
+> `[if: flag.hub_supplier == 'federation']` **Tobias Marne:** "The machines from the Federation's approved supplier are the half that arrived. They came with an inspector, who has asked for a desk."
+
+> `[if: flag.hub_supplier == 'tarev']` **Tobias Marne:** "The machines the broker in Tarev found are on the floor already. They came with no papers. Customs has not asked about those, and I have not raised it."
+
 > **Tobias Marne:** "8.0 clears it this week and the full class starts in the rooms we built. Without it we start smaller, in rooms the university lends us."
 
 1. **"Start smaller, in the borrowed rooms."** `[flag: hub_intake = reduced]`

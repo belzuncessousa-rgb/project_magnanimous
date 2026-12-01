@@ -5,7 +5,7 @@ kind: briefing
 location: mognagna
 required: false
 scheduled: true
-when: "flag.first_budget_signed || (!flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum'))"
+when: "flag.first_budget_signed || (!flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')) || (!flag.kaval_resigned && flag.nf_pact == 'curriculum' && flag.curriculum_answer && flag.curriculum_answer != 'kept' && !flag.syllabus_answer)"
 background: president-office
 portraits: [dara, kaval]
 chapter: 7
@@ -25,6 +25,10 @@ turn: 2
 
 > `[if: flag.control.health == 'private' || flag.control.health == 'mixed']` **Owin Dara:** "Since the charge came in, fewer people come in the last week of the month."
 
+⚙️ The lean state at the counter (Claude, review round 2 T20): after the lower-and-simpler tax law Lara cut procurement and payroll (`lean_state`, `institution-tax-notice` at 4.3). Dara, or the acting minister, names where the hours went: the district offices of Mognagna and Ibira. One line; it is the price of that choice said by the person who runs the counters.
+
+> `[if: flag.lean_state == true]` **Owin Dara:** "The payroll cut of two years ago is in this table too. The district offices in Mognagna and Ibira open three days a week now. The requests did not fall by two days."
+
 → schools
 
 ## schools
@@ -42,6 +46,8 @@ turn: 2
 `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && !(flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high'))]` `→ letter`
 
 `[if: !flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')]` `→ curriculum`
+
+`[if: !flag.kaval_resigned && flag.nf_pact == 'curriculum' && flag.curriculum_answer && flag.curriculum_answer != 'kept' && !flag.syllabus_answer]` `→ syllabus`
 
 → record
 
@@ -72,6 +78,25 @@ turn: 2
    ↳ > **Helena Kaval:** "Thank you. They will say you broke your word."
 3. **"It stays as agreed."** `[flag: curriculum_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion +1]` `[if: flag.faith_concession != 'curriculum']` `[+1 IDEN]` `[if: flag.faith_concession == 'curriculum']` `[+1 RELIG]` `[fff opinion +1]`
    ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the hour is worth a ministry."
+
+→ syllabus-gate
+
+## syllabus-gate
+
+`[if: !flag.kaval_resigned && flag.nf_pact == 'curriculum' && flag.curriculum_answer && flag.curriculum_answer != 'kept' && !flag.syllabus_answer]` `→ syllabus`
+
+→ record
+
+## syllabus | The History Syllabus
+
+⚙️ The National Front's history syllabus is put to Kaval even when the timetable question was already answered (Claude, review round 2 B26): the deal with Daur at 6.3 (`nf_pact == 'curriculum'`, `party-nf-terms`) can come after her answer on the family hour, and a voluntary hour does not cover it. Her red line is the classroom: a room after four o'clock is one thing, the chapters of a history book are another. Two answers, the same prices as in the curriculum section; `syllabus_answer` = withdrawn / kept. Daur and the Front answer for a withdrawal through `nf_channel`.
+
+> **Helena Kaval:** "There is a second paper. Senator Daur's office has sent me the chapters of the history syllabus it wants removed. A room after four o'clock is one thing. This is the classroom. Withdraw it, or accept my resignation."
+
+1. **"Withdraw the syllabus. I'll tell Senator Daur myself."** `[flag: syllabus_answer = withdrawn]` `[kaval loyalty +2]` `[-1 IDEN]` `[nf opinion -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]`
+   ↳ > **Helena Kaval:** "Thank you. He will say you broke your word. The children will read the whole book."
+2. **"The syllabus stays as agreed with the Front."** `[flag: syllabus_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[nf opinion +1]` `[+1 IDEN]`
+   ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the chapters are worth a ministry."
 
 → record
 

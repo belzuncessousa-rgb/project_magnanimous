@@ -31,7 +31,13 @@ Marne asks for an urgent meeting at the Ministry of Planning. Salgado is with hi
 
 > **Renata Salgado:** "It's almost certainly the Red Tree. A road through the forest means police on the river. They're sending a message."
 
-1. **"Federal police on the road, as long as it takes."** `[cost: 10 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `[flag: project_progress += 1]` `[flag: road_protected = true]` `[+1 FORCE]`
+⚙️ The forced consent comes back (Claude, review round 2 B44; the note in `term-award-1-1` promises it). When the full yard was signed over the two councils that had refused (`ibira_consent_breach`), Iracema Tuyú's councils have closed the survey road themselves: the crew cannot reach the burned machines without crossing their chain. Must convey that this is the councils and not the Red Tree, and that a police escort now crosses people who said no. Sending the police over the chain costs Ibira; the Ibira stop of the campaign (8.2) reads the same flag.
+
+> `[if: flag.ibira_consent_breach]` **Tobias Marne:** "There is a second thing on that road, and it is not the Red Tree. The two councils that did not sign for the yard have put a chain across the survey track. Iracema Tuyú sent the photograph herself. The crew cannot reach its own machines without crossing it."
+
+> `[if: flag.ibira_consent_breach]` **Renata Salgado:** "If I send police up that road they cross the chain first. I would like that to be your order and not my guess."
+
+1. **"Federal police on the road, as long as it takes."** `[cost: 10 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `[flag: project_progress += 1]` `[flag: road_protected = true]` `[+1 FORCE]` `[if: flag.ibira_consent_breach]` `[approval -3 @ ibira]` `[if: flag.ibira_consent_breach]` `[indigenous opinion -2]`
    ↳ > **Renata Salgado:** "I'll send a unit next week."
 2. **"Pause the road until we have a plan for the river."** `[flag: project_delayed = true]` `[marne loyalty -1]`
    ↳ > **Tobias Marne:** "A pause in the forest means the forest takes the road back. But all right."

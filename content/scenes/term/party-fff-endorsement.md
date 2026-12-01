@@ -23,6 +23,10 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 
 > **Kerner Muul:** "The policy commitments are on the last page. If we agree on those, we can announce the endorsement this afternoon."
 
+⚙️ One line added by the education writer (review round 2 B24; nothing else in this scene was touched): when Kaval's compromise stands (`curriculum_answer == 'voluntary'`), Muul says how the conference counts it, as half a promise. It moves nothing here; the terms themselves belong to the endorsement rules.
+
+> `[if: flag.curriculum_answer == 'voluntary']` **Kerner Muul:** "The conference also asked me to say this. Pastor Baal was promised an hour in the classroom and was given a room after four o'clock. We count that as half a promise kept. It is why the last page is as long as it is."
+
 > **Kerner Muul:** "The conference approved asking you to submit a two-unit appropriation for municipal meal centres. Eligibility would be open to centres that admit anyone and file a monthly register of meals served."
 
 1. **"Accept the endorsement on the written terms."** `-> announcement`

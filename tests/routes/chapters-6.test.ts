@@ -873,7 +873,10 @@ describe('6.3: Daur, the second works, Arenza, Strawberry', () => {
       const game = gameAt(6, 3, { project2_awarded: project, 'control.project2': 'mixed' });
       expect(offered(game, 'term-project-works-second')).toBe(true);
       const cautious = play(game, 'term-project-works-second');
-      expect(cautious.choices).toHaveLength(1);
+      // one answer to the incident, then Marne's extra order, which the first answer declines (the Treasury holds 200 here)
+      expect(cautious.choices).toHaveLength(2);
+      expect(cautious.choices[1]).toMatch(/keep the rest in the treasury/i);
+      expect(game.state.flags.project4_awarded).toBeUndefined();
       expect(game.state.flags.project_delayed_r2, String(project)).toBe(true);
       expect(game.state.flags.corruption).toBeUndefined();
     }

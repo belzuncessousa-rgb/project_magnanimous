@@ -157,7 +157,7 @@ const faceSetup = (seed: number) => startAt(7, 1, FACES[seed % FACES.length]!, g
   if (seed % 4 === 0) game.state.actors.cartels!.capacity = 35;
 });
 
-const SEEDS = Array.from({ length: 180 }, (_, i) => i);
+const SEEDS = Array.from({ length: 240 }, (_, i) => i);
 let walks: Walk[] | undefined;
 const allWalks = () => (walks ??= SEEDS.map(seed => soundWalk(seed, 8, faceSetup(seed))));
 let shared: Walk[] | undefined;
@@ -185,7 +185,7 @@ const SECTIONS = [
 ];
 
 describe('Chapters 7 and 8: every branch reaches an exit', () => {
-  it('a hundred and eighty random walks from 7.1 finish every scene they open, with no runner warning', () => {
+  it('two hundred and forty random walks from 7.1 finish every scene they open, with no runner warning', () => {
     for (const walk of allWalks()) expect(walk.warnings).toEqual([]);
   });
 

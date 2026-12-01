@@ -40,6 +40,18 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
+⚙️ The cisterns' keys at the stop (Claude, review round 2 B45, T24): whoever was given the keys of the water system at the second site (`water_keys`, 6.1 or the works of 6.3) speaks. The well-keeper for the municipalities, a resident for the state utility, the estate's agent for the estates. One line.
+
+> `[if: flag.water_keys == 'municipal']` **Well-keeper:** "I hold the key to the cistern at the crossing. I was trained for it in the spring. I open it at six and I write down who came."
+
+> `[if: flag.water_keys == 'state']` **Resident:** "The state utility holds the cistern keys. When it is locked we telephone the number on the door. Sometimes somebody comes."
+
+> `[if: flag.water_keys == 'estates']` **Estate's agent:** "The estate keeps the cisterns in order, Madam President, as it kept the trucks. Anyone may draw water. They need only ask at the house."
+
+⚙️ The voluntary hour at the stop (Claude, review round 2 B24): Kaval's compromise at 6.2 or 7.2 (`curriculum_answer == 'voluntary'`) is seen where it is used.
+
+> `[if: flag.curriculum_answer == 'voluntary']` **Teacher:** "The family hour is at four, in a room we lend. Eleven children stay for it. The pastor tells the parents he was promised the classroom."
+
 > `[if: flag.families_visit == true]` **Resident:** "Rosa Delmar told the whole parish that you came yourself."
 
 > `[if: flag.files_next_term]` **Resident:** "Rosa Delmar has your letter about the next term pinned up in the cooperative, beside the last president's."

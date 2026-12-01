@@ -386,17 +386,23 @@ turn: 3
 
 `[if: flag.occupation == 'left' || (flag.coronel_pact && !flag.occupation)]` Forty families are still camped on a corner of an estate in Mognagna. The Governor has the file.
 
-`[if: flag.project1_operating == 1 || flag.project2_operating == 1]` The mine in Ibira is working, and the yard beside it hires from the river towns.
+`[if: flag.water_keys == 'municipal']` In Mognagna the cisterns are opened each morning by well-keepers the municipalities trained.
 
-`[if: flag.project1_operating == 2 || flag.project2_operating == 2]` The hub in Atiaiaba has students in it.
+`[if: flag.water_keys == 'state']` In Mognagna the state utility holds the keys to the cisterns.
 
-`[if: flag.project1_operating == 3 || flag.project2_operating == 3]` Water reaches villages in Mognagna that used to wait for a truck.
+`[if: flag.water_keys == 'estates']` In Mognagna the keys to the cisterns hang in the estates' houses.
 
-`[if: flag.project1_operating == 4 || flag.project2_operating == 4]` Trains run from Tapira to the port on a published timetable.
+`[if: flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating']` The mine in Ibira is working, and the yard beside it hires from the river towns.
 
-`[if: flag.project1_operating == 5 || flag.project2_operating == 5]` The boats on the Ibira river keep a timetable.
+`[if: flag.project1_operating == 2 || flag.project2_operating == 2 || flag.project.2 == 'operating']` The hub in Atiaiaba has students in it.
 
-`[if: flag.project1_operating == 6 || flag.project2_operating == 6]` The first streets of Vila Tamarin are connected to the sewer.
+`[if: flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating']` Water reaches villages in Mognagna that used to wait for a truck.
+
+`[if: flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating']` Trains run from Tapira to the port on a published timetable.
+
+`[if: flag.project1_operating == 5 || flag.project2_operating == 5 || flag.project.5 == 'operating']` The boats on the Ibira river keep a timetable.
+
+`[if: flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project.6 == 'operating']` The first streets of Vila Tamarin are connected to the sewer.
 
 `[if: flag.record.economy_direction == 'state']` More of the economy is in public hands than four years ago, and those who have most pay more of the bill.
 
@@ -458,7 +464,27 @@ turn: 3
 
 `[if: flag.kaval_resigned]` Helena Kaval left the cabinet before the end.
 
-`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && flag.initiative.basic_education]` There are teachers in classrooms that had none, and most of them have asked to stay.
+`[if: flag.initiative.basic_education]` There are teachers in classrooms that had none, and most of them have asked to stay.
+
+`[if: flag.grad_student == 'come_back' && flag.hub_intake]` The physics student you told to go and come back is in the hub's first class.
+
+`[if: flag.grad_student == 'come_back' && !flag.hub_intake]` The physics student you told to go and come back has not come back.
+
+`[if: flag.grad_student == 'asked_stay' && (flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The physics student you asked to stay left with Strawberry's engineers.
+
+`[if: flag.grad_student == 'asked_stay' && !(flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The physics student you asked to stay is still in Atiaiaba.
+
+`[if: flag.curriculum_answer == 'voluntary']` A family hour is held after four o'clock in rooms the schools lend. Helena Kaval kept her timetable, and Pastor Baal says he was promised more.
+
+`[if: flag.syllabus_answer == 'kept']` A party chose the chapters of the history syllabus, and a minister left over it.
+
+`[if: flag.veldmoor_terms == 'academy']` Two rooms at the university in Atiaiaba have the Veldmoor Academy's name on the door, and its rules on the wall.
+
+`[if: flag.veldmoor_terms == 'places']` Kunasaian researchers hold places at the Veldmoor Academy. Some have written that they mean to come home.
+
+`[if: flag.market_access_reply == 'legislate' || flag.market_access_reply == 'original']` The handset pilot with the Federation is before the Senate.
+
+`[if: flag.market_access_reply == 'close']` The handset talks with the Federation were closed.
 
 `[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education]` The schools ran as before. The vacant posts are still vacant.
 
@@ -483,6 +509,10 @@ turn: 3
 `[if: flag.cv_price == 'warned' || flag.marco_bond == 'broken']` Marco Prestes spoke for another candidate.
 
 `[if: flag.cv_price != 'signed' && flag.cv_price != 'warned' && flag.marco_bond != 'broken' && !flag.marco_on_stage]` Marco Prestes voted and did not say for whom.
+
+`[if: flag.candidate == 'cp' && !((flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held')]` The Workers' Confederation printed the Movement's candidate on its posters.
+
+`[if: flag.candidate == 'cp' && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held']` The Workers' Confederation printed no name on its posters.
 
 `[if: flag.amanda_status == 'witness']` Amanda Troes kept every notebook. She has said she will give them to whoever has a right to ask.
 
