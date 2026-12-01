@@ -923,6 +923,17 @@
     "text": "Governor Porper has sent the state's own water trucks to twenty of the forty dry towns. The other twenty are on a list. On the radio he said the federal government had told him to use his own funds first, and that these were his own funds."
   },
   {
+    "id": "m41-port-season",
+    "chapter": 4,
+    "turn": 1,
+    "location": "katanai",
+    "kind": "reaction",
+    "title": "Sena at the port gate",
+    "note": "3.1 p3-marco, a palliative taken (strike_palliatives) and no port agreement yet: the warning comes from a person two turns before the lever runs out (course.ts leverTurns). Answered at the port table (4.2 to 4.3).",
+    "when": "flag.strike_palliatives && !(flag.port_settlement)",
+    "text": "Dorival Sena of the National Workers' Confederation spoke to the morning shift at the main gate in Katanaí. He told them that what the Treasury paid for in May ends this season, and that the wage has not moved. He said he had asked the palace for a date at the port and was still waiting for one."
+  },
+  {
     "id": "m41-families-study",
     "chapter": 4,
     "turn": 1,

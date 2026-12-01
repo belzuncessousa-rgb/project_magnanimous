@@ -480,17 +480,21 @@ describe('4.2 The port table', () => {
   });
   const firedAt = (trace: ReturnType<typeof runRoute>) => playedAt(trace, 'p3-crisis-strikes');
 
-  it('a lever of 3.1 holds for four turns: it runs out during 4.2', () => {
-    expect(COURSE_TUNING.leverTurns).toBe(4);
+  it('a lever of 3.1 holds for five turns: the table opens at 4.2 and the lever runs out during 4.3', () => {
+    expect(COURSE_TUNING.leverTurns).toBe(5);
     const game = startOf('4.2', kitchen(/temporary housing/i, 'skip'));
-    expect(Number(flagsOf(game).strike_palliatives_until)).toBe(game.state.turnIndex);
+    expect(Number(flagsOf(game).strike_palliatives_until)).toBe(game.state.turnIndex + 1);
     expect(available(game, 'region-ibicui-port-gate')).toBe(true);
+    // the warning comes from a person two turns before the expiry (labour review, round 2, T4)
+    const note = content.popups.find(r => r.id === 'm41-port-season')!;
+    expect(note.text).toMatch(/Dorival Sena.*ends this season/);
   });
 
   it('a president who stays away from the table sees the port stop, and the table reopens for the strike', () => {
-    const away = runRoute({ ...kitchen(/temporary housing/i, 'skip'), until: 4.3 });
+    const away = runRoute({ ...kitchen(/temporary housing/i, 'skip'), until: 5.2 });
     expect(flagsOf(away.game).crisis_strikes).toBe(true);
-    expect(firedAt(away)).toBe('4.3');
+    // the lever runs out at the end of 4.3; one crisis a turn, so on this route the port stops a turn after the impasse
+    expect(['5.1', '5.2']).toContain(firedAt(away));
     // every strike has a scene that settles it: the turn after the crisis the strike face is on the map
     expect(available(away.game, 'region-ibicui-port-gate')).toBe(true);
     const r = play(away.game, 'region-ibicui-port-gate');
@@ -537,11 +541,12 @@ describe('4.2 The port table', () => {
   });
 
   it('keeping the existing agreement does not hold: the port stops and the same table settles it', () => {
-    const trace = runRoute({ ...kitchen(/temporary housing/i, [/existing agreement stands/i, /put the settlement into the port's agreement/i]), until: 5.1 });
+    const trace = runRoute({ ...kitchen(/temporary housing/i, [/existing agreement stands/i, /put the settlement into the port's agreement/i]), until: 5.3 });
     const f = flagsOf(trace.game);
-    expect(firedAt(trace)).toBe('4.3');
+    expect(['5.1', '5.2']).toContain(firedAt(trace));
     expect(f.port_table_reopened).toBe(true);
-    expect(trace.steps.filter(s => s.scene === 'region-ibicui-port-gate').map(s => s.at)).toEqual(['4.2', '5.1']);
+    expect(trace.steps.filter(s => s.scene === 'region-ibicui-port-gate').map(s => s.at)[0]).toBe('4.2');
+    expect(trace.steps.filter(s => s.scene === 'region-ibicui-port-gate')).toHaveLength(2);
     expect(f.port_table_face).toBe('strike');
     expect(f.port_settlement).toBe('strike_deal');
   });
