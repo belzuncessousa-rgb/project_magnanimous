@@ -245,6 +245,8 @@ Given by the author after the package stage. It governs all scene work from here
    - **Welfare state**: strongly democratic, with wealth well distributed.
 8. **Corruption** has two valid, non-exclusive roads: for personal enrichment, and as a tool to get her politics implemented.
 
+9. **The curve of the term (author, same day).** Compass-moving decisions belong mostly to chapters 1 to 5. Chapters 6 to 8 are progressively about tying the last threads and seeing the fruits of earlier decisions, not about changing direction: chapter 6 still decides a few things (the final allocation, the bills that come due), chapter 7 mostly shows results and closes open questions, and chapter 8 is about preparing the next term, and the epilogue while no second term exists. So the coverage target is a taper, not an even spread: the gap to fill is chapters 4 and 5 and the thin axes, and a late scene earns its place by paying something off, naming a consequence or setting up what follows.
+
 Consequences for the build: the election and compass stage implements point 4 per axis (today the states drift only on living conditions, toward Lara or toward the best-fitting rival); the scene stage applies points 1, 2, 5, 6 and 7; a coverage table by axis and chapter is regenerated after each scene batch and kept in `docs/story/arcs/_COMPASS-COVERAGE.md`.
 
 ## E. Build order
