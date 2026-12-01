@@ -22,9 +22,11 @@ Agreed sequence: skeletons for all eight chapters in this pass; a full revision 
 | 5 | Done, with the four crises that first fire at 5.1 (cartel war, cartel dominance, National Front rally, vigil) |
 | 6 | Done, with the barracks meter, the warning, the coup, the Senate delegation and the acting-minister mechanism |
 | 7–8 | Done, with the record, the removal rule, the forum, the count explained and an epilogue line for every arc |
-| Ambient layer (news and map notes, 3.2 to 8.2) | See "Ambient layer" below |
+| Ambient layer (news and map notes, 3.2 to 8.2) | Done: 220 news items and 120 map notes, five paper slots a turn with one foreign item; details in `_HANDOFF.md` section 2 |
 
 The scene list by chapter, the mechanics in plain words, the measurements, what was left out and the author's open questions are in `_HANDOFF.md`.
+
+Tests at the end of the pass: 69 files, 1068 passing, 1 skipped (the skip predates the pass); build green.
 
 Measured at the end of the pass: GDP over the term quiet +15.5%, state +34.6%, middle +57.1%, market +96.9%, min-max +114.4%; no coherent line in arrears. Election bands unchanged (coherent governments win 15 of 17, careless lose 6 of 9). One tuning step: exports follow who runs the project (`TUNING.control.project.exportYield`).
 
@@ -45,7 +47,7 @@ Measured at the end of the pass: GDP over the term quiet +15.5%, state +34.6%, m
 - Flags written with no reader yet: `fff_deal = donations` (the free favour), `project_delayed_r2`, `public_credit`.
 - Screens and every new scene were type-checked and played by the harness, never opened in the app.
 - `main` (the UI track) and this branch do not merge cleanly (`src/core/turn.ts`, `src/ui/app.ts`, `src/ui/screens.ts` and several docs). That merge is a separate job.
-- Pushing from the cloud session was refused by GitHub (no push access for the session's account); see the note at the end of this file.
+- Pushing from the cloud session was refused by GitHub (no push access for the session's account); the commits were handed to the author as a git bundle (`git fetch <bundle> story/first-term-backbones`, then fast-forward and push).
 
 ## Flags written in chapters 1–3 that later chapters read
 

@@ -42,7 +42,13 @@ Each scene carries `⚙️` designer notes above its blocks: what the block must
 - 7.3: `term-delivery-late` always required, with a "nothing was built" face; the title report resolves the occupation; `term-case` opens from three sources.
 - 8.1–8.3: the nomination with real risk for a market president; the hearing and the removal rule; the forum with the green room and Lucas's charge; NEW `term-other-lectern`; the final address assembled from seven spheres; the count explained state by state; the call on election night; the epilogue with a line for every arc and a safe path for every ending; the archive box.
 
-**Ambient layer (3.2 to 8.2).** See `_STATUS.md` for what the ambient writer delivered; its test is `tests/routes/ambient.test.ts`.
+**Ambient layer (3.2 to 8.2).** 220 news items (`content/news/n32-…` to `n82-…`, untimed crisis editions `nx-…`) and 120 map notes (`m32-…` to `m82-…`, `mx-…` in `content/readables.json`).
+- Every turn has five slots: Ledger, Clarion, Voice, Dispatch (the one foreign item, marked `foreign: true`) and Canopy. Each slot is a chain of variants with complementary gates, so exactly one prints; a few turns add one consequence item.
+- Notes are chosen when a turn starts, so they answer the turn before; news is collected when a turn ends, so it sees that turn's scenes.
+- Crisis editions print in the turn the crisis scene is played. Skipped optional meetings (Arguedas, the cathedral lunch, Strawberry, Pryce, Sadrah, the academy, the Mondrath note, the Ibira visit, Tapira, Tekoku, Arenza, the second reading) each have a carrier.
+- Lucas and Solano appear only doing politics.
+- In news files the designer note is a `# ⚙️ …` comment line inside the front matter; in readables it is the `note` key.
+- `tests/routes/ambient.test.ts` checks every gate against the flags the repository really writes, and that five whole terms show 4 to 8 news items, at least 2 notes and exactly 1 foreign item on every turn from 3.2 to 8.2, nothing twice.
 
 ## 3. The mechanics in plain words
 
@@ -108,7 +114,8 @@ This is the shape the author asked for on 1 December (market about 100%, state a
 - **One lever expires during 4.2.** A president who skips the port table now strikes at the end of 4.2; careless routes strike more than before.
 - **The war is long** (about seven turns with the army) and the palace chain still runs during it.
 - **New names and unnamed faces** introduced by writers: Mayor Aurelio Jatobá of Porto Jari, Elom Durres, the Almeida estate, the Santa Fé landing, the Veldmoor envoy, the workers' delegate, the acting ministers, Lara's father as a speaker without a character entry, Amanda's job offer.
-- **`p2-festival`** sat at 3.3 with text saying July (see `_STATUS.md` for what the ambient pass did about it).
+- **`p2-festival`** stays at 3.3 (8 November); its text now says "this month" instead of the end of July. If the festival belongs in July, move the scene to 3.2.
+- **Ambient layer.** Chapters 7 and 8 news was written before the chapters 7–8 scenes were merged, so it keys on earlier facts and not on `record_focus`, `case_lists`, `creditor_answer`, `families_visit`, `concession_terms` or `fff_endorses`. Turns 2.1, 2.2 and 3.1 are thin. A paper can reach eight items in a strike edition (the target was six). `n81-ledger-ticket-cp` does not say whether Lucas still runs when Lara takes the Capital Party ticket. Invented details to check: the "First Regiment", the bridge over the Arvane, "berth nine", survey counts. The gate chains came from a generator that is not in the repository; when adding a variant to a slot keep its gate complementary to its siblings.
 - **`main` and this branch still do not merge cleanly.** That merge is a separate job.
 
 ## 7. Open questions for the author
@@ -123,7 +130,8 @@ This is the shape the author asked for on 1 December (market about 100%, state a
 8. **Figures invented by writers and unmeasured:** 25.0 for the thirty-year lease, 12.0 and 6.0 at the port table, 6.0 for the concession to Cazal.
 9. **Should "ignore everything" be enough to bring the Front's rally?** Today a quiet government comes close and does not reach it.
 10. **Lucas and Solano.** Every beat of section D3 exists as a neutral skeleton; each carries the note "personal detail: author and ChatGPT". Nothing about their families, pasts or habits was invented. Solano's "forty-four in a hundred" uses the working runoff result.
-11. **Kaval's compromise.** A voluntary hour outside class time keeps her in office; that outcome is a writer's, not the dossier's.
+11. **Three candidates or two.** When Lara runs on the Capital Party ticket, does Lucas still stand? The scenes say no (two candidates); the 8.2 map notes assume three.
+12. **Kaval's compromise.** A voluntary hour outside class time keeps her in office; that outcome is a writer's, not the dossier's.
 
 ## 8. Note for ChatGPT (to paste into `docs/collab/LOG.md` on `main`)
 
