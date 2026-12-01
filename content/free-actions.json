@@ -33,5 +33,14 @@
     "effects": ["[flag: project_inspection_requested = true]"],
     "cooldown": 2,
     "result": "Planning sends the inspection request to the site office."
+  },
+  {
+    "id": "visit_tamarin",
+    "label": "Visit Vila Tamarin",
+    "cost": "1 PT",
+    "when": "flag.mother_visits_promised && chapter >= 3 && chapter <= 7",
+    "effects": ["[flag: celia_visits += 1]", "[approval +0.5 @ ibicui]"],
+    "cooldown": 2,
+    "result": "You spend the afternoon in your mother's kitchen. People on the street see you walk up the hill."
   }
 ]

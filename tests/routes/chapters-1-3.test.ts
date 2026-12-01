@@ -102,6 +102,9 @@ const SKELETONS: Record<string, string[]> = {
   '1.1': ['p1-blue-room', 'p1-panorama'],
   '1.2': ['p1-treasury-briefing', 'p1-health-briefing', 'p1-justice-briefing', 'p1-defense-jaguars'],
   '1.3': ['p1-education-briefing', 'p1-avros-bench', 'p1-planning-briefing', 'p1-tamarin', 'p1-great-project'],
+  '2.1': ['p2-kesht', 'p2-fund-mission'],
+  '2.2': ['personal-family-call'],
+  '2.3': ['term-debt', 'term-mandate-justice'],
 };
 
 describe('Chapters 1 to 3: every branch reaches an exit', () => {
@@ -324,5 +327,166 @@ describe('1.3 Avros, Tamarin, the appraisals', () => {
     const clean = at({ picks: { 'p1-avros-bench': [/what do you want from me/i, /every one is published/i, /i'll tell all of it/i] } }, 1.3).game;
     expect(Number(flagsOf(game).path_corrupt)).toBe(Number(flagsOf(clean).path_corrupt ?? 0) + 2);
     expect(picksOf(at({ picks: { 'p1-avros-bench': [/what do you want from me/i, /every one is published/i] } }, 1.3), 'p1-avros-bench')).toMatch(/published/i);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Chapter 2
+
+const growth = { term_budget: { opp: 'medium-ipi' } };
+
+describe('2.1 The list', () => {
+  const kesht = (blueRoom: RegExp, label: RegExp, extra: Route = {}) => at({
+    ...extra, hear: /you asked us to watch|you said in public|other priorities|postponed/i,
+    picks: { 'p1-blue-room': [/go ahead, livia/i, /thank you both/i, /thank you\. next/i, /understood/i, /thank you, celeste/i, blueRoom], 'p2-kesht': [/here's what we'll do/i, label] },
+  }, 2.1);
+
+  it('must be played, and Kesht reads back the line taken in the Blue Room', () => {
+    const start = at({}, 1.3).game;
+    expect(start.isRequired(start.scene('p2-kesht')!)).toBe(true);
+    expect(heardIn(kesht(/watch them closely, without/i, /arrest all three/i), 'p2-kesht')).toMatch(/you asked us to watch/i);
+    expect(heardIn(kesht(/make it public that we are/i, /arrest all three/i), 'p2-kesht')).toMatch(/you said in public/i);
+    expect(heardIn(kesht(/reduce the pressure for now/i, /arrest all three/i), 'p2-kesht')).toMatch(/postponed/i);
+  });
+
+  it('arrests take capacity from the cartels for good and provoke them', () => {
+    const arrest = kesht(/watch them closely, without/i, /arrest all three/i).game;
+    const move = kesht(/watch them closely, without/i, /move them quietly/i).game;
+    expect(flagsOf(arrest).informants).toBe(1);
+    expect(flagsOf(arrest).cartels_provoked).toBe(true);
+    expect(arrest.state.actors.cartels!.base.capacity).toBeCloseTo(move.state.actors.cartels!.base.capacity - 2, 5);
+    expect(arrest.state.compass.FORCE).toBe(move.state.compass.FORCE + 1);
+  });
+
+  it('leaving them in place has a cost: money now, and Salgado kept out of her own ministry', () => {
+    const use = kesht(/watch them closely, without/i, /leave them in place/i);
+    const move = kesht(/watch them closely, without/i, /move them quietly/i);
+    expect(flagsOf(use.game).informants).toBe(2);
+    expect(use.game.state.actors.salgado!.loyalty).toBeLessThan(move.game.state.actors.salgado!.loyalty);
+    expect(use.steps.find(s => s.scene === 'p2-kesht')!.changes.join()).toMatch(/FC:/);
+    expect(move.steps.find(s => s.scene === 'p2-kesht')!.changes.join()).not.toMatch(/FC:/);
+  });
+
+  it('"do nothing" exists only after "not now" or "reduce the pressure", and is a tacit calm only after the second', () => {
+    expect(picksOf(kesht(/watch them closely, without/i, /do nothing for now/i), 'p2-kesht')).not.toMatch(/do nothing/i);
+    const ignored = kesht(/not now\. we have other priorities/i, /do nothing for now/i).game;
+    expect(flagsOf(ignored).informants).toBe(4);
+    expect(flagsOf(ignored).cartel_accommodation).toBeUndefined();
+    const softened = kesht(/reduce the pressure for now/i, /do nothing for now/i).game;
+    expect(flagsOf(softened).cartel_accommodation).toBe(1);
+  });
+});
+
+describe('2.1 and 2.3 The Fund', () => {
+  const fund = (tone: RegExp) => at({
+    picks: { 'p2-fund-mission': [/i'll give you our position/i, tone], 'term-debt': [/draw on the fund offer/i] },
+    debt: { policy: 2, amount: 400 }, hear: /standard conditions|longer schedule/i,
+  }, 2.3);
+
+  it('a loan carries the conditions of the Fund unless easier terms were asked, and then it is half the size', () => {
+    const plain = fund(/credible plan/i);
+    const eased = fund(/we need easier terms/i);
+    expect(flagsOf(plain.game).fund_conditions).toBe(true);
+    expect(heardIn(plain, 'term-debt')).toMatch(/standard conditions/i);
+    expect(flagsOf(eased.game).fund_conditions).toBeUndefined();
+    expect(heardIn(eased, 'term-debt')).toMatch(/board agreed to the longer schedule/i);
+    const loan = (g: Game) => Number(flagsOf(g).debt_borrowed_amount);
+    expect(loan(eased.game)).toBeGreaterThan(0);
+    expect(loan(eased.game)).toBeLessThanOrEqual(loan(plain.game) / 2 + 1);
+  });
+});
+
+describe('2.2 Sunday call', () => {
+  it('is offered only after the vote, is optional, and writes nothing unless she promises', () => {
+    const before = at({}, 2.1).game;
+    expect(before.isAvailable(before.scene('personal-family-call')!)).toBe(false);
+    expect(before.isRequired(before.scene('personal-family-call')!)).toBe(false);
+    const quiet = at({}, 2.2);
+    expect(quiet.played).toContain('personal-family-call');
+    expect(flagsOf(quiet.game).mother_visits_promised).toBeUndefined();
+    expect(flagsOf(quiet.game).brother_permit).toBeUndefined();
+    const skipped = at({ skip: ['personal-family-call'] }, 2.2);
+    expect(skipped.played).not.toContain('personal-family-call');
+  });
+
+  it('the monthly promise opens the visit on the map from chapter 3; the permit has two answers', () => {
+    const promised = at({ picks: { 'personal-family-call': [/once a month/i, /i'll ask someone to look at it/i] } }, 2.3).game;
+    expect(flagsOf(promised).mother_visits_promised).toBe(true);
+    expect(flagsOf(promised).brother_permit).toBe('asked');
+    expect(promised.state.chapter).toBe(3);
+    expect(promised.freeActions().map(v => v.action.id)).toContain('visit_tamarin');
+    promised.doFreeAction('visit_tamarin');
+    expect(flagsOf(promised).celia_visits).toBe(1);
+    const ordinary = at({ picks: { 'personal-family-call': [/go through the office/i] } }, 2.3).game;
+    expect(flagsOf(ordinary).brother_permit).toBe('ordinary');
+    expect(ordinary.freeActions().map(v => v.action.id)).not.toContain('visit_tamarin');
+    expect(Number(flagsOf(promised).path_corrupt)).toBe(Number(flagsOf(ordinary).path_corrupt ?? 0) + 1);
+  });
+
+  it('Celia repeats what the radio said about the vote', () => {
+    const deferred = at({ picks: { 'term-budget-vote': [/let the existing authority stand/i] }, hear: /the radio said/i }, 2.2);
+    expect(flagsOf(deferred.game).budget_deferred).toBe(true);
+    expect(heardIn(deferred, 'personal-family-call')).toMatch(/didn't vote in the end/i);
+    const voted = at({ deals: growth, hear: /the radio said/i }, 2.2);
+    expect(heardIn(voted, 'personal-family-call')).toMatch(/more room/i);
+  });
+});
+
+describe('2.3 The sittings with the ministers', () => {
+  it('Education: the twenty places in Veldmoor are asked once, and Kaval remembers the class', () => {
+    const route = (label: RegExp): Route => ({
+      deals: growth, budget: { first: { education: 'regular' } }, hear: /first duty was to the children/i,
+      picks: { 'p1-education-briefing': [/my first duty is to the children/i], 'term-mandate-education': [label, /expand basic education/i] },
+    });
+    const accepted = at(route(/accept\. send the twenty/i), 2.3);
+    expect(flagsOf(accepted.game).veldmoor_exchange).toBe('accepted');
+    expect(flagsOf(accepted.game)['initiative.basic_education']).toBe(true);
+    expect(heardIn(accepted, 'term-mandate-education')).toMatch(/first duty was to the children/i);
+    const refused = at(route(/our researchers do their work in kunasai/i), 2.3);
+    expect(flagsOf(refused.game).veldmoor_exchange).toBe('declined');
+    expect(refused.game.state.compass.IDEN).toBe(accepted.game.state.compass.IDEN + 2);
+    expect(flagsOf(at(route(/not this year/i), 2.3).game).veldmoor_exchange).toBe('declined');
+    expect(content.scenes.find(s => s.id === 'term-mandate-education')!.meta.title).toMatch(/Helena Kaval/);
+  });
+
+  const envelope = (january: RegExp, april: RegExp[], extra: Route = {}) => at({
+    ...extra, hear: /the budget has passed|my register says|leaves my ministry where it was/i,
+    picks: { 'p1-justice-briefing': [/and the envelope/i, january], 'term-mandate-justice': april, ...extra.picks },
+  }, 2.3);
+
+  it('Justice: the envelope kept "until the budget" comes back, with or without room at the ministry', () => {
+    const sealed = envelope(/keep it closed until the budget/i, [/keep it sealed for now/i]);
+    expect(sealed.played).toContain('term-mandate-justice');
+    expect(heardIn(sealed, 'term-mandate-justice')).toMatch(/the budget has passed/i);
+    expect(heardIn(sealed, 'term-mandate-justice')).toMatch(/leaves my ministry where it was/i);
+    expect(flagsOf(sealed.game).envelope_sealed_after_budget).toBe(true);
+    expect(flagsOf(sealed.game).avros_envelope).toBe(2);
+    const opened = envelope(/keep it closed until the budget/i, [/open it now/i]);
+    expect(flagsOf(opened.game).avros_envelope).toBe(1);
+    expect(flagsOf(opened.game).envelope_sealed_after_budget).toBeUndefined();
+    expect(Number(flagsOf(sealed.game).path_corrupt)).toBe(Number(flagsOf(opened.game).path_corrupt) + 1);
+    expect(Number(flagsOf(opened.game).path_hold)).toBe(Number(flagsOf(sealed.game).path_hold ?? 0) + 1);
+  });
+
+  it('Justice: an envelope she took is in the register; one she opened in January is not raised again', () => {
+    const taken = envelope(/give it to me/i, []);
+    expect(heardIn(taken, 'term-mandate-justice')).toMatch(/my register says/i);
+    expect(flagsOf(taken.game).envelope_asked).toBe(true);
+    expect(envelope(/open it/i, []).played).not.toContain('term-mandate-justice');
+  });
+
+  it('Justice: the courts open one front, and only the cartel front takes capacity from them', () => {
+    const front = (label: RegExp) => runRoute({
+      deals: growth, budget: { first: { justice: 'regular' } }, until: 3.2,
+      picks: { 'p1-justice-briefing': [/and the envelope/i, /open it/i], 'term-mandate-justice': [/strengthen judicial capacity/i, label] },
+    }).game;
+    const cartels = front(/the cartels/i);
+    const estates = front(/the estates and their titles/i);
+    expect(flagsOf(cartels).judicial_target).toBe(1);
+    expect(flagsOf(estates).judicial_target).toBe(2);
+    expect(flagsOf(cartels)['initiative.judicial']).toBe(true);
+    expect(cartels.state.actors.cartels!.base.capacity).toBeLessThan(estates.state.actors.cartels!.base.capacity - 1);
+    expect(cartels.state.compass.FORCE).toBe(estates.state.compass.FORCE + 1);
+    expect(estates.state.compass.WELF).toBe(cartels.state.compass.WELF + 1);
   });
 });

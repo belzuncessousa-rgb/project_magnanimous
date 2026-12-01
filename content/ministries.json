@@ -6,7 +6,7 @@
       "cut": { "fc_per_turn": 0, "effects": "[voss loyalty -1] [armed_forces opinion -0.5] [voss capacity -3] [armed_forces opinion_rv -0.1] [stability_rv -0.15 @ ibira, tekoku]" },
       "low": { "fc_per_turn": 3, "effects": "[voss loyalty -0.3]" },
       "regular": { "fc_per_turn": 6, "effects": "[voss loyalty +0.3] [armed_forces opinion_rv +0.05] [stability_rv +0.05 @ ibira, tekoku]" },
-      "high": { "fc_per_turn": 10, "effects": "[voss loyalty +0.5] [cartels capacity -2] [stability +0.5 @ ibira] [col -0.3 @ ibira] [mondrath aggressiveness_rv +0.3] [mondrath relation -0.3] [flag: domestic_security = true]" }
+      "high": { "fc_per_turn": 10, "effects": "[voss loyalty +0.5] [cartels capacity_rv -1.5] [stability +0.5 @ ibira] [col -0.3 @ ibira] [mondrath aggressiveness_rv +0.3] [mondrath relation -0.3] [flag: domestic_security = true]" }
     },
     "initiatives": [
       { "id": "ballistics_institute", "name": "Ballistics Institute of Technology",
@@ -14,12 +14,12 @@
         "effects_per_turn": "[education +0.5 @ tekoku] [flag: military_prowess += 0.3]", "once": "[+1 FORCE]" },
       { "id": "border_staff", "name": "Modernise Border Staff",
         "summary": "New boats, posts and equipment for the border units, especially in Ibira.",
-        "effects_per_turn": "[cartels capacity -1] [infrastructure +0.5 @ ibira]", "once": "[+1 FORCE] [+1 IDEN]" }
+        "effects_per_turn": "[cartels capacity_rv -0.7] [infrastructure +0.5 @ ibira]", "once": "[+1 FORCE] [+1 IDEN]" }
     ]
   },
   {
     "id": "justice", "name": "Justice, Interior & Labour", "minister": "Renata Salgado",
-    "note": "GDD Justice page. Judicial Strengthening's target (cartels or landowners) is chosen in p2-budget (flag judicial_target = 1 cartels / 2 landowners); per-turn effects use it. Budget rule R7 (provisional): with a cut total the cartels gain lasting capacity every turn and order slips where they operate (Ibira, the Ibicui peripheries); an increased total takes capacity from them. The cartel stage will refine these.",
+    "note": "GDD Justice page. Judicial Strengthening's target (cartels or landowners) is chosen in term-mandate-justice (flag judicial_target = 1 cartels / 2 landowners; unset counts as the cartels); per-turn effects use it. What the programmes take from the cartels is lasting (capacity_rv, cartels dossier balance notes: -0.7 a turn here and for the border staff, -1.5 for an expanded Defense total). Budget rule R7 (provisional): with a cut total the cartels gain lasting capacity every turn and order slips where they operate (Ibira, the Ibicui peripheries); an increased total takes capacity from them. The cartel stage will refine these.",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[salgado loyalty -1] [salgado capacity -3] [cartels capacity_rv +0.3] [stability_rv -0.1 @ ibira, ibicui]" },
       "low": { "fc_per_turn": 3, "effects": "" },
@@ -28,7 +28,7 @@
     "initiatives": [
       { "id": "judicial", "name": "Judicial Strengthening",
         "summary": "More prosecutors, judges and police in one area: the cartels (Ibira and the city peripheries) or the big landowners (Tapira and Mognagna).",
-        "effects_per_turn": "[cartels capacity -1] [stability +0.3 @ ibira] [col +0.3 @ mognagna]", "once": "[flag: survival_bonus += 1] [landless opinion +1]" },
+        "effects_per_turn": "[if: flag.judicial_target != 2] [cartels capacity_rv -0.7] [stability +0.3 @ ibira] [if: flag.judicial_target == 2] [col +0.3 @ mognagna]", "once": "[flag: survival_bonus += 1] [if: flag.judicial_target == 2] [landless opinion +1]" },
       { "id": "anticorruption", "name": "Anti-Corruption Department",
         "summary": "An autonomous department that investigates public officials. It will look into the Capital Party's links with the cartels and the scheme involving Pelan Avros and OPP members.",
         "effects_per_turn": "[avros suspicion +3] [vando suspicion +3] [cartels suspicion +2]", "once": "[flag: anticorruption_formed = true] [salgado capacity +5] [ca opinion +1] [avros loyalty -2]" },

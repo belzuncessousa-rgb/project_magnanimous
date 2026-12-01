@@ -12,7 +12,7 @@ scheduled: true
 required: false
 ---
 
-⚙️ Chapter 2 opens. The Fund's review mission (Anselm Royce) meets Lara with Fontes before the budget. Informational, with pressure; one choice on the tone of the government's answer. The debt decision itself is in p2-budget.
+⚙️ Chapter 2 opens (chapter question: what will you pay to govern?). The Fund's review mission (Anselm Royce) meets Lara with Fontes before the budget. Informational, with pressure; one choice on the tone of the government's answer. Royce is courteous and reports to a board; Fontes wants a schedule he can sign. Earlier decision answered for: how the unpaid bills were handled at 1.2 (the Fund already had most of the numbers) and the note Lara gave Fontes about borrowing (`no_more_fund`). Who answers for the tone: Fontes at 2.3 (`term-debt`: the offer comes with conditions, `fund_conditions`, unless easier terms were asked here, and then it is half the size); Ambassador Pryce at 3.1 (`p2-pryce`); Royce's successors at the second debt decision (`term-debt-second`, planned, 5.1). Compass: "what is good for Kunasai first" +1 IDEN.
 
 ## opening
 

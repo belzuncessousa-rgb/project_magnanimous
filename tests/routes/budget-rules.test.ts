@@ -290,14 +290,17 @@ describe('Programmes need an increased department total (R1)', () => {
 
   it('the inherited totals start no programme, except one at Intelligence', () => {
     const { game, played } = runRoute({ until: 2.3, deals: { term_budget: { opp: 'small' } }, picks: structuredClone(everyProgramme) });
-    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual(['term-mandate-intelligence']);
+    // Justice sits too, for the envelope kept closed "until the budget has passed" (the harness's default at 1.2): it
+    // comes back after the first signature whether or not the ministry has room, and starts nothing
+    expect(played.filter(id => id.startsWith('term-mandate-')).sort()).toEqual(['term-mandate-intelligence', 'term-mandate-justice']);
     expect(running(game.state.flags)).toEqual(['foreign_shielding']);
     expect(game.state.flags['mandate_open.intelligence']).toBe(false);
   });
 
   it('a reduced Intelligence total starts nothing', () => {
     const { game, played } = runRoute({ until: 2.3, deals: { term_budget: { opp: 'small' } }, budget: { first: { intelligence: 'cut' } }, picks: structuredClone(everyProgramme) });
-    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual([]);
+    // only the envelope sitting at Justice, which starts nothing
+    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual(['term-mandate-justice']);
     expect(running(game.state.flags)).toEqual([]);
   });
 
@@ -488,7 +491,8 @@ describe('Deferring the ceiling vote', () => {
     expect(f.budget_deferred).toBe(true);
     expect(f.budget_outcome).toBe('flat');
     expect(f.first_budget_signed).toBe(true);
-    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual([]);
+    // only the envelope sitting at Justice (kept closed "until the budget has passed" by the harness's default), which starts nothing
+    expect(played.filter(id => id.startsWith('term-mandate-'))).toEqual(['term-mandate-justice']);
     expect(running(f)).toEqual([]);
     expect(f['mandate_room.intelligence']).toBe(1);
     expect(f['mandate_open.intelligence']).toBe(false);
@@ -749,7 +753,10 @@ describe('Programme start cost (R4)', () => {
       const charged = withProgrammeStartCost(scene).beats.flatMap(b => b.steps).flatMap(s => (s.type === 'choices' ? s.choices : []));
       // who pays for the service is a separate choice in the same sitting and starts nothing
       const whoPays = (option: (typeof charged)[number]) => option.effects.some(e => e.effect.type === 'flag' && /^(control|who_pays_asked)/.test(e.effect.name));
-      for (const option of charged) expect(option.cost.FC ?? 0, `${scene.id}: ${option.label}`).toBe(/^"?(keep|leave)/i.test(option.label) || whoPays(option) ? 0 : cost);
+      // nor do the side questions a sitting can host (Veldmoor's places, the envelope, the courts' one front): the
+      // charge follows the programme instruction (`mandate.<id>`), nothing else
+      const starts = (option: (typeof charged)[number]) => option.effects.some(e => e.effect.type === 'flag' && e.effect.name.startsWith('mandate.') && !e.effect.name.startsWith('mandate_left'));
+      for (const option of charged) expect(option.cost.FC ?? 0, `${scene.id}: ${option.label}`).toBe(/^"?(keep|leave)/i.test(option.label) || whoPays(option) || !starts(option) ? 0 : cost);
     }
   });
 
