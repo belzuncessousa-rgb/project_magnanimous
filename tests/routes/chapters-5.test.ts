@@ -279,7 +279,7 @@ const allWalks = () => (walks ??= SEEDS.map(seed => randomWalk(seed, 5, game => 
 
 /** Scenes this pass wrote or changed, by the slot where they are offered. */
 const SKELETONS: Record<string, string[]> = {
-  '5.1': ['term-debt-second', 'term-midterm-allocation', 'term-constitution-commencement', 'term-archives', 'term-regional-water'],
+  '5.1': ['term-debt-second', 'term-midterm-allocation', 'term-archives', 'term-regional-water'],
   '5.2': ['term-dry-river', 'term-tapira', 'term-tekoku', 'term-lessa-return'],
   '5.3': ['term-project-second', 'party-capital-chairs', 'party-fff-donations', 'personal-celia-sunday', 'diplomacy-mondrath-note'],
   crises: ['term-cartel-war', 'term-cartel-dominance', 'term-nf-rally', 'term-crisis-vigil'],

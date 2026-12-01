@@ -6,7 +6,7 @@ location: capital
 required: false
 when: "!flag.pec_passed && (flag.pec_deferred || flag.crisis_impasse || flag.reform_second_vote) && !flag.lessa_second_sitting_closed && ((chapter == 5 && turn >= 2) || chapter == 6 || chapter == 7)"
 background: congress-gallery
-portraits: [mertens, lessa, livia, belzens, vando]
+portraits: [mertens, lessa, livia, belzens, vando, arturo, gaciarez]
 ---
 
 ⚙️ The second reading of the constitutional question, hosted in the promised sitting. Open from 5.2 when no package has passed and one of three things happened: the package was held at 4.1 (`pec_deferred`), the impasse crisis fired (`crisis_impasse`), or Lara promised Lessa a new vote in that crisis (`reform_second_vote`). Three ways through: the refiled motion (the promise), a second government package, or letting the file close. One vote per state is offered only here and only after `crisis_impasse`. A package passed here takes effect the next turn (`pec_due`, src/game/term.ts recordTermDecision). After "Back to the draft" on the vote screen this scene plays again from the top, so no option is `[once]`. Tone: tired, late; Lessa wants a result she can announce.
@@ -21,6 +21,10 @@ portraits: [mertens, lessa, livia, belzens, vando]
 
 > `[if: !flag.reform_second_vote && !flag.crisis_impasse]` **Livia Harvan:** "The text you held in February is back on the table. The benches have had a season to count. The clerk needs to know whether it goes to the floor."
 
+> `[if: flag.impasse_outcome == 7]` **Caio Mertens:** "The court still has the objections to the regulations. It has given no date."
+
+> `[if: flag.impasse_outcome == 5]` **Livia Harvan:** "The regional fund from the autumn is in the statute book. The first payments have gone out."
+
 1. **"Keep the promise and ask our bench to support the motion."** `[show if: flag.reform_second_vote]` `[flag: lessa_floor_position = support]` `[vote: term_lessa_return]` `→ outcome`
 2. **"Open the government's text for a second reading."** `→ table`
 3. **"Tell the sponsors the government is withdrawing its support."** `[show if: flag.reform_second_vote]` `[flag: lessa_second_sitting_closed = withdrawn]` `→ END`
@@ -32,6 +36,7 @@ portraits: [mertens, lessa, livia, belzens, vando]
 
 ## table | The Second Text
 
+⚙️ Compass (mechanics-pec review, round 2, T35): nothing filed here carries a mark yet. The review asked for the drafting table's marks (`pec_marked.<area>`) and -1 STRUCT for one vote per state; tried and taken out, because a mark applied while the text is being filed moves the benches' alignment between the count Livia gives and the vote, and the measured route of the count then fails (tests/routes/pec-package.test.ts). It belongs to the balance pass, with that route re-measured.
 ⚙️ Hub: a shorter working copy. The seat page, state finance and local powers can be reopened; the powers clauses stay as filed at 4.1. One vote per state appears only after the impasse and only beside the current seat schedule. Exits: call the vote, or leave the table.
 
 > **Caio Mertens:** "A shorter paper this time. Seats, money, local powers. Whatever you filed on the veto, the orders and immunity stays as it was."
@@ -205,13 +210,39 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec != 'passed']` **Caio Mertens:** "It fell short again. The clerk has closed the sitting."
 
+⚙️ Commencement, said in the sitting that passed the text (review round 2, B52, T10, T19: a text passed here takes effect next turn and used to be acknowledged by nobody until election night). The same blocks as the `result` beat of `term-pec-vote` (4.1): Livia names what commences next month, the clerk reads the seats, Livia says aloud what the schedule does to each bench, a governor telephones, and the safeguard is decided. Keep the two files in step. Then Lucas Belzens, one line on every route, read from the charge he will bring to the forum (`rival.lucas.charge`): politics only (D10: nothing personal is added).
+
+> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed')]` **Livia Harvan:** "It is in force from the first of next month. I'll say what changes, so that nobody hears it first from a newspaper."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Senate clerk:** "Ibicuí thirty-five. Mognagna twenty-five. Tekoku eighteen. Tapira eleven. Ibira eleven."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Livia Harvan:** "By bench: the Movement gains three seats and the Capital Party loses three. Faith and Family loses one, and the independents gain one. Every vote after tonight is counted in that Senate."
+
+> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Senate clerk:** "Ibicuí forty-eight. Tapira twenty. Tekoku nineteen. Mognagna nine. Ibira four."
+
+> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Livia Harvan:** "By bench: the Alliance gains three seats, the Capital Party two, Odel's party one, the independents one. The Movement loses three, Faith and Family two, the Vanguard two. Every vote after tonight is counted in that Senate."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed]` **Livia Harvan:** "And the count: five states, one vote each, three to win. Ibicuí weighs a fifth where it weighed more than a third."
+
+> `[if: flag.rival.lucas.charge == 'count']` **Lucas Belzens:** "You know what I will say about the count, and where. I will say it in October, at a lectern."
+
+> `[if: flag.rival.lucas.charge == 'seats']` **Lucas Belzens:** "My party will speak about these seats until the election. Today I only came to hear the number read."
+
+> `[if: flag.rival.lucas.charge == 'taxes' || flag.rival.lucas.charge == 'arrears']` **Lucas Belzens:** "The Senate is not what I will argue with you about. The Treasury is. Good evening, Madam President."
+
+> `[if: !flag.rival.lucas.charge || flag.rival.lucas.charge == 'none']` **Lucas Belzens:** "The Capital Party will read the registered text before it says anything. Good evening, Madam President."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Arturo Trembolo:** "Madam President, I am on the clerk's telephone. Tapira has twenty senators tonight and will have eleven next month. The federal money for our roads was decided by those twenty. I want to know who decides it now."
+
+> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Marcia Gaciarez:** "Madam President, I am on the clerk's telephone. Ibira will have four senators. We cannot sit on all the committees. Tell me what happens to the transfers when nobody from Ibira is in the room."
+
 `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && (flag.pec_representation == 'population' || flag.pec_representation == 'output'))]` `→ safeguard`
 
 → record
 
 ## safeguard
 
-⚙️ A seat schedule passed here takes effect next turn, after the 5.1 commencement scene. The same one decision is offered now: transfer safeguards in the regulations (`transfer_safeguard`), or the schedule as written.
+⚙️ A seat schedule passed here takes effect next turn. The same one decision as at the 4.1 sitting is offered now, to the governor who has just asked: transfer safeguards in the regulations (`transfer_safeguard`), or the schedule as written.
 
 > **Livia Harvan:** "The new schedule moves federal money with it unless the regulations say otherwise. Treasury can write safeguards for the states that lose seats."
 

@@ -492,7 +492,7 @@ function commencePackage(state: GameState): void {
 
 /**
  * Once per chapter, at the start of its second turn, in every chapter that begins after a commencement: federal money
- * follows the enacted rules. The second turn leaves the first one for the transfer safeguard (term-constitution-commencement).
+ * follows the enacted rules. The second turn leaves time for the transfer safeguard, decided in the sitting that passed the text (the `result` beat of term-pec-vote, the `safeguard` beat of term-lessa-return).
  */
 function constitutionChapterEffects(state: GameState): void {
   const flags = state.flags;
