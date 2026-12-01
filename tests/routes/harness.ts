@@ -55,7 +55,7 @@ export interface Trace {
   played: string[];
 }
 
-const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.|roll\.|baseline\.|growth\.|projects\.)/;
+const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.|roll\.|baseline\.|growth\.|projects\.|response\.)/;
 const EXIT = /finish|enough|leave|return|continue|keep|ready|file this|walk|close/i;
 
 function matches(list: (string | RegExp)[] | undefined, value: string): boolean {

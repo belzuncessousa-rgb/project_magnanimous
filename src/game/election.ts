@@ -13,12 +13,12 @@
 // electionBreakdown() returns every term per state; regionScores() is its sum. The count itself (countVotes,
 // decideElection) is pure and lives here too, so the game (src/game/term.ts) and the route tests use one rule.
 //
-// The states' compasses move during the term (compassDrift): a state whose living conditions improve moves toward
-// Lara's current compass; one whose living conditions fall moves toward the rival party that fits it best.
+// The states' compasses move during the term (compassResponse, at the end of this file): when a decision moves Lara
+// on an axis, the states it affects move on that axis, toward her direction after a good result and away after a bad one.
 import { alignmentPenalty } from '../core/alignment';
 import { domesticRegions } from '../core/query';
 import type { Compass, GameState, Region } from '../core/types';
-import { AXES } from '../core/tuning';
+import { AXES, TUNING, type Axis } from '../core/tuning';
 
 // Calibrated 2026-11-29 against the author's targets (tests/routes/election-calibration.test.ts, CALIBRATE=1).
 export const ELECTION_TUNING = {
@@ -122,9 +122,22 @@ export const ELECTION_TUNING = {
    *  (half when it passed with amendments), the line-item veto, the revenue-retention clause (R9) */
   pmMarketOpinion: 2.5,
 
-  /** compass drift per turn: fraction of the gap closed per CoL point gained (or lost) that turn */
-  drift: 0.06,
-  driftMaxPerTurn: 0.05,
+  // ---- the states answer results (compassResponse; author direction D5, point 4)
+  /** turns after a decision during which the states it affects answer it */
+  responseWindow: 4,
+  /** a state's result since the decision: points per point of living conditions, and per percent of output beyond
+   *  responseOutputReference percent a turn (the growth people take for granted, economyReference over the term) */
+  responseCol: 1,
+  responseOutput: 0.25,
+  responseOutputReference: 0.25,
+  /** a result no larger than this, either way, is flat: the state does not move */
+  responseTolerance: 0.1,
+  /** the result at which the answer is at full strength */
+  responseResultCap: 1,
+  /** share of her move a state follows (or reverses) per turn at full strength: all of it over the window at most */
+  responseRate: 0.25,
+  /** the most a state travels on one axis in a term under this rule: about a third of the axis (-10..+10) */
+  responseBound: 6.5,
 };
 
 export type ElectionTuning = typeof ELECTION_TUNING;
@@ -576,28 +589,67 @@ export function decideElection(state: GameState, opts: CountOptions = {}): Elect
   return { field, first, runoff: true, qualifiers, second, winner: second.order[0]!, laraShare: share(second, qualifiers) };
 }
 
+// ---------------------------------------------------------------------------------------- the states answer results
+
+/** How much of the axis a state has travelled under this rule since the start of the term (signed). */
+export function compassTravel(state: GameState, regionId: string, axis: Axis): number {
+  return num(state.flags['response.' + regionId + '.' + axis]);
+}
+
 /**
- * Once per turn in the full term: each state's compass moves toward Lara's when its living conditions rose this turn,
- * and toward the rival party that fits it best when they fell. Uses flags 'drift.col.<region>' to remember last turn.
+ * A state's result since a decision, in one number: the change in its living conditions (points) and in its output
+ * (percent, beyond the growth people take for granted), weighted. Positive is a good result.
  */
-export function compassDrift(state: GameState, t: ElectionTuning = ELECTION_TUNING): void {
-  const f = state.flags;
-  for (const region of Object.values(state.regions)) {
-    if (!region.compass) continue;
-    const key = 'drift.col.' + region.id;
-    const previous = f[key];
-    f[key] = region.col;
-    if (typeof previous !== 'number') continue;
-    const change = region.col - previous;
-    const pull = clamp(Math.abs(change) * t.drift, 0, t.driftMaxPerTurn);
-    if (pull <= 0) continue;
-    let target: Compass = state.compass;
-    if (change < 0) {
-      const rivals = [state.actors.cp?.compass, state.actors.nf?.compass].filter((c): c is Compass => !!c);
-      target = rivals.sort((a, b) => alignmentPenalty(a, region.compass, region.relevance) - alignmentPenalty(b, region.compass, region.relevance))[0] ?? state.compass;
+export function stateResult(region: Region, start: { col: number; output: number }, turns: number, t: ElectionTuning = ELECTION_TUNING): number {
+  const output = start.output > 0 ? (region.output / start.output - 1) * 100 : 0;
+  return t.responseCol * (region.col - start.col) + t.responseOutput * (output - t.responseOutputReference * turns);
+}
+
+/**
+ * The states answer results, per axis (author direction D5, points 3 and 4). Once per turn in the full term.
+ *
+ * Every move of Lara's compass is a pending impulse on its axis (recorded in core/effects.ts when a choice is taken).
+ * For responseWindow turns after the decision each state it affects compares its own result since the decision
+ * (stateResult) with a small tolerance: a good result moves the state's compass on THAT axis toward her (in the
+ * direction she moved, never past where she stands), a bad result moves it the opposite way, a flat one does nothing.
+ * The step is proportional to the size of her move and to the size of the result (full at responseResultCap). A
+ * state never travels more than responseBound on one axis in a term under this rule, so no single decision flips a
+ * region. Direction is not effectiveness: an axis she never moved on does not drift.
+ */
+export function compassResponse(state: GameState, t: ElectionTuning = ELECTION_TUNING): void {
+  const pending = state.compassImpulses;
+  if (!pending?.length) return;
+  const domestic = new Set(domesticRegions(state).map(region => region.id));
+  const keep: typeof pending = [];
+  for (const impulse of pending) {
+    const age = state.turnIndex - impulse.turn;
+    if (age > t.responseWindow) continue;
+    if (age < t.responseWindow) keep.push(impulse);
+    if (age <= 0) continue;
+    for (const id of impulse.regions) {
+      const region = state.regions[id];
+      const start = impulse.start[id];
+      if (!region?.compass || !start || !domestic.has(id)) continue;
+      const result = stateResult(region, start, age, t);
+      if (Math.abs(result) <= t.responseTolerance) continue;
+      const strength = Math.min(Math.abs(result), t.responseResultCap) / t.responseResultCap;
+      const key = 'response.' + id + '.' + impulse.axis;
+      const travelled = num(state.flags[key]);
+      const before = region.compass[impulse.axis] ?? 0;
+      let wanted = Math.sign(result) * impulse.delta * strength * t.responseRate;
+      if (result > 0) {
+        // a good result brings the state toward her: in the direction she moved, and no further than where she
+        // stands now. A state already beyond her on that axis stays where it is.
+        const room = (state.compass[impulse.axis] - before) * Math.sign(impulse.delta);
+        wanted = Math.sign(impulse.delta) * Math.min(Math.abs(wanted), Math.max(0, room));
+      }
+      // a bad result moves it the opposite way, wherever it stands; either way the travel is bounded over the term
+      const step = clamp(travelled + wanted, -t.responseBound, t.responseBound) - travelled;
+      if (!step) continue;
+      const after = clamp(before + step, TUNING.compass.min, TUNING.compass.max);
+      region.compass = { ...region.compass, [impulse.axis]: after };
+      state.flags[key] = travelled + (after - before);
     }
-    const next = { ...region.compass };
-    for (const ax of AXES) next[ax] = (next[ax] ?? 0) + pull * ((target[ax] ?? 0) - (next[ax] ?? 0));
-    region.compass = next;
   }
+  state.compassImpulses = keep;
 }
