@@ -63,3 +63,18 @@ The twelve questions are in `docs/story/arcs/_HANDOFF.md`, section 7. The author
 10. **Lucas's and Solano's personal detail:** left as it is for now.
 11. **When Lara runs for the Capital Party, the Popular Movement fields its own candidate,** "probably the second in command in the party": Pelan Avros, or the bench's new leader if he is gone. Three candidates on that route.
 12. **Kaval's compromise:** left to Claude for now. Kept: a voluntary hour outside class time is a middle answer that keeps her, in line with median paths being worth playing.
+
+## Answers to the ten decisions of review round 2 (1 December, evening)
+
+The decisions are D1 to D10 in `docs/story/arcs/_REVIEW-ROUND-2.md`, section 1.
+
+- **D1, the "old firm" letter.** Not canon (said earlier). No further word from the author; the reviewers' recommended replacement is used: an offer that reaches Lara from Pelan Avros through his cousin's company.
+- **D2, the Vice President on the Capital Party ticket.** The OPP "should be kind of pissed": unless its relation with Lara is very good, it turns against her when Lucas Belzens takes the second line. Mertens serves out the term.
+- **D3, withdrawing after filing.** "Maybe that shouldn't even be an option": she decides whether to run before she files. Where a withdrawal exists for a strong story reason (a hearing, a scandal), the field left behind is Lucas and Solano.
+- **D4, the faith arc.** The author recalled the design: RELIG is an axis and must have arcs that move it, and the core is the old institution losing power (the Communion) against the growing, more fervent new faith (the Tabernacle and its party, the Faith and Family Front). That arc is built on this branch (cathedral lunch 3.1, the centre 4.2, the visit 4.3, the donations clause 5.3, the vigil, Baal 6.2, the curriculum, the endorsement 8.2). An alliance with the Faith and Family Front is an act inside that arc, not an opinion level.
+- **D5, the communist path** "should feel good to have achieved". The Vanguard is in no position to deny Lara: it is convinced by what she did (communist measures in the economy and perhaps in social affairs, and ways of empowering communists), and then asks little: one or two important nominations. It is one of her special endings, not available to Lucas or Solano, and gets its own ending.
+- **D6, ignoring everything** "will probably trigger mostly every crisis, because the war doesn't stop because you're ignoring it". This is different from the middle ground: a president who juggles and manages everything skilfully without being dedicated to a cause is not ignoring. A government that ignores everything should have plenty of crises.
+- **D7, submissive to Zharan.** It can usually lose, "but not always, especially if you use Zharan's money to improve people's lives".
+- **D8, the Strait war** is the last escalation with Mondrath. There are no war mechanics in this term, so it happens only at the very end, through the total degradation of the relation, after its escalation crises.
+- **D9, incoherent governments.** No coherence system. A player who only plays the first term may do fine; such a government "will probably have a terrible second term".
+- **D10, Lucas's and Solano's personal beats.** Left entirely to ChatGPT later.
