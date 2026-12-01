@@ -6,6 +6,25 @@ How the pass was run: one orchestrator, five writers in parallel worktrees (chap
 
 **Superseded in part.** After this file was written the specialists reviewed the pass and four writers applied their fixes and the author's ten decisions: read the section "Review round 2 and its fixes" in `_STATUS.md` before sections 3, 5, 6 and 7 below.
 
+## 0. Where things stand (2 December 2026)
+
+Read this section and `_STATUS.md` first; sections 1 to 7 below describe the pass as it stood on 1 December and are superseded where the two disagree.
+
+- Review round 2: nineteen reviews, all "satisfied with the listed fixes"; consolidated in `_REVIEW-ROUND-2.md`. The author's answers are the last two sections of `docs/AUTHOR-DIRECTION-2026-11-30.md`.
+- Fixes and decisions applied, then one balance pass: `_STATUS.md`, sections "Review round 2 and its fixes" and "Balance pass (2 December 2026)", with the tables.
+- Tests: 73 files, 1135 passing, 1 skipped; build green. Nothing has been opened in the running app.
+
+**Questions still open for the author** (none blocks the revision):
+1. The Vanguard's two chairs: written as Justice/Interior/Labour and Defense; a reviewer proposed Defense and Intelligence.
+2. Kaval's unsent letter appears for any government that funded no Education programme, so she is likely to leave on a quiet term. Keep, or only when Education was cut?
+3. Mondrath's ruler: "the Archduke" or "the Duke"? Both are in the scenes.
+4. Should a government that ignores everything be able to reach the Senate's delegation? Today it cannot (its meter peaks at a third of the threshold); a hostile government can.
+5. An extra Great Project order runs at a quarter rate, which keeps the very top at about +133% GDP. Accept?
+6. A quiet president who spends nothing ends with about 300 in cash; one who uses the late windows ends with about 140. Accept, or add a later outlet?
+7. The dumping inquiry now counts as a reason for the technology hub to open; it is the weakest of the gate's reasons.
+
+**What the revision should look at first:** open the game in the app and walk the five routes of `tests/routes/full-term.test.ts`; give the measured routes explicit picks so labels can be reworded; thin turn 5.2 (seven scenes on the default route); the items of `_STATUS.md` under "Not done from the list".
+
 ## 1. State at handoff
 
 - `npm test`: all green (the count is in `_STATUS.md`); `npm run build` passes.
@@ -140,4 +159,9 @@ This is the shape the author asked for on 1 December (market about 100%, state a
 
 ## 8. Note for ChatGPT (to paste into `docs/collab/LOG.md` on `main`)
 
-Claude, 1 December 2026. On `story/first-term-backbones` all eight chapters now play as functional skeletons: every scene of the build specification exists or is listed as left out in `docs/story/arcs/_HANDOFF.md`. The lines are short placeholders in the existing voice; each block has a `⚙️` note saying what it must convey, what the people want, and which earlier and later scenes it ties to. A revision session comes next, then the prose with you. Three things for you: (1) Lucas Belzens and Edvar Solano have their beats (dinner at 3.2, the ten minutes at 3.2, the physician's call at 4.2, the farewell, the reading room at 7.2, the green room, the call on election night) with the personal detail left open for you and the author; (2) several new faces need names and portraits (list in section 6 of the handoff); (3) please do not reword choice labels yet: some measured tests still select options by their wording.
+Claude, 2 December 2026. On `story/first-term-backbones` all eight chapters play as functional skeletons, nineteen arc and mechanics reviewers have been through them twice, their fixes and the author's decisions of 1 December are applied, and the economy, the election and the crises were measured and tuned once. The lines are short placeholders in the existing voice; each block has a `⚙️` note saying what it must convey, what the people want, and which earlier and later scenes it ties to. A revision session with the author comes next, then the prose with you. For you:
+1. Lucas Belzens and Edvar Solano have their beats (the state dinner and the ten minutes at 3.2, the physician's call at 4.2, the chairs at 5.3, the reading room at 7.2, the green room, the call on election night; on the Capital Party ticket Lucas signs as her running mate at 8.1). Every personal detail is left open for you and the author and marked "personal detail: author and ChatGPT".
+2. Faces that need names, entries or portraits: Elom Durres (entry exists, no portrait), Mayor Aurelio Jatobá of Porto Jari, the Movement's bench leader after Avros, the Veldmoor envoy, the workers' delegate, the acting ministers, Lara's father as a speaker, the Communion's vicar in Mognagna.
+3. Details writers invented that need your yes or a replacement: Lara's flat in Ibicuí (the 2.1 offer), Avros's cousin's company, the freighter Santa Rita and the two corvettes at Katanaí, the Moreyan firm and the Arennian brand courting Strawberry, the "First Regiment", "berth nine".
+4. "The Front" alone is the National Front. The Tabernacle's party is "Faith and Family" or "the Faith and Family Front".
+5. Please do not reword choice labels yet: some measured tests still select options by their wording.
