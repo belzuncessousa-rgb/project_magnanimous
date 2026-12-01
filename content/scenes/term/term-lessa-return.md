@@ -36,7 +36,7 @@ portraits: [mertens, lessa, livia, belzens, vando, arturo, gaciarez]
 
 ## table | The Second Text
 
-⚙️ Compass (mechanics-pec review, round 2, T35): nothing filed here carries a mark yet. The review asked for the drafting table's marks (`pec_marked.<area>`) and -1 STRUCT for one vote per state; tried and taken out, because a mark applied while the text is being filed moves the benches' alignment between the count Livia gives and the vote, and the measured route of the count then fails (tests/routes/pec-package.test.ts). It belongs to the balance pass, with that route re-measured.
+⚙️ Compass (mechanics-pec review, round 2, T35): nothing filed at this table carries a mark while it is being filed, because a mark applied here moves the benches' alignment between the count Livia gives and the vote (the measured route of the count then fails, tests/routes/pec-package.test.ts). The marks are applied when the recorded vote is filed (`record`, below).
 ⚙️ Hub: a shorter working copy. The seat page, state finance and local powers can be reopened; the powers clauses stay as filed at 4.1. One vote per state appears only after the impasse and only beside the current seat schedule. Exits: call the vote, or leave the table.
 
 > **Caio Mertens:** "A shorter paper this time. Seats, money, local powers. Whatever you filed on the veto, the orders and immunity stays as it was."
@@ -252,7 +252,8 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 ## record
 
 ⚙️ The sitting closes on the recorded vote (`lessa_second_sitting_closed = voted`): the constitutional question is not reopened in this term.
+⚙️ Compass (T35, balance pass of 2 December): the second text marks Lara here, after the vote, so the benches vote on the alignment Livia counted. The same marks as the drafting table and the same once-per-area rule (`pec_marked.<area>`): an area already marked at 4.1 is not marked again; seats by output -1 WELF, state authority -1 STRUCT, retention -1 STRUCT, equalization +1 WELF, the selection rule -1 STRUCT, and one vote per state -1 STRUCT (`pec_marked.count`). Direction is what she filed, whether or not it carried.
 
-1. **"File the recorded vote."** `[flag: lessa_second_sitting_closed = voted]`
+1. **"File the recorded vote."** `[flag: lessa_second_sitting_closed = voted]` `[if: flag.pec_second_reading && !flag.pec_marked.seats && flag.pec_representation == 'output']` `[-1 WELF]` `[flag: pec_marked.seats = true]` `[if: flag.pec_second_reading && !flag.pec_marked.authority && flag.pec_authority == 'state']` `[-1 STRUCT]` `[flag: pec_marked.authority = true]` `[if: flag.pec_second_reading && !flag.pec_marked.finance && flag.pec_finance == 'retention']` `[-1 STRUCT]` `[flag: pec_marked.finance = true]` `[if: flag.pec_second_reading && !flag.pec_marked.finance && flag.pec_finance == 'equalization']` `[+1 WELF]` `[flag: pec_marked.finance = true]` `[if: flag.pec_second_reading && !flag.pec_marked.service && flag.pec_service == 'merit']` `[-1 STRUCT]` `[flag: pec_marked.service = true]` `[if: flag.pec_second_reading && !flag.pec_marked.count && flag.pec_electoral_proposed]` `[-1 STRUCT]` `[flag: pec_marked.count = true]`
 
 → END
