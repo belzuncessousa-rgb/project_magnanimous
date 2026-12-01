@@ -9,4 +9,4 @@ priority: 3
 
 # Rains Return to the Sertão
 
-Heavy rain returned to the interior of Mognagna in November. Agronomists expect most farmers to be able to plant. Malnutrition in the region will take months to fall.
+Heavy rain returned to the interior of Mognagna in November and has held since. Agronomists expect most farmers to be able to plant. Malnutrition in the region will take months to fall.

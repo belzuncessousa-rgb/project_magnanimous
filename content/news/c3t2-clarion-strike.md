@@ -1,8 +1,6 @@
 ---
 id: c3t2-clarion-strike
 paper: clarion
-chapter: 3
-turn: 2
 when: "flag.crisis_strikes"
 priority: 2
 ---

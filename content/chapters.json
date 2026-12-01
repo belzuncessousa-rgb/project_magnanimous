@@ -225,12 +225,18 @@
             "c2t3-ledger-vote-passed",
             "c2t3-ledger-vote-failed",
             "c2t3-ledger-regional",
-            "c2t3-clarion-vote",
+            "n41-ledger-pec-held",
+            "n41-ledger-pec-withdrawn",
+            "n41-ledger-pec-modest",
+            "n41-ledger-pec-fell",
             "c2t3-clarion-passed",
+            "c2t3-clarion-vote",
+            "n41-clarion-retention",
+            "n41-clarion-nothing",
             "c2t3-voice-march",
-            "c2t3-dispatch-arenza",
-            "c2t3-dispatch-mondrath",
-            "c2t3-canopy-ibira-river"
+            "n41-dispatch-review-cold",
+            "n41-dispatch-review",
+            "c3t2-canopy-rains"
           ]
         },
         {
@@ -241,15 +247,20 @@
             "p3-celia-ill"
           ],
           "news": [
-            "c3t1-clarion-generals",
             "c3t1-ledger-tax-1",
             "c3t1-ledger-tax-2",
             "c3t1-ledger-tax-3",
             "c3t1-ledger-tax-none",
             "c3t1-clarion-tax",
-            "c3t1-clarion-strawberry",
+            "n42-clarion-tax-lower",
+            "n42-clarion-tax-same",
+            "c3t1-clarion-generals",
             "c3t1-voice-slopes",
-            "c3t1-dispatch-phones",
+            "c3t2-voice-celia",
+            "n42-ledger-pryce-concede",
+            "n42-ledger-pryce-bargain",
+            "n42-dispatch-veldmoor-signed",
+            "n42-dispatch-veldmoor",
             "c3t1-canopy-mercury"
           ]
         },
@@ -261,15 +272,26 @@
             "term-delivery"
           ],
           "news": [
-            "c3t2-voice-strike",
-            "c3t2-ledger-strike",
-            "c3t2-clarion-strike",
-            "c3t2-ledger-impasse",
-            "c3t2-clarion-impasse",
-            "c3t2-ledger-avros",
-            "c3t2-voice-celia",
+            "n43-ledger-sale-port",
+            "n43-ledger-sale-utility",
+            "n43-ledger-sale-bank",
+            "n43-ledger-lean",
+            "n43-ledger-pact",
+            "n43-ledger-credit",
+            "n43-ledger-year2",
+            "n43-clarion-berth-lease",
+            "n43-clarion-berth-one",
+            "n43-clarion-berth-refused",
+            "n43-clarion-berth-walk",
+            "n43-voice-port-high",
+            "n43-voice-port-low",
+            "n43-voice-port-mid",
+            "n42-ledger-pryce-concede",
+            "n42-ledger-pryce-bargain",
             "c3t2-dispatch-fund",
-            "c3t2-canopy-rains"
+            "n43-canopy-health-cut",
+            "n43-canopy-health-clinics",
+            "n43-canopy-health-same"
           ]
         }
       ]

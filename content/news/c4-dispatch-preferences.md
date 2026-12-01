@@ -3,6 +3,7 @@ id: c4-dispatch-preferences
 paper: dispatch
 when: "flag.federation_preferences_cut"
 priority: 1
+foreign: true
 ---
 
 # Federation Ends Kunasai's Trade Preferences
