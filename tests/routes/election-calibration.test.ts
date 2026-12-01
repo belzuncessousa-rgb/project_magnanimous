@@ -30,6 +30,11 @@ import type { GameState } from '../../src/core/types';
 //   D9  no arrears term and no coherence rule were added; austerity stays where it was.
 // The Capital Party family is still 40-60 % (measured 50 %) after the Movement's grievance became the forum's charge
 // sheet (M19) and the OPP turned against the ticket (D2).
+// 2026-12-02, balance pass. No election constant was changed; the economy, crisis and debt changes of the pass moved no
+// family. Reached: good 100 % (24 of 24), regular, coalition and hidden 67 %, submission 50 % (the six wins are the
+// terms that funded clinics and schools), Capital Party ticket 50 %, cvStrong 67 %, cv and cvCuts 0 %, cuts 0 %,
+// scandal 8 %, austerity 100 % (accepted for now by the author). The two "not reached" lines above are out of date:
+// good is 100 % since the fairness package.
 type C = Candidate;
 /** The game's own rules (decideElection in src/game/election.ts), with a tuning override. */
 export function decide(state: GameState, t: ElectionTuning): { winner: C; runoff: boolean; share: number } {

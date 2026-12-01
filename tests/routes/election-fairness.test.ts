@@ -11,6 +11,10 @@ import type { GameState } from '../../src/core/types';
 // should tip some races and make none, no capped input should decide by itself, and what Livia says at 8.1 should be
 // what the states then do. Bands are loose: later stages add inputs through the slots and must stay inside them.
 // Run with TRACE=1 to print the table.
+// Reached at the balance pass of 2 December 2026 (no election constant was changed): coherent governments win 16 of 17
+// (G5, reform by population, is third with 28%: a stale fixture, its package no longer passes; review M23), careless ones
+// lose 6 of 9 (G14, G16 and G17 win; the author ruled out a coherence rule), Lara's share in the runoffs she wins 50%
+// to 62%, the campaign decides 4 of 25, the 8.1 read agrees with the state leader in 125 of 125 states.
 
 const REGIONS = ['ibicui', 'mognagna', 'tekoku', 'tapira', 'ibira'];
 /** which bucket a reason belongs to (reasons are written by the count: stateReason in src/game/election.ts) */
