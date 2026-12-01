@@ -126,7 +126,7 @@ function walkSetup(seed: number): (game: Game) => void {
     if (project === 1) f.taua_second_scope = 'yard';
     if (seed % 2 === 0) { delete f.rail_route; delete f.contractor; }
     Object.assign(f, { strawberry_research: true, 'initiative.higher_ed': true, veldmoor_exchange: 'accepted', fff_negotiating_relationship: true });
-    if (seed % 2 === 0) Object.assign(f, { 'bench_debt.any': true, 'bench_debt.opp': 'ministry', 'bench_debt.cp': 'appeal', 'bench_debt.nf': 'deal' });
+    if (seed % 2 === 0) Object.assign(f, { 'bench_debt.any': true, 'bench_debt.opp': 'ministry', 'bench_debt.cp': 'deal', 'bench_debt.nf': 'deal', 'bench_debt_bill.cp': seed % 4 === 0 ? 'term_pec' : 'term_budget' });
     if (seed % 3 === 0) Object.assign(f, { nf_channel: 'open', jaguars_defunded: true });
     if (seed % 3 === 1) Object.assign(f, { nf_channel: 'tekoku', lucas_favour: true });
     if (seed % 3 !== 2) opinion(game, 'nf', 2);
@@ -661,7 +661,7 @@ function game6Forced(game: Game): string | undefined {
 // 6.2
 
 describe('6.2: the coalition calendar', () => {
-  const owed: Flags = { 'bench_debt.any': true, 'bench_debt.opp': 'ministry', 'bench_debt.cp': 'appeal' };
+  const owed: Flags = { 'bench_debt.any': true, 'bench_debt.opp': 'ministry', 'bench_debt.cp': 'deal', 'bench_debt_bill.cp': 'term_pec', 'constitution.finance': 'retention' };
 
   it('is required and ordered before the final allocation when something is owed', () => {
     const game = gameAt(6, 2, owed);
@@ -682,7 +682,13 @@ describe('6.2: the coalition calendar', () => {
     expect(sitting.lines.join('\n')).toMatch(/a ministry, later/);
     expect(honoured.state.flags.bench_debts).toBe('honoured');
     expect(honoured.state.flags.opp_ministry_honoured).toBe(true);
-    expect(honoured.state.resources.FC).toBe(cash - 8);
+    // the price follows the heaviest debt: the ministry, promised and not paid for at the vote, is collected here
+    expect(honoured.state.resources.FC).toBe(cash - 16);
+    expect(sitting.lines.join('\n')).toMatch(/farms voted your constitution for retention/);
+    const deals = gameAt(6, 2, { 'bench_debt.any': true, 'bench_debt.ca': 'deal' });
+    const dealsCash = deals.state.resources.FC;
+    play(deals, 'party-coalition-calendar', [/pay it\. all of it/i]);
+    expect(deals.state.resources.FC).toBe(dealsCash - 6);
     // an honoured debt is on the first page of the final case
     expect(play(honoured, 'term-final-allocation', [/keep the balance in reserve/i]).lines.join('\n')).toMatch(/benches' list is on the first page\. It is paid/);
 
@@ -690,6 +696,7 @@ describe('6.2: the coalition calendar', () => {
     play(quiet, 'party-coalition-calendar', [/through the district offices/i]);
     expect(quiet.state.flags.bench_debts).toBe('honoured');
     expect(quiet.state.flags.corruption).toBe(1);
+    expect(quiet.state.resources.FC).toBe(cash - 8);
 
     const broken = gameAt(6, 2, owed);
     const before = broken.state.actors.opp!.loyalty;
@@ -1006,7 +1013,7 @@ describe('6.3: Marco, Celia and Amanda', () => {
   const died = flagsAt('6.3', { celia_died: true });
 
   it('when Celia has died the farewell takes the turn: the crossroads is folded in and the kitchen waits for 7.1', () => {
-    const trace = runRoute({ setup: all(died, flagsAt('6.3', { lucas_favour: true })), until: 7.1, hear: /Lucas Belzens|Edvar Solano|route number|Ziara Keln/ });
+    const trace = runRoute({ setup: all(died, flagsAt('6.3', { lucas_favour: 'accepted' })), until: 7.1, hear: /Lucas Belzens|Edvar Solano|route number|Ziara Keln/ });
     expect(trace.warnings).toEqual([]);
     expect(slotOf(trace, 'personal-celia-farewell')).toBe('6.3');
     expect(trace.played).not.toContain('personal-amanda-crossroads');

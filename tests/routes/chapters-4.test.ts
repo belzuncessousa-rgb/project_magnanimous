@@ -138,7 +138,7 @@ describe('4.1 The bench round and the drafting table', () => {
   it('Lucas and Vando sit for the Capital Party, and what Lara refuses them becomes the charge', () => {
     const game = startOf('4.1');
     const f = flagsOf(game);
-    f['bench_debt.cp'] = 'appeal'; f['bench_debt.opp'] = 'money'; f['bond.lucas'] = 1;
+    f['bench_debt.cp'] = 'deal'; f['bench_debt.opp'] = 'money'; f['bond.lucas'] = 1;
     const struct = game.state.compass.STRUCT;
     const r = play(game, 'p2-reform-push', [/caio\. your party/i, /bring in the capital party/i, /treasury cannot give up/i, /let's talk about what/i, /takes no position/i]);
     expect(r.heard).toMatch(/Lucas Belzens: We spoke at the dinner/);

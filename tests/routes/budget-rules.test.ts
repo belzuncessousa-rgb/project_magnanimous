@@ -547,7 +547,7 @@ describe('Deferring the ceiling vote', () => {
 });
 
 describe('What the ceiling was bought with stays owed', () => {
-  it('each deal or appeal on the spending ceiling writes bench_debt.<party>', () => {
+  it('each deal on the spending ceiling writes bench_debt.<party>; a personal appeal promises nothing and is not a debt', () => {
     const { game, steps } = runRoute({
       until: 5.1, hear: /benches that gave us the ceiling/i,
       deals: { term_budget: { opp: 'medium-fc', cp: 'appeal', ca: 'deal', independents: 'swing' }, tax_reform: { fff: 'deal' } },
@@ -555,9 +555,10 @@ describe('What the ceiling was bought with stays owed', () => {
     });
     const f = game.state.flags;
     expect(f['bench_debt.opp']).toBe('money');
-    expect(f['bench_debt.cp']).toBe('appeal');
+    expect(f['bench_debt.cp']).toBeUndefined();
+    expect(f['bench_debt_bill.opp']).toBe('term_budget');
     expect(f['bench_debt.ca']).toBe('deal');
-    expect(f['bench_debt.independents']).toBe('appeal');
+    expect(f['bench_debt.independents']).toBeUndefined();
     expect(f['bench_debt.fff']).toBeUndefined(); // a deal on another bill is not a budget debt
     expect(f['bench_debt.any']).toBe(true);
     expect(benchDebt('high')).toBe('ministry');
