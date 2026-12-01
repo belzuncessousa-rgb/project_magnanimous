@@ -39,7 +39,7 @@ export const ELECTION_TUNING = {
 
   // ---- bucket 1: local record, per state
   /** points per CoL point gained in the state since the start of the term, capped */
-  col: 0.8,
+  col: 0.6,
   colCap: 6,
   /** points per approval point above the state's starting approval, capped */
   approval: 0.4,

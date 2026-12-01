@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
 import { chargeObligation } from '../../src/core/arrears';
 import { TUNING } from '../../src/core/tuning';
+import { costFactor } from '../../src/core/control';
 import { debtInterestDue, debtService, formulaFC, interestRate, simulateTurn, stateCost, taxRevenue } from '../../src/core/turn';
 import { applyEffect } from '../../src/core/effects';
 import type { GameState } from '../../src/core/types';
@@ -134,8 +135,12 @@ describe('The lean state is an engine lever', () => {
     const { state } = Game.newGame(content);
     const cost = stateCost(state), income = formulaFC(state);
     state.flags.lean_state = true;
-    expect(stateCost(state)).toBeCloseTo(cost * (1 - TUNING.resources.leanStateSaving));
-    expect(formulaFC(state)).toBeCloseTo(income + cost * TUNING.resources.leanStateSaving);
+    // the lean state is also a step toward a more private economy (control.ts): a smaller state costs a little less
+    // again and collects a little less from the same output
+    const revenue = taxRevenue(Game.newGame(content).state);
+    expect(costFactor(state)).toBeLessThan(1);
+    expect(stateCost(state)).toBeCloseTo(cost * (1 - TUNING.resources.leanStateSaving) * costFactor(state));
+    expect(formulaFC(state)).toBeCloseTo(income + (cost - stateCost(state)) - (revenue - taxRevenue(state)));
     expect(cost * TUNING.resources.leanStateSaving).toBeGreaterThan(12);
     expect(cost * TUNING.resources.leanStateSaving).toBeLessThan(30);
   });

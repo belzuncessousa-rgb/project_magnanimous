@@ -36,8 +36,19 @@ export interface Route {
   /** what the debt screen commits when the scene option that opens it matches this policy (pick that option in `picks`) */
   debt?: { policy: 1 | 2 | 3; amount: number };
   /** first allocation (2.3), mid-term window (5.1, `term-midterm-allocation`) and final allocation (6.2) */
+  /** control choices (core/control.ts): who runs each Great Project, picked in the award scene's "who runs it" section.
+   *  `foreign` is the concession to the foreign partner, offered only when one is already on the works.
+   *  Default: `mixed`, the partnership, for both rounds. */
+  control?: { project1?: ControlPick; project2?: ControlPick };
   budget?: { first?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; mid?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; final?: Record<string, 'cut' | 'low' | 'regular' | 'high'> };
 }
+
+export type ControlPick = 'state' | 'mixed' | 'private' | 'foreign';
+// a form the Treasury cannot pay for is not replaced by a cheaper one: the route reserves the capital instead
+const OPERATOR: Record<ControlPick, RegExp[]> = {
+  state: [/a state company runs it/i, /not today/i], mixed: [/a partnership with a private operator/i, /not today/i],
+  private: [/a concession to a private operator/i], foreign: [/a concession to the foreign partner/i, /a concession to a private operator/i],
+};
 
 export interface Step {
   at: string;
@@ -188,6 +199,11 @@ export function runRoute(route: Route): Trace {
   const game = Game.newGame(content);
   route.setup?.(game);
   const picks: Record<string, RegExp[]> = Object.fromEntries(Object.entries(route.picks ?? {}).map(([k, v]) => [k, [...v]]));
+  // the operating form is asked after the route's own picks in every award scene
+  for (const scene of content.scenes) {
+    const award = /^term-award-(1|2)-\d+$/.exec(scene.id);
+    if (award) picks[scene.id] = [...(picks[scene.id] ?? []), ...OPERATOR[route.control?.[('project' + award[1]) as 'project1'] ?? 'mixed']];
+  }
   if (route.budget?.mid && !picks['term-midterm-allocation']) picks['term-midterm-allocation'] = [/open the allocation/i];
   if (route.strike && !picks['p3-marco']) picks['p3-marco'] = [/here's what i can do now/i, route.strike === 'avert' ? /temporary housing/i : /what's in the budget/i];
   const steps: Step[] = [];

@@ -13,8 +13,11 @@
 //   + operating Great Project     in its own region
 //   − crises                      a one-off shock when one fires, then a drag for a few turns; an unresolved strike drags
 //   − arrears                     unpaid bills: suppliers and departments wait, in proportion to the overdue balance
+// A turn's positive growth is then multiplied by the private share of the economy (core/control.ts growthAmplifier),
+// and a Great Project's own terms by its operating form (state company lowest, concession highest).
 // The staged export channel (exports.ts) adds on top. Growth from tax cuts, borrowing and concession exports is
 // "extractive": it does not reach ordinary households evenly, so it costs living conditions in proportion.
+import { growthAmplifier, projectFactor } from '../core/control';
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
 
@@ -45,7 +48,7 @@ export const GROWTH_TUNING = {
    *  its value at the start of the term, capped either way. The sector has a compass (content/world.json), so its
    *  opinion rests where Lara's economic line puts it: a state-led government carries this cost for the whole term. */
   confidence: 0.12,
-  confidenceCap: 0.6,
+  confidenceCap: 0.3,
   /** the sector shrugs at a small change of mood: only the part of the change beyond this many points counts */
   confidenceTolerance: 1.5,
   /** Great Projects are different visions, not one ladder (author, 2026-11-29): % per turn in the host state (local) and
@@ -146,19 +149,22 @@ export function growthTurn(state: GameState): void {
   // tests of unrelated fiscal or electoral arithmetic can hold the economy still
   if (f['growth.paused']) return;
   const { rate, extractive } = nationalGrowth(state);
+  const amplifier = growthAmplifier(state);
   const localBonus: Record<string, number> = {};
   let spillover = 0;
   for (const round of [1, 2]) {
     const pid = Number(f['project' + round + '_operating']);
     const site = SITES[pid], p = G.projects[pid];
-    if (site && p) { localBonus[site] = (localBonus[site] ?? 0) + p.local; spillover += p.spillover; }
+    const form = projectFactor(state, round, 'growth');
+    if (site && p) { localBonus[site] = (localBonus[site] ?? 0) + p.local * form; spillover += p.spillover * form; }
   }
   for (const [id, r] of Object.entries(state.regions)) {
     const edu0 = baseline(state, 'education.' + id, r.education);
     const stab0 = baseline(state, 'stability.' + id, r.stability);
     const local = Math.max(0, r.education - edu0) * G.educationGain + (r.stability - stab0) * G.stabilityGain
       + (localBonus[id] ?? 0);
-    scale(state, id, rate + local + spillover);
+    const total = rate + local + spillover;
+    scale(state, id, total > 0 ? total * amplifier : total);
   }
   if (extractive > 0) applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: -G.extractiveCol * extractive });
   f['growth.turns'] = Number(f['growth.turns'] ?? 0) + 1;

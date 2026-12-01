@@ -32,9 +32,11 @@ export const TUNING = {
     welfareSensitivityDefault: 1,
     /** CoL weights: education, infrastructure, output per capita (normalised), stability */
     col: { education: 0.35, infrastructure: 0.3, outputPerCapita: 0.25, stability: 0.1 },
-    /** output per capita (bn/month per million people) that maps to 100 on the CoL scale.
-     *  GDD start: Tapira 9.0 → 90, Ibicuí 6.3 → 63, Tekoku 5.0 → 50, Mognagna 1.8 → 18, Ibira 1.7 → 17. */
-    colOutputPerCapitaRef: 10,
+    /** output per capita (bn/month per million people) that maps to 100 on the CoL scale. The scale has no ceiling of
+     *  its own (only living conditions themselves stop at 100): output raises living conditions slowly and for as
+     *  long as it grows, which is the market line's road to them. Each state's starting value is calibrated away
+     *  (calibrateRegion), so the reference only sets the slope: 0.25 x 100 / 7 = 3.6 points per bn a month per million. */
+    colOutputPerCapitaRef: 7,
   },
 
   country: {
@@ -132,6 +134,65 @@ export const TUNING = {
     chiefOfStaffCutIPI: 1,
     /** one-time cost (bn) of starting a ministry programme, charged when the instruction is given (R4; tune 3.0 to 6.0) */
     programmeStartCost: 5,
+  },
+
+  /**
+   * Who owns, who operates and who pays (author's direction D4, second budget follow-up; src/core/control.ts).
+   * One three-way setting, `state` / `mixed` / `private`, stored as flags `control.<thing>`. Funding a ministry or a
+   * programme is not part of it: any government does that.
+   * The moral the numbers are tuned to: state control gives the state more money and less output; the gap in output
+   * compounds; output feeds living conditions slowly, public services feed them at once.
+   */
+  control: {
+    /** the private share of the economy, in points (never shown): where the country starts, and how far it can move */
+    privateBaseline: 50,
+    privateRange: [20, 90] as [number, number],
+    /** points each choice adds to the private share. Derived from the flags every time it is read (privateShare):
+     *  the operating form of each awarded Great Project; the tax reform enacted (1 progressive, 2 lower and simpler,
+     *  3 loopholes; halved when it passed with amendments); the lean state; who builds (contractor 1 Kunasaian firms
+     *  hired directly, 2 the supervised or mixed form, 3 the open tender or foreign partner) */
+    share: {
+      project: { state: -3, mixed: 0, private: 4 } as Record<string, number>,
+      taxReform: { 1: -3, 2: 3, 3: -1 } as Record<number, number>,
+      leanState: 3,
+      contractor: { 1: 1, 2: 0, 3: 1 } as Record<number, number>,
+    },
+    /** growth amplifier: every turn's positive growth is multiplied by 1 + (private share - baseline) x this. It
+     *  compounds, so a more private economy pulls away over the term and a more public one falls behind. */
+    growthPerPoint: 0.015,
+    /** what the state collects from the same output, per point of private share above the baseline (it falls; below
+     *  the baseline it rises): state control gives the Treasury more every turn. */
+    revenuePerPoint: 0.005,
+    /** what the state itself costs, per point: a more private economy needs a somewhat smaller state (`above`), and a
+     *  more public one a clearly larger one (`below`): a statist state is fatter, and part of what it collects goes
+     *  to running itself. What is left over is for services. */
+    costPerPoint: { above: 0.005, below: 0.011 },
+    /** Great Projects by operating form, chosen at the award (content/scenes/term/term-award-*.md, "who runs it").
+     *  Who builds (flag `contractor`, p2-contractor at 3.1) is a separate fact: it sets the pace of the works and its
+     *  own small step on the private share; any builder can hand over to any operator. */
+    project: {
+      /** share of the works' price the Treasury pays at signature */
+      priceShare: { state: 1, mixed: 0.6, private: 0 } as Record<string, number>,
+      /** share of the operating income the Treasury receives every turn once the project operates */
+      incomeShare: { state: 1, mixed: 0.5, private: 0 } as Record<string, number>,
+      /** share of the upkeep (term.ts PROJECT_UPKEEP) the Treasury carries */
+      upkeepShare: { state: 1, mixed: 0.5, private: 0 } as Record<string, number>,
+      /** multiplier on the project's own growth terms (growth.ts GROWTH_TUNING.projects) */
+      growth: { state: 0.7, mixed: 1, private: 1.5 } as Record<string, number>,
+      /** multiplier on the living-conditions payoff at opening (term.ts PROJECT_PAYOFFS): a concession charges users */
+      payoff: { state: 1, mixed: 1, private: 0.5 } as Record<string, number>,
+      /** the works' price by round and project id (the same figures the award scenes print) */
+      price: { 1: { 1: 61, 4: 65, 6: 34 }, 2: { 1: 65, 2: 50, 3: 43, 4: 68, 5: 40, 6: 36 } } as Record<number, Record<number, number>>,
+      /** operating income per turn of a state company, by project id: extraction and transport earn, services little */
+      income: { 1: 8, 2: 3, 3: 2, 4: 6, 5: 4, 6: 2 } as Record<number, number>,
+      /** a concession pays once, at signature: this many turns of the state company's income, by round. It is always
+       *  clearly less than the income given up over the rest of the term (tests/routes/control-model.test.ts). */
+      concessionTurns: { 1: 2.5, 2: 1.5 } as Record<number, number>,
+      /** a foreign operator already on the works pays this much more for the concession */
+      foreignConcession: 1.3,
+    },
+    /** ECON compass points for a full step (state company, concession, sale) and for a mixed one; + is the state */
+    econ: { full: 2, mixed: 1 },
   },
 
   /** Alignment (src/core/alignment.ts): penalty = Σ w·|player − entity|^exponent / Σ|w|; each use subtracts

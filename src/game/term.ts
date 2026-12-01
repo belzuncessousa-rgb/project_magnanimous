@@ -2,6 +2,7 @@ import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, countVotes, electionFiel
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
+import { projectFactor } from '../core/control';
 import { applyEffects, applyEffect } from '../core/effects';
 import { domesticRegions } from '../core/query';
 import { TUNING } from '../core/tuning';
@@ -276,7 +277,8 @@ export function recordTermDecision(state: GameState, id: string): void {
     state.flags['project' + award[1] + '_due'] = state.turnIndex + Math.max(1, base + pace);
   }
   if ((id === 'term-award-1-4' || id === 'term-award-2-4') &&
-      state.flags.rail_equipment_loan_signed && !state.flags.rail_equipment_loan_drawn) {
+      state.flags.rail_equipment_loan_signed && !state.flags.rail_equipment_loan_drawn &&
+      (state.flags.project1_awarded === 4 || state.flags.project2_awarded === 4)) {
     // The bank pays the equipment supplier directly when the order takes effect.
     state.nation.debt = (state.nation.debt ?? 0) + 12;
     state.flags.rail_equipment_loan_drawn = true;
@@ -529,7 +531,8 @@ export function advanceTermRecords(state: GameState): void {
     if (id === 6) flags.luz_works_resumed = true;
     applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: 3 });
     applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: 2 });
-    for (const e of PROJECT_PAYOFFS[id] ?? []) applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta: e.delta });
+    // a concession charges its users: the living-conditions payoff at opening is smaller (TUNING.control.project.payoff)
+    for (const e of PROJECT_PAYOFFS[id] ?? []) applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta: e.delta * (e.index === 'col' ? projectFactor(state, round, 'payoff') : 1) });
   }
 }
 
@@ -538,7 +541,8 @@ export const PROJECT_UPKEEP: Record<number, number> = { 1: 2, 2: 1, 3: 1, 4: 2, 
 
 export function chargeProjectUpkeep(state: GameState): void {
   let due = 0;
-  for (const round of [1, 2]) due += PROJECT_UPKEEP[Number(state.flags['project' + round + '_operating'])] ?? 0;
+  // the operator carries the upkeep: all of it under a state company, none of it under a concession
+  for (const round of [1, 2]) due += (PROJECT_UPKEEP[Number(state.flags['project' + round + '_operating'])] ?? 0) * projectFactor(state, round, 'upkeepShare');
   if (due <= 0) return;
   state.flags['projects.upkeep_total'] = Number(state.flags['projects.upkeep_total'] ?? 0) + due;
   chargeObligation(state, due, 'projects');

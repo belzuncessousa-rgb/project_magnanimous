@@ -34,6 +34,8 @@ export function sample(): { family: Family; name: string; route: Route }[] {
       } });
       out.push({ family: 'submission', name: `Zharani loan, reserved export slots, ${p === 'none' ? 'rail' : p}, tax ${t}`, route: {
         first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
+        // the Zharani equipment loan is lent to the state: the railway it buys is a state company
+        control: { project1: 'state' },
         picks: { ...stand, 'p3-tax-reform': [/here's what we'll propose/i, tre], 'p1-great-project': [/national railway/i], 'p2-pryce': [/here is our position/i, /important partner/i], 'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
           'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
           'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i], 'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i],

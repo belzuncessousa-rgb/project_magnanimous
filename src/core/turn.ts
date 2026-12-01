@@ -5,6 +5,7 @@ import type { Actor, Country, GameState, Region } from './types';
 import { domesticRegions, nationalAvg } from './query';
 import { arrears, chargeObligation } from './arrears';
 import { alignmentPenalty, interstateRelevance } from './alignment';
+import { costFactor, ownershipIncome, revenueFactor } from './control';
 
 const T = TUNING;
 
@@ -32,7 +33,8 @@ export function reinvestShare(state: GameState): number {
 
 export function colFormula(r: Region): number {
   const w = T.region.col;
-  const opcNorm = clamp((outputPerCapita(r) / T.region.colOutputPerCapitaRef) * 100, 0, 100);
+  // no upper clamp: a state that keeps growing keeps gaining (the index itself stops at 100)
+  const opcNorm = Math.max(0, (outputPerCapita(r) / T.region.colOutputPerCapitaRef) * 100);
   return r.education * w.education + r.infrastructure * w.infrastructure + opcNorm * w.outputPerCapita + r.stability * w.stability;
 }
 
@@ -168,7 +170,8 @@ export function formulaPT(state: GameState): number {
 export function taxRevenue(state: GameState): number {
   const output = nationalAvg(state, 'output');
   const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0);
-  return output * state.taxes.domestic + trade * state.taxes.trade;
+  // the same output yields the state less the more of the economy is in private hands (control.ts)
+  return output * state.taxes.domestic * revenueFactor(state) + trade * state.taxes.trade;
 }
 
 /** Fixed state costs follow the economy (wages, procurement): domestic output now / the same regions' output at inauguration,
@@ -184,15 +187,21 @@ export function costIndex(state: GameState): number {
 }
 
 /** The cost of the state this turn (salaries, pensions, running costs): per capita, following the economy
- *  (costIndex), less the lasting saving of the lean-state choice (flag `lean_state`). */
+ *  (costIndex), less the lasting saving of the lean-state choice (flag `lean_state`), and larger or smaller with the
+ *  public share of the economy (control.ts costFactor). */
 export function stateCost(state: GameState): number {
   const pop = nationalAvg(state, 'population');
   const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;
-  return pop * state.nation.costPerCapita * costIndex(state) * lean;
+  return pop * state.nation.costPerCapita * costIndex(state) * lean * costFactor(state);
+}
+
+/** Everything the Treasury receives in a turn: taxes, and the income of what the state owns and operates. */
+export function stateIncome(state: GameState): number {
+  return taxRevenue(state) + ownershipIncome(state);
 }
 
 export function rawFC(state: GameState): number {
-  return taxRevenue(state) - stateCost(state) - (state.nation.debtInterest ?? 0);
+  return stateIncome(state) - stateCost(state) - (state.nation.debtInterest ?? 0);
 }
 
 export function formulaFC(state: GameState): number {

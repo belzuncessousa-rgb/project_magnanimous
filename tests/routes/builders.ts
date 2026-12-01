@@ -25,6 +25,8 @@ export function investmentRoute(p1: keyof typeof first, a1: 'sign' | 'hold', p2:
   return {
     skip: ['diplomacy-financing-request', 'p2-sadrah', 'p2-pryce'],
     first: ['p2-site-taua', 'region-taua-second-scope', 'term-final-allocation'],
+    // these routes measure the whole price of the works against the Treasury: both projects are state companies
+    control: { project1: 'state', project2: 'state' },
     ...extra,
     picks: {
       'p1-great-project': [first[p1]],

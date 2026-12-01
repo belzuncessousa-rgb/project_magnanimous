@@ -1,14 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { runRoute, type Route } from './harness';
-import { taxRevenue } from '../../src/core/turn';
+import { runRoute, type ControlPick, type Route } from './harness';
+import { privateShare } from '../../src/core/control';
+import { stateIncome } from '../../src/core/turn';
 import type { GameState } from '../../src/core/types';
 
-// The shape of the economy over a whole term, against the author's direction D4 (docs/story/arcs/_MERGED-PROPOSAL.md):
-//   quiet about +15 to +20 % GDP; state-led +25 to +30 % with the highest living conditions and little cash left at 7.3;
-//   market +50 to +60 % with living conditions near the quiet line, arrears near zero and revenue per turn back within
-//   about 5 % of the quiet line by chapter 6. A government that bargains in the ordinary way gets an increased ceiling.
-// Four coherent lines and two careless ones are played through the real calendar. The assertions are bands, wide
-// enough for later stages to move the numbers inside them; run with TRACE=1 to print the table.
+// The shape of the economy over a whole term, against the author's direction D4 and its second budget follow-up
+// (docs/story/arcs/_MERGED-PROPOSAL.md). The lines differ by control and taxes, not by how many programmes they fund:
+//   state    state companies on both Great Projects, the progressive tax reform;
+//   market   concessions on both, the lower-and-simpler reform with the lean state;
+//   middle   partnerships on both, the loopholes reform;
+//   quiet    no project, no reform, nothing changed.
+// The three coherent lines build the same two projects (the railway, then the Tauá mine), strike the same ordinary
+// agreements at 2.2 and fund the same programmes on the increased ceiling they bring: clinics, basic education and
+// municipal works. Two careless lines pull against themselves, and one min-max line shows what the market road gives
+// a president who cares about nothing else.
+// The moral asserted: state control gives the state more money and less output; the gap in output compounds; neither
+// line is the right answer. The assertions are bands; run with TRACE=1 to print the table.
 // Election results are printed only: the election stage owns them.
 
 const output = (s: GameState) => Object.values(s.regions).reduce((sum, r) => sum + r.output, 0);
@@ -19,33 +26,38 @@ const living = (s: GameState) => {
 
 interface Shape {
   name: string;
-  /** the Senate's answer at 2.2 and the yes votes behind it */
+  /** the Senate's answer at 2.2: its name, the yes votes and the amount per turn */
   ceiling: string;
   /** GDP growth over the term, % */
   gdp: number;
-  /** change in living conditions (population-weighted), points */
+  /** change in living conditions (population-weighted) when 4.3 ends, and at the end, points */
+  colMid: number;
   col: number;
-  /** tax revenue of the turn 6.1 */
-  revenue: number;
+  /** what the Treasury receives in the turn (taxes and the income of what the state operates) at 3.1, 6.1 and 8.1 */
+  income: Record<string, number>;
   /** cash when 7.3 ends */
   cash: number;
   arrears: number;
   /** the highest overdue balance at any turn end */
   arrearsPeak: number;
   debt: number;
-  business: number;
+  /** the private share of the economy at the end, points */
+  share: number;
+  projects: string;
   election: string;
   warnings: string[];
 }
 
 function measure(name: string, route: Route): Shape {
-  let gdp0 = 0, col0 = 0, revenue = 0, cash = 0, arrearsPeak = 0;
+  let gdp0 = 0, col0 = 0, colMid = 0, cash = 0, arrearsPeak = 0;
+  const income: Record<string, number> = {};
   const { game, warnings } = runRoute({ ...route, setup: g => {
     gdp0 = output(g.state); col0 = living(g.state);
     const end = g.endTurn.bind(g);
     g.endTurn = () => {
       const s = g.state, at = `${s.chapter}.${s.turn}`;
-      if (at === '6.1') revenue = taxRevenue(s);
+      if (at === '3.1' || at === '6.1' || at === '8.1') income[at] = stateIncome(s);
+      if (at === '4.3') colMid = living(s) - col0;
       if (at === '7.3') cash = s.resources.FC;
       arrearsPeak = Math.max(arrearsPeak, Number(s.flags.arrears ?? 0));
       return end();
@@ -55,10 +67,11 @@ function measure(name: string, route: Route): Shape {
   const totals = (['lara', 'lucas', 'solano'] as const).map(c => Number(f['election.total.' + c] ?? 0));
   const share = totals[0]! / (totals.reduce((a, b) => a + b, 0) || 1);
   return {
-    name, ceiling: `${f.budget_outcome} (${Number(f['vote.term_budget.margin']) + 50})`,
-    gdp: 100 * (output(s) / gdp0 - 1), col: living(s) - col0, revenue, cash,
+    name, ceiling: `${f.budget_outcome} (${Number(f['vote.term_budget.margin']) + 50}, ${Number(f.budget_ceiling) >= 0 ? '+' : ''}${f.budget_ceiling})`,
+    gdp: 100 * (output(s) / gdp0 - 1), colMid, col: living(s) - col0, income, cash,
     arrears: Number(f.arrears ?? 0), arrearsPeak: Math.max(arrearsPeak, Number(f.arrears ?? 0)), debt: s.nation.debt ?? 0,
-    business: s.actors.business!.loyalty,
+    share: privateShare(s),
+    projects: [1, 2].map(r => f['project' + r + '_operating'] ? `${f['project' + r + '_operating']} ${f['control.project' + r]}` : '—').join(' / '),
     election: `${f.election_winner ?? f.term_ending ?? 'none'}, round ${f.runoff ? 2 : 1}, Lara ${(100 * share).toFixed(0)}%`,
     warnings: warnings.filter(w => /budget|deal|unaffordable/.test(w)),
   };
@@ -67,8 +80,8 @@ function measure(name: string, route: Route): Shape {
 function table(shapes: Shape[]): string {
   const n = (x: number, digits = 0) => x.toFixed(digits);
   const signed = (x: number) => `${x >= 0 ? '+' : ''}${x.toFixed(1)}`;
-  return ['| Route | Ceiling (yes) | GDP | Living conditions | Revenue at 6.1 | Cash at 7.3 | Arrears, end (peak) | Debt | Business | Election |', '|---|---|---|---|---|---|---|---|---|---|',
-    ...shapes.map(s => `| ${s.name} | ${s.ceiling} | ${signed(s.gdp)}% | ${signed(s.col)} | ${n(s.revenue)} | ${n(s.cash)} | ${n(s.arrears)} (${n(s.arrearsPeak)}) | ${n(s.debt)} | ${n(s.business, 1)} | ${s.election} |`)].join('\n');
+  return ['| Route | Ceiling (yes, amount) | Projects | GDP | Living conditions 4.3 / end | Income per turn 3.1 / 6.1 / 8.1 | Cash at 7.3 | Arrears, end (peak) | Debt | Private share | Election |', '|---|---|---|---|---|---|---|---|---|---|---|',
+    ...shapes.map(s => `| ${s.name} | ${s.ceiling} | ${s.projects} | ${signed(s.gdp)}% | ${signed(s.colMid)} / ${signed(s.col)} | ${n(s.income['3.1'] ?? 0)} / ${n(s.income['6.1'] ?? 0)} / ${n(s.income['8.1'] ?? 0)} | ${n(s.cash)} | ${n(s.arrears)} (${n(s.arrearsPeak)}) | ${n(s.debt)} | ${n(s.share, 1)} | ${s.election} |`)].join('\n');
 }
 
 // ---------------------------------------------------------------------------------------------------------- routes
@@ -93,207 +106,172 @@ const address = {
 const settlement = { 'term-pec-draft': [/keep the current distribution/i, /take up local powers/i, /let states administer/i, /file this draft/i], 'term-pec-vote': [/call the vote/i] };
 const settlementDeals = { opp: 'medium-ipi', cp: 'appeal', independents: 'swing' };
 const calm = { 'p3-marco': [/here's what i can do now/i, /free meals/i], 'p2-dry-season': [/here is what we'll do/i, /emergency programme/i] };
+/** the ordinary agreements at 2.2 and what the increased ceiling they bring pays for, the same on every coherent line */
+const ordinary = { opp: 'medium-ipi', ca: 'deal' };
+const programmes = {
+  budget: { first: { health: 'regular', education: 'regular', planning: 'regular' } } as Route['budget'],
+  picks: {
+    'term-mandate-health': [/staff additional clinics/i], 'term-mandate-education': [/expand basic education/i], 'term-mandate-planning': [/municipal works/i],
+  },
+};
+/** the railway at 3.3 and the Tauá mine at 6.1, under the operating forms the route names */
+const projects = {
+  first: ['p2-site-rail', 'p2-site-taua', 'region-taua-second-scope'],
+  picks: {
+    'p1-great-project': [/national railway/i], 'p2-site-rail': [/establish the direction/i, /engineers' alignment/i], 'term-award-1-4': [/existing yard/i],
+    'p2-contractor': [/hear the options/i, /mixed model/i],
+    'term-project-second': [/rare earths/i], 'region-taua-second-scope': [/use the cleared yard/i], 'term-award-2-1': [/sign the work order/i],
+  },
+};
+const noProject = { 'p1-great-project': [/leave the capital uncommitted/i], 'term-project-second': [/leave the capital uncommitted/i] };
+const tax = (direction: RegExp) => ({ 'p3-tax-reform': [/here's what we'll propose/i, direction] });
+const windows = { 'term-midterm-allocation': [/keep the balance/i], 'term-final-allocation': [/keep the balance in reserve/i], 'term-debt': [/keep the existing schedule/i], 'term-budget-bargain': [/keep the money in the national programme/i] };
 
-const routes: Record<string, () => Route> = {
-  // Inherited totals, one project, no reform, no programmes: what the country does when the government keeps things running.
+function line(form: ControlPick, reform: RegExp, speech: keyof typeof address, extra: Route = {}): Route {
+  return {
+    skip: ['diplomacy-financing-request'],
+    control: { project1: form, project2: form },
+    budget: programmes.budget,
+    ...extra,
+    deals: { term_budget: ordinary, tax_reform: { opp: 'small', pm: 'favours' }, term_pec: settlementDeals, strike_package: { opp: 'small', cp: 'favours' }, ...extra.deals },
+    first: [...projects.first, ...(extra.first ?? [])],
+    picks: { ...ticket, ...abroad, ...port, ...noProgrammes, ...calm, ...address[speech], ...settlement, ...windows, ...programmes.picks, ...projects.picks, ...tax(reform), ...extra.picks },
+  };
+}
+
+export const routes: Record<string, () => Route> = {
+  // Nothing changed: inherited totals, no project, no reform, no programme.
   quiet: () => ({
     skip: ['diplomacy-financing-request'],
     deals: { term_budget: { opp: 'small' }, term_pec: settlementDeals },
-    picks: { ...ticket, ...abroad, ...port, ...noProgrammes, ...calm, ...address.quiet, ...settlement,
-      'p1-great-project': [/national railway/i], 'term-award-1-4': [/existing yard/i],
-      'term-budget-bargain': [/restore district funds/i], 'term-debt': [/keep the existing schedule/i],
-      'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i],
-      'term-midterm-allocation': [/keep the balance/i], 'term-final-allocation': [/keep the balance in reserve/i],
-      'term-project-second': [/leave the capital uncommitted/i] },
+    picks: { ...ticket, ...abroad, ...port, ...noProgrammes, ...calm, ...address.quiet, ...settlement, ...windows, ...noProject, ...tax(/no reform this year/i) },
   }),
-  // Services first: the Fund's loan, Health and Education expanded from the first signature, the progressive reform,
-  // every window signed up to the Senate's authority, sanitation then water.
-  'state-led': () => ({
-    first: ['p2-fund-mission', 'term-labor-compact', 'term-midterm-allocation', 'term-final-allocation'],
-    skip: ['diplomacy-financing-request'],
-    debt: { policy: 2, amount: 1000 },
-    deals: { term_budget: { opp: 'medium-ipi', ca: 'deal' }, tax_reform: { opp: 'small' }, term_pec: settlementDeals },
-    budget: {
-      first: { health: 'high', education: 'high', justice: 'regular', planning: 'regular' },
-      // at 5.1 the cash on hand, not the Senate, sets the room (R5 counts the balance, not the reform's income)
-      mid: { health: 'high', education: 'high', justice: 'regular', planning: 'regular', defense: 'regular', intelligence: 'regular', chief_of_staff: 'regular' },
-      final: { health: 'high', education: 'high', justice: 'regular', planning: 'high', defense: 'regular', intelligence: 'regular', chief_of_staff: 'regular' },
-    },
-    picks: { ...ticket, ...abroad, ...port, ...noProgrammes, ...address.state, ...settlement,
-      'p1-treasury-briefing': [/let's talk about what we do now/i, /last government's doing/i, /fair prices/i, /prepare all three/i],
-      'p1-great-project': [/housing and sanitation/i], 'term-award-1-6': [/lower blocks/i, /sign the work order/i],
-      'term-budget-bargain': [/keep the money in the national programme/i], 'term-debt': [/draw on the fund offer/i],
-      'term-mandate-health': [/staff additional clinics/i, /expand household transfers/i], 'term-mandate-health-late': [/expand household transfers/i, /staff additional clinics/i],
-      'term-mandate-education': [/expand basic education/i, /fund research/i], 'term-mandate-education-late': [/fund research/i, /expand basic education/i],
-      'term-mandate-justice': [/open compact negotiations/i], 'term-mandate-justice-late': [/open compact negotiations/i],
-      'term-mandate-planning': [/great project works/i], 'term-mandate-planning-late': [/great project works/i],
-      'term-mandate-defense-late': [/modernise the border staff/i], 'term-mandate-intelligence-late': [/foreign shielding/i], 'term-mandate-chief_of_staff-late': [/coalition office/i],
-      'p2-contractor': [/hear the options/i, /renegotiate|mixed model/i],
-      'p3-marco': [/here's what i can do now/i, /temporary housing/i],
-      'p2-dry-season': [/here is what we'll do/i, /emergency programme/i],
-      'p3-tax-reform': [/here's what we'll propose/i, /higher taxes on high incomes/i],
-      'term-regional-water': [/authorize the temporary|send the temporary/i, /fund the delivery/i],
-      'term-tekoku': [/keep the offices open/i], 'term-tapira': [/support the costed planting/i],
-      'term-project-second': [/mognagna water/i], 'term-award-2-3': [/sign the work order/i],
-      'term-labor-compact': [/register the compact/i],
-      'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/open the final allocation/i],
-      'term-final-forecast': [/keep the signed commitments/i], 'fiscal-arrears-settlement': [/use cleared cash/i] },
+  // State control: both projects are state companies, the progressive reform pays for a larger state.
+  // It pays the whole price of the railway at 3.3, before either the reform or the railway has brought anything in:
+  // the Fund's loan carries it (D4: the state line carries its cost as debt).
+  state: () => line('state', /higher taxes on high incomes/i, 'state', {
+    first: ['p2-fund-mission', 'term-midterm-allocation', 'term-final-allocation'], debt: { policy: 2, amount: 80 },
+    // what the larger income is for: from the mid-term window the state line expands its services
+    budget: { ...programmes.budget,
+      mid: { health: 'high', education: 'high', planning: 'regular' },
+      final: { health: 'high', education: 'high', planning: 'high', defense: 'regular' } },
+    picks: { 'term-debt': [/draw on the fund offer/i], 'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/open the final allocation/i],
+      'term-mandate-health-late': [/expand household transfers/i], 'term-mandate-education-late': [/fund research/i], 'term-mandate-planning-late': [/great project works/i] },
   }),
-  // Growth first: principal paid from the start, Planning expanded and nothing else, the railway and its exports, lower
-  // and simpler taxes with the lean state, a strike settled in Congress when the cut brings one.
-  market: () => ({
-    first: ['p2-site-rail', 'p2-pryce', 'p2-sadrah', 'institution-tax-notice', 'term-arenza', 'term-export-order', 'term-export-dispatch'],
-    skip: ['diplomacy-financing-request'],
-    deals: {
-      term_budget: { opp: 'small', ca: 'appeal' }, tax_reform: { pm: 'favours', opp: 'small' },
-      term_pec: { opp: 'high', cp: 'appeal', independents: 'swing' }, strike_package: { opp: 'small', cp: 'favours' },
-    },
-    debt: { policy: 1, amount: 99 },
-    budget: { first: { planning: 'high' } },
-    picks: { ...ticket, ...port, ...noProgrammes, ...address.market, ...settlement,
-      'p1-treasury-briefing': [/let's talk about what we do now/i, /in plain language/i, /at fair prices/i, /don't want to borrow more/i],
-      'p1-great-project': [/national railway/i], 'term-award-1-4': [/existing yard/i],
-      'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
-      'term-budget-bargain': [/leave the requests with the benches/i], 'term-debt': [/direct some of the balance to principal/i],
-      'p2-contractor': [/hear the options/i, /open international tender/i],
-      'p2-pryce': [/here is our position/i, /important partner/i],
-      'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /study it/i],
-      'p2-site-rail': [/establish the direction/i, /engineers' alignment/i],
-      'p3-marco': [/here's what i can do now/i, /free meals/i],
-      'p3-crisis-strikes': [/here is what we'll do/i, /emergency package/i],
-      'p2-dry-season': [/here is what we'll do/i, /army can deliver/i],
-      'p2-arguedas': [/here's my answer/i, /trade, yes/i],
-      'p3-strawberry': [/here's my answer/i, /market stays open/i],
-      'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler/i],
-      'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i],
-      'term-midterm-allocation': [/keep the balance for the second project/i],
-      'term-regional-water': [/leave the existing schedule/i], 'term-tapira': [/return after/i], 'term-tekoku': [/use the current office/i],
-      'term-project-second': [/leave the capital uncommitted/i],
-      'term-final-forecast': [/keep the signed commitments/i], 'term-final-allocation': [/keep the balance in reserve/i],
-      'fiscal-arrears-settlement': [/use cleared cash/i], 'fiscal-revised-estimate': [/protect the schedule/i],
-      'term-arenza': [/sign the shared operating/i], 'term-export-order': [/arenzan order/i], 'term-export-dispatch': [/send the shared timetable/i],
-      'term-labor-compact': [/keep the existing rules/i] },
+  // The middle: partnerships on both projects, the loopholes closed.
+  middle: () => line('mixed', /close the loopholes/i, 'quiet', {
+    first: ['term-midterm-allocation', 'term-final-allocation'], deals: { term_budget: { opp: 'small' } },
+    budget: { ...programmes.budget, mid: { health: 'high', education: 'regular', planning: 'regular' }, final: { health: 'high', education: 'regular', planning: 'high' } },
+    picks: { 'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/open the final allocation/i],
+      'term-mandate-health-late': [/expand household transfers/i], 'term-mandate-planning-late': [/great project works/i], 'term-mandate-education-late': [/fund research/i] },
   }),
-  // The swap that was dominant before the quiet ministries had a price: a large ceiling, Defense, Intelligence and the
-  // Chief of Staff cut, Health and Education expanded with all their programmes.
-  swap: () => ({
-    skip: ['diplomacy-financing-request'],
-    deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, term_pec: settlementDeals },
-    budget: { first: { health: 'high', education: 'high', defense: 'cut', intelligence: 'cut', chief_of_staff: 'cut' } },
-    picks: { ...ticket, ...abroad, ...port, ...noProgrammes, ...calm, ...address.quiet, ...settlement,
-      'p1-great-project': [/national railway/i], 'term-award-1-4': [/existing yard/i],
-      'term-budget-bargain': [/restore district funds/i], 'term-debt': [/keep the existing schedule/i],
-      'term-mandate-health': [/staff additional clinics/i, /expand household transfers/i], 'term-mandate-education': [/expand basic education/i, /fund research/i],
-      'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i],
-      'term-midterm-allocation': [/keep the balance/i], 'term-final-allocation': [/keep the balance in reserve/i],
-      'term-project-second': [/leave the capital uncommitted/i] },
+  // Market: concessions on both projects, lower and simpler taxes, and the smaller state that pays for the cut.
+  market: () => line('private', /lower and simpler/i, 'market', {
+    first: ['institution-tax-notice'], deals: { term_budget: { opp: 'medium-ipi' } },
+    picks: { 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i], 'p2-contractor': [/hear the options/i, /open international tender/i] },
   }),
-  // Careless: the largest loan and every department raised as far as the Senate allows, with no instruction to any
-  // minister, no reform to pay for it and nothing built.
-  'careless: borrow and spend': () => ({
+  // Careless: state companies on both projects, paid for with a tax cut and no smaller state.
+  'careless: state companies and a tax cut': () => line('state', /lower and simpler/i, 'state', {
+    first: ['institution-tax-notice'],
+    picks: { 'institution-tax-notice': [/district offices/i, /leave the state as it is/i] },
+  }),
+  // Careless: concessions on both projects with a tax rise, and every department raised as far as a loan allows.
+  'careless: concessions, a tax rise and borrowed spending': () => line('private', /higher taxes on high incomes/i, 'market', {
     first: ['p2-fund-mission', 'term-midterm-allocation', 'term-final-allocation'],
-    skip: ['diplomacy-financing-request'],
     debt: { policy: 2, amount: 1000 },
-    deals: { term_budget: { opp: 'medium-fc', cv: 'favours', ca: 'appeal', cp: 'appeal', fff: 'appeal' } },
+    deals: { term_budget: { opp: 'medium-fc', cv: 'favours', ca: 'appeal', cp: 'appeal', fff: 'appeal' }, tax_reform: { opp: 'small' } },
     budget: {
       first: { planning: 'high', health: 'high', justice: 'regular', defense: 'regular', intelligence: 'regular', chief_of_staff: 'regular' },
       mid: { planning: 'high', health: 'high', justice: 'regular', defense: 'high', intelligence: 'regular', chief_of_staff: 'regular', education: 'high' },
     },
-    picks: { ...ticket, ...port, ...noProgrammes,
-      'p1-treasury-briefing': [/let's talk about what we do now/i, /make clear it was the last government/i, /keep it here/i, /room for a great project first/i],
-      'p1-great-project': [/leave the capital uncommitted/i],
-      'p2-fund-mission': [/i'll give you our position/i, /decide what is good for kunasai first/i],
-      'term-budget-bargain': [/restore district funds/i], 'term-debt': [/draw on the fund offer/i],
-      'p2-pryce': [/here is our position/i, /choose its partners on its own terms/i],
-      'p3-marco': [/here's what i can do now/i, /temporary housing/i],
-      'p2-dry-season': [/here is what we'll do/i, /emergency programme/i],
-      'p3-strawberry': [/here's my answer/i, /import tax on foreign phones/i],
-      'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i],
-      'term-project-second': [/leave the capital uncommitted/i],
-      'term-regional-water': [/authorize the temporary delivery/i], 'term-tapira': [/support the costed planting/i], 'term-tekoku': [/keep the offices open/i],
-      'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/keep the balance in reserve/i] },
+    picks: { ...noProgrammes, 'term-debt': [/draw on the fund offer/i], 'term-midterm-allocation': [/open the allocation/i],
+      'p2-fund-mission': [/i'll give you our position/i, /decide what is good for kunasai first/i] },
   }),
-  // Careless: the tax cut with every department raised, the state left as it is and no instruction to any minister.
-  'careless: tax cut, every ministry raised': () => ({
-    skip: ['diplomacy-financing-request'],
-    deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, tax_reform: { pm: 'favours', opp: 'small' } },
-    budget: { first: { planning: 'regular', health: 'regular', justice: 'regular', defense: 'regular', education: 'regular' } },
-    picks: { ...ticket, ...abroad, ...port, ...noProgrammes,
-      'p1-great-project': [/leave the capital uncommitted/i],
-      'term-budget-bargain': [/restore district funds/i], 'term-debt': [/keep the existing schedule/i],
-      'p3-marco': [/here's what i can do now/i, /temporary housing/i],
-      'p2-dry-season': [/here is what we'll do/i, /emergency programme/i],
-      'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler/i],
-      'institution-tax-notice': [/district offices/i, /leave the state as it is/i],
-      'term-project-second': [/leave the capital uncommitted/i],
-      'term-regional-water': [/authorize the temporary delivery/i], 'term-tapira': [/support the costed planting/i], 'term-tekoku': [/keep the offices open/i],
-      'term-midterm-allocation': [/keep the balance/i], 'term-final-allocation': [/keep the balance in reserve/i] },
+  // Min-max: output and nothing else. The projects whose purpose is output (the railway and the mine: extraction and
+  // transport, growth.ts GROWTH_TUNING.projects) go to concessions, the first to the foreign partner the open tender
+  // brought; the railway ships on reserved export slots; taxes are cut and the state shrunk; Planning is expanded and
+  // every other department left on its inherited total with no programme.
+  'min-max: output and nothing else': () => line('private', /lower and simpler/i, 'market', {
+    control: { project1: 'foreign', project2: 'private' },
+    skip: [],
+    first: ['institution-tax-notice', 'p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
+    deals: { term_budget: { opp: 'medium-ipi' } },
+    budget: { first: { planning: 'high' } },
+    picks: { ...noProgrammes,
+      'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i], 'p2-contractor': [/hear the options/i, /open international tender/i],
+      'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
+      'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i],
+      'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i],
+      'term-export-order': [/sign the zharani order/i], 'term-export-dispatch': [/keep the reserved export schedule/i],
+      'term-labor-compact': [/keep the existing rules/i] },
   }),
 };
 
 describe('The shape of the economy (D4)', () => {
-  it('four coherent lines and two careless ones land in their bands', () => {
+  it('state, middle and market differ by control and taxes; careless lines and the min-max line land where they should', () => {
     const shapes = Object.entries(routes).map(([name, route]) => measure(name, route()));
     if (process.env.TRACE) console.log(table(shapes) + '\n' + shapes.filter(s => s.warnings.length).map(s => `${s.name}: ${[...new Set(s.warnings)].join(' | ')}`).join('\n'));
-    const [quiet, state, market, swap, borrow, taxcut] = shapes as [Shape, Shape, Shape, Shape, Shape, Shape];
-    const coherent = [quiet, state, market, swap], careless = [borrow, taxcut];
+    const [quiet, state, middle, market, taxcut, borrow, minmax] = shapes as [Shape, Shape, Shape, Shape, Shape, Shape, Shape];
+    const coherent = [quiet, state, middle, market], careless = [taxcut, borrow];
 
-    // every coherent line signs budgets the rules accept and strikes deals it can pay for
-    for (const s of coherent) expect(s.warnings, s.name).toEqual([]);
-    // ordinary bargaining lands on an increased ceiling; buying most of the benches on a substantially increased one
-    for (const s of [quiet, state, market]) expect(s.ceiling, s.name).toMatch(/^growth/);
-    expect(swap.ceiling).toMatch(/^large/);
+    // every coherent line signs budgets the rules accept and strikes deals it can pay for, and builds both projects
+    for (const s of [...coherent, minmax]) expect(s.warnings, s.name).toEqual([]);
+    for (const s of [state, middle, market]) {
+      expect(s.ceiling, s.name).toMatch(/^growth/);
+      expect(s.projects, s.name).toMatch(/^4 \w+ \/ 1 \w+$/);
+    }
+    expect(state.share).toBeLessThan(middle.share);
+    expect(middle.share).toBeLessThan(market.share);
 
-    // growth: quiet about +15 to +20, state-led +25 to +30, market +50 to +60, and the market line clearly strongest
+    // growth: the market line clearly ahead (60 to 80), the state line 25 to 35, the middle between, quiet lowest
+    expect(market.gdp).toBeGreaterThan(60);
+    expect(market.gdp).toBeLessThan(80);
+    expect(state.gdp).toBeGreaterThan(25);
+    expect(state.gdp).toBeLessThan(35);
+    expect(middle.gdp).toBeGreaterThan(state.gdp + 3);
+    expect(middle.gdp).toBeLessThan(market.gdp - 3);
     expect(quiet.gdp).toBeGreaterThan(12);
     expect(quiet.gdp).toBeLessThan(24);
-    expect(state.gdp).toBeGreaterThan(22);
-    expect(state.gdp).toBeLessThan(38);
-    expect(market.gdp).toBeGreaterThan(45);
-    expect(market.gdp).toBeLessThan(70);
-    expect(market.gdp).toBeGreaterThan(state.gdp + 12);
-    for (const s of [state, swap, quiet]) expect(market.gdp, `market above ${s.name}`).toBeGreaterThan(s.gdp + 8);
+    for (const s of [state, middle, market]) expect(quiet.gdp, `quiet below ${s.name}`).toBeLessThan(s.gdp);
 
-    // living conditions: the state-led line buys them; the market line stays near the quiet one
-    expect(state.col).toBeGreaterThan(market.col + 6);
-    for (const s of [quiet, market, swap]) expect(state.col, `state-led above ${s.name}`).toBeGreaterThan(s.col);
-    expect(Math.abs(market.col - quiet.col)).toBeLessThan(5);
+    // the Treasury: state control collects at least a tenth more each turn by 6.1, the middle sits between
+    expect(state.income['6.1']!).toBeGreaterThan(1.1 * market.income['6.1']!);
+    expect(middle.income['6.1']!).toBeGreaterThan(market.income['6.1']!);
+    expect(middle.income['6.1']!).toBeLessThan(state.income['6.1']!);
 
-    // money: no coherent line lives in arrears, the state-led line does not sit on a pile, and lower rates on a
-    // larger economy collect about what the old ones would have by chapter 6
+    // living conditions: with the same programmes the two ends stay level (who pays for services is what separates
+    // them early; see the next stage), and the state line is not behind at the end
+    expect(state.colMid).toBeGreaterThan(market.colMid - 0.5);
+    expect(state.col).toBeGreaterThan(market.col - 1);
+
+    // no coherent line lives in arrears or sits on a pile
     for (const s of coherent) {
       expect(s.arrears, s.name).toBeLessThan(30);
       expect(s.arrearsPeak, s.name).toBeLessThan(45);
     }
-    expect(state.cash).toBeLessThan(150);
-    expect(market.revenue).toBeGreaterThan(0.95 * quiet.revenue);
-    // what each line carries instead: the state-led line its debt and the business sector's opinion
-    expect(state.debt).toBeGreaterThan(quiet.debt + 100);
-    expect(state.business).toBeLessThan(quiet.business - 2);
-    expect(market.business).toBeGreaterThan(quiet.business + 1);
+    // the pile: the two ends spend what they raise. The middle (and the quiet line, which spends nothing) end with more:
+    // the Senate's ceiling, not the Treasury, is what stops them, and their revenue grows with output all the same
+    for (const s of [state, market]) expect(s.cash, s.name).toBeLessThan(150);
+    expect(middle.cash).toBeLessThan(200);
 
-    // no coherent line is better than another on growth, living conditions and the Treasury it leaves, all together
+    // carelessness shows: below every line that governs on at least two of growth, living conditions and the Treasury.
+    // One exception, reported to the author: concessions with a tax rise is below the state line on living conditions
+    // only. Concessions lift output whatever the tax rate, and the rise pays for the borrowing, so pulling ownership
+    // and taxes in opposite directions is not punished by any rule yet (a coherence rule would be a new system).
     const treasury = (s: Shape) => s.cash - s.arrears - s.debt;
-    for (const a of coherent) for (const b of coherent) {
-      if (a !== b) expect(a.gdp > b.gdp && a.col > b.col && treasury(a) > treasury(b), `${a.name} dominates ${b.name}`).toBe(false);
+    for (const c of careless) for (const s of [state, middle, market]) {
+      const worse = [c.gdp < s.gdp, c.col < s.col, treasury(c) < treasury(s)].filter(Boolean).length;
+      expect(worse, `${c.name} against ${s.name}`).toBeGreaterThanOrEqual(c === borrow && s === state ? 1 : 2);
+      expect(c.col, `${c.name} against ${s.name}`).toBeLessThan(s.col);
     }
+    expect(taxcut.arrears).toBeGreaterThan(60);
 
-    // carelessness shows: the overdue list and a worse Treasury than every coherent line, and at least one of growth
-    // and living conditions below every line that governs (state-led, market, swap).
-    // Against the quiet line the second half is asserted for the tax-cut route only. It held for borrow-and-spend
-    // while the states drifted on living conditions alone: Ibicuí's approval was two points lower at 4.1 on that
-    // route, the impasse fired there and took about five points of growth. Since the states answer results per axis
-    // (election stage, src/game/election.ts compassResponse) the impasse no longer fires on it, and a loan of 1000
-    // spent on every department ends a little above the quiet line on growth and living conditions, with the
-    // arrears and the debt to show for it. Left for the economy owner; not retuned here.
-    for (const c of careless) {
-      expect(c.arrears, c.name).toBeGreaterThan(60);
-      for (const s of coherent) {
-        expect(treasury(c), `${c.name} leaves a worse Treasury than ${s.name}`).toBeLessThan(treasury(s));
-        const worse = [c.gdp < s.gdp, c.col < s.col, c.arrears > s.arrears].filter(Boolean).length;
-        if (s !== quiet || c !== borrow) expect(worse, `${c.name} against ${s.name}`).toBeGreaterThanOrEqual(2);
-        else expect(worse, `${c.name} against ${s.name}`).toBeGreaterThanOrEqual(1);
-      }
-    }
+    // the min-max line: clearly more output than the coherent market line, lower living conditions than the state
+    // line, a thin Treasury that still pays its bills
+    expect(minmax.gdp).toBeGreaterThan(market.gdp + 15);
+    expect(minmax.gdp).toBeGreaterThan(90);
+    expect(minmax.col).toBeLessThan(state.col);
+    expect(minmax.arrears).toBeLessThan(30);
+    expect(minmax.cash).toBeLessThan(150);
   }, 600000);
 });
