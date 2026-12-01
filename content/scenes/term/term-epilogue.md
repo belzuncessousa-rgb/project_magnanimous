@@ -24,7 +24,11 @@ turn: 3
 
 > `[if: flag.term_ending == 'removed']` **Renata Salgado:** "The removal took effect at the time on the notice. The acting office has its copy."
 
-> `[if: flag.term_ending == 'resigned']` **Renata Salgado:** "The clerk recorded when your signature ceased to bind the office. I've separated the committee's exhibits from the files the acting president needs today."
+⚙️ Two resignations, two openings (endings review round 2, B29): `resignation_reason` = hearing (Salgado, with the committee's exhibits) / delegation (Mertens, who brought the senators up the stairs; there are no exhibits). An unset reason reads as the hearing's.
+
+> `[if: flag.term_ending == 'resigned' && flag.resignation_reason == 'delegation']` **Caio Mertens:** "The Senate's clerk recorded the hour. The delegation asked me to say that it was done with dignity. The acting office has the files it needs today."
+
+> `[if: flag.term_ending == 'resigned' && flag.resignation_reason != 'delegation']` **Renata Salgado:** "The clerk recorded when your signature ceased to bind the office. I've separated the committee's exhibits from the files the acting president needs today."
 
 `[if: flag.election_winner == 'lucas']` The certified return names Lucas Belzens.
 
@@ -356,17 +360,63 @@ turn: 3
 
 `[if: flag.solano_restraint]` The Front's harder speakers stayed away from Tekoku in the last month.
 
+⚙️ Which Front the term leaves behind (nationalism review round 2, B57): `nf_line` = powers / south, derived at 8.1 from `nf_course`. Unset before chapter 8: no line.
+
+`[if: flag.nf_line == 'powers']` It is a Front that talks about the powers: the embassies, the banks and the Fund.
+
+`[if: flag.nf_line == 'south']` It is a Front that talks about the South, and what the North pays for it.
+
+⚙️ The churches (review round 2: author's decision D4; religion review, changes 2 and 3; B24, B66, B67, B68, B69). The arc is the old institution losing ground (the Communion) against the growing, more fervent one (the Tabernacle and its party). "The Front" alone is the National Front; this party is "Faith and Family". Added: one line each for the Communion's payoff, the donations register, the day of prayer, the tour with Elom Durres, the voluntary hour and a vigil that was cleared or met; the default line is silent whenever any church received something.
+
 `[if: flag.holy_visit == 'state']` There is a photograph of you receiving the Holy Father at the aircraft steps. The Faith and Family Front has not forgotten it.
 
-`[if: flag.fff_endorses == 'solano']` The Front's pastors read Solano's name from their pulpits.
+`[if: flag.fff_endorses == 'solano']` Faith and Family's pastors read Solano's name from their pulpits.
 
-`[if: flag.fff_endorsement_announced]` The Front endorsed you on written terms. The meal-centre appropriation it was promised is the first item it will ask the next Senate for.
+`[if: flag.fff_endorsement_announced]` Faith and Family endorsed you on written terms. The meal-centre appropriation it was promised is the first item it will ask the next Senate for.
 
 `[if: flag.curriculum_answer == 'kept']` A church or a party wrote an hour of the school timetable, and a minister left over it.
 
 `[if: flag.curriculum_answer == 'withdrawn']` The hour that had been promised from the school timetable was withdrawn. The people it was promised to have not forgotten.
 
-`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer]` The churches are where they were. No church was given state money or a say in the timetable.
+`[if: flag.curriculum_answer == 'voluntary']` The family hour became a voluntary hour after class, in a room the school lends. Faith and Family counts it as a promise half kept.
+
+`[if: flag.faith_concession == 'holiday']` There is a national day of prayer on the calendar. The schools close for it.
+
+`[if: flag.faith_concession == 'kitchens']` The church meal halls pay no municipal fees. The parish kitchens were freed by the same signature.
+
+`[if: flag.pulpit_tour]` Eleven congregations in Tapira and Mognagna saw you in their pulpit beside Elom Durres. He is preaching on Wednesday nights now.
+
+`[if: flag.church_donations_position == 'register' || flag.vote.church_donations == 'passed' || flag.vote.church_donations == 'watered']` Church donations are entered in a public register. The halls file it and complain of it.
+
+`[if: flag.vigil_response == 'cleared']` The Esplanade was cleared once, on a Wednesday night. The Tabernacle keeps the date.
+
+`[if: flag.vigil_response == 'muul' || flag.vigil_response == 'concession']` The vigil on the Esplanade went home with something to carry. It has not come back.
+
+`[if: flag.vigil_response == 'run']` The Wednesday vigil still gathers on the Esplanade. The police keep the road open.
+
+`[if: flag.communion_stood || (opinion.communion >= 2 && (flag.holy_visit == 'state' || flag.communion_service_operating))]` The Communion's parishes are emptier than they were four years ago. They say this government did not hurry that along.
+
+`[if: (flag.fff_endorsement_announced || flag.pulpit_tour || flag.faith_concession == 'curriculum') && opinion.communion <= -1]` Archbishop Therecio has not asked for an audience since the Tabernacle was given what it asked.
+
+`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour]` The churches are where they were. No church was given state money or a say in the timetable.
+
+⚙️ Crises that were survived (endings review round 2, B31): one plain line each, so a crisis the president came through is on the last page and not only in the address. Each reads a flag its own scene wrote.
+
+`[if: flag.authority_survived]` The barracks moved once against this office and went back. The order of that night is in the Senate's archive.
+
+`[if: flag.delegation_answer == 'refused']` A delegation of senators once asked for your resignation and was shown the door. They brought no case.
+
+`[if: flag.delegation_answer == 'programme']` A delegation of senators once asked for your resignation and left with a programme that both sides signed.
+
+`[if: flag.palace_incident_outcome == 'guard' || flag.palace_incident_outcome == 'safeguard' || flag.palace_incident_outcome == 'survived']` Someone tried to kill you in the palace and failed. The review of that day is filed with the guard's roster.
+
+`[if: flag.crisis_nf_mobilization && flag.nf_rally_response == 'answered']` When the National Front filled the square in Atiaiaba, you went up and answered it.
+
+`[if: flag.crisis_nf_mobilization && flag.nf_rally_response == 'policed']` When the National Front filled the square in Atiaiaba, federal police emptied it by ten.
+
+`[if: flag.crisis_nf_mobilization && flag.nf_rally_response != 'answered' && flag.nf_rally_response != 'policed']` The National Front filled the square in Atiaiaba once, and the government let the day pass.
+
+`[if: flag.strait_crisis_resolved]` The ships in the Strait were turned back by a neighbour's telephone call, and nobody fired.
 
 `[if: flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal']` The port works under an agreement both sides signed.
 
@@ -482,6 +532,14 @@ turn: 3
 
 `[if: flag.strawberry_status == 'retained']` Strawberry stayed, and hires from Tekoku's university.
 
+⚙️ The graduate class of 1.3 (education review round 2, B22): what Lara told the students in January of the first year, answered by where they are now. One line by `grad_student`.
+
+`[if: flag.grad_student == 'asked_stay' && flag.strawberry_status != 'leaving' && flag.strawberry_status != 'relocated']` The graduate you asked to stay in the first January is teaching in Atiaiaba.
+
+`[if: flag.grad_student == 'asked_stay' && (flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The graduate you asked to stay in the first January stayed three years, and then took the offer abroad.
+
+`[if: flag.grad_student == 'come_back']` The graduate you told to learn everything and come back writes to the ministry once a year. She has not yet said when.
+
 `[if: flag.kaval_resigned]` Helena Kaval left the cabinet before the end.
 
 `[if: flag.initiative.basic_education]` There are teachers in classrooms that had none, and most of them have asked to stay.
@@ -550,13 +608,21 @@ turn: 3
 
 ⚙️ On a Capital Party run Lucas Belzens was her running mate (author's decision, 1 December 2026), and the Movement ran its own candidate against her. One line for him by the result and `bond.lucas`, one for the Movement. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
-`[if: flag.candidate == 'cp' && flag.term_ending == 'reelected']` Lucas Belzens will take the oath as Vice President on the same morning as you.
+`[if: flag.running_mate == 'lucas' && flag.term_ending == 'reelected']` Lucas Belzens will take the oath as Vice President on the same morning as you. The clerks already call him Vice President-elect Belzens.
 
-`[if: flag.candidate == 'cp' && flag.term_ending != 'reelected' && flag.bond.lucas >= 2]` Lucas Belzens stood second on your ticket and has said he would do it again.
+`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && flag.bond.lucas >= 2]` Lucas Belzens stood second on your ticket and has said he would do it again.
 
-`[if: flag.candidate == 'cp' && flag.term_ending != 'reelected' && !(flag.bond.lucas >= 2)]` Lucas Belzens stood second on your ticket. He has gone back to his party.
+`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && !(flag.bond.lucas >= 2)]` Lucas Belzens stood second on your ticket. He has gone back to his party.
 
-`[if: flag.candidate == 'cp' && flag.election_winner != 'pm']` The Popular Movement ran its own name against you. Its bench sits where it sat, and has not said how it will vote.
+`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.election_winner != 'pm']` The Popular Movement ran its own name against you. Its bench sits where it sat, and has not said how it will vote.
+
+⚙️ Review round 2 (B30; author's decisions D2 and D3). No scene lets her withdraw after filing. If a story event ever takes her name off the ballot (`withdrawn`), the field left behind on this route is Lucas Belzens and Edvar Solano: the two lines above are false then and are gated out, and one line says what happened. Then Vice President Mertens and the OPP, by `opp_ticket` (written at the nomination).
+
+`[if: flag.candidate == 'cp' && flag.withdrawn]` Once your name was off the ballot Lucas Belzens stood in his own. The Popular Movement withdrew its filing and endorsed nobody.
+
+`[if: flag.opp_ticket == 'turned']` Caio Mertens served as Vice President to the last day. The OPP carried the Movement's posters, and has not said where it will sit now.
+
+`[if: flag.opp_ticket == 'stayed']` Caio Mertens served as Vice President to the last day. The OPP sat the campaign out, as Odel said it would.
 
 `[if: flag.bond.solano >= 2]` Edvar Solano attacks you in public. In private he has done you a courtesy.
 
@@ -572,21 +638,51 @@ turn: 3
 
 `[if: flag.hearing_requested && !flag.hearing_closed && flag.term_ending != 'removed' && flag.term_ending != 'resigned']` The committee's case is still open after the term.
 
-⚙️ The course she kept (personal-arc dossier): `record.personal` = `lara_course_locked ?? lara_course`. One closing sentence by value; `open` is the default and is not a failure.
+⚙️ The Vanguard's ending (author's decision D5, review round 2): one of Lara's special endings, not available to Lucas or Solano. Only for `candidate == 'cv'` and a win. What it must convey: a clear shift of power to the left, achieved by a vote, by a president who had already governed that way; it should feel good to have achieved. It reads what she did (`record.economy_direction`, `labor_compact`, `minimum_wage`, `term_districts`), what Keln was given (`cv_terms`, written at the nomination) and Marco. It points to what a second term could become and promises no mechanics; `legacy.vanguard` is the seed a later term may read. People who answer for earlier decisions: Ziara Keln (the price), Marco Prestes (the kitchen at 6.3). Tone: quiet and large; the country noticing what it has just done.
 
-`[if: flag.record.personal == 'hold']` You leave these four years having drawn lines and stood on your side of them.
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected']` `[flag: legacy.vanguard = true]` The return says something no return in this country has said before. A president stood on the Communist Vanguard's ticket and was elected by a majority, in a count that nobody disputes.
 
-`[if: flag.record.personal == 'harden']` You leave these four years having forced the outcomes you could not win by persuasion.
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.record.economy_direction == 'state']` Nobody can say they were not told. The works and the companies were already in public hands, and the bill was already sent to those who have most.
 
-`[if: flag.record.personal == 'corrupt']` You leave these four years having bent the rules where it served you.
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && (flag.labor_compact || flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed')]` The people who load the ships and cut the cane voted for a government that had already signed their paper.
 
-`[if: flag.record.personal == 'open' || !flag.record.personal]` You leave these four years without having become one thing.
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_terms == 'ministries']` Ziara Keln has sent two names, for Justice and for Defense. It is the first cabinet list the Vanguard has ever written.
+
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_terms == 'labour']` Ziara Keln has sent one name, for Justice, Interior and Labour. It is the first cabinet chair the Vanguard has ever held.
+
+> `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected']` **Ziara Keln:** "For forty years my party was told it could have this country only by taking it. You did it with a ballot box, Madam President. Now we find out what a second term is for."
+
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_price == 'signed' && flag.marco_bond != 'broken']` In the kitchen in Vila Tamarin, Marco Prestes has pinned the return beside the sheet you signed.
+
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected']` Power moved in Kunasai this year, and it moved by a vote. What it becomes is the next four years' question.
+
+⚙️ The kind of country she leaves (endings review round 2, T30): one closing line by `record.country` (engine, src/game/record.ts `countryCourse`; the same word is written to `legacy.course`). It names the country, never her motives. `balance` is the default and is not a failure: the median government is a path worth playing (author). The `vanguard` value has its own block above.
+
+`[if: flag.record.country == 'welfare']` The country you leave is one where the state answers for how people live, and where it can still be voted out.
+
+`[if: flag.record.country == 'market']` The country you leave is one where more is decided by those who own and invest, and less by the ministries.
+
+`[if: flag.record.country == 'balance' || !flag.record.country]` The country you leave kept its balance: no side took everything, and none was shut out.
+
+⚙️ An incoherent government (author's decision D9, review round 2): no coherence system and no new term at the ballot. One line only, when ownership and taxes were decided in opposite directions or the term ends on unpaid bills (`record.incoherent`, engine): the bill arrives in the next term.
+
+`[if: flag.record.incoherent]` Who owns and who pays were decided in opposite directions, and the difference was carried on paper. The books held for four years. The bill arrives in the next term.
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda sets a last folder on the corner of your desk.
 
 > `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "This one can stay here until you’re ready. I’ve put the letters people answered in the back."
 
 `[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` A clerk from the secretariat sets a last folder on the corner of your desk. The letters people answered are in the back.
+
+⚙️ The course she kept (personal-arc dossier; review round 2, T32 and N19): `record.personal` = `lara_course_locked ?? lara_course`. It is no longer the narrator's verdict on her motives: it is the one line Amanda Troes wrote on the folder's first page (she named the course at 4.3 and at 6.3), in her hand whether or not she is still on the staff. `open` is the default and is not a failure.
+
+`[if: flag.record.personal == 'hold']` On the first page, in Amanda's hand: "She drew lines and stood on her side of them."
+
+`[if: flag.record.personal == 'harden']` On the first page, in Amanda's hand: "What she could not win by persuading, she carried anyway."
+
+`[if: flag.record.personal == 'corrupt']` On the first page, in Amanda's hand: "The rules moved where she leaned on them. I wrote down each time."
+
+`[if: flag.record.personal == 'open' || !flag.record.personal]` On the first page, in Amanda's hand: "Four years did not make her one thing. I am leaving this line as it is."
 
 1. **"Leave the signed papers for the first meeting."** `[show if: flag.term_ending == 'reelected']` `→ new-term`
 2. **"Put the outstanding requests at the front of the handover."** `[show if: flag.term_ending != 'reelected']` `→ requests`

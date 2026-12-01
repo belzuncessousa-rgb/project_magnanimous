@@ -64,6 +64,12 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team put a roof on the clinic at the crossing. We had asked three governments for it."
 
+⚙️ The Communion's answer (religion review round 2, change 2; B68). The old church is losing ground to the Tabernacle and never asks for anything aloud. A president who stood with it (the Holy Father received, the parish kitchens kept working) and whom it still thinks well of (`opinion.communion`, written five times in the term and read here) gets a parish vicar in the hall, who says nothing from a pulpit, and one option that claim earns. A president who cleared the vigil or traded the Communion away hears that the parish stayed home. Earlier decisions answered for: the cathedral lunch and the visit (3.1), the kitchens (4.2), the vigil.
+
+> `[if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` **Parish vicar:** "Archbishop Therecio asked me to come, and to say nothing from the pulpit. So I am here, in a school corridor. The parish kitchens will be open on voting day. People may make of that what they like."
+
+> `[if: opinion.communion <= -1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` **Resident:** "The vicar said he would come tonight. Then he said the parish had been asked to keep out of it."
+
 ⚙️ The stop reads the state's record (election rule R8; `record.col.mognagna` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
 > `[if: flag.record.col.mognagna == 'fell']` **Resident:** "People here remember the dry season, and the one after it."
@@ -82,6 +88,8 @@ At the cooperative, the chair asks people to put the water delivery notices on t
    ↳ > **Lara:** "You can take this to the district office. It has the filing address and explains how the office answers a request for review."
 6. **"Give the districts the next relief contact."** `[show if: flag.fiscal_relief_delivered]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]` `[flag: fiscal_relief_contact = true]`
    ↳ > **Lara:** "The depot signed for what it received. The district office on this sheet takes the outstanding requests and can answer against those receipts."
+9. **"Thank the parish kitchens, and say who kept them open."** `[show if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 3]` `[flag: communion_stood = true]`
+   ↳ > **Parish vicar:** "I will not say a name on Sunday. I will say who was at the kitchen door when it was cold. They can count."
 7. **"Promise what is coming next."** `[show if: flag.record.col.mognagna == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`
    ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
 8. **"Promise what is coming next."** `[show if: flag.record.col.mognagna != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna -= 2]` `[flag: campaign.boast.mognagna = true]`

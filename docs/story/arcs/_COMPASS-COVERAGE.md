@@ -7,7 +7,7 @@ Last regenerated at the end of the skeleton pass, with all eight chapters writte
 <!-- table:start -->
 | Chapter | ECON + / - | WELF + / - | IDEN + / - | FORCE + / - | STRUCT + / - | RELIG + / - | Scenes |
 |---|---|---|---|---|---|---|---|
-| unslotted | 2 / 1 | 5 / 3 | 0 / 4 | 9 / 4 | 7 / 2 | 2 / 0 | 11 |
+| unslotted | 2 / 1 | 5 / 3 | 2 / 6 | 11 / 4 | 7 / 2 | 2 / 0 | 13 |
 | 1 | 3 / 1 | 3 / 2 | 3 / 2 | 3 / 4 | 4 / 4 | 1 / 0 | 7 |
 | 2 | 0 / 5 | 1 / 3 | 2 / 2 | 2 / 0 | 1 / 0 | 0 / 0 | 6 |
 | 3 | 6 / 9 | 1 / 2 | 8 / 6 | 3 / 2 | 4 / 2 | 3 / 3 | 19 |
@@ -15,8 +15,8 @@ Last regenerated at the end of the skeleton pass, with all eight chapters writte
 | 5 | 0 / 7 | 5 / 1 | 4 / 6 | 3 / 0 | 2 / 3 | 1 / 2 | 9 |
 | 6 | 15 / 20 | 7 / 5 | 4 / 3 | 7 / 3 | 1 / 2 | 3 / 2 | 17 |
 | 7 | 0 / 3 | 4 / 0 | 3 / 2 | 1 / 0 | 0 / 0 | 1 / 1 | 5 |
-| 8 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 |
-| **Total** | 29 / 55 | 29 / 18 | 32 / 33 | 33 / 17 | 24 / 22 | 15 / 11 | 87 |
+| 8 | 0 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1 |
+| **Total** | 29 / 56 | 29 / 18 | 34 / 35 | 35 / 17 | 24 / 22 | 15 / 11 | 90 |
 <!-- table:end -->
 
 ## Reading the table at the end of the pass

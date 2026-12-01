@@ -8,7 +8,7 @@ required: true
 scheduled: true
 order: 1
 background: president-office
-portraits: [avros, livia, belzens]
+portraits: [avros, livia, belzens, mertens]
 chapter: 8
 turn: 1
 ---
@@ -31,8 +31,12 @@ turn: 1
 
 > `[if: flag.cv_price == 'warned']` **Livia Harvan:** "The Vanguard has sent no invitation. Marco Prestes is speaking for its candidate."
 
+⚙️ The Vanguard does not deny a president who acted the part (author's decision D5, review round 2). `record.vanguard` (engine, src/game/record.ts `vanguardRecord`) is true when she carried its measures in the economy (a project or an asset kept in public hands, the progressive tax), in social affairs (the registered compact, the wage decree, national districts) and empowered the Vanguard itself (its clauses signed in Marco's kitchen at 6.3, its coalition offer accepted at 7.1, or its opinion of her at the invitation's line). Then the invitation is certain and the selection is a formality; Keln says so before she is asked. Tone: Keln is dry and exact, and for once has nothing to bargain for.
+
+> `[if: flag.record.vanguard]` **Ziara Keln:** "Madam President. My conference has read four years of your decrees. It has asked me to invite you, and it did not ask me to bargain."
+
 1. **"Seek the Popular Movement nomination."** `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
-2. **"Accept the Communist Vanguard invitation to enter its selection."** `[show if: flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted')]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
+2. **"Accept the Communist Vanguard invitation to enter its selection."** `[show if: flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted' || flag.record.vanguard)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
    ↳ > **Ziara Keln:** "The conference authorized us to discuss a nomination. The programme is here, with the clauses members will not trade away."
    ↳ `[if: flag.labor_compact]` > **Ziara Keln:** "The delegates have the registered pay agreement. They want to know whether you'll keep inspectors on it after the election."
    ↳ `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` > **Ziara Keln:** "They also have the wage decree. It is the first thing on the page."
@@ -47,7 +51,15 @@ turn: 1
 
 ## answer
 
-> `[if: (flag.nomination_requested == 'pm' && opinion.pm >= 0 && !(flag.avros_outcome == 1 && flag.accountant_review == 'referral')) || (flag.nomination_requested == 'cv' && opinion.cv >= 4) || (flag.nomination_requested == 'cp' && (opinion.cp >= 5 || flag.cp_nomination_platform || flag.nomination_refused == 'market'))]` `[flag: nomination_approved = true]` **Election clerk:** "I have the signed return from the selection. I can register your candidacy when you give me the filing."
+> `[if: (flag.nomination_requested == 'pm' && opinion.pm >= 0 && !(flag.avros_outcome == 1 && flag.accountant_review == 'referral')) || (flag.nomination_requested == 'cv' && (opinion.cv >= 4 || flag.record.vanguard)) || (flag.nomination_requested == 'cp' && (opinion.cp >= 5 || flag.cp_nomination_platform || flag.nomination_refused == 'market'))]` `[flag: nomination_approved = true]` **Election clerk:** "I have the signed return from the selection. I can register your candidacy when you give me the filing."
+
+⚙️ The Vanguard's answer and its price (author's decision D5). It asks little of a president it has just selected: two chairs in the next cabinet, the two ministries it has always coveted (Justice, Interior and Labour; Defense: canon, ministries GDD, "coveted by"). It backed her four years ago and got no ministry (story bible), and Keln says so. Who answers for earlier decisions: Keln, for the compact, the wage decree and Marco's kitchen. Her answer to the price is taken after the filing, in `vanguard`, and written to `cv_terms`, which the epilogue reads. No mechanics are promised for a second term.
+
+> `[if: flag.nomination_requested == 'cv' && flag.nomination_approved && flag.record.vanguard]` **Ziara Keln:** "The conference voted before lunch. Nobody asked for the floor against you. That has not happened in my time."
+
+> `[if: flag.nomination_requested == 'cv' && flag.nomination_approved && !flag.record.vanguard]` **Ziara Keln:** "The conference voted for you. It was not unanimous. They will watch the first year."
+
+> `[if: flag.nomination_requested == 'cv' && flag.nomination_approved]` **Ziara Keln:** "Four years ago the Vanguard backed you and got no ministry. This time we ask for two chairs in the next cabinet, in writing: Justice, with Interior and Labour, and Defense. Nothing else is on the page."
 
 > `[if: flag.nomination_requested == 'pm' && !flag.nomination_approved && flag.avros_outcome == 1 && flag.accountant_review == 'referral']` **Bench clerk:** "Avros's district delegates voted against you. Their statement names the immunity vote and the referral of the payment records. The conference accepted the division."
 
@@ -62,11 +74,11 @@ turn: 1
 > `[if: flag.nomination_approved && flag.nomination_requested == 'cp' && flag.nomination_refused == 'market' && !flag.cp_nomination_platform]` **Capital Party delegate:** "Our members read the Movement's statement as a recommendation. They voted this afternoon."
 
 1. **"File the Popular Movement papers."** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[flag: candidate = pm]` `→ END`
-2. **"File the Communist Vanguard papers."** `[show if: flag.nomination_requested == 'cv' && flag.nomination_approved]` `[flag: candidate = cv]` `→ END`
-3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `[flag: running_mate = lucas]` `→ ticket`
+2. **"File the Communist Vanguard papers."** `[show if: flag.nomination_requested == 'cv' && flag.nomination_approved]` `[flag: candidate = cv]` `→ vanguard`
+3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `[flag: running_mate = lucas]` `[pm opinion -3]` `[-1 ECON]` `→ ticket`
 4. **"Let the filing deadline pass."** `[flag: nomination_closed = true]` `[flag: retired = true]` `→ END`
 5. **"Ask the Popular Movement to consider my name."** `[show if: !flag.nomination_tried.pm && !flag.nomination_approved]` `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
-6. **"Take up the Communist Vanguard's invitation."** `[show if: !flag.nomination_tried.cv && !flag.nomination_approved && flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted')]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
+6. **"Take up the Communist Vanguard's invitation."** `[show if: !flag.nomination_tried.cv && !flag.nomination_approved && flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted' || flag.record.vanguard)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
 7. **"Take up the Capital Party's invitation."** `[show if: !flag.nomination_tried.cp && !flag.nomination_approved && ((opinion.cp >= 4 && (flag.term_districts == 'private' || flag.term_districts == 'public' || flag.constitution.veto == 'line_item')) || flag.cp_nomination_platform || flag.nomination_refused == 'market')]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`
 
 ## ticket | The Second Name
@@ -81,9 +93,19 @@ The election clerk leaves the filing on the table. The second line is still blan
 
 > `[if: !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "We have been on opposite sides of one table for four years. I know how you count. That is enough for a ticket."
 
+> `[if: flag.lucas_chair_offered]` **Lucas Belzens:** "I told you once that my party had a chair. I did not expect to be the one holding it out."
+
 > **Vando Trembolo:** "The bench will campaign on the programme as filed. I have told them so."
 
 > "Sign it."
+
+⚙️ Vice President Caio Mertens (author's decision D2, review round 2). He serves out the term: one line. Then the cost: the second line of her ticket was the OPP's for four years, and the OPP is angry. Unless its relation with her is very good (its opinion of her at 4 or more AND the benches' list of 6.2 paid, or nothing owed to it), it turns against her: `opp_ticket = turned`, its opinion falls by four, and the rules that already read that opinion in chapter 8 apply (the coalition count at the ballot, the blocking minority at the hearing, the supports in a coup). Otherwise it sits the campaign out (`opp_ticket = stayed`). Earlier decisions answered for: the port appointment and the ministry promised "later" (2.1, 2.2), the benches' list (6.2). Tone: Mertens reports it flatly; he is the one who loses the line.
+
+> **Caio Mertens:** "I am Vice President until the oath in January, and I will do the job until then."
+
+> `[if: opinion.opp >= 4 && (flag.bench_debts == 'honoured' || !flag.bench_debt.opp)]` `[flag: opp_ticket = stayed]` **Caio Mertens:** "Odel has read the ticket. He says the OPP was paid what it was promised, and it will sit this campaign out."
+
+> `[if: !flag.opp_ticket]` `[flag: opp_ticket = turned]` `[opp opinion -4]` **Caio Mertens:** "Odel has read the ticket too. For four years the second line was ours. His people will carry the Movement's posters, and he asked me to tell you so myself."
 
 ⚙️ The Movement fields its own candidate. One line: who it is. Tone: a fact reported, not a threat.
 
@@ -94,3 +116,16 @@ The election clerk leaves the filing on the table. The second line is still blan
 > `[if: flag.avros_charged || flag.avros_outcome == 3]` **Bench clerk:** "The conference has voted to send its own name against you. It is the bench's leader. The commission has the filing."
 
 → END
+
+## vanguard | Two Chairs
+
+⚙️ Her answer to the Vanguard's price (author's decision D5). `cv_terms` = ministries (both chairs) / labour (Justice, Interior and Labour only). Both are acceptable to Keln: the Vanguard is in no position to deny her, and says so. Nothing happens to the present ministers in this term; the epilogue reads the flag when she wins. NEUTRAL SKELETON.
+
+Ziara Keln has the filing in front of her and has not signed it yet. She turns the last page toward you.
+
+> **Ziara Keln:** "Two chairs. You may tell me now which of them you can give. I will sign either way. I would rather know before the campaign than after it."
+
+1. **"Both chairs. Write them into the filing."** `[flag: cv_terms = ministries]` `[cv opinion +1]` `→ END`
+   ↳ > **Ziara Keln:** "Then it is written. My members have waited a long time to read that page."
+2. **"Justice, Interior and Labour. Defense stays where it is."** `[flag: cv_terms = labour]` `→ END`
+   ↳ > **Ziara Keln:** "One chair, and the one that matters to the people who work. I will take it to them as it is."

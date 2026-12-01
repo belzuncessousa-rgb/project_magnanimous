@@ -3,7 +3,7 @@ id: n82-ledger-ten-days
 paper: ledger
 chapter: 8
 turn: 2
-when: "!(flag.forum_answer) && !(flag.retired || flag.withdrawn)"
+when: "!(flag.forum_answer) && !(flag.retired)"
 priority: 1
 # ⚙️ Default: the count is by states (term-election explains it).
 ---

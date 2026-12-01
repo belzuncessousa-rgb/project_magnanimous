@@ -40,6 +40,12 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 > `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` **Port worker:** "The floor went up. My daughter's first payslip is higher than my first ten were."
 
+⚙️ On a Capital Party run the Confederation says whom it backs (labour review round 2, T25): the Movement's candidate, unless the port deal was signed and Marco still stands with her (`port_settlement` compact or strike_deal, `marco_bond == 'held'`), in which case Sena endorses nobody. One line from a docker who heard her at the gates.
+
+> `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal') && flag.marco_bond == 'held')]` **Port worker:** "Sena spoke at the gates this morning. The Confederation is with the Movement's candidate. She said you would know why."
+
+> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal') && flag.marco_bond == 'held']` **Port worker:** "Sena spoke at the gates this morning. The Confederation endorses nobody this year. She said the paper you signed at the port is the reason she went no further."
+
 > `[if: flag.cv_price == 'warned']` **Resident:** "Marco is speaking tonight at the other hall. For the Vanguard's candidate. Half the kitchen went to hear him."
 
 ⚙️ The Movement's side on a Capital Party run (Claude, review round 2 T25; author's answer 11: the Popular Movement fields Pelan Avros, or its bench's new leader). Dorival Sena says whom the Confederation backs: the Movement's candidate, unless a port deal was signed (`port_settlement` = strike_deal / compact / indexed / sectoral) and Marco still trusts her (`marco_bond == 'held'`), in which case it prints no name. Marco, where he has not broken with her, says the same thing as a neighbour. They want her to hear it from them and not from a poster. No vote moves here.

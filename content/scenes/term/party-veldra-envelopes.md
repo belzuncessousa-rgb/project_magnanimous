@@ -4,7 +4,7 @@ title: "The Name on the Envelopes"
 kind: briefing
 location: ibicui
 required: false
-when: "(flag.veldra_public_debate || flag.civic_pilot_operating || flag.civic_rules_published || flag.civic_right_in_force) && !flag.veldra_council_result"
+when: "(flag.veldra_public_debate || flag.civic_pilot_operating || flag.civic_rules_published || flag.civic_right_in_force || flag.crisis_nf_mobilization || compass.IDEN <= -3) && !flag.veldra_council_result"
 background: president-office
 portraits: []
 chapter: 4

@@ -183,10 +183,10 @@ describe('Route review walks', () => {
     expect(played).not.toContain('term-election');
   });
 
+  // D3 (review round 2): she decides whether to run before she files; no scene offers a withdrawal after filing
   it.each([
-    [/file the withdrawal/i, true],
     [/end the appearances/i, false],
-  ] as const)('distinguishes a withdrawn ballot from a stopped campaign (%s)', (decision, withdrawn) => {
+  ] as const)('a stopped campaign keeps her name on the ballot; nothing withdraws it (%s)', (decision, withdrawn) => {
     const { game, played } = walk('W6 registered candidacy', {
       picks: {
         'term-nomination': [/seek the popular movement/i, /file the popular movement/i],

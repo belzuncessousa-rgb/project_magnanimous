@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { content, runRoute } from './harness';
 import { Game } from '../../src/game/game';
 import {
-  ELECTION_TUNING as T, campaignRecord, candidateName, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
-  electionRead, fieldScores, regionScores, termRecord, thirdCandidate,
+  ELECTION_TUNING as T, campaignRecord, candidateName, movementGrievance, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
+  defiance, electionRead, stateReason, fieldScores, regionScores, rivalTilt, submission, submissionParts, termRecord, thirdCandidate,
 } from '../../src/game/election';
 import { alignmentPenalty } from '../../src/core/alignment';
 import { marketMeasure, resolveElection, resolveRunoff } from '../../src/game/term';
@@ -210,7 +210,10 @@ describe('R9 nomination tension', () => {
     expect(T.candidacy.cp).toBe(0);
     // she is still read halfway to the Capital Party's compass
     const pm = fresh().state, cp = fresh({ candidate: 'cp' }).state;
-    expect(lara(cp, 'ibicui').standing.fit).not.toBeCloseTo(lara(pm, 'ibicui').standing.fit);
+    // (`ticket` holds what the other party's programme changes in the fit, so a lost state can name it)
+    expect(lara(pm, 'ibicui').standing.ticket).toBe(0);
+    expect(Math.abs(lara(cp, 'ibicui').standing.ticket)).toBeGreaterThan(0.5);
+    expect(lara(cp, 'ibicui').standing.fit).toBeCloseTo(lara(pm, 'ibicui').standing.fit);
   });
 
   it('on the Capital Party ticket the field is three, and the middle slot is the Movement\'s candidate', () => {
@@ -231,15 +234,24 @@ describe('R9 nomination tension', () => {
     expect(other.lucas.popularity).toBeGreaterThan(0);
     expect(other.lucas.arrears).toBeGreaterThan(0);
     expect(other.lucas.grievance).toBe(0);
+    // M19: the grievance is the forum's charge sheet. The measures count twice at most; the bench's broken debt and
+    // the Avros day add a line each; debts honoured take one off; never below 0, never above the cap
     state.flags['pm_market.retention'] = true;
-    expect(electionBreakdown(state, region).lucas.grievance).toBe(T.movementGrievanceCap);
+    expect(electionBreakdown(state, region).lucas.grievance).toBe(T.movementMeasuresCap * T.movementGrievance);
+    Object.assign(state.flags, { bench_debts: 'honoured' });
+    expect(movementGrievance(state)).toBe(1);
+    Object.assign(state.flags, { bench_debts: 'broken', 'bench_debt.pm': 'deal', avros_outcome: 2 });
+    expect(movementGrievance(state)).toBe(T.movementGrievanceCap);
+    expect(movementGrievance(fresh({ candidate: 'cp', bench_debts: 'honoured' }).state)).toBe(0);
     // off that ticket nothing changed: Lucas Belzens holds the slot
     expect(thirdCandidate(fresh().state)).toBe('cp');
     expect(candidateName(fresh().state, 'lucas')).toBe('Lucas Belzens');
-    // a president who filed for the Capital Party and withdrew leaves the ticket to Lucas
+    // D3: no scene lets her withdraw after filing. Where a story event forces her name off the ballot (`withdrawn`),
+    // the field left behind on the Capital Party route is Lucas Belzens and Edvar Solano: the Movement's filing lapses
     const gone = fresh({ candidate: 'cp', withdrawn: true }).state;
     expect(electionField(gone)).toEqual(['lucas', 'solano']);
     expect(thirdCandidate(gone)).toBe('cp');
+    expect(candidateName(gone, 'lucas')).toBe('Lucas Belzens');
   });
 
   it('the read and the count call the Movement\'s candidate pm, never lucas', () => {
@@ -304,7 +316,7 @@ describe('R9 nomination tension', () => {
     // Lara eliminated: Solano against the Movement's candidate, and neither end of the call is "lucas"
     const out = base();
     hers(out, ['ibicui', 'mognagna', 'tapira', 'ibira']);
-    out.flags.corruption = 4; out.flags.crisis_avros = true; out.flags.hearing_requested = true;
+    out.flags.corruption = 3; out.flags.crisis_avros = true; out.flags.hearing_requested = true;
     const third = decideElection(out);
     expect(third.first.order[2]).toBe('lara');
     expect(third.runoff).toBe(true);
@@ -364,5 +376,67 @@ describe('R9 nomination tension', () => {
     const none = runRoute({ until: 8.1, hear: /before you ask the movement/i, picks: { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } });
     expect(none.steps.flatMap(step => step.heard)).toHaveLength(0);
     expect(none.game.state.flags.candidate).toBe('pm');
+  });
+});
+
+describe('Review round 2: the foreign record (D7, M20) and the read of the second round (T28)', () => {
+  it('one table: the concessions of chapters 4 and 5 count, each power is floored by itself, and defiance takes part of Solano\'s charge', () => {
+    const parts = (flags: Record<string, string | number | boolean>) => submissionParts(fresh(flags).state);
+    expect(parts({})).toEqual({ federation: 0, zharan: 0 });
+    // Federation: the ore's first refusal 2, conceding to Pryce 1, full cooperation 1, its technology 1, creditor 1 (+1 granted), the sale list 1
+    expect(parts({ ore_offtake: 'concession', pryce_position: 'concede', 'security_coop.federation': 'full', tech_partner: 'federation', debt_creditor: 'federation', creditor_answer: 'granted', fund_privatisation: true }).federation).toBe(8);
+    // Zharan: the lease 2, full cooperation 1, its technology 1, the harvest order 1, creditor 1
+    expect(parts({ zharan_port: 'lease', 'security_coop.zharan': 'full', tech_partner: 'zharan', zharan_trade: 'mognagna', debt_creditor: 'zharan' }).zharan).toBe(6);
+    // the middle is a position: the bargain, the berth and limited cooperation count nothing
+    expect(parts({ pryce_position: 'bargain', pryce_bargain: true, zharan_port: 'berth', 'security_coop.federation': 'limited', 'security_coop.zharan': 'limited' })).toEqual({ federation: 0, zharan: 0 });
+    // a refusal to one power never cancels a lease to the other
+    const mixed = fresh({ pryce_position: 'refuse', pryce_tone: 2, zharan_port: 'lease' }).state;
+    expect(submissionParts(mixed)).toEqual({ federation: -2, zharan: 2 });
+    expect(submission(mixed)).toBe(2);
+    expect(defiance(mixed)).toBe(2);
+    // defiance: a president who refused both powers has taken Solano's charge (his foreign term goes below zero, to -1.5 at most)
+    const defiant = fresh({ pryce_position: 'refuse', pryce_tone: 2, fund_tone: 2, zharan_port: 'refused' }).state;
+    expect(submission(defiant)).toBe(0);
+    expect(rivalTilt(defiant).parts.foreign).toBeCloseTo(-T.defianceCap * T.tiltForeign);
+    expect(rivalTilt(fresh({ zharan_port: 'lease', zharan_in_ibira: true, rail_equipment_loan_drawn: true, debt_creditor: 'zharan', zharan_financing: true }).state).parts.foreign).toBe(T.tiltForeignCap);
+  });
+
+  it('the read says how a second round would go, and against whom', () => {
+    const game = fresh({ candidate: 'pm' });
+    const { state } = game;
+    state.chapter = 8; state.turn = 1;
+    electionRead(state);
+    const result = decideElection(state);
+    if (result.runoff && result.qualifiers!.includes('lara')) {
+      expect(['safe', 'close', 'at_risk']).toContain(state.flags['record.runoff_read']);
+      expect(state.flags['record.runoff_rival']).toBe(candidateWord(state, result.qualifiers!.find(id => id !== 'lara')!));
+      expect(state.flags['record.runoff_read'] === 'at_risk').toBe(result.laraShare < 0.5 - T.runoffReadClose);
+    } else {
+      expect(state.flags['record.runoff_read']).toBeUndefined();
+    }
+    // a scandal that sinks her before the second round: no second-round read is kept
+    Object.assign(state.flags, { corruption: 6, crisis_avros: true, hearing_requested: true });
+    electionRead(state);
+    const sunk = decideElection(state);
+    if (!sunk.runoff || !sunk.qualifiers!.includes('lara')) expect(state.flags['record.runoff_read']).toBeUndefined();
+  });
+});
+
+describe('Review round 2: a lost state has a reason the scenes can say (T29)', () => {
+  it('on another party\'s ticket the part of the fit that ticket changed is named `ticket`, and the count scenes have a line for every losing reason', () => {
+    const cp = fresh({ candidate: 'cp' }).state;
+    // Mognagna and Tapira are where the Capital Party's programme costs her most
+    const b = electionBreakdown(cp, cp.regions.mognagna!);
+    expect(b.lara.standing.ticket).toBeLessThan(-2);
+    const flat = { ...b, lara: { ...b.lara, standing: { ...b.lara.standing, fit: b.lucas.fit, home: 0 }, local: { col: 0, approval: 0, local: 0 }, national: { growth: 0, coalition: 0, national: 0 } }, lucas: { ...b.lucas, grievance: 0 } };
+    expect(stateReason(flat, 'lucas', false)).toBe('ticket');
+    // the same breakdown on the Movement's ticket never names it
+    const pm = electionBreakdown(fresh({ candidate: 'pm' }).state, cp.regions.mognagna!);
+    expect(pm.lara.standing.ticket).toBe(0);
+    for (const scene of ['term-election', 'term-runoff']) {
+      const text = JSON.stringify(content.scenes.find(row => row.id === scene));
+      for (const line of [/did not see itself in it/, /was never ours/, /Where living conditions fell/, /did not follow you to the Capital Party/, /did not follow you to the Vanguard/])
+        expect(text, scene).toMatch(line);
+    }
   });
 });

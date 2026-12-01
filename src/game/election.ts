@@ -24,6 +24,16 @@ import { AXES, TUNING, type Axis } from '../core/tuning';
 // against the route families (tests/routes/election-calibration.test.ts, CALIBRATE=1) and the 25 governments
 // (tests/routes/election-fairness.test.ts). Changed in that pass: economyCap 8 -> 6, scandalPerCorruption 3 -> 1.5,
 // tiltCap 4 -> 5.
+// Retuned 2026-12-01, once, for review round 2 (author's decisions D5 and D7; M19, M20), against the same families:
+//   candidacy.cv -7 -> -5  a coherent communist government on the Vanguard ticket wins clearly more often than not
+//                          (cvStrong 67 %); its relief (living conditions and approval) is unchanged, so a careless
+//                          Vanguard run still loses (cv and cvCuts 0 %);
+//   tiltForeignCap 3 -> 4  the concessions of chapters 4 and 5 now count, so a government submissive to Zharan usually
+//                          loses, and wins where its money visibly raised living conditions (submission 50 %: the
+//                          terms with clinics and schools win, the inherited budgets lose);
+//   movementOffset 0 -> 1  the Movement's grievance stopped being a constant 3 (it is the forum's charge sheet now and
+//                          sits at 1 or 2 on the measured routes); the machine it keeps without its president makes up
+//                          the difference, and the Capital Party family stays at 50 %.
 export const ELECTION_TUNING = {
   base: 30,
   /** Lara's base relative to the rivals' */
@@ -75,15 +85,19 @@ export const ELECTION_TUNING = {
 
   /** standing for a party outside the PM base. The Capital Party ticket has no price as such (author, 2026-12-01):
    *  she earned her place on it, and the base she left is counted as a real rival (see "the Movement's candidate") */
-  candidacy: { pm: 0, cv: -7, cp: 0 } as Record<string, number>,
+  candidacy: { pm: 0, cv: -5, cp: 0 } as Record<string, number>,
   /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */
   cpBlend: 0.5,
   // ---- the Movement's candidate (the middle slot on a Capital Party run; see thirdCandidate)
   /** the Popular Movement's machine without its president, relative to the shared base */
-  movementOffset: 0,
-  /** points for the Movement's candidate per market measure the delegates count against her (`pm_market.tax`,
-   *  `.veto`, `.retention`), capped at movementGrievanceCap; inside rivalCap like every rival's gain */
+  movementOffset: 1,
+  /** points for the Movement's candidate per line of the charge sheet he reads at the forum (movementGrievance()):
+   *  the market measures the delegates count against her (`pm_market.tax`, `.veto`, `.retention`; at most
+   *  movementMeasuresCap of them), one for the bench's own debt broken, one for the day the department came for Avros
+   *  and the government took no position, less one when the benches' debts were honoured. Capped at
+   *  movementGrievanceCap; inside rivalCap like every rival's gain */
   movementGrievance: 1,
+  movementMeasuresCap: 2,
   movementGrievanceCap: 3,
   /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
   cvBlend: 0.3,
@@ -108,6 +122,8 @@ export const ELECTION_TUNING = {
   /** the read of the race (electionRead): a state is `close` while her margin over her stronger rival is within this,
    *  about what a campaign can still move */
   readClose: 3,
+  /** the read of a second round (`record.runoff_read`): `close` while her share of it is within this of one half */
+  runoffReadClose: 0.03,
   /** rival party popularity: points per unit of 'popularity.<party>', itself clamped to popularityMin..popularityMax */
   popularity: 1.5,
   popularityMin: -2,
@@ -129,7 +145,9 @@ export const ELECTION_TUNING = {
   // ---- bucket 4: foreign
   /** per degree of submission to the great powers (see submission); enters Solano's tilt only, under its own cap */
   tiltForeign: 0.5,
-  tiltForeignCap: 3,
+  tiltForeignCap: 4,
+  /** degrees of open defiance that count against Solano's foreign term (so its range is -1.5..+4) */
+  defianceCap: 3,
 
   // ---- nomination (term-nomination reads the party opinions; the gate itself, opinion.pm >= 0, is in the scene)
   /** the Popular Movement's opinion (lasting) lost for each market measure enacted: the lower-and-simpler tax reform
@@ -169,11 +187,16 @@ export const CANDIDATES: readonly Candidate[] = ['lara', 'lucas', 'solano'];
 //   - the shared base plus movementOffset, and the fit of the Popular Movement's compass with each state;
 //   - no `popularity.cp` (Lucas is beside her: his standing neither helps nor hurts her) and no tilt from a poor
 //     economy or arrears (that charge was the Capital Party's, and the Capital Party is on her ticket);
-//   - `grievance`: what the delegates already count against a president who left, movementGrievance per enacted
-//     market measure (`pm_market.*`), capped at movementGrievanceCap and, like every rival's gain, inside rivalCap.
+//   - `grievance`: the charge sheet he reads at the forum (movementGrievance below), so the number moves with things
+//     the player did and heard about; capped at movementGrievanceCap and, like every rival's gain, inside rivalCap.
 // Lara herself pays no flat penalty for the ticket; she is still read halfway to the Capital Party's compass (cpBlend).
-// A president who files for the Capital Party and then withdraws leaves the ticket to Lucas: the field is Lucas and
-// Solano, as on every route where she does not stand.
+// Leaving the ballot after filing (author's decision D3, review round 2): she decides whether to run BEFORE she
+// files, so no scene offers a voluntary withdrawal any more. `withdrawn` is written only when a story event forces
+// her name off the ballot while the term goes on (a hearing, a scandal); no scene writes it today, and the early
+// endings (resignation, removal) end the term before the count. Where it is written on the Capital Party route, the
+// field left behind is Lucas Belzens and Edvar Solano: the ticket is the Capital Party's and Lucas heads it in his own
+// name; the Movement, which had filed against HER, withdraws its filing and endorses nobody. That is what
+// thirdCandidate returns below (`cp` once she is off the ballot) and what tests/routes/election-rules.test.ts checks.
 
 /** Who holds the middle slot of the field: Lucas Belzens for the Capital Party, or the Movement's candidate (`pm`). */
 export function thirdCandidate(state: GameState): 'cp' | 'pm' {
@@ -188,6 +211,21 @@ export function candidateWord(state: GameState, id: Candidate): string {
 /** The slot a flag word names (the inverse of candidateWord). */
 export function candidateOf(word: unknown): Candidate | undefined {
   return word === 'pm' ? 'lucas' : CANDIDATES.find(id => id === word);
+}
+
+/**
+ * The lines of the Movement's charge sheet (term-forum, the third lectern on a Capital Party run), counted: the
+ * market measures (at most movementMeasuresCap), the bench's debt broken, the Avros day, less one for debts honoured.
+ * Never below zero, never above movementGrievanceCap (review round 2, M19).
+ */
+export function movementGrievance(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
+  const f = state.flags;
+  const measures = Math.min(t.movementMeasuresCap, ['tax', 'veto', 'retention'].filter(measure => f['pm_market.' + measure]).length);
+  const lines = measures
+    + (f['bench_debt.pm'] && f.bench_debts === 'broken' ? 1 : 0)
+    + (f.avros_outcome === 2 ? 1 : 0)
+    - (f.bench_debts === 'honoured' ? 1 : 0);
+  return t.movementGrievance * Math.min(t.movementGrievanceCap, Math.max(0, lines));
 }
 
 /** The Movement's candidate is Pelan Avros while he leads the bench (the test the nomination scene uses). */
@@ -313,32 +351,57 @@ export function scandal(state: GameState, t: ElectionTuning = ELECTION_TUNING): 
 
 // ---------------------------------------------------------------------------------------- bucket 4: foreign
 
-/** Degrees of submission by power. The two sub-sums exist for the foreign verdict (foreignStance, a later stage);
- *  the ballot reads only their total, submission(). Deference and concessions count; open defiance offsets them. */
+/**
+ * Degrees of submission by power, signed: deference and concessions count up, open defiance counts down. ONE table
+ * (review round 2, M20; author's decision D7). It follows the mechanics-election reviewer's table and floors, with the
+ * flag names the scenes and the engine really write: `debt_creditor` (not `debt_second`) for the 5.1 creditor, at +1
+ * because a Zharani loan already brings the lease (+2); from the great-powers reviewer `tech_partner` (+1 to its
+ * side) and `fund_privatisation` (+1, the Fund's sale list); from the great-projects reviewer `zharan_trade` (+1, B43).
+ * The middle answers are a position and count 0: the bargain with Pryce, the open berth, limited cooperation.
+ */
 export function submissionParts(state: GameState): { federation: number; zharan: number } {
   const f = state.flags;
   const federation = [
-    f.pryce_tone === 1 ? 1 : f.pryce_tone === 2 ? -1 : 0,          // deference to the Federation's ambassador
+    f.pryce_tone === 1 ? 1 : f.pryce_tone === 2 ? -1 : 0,          // deference to the Federation's ambassador (3.1)
     f.fund_tone === 1 ? 1 : f.fund_tone === 2 ? -1 : 0,            // accepting the Fund's plan as offered
     f.fiscal_bank_instruction === 'signed_deferral' || f.fund_deferral_turn ? 1 : 0,
+    f.fund_privatisation ? 1 : 0,                                   // the Fund's sale list accepted (5.1)
+    f.pryce_position === 'concede' ? 1 : f.pryce_position === 'refuse' ? -1 : 0, // Pryce's one position (4.2)
+    f.export_agreement === 'concession' || f.ore_offtake === 'concession' ? 2 : 0, // the ore's first refusal, on their terms
+    f['security_coop.federation'] === 'full' ? 1 : 0,               // the joint post and extradition
+    f.tech_partner === 'federation' ? 1 : 0,
+    f.debt_creditor === 'federation' ? 1 + (f.creditor_answer === 'granted' ? 1 : 0) : 0, // the creditor, and what it was granted at 7.1
   ];
   const zharan = [
     f.zharan_financing ? 1 : 0,                                     // a memorandum on Zharani terms
     f.zharan_in_ibira ? 2 : 0,                                      // a Zharani partner in the state mining company
     f.rail_equipment_loan_drawn ? 2 : 0,                            // the Zharani equipment loan, named supplier
     f.rail_export_order === 'reserved' ? 2 + (f.rail_export_review === 'retained' ? 1 : 0) : 0,
+    f.zharan_port === 'lease' ? 2 : f.zharan_port === 'refused' ? -1 : 0, // thirty years and a terminal; the berth counts 0
+    f['security_coop.zharan'] === 'full' ? 1 : 0,
+    f.tech_partner === 'zharan' ? 1 : 0,
+    f.zharan_trade === 'mognagna' ? 1 : 0,                          // the harvest sold on Zharan's order (B43)
+    f.debt_creditor === 'zharan' ? 1 + (f.creditor_answer === 'granted' ? 1 : 0) : 0,
   ];
   const sum = (degrees: number[]) => degrees.reduce((total, d) => total + d, 0);
   return { federation: sum(federation), zharan: sum(zharan) };
 }
 
 /**
- * Degrees of submission to the great powers (the Arennian Federation and Zharan): ONE sum, never below zero. It
- * enters Solano's tilt only (rivalTilt), never Lara's own score: one deference line would otherwise cost twice.
+ * Degrees of submission to the great powers (the Arennian Federation and Zharan): ONE sum, never below zero. Each
+ * power is floored by itself, so a refusal to one never cancels a concession to the other. It enters Solano's tilt
+ * only (rivalTilt), never Lara's own score: one deference line would otherwise cost twice.
  */
 export function submission(state: GameState): number {
   const { federation, zharan } = submissionParts(state);
-  return Math.max(0, federation + zharan);
+  return Math.max(0, federation) + Math.max(0, zharan);
+}
+
+/** Degrees of open defiance (the negative side of submissionParts): what she refused the powers to their faces.
+ *  It takes Solano's charge from him, up to defianceCap degrees (rivalTilt). */
+export function defiance(state: GameState): number {
+  const { federation, zharan } = submissionParts(state);
+  return Math.max(0, -federation) + Math.max(0, -zharan);
 }
 
 function blend(a: Compass, b: Compass, share: number): Compass {
@@ -363,13 +426,14 @@ export function termRecord(state: GameState) {
   const output = regions.reduce((sum, r) => sum + r.output, 0);
   const output0 = regions.reduce((sum, r) => sum + num(f['baseline.output.' + r.id] ?? r.output), 0) || 1;
   const col = regions.reduce((sum, r) => sum + (r.col - num(f['baseline.col.' + r.id] ?? r.col)) * r.population, 0) / pop;
-  return { gdpPct: (output / output0 - 1) * 100, arrears: num(f.arrears), col, submission: submission(state) };
+  return { gdpPct: (output / output0 - 1) * 100, arrears: num(f.arrears), col, submission: submission(state), defiance: defiance(state) };
 }
 
 export interface RivalTilt {
   lucas: number;
   solano: number;
-  /** the parts, after their caps: a shrinking economy and arrears for Lucas; falling living conditions and submission for Solano */
+  /** the parts, after their caps: a shrinking economy and arrears for Lucas; falling living conditions and submission
+   *  (less open defiance, so `foreign` can be negative) for Solano */
   parts: { economy: number; arrears: number; social: number; foreign: number };
 }
 
@@ -381,7 +445,8 @@ export function rivalTilt(state: GameState, t: ElectionTuning = ELECTION_TUNING)
   const lucas = clamp(economyRaw + arrearsRaw, 0, t.tiltCap);
   const share = economyRaw + arrearsRaw > 0 ? lucas / (economyRaw + arrearsRaw) : 0;
   const social = clamp(Math.max(0, -r.col) * t.tiltSocial, 0, t.tiltCap);
-  const foreign = clamp(r.submission * t.tiltForeign, 0, t.tiltForeignCap);
+  // a president who refused the powers has taken part of Solano's charge: defiance counts against his foreign term
+  const foreign = clamp(r.submission * t.tiltForeign, 0, t.tiltForeignCap) - Math.min(r.defiance, t.defianceCap) * t.tiltForeign;
   return { lucas, solano: social + foreign, parts: { economy: economyRaw * share, arrears: arrearsRaw * share, social, foreign } };
 }
 
@@ -445,7 +510,9 @@ export interface RegionScores { lara: number; lucas: number; solano: number }
 export interface StateBreakdown {
   region: string;
   lara: {
-    standing: { base: number; fit: number; candidacy: number; home: number };
+    /** `fit` is her own compass against the state's; `ticket` is what standing for another party's programme changes
+     *  in that fit (the blend on a Capital Party or Vanguard run; 0 on the Movement's ticket) */
+    standing: { base: number; fit: number; ticket: number; candidacy: number; home: number };
     local: { col: number; approval: number; local: number };
     national: { growth: number; coalition: number; national: number };
     liability: { scandal: number };
@@ -503,7 +570,8 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
     lara: {
       standing: {
         base: t.base + t.laraOffset,
-        fit: fit(laraCompass),
+        fit: fit(state.compass),
+        ticket: fit(laraCompass) - fit(state.compass),
         candidacy: (t.candidacy[String(f.candidate ?? 'pm')] ?? 0) + cvRelief,
         // where she started: the states that were hers on inauguration day are still her base
         home: t.home * (num(f['baseline.approval.' + region.id] ?? t.homeReference) - t.homeReference),
@@ -529,7 +597,7 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
       popularity: 0,
       economy: 0,
       arrears: 0,
-      grievance: Math.min(t.movementGrievanceCap, t.movementGrievance * ['tax', 'veto', 'retention'].filter(measure => f['pm_market.' + measure]).length),
+      grievance: movementGrievance(state, t),
     } : {
       base: t.base + t.lucasOffset,
       fit: fit(state.actors.cp?.compass),
@@ -742,6 +810,8 @@ function chargeContradicted(state: GameState, charge: string, t: ElectionTuning)
  *   record.closest.<region>     true in the two states where the margin is smallest (where a visit can count)
  *   record.first_round_risk     true when she is third in the three-way count
  *   record.states_leader        who would carry most states today (lara / lucas or pm / solano / none), for one vote per state
+ *   record.runoff_read          safe / close / at_risk: her standing in the second round today's count would need
+ *   record.runoff_rival         whom she would meet in it (candidateWord); both absent when no second round is in sight
  *   record.col.<region>         rose / flat / fell (campaignRecord)
  *   rival.<id>.charge           only when no scene wrote one; record.charge_wrong.<id> when the record contradicts it
  */
@@ -771,6 +841,18 @@ export function electionRead(state: GameState, t: ElectionTuning = ELECTION_TUNI
   for (const leader of Object.values(count.leaders)) carried[leader] += 1;
   const ahead = field.find(id => carried[id] > regions.length / 2);
   f['record.states_leader'] = ahead ? candidateWord(state, ahead) : 'none';
+  // the second round, read before it happens (review round 2, T28): when today's count would need one and she is in
+  // it, how she stands once the other rival's voters consolidate (runoffRival), and against whom
+  const today = countVotes(state, field, { t });
+  delete f['record.runoff_read'];
+  delete f['record.runoff_rival'];
+  if (needsRunoff(field, today) && today.order.slice(0, 2).includes('lara')) {
+    const pair = today.order.slice(0, 2);
+    const second = countVotes(state, pair, { t, runoff: true });
+    const share = second.totals.lara / ((second.totals[pair[0]!] + second.totals[pair[1]!]) || 1);
+    f['record.runoff_read'] = share >= 0.5 + t.runoffReadClose ? 'safe' : share < 0.5 - t.runoffReadClose ? 'at_risk' : 'close';
+    f['record.runoff_rival'] = candidateWord(state, pair.find(id => id !== 'lara') ?? 'solano');
+  }
   campaignRecord(state, t);
   if (state.chapter >= 8) {
     for (const rival of ['lucas', 'solano'] as const) {
@@ -789,7 +871,9 @@ export function electionRead(state: GameState, t: ElectionTuning = ELECTION_TUNI
 export function stateReason(b: StateBreakdown, rival: 'lucas' | 'solano', leads: boolean, runoffRival = 0): string {
   const other = b[rival];
   const terms: Record<string, number> = {
-    fit: b.lara.standing.fit + b.lara.standing.candidacy - other.fit,
+    fit: b.lara.standing.fit - other.fit,
+    // the party she stands for: what its programme changes in the fit, and the standing of that ticket
+    ticket: b.lara.standing.ticket + b.lara.standing.candidacy,
     home: b.lara.standing.home,
     col: b.lara.local.col,
     approval: b.lara.local.approval,

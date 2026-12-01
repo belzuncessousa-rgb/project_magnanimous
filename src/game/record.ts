@@ -8,6 +8,10 @@
 //   record.security          gains / mixed / persistent / severe  record.cartels both / one / dominance / won / war / accommodated / active
 //   record.debt              less / same / more (against the balance she found)   record.debt_holder  who holds it
 //   record.personal          lara_course_locked ?? lara_course
+//   record.vanguard          true when she governed as the Communist Vanguard asks (vanguardRecord); read by its selection
+//   record.country           vanguard / welfare / market / balance: the kind of country she leaves (epilogue, `legacy.course`)
+//   record.incoherent        true: who owns and who pays were decided in opposite directions, or bills are unpaid at the end
+//   nf_line                  powers / south: which Front speaks in chapter 8 (from `nf_course`, written once at 8.1)
 // Also here: the skip routes of chapter 7, the case lists' resolution, and the small engine rules of the last turns.
 import crisisData from '../../content/crises.json';
 import type { GameState } from '../core/types';
@@ -32,11 +36,58 @@ export const RECORD_TUNING = {
   caseOne: 55,
   /** informants kept in place, or a foreign power's cooperation, raise both bars by this much */
   caseHelp: 5,
-  /** the Faith and Family Front favours Solano by default (author, 1 December 2026): when nobody settled an
-   *  endorsement with it, its pastors read his name unless Lara actively allied with it. The Front starts the term
-   *  at -2, so an opinion at or above this line means she dealt with it and gave it something. */
-  faithAllied: 0,
+  /** the Communist Vanguard's opinion from which "she empowered us" holds without a signature (the invitation's own line) */
+  vanguardOpinion: 3,
 };
+
+/**
+ * Whether Lara allied with the Faith and Family Front (author's decision D4, review round 2: an alliance is an ACT
+ * inside the faith arc, not an opinion level; religion dossier, round 2, change 1). The Front favours Solano by
+ * default: when no endorsement was settled, its pastors read his name at 8.3 unless one of these acts stands:
+ * the endorsement announced (8.2), its coalition offer accepted (7.1), the pulpit tour with Pastor Baal (6.2), the
+ * door kept open to Pastor Muul at the vigil (`muul_bridge`), the donations clause withdrawn for its votes
+ * (`fff_deal`, 5.3), or a concession to the churches that was not withdrawn afterwards (`faith_concession`).
+ * Its opinion of her is not read: Celia's photograph and a festival speech are not an alliance.
+ */
+export function faithAllied(state: GameState): boolean {
+  const f = state.flags;
+  const concession = Boolean(f.faith_concession) && f.faith_concession !== 'withdrawn';
+  return Boolean(f.fff_endorsement_announced || f['coalition_offer.fff'] === 'accepted' || f.muul_bridge || f.fff_deal
+    || concession || (f.pulpit_tour && f.faith_concession !== 'withdrawn'));
+}
+
+/**
+ * Did she govern as the Communist Vanguard asks (author's decision D5, review round 2)? Counted from decisions that
+ * already exist, in three kinds; `acted` needs one of each:
+ *   economy  a project or an inherited asset kept in public hands (`control.* = state`), the progressive tax reform
+ *   social   the registered labour compact, the wage decree (`minimum_wage` raised or indexed), national districts
+ *   power    what empowered the Vanguard itself: its clauses signed in Marco's kitchen (`cv_price = signed`), its
+ *            coalition offer accepted, or its opinion of her at the invitation's own line
+ * A president who acted the part is not refused by its conference (`record.vanguard`, read by `term-nomination`).
+ */
+export function vanguardRecord(state: GameState): { economy: number; social: number; power: number; acted: boolean } {
+  const f = state.flags;
+  const economy = Object.entries(f).filter(([key, value]) => /^control\.[a-z0-9_]+$/.test(key) && value === 'state').length + (f.tax_reformed === 1 ? 1 : 0);
+  const social = (f.labor_compact === true ? 1 : 0) + (f.minimum_wage === 'raised' || f.minimum_wage === 'indexed' ? 1 : 0) + (f.term_districts === 'national' ? 1 : 0);
+  const power = (f.cv_price === 'signed' ? 1 : 0) + (f['coalition_offer.cv'] === 'accepted' ? 1 : 0)
+    + ((state.actors.cv?.loyalty ?? -10) >= RECORD_TUNING.vanguardOpinion ? 1 : 0);
+  return { economy, social, power, acted: economy > 0 && social > 0 && power > 0 && f.cv_price !== 'warned' };
+}
+
+/**
+ * The kind of country she leaves, in one word (endings dossier, round 2, change 2; T30). It names the country, never
+ * her motives: `vanguard` (power shifted to the left by a vote: she acted the part and stood on its ticket),
+ * `welfare` (public hands or a mixed economy with living conditions broadly raised and the institutions held),
+ * `market` (private hands), `balance` (the median government that kept the balance; the default, and not a failure).
+ */
+export function countryCourse(state: GameState): 'vanguard' | 'welfare' | 'market' | 'balance' {
+  const f = state.flags;
+  if (f.candidate === 'cv' && vanguardRecord(state).acted) return 'vanguard';
+  const direction = f['record.economy_direction'];
+  if (direction === 'market') return 'market';
+  if (f['record.social'] === 'broad' && f['record.democracy'] !== 'eroded' && (direction === 'state' || f.labor_compact === true || f.minimum_wage === 'raised' || f.minimum_wage === 'indexed')) return 'welfare';
+  return 'balance';
+}
 
 const n = (value: unknown): number => (typeof value === 'number' ? value : value === true ? 1 : 0);
 const done = (state: GameState, id: string) => state.completedScenes.includes(id);
@@ -54,7 +105,11 @@ function foreignMoney(state: GameState): boolean {
   const f = state.flags;
   return Boolean(f.zharan_financing || f.zharan_in_ibira || f.rail_equipment_loan_drawn || f.debt_creditor === 'zharan' || f.debt_creditor === 'federation'
     || f.tech_partner === 'federation' || f.tech_partner === 'zharan' || f['security_coop.federation'] || f['security_coop.zharan']
-    || f.zharan_port === 'lease' || f.export_agreement === 'concession');
+    || f.zharan_port === 'lease' || f.export_agreement === 'concession'
+    // the balance path (great-powers dossier, round 2; B37): a president who dealt with both powers and conceded to
+    // neither is `balanced`, not isolated: the bargain with Pryce, the open berth, money from both on the hub
+    || f.pryce_bargain || f.pryce_position === 'bargain' || f.zharan_port === 'berth' || f.project2_financing === 'both'
+    || f.project2_financing === 'federation' || f.project2_financing === 'zharan');
 }
 
 /**
@@ -140,6 +195,15 @@ export function sphereRecord(state: GameState): void {
   f['record.debt_holder'] = f.debt_default ? 'default' : f.debt_repudiated ? 'repudiated'
     : f.debt_creditor === 'zharan' || f.debt_creditor === 'federation' ? f.debt_creditor : f.debt_bonds ? 'savers' : 'fund';
   f['record.personal'] = typeof f.lara_course_locked === 'string' ? f.lara_course_locked : typeof f.lara_course === 'string' ? f.lara_course : 'open';
+  if (vanguardRecord(state).acted) f['record.vanguard'] = true; else delete f['record.vanguard'];
+  f['record.country'] = countryCourse(state);
+  // D9: no coherence system. One word for the epilogue's single line: ownership and taxes pulled opposite ways
+  // (public companies with the lower tax, or sales and concessions with the higher one), or the term ends on unpaid bills
+  const held = (who: string) => Object.entries(f).some(([key, value]) => /^control\.[a-z0-9_]+$/.test(key) && value === who);
+  if ((held('state') && f.tax_reformed === 2) || (held('private') && f.tax_reformed === 1) || (f.term_ending && n(f.arrears) > 0)) f['record.incoherent'] = true;
+  else delete f['record.incoherent'];
+  // the seed a second term reads: written only once the term has ended, with the same word the epilogue speaks
+  if (f.term_ending) f['legacy.course'] = f['record.country'];
 }
 
 /**
@@ -215,9 +279,14 @@ export function prepareRecordTurn(state: GameState, crises: readonly { id: strin
     const meter = state.crisis.brain_drain;
     if (drain && meter && !meter.fired && meter.meter >= drain.threshold && !f.strawberry_status) f.strawberry_status = 'leaving';
   }
-  // 8.3: the Faith and Family Front's endorsement was never settled at 8.2: it favours Solano unless she allied with it (author, 1 December)
-  if (reached(state, 8, 3) && !f.fff_endorses && !f.fff_endorsement_announced && !f.fff_endorsement_counteroffer
-      && (state.actors.fff?.seats ?? 0) > 0 && (state.actors.fff?.loyalty ?? 0) < RECORD_TUNING.faithAllied) {
+  if (reached(state, 8, 1)) {
+    // which Front speaks in chapter 8 (nationalism dossier, round 2; B57): the patriots who talk about the powers, or
+    // the purists who talk about the South. `nf_course` was written by the 3.2 meeting, the rally and Daur's list.
+    f.nf_line ??= n(f.nf_course) < 0 ? 'south' : 'powers';
+  }
+  // 8.3: the Faith and Family Front's endorsement was never settled at 8.2: it favours Solano unless she allied with
+  // it, and an alliance is an act (faithAllied; author's decision D4). A counteroffer left on the table is not one.
+  if (reached(state, 8, 3) && !f.fff_endorses && (state.actors.fff?.seats ?? 0) > 0 && !faithAllied(state)) {
     f.fff_endorses = 'solano';
   }
   if (state.chapter >= 7) sphereRecord(state);
