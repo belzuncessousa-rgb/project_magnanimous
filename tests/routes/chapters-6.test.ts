@@ -471,7 +471,7 @@ describe('Crisis rules on the turns of chapter 6', () => {
     }
   });
 
-  it('the Tarev closure does not fire in the turn the stance was written, nor alone in a cartel war', () => {
+  it('the Tarev closure does not fire in the turn the stance was written, and an open cartel war brings it as its second beat', () => {
     const def = crisis('tarev_border');
     const state = bare();
     state.chapter = 6; state.turn = 2; state.turnIndex = 16;
@@ -482,10 +482,14 @@ describe('Crisis rules on the turns of chapter 6', () => {
     prepareChapterSixTurn(state);
     expect(state.flags.tarev_stance_known).toBe(true);
     expect(crisisPressure(state, def)).toBeGreaterThanOrEqual(def.threshold);
-    state.flags.crisis_cartel_war = true;
-    expect(evaluateCrises(state, content.crises)).toEqual([]);
-    delete state.flags.crisis_cartel_war;
     expect(evaluateCrises(state, content.crises)).toEqual(['tarev_border']);
+    // the war's second beat (cartels dossier, review round 2): an open war fills the meter by itself, a war that is over does not
+    const war = bare();
+    war.chapter = 6; war.turn = 2; war.turnIndex = 16;
+    Object.assign(war.flags, { crisis_cartel_war: true, cartel_war: true, cartel_war_response: 'army' });
+    expect(crisisPressure(war, def) - quiet).toBeCloseTo(3);
+    war.flags.cartel_war = 'won';
+    expect(crisisPressure(war, def)).toBeCloseTo(quiet);
     const joint = bare();
     Object.assign(joint.flags, { tarev_stance: 'joint', tarev_stance_known: true });
     expect(crisisPressure(joint, def)).toBeLessThan(quiet);
@@ -649,7 +653,10 @@ describe('6.1: the second site, the payment date, the crossings', () => {
     const zharan = fired({ voss_resigned: true });
     expect(play(zharan, 'diplomacy-tarev-border', [/good offices/i]).speakers).toContain('Acting Defense Minister');
     expect(zharan.state.flags.tarev_outcome).toBe('zharan');
-    expect(offered(fired({ crisis_cartel_war: true }), 'diplomacy-tarev-border')).toBe(false);
+    // during a war the same scene is the war's second beat, and the minister who carries the response reports
+    const war = fired({ crisis_cartel_war: true, cartel_war: true, cartel_war_response: 'army' });
+    expect(offered(war, 'diplomacy-tarev-border')).toBe(true);
+    expect(play(war, 'diplomacy-tarev-border').lines.join(' ')).toMatch(/two battalions/i);
   });
 });
 

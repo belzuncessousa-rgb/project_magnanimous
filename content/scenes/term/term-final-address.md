@@ -86,6 +86,7 @@ turn: 2
 7. **"Talk about safety."** `[show if: flag.record.cartels != 'active' || flag.palace_attempts || flag.authority_survived]` `[once]` `[flag: address.safety = true]` `[flag: address_programme = true]` `→ topics`
    ↳ > `[if: flag.record.cartels == 'both']` **Lara Vento:** "Two organisations that ruled a river and a port four years ago no longer exist. Their leaders are in front of judges."
    ↳ > `[if: flag.record.cartels == 'one']` **Lara Vento:** "One of the organisations that ruled this country's edges is finished. The other is not, and I will not pretend it is."
+   ↳ > `[if: flag.record.cartels == 'won']` **Lara Vento:** "There was a war on our river and it is over. The boats run again. It was won by people whose names I know, and some of them did not come home."
    ↳ > `[if: flag.record.cartels == 'war']` **Lara Vento:** "The river is not at peace. People have died there in the service of this Republic, and I know their names."
    ↳ > `[if: flag.record.cartels == 'dominance' || flag.record.cartels == 'accommodated']` **Lara Vento:** "The river is quiet tonight. I will say only that quiet is not the same as law, and that the next four years must make it law."
    ↳ > `[if: flag.palace_attempts]` **Lara Vento:** "Someone came to the palace to end this government by another means. He did not."

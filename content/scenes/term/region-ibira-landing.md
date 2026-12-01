@@ -39,7 +39,9 @@ The community representative asks the official beside you to move the map closer
 
 > `[if: flag.cartel_dominance]` **Mayor Jatobá:** "You know how the town is kept. I will not pretend to you that the works changed it."
 
-> `[if: flag.cartel_war == true]` **Mayor Jatobá:** "The works have soldiers on the road now. The town has six policemen, as before."
+> `[if: flag.cartel_war == true && flag.cartel_war_response == 'army']` **Mayor Jatobá:** "The works have soldiers on the road now. The town has six policemen, as before."
+
+> `[if: flag.cartel_war == true && flag.cartel_war_response != 'army']` **Mayor Jatobá:** "The works have federal police on the road now, and a prosecutor who sleeps at the post. The town has six policemen, as before."
 
 1. **"What does the town need?"** `[show if: !flag.ibira_river_service]` `→ request`
 2. **"Who are the families camped by the road?"** `[show if: !flag.ibira_camp]` `→ camp`

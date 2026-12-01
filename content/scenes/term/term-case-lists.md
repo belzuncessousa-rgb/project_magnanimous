@@ -12,12 +12,12 @@ chapter: 7
 turn: 2
 ---
 
-⚙️ The finale of the cartel arc (cartels dossier `term-case-lists`; moved to 7.2 by the pacing review). The same room and the same people as the first night's Blue Room, the security cabinet of 3.3 and the files reckoning at 6.1: Darian Kesht with two folders, one per organisation, and Renata Salgado with what a court would accept. If Salgado has resigned (`salgado_resigned`, 6.1) the acting Justice minister says her lines; the acting minister never knew the files as Salgado did and says less. Kesht has files and patience and wants to be told which of the two he may finish. Salgado has a conscience and a department and wants nothing done that she cannot sign. Tone: an account being closed, quietly. The chapter's question, what can you stand on: here the answer is whatever four years of the cartel line left standing.
-⚙️ Earlier decisions answered for: the line of the first night (`cartel_line` = quiet / pressure / ignore / soften), the three names (`informants`: 2 means they were left in place and are still reporting), the truce and the river at 3.3 (`cartel_accommodation` 1 tacit / 2 explicit; `cartel_backed` when the government backed one against the other), the foreign powers' cooperation (`security_coop.federation` / `.zharan`), and the two crises (`cartel_war`, `cartel_dominance`). What the folders can prove is the cartels' remaining strength (`capacity.cartels`), said in words. The engine resolves each organisation once when the scene ends (src/game/record.ts `resolveCaseLists`): `rt_status` (Red Tree, Ibira) and `bp_status` (the Piranhas, Ibicuí) = dismantled / active / stronger / accommodated. An organisation falls only if its investigation was backed and the cartels are weak enough: both need them weaker than one. Later: the campaign stops in Ibira and Ibicuí (8.2), the count (a dismantled organisation is felt in its state; already built), `record.security`, the last address and the epilogue. Required: a government that ignored everything still sits here and hears both lists read as they are.
+⚙️ The finale of the cartel arc (cartels dossier `term-case-lists`; moved to 7.2 by the pacing review). The same people as Kesht's windowless room in March (2.1, where the three names were given), the security cabinet of 3.3 and the files reckoning at 6.1: Darian Kesht with two folders, one per organisation, and Renata Salgado with what a court would accept. If Salgado has resigned (`salgado_resigned`, 6.1) the acting Justice minister says her lines; the acting minister never knew the files as Salgado did and says less. Kesht has files and patience and wants to be told which of the two he may finish. Salgado has a conscience and a department and wants nothing done that she cannot sign. Tone: an account being closed, quietly. The chapter's question, what can you stand on: here the answer is whatever four years of the cartel line left standing.
+⚙️ Earlier decisions answered for: the line Lara gave Livia in the Blue Room in her first week (`cartel_line` = quiet / pressure / ignore / soften; Kesht was not asked then, he was told), the three names (`informants`: 2 means they were left in place and are still reporting), the truce and the river at 3.3 (`cartel_accommodation` 1 tacit / 2 explicit; `cartel_backed` when the government backed one against the other), the foreign powers' cooperation (`security_coop.federation` / `.zharan`), and the two crises (`cartel_war`: still open, or 'won'; `cartel_dominance`, unless the town was taken back, `dominance_retaken`). Two things move what a judge will accept by the same margin as the informants do (`caseHelp` in src/game/record.ts): the first year's thin files after an understanding was withdrawn (`cartel_cases_late`, 3.3; Salgado says so, and the bar is lower) and the eleven names Kesht gave at Porto Jari (`cartel_order_names`; the bar is higher). What the folders can prove is the cartels' remaining strength (`capacity.cartels`), said in words. The engine resolves each organisation once when the scene ends (src/game/record.ts `resolveCaseLists`): `rt_status` (Red Tree, Ibira) and `bp_status` (the Piranhas, Ibicuí) = dismantled / active / stronger / accommodated. An organisation falls only if its investigation was backed and the cartels are weak enough: both need them weaker than one. Later: the campaign stops in Ibira and Ibicuí (8.2), the count (a dismantled organisation is felt in its state; already built), `record.security`, the last address and the epilogue. Required: a government that ignored everything still sits here and hears both lists read as they are.
 
 ## opening
 
-Kesht has two folders on the table and does not open either. They are the same grey as the three he brought on the first night.
+Kesht has two folders on the table and does not open either. They are the same grey as the one he opened for you in March.
 
 > **Darian Kesht:** "The Red Tree, on the river in Ibira. The Piranhas, in the port and the hills of Ibicuí. This is where each one stands, and what I can still do about it before your term ends."
 
@@ -27,15 +27,25 @@ Kesht has two folders on the table and does not open either. They are the same g
 
 ⚙️ One line on how the term's line turned out, from the person who carried it.
 
-> `[if: flag.cartel_dominance || flag.crisis_cartel_dominance]` **Darian Kesht:** "On paper nothing happened in Ibira this year. No bodies, no burned posts. The Red Tree collects the river fees and settles the quarrels. It keeps order, and it is not the state's order."
+> `[if: flag.cartel_dominance || (flag.crisis_cartel_dominance && !flag.dominance_retaken)]` **Darian Kesht:** "On paper nothing happened in Ibira this year. No bodies, no burned posts. The Red Tree collects the river fees and settles the quarrels. It keeps order, and it is not the state's order."
 
-> `[if: (flag.cartel_war == true || flag.crisis_cartel_war) && !flag.cartel_dominance && !flag.crisis_cartel_dominance]` **Darian Kesht:** "The fighting on the river has slowed. Both organisations lost men. So did we."
+> `[if: flag.cartel_war == true]` **Darian Kesht:** "The fighting on the river has slowed. Both organisations lost men. So did we."
 
-> `[if: flag.informants == 2]` **Darian Kesht:** "The three names from the first night are still where we left them, and still talking. Half of what is in these folders came from them."
+> `[if: flag.cartel_war == 'won']` **Darian Kesht:** "The fighting on the river is over. The boats run every day again. What is left of both organisations is in these folders, and it will not fight a prosecutor."
 
-> `[if: flag.informants == 1]` **Darian Kesht:** "We arrested the three names in the first month. Since then I have had little information from inside."
+> `[if: flag.dominance_retaken && !flag.cartel_dominance]` **Darian Kesht:** "Porto Jari has its police post back. The mayor has not thanked us. He has stopped thanking them."
 
-> `[if: flag.cartel_line == 'ignore' && !flag.cartel_dominance && !flag.crisis_cartel_dominance && !flag.crisis_cartel_war]` **Darian Kesht:** "You told me on the first night to leave them alone. I did. They have grown."
+> `[if: flag.informants == 2]` **Darian Kesht:** "The three names I gave you in March are still where we left them, and still talking. Half of what is in these folders came from them."
+
+> `[if: flag.informants == 1]` **Darian Kesht:** "We arrested the three names in the first spring. Since then I have had little information from inside."
+
+> `[if: flag.cartel_line == 'ignore' && !flag.cartel_dominance && !flag.crisis_cartel_dominance && !flag.crisis_cartel_war]` **Darian Kesht:** "The word from your office was that this was not the year for them. It was not the year four times. They have grown."
+
+> `[if: flag.cartel_order_names]` **Darian Kesht:** "The eleven names from Porto Jari are in the first folder. Two of them have talked since. A judge would hear them now."
+
+> `[if: flag.cartel_cases_late && !flag.salgado_resigned]` **Renata Salgado:** "The first year's files are still thin. We withdrew an understanding in November and began the work ten months late. A defence lawyer will find the gap before I can close it."
+
+> `[if: flag.cartel_cases_late && flag.salgado_resigned]` **Acting Justice Minister:** "Minister Salgado's last note says the first year's files are thin. The ministry has not been able to make them thicker."
 
 > `[if: flag.security_coop.federation || flag.security_coop.zharan]` **Darian Kesht:** "The foreign liaison has been useful."
 

@@ -2,7 +2,7 @@
 id: term-cartel-war
 title: "The Morning After"
 kind: crisis
-location: upper-ibira
+location: capital
 token: security
 required: true
 order: -18
@@ -13,7 +13,7 @@ portraits: [voss, salgado, kesht]
 
 ⚙️ Crisis scene (content/crises.json `cartel_war`; cartels dossier, "antagonise early into war"). Fires from 5.1 when the cartels were provoked while still strong: public arrests at 2.1, an open operation at 3.3 (`cartel_strike`), the public watch of 1.1, the Federation's help on the river. A police post upriver was overrun last night and a bus was burned in the Katanaí periphery: for a week the Red Tree and the Blue Piranhas are on the same side. Tone: the morning after; nobody in the room raises their voice. No figures.
 ⚙️ Who answers for what. Kesht for the three arrests (`informants == 1`) and for what his service can still see (`informants == 2`, `budget.intelligence`). Voss for the operation Lara ordered at the security cabinet (`cartel_strike`) and for what the army can do now (`budget.defense`). Salgado for the courts (`initiative.judicial`) and for the announcement of the first month (`cartels_watch_loud`). Each of them wants something of their own: Voss the order and the budget that follows it, Salgado a war that stays inside the law, Kesht time.
-⚙️ The decision writes `cartel_war` (true / 'truce') and `cartel_war_response` (police / army). Engine: src/game/security.ts (every turn of the war: stability in Ibira and Ibicuí, boats stopped every other turn, escorts for a project under construction, capacity taken from the cartels; won when their capacity is low enough). Who answers later: the district officer and the mayor on the Ibira visit, the Tarev envoy (border incidents; chapter 6), the case lists (7.2), the Ibira and Ibicuí campaign stops (8.2), the epilogue. Warning for the palace chain: Kesht says here, at least one turn before any attempt, that the next target is nearer to her.
+⚙️ The decision writes `cartel_war` (true / 'truce') and `cartel_war_response` (police / army). Engine: src/game/security.ts (every turn of the war: stability in Ibira and Ibicuí, boats stopped every other turn, escorts for a project under construction, capacity taken from the cartels; won when their capacity is low enough). Who answers later: the mayor on the Ibira visit (his line follows `cartel_war_response`), the closed crossings (`diplomacy-tarev-border`, the war's second beat: an open war fills that meter, and Voss or Salgado reports there on the response chosen here), the case lists (7.2: a war that was won, `cartel_war == 'won'`, lets a backed investigation finish), the Ibira and Ibicuí campaign stops (8.2), the epilogue. Warning for the palace chain: Kesht says here, at least one turn before any attempt, that the next target is nearer to her.
 
 ## opening
 
@@ -30,6 +30,10 @@ The second is from Ibicuí. A bus was stopped on the ring road above Katanaí, e
 > `[if: flag.cartel_strike]` **Aldric Voss:** "We moved on the landings and the terminal in November. We took what we could reach. What we could not reach has now answered."
 
 > `[if: flag.cartels_watch_loud && !flag.cartel_strike && flag.informants != 1]` **Renata Salgado:** "We said in your first month that we were watching them. They have decided to find out what that means."
+
+⚙️ The understanding withdrawn at the security cabinet (`cartel_retracted`, 3.3): Kesht carried that message himself and answers for how it was heard.
+
+> `[if: flag.cartel_retracted]` **Darian Kesht:** "In November I let the river know there was no understanding with this government. Somebody there had already spent what he thought it was worth."
 
 > `[if: flag.security_coop.federation == 'full']` **Darian Kesht:** "The Arennian officers at the joint post were not touched. Everyone on the river has noticed that as well."
 

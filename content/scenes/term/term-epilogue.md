@@ -314,6 +314,8 @@ turn: 3
 
 `[if: flag.record.cartels == 'dominance']` Ibira is quiet. The order on its river is kept by people nobody elected, and the next president inherits their arrangement or the task of ending it.
 
+`[if: flag.record.cartels == 'won']` The war on the river is over, and the state won it. The boats run every day. The names of the dead from the landing posts are on a wall in Porto Jari, and Kesht's two folders go to the next office thinner than they were.
+
 `[if: flag.record.cartels == 'war']` The river is still fought over. Kesht's two folders go to the next office with a list of the dead clipped to the front.
 
 `[if: flag.record.cartels == 'accommodated']` The arrangement on the river holds. It is written nowhere. The next president will have to be told of it.

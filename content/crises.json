@@ -216,7 +216,8 @@
     "id": "palace_incident",
     "scene": "term-palace-incident",
     "threshold": 1,
-    "when": "chapter >= 5 && (flag.cartel_war == true || flag.cartels_provoked) && capacity.cartels >= 60 && opinion.cartels <= -3 && (approval < 48 || opinion.pm < 0)",
+    "when": "chapter >= 5 && (flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60 && opinion.cartels <= -3 && (approval < 48 || opinion.pm < 0)",
+    "note": "The palace chain (armed-forces dossier C3; survival counter in src/game/security.ts). All three links stop once the cartels have what they asked for: a truce in the war (`cartel_war == 'truce'`) or an understanding that still stands (`cartel_accommodation`). They do not try to kill a president they have a deal with (cartels dossier, review round 2).",
     "pressure": [
       {
         "expr": "1",
@@ -229,7 +230,7 @@
     "id": "palace_incident_return",
     "scene": "term-palace-return",
     "threshold": 1,
-    "when": "chapter >= 6 && done.term-palace-incident && (flag.cartel_war == true || flag.cartels_provoked) && capacity.cartels >= 60 && (approval < 48 || opinion.pm <= 2)",
+    "when": "chapter >= 6 && done.term-palace-incident && (flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60 && (approval < 48 || opinion.pm <= 2)",
     "pressure": [
       {
         "expr": "1",
@@ -243,7 +244,7 @@
     "id": "palace_incident_last",
     "scene": "term-palace-last-report",
     "threshold": 1,
-    "when": "chapter >= 7 && done.term-palace-return && capacity.cartels >= 65 && approval < 47 && opinion.pm < 4",
+    "when": "chapter >= 7 && done.term-palace-return && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 65 && approval < 47 && opinion.pm < 4",
     "pressure": [
       {
         "expr": "1",
@@ -383,7 +384,7 @@
     "scene": "term-cartel-war",
     "threshold": 6,
     "when": "chapter >= 5 && capacity.cartels >= 55 && !flag.cartel_dominance && (!flag.crisis_cartel_dominance || flag.dominance_retaken)",
-    "note": "Open war with the cartels (cartels-security.md; engine in src/game/security.ts). Computed each turn end from 5.1, not accumulated. Antagonising them while they are still strong fills it: public arrests (cartels_provoked) +3, an open operation at the security cabinet (cartel_strike) +3, the public watch of 1.1 +1, full cooperation with the Federation on the river +1, taking back a town after the cartels' order settled +2, refusing a toll already paid +2, their capacity above 50 and their opinion of the government. The patient path drains it: an expanded Defense total, the border staff, the courts turned on the cartels, informants still in use while Intelligence is funded, and the quiet line; an accommodation drains it most (that road leads to cartel_dominance instead). The gate on capacity (55) is what keeps the patient path out of it. Mutually exclusive with cartel_dominance. Deferred: Military Prowess as a term.",
+    "note": "Open war with the cartels (cartels-security.md; engine in src/game/security.ts). Computed each turn end from 5.1, not accumulated. Antagonising them while they are still strong fills it: public arrests (cartels_provoked) +3, an open operation at the security cabinet (cartel_strike) +3, the public watch of 1.1 +1, full cooperation with the Federation on the river +1, taking back a town after the cartels' order settled +2, their capacity above 50 and their opinion of the government. The patient path drains it: an expanded Defense total, the border staff, the courts turned on the cartels, informants still in use while Intelligence is funded, and the quiet line; an accommodation drains it most (that road leads to cartel_dominance instead). The gate on capacity (55) is what keeps the patient path out of it. Mutually exclusive with cartel_dominance. Refusing a toll already paid (the 4.1 road, `p3-project-incident`) has no term of its own: stopping the payments writes `cartels_provoked`, which is the +3 above (the old `cartel_toll_refused` term had no writer). Deferred: Military Prowess as a term.",
     "signals": [
       {
         "at": 0.3,
@@ -413,10 +414,6 @@
       },
       {
         "expr": "flag.dominance_retaken",
-        "weight": 2
-      },
-      {
-        "expr": "flag.cartel_toll_refused",
         "weight": 2
       },
       {
@@ -733,8 +730,8 @@
     "id": "tarev_border",
     "scene": "diplomacy-tarev-border",
     "threshold": 4.8,
-    "when": "(chapter >= 6 || (chapter == 5 && turn == 3)) && !flag.crisis_cartel_war && !flag.tarev_outcome && (!flag.tarev_stance || flag.tarev_stance_known)",
-    "note": "Tarev closes the river crossings (foreign-regional dossier 10b). Fed by the stance Lara took on Tarev (`tarev_stance`, written once by the first host taken in chapters 4 and 5: pressure raises it, joint patrols lower it), Tarev's own temper, the cartels on the river and order in Ibira. It cannot fire in the turn the stance was written (`tarev_stance_known` is set at the next turn start), and it does not play alone when a cartel war is open: the war scene carries the closure as its second beat. A president who never took a stance sees it only when Tarev and the cartels are both far above their starting weight.",
+    "when": "(chapter >= 6 || (chapter == 5 && turn == 3)) && !flag.tarev_outcome && (!flag.tarev_stance || flag.tarev_stance_known)",
+    "note": "Tarev closes the river crossings (foreign-regional dossier 10b). Fed by the stance Lara took on Tarev (`tarev_stance`, written once by the first host taken in chapters 4 and 5: pressure raises it, joint patrols lower it), Tarev's own temper, the cartels on the river and order in Ibira. It cannot fire in the turn the stance was written (`tarev_stance_known` is set at the next turn start). An open cartel war fills it (+3: the fighting pushes boats and men onto Tarev's bank), so during a war the closure comes as the war's second beat, with its own lines by `cartel_war_response` (cartels dossier, review round 2: the war had no person between 5.1 and 7.2). A president who never took a stance and has no war sees it only when Tarev and the cartels are both far above their starting weight, or when the river was left to itself for long enough (the neglect term).",
     "signals": [
       {
         "at": 0.75,
@@ -749,6 +746,10 @@
       {
         "expr": "flag.tarev_stance_known && flag.tarev_stance == 'joint'",
         "weight": -2
+      },
+      {
+        "expr": "flag.cartel_war == true",
+        "weight": 3
       },
       {
         "expr": "aggressiveness.tarev",

@@ -26,7 +26,9 @@ Upriver, two gold dredges are working the far bank. The clinic boat is moored be
 
 > `[if: flag.cartel_dominance]` **Mayor Jatobá:** "You know the town. You were here in the winter and you left it as you found it. It is still as you found it."
 
-> `[if: flag.cartel_war == true]` **Mayor Jatobá:** "You will excuse the sandbags at the post. Since the war began the boats come when the army says they can."
+> `[if: flag.cartel_war == true && flag.cartel_war_response == 'army']` **Mayor Jatobá:** "You will excuse the sandbags at the post. Since the war began the boats come when the army says they can."
+
+> `[if: flag.cartel_war == true && flag.cartel_war_response != 'army']` **Mayor Jatobá:** "You will excuse the sandbags at the post. Since the war began the boats come when the federal police have searched them, and there are nine policemen for the whole river."
 
 > `[if: !flag.cartel_dominance && flag.cartel_war != true && (flag.cartel_line == 'ignore' || flag.cartels_softened)]` **Mayor Jatobá:** "It is quiet. I will not tell you why it is quiet, and you did not come here to ask."
 

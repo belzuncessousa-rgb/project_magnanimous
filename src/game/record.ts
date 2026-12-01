@@ -5,7 +5,7 @@
 //   record.economy_direction state / mixed / market / none        record.economy_outcome  growth / stagnation / contraction
 //   record.democracy         strengthened / held / eroded / crisis_survived
 //   record.corruption        clean / mixed / scandal / captured   record.social  broad / limited / deteriorated
-//   record.security          gains / mixed / persistent / severe  record.cartels both / one / dominance / war / accommodated / active
+//   record.security          gains / mixed / persistent / severe  record.cartels both / one / dominance / won / war / accommodated / active
 //   record.debt              less / same / more (against the balance she found)   record.debt_holder  who holds it
 //   record.personal          lara_course_locked ?? lara_course
 // Also here: the skip routes of chapter 7, the case lists' resolution, and the small engine rules of the last turns.
@@ -94,13 +94,22 @@ function economyDirection(state: GameState): 'state' | 'mixed' | 'market' | 'non
   return 'mixed';
 }
 
+/** The cartels' order stands: Lara left it ("Leave it as it is"), or its crisis fired and the town was not taken back
+ *  (`dominance_retaken`, written by both "take it back" answers of `term-cartel-dominance`). */
+export function cartelOrderStands(state: GameState): boolean {
+  const f = state.flags;
+  return Boolean(f.cartel_dominance || (f.crisis_cartel_dominance && !f.dominance_retaken));
+}
+
 function cartelsRecord(state: GameState): string {
   const f = state.flags;
   const gone = [f.rt_status, f.bp_status].filter(status => status === 'dismantled').length;
   if (gone === 2) return 'both';
-  if (f.cartel_dominance || f.crisis_cartel_dominance) return 'dominance';
+  if (cartelOrderStands(state)) return 'dominance';
   if (gone === 1) return 'one';
-  if ((f.cartel_war === true || f.crisis_cartel_war) && f.cartel_war_outcome !== 'won') return 'war';
+  // the war's state is `cartel_war` (src/game/security.ts): true while it lasts, 'won', or 'truce' (an accommodation)
+  if (f.cartel_war === 'won') return 'won';
+  if (f.cartel_war === true || (f.crisis_cartel_war && f.cartel_war === undefined)) return 'war';
   if (f.rt_status === 'accommodated' || f.bp_status === 'accommodated' || n(f.cartel_accommodation) >= 1) return 'accommodated';
   return 'active';
 }
@@ -118,14 +127,14 @@ export function sphereRecord(state: GameState): void {
   const strengthened = f.civic_right_in_force || f.archive_military_registers_open || f.files_outcome === 'opened' || f['constitution.emergency'] === 'review'
     || f['constitution.emergency'] === 'restricted' || f['constitution.service'] === 'merit';
   f['record.democracy'] = f.authority_survived ? 'crisis_survived' : eroded && !strengthened ? 'eroded' : strengthened && !eroded ? 'strengthened' : 'held';
-  f['record.corruption'] = n(f.corruption) >= 4 || f.cartel_dominance || f.crisis_cartel_dominance ? 'captured'
+  f['record.corruption'] = n(f.corruption) >= 4 || cartelOrderStands(state) ? 'captured'
     : exposure(state) >= 0.5 && corruptionUnits(state) > 0 ? 'scandal'
     : n(f.corruption) === 0 && !n(f.lara_benefit) ? 'clean' : 'mixed';
   f['record.social'] = record.col >= ELECTION_TUNING.promiseCol ? 'broad' : record.col < 0 ? 'deteriorated' : 'limited';
   const cartels = cartelsRecord(state);
   f['record.cartels'] = cartels;
   f['record.security'] = cartels === 'dominance' || n(f.palace_attempts) >= 2 || f.tekoku_assembly_return === 'contested' ? 'severe'
-    : cartels === 'war' ? 'persistent' : cartels === 'both' || cartels === 'one' ? 'gains' : 'mixed';
+    : cartels === 'war' ? 'persistent' : cartels === 'both' || cartels === 'one' || cartels === 'won' ? 'gains' : 'mixed';
   const found = n(f['baseline.debt']), balance = state.nation.debt ?? 0;
   f['record.debt'] = balance < found * (1 - RECORD_TUNING.debtBand) ? 'less' : balance > found * (1 + RECORD_TUNING.debtBand) ? 'more' : 'same';
   f['record.debt_holder'] = f.debt_default ? 'default' : f.debt_repudiated ? 'repudiated'
@@ -157,14 +166,19 @@ export function resolveCaseLists(state: GameState): void {
   if (f.rt_status || f.bp_status) return;
   const choice = String(f.case_lists ?? 'hold');
   const capacity = state.actors.cartels?.capacity ?? 100;
-  const help = f.informants === 2 || f['security_coop.federation'] || f['security_coop.zharan'] ? t.caseHelp : 0;
-  const dominance = Boolean(f.cartel_dominance || f.crisis_cartel_dominance);
+  // what makes a file stand or fall by the same margin (`caseHelp`): informants kept in place or a foreign liaison,
+  // and Kesht's eleven names from Porto Jari (`cartel_order_names`), raise the bar; a first year of thin files after an
+  // understanding was withdrawn at 3.3 (`cartel_cases_late`) lowers it. Salgado and Kesht say each one in the scene.
+  const help = (f.informants === 2 || f['security_coop.federation'] || f['security_coop.zharan'] ? t.caseHelp : 0)
+    + (f.cartel_order_names ? t.caseHelp : 0) - (f.cartel_cases_late ? t.caseHelp : 0);
+  const dominance = cartelOrderStands(state);
   const status = (id: 'tree' | 'piranhas'): string => {
     if (choice === 'accommodation') return 'accommodated';
     if (dominance || f.cartel_backed === id) return 'stronger';
     const targeted = choice === 'both' || choice === id;
     const bar = (choice === 'both' ? t.caseBoth : t.caseOne) + help;
-    if (targeted && (capacity < bar || f.cartel_war_outcome === 'won')) return 'dismantled';
+    // a war that was won leaves nothing standing behind a backed investigation (cartels dossier, review round 2)
+    if (targeted && (capacity < bar || f.cartel_war === 'won')) return 'dismantled';
     return 'active';
   };
   f.rt_status = status('tree');
