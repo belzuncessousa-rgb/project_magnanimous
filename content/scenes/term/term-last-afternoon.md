@@ -23,7 +23,20 @@ The press secretary sets the transition schedule beside the statement. The elect
 
 > `[if: !flag.withdrawn && !flag.nomination_closed]` **Livia Harvan:** "The first paragraph says you won't seek another term. The clerk has left the name of your successor for the certified return."
 
-1. **"Put the transfer date in the public notice."** `[flag: handover_notice = public]`
-2. **"Release the notice with the certified return."** `[flag: handover_notice = certification]`
+1. **"Put the transfer date in the public notice."** `[flag: handover_notice = public]` `→ archive-box`
+2. **"Release the notice with the certified return."** `[flag: handover_notice = certification]` `→ archive-box`
+
+## archive-box | The Archive Box
+
+⚙️ The last image of a president who is not on the ballot (endings dossier NEW 4, folded in here): which papers go home. An archivist has left one grey box on the desk and a form. Everything written in this office belongs to the Republic; she may leave all of it, or ask for copies of her own notes. Amanda's notebooks are Amanda's (and she is here only if she still works for her: `amanda_status`). A small choice about what kind of person leaves the building; it counts toward the course she has kept (`path_hold`) and is read by one line of the epilogue (`archive_box` = records / copy). Who follows her is not known yet: the count comes tonight, and the successor is in the last image of `term-epilogue`.
+
+The archivist has left a grey box on the desk and a form with two lines. The drawers are already empty. What is left is the folder of your own notes from four years of meetings, in your handwriting.
+
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "They take whatever is in the box at six. My notebooks are not in it. Those are mine, and I have told them so."
+
+1. **"Everything goes to the archive. They are the Republic's notes."** `[flag: archive_box = records]` `[flag: path_hold += 1]`
+   ↳ You put the folder in the box and sign the first line of the form.
+2. **"Ask for a copy of my own notes. The originals stay."** `[flag: archive_box = copy]`
+   ↳ The archivist says the copies will take a week and will be stamped on every page.
 
 → END

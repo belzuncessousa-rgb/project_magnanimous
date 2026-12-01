@@ -24,6 +24,14 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 > `[if: flag.great_project == 4 && flag.project1_held && flag.project2_awarded != 4]` **Producer:** "Planning gave us two maps. The lorries are still leaving from the same place."
 
+⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
+
+> `[if: flag.fff_endorses == 'solano']` **Resident:** "The pastor read Solano's name on Wednesday. Some of us are here anyway. We would like to know why he did."
+
+> `[if: flag.fff_endorsement_announced]` **Resident:** "The pastor read your name on Wednesday, and the part about the meal centres. People asked which street."
+
+> `[if: flag.arenza_freeze == 'bargained']` **Producer:** "You let Arenzan cattle in to get your charter. My herd is worth less this month than last. I came to say it to your face."
+
 ⚙️ The stop reads the state's record (election rule R8; `record.col.tapira` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
 > `[if: flag.record.col.tapira == 'fell']` **Producer:** "Things got harder here in these four years. People kept count."

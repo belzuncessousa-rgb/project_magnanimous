@@ -1,0 +1,85 @@
+---
+id: term-katanai-terms
+title: "Held to Its Terms"
+kind: briefing
+location: katanai
+token: strike
+required: false
+scheduled: true
+when: "flag.labor_compact || flag.port_settlement == 'compact' || flag.tax_reformed == 2 || flag.export_agreement || flag.private_coinvestment || flag.port_concession_extension || flag.control.port_authority == 'private' || flag.control.project1 == 'private' || flag.control.project2 == 'private'"
+background: port-office
+portraits: [brandt, salgado, sena]
+chapter: 7
+turn: 2
+---
+
+⚙️ The late Katanaí meeting, with a face by economic line (labour dossier `term-compact-breach`; economy-market S6 `term-market-record`; draft 2 D "7.2–7.3": the market face's gate is widened beyond the port). Lucia Brandt, president of the Katanaí Industrial Federation, is the one business face of the term and is in both faces: she wants rules that stay the same for a year at a time and says so. Compact face (`labor_compact`, or the port settled by compact): the agreement Lara registered is held to its terms, because both sides have broken it once. Market face (the lower tax, a concession, a private operator, an offtake): the terms the government signed are asked for in public before the election. A government that did both hears both, one after the other, in the same office. Tone: an inspection, not a negotiation. The chapter's question: what can you stand on, when the people you made the deal with test it.
+⚙️ Earlier decisions answered for: the port table of 4.2 and the registration (`labor_compact`, `port_settlement`), the tax law (`tax_reformed == 2`), who runs the works and the inherited companies (`control.*`), the ore offtake (`export_agreement`), co-investment with Brandt at 5.3 (`private_coinvestment`), and the national wage decided the turn before (`minimum_wage`, 7.1). Later: `compact_enforced` = both / employers_first / waived is read at the Ibicuí stop (8.2), by the Vanguard at the nomination and in the epilogue; `concession_terms_public` is one entry of the coalition count (already built) and is read by the last address and the epilogue. Skipped: the inspectorate keeps the file and the contracts office publishes on its ordinary schedule, after the count.
+
+## opening
+
+The inspectorate's office in Katanaí looks onto the container yard. Lucia Brandt is already there, standing, with her coat on.
+
+> **Lucia Brandt:** "Madam President. I was told this would take half an hour. I have told my members it would take ten minutes, so that they are pleased with me."
+
+> `[if: flag.minimum_wage == 'raised']` **Lucia Brandt:** "Before the agenda. The wage decree. My members read it in the newspaper. They will pay it, and they will remember how they learned of it."
+
+> `[if: flag.minimum_wage == 'indexed']` **Lucia Brandt:** "Before the agenda. A wage that rises when output rises is a sentence I can repeat to my members. Thank you for the second half of it."
+
+`[if: flag.labor_compact || flag.port_settlement == 'compact']` `→ compact`
+
+→ market
+
+## compact | The Compact, Held
+
+⚙️ Both sides broke the text once: a contractor kept two payrolls, and a section walked out over it without the notice the compact requires. The inspector holds both files. Renata Salgado's ministry enforces the compact (the acting minister if she has resigned). Dorival Sena speaks for the confederation and wants the contractor named. The middle answer is the default and moves nothing.
+
+> **Inspector:** "Two files, Madam President. A contractor on the north quay kept one payroll for us and another for his men. When the section found out, it stopped work the same afternoon. The compact gives seven days' notice. They gave none."
+
+> **Dorival Sena:** "They gave none because he had been robbing them for a year. I would like his name on the door of this office."
+
+> **Lucia Brandt:** "He is one of mine and I will not defend him. But if a walkout without notice costs nothing, then I have signed a paper that binds only employers."
+
+> `[if: !flag.salgado_resigned]` **Renata Salgado:** "The text allows a fine for each. It also allows me to do nothing, which I would rather not sign."
+
+> `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The text allows a fine for each, Madam President. The ministry will apply whichever you instruct."
+
+1. **"Fine the contractor. Discipline the section under the text."** `[flag: compact_enforced = employers_first]` `→ after-compact`
+   ↳ > **Inspector:** "Both notices go out today, his first."
+2. **"Fine the contractor. Register the stoppage as a dispute, with no penalty."** `[flag: compact_enforced = both]` `[unions opinion +1]` `[cv opinion +1]` `[business opinion -1]` `→ after-compact`
+   ↳ > **Dorival Sena:** "Then the paper means what we said it meant."
+3. **"Settle it with the contractor quietly. No notices."** `[flag: compact_enforced = waived]` `[business opinion +1]` `[unions opinion -2]` `[flag: path_corrupt += 1]` `→ after-compact`
+   ↳ > **Dorival Sena:** "The Voice will have it by Friday. Not from me."
+
+## after-compact
+
+`[if: flag.tax_reformed == 2 || flag.export_agreement || flag.private_coinvestment || flag.port_concession_extension || flag.control.port_authority == 'private' || flag.control.project1 == 'private' || flag.control.project2 == 'private']` `→ market`
+
+→ close
+
+## market | The Terms, Published
+
+⚙️ The market line's late account. The Chamber's members did well by the lower rates and the concessions and Brandt says so plainly; the question is whether the terms the government signed are published before the election or after it. The ordinary schedule (after the count) is the default and moves nothing. Publishing now is a small act of confidence and counts with the other parties. Sealing them is possible and is the kind of thing a later inquiry finds, more so where the port's concession was simply extended (`port_settlement == 'plain'`).
+
+> `[if: flag.tax_reformed == 2]` **Lucia Brandt:** "The lower rates did what we said they would. My members hired. Some of them even said so in public, which I did not arrange."
+
+> `[if: flag.control.port_authority == 'private' || flag.port_concession_extension]` **Lucia Brandt:** "The port runs to a timetable now. The men who load it will tell you what the timetable costs them. They are not wrong either."
+
+> `[if: flag.export_agreement]` **Lucia Brandt:** "The ore contract is the largest paper this country has signed in my lifetime. Nobody outside three offices has read it."
+
+> **Lucia Brandt:** "The contracts office publishes concession terms a year after signature. That falls after the election. The Ledger has asked for them now. So, I am told, has Lucas Belzens."
+
+1. **"Leave it to the ordinary schedule."** `[flag: concession_terms = scheduled]` `→ close`
+   ↳ > **Lucia Brandt:** "Then nothing changes, which my members prefer to most things."
+2. **"Publish them now. All of them."** `[flag: concession_terms = public]` `[flag: concession_terms_public = true]` `[media opinion +1]` `[flag: path_hold += 1]` `→ close`
+   ↳ > **Lucia Brandt:** "Two of my members will telephone me tonight. I will tell them they signed what they signed."
+3. **"Seal them for five years. Commercial confidence."** `[flag: concession_terms = sealed]` `[media opinion -1]` `[if: flag.port_settlement == 'plain']` `[flag: corruption += 0.5]` `→ close`
+   ↳ > **Lucia Brandt:** "I did not ask for that, Madam President. I would like that to be remembered if someone asks later."
+
+## close
+
+Brandt buttons her coat. At the door she stops to let the inspector go through first with his files.
+
+1. **Go back to the car**
+
+→ END

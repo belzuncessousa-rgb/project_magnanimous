@@ -7,6 +7,7 @@ import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
 import { finishCourseEncounter, prepareCourseTurn } from './course';
+import { finishRecordEncounter, prepareRecordTurn } from './record';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -31,6 +32,8 @@ export function prepareStoryTurn(state: GameState): void {
   // the read of the race, in words: from the second reading (5.2) to election night, and once more when the term
   // ends early so its epilogue does not read empty values. It includes what a campaign stop can claim in each state.
   if (state.chapter > 5 || (state.chapter === 5 && state.turn >= 2) || flags.term_ending) electionRead(state);
+  // what the record shows, the skip routes of chapter 7 and the small rules of the last turns (record.ts)
+  prepareRecordTurn(state);
   if (flags.tekoku_heritage_due === state.turnIndex && !flags.tekoku_external_jurisdiction &&
       (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_delivered = flags.tekoku_heritage;
@@ -254,6 +257,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
     flags.livia_departure_due = state.turnIndex + 1;
   }
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
+  finishRecordEncounter(state, id);
   if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
   if (id === 'fiscal-relief-order' && (flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
     flags.fiscal_relief_due = state.turnIndex + 1;

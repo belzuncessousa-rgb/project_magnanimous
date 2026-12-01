@@ -203,18 +203,19 @@ describe('The forum: each rival puts the charge recorded for him', () => {
   });
 
   it('"correct the factual error" is offered only when the record contradicts the charge', () => {
+    // the forum opens in the green room (one choice); the answers are the second list offered
     // he charges her with holding the states' receipts; she enacted retention since
     const wrong = forum({ 'rival.lucas.charge': 'taxes', 'constitution.finance': 'retention' });
     expect(wrong.game.state.flags['record.charge_wrong.lucas']).toBe(true);
-    expect(wrong.offered[0]!.some(label => /correct the error in lucas/i.test(label))).toBe(true);
+    expect(wrong.offered[1]!.some(label => /correct the error in lucas/i.test(label))).toBe(true);
     // the charge stands: no correction to offer
     const stands = forum({ 'rival.lucas.charge': 'taxes' });
     expect(stands.game.state.flags['record.charge_wrong.lucas']).toBeUndefined();
-    expect(stands.offered[0]!.some(label => /correct the error in lucas/i.test(label))).toBe(false);
+    expect(stands.offered[1]!.some(label => /correct the error in lucas/i.test(label))).toBe(false);
     // arrears that exist cannot be corrected; submission that never happened can
     const mixed = forum({ arrears: 30, 'rival.solano.charge': 'sovereignty', pryce_tone: 2 });
-    expect(mixed.offered[0]!.some(label => /correct the error in lucas/i.test(label))).toBe(false);
-    expect(mixed.offered[0]!.some(label => /correct the error in edvar solano/i.test(label))).toBe(true);
+    expect(mixed.offered[1]!.some(label => /correct the error in lucas/i.test(label))).toBe(false);
+    expect(mixed.offered[1]!.some(label => /correct the error in edvar solano/i.test(label))).toBe(true);
   });
 
   it('the answer counts in the closest state where that rival is the main rival', () => {
@@ -313,8 +314,10 @@ describe('Between the rounds and on the night', () => {
     expect(said(first.heard, /called a second round, and your name is in it/)).toHaveLength(1);
     expect(game.state.flags.election_winner).toBeUndefined();
     const second = play(game, 'term-runoff', [/stand on the programme/i, /wait for the second return/i]);
-    const lines = said(second.heard, /(voted for what changed there|stayed with you|stayed with Lucas|went to Solano)/);
-    expect(lines).toHaveLength(5);
+    // the first round is explained before the choice (five states); the second return is explained again on the night
+    const all = said(second.heard, /(voted for what changed there|stayed with you|stayed with Lucas|went to Lucas|went to Solano)/);
+    expect(all).toHaveLength(10);
+    const lines = all.slice(0, 5);
     expect(lines.join(' ')).toMatch(/Ibicuí stayed with Lucas/);
     expect(lines.join(' ')).toMatch(/Tekoku went to Solano/);
     for (const line of lines) expect(line).not.toMatch(/\d/);

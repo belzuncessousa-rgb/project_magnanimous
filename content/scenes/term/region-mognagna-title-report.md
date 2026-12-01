@@ -4,14 +4,41 @@ title: "The Registrar's Return"
 kind: briefing
 location: mognagna
 required: false
-when: "flag.mognagna_title_resolution"
+when: "flag.mognagna_title_resolution || flag.mognagna_title == 'held' || flag.coronel_pact || (done.p2-dry-season && !done.region-mognagna-land-register)"
 background: president-office
-portraits: []
+portraits: [arruda]
 chapter: 7
 turn: 3
 ---
 
 ## opening
+
+⚙️ The land question in Mognagna comes back once more (labour dossier `region-mognagna-occupation`, folded in here by draft 2 D: the report opens on the occupation's gate too, and a registry hearing ordered here is resolved in the same scene). Forty families of Bento Arruda's Landless Workers' Front have planted beans on a fallow corner of the estate after the register held their claim, left the estate out, or was never opened. The estate's foreman wants them out before the harvest. Arruda wants a title, not sympathy. A justice officer and a state police commander wait for an instruction. Earlier decisions answered for: the land register at 6.3 (`mognagna_title` = hearings / voluntary / held; `coronel_pact`), the dry season of 3.2, and the Justice programme against land fraud (`initiative.judicial`). `occupation` = left / evicted / hearing / settled. Later: the Mognagna stop (8.2), the Vanguard at the nomination (it reads `evicted`), the epilogue. Leaving it to the state police is a complete answer and moves nothing. The eviction and the purchase are real decisions and carry a compass mark each; they close the land question, they do not open a new one.
+
+`[if: flag.occupation || !(flag.mognagna_title == 'held' || flag.coronel_pact || (done.p2-dry-season && !done.region-mognagna-land-register))]` `→ registrar`
+
+The justice officer meets you at the district office with a photograph: a row of tents along a fence, and behind them a field somebody has planted.
+
+> **Justice officer:** "Forty families, Madam President. They went in at night three weeks ago. The estate's foreman has telephoned every day. He wants them off before the beans are ready, because after a harvest the law treats them differently."
+
+> **Bento Arruda:** "The corner has been fallow for eleven years. We asked the register for it and the register did nothing. So we planted it. You can call that an invasion or you can call it farming."
+
+> `[if: flag.coronel_pact]` **Bento Arruda:** "And you left his estate out of the docket in exchange for his water trucks. My people drink his water too. They know what it cost."
+
+> **Police commander:** "I have the men to clear it in a morning. I would like the order in writing, and I would like it to be yours and not the Governor's."
+
+1. **"Leave it to the state police and the Governor."** `[flag: occupation = left]` `→ registrar`
+   ↳ > **Bento Arruda:** "Then Porper decides, and we both know how. The Voice already has the photograph."
+2. **"Clear it. The law is the law."** `[flag: occupation = evicted]` `[stability +1 @ mognagna]` `[landless opinion -3]` `[cv opinion -2]` `[flag: path_harden += 1]` `[+1 FORCE]` `→ registrar`
+   ↳ > **Police commander:** "Thursday at first light. I will send you the report before noon."
+3. **"Open a registry hearing for that corner, today."** `[show if: flag.initiative.judicial]` `[cost: 6 FC]` `[flag: occupation = hearing]` `[flag: mognagna_title_resolution = heard]` `[landless opinion +1]` `[opp opinion -1]` `→ registrar`
+   ↳ > **Justice officer:** "The panel sits in this building. I can have it on the docket this afternoon, with the three files that were already waiting."
+4. **"The Republic buys the corner and settles them on it."** `[cost: 10 FC]` `[flag: occupation = settled]` `[landless opinion +2]` `[cp opinion -1]` `[col +1 @ mognagna]` `[+1 WELF]` `→ registrar`
+   ↳ > **Bento Arruda:** "Forty titles. I will read the names out myself, if you will let me."
+
+## registrar
+
+`[if: !flag.mognagna_title_resolution]` `→ END`
 
 The registrar places the three files beside the old map. Copies of the households' notices are in sealed envelopes.
 

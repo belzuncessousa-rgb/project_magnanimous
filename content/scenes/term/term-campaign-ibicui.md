@@ -28,6 +28,24 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 > `[if: flag.ibicui_port_rota == 'settled' && flag.ibicui_port_notice == 'payroll']` **Port worker:** "The Sunday rate was on the payslip when they said it would be. I brought the copy because they used to tell us a different date at the gate."
 
+⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
+
+> `[if: flag.bp_status == 'dismantled']` **Shopkeeper:** "Nobody has come for the Friday envelope since the trials. I kept the last one. I don't know why."
+
+> `[if: flag.bp_status == 'stronger' || flag.bp_status == 'accommodated']` **Shopkeeper:** "The same men still come on Fridays. They are politer than they were. That is the only change."
+
+> `[if: flag.compact_enforced == 'both' || flag.compact_enforced == 'employers_first']` **Port worker:** "The contractor with the two payrolls paid his fine. I brought the slip. It is the first time I have seen one of those."
+
+> `[if: flag.compact_enforced == 'waived']` **Port worker:** "The contractor with the two payrolls paid nothing. We read about it in the Voice. We had a signed paper and it was worth what he decided."
+
+> `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` **Port worker:** "The floor went up. My daughter's first payslip is higher than my first ten were."
+
+> `[if: flag.cv_price == 'warned']` **Resident:** "Marco is speaking tonight at the other hall. For the Vanguard's candidate. Half the kitchen went to hear him."
+
+> `[if: flag.celia_died]` **Resident:** "We were sorry about your mother. She came to the kitchen on Fridays. Nobody has sat in her place."
+
+> `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team mended the clinic roof. They said the money came late in the term. It came."
+
 ⚙️ The stop reads the state's record (election rule R8; `record.col.ibicui` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
 > `[if: flag.record.col.ibicui == 'fell']` **Resident:** "Things got harder here in these four years. People kept count."
@@ -45,7 +63,9 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
    ↳ > **Lara:** "The district can renew the agreement. I'll give the kitchen the contact who has the signed timetable and the date it expires."
 5. **"Put the streets still waiting on the public handover list."** `[show if: flag.sanitation_first_service && (flag.project1_operating == 6 || flag.project2_operating == 6)]` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]` `[flag: sanitation_remaining_published = true]`
    ↳ > **Lara:** "Planning will publish which streets still need an order and who has their estimates."
-6. **"Promise what is coming next."** `[show if: flag.record.col.ibicui == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]`
+6. **"Ask Marco to speak before you."** `[show if: flag.cv_price == 'signed' && flag.marco_bond != 'broken']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]` `[flag: marco_on_stage = true]`
+   ↳ > **Marco Prestes:** "She signed what we asked. I am not here to tell you she is perfect. I am here because she signed."
+7. **"Promise what is coming next."** `[show if: flag.record.col.ibicui == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui += 2]`
    ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
-7. **"Promise what is coming next."** `[show if: flag.record.col.ibicui != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui -= 2]` `[flag: campaign.boast.ibicui = true]`
+8. **"Promise what is coming next."** `[show if: flag.record.col.ibicui != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibicui -= 2]` `[flag: campaign.boast.ibicui = true]`
    ↳ > **Resident:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"

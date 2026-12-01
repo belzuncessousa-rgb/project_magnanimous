@@ -4,7 +4,7 @@ title: "The Endorsement"
 kind: briefing
 location: capital
 required: false
-when: "flag.fff_negotiating_relationship && flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && seats.fff > 0"
+when: "(flag.fff_negotiating_relationship || flag.coalition_offer.fff == 'accepted') && flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && seats.fff > 0"
 background: president-office
 portraits: [muul]
 chapter: 8
@@ -12,6 +12,8 @@ turn: 2
 ---
 
 ## opening
+
+⚙️ Widened in the skeleton pass: the scene also opens when Lara asked Pastor Muul for his text at the record review (`coalition_offer.fff == 'accepted'`, 7.1), and declining it now has a cost. A Front that leaves this room without an agreement and thinks badly of her reads Solano's name from its pulpits (`fff_endorses = 'solano'`, written here on a refusal when its opinion is negative, and by the engine at 8.3 when the endorsement was never settled at all). Muul answers for the centre at 4.2 and for the call at 7.1.
 
 Muul asks the campaign staff for a smaller room. While they look for one, he reads the statement he has brought and makes a correction in the first paragraph.
 
@@ -26,7 +28,7 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 1. **"Accept the endorsement on the written terms."** `-> announcement`
 2. **"Ask them to endorse the published programme."** `[flag: fff_endorsement_counteroffer = true]` `-> end`
    ↳ He takes another copy of Lara's programme to submit to the party.
-3. **"Continue without their endorsement."** `[flag: fff_endorsement_declined = true]` `-> end`
+3. **"Continue without their endorsement."** `[flag: fff_endorsement_declined = true]` `[if: opinion.fff < 0]` `[flag: fff_endorses = solano]` `-> end`
    ↳ > **Kerner Muul:** "I'll tell our conference we didn't reach an agreement."
 
 ## announcement
