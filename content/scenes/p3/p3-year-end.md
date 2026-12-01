@@ -13,7 +13,7 @@ required: false
 <!-- Original first-year finale is now a midterm retrospective. Play at the midpoint in Chapter 4, according to the current calendar. Only summarize decisions and verified outcomes; never infer Lara's ideology, feelings, or private motives from flags. -->
 
 ⚙️ The quiet evening that closes Year 2 (personal arc and corruption dossiers; merged plan 4.3, draft 2 D). No rule is changed tonight; the chapter's question comes back as a private one: which rules apply to her. Mertens is tired and going home; he keeps the list of what the coalition is owed (`bench_debt.any`) and says the benches will collect. Amanda writes everything down and is the one who notices what Lara is becoming.
-⚙️ Order of the evening: Mertens's list, Amanda's folders, then the firm's letter, which is inside her folder and comes BEFORE her reading so that the reading can see the answer. The letter (corruption dossier, `personal-consultancy-offer`): a contractor near the government offers Lara's old firm a retainer; the partner's note makes clear the money is meant for her, or for her mother's care. It is never called a bribe. It appears only when someone near the government has a reason to be grateful (`contractor == 1`, `port_appointed == 'opp'`, `term_districts == 'private'`, `amendments == 2`, or any count of `corruption`). `lara_offer` = declined / reported / accepted / care; accepting writes `lara_benefit += 2` and 10.0 to her own account (`personal_balance`), the care option `lara_benefit += 1` and `celia_private_care_paid`. `lara_benefit` is the one flag for Lara's own gain: it weighs double on her course, opens removal at the hearing (8.1) and is what Salgado's own file (6.1) and the Ledger's call (7.1) find.
+⚙️ Order of the evening: Mertens's list, Amanda's folders, then the sealed envelope, which is inside her folder and comes BEFORE her reading so that the reading can see the answer. The offer (corruption dossier, `personal-consultancy-offer`; author decision D1 of review round 2: Lara never had a firm, so the giver is Pelan Avros through his cousin's company): "the President's share" of the margin on the public works, payable to her or toward her mother's care. It is never called a bribe. It comes from Avros while he still leads the bench (`!avros_charged && avros_outcome != 3`); if he is gone and the national consortium holds the works (`contractor == 1`), the Corvel director named in Salgado's file on Avros makes the same offer; otherwise nobody offers. `lara_offer_from` = avros / corvel records the giver for the later readers. `lara_offer` = declined / reported / accepted / care; accepting writes `lara_benefit += 2` and 10.0 to her own account (`personal_balance`), the care option `lara_benefit += 1` and `celia_private_care_paid`. `lara_benefit` is the one flag for Lara's own gain: it weighs double on her course, opens removal at the hearing (8.1) and is what Salgado's own file (6.1) and the Ledger's call (7.1) find.
 ⚙️ Amanda's reading: she says which course she sees (`lara_course`: hold / harden / corrupt / open; an accepted letter reads as corrupt whatever the counters say). The lines are the approved "totals" passage of the earlier draft. `amanda_reading` records what she said; `amanda_record` = full / partial / asked records what Lara did with the notebook (unset, when she does not ask, is read as full). Who answers later: Amanda at the crossroads (6.3), the epilogue. Nothing here moves the compass.
 
 ## opening
@@ -90,29 +90,39 @@ Amanda reads through her notes until she finds the correspondence.
 1. **"Ask the district office to answer the letters directly."** `[flag: midpoint_letters = forwarded]` `→ firm-letter`
 2. **"Leave them here. I'll read the rest tomorrow."** `→ firm-letter`
 
-## firm-letter | One More Letter
+## firm-letter | One More Envelope
 
-`[if: !(flag.contractor == 1 || flag.port_appointed == 'opp' || flag.term_districts == 'private' || flag.amendments == 2 || flag.corruption >= 1)]` `→ reading`
+`[if: !((!flag.avros_charged && flag.avros_outcome != 3) || flag.contractor == 1)]` `→ reading`
 
-⚙️ The firm's letter. Ordinary and polite. Amanda hands it over without comment; she has read it. The first answer declines and nothing more.
+⚙️ The offer to Lara herself (D1: replaces the non-canon letter from an "old firm"; the beat id is kept). Must convey: the 1.2 envelope comes back, this time sent by Avros and addressed to her; a share of a works margin, ordinary and polite, with her mother's care named as a second door. Amanda hands it over without comment; she has read the outside and dated it. The four answers, their flags and amounts are unchanged; the first declines and nothing more. Who answers for it: Avros himself holds the receipt, so nothing reaches the Ledger (7.1) until his network breaks (he is charged or resigns, the review reaches his cousin's contract, Salgado's department opens its own file, or Amanda becomes a witness); Salgado names the payment at 6.1 and in the Avros crisis if it comes after tonight; the committee clerk at 8.2. Earlier decisions answered for: the January envelope (`avros_envelope`), the way the Avros case ended (`avros_outcome`), the contractor of 3.1 (`contractor`).
 
-Amanda takes one more envelope from the back of the folder. It was delivered by hand.
+Amanda takes one more envelope from the back of the folder. It is sealed, and it was delivered by hand.
 
-> **Amanda Troes:** "From your old firm. A partner wrote the covering note himself."
+`[if: !flag.avros_charged && flag.avros_outcome != 3] [flag: lara_offer_from = avros]`
 
-The letter says a construction group that works for the government wishes to retain the firm for the next five years, at 10.0 a year. The partner's note is shorter. He writes that the firm has kept your place and your share, and that the first year could be paid now, to you, or toward whatever care your mother needs.
+`[if: (flag.avros_charged || flag.avros_outcome == 3) && flag.contractor == 1] [flag: lara_offer_from = corvel]`
+
+> `[if: !flag.avros_charged && flag.avros_outcome != 3]` **Amanda Troes:** "From Senator Avros's office. His driver brought it up. He said it was for you and not for the file."
+
+> `[if: (flag.avros_charged || flag.avros_outcome == 3) && flag.contractor == 1]` **Amanda Troes:** "From a director at the Corvel Consortium. A courier brought it. He would not leave it downstairs."
+
+`[if: !flag.avros_charged && flag.avros_outcome != 3]` Inside is one sheet with no letterhead. The company of Pelan Avros's cousin, which has work on the public sites, has set aside what the note calls the President's share of the margin: 10.0 for the first year. It can be paid to you now, or toward whatever care your mother needs.
+
+`[if: (flag.avros_charged || flag.avros_outcome == 3) && flag.contractor == 1]` Inside is one sheet with no letterhead. The consortium that holds the works has set aside what the note calls the President's share of the margin: 10.0 for the first year. It can be paid to you now, or toward whatever care your mother needs. The director who signs it is named in the file Renata's department built on Pelan Avros.
+
+`[if: (!flag.avros_charged && flag.avros_outcome != 3) && flag.avros_envelope]` The last sealed envelope with his name near it was the one Renata Salgado put on your desk in your first week.
 
 > **Amanda Troes:** "I have put the date on it. I put the date on everything."
 
 1. **"Decline it. Write him two lines."** `[flag: lara_offer = declined]`
-   ↳ Amanda writes the two lines while you watch and puts the letter back in the folder.
-2. **"Decline it, and send the letter to Justice."** `[flag: lara_offer = reported]` `[salgado loyalty +1]` `[flag: path_hold += 1]`
+   ↳ Amanda writes the two lines while you watch and puts the sheet back in the folder.
+2. **"Decline it, and send the letter to Justice."** `[flag: lara_offer = reported]` `[salgado loyalty +1]` `[flag: path_hold += 1]` `[if: !flag.avros_charged && flag.avros_outcome != 3]` `[avros loyalty -2]`
    ↳ > **Amanda Troes:** "I'll take it over myself in the morning. They will want to know who delivered it."
-3. **"Tell him the firm may accept. My share stays where it has always been."** `[flag: lara_offer = accepted]` `[flag: lara_benefit += 2]` `[flag: personal_balance += 10]` `[flag: voice += 1]`
+3. **"Tell him I accept. It is paid where he says."** `[flag: lara_offer = accepted]` `[flag: lara_benefit += 2]` `[flag: personal_balance += 10]` `[flag: voice += 1]`
    ↳ Amanda writes it down. She does not look up while she writes.
-   ↳ *It is a retainer between a firm and a client. You have not been a partner there for years.*
+   ↳ *Nobody has called it anything. It is a share of a margin, from a company that paves roads.*
 4. **"Let it pay for my mother's care. Nothing comes to me."** `[show if: done.p3-celia-ill && !flag.celia_died]` `[flag: lara_offer = care]` `[flag: lara_benefit += 1]` `[flag: celia_private_care_paid = true]` `[flag: voice += 1]`
-   ↳ > **Amanda Troes:** "I'll give the partner the hospital's account. I'll write that down as well."
+   ↳ > **Amanda Troes:** "I'll send the hospital's account to the address on the sheet. I'll write that down as well."
 
 ## reading | The Notebook
 

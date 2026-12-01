@@ -152,7 +152,7 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 > **Renata Salgado:** "One more item. It isn't on the agenda because it concerns you. The department you let me create has opened a file on a decision of this office."
 
-> `[if: flag.lara_benefit > 0]` **Renata Salgado:** "A payment you received from a firm that holds federal contracts."
+> `[if: flag.lara_benefit > 0]` **Renata Salgado:** "A payment you received from a company that holds federal contracts. It belongs to a senator's cousin."
 
 > `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision == 1]` **Renata Salgado:** "A hospital place that was moved forward for your mother, on a request from this building."
 
@@ -160,11 +160,11 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 > **Renata Salgado:** "I am telling you before the investigators ask for the records. I think I owe you that. I don't owe you more."
 
-1. **"Give the department what it asks for. Keep me out of the room."** `[flag: own_file = cooperate]` `[salgado loyalty +2]` `[flag: path_hold += 1]`
+1. **"Give the department what it asks for. Keep me out of the room."** `[flag: own_file = cooperate]` `[salgado loyalty +2]` `[flag: path_hold += 1]` `[-1 STRUCT]`
    ↳ > **Renata Salgado:** "Then it will go as any file goes. Thank you."
 2. **"Ask them to wait until after the election."** `[flag: own_file = pending]` `[flag: salgado_resigned = true]` `[flag: corruption += 1]` `[flag: voice += 1]` `[media opinion -1]`
    ↳ > **Renata Salgado:** "I can't ask them that, and I can't stay if you do. The file stays where it is. My letter will be on your desk tonight."
-3. **"Fold the department back into the ministry."** `[flag: own_file = suppressed]` `[flag: salgado_resigned = true]` `[flag: initiative.anticorruption = false]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[ca opinion -2]` `[media opinion -2]`
+3. **"Fold the department back into the ministry."** `[flag: own_file = suppressed]` `[flag: salgado_resigned = true]` `[flag: initiative.anticorruption = false]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[ca opinion -2]` `[media opinion -2]` `[+1 STRUCT]`
    ↳ > **Renata Salgado:** "You can do that with a signature. You'll do it without mine. I'll clear my office by Friday."
 
 → close

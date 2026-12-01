@@ -183,25 +183,33 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ⚙️ The press channel (corruption dossier `press-ledger-question`), at the end of the same evening, only when a document the government does not control exists: the accountant's receipt, a hushed finding, the cartel toll, Lara's own gain, a suppressed file, or the OPP's man at the port with an informant near him. A Ledger reporter has it and asks for comment through Livia. Procedural. If Lara chose the honest line an hour ago, this is its first test. `press_story` = published / held; `press_pressured`. Later: the story is half an exposure at the ballot (engine, already built); at the hearing a free press lowers the bar for removal and a pressured one raises it, and the pressure itself becomes an exhibit (`term-hearing-finding`); one epilogue line. When the gate fails the evening simply ends.
 
-`[if: !((flag.accountant_review == 'receipt' || flag.trench_hushed || flag.cartel_toll || flag.lara_benefit > 0 || flag.own_file == 'suppressed' || (flag.port_appointed == 'opp' && flag.informants == 1)) && !flag.press_story_closed)]` `→ close`
+⚙️ Press gate for Lara's own gain (corruption review, round 2; D1). The payment of 4.3 came through Pelan Avros's cousin's company, and Avros holds the receipt. The Ledger gets that document only when his network breaks: he was charged or made to resign (`avros_charged`, `avros_outcome == 3`), the review reached the cousin's contract (`avros_cousin_refused`), the department opened its own file (`own_file`), or Amanda is a witness (`amanda_status`). Until then burying it has a price that is already in the game: keeping Avros in his chair. `lara_benefit_exposed` is written when the story about the payment is printed (reader wanted in src/game/record.ts caseSource).
+
+`[if: !((flag.accountant_review == 'receipt' || flag.trench_hushed || flag.cartel_toll || (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) || flag.own_file == 'suppressed' || (flag.port_appointed == 'opp' && flag.informants == 1)) && !flag.press_story_closed)]` `→ close`
 
 The telephone on Livia's side of the table rings. She listens for a long time and writes one word.
 
 > **Livia Harvan:** "The Ledger. They have a document. It did not come from us and I do not know who gave it to them. They print on Thursday and they are asking whether the President wishes to comment."
 
-> `[if: flag.lara_benefit > 0]` **Livia Harvan:** "It concerns your old firm. And a payment."
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel']` **Livia Harvan:** "It concerns Pelan Avros's cousin's company. And a payment to you."
+
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel']` **Livia Harvan:** "It concerns a director at Corvel. And a payment to you."
 
 > `[if: flag.record_focus == 'honest']` **Caio Mertens:** "An hour ago we said we would tell people what we had not finished. Here is a chance, and sooner than I wanted."
 
-1. **"No comment. Let them print what they have."** `[flag: press_story = published]` `[media opinion -1]` `→ close`
+1. **"No comment. Let them print what they have."** `[flag: press_story = published]` `[media opinion -1]` `[if: flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')]` `[flag: lara_benefit_exposed = true]` `→ close`
    ↳ > **Livia Harvan:** "Then Thursday's paper prints it without our answer."
-2. **"Answer with the record. Give them the page and the date."** `[flag: press_story = published]` `[flag: press_answered = true]` `[flag: path_hold += 1]` `→ close`
+2. **"Answer with the record. Give them the page and the date."** `[flag: press_story = published]` `[flag: press_answered = true]` `[flag: path_hold += 1]` `[-1 STRUCT]` `[if: flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')]` `[flag: lara_benefit_exposed = true]` `→ close`
    ↳ > **Livia Harvan:** "They will print it beside the document. People can compare."
-3. **"Call the owner. Ask him to hold it until after the count."** `[show if: flag.domestic_monitoring || opinion.cp >= 2]` `[flag: press_story = held]` `[flag: press_pressured = true]` `[media opinion -2]` `[flag: path_harden += 1]` `→ close`
+3. **"Call the owner. Ask him to hold it until after the count."** `[show if: flag.domestic_monitoring || opinion.cp >= 2]` `[flag: press_story = held]` `[flag: press_pressured = true]` `[media opinion -2]` `[flag: path_harden += 1]` `[+1 STRUCT]` `→ close`
    ↳ > **Livia Harvan:** "He will hold it. He will also remember that you asked."
    ↳ `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda writes the time in the notebook, and nothing else.
 
 ## close
+
+⚙️ The reminder that the payment exists (corruption review, round 2: nothing between 4.3 and 8.3 said so). Only when Lara took it and the network has not broken: Avros sends word through Livia, who does not know what it means. Tone: a courtesy.
+
+> `[if: flag.lara_benefit > 0 && flag.lara_offer_from != 'corvel' && !(flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call'))]` **Livia Harvan:** "One more thing. Pelan Avros asked me to tell you that he keeps his papers in order. He said you would know which."
 
 ⚙️ The room empties. No decision; one gesture each from Mertens and Fontes, who answer for the list at 8.1 and 8.2.
 

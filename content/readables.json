@@ -934,6 +934,17 @@
     "text": "Dorival Sena of the National Workers' Confederation spoke to the morning shift at the main gate in Katanaí. He told them that what the Treasury paid for in May ends this season, and that the wage has not moved. He said he had asked the palace for a date at the port and was still waiting for one."
   },
   {
+    "id": "m41-permit-counter",
+    "chapter": 4,
+    "turn": 1,
+    "location": "vila-tamarin",
+    "kind": "reaction",
+    "title": "Nine days at the permit counter",
+    "note": "2.2 personal-family-call, brother_permit = asked: the favour is seen by someone outside the family (personal-arc review, round 2). Read again at the Sunday table (5.3) and the last lunch (7.2).",
+    "when": "flag.brother_permit == 'asked'",
+    "text": "The Katanaí Voice prints a short item from Vila Tamarin. A building permit that takes most applicants four months was stamped in nine days for a man on the upper lane. The paper gives the applicant's surname and leaves the reader to recognise it. The district office says every file is handled in order."
+  },
+  {
     "id": "m41-families-study",
     "chapter": 4,
     "turn": 1,

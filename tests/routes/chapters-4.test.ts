@@ -750,24 +750,28 @@ describe('4.3 The quiet evening', () => {
     return { game, r: play(game, 'p3-year-end', prefs) };
   };
 
-  it('the firm writes only to a president someone has reason to thank', () => {
-    const clean = evening({}, [/read it to me/i]);
-    expect(clean.r.heard).not.toMatch(/From your old firm/);
-    expect(flagsOf(clean.game).lara_offer).toBeUndefined();
-    const owed = evening({ contractor: 1 }, []);
-    expect(owed.r.heard).toMatch(/From your old firm/);
+  it('the offer comes from Avros while he leads the bench, from Corvel when he is gone, and from nobody otherwise (D1)', () => {
+    const gone = evening({ avros_charged: true, avros_outcome: 1 }, [/read it to me/i]);
+    expect(gone.r.heard).not.toMatch(/Senator Avros's office|Corvel Consortium|old firm/);
+    expect(flagsOf(gone.game).lara_offer).toBeUndefined();
+    const avros = evening({ avros_charged: undefined, avros_outcome: undefined }, []);
+    expect(avros.r.heard).toMatch(/From Senator Avros's office/);
+    expect(flagsOf(avros.game).lara_offer_from).toBe('avros');
     // the first answer declines and nothing more
-    expect(flagsOf(owed.game).lara_offer).toBe('declined');
-    expect(Number(flagsOf(owed.game).lara_benefit ?? 0)).toBe(0);
+    expect(flagsOf(avros.game).lara_offer).toBe('declined');
+    expect(Number(flagsOf(avros.game).lara_benefit ?? 0)).toBe(0);
+    const corvel = evening({ avros_charged: true, avros_outcome: 1, contractor: 1 }, []);
+    expect(corvel.r.heard).toMatch(/From a director at the Corvel Consortium/);
+    expect(flagsOf(corvel.game).lara_offer_from).toBe('corvel');
   });
 
   it('the letter comes before the reading, so Amanda reads the answer', () => {
-    const { game, r } = evening({ corruption: 1, personal_balance: 6, path_hold: 0, path_harden: 0, path_corrupt: 0 }, [/the firm may accept/i, /read it to me/i, /keep writing everything/i]);
+    const { game, r } = evening({ corruption: 1, personal_balance: 6, path_hold: 0, path_harden: 0, path_corrupt: 0, avros_charged: undefined, avros_outcome: undefined }, [/tell him i accept/i, /read it to me/i, /keep writing everything/i]);
     const f = flagsOf(game);
     expect(f.lara_offer).toBe('accepted');
     expect(f.lara_benefit).toBe(2);
     expect(f.personal_balance).toBe(16);
-    expect(r.heard.indexOf('From your old firm')).toBeLessThan(r.heard.indexOf("Do you want to hear what I've written down"));
+    expect(r.heard.indexOf("From Senator Avros's office")).toBeLessThan(r.heard.indexOf("Do you want to hear what I've written down"));
     expect(r.heard).toMatch(/You've made a lot of arrangements/);
     expect(r.heard).toMatch(/The last one is tonight's/);
     expect(f.amanda_reading).toBe('corrupt');
@@ -777,9 +781,9 @@ describe('4.3 The quiet evening', () => {
   });
 
   it('sending the letter to Justice is a line held; paying for the care is a smaller gain of her own', () => {
-    const reported = evening({ amendments: 2 }, [/send the letter to justice/i]);
+    const reported = evening({ avros_charged: undefined, avros_outcome: undefined }, [/send the letter to justice/i]);
     expect(flagsOf(reported.game).lara_offer).toBe('reported');
-    const care = evening({ amendments: 2 }, [/pay for my mother's care/i]);
+    const care = evening({ avros_charged: undefined, avros_outcome: undefined }, [/pay for my mother's care/i]);
     expect(flagsOf(care.game).lara_offer).toBe('care');
     expect(flagsOf(care.game).lara_benefit).toBe(1);
     expect(flagsOf(care.game).celia_private_care_paid).toBe(true);

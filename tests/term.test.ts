@@ -929,7 +929,7 @@ describe('first term', () => {
     state.chapter = 2;
     game.startTurn();
     if (sells) {
-      scene(game, 'personal-declaration', /file the declaration|accept the buyback/i);
+      scene(game, 'personal-declaration', /file the declaration|accept the sale/i);
       expect(state.flags.personal_balance).toBe(6);
       state.turnIndex++;
       game.startTurn();

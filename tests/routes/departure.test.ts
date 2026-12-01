@@ -25,7 +25,7 @@ describe('Private means: the declaration and the buyback', () => {
   it('filed, buyback accepted: the payment counts only when it clears', () => {
     const { game, steps } = trace('D1 declaration filed → buyback', {
       first: ['personal-declaration'],
-      picks: { 'personal-declaration': [/file the declaration/i, /accept the buyback/i] },
+      picks: { 'personal-declaration': [/file the declaration/i, /accept the sale/i] },
       until: 2.3,
     });
     const at = (scene: string) => steps.findIndex(s => s.scene === scene);
@@ -66,7 +66,7 @@ describe('Voluntary departure at the epilogue', () => {
     const { game, steps } = trace('Celia rides to voluntary departure', {
       skip: buyback ? [] : ['personal-declaration'],
       picks: {
-        'personal-declaration': [/file the declaration/i, /accept the buyback/i],
+        'personal-declaration': [/file the declaration/i, /accept the sale/i],
         'p3-celia-ill': [/make time for me to go/i, /how are you feeling/i, /ask her what she would prefer/i, /offer to pay/i],
         'personal-celia-rides': [rides],
         'term-nomination': [/finish the term without standing/i],
