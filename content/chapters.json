@@ -303,6 +303,29 @@
         {
           "turn": 1,
           "date": "4 February · Year 3",
+          "news": [
+            "n51-ledger-debt-repudiate",
+            "n51-ledger-debt-suspend",
+            "n51-ledger-debt-bonds",
+            "n51-ledger-debt-creditor",
+            "n51-ledger-debt-paydown",
+            "n51-ledger-debt-hold",
+            "n51-clarion-commence-retention",
+            "n51-clarion-commence-population",
+            "n51-clarion-commence-none",
+            "n51-voice-port-unresolved",
+            "n51-voice-port-compact",
+            "n51-voice-port-deal",
+            "n51-voice-port-floor",
+            "n51-voice-port-none",
+            "n51-dispatch-creditor-zharan",
+            "n51-dispatch-creditor-federation",
+            "n51-dispatch-fund-alarm",
+            "n51-dispatch-pryce-unanswered",
+            "n51-dispatch-creditors",
+            "n51-canopy-water-funded",
+            "n51-canopy-water-held"
+          ],
           "scenes": [
             "term-debt-second",
             "term-constitution-commencement",
@@ -314,6 +337,25 @@
         {
           "turn": 2,
           "date": "27 April · Year 3",
+          "news": [
+            "n52-ledger-tapira-crews",
+            "n52-ledger-tapira-plain",
+            "n52-ledger-tapira-refused",
+            "n52-ledger-tapira-planting",
+            "n52-ledger-tapira-wait",
+            "n52-clarion-queue-staffed",
+            "n52-clarion-queue-old",
+            "n52-voice-camp-titled",
+            "n52-voice-camp-cleared",
+            "n52-voice-camp-left",
+            "n52-dispatch-tarev-joint",
+            "n52-dispatch-tarev-pressure",
+            "n52-dispatch-tarev-third",
+            "n52-dispatch-tarev-tour",
+            "n52-canopy-boat-funded",
+            "n52-canopy-boat-policing",
+            "n52-canopy-boat-same"
+          ],
           "scenes": [
             "term-lessa-return",
             "term-tapira",
@@ -323,6 +365,24 @@
         {
           "turn": 3,
           "date": "12 June · Year 3",
+          "news": [
+            "n53-ledger-second-none",
+            "n53-ledger-second-private",
+            "n53-ledger-second-foreign",
+            "n53-ledger-second-domestic",
+            "n53-clarion-second-foreign",
+            "n53-clarion-north-high",
+            "n53-clarion-north-low",
+            "n53-voice-donations-passed",
+            "n53-voice-donations-withdrawn",
+            "n53-voice-donations-kept",
+            "n53-dispatch-mondrath-rebuke",
+            "n53-dispatch-mondrath-assure",
+            "n53-dispatch-mondrath-letters",
+            "n53-canopy-second-water",
+            "n53-canopy-second-ibira",
+            "n53-canopy-mercury-again"
+          ],
           "scenes": [
             "term-project-second"
           ]
