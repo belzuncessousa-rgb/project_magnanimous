@@ -99,7 +99,7 @@ One of them is Marco Prestes, sixty-nine years old, arrested for the fourth time
 
 > **Renata Salgado:** "Do you want me to drop the charge against Prestes?"
 
-1. **"Yes. Release him today."** `[marco loyalty +1]` `[salgado loyalty -1]` `[flag: marco_released = true]` `→ end`
+1. **"Yes. Release him today."** `[marco loyalty +1]` `[salgado loyalty -1]` `[flag: marco_released = true]` `[flag: strike_amnesty = true]` `→ end`
    ↳ > **Renata Salgado:** "Then I'll release all forty-one. I won't release one man because he knows the President."
 2. **"No. The law applies to him like everyone else."** `[marco loyalty -3]` `[salgado loyalty +1]` `[flag: marco_charged = true]` `→ end`
    ↳ Amanda writes it down without being asked.

@@ -16,7 +16,7 @@ const REGIONS = ['ibicui', 'mognagna', 'tekoku', 'tapira', 'ibira'];
 /** which bucket a reason belongs to (reasons are written by the count: stateReason in src/game/election.ts) */
 const BUCKET_OF: Record<string, string> = {
   fit: 'standing', home: 'standing', col: 'local', approval: 'local', project: 'local', local: 'local', growth: 'national',
-  coalition: 'national', national: 'national', scandal: 'liability', foreign: 'foreign', campaign: 'rivals', rival: 'rivals',
+  coalition: 'national', national: 'national', scandal: 'liability', foreign: 'foreign', campaign: 'rivals', rival: 'rivals', movement: 'rivals',
 };
 /** the capped inputs, left out one at a time; `local` and `national` whole are printed for reference */
 const CAPPED: Omitted[] = ['localTerm', 'nationalTerm', 'liability', 'foreign', 'rivals'];

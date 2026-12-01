@@ -41,7 +41,7 @@ portraits: [mertens, lessa, livia, belzens, vando]
 3. **"Take up local powers."** `→ authority`
 4. **"Take up the Alliance's selection rule."** `[show if: flag.ca_terms == 'merit']` `→ service`
 5. **"Consider one presidential vote for each state."** `[show if: flag.crisis_impasse && flag.pec_representation != 'population' && flag.pec_representation != 'output']` `→ count-read`
-6. **"Speak to Lucas Belzens before the vote."** `[show if: flag.bond.lucas >= 2 && !flag.lucas_tempered]` `→ lucas-word`
+6. **"Speak to Lucas Belzens before the vote."** `[show if: flag.bond.lucas >= 2 && !flag.lucas_tempered && !flag.pec_electoral_proposed]` `→ lucas-word`
 7. **"Call the vote on this text."** `[flag: pec_ready = true]` `[flag: pec_second_reading = true]` `[vote: term_pec]` `→ outcome`
 8. **"Leave the table."** `→ opening`
 

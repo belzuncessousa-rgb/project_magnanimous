@@ -90,7 +90,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
    ↳ > **Helena Kaval:** "Martin Works will have it open in a year. It will be his in everything but the deed."
 3. **"The public university runs it, with industry placements."** `[flag: hub_partner = university]` `[kaval loyalty +2]` `→ finance`
    ↳ > **Helena Kaval:** "Slower, and ours. I'll take the rector the news myself."
-4. **"A science partnership with Veldmoor."** `[show if: flag.veldmoor_exchange == 'accepted' || flag.veldmoor_terms]` `[flag: hub_partner = veldmoor]` `[veldmoor relation +1]` `[federation relation -1]` `[works loyalty -1]` `→ finance`
+4. **"A science partnership with Veldmoor."** `[show if: flag.veldmoor_exchange == 'accepted' || flag.veldmoor_terms == 'academy' || flag.veldmoor_terms == 'places']` `[flag: hub_partner = veldmoor]` `[veldmoor relation +1]` `[federation relation -1]` `[works loyalty -1]` `→ finance`
    ↳ > **Helena Kaval:** "Their professors, our students, in Atiaiaba. The Front will either cheer the Veldran flag on the door or call it a foreign campus. I can't tell you which."
 
 ## finance | Who Pays

@@ -22,6 +22,10 @@ export function celiaRisk(state: GameState): number {
   if (!f['initiative.public_health']) risk += 1;
   if (f.celia_doctor) risk -= 1;
   if (f.celia_private_care_intent || f.celia_move_offer_status === 3) risk -= 1;
+  // two later decisions about her care, each named afterwards by a person: the care paid for at the year-end
+  // (p3-year-end, 4.3) and the physician Lucas Belzens sent (p3-celia-ill, 4.2)
+  if (f.celia_private_care_paid) risk -= 1;
+  if (f.lucas_favour === 'accepted') risk -= 1;
   if (Number(f.celia_visits ?? 0) >= 2) risk -= 1;
   if (f.seen_celia_ill) risk -= 1;
   return risk;

@@ -192,8 +192,6 @@ turn: 3
 
 > `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'output']` **Amanda Troes:** "The clerk registered the schedule by state output after the second vote. The handover has the new seat list."
 
-> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation != 'output']` **Amanda Troes:** "The second vote carried. The clerk has the new seat schedule for registration."
-
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
 > `[if: flag.labor_compact]` **Amanda Troes:** "The inspectorate has the registered pay agreement and the names of the contractors it covers."
@@ -364,7 +362,9 @@ turn: 3
 
 `[if: flag.curriculum_answer == 'withdrawn']` The hour that had been promised from the school timetable was withdrawn. The people it was promised to have not forgotten.
 
-`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer]` The churches are where they were. No church was given state money or a say in the timetable.
+`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && flag.communion_kitchens != 'offered' && flag.faith_concession != 'kitchens' && flag.faith_concession != 'holiday']` The churches are where they were. No church was given state money or a say in the timetable.
+
+`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && (flag.communion_kitchens == 'offered' || flag.faith_concession == 'kitchens' || flag.faith_concession == 'holiday')]` The churches got something small from this government: a kitchen on a public register, a fee waived, or a day on the calendar. None of them got a say in the timetable.
 
 `[if: flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal']` The port works under an agreement both sides signed.
 
@@ -458,7 +458,7 @@ turn: 3
 
 `[if: flag.kaval_resigned]` Helena Kaval left the cabinet before the end.
 
-`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && flag.initiative.basic_education]` There are teachers in classrooms that had none, and most of them have asked to stay.
+`[if: flag.initiative.basic_education]` There are teachers in classrooms that had none, and most of them have asked to stay.
 
 `[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education]` The schools ran as before. The vacant posts are still vacant.
 

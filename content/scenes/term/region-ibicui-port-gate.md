@@ -58,7 +58,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 ## charges
 
-`[if: !flag.marco_arrested]` `→ close`
+`[if: !flag.marco_arrested || flag.marco_released]` `→ close`
 
 ⚙️ Only after the port was reopened by force. Marco is not in the room: he is one of the forty-one. Salgado, who signs the prosecutor's budget, says what dropping the charges costs her. `strike_amnesty` is read in Marco's kitchen (6.3) and by the Vanguard at the record review.
 
