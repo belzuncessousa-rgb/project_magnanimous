@@ -961,8 +961,15 @@ describe('first term', () => {
     state.flags.pec_electoral_proposed = true;
     advanceTermRecords(state);
     for (const region of Object.values(state.regions)) region.approval = 0;
-    state.flags['campaign.ibira'] = 100;
-    state.flags['campaign.mognagna'] = 100;
+    // Lara carries exactly two states. The campaign is clamped (it tips races, it does not make them), so the fixture
+    // gives her those states through the record: a compass that fits and living conditions that rose.
+    for (const id of ['ibira', 'mognagna']) {
+      const region = state.regions[id]!;
+      region.compass = { ...state.compass };
+      state.flags['baseline.col.' + id] = region.col - 10;
+      state.flags['baseline.approval.' + id] = 0;
+      state.flags['campaign.' + id] = 100;
+    }
     resolveElection(state);
     expect(state.flags['election.total.lara']).toBe(2);
     expect(state.flags.runoff).toBe(true);

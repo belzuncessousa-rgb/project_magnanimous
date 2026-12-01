@@ -1,4 +1,4 @@
-import { regionScores } from './election';
+import { CANDIDATES, countVotes, electionField, needsRunoff, type Candidate, type Tally } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
@@ -9,9 +9,6 @@ import { scheduledDebtPrincipal } from '../core/turn';
 import type { GameState } from '../core/types';
 import type { Choice, Scene } from '../scene/types';
 import { budgetCostPerTurn, type BudgetChoice } from './politics';
-
-const CANDIDATES = ['lara', 'lucas', 'solano'] as const;
-type Candidate = typeof CANDIDATES[number];
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
   // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the tiers sit apart from a bare majority.
@@ -223,24 +220,15 @@ export function activateMandates(state: GameState, content: ContentBundle): void
   refreshMandateRoom(state, content);
 }
 
-function ranked(scores: Record<Candidate, number>, field: readonly Candidate[]): Candidate[] {
-  return [...field].sort((a, b) => scores[b] - scores[a]);
-}
-
-function tally(state: GameState, field: readonly Candidate[]): Candidate[] {
-  const totals = { lara: 0, lucas: 0, solano: 0 };
-  for (const region of domesticRegions(state)) {
-    const scores = regionScores(state, region);
-    if (state.flags.pec_electoral_effective) totals[ranked(scores, field)[0]!] += 1;
-    else for (const candidate of field) totals[candidate] += Math.max(1, scores[candidate]) ** 3 /
-      field.reduce((sum, id) => sum + Math.max(1, scores[id]) ** 3, 0) * region.population;
-  }
+/** One count by the rules in election.ts (countVotes), written to the flags the return screen and the scenes read. */
+function tally(state: GameState, field: readonly Candidate[], runoff = false): Tally {
+  const count = countVotes(state, field, { runoff });
   for (const candidate of CANDIDATES) {
     const key = 'election.total.' + candidate;
-    if (field.includes(candidate)) state.flags[key] = totals[candidate];
+    if (field.includes(candidate)) state.flags[key] = count.totals[candidate];
     else delete state.flags[key];
   }
-  return ranked(totals, field);
+  return count;
 }
 
 export function initializeTerm(state: GameState): void {
@@ -527,25 +515,23 @@ export const PROJECT_PAYOFFS: Record<number, { region: string; index: 'col' | 's
 
 export function resolveElection(state: GameState): void {
   if (state.flags.election_winner) return;
-  const isCandidate = Boolean(state.flags.candidate) && !state.flags.withdrawn;
-  const field: readonly Candidate[] = !isCandidate ? ['lucas', 'solano']
-    : state.flags.candidate === 'cp' ? ['lara', 'solano'] : CANDIDATES;
-  const order = tally(state, field);
-  const total = field.reduce<number>((sum, id) => sum + Number(state.flags['election.total.' + id]), 0);
-  if (field.length === 3 && Number(state.flags['election.total.' + order[0]!]) <= total / 2) {
+  const field = electionField(state);
+  const contested = field.includes('lara');
+  const first = tally(state, field);
+  if (needsRunoff(field, first)) {
     state.flags.runoff = true;
-    state.flags.runoff_lara = order.slice(0, 2).includes('lara');
-    state.flags.runoff_first = order[0]!;
-    state.flags.runoff_second = order[1]!;
+    state.flags.runoff_lara = first.order.slice(0, 2).includes('lara');
+    state.flags.runoff_first = first.order[0]!;
+    state.flags.runoff_second = first.order[1]!;
     return;
   }
-  finishElection(state, order[0]!, isCandidate);
+  finishElection(state, first.order[0]!, contested);
 }
 
 export function resolveRunoff(state: GameState): void {
   if (state.flags.election_winner || !state.flags.runoff) return;
   const field = CANDIDATES.filter(id => id === state.flags.runoff_first || id === state.flags.runoff_second);
-  finishElection(state, tally(state, field)[0]!, Boolean(state.flags.candidate));
+  finishElection(state, tally(state, field, true).order[0]!, Boolean(state.flags.candidate));
 }
 
 function finishElection(state: GameState, winner: Candidate, contested: boolean): void {

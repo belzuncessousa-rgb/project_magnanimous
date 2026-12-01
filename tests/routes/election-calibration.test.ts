@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { runRoute, type Route } from './harness';
-import { ELECTION_TUNING, regionScores, type ElectionTuning } from '../../src/game/election';
-import { domesticRegions } from '../../src/core/query';
+import { ELECTION_TUNING, decideElection, type Candidate, type ElectionTuning } from '../../src/game/election';
 import type { GameState } from '../../src/core/types';
 
 // Election calibration against the author's targets (memory: project-election-target):
@@ -87,28 +86,11 @@ function collect() {
   return snapshots;
 }
 
-type C = 'lara' | 'lucas' | 'solano';
-/** The same rules as resolveElection/resolveRunoff, with a tuning override. */
+type C = Candidate;
+/** The game's own rules (decideElection in src/game/election.ts), with a tuning override. */
 export function decide(state: GameState, t: ElectionTuning): { winner: C; runoff: boolean; share: number } {
-  const field: C[] = state.flags.candidate === 'cp' ? ['lara', 'solano'] : ['lara', 'lucas', 'solano'];
-  const count = (cands: C[]) => {
-    const totals: Record<C, number> = { lara: 0, lucas: 0, solano: 0 };
-    for (const r of domesticRegions(state)) {
-      const s = regionScores(state, r, t);
-      if (state.flags.pec_electoral_effective) totals[[...cands].sort((a, b) => s[b] - s[a])[0]!] += 1;
-      else for (const c of cands) totals[c] += Math.max(1, s[c]) ** 3 / cands.reduce((sum, id) => sum + Math.max(1, s[id]) ** 3, 0) * r.population;
-    }
-    return totals;
-  };
-  const first = count(field);
-  const order = [...field].sort((a, b) => first[b] - first[a]);
-  const total = field.reduce((s, c) => s + first[c], 0);
-  if (field.length === 3 && first[order[0]!] <= total / 2) {
-    const run = count([order[0]!, order[1]!]);
-    const winner = run[order[0]!] >= run[order[1]!] ? order[0]! : order[1]!;
-    return { winner, runoff: true, share: run.lara / (run[order[0]!] + run[order[1]!]) };
-  }
-  return { winner: order[0]!, runoff: false, share: first.lara / total };
+  const result = decideElection(state, { t });
+  return { winner: result.winner, runoff: result.runoff, share: result.laraShare };
 }
 
 export function rates(t: ElectionTuning) {
