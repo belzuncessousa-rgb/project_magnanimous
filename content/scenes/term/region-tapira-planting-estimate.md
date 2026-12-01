@@ -15,6 +15,14 @@ turn: 2
 
 A producer unfolds a bank letter on the table. The rural workers' representative waits until he finishes reading the date by which the payment is due.
 
+⚙️ The crews of the drought come back (Claude, review round 2 B49): the representative opens on what Lara answered the growers' association at 5.2 (`term-tapira`, `tapira_bailout`). Paid first, carried behind the growers, sent to the banks, or never answered. One line; unset says nothing.
+
+> `[if: flag.tapira_bailout == 'crews_first']` **Representative:** “Two seasons ago the crews were paid on the Friday, before the growers saw a coin. They remember who wrote that order.”
+
+> `[if: flag.tapira_bailout == 'plain']` **Representative:** “Two seasons ago the Treasury carried the growers. The crews are still waiting for that season's back pay.”
+
+> `[if: flag.tapira_bailout == 'refused' || flag.tapira_bailout == 'unanswered']` **Representative:** “Two seasons ago nobody carried anybody. Farms changed hands, and their crews went with the land or went to the city.”
+
 > **Representative:** “That's the date for the loan. When are the people who worked the harvest going to be paid?”
 
 The producer looks at the letter again.

@@ -1104,6 +1104,18 @@
     "text": "Madam President. We prepared the plant for your visit in November and were told the schedule had changed. Our request has not. I can come to the capital on any day you name."
   },
   {
+    "id": "m41-port-lever",
+    "chapter": 4,
+    "turn": 1,
+    "location": "katanai",
+    "kind": "note",
+    "title": "The housing ends this season",
+    "from": "Dorival Sena, National Workers' Confederation",
+    "note": "Review round 2 M6/T4 (labour): the lever taken in Marco's kitchen at 3.1 (strike_palliatives, or the operators' wage floor) runs out at the end of 4.2 (COURSE_TUNING.leverTurns). Sena warns a turn before, from a person, that the port table of 4.2 is the second lever and that waiting for 5.1 is too late. Not shown once a compact is registered.",
+    "when": "(flag.strike_palliatives || flag.port_settlement == 'wage_floor') && !flag.crisis_strikes && !flag.labor_compact",
+    "text": "Madam President. What was arranged last May holds the port through this season and no longer. The money for the houses and the kitchens stops then, and the operators count their floor in months. My delegates sit at the port office in Katanaí in September. If nothing is signed at that table, I will not be able to keep the men at the cranes to the end of the year, and I would rather you read that here than at the gate."
+  },
+  {
     "id": "m42-post-police",
     "chapter": 4,
     "turn": 2,

@@ -42,6 +42,14 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 > `[if: flag.cv_price == 'warned']` **Resident:** "Marco is speaking tonight at the other hall. For the Vanguard's candidate. Half the kitchen went to hear him."
 
+⚙️ The Movement's side on a Capital Party run (Claude, review round 2 T25; author's answer 11: the Popular Movement fields Pelan Avros, or its bench's new leader). Dorival Sena says whom the Confederation backs: the Movement's candidate, unless a port deal was signed (`port_settlement` = strike_deal / compact / indexed / sectoral) and Marco still trusts her (`marco_bond == 'held'`), in which case it prints no name. Marco, where he has not broken with her, says the same thing as a neighbour. They want her to hear it from them and not from a poster. No vote moves here.
+
+> `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held')]` **Dorival Sena:** "The Confederation's posters carry the Movement's candidate this year. Forty years with one party, Madam President. You are the one who changed lists."
+
+> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held']` **Dorival Sena:** "The Confederation prints no name this year. You signed at the port, and you are on Belzens's list. My members can read both."
+
+> `[if: flag.candidate == 'cp' && flag.marco_bond != 'broken' && flag.cv_price != 'warned']` **Marco Prestes:** "I'll pour your coffee whatever list you're on, Lara. I won't hand out the Capital Party's paper on this hill. Don't ask me."
+
 > `[if: flag.celia_died]` **Resident:** "We were sorry about your mother. She came to the kitchen on Fridays. Nobody has sat in her place."
 
 > `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team mended the clinic roof. They said the money came late in the term. It came."

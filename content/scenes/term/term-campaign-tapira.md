@@ -32,6 +32,14 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 > `[if: flag.arenza_freeze == 'bargained']` **Producer:** "You let Arenzan cattle in to get your charter. My herd is worth less this month than last. I came to say it to your face."
 
+⚙️ The drought's crews at the stop (Claude, review round 2 B49, T24): one cutter answers for `tapira_bailout` (5.2).
+
+> `[if: flag.tapira_bailout == 'crews_first']` **Cane cutter:** "In the drought you paid the crews before the growers. I kept the slip. I have never been first on a list before."
+
+> `[if: flag.tapira_bailout == 'plain']` **Cane cutter:** "In the drought the Treasury paid the growers' season. Our back pay was not in it. I came to ask if it is in anything."
+
+> `[if: flag.tapira_bailout == 'refused']` **Cane cutter:** "In the drought the farm I cut for went to the bank. The bank does not hire cutters."
+
 ⚙️ The stop reads the state's record (election rule R8; `record.col.tapira` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
 > `[if: flag.record.col.tapira == 'fell']` **Producer:** "Things got harder here in these four years. People kept count."

@@ -20,9 +20,11 @@ At the kitchen a volunteer is drawing a line under the last delivery in the ledg
 
 `[if: flag.marco_arrested && !flag.strike_amnesty]` `→ arrested`
 
-> `[if: flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused']` **Marco Prestes:** "Madam President. We close in ten minutes. You're welcome to the ten minutes."
+⚙️ The cool opening also answers a president who left the port to its operators (Claude, review round 2 T17): the operators' wage floor of 3.1 that the men never signed (`port_settlement == 'wage_floor'`) or the port authority sold (`control.port_authority == 'private'`). He is polite and short, as after a refusal.
 
-> `[if: done.p3-marco && !(flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused')]` **Marco Prestes:** "You came when the queue was out in the street last time. If you want to sit down, now's your chance."
+> `[if: flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused' || flag.port_settlement == 'wage_floor' || flag.control.port_authority == 'private']` **Marco Prestes:** "Madam President. We close in ten minutes. You're welcome to the ten minutes."
+
+> `[if: done.p3-marco && !(flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused' || flag.port_settlement == 'wage_floor' || flag.control.port_authority == 'private')]` **Marco Prestes:** "You came when the queue was out in the street last time. If you want to sit down, now's your chance."
 
 > `[if: !done.p3-marco]` **Marco Prestes:** "There's still coffee in the pot. Let me find you a cup."
 
