@@ -74,7 +74,7 @@
       },
       {
         "expr": "flag.port_settlement == 'wage_floor' && turnIndex < flag.port_wage_floor_until",
-        "weight": -3
+        "weight": -4
       },
       {
         "expr": "flag.site_visits",

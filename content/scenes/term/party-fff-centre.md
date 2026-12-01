@@ -27,7 +27,7 @@ Muul takes a chair beside the window. The volunteer sits at the other end of the
 
 > **Volunteer:** "Anyone can eat here. Usually we run out around half past one. The names in this book are people we've agreed to deliver to."
 
-`[if: flag.initiative.transfers && !flag.communion_service_proposal_ready] [flag: communion_service_proposal_ready = true] [flag: communion_service_authorized = true] [flag: communion_service_appropriated = true]` The municipal clerk sets aside a second appointment for the Communion. Its proposal has a schedule, the open-access rules, a reporting form and the council's signed funding authorization for two kitchens.
+`[if: (flag.initiative.transfers || flag.communion_kitchens_offered) && !flag.communion_service_proposal_ready] [flag: communion_service_proposal_ready = true] [flag: communion_service_authorized = true] [flag: communion_service_appropriated = true]` The municipal clerk sets aside a second appointment for the Communion. Its proposal has a schedule, the open-access rules, a reporting form and the council's signed funding authorization for two kitchens.
 
 > **Kerner Muul:** "We have the meal figures, the application and a proposal from our bench. Which do you want to discuss first?"
 

@@ -6,47 +6,72 @@ location: capital
 required: true
 scheduled: true
 background: president-office
-portraits: [dara, livia]
+portraits: [livia, dara, kaval, marne, salgado, kesht, fontes]
 chapter: 3
 turn: 1
 ---
 
+⚙️ The first results of the first budget, and the plainest statement of the chapter's question: what does the money do, and who notices? Livia keeps the machine running; this time she has asked each ministry for one person from where the money went, instead of a report. Each result is said by someone who lives with it (section F, rule 1): a nurse, a mother who collects the payment, a mayor, a teacher, a prosecutor. The ministers sit beside them and do not speak for them. One line each, shown only when that programme or total was signed at 2.3. A first, small, concrete result, never a success story; each person also names what the money has not reached.
+⚙️ Earlier decisions answered for: every instruction given to a minister at 2.3 (`initiative.*`), every reduced total (`budget.* == 'cut'`), who pays for a clinic visit or a school place (`control.health`, `control.education`: the nurse and the head teacher say who stopped coming), the courts' one front (`judicial_target`), what Lara told the physics class at 1.3 (`grad_student`: the student from Mognagna took the grant, if there was one to take). These people should return: the same nurse, teacher and student are the natural voices of `term-late-services` (7.2) and `institution-school-term` (5.2). Kesht brings nobody, and says why. No decision here except how the office follows up; the deferred ceiling vote returns at the end when it is owed.
+
 ## opening
 
-> `[if: flag.initiative.public_health]` **Owin Dara:** "The first funded staff are on the rota. The office still has a list of patients it cannot see."
+Livia has not brought folders. She has asked each ministry to send one person from a place where the first budget arrived. They wait in the anteroom and come in one at a time, each with the minister who invited them.
 
-> `[if: flag.initiative.transfers]` **Owin Dara:** "The district has confirmed its first payments. I want the next report to include the households it could not reach."
+> **Livia Harvan:** "You have read what the ministries say about themselves. I thought you should hear the other end. Nobody was told what to say."
+
+> `[if: flag.initiative.public_health]` **Nurse from a Sugar Bay clinic:** "There are two of us on the morning rota now. Before April I was alone. We still send people home at noon with a number for the next day."
+
+> `[if: flag.initiative.public_health && (flag.control.health == 'mixed' || flag.control.health == 'private')]` **Nurse from a Sugar Bay clinic:** "Since the charge at the door, a mother brings the child who is worst and leaves the others at home."
+
+> `[if: flag.initiative.transfers]` **Mother from the dry interior:** "The payment came on the fifth. I paid the shop what I owed since February. Two streets beyond mine, nobody is on the list yet."
 
 > `[if: flag.budget.health == 'cut']` **District administrator:** "The amended rota is on the door. People are still arriving with the old copy."
 
 > `[if: flag.budget.health != 'cut' && !flag.initiative.public_health && !flag.initiative.transfers]` **District administrator:** "We are working the same hours as before the budget. The requests we couldn’t answer are still here."
 
-⚙️ First results for the other funded programmes (Claude, skeleton; budget dossier 7b-5). One line each, shown only when that programme or tier was signed: Planning (municipal works; the works office that speeds an awarded Great Project), Education (each programme; a reduced total), Intelligence (each file; a reduced total), and an early line from Fontes when payments are already overdue. Must convey a first, small, concrete result, not success. Tone: reports read aloud in the same meeting.
+> `[if: flag.initiative.municipal_works]` **Mayor of a river town:** "The first municipal order reached us in May. A bridge deck and two culverts, and the crew started on Monday. Three towns upriver are still waiting for the form."
 
-> `[if: flag.initiative.municipal_works]` **Tobias Marne:** "The first municipal orders are out. Three mayors have sent back costed lists, and the rest have asked for the form."
+> `[if: flag.initiative.great_project_works]` **Site engineer:** "The works office hired me in April. There is no site yet. Once there is an award, the orders reach the site sooner, because we will already be there."
 
-> `[if: flag.initiative.great_project_works]` **Tobias Marne:** "The works office has its staff. Once there is an award, the site gets its orders a turn sooner."
+> `[if: flag.initiative.basic_education]` **Teacher posted to Ibira:** "I was given a post in May. Forty-one children in my class. The room beside mine has a class and no teacher."
 
-> `[if: flag.initiative.basic_education]` **Helena Kaval:** "The first posts are filled. Some schools still have a class with no teacher."
+> `[if: flag.initiative.higher_ed && flag.grad_student == 'asked_stay']` **The student from Mognagna:** "You asked our class to stay. I took the grant and turned down the laboratory in Moreya. It pays less. The laboratories ask when the second call opens."
 
-> `[if: flag.initiative.higher_ed]` **Helena Kaval:** "The first grants are signed. The laboratories have asked when the second call opens."
+> `[if: flag.initiative.higher_ed && flag.grad_student != 'asked_stay']` **The student from Mognagna:** "I was in the physics class you visited in January. I took the grant and turned down the laboratory in Moreya. It pays less. The laboratories ask when the second call opens."
 
-> `[if: flag.budget.education == 'cut']` **Helena Kaval:** "The schools have merged classes to cover the term. The vacancies stay on the list."
+> `[if: flag.budget.education == 'cut']` **Head teacher:** "We merged classes to cover the term. The vacancies stay on the list, and so do the children waiting for them."
 
-> `[if: flag.initiative.foreign_shielding]` **Darian Kesht:** "The foreign file has its first analysts. They have two names our offices can corroborate."
+> `[if: flag.budget.education != 'cut' && (flag.control.education == 'mixed' || flag.control.education == 'private')]` **Head teacher:** "Since the fee for the later years, eleven of my pupils have not come back. I have written to each family."
 
-> `[if: flag.initiative.domestic_monitoring]` **Darian Kesht:** "The monitoring unit is staffed. It works inside the limits you signed."
+> `[if: flag.initiative.judicial && flag.judicial_target != 2]` **Prosecutor from the upper Ibira:** "I have eleven files open on the river and a boat two days a week. A year ago there was no prosecutor in the town."
 
-> `[if: flag.budget.intelligence == 'cut']` **Darian Kesht:** "I have closed two desks. What they were watching is no longer watched."
+> `[if: flag.initiative.judicial && flag.judicial_target == 2]` **Registry clerk from Mognagna:** "The prosecutors asked my office for forty title books. We have found six. The estates' lawyers ask every morning which six."
 
-> `[if: flag.arrears > 0]` **Alexander Fontes:** "We are already behind on payments. The overdue amounts are on their own page, and I will bring it to you."
+> `[if: flag.initiative.anticorruption]` **Renata Salgado:** "The department has its first staff. Its first written request was for my own ministry's contracts. I signed the release."
+
+> `[if: flag.initiative.labor_compact]` **Port delegate:** "The first session met, and both sides came. Nobody signed anything. We were told there would be a second."
+
+> `[if: flag.initiative.border_staff]` **River patrol sergeant:** "The new boat arrived in May. The other four are the old ones. On the nights we have the new boat, they use another channel."
+
+⚙️ Intelligence has no one it can bring into this room. Kesht says so in one clause and reports for his people himself.
+
+> `[if: flag.initiative.foreign_shielding]` **Darian Kesht:** "I cannot bring you anyone. The foreign file has its first analysts, and they have two names our offices can corroborate."
+
+> `[if: flag.initiative.domestic_monitoring]` **Darian Kesht:** "The monitoring unit is staffed. It works inside the limits you signed, and its people do not come to meetings."
+
+> `[if: flag.budget.intelligence == 'cut']` **Darian Kesht:** "I have closed two desks. The people who sat at them have other work. What they were watching is no longer watched."
+
+> `[if: flag.arrears > 0]` **Alexander Fontes:** "One thing from my side. We are already behind on payments. The overdue amounts are on their own page, and the suppliers on it have started to telephone."
 
 → review
 
 ## review
 
+⚙️ How the office follows up: informational, no compass. `results_review` = followup / keep.
+
 1. **"Bring the office’s answer back with the original request."** `[flag: results_review = followup]` `→ after`
-   ↳ > **Livia Harvan:** "I’ll keep both together so we can see what was actually agreed."
+   ↳ > **Livia Harvan:** "I’ll keep both together so we can see what was actually agreed. And I’ll ask the same people back next year."
 2. **"Keep the existing instructions."** `[flag: results_review = keep]` `→ after`
 
 ## after

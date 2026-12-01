@@ -11,7 +11,7 @@ turn: 1
 scheduled: true
 ---
 
-⚙️ First foreign contact with Zharan (DECISIONS: Zharan envoy — investment in the chosen project). Zharan is a patient state superpower. Sadrah offers financing with conditions; accepting angers the Federation.
+⚙️ First foreign contact with Zharan (DECISIONS: Zharan envoy — investment in the chosen project). Zharan is a patient state superpower. Sadrah offers financing with conditions; accepting angers the Federation. Earlier decision answered for: the priority given at 1.3 (the offer is for that project) and the builder chosen this turn. Who answers for the answer (`zharan_financing`, `zharan_financing_studied`): Fontes on the signature page at 3.3 (the foreign concession and the equipment loan exist only with Zharan on the works); Sadrah at the berth (`power-sadrah-port`, planned, 4.3, which needs this meeting to have happened); Edvar Solano, who reads the memorandum back to Lara in Atiaiaba (`party-nf-solano`). Compass: the memorandum -1 IDEN, financing it at home +1 IDEN; "we'll study it" moves nothing.
 
 ## opening
 

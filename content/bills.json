@@ -217,8 +217,8 @@
         "base": 0.8,
         "ifs": [
           {
-            "when": "flag.strike_force_used",
-            "delta": -1.2
+            "when": "flag.warned_marco",
+            "delta": -0.3
           }
         ]
       },

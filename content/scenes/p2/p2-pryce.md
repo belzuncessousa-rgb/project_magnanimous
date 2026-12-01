@@ -11,7 +11,7 @@ turn: 1
 scheduled: true
 ---
 
-⚙️ First foreign contact (DECISIONS: Federation ambassador — debt, minerals, polite threat). The Federation is arrogant and somewhat imperial. Celeste Aroun sits in.
+⚙️ First foreign contact (DECISIONS: Federation ambassador — debt, minerals, polite threat). The Federation is arrogant and somewhat imperial. Celeste Aroun sits in. Earlier decisions answered for: the tone taken with the Fund's mission at 2.1 (`fund_tone`), the builder of the works (`contractor`) and, for the mine, the partner. Who answers for the tone given here (`pryce_tone`): Pryce himself when the Federation collects (`power-pryce-return`, planned, 4.2 to 4.3: the trade-preference cut falls on a hostile tone even when that scene is skipped); Edvar Solano, who reads this meeting back to Lara in Atiaiaba (`party-nf-solano`, 3.2 to 3.3). Compass: the Federation as an important partner -1 IDEN, "on its own terms" +1 IDEN; "we'll talk to everyone" moves nothing.
 
 ## opening
 

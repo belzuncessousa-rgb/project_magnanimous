@@ -12,7 +12,7 @@ turn: 1
 scheduled: true
 ---
 
-⚙️ Staged sanitation oversight. Contractor flag records strategy, not proof a contract is signed. Branches describe current negotiation/provisional state unless verified signed. No spending or construction automatically bypasses legal restrictions. Preserve site_audit/site_visits/seen_site_visit; effects deferred.
+⚙️ Staged sanitation oversight. Contractor flag records strategy, not proof a contract is signed. Branches describe current negotiation/provisional state unless verified signed. No spending or construction automatically bypasses legal restrictions. Preserve site_audit/site_visits/seen_site_visit; effects deferred. Marne wants the crews back; Fontes wants the figures reviewed first; the inspecting engineer answers for what was actually built. Earlier decisions answered for: the Corvel option taken at the Ministry this turn (`contractor`: the scene has a face for each), and the promise made in Celia's kitchen at 1.3 (`promised_mother_street`, `mother_street_guaranteed`: "the street I mentioned"). Who answers for these: the signature page at 3.3 (`term-award-1-6`: Tamarin's upper lane can be the first order only if the estimate was asked for here); Marco and Celia on the hill (`p2-celia` at 3.2: whether the pipe is moving); the strike meter (`site_visits` lowers it: people see someone come back). No compass here: oversight informs. Asking for her mother's street to go first is left untagged on the course; the order itself is signed at 3.3.
 
 ## arrival
 

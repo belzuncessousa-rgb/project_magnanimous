@@ -12,7 +12,7 @@ turn: 1
 scheduled: true
 ---
 
-⚙️ Staged railway site encounter. Keep rail_route 1 engineers' proposal, 2 governor's alternative, 3 hearings. Family interest disclosed; corruption depends on actual arrangement, not automatically on route choice. Costs, projected demand and effects require engineering/game balance.
+⚙️ Staged railway site encounter. Keep rail_route 1 engineers' proposal, 2 governor's alternative, 3 hearings. Family interest disclosed; corruption depends on actual arrangement, not automatically on route choice. Costs, projected demand and effects require engineering/game balance. Governor Arturo Trembolo wants the stations near the land his family and his allies farm, and says the municipalities asked for it; Marne wants one alignment he can cost. Earlier decision answered for: the priority given to the railway at 1.3 and the builder chosen this turn. Who answers for the route: Trembolo on the signature page at 3.3 (`term-award-1-4`: Tapira's alignment can be signed only after the alternative or the hearings), the producers at the first export order (`term-export-order`, chapter 5), and the Capital Party's agriculture wing at 5.3 (`party-capital-chairs`). Compass: hearings before fixing the alignment -1 STRUCT; the two alignments are economy and move nothing.
 
 ## arrival
 
@@ -113,7 +113,7 @@ Marne nods.
    ↳ Trembolo smiles.
    ↳ > **Arturo Trembolo:** "Thank you. We'll provide the figures your engineers need."
    ↳ > **Tobias Marne:** "I'll have the implications for the budget assessed."
-3. **"Hold consultations and compare the routes before fixing the alignment."** `[flag: rail_route = 3]`
+3. **"Hold consultations and compare the routes before fixing the alignment."** `[flag: rail_route = 3]` `[-1 STRUCT]`
    ↳ > **Tobias Marne:** "We'll arrange that with the state and municipal authorities."
    ↳ Trembolo nods, though he seems somewhat disappointed.
    ↳ > **Arturo Trembolo:** "I'll ask the municipalities to prepare their proposals."

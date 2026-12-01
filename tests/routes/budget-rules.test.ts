@@ -658,10 +658,12 @@ describe('First results for every funded programme', () => {
       picks: { 'term-mandate-planning': [/municipal works/i], 'term-mandate-education': [/research and higher education/i], 'term-mandate-health': [/additional clinics/i], 'term-mandate-intelligence': [/foreign shielding/i] },
     });
     const heard = steps.find(s => s.scene === 'term-results')!.heard.join('\n');
-    expect(heard).toMatch(/Tobias Marne: .*municipal orders/);
-    expect(heard).toMatch(/Helena Kaval: .*grants/);
+    // each result is said by a person who lives with it (section F, rule 1): the mayor, the student, the nurse.
+    // Intelligence brings nobody, so Kesht still reports for his own people
+    expect(heard).toMatch(/Mayor of a river town: .*municipal order/);
+    expect(heard).toMatch(/The student from Mognagna: .*grant/);
     expect(heard).toMatch(/Darian Kesht: .*foreign file/);
-    expect(heard).toMatch(/Owin Dara: .*rota/);
+    expect(heard).toMatch(/Nurse from a Sugar Bay clinic: .*rota/);
     expect(heard).not.toMatch(/behind on payments|works office|monitoring unit|closed two desks/);
   });
 

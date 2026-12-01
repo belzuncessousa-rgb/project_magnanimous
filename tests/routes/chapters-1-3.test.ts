@@ -10,6 +10,8 @@ import { applyDebtPolicy } from '../../src/game/debt';
 import { resolveVote } from '../../src/game/politics';
 import { commitMinistryTotals, inheritedBudget } from '../../src/game/term';
 import { COURSE_TUNING, laraCourse, syncProjectStates, updateCourse, voiceTone } from '../../src/game/course';
+import { crisisPressure } from '../../src/core/crisis';
+import { recordTermDecision } from '../../src/game/term';
 import { createState } from '../../src/core/world';
 import type { GameState } from '../../src/core/types';
 
@@ -105,6 +107,7 @@ const SKELETONS: Record<string, string[]> = {
   '2.1': ['p2-kesht', 'p2-fund-mission'],
   '2.2': ['personal-family-call'],
   '2.3': ['term-debt', 'term-mandate-justice'],
+  '3.1': ['term-results', 'p3-marco', 'party-communion-therecio', 'p2-contractor', 'p2-site-taua', 'p2-site-rail', 'p2-site-tamarin', 'p2-pryce', 'p2-sadrah'],
 };
 
 describe('Chapters 1 to 3: every branch reaches an exit', () => {
@@ -488,5 +491,188 @@ describe('2.3 The sittings with the ministers', () => {
     expect(cartels.state.actors.cartels!.base.capacity).toBeLessThan(estates.state.actors.cartels!.base.capacity - 1);
     expect(cartels.state.compass.FORCE).toBe(estates.state.compass.FORCE + 1);
     expect(estates.state.compass.WELF).toBe(cartels.state.compass.WELF + 1);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Chapter 3, turn 1
+
+const rail = { 'p1-great-project': [/national railway/i] };
+
+describe('3.1 The six o\'clock kitchen', () => {
+  const kitchen = (label: RegExp, extra: Route = {}, until = 3.3) => runRoute({
+    ...extra, until, hear: /until the budget|third in the queue|wage floor at the port|couldn't protect me/i,
+    picks: { ...rail, 'p1-tamarin': [/keep your money/i, /give me until the budget/i], 'p3-marco': [/here's what i can do now/i, label], ...extra.picks },
+  });
+  const firedBy = (trace: ReturnType<typeof runRoute>) => trace.steps.find(s => s.scene === 'p3-crisis-strikes')?.at;
+
+  it('must be played, and the people in it answer for January and for the budget', () => {
+    const start = at({}, 2.3).game;
+    expect(start.isRequired(start.scene('p3-marco')!)).toBe(true);
+    const names = kitchen(/temporary housing/i, { picks: { 'p1-tamarin': [/keep your money/i, /tell me their names/i] } });
+    expect(heardIn(names, 'p3-marco')).toMatch(/third in the queue/i);
+    expect(heardIn(kitchen(/temporary housing/i), 'p3-marco')).toMatch(/until the budget/i);
+  });
+
+  it('a president with no lever sees the port stop at the end of 3.1', () => {
+    const refused = kitchen(/what's in the budget/i);
+    expect(flagsOf(refused.game).marco_stance).toBe('refused');
+    expect(flagsOf(refused.game).crisis_strikes).toBe(true);
+    expect(firedBy(refused)).toBe('3.2');
+  });
+
+  it('each lever holds the port through chapter 3, at its own price', () => {
+    const housing = kitchen(/temporary housing/i);
+    expect(flagsOf(housing.game).strike_palliatives).toBe('housing');
+    expect(flagsOf(housing.game).crisis_strikes).toBeUndefined();
+    const meals = kitchen(/free meals/i);
+    expect(flagsOf(meals.game).strike_palliatives).toBe('meals');
+    expect(flagsOf(meals.game).crisis_strikes).toBeUndefined();
+    const operators = kitchen(/let the operators pay/i);
+    expect(flagsOf(operators.game).port_settlement).toBe('wage_floor');
+    expect(flagsOf(operators.game).port_concession_extension).toBe(true);
+    expect(flagsOf(operators.game).crisis_strikes).toBeUndefined();
+    // the Treasury pays nothing for the operators' floor; the unions like it less, and it moves her toward the market
+    const paid = (t: ReturnType<typeof runRoute>) => t.steps.find(s => s.scene === 'p3-marco')!.changes.find(c => c.startsWith('FC:'));
+    expect(paid(operators)).toBeUndefined();
+    expect(paid(housing)).toBeDefined();
+    expect(operators.game.state.compass.ECON).toBe(housing.game.state.compass.ECON - 1);
+    const unions = (t: ReturnType<typeof runRoute>) => t.game.state.actors.unions!.loyalty;
+    expect(unions(operators)).toBeLessThan(unions(housing));
+  });
+
+  it('wage talks cost a day and no longer avert the strike alone', () => {
+    const talks = kitchen(/open wage talks/i);
+    expect(flagsOf(talks.game).port_talks).toBe(true);
+    expect(flagsOf(talks.game).crisis_strikes).toBe(true);
+  });
+
+  it('the levers carry an expiry the meter reads', () => {
+    const { game } = kitchen(/let the operators pay/i, {}, 3.1);
+    const f = flagsOf(game);
+    expect(typeof f.port_wage_floor_until).toBe('number');
+    const strikes = content.crises.find(c => c.id === 'strikes')!;
+    const held = crisisPressure(game.state, strikes);
+    f.port_wage_floor_until = game.state.turnIndex;
+    expect(crisisPressure(game.state, strikes)).toBeCloseTo(held + 4, 5);
+    const housing = kitchen(/temporary housing/i, {}, 3.1).game;
+    const before = crisisPressure(housing.state, strikes);
+    housing.state.flags.strike_palliatives_until = housing.state.turnIndex;
+    expect(crisisPressure(housing.state, strikes)).toBeCloseTo(before + 4, 5);
+  });
+
+  it('the sanitation works count for the port while they are selected and not held', () => {
+    const strikes = content.crises.find(c => c.id === 'strikes')!;
+    const { game } = at({ picks: { 'p1-great-project': [/housing and sanitation/i] } }, 2.3);
+    const selected = crisisPressure(game.state, strikes);
+    game.state.flags.project1_held = true;
+    syncProjectStates(game.state);
+    expect(crisisPressure(game.state, strikes)).toBeCloseTo(selected + 2, 5);
+  });
+
+  it('the strike scene remembers the kitchen, and force arrests Marco', () => {
+    const forced = runRoute({
+      until: 3.2, hear: /can't buy every strike off/i,
+      picks: { ...rail, 'p3-marco': [/here's what i can do now/i, /what's in the budget/i], 'p3-crisis-strikes': [/here is what we'll do/i, /reopen the port/i] },
+    });
+    expect(heardIn(forced, 'p3-crisis-strikes')).toMatch(/can't buy every strike off/i);
+    const f = flagsOf(forced.game);
+    expect(f.marco_arrested).toBe(true);
+    expect(f.strike_outcome).toBe(3);
+    expect(typeof f.strike_followup_due).toBe('number');
+    const decree = runRoute({ until: 3.2, picks: { ...rail, 'p3-marco': [/here's what i can do now/i, /what's in the budget/i], 'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i] } });
+    expect(Number(flagsOf(decree.game).strike_decree_due)).toBe(Number(flagsOf(decree.game).strike_followup_due) + 1);
+  });
+});
+
+describe('3.1 Lunch at the cathedral', () => {
+  const lunch = (visit: RegExp, kitchens: RegExp, extra: Route = {}) => at({
+    ...extra, hear: /since april the transfers|began your first speech/i,
+    picks: { 'party-communion-therecio': [/i'll give you my answers/i, visit, kitchens], ...extra.picks },
+  }, 3.1);
+
+  it('the Archbishop counts the first budget in plates', () => {
+    const none = lunch(/welcome as a pastor/i, /leave the request with caio/i);
+    expect(heardIn(none, 'party-communion-therecio')).toMatch(/have not been renewed/i);
+    const funded = lunch(/welcome as a pastor/i, /leave the request with caio/i, {
+      deals: growth, budget: { first: { health: 'regular' } }, picks: { 'term-mandate-health': [/transfer/i] },
+    });
+    expect(flagsOf(funded.game)['initiative.transfers']).toBe(true);
+    expect(heardIn(funded, 'party-communion-therecio')).toMatch(/reach the families again/i);
+  });
+
+  it('the visit and the kitchens move her on the religious axis in both directions', () => {
+    const quiet = lunch(/welcome as a pastor/i, /leave the request with caio/i).game;
+    expect(flagsOf(quiet).holy_visit).toBe('pastoral');
+    expect(flagsOf(quiet).communion_kitchens).toBeUndefined();
+    const state = lunch(/guest of the republic/i, /send the parishes to the municipal offices/i).game;
+    expect(flagsOf(state).holy_visit).toBe('state');
+    expect(flagsOf(state).communion_kitchens).toBe('offered');
+    expect(flagsOf(state).communion_kitchens_offered).toBe(true);
+    expect(state.state.compass.RELIG).toBe(quiet.state.compass.RELIG + 3);
+    expect(state.state.actors.fff!.loyalty).toBeLessThan(quiet.state.actors.fff!.loyalty);
+    const secular = lunch(/not during this term/i, /feeding people is the state's work/i).game;
+    expect(flagsOf(secular).holy_visit).toBe('declined');
+    expect(flagsOf(secular).communion_kitchens).toBe('state');
+    expect(secular.state.compass.RELIG).toBe(quiet.state.compass.RELIG - 2);
+    expect(secular.state.compass.ECON).toBe(quiet.state.compass.ECON + 1);
+  });
+
+  it('is optional and can be left unplayed', () => {
+    const skipped = at({ skip: ['party-communion-therecio'] }, 3.1);
+    expect(skipped.played).not.toContain('party-communion-therecio');
+    expect(flagsOf(skipped.game).holy_visit).toBeUndefined();
+  });
+});
+
+describe('3.1 First results, said by the people who live with them', () => {
+  it('the nurse, the teacher and the student speak; the ministers do not speak for them', () => {
+    const trace = at({
+      deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' } }, hear: /./,
+      budget: { first: { health: 'regular', education: 'high' } },
+      picks: {
+        'p1-education-briefing': [/stay if you can/i],
+        'term-mandate-health': [/charge at the door/i, /additional clinics/i],
+        'term-mandate-education': [/keep it free/i, /expand basic education/i, /research and higher education/i],
+      },
+    }, 3.1);
+    const heard = trace.steps.find(s => s.scene === 'term-results')!.heard.join('\n');
+    expect(heard).toMatch(/Nurse from a Sugar Bay clinic: .*morning rota/);
+    expect(heard).toMatch(/Nurse from a Sugar Bay clinic: .*charge at the door/);
+    expect(heard).toMatch(/Teacher posted to Ibira: /);
+    expect(heard).toMatch(/The student from Mognagna: You asked our class to stay/);
+    expect(heard).not.toMatch(/Owin Dara: |Helena Kaval: /);
+  });
+});
+
+describe('3.1 Who builds it, and the sites', () => {
+  it('the mine follows the scene: the Zharani partner is a turn faster, the Arennian firm a turn slower', () => {
+    const due = (contractor: number) => {
+      const s = createState(content.world);
+      s.turnIndex = 8;
+      Object.assign(s.flags, { project1_awarded: 1, contractor });
+      recordTermDecision(s, 'term-award-1-1');
+      return Number(s.flags.project1_due) - 8;
+    };
+    expect(due(3)).toBe(2);
+    expect(due(1)).toBe(2);
+    expect(due(2)).toBe(4);
+  });
+
+  it('consulting the communities first is remembered, and each Tauá stance is on its own course', () => {
+    const taua = (label: RegExp) => at({ picks: { 'p1-great-project': [/rare earths/i], 'p2-site-taua': [/let's decide how to proceed/i, label] } }, 3.1).game;
+    const consult = taua(/conduct formal consultation/i);
+    const forced = taua(/prioritize the existing schedule/i);
+    expect(flagsOf(consult).taua_consulted).toBe(true);
+    expect(flagsOf(forced).taua_forced).toBe(true);
+    expect(consult.state.compass.STRUCT).toBe(forced.state.compass.STRUCT - 2);
+    expect(Number(flagsOf(forced).path_harden)).toBe(Number(flagsOf(consult).path_harden ?? 0) + 1);
+  });
+
+  it('paying the old prices is a rule bent, heard in one thought', () => {
+    const pay = at({ picks: { 'p1-great-project': [/housing and sanitation/i], 'p2-contractor': [/hear the options/i, /pay their prices/i] } }, 3.1).game;
+    const fair = at({ picks: { 'p1-great-project': [/housing and sanitation/i], 'p2-contractor': [/hear the options/i, /renegotiate/i] } }, 3.1).game;
+    expect(Number(flagsOf(pay).path_corrupt)).toBe(Number(flagsOf(fair).path_corrupt ?? 0) + 1);
+    expect(Number(flagsOf(pay).voice)).toBe(Number(flagsOf(fair).voice ?? 0) + 1);
   });
 });

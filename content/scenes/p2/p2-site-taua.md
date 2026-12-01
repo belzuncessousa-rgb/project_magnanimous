@@ -12,7 +12,7 @@ turn: 1
 scheduled: true
 ---
 
-⚙️ Staged rare-earth site encounter. Consultation, land rights and environmental safeguards distinct; no guarantee of legal permission by presidential instruction. Preserve taua_consulted, taua_forced, seen_site_visit. Exact costs/delay/consent rules provisional; potential project benefits depend on later choices and conditions.
+⚙️ Staged rare-earth site encounter. Consultation, land rights and environmental safeguards distinct; no guarantee of legal permission by presidential instruction. Exact costs/delay/consent rules provisional; potential project benefits depend on later choices and conditions. Iracema Tuyú speaks for the Ibira Peoples' Council and wants the communities heard before anything is fixed; Marne wants a timetable. Earlier decision answered for: the priority given to the mine at 1.3, and the builder chosen this turn. Three stances, each with its own flag: consult first (`taua_consulted`), prepare in parallel (`taua_parallel_review`), keep the schedule (`taua_forced`). Who answers for each: Tuyú on the signature page at 3.3 (`term-award-1-1`, which opens differently on each stance and offers a different order: the survey road and landing after consultation, the cleared yard after the parallel review, the full yard after forcing it); the Red Tree variant of the incident at 4.1 (`p3-project-incident`); the second scope at 6.1 (`region-taua-second-scope`). Compass: consulting first -1 STRUCT, keeping the schedule over objections +1 STRUCT. Course: consulting at the cost of the timetable is a line held; keeping the schedule is an outcome forced.
 
 ## arrival
 
@@ -108,14 +108,14 @@ Tuyú nods.
 
 ## decision
 
-1. **"Conduct formal consultation before irreversible development proceeds."**
+1. **"Conduct formal consultation before irreversible development proceeds."** `[flag: taua_consulted = true]` `[-1 STRUCT]` `[flag: path_hold += 1]`
    ↳ Tuyú inclines her head.
    ↳ > **Iracema Tuyú:** "I'll arrange discussions with the communities."
    ↳ > **Tobias Marne:** "We'll revise the timetable to account for that."
 2. **"Continue authorized preparatory work while negotiating safeguards and benefits."** `[flag: taua_parallel_review = true]`
    ↳ > **Tobias Marne:** "I'll have the team distinguish the activities that can proceed from those that need further decisions."
    ↳ > **Iracema Tuyú:** "I would like those distinctions to be clear to the communities as well."
-3. **"Prioritize the existing schedule. Resolve objections through the required procedures."** `[flag: taua_forced = true]`
+3. **"Prioritize the existing schedule. Resolve objections through the required procedures."** `[flag: taua_forced = true]` `[+1 STRUCT]` `[flag: path_harden += 1]`
    ↳ Tuyú looks at you for a moment.
    ↳ > **Iracema Tuyú:** "Then I hope those procedures give the communities a real opportunity to be heard."
    ↳ Marne closes his folder.

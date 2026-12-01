@@ -24,6 +24,8 @@ export const COURSE_TUNING = {
    * with 4 today every route without the compact or the sanitation works strikes at 4.3 with no scene to settle it.
    */
   leverTurns: 99,
+  /** the strike decree is legal for ninety days: turns until the Senate must take it up */
+  decreeTurns: 2,
 };
 
 const n = (value: unknown): number => (typeof value === 'number' ? value : value === true ? 1 : 0);
@@ -140,6 +142,12 @@ export function finishCourseEncounter(state: GameState, id: string): void {
   if (id === 'p3-marco') {
     if (f.strike_palliatives && f.strike_palliatives_until === undefined) f.strike_palliatives_until = state.turnIndex + COURSE_TUNING.leverTurns;
     if (f.port_settlement === 'wage_floor' && f.port_wage_floor_until === undefined) f.port_wage_floor_until = state.turnIndex + COURSE_TUNING.leverTurns;
+  }
+  if (id === 'p3-crisis-strikes') {
+    // the strike's middle and end are played at the port table (chapter 4 and later): the turn it can open, and the
+    // turn the ninety-day decree runs out (labour dossier)
+    f.strike_followup_due = state.turnIndex + 1;
+    if (f.strike_outcome === 2) f.strike_decree_due = state.turnIndex + COURSE_TUNING.decreeTurns;
   }
   syncProjectStates(state);
   updateCourse(state);
