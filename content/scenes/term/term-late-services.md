@@ -5,7 +5,7 @@ kind: briefing
 location: mognagna
 required: false
 scheduled: true
-when: "flag.first_budget_signed"
+when: "flag.first_budget_signed || (!flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum'))"
 background: president-office
 portraits: [dara, kaval]
 chapter: 7
@@ -13,7 +13,7 @@ turn: 2
 ---
 
 ⚙️ The last service run of the term, widened to every government (pacing and education dossiers; draft 2 D "6.2" for the curriculum section). Owin Dara reports what Health and the transfers actually reached; then Education reports. A government that funded nothing hears what the inherited services managed and who waited. Dara wants the record published with its gaps; Helena Kaval wants her posts filled and her classroom kept free of pulpits and parties. Three threads, as sections of one meeting: the service record (always), Kaval's letter (when she brought one at 5.2 and the promise to restore her budget was not kept: she leaves, `kaval_resigned`), and the curriculum question (when a church or a party was given a line in the timetable and nobody has answered Kaval yet). Tone: a minister reading a list; the feeling is in what is missing from it.
-⚙️ Earlier decisions answered for: the programmes funded at the three green cases (`initiative.transfers`, `initiative.public_health`, `initiative.basic_education`, `initiative.higher_ed`), who pays for the services (`control.health`, `control.education`), Kaval's unsent letter at 5.2 (`kaval_letter == 'held'`, `education_restore_promise`), Pastor Baal's family hour at 6.2 (`faith_concession == 'curriculum'`) and the National Front's history syllabus (`nf_pact == 'curriculum'`). The curriculum section plays here only if it was not already answered in Kaval's 6.2 sitting (`curriculum_answer` unset, `kaval_resigned` unset). Later: `late_service_public` / `late_service_followup` are one claim at the campaign (8.2) and one epilogue line; `kaval_resigned` puts an acting minister in every later Education line; `curriculum_answer` is read by the epilogue and by Pastor Muul at 8.2.
+⚙️ Earlier decisions answered for: the programmes funded at the three green cases (`initiative.transfers`, `initiative.public_health`, `initiative.basic_education`, `initiative.higher_ed`), who pays for the services (`control.health`, `control.education`), Kaval's unsent letter at 5.2 (`kaval_letter == 'held'`, `education_restore_promise`), Pastor Baal's family hour at 6.2 (`faith_concession == 'curriculum'`) and the National Front's history syllabus (`nf_pact == 'curriculum'`). The curriculum section is one section written in two hosts, `term-mandate-education-late` (6.2) and this scene: it plays in whichever comes first after the ask and never twice (the first answer writes `curriculum_answer` and hides the second; `kaval_resigned` hides both). The scene's gate also opens for the pending question alone. Keep the two copies in step: same options, same flags (`curriculum_answer` = voluntary / withdrawn / kept; withdrawn writes `faith_concession = withdrawn` or `nf_pact = false` with `nf_channel = declined`; kept is `kaval_resigned`). The voluntary hour is offered only for the family hour. Later: `late_service_public` / `late_service_followup` are one claim at the campaign (8.2) and one epilogue line; `kaval_resigned` puts an acting minister in every later Education line; `curriculum_answer` is read by the epilogue and by Pastor Muul at 8.2.
 
 ## opening
 
@@ -41,7 +41,7 @@ turn: 2
 
 `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && !(flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high'))]` `→ letter`
 
-`[if: !flag.kaval_resigned && !flag.curriculum_answer && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')]` `→ curriculum`
+`[if: !flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')]` `→ curriculum`
 
 → record
 
@@ -66,11 +66,11 @@ turn: 2
 
 > **Helena Kaval:** "Withdraw it, or accept my resignation. I would prefer the first."
 
-1. **"A voluntary hour, outside class time, in rooms the ministry does not run."** `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `→ record`
+1. **"A voluntary hour, outside class time. The schools lend the room and nothing else."** `[show if: flag.faith_concession == 'curriculum']` `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `[fff opinion -1]`
    ↳ > **Helena Kaval:** "I can accept that. I will stay."
-2. **"Withdraw it. I'll tell them myself."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +1]` `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` `[nf opinion -2]` `[-1 IDEN]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]`
+2. **"You're right. I withdraw it. I'll tell them myself."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +2]` `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` `[-1 IDEN]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]`
    ↳ > **Helena Kaval:** "Thank you. They will say you broke your word."
-3. **"It stays as agreed."** `[flag: curriculum_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[if: flag.faith_concession == 'curriculum']` `[+1 RELIG]` `[if: flag.faith_concession != 'curriculum']` `[+1 IDEN]`
+3. **"It stays as agreed."** `[flag: curriculum_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion +1]` `[if: flag.faith_concession != 'curriculum']` `[+1 IDEN]` `[if: flag.faith_concession == 'curriculum']` `[+1 RELIG]` `[fff opinion +1]`
    ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the hour is worth a ministry."
 
 → record

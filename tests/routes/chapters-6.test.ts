@@ -537,7 +537,7 @@ describe('6.1: the files come due', () => {
     expect(curated.f.files_outcome).toBe('curated');
     expect(curated.f.curated_release).toBe(true);
     expect(curated.f.corruption).toBe(1);
-    const writers = content.scenes.filter(s => JSON.stringify(s).includes('"curated"') && s.id !== 'term-files-reckoning').map(s => s.id);
+    const writers = content.scenes.filter(s => JSON.stringify(s).includes('"value":"curated"') && s.id !== 'term-files-reckoning').map(s => s.id);
     expect(writers).toEqual([]);
   });
 
@@ -812,7 +812,8 @@ describe('6.2: the ratings review, Baal and Kaval', () => {
     game.state.chapter = 7; game.state.turn = 2;
     expect(offered(game, 'term-late-services')).toBe(true);
     const services = play(game, 'term-late-services', [/i withdraw it/i]);
-    expect(services.beats).toEqual(['curriculum']);
+    // 7.2 is widened to every government (draft 2 D, 7.2): Dara's record follows the section
+    expect(services.beats).toEqual(['curriculum', 'record']);
     expect(game.state.flags.curriculum_answer).toBe('withdrawn');
     expect(game.state.flags.faith_concession).toBe('withdrawn');
     expect(game.state.flags.kaval_resigned).toBeUndefined();

@@ -4,13 +4,13 @@ title: "Helena Kaval — Final instructions"
 kind: briefing
 location: capital
 required: false
-when: "chapter >= 5 && ((flag.mandate_open.education && (flag.midterm_budget_signed || done.term-final-allocation)) || (chapter >= 6 && !flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')))"
+when: "chapter >= 5 && ((flag.mandate_open.education && (flag.midterm_budget_signed || done.term-final-allocation)) || (chapter == 6 && !flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')))"
 background: president-office
 portraits: [kaval]
 ---
 
 ⚙️ Kaval's curriculum section (religion dossier N5 and review 1; nationalism review; merged plan 6.2, draft 2 D). One section, written in two hosts: `term-mandate-education-late` and `term-late-services`. It plays in whichever of the two comes first after somebody was promised the curriculum (Pastor Baal's family hour, `faith_concession == 'curriculum'`, or the National Front's history syllabus, `nf_pact == 'curriculum'`), and never twice: the first trigger writes `curriculum_answer` and hides the second. Helena Kaval's red line is a church or a party writing what children are taught. She asks Lara to withdraw it or accept her resignation. Tone: a minister who has prepared this sentence and says it without heat. Decision: `curriculum_answer` = voluntary / withdrawn / kept. Kept is the only road to `kaval_resigned`; from then on every scene has an acting Education minister (src/game/acting.ts), and this sitting ends without instructions. Withdrawing costs the one who was promised: Baal goes cold (`faith_concession = withdrawn`), or the Front's pact is void (`nf_pact = false`, `nf_channel = declined`). The voluntary hour outside class time is offered only for the family hour. Who answers later: Daur at 6.3 (`party-nf-terms` reads `curriculum_answer`), the Front's endorsement at 8.1, the schools line of the epilogue. Compass: keeping a church's hour +1 RELIG; withdrawing it -1 RELIG (the Front's syllabus moved IDEN when it was promised, in `party-nf-terms`). Keep the two copies of this section in step.
-⚙️ In this host the gate is widened: the sitting also opens, in chapter 6 or later, when the curriculum was promised and the signed total leaves Kaval no room for a programme (the basic-schooling face: the section alone, then the sitting ends).
+⚙️ In this host the gate is widened: the sitting also opens, in chapter 6 only (from chapter 7 the question waits for `term-late-services` at 7.2, unless an ordinary sitting comes first), when the curriculum was promised and the signed total leaves Kaval no room for a programme (the basic-schooling face: the section alone, then the sitting ends).
 
 ## opening
 

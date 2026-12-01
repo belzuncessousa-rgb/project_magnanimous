@@ -856,8 +856,20 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     expect(turn.scenes).toContain('personal-marco-kitchen');
     const played = fixture(7, 1, {}, g => { g.state.completedScenes.push('p3-marco', 'personal-marco-kitchen'); });
     expect(available(played)).not.toContain('personal-marco-kitchen');
-    const missed = fixture(7, 1, {}, g => { g.state.completedScenes.push('p3-marco'); });
+    // only on that route (draft 2 D, 6.3: "when Celia has died, personal-marco-kitchen plays at 7.1")
+    const missed = fixture(7, 1, { celia_died: true }, g => { g.state.completedScenes.push('p3-marco'); });
     expect(available(missed)).toContain('personal-marco-kitchen');
+    const skipped = fixture(7, 1, {}, g => { g.state.completedScenes.push('p3-marco'); });
+    expect(available(skipped)).not.toContain('personal-marco-kitchen');
+  });
+
+  it('after Salgado has resigned the Justice lines of the last page are the acting minister\'s', () => {
+    for (const ending of ['removed', 'resigned']) {
+      const game = fixture(8, 3, { term_ending: ending, salgado_resigned: true, celia_priority_decision: 3 });
+      const { heard } = play(game, 'term-epilogue', [], /^(Renata Salgado|Acting Justice Minister):/);
+      expect(heard).toHaveLength(2);
+      expect(heard.every(line => line.startsWith('Acting Justice Minister:'))).toBe(true);
+    }
   });
 
   it('the death notice and the Strait bulletin carry only what was already public', () => {
