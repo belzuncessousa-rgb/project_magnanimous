@@ -7,9 +7,11 @@ required: false
 when: "flag.promised_tabernacle_visit && flag.tabernacle_visit_status == 1"
 background: president-office
 portraits: []
-chapter: 4
-turn: 3
+chapter: 5
+turn: 1
 ---
+
+⚙️ The second Sunday (religion dossier): the visit postponed at 4.3 is offered once more, in February. Same hall, same pastor. Postponing again is the end of it: the pastor stops asking (`tabernacle_visit_status = 3`). Everything else is as in `party-tabernacle-visit`.
 
 ## opening
 
@@ -20,7 +22,7 @@ Pastor Ezequiel has sent a new service time. The service is due to begin in a fe
 He takes a seat near the back. People continue talking while the last chairs are moved into place.
 
 1. **"I'll stay for the service."** `-> service`
-2. **"I can't stay today. I'll come another Sunday."** `[flag: tabernacle_visit_status = 1]` `-> reschedule`
+2. **"I can't stay today. I'll come another Sunday."** `[flag: tabernacle_visit_status = 3]` `[flag: promised_tabernacle_visit = false]` `[celia loyalty -1]` `-> reschedule`
 3. **"I've changed my mind. Please tell my mother I won't attend."** `[flag: tabernacle_visit_status = 3]` `[flag: promised_tabernacle_visit = false]` `-> withdraw`
 
 ## service
@@ -34,7 +36,9 @@ The service begins when the volunteer returns from the hall and closes the door.
 
 ## reschedule
 
-> **Pastor Ezequiel:** "Of course. I'll check which Sunday is convenient."
+> **Pastor Ezequiel:** "Of course."
+
+He does not offer another date.
 
 -> end
 

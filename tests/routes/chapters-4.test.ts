@@ -90,6 +90,7 @@ const allWalks = () => (walks ??= SEEDS.map(seed => randomWalk(seed, 4, game => 
 const SKELETONS: Record<string, string[]> = {
   '4.1': ['p2-reform-push', 'term-pec-draft', 'term-pec-vote', 'institution-defense-report', 'p3-project-incident', 'institution-kesht-referral'],
   '4.2': ['p3-tax-reform', 'power-pryce-return', 'diplomacy-veldmoor-academy', 'region-ibicui-port-gate', 'p3-celia-ill', 'party-fff-centre'],
+  '4.3': ['p3-year-end', 'power-sadrah-port', 'institution-tax-notice', 'term-bench-after-avros', 'party-tabernacle-visit', 'region-tapira-trial'],
 };
 
 describe('Chapter 4: every branch reaches an exit', () => {
@@ -734,5 +735,328 @@ describe('4.2 The room at the community centre', () => {
     expect(flagsOf(game).communion_service_decision).toBe(1);
     expect(game.state.compass.RELIG).toBe(relig + 1);
     expect(game.state.actors.fff!.loyalty).toBe(fff - 2);
+  });
+});
+
+describe('4.3 The quiet evening', () => {
+  const evening = (flags: Record<string, unknown>, prefs: RegExp[]) => {
+    const game = startOf('4.3');
+    Object.assign(flagsOf(game), { contractor: 0, port_appointed: 'merit', term_districts: undefined, amendments: 0, corruption: 0, lara_benefit: 0, lara_course: 'open', bench_debt: undefined, ...flags });
+    return { game, r: play(game, 'p3-year-end', prefs) };
+  };
+
+  it('the firm writes only to a president someone has reason to thank', () => {
+    const clean = evening({}, [/read it to me/i]);
+    expect(clean.r.heard).not.toMatch(/From your old firm/);
+    expect(flagsOf(clean.game).lara_offer).toBeUndefined();
+    const owed = evening({ contractor: 1 }, []);
+    expect(owed.r.heard).toMatch(/From your old firm/);
+    // the first answer declines and nothing more
+    expect(flagsOf(owed.game).lara_offer).toBe('declined');
+    expect(Number(flagsOf(owed.game).lara_benefit ?? 0)).toBe(0);
+  });
+
+  it('the letter comes before the reading, so Amanda reads the answer', () => {
+    const { game, r } = evening({ corruption: 1, personal_balance: 6, path_hold: 0, path_harden: 0, path_corrupt: 0 }, [/the firm may accept/i, /read it to me/i, /keep writing everything/i]);
+    const f = flagsOf(game);
+    expect(f.lara_offer).toBe('accepted');
+    expect(f.lara_benefit).toBe(2);
+    expect(f.personal_balance).toBe(16);
+    expect(r.heard.indexOf('From your old firm')).toBeLessThan(r.heard.indexOf("Do you want to hear what I've written down"));
+    expect(r.heard).toMatch(/You've made a lot of arrangements/);
+    expect(r.heard).toMatch(/The last one is tonight's/);
+    expect(f.amanda_reading).toBe('corrupt');
+    expect(f.amanda_record).toBe('full');
+    // and the course follows as soon as the scene ends: her own gain weighs double
+    expect(f.lara_course).toBe('corrupt');
+  });
+
+  it('sending the letter to Justice is a line held; paying for the care is a smaller gain of her own', () => {
+    const reported = evening({ amendments: 2 }, [/send the letter to justice/i]);
+    expect(flagsOf(reported.game).lara_offer).toBe('reported');
+    const care = evening({ amendments: 2 }, [/pay for my mother's care/i]);
+    expect(flagsOf(care.game).lara_offer).toBe('care');
+    expect(flagsOf(care.game).lara_benefit).toBe(1);
+    expect(flagsOf(care.game).celia_private_care_paid).toBe(true);
+  });
+
+  it('Amanda says which course she sees', () => {
+    expect(evening({ lara_course: 'hold' }, [/read it to me/i]).r.heard).toMatch(/You've said no more often than yes/);
+    expect(evening({ lara_course: 'harden' }, [/read it to me/i]).r.heard).toMatch(/stopped asking me what I think/);
+    expect(evening({ lara_course: 'corrupt' }, [/read it to me/i]).r.heard).toMatch(/a lot of arrangements/);
+    const open = evening({ lara_course: 'open', promised_no_hunger: true }, [/read it to me/i, /some things don't need to be in it/i]);
+    expect(open.r.heard).toMatch(/I can't give you a total yet/);
+    expect(open.r.heard).toMatch(/Nobody in Mognagna will go hungry/);
+    expect(flagsOf(open.game).amanda_record).toBe('partial');
+    const asked = evening({ lara_course: 'hold' }, [/read it to me/i, /why do you keep it/i]);
+    expect(asked.r.heard).toMatch(/It protects you/);
+    expect(flagsOf(asked.game).amanda_record).toBe('asked');
+    // not asking leaves the notebook as it is
+    expect(flagsOf(evening({}, []).game).amanda_record).toBeUndefined();
+  });
+
+  it('Mertens says the benches will collect', () => {
+    expect(evening({ 'bench_debt.any': true }, []).r.heard).toMatch(/They will collect before the final allocation/);
+  });
+});
+
+describe('4.3 Zharan\'s berth', () => {
+  it('needs the meeting of 3.1, and Sadrah has read what was said to Pryce', () => {
+    const game = startOf('4.3');
+    expect(available(game, 'power-sadrah-port')).toBe(true);
+    expect(available(startOf('4.2'), 'power-sadrah-port')).toBe(false);
+    expect(available(startOf('4.3', { skip: ['p2-sadrah'] }), 'power-sadrah-port')).toBe(false);
+    for (const [position, line] of [['concede', /Partners of the Federation also need ports/], ['refuse', /went home with nothing/], ['bargain', /We admire a good trade/]] as const) {
+      const g = startOf('4.3');
+      flagsOf(g).pryce_position = position;
+      expect(play(g, 'power-sadrah-port').heard, position).toMatch(line);
+    }
+  });
+
+  it('one answer on the port: a berth, a thirty-year lease, or not this year', () => {
+    const berth = startOf('4.3');
+    const epi = berth.state.resources.EPI, compass = { ...berth.state.compass };
+    const b = play(berth, 'power-sadrah-port', [/and the port/i, /one berth, on commercial terms/i]);
+    expect(b.heard).toMatch(/Celeste Aroun: Thirty years is six presidents/);
+    expect(flagsOf(berth).zharan_port).toBe('berth');
+    expect(berth.state.resources.EPI).toBe(epi - 1);
+    expect(berth.state.compass).toEqual(compass);
+    const lease = startOf('4.3');
+    const fc = lease.state.resources.FC;
+    play(lease, 'power-sadrah-port', [/and the port/i, /thirty years, the eastern terminal/i]);
+    expect(flagsOf(lease).zharan_port).toBe('lease');
+    expect(lease.state.resources.FC).toBeCloseTo(fc + 25, 5);
+    expect(lease.state.compass.IDEN).toBe(compass.IDEN - 1);
+    expect(lease.state.compass.ECON).toBe(compass.ECON - 1);
+    const refused = startOf('4.3');
+    play(refused, 'power-sadrah-port', [/and the port/i, /not for lease/i]);
+    expect(flagsOf(refused).zharan_port).toBe('refused');
+    expect(refused.state.compass.IDEN).toBe(compass.IDEN + 1);
+  });
+
+  it('Zharan leans on Tarev; the stance belongs to whoever was asked first', () => {
+    const game = startOf('4.3');
+    Object.assign(flagsOf(game), { tarev_stance: undefined, 'security_coop.federation': undefined });
+    const capacity = game.state.actors.cartels!.base.capacity;
+    play(game, 'power-sadrah-port', [/the river first/i, /ask chairman morav/i]);
+    expect(flagsOf(game)['security_coop.zharan']).toBe('full');
+    expect(flagsOf(game).tarev_stance).toBe('zharan');
+    expect(game.state.actors.cartels!.base.capacity).toBeCloseTo(capacity - 3, 5);
+    const second = startOf('4.3');
+    Object.assign(flagsOf(second), { tarev_stance: 'federation', 'security_coop.federation': 'full' });
+    play(second, 'power-sadrah-port', [/the river first/i, /ask chairman morav/i]);
+    expect(flagsOf(second).tarev_stance).toBe('federation');
+  });
+
+  it('"limited with both" lives here, after the Federation was taken and with the shielding programme funded', () => {
+    const none = startOf('4.3');
+    Object.assign(flagsOf(none), { 'security_coop.federation': undefined, 'initiative.foreign_shielding': true });
+    expect(play(none, 'power-sadrah-port', [/the river first/i]).offered.join(' | ')).not.toMatch(/limited terms, with you and with the federation/i);
+    const both = startOf('4.3');
+    Object.assign(flagsOf(both), { 'security_coop.federation': 'full', 'initiative.foreign_shielding': true });
+    play(both, 'power-sadrah-port', [/the river first/i, /limited terms, with you and with the federation/i]);
+    expect(flagsOf(both)['security_coop.zharan']).toBe('limited');
+    expect(flagsOf(both)['security_coop.federation']).toBe('limited');
+  });
+
+  it('the technology is offered once in the term: not after the Federation\'s package or the Academy', () => {
+    const taken = startOf('4.3');
+    Object.assign(flagsOf(taken), { tech_partner: 'federation' });
+    expect(play(taken, 'power-sadrah-port').offered.join(' | ')).not.toMatch(/the technology/i);
+    const game = startOf('4.3');
+    Object.assign(flagsOf(game), { tech_partner: undefined, 'initiative.higher_ed': false, strawberry_research: false });
+    const fc = game.state.resources.FC;
+    play(game, 'power-sadrah-port', [/the technology/i, /take the package, and the depot/i]);
+    expect(flagsOf(game).tech_partner).toBe('zharan');
+    expect(game.state.resources.FC).toBeCloseTo(fc - 6, 5);
+  });
+
+  it('unplayed, it is a refusal he was never given the chance to hear', () => {
+    const game = startOf('5.1', { skip: ['power-sadrah-port'] });
+    expect(flagsOf(game).zharan_port).toBe('refused');
+    expect(flagsOf(game).zharan_port_unanswered).toBe(true);
+    const played = startOf('5.1', { picks: { 'power-sadrah-port': [/and the port/i, /thirty years/i] } });
+    expect(flagsOf(played).zharan_port).toBe('lease');
+    expect(flagsOf(played).zharan_port_unanswered).toBeUndefined();
+  });
+});
+
+describe('4.3 After the reform', () => {
+  const reform = (direction: RegExp, extra: Route = {}) => startOf('4.3', { ...extra, deals: { tax_reform: { opp: 'small', pm: 'favours' }, ...extra.deals }, picks: { 'p3-tax-reform': [/here's what we'll propose/i, direction], ...extra.picks } });
+
+  it('after higher taxes Lucia Brandt brings the order book', () => {
+    const game = reform(/higher taxes on high incomes/i);
+    expect(flagsOf(game).tax_reformed).toBe(1);
+    const econ = game.state.compass.ECON, business = game.state.actors.business!.loyalty;
+    const r = play(game, 'institution-tax-notice', [/district offices/i, /five-year rule/i]);
+    expect(r.heard).toMatch(/Lucia Brandt: Madam President\. This is my members' order book/);
+    expect(r.heard).not.toMatch(/procurement and payroll/i);
+    expect(flagsOf(game).business_pact).toBe(true);
+    expect(game.state.compass.ECON).toBe(econ - 1);
+    expect(game.state.actors.business!.loyalty).toBeGreaterThan(business);
+  });
+
+  it('the state bank can lend where they will not, unless it was sold', () => {
+    const game = reform(/higher taxes on high incomes/i);
+    const fc = game.state.resources.FC, econ = game.state.compass.ECON;
+    play(game, 'institution-tax-notice', [/district offices/i, /development bank will lend/i]);
+    expect(flagsOf(game).public_credit).toBe(true);
+    expect(game.state.resources.FC).toBeCloseTo(fc - 15, 5);
+    expect(game.state.compass.ECON).toBe(econ + 1);
+    const sold = reform(/higher taxes on high incomes/i);
+    flagsOf(sold).bank_sold = true;
+    expect(play(sold, 'institution-tax-notice').offered.join(' | ')).not.toMatch(/development bank will lend/i);
+    expect(flagsOf(sold).confidence_ignored).toBe(true);
+  });
+
+  it('after lower taxes it is the gap, and the order book stays shut', () => {
+    const game = reform(/lower and simpler/i);
+    expect(flagsOf(game).tax_reformed).toBe(2);
+    const r = play(game, 'institution-tax-notice', [/district offices/i, /leave the state as it is/i, /sell nothing/i]);
+    expect(r.heard).toMatch(/procurement and payroll/i);
+    expect(r.heard).not.toMatch(/order book/);
+  });
+
+  it('with no reform the scene opens only when business has turned against the government', () => {
+    const game = reform(/no reform this year/i);
+    game.state.actors.business!.loyalty = -1;
+    expect(available(game, 'institution-tax-notice')).toBe(false);
+    game.state.actors.business!.loyalty = -4;
+    expect(available(game, 'institution-tax-notice')).toBe(true);
+    const r = play(game, 'institution-tax-notice');
+    expect(r.heard).toMatch(/Nothing has changed on the forms this year/);
+    expect(r.heard).toMatch(/order book/);
+    expect(flagsOf(game).confidence_ignored).toBe(true);
+    expect(flagsOf(game).tax_notice_action).toBeUndefined();
+  });
+});
+
+describe('The bench after Avros', () => {
+  const afterCase = (outcome: number, extra: Record<string, unknown> = {}) => {
+    const game = startOf('4.1');
+    Object.assign(flagsOf(game), { crisis_avros: true, avros_outcome: outcome, ...extra });
+    return game;
+  };
+
+  it('floats: it is required the turn after the case broke, from 4.1 to 7.1', () => {
+    const game = startOf('4.1');
+    expect(available(game, 'term-bench-after-avros')).toBe(false);
+    // the crisis scene is played this turn: the bench asks next turn
+    Object.assign(flagsOf(game), { crisis_avros: true });
+    play(game, 'p3-crisis-avros', [/here is the government's position/i, /takes no position/i]);
+    expect(flagsOf(game).avros_aftermath_due).toBe(game.state.turnIndex + 1);
+    expect(available(game, 'term-bench-after-avros')).toBe(false);
+    game.state.turnIndex += 1;
+    expect(available(game, 'term-bench-after-avros')).toBe(true);
+    expect(game.isRequired(game.scene('term-bench-after-avros')!)).toBe(true);
+    game.state.chapter = 7; game.state.turn = 2;
+    expect(available(game, 'term-bench-after-avros')).toBe(false);
+  });
+
+  it('immunity lifted: the bench chooses, or she backs the reformer, at a price with her own party', () => {
+    const statist = afterCase(1, { avros_charged: true });
+    const s = play(statist, 'term-bench-after-avros');
+    expect(s.heard).toMatch(/Pelan's chair is empty/);
+    expect(flagsOf(statist).bench_leader).toBe('statist');
+    const reformer = afterCase(1, { avros_charged: true });
+    const pm = reformer.state.actors.pm!.loyalty;
+    play(reformer, 'term-bench-after-avros', [/senator from ibira to have the chair/i]);
+    expect(flagsOf(reformer).bench_leader).toBe('reformer');
+    expect(reformer.state.actors.pm!.loyalty).toBe(pm - 2);
+  });
+
+  it('no position: Avros asks for his cousin\'s contract, and granting it is a rule bent', () => {
+    const refused = afterCase(2);
+    const r = play(refused, 'term-bench-after-avros');
+    expect(r.heard).toMatch(/My cousin's firm has the paving contract/);
+    expect(flagsOf(refused).bench_leader).toBe('avros');
+    expect(flagsOf(refused).shielded_avros).toBeUndefined();
+    const granted = afterCase(2);
+    const corruption = Number(flagsOf(granted).corruption ?? 0);
+    play(granted, 'term-bench-after-avros', [/review has other priorities/i]);
+    expect(flagsOf(granted).shielded_avros).toBe(true);
+    expect(Number(flagsOf(granted).corruption)).toBe(corruption + 1);
+  });
+
+  it('Kesht\'s file disciplines the bench only if she took it at 4.1', () => {
+    const without = afterCase(2);
+    expect(play(without, 'term-bench-after-avros').offered.join(' | ')).not.toMatch(/kesht has a file/i);
+    const withFile = afterCase(2, { kesht_avros_file: true });
+    const struct = withFile.state.compass.STRUCT;
+    play(withFile, 'term-bench-after-avros', [/kesht has a file/i]);
+    expect(flagsOf(withFile).bench_disciplined).toBe(true);
+    expect(withFile.state.compass.STRUCT).toBe(struct + 1);
+  });
+
+  it('a quiet resignation: the heir is confirmed, or the bench votes', () => {
+    const confirmed = afterCase(3, { salgado_resigned: true });
+    const c = play(confirmed, 'term-bench-after-avros');
+    expect(c.heard).toMatch(/Renata's office has an acting minister/);
+    expect(flagsOf(confirmed).bench_leader).toBe('statist');
+    const voted = afterCase(3, { salgado_resigned: true });
+    const struct = voted.state.compass.STRUCT;
+    play(voted, 'term-bench-after-avros', [/the bench should vote on its leader/i]);
+    expect(flagsOf(voted).bench_leader).toBe('reformer');
+    expect(voted.state.compass.STRUCT).toBe(struct - 1);
+  });
+});
+
+describe('4.3 The Tabernacle and the trial plot', () => {
+  it('the visit plays at 4.3 for a president who promised it, and the second Sunday at 5.1 is the last', () => {
+    const promise = { picks: { 'p3-celia-ill': [/make time for me to go/i, /how are you feeling/i, /what will she need/i, /leave the arrangements with you/i, /spend a little longer/i, /i'll come\. put me at the back/i] } };
+    expect(available(startOf('4.2', promise), 'party-tabernacle-visit')).toBe(false);
+    const game = startOf('4.3', promise);
+    expect(flagsOf(game).promised_tabernacle_visit).toBe(true);
+    expect(available(game, 'party-tabernacle-visit')).toBe(true);
+    const relig = game.state.compass.RELIG;
+    play(game, 'party-tabernacle-visit', [/i'll stay for the service/i, /say a few words from the front/i]);
+    expect(flagsOf(game).tabernacle_visit_status).toBe(2);
+    expect(flagsOf(game).tabernacle_spoke).toBe(true);
+    expect(game.state.compass.RELIG).toBe(relig + 1);
+    const later = runRoute({ ...promise, until: 5.1, picks: { ...promise.picks, 'party-tabernacle-visit': [/another sunday/i], 'party-tabernacle-rescheduled': [/another sunday/i] } });
+    expect(playedAt(later, 'party-tabernacle-visit')).toBe('4.3');
+    expect(playedAt(later, 'party-tabernacle-rescheduled')).toBe('5.1');
+    expect(flagsOf(later.game).tabernacle_visit_status).toBe(3);
+    expect(flagsOf(later.game).promised_tabernacle_visit).toBe(false);
+  });
+
+  it('an invitation never taken up closes by itself', () => {
+    const state = startOf('5.1');
+    Object.assign(flagsOf(state), { promised_tabernacle_visit: true, tabernacle_visit_status: undefined });
+    chapterFourSkips(state.state);
+    expect(flagsOf(state).tabernacle_visit_status).toBeUndefined();
+    state.state.turn = 2;
+    chapterFourSkips(state.state);
+    expect(flagsOf(state).tabernacle_visit_status).toBe(3);
+  });
+
+  it('the trial plot is offered at 4.3 where the knowledge came from somewhere, and says where', () => {
+    const none = startOf('4.3');
+    Object.assign(flagsOf(none), { 'initiative.higher_ed': false, strawberry_research: false, planting_order: false, tech_partner: undefined, veldmoor_exchange: 'declined' });
+    expect(available(none, 'region-tapira-trial')).toBe(false);
+    flagsOf(none).tech_partner = 'federation';
+    expect(available(none, 'region-tapira-trial')).toBe(true);
+    expect(play(none, 'region-tapira-trial', [/keep the proposal at the cooperative/i]).heard).toMatch(/licensed from the partner's laboratory/);
+    expect(flagsOf(none).tapira_trial_held).toBe(true);
+    const veldmoor = startOf('4.3');
+    Object.assign(flagsOf(veldmoor), { veldmoor_exchange: 'accepted', tech_partner: undefined });
+    expect(play(veldmoor, 'region-tapira-trial').heard).toMatch(/researchers who went to Veldmoor wrote this protocol/);
+    expect(flagsOf(veldmoor)['vote.tapira_trial_plot']).toBeDefined();
+  });
+});
+
+describe('Chapter 4 marks the compass on every axis it was asked to', () => {
+  it('each of FORCE, RELIG, IDEN and STRUCT has choices in both directions in the chapter\'s scenes', () => {
+    const ids = new Set(Object.values(SKELETONS).flat());
+    const marks: Record<string, Set<string>> = {};
+    for (const scene of content.scenes.filter(s => ids.has(s.id))) {
+      for (const beat of scene.beats) for (const step of beat.steps) {
+        if (step.type !== 'choices') continue;
+        for (const choice of step.choices) for (const { effect } of choice.effects) {
+          if (effect.type === 'compass' && effect.delta !== 0) (marks[effect.axis] ??= new Set()).add(effect.delta > 0 ? '+' : '-');
+        }
+      }
+    }
+    for (const axis of ['FORCE', 'RELIG', 'IDEN', 'STRUCT', 'ECON', 'WELF']) expect([...(marks[axis] ?? [])].sort().join(''), axis).toBe('+-');
   });
 });
