@@ -200,7 +200,7 @@
     "id": "palace_incident",
     "scene": "term-palace-incident",
     "threshold": 1,
-    "when": "chapter >= 5 && flag.cartels_provoked && capacity.cartels >= 65 && opinion.cartels <= -3 && (approval < 48 || opinion.pm < 0)",
+    "when": "chapter >= 5 && (flag.cartel_war == true || flag.cartels_provoked) && capacity.cartels >= 60 && opinion.cartels <= -3 && (approval < 48 || opinion.pm < 0)",
     "pressure": [
       {
         "expr": "1",
@@ -213,7 +213,7 @@
     "id": "palace_incident_return",
     "scene": "term-palace-return",
     "threshold": 1,
-    "when": "chapter >= 6 && done.term-palace-incident && flag.cartels_provoked && capacity.cartels >= 65 && (approval < 48 || opinion.pm <= 2)",
+    "when": "chapter >= 6 && done.term-palace-incident && (flag.cartel_war == true || flag.cartels_provoked) && capacity.cartels >= 60 && (approval < 48 || opinion.pm <= 2)",
     "pressure": [
       {
         "expr": "1",
@@ -277,5 +277,313 @@
     ],
     "terminal": true,
     "continuation": true
+  },
+  {
+    "id": "cartel_war",
+    "scene": "term-cartel-war",
+    "threshold": 6,
+    "when": "chapter >= 5 && capacity.cartels >= 55 && !flag.cartel_dominance && (!flag.crisis_cartel_dominance || flag.dominance_retaken)",
+    "note": "Open war with the cartels (cartels-security.md; engine in src/game/security.ts). Computed each turn end from 5.1, not accumulated. Antagonising them while they are still strong fills it: public arrests (cartels_provoked) +3, an open operation at the security cabinet (cartel_strike) +3, the public watch of 1.1 +1, full cooperation with the Federation on the river +1, taking back a town after the cartels' order settled +2, refusing a toll already paid +2, their capacity above 50 and their opinion of the government. The patient path drains it: an expanded Defense total, the border staff, the courts turned on the cartels, informants still in use while Intelligence is funded, and the quiet line; an accommodation drains it most (that road leads to cartel_dominance instead). The gate on capacity (55) is what keeps the patient path out of it. Mutually exclusive with cartel_dominance. Deferred: Military Prowess as a term.",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-war-landings"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-war-post"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.cartels_provoked",
+        "weight": 3
+      },
+      {
+        "expr": "flag.cartel_strike",
+        "weight": 3
+      },
+      {
+        "expr": "flag.cartels_watch_loud",
+        "weight": 1
+      },
+      {
+        "expr": "flag.security_coop.federation == 'full'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.dominance_retaken",
+        "weight": 2
+      },
+      {
+        "expr": "flag.cartel_toll_refused",
+        "weight": 2
+      },
+      {
+        "expr": "capacity.cartels - 50",
+        "weight": 0.15
+      },
+      {
+        "expr": "-opinion.cartels",
+        "weight": 0.3
+      },
+      {
+        "expr": "flag.budget.defense == 'high'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.initiative.border_staff",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.initiative.judicial && flag.judicial_target != 2",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.informants == 2 && flag.budget.intelligence != 'cut'",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.cartel_line == 'quiet'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.cartel_accommodation",
+        "weight": -2
+      }
+    ]
+  },
+  {
+    "id": "cartel_dominance",
+    "scene": "term-cartel-dominance",
+    "threshold": 4,
+    "when": "chapter >= 5 && capacity.cartels >= 65 && !flag.cartel_dominance && (!flag.crisis_cartel_war || flag.cartel_war == 'truce')",
+    "note": "The cartels' order (cartels-security.md; the approved dominance package is in src/game/security.ts). Computed each turn end from 5.1, not accumulated. Leaving them alone while they are strong fills it: an accommodation (2.25 per degree: tacit calm 1, a deal 2), the softened pressure of 1.1, the line still on 'ignore' at chapter 5, informants left untouched, a toll paid on a project, a settler camp left to itself, their capacity above 70. An expanded Defense total, the courts, a protected road, the periphery post, police on the river and Ibira's own stability drain it. A president who ignored them and still dealt with the informants stays under it. Mutually exclusive with cartel_war (a truce in that war reopens this road).",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-order-boats"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-order-complaints"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.cartel_accommodation",
+        "weight": 2.25
+      },
+      {
+        "expr": "flag.cartels_softened",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.cartels_ignored",
+        "weight": 1
+      },
+      {
+        "expr": "flag.cartel_line == 'ignore'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.informants == 4",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.cartel_toll",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.ibira_camp == 'left'",
+        "weight": 0.5
+      },
+      {
+        "expr": "capacity.cartels - 70",
+        "weight": 0.2
+      },
+      {
+        "expr": "flag.budget.defense == 'high'",
+        "weight": -2
+      },
+      {
+        "expr": "flag.initiative.judicial && flag.judicial_target != 2",
+        "weight": -1
+      },
+      {
+        "expr": "flag.road_protected",
+        "weight": -1
+      },
+      {
+        "expr": "flag.periphery_security",
+        "weight": -1
+      },
+      {
+        "expr": "flag.ibira_river_service == 'policing'",
+        "weight": -0.5
+      },
+      {
+        "expr": "stability@ibira - 30",
+        "weight": -0.05
+      }
+    ]
+  },
+  {
+    "id": "nf_mobilization",
+    "scene": "term-nf-rally",
+    "threshold": 8,
+    "from_chapter": 5,
+    "note": "The National Front in the square, and the door to Tekoku's separatism (nationalism-identity.md N2 and review items 1 and 2; _MERGED-PROPOSAL.md section A). Computed each turn end from 5.1, not accumulated. Tekoku's grievance is money and autonomy: a constitution without revenue retention and without state authority (or no package at all) +2, either of them in force -3, a seat schedule that lowers Tekoku +1.5. Submission to the powers (submission_degree, written every turn by src/game/chapter-five.ts) 0.6 a degree, plus what the second debt decision and the river cooperation added; domestic bonds and repudiation take from it. Also: the Veldra name in force, a cold Mondrath, the open Strawberry sale, the heritage file held, a refused channel to Solano, the Front's opinion, Tekoku's approval. A technology hub in Tekoku and a pact with the Front drain it. Calibration: a quiet government that deferred to both powers and changed nothing for Tekoku stands at about three quarters of the threshold and reads both signals; one more grievance (a refused channel, a new creditor, the sale list, a seat schedule, the Veldra name) brings the square.",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-nf-banners"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-nf-square"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.constitution.finance != 'retention' && flag.constitution.authority != 'state'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.constitution.finance == 'retention' || flag.constitution.authority == 'state'",
+        "weight": -3
+      },
+      {
+        "expr": "flag.constitution.representation == 'population' || flag.constitution.representation == 'output'",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.submission_degree",
+        "weight": 0.6
+      },
+      {
+        "expr": "flag.debt_creditor == 'zharan' || flag.debt_creditor == 'federation'",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.fund_privatisation",
+        "weight": 1
+      },
+      {
+        "expr": "flag.security_coop.federation == 'full'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.security_coop.zharan == 'full'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.debt_bonds",
+        "weight": -1
+      },
+      {
+        "expr": "flag.debt_repudiated",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.veldra_name_effective",
+        "weight": 2
+      },
+      {
+        "expr": "relation.mondrath <= -5",
+        "weight": 1
+      },
+      {
+        "expr": "flag.strawberry_open && relation.mondrath > -5",
+        "weight": 1
+      },
+      {
+        "expr": "flag.tekoku_heritage == 'held'",
+        "weight": 0.5
+      },
+      {
+        "expr": "flag.nf_channel == 'refused'",
+        "weight": 1
+      },
+      {
+        "expr": "-opinion.nf",
+        "weight": 0.15
+      },
+      {
+        "expr": "20 - approval@tekoku",
+        "weight": 0.1
+      },
+      {
+        "expr": "flag.project.2 == 'awarded' || flag.project.2 == 'operating'",
+        "weight": -2
+      },
+      {
+        "expr": "flag.nf_pact",
+        "weight": -3
+      }
+    ]
+  },
+  {
+    "id": "faith_unrest",
+    "scene": "term-crisis-vigil",
+    "threshold": 7,
+    "from_chapter": 5,
+    "note": "The vigil (religion.md, stance model and N3). Computed each turn end from 5.1, not accumulated (the dossier asked for an accumulating meter; the counter behind it already accumulates). tabernacle_reach (src/game/chapter-five.ts) grows every chapter from chapter 3: by two where no basic schooling is funded, by nothing where it is, by one more when living conditions fell in Mognagna or Tapira. A state visit of the Holy Father +2 (the Republic chose a church), the donations clause passed +3 or watered +1.5, an Education total cut +3, the parish service operating +0.5, a declined endorsement +1, the Front's opinion. A concession or the bridge to Pastor Muul -2 each, basic schooling -1. Calibration: a president who ignores the churches, cuts Education and lets the south get poorer meets it by 6.2; one who funds basic schooling never does; the state visit alone brings it in chapter 7 unless something is given.",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-faith-halls"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-faith-vigils"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.tabernacle_reach",
+        "weight": 0.45
+      },
+      {
+        "expr": "flag.holy_visit == 'state'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.vote.church_donations == 'passed'",
+        "weight": 3
+      },
+      {
+        "expr": "flag.vote.church_donations == 'watered'",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.budget.education == 'cut'",
+        "weight": 3
+      },
+      {
+        "expr": "flag.communion_service_operating",
+        "weight": 0.5
+      },
+      {
+        "expr": "flag.fff_endorsement_declined",
+        "weight": 1
+      },
+      {
+        "expr": "-opinion.fff",
+        "weight": 0.3
+      },
+      {
+        "expr": "flag.faith_concession",
+        "weight": -2
+      },
+      {
+        "expr": "flag.muul_bridge",
+        "weight": -2
+      },
+      {
+        "expr": "flag.initiative.basic_education",
+        "weight": -1
+      }
+    ]
   }
 ]

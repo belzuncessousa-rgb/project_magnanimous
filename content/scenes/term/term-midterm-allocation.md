@@ -3,7 +3,7 @@ id: term-midterm-allocation
 title: "Green Case: Mid-Term Allocation"
 kind: briefing
 location: capital
-required: false
+required: true
 scheduled: true
 order: 1
 background: president-office
@@ -12,6 +12,7 @@ chapter: 5
 turn: 1
 ---
 
+⚙️ The Treasury sitting of the mid-term, part two: what we fund (merged plan 5.1; part one is `term-debt-second`, played just before with the same minister, so Fontes opens on what was decided there). Required: keeping the balance is the refusal route (`midterm_budget_reserved`, read at 6.2 and by the forecast). Earlier decisions answered for: the Senate's ceiling of 2.2, the benches that sold it (`bench_debt.*`, collected at 6.2 in `party-coalition-calendar`), the Fund's conditions (`fund_conditions`: no department is raised to an expanded total while they run; engine src/game/fund.ts, the same rule at the final allocation), the way to owe chosen a moment ago (`debt_second`).
 ⚙️ Mid-term allocation (Claude 2026-11-30, author: money should bind). Same rule as the final allocation: a department can be raised only if every remaining turn can pay for it; nothing signed can be lowered. Placeholder prose for ChatGPT.
 
 ## opening
@@ -21,6 +22,18 @@ turn: 1
 ⚙️ R5 skeleton line (Claude, for the writer). Must convey: the Senate ceiling of the first budget still applies at this review, with 5.0 a turn more than it allowed then; what was borrowed and what the tax law changed are counted in it. Tone: Fontes, exact, no drama.
 
 > **Alexander Fontes:** "The Senate's ceiling still stands. This review may go 5.0 a turn above it. The case counts what we borrowed and what the tax law changed."
+
+⚙️ The Fund's ceiling (Claude, skeleton; great-powers-debt and economy-state dossiers). Shown while `fund_conditions` holds, also right after a rollover with new credit. Must convey: no department can be raised to an expanded total at this review or the next while the Fund's loan runs; what is already expanded stays; the conditions end when the Fund's share is replaced or repudiated. Tone: Fontes naming a rule he did not write.
+
+> `[if: flag.fund_conditions]` **Alexander Fontes:** "One more limit, and it is the Fund's, not the Senate's. While their conditions run, the case will not take an expanded total for any department. Increased totals, yes."
+
+⚙️ What was decided a moment ago, in one line by branch (`debt_second`). No line for holding the schedule.
+
+> `[if: flag.debt_second == 'zharan' || flag.debt_second == 'federation']` **Alexander Fontes:** "The new creditor takes over the Fund's share, and the Fund's conditions go with it. The case is free of that ceiling."
+
+> `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Alexander Fontes:** "After this morning's decision there is no Fund ceiling. There is also less to put in the case. The first figures on the economy come next quarter."
+
+> `[if: flag.debt_second == 'bonds']` **Alexander Fontes:** "The bond sale repays the Fund's loan of the first year, so their ceiling is gone from the case. What the interest line costs us changes from next quarter."
 
 ⚙️ Bench debts (Claude, skeleton). Shown when any whip deal or appeal bought the first ceiling (`bench_debt.any`; one flag per bench, `bench_debt.<party>` = appeal / deal / money / ministry). Must convey: the benches will ask for what they were promised before the final allocation, so keep room for it. Collection itself is a later scene (6.2). Tone: a warning given once, without numbers.
 

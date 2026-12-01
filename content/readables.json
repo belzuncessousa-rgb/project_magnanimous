@@ -682,5 +682,77 @@
     "title": "The National Front in Atiaiaba",
     "when": "compass.IDEN <= -4",
     "text": "At a party meeting in Atiaiaba, Edvar Solano listed the government's foreign decisions one by one and called you 'a president who apologises for her own country'. Several deputies said the party should treat this as grounds for opposing the government on every vote. Henrick Daur went further."
+  },
+  {
+    "id": "sig-war-landings",
+    "location": "upper-ibira",
+    "kind": "incident",
+    "title": "Two landings closed at night",
+    "text": "The federal police on the upper Ibira have closed two landings after dark 'until further notice'. The district officer gives no reason. Boatmen say men they do not know have been asking which crews carry police supplies.",
+    "from": "District office, Upper Ibira"
+  },
+  {
+    "id": "sig-war-post",
+    "location": "katanai",
+    "kind": "report",
+    "title": "A note for the security cabinet",
+    "text": "Madam President. In the last month a patrol boat was shot at above the Tauá road and two buses were stopped and searched by armed men on the Katanaí ring road. Nobody was hurt. Both organisations are showing that they can reach us. I would treat the next incident as the first of a series.",
+    "from": "Darian Kesht"
+  },
+  {
+    "id": "sig-order-boats",
+    "location": "upper-ibira",
+    "kind": "note",
+    "title": "The boats are on time",
+    "text": "The river company reports that for the first season in ten years no boat on the upper Ibira was delayed by a robbery. It thanks 'the local arrangements' and does not say whose they are.",
+    "from": "Ibira River Company, quarterly notice"
+  },
+  {
+    "id": "sig-order-complaints",
+    "location": "upper-ibira",
+    "kind": "report",
+    "title": "No complaints filed",
+    "text": "Madam President. The police posts on the upper river registered no complaint of extortion this quarter. Last year they registered ninety. I do not believe the extortion stopped. I believe people stopped coming to us with it.",
+    "from": "Renata Salgado"
+  },
+  {
+    "id": "sig-nf-banners",
+    "location": "atiaiaba",
+    "kind": "incident",
+    "title": "Banners in Atiaiaba",
+    "text": "New banners hang from the balconies around the cathedral square of Atiaiaba: 'Tekoku keeps what Tekoku earns.' The National Front's regional office says it did not print them and will not take them down.",
+    "from": "The Kunasai Clarion"
+  },
+  {
+    "id": "sig-nf-square",
+    "location": "atiaiaba",
+    "kind": "report",
+    "title": "A date for the square",
+    "text": "Madam President. The Front has asked the municipality of Atiaiaba for the cathedral square on a Saturday next month, for 'a count of the North'. Solano will speak. Daur is choosing the other speakers. If the government means to answer them, it should decide how before the date is public.",
+    "from": "Darian Kesht"
+  },
+  {
+    "id": "sig-faith-halls",
+    "location": "tapira",
+    "kind": "note",
+    "title": "A new hall on the Tapira road",
+    "text": "The Tabernacle of the Living Word has opened its fourth meal hall this year on the road between Tapira and Mognagna, in a neighbourhood with no public school. It serves on Wednesdays. The pastor says the hall is full by six.",
+    "from": "The Voice"
+  },
+  {
+    "id": "sig-faith-vigils",
+    "location": "capital",
+    "kind": "incident",
+    "title": "Wednesday vigils at municipal offices",
+    "text": "For the third Wednesday in a row, prayer vigils were held outside municipal offices in Tapira, Mognagna and the Ibicuí periphery. Pastor Suren Baal says the next one will be 'where the government can hear it'. Pastor Kerner Muul has asked his bench for patience.",
+    "from": "The Voice"
+  },
+  {
+    "id": "sec-federation-certification",
+    "location": "federation",
+    "kind": "note",
+    "title": "Note from the Arennian embassy",
+    "text": "The Government of the Arennian Federation informs the Government of Kunasai that it is unable this year to certify Kunasai as a state cooperating against the river trade. Preferences that depend on that certification will be reviewed.",
+    "from": "Embassy of the Arennian Federation"
   }
 ]

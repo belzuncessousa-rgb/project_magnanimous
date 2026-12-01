@@ -10,6 +10,7 @@ import { scheduledDebtPrincipal } from '../core/turn';
 import type { GameState } from '../core/types';
 import type { Choice, Scene } from '../scene/types';
 import { budgetCostPerTurn, currentBudget, type BudgetChoice } from './politics';
+import { FUND_REFUSAL_TEXT, fundConditionsBlock } from './fund';
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
   // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the names sit apart from a bare majority.
@@ -111,7 +112,7 @@ export function allocationRoom(state: GameState, content: ContentBundle, final: 
   return { room, signed, limit: cash <= authority ? 'cash' : 'ceiling', paydownDebit: gross - room };
 }
 
-export type AllocationRefusal = 'tier' | 'lowered' | 'ceiling' | 'cash';
+export type AllocationRefusal = 'tier' | 'lowered' | 'ceiling' | 'cash' | 'fund';
 
 /** Why the engine would refuse these totals, or null when the signature is accepted. */
 export function allocationRefusal(state: GameState, content: ContentBundle, choices: Record<string, BudgetChoice | undefined>, final: boolean): AllocationRefusal | null {
@@ -121,6 +122,8 @@ export function allocationRefusal(state: GameState, content: ContentBundle, choi
     const old = state.flags['budget.' + ministry.id];
     if (final && typeof old === 'string' && (ministry.tiers[tier]?.fc ?? 0) < (ministry.tiers[old as BudgetChoice['tier']]?.fc ?? 0)) return 'lowered';
   }
+  // the Fund's conditions: no department is raised to an expanded total at a window while its loan runs (fund.ts)
+  if (final && fundConditionsBlock(state, choices)) return 'fund';
   const { room, limit } = allocationRoom(state, content, final);
   // what the Treasury pays for these totals: the same tier costs it less where users pay for the service
   return budgetCostPerTurn(content.ministries, choices, state) > room + 1e-9 ? limit : null;
@@ -130,6 +133,7 @@ export function allocationRefusal(state: GameState, content: ContentBundle, choi
 export function allocationRefusalText(reason: AllocationRefusal, state: GameState, content: ContentBundle, final: boolean): string {
   if (reason === 'tier') return 'A department has no total on its page';
   if (reason === 'lowered') return 'A signed department total cannot be lowered';
+  if (reason === 'fund') return FUND_REFUSAL_TEXT;
   const paying = allocationRoom(state, content, final).paydownDebit > 0;
   if (reason === 'ceiling') return paying ? 'Above the ceiling the Senate voted, with the principal payments set aside' : 'Above the ceiling the Senate voted';
   return paying ? 'The balance cannot pay this every remaining turn beside the principal payments'

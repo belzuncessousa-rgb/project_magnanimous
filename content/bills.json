@@ -614,5 +614,45 @@
       "opp": "1 IPI",
       "cp": "1 PT"
     }
+  },
+  {
+    "id": "church_donations",
+    "title": "Large Donations Clause",
+    "summary": "Treats large donations to churches as taxable income and requires every congregation to keep a public register of them.",
+    "note": "Religion dossier N2, filed by the Civic Alliance at 5.3 (party-fff-donations). An ordinary bill. The government's bench and the Order and Progress Party move with the President's position (church_donations_position = backed); left to the Senate on its base positions it falls short. Result read by the vigil meter (content/crises.json faith_unrest).",
+    "positions": {
+      "pm": {
+        "base": 0.1,
+        "ifs": [
+          {
+            "when": "flag.church_donations_position == 'backed'",
+            "delta": 0.5
+          }
+        ]
+      },
+      "opp": {
+        "base": -0.1,
+        "ifs": [
+          {
+            "when": "flag.church_donations_position == 'backed'",
+            "delta": 0.4
+          }
+        ]
+      },
+      "cv": 0.4,
+      "ca": 0.9,
+      "cp": -0.2,
+      "nf": -0.3,
+      "fff": -0.9,
+      "independents": {
+        "base": 0,
+        "ifs": [
+          {
+            "when": "flag.church_donations_position == 'backed'",
+            "delta": 0.3
+          }
+        ]
+      }
+    }
   }
 ]
