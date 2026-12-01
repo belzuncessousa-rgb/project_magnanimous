@@ -9,7 +9,8 @@ import { Game } from '../../src/game/game';
 import { evaluateCrises, type CrisisDef } from '../../src/core/crisis';
 import { resolveVote } from '../../src/game/politics';
 import { countElection } from '../../src/game/term';
-import { RECORD_TUNING, caseSource, faithAllied, foreignStance, mondrathTension, partnershipStage, prepareRecordTurn, resolveCaseLists, sphereRecord } from '../../src/game/record';
+import { coalitionEntries } from '../../src/game/election';
+import { RECORD_TUNING, caseSource, faithAllied, foreignStance, mondrathTension, partnershipStage, prepareRecordTurn, resolveCaseLists, sphereRecord, vanguardRecord } from '../../src/game/record';
 import { createState } from '../../src/core/world';
 import type { GameState } from '../../src/core/types';
 
@@ -894,5 +895,78 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     expect(bulletin).toMatch(/draft of your October address/);
     expect(war.state.flags['record.abroad']).toBe('bloc');
     expect(war.state.ended).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Review round 2: the author's decisions D2, D3 and D5 at the nomination
+describe('8.1 the nomination after review round 2', () => {
+  const loyal = (id: string, value: number) => (g: Game) => { const a = g.state.actors[id]!; a.base.loyalty += value - a.loyalty; a.loyalty = value; };
+  const both = (...fns: ((g: Game) => void)[]) => (g: Game) => fns.forEach(fn => fn(g));
+  const capital = [/capital party invitation/i, /file the capital party/i];
+
+  it('D2: on the Capital Party ticket Mertens serves out the term and the OPP turns unless the relation is very good', () => {
+    const run = (flags: Flags, opp: number) => {
+      const game = fixture(8, 1, { cp_nomination_platform: true, ...flags }, both(loyal('opp', opp), loyal('pm', 2)));
+      const before = { opp: game.state.actors.opp!.loyalty, pm: game.state.actors.pm!.loyalty, econ: game.state.compass.ECON };
+      const { heard } = play(game, 'term-nomination', capital, /Caio Mertens/);
+      return { game, before, heard: heard.join(' | ') };
+    };
+    // a high opinion and the benches' list paid: the OPP sits the campaign out
+    const good = run({ bench_debts: 'honoured', 'bench_debt.opp': 'ministry' }, 5);
+    expect(good.game.state.flags).toMatchObject({ candidate: 'cp', running_mate: 'lucas', opp_ticket: 'stayed' });
+    expect(good.game.state.actors.opp!.loyalty).toBe(good.before.opp);
+    expect(good.heard).toMatch(/Vice President until the oath in January/);
+    expect(good.heard).toMatch(/sit this campaign out/);
+    // a high opinion with the list broken, or an ordinary opinion: it turns against her
+    for (const turned of [run({ bench_debts: 'broken', 'bench_debt.opp': 'ministry' }, 5), run({ bench_debts: 'honoured', 'bench_debt.opp': 'deal' }, 3), run({}, 2)]) {
+      expect(turned.game.state.flags.opp_ticket).toBe('turned');
+      expect(turned.game.state.actors.opp!.loyalty).toBe(turned.before.opp - 4);
+      expect(turned.heard).toMatch(/Vice President until the oath in January/);
+      expect(turned.heard).toMatch(/carry the Movement's posters/);
+    }
+    // T31 / B70: filing for the Capital Party makes the Movement's bench an opposition bench and marks the compass
+    expect(good.game.state.actors.pm!.loyalty).toBe(good.before.pm - 3);
+    expect(good.game.state.compass.ECON).toBe(good.before.econ - 1);
+    // the OPP's hostility has the consequence it already had: below 2 it is no coalition entry at the ballot
+    const turned = run({}, 3);
+    expect(coalitionEntries(turned.game.state).opp_opinion).toBe(false);
+  });
+
+  it('D3: no scene offers a withdrawal after filing', () => {
+    const game = fixture(8, 2, { candidate: 'pm' });
+    const { chosen } = play(game, 'term-campaign', [/withdraw/i]);
+    expect(chosen.join()).not.toMatch(/withdraw/i);
+    expect(game.state.flags.withdrawn).toBeUndefined();
+    const writers = Object.values(content.scenes).filter(scene => /flag: withdrawn\b/.test(JSON.stringify(scene)) || /"name":"withdrawn"/.test(JSON.stringify(scene)));
+    expect(writers.map(scene => scene.id)).toEqual([]);
+  });
+
+  it('D5: the Vanguard does not deny a president who acted the part, and asks two chairs', () => {
+    const acted = { 'control.project1': 'state', labor_compact: true, cv_price: 'signed' };
+    // its opinion of her is ordinary (below the old bar of 4): the record carries the selection
+    const game = fixture(8, 1, acted, loyal('cv', 1));
+    expect(vanguardRecord(game.state)).toMatchObject({ acted: true });
+    expect(game.state.flags['record.vanguard']).toBe(true);
+    const { heard } = play(game, 'term-nomination', [/communist vanguard invitation/i, /file the communist vanguard/i, /both chairs/i], /Ziara Keln/);
+    expect(game.state.flags).toMatchObject({ candidate: 'cv', nomination_approved: true, cv_terms: 'ministries' });
+    expect(heard.join(' | ')).toMatch(/did not ask me to bargain/);
+    expect(heard.join(' | ')).toMatch(/two chairs in the next cabinet/);
+    // one chair is an answer too
+    const one = fixture(8, 1, acted, loyal('cv', 1));
+    play(one, 'term-nomination', [/communist vanguard invitation/i, /file the communist vanguard/i, /defense stays where it is/i]);
+    expect(one.state.flags).toMatchObject({ candidate: 'cv', cv_terms: 'labour' });
+    // each kind of act is needed: economy, social affairs, and the Vanguard itself empowered
+    expect(vanguardRecord(fixture(8, 1, { labor_compact: true, cv_price: 'signed' }, loyal('cv', 1)).state).acted).toBe(false);
+    expect(vanguardRecord(fixture(8, 1, { tax_reformed: 1, cv_price: 'signed' }, loyal('cv', 1)).state).acted).toBe(false);
+    expect(vanguardRecord(fixture(8, 1, { tax_reformed: 1, term_districts: 'national' }, loyal('cv', 1)).state).acted).toBe(false);
+    expect(vanguardRecord(fixture(8, 1, { tax_reformed: 1, term_districts: 'national' }, loyal('cv', 3)).state).acted).toBe(true);
+    // she warned Marco off: no invitation, whatever the record
+    expect(vanguardRecord(fixture(8, 1, { ...acted, cv_price: 'warned', 'coalition_offer.cv': 'accepted' }, loyal('cv', 5)).state).acted).toBe(false);
+    // a president who did none of it and is merely liked a little is still refused by the conference
+    const careless = fixture(8, 1, { labor_compact: true }, loyal('cv', 3.5));
+    expect(careless.state.flags['record.vanguard']).toBeUndefined();
+    play(careless, 'term-nomination', [/communist vanguard invitation/i, /file the communist vanguard/i]);
+    expect(careless.state.flags.candidate).not.toBe('cv');
   });
 });
