@@ -3,7 +3,7 @@ id: term-award-1-6
 title: "The Signature Page"
 kind: briefing
 location: capital
-required: false
+required: true
 scheduled: true
 when: "flag.great_project == 6 && !flag.project1_held"
 background: president-office
@@ -11,6 +11,8 @@ portraits: [marne, fontes]
 chapter: 3
 turn: 3
 ---
+
+⚙️ Required when the sanitation works is the selected project and not held (pacing dossier): the work order is the one decision of 3.3 that spends the capital kept since January. Keeping it unsigned or reserving the capital is a complete answer (`project1_held`), read by Marne at the second selection (`term-project-second`, 5.3).
 
 ## opening
 

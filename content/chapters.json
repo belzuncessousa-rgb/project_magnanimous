@@ -185,6 +185,7 @@
           "date": "8 November · Year 1",
           "scenes": [
             "p2-files",
+            "term-cartel-truce",
             "party-ca-terms",
             "p2-festival",
             "p3-strawberry",
@@ -195,6 +196,7 @@
           "news": [
             "c3t3-ledger-year",
             "c3t3-clarion-year",
+            "c3t3-clarion-solano",
             "c3t3-voice-year",
             "c3t3-dispatch-year",
             "c3t3-canopy-year"

@@ -11,7 +11,8 @@ turn: 2
 scheduled: true
 ---
 
-⚙️ First foreign contact with Mondrath (DECISIONS: a cold letter). Mondrath wants to be left alone; it can turn hostile if threatened. The Strait matters to Kunasai's trade. Aroun brings the letter.
+⚙️ First foreign contact with Mondrath (DECISIONS: a cold letter). Mondrath wants to be left alone; it can turn hostile if threatened. The Strait matters to Kunasai's trade. Celeste Aroun brings the letter and wants an answer she can defend in either capital; she recommends nothing. Tone: a short office meeting about a small sum that is really a test.
+⚙️ Decision, `mondrath_reply` = 1 acknowledgement / 2 protest / 3 talks with Vassel / 0 silence. Who answers for it: Vassel's note at 3.3 after talks; Aroun with the neighbours' letters at 5.3 (`diplomacy-mondrath-note`, planned); the port master of Katanaí (`diplomacy-strait-port`); the Strait crisis, whose gate reads the relation and the Archduchy's posture. Compass: the protest +1 IDEN; the others move nothing. Skip route (src/game/course.ts `chapterThreeSkips`): a letter left unopened when 3.3 begins counts as "Don't reply at all", with the same effects, and writes `mondrath_unanswered`.
 
 ## opening
 
@@ -46,6 +47,6 @@ Celeste Aroun brings you a letter delivered by the Mondrathi embassy that mornin
 
 ## close
 
-1. **Return the letter to Aroun** `[flag: seen_mondrath = true]`
+1. **Return the letter to Aroun**
 
 → END

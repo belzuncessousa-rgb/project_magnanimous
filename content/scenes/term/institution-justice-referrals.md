@@ -4,12 +4,14 @@ title: Where the Referrals Go
 kind: briefing
 location: capital
 required: false
-when: "flag.first_budget_signed && done.p1-justice-briefing"
+when: "false"
 background: president-office
 portraits: [salgado]
 chapter: 3
 turn: 3
 ---
+
+⚙️ Retired as a separate scene: Salgado's complaint receipts are the second item of the security cabinet (`p2-files`, 3.3, section `referrals`), which writes the same flag, `justice_referral_action`. The gate is closed so this file is never offered; it is kept for the revision session to delete.
 
 ## opening
 

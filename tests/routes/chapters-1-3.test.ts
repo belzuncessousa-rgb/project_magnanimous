@@ -10,7 +10,7 @@ import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { resolveVote } from '../../src/game/politics';
 import { commitMinistryTotals, inheritedBudget } from '../../src/game/term';
-import { COURSE_TUNING, laraCourse, syncProjectStates, updateCourse, voiceTone } from '../../src/game/course';
+import { COURSE_TUNING, chapterThreeSkips, laraCourse, syncProjectStates, updateCourse, voiceTone } from '../../src/game/course';
 import { crisisPressure } from '../../src/core/crisis';
 import { recordTermDecision } from '../../src/game/term';
 import { createState } from '../../src/core/world';
@@ -56,7 +56,20 @@ const SKELETONS: Record<string, string[]> = {
   '2.2': ['personal-family-call'],
   '2.3': ['term-debt', 'term-mandate-justice'],
   '3.1': ['term-results', 'p3-marco', 'party-communion-therecio', 'p2-contractor', 'p2-site-taua', 'p2-site-rail', 'p2-site-tamarin', 'p2-pryce', 'p2-sadrah'],
+  '3.2': ['p2-dry-season', 'p2-celia', 'p2-arguedas', 'p2-mondrath', 'party-nf-solano'],
+  '3.3': ['p2-files', 'term-cartel-truce', 'party-ca-terms', 'p3-strawberry', 'term-award-1-1', 'term-award-1-4', 'term-award-1-6'],
 };
+
+/** Answers of the new decisions that the walks draw (`scene/beat:option`). The walk's generator has a short period at
+ *  beats of four options (the state dinner, the river): the other answers of those beats are taken by routes, below. */
+const BRANCHES = [
+  'p2-arguedas/dinner:1',
+  'party-nf-solano/alone:1', 'party-nf-solano/alone:2', 'party-nf-solano/alone:3',
+  'party-nf-solano/answer:1', 'party-nf-solano/answer:2', 'party-nf-solano/answer:3',
+  'term-cartel-truce/decide:1',
+  'p2-files/referrals:1', 'p2-files/referrals:2', 'p2-files/referrals:3',
+  'p3-strawberry/decide:1', 'p3-strawberry/decide:3', 'p3-strawberry/decide:4',
+];
 
 describe('Chapters 1 to 3: every branch reaches an exit', () => {
   it('thirty-six random walks finish every scene they open, with no runner warning', () => {
@@ -66,6 +79,16 @@ describe('Chapters 1 to 3: every branch reaches an exit', () => {
   it('every skeleton scene of these chapters is reached by a walk', () => {
     const played = new Set(allWalks().flatMap(walk => [...walk.played]));
     for (const id of Object.values(SKELETONS).flat()) expect(played.has(id), id).toBe(true);
+  });
+
+  it('every answer of the new decisions of 3.2 and 3.3 is taken by a walk', () => {
+    const trail = new Set(allWalks().flatMap(walk => [...walk.trail]));
+    expect(BRANCHES.filter(branch => !trail.has(branch))).toEqual([]);
+  });
+
+  it('the complaint receipts are no longer a scene of their own', () => {
+    const played = new Set(allWalks().flatMap(walk => [...walk.played]));
+    expect(played.has('institution-justice-referrals')).toBe(false);
   });
 });
 
@@ -622,5 +645,582 @@ describe('3.1 Who builds it, and the sites', () => {
     const fair = at({ picks: { 'p1-great-project': [/housing and sanitation/i], 'p2-contractor': [/hear the options/i, /renegotiate/i] } }, 3.1).game;
     expect(Number(flagsOf(pay).path_corrupt)).toBe(Number(flagsOf(fair).path_corrupt ?? 0) + 1);
     expect(Number(flagsOf(pay).voice)).toBe(Number(flagsOf(fair).voice ?? 0) + 1);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Chapter 3, turn 2
+
+/** the game as it stands when a turn begins: `opening(3.2)` is the first morning of 3.2 */
+const opening = (slot: number, route: Route = {}) => at(route, Math.round((slot - 0.1) * 10) / 10).game;
+const mondrath = (game: Game) => game.state.countries.mondrath!;
+
+describe('3.2 The dry season', () => {
+  it('must be played before July can end', () => {
+    const game = opening(3.2);
+    expect(`${game.state.chapter}.${game.state.turn}`).toBe('3.2');
+    expect(game.isRequired(game.scene('p2-dry-season')!)).toBe(true);
+    expect(game.canEndTurn()).toBe(false);
+  });
+
+  it('sending the governor back to the state\'s own funds is the refusal', () => {
+    const decide = (label: RegExp) => at({ picks: { 'p2-dry-season': [/here is what we'll do/i, label] } }, 3.2).game;
+    const refused = decide(/state government must use its own funds/i);
+    const federal = decide(/emergency programme/i);
+    expect(flagsOf(refused).famine_relief).toBe(3);
+    expect(flagsOf(federal).famine_relief).toBe(1);
+    expect(refused.state.compass.WELF).toBe(federal.state.compass.WELF - 1);
+    const army = decide(/army can deliver/i);
+    expect(flagsOf(army).famine_relief).toBe(2);
+    expect(army.state.compass.FORCE).toBe(federal.state.compass.FORCE + 1);
+  });
+});
+
+describe('3.2 Sunday in Vila Tamarin', () => {
+  const sunday = (prefs: RegExp[], extra: Route = {}) => at({
+    ...extra, hear: /sunday in|holy father|pharmacy calendar/i, picks: { ...extra.picks, 'p2-celia': prefs },
+  }, 3.2);
+
+  it('is a Sunday in July, and the pastor has heard what Lara told the Archbishop', () => {
+    const state = sunday([], { picks: { 'party-communion-therecio': [/i'll give you my answers/i, /guest of the republic/i] } });
+    const heard = heardIn(state, 'p2-celia');
+    expect(heard).toMatch(/sunday in july/i);
+    expect(heard).not.toMatch(/sunday in may/i);
+    expect(heard).toMatch(/receive the holy father with a band/i);
+    const declined = sunday([], { picks: { 'party-communion-therecio': [/i'll give you my answers/i, /not during this term/i] } });
+    expect(heardIn(declined, 'p2-celia')).toMatch(/told the archbishop the holy father can wait/i);
+    expect(heardIn(sunday([], { skip: ['party-communion-therecio'] }), 'p2-celia')).not.toMatch(/holy father/i);
+  });
+
+  it('the photograph moves her on the religious axis in both directions', () => {
+    const hers = sunday([/your church and your decision/i]).game;
+    const refused = sunday([/please don't/i]).game;
+    const promised = sunday([/the president will visit his church/i]).game;
+    expect(flagsOf(hers).pastor_photo).toBe(true);
+    expect(flagsOf(refused).pastor_photo_refused).toBe(true);
+    expect(flagsOf(promised).promised_tabernacle_visit).toBe(true);
+    expect(refused.state.compass.RELIG).toBe(hers.state.compass.RELIG - 1);
+    expect(promised.state.compass.RELIG).toBe(hers.state.compass.RELIG + 1);
+  });
+
+  it('leaving before dinner and respecting the August appointment carry no course label', () => {
+    const stay = flagsOf(sunday([/have you seen a doctor/i, /doctor come to the house/i, /your church/i, /what are people saying/i, /stay for dinner/i]).game);
+    const leave = flagsOf(sunday([/have you seen a doctor/i, /august appointment/i, /your church/i, /what are people saying/i, /leave before dinner/i]).game);
+    expect(stay.stayed_for_dinner).toBe(true);
+    expect(stay.celia_doctor).toBe(true);
+    expect(leave.stayed_for_dinner).toBeUndefined();
+    expect(leave.path_harden ?? 0).toBe(stay.path_harden ?? 0);
+    expect(leave.path_hold ?? 0).toBe(stay.path_hold ?? 0);
+  });
+
+  it('Celia counts the monthly promise on the pharmacy calendar', () => {
+    const promised = sunday([], { picks: { 'personal-family-call': [/once a month/i] } });
+    expect(heardIn(promised, 'p2-celia')).toMatch(/once a month, you said/i);
+    expect(heardIn(sunday([]), 'p2-celia')).not.toMatch(/pharmacy calendar/i);
+  });
+});
+
+describe('3.2 The state dinner and the President of Arenza', () => {
+  const visit = (prefs: RegExp[]) => at({ picks: { 'p2-arguedas': prefs } }, 3.2).game;
+
+  it('Lucas Belzens sits beside her: curiosity is remembered, and the conversation can be left alone', () => {
+    const quiet = flagsOf(visit([/give the evening to president arguedas/i]));
+    expect(quiet.lucas_dinner).toBeUndefined();
+    expect(quiet['bond.lucas']).toBeUndefined();
+    const curious = flagsOf(visit([/which end/i]));
+    expect(curious.lucas_dinner).toBe('curious');
+    expect(curious['bond.lucas']).toBe(1);
+    const formal = flagsOf(visit([/i hope the fish/i]));
+    expect(formal.lucas_dinner).toBe('formal');
+    expect(formal['bond.lucas']).toBeUndefined();
+    const sharp = visit([/never asked for much/i]);
+    expect(flagsOf(sharp).lucas_dinner).toBe('sharp');
+    expect(flagsOf(sharp)['bond.lucas']).toBeUndefined();
+    // a dinner conversation is not policy
+    expect(sharp.state.compass).toEqual(visit([/which end/i]).state.compass);
+    expect(content.scenes.find(s => s.id === 'p2-arguedas')!.meta.portraits).toContain('belzens');
+  });
+
+  it('the four answers to Arguedas differ in what they leave behind', () => {
+    const answer = (label: RegExp) => flagsOf(visit([/give the evening/i, /here's my answer/i, label]));
+    const equals = answer(/yes to the commission/i);
+    expect(equals.np_seed).toBe(1);
+    expect(equals.arenza_lead_claimed).toBeUndefined();
+    const bloc = answer(/announce a regional bloc now/i);
+    expect(bloc.np_seed).toBe(2);
+    expect(bloc.arenza_lead_claimed).toBe(true);
+    const trade = answer(/trade, yes/i);
+    expect(trade.np_seed).toBe(3);
+    expect(trade.arenza_scope).toBe('trade');
+    const bilateral = answer(/keep our relations bilateral/i);
+    expect(bilateral.np_seed).toBe(0);
+    expect(bilateral.arenza_visit_missed).toBeUndefined();
+  });
+});
+
+describe('3.2 Meetings left unplayed are answers', () => {
+  it('an unopened visit: Aroun hosts Arguedas alone, and his note at 3.3 says so', () => {
+    const skipped = opening(3.3, { skip: ['p2-arguedas'] });
+    expect(skipped.state.completedScenes).not.toContain('p2-arguedas');
+    expect(flagsOf(skipped).np_seed).toBe(0);
+    expect(flagsOf(skipped).arenza_visit_missed).toBe(true);
+    expect(skipped.activePopups().map(p => p.id)).toContain('n8-arenza-missed');
+    expect(skipped.activePopups().map(p => p.id)).not.toContain('n8-arenza-commission');
+    const played = opening(3.3, { picks: { 'p2-arguedas': [/give the evening/i, /here's my answer/i, /yes to the commission/i] } });
+    expect(flagsOf(played).arenza_visit_missed).toBeUndefined();
+    expect(played.activePopups().map(p => p.id)).toContain('n8-arenza-commission');
+    expect(played.activePopups().map(p => p.id)).not.toContain('n8-arenza-missed');
+    expect(played.popup('n8-arenza-commission')!.text).toMatch(/first meeting in arenza next month/i);
+  });
+
+  it('an unopened letter from Mondrath counts as silence, with the same effects as "don\'t reply at all"', () => {
+    const skipped = opening(3.3, { skip: ['p2-mondrath'] });
+    const silent = opening(3.3, { picks: { 'p2-mondrath': [/let's draft a reply/i, /don't reply at all/i] } });
+    const polite = opening(3.3, { picks: { 'p2-mondrath': [/let's draft a reply/i, /short, polite acknowledgement/i] } });
+    expect(flagsOf(skipped).mondrath_reply).toBe(0);
+    expect(flagsOf(skipped).mondrath_unanswered).toBe(true);
+    expect(flagsOf(silent).mondrath_reply).toBe(0);
+    expect(flagsOf(silent).mondrath_unanswered).toBeUndefined();
+    expect(flagsOf(polite).mondrath_reply).toBe(1);
+    // the Archduchy's resting posture rises by the same step on both, and neither keeps the relation of a reply
+    expect(mondrath(skipped).base.aggressiveness).toBeCloseTo(mondrath(silent).base.aggressiveness, 5);
+    expect(mondrath(skipped).base.aggressiveness).toBeGreaterThan(mondrath(polite).base.aggressiveness);
+    expect(mondrath(skipped).relation).toBeLessThan(mondrath(polite).relation);
+    expect(mondrath(silent).relation).toBeLessThan(mondrath(polite).relation);
+  });
+
+  it('the skips are written once: a later turn does not apply them again', () => {
+    const game = opening(3.3, { skip: ['p2-mondrath', 'p2-arguedas'] });
+    const before = { relation: mondrath(game).relation, aggressiveness: mondrath(game).base.aggressiveness };
+    chapterThreeSkips(game.state);
+    chapterThreeSkips(game.state);
+    expect(mondrath(game).relation).toBe(before.relation);
+    expect(mondrath(game).base.aggressiveness).toBe(before.aggressiveness);
+    expect(flagsOf(game).np_seed).toBe(0);
+  });
+});
+
+describe('3.2 to 3.3 The man who nearly won', () => {
+  const meet = (prefs: RegExp[], extra: Route = {}) => at({
+    ...extra, hear: /Edvar Solano: |Henrick Daur: /, picks: { ...extra.picks, 'party-nf-solano': prefs },
+  }, 3.3);
+  const answerOf = (label: RegExp, extra: Route = {}) => meet([/we'll wait for the senator/i, /you'll have my answer/i, label], extra);
+
+  it('is on the map from 3.2 through 3.3 on every route, and never blocks the turn', () => {
+    const july = opening(3.2);
+    const scene = july.scene('party-nf-solano')!;
+    expect(july.isAvailable(scene)).toBe(true);
+    expect(july.isRequired(scene)).toBe(false);
+    const may = opening(3.1);
+    expect(may.isAvailable(may.scene('party-nf-solano')!)).toBe(false);
+    const november = opening(3.3, { skip: ['party-nf-solano'] });
+    expect(november.isAvailable(november.scene('party-nf-solano')!)).toBe(true);
+    const later = opening(4.1, { skip: ['party-nf-solano'] });
+    expect(later.isAvailable(later.scene('party-nf-solano')!)).toBe(false);
+  });
+
+  it('the ten minutes alone: asking is remembered between the two of them, and nothing else moves', () => {
+    const asked = meet([/what was it like/i]).game;
+    expect(flagsOf(asked).solano_ten_minutes).toBe('asked');
+    expect(flagsOf(asked)['bond.solano']).toBe(1);
+    const formal = meet([/we'll wait for the senator/i]).game;
+    expect(flagsOf(formal).solano_ten_minutes).toBe('formal');
+    expect(flagsOf(formal)['bond.solano']).toBeUndefined();
+    const cold = meet([/i expected you to leave politics/i]).game;
+    expect(flagsOf(cold).solano_ten_minutes).toBe('cold');
+    expect(flagsOf(cold)['bond.solano']).toBeUndefined();
+    expect(asked.state.compass).toEqual(cold.state.compass);
+    expect(flagsOf(asked)['popularity.nf']).toBe(flagsOf(cold)['popularity.nf']);
+  });
+
+  it('Solano reads her foreign record back to her', () => {
+    const deferent = meet([], { picks: { 'p2-pryce': [/here is our position/i, /important partner/i] } });
+    expect(heardIn(deferent, 'party-nf-solano')).toMatch(/his companies would be considered seriously/i);
+    const defiant = meet([], { picks: { 'p2-pryce': [/here is our position/i, /choose its partners on its own terms/i], 'p2-mondrath': [/let's draft a reply/i, /formal protest/i] } });
+    const heard = heardIn(defiant, 'party-nf-solano');
+    expect(heard).toMatch(/kunasai chooses its own partners/i);
+    expect(heard).not.toMatch(/considered seriously/i);
+    // Daur speaks for the other half of the Front, and Solano lets it stand
+    expect(heard).toMatch(/Henrick Daur: That is abroad\. I'll say the part at home/i);
+  });
+
+  it('common ground on Tekoku only: a channel, a charge, and no compass', () => {
+    const tekoku = answerOf(/tekoku's ports and services/i).game;
+    const none = at({ skip: ['party-nf-solano'] }, 3.3).game;
+    const f = flagsOf(tekoku);
+    expect(f.nf_channel).toBe('tekoku');
+    expect(f.nf_course).toBe(1);
+    expect(f['rival.solano.charge']).toBe('tekoku');
+    expect(f['popularity.nf']).toBeUndefined();
+    expect(tekoku.state.compass).toEqual(none.state.compass);
+    expect(f.nf_meeting_missed).toBeUndefined();
+  });
+
+  it('working together on sovereignty moves her toward the nation, and he keeps her deference for the forum', () => {
+    const tekoku = answerOf(/tekoku's ports and services/i).game;
+    const open = answerOf(/on sovereignty we want the same thing/i).game;
+    expect(flagsOf(open).nf_channel).toBe('open');
+    expect(flagsOf(open).nf_course).toBe(1);
+    expect(open.state.compass.IDEN).toBe(tekoku.state.compass.IDEN + 1);
+    // a president who has deferred to nobody leaves him no charge here: the engine derives one at 8.1
+    const clean = answerOf(/on sovereignty we want the same thing/i, { picks: {
+      'p2-pryce': [/here is our position/i, /choose its partners on its own terms/i],
+      'p2-fund-mission': [/i'll give you our position/i, /good for kunasai first/i],
+      'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /we'll study it/i],
+    } }).game;
+    expect(flagsOf(clean).zharan_financing).toBeUndefined();
+    expect(flagsOf(clean).fund_conditions).toBeUndefined();
+    expect(flagsOf(clean)['rival.solano.charge']).toBeUndefined();
+    const deferent = answerOf(/on sovereignty we want the same thing/i, { picks: { 'p2-pryce': [/here is our position/i, /important partner/i] } }).game;
+    expect(flagsOf(deferent)['rival.solano.charge']).toBe('sovereignty');
+  });
+
+  it('a plain refusal gives him his enemy', () => {
+    const refused = answerOf(/i will oppose the front in every state/i).game;
+    const f = flagsOf(refused);
+    expect(f.nf_channel).toBe('refused');
+    expect(f['popularity.nf']).toBe(1);
+    expect(f['rival.solano.charge']).toBe('order');
+    expect(f.nf_public_rebuttal).toBeUndefined();
+    expect(f.nf_course).toBeUndefined();
+    const tekoku = answerOf(/tekoku's ports and services/i).game;
+    expect(refused.state.compass).toEqual(tekoku.state.compass);
+    expect(refused.state.actors.nf!.loyalty).toBeLessThan(tekoku.state.actors.nf!.loyalty);
+  });
+
+  it('the public rebuttal is offered only to a president the Clarion calls apologetic', () => {
+    // her place on the identity axis as she walks into the Front's office
+    const identity = (value: number) => (game: Game) => {
+      const original = game.startScene.bind(game);
+      game.startScene = (id: string, opts?: Parameters<Game['startScene']>[1]) => {
+        if (id === 'party-nf-solano') game.state.compass.IDEN = value;
+        return original(id, opts);
+      };
+    };
+    const ordinary = answerOf(/answer the clarion's charge myself/i, { setup: identity(-2) });
+    expect(picksOf(ordinary, 'party-nf-solano')).not.toMatch(/clarion's charge/i);
+    expect(heardIn(ordinary, 'party-nf-solano')).not.toMatch(/apologise for kunasai/i);
+    const rebuttal = answerOf(/answer the clarion's charge myself/i, { setup: identity(-3) });
+    expect(heardIn(rebuttal, 'party-nf-solano')).toMatch(/apologise for kunasai/i);
+    const f = flagsOf(rebuttal.game);
+    expect(f.nf_public_rebuttal).toBe(true);
+    expect(f.nf_channel).toBe('refused');
+    expect(f['popularity.nf']).toBe(1);
+    expect(picksOf(rebuttal, 'party-nf-solano')).toMatch(/clarion's charge/i);
+    const refused = answerOf(/i will oppose the front in every state/i, { setup: identity(-3) });
+    expect(rebuttal.game.state.compass.IDEN).toBe(refused.game.state.compass.IDEN - 1);
+  });
+
+  it('never played: the Clarion prints his side at 3.3 and the invitation is recorded as missed', () => {
+    const skipped = opening(4.1, { skip: ['party-nf-solano'] });
+    expect(skipped.state.printedNews).toContain('c3t3-clarion-solano');
+    expect(flagsOf(skipped).nf_meeting_missed).toBe(true);
+    expect(flagsOf(skipped).nf_channel).toBeUndefined();
+    const met = opening(4.1);
+    expect(met.state.completedScenes).toContain('party-nf-solano');
+    expect(met.state.printedNews).not.toContain('c3t3-clarion-solano');
+    expect(flagsOf(met).nf_meeting_missed).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Chapter 3, turn 3
+
+const blueRoom = (label: RegExp) => [/go ahead, livia/i, /thank you both/i, /thank you\. next/i, /understood/i, /thank you, celeste/i, label];
+
+describe('3.3 The security cabinet', () => {
+  it('must be played, and the river follows it at once in the same room', () => {
+    const game = opening(3.3);
+    const files = game.scene('p2-files')!;
+    const river = game.scene('term-cartel-truce')!;
+    expect(game.isRequired(files)).toBe(true);
+    expect(game.isAvailable(files)).toBe(true);
+    expect(game.isRequired(river)).toBe(true);
+    expect(game.isAvailable(river)).toBe(false);
+    expect(game.canEndTurn()).toBe(false);
+    game.completeScene('p2-files');
+    expect(game.isAvailable(river)).toBe(true);
+    expect(game.forcedScene()?.id).toBe('term-cartel-truce');
+    expect(game.canEndTurn()).toBe(false);
+    expect(river.meta.portraits).toEqual(expect.arrayContaining(['salgado', 'voss', 'kesht', 'livia']));
+    expect(files.meta.portraits).toEqual(expect.arrayContaining(['salgado', 'voss', 'kesht', 'livia']));
+    const trace = at({}, 3.3);
+    const order = trace.steps.filter(s => s.at === '3.3').map(s => s.scene);
+    expect(order.indexOf('term-cartel-truce')).toBe(order.indexOf('p2-files') + 1);
+  });
+
+  it('the petition keeps its three answers', () => {
+    const cabinet = (label: RegExp) => flagsOf(at({ picks: { 'p2-files': [/have we heard from the families/i, /let's make a decision/i, label] } }, 3.3).game);
+    expect(cabinet(/commission an independent legal study/i).files_study).toBe(true);
+    expect(cabinet(/issue a statement/i).files_statement).toBe(true);
+    expect(cabinet(/leave the existing arrangements/i).files_shelved).toBe(true);
+  });
+
+  it('the complaint receipts are the second item and write the flag the separate scene wrote', () => {
+    const receipts = (label: RegExp) => flagsOf(at({ picks: { 'p2-files': [/let's make a decision/i, /issue a statement/i, label] } }, 3.3).game).justice_referral_action;
+    expect(receipts(/keep the current instructions/i)).toBe('current');
+    expect(receipts(/give every complainant a receipt/i)).toBe('receipt');
+    expect(receipts(/which files the current offices can review/i)).toBe('capacity');
+    const november = opening(3.3);
+    expect(flagsOf(november).first_budget_signed).toBe(true);
+    expect(november.isAvailable(november.scene('institution-justice-referrals')!)).toBe(false);
+  });
+
+  it('Kesht passes on Daur\'s invitation as his last item, unless she has already been to Atiaiaba', () => {
+    const hear = /pass on an invitation|a word on atiaiaba/i;
+    const invited = at({ hear, skip: ['party-nf-solano'] }, 3.3);
+    expect(heardIn(invited, 'p2-files')).toMatch(/Darian Kesht: .*pass on an invitation/i);
+    const been = at({ hear }, 3.3);
+    expect(been.played.indexOf('party-nf-solano')).toBeLessThan(been.played.indexOf('p2-files'));
+    expect(heardIn(been, 'p2-files')).toMatch(/a word on atiaiaba/i);
+    expect(heardIn(been, 'p2-files')).not.toMatch(/pass on an invitation/i);
+  });
+
+  it('Voss names the Chief of Army Staff once the Guard is gone', () => {
+    const hear = /general cazal/i;
+    const disbanded = at({ hear, picks: { 'p1-defense-jaguars': [/talk about what to do with them/i, /disband them/i] } }, 3.3);
+    expect(heardIn(disbanded, 'p2-files')).toMatch(/general cazal, the chief of army staff/i);
+    const kept = at({ hear, picks: { 'p1-defense-jaguars': [/talk about what to do with them/i, /keep them as they are/i] } }, 3.3);
+    expect(kept.game.state.compass.FORCE).toBeGreaterThan(-3);
+    expect(heardIn(kept, 'p2-files')).not.toMatch(hear);
+  });
+});
+
+describe('3.3 The river', () => {
+  const river = (january: RegExp, april: RegExp, label: RegExp, extra: Route = {}) => at({
+    ...extra, hear: /Darian Kesht: |Renata Salgado: |Aldric Voss: /,
+    picks: { 'p1-blue-room': blueRoom(january), 'p2-kesht': [/here's what we'll do/i, april], 'term-cartel-truce': [/here is the government's line/i, label], ...extra.picks },
+  }, 3.3);
+  const quiet = /watch them closely, without/i;
+  const soften = /reduce the pressure for now/i;
+  const move = /move them quietly/i;
+  const base = (t: ReturnType<typeof runRoute>) => t.game.state.actors.cartels!.base.capacity;
+
+  it('each minister answers for an earlier decision', () => {
+    const watched = heardIn(river(quiet, /leave them in place/i, /keep building the cases/i), 'term-cartel-truce');
+    expect(watched).toMatch(/Renata Salgado: .*watched for ten months/i);
+    expect(watched).toMatch(/Darian Kesht: .*two men we left in place/i);
+    expect(watched).toMatch(/Aldric Voss: .*older than the lieutenants/i);
+    const arrested = heardIn(river(/make it public that we are/i, /arrest all three/i, /keep building the cases/i), 'term-cartel-truce');
+    expect(arrested).toMatch(/Renata Salgado: .*said in public/i);
+    expect(arrested).toMatch(/Darian Kesht: .*since the arrests in april/i);
+    // the warning before the palace chain, a turn or more ahead of it
+    expect(arrested).toMatch(/Darian Kesht: One more observation\. Since the arrests, men who are not ours/i);
+    const calm = heardIn(river(soften, /do nothing for now/i, /keep building the cases/i), 'term-cartel-truce');
+    expect(calm).toMatch(/Renata Salgado: In January the operations in Ibira were postponed/i);
+    expect(calm).toMatch(/Darian Kesht: .*believes there is an understanding/i);
+  });
+
+  it('keep building the cases: the patient line, and a tacit calm is retracted', () => {
+    const cases = river(quiet, move, /keep building the cases/i);
+    expect(flagsOf(cases.game).cartel_line).toBe('quiet');
+    expect(flagsOf(cases.game).cartel_strike).toBeUndefined();
+    expect(flagsOf(cases.game).cartel_retracted).toBeUndefined();
+    const retracted = river(soften, /do nothing for now/i, /keep building the cases/i);
+    expect(flagsOf(retracted.game).cartel_line).toBe('quiet');
+    expect(flagsOf(retracted.game).cartel_accommodation).toBe(0);
+    expect(flagsOf(retracted.game).cartel_retracted).toBe(true);
+    expect(heardIn(retracted, 'term-cartel-truce')).toMatch(/there is no understanding/i);
+  });
+
+  it('move now: the FORCE decision of the chapter, paid in money and in what the cartels will answer', () => {
+    const cases = river(quiet, move, /keep building the cases/i);
+    const strike = river(quiet, move, /move now, in ibira and in katanaí/i);
+    const f = flagsOf(strike.game);
+    expect(f.cartel_strike).toBe(true);
+    expect(f.cartels_provoked).toBe(true);
+    expect(f.cartel_line).toBe('pressure');
+    expect(strike.game.state.compass.FORCE).toBe(cases.game.state.compass.FORCE + 2);
+    expect(base(strike)).toBeCloseTo(base(cases) - 4, 5);
+    expect(Number(f.path_harden)).toBe(Number(flagsOf(cases.game).path_harden ?? 0) + 1);
+    expect(strike.steps.find(s => s.scene === 'term-cartel-truce')!.changes.join()).toMatch(/FC:/);
+    expect(cases.steps.find(s => s.scene === 'term-cartel-truce')!.changes.join()).not.toMatch(/FC:/);
+    expect(heardIn(strike, 'term-cartel-truce')).toMatch(/Darian Kesht: .*they will answer/i);
+  });
+
+  it('backing the Piranhas is offered only after a soft or absent line, and Salgado leaves the room', () => {
+    const firm = river(quiet, move, /let the piranhas know/i);
+    expect(picksOf(firm, 'term-cartel-truce')).not.toMatch(/piranhas/i);
+    const cases = river(soften, move, /keep building the cases/i);
+    const backed = river(soften, move, /let the piranhas know/i);
+    const f = flagsOf(backed.game);
+    expect(f.cartel_backed).toBe('piranhas');
+    expect(f.cartel_accommodation).toBe(2);
+    expect(f.cartel_line).toBe('soften');
+    expect(Number(f.corruption)).toBe(Number(flagsOf(cases.game).corruption ?? 0) + 1);
+    expect(Number(f.voice)).toBe(Number(flagsOf(cases.game).voice ?? 0) + 1);
+    expect(Number(f.path_corrupt)).toBe(Number(flagsOf(cases.game).path_corrupt ?? 0) + 1);
+    expect(base(backed)).toBeCloseTo(base(cases) - 3, 5);
+    expect(backed.game.state.compass.FORCE).toBe(cases.game.state.compass.FORCE - 1);
+    expect(backed.game.state.actors.salgado!.loyalty).toBeLessThan(cases.game.state.actors.salgado!.loyalty);
+    expect(heardIn(backed, 'term-cartel-truce')).toMatch(/Renata Salgado: .*did not hear that sentence/i);
+    // also after "not now" in January
+    expect(flagsOf(river(/not now\. we have other priorities/i, move, /let the piranhas know/i).game).cartel_backed).toBe('piranhas');
+  });
+
+  it('keep it quiet: an understanding, and Kesht says what it becomes', () => {
+    const cases = river(quiet, move, /keep building the cases/i);
+    const deal = river(quiet, move, /whatever keeps the river calm/i);
+    const f = flagsOf(deal.game);
+    expect(f.cartel_accommodation).toBe(2);
+    expect(f.cartel_line).toBe('soften');
+    expect(f.cartel_backed).toBeUndefined();
+    expect(deal.game.state.compass.FORCE).toBe(cases.game.state.compass.FORCE - 1);
+    expect(deal.game.state.actors.kesht!.loyalty).toBeLessThan(cases.game.state.actors.kesht!.loyalty);
+    expect(Number(f.voice)).toBe(Number(flagsOf(cases.game).voice ?? 0) + 1);
+    expect(heardIn(deal, 'term-cartel-truce')).toMatch(/Darian Kesht: A calm river that is not ours/i);
+  });
+
+  it('"not this year" is an answer: the line is written, and nothing else moves', () => {
+    const cases = river(quiet, move, /keep building the cases/i);
+    const ignored = river(quiet, move, /not where the government's attention goes/i);
+    expect(flagsOf(ignored.game).cartel_line).toBe('ignore');
+    expect(flagsOf(ignored.game).cartel_accommodation).toBeUndefined();
+    expect(ignored.game.state.compass).toEqual(cases.game.state.compass);
+    expect(base(ignored)).toBeCloseTo(base(cases), 5);
+  });
+});
+
+describe('3.3 The signature page', () => {
+  const awards = ['term-award-1-1', 'term-award-1-4', 'term-award-1-6'];
+
+  it('the selected project must be signed, held or reserved before the year ends', () => {
+    const railway = opening(3.3, { picks: rail });
+    const award = railway.scene('term-award-1-4')!;
+    expect(railway.isAvailable(award)).toBe(true);
+    expect(railway.isRequired(award)).toBe(true);
+    expect(railway.isAvailable(railway.scene('term-award-1-1')!)).toBe(false);
+    const held = at({ picks: { ...rail, 'term-award-1-4': [/keep the railway unsigned/i] } }, 3.3).game;
+    expect(flagsOf(held).project1_held).toBe(true);
+    expect(flagsOf(held)['project.4']).toBe('held');
+    const none = opening(3.3, { picks: { 'p1-great-project': [/leave the capital uncommitted/i] } });
+    for (const id of awards) expect(none.isAvailable(none.scene(id)!), id).toBe(false);
+    for (const id of awards) expect(content.scenes.find(s => s.id === id)!.meta.required, id).toBe(true);
+  });
+
+  const mine = (stance: RegExp | undefined, sign: RegExp) => at({
+    control: { project1: 'private' }, hear: /Iracema Tuyú: |Tobias Marne: /,
+    skip: stance ? [] : ['p2-site-taua'],
+    picks: { 'p1-great-project': [/rare earths/i], 'p2-site-taua': stance ? [/let's decide how to proceed/i, stance] : [], 'term-award-1-1': [sign] },
+  }, 3.3);
+
+  it('the mine can be signed on every stance taken at the site, with the order that stance allows', () => {
+    const parallel = mine(/continue authorized preparatory work/i, /cleared yard/i);
+    expect(flagsOf(parallel.game).project1_awarded).toBe(1);
+    expect(flagsOf(parallel.game).taua_award_scope).toBe('yard');
+    expect(heardIn(parallel, 'term-award-1-1')).not.toMatch(/Iracema Tuyú: /);
+
+    const consulted = mine(/conduct formal consultation/i, /survey road and the landing/i);
+    expect(flagsOf(consulted.game).taua_consulted).toBe(true);
+    expect(flagsOf(consulted.game).project1_awarded).toBe(1);
+    expect(flagsOf(consulted.game).taua_award_scope).toBe('road');
+    expect(flagsOf(consulted.game).ibira_consent_breach).toBeUndefined();
+    expect(heardIn(consulted, 'term-award-1-1')).toMatch(/Iracema Tuyú: .*nothing irreversible would start/i);
+    expect(picksOf(consulted, 'term-award-1-1')).not.toMatch(/cleared yard|full yard/i);
+    // the smaller first order is one turn slower than the cleared yard
+    expect(Number(flagsOf(consulted.game).project1_due)).toBe(Number(flagsOf(parallel.game).project1_due) + 1);
+
+    const forced = mine(/prioritize the existing schedule/i, /sign the full yard/i);
+    expect(flagsOf(forced.game).project1_awarded).toBe(1);
+    expect(flagsOf(forced.game).taua_award_scope).toBe('full');
+    expect(flagsOf(forced.game).ibira_consent_breach).toBe(true);
+    expect(Number(flagsOf(forced.game).project1_due)).toBe(Number(flagsOf(parallel.game).project1_due));
+    expect(forced.game.state.regions.ibira!.approval).toBeLessThan(consulted.game.state.regions.ibira!.approval);
+    expect(heardIn(forced, 'term-award-1-1')).toMatch(/Iracema Tuyú: .*objections are in the file/i);
+  });
+
+  it('a president who never went to the site signs the cleared yard, and every stance can still hold the order', () => {
+    const unseen = mine(undefined, /cleared yard/i);
+    expect(unseen.played).not.toContain('p2-site-taua');
+    expect(flagsOf(unseen.game).taua_award_scope).toBe('yard');
+    const held = mine(/conduct formal consultation/i, /reserve the capital/i).game;
+    expect(flagsOf(held).project1_held).toBe(true);
+    expect(flagsOf(held).project1_awarded).toBeUndefined();
+    expect(flagsOf(held)['project.1']).toBe('held');
+  });
+});
+
+describe('3.3 Strawberry', () => {
+  const factory = (label: RegExp, extra: Route = {}) => at({
+    ...extra, hear: /Helena Kaval: |Martin Works: /, picks: { ...extra.picks, 'p3-strawberry': [/here's my answer/i, label] },
+  }, 3.3);
+
+  it('investigating the claim first is a deferral that moves nothing', () => {
+    const review = factory(/dumping claim investigated/i).game;
+    const tariff = factory(/import tax on foreign phones/i).game;
+    expect(flagsOf(review).strawberry_trade_review).toBe(true);
+    expect(flagsOf(review).strawberry_protected).toBeUndefined();
+    expect(flagsOf(tariff).strawberry_protected).toBe(true);
+    expect(tariff.state.compass.IDEN).toBe(review.state.compass.IDEN + 1);
+    expect(tariff.state.compass.ECON).toBe(review.state.compass.ECON + 1);
+    const open = factory(/market stays open/i).game;
+    expect(flagsOf(open).strawberry_open).toBe(true);
+    expect(open.state.compass.ECON).toBe(review.state.compass.ECON - 1);
+  });
+
+  it('the partnership needs engineers to offer: the universities or the Institute', () => {
+    const without = factory(/research partnership with the universities/i);
+    expect(picksOf(without, 'p3-strawberry')).not.toMatch(/research partnership/i);
+    const institute = factory(/research partnership with the universities/i, {
+      deals: growth, budget: { first: { defense: 'regular' } }, picks: { 'term-mandate-defense': [/ballistics institute/i] },
+    });
+    expect(flagsOf(institute.game)['initiative.ballistics_institute']).toBe(true);
+    expect(flagsOf(institute.game)['initiative.higher_ed']).toBeUndefined();
+    expect(flagsOf(institute.game).strawberry_research).toBe(true);
+  });
+
+  it('Kaval answers for the class of January, and Daur quotes the factory in the Front\'s office', () => {
+    const stayed = factory(/market stays open/i, { picks: { 'p1-education-briefing': [/stay if you can/i] } });
+    expect(heardIn(stayed, 'p3-strawberry')).toMatch(/Helena Kaval: .*asked a class of mine to stay/i);
+    // the Front's office is in the same city: visited after the factory, at 3.3, Daur has the answer already
+    const after = at({
+      hear: /Henrick Daur: /, picks: { 'p3-strawberry': [/here's my answer/i, /market stays open/i] },
+      setup: game => {
+        const available = game.isAvailable.bind(game);
+        game.isAvailable = scene => (scene.id === 'party-nf-solano' && !game.state.completedScenes.includes('p3-strawberry') ? false : available(scene));
+      },
+    }, 3.3);
+    expect(after.played.indexOf('p3-strawberry')).toBeLessThan(after.played.indexOf('party-nf-solano'));
+    expect(heardIn(after, 'party-nf-solano')).toMatch(/their factory must compete/i);
+  });
+});
+
+describe('3.2 and 3.3: the answers the random walk does not draw also reach an exit', () => {
+  // the walk's generator repeats with a short period at beats of four options, so some answers are never drawn by it:
+  // each is taken here by a route, which must finish with no runner warning
+  const soft = { 'p1-blue-room': blueRoom(/reduce the pressure for now/i) };
+  it.each([
+    ['dinner: curious', { 'p2-arguedas': [/which end/i] }, 'p2-arguedas', /which end/i],
+    ['dinner: formal', { 'p2-arguedas': [/i hope the fish/i] }, 'p2-arguedas', /i hope the fish/i],
+    ['dinner: sharp', { 'p2-arguedas': [/never asked for much/i] }, 'p2-arguedas', /never asked for much/i],
+    ['river: move now', { 'term-cartel-truce': [/here is the government's line/i, /move now/i] }, 'term-cartel-truce', /move now/i],
+    ['river: the Piranhas', { ...soft, 'term-cartel-truce': [/here is the government's line/i, /let the piranhas know/i] }, 'term-cartel-truce', /let the piranhas know/i],
+    ['river: keep it quiet', { 'term-cartel-truce': [/here is the government's line/i, /whatever keeps the river calm/i] }, 'term-cartel-truce', /whatever keeps the river calm/i],
+    ['river: not this year', { 'term-cartel-truce': [/here is the government's line/i, /not where the government's attention goes/i] }, 'term-cartel-truce', /not where the government's attention/i],
+    ['the mine after consultation', { 'p1-great-project': [/rare earths/i], 'p2-site-taua': [/let's decide how to proceed/i, /conduct formal consultation/i], 'term-award-1-1': [/survey road and the landing/i] }, 'term-award-1-1', /survey road/i],
+    ['the mine over objections', { 'p1-great-project': [/rare earths/i], 'p2-site-taua': [/let's decide how to proceed/i, /prioritize the existing schedule/i], 'term-award-1-1': [/sign the full yard/i] }, 'term-award-1-1', /full yard/i],
+    ['Strawberry: the partnership', { 'term-mandate-defense': [/ballistics institute/i], 'p3-strawberry': [/here's my answer/i, /research partnership/i] }, 'p3-strawberry', /research partnership/i],
+  ] as const)('%s', (_name, picks, scene, taken) => {
+    const trace = at({ deals: growth, budget: { first: { defense: 'regular' } }, picks: Object.fromEntries(Object.entries(picks).map(([k, v]) => [k, [...v]])) }, 3.3);
+    expect(trace.warnings).toEqual([]);
+    expect(picksOf(trace, scene)).toMatch(taken);
+    expect(trace.played).toContain(scene);
+  });
+});
+
+describe('3.3 Loose ends', () => {
+  it('the Alliance says it will file the donations clause, so Lara hears it from the Alliance first', () => {
+    const terms = at({ hear: /Roan Telves: /, picks: { 'party-ca-terms': [/keep your paper, senator/i] } }, 3.3);
+    expect(heardIn(terms, 'party-ca-terms')).toMatch(/at a later sitting the alliance will file/i);
+    expect(flagsOf(terms.game).ca_terms).toBe('none');
+  });
+
+  it('talk of a strike is printed at four fifths of the meter, and not after the port has stopped', () => {
+    const raw = JSON.parse(readFileSync('content/crises.json', 'utf8')) as { id: string; threshold: number; signals: { at: number; readable: string }[] }[];
+    const strikes = raw.find(c => c.id === 'strikes')!;
+    const signal = strikes.signals.find(step => step.readable === 'sig-strikes-vote')!;
+    const note = content.popups.find(p => p.id === 'sig-strikes-vote')!;
+    expect(String(note.when)).toContain(`crisis.strikes.meter >= ${signal.at * strikes.threshold} `);
+    expect(String(note.when)).toContain('!flag.crisis_strikes');
   });
 });

@@ -116,7 +116,11 @@ const reached = (state: GameState, chapter: number, turn: number) => state.chapt
  * What an unplayed meeting of chapter 3 leaves behind, so that skipping is an answer and not a hole.
  * - `p2-arguedas` (3.2) not played: Aroun hosts the visit alone. `np_seed = 0`, `arenza_visit_missed`.
  * - `p2-mondrath` (3.2) not played: the letter goes unanswered. Same effects as "Don't reply at all".
- * - `party-nf-solano` (3.2 to 3.3) not played: `nf_meeting_missed`; the Clarion carries Solano's side at 3.3.
+ * - `party-nf-solano` (3.2 to 3.3) not played: `nf_meeting_missed` from 4.1; the Clarion carries Solano's side in the
+ *   3.3 edition (content/news/c3t3-clarion-solano.md) and `nf_channel` stays unset. Arguedas's note at 3.3
+ *   (readable `n8-arenza-missed`) carries the missed visit.
+ * The two required meetings of 3.3 (`p2-files`, `term-cartel-truce`) cannot be skipped: "leave things as they are"
+ * and "not this year" are answers inside them.
  */
 export function chapterThreeSkips(state: GameState): void {
   const f = state.flags;
@@ -142,6 +146,11 @@ export function finishCourseEncounter(state: GameState, id: string): void {
   if (id === 'p3-marco') {
     if (f.strike_palliatives && f.strike_palliatives_until === undefined) f.strike_palliatives_until = state.turnIndex + COURSE_TUNING.leverTurns;
     if (f.port_settlement === 'wage_floor' && f.port_wage_floor_until === undefined) f.port_wage_floor_until = state.turnIndex + COURSE_TUNING.leverTurns;
+  }
+  // the mine signed after consultation is the survey road and the landing only: one turn slower than the cleared yard
+  // (great-projects dossier A; the date was just written by recordTermDecision)
+  if (id === 'term-award-1-1' && f.taua_award_scope === 'road' && f.project1_awarded === 1 && typeof f.project1_due === 'number') {
+    f.project1_due += 1;
   }
   if (id === 'p3-crisis-strikes') {
     // the strike's middle and end are played at the port table (chapter 4 and later): the turn it can open, and the

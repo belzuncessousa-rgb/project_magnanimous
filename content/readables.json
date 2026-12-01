@@ -524,7 +524,7 @@
     "location": "katanai",
     "kind": "incident",
     "title": "Talk of a strike at the port",
-    "when": "crisis.strikes.meter >= 5.4",
+    "when": "crisis.strikes.meter >= 6 && !flag.crisis_strikes",
     "text": "At a meeting in a church hall above Vila Tamarin, several hundred port workers voted to 'prepare for action' before the end of the year. The union confederation was not invited. Marco Prestes attended and did not speak."
   },
   {
@@ -583,12 +583,24 @@
   {
     "id": "n8-arenza-commission",
     "chapter": 3,
-    "turn": 2,
+    "turn": 3,
     "location": "arenza",
     "kind": "note",
     "title": "Letter from Arenza",
     "when": "flag.np_seed >= 1",
-    "text": "Dear President Vento, the joint commission met for the first time in Arenza last week and agreed to harmonise customs forms by spring. It is a small thing. I believe small things are how we start. — Tomás Arguedas",
+    "text": "Dear President Vento, the joint commission holds its first meeting in Arenza next month. The first item is customs forms. It is a small thing. I believe small things are how we start. — Tomás Arguedas",
+    "from": "President Tomás Arguedas"
+  },
+  {
+    "id": "n8-arenza-missed",
+    "chapter": 3,
+    "turn": 3,
+    "location": "arenza",
+    "kind": "note",
+    "title": "Letter from Arenza",
+    "note": "Skip carrier for p2-arguedas (3.2): the engine wrote np_seed = 0 and arenza_visit_missed when 3.3 began (src/game/course.ts chapterThreeSkips). term-arenza (6.3) answers with its cold face.",
+    "when": "flag.arenza_visit_missed",
+    "text": "Dear President Vento, I thank Minister Aroun for her hospitality in July. I had hoped to put a proposal to you in person. I left it with her. It does not expire, though I cannot say how long it will interest my own cabinet. — Tomás Arguedas",
     "from": "President Tomás Arguedas"
   },
   {
