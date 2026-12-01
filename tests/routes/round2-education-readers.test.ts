@@ -101,11 +101,11 @@ describe('Education and technology (B21 to B27, T9, T18, N3)', () => {
   it('N3, T18, B23: the offer to Strawberry never comes from Veldmoor, and Works answers the investigation', () => {
     const drain = (flags: Record<string, string | number | boolean>) => gameAt(6, 3, { crisis_brain_drain: true, ...flags });
     const moreya = play(drain({ strawberry_trade_review: true }), 'diplomacy-strawberry-terms');
-    expect(said(moreya, /A firm in Moreya/)).toBe(true);
-    expect(said(moreya, /Customs finished the inquiry/)).toBe(true);
+    expect(said(moreya, /A Moreyan firm/)).toBe(true);
+    expect(said(moreya, /the inquiry you ordered into the dumping claim/)).toBe(true);
     expect(moreya.lines.join(' ')).not.toMatch(/Veldmoor/);
     const brand = play(drain({ strawberry_open: true }), 'diplomacy-strawberry-terms', [/match it/i]);
-    expect(said(brand, /Arennian brand that undersells me/)).toBe(true);
+    expect(said(brand, /Arennian brand that has sold under my cost/)).toBe(true);
     expect(brand.lines.join(' ')).not.toMatch(/Veldmoor/);
   });
 
