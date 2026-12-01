@@ -156,7 +156,8 @@ describe('Route review walks', () => {
         'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
         'term-campaign': [/continue with the public appearances/i],
       },
-      budget: { first: { planning: 'cut' } },
+      // a hard line takes 6.0 a turn on the graded ceiling: Planning alone (5.0) no longer meets it, and cutting Defense beside it ends the term early
+      budget: { first: { planning: 'cut', chief_of_staff: 'cut' } },
     });
     const f = flags(game);
     if (process.env.TRACE) console.log('W5 budget', f.budget_outcome, 'margin', f['vote.term_budget.margin'], 'planning', f['budget.planning']);

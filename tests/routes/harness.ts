@@ -4,7 +4,8 @@ import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { canAfford } from '../../src/core/effects';
 import { admittedDeals, canReturnToDraft, dealsCost, resolveVote, returnToDraft, whipOptions } from '../../src/game/politics';
-import { commitMinistryTotals, countElection, inheritedBudget, termTurnsLeft } from '../../src/game/term';
+import { commitMinistryTotals, countElection, inheritedBudget, ministryCeiling, termTurnsLeft } from '../../src/game/term';
+import { budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
 
 export const content = loadContent();
 
@@ -53,6 +54,15 @@ export interface Trace {
   /** scenes that were available at some point but never played */
   missed: string[];
   played: string[];
+}
+
+/** The default answer to a reduced ceiling, for a route with no plan of its own: Planning is cut first, then Defense,
+ *  then Intelligence, until the totals fit (the graded ceiling takes 3.0 to 8.0 a turn, so a hard line costs two cuts). */
+export function cutToCeiling(state: Game['state'], choices: Record<string, BudgetChoice>): void {
+  for (const id of ['planning', 'defense', 'intelligence', 'chief_of_staff']) {
+    if (budgetCostPerTurn(content.ministries, choices) <= ministryCeiling(state, content) + 1e-9) return;
+    choices[id] = { tier: 'cut' };
+  }
 }
 
 const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.|roll\.|baseline\.|growth\.|projects\.|response\.|record\.)/;
@@ -155,8 +165,8 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
         const final = item.arg === 'budget-final';
         const choices = inheritedBudget(content);
         if (final) for (const m of content.ministries) { const t = state.flags['budget.' + m.id]; if (typeof t === 'string') choices[m.id] = { tier: t as 'low' }; }
-        // default for a route with no plan of its own: a reduced ceiling is met by cutting Planning
-        else if (state.flags.budget_outcome === 'reduced' && !route.budget?.first) choices.planning = { tier: 'cut' };
+        // default for a route with no plan of its own: a reduced ceiling is met by cutting Planning, then Defense
+        else if (state.flags.budget_outcome === 'reduced' && !route.budget?.first) cutToCeiling(state, choices);
         const plan = !final ? route.budget?.first : id === 'term-midterm-allocation' ? route.budget?.mid : route.budget?.final;
         for (const [m, tier] of Object.entries(plan ?? {})) choices[m] = { tier };
         if (!commitMinistryTotals(state, content, choices, final)) {
@@ -164,7 +174,7 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
           // the first green case cannot be left unsigned in the game: a refused plan falls back to the harness default
           if (!final) {
             const fallback = inheritedBudget(content);
-            if (state.flags.budget_outcome === 'reduced') fallback.planning = { tier: 'cut' };
+            if (state.flags.budget_outcome === 'reduced') cutToCeiling(state, fallback);
             if (commitMinistryTotals(state, content, fallback, false)) warnings.push(`${id}: signed the default totals instead`);
           }
         }

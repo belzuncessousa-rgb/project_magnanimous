@@ -11,23 +11,47 @@ import type { Choice, Scene } from '../scene/types';
 import { budgetCostPerTurn, type BudgetChoice } from './politics';
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
-  // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the tiers sit apart from a bare majority.
-  // The thresholds (TUNING.budget.ceilingVotes) put a president who strikes one or two cheap deals on 'growth':
-  // 'flat' and 'reduced' need a refusal to deal, 'large' needs most benches bought.
+  // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the names sit apart from a bare majority.
+  // They are what characters say; the money follows the margin (ceilingAmount).
   const votes = TUNING.budget.ceilingVotes;
   if (yes < votes.flat) return 'reduced';
   if (yes < votes.growth) return 'flat';
   return yes < votes.large ? 'growth' : 'large';
 }
 
+/** The ceiling the Senate votes, per turn against the inherited totals: read from TUNING.budget.ceilingScale by the
+ *  yes votes, linear between rows, flat beyond the ends, rounded to TUNING.budget.ceilingRounding. */
+export function ceilingAmount(yes: number): number {
+  const rows = TUNING.budget.ceilingScale, step = TUNING.budget.ceilingRounding;
+  let amount = rows[rows.length - 1]![1];
+  if (yes <= rows[0]![0]) amount = rows[0]![1];
+  else for (let i = 1; i < rows.length; i++) {
+    const [x0, y0] = rows[i - 1]!, [x1, y1] = rows[i]!;
+    if (yes <= x1) { amount = y0 + (y1 - y0) * (yes - x0) / (x1 - x0); break; }
+  }
+  return Math.round(amount / step) * step + 0;
+}
+
+/** The Senate has voted the ceiling: the name for the scenes (`budget_outcome`) and the amount (`budget_ceiling`). */
+export function recordCeiling(state: GameState, yes: number): void {
+  state.flags.budget_outcome = budgetSettlement(yes);
+  state.flags.budget_ceiling = ceilingAmount(yes);
+}
+
 export function inheritedBudget(content: ContentBundle): Record<string, BudgetChoice> {
   return Object.fromEntries(content.ministries.map(m => [m.id, { tier: m.tiers.low ? 'low' : 'cut' }]));
 }
 
+/** What the vote added to (or took from) the inherited totals, per turn: the recorded amount, or the typical amount of
+ *  the named outcome where only the name is known. */
+export function ceilingDelta(state: GameState): number {
+  const amount = state.flags.budget_ceiling;
+  return typeof amount === 'number' ? amount : TUNING.budget.ceiling[String(state.flags.budget_outcome)] ?? 0;
+}
+
 export function ministryCeiling(state: GameState, content: ContentBundle): number {
   const baseline = budgetCostPerTurn(content.ministries, inheritedBudget(content));
-  const outcome = state.flags.budget_outcome;
-  return Math.max(0, baseline + (TUNING.budget.ceiling[String(outcome)] ?? 0) + Number(state.flags.budget_credit ?? 0));
+  return Math.max(0, baseline + ceilingDelta(state) + Number(state.flags.budget_credit ?? 0));
 }
 
 /** Turns still to be charged, the current one included: an addition signed now is paid at the end of this turn and of every later one. */
@@ -179,7 +203,7 @@ export function budgetVotePending(state: GameState): boolean {
 export function returnBudgetVote(state: GameState, content: ContentBundle): void {
   const margin = state.flags['vote.term_budget.margin'];
   if (!budgetVotePending(state) || typeof margin !== 'number') return;
-  state.flags.budget_outcome = budgetSettlement(margin + 50);
+  recordCeiling(state, margin + 50);
   state.flags.budget_vote_returned = true;
   state.completedScenes = state.completedScenes.filter(id => id !== 'term-first-allocation');
   refreshMandateRoom(state, content);

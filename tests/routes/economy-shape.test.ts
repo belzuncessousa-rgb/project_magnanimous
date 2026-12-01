@@ -112,7 +112,7 @@ const routes: Record<string, () => Route> = {
     first: ['p2-fund-mission', 'term-labor-compact', 'term-midterm-allocation', 'term-final-allocation'],
     skip: ['diplomacy-financing-request'],
     debt: { policy: 2, amount: 1000 },
-    deals: { term_budget: { opp: 'small', ca: 'appeal', cv: 'deal' }, tax_reform: { opp: 'small' }, term_pec: settlementDeals },
+    deals: { term_budget: { opp: 'medium-ipi', ca: 'deal' }, tax_reform: { opp: 'small' }, term_pec: settlementDeals },
     budget: {
       first: { health: 'high', education: 'high', justice: 'regular', planning: 'regular' },
       // at 5.1 the cash on hand, not the Senate, sets the room (R5 counts the balance, not the reform's income)
@@ -196,7 +196,7 @@ const routes: Record<string, () => Route> = {
     debt: { policy: 2, amount: 1000 },
     deals: { term_budget: { opp: 'medium-fc', cv: 'favours', ca: 'appeal', cp: 'appeal', fff: 'appeal' } },
     budget: {
-      first: { planning: 'high', health: 'high', justice: 'regular', defense: 'regular', intelligence: 'regular', chief_of_staff: 'regular', education: 'regular' },
+      first: { planning: 'high', health: 'high', justice: 'regular', defense: 'regular', intelligence: 'regular', chief_of_staff: 'regular' },
       mid: { planning: 'high', health: 'high', justice: 'regular', defense: 'high', intelligence: 'regular', chief_of_staff: 'regular', education: 'high' },
     },
     picks: { ...ticket, ...port, ...noProgrammes,
@@ -217,7 +217,7 @@ const routes: Record<string, () => Route> = {
   'careless: tax cut, every ministry raised': () => ({
     skip: ['diplomacy-financing-request'],
     deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, tax_reform: { pm: 'favours', opp: 'small' } },
-    budget: { first: { planning: 'regular', health: 'regular', justice: 'regular', defense: 'regular', intelligence: 'regular', chief_of_staff: 'regular', education: 'regular' } },
+    budget: { first: { planning: 'regular', health: 'regular', justice: 'regular', defense: 'regular', education: 'regular' } },
     picks: { ...ticket, ...abroad, ...port, ...noProgrammes,
       'p1-great-project': [/leave the capital uncommitted/i],
       'term-budget-bargain': [/restore district funds/i], 'term-debt': [/keep the existing schedule/i],

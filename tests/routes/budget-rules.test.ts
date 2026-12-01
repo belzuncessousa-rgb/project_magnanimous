@@ -10,8 +10,8 @@ import { Game } from '../../src/game/game';
 import { GROWTH_TUNING, nationalGrowth } from '../../src/game/growth';
 import { benchDebt, budgetCostPerTurn, projectVote, type BudgetChoice } from '../../src/game/politics';
 import {
-  activateMandates, advanceTermRecords, allocationRefusal, allocationRefusalText, allocationRoom, budgetSettlement, chapterStartStaff, commitMinistryTotals,
-  inheritedBudget, mandateRoom, ministryCeiling, planningStep, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft, withProgrammeStartCost,
+  activateMandates, advanceTermRecords, allocationRefusal, allocationRefusalText, allocationRoom, budgetSettlement, ceilingAmount, chapterStartStaff, commitMinistryTotals,
+  inheritedBudget, mandateRoom, ministryCeiling, planningStep, recordCeiling, recordTermDecision, reserveAllocation, senateAuthority, termTurnsLeft, withProgrammeStartCost,
 } from '../../src/game/term';
 
 // Permanent checks for the budget rules of docs/story/arcs/mechanics-budget.md (section 7 and the draft 1 review),
@@ -57,13 +57,14 @@ describe('Harness honesty at the vote and the first signature', () => {
   });
 
   it('a route with its own first allocation is not overlaid with the Planning cut', () => {
-    // no deal, national districts, merit port: the reduced ceiling (20.0), met here by cutting Defense
+    // no deal, national districts, the port refused: the reduced ceiling (43 yes, 17.0), met here by cutting Defense and Intelligence
     const { game, warnings } = runRoute({
       until: 2.3,
       picks: { 'p1-panorama': [/i'm ready to decide/i, /no political appointments/i], 'term-port': [/independent shortlist/i], 'term-budget-bargain': [/keep the money in the national programme/i] },
-      budget: { first: { defense: 'cut' } },
+      budget: { first: { defense: 'cut', intelligence: 'cut' } },
     });
     expect(game.state.flags.budget_outcome).toBe('reduced');
+    expect(game.state.flags.budget_ceiling).toBe(-6);
     expect(warnings.filter(w => /budget/.test(w))).toEqual([]);
     expect(game.state.flags['budget.defense']).toBe('cut');
     expect(game.state.flags['budget.planning']).toBe('low');
@@ -420,6 +421,7 @@ describe('The windows respect the Senate ceiling (R5)', () => {
     // a growth ceiling allows it
     const growth = structuredClone(last);
     growth.flags.budget_outcome = 'growth';
+    growth.flags.budget_ceiling = 10;
     expect(allocationRefusal(growth, content, high, true)).toBeNull();
   });
 
@@ -527,7 +529,8 @@ describe('Deferring the ceiling vote', () => {
     }));
     const f = game.state.flags;
     expect(f.budget_outcome).toBe('reduced');
-    expect(f.budget_signed_total).toBeLessThanOrEqual(20);
+    expect(f.budget_ceiling).toBe(-6);
+    expect(f.budget_signed_total).toBeLessThanOrEqual(17);
   });
 
   it('a route that calls the vote at 2.2 never sees the returning vote or a second case', () => {
@@ -569,9 +572,10 @@ describe('Arrears are heard the turn after the first shortfall (R8)', () => {
     let firstShortfall = '';
     const order: string[] = [];
     const { steps } = runRoute({
-      deals: { term_budget: { opp: 'small' }, tax_reform: { opp: 'high' } },
+      deals: { term_budget: { opp: 'medium-ipi', ca: 'deal' }, tax_reform: { opp: 'high' } },
       // D4: the smaller cut (-2 points) no longer sinks a government on the inherited totals, so this one also spends
-      // its whole increased ceiling (Planning expanded, Health raised) and keeps the state as it is
+      // its whole increased ceiling (Planning expanded, Health raised) and keeps the state as it is. On the graded
+      // ceiling that plan (+14.0) needs two real agreements (65 yes, +15.0), not one small favour
       budget: { first: { planning: 'high', health: 'regular' } },
       picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler taxes/i], 'fiscal-arrears-settlement': [/carry the balance forward/i], 'institution-tax-notice': [/district offices/i, /leave the state as it is/i] },
       until: 6.1,
@@ -592,9 +596,9 @@ describe('Arrears are heard the turn after the first shortfall (R8)', () => {
 });
 
 describe('Rooms and balances are said in money', () => {
-  it('the working papers name the four rooms; the final case reads the mid-term reserve and warns before a reserve', () => {
-    const { steps, game } = runRoute({ hear: /14\.0 or 24\.0|kept the mid-term balance|nothing new starts|5\.0 a turn above/i, deals: { term_budget: { opp: 'small' } } });
-    expect(steps.find(s => s.scene === 'term-budget-draft')!.heard.join()).toMatch(/3\.0 a turn.*14\.0 or 24\.0/);
+  it('the working papers name the range of rooms; the final case reads the mid-term reserve and warns before a reserve', () => {
+    const { steps, game } = runRoute({ hear: /as much as 22\.0|kept the mid-term balance|nothing new starts|5\.0 a turn above/i, deals: { term_budget: { opp: 'small' } } });
+    expect(steps.find(s => s.scene === 'term-budget-draft')!.heard.join()).toMatch(/8\.0 a turn off that, or add as much as 22\.0/);
     expect(game.state.flags.midterm_budget_reserved).toBe(true);
     const last = steps.find(s => s.scene === 'term-final-allocation')!.heard.join(' | ');
     expect(last).toMatch(/kept the mid-term balance/i);
@@ -790,11 +794,55 @@ describe('Senate ceiling outcomes (D4)', () => {
     runRoute({ until: 2.2, picks: { ...structuredClone(port[p]), 'term-budget-bargain': [districts[d]], 'term-budget-vote': [/let the existing authority/i] } }).game.state;
   const outcome = (state: GameState, deals: Record<string, string>) => budgetSettlement(projectVote(state, bill, deals).yes);
 
-  it('the four outcomes are -3.0, 0, +14.0 and +24.0 a turn against the inherited 23.0', () => {
+  it('the amount follows the vote: the working scale, linear between its rows, rounded to 0.5', () => {
+    const scale: [number, number][] = [[35, -8], [40, -8], [43, -6], [46, -3], [47, 0], [50, 0], [52, 0], [54, 4], [57, 7], [60, 10], [63, 13], [66, 16], [70, 19], [75, 22], [90, 22]];
+    for (const [yes, amount] of scale) expect(ceilingAmount(yes), `${yes} yes`).toBe(amount);
+    // between rows: 53 is the first vote with any room, and no single vote is worth more than 3.0 a turn
+    expect(ceilingAmount(53)).toBe(2);
+    expect(ceilingAmount(68)).toBe(17.5);
+    for (let yes = 30; yes < 100; yes++) {
+      expect(ceilingAmount(yes + 1)).toBeGreaterThanOrEqual(ceilingAmount(yes));
+      expect(ceilingAmount(yes + 1) - ceilingAmount(yes)).toBeLessThanOrEqual(3);
+      expect(Math.abs(ceilingAmount(yes) * 2 % 1)).toBe(0);
+    }
+    // the names are for the scenes: below 47 reduced, 47 to 52 unchanged, 53 to 68 increased, 69 and more large
+    expect(TUNING.budget.ceilingVotes).toEqual({ flat: 47, growth: 53, large: 69 });
+    for (let yes = 30; yes < 100; yes++) {
+      const name = budgetSettlement(yes), amount = ceilingAmount(yes);
+      if (name === 'reduced') expect(amount).toBeLessThan(0);
+      if (name === 'flat') expect(amount).toBe(0);
+      if (name === 'growth' || name === 'large') expect(amount).toBeGreaterThan(0);
+    }
+  });
+
+  it('the vote writes the name and the amount; the green case reads the amount', () => {
     const { state } = Game.newGame(content);
+    recordCeiling(state, 58);
+    expect(state.flags.budget_outcome).toBe('growth');
+    expect(state.flags.budget_ceiling).toBe(8);
+    expect(ministryCeiling(state, content)).toBe(31);
+    // where only the name is known (fixtures, old saves) the typical amount of that name stands in
+    delete state.flags.budget_ceiling;
     const room = (o: string) => { state.flags.budget_outcome = o; return ministryCeiling(state, content); };
-    expect(['reduced', 'flat', 'growth', 'large'].map(room)).toEqual([20, 23, 37, 47]);
-    expect(TUNING.budget.ceiling).toEqual({ reduced: -3, flat: 0, growth: 14, large: 24 });
+    expect(['reduced', 'flat', 'growth', 'large'].map(room)).toEqual([17, 23, 33, 43]);
+  });
+
+  it('measured at 2.2: a hard line forces two cuts, ordinary bargaining gives +7 to +15, the top needs most benches', () => {
+    const amount = (state: GameState, deals: Record<string, string>) => ceilingAmount(projectVote(state, bill, deals).yes);
+    // the hard line: the port refused, nothing left with the benches, no deal on the floor. Every inherited total
+    // but Planning's and Health's is 2.0 or 3.0, so -6.0 is two departments closed
+    for (const d of ['public', 'national'] as const) expect(amount(before('refuse', d), {})).toBeLessThanOrEqual(-6);
+    const ordinary: Record<string, string>[] = [{ opp: 'small', ca: 'appeal' }, { opp: 'small', cv: 'appeal', ca: 'appeal' }, { opp: 'medium-ipi', ca: 'deal' }];
+    for (const p of ['accept', 'merit'] as const)
+      for (const d of ['public', 'private', 'national'] as const) {
+        const state = before(p, d);
+        expect(amount(state, {}), `${p}/${d} no deal`).toBeLessThanOrEqual(11);
+        for (const deals of ordinary) {
+          expect(amount(state, deals), `${p}/${d}/${JSON.stringify(deals)}`).toBeGreaterThanOrEqual(7);
+          expect(amount(state, deals), `${p}/${d}/${JSON.stringify(deals)}`).toBeLessThanOrEqual(15);
+        }
+        expect(amount(state, { opp: 'high', cv: 'deal', ca: 'deal', cp: 'appeal', nf: 'appeal', fff: 'appeal', independents: 'swing' })).toBe(22);
+      }
   });
 
   it('no deal at all: unchanged, or reduced when the port was refused too', () => {
@@ -830,8 +878,14 @@ describe('Senate ceiling outcomes (D4)', () => {
   });
 
   it('Mertens says before the vote what a hard line costs and what bargaining buys', () => {
-    const { steps } = runRoute({ until: 2.2, hear: /ordinary agreements|agree with no one|cut the ceiling|buy most of the benches/i });
+    const { steps } = runRoute({ until: 2.2, hear: /ordinary agreements|agree with no one|cut the ceiling|buy most of the benches|each bench you bring over|as much as 8\.0|7\.0 to 13\.0/i });
     const heard = steps.find(s => s.scene === 'term-budget-bargain')!.heard.join(' | ');
-    for (const line of [/ordinary agreements/i, /agree with no one/i, /cut the ceiling/i, /buy most of the benches/i]) expect(heard).toMatch(line);
+    for (const line of [/ordinary agreements/i, /agree with no one/i, /cut the ceiling/i, /buy most of the benches/i, /each bench you bring over is roughly one more department/i]) expect(heard).toMatch(line);
+    // Fontes gives the range and the usual result at the working papers (2.1), in money; the figures are the scale's ends
+    const papers = steps.find(s => s.scene === 'term-budget-draft')!.heard.join(' | ');
+    expect(papers).toMatch(/as much as 8\.0 a turn off that, or add as much as 22\.0/);
+    expect(papers).toMatch(/7\.0 to 13\.0 a turn more/);
+    const scale = TUNING.budget.ceilingScale;
+    expect([scale[0]![1], scale[scale.length - 1]![1]]).toEqual([-8, 22]);
   });
 });

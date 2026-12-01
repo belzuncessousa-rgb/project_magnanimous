@@ -36,7 +36,8 @@ function scene(game: Game, id: string, prefer: RegExp | ((label: string) => bool
         applyDebtPolicy(game.state, 3, 0);
       } else if (item.arg === 'budget-sign' || item.arg === 'budget-final') {
         const choices = inheritedBudget(content);
-        if (item.arg === 'budget-sign' && game.state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
+        // a reduced ceiling takes 3.0 to 8.0 a turn: Planning and Defense cut meet every case
+        if (item.arg === 'budget-sign' && game.state.flags.budget_outcome === 'reduced') { choices.planning = { tier: 'cut' }; choices.defense = { tier: 'cut' }; }
         expect(commitMinistryTotals(game.state, content, choices, item.arg === 'budget-final')).toBe(true);
       } else if (item.arg === 'election-count') {
         // the commission counts while the scene is open, as the game does (src/ui/app.ts openScreen)
@@ -195,7 +196,7 @@ describe('first term', () => {
   });
 
   it('distinguishes the four Senate budget outcomes', () => {
-    expect([47, 48, 52, 53, 69, 70].map(budgetSettlement)).toEqual(['reduced', 'flat', 'flat', 'growth', 'growth', 'large']);
+    expect([46, 47, 52, 53, 68, 69].map(budgetSettlement)).toEqual(['reduced', 'flat', 'flat', 'growth', 'growth', 'large']);
   });
 
   it('can publish the appointment assessment after the inaugural merit pledge', () => {

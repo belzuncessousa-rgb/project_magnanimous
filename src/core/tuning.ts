@@ -105,14 +105,20 @@ export const TUNING = {
 
   /** The green case (src/game/term.ts allocationRoom) and the debt screen's effect on it. */
   budget: {
-    /** The Senate's vote on the spending ceiling (author's direction D4). Per turn, against the inherited totals (23.0):
-     *  reduced = a hard line, deals refused; flat = no real compromise, nothing new without a swap; growth = the
-     *  ordinary result of ordinary bargaining, at least half the ministries raised one tier; large = skilful or
-     *  expensive bargaining. Swapping one ministry for another stays allowed on every outcome. */
-    ceiling: { reduced: -3, flat: 0, growth: 14, large: 24 } as Record<string, number>,
-    /** yes votes (of 100) from which each outcome starts; below `flat` the ceiling is reduced. Measured at 2.2
-     *  (tests/routes/economy-shape.test.ts): no deals 43 to 51, one or two cheap deals 53 to 65, every bench bought 70 to 77. */
-    ceilingVotes: { flat: 48, growth: 53, large: 70 },
+    /** The Senate's vote on the spending ceiling (author's direction D4 and its budget follow-up). The amount per turn,
+     *  against the inherited totals (23.0), follows the margin of the vote: rows of [yes votes of 100, amount], linear
+     *  between rows, flat beyond the ends, rounded to 0.5 (src/game/term.ts ceilingAmount). 47 to 52 is exactly unchanged.
+     *  One step of one ministry costs 2.0 to 5.0, so each bench brought over is roughly one more ministry raised.
+     *  Measured at 2.2 (tests/routes/budget-rules.test.ts): a hard line 41 to 46 yes, two or three cuts; no deal 47 to 51;
+     *  two or three ordinary deals 56 to 65, +6 to +15; nearly every bench 70 and more, +19 to +22. */
+    ceilingScale: [[40, -8], [43, -6], [46, -3], [47, 0], [52, 0], [54, 4], [57, 7], [60, 10], [63, 13], [66, 16], [70, 19], [75, 22]] as [number, number][],
+    ceilingRounding: 0.5,
+    /** the typical amount of each named outcome: used only where the name is known and the vote is not (fixtures, old saves) */
+    ceiling: { reduced: -6, flat: 0, growth: 10, large: 20 } as Record<string, number>,
+    /** yes votes (of 100) from which each named outcome starts; below `flat` the ceiling is reduced. The names are for
+     *  what characters say (reduced = a hard line; flat = no real compromise; growth = ordinary bargaining; large =
+     *  nearly every bench bought); the money comes from ceilingScale. */
+    ceilingVotes: { flat: 47, growth: 53, large: 69 },
     /** share of the per-turn principal payment taken off the room at the 5.1 and 6.2 windows */
     paydownDebitShare: 0.5,
     /** per turn, what a window (5.1 or 6.2) may sign above the Senate ceiling; the same at both, not cumulative */

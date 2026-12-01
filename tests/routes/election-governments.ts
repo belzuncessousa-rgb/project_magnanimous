@@ -67,7 +67,8 @@ export function governments(): Government[] {
       'term-pec-vote': [/let the current rules stand/i], 'p3-crisis-impasse': [/hear the situation/i, /wait them out/i],
       'term-lessa-return': [/open the government's text/i, /consider one presidential vote/i, /include one presidential vote/i,
         /take up the alliance's selection rule/i, /include the selection rule/i, /take up local powers/i, /let states administer/i, /call the vote on this text/i] } });
-  add('G8 security first', 'coherent', { deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { defense: 'high', intelligence: 'regular', justice: 'regular' } },
+  // graded ceiling: this plan is +14.0 a turn, which takes three agreements (65 yes, +15.0)
+  add('G8 security first', 'coherent', { deals: { term_budget: { opp: 'medium-ipi', ca: 'deal', cv: 'appeal' } }, budget: { first: { defense: 'high', intelligence: 'regular', justice: 'regular' } },
     picks: { ...stand, ...neutral, 'term-mandate-defense': [/border staff/i], 'term-mandate-intelligence': [/domestic monitoring/i], 'term-mandate-justice': [/anti-corruption/i],
       'p2-dry-season': [/here is what we'll do/i, /army can deliver/i], ...taxPick(tax.none) } });
   add('G9 corrupt, unexposed', 'coherent', { deals: { term_budget: { opp: 'medium-fc' } },

@@ -9,7 +9,7 @@ import type { GameState } from '../core/types';
 import { createState, STATE_VERSION } from '../core/world';import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, TurnDef } from '../content/schema';
 import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
-import { activateMandates, advanceTermRecords, applyForumAnswer, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
+import { activateMandates, advanceTermRecords, applyForumAnswer, initializeTerm, recordCeiling, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
 import { electionRead } from './election';
 import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue, withCurrentOfficeholders } from './term-story';
 import type { Scene } from '../scene/types';
@@ -177,7 +177,8 @@ export class Game {
     if (id === 'term-budget-vote') {
       // no vote: the existing authority stands (flat) until the deferred vote returns with the first results
       const margin = flags['vote.term_budget.margin'];
-      flags.budget_outcome = typeof margin === 'number' ? budgetSettlement(margin + 50) : 'flat';
+      if (typeof margin === 'number') recordCeiling(this.state, margin + 50);
+      else { flags.budget_outcome = 'flat'; flags.budget_ceiling = 0; }
     }
     if (id === 'term-results') returnBudgetVote(this.state, this.content);
     if (id === 'term-first-allocation' || id === 'term-midterm-allocation' || id === 'term-final-allocation' || id.startsWith('term-mandate-')) {

@@ -54,9 +54,13 @@ He writes down the name of the municipality and puts down the telephone.
 
 > **Caio Mertens:** "Before the clerk calls it. Two or three ordinary agreements with the benches and the Senate gives you room to raise several departments."
 
+⚙️ The graded ceiling, in one line (Claude, skeleton; budget follow-up to D4). Must convey that the room grows bench by bench, not in jumps: each bench brought over is worth roughly one more department raised. No vote counts. Tone: Mertens, a rule of thumb.
+
+> **Caio Mertens:** "Count it this way. Each bench you bring over is roughly one more department you can raise."
+
 > **Caio Mertens:** "Agree with no one and you keep what you inherited. Then anything new is paid by cutting something else."
 
-> **Caio Mertens:** "Refuse them here after refusing them at the port, and they will cut the ceiling. You would have to close something to stay inside it."
+> **Caio Mertens:** "Refuse them here after refusing them at the port, and they will cut the ceiling. You would have to close two departments to stay inside it."
 
 > **Caio Mertens:** "Buy most of the benches and you get the most room. You will also owe the most, and they will come to collect."
 
