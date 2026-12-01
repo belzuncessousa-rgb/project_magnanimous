@@ -269,6 +269,25 @@ The two ends can reach similar endgames by different roads; neither is the right
 
 Consequences for the build: the election and compass stage implements point 4 per axis (today the states drift only on living conditions, toward Lara or toward the best-fitting rival); the scene stage applies points 1, 2, 5, 6 and 7; a coverage table by axis and chapter is regenerated after each scene batch and kept in `docs/story/arcs/_COMPASS-COVERAGE.md`.
 
+## F. How the skeletons are written (rules for every chapter)
+
+The author's worry, stated on 2026-12-01: many features, no deep connection, so it may not feel good or real. The engine now has its rules. The scenes are where the game gets tied together. All eight chapters are built as skeletons in this pass; a full revision follows in another session; prose comes last, with ChatGPT.
+
+**What a skeleton is.** A scene that plays correctly in the engine: front matter (id, slot, gate, cast, place), beats, choices with their flags, effects, costs and jumps, and every branch reaching an exit. The lines are short and plain, in the existing voice (second person, present tense), enough for a player to follow what is being decided. Above each block sits one designer note starting with `⚙️`: what the block must convey, what the people in it want, the tone in a few words, and which earlier facts it reads and which later scenes read it. No stat deltas, formulas or thresholds in player-facing text; money may be explicit. Locked options are hidden. Every hub has an exit. Approved prose is kept unless a decision makes it false.
+
+**Three rules that tie the game together.**
+1. **Every decision comes back as a person, not as a number.** When a scene reads an earlier choice, somebody who lives with it says so: the nurse in the clinic Lara funded, the foreman on the concession she signed, the senator whose vote she bought asking for his cousin's contract. Each new scene names at least one earlier decision it shows the result of, and each decision it offers names the later scene where a person answers for it.
+2. **A small cast that keeps returning, each wanting something of their own.** Mertens collects for the coalition and is tired. Livia keeps the machine running and counts votes. Fontes guards the Treasury and dislikes surprises. Salgado has a conscience and a department. Kesht has files and patience. Marne wants to build. Amanda writes everything down and is the one who notices what Lara is becoming. Marco speaks for the street she came from. Celia is her mother. Lucas Belzens and Edvar Solano are rivals with their own aims who can still agree with her on a given day. When these people meet they talk about more than one thing; a meeting carries several threads as sections. New faces are introduced only where a region or an institution needs one, and then they return.
+3. **Each chapter asks one question**, and its scenes serve it: 1 Who will you be? 2 What will you pay to govern? 3 What does the money do, and who notices? 4 Which rules will you change, and for whom? 5 What will you build or sell for the long run? 6 What comes due? 7 What can you stand on? 8 Who follows you?
+
+**The compass.** A political choice moves Lara on an axis and says so with a token; a choice that only informs or only shows the world moves nothing. Economy and the special arcs (the cartels) are exceptions. Direction is not effectiveness. Decisions concentrate in chapters 1 to 5; 6 collects, 7 shows results and closes questions, 8 prepares what follows. About one side of each axis is reachable in the term. The middle paths must be interesting. The communist path (hard, powerful, a felt change of who holds power, reached democratically) and the democratic welfare state are both fully reachable, and both are built from several coherent choices, never one. Corruption has two roads that do not exclude each other: for herself, and as a tool to get her politics done. After each chapter the coverage table `docs/story/arcs/_COMPASS-COVERAGE.md` is regenerated (choices per axis and direction, per chapter).
+
+**The rivals.** Lucas and Solano are future playable presidents (section D3). Their beats are functional skeletons with the personal detail left open: a designer note marks it "personal detail: author and ChatGPT". Do not invent their families, pasts or habits.
+
+**Engine pieces are built with the scene that needs them**, not ahead of it: a meter with its crisis scene, a flag with its writer and its reader, an ending with its warning. If a scene needs a rule that would be a new system, do the simplest thing an existing system can carry and leave a note.
+
+**Tests.** Every new or changed scene is reached by at least one route test and finishes on every branch (extend `tests/routes/`); `npm test` and `npm run build` stay green at every commit.
+
 ## E. Build order
 
 1. Calendar dates, news and readable timing, crisis rules (B).
