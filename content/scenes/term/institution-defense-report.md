@@ -6,7 +6,7 @@ location: capital
 required: false
 when: "flag.first_budget_signed && done.p1-defense-jaguars"
 background: president-office
-portraits: [voss]
+portraits: [voss, cazal]
 defense_office: true
 chapter: 4
 turn: 1
@@ -56,6 +56,8 @@ Voss does not get up. He closes the register and keeps his hand on it.
    ↳ > **Aldric Voss:** "I'll tell them tonight. In February they will open the green case to see if it is true."
 3. **"Invite the chiefs to lunch. I'll listen to them myself."** `[cost: 1 PT]` `[flag: command_assured = true]` `[flag: command_warning = met]` `[armed_forces opinion +1]`
    ↳ > **Aldric Voss:** "They will come. They will be polite and say little. That you asked is what they will remember."
+   ↳ At the lunch one of them does speak. General Ernesto Cazal, Chief of Army Staff, in service dress, without decorations.
+   ↳ > **Ernesto Cazal:** "Madam President. The army asks for very little. It asks to be told things before it reads them. Thank you for the lunch."
 4. **"The budget stands. Officers do not ask the Republic who speaks for them."** `[flag: command_warning = refused]` `[flag: path_hold += 1]` `[-1 FORCE]`
    ↳ > **Aldric Voss:** "I will give them that answer in my own words. Yours would be repeated."
 
@@ -65,7 +67,7 @@ Voss does not get up. He closes the register and keeps his hand on it.
 
 ⚙️ No cause of discontent on this route: one line, so the player knows the barracks were asked about.
 
-> **Aldric Voss:** "The barracks are quiet, Madam President. I say so because I asked."
+> **Aldric Voss:** "The barracks are quiet, Madam President. I say so because I asked. General Cazal commands them, and he gave me the answer himself."
 
 → guard
 
@@ -76,6 +78,8 @@ Voss does not get up. He closes the register and keeps his hand on it.
 ⚙️ The first palace warning (armed-forces dossier, C4). Only for a president who provoked the cartels (`cartels_provoked`: the public arrests at 2.1 or a hard line at 3.3). The officer who commands the detail reports a pattern near the Residence. The answer is read by the survival counter if the palace chain ever fires (chapter 5 on).
 
 > `[if: !flag.jaguars_defunded]` **Guard Captain:** "The same car has passed the Residence gate on four evenings. Different plates each time. I would like six more people on the detail."
+
+> `[if: flag.jaguars_trimmed && !flag.jaguars_defunded]` **Guard Captain:** "They are the same officers who stood at your inauguration, without the armour and the halberds. They prefer it. A halberd is slow."
 
 > `[if: flag.jaguars_defunded]` **Federal Police Chief:** "The same car has passed the Residence gate on four evenings. Different plates each time. Since the Guard was disbanded the detail is mine. I would like six more people on it."
 

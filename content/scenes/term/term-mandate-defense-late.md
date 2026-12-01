@@ -68,7 +68,7 @@ The minister does not sit down. General Ernesto Cazal is standing by the window,
 1. **"I've heard you, General. Leave it with me."** `[flag: barracks_warned = true]` `→ after-cazal`
    ↳ > **Ernesto Cazal:** "Then I will wait. I cannot promise that everyone will."
 2. **"You will have all three."** `[show if: FC >= 6]` `[gain: -6 FC]` `[flag: barracks_warned = true]` `[flag: barracks_answer = conceded]` `[flag: files_guarantee = true]` `[+1 FORCE]` `[armed_forces opinion +2]` `[cv opinion -1]` `[media opinion -1]` `[flag: voice += 1]` `→ after-cazal`
-   ↳ > **Ernesto Cazal:** "Thank you. 6.0 to the ministry this month will be understood. The rest in writing, please."
+   ↳ > **Ernesto Cazal:** "Thank you. The transfer to the ministry this month will be understood. The rest in writing, please."
 3. **"General, you retire at the end of the month. I'll name your successor."** `[show if: opinion.opp >= 0 || opinion.pm >= 2 || approval >= 45]` `[flag: barracks_warned = true]` `[flag: cazal_retired = true]` `[-1 FORCE]` `[+1 STRUCT]` `[voss loyalty -2]` `[cazal loyalty -5]` `→ after-cazal`
    ↳ > **Ernesto Cazal:** "You have the authority to sign that. I will see whether you have the rest."
 4. **"Minister, this is yours to settle. I expect it settled."** `[show if: !flag.voss_resigned]` `[flag: barracks_warned = true]` `[flag: barracks_answer = delegated]` `→ after-cazal`
@@ -79,5 +79,9 @@ The minister does not sit down. General Ernesto Cazal is standing by the window,
 ## after-cazal
 
 The General leaves by the outer door. The minister waits until it has closed, and opens the folder he had under his arm.
+
+⚙️ Kept in step with `term-barracks-warning` › `end`: hearing Cazal without answering him is said aloud as what it is.
+
+> `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "You heard a general, Madam President. That is not the same as answering him. The colonels will read the silence, and they will read it their way."
 
 → opening

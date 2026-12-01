@@ -45,7 +45,7 @@ General Ernesto Cazal stands when you come in. He is in service dress, without d
 1. **"I've heard you, General. Leave it with me."** `[flag: barracks_warned = true]` `→ end`
    ↳ > **Ernesto Cazal:** "Then I will wait. I cannot promise that everyone will."
 2. **"You will have all three."** `[cost: 6 FC]` `[flag: barracks_warned = true]` `[flag: barracks_answer = conceded]` `[flag: files_guarantee = true]` `[+1 FORCE]` `[armed_forces opinion +2]` `[cv opinion -1]` `[media opinion -1]` `[flag: voice += 1]` `→ end`
-   ↳ > **Ernesto Cazal:** "Thank you. 6.0 to the ministry this month will be understood. The rest in writing, please."
+   ↳ > **Ernesto Cazal:** "Thank you. The transfer to the ministry this month will be understood. The rest in writing, please."
    ↳ *It's only a letter. The reading room stays open. Nobody is tried who would have been tried anyway.*
 3. **"General, you retire at the end of the month. I'll name your successor."** `[show if: opinion.opp >= 0 || opinion.pm >= 2 || approval >= 45]` `[flag: barracks_warned = true]` `[flag: cazal_retired = true]` `[-1 FORCE]` `[+1 STRUCT]` `[voss loyalty -2]` `[cazal loyalty -5]` `→ end`
    ↳ > **Ernesto Cazal:** "You have the authority to sign that. I will see whether you have the rest."
@@ -57,6 +57,10 @@ General Ernesto Cazal stands when you come in. He is in service dress, without d
 ## end
 
 The minister walks you to the stairs. Neither of you speaks until the sentry is out of hearing.
+
+⚙️ "Leave it with me" is not an answer, and the minister says so (armed-forces dossier, review round 2). When nothing was answered (`barracks_answer` unset and Cazal still in command) the meter stays where it stood and the coup can come at the next turn end. The same line is in the hosted warning (`term-mandate-defense-late` › `after-cazal`); the numbers are unchanged.
+
+> `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "You heard a general, Madam President. That is not the same as answering him. The colonels will read the silence, and they will read it their way."
 
 > **Aldric Voss:** "Whatever you decide after today, decide it soon. They read the calendar too."
 

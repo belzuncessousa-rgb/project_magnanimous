@@ -49,6 +49,14 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 
 > `[if: !flag.files_study && !flag.files_statement && !flag.files_shelved]` **Renata Salgado:** "This cabinet never took a position on the files. We are taking one today because a newspaper made us."
 
+⚙️ The registry's three small decisions of chapter 5 come back here, one line each, from the person who lived with it (armed-forces dossier, review round 2): the family meeting Lara asked the registry about (`archive_reply == 'meeting'`, `term-archives`), the replies made traceable (`archive_search_reply == 'traceable'`, `institution-archive-reply`), and the military registers left under their rules (`archive_military_release_held`).
+
+> `[if: flag.archive_reply == 'meeting']` **Renata Salgado:** "The registry held the family meeting you asked about. Thirty families came. Every one of them asked what is in the boxes nobody has opened."
+
+> `[if: flag.archive_search_reply == 'traceable']` **Renata Salgado:** "Each reply the registry sent carries an office and a reference number, as you instructed. The families have been comparing the numbers. They know which shelves have never answered."
+
+> `[if: flag.archive_military_release_held && !flag.archive_military_registers_open && !flag.voss_resigned]` **Aldric Voss:** "In the spring you left the military registers under their current rules. I told the service chiefs it was a decision. A newspaper has now reopened it for us."
+
 > **Darian Kesht:** "My service has had copies of that ledger for a long time. There are others. I can tell you what is in them before anyone prints it."
 
 → questions
@@ -151,6 +159,14 @@ Livia takes the call to the families in the next room and leaves the door open.
 The others leave. Salgado stays in her chair and takes a thin folder out of the larger one.
 
 > **Renata Salgado:** "One more item. It isn't on the agenda because it concerns you. The department you let me create has opened a file on a decision of this office."
+
+⚙️ The two files of this morning touch (armed-forces dossier, review round 2): the law applied to the army, then to the presidency. One line, by what Lara has just decided about the registers (`files_outcome`).
+
+> `[if: flag.files_outcome == 'opened' || flag.files_outcome == 'compact']` **Renata Salgado:** "This morning you asked the officers to accept a file. This one is yours."
+
+> `[if: flag.files_outcome == 'sealed' || flag.files_outcome == 'curated']` **Renata Salgado:** "This morning you closed one file. I'm asking you not to close this one."
+
+> `[if: flag.files_outcome == 'waiting']` **Renata Salgado:** "This morning you asked one file to wait. This one won't."
 
 > `[if: flag.lara_benefit > 0]` **Renata Salgado:** "A payment you received from a firm that holds federal contracts."
 

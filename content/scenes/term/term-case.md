@@ -25,6 +25,8 @@ turn: 3
 
 > `[if: flag.case_source == 'bench']` **Livia Harvan:** "It began with the bench. The committee is asking what this office knew about the arrangements made in its name."
 
+> `[if: flag.curated_release]` **Livia Harvan:** "The committee has also asked for the inventory of the box of military files the registry published. Somebody has told it which pages were never in it."
+
 > `[if: flag.press_pressured]` **Livia Harvan:** "They also know that someone asked the Ledger's owner to hold a story. They have not said how they know."
 
 > `[if: flag.avros_envelope == 3]` **Livia Harvan:** "The envelope from the first week is on their list. Sealed or not, they know it exists."
