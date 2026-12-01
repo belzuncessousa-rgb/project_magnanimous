@@ -1,7 +1,7 @@
 ---
 id: p3-crisis-impasse
 chapter: 3
-title: The Blocked Congress
+title: The Blocked Senate
 kind: crisis
 location: capital
 token: crisis
@@ -13,7 +13,7 @@ background: congress-gallery
 
 ## opening
 
-In October, Congress stops working. Every vote is delayed by procedural motions, every session runs out of time, and the budget review for next year cannot be scheduled.
+The Senate stops working. Every vote is delayed by procedural motions, every session runs out of time, and the budget review for next year cannot be scheduled.
 
 Mertens comes to see you with Livia.
 
@@ -25,7 +25,7 @@ Mertens comes to see you with Livia.
 
 > **Caio Mertens:** "Lessa's bloc is behind it: Ibicuí's senators, the Civic Alliance and the Capital Party's urban wing. The National Front joins them only when the motion is about a state's own powers. Not enough to pass anything. Enough to stop everything."
 
-> **Livia Harvan:** "Their demand is simple: a new vote on the Senate before the end of the year. Lessa says she'll keep Congress closed until she gets one."
+> **Livia Harvan:** "Their demand is simple: a new vote on the Senate before the end of the year. Lessa says she'll keep the Senate closed until she gets one."
 
 > **Caio Mertens:** "In St. Veldra the business associations have paid for the posters. In Atiaiaba Solano tells his rallies that this is Ibicuí's Senate and Ibicuí's quarrel."
 
@@ -37,7 +37,7 @@ Mertens comes to see you with Livia.
    ↳ > **Caio Mertens:** "Possibly. Possibly the public will blame whoever is president."
 4. **"Ask Odel what it would cost for the OPP to break the obstruction with procedure."** `[cost: 2 IPI, 10 FC]` `[flag: impasse_outcome = 4]` `[opp opinion +2]` `[flag: corruption += 1]` `[flag: voice += 1]`
    ↳ > **Caio Mertens:** "He'll ask for the Ports ministry if we ever create one. And a few things before that. I'll arrange it."
-   ↳ *Congress has to work. How it is made to work is a detail.*
+   ↳ *The Senate has to work. How it is made to work is a detail.*
 
 → close
 
@@ -50,7 +50,7 @@ Mertens comes to see you with Livia.
 > **Livia Harvan:** "Governor Porper says the poor states will 'never accept being silenced'. There were demonstrations in Sugar Bay."
 
 1. **"Compensate the poorer states: a regional development fund, written into law."** `[cost: 20 FC]` `[flag: impasse_outcome = 5]` `[approval +4 @ mognagna, ibira]` `[pm opinion +2]` `[porper loyalty +2]`
-   ↳ > **Caio Mertens:** "That will bring most of your deputies back. Avros will claim the credit."
+   ↳ > **Caio Mertens:** "That will bring most of your senators back. Avros will claim the credit."
 2. **"Talk to Avros directly. Whatever he wants."** `[flag: impasse_outcome = 6]` `[avros loyalty +2]` `[pm opinion +2]` `[flag: corruption += 1]` `[flag: shielded_avros = true]` `[flag: voice += 1]`
    ↳ > **Livia Harvan:** "What he wants is for Renata's department to slow down. You should know that before you call him."
    ↳ *Party unity is worth something. Renata can take a little longer.*

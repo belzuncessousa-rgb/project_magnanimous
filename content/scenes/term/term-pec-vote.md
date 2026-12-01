@@ -7,12 +7,12 @@ required: true
 scheduled: true
 order: 13
 background: president-office
-portraits: [livia, lessa]
+portraits: [livia, lessa, arturo, gaciarez]
 chapter: 4
 turn: 1
 ---
 
-⚙️ The sitting: one vote, one "Back to the draft" (on the vote screen, once in the term) and "hold for the next sitting". Livia counts; Lessa keeps her motion ready. The rules are measured (content/bills.json `term_pec`, src/game/politics.ts) and are not changed here. Earlier decisions answered for: every clause filed at the drafting table (the vote screen lists them and the benches answer), the bench round (`reform_position`), and the favours of the budget votes (`bench_debt.<party>`: a bench already owed asks more for its next favour, which Livia says). Who answers later: the clerk and a governor at commencement (5.1), Lessa and the Capital Party pair at the second reading (5.2, when the package was held, withdrawn or failed), Mertens at the coalition calendar (6.2) for every favour bought on this vote. Compass: calling the vote moves nothing by itself (the clauses carry the marks); letting the current rules stand, and holding the text, move nothing.
+⚙️ The sitting: one vote, one "Back to the draft" (on the vote screen, once in the term) and "hold for the next sitting". Livia counts; Lessa keeps her motion ready. The rules are measured (content/bills.json `term_pec`, src/game/politics.ts) and are not changed here. Earlier decisions answered for: every clause filed at the drafting table (the vote screen lists them and the benches answer), the bench round (`reform_position`), and the favours of the budget votes (`bench_debt.<party>`: a bench already owed asks more for its next favour, which Livia says). Who answers later: the clerk and a governor in this same sitting when a text carries (the `result` beat: the former commencement scene of 5.1, folded in here), Lessa and the Capital Party pair at the second reading (5.2, when the package was held, withdrawn or failed), Mertens at the coalition calendar (6.2) for every favour bought on this vote. Compass: calling the vote moves nothing by itself (the clauses carry the marks); letting the current rules stand, and holding the text, move nothing.
 
 ## opening
 
@@ -24,7 +24,7 @@ turn: 1
 
 > `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "The sponsors kept the change to the Senate seat count. The transfers and presidential clauses stayed with the government papers."
 
-1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]` `→ END`
+1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]` `→ result`
 2. **"Hold the package for the next sitting."** `[show if: flag.pec_ready && !flag.pec_deferred]` `[flag: pec_deferred = true]` `→ held`
 3. **"Hear Lessa's motion if the government sets its draft aside."** `[show if: flag.pec_representation == 'independent' || flag.lessa_met || done.p1-lessa-visit]` `[flag: pec_withdrawn = true]` `→ lessa`
 4. **"Let the current rules stand."** `[flag: pec_withdrawn = true]` `[approval_rv -2 @ ibicui]` `→ END`
@@ -48,3 +48,81 @@ turn: 1
 1. **"Ask our bench to support the sponsors' motion."** `[flag: lessa_floor_position = support]` `[vote: term_lessa]`
 2. **"Leave our bench free to vote on her text."** `[flag: lessa_floor_position = free]` `[vote: term_lessa]`
 3. **"Tell the clerk we oppose the motion."** `[flag: lessa_floor_position = oppose]` `[vote: term_lessa]`
+
+→ result
+
+## result | The Schedule in Force
+
+⚙️ Commencement, folded into the sitting that passed the text (review round 2: pacing fold of chapter 5; mechanics-pec and representation reviews, B52, T7, T19). These are the blocks of the former scene `term-constitution-commencement` (5.1), which told the player a turn or more after the rules had changed. Plays only when the package or Lessa's motion carried; after "Back to the draft" or a failed vote the scene ends. The text takes effect at the start of next turn (src/game/term.ts), so everything is said as "from next month" and reads the draft flags (`pec_*`). Must convey: the seats by state, and, aloud, what the schedule does to each bench, because every later vote is counted in that Senate (M29). Then one governor on the telephone by branch, and the one decision (`transfer_safeguard`, read by the per-chapter drift) or, when equal seats were confirmed, whether Lessa gets a reply (`lessa_unanswered`, read at the Ibicuí campaign stop). The same blocks close the second reading (`term-lessa-return`, 5.2): keep the two in step.
+
+`[if: flag.pec_redraft]` `→ END`
+
+`[if: flag.vote.term_pec != 'passed' && flag.vote.term_lessa != 'passed']` `→ END`
+
+The Senate clerk brings the seat schedule up from its flat drawer before the chamber has emptied.
+
+> **Livia Harvan:** "It carried. The clerk registers it tonight, and it is in force from the first of next month."
+
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Senate clerk:** "Ibicuí thirty-five. Mognagna twenty-five. Tekoku eighteen. Tapira eleven. Ibira eleven."
+
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Livia Harvan:** "By bench, from next month: the Movement gains three seats and the Capital Party loses three. Faith and Family loses one, and the independents gain one. Every vote after tonight is counted in that Senate."
+
+> `[if: flag.vote.term_lessa == 'passed' || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Senate clerk:** "Ibicuí forty-eight. Tapira twenty. Tekoku nineteen. Mognagna nine. Ibira four."
+
+> `[if: flag.vote.term_lessa == 'passed' || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Livia Harvan:** "By bench, from next month: the Alliance gains three seats, the Capital Party two, Odel's party one, the independents one. The Movement loses three, Faith and Family two, the Vanguard two. Every vote after tonight is counted in that Senate."
+
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'equal']` **Senate clerk:** "The schedule is the one you know. Twenty seats for each state, confirmed by the vote."
+
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'independent']` **Livia Harvan:** "The package is in force without a seat clause. The sponsors will say the question was never answered."
+
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_authority == 'state']` **Livia Harvan:** "The authority clause comes with it. The first route is signed over to a state office next month."
+
+`[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` `→ population`
+
+`[if: flag.vote.term_lessa == 'passed' || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` `→ output`
+
+`[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'equal']` `→ confirmed`
+
+→ END
+
+## population
+
+⚙️ Schedule by population. Governor Arturo Trembolo of Tapira is on the telephone before the clerk has closed the drawer: his state goes from twenty seats to eleven. Angry, exact about money. Porper does not call: Mognagna gained.
+
+> **Livia Harvan:** "Governor Trembolo is on the line from Tapira. He has asked twice."
+
+> **Arturo Trembolo:** "Madam President. Tapira has twenty senators tonight and will have eleven next month. The federal money for our roads was decided by those twenty. I want to know who decides it now."
+
+→ safeguard
+
+## output
+
+⚙️ Schedule by output (GDP), the government's or Lessa's. Governor Gaciarez of Ibira is on the telephone: four senators. Quiet, not pleading.
+
+> **Livia Harvan:** "Governor Gaciarez is on the line from Ibira."
+
+> **Marcia Gaciarez:** "Ibira will have four senators. I counted the committees. We cannot sit on all of them. Tell me what happens to the transfers when nobody from Ibira is in the room."
+
+→ safeguard
+
+## safeguard
+
+⚙️ The one decision: write transfer safeguards into the regulations (costs influence; the losing states keep their federal money) or apply the schedule as written (their Conditions of Living slip a little every chapter unless equalization is in the constitution). The governors hear the answer again at the campaign stops of 8.1 and 8.2.
+
+> `[if: flag.pec_finance == 'equalization' && flag.vote.term_pec == 'passed']` **Livia Harvan:** "The equalization clause already protects the payments. A safeguard in the regulations would say it twice."
+
+1. **"Write transfer safeguards into the regulations."** `[cost: 1 IPI]` `[flag: transfer_safeguard = true]` `→ END`
+   ↳ > **Livia Harvan:** "I'll have Treasury draft it. The states that gained seats will ask why the old shares are frozen."
+2. **"Apply the schedule as written."** `[flag: transfer_safeguard = false]` `→ END`
+   ↳ > **Livia Harvan:** "Then the money follows the seats. It will take a year to show."
+
+## confirmed
+
+⚙️ The current schedule confirmed by a passed package. Lessa has sent the seat table back with a note. Reply or not. `lessa_unanswered` is read at the Ibicuí campaign stop (`term-campaign-ibicui`).
+
+> **Livia Harvan:** "Senator Lessa sent the seat table back to the clerk's desk before she left the floor. There is a note on it. 'For the President's records, since nothing in it has changed.'"
+
+1. **"Send her a reply."** `[cost: 1 PT]` `[lessa loyalty +1]` `→ END`
+   ↳ > **Livia Harvan:** "I'll draft it. She will read it for a date."
+2. **"No reply."** `[flag: lessa_unanswered = true]` `→ END`
+   ↳ The clerk puts the table back in the drawer.

@@ -36,6 +36,12 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > `[if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` **Fixer:** "A full hall is easy to arrange, Madam President. The people who keep the river quiet can also fill it. You need only not ask who they are."
 
+⚙️ The seat schedule comes back (mechanics-pec review, round 2, B53): one line that answers the governor's question from the sitting that passed the text (`constitution.seats_applied`, `transfer_safeguard`; equalization protects the payments as well).
+
+> `[if: (flag.constitution.seats_applied == 'output' || flag.constitution.seats_applied == 'population') && (flag.transfer_safeguard || flag.constitution.finance == 'equalization')]` **Resident:** "Ibira has fewer senators and the same transfers. Governor Gaciarez read the regulation out on the radio."
+
+> `[if: (flag.constitution.seats_applied == 'output' || flag.constitution.seats_applied == 'population') && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Resident:** "Governor Gaciarez asked what happens to the transfers when nobody from Ibira is in the room. They got smaller."
+
 > `[if: flag.ibira_camp == 'titled']` **Settler:** "We have the paper for the plot. My wife keeps it in the tin with the birth certificates."
 
 > `[if: flag.ibira_camp == 'cleared']` **Settler:** "They cleared the camp in a morning. Some of us are back on the same bank, further down. Nobody has cleared us yet."

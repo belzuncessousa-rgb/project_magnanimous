@@ -949,7 +949,8 @@ describe('Scenes of the constitutional package', () => {
 
   it('the new scenes are in the calendar at their slots, and nothing in the content warns', () => {
     expect(slot('party-ca-terms')).toEqual(['3.3']);
-    expect(slot('term-constitution-commencement')).toEqual(['5.1']);
+    // commencement is no longer a stop of its own: it closes the sitting that passed the text (review round 2)
+    expect(content.scenes.some(s => s.id === 'term-constitution-commencement')).toBe(false);
     expect(slot('term-lessa-return')).toEqual(['5.2']);
     expect(content.warnings).toEqual([]);
   });
@@ -1012,32 +1013,52 @@ describe('Scenes of the constitutional package', () => {
     expect(Game.newGame(content).scene('term-lessa-return')!.meta.portraits).toEqual(expect.arrayContaining(['belzens', 'vando']));
   });
 
+  /** Play a sitting with the vote's result fixed, so the lines after it can be heard. */
+  const sitting = (id: string, flags: Record<string, unknown>, result: 'passed' | 'failed', picks: RegExp[]) => {
+    const game = Game.newGame(content);
+    Object.assign(game.state.flags, flags);
+    game.state.resources.IPI = 2;
+    const runner = game.startScene(id);
+    const heard: string[] = [];
+    for (let step = 0; step < 500; step++) {
+      const item = runner.next();
+      if (item.type === 'prose') heard.push(`${item.prose.speaker ? item.prose.speaker + ': ' : ''}${item.prose.text}`);
+      if (item.type === 'end') { expect(runner.warnings, id).toEqual([]); break; }
+      if (item.type === 'ui' && item.action === 'vote') game.state.flags['vote.' + item.arg] = result;
+      if (item.type !== 'choices') continue;
+      const options = item.options.filter(option => option.affordable && !option.locked);
+      runner.choose((options.find(option => picks.some(pick => pick.test(option.choice.label))) ?? options[0]!).index);
+    }
+    return { game, heard: heard.join('\n') };
+  };
+
   it.each([
-    ['population', /Arturo Trembolo: /, /Marcia Gaciarez/],
-    ['output', /Marcia Gaciarez: .*four senators/, /Arturo Trembolo/],
-  ] as const)('commencement by %s: the right governor is on the telephone and the safeguard is the one choice', (schedule, on, off) => {
+    ['population', /Arturo Trembolo: /, /Marcia Gaciarez/, /the Movement gains three seats and the Capital Party loses three/],
+    ['output', /Marcia Gaciarez: .*four senators/, /Arturo Trembolo/, /the Alliance gains three seats, the Capital Party two/],
+  ] as const)('commencement by %s closes the sitting that passed it: the benches are named aloud, the right governor telephones, the safeguard is the one choice', (schedule, on, off, benches) => {
     for (const [pick, safeguard] of [[/write transfer safeguards/i, true], [/apply the schedule as written/i, false]] as const) {
-      const game = Game.newGame(content);
-      game.state.flags.pec_passed = true;
-      game.state.flags['constitution.representation'] = schedule;
-      game.state.resources.IPI = 2;
-      const { heard } = listen(game, 'term-constitution-commencement', pick);
+      const { game, heard } = sitting('term-pec-vote', { pec_ready: true, pec_representation: schedule }, 'passed', [/call the vote/i, pick]);
       expect(heard).toMatch(on);
       expect(heard).not.toMatch(off);
+      expect(heard).toMatch(benches);
+      expect(heard).toMatch(/in force from the first of next month/);
       expect(game.state.flags.transfer_safeguard).toBe(safeguard);
+      // the second reading (5.2) closes on the same blocks
+      const second = sitting('term-lessa-return', { crisis_impasse: true, pec_representation: schedule }, 'passed', [/open the government's text/i, /call the vote on this text/i, pick, /file the recorded vote/i]);
+      expect(second.heard).toMatch(on);
+      expect(second.heard).toMatch(benches);
+      expect(second.heard).toMatch(/Lucas Belzens: /);
+      expect(second.game.state.flags.transfer_safeguard).toBe(safeguard);
     }
   });
 
-  it('commencement plays only when its gate holds', () => {
-    const game = Game.newGame(content);
-    game.state.chapter = 5; game.state.turn = 1;
-    const scene = game.scene('term-constitution-commencement')!;
-    expect(game.isAvailable(scene)).toBe(false);
-    expect(game.isRequired(scene)).toBe(false);
-    game.state.flags.pec_withdrawn = true;
-    expect(game.isAvailable(scene)).toBe(true);
-    const { heard } = listen(game, 'term-constitution-commencement', /thank the clerk/i);
-    expect(heard).toMatch(/Nothing has been registered/);
+  it('commencement lines play only when a text carried; confirmed equal seats bring Lessa\'s note', () => {
+    const failed = sitting('term-pec-vote', { pec_ready: true, pec_representation: 'population' }, 'failed', [/call the vote/i]);
+    expect(failed.heard).not.toMatch(/Senate clerk|It carried/);
+    expect(failed.game.state.flags.transfer_safeguard).toBeUndefined();
+    const equal = sitting('term-pec-vote', { pec_ready: true, pec_representation: 'equal' }, 'passed', [/call the vote/i, /no reply/i]);
+    expect(equal.heard).toMatch(/Twenty seats for each state, confirmed by the vote/);
+    expect(equal.game.state.flags.lessa_unanswered).toBe(true);
   });
 
   it('late lines read the enacted rules', () => {

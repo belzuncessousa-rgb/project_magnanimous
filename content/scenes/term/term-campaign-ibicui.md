@@ -56,6 +56,10 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 > `[if: flag.candidate == 'cp' && flag.marco_bond != 'broken' && flag.cv_price != 'warned']` **Marco Prestes:** "I'll pour your coffee whatever list you're on, Lara. I won't hand out the Capital Party's paper on this hill. Don't ask me."
 
+⚙️ Lessa answers for the note left without a reply (`lessa_unanswered`, written in the sitting that confirmed equal seats; representation and mechanics-pec reviews, round 2, B54). She is a senator for Ibicuí and stands at the back of the hall.
+
+> `[if: flag.lessa_unanswered]` **Augusta Lessa:** "I sent your office the seat table with a note, and had no reply. Ibicuí still has twenty seats in a hundred. I came to hear what you tell this hall about that."
+
 > `[if: flag.celia_died]` **Resident:** "We were sorry about your mother. She came to the kitchen on Fridays. Nobody has sat in her place."
 
 > `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team mended the clinic roof. They said the money came late in the term. It came."

@@ -196,8 +196,6 @@ turn: 3
 
 > `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'output']` **Amanda Troes:** "The clerk registered the schedule by state output after the second vote. The handover has the new seat list."
 
-> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation != 'output']` **Amanda Troes:** "The second vote carried. The clerk has the new seat schedule for registration."
-
 > `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
 > `[if: flag.labor_compact]` **Amanda Troes:** "The inspectorate has the registered pay agreement and the names of the contractors it covers."
@@ -551,8 +549,6 @@ turn: 3
 `[if: flag.grad_student == 'asked_stay' && (flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The physics student you asked to stay left with Strawberry's engineers.
 
 `[if: flag.grad_student == 'asked_stay' && !(flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The physics student you asked to stay is still in Atiaiaba.
-
-`[if: flag.curriculum_answer == 'voluntary']` A family hour is held after four o'clock in rooms the schools lend. Helena Kaval kept her timetable, and Pastor Baal says he was promised more.
 
 `[if: flag.syllabus_answer == 'kept']` A party chose the chapters of the history syllabus, and a minister left over it.
 

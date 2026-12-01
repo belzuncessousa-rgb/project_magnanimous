@@ -124,7 +124,7 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
   });
 
   it('M6: Sena warns at 4.1 that the lever of 3.1 runs out, a turn before the port table', () => {
-    const note = content.popups.find(p => p.id === 'm41-port-lever')!;
+    const note = content.popups.find(p => p.id === 'm41-port-season')!;
     expect(note).toBeTruthy();
     expect(note.chapter).toBe(4);
     expect(note.turn).toBe(1);

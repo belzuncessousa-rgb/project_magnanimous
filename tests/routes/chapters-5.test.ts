@@ -279,7 +279,7 @@ const allWalks = () => (walks ??= SEEDS.map(seed => randomWalk(seed, 5, game => 
 
 /** Scenes this pass wrote or changed, by the slot where they are offered. */
 const SKELETONS: Record<string, string[]> = {
-  '5.1': ['term-debt-second', 'term-midterm-allocation', 'term-constitution-commencement', 'term-archives', 'term-regional-water'],
+  '5.1': ['term-debt-second', 'term-midterm-allocation', 'term-archives', 'term-regional-water'],
   '5.2': ['term-dry-river', 'term-tapira', 'term-tekoku', 'term-lessa-return'],
   '5.3': ['term-project-second', 'party-capital-chairs', 'party-fff-donations', 'personal-celia-sunday', 'diplomacy-mondrath-note'],
   crises: ['term-cartel-war', 'term-cartel-dominance', 'term-nf-rally', 'term-crisis-vigil'],
@@ -315,6 +315,15 @@ describe('Chapter 5: the calendar', () => {
       }
       game.endTurn();
     }
+  });
+
+  it('5.2 the school term: a cut Education total brings Kaval\'s unsent letter, and a promise can hold it (B21)', () => {
+    const game = at(5, 2, { flags: { 'budget.education': 'cut', grad_student: 'asked_stay' } });
+    expect(game.isAvailable(game.scene('institution-school-term')!)).toBe(true);
+    play(game, 'institution-school-term', { prefer: [/you have my word/i] });
+    expect(game.state.flags.kaval_letter).toBe('held');
+    expect(game.state.flags.education_restore_promise).toBe(true);
+    expect(at(5, 2).isAvailable(game.scene('institution-school-term')!)).toBe(false);
   });
 
   it('the Treasury sitting comes before the green case, and both are required', () => {

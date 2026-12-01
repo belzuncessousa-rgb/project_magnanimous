@@ -58,9 +58,9 @@ Your father stands at the door and shakes every hand. Your sister has your mothe
 
 Amanda brings you one envelope out of the many. The hand is neat and the paper is plain.
 
-> `[if: flag.lucas_favour]` **Amanda Troes:** "From Lucas Belzens, by hand. He writes that the physician he sent spoke well of her, and that he is sorry it was not enough."
+> `[if: flag.lucas_favour == 'accepted']` **Amanda Troes:** "From Lucas Belzens, by hand. He writes that the physician he sent spoke well of her, and that he is sorry it was not enough."
 
-> `[if: !flag.lucas_favour]` **Amanda Troes:** "From Lucas Belzens. Four lines, by hand. He says his own party has been told to say nothing about you this week, and that he means it."
+> `[if: flag.lucas_favour != 'accepted']` **Amanda Troes:** "From Lucas Belzens. Four lines, by hand. He says his own party has been told to say nothing about you this week, and that he means it."
 
 1. **"Ask Amanda to send the usual card."** `→ back-row`
    ↳ Amanda puts the envelope with the others.

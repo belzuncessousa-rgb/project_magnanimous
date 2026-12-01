@@ -21,6 +21,10 @@ Salgado asks to see you at seven in the morning, alone.
 
 > **Renata Salgado:** "I want you to hear one more thing from me. If the government protects him, I will resign."
 
+⚙️ Only when the case comes after the year-end and Lara took the cousin's money (`lara_offer` = accepted or care; D1). Salgado has the transfer and not yet the name. Must convey: lifting his immunity opens his cousin's books, and her own payment is in them.
+
+> `[if: flag.lara_offer == 'accepted' || flag.lara_offer == 'care']` **Renata Salgado:** "The bank records include a transfer out of the cousin's account last December. The department does not yet know who received it. If his immunity is lifted, it will ask."
+
 → questions
 
 ## questions
@@ -37,7 +41,7 @@ Salgado asks to see you at seven in the morning, alone.
 
 ## decide
 
-1. **"The PM will vote to lift his immunity. Nobody is above the law."** `[salgado loyalty +3]` `[pm opinion -4]` `[avros loyalty -6]` `[ca opinion +2]` `[media opinion +2]` `[approval +3 @ all]` `[flag: avros_outcome = 1]` `[flag: avros_charged = true]` `[flag: path_hold += 2]`
+1. **"The PM will vote to lift his immunity. Nobody is above the law."** `[salgado loyalty +3]` `[pm opinion -4]` `[avros loyalty -6]` `[ca opinion +2]` `[media opinion +2]` `[approval +3 @ all]` `[flag: avros_outcome = 1]` `[flag: avros_charged = true]` `[flag: path_hold += 2]` `[-1 STRUCT]`
    ↳ > **Renata Salgado:** "Thank you, Madam President."
    ↳ That afternoon Avros calls you. You don't take the call. He leaves a message: "You've changed, Lara."
 2. **"The government takes no position. Congress decides."** `[salgado loyalty -1]` `[pm opinion -1]` `[flag: avros_outcome = 2]`

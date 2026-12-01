@@ -52,6 +52,14 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.curriculum_answer == 'voluntary']` **Teacher:** "The family hour is at four, in a room we lend. Eleven children stay for it. The pastor tells the parents he was promised the classroom."
 
+⚙️ The seat schedule comes back (mechanics-pec review, round 2, B53): one line that answers the governor's question from the sitting that passed the text (`constitution.seats_applied`, `transfer_safeguard`; equalization protects the payments as well).
+
+> `[if: flag.constitution.seats_applied == 'output' && (flag.transfer_safeguard || flag.constitution.finance == 'equalization')]` **Grower:** "Mognagna has nine senators where it had twenty. The payments still come on the same day. Somebody wrote that down for us, and we know who."
+
+> `[if: flag.constitution.seats_applied == 'output' && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Grower:** "Mognagna has nine senators where it had twenty. The payments got smaller the year after. Nobody here thinks those are two stories."
+
+> `[if: flag.constitution.seats_applied == 'population']` **Grower:** "Mognagna has twenty-five senators now. People here have started to learn their names."
+
 > `[if: flag.families_visit == true]` **Resident:** "Rosa Delmar told the whole parish that you came yourself."
 
 > `[if: flag.files_next_term]` **Resident:** "Rosa Delmar has your letter about the next term pinned up in the cooperative, beside the last president's."

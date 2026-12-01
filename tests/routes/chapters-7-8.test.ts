@@ -79,7 +79,7 @@ const FACES: Flags[] = [
     'initiative.public_health': true, 'initiative.basic_education': true, 'initiative.transfers': true, pec_passed: true, tax_reformed: 1,
     labor_compact: true, port_settlement: 'compact', files_outcome: 'opened', bench_debts: 'honoured', amanda_status: 'witness',
     cartel_line: 'pressure', informants: 2, 'security_coop.federation': 'limited', debt_bonds: true, nf_pact: true, cv_price: 'signed',
-    arenza_terms: 'signed', celia_visits: 2, communion_kitchens: 'offered', day_off: 'taken', 'bond.lucas': 2, 'bond.solano': 2 },
+    arenza_terms: 'signed', celia_visits: 2, communion_kitchens: 'offered', day_off: 'taken', 'bond.lucas': 2, 'bond.solano': 2, fff_negotiating_relationship: true },
   // a market president her party may refuse, in debt to a great power, with a paper in the Ledger's hands
   { tax_reformed: 2, 'pm_market.tax': true, 'pm_market.veto': true, 'constitution.veto': 'line_item', 'constitution.finance': 'retention', term_districts: 'public',
     'control.port_authority': 'private', port_authority_sold: true, export_agreement: 'concession', private_coinvestment: true, port_settlement: 'plain',
@@ -312,12 +312,19 @@ describe('7.1 the record review', () => {
     const here = play(fixture(7, 1, { amanda_status: 'witness' }), 'term-record-review', [], /Amanda Troes sits|chair at the end of the table is empty|The Ledger\. They have a document/);
     expect(here.heard.join(' ')).toMatch(/Amanda Troes sits/);
     expect(here.heard.join(' ')).not.toMatch(/Ledger/);
-    const game = fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2, domestic_monitoring: true });
+    const game = fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2, avros_charged: true, domestic_monitoring: true });
     const gone = play(game, 'term-record-review', [/call the owner/i], /Amanda Troes sits|chair at the end of the table is empty|The Ledger\. They have a document/);
     expect(gone.heard.join(' ')).toMatch(/chair at the end of the table is empty/);
     expect(gone.heard.join(' ')).toMatch(/Ledger/);
     expect(game.state.flags.press_story).toBe('held');
     expect(game.state.flags.press_pressured).toBe(true);
+    // D1: while Avros keeps his chair he keeps the receipt. The Ledger has no document, and he sends word instead
+    const held = play(fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2 }), 'term-record-review', [], /The Ledger\. They have a document|keeps his papers in order/);
+    expect(held.heard.join(' ')).not.toMatch(/Ledger/);
+    expect(held.heard.join(' ')).toMatch(/keeps his papers in order/);
+    const refused = fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2, avros_cousin_refused: true });
+    expect(play(refused, 'term-record-review', [/no comment/i], /cousin's company/).heard).toHaveLength(1);
+    expect(refused.state.flags.lara_benefit_exposed).toBe(true);
   });
 });
 

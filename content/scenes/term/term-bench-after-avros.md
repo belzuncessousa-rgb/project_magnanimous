@@ -45,7 +45,7 @@ Livia has the bench list on one page, with pencil marks beside nineteen of the t
 
 ## favour | A Favour
 
-⚙️ The government took no position and the vote to lift immunity failed without it. Avros kept his chair and lost half his weight. He asks for one thing, the way a man asks who used to grant them: his cousin's firm holds a contract on the public works and the review should leave it alone. Granting it is a rule bent for an ally (`shielded_avros`, which also quiets the case in the Avros meter's own terms). Refusing costs the bench.
+⚙️ The government took no position and the vote to lift immunity failed without it. Avros kept his chair and lost half his weight. He asks for one thing, the way a man asks who used to grant them: his cousin's firm holds a contract on the public works and the review should leave it alone. Granting it is a rule bent for an ally (`shielded_avros`, which also quiets the case in the Avros meter's own terms). Refusing costs the bench, and writes `avros_cousin_refused`: the review reaches the cousin's books, which is one of the ways the offer of 4.3 (`lara_benefit`) reaches the Ledger at 7.1.
 
 > **Pelan Avros:** "Madam President. I am still here, which I owe partly to your silence. I will not pretend otherwise."
 
@@ -53,7 +53,7 @@ Livia has the bench list on one page, with pencil marks beside nineteen of the t
 
 > **Livia Harvan:** "He still has sixteen of our twenty-four. He can deliver them or not."
 
-1. **"The review looks at what it looks at, Pelan. I won't touch it."** `[flag: bench_leader = avros]` `[avros loyalty -2]` `[pm opinion -1]` `[flag: path_hold += 1]`
+1. **"The review looks at what it looks at, Pelan. I won't touch it."** `[flag: bench_leader = avros]` `[flag: avros_cousin_refused = true]` `[avros loyalty -2]` `[pm opinion -1]` `[flag: path_hold += 1]`
    ↳ > **Pelan Avros:** "Then I will tell my cousin to find a lawyer, and the bench to read the order paper carefully."
 2. **"I'll see that the review has other priorities."** `[flag: bench_leader = avros]` `[flag: shielded_avros = true]` `[flag: corruption += 1]` `[avros loyalty +2]` `[pm opinion +1]` `[salgado loyalty -1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]`
    ↳ > **Pelan Avros:** "Thank you. You will have the bench for the allocation. All of it."

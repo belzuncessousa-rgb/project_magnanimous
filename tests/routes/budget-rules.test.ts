@@ -406,24 +406,27 @@ describe('The windows respect the Senate ceiling (R5)', () => {
   const quiet: Route = { deals: { term_budget: {} }, picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } };
   const reform = (direction: RegExp, deals: Record<string, string>): Route => ({ ...quiet, deals: { ...quiet.deals, tax_reform: deals }, picks: { ...quiet.picks, 'p3-tax-reform': [/here's what we'll propose/i, direction] } });
 
-  it('with cash to spare the room is the ceiling plus 5.0, at 5.1 and at 6.2 alike', () => {
+  it('with cash to spare the room is the ceiling plus 5.0 at 5.1 and plus 10.0 at 6.2 (the headroom adds up, M26)', () => {
     const cases = atGreenCases(quiet);
     for (const id of ['term-midterm-allocation', 'term-final-allocation']) {
       const state = cases[id]!;
       expect(state.flags.budget_outcome).toBe('flat');
       const { room, signed, limit } = allocationRoom(state, content, true);
       expect(signed).toBe(23);
-      expect(room).toBe(28);
+      expect(room).toBe(id === 'term-midterm-allocation' ? 28 : 33);
       expect(limit).toBe('ceiling');
       expect(signed + state.resources.FC / termTurnsLeft(state, content)).toBeGreaterThan(30);
     }
-    // an expanded Planning total at 6.2 is refused on an unchanged ceiling, with the Senate named as the reason
+    // an expanded Planning total is refused at 5.1 on an unchanged ceiling, with the Senate named as the reason;
+    // at 6.2 the second step of headroom lets spare cash pay for it (M26)
+    const mid = cases['term-midterm-allocation']!;
     const last = cases['term-final-allocation']!;
     const high = { ...inheritedBudget(content), planning: { tier: 'high' as const } };
-    expect(allocationRefusal(last, content, high, true)).toBe('ceiling');
-    expect(allocationRefusalText('ceiling', last, content, true)).toMatch(/Senate/);
-    // a growth ceiling allows it
-    const growth = structuredClone(last);
+    expect(allocationRefusal(mid, content, high, true)).toBe('ceiling');
+    expect(allocationRefusalText('ceiling', mid, content, true)).toMatch(/Senate/);
+    expect(allocationRefusal(last, content, high, true)).toBeNull();
+    // a growth ceiling allows it at either window
+    const growth = structuredClone(mid);
     growth.flags.budget_outcome = 'growth';
     growth.flags.budget_ceiling = 10;
     expect(allocationRefusal(growth, content, high, true)).toBeNull();
@@ -547,7 +550,7 @@ describe('Deferring the ceiling vote', () => {
 });
 
 describe('What the ceiling was bought with stays owed', () => {
-  it('each deal or appeal on the spending ceiling writes bench_debt.<party>', () => {
+  it('each deal on the spending ceiling writes bench_debt.<party>; a personal appeal promises nothing and is not a debt', () => {
     const { game, steps } = runRoute({
       until: 5.1, hear: /benches that gave us the ceiling/i,
       deals: { term_budget: { opp: 'medium-fc', cp: 'appeal', ca: 'deal', independents: 'swing' }, tax_reform: { fff: 'deal' } },
@@ -555,9 +558,10 @@ describe('What the ceiling was bought with stays owed', () => {
     });
     const f = game.state.flags;
     expect(f['bench_debt.opp']).toBe('money');
-    expect(f['bench_debt.cp']).toBe('appeal');
+    expect(f['bench_debt.cp']).toBeUndefined();
+    expect(f['bench_debt_bill.opp']).toBe('term_budget');
     expect(f['bench_debt.ca']).toBe('deal');
-    expect(f['bench_debt.independents']).toBe('appeal');
+    expect(f['bench_debt.independents']).toBeUndefined();
     expect(f['bench_debt.fff']).toBeUndefined(); // a deal on another bill is not a budget debt
     expect(f['bench_debt.any']).toBe(true);
     expect(benchDebt('high')).toBe('ministry');

@@ -138,7 +138,7 @@ describe('4.1 The bench round and the drafting table', () => {
   it('Lucas and Vando sit for the Capital Party, and what Lara refuses them becomes the charge', () => {
     const game = startOf('4.1');
     const f = flagsOf(game);
-    f['bench_debt.cp'] = 'appeal'; f['bench_debt.opp'] = 'money'; f['bond.lucas'] = 1;
+    f['bench_debt.cp'] = 'deal'; f['bench_debt.opp'] = 'money'; f['bond.lucas'] = 1;
     const struct = game.state.compass.STRUCT;
     const r = play(game, 'p2-reform-push', [/caio\. your party/i, /bring in the capital party/i, /treasury cannot give up/i, /let's talk about what/i, /takes no position/i]);
     expect(r.heard).toMatch(/Lucas Belzens: We spoke at the dinner/);
@@ -480,17 +480,21 @@ describe('4.2 The port table', () => {
   });
   const firedAt = (trace: ReturnType<typeof runRoute>) => playedAt(trace, 'p3-crisis-strikes');
 
-  it('a lever of 3.1 holds for four turns: it runs out during 4.2', () => {
-    expect(COURSE_TUNING.leverTurns).toBe(4);
+  it('a lever of 3.1 holds for five turns: the table opens at 4.2 and the lever runs out during 4.3', () => {
+    expect(COURSE_TUNING.leverTurns).toBe(5);
     const game = startOf('4.2', kitchen(/temporary housing/i, 'skip'));
-    expect(Number(flagsOf(game).strike_palliatives_until)).toBe(game.state.turnIndex);
+    expect(Number(flagsOf(game).strike_palliatives_until)).toBe(game.state.turnIndex + 1);
     expect(available(game, 'region-ibicui-port-gate')).toBe(true);
+    // the warning comes from a person two turns before the expiry (labour review, round 2, T4)
+    const note = content.popups.find(r => r.id === 'm41-port-season')!;
+    expect(note.text).toMatch(/Dorival Sena.*ends this season/);
   });
 
   it('a president who stays away from the table sees the port stop, and the table reopens for the strike', () => {
-    const away = runRoute({ ...kitchen(/temporary housing/i, 'skip'), until: 4.3 });
+    const away = runRoute({ ...kitchen(/temporary housing/i, 'skip'), until: 5.2 });
     expect(flagsOf(away.game).crisis_strikes).toBe(true);
-    expect(firedAt(away)).toBe('4.3');
+    // the lever runs out at the end of 4.3; one crisis a turn, so on this route the port stops a turn after the impasse
+    expect(['5.1', '5.2']).toContain(firedAt(away));
     // every strike has a scene that settles it: the turn after the crisis the strike face is on the map
     expect(available(away.game, 'region-ibicui-port-gate')).toBe(true);
     const r = play(away.game, 'region-ibicui-port-gate');
@@ -537,11 +541,12 @@ describe('4.2 The port table', () => {
   });
 
   it('keeping the existing agreement does not hold: the port stops and the same table settles it', () => {
-    const trace = runRoute({ ...kitchen(/temporary housing/i, [/existing agreement stands/i, /put the settlement into the port's agreement/i]), until: 5.1 });
+    const trace = runRoute({ ...kitchen(/temporary housing/i, [/existing agreement stands/i, /put the settlement into the port's agreement/i]), until: 5.3 });
     const f = flagsOf(trace.game);
-    expect(firedAt(trace)).toBe('4.3');
+    expect(['5.1', '5.2']).toContain(firedAt(trace));
     expect(f.port_table_reopened).toBe(true);
-    expect(trace.steps.filter(s => s.scene === 'region-ibicui-port-gate').map(s => s.at)).toEqual(['4.2', '5.1']);
+    expect(trace.steps.filter(s => s.scene === 'region-ibicui-port-gate').map(s => s.at)[0]).toBe('4.2');
+    expect(trace.steps.filter(s => s.scene === 'region-ibicui-port-gate')).toHaveLength(2);
     expect(f.port_table_face).toBe('strike');
     expect(f.port_settlement).toBe('strike_deal');
   });
@@ -745,24 +750,28 @@ describe('4.3 The quiet evening', () => {
     return { game, r: play(game, 'p3-year-end', prefs) };
   };
 
-  it('the firm writes only to a president someone has reason to thank', () => {
-    const clean = evening({}, [/read it to me/i]);
-    expect(clean.r.heard).not.toMatch(/From your old firm/);
-    expect(flagsOf(clean.game).lara_offer).toBeUndefined();
-    const owed = evening({ contractor: 1 }, []);
-    expect(owed.r.heard).toMatch(/From your old firm/);
+  it('the offer comes from Avros while he leads the bench, from Corvel when he is gone, and from nobody otherwise (D1)', () => {
+    const gone = evening({ avros_charged: true, avros_outcome: 1 }, [/read it to me/i]);
+    expect(gone.r.heard).not.toMatch(/Senator Avros's office|Corvel Consortium|old firm/);
+    expect(flagsOf(gone.game).lara_offer).toBeUndefined();
+    const avros = evening({ avros_charged: undefined, avros_outcome: undefined }, []);
+    expect(avros.r.heard).toMatch(/From Senator Avros's office/);
+    expect(flagsOf(avros.game).lara_offer_from).toBe('avros');
     // the first answer declines and nothing more
-    expect(flagsOf(owed.game).lara_offer).toBe('declined');
-    expect(Number(flagsOf(owed.game).lara_benefit ?? 0)).toBe(0);
+    expect(flagsOf(avros.game).lara_offer).toBe('declined');
+    expect(Number(flagsOf(avros.game).lara_benefit ?? 0)).toBe(0);
+    const corvel = evening({ avros_charged: true, avros_outcome: 1, contractor: 1 }, []);
+    expect(corvel.r.heard).toMatch(/From a director at the Corvel Consortium/);
+    expect(flagsOf(corvel.game).lara_offer_from).toBe('corvel');
   });
 
   it('the letter comes before the reading, so Amanda reads the answer', () => {
-    const { game, r } = evening({ corruption: 1, personal_balance: 6, path_hold: 0, path_harden: 0, path_corrupt: 0 }, [/the firm may accept/i, /read it to me/i, /keep writing everything/i]);
+    const { game, r } = evening({ corruption: 1, personal_balance: 6, path_hold: 0, path_harden: 0, path_corrupt: 0, avros_charged: undefined, avros_outcome: undefined }, [/tell him i accept/i, /read it to me/i, /keep writing everything/i]);
     const f = flagsOf(game);
     expect(f.lara_offer).toBe('accepted');
     expect(f.lara_benefit).toBe(2);
     expect(f.personal_balance).toBe(16);
-    expect(r.heard.indexOf('From your old firm')).toBeLessThan(r.heard.indexOf("Do you want to hear what I've written down"));
+    expect(r.heard.indexOf("From Senator Avros's office")).toBeLessThan(r.heard.indexOf("Do you want to hear what I've written down"));
     expect(r.heard).toMatch(/You've made a lot of arrangements/);
     expect(r.heard).toMatch(/The last one is tonight's/);
     expect(f.amanda_reading).toBe('corrupt');
@@ -772,9 +781,9 @@ describe('4.3 The quiet evening', () => {
   });
 
   it('sending the letter to Justice is a line held; paying for the care is a smaller gain of her own', () => {
-    const reported = evening({ amendments: 2 }, [/send the letter to justice/i]);
+    const reported = evening({ avros_charged: undefined, avros_outcome: undefined }, [/send the letter to justice/i]);
     expect(flagsOf(reported.game).lara_offer).toBe('reported');
-    const care = evening({ amendments: 2 }, [/pay for my mother's care/i]);
+    const care = evening({ avros_charged: undefined, avros_outcome: undefined }, [/pay for my mother's care/i]);
     expect(flagsOf(care.game).lara_offer).toBe('care');
     expect(flagsOf(care.game).lara_benefit).toBe(1);
     expect(flagsOf(care.game).celia_private_care_paid).toBe(true);

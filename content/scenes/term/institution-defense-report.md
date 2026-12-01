@@ -77,6 +77,8 @@ Voss does not get up. He closes the register and keeps his hand on it.
 
 ⚙️ The first palace warning (armed-forces dossier, C4). Only for a president who provoked the cartels (`cartels_provoked`: the public arrests at 2.1 or a hard line at 3.3). The officer who commands the detail reports a pattern near the Residence. The answer is read by the survival counter if the palace chain ever fires (chapter 5 on).
 
+`[if: !flag.jaguars_defunded && flag.jaguars_trimmed]` The Guard Captain is in plain service dress. The armour and the halberds went into store on your order in the first week; the officers are the same.
+
 > `[if: !flag.jaguars_defunded]` **Guard Captain:** "The same car has passed the Residence gate on four evenings. Different plates each time. I would like six more people on the detail."
 
 > `[if: flag.jaguars_trimmed && !flag.jaguars_defunded]` **Guard Captain:** "They are the same officers who stood at your inauguration, without the armour and the halberds. They prefer it. A halberd is slow."

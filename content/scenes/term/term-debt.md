@@ -12,7 +12,7 @@ chapter: 2
 turn: 3
 ---
 
-⚙️ Fontes after the vote: the debt schedule, then the green case. Earlier decisions answered for: the Senate's vote (the room, in his first line) and the tone taken with Royce at 2.1. A government that asked for easier terms hears that the board agreed to the longer schedule and halved the amount (engine: TUNING.debt.easedBorrowShare); any other government that draws on the Fund accepts its conditions (`fund_conditions`: a ceiling on new spending and a list of state companies for sale). Who answers for a loan with conditions: Fontes at the mid-term window and the final allocation (the Fund's ceiling on expanded totals: reader still to build, 5.1 and 6.2), the second debt decision (`term-debt-second`, planned, 5.1, where the sale list comes due), the Ledger and the Clarion at the end of this turn. No compass: how the debt is carried is economy.
+⚙️ Fontes after the vote: the debt schedule, then the green case. Earlier decisions answered for: the Senate's vote (the room, in his first line) and the tone taken with Royce at 2.1. A government that asked for easier terms hears that the board agreed to the longer schedule and halved the amount (engine: TUNING.debt.easedBorrowShare); any other government that draws on the Fund accepts its conditions (`fund_conditions`: a ceiling on new spending and a list of state companies for sale). Who answers for a loan with conditions: Fontes at the mid-term window and the final allocation (the Fund's ceiling on expanded totals, src/game/fund.ts, at 5.1 and 6.2), the second debt decision (`term-debt-second`, 5.1, where the sale list comes due), the Ledger and the Clarion at the end of this turn. No compass: how the debt is carried is economy.
 
 ## opening
 

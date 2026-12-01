@@ -19,7 +19,7 @@ The clerk appears with two copies. One is addressed to the office. The other is 
 
 > `[if: (flag.lara_benefit >= 2 || (!flag.hearing_counsel && ((flag.press_story == 'published' && flag.corruption >= 3) || (flag.press_pressured && flag.corruption >= 5) || (flag.press_story != 'published' && !flag.press_pressured && flag.corruption >= 4)))) && !(opinion.pm >= 3 && opinion.opp >= 2)]` `[flag: term_ending = removed]` `[flag: ending_free_to_travel = true]` `[flag: ending_private_contact_available = true]` **Committee clerk:** "The Senate has certified the decision to remove you. The decision gives the hour the transfer took effect."
 
-> `[if: flag.term_ending == 'removed' && flag.lara_benefit >= 2]` **Committee clerk:** "The finding rests on the payment to your former firm. The other exhibits are annexed."
+> `[if: flag.term_ending == 'removed' && flag.lara_benefit >= 2]` **Committee clerk:** "The finding rests on the payment made to you through a company that holds federal contracts. The other exhibits are annexed."
 
 > `[if: !flag.term_ending && opinion.pm >= 3 && opinion.opp >= 2 && (flag.lara_benefit >= 2 || (!flag.hearing_counsel && ((flag.press_story == 'published' && flag.corruption >= 3) || (flag.press_pressured && flag.corruption >= 5) || (flag.press_story != 'published' && !flag.press_pressured && flag.corruption >= 4))))]` **Committee clerk:** "The committee found against you. The Senate did not follow it. Your own bench and the OPP's voted together, and the report says so."
 

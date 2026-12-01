@@ -84,11 +84,13 @@ export interface AllocationRoom {
 }
 
 /** The Senate's authority at a green case: the ceiling (inherited totals, the vote's outcome, borrowing and tax credit),
- *  plus a fixed headroom at the 5.1 and 6.2 windows. The headroom is the same at both windows and does not add up:
- *  on an unchanged ceiling the two reviews together can add 5.0 a turn, so an expanded Planning total at 6.2 needs a
- *  growth ceiling, a loan or a tax reform (budget dossier R5 and its measured effect). */
+ *  plus a headroom at the 5.1 and 6.2 windows. The headroom adds up (budget review, round 2, M26; the author's rule
+ *  "we shouldn't stop players from playing"): one step at 5.1 and two at 6.2, so on an unchanged ceiling the two reviews
+ *  together can add 10.0 a turn and a balance kept at 5.1 is spendable at 6.2. Cash still limits the room (allocationRoom).
+ *  Not re-measured: the economy-shape lines are for the balance pass. */
 export function senateAuthority(state: GameState, content: ContentBundle, final: boolean): number {
-  return ministryCeiling(state, content) + (final ? TUNING.budget.windowHeadroom : 0);
+  const windows = !final ? 0 : allocationWindow(state, true) === 'final' ? 2 : 1;
+  return ministryCeiling(state, content) + windows * TUNING.budget.windowHeadroom;
 }
 
 /**
@@ -503,7 +505,7 @@ function commencePackage(state: GameState): void {
 
 /**
  * Once per chapter, at the start of its second turn, in every chapter that begins after a commencement: federal money
- * follows the enacted rules. The second turn leaves the first one for the transfer safeguard (term-constitution-commencement).
+ * follows the enacted rules. The second turn leaves time for the transfer safeguard, decided in the sitting that passed the text (the `result` beat of term-pec-vote, the `safeguard` beat of term-lessa-return).
  */
 function constitutionChapterEffects(state: GameState): void {
   const flags = state.flags;

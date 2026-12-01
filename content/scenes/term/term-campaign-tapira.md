@@ -26,6 +26,12 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
+⚙️ The seat schedule comes back (mechanics-pec review, round 2, B53): one line that answers the governor's question from the sitting that passed the text (`constitution.seats_applied`, `transfer_safeguard`; equalization protects the payments as well).
+
+> `[if: flag.constitution.seats_applied == 'population' && (flag.transfer_safeguard || flag.constitution.finance == 'equalization')]` **Producer:** "Tapira lost nine senators and kept its road money. Governor Trembolo says you wrote that into the regulations yourself."
+
+> `[if: flag.constitution.seats_applied == 'population' && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Producer:** "Tapira lost nine senators, and the road money went after them. Governor Trembolo asked you who decides it now. We found out."
+
 > `[if: flag.fff_endorses == 'solano']` **Resident:** "The pastor read Solano's name on Wednesday. Some of us are here anyway. We would like to know why he did."
 
 > `[if: flag.fff_endorsement_announced]` **Resident:** "The pastor read your name on Wednesday, and the part about the meal centres. People asked which street."

@@ -217,7 +217,11 @@ export function whipOptions(bill: Bill, party: string, state?: GameState): WhipD
       { id: 'small', label: 'A small favour', cost: small, delta: 0.35 },
       { id: 'medium-ipi', label: 'A real concession', cost: { IPI: 2 }, delta: 0.6 },
       { id: 'medium-fc', label: 'Money for their districts', cost: { FC: 20 }, delta: 0.6, ...corrupt },
-      { id: 'high', label: 'A ministry, later', cost: { FC: 30 }, delta: 1, flags: { opp_ministry_promised: true }, ...corrupt },
+      // on the spending ceiling the ministry is a promise only, as on the package: it is written as a bench debt
+      // (resolveVote) and collected once, at the coalition calendar (6.2). On other bills it is still paid for now.
+      bill.id === 'term_budget'
+        ? { id: 'high', label: 'A ministry, later', cost: {}, delta: 1, flags: { opp_ministry_promised: true } }
+        : { id: 'high', label: 'A ministry, later', cost: { FC: 30 }, delta: 1, flags: { opp_ministry_promised: true }, ...corrupt },
     ];
   }
   // the independents are a default bloc with one visible swing figure: a senator with a large online following.
@@ -233,9 +237,9 @@ export function whipOptions(bill: Bill, party: string, state?: GameState): WhipD
   return deals;
 }
 
-/** What a whip deal on the spending ceiling or on the constitutional package leaves owed to its bench: `appeal` (a personal appeal, the independent
- *  senator's public post), `deal` (their own deal, favours called in, a concession), `money` (district money),
- *  `ministry` (a ministry promised). */
+/** What a whip deal on the spending ceiling or on the constitutional package is: `appeal` (a personal appeal, the
+ *  independent senator's public post), `deal` (their own deal, favours called in, a concession), `money` (district
+ *  money), `ministry` (a ministry promised). An appeal promises nothing, so it leaves no debt (resolveVote). */
 export function benchDebt(dealId: string): 'appeal' | 'deal' | 'money' | 'ministry' {
   if (dealId === 'appeal' || dealId === 'swing') return 'appeal';
   if (dealId === 'medium-fc') return 'money';
@@ -349,10 +353,16 @@ export function resolveVote(state: GameState, bill: Bill, deals: Record<string, 
     for (const k of d.increments ?? []) state.flags[k] = (Number(state.flags[k]) || 0) + 1;
     // what the ceiling or the package was bought with stays owed to that bench (collected before the final
     // allocation, a later stage). A bench owed twice keeps the heavier debt.
-    if (bill.id === 'term_budget' || bill.id === 'term_pec') {
+    // A personal appeal (and the independent senator's public post) promises nothing and is not a debt: breaking a
+    // list needs a promise to break (representation review, round 2). `bench_debt_bill.<party>` names the bill the
+    // heaviest debt came from, so the calendar can say what was bought.
+    if ((bill.id === 'term_budget' || bill.id === 'term_pec') && benchDebt(id) !== 'appeal') {
       const owed = benchDebt(id);
       const before = state.flags['bench_debt.' + party] as keyof typeof DEBT_WEIGHT | undefined;
-      if (before === undefined || !(before in DEBT_WEIGHT) || DEBT_WEIGHT[owed] >= DEBT_WEIGHT[before]) state.flags['bench_debt.' + party] = owed;
+      if (before === undefined || !(before in DEBT_WEIGHT) || DEBT_WEIGHT[owed] >= DEBT_WEIGHT[before]) {
+        state.flags['bench_debt.' + party] = owed;
+        state.flags['bench_debt_bill.' + party] = bill.id;
+      }
       state.flags['bench_debt.any'] = true;
     }
   }

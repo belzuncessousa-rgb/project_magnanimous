@@ -23,9 +23,11 @@ The financial officer has left the government forms in one folder and put your n
 
 ## holdings
 
-> **Financial officer:** "Your old firm has offered eight thousand to buy back your partnership share. The registrar cleared the sale and will record the proceeds only when they arrive. You can keep the share instead."
+⚙️ The one private asset (D1 of review round 2: Lara never had a firm, so the partnership buyback is gone). Her flat in Ibicuí, empty since she moved into the Residence; a neighbour has offered for it. The amount and the flags (`personal_sale_authorized`, then `personal_sale_received` from the engine) are unchanged: this is the clean money of the exile ending. The flat itself is a minimal invention for the author to confirm.
 
-1. **"Accept the buyback and report the proceeds when paid."** `[flag: personal_sale_authorized = true]` `→ END`
+> **Financial officer:** "There is an offer of eight thousand for your flat in Ibicuí, which has stood empty since you moved into the Residence. The registrar cleared the sale and will record the proceeds only when they arrive. You can keep the flat instead."
+
+1. **"Accept the sale and report the proceeds when paid."** `[flag: personal_sale_authorized = true]` `→ END`
    ↳ The officer sends the signed acceptance. The buyer has confirmed the payment for the next statement.
-2. **"Keep the share."** `→ END`
+2. **"Keep the flat."** `→ END`
    ↳ The officer files the existing holding with the declaration.
