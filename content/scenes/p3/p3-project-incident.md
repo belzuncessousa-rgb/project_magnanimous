@@ -135,6 +135,8 @@ Marne asks for an urgent meeting at the Ministry of Planning. Salgado is with hi
 
 > **Tobias Marne:** "Fontes asked me to say it his way. Nobody has bid on a file that was never on the table. The Treasury pays the whole price at signature, whoever runs it afterwards, and the departments do not see that money again."
 
+> **Tobias Marne:** "And it will not run like the first. My engineers and my inspectors are the same people on two sites. A second order carries less and sells less than it would alone."
+
 1. **"Keep the rest in the Treasury."** `→ END`
    ↳ > **Tobias Marne:** "Then the file goes back in the drawer. It keeps."
 2. **"Order the Tauá mine as well, on the cleared yard."** `[show if: !flag.project.1 && resource.FC >= 61]` `[cost: 61 FC]` `[flag: project3_awarded = 1]` `[flag: taua_award_scope = yard]` `→ extra-operator`

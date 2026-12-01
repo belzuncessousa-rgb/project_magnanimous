@@ -100,7 +100,7 @@ export function privateShare(state: GameState): number {
   let share = C.privateBaseline;
   for (const round of PROJECT_SLOTS) {
     const form = projectForm(state, round);
-    if (form) share += C.share.project[form] ?? 0;
+    if (form) share += (C.share.project[form] ?? 0) * (round > 2 ? C.project.extraOrder : 1);
   }
   share += (C.share.taxReform[Number(f.tax_reformed)] ?? 0) * (f['vote.tax_reform'] === 'watered' ? 0.5 : 1);
   if (f.lean_state === true) share += C.share.leanState;
@@ -157,7 +157,9 @@ export function projectIncome(state: GameState): number {
 /** The project's growth terms, upkeep share and opening payoff under its form (1 where no form was recorded). */
 export function projectFactor(state: GameState, round: number, what: 'growth' | 'upkeepShare' | 'payoff' | 'exportYield'): number {
   const form = projectForm(state, round);
-  return form ? TUNING.control.project[what][form] ?? 1 : 1;
+  // an extra order of a round (slots 3 and 4) grows and ships at a reduced rate: the administration is stretched
+  const stretched = round > 2 && (what === 'growth' || what === 'exportYield') ? TUNING.control.project.extraOrder : 1;
+  return (form ? TUNING.control.project[what][form] ?? 1 : 1) * stretched;
 }
 
 /** Income given up each turn by the assets sold. */

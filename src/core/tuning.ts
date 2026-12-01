@@ -187,6 +187,10 @@ export const TUNING = {
        *  it digs or carries than a concession does (author's direction D4: less output and slower growth, but income
        *  and control for the state). Tuned once at the end of the skeleton pass. */
       exportYield: { state: 0.8, mixed: 1, private: 1.15 } as Record<string, number>,
+      /** multiplier on the growth terms and on what is shipped for an extra order of a round (slots 3 and 4,
+       *  core/control.ts EXTRA_SLOTS): the Works administration is stretched over two sites, as Marne says when it is
+       *  ordered. Balance pass, 2 December: brings the min-max line with both extra orders back to about +130%. */
+      extraOrder: 0.25,
       /** multiplier on the living-conditions payoff at opening (term.ts PROJECT_PAYOFFS): a concession charges users */
       payoff: { state: 1, mixed: 1, private: 0.5 } as Record<string, number>,
       /** the works' price by round and project id (the same figures the award scenes print) */
@@ -211,7 +215,7 @@ export const TUNING = {
       effect: { state: { rich: 1, poor: 1 }, mixed: { rich: 0.95, poor: 0.8 }, private: { rich: 0.9, poor: 0.6 } } as Record<string, { rich: number; poor: number }>,
       /** living conditions lost at once when users start paying, per service, by state: the flat bonus of a free
        *  service is what is given up. Returned in full if the form is changed back. */
-      col: { state: { rich: 0, poor: 0 }, mixed: { rich: -0.5, poor: -2 }, private: { rich: -2, poor: -5 } } as Record<string, { rich: number; poor: number }>,
+      col: { state: { rich: 0, poor: 0 }, mixed: { rich: -1, poor: -3 }, private: { rich: -2, poor: -5 } } as Record<string, { rich: number; poor: number }>,
     },
     /** ECON compass points for a full step (state company, concession, sale) and for a mixed one; + is the state */
     econ: { full: 2, mixed: 1 },

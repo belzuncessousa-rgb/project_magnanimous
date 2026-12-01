@@ -6,7 +6,7 @@ location: capital
 token: treasury
 required: false
 scheduled: true
-when: "flag.debt_creditor || flag.fund_privatisation || flag.debt_bonds || flag.debt_repudiated || flag.debt_default || resource.FC >= 150"
+when: "flag.debt_creditor || flag.fund_privatisation || flag.debt_bonds || flag.debt_repudiated || flag.debt_default || resource.FC >= 120"
 background: president-office
 portraits: [fontes, aroun, dara, marne]
 chapter: 7
@@ -106,9 +106,9 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 
 ## kept | What the Treasury Kept
 
-⚙️ The surplus (economy-state `econ-surplus`): only when the Treasury holds 150.0 or more. Owin Dara and Tobias Marne each want it; Fontes wants it left alone. "Pay down" pays whoever holds the debt (the line names the holder from `record.debt_holder`), and the engine takes 60.0 off the principal (src/game/record.ts). The winter push is the one late spending decision and carries its compass mark. A reserve is what the next government finds (`legacy.reserve`, read at 7.3 and in the epilogue).
+⚙️ The surplus (economy-state `econ-surplus`): only when the Treasury holds 120.0 or more (150.0 before the balance pass). Owin Dara and Tobias Marne each want it; Fontes wants it left alone. "Pay down" pays whoever holds the debt (the line names the holder from `record.debt_holder`), and the engine takes 60.0 off the principal (src/game/record.ts). The winter push is the one late spending decision and carries its compass mark. A reserve is what the next government finds (`legacy.reserve`, read at 7.3 and in the epilogue). Balance pass (2 December, budget review M26): with 250.0 or more on hand a fourth option spends 120.0 on the same push at twice the size, so a government the Senate ceiling kept from spending has one late use for the pile.
 
-`[if: resource.FC < 150]` `→ close`
+`[if: resource.FC < 120]` `→ close`
 
 > **Alexander Fontes:** "The other folder. After everything due this year, the Treasury is holding more than it needs. That does not happen often."
 
@@ -126,6 +126,8 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
    ↳ > `[if: flag.record.debt_holder == 'repudiated' || flag.record.debt_holder == 'default']` **Alexander Fontes:** "60.0 to the creditors who are still speaking to us."
 3. **"A housing and clinics push before winter."** `[cost: 60 FC]` `[flag: treasury_kept = push]` `[col +2 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
    ↳ > **Owin Dara:** "The teams can be on the road in three weeks. I will send you the first district's name when they arrive."
+4. **"The whole list, every district that asked."** `[show if: resource.FC >= 250]` `[cost: 120 FC]` `[flag: treasury_kept = push]` `[col +4 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
+   ↳ > **Owin Dara:** "Every district on the list, then. 120.0. I did not expect to say that number in this room."
 
 ## close
 

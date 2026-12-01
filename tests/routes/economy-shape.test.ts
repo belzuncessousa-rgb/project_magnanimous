@@ -173,8 +173,10 @@ export const routes: Record<string, () => Route> = {
   // The middle: partnerships on both projects, the loopholes closed.
   middle: () => line('mixed', /close the loopholes/i, 'quiet', {
     first: ['term-midterm-allocation', 'term-final-allocation'], deals: { term_budget: { opp: 'small' } },
-    budget: { ...programmes.budget, mid: { health: 'high', education: 'high', planning: 'regular' }, final: { health: 'high', education: 'high', planning: 'high' } },
-    picks: { ...whoPays.mixed, 'term-mandate-education-late': [/leave it as it is/i, /fund research/i], 'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/open the final allocation/i],
+    // the final window's added headroom (M26) is used: Defense and Justice are raised with what is left under it, and
+    // the spare cash of 7.1 goes to the debt
+    budget: { ...programmes.budget, mid: { health: 'high', education: 'high', planning: 'regular' }, final: { health: 'high', education: 'high', planning: 'high', defense: 'regular', justice: 'regular' } },
+    picks: { ...whoPays.mixed, 'term-treasury-late': [/pay down what we owe/i], 'term-mandate-education-late': [/leave it as it is/i, /fund research/i], 'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/open the final allocation/i],
       'term-mandate-health-late': [/leave it as it is/i, /expand household transfers/i], 'term-mandate-planning-late': [/great project works/i] },
   }),
   // Market: concessions on both projects, lower and simpler taxes, and the smaller state that pays for the cut.
@@ -229,8 +231,8 @@ export const routes: Record<string, () => Route> = {
 
 // The same min-max line taking the extra order of each round when the cash is there (author's direction D4: more than
 // one Great Project per round, even at the cost of ministry projects): the Tauá mine beside the railway at 4.1, so the
-// second selection goes to the river network, and one more file at 6.3. Measured and printed only: the balance pass
-// owns its bands. Kept out of `routes`, which other tests play as the calibrated lines.
+// second selection goes to the river network, and one more file at 6.3. Banded by the balance pass of 2 December 2026
+// (118 to 137). Kept out of `routes`, which other tests play as the calibrated lines.
 export const minmaxExtra = (): Route => {
   const base = routes['min-max: output and nothing else']!();
   return { ...base, picks: { ...base.picks,
@@ -240,11 +242,22 @@ export const minmaxExtra = (): Route => {
     'term-project-works-second': [/order the technology hub as well/i, /order the sanitation works as well/i, /order the mognagna water system as well/i, /a private operator runs it/i] } };
 };
 
+// The quiet line again, as a president who changes nothing until the last windows and then spends what they allow: every
+// department on its regular total at 6.2 (47.0 a turn, exactly the room the two windows' headroom gives) and the larger
+// winter push at 7.1. Printed and banded for cash only: it shows the Senate ceiling no longer leaves a pile (M26).
+export const quietSpending = (): Route => {
+  const base = routes.quiet!();
+  return { ...base, first: ['term-final-allocation'],
+    budget: { final: { defense: 'regular', justice: 'regular', intelligence: 'regular', planning: 'regular', health: 'regular', education: 'regular', chief_of_staff: 'regular' } },
+    picks: { ...base.picks, 'term-final-allocation': [/open the final allocation/i], 'term-treasury-late': [/the whole list/i, /housing and clinics push/i] } };
+};
+
 describe('The shape of the economy (D4)', () => {
   it('state, middle and market differ by control and taxes; careless lines and the min-max line land where they should', () => {
     const shapes = Object.entries(routes).map(([name, route]) => measure(name, route()));
     const extra = measure('min-max with the extra order of each round', minmaxExtra());
-    if (process.env.TRACE) console.log(table([...shapes, extra]) + '\n' + shapes.filter(s => s.warnings.length).map(s => `${s.name}: ${[...new Set(s.warnings)].join(' | ')}`).join('\n'));
+    const spending = measure('quiet, spending at the last windows', quietSpending());
+    if (process.env.TRACE) console.log(table([...shapes, extra, spending]) + '\n' + shapes.filter(s => s.warnings.length).map(s => `${s.name}: ${[...new Set(s.warnings)].join(' | ')}`).join('\n'));
     const [quiet, state, middle, market, taxcut, borrow, minmax] = shapes as [Shape, Shape, Shape, Shape, Shape, Shape, Shape];
     const coherent = [quiet, state, middle, market], careless = [taxcut, borrow];
 
@@ -289,11 +302,17 @@ describe('The shape of the economy (D4)', () => {
       expect(s.arrears, s.name).toBeLessThan(30);
       expect(s.arrearsPeak, s.name).toBeLessThan(45);
     }
-    // the pile: the two ends spend what they raise. The middle (and the quiet line, which spends nothing) end with more,
-    // above the 150 the author asked for: partnerships cost it 60% of each price, the charge at the door saves a fifth
-    // of two department totals, and the Senate's ceiling, not the Treasury, is what stops it spending the rest
-    for (const s of [state, market]) expect(s.cash, s.name).toBeLessThan(150);
-    expect(middle.cash).toBeLessThan(260);
+    // the pile (balance pass, 2 December 2026; before it the middle ended with 217 and the quiet line with 297): every
+    // line that spends ends under 150. The final window's headroom takes two more departments on the middle line and
+    // the late Treasury sitting (7.1, offered from 120.0 on hand) pays 60.0 off the debt. The quiet line spends nothing
+    // by definition and keeps its 297; the same president using the last windows ends with 143, so the Senate's
+    // ceiling is no longer what leaves the money there
+    for (const s of [state, middle, market]) expect(s.cash, s.name).toBeLessThan(150);
+    expect(spending.cash).toBeLessThan(150);
+    expect(spending.arrears).toBe(0);
+    // the state line's lead in living conditions over the middle is felt (18.8 against 16.8): a charge at the door
+    // gives up more of the flat bonus of a free service (TUNING.control.service.col.mixed)
+    expect(state.col).toBeGreaterThan(middle.col + 1.5);
 
     // carelessness shows: below every line that governs on at least two of growth, living conditions and the Treasury.
     // One exception, reported to the author: concessions with a tax rise is below the state line on living conditions
@@ -319,5 +338,11 @@ describe('The shape of the economy (D4)', () => {
     expect(extra.projects).toMatch(/\+ /);
     expect(extra.arrears).toBeLessThan(30);
     expect(extra.gdp).toBeGreaterThan(minmax.gdp - 1);
+    // the very top (author: about +120%; before the balance pass this row was +166.7%): an extra order grows, ships and
+    // moves the private share at a quarter of the rate (TUNING.control.project.extraOrder); measured +132.6% with both
+    // extra orders signed
+    expect(extra.projects).toMatch(/\+ .*\+ /);
+    expect(extra.gdp).toBeGreaterThan(118);
+    expect(extra.gdp).toBeLessThan(137);
   }, 600000);
 });
