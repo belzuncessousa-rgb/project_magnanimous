@@ -41,6 +41,10 @@ He moves the thin folder to your side of the desk.
 
 ⚙️ Hub. Every way to owe is one option; a locked way is hidden. The two foreign creditors and the two breaks with the Fund open a short section first, where the person who will live with it says what it means, and Lara can still go back. Holding the schedule is the refusal route and changes nothing.
 
+⚙️ One gate and one line added by the projects writer (review round 2 B40; nothing else here was touched): the Federation's loan asks that no Zharani firm work in the ports, so it is not offered while Zharan holds the thirty-year lease at Katanaí (`zharan_port == 'lease'`, 4.3), and Aroun says why.
+
+> `[if: flag.zharan_port == 'lease' && (flag.export_agreement == 'concession' || (relation.federation >= 6 && !flag.zharan_in_ibira))]` **Celeste Aroun:** "The Federation has no offer on this table. Its one condition was no Zharani firm in our ports, and Zharan holds Katanaí's berth for thirty years. Pryce did not need to write that down."
+
 > **Alexander Fontes:** "Tell me which one I draft."
 
 1. **"Keep the schedule as it is."** `[flag: debt_second = hold]` `→ close`
@@ -49,7 +53,7 @@ He moves the thin folder to your side of the desk.
    ↳ > **Alexander Fontes:** "It comes out of what the green case could spend. I'll show you both figures."
 3. **"Roll the Fund's loan over."** `[show if: !flag.no_more_fund]` `→ fund`
 4. **"Hear Zharan's offer."** `[show if: done.p2-sadrah && relation.zharan >= 4]` `→ zharan`
-5. **"Hear the Federation's offer."** `[show if: flag.export_agreement == 'concession' || (relation.federation >= 6 && !flag.zharan_in_ibira)]` `→ federation`
+5. **"Hear the Federation's offer."** `[show if: (flag.export_agreement == 'concession' || (relation.federation >= 6 && !flag.zharan_in_ibira)) && flag.zharan_port != 'lease']` `→ federation`
 6. **"Sell bonds to our own savers."** `→ bonds`
 7. **"The sanitation loan was overpriced. We do not owe that part."** `[show if: (flag.corvel_costed || flag.corvel_to_salgado || flag.corvel_lawsuit) && flag.corruption < 2 && !flag.arrears]` `→ repudiate`
 8. **"We cannot pay this quarter. Say so."** `[show if: flag.arrears > 0]` `→ suspend`
