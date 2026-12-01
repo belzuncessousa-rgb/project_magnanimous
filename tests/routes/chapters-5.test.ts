@@ -317,6 +317,15 @@ describe('Chapter 5: the calendar', () => {
     }
   });
 
+  it('5.2 the school term: a cut Education total brings Kaval\'s unsent letter, and a promise can hold it (B21)', () => {
+    const game = at(5, 2, { flags: { 'budget.education': 'cut', grad_student: 'asked_stay' } });
+    expect(game.isAvailable(game.scene('institution-school-term')!)).toBe(true);
+    play(game, 'institution-school-term', { prefer: [/you have my word/i] });
+    expect(game.state.flags.kaval_letter).toBe('held');
+    expect(game.state.flags.education_restore_promise).toBe(true);
+    expect(at(5, 2).isAvailable(game.scene('institution-school-term')!)).toBe(false);
+  });
+
   it('the Treasury sitting comes before the green case, and both are required', () => {
     const { game } = runRoute({ until: 4.3 });
     expect(game.forcedScene()?.id).toBe('term-debt-second');

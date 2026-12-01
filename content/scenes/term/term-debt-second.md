@@ -1,6 +1,6 @@
 ---
 id: term-debt-second
-title: "Five Ways to Owe"
+title: "Eight Ways to Owe"
 kind: briefing
 location: capital
 token: treasury

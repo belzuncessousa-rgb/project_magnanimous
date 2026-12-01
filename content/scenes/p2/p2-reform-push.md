@@ -50,7 +50,7 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 > **Caio Mertens:** "And he gave me one sentence to carry to you. 'The Front will not sign a text that puts Tekoku behind Mognagna.' A schedule by population does that: eighteen seats against twenty-five."
 
 1. **"And a schedule by output?"**
-   ↳ > **Caio Mertens:** "Tekoku keeps nineteen and Mognagna falls to nine. The Front can live with that. It will not thank you for it."
+   ↳ > **Caio Mertens:** "Tekoku goes from twenty to nineteen and Mognagna falls to nine. The Front can live with that. It will not thank you for it."
 2. **"Understood."**
 
 → round
