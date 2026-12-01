@@ -499,6 +499,23 @@
         {
           "turn": 1,
           "date": "19 February · Year 4",
+          "news": [
+            "n71-ledger-accounts-arrears",
+            "n71-ledger-accounts-clean",
+            "n71-ledger-accounts",
+            "n71-clarion-authority",
+            "n71-clarion-barracks",
+            "n71-clarion-solano-opens",
+            "n71-voice-port-high",
+            "n71-voice-compact-year",
+            "n71-voice-election-year",
+            "n71-dispatch-arenza-leiva",
+            "n71-dispatch-arenza-arguedas",
+            "n71-canopy-strawberry-gone",
+            "n71-canopy-hub",
+            "n71-canopy-planting",
+            "n71-canopy-planting-lists"
+          ],
           "scenes": [
             "term-tapira-results",
             "term-tekoku-results"
@@ -507,6 +524,22 @@
         {
           "turn": 2,
           "date": "3 May · Year 4",
+          "news": [
+            "n72-ledger-port-private",
+            "n72-ledger-port-lease",
+            "n72-ledger-port",
+            "n72-clarion-retention-bridge",
+            "n72-clarion-arennian-post",
+            "n72-clarion-four-years",
+            "n72-voice-families-answered",
+            "n72-voice-families-waiting",
+            "n72-dispatch-delegation-leiva",
+            "n72-dispatch-charter",
+            "n72-dispatch-vassel",
+            "n72-canopy-faith-map",
+            "n72-canopy-boat-year",
+            "n72-canopy-dredges"
+          ],
           "scenes": [
             "term-late-services",
             "term-late-family"
@@ -515,6 +548,20 @@
         {
           "turn": 3,
           "date": "28 July · Year 4",
+          "news": [
+            "n73-ledger-hearing",
+            "n73-ledger-built-two",
+            "n73-ledger-built-one",
+            "n73-ledger-built-none",
+            "n73-clarion-hearing",
+            "n73-clarion-convention",
+            "n73-voice-vanguard-signed",
+            "n73-voice-vanguard-declined",
+            "n73-voice-vanguard",
+            "n73-dispatch-charter-ratified",
+            "n73-dispatch-observers",
+            "c2t3-canopy-ibira-river"
+          ],
           "scenes": [
             "term-delivery-late",
             "term-case"
@@ -529,6 +576,22 @@
         {
           "turn": 1,
           "date": "12 September · Year 4",
+          "news": [
+            "n81-ledger-ticket-cp",
+            "n81-ledger-ticket-cv",
+            "n81-ledger-ticket-retired",
+            "n81-ledger-ticket-pm",
+            "n81-ledger-ticket-open",
+            "n81-clarion-leaving",
+            "n81-clarion-three-names",
+            "n81-voice-record-released",
+            "n81-voice-record-handover",
+            "n81-dispatch-powers-federation",
+            "n81-dispatch-powers-zharan",
+            "n81-dispatch-powers-both",
+            "n81-canopy-map-moved",
+            "n81-canopy-map-same"
+          ],
           "scenes": [
             "term-nomination",
             "term-public-record",
@@ -538,6 +601,20 @@
         {
           "turn": 2,
           "date": "19 October · Year 4",
+          "news": [
+            "n82-ledger-forum",
+            "n82-ledger-address",
+            "n82-ledger-ten-days",
+            "n82-clarion-pastors-lara",
+            "n82-clarion-pastors-free",
+            "n82-clarion-ten-days",
+            "n82-voice-stop-honest",
+            "n82-voice-stop-boast",
+            "n82-voice-stop-none",
+            "n82-dispatch-neighbours-leiva",
+            "n82-dispatch-neighbours",
+            "n82-canopy-river"
+          ],
           "scenes": [
             "term-campaign-ibicui",
             "term-campaign-mognagna",
