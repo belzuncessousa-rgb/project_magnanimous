@@ -54,7 +54,26 @@ A clerk at the revenue office has put two sample forms on the counter. She helps
 
 > **Alexander Fontes:** "Mognagna and Ibira live on those payrolls more than the other states. The unions will say so before I finish this sentence."
 
-1. **"Cut procurement and payroll. A smaller state for the rest of the term."** `[flag: lean_state = true]` `[-1 ECON]` `[-1 STRUCT]` `[unions opinion -2]` `[business opinion +1]` `[col -1 @ mognagna, ibira]` `[approval -2 @ mognagna, ibira]`
+1. **"Cut procurement and payroll. A smaller state for the rest of the term."** `[flag: lean_state = true]` `[-1 ECON]` `[-1 STRUCT]` `[unions opinion -2]` `[business opinion +1]` `[col -1 @ mognagna, ibira]` `[approval -2 @ mognagna, ibira]` `→ sale`
    ↳ > **Alexander Fontes:** "I'll send the instruction to every department today. It applies from this turn."
-2. **"Leave the state as it is. We carry the gap."** `[flag: lean_state = false]`
+2. **"Leave the state as it is. We carry the gap."** `[flag: lean_state = false]` `→ sale`
    ↳ > **Alexander Fontes:** "Then the gap comes out of the balance. When the balance is gone it goes on the overdue list."
+
+## sale | What the State Could Sell
+
+⚙️ The sale of one inherited asset (Claude, skeleton; author's direction D4, second budget follow-up; content/assets.json). At most one sale in this sitting; the three assets are the Katanaí port authority, the national power utility and the state development bank. Must convey, in money: the one-time payment, and the income the Treasury gives up every turn from now on; the payment is always less than that income over a full term. Selling moves the economy toward private hands (engine: control.<asset> = private, the private share rises) and -2 ECON. Each sale writes a flag for a consequence scene still to be written: port_authority_sold (the port table and the Zharan berth), utility_sold (household bills in a regional scene, the poorer states first), bank_sold (credit for farmers and small firms). Nationalising something private is out of scope; a later stage may add it here as the reverse choice. Tone: Fontes reading a short list; he neither urges nor warns. Here: the gap face, after the lower-and-simpler reform, whatever was decided about the smaller state.
+
+> **Alexander Fontes:** "There is a list of what the state owns and could sell. Three items. Each pays us once and stops paying us after."
+
+> **Alexander Fontes:** "The Katanaí port authority: 40.0 now, against the 3.0 a turn it brings in. The power utility: 65.0 now, against 5.0 a turn. The development bank: 50.0 now, against 4.0 a turn."
+
+> **Alexander Fontes:** "Over a whole term each one earns more than its price. The price arrives today."
+
+1. **"Sell the Katanaí port authority."** `[show if: !flag.port_authority_sold]` `[gain: 40 FC]` `[flag: control.port_authority = private]` `[flag: port_authority_sold = true]` `[-2 ECON]` `→ END`
+   ↳ > **Alexander Fontes:** "40.0 at signature. The 3.0 a turn it paid us stops this month."
+2. **"Sell the national power utility."** `[show if: !flag.utility_sold]` `[gain: 65 FC]` `[flag: control.power_utility = private]` `[flag: utility_sold = true]` `[-2 ECON]` `→ END`
+   ↳ > **Alexander Fontes:** "65.0 at signature. The 5.0 a turn it paid us stops this month. The tariff will be theirs to set."
+3. **"Sell the state development bank."** `[show if: !flag.bank_sold]` `[gain: 50 FC]` `[flag: control.development_bank = private]` `[flag: bank_sold = true]` `[-2 ECON]` `→ END`
+   ↳ > **Alexander Fontes:** "50.0 at signature. The 4.0 a turn it paid us stops this month. Its loan book goes with it."
+4. **"Sell nothing. The state keeps what it owns."** `→ END`
+   ↳ > **Alexander Fontes:** "Then the list goes back in the drawer."

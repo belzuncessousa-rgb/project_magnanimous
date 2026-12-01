@@ -2,14 +2,14 @@ import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, countVotes, electionFiel
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
-import { projectFactor } from '../core/control';
+import { projectFactor, serviceColLevel } from '../core/control';
 import { applyEffects, applyEffect } from '../core/effects';
 import { domesticRegions } from '../core/query';
 import { TUNING } from '../core/tuning';
 import { scheduledDebtPrincipal } from '../core/turn';
 import type { GameState } from '../core/types';
 import type { Choice, Scene } from '../scene/types';
-import { budgetCostPerTurn, type BudgetChoice } from './politics';
+import { budgetCostPerTurn, currentBudget, type BudgetChoice } from './politics';
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
   // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the names sit apart from a bare majority.
@@ -101,7 +101,7 @@ export function senateAuthority(state: GameState, content: ContentBundle, final:
  *   Planning step (or the room itself, when that is lower). Signing what is already in force is always accepted.
  */
 export function allocationRoom(state: GameState, content: ContentBundle, final: boolean): AllocationRoom {
-  const signed = Number(state.flags.budget_signed_total ?? budgetCostPerTurn(content.ministries, inheritedBudget(content)));
+  const signed = Number(state.flags.budget_signed_total ?? budgetCostPerTurn(content.ministries, inheritedBudget(content), state));
   const authority = senateAuthority(state, content, final);
   if (!final) return { room: authority, signed, limit: 'ceiling', paydownDebit: 0 };
   const cash = signed + Math.max(0, availableFC(state)) / termTurnsLeft(state, content);
@@ -122,7 +122,8 @@ export function allocationRefusal(state: GameState, content: ContentBundle, choi
     if (final && typeof old === 'string' && (ministry.tiers[tier]?.fc ?? 0) < (ministry.tiers[old as BudgetChoice['tier']]?.fc ?? 0)) return 'lowered';
   }
   const { room, limit } = allocationRoom(state, content, final);
-  return budgetCostPerTurn(content.ministries, choices) > room + 1e-9 ? limit : null;
+  // what the Treasury pays for these totals: the same tier costs it less where users pay for the service
+  return budgetCostPerTurn(content.ministries, choices, state) > room + 1e-9 ? limit : null;
 }
 
 /** The refusal in the words the green case prints on its summary line (money only, no other numbers). */
@@ -145,7 +146,7 @@ export function commitMinistryTotals(state: GameState, content: ContentBundle, c
     // programmes never lapse: the room is never set below what is already running
     state.flags['mandate_room.' + ministry.id] = Math.max(mandateRoom(ministry, tier), runningProgrammes(state, ministry));
   }
-  state.flags.budget_signed_total = budgetCostPerTurn(content.ministries, choices);
+  state.flags.budget_signed_total = budgetCostPerTurn(content.ministries, choices, state);
   state.flags[window === 'first' ? 'first_budget_signed' : window === 'mid' ? 'midterm_budget_signed' : 'second_budget_signed'] = true;
   refreshMandateRoom(state, content);
   // a signature that leaves a minister with room brings that minister back for instructions, also when the same
@@ -219,6 +220,27 @@ export function refreshMandateRoom(state: GameState, content: ContentBundle): vo
     const left = blocked ? 0 : Math.max(0, Number(state.flags['mandate_room.' + ministry.id] ?? 0) - runningProgrammes(state, ministry));
     state.flags['mandate_left.' + ministry.id] = left;
     state.flags['mandate_open.' + ministry.id] = left > 0;
+  }
+}
+
+/**
+ * Who pays for Health and Education took effect (the "who pays" section of the minister's sitting, flags
+ * `control.health` and `control.education`): living conditions move at once to the level that form sets in each state
+ * (TUNING.control.service.col: free at the point of use is the inherited level; a charge takes more from the poorer
+ * states), and what the Treasury pays for the signed totals is counted again. Changing the form back returns the level.
+ */
+export function applyServiceForms(state: GameState, content: ContentBundle): void {
+  for (const ministry of TUNING.control.service.ministries) {
+    for (const region of domesticRegions(state)) {
+      const key = 'control.' + ministry + '.col.' + region.id;
+      const level = serviceColLevel(state, ministry, region), applied = Number(state.flags[key] ?? 0);
+      if (level === applied) continue;
+      applyEffect(state, { type: 'region', regions: [region.id], index: 'col', delta: level - applied });
+      state.flags[key] = level;
+    }
+  }
+  if (typeof state.flags.budget_signed_total === 'number') {
+    state.flags.budget_signed_total = budgetCostPerTurn(content.ministries, currentBudget(state, content.ministries), state);
   }
 }
 

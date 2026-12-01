@@ -1,0 +1,47 @@
+{
+  "note": "Inherited state assets that can be sold (author's direction D4, second budget follow-up; src/core/control.ts). Kept by default: their income is already inside the Treasury's revenue, so keeping one changes nothing. Selling one pays sale_price once, takes income_per_turn off the Treasury's income for the rest of the term, adds private_share points to the private share of the economy and writes control.<id> = 'private' and the sold_flag. A sale price is always smaller than the income given up over a full term (24 turns). regions: where the consequence is felt, for the scenes still to be written (consequence). Nationalising something private is out of scope for now.",
+  "assets": [
+    {
+      "id": "port_authority",
+      "name": "Katanaí Port Authority",
+      "income_per_turn": 3,
+      "sale_price": 40,
+      "private_share": 2,
+      "regions": [
+        "ibicui"
+      ],
+      "sold_flag": "port_authority_sold",
+      "consequence": "The port table and the Zharan berth: who decides the berths, the rota and the charges once the authority is private."
+    },
+    {
+      "id": "power_utility",
+      "name": "National Power Utility",
+      "income_per_turn": 5,
+      "sale_price": 65,
+      "private_share": 4,
+      "regions": [
+        "ibicui",
+        "tekoku",
+        "mognagna",
+        "tapira",
+        "ibira"
+      ],
+      "sold_flag": "utility_sold",
+      "consequence": "Household bills in a regional scene: the new tariff reaches the poorer states first."
+    },
+    {
+      "id": "development_bank",
+      "name": "State Development Bank",
+      "income_per_turn": 4,
+      "sale_price": 50,
+      "private_share": 3,
+      "regions": [
+        "mognagna",
+        "tapira",
+        "ibira"
+      ],
+      "sold_flag": "bank_sold",
+      "consequence": "Credit for farmers and small firms: who still gets a loan, and on what terms."
+    }
+  ]
+}

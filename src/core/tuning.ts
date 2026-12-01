@@ -150,16 +150,18 @@ export const TUNING = {
     /** points each choice adds to the private share. Derived from the flags every time it is read (privateShare):
      *  the operating form of each awarded Great Project; the tax reform enacted (1 progressive, 2 lower and simpler,
      *  3 loopholes; halved when it passed with amendments); the lean state; who builds (contractor 1 Kunasaian firms
-     *  hired directly, 2 the supervised or mixed form, 3 the open tender or foreign partner) */
+     *  hired directly, 2 the supervised or mixed form, 3 the open tender or foreign partner); who pays for Health and
+     *  for Education; and each inherited asset sold (its own figure, content/assets.json) */
     share: {
       project: { state: -3, mixed: 0, private: 4 } as Record<string, number>,
       taxReform: { 1: -3, 2: 3, 3: -1 } as Record<number, number>,
       leanState: 3,
       contractor: { 1: 1, 2: 0, 3: 1 } as Record<number, number>,
+      service: { state: 0, mixed: 1.5, private: 3 } as Record<string, number>,
     },
     /** growth amplifier: every turn's positive growth is multiplied by 1 + (private share - baseline) x this. It
      *  compounds, so a more private economy pulls away over the term and a more public one falls behind. */
-    growthPerPoint: 0.015,
+    growthPerPoint: 0.012,
     /** what the state collects from the same output, per point of private share above the baseline (it falls; below
      *  the baseline it rises): state control gives the Treasury more every turn. */
     revenuePerPoint: 0.005,
@@ -190,6 +192,20 @@ export const TUNING = {
       concessionTurns: { 1: 2.5, 2: 1.5 } as Record<number, number>,
       /** a foreign operator already on the works pays this much more for the concession */
       foreignConcession: 1.3,
+    },
+    /** Who pays for services: one choice each for Health and Education (flags control.health, control.education),
+     *  separate from how much is funded. `state`: free at the point of use, paid by taxes, as inherited. `private`:
+     *  users, insurers and private providers pay. `mixed`: a co-payment and contracted providers. */
+    service: {
+      ministries: ['health', 'education'] as string[],
+      /** share of the department total the Treasury pays for the same tier */
+      costShare: { state: 1, mixed: 0.8, private: 0.6 } as Record<string, number>,
+      /** share of each programme's effect on living conditions and schooling that reaches a state: the richer states
+       *  (output per person at or above the national figure) and the poorer ones */
+      effect: { state: { rich: 1, poor: 1 }, mixed: { rich: 0.95, poor: 0.8 }, private: { rich: 0.9, poor: 0.6 } } as Record<string, { rich: number; poor: number }>,
+      /** living conditions lost at once when users start paying, per service, by state: the flat bonus of a free
+       *  service is what is given up. Returned in full if the form is changed back. */
+      col: { state: { rich: 0, poor: 0 }, mixed: { rich: -0.5, poor: -2 }, private: { rich: -2, poor: -5 } } as Record<string, { rich: number; poor: number }>,
     },
     /** ECON compass points for a full step (state company, concession, sale) and for a mixed one; + is the state */
     econ: { full: 2, mixed: 1 },

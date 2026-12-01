@@ -17,7 +17,30 @@ portraits: []
 
 > **Helena Kaval:** "Either one takes a one-time 5.0 to start. After that it runs inside the total you signed."
 
+`[if: !flag.who_pays_asked_late.education]` `→ who-pays`
+
 → instructions
+
+## who-pays | Who Pays
+
+⚙️ Who pays, second and last time (Claude, skeleton). The same choice as at the first sitting, offered once in the late mandate; the form in force is the first option. Must convey: this is the last chance to change it this term, and changing back returns what was lost at once (engine: applyServiceForms). Compass as at the first sitting, by the step taken from the form in force. Tone: brief; the minister has seen a year of the current arrangement.
+
+> **Helena Kaval:** "Before the instructions. This is the last time this term we can change who pays."
+
+1. **"Leave it as it is."** `[flag: who_pays_asked_late.education = true]` `→ instructions`
+   ↳ > **Helena Kaval:** "Then the arrangement stays."
+2. **"Keep it free. The Treasury pays."** `[show if: flag.control.education == 'mixed']` `[flag: control.education = state]` `[flag: who_pays_asked_late.education = true]` `[+1 ECON]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll withdraw the charge."
+3. **"Keep it free. The Treasury pays."** `[show if: flag.control.education == 'private']` `[flag: control.education = state]` `[flag: who_pays_asked_late.education = true]` `[+2 ECON]` `[+1 WELF]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll take the service back. It will cost what it cost before."
+4. **"Fees for the later years, and contracted schools."** `[show if: !flag.control.education || flag.control.education == 'state']` `[flag: control.education = mixed]` `[flag: who_pays_asked_late.education = true]` `[-1 ECON]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll write the fee and the exemptions. The contracts go out this term."
+5. **"Fees for the later years, and contracted schools."** `[show if: flag.control.education == 'private']` `[flag: control.education = mixed]` `[flag: who_pays_asked_late.education = true]` `[+1 ECON]` `[+1 WELF]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll write the fee and the exemptions. The contracts go out this term."
+6. **"Families pay. Private schools take the places."** `[show if: !flag.control.education || flag.control.education == 'state']` `[flag: control.education = private]` `[flag: who_pays_asked_late.education = true]` `[-2 ECON]` `[-1 WELF]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll tell the districts. They will ask what happens to the children who cannot pay."
+7. **"Families pay. Private schools take the places."** `[show if: flag.control.education == 'mixed']` `[flag: control.education = private]` `[flag: who_pays_asked_late.education = true]` `[-1 ECON]` `[-1 WELF]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll tell the districts. They will ask what happens to the children who cannot pay."
 
 ## instructions
 

@@ -9,7 +9,7 @@ import type { GameState } from '../core/types';
 import { createState, STATE_VERSION } from '../core/world';import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, TurnDef } from '../content/schema';
 import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
-import { activateMandates, advanceTermRecords, applyForumAnswer, initializeTerm, recordCeiling, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
+import { activateMandates, advanceTermRecords, applyServiceForms, applyForumAnswer, initializeTerm, recordCeiling, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
 import { electionRead } from './election';
 import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue, withCurrentOfficeholders } from './term-story';
 import type { Scene } from '../scene/types';
@@ -183,6 +183,8 @@ export class Game {
     if (id === 'term-results') returnBudgetVote(this.state, this.content);
     if (id === 'term-first-allocation' || id === 'term-midterm-allocation' || id === 'term-final-allocation' || id.startsWith('term-mandate-')) {
       activateMandates(this.state, this.content);
+      // who pays for Health and Education, when a sitting changed it
+      if (id.startsWith('term-mandate-')) applyServiceForms(this.state, this.content);
     }
     if (id === 'term-election' || id === 'term-last-afternoon') {
       resolveElection(this.state);

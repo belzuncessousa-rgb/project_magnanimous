@@ -20,7 +20,28 @@ turn: 3
 
 > **Owin Dara:** "Either one takes a one-time 5.0 to start. After that it runs inside the total you signed."
 
+`[if: !flag.who_pays_asked.health]` `→ who-pays`
+
 → instructions
+
+## who-pays | Who Pays
+
+⚙️ Who pays (Claude, skeleton; author's direction D4, second budget follow-up). One choice for this service, separate from how much is funded and from which programmes run: free at the point of use and paid by taxes (as inherited); a charge and contracted providers; or users, insurers and private providers. Offered once, at the first sitting, and once more in the late mandate. Must convey: under user payment the same department total costs the Treasury less (engine: TUNING.control.service.costShare, 0.8 and 0.6 of the total), people lose something at once and the poorer states lose most (service.col), the programmes reach fewer people there (service.effect), and more of the economy is private. No figures: the saving shows on the green case. Compass: a charge -1 ECON; user payment -2 ECON and -1 WELF; keeping it free moves nothing. Tone: the minister lays out three ways and what each costs whom; no recommendation.
+
+> **Owin Dara:** "One more thing before the instructions. Who pays at the clinic door?"
+
+> **Owin Dara:** "Today nobody pays at the door. The Treasury pays for all of it."
+
+> **Owin Dara:** "A small charge at the door, and private clinics under contract where they cost us less. The Treasury pays less for the same total. Mognagna and Ibira will feel the charge first."
+
+> **Owin Dara:** "Or patients and their insurers pay, and private providers run the clinics. The Treasury pays much less for the same total. The capital will manage. The poorer states will go without."
+
+1. **"Keep it free. The Treasury pays."** `[flag: control.health = state]` `[flag: who_pays_asked.health = true]` `→ instructions`
+   ↳ > **Owin Dara:** "Then nothing changes at the door."
+2. **"A charge at the door, and contracted clinics."** `[flag: control.health = mixed]` `[flag: who_pays_asked.health = true]` `[-1 ECON]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll write the charge and the exemptions. The contracts go out this month."
+3. **"Patients and insurers pay. Private providers run the clinics."** `[flag: control.health = private]` `[flag: who_pays_asked.health = true]` `[-2 ECON]` `[-1 WELF]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll tell the districts. They will ask who pays for those who cannot."
 
 ## instructions
 

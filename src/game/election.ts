@@ -74,7 +74,7 @@ export const ELECTION_TUNING = {
   exposureDepartment: 1.5,
 
   /** standing for a party outside the PM base */
-  candidacy: { pm: 0, cv: -7, cp: -8 } as Record<string, number>,
+  candidacy: { pm: 0, cv: -7, cp: -10 } as Record<string, number>,
   /** share of the Capital Party ticket penalty that remains when its platform was earned (`cp_nomination_platform`) */
   cpPlatformShare: 0.5,
   /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */

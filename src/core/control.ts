@@ -6,8 +6,10 @@
 // sets their pace; the operating form (flag `control.project<round>`, chosen at the award) says who runs the finished
 // project, who paid for it and who keeps its income. They are independent: a national consortium can build a mine
 // that a private operator runs under a concession, and a foreign tender can build a railway the state company runs.
+import assetData from '../../content/assets.json';
+import { domesticRegions } from './query';
 import { TUNING, clamp } from './tuning';
-import type { GameState } from './types';
+import type { GameState, Region } from './types';
 
 export type Form = 'state' | 'mixed' | 'private';
 const FORMS: readonly string[] = ['state', 'mixed', 'private'];
@@ -22,6 +24,62 @@ export function projectForm(state: GameState, round: number): Form | undefined {
   return state.flags['project' + round + '_awarded'] ? controlOf(state, 'project' + round) : undefined;
 }
 
+/** An inherited state asset that can be sold (content/assets.json). */
+export interface Asset {
+  id: string; name: string;
+  /** what it pays the Treasury each turn while the state owns it (already inside the inherited revenue) */
+  incomePerTurn: number;
+  /** the one-time payment for it */
+  salePrice: number;
+  /** points it adds to the private share of the economy once sold */
+  privateShare: number;
+  /** where the consequence is felt */
+  regions: string[];
+  /** the flag a later scene reads */
+  soldFlag: string;
+}
+
+export const ASSETS: Asset[] = assetData.assets.map(a => ({
+  id: a.id, name: a.name, incomePerTurn: a.income_per_turn, salePrice: a.sale_price, privateShare: a.private_share, regions: a.regions, soldFlag: a.sold_flag,
+}));
+
+/** Assets sold so far: `control.<asset>` = 'private'. Kept is the default and changes nothing. */
+export function soldAssets(state: GameState): Asset[] {
+  return ASSETS.filter(asset => controlOf(state, asset.id) === 'private');
+}
+
+/** Who pays for a service: `state` unless a choice was made. */
+export function serviceForm(state: GameState, ministry: string): Form {
+  return controlOf(state, ministry) ?? 'state';
+}
+
+const isService = (ministry: string) => TUNING.control.service.ministries.includes(ministry);
+
+/** Share of a department total the Treasury pays: lower when users pay for the service. 1 for every other department. */
+export function serviceCostShare(state: GameState, ministry: string): number {
+  return isService(ministry) ? TUNING.control.service.costShare[serviceForm(state, ministry)] ?? 1 : 1;
+}
+
+/** A poorer state: output per person below the national figure. */
+export function poorerState(state: GameState, region: Region): boolean {
+  const regions = domesticRegions(state);
+  const output = regions.reduce((sum, r) => sum + r.output, 0), people = regions.reduce((sum, r) => sum + r.population, 0);
+  return people > 0 && region.population > 0 && region.output / region.population < output / people;
+}
+
+/** Share of a service programme's effect that reaches this state under the form in force. */
+export function serviceEffectShare(state: GameState, ministry: string, region: Region): number {
+  if (!isService(ministry)) return 1;
+  const row = TUNING.control.service.effect[serviceForm(state, ministry)];
+  return row ? (poorerState(state, region) ? row.poor : row.rich) : 1;
+}
+
+/** The living-conditions level a service's form sets in this state (0 while it is free at the point of use). */
+export function serviceColLevel(state: GameState, ministry: string, region: Region): number {
+  const row = TUNING.control.service.col[serviceForm(state, ministry)];
+  return row ? (poorerState(state, region) ? row.poor : row.rich) : 0;
+}
+
 /** The private share of the economy, in points: the baseline plus every choice that moved it. */
 export function privateShare(state: GameState): number {
   const C = TUNING.control, f = state.flags;
@@ -33,6 +91,8 @@ export function privateShare(state: GameState): number {
   share += (C.share.taxReform[Number(f.tax_reformed)] ?? 0) * (f['vote.tax_reform'] === 'watered' ? 0.5 : 1);
   if (f.lean_state === true) share += C.share.leanState;
   share += C.share.contractor[Number(f.contractor)] ?? 0;
+  for (const ministry of C.service.ministries) share += C.share.service[serviceForm(state, ministry)] ?? 0;
+  for (const asset of soldAssets(state)) share += asset.privateShare;
   return clamp(share, C.privateRange[0], C.privateRange[1]);
 }
 
@@ -86,7 +146,13 @@ export function projectFactor(state: GameState, round: number, what: 'growth' | 
   return form ? TUNING.control.project[what][form] ?? 1 : 1;
 }
 
-/** Income the Treasury receives each turn beyond taxes, from what the state owns and operates. */
+/** Income given up each turn by the assets sold. */
+export function assetIncomeForgone(state: GameState): number {
+  return soldAssets(state).reduce((sum, asset) => sum + asset.incomePerTurn, 0);
+}
+
+/** Income the Treasury receives each turn beyond taxes, from what the state owns and operates: the operating income of
+ *  its Great Projects, less the income of the inherited assets it sold (theirs was inside the inherited revenue). */
 export function ownershipIncome(state: GameState): number {
-  return projectIncome(state);
+  return projectIncome(state) - assetIncomeForgone(state);
 }

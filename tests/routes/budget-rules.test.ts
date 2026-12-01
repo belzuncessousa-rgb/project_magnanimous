@@ -309,8 +309,8 @@ describe('Programmes need an increased department total (R1)', () => {
     });
     expect(game.state.flags.budget_outcome).toBe('large');
     expect(running(game.state.flags)).toEqual(['great_project_works', 'municipal_works', 'public_health']);
-    // Health: one pick and the sitting ends; Planning: the scene comes back for the second
-    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toHaveLength(1);
+    // Health: who pays is asked once, then one pick and the sitting ends; Planning: the scene comes back for the second
+    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toHaveLength(2);
     expect(steps.find(s => s.scene === 'term-mandate-planning')!.choices).toHaveLength(2);
     expect(steps.filter(s => s.scene === 'term-mandate-planning')).toHaveLength(1);
     expect(game.state.flags['mandate_left.health']).toBe(0);
@@ -389,7 +389,8 @@ describe('Expanded Health and Education totals (R2)', () => {
     });
     expect(warnings.filter(w => /budget/.test(w))).toEqual([]);
     expect(game.state.flags.budget_signed_total).toBe(37);
-    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toHaveLength(2);
+    // who pays, then both programmes
+    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toHaveLength(3);
     expect(running(game.state.flags)).toEqual(['basic_education', 'foreign_shielding', 'higher_ed', 'public_health', 'transfers']);
   });
 });
@@ -623,8 +624,9 @@ describe('Rooms and balances are said in money', () => {
     });
     expect(game.state.flags['vote.tax_reform']).toBe('passed');
     const heard = steps.find(s => s.scene === 'institution-tax-notice')!.heard;
-    // one balance line per reform; after the tax cut Fontes also prices the lean-state offer (the gap face)
-    expect(heard).toHaveLength(game.state.flags.tax_reformed === 2 ? 2 : 1);
+    // one balance line per reform; after the tax cut Fontes also prices the lean-state offer (the gap face) and
+    // reads the list of what the state could sell, each price against the income it gives up
+    expect(heard).toHaveLength(game.state.flags.tax_reformed === 2 ? 3 : 1);
     expect(heard[0]).toMatch(/^Alexander Fontes/);
   });
 
@@ -745,7 +747,9 @@ describe('Programme start cost (R4)', () => {
       const options = scene.beats.flatMap(b => b.steps).flatMap(s => (s.type === 'choices' ? s.choices : []));
       expect(options.every(o => !o.cost.FC), scene.id).toBe(true);
       const charged = withProgrammeStartCost(scene).beats.flatMap(b => b.steps).flatMap(s => (s.type === 'choices' ? s.choices : []));
-      for (const option of charged) expect(option.cost.FC ?? 0, `${scene.id}: ${option.label}`).toBe(/^"?(keep|leave)/i.test(option.label) ? 0 : cost);
+      // who pays for the service is a separate choice in the same sitting and starts nothing
+      const whoPays = (option: (typeof charged)[number]) => option.effects.some(e => e.effect.type === 'flag' && /^(control|who_pays_asked)/.test(e.effect.name));
+      for (const option of charged) expect(option.cost.FC ?? 0, `${scene.id}: ${option.label}`).toBe(/^"?(keep|leave)/i.test(option.label) || whoPays(option) ? 0 : cost);
     }
   });
 
@@ -771,7 +775,7 @@ describe('Programme start cost (R4)', () => {
       setup: g => { const start = g.startScene.bind(g); g.startScene = (id, o) => { if (id === 'term-mandate-health') g.state.resources.FC = cost + 1; return start(id, o); }; },
     });
     // the first programme is paid for; the second option is then disabled
-    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toEqual(['"Staff additional clinics"', '"Leave the other instructions as they are."']);
+    expect(steps.find(s => s.scene === 'term-mandate-health')!.choices).toEqual(['"Keep it free. The Treasury pays."', '"Staff additional clinics"', '"Leave the other instructions as they are."']);
     expect(running(game.state.flags)).toEqual(['public_health']);
     expect(game.state.flags['mandate_left.health']).toBe(1);
     expect(game.state.flags['mandate_open.health']).toBe(true);

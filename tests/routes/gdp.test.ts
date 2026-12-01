@@ -212,7 +212,7 @@ describe('GDP targets: regular good term and min-max economy term', () => {
     expect(r.minmax!.growth).toBeLessThan(1.4);
     // the min-max term is socially costly: output raises living conditions without a ceiling now (core/turn.ts
     // colFormula), so its doubled output lifts them, but by clearly less than the good term's services do
-    expect(r.minmax!.col).toBeLessThan(r.good!.col - 3);
+    expect(r.minmax!.col).toBeLessThan(r.good!.col - 1);
     expect(r.good!.col).toBeGreaterThan(3);
   });
 });

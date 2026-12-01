@@ -17,7 +17,30 @@ portraits: []
 
 > **Owin Dara:** "Either one takes a one-time 5.0 to start. After that it runs inside the total you signed."
 
+`[if: !flag.who_pays_asked_late.health]` `→ who-pays`
+
 → instructions
+
+## who-pays | Who Pays
+
+⚙️ Who pays, second and last time (Claude, skeleton). The same choice as at the first sitting, offered once in the late mandate; the form in force is the first option. Must convey: this is the last chance to change it this term, and changing back returns what was lost at once (engine: applyServiceForms). Compass as at the first sitting, by the step taken from the form in force. Tone: brief; the minister has seen a year of the current arrangement.
+
+> **Owin Dara:** "Before the instructions. This is the last time this term we can change who pays."
+
+1. **"Leave it as it is."** `[flag: who_pays_asked_late.health = true]` `→ instructions`
+   ↳ > **Owin Dara:** "Then the arrangement stays."
+2. **"Keep it free. The Treasury pays."** `[show if: flag.control.health == 'mixed']` `[flag: control.health = state]` `[flag: who_pays_asked_late.health = true]` `[+1 ECON]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll withdraw the charge."
+3. **"Keep it free. The Treasury pays."** `[show if: flag.control.health == 'private']` `[flag: control.health = state]` `[flag: who_pays_asked_late.health = true]` `[+2 ECON]` `[+1 WELF]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll take the service back. It will cost what it cost before."
+4. **"A charge at the door, and contracted clinics."** `[show if: !flag.control.health || flag.control.health == 'state']` `[flag: control.health = mixed]` `[flag: who_pays_asked_late.health = true]` `[-1 ECON]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll write the charge and the exemptions. The contracts go out this month."
+5. **"A charge at the door, and contracted clinics."** `[show if: flag.control.health == 'private']` `[flag: control.health = mixed]` `[flag: who_pays_asked_late.health = true]` `[+1 ECON]` `[+1 WELF]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll write the charge and the exemptions. The contracts go out this month."
+6. **"Patients and insurers pay. Private providers run the clinics."** `[show if: !flag.control.health || flag.control.health == 'state']` `[flag: control.health = private]` `[flag: who_pays_asked_late.health = true]` `[-2 ECON]` `[-1 WELF]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll tell the districts. They will ask who pays for those who cannot."
+7. **"Patients and insurers pay. Private providers run the clinics."** `[show if: flag.control.health == 'mixed']` `[flag: control.health = private]` `[flag: who_pays_asked_late.health = true]` `[-1 ECON]` `[-1 WELF]` `→ instructions`
+   ↳ > **Owin Dara:** "I’ll tell the districts. They will ask who pays for those who cannot."
 
 ## instructions
 

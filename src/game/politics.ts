@@ -1,6 +1,7 @@
 // Budget (content/ministries.json) and Congress votes (content/bills.json). Pure, no DOM.
 import { chargeObligation, settleArrears } from '../core/arrears';
-import { applyEffects, canAfford, pay, type ResourceAmounts } from '../core/effects';
+import { serviceCostShare, serviceEffectShare } from '../core/control';
+import { applyEffects, canAfford, pay, regionIds, type CondEffect, type ResourceAmounts } from '../core/effects';
 import { test } from '../core/query';
 import { actorPenalty } from '../core/turn';
 import { TUNING } from '../core/tuning';
@@ -33,13 +34,26 @@ export function fundedInitiatives(m: Ministry, c: BudgetChoice): string[] {
   return m.initiatives.map((i) => i.id);
 }
 
-export function budgetCostPerTurn(ministries: Ministry[], choices: Record<string, BudgetChoice | undefined>): number {
+/** The department totals per turn. With `state`, what the Treasury pays for them: Health and Education cost it less for
+ *  the same total when users pay for the service (core/control.ts serviceCostShare). */
+export function budgetCostPerTurn(ministries: Ministry[], choices: Record<string, BudgetChoice | undefined>, state?: GameState): number {
   let fc = 0;
   for (const m of ministries) {
     const c = choices[m.id];
-    if (c) fc += m.tiers[c.tier]?.fc ?? 0;
+    if (c) fc += (m.tiers[c.tier]?.fc ?? 0) * (state ? serviceCostShare(state, m.id) : 1);
   }
   return fc;
+}
+
+/** A service programme's per-turn effects under the form in force: what it adds to living conditions and schooling
+ *  reaches each state by the share that form leaves it (less under user-paid services, least in the poorer states). */
+function serviceEffects(state: GameState, ministry: string, effects: CondEffect[]): CondEffect[] {
+  if (!TUNING.control.service.ministries.includes(ministry)) return effects;
+  return effects.flatMap((item): CondEffect[] => {
+    const e = item.effect;
+    if (e.type !== 'region' || (e.index !== 'col' && e.index !== 'education') || e.delta <= 0) return [item];
+    return regionIds(state, e.regions).map(id => ({ ...item, effect: { ...e, regions: [id], delta: e.delta * serviceEffectShare(state, ministry, state.regions[id]!) } }));
+  });
 }
 
 /** Commit the budget screen: flags `budget.<m>` and `initiative.<id>`, one-off effects for newly funded initiatives. */
@@ -67,7 +81,7 @@ export function budgetTurn(state: GameState, ministries: Ministry[], inherited =
   if (inherited && !state.flags.first_budget_signed) {
     for (const m of ministries) choices[m.id] ??= { tier: m.tiers.low ? 'low' : 'cut' };
   }
-  chargeObligation(state, budgetCostPerTurn(ministries, choices), 'departments');
+  chargeObligation(state, budgetCostPerTurn(ministries, choices, state), 'departments');
   settleArrears(state);
   for (const m of ministries) {
     const c = choices[m.id];
@@ -76,7 +90,7 @@ export function budgetTurn(state: GameState, ministries: Ministry[], inherited =
     const active = state.flags.first_budget_signed
       ? m.initiatives.filter(i => state.flags[`initiative.${i.id}`]).map(i => i.id)
       : fundedInitiatives(m, c);
-    for (const id of active) applyEffects(state, m.initiatives.find((i) => i.id === id)?.perTurn ?? []);
+    for (const id of active) applyEffects(state, serviceEffects(state, m.id, m.initiatives.find((i) => i.id === id)?.perTurn ?? []));
   }
 }
 

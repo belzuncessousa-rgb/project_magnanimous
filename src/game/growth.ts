@@ -74,7 +74,7 @@ export const GROWTH_TUNING = {
   arrearsDrag: 0.003,
   arrearsDragCap: 0.6,
   /** CoL lost per turn, nationally, per % of extractive growth that turn */
-  extractiveCol: 0.5,
+  extractiveCol: 0.2,
 } as const;
 
 const SITES: Record<number, string> = { 1: 'ibira', 2: 'tekoku', 3: 'mognagna', 4: 'tapira', 5: 'ibira', 6: 'ibicui' };

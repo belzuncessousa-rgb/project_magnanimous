@@ -20,7 +20,28 @@ turn: 3
 
 > **Helena Kaval:** "Either one takes a one-time 5.0 to start. After that it runs inside the total you signed."
 
+`[if: !flag.who_pays_asked.education]` `→ who-pays`
+
 → instructions
+
+## who-pays | Who Pays
+
+⚙️ Who pays (Claude, skeleton; author's direction D4, second budget follow-up). One choice for this service, separate from how much is funded and from which programmes run: free at the point of use and paid by taxes (as inherited); a charge and contracted providers; or users, insurers and private providers. Offered once, at the first sitting, and once more in the late mandate. Must convey: under user payment the same department total costs the Treasury less (engine: TUNING.control.service.costShare, 0.8 and 0.6 of the total), people lose something at once and the poorer states lose most (service.col), the programmes reach fewer people there (service.effect), and more of the economy is private. No figures: the saving shows on the green case. Compass: a charge -1 ECON; user payment -2 ECON and -1 WELF; keeping it free moves nothing. Tone: the minister lays out three ways and what each costs whom; no recommendation.
+
+> **Helena Kaval:** "One more thing before the instructions. Who pays for a place in a school?"
+
+> **Helena Kaval:** "Today a place costs a family nothing. The Treasury pays for all of it."
+
+> **Helena Kaval:** "A fee for the later years, and private schools under contract where they cost us less. The Treasury pays less for the same total. The poorer states will lose pupils first."
+
+> **Helena Kaval:** "Or families pay fees and private schools take the places. The Treasury pays much less for the same total. The capital will manage. In Mognagna and Ibira many will not enrol."
+
+1. **"Keep it free. The Treasury pays."** `[flag: control.education = state]` `[flag: who_pays_asked.education = true]` `→ instructions`
+   ↳ > **Helena Kaval:** "Then nothing changes for the families."
+2. **"Fees for the later years, and contracted schools."** `[flag: control.education = mixed]` `[flag: who_pays_asked.education = true]` `[-1 ECON]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll write the fee and the exemptions. The contracts go out this term."
+3. **"Families pay. Private schools take the places."** `[flag: control.education = private]` `[flag: who_pays_asked.education = true]` `[-2 ECON]` `[-1 WELF]` `→ instructions`
+   ↳ > **Helena Kaval:** "I’ll tell the districts. They will ask what happens to the children who cannot pay."
 
 ## instructions
 

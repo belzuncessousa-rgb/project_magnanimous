@@ -1,5 +1,6 @@
 import type { Game } from '../game/game';
 import { budgetCostPerTurn, currentBudget, type BudgetChoice } from '../game/politics';
+import { serviceCostShare } from '../core/control';
 import { allocationRefusal, allocationRefusalText, allocationRoom, commitMinistryTotals, inheritedBudget, reserveAllocation } from '../game/term';
 import { TIERS, type Tier } from '../content/schema';
 import { clear, h } from './dom';
@@ -54,9 +55,10 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
         h('div', { class: 'budget-tiers' }, ...options.map(tier => h('button', {
           class: `tier${chosen.tier === tier ? ' active' : ''}`, 'aria-pressed': String(chosen.tier === tier),
           onclick: () => { choices[ministry.id] = { tier }; render(true); },
-        }, labels[tier], h('span', { class: 'tier-fc' }, bn(ministry.tiers[tier]!.fc))))),
+        }, labels[tier], h('span', { class: 'tier-fc' }, bn(ministry.tiers[tier]!.fc * serviceCostShare(state, ministry.id)))))),
         h('div', { class: 'budget-init' }, ministry.initiatives.map(i => i.name).join(' · '))));
-      const total = budgetCostPerTurn(ministries, choices);
+      // what the Treasury pays: Health and Education cost it less for the same total where users pay for the service
+      const total = budgetCostPerTurn(ministries, choices, state);
       // the working papers are only a proposal: they are compared with the room but never refused
       const refusal = allocationRefusal(state, content, choices, final);
       sign.disabled = !draft && refusal !== null;
@@ -74,7 +76,7 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
       else if (!commitMinistryTotals(state, content, choices, final)) {
         // never a silent refusal: the engine's reason goes on the summary line and the case stays open
         const refusal = allocationRefusal(state, content, choices, final);
-        summary.textContent = `${bn(budgetCostPerTurn(ministries, choices))} per turn · ${refusal ? allocationRefusalText(refusal, state, content, final) : 'Not signed'}`;
+        summary.textContent = `${bn(budgetCostPerTurn(ministries, choices, state))} per turn · ${refusal ? allocationRefusalText(refusal, state, content, final) : 'Not signed'}`;
         return;
       }
       finish();

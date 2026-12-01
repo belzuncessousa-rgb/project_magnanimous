@@ -4,14 +4,18 @@ import { describe, expect, it } from 'vitest';
 import { content, runRoute, type ControlPick, type Route } from './harness';
 import { investmentRoute } from './builders';
 import {
-  concessionPayment, costFactor, growthAmplifier, privateShare, projectForm, projectIncome, projectIncomePerTurn, projectPrice, revenueFactor,
+  ASSETS, assetIncomeForgone, concessionPayment, costFactor, growthAmplifier, poorerState, privateShare, projectForm, projectIncome, projectIncomePerTurn,
+  projectPrice, revenueFactor, serviceColLevel, serviceCostShare, soldAssets,
 } from '../../src/core/control';
 import { TUNING } from '../../src/core/tuning';
 import { formulaFC, stateCost, stateIncome, taxRevenue } from '../../src/core/turn';
 import type { GameState } from '../../src/core/types';
 import { Game } from '../../src/game/game';
 import { growthTurn } from '../../src/game/growth';
-import { advanceTermRecords, chargeProjectUpkeep, PROJECT_UPKEEP, termTurnsLeft } from '../../src/game/term';
+import { budgetCostPerTurn, budgetTurn } from '../../src/game/politics';
+import {
+  advanceTermRecords, allocationRefusal, applyServiceForms, chargeProjectUpkeep, commitMinistryTotals, inheritedBudget, PROJECT_UPKEEP, recordCeiling, termTurnsLeft,
+} from '../../src/game/term';
 
 // The control model (author's direction D4, second budget follow-up): who owns, who operates, who pays.
 // One assertion block per rule of src/core/control.ts; the shape the rules give a whole term is in economy-shape.test.ts.
@@ -208,6 +212,10 @@ describe('The private share of the economy', () => {
     expect(step(s => { s.flags.tax_reformed = 2; })).toBe(C.share.taxReform[2]);
     expect(step(s => { s.flags.tax_reformed = 1; })).toBe(C.share.taxReform[1]);
     expect(step(s => { s.flags.tax_reformed = 2; s.flags['vote.tax_reform'] = 'watered'; })).toBe(C.share.taxReform[2]! / 2);
+    // who pays for a service, and an inherited asset sold
+    expect(step(s => { s.flags['control.health'] = 'private'; })).toBe(C.share.service.private);
+    expect(step(s => { s.flags['control.education'] = 'mixed'; })).toBe(C.share.service.mixed);
+    expect(step(s => { s.flags['control.power_utility'] = 'private'; })).toBe(4);
     // the lean state, and who builds
     expect(step(s => { s.flags.lean_state = true; })).toBe(C.share.leanState);
     expect(step(s => { s.flags.contractor = 3; })).toBe(C.share.contractor[3]);
@@ -252,6 +260,180 @@ describe('The private share of the economy', () => {
     const lean = fresh(); lean.flags.lean_state = true;
     expect(stateCost(s) / stateCost(neutral) - 1).toBeGreaterThan(taxRevenue(s) / taxRevenue(neutral) - 1);
     expect(stateCost(lean)).toBeLessThan(stateCost(neutral));
+  });
+});
+
+describe('Who pays for services', () => {
+  const S = C.service;
+  const tiers = (tier: 'low' | 'regular' | 'high') => ({ ...inheritedBudget(content), health: { tier }, education: { tier } });
+
+  it('the same tier costs the Treasury less under user payment, and nothing else changes price', () => {
+    for (const tier of ['low', 'regular', 'high'] as const) {
+      const state = fresh();
+      const full = budgetCostPerTurn(content.ministries, tiers(tier), state);
+      expect(full).toBe(budgetCostPerTurn(content.ministries, tiers(tier)));
+      state.flags['control.health'] = 'private';
+      const health = content.ministries.find(m => m.id === 'health')!.tiers[tier]!.fc;
+      expect(budgetCostPerTurn(content.ministries, tiers(tier), state)).toBeCloseTo(full - health * (1 - S.costShare.private!));
+      state.flags['control.health'] = 'mixed';
+      expect(budgetCostPerTurn(content.ministries, tiers(tier), state)).toBeCloseTo(full - health * (1 - S.costShare.mixed!));
+      // a department that is not a service never changes price
+      state.flags['control.defense'] = 'private';
+      expect(serviceCostShare(state, 'defense')).toBe(1);
+    }
+    expect(S.costShare.private).toBeLessThan(S.costShare.mixed!);
+    expect(S.costShare.mixed).toBeLessThan(S.costShare.state!);
+  });
+
+  it('the saving is room under the same ceiling and cash every turn', () => {
+    const state = fresh();
+    recordCeiling(state, 50); // unchanged: 23.0
+    const plan = tiers('regular'); // +7.0: refused on an unchanged ceiling
+    expect(allocationRefusal(state, content, plan, false)).toBe('ceiling');
+    state.flags['control.health'] = 'private';
+    state.flags['control.education'] = 'private';
+    // 8.0 and 6.0 cost the Treasury 4.8 and 3.6: 24.4 in all, still above 23.0; with the Chief of Staff cut it fits
+    expect(budgetCostPerTurn(content.ministries, plan, state)).toBeCloseTo(24.4);
+    expect(allocationRefusal(state, content, { ...plan, chief_of_staff: { tier: 'cut' } }, false)).toBeNull();
+    expect(commitMinistryTotals(state, content, { ...plan, chief_of_staff: { tier: 'cut' } })).toBe(true);
+    expect(state.flags.budget_signed_total).toBeCloseTo(22.4);
+  });
+
+  const sitting = (label: RegExp | undefined, extra: Route = {}) => runRoute({
+    until: 2.3, deals: { term_budget: { opp: 'medium-ipi', ca: 'deal' } }, budget: { first: { health: 'regular', education: 'regular' } },
+    ...extra,
+    picks: { 'term-mandate-health': [...(label ? [label] : []), /staff additional clinics/i], 'term-mandate-education': [/expand basic education/i], ...extra.picks },
+  });
+  const col = (s: GameState, id: string) => s.regions[id]!.col;
+
+  it('played at the first sitting: users pay, people lose something at once, the poorer states most', () => {
+    const free = sitting(undefined).game.state, mixed = sitting(/a charge at the door/i).game.state, paid = sitting(/patients and insurers pay/i).game.state;
+    expect(free.flags['control.health']).toBe('state');
+    expect(mixed.flags['control.health']).toBe('mixed');
+    expect(paid.flags['control.health']).toBe('private');
+    // the choice is separate from the tier and from the programmes: the same total, the same programme
+    for (const s of [free, mixed, paid]) { expect(s.flags['budget.health']).toBe('regular'); expect(s.flags['initiative.public_health']).toBe(true); }
+    // the Treasury pays less for the same total, from the signature in force
+    expect(Number(free.flags.budget_signed_total) - Number(paid.flags.budget_signed_total)).toBeCloseTo(8 * (1 - S.costShare.private!));
+    expect(Number(free.flags.budget_signed_total) - Number(mixed.flags.budget_signed_total)).toBeCloseTo(8 * (1 - S.costShare.mixed!));
+    // living conditions: flat and immediate, smaller where users pay, least in the poorer states
+    expect(poorerState(free, free.regions.mognagna!)).toBe(true);
+    expect(poorerState(free, free.regions.ibicui!)).toBe(false);
+    expect(col(free, 'mognagna') - col(paid, 'mognagna')).toBeGreaterThan(col(free, 'ibicui') - col(paid, 'ibicui') + 1);
+    expect(col(free, 'ibicui') - col(paid, 'ibicui')).toBeGreaterThan(0);
+    expect(col(free, 'mognagna') - col(mixed, 'mognagna')).toBeGreaterThan(0);
+    expect(col(mixed, 'mognagna')).toBeGreaterThan(col(paid, 'mognagna'));
+    // the private share and the compass
+    expect(privateShare(paid) - privateShare(free)).toBe(C.share.service.private);
+    expect(privateShare(mixed) - privateShare(free)).toBe(C.share.service.mixed);
+    expect(free.compass.ECON - paid.compass.ECON).toBe(C.econ.full);
+    expect(free.compass.ECON - mixed.compass.ECON).toBe(C.econ.mixed);
+  });
+
+  it('the programmes reach fewer people under user payment, fewest in the poorer states', () => {
+    const run = (form: 'state' | 'private') => {
+      const state = fresh();
+      state.flags.first_budget_signed = true;
+      state.flags['budget.health'] = 'regular';
+      state.flags['initiative.public_health'] = true;
+      state.flags['control.health'] = form;
+      state.resources.FC = 500;
+      const before = { mognagna: col(state, 'mognagna'), ibicui: col(state, 'ibicui') };
+      budgetTurn(state, content.ministries, true);
+      return { mognagna: col(state, 'mognagna') - before.mognagna, ibicui: col(state, 'ibicui') - before.ibicui };
+    };
+    const free = run('state'), paid = run('private');
+    expect(free.mognagna).toBeCloseTo(0.4);
+    expect(paid.mognagna).toBeCloseTo(0.4 * S.effect.private!.poor);
+    expect(paid.ibicui).toBeCloseTo(0.4 * S.effect.private!.rich);
+    expect(S.effect.private!.poor).toBeLessThan(S.effect.private!.rich);
+  });
+
+  it('asked once at the first sitting and once more in the late mandate; changing back returns what was lost', () => {
+    const first = sitting(/patients and insurers pay/i);
+    expect(first.steps.filter(s => s.scene === 'term-mandate-health').flatMap(s => s.choices).filter(c => /pay/i.test(c))).toHaveLength(1);
+    const state = structuredClone(first.game.state);
+    const lost = serviceColLevel(state, 'health', state.regions.mognagna!);
+    expect(lost).toBe(S.col.private!.poor);
+    const before = col(state, 'mognagna');
+    state.flags['control.health'] = 'state';
+    applyServiceForms(state, content);
+    expect(col(state, 'mognagna') - before).toBeCloseTo(-lost);
+    applyServiceForms(state, content);
+    expect(col(state, 'mognagna') - before).toBeCloseTo(-lost); // applied once
+    // the late sitting carries the same choice, with the form in force first
+    const late = readFileSync(resolve(scenesDir, 'term-mandate-health-late.md'), 'utf8');
+    expect(late).toMatch(/`\[if: !flag\.who_pays_asked_late\.health\]` `→ who-pays`/);
+    expect(late).toMatch(/"Leave it as it is\."\*\* `\[flag: who_pays_asked_late\.health = true\]`/);
+    for (const m of S.ministries) for (const suffix of ['', '-late']) expect(readFileSync(resolve(scenesDir, `term-mandate-${m}${suffix}.md`), 'utf8'), m + suffix).toContain('## who-pays | Who Pays');
+  });
+});
+
+describe('Inherited assets', () => {
+  const turns = content.chapters.reduce((sum, chapter) => sum + chapter.turns.length, 0);
+
+  it('three assets, each sold for less than the income it gives up over a full term', () => {
+    expect(ASSETS.map(a => a.id)).toEqual(['port_authority', 'power_utility', 'development_bank']);
+    expect(ASSETS.map(a => a.soldFlag)).toEqual(['port_authority_sold', 'utility_sold', 'bank_sold']);
+    for (const asset of ASSETS) {
+      expect(asset.incomePerTurn, asset.id).toBeGreaterThan(0);
+      expect(asset.salePrice, asset.id).toBeLessThan(asset.incomePerTurn * turns);
+      expect(asset.privateShare, asset.id).toBeGreaterThan(0);
+      expect(asset.regions.length, asset.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeping changes nothing; selling gives up the income and raises the private share', () => {
+    const state = fresh();
+    const income = formulaFC(state);
+    expect(soldAssets(state)).toEqual([]);
+    for (const asset of ASSETS) {
+      const sold = fresh();
+      sold.flags['control.' + asset.id] = 'private';
+      expect(assetIncomeForgone(sold)).toBe(asset.incomePerTurn);
+      expect(privateShare(sold) - C.privateBaseline).toBe(asset.privateShare);
+      expect(stateIncome(sold) - taxRevenue(sold)).toBe(-asset.incomePerTurn);
+      // the Treasury's turn: the income is gone, and the smaller public share moves revenue and cost with it
+      expect(formulaFC(sold)).toBeLessThan(income);
+    }
+  });
+
+  it('the two scenes that offer a sale print the figures of the data file and write the flags', () => {
+    for (const file of ['institution-tax-notice.md', 'term-midterm-allocation.md']) {
+      const text = readFileSync(resolve(scenesDir, file), 'utf8');
+      const options = text.split('\n').filter(line => /^\d+\. \*\*"Sell the /.test(line));
+      expect(options, file).toHaveLength(ASSETS.length);
+      ASSETS.forEach((asset, i) => {
+        expect(options[i], file).toContain(`[gain: ${asset.salePrice} FC]`);
+        expect(options[i], file).toContain(`[flag: control.${asset.id} = private]`);
+        expect(options[i], file).toContain(`[flag: ${asset.soldFlag} = true]`);
+        expect(options[i], file).toContain(`[-${C.econ.full} ECON]`);
+        expect(text, file).toContain(`${asset.salePrice.toFixed(1)} at signature. The ${asset.incomePerTurn.toFixed(1)} a turn it paid us stops`);
+      });
+      expect(text, file).toContain('40.0 now, against the 3.0 a turn it brings in. The power utility: 65.0 now, against 5.0 a turn. The development bank: 50.0 now, against 4.0 a turn.');
+      expect(text, file).toMatch(/"Sell nothing\. The state keeps what it owns\."/);
+    }
+    // at the Treasury sitting the list is offered where payments are overdue or the president is market-minded
+    expect(readFileSync(resolve(scenesDir, 'term-midterm-allocation.md'), 'utf8')).toMatch(/"What could the state sell\?"\*\* `\[show if: \(compass\.ECON <= -2 \|\| flag\.arrears > 0\) && !flag\.midterm_sale_heard\]`/);
+  });
+
+  it('played: the port authority sold at the gap face of the tax notice (4.3)', () => {
+    const run = (sale: RegExp) => runRoute({
+      until: 4.3, first: ['institution-tax-notice'], deals: { term_budget: { opp: 'small' }, tax_reform: { opp: 'high' } },
+      picks: { 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler/i], 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i, sale] },
+    });
+    const kept = run(/sell nothing/i), sold = run(/sell the katanaí port authority/i);
+    expect(kept.game.state.flags.port_authority_sold).toBeUndefined();
+    expect(sold.game.state.flags.port_authority_sold).toBe(true);
+    expect(sold.game.state.flags['control.port_authority']).toBe('private');
+    const fc = (t: typeof sold) => { const [a, b] = t.steps.find(s => s.scene === 'institution-tax-notice')!.changes.find(c => c.startsWith('FC:'))?.replace('FC: ', '').split(' → ').map(Number) ?? [0, 0]; return b! - a!; };
+    expect(fc(sold) - fc(kept)).toBeCloseTo(40, 0);
+    expect(privateShare(sold.game.state) - privateShare(kept.game.state)).toBe(2);
+    expect(kept.game.state.compass.ECON - sold.game.state.compass.ECON).toBe(C.econ.full);
+    expect(assetIncomeForgone(sold.game.state)).toBe(3);
+    // the default (no pick) keeps everything
+    const untouched = runRoute({ until: 5.1 }).game.state;
+    expect(soldAssets(untouched)).toEqual([]);
   });
 });
 
