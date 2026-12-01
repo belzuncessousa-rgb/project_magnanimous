@@ -252,7 +252,7 @@ export const TUNING = {
     neglectPerTurn: 0.1,
     /** from this chapter on, an ordinary crisis with warning notes fires only after one of them was published at an
      *  earlier turn end: a meter that jumps over its threshold in one turn prints its note first and fires the turn after */
-    warnedFirstFromChapter: 4,
+    warnedFirstFromChapter: 5,
     /** turn ends ("chapter.turn") at which no ordinary crisis fires: it would land on the final allocation (6.2) or beside the count (8.3) */
     quietTurnEnds: ['6.1', '8.2'] as string[],
     /** from this chapter on no new terminal chain starts; continuations of a chain already under way still fire */

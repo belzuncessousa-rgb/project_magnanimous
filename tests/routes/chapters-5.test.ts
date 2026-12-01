@@ -532,7 +532,11 @@ describe('The crises of chapter 5', () => {
   it('one crisis fires per turn end: with two meters full the fuller one comes first and the other waits its turn', () => {
     const game = at(5, 1, { flags: { cartels_softened: true, cartel_accommodation: 2, informants: 4, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true, veldra_name_effective: true, 'security_coop.federation': 'full', 'security_coop.zharan': 'full' },
       // the older meters are out of the way: this is about the queue
-      setup: g => { for (const id of ['strikes', 'impasse', 'avros']) g.state.crisis[id] = { meter: 0, fired: true, signalled: true }; } });
+      // and both meters under test printed their notes in chapter 4, as they do in play (an ordinary crisis is warned first)
+      setup: g => {
+        for (const id of ['strikes', 'impasse', 'avros']) g.state.crisis[id] = { meter: 0, fired: true, signalled: true };
+        for (const id of ['cartel_dominance', 'nf_mobilization']) g.state.crisis[id] = { meter: 0, fired: false, signalled: false, steps: [0, 1], warnedTurn: 0 };
+      } });
     const first = game.endTurn().firedCrises;
     expect(first).toHaveLength(1);
     expect(['cartel_dominance', 'nf_mobilization']).toContain(first[0]);

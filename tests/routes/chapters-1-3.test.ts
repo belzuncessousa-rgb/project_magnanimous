@@ -1004,7 +1004,7 @@ describe('3.3 The river', () => {
     expect(watched).toMatch(/Aldric Voss: .*older than the lieutenants/i);
     const arrested = heardIn(river(/make it public that we are/i, /arrest all three/i, /keep building the cases/i), 'term-cartel-truce');
     expect(arrested).toMatch(/Renata Salgado: .*said in public/i);
-    expect(arrested).toMatch(/Darian Kesht: .*since the arrests in april/i);
+    expect(arrested).toMatch(/Darian Kesht: .*since the arrests in march/i);
     // the warning before the palace chain, a turn or more ahead of it
     expect(arrested).toMatch(/Darian Kesht: One more observation\. Since the arrests, men who are not ours/i);
     const calm = heardIn(river(soften, /do nothing for now/i, /keep building the cases/i), 'term-cartel-truce');

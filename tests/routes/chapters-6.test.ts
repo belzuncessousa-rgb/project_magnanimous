@@ -482,6 +482,10 @@ describe('Crisis rules on the turns of chapter 6', () => {
     prepareChapterSixTurn(state);
     expect(state.flags.tarev_stance_known).toBe(true);
     expect(crisisPressure(state, def)).toBeGreaterThanOrEqual(def.threshold);
+    // warned first: the crossings note is printed at one turn end and the closure comes at the next
+    expect(evaluateCrises(state, content.crises)).toEqual([]);
+    expect(state.popupQueue).toContain('sig-tarev-crossings');
+    state.turnIndex++;
     expect(evaluateCrises(state, content.crises)).toEqual(['tarev_border']);
     // the war's second beat (cartels dossier, review round 2): an open war fills the meter by itself, a war that is over does not
     const war = bare();

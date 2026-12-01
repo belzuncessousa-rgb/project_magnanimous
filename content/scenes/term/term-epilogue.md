@@ -456,6 +456,10 @@ turn: 3
 
 `[if: flag.strait_outcome == 'standoff']` Two corvettes are still moored at Katanaí, and three frigates at the narrows. Nobody has fired. Nobody has gone home.
 
+`[if: flag.veldmoor_member]` The University of Atiaiaba has a seat on the council of the Royal Academy of Veldmoor.
+
+`[if: flag.veldmoor_terms == 'academy' && flag.veldmoor_condition && !flag.veldmoor_member]` Veldmoor's academy kept its rooms in Atiaiaba and refused the university a seat. Its letter names the promise that was not kept.
+
 `[if: flag.tarev_outcome == 'held']` Tarev reopened the river crossings when it chose to. The traders of Ibira remember the weeks on the wrong bank, and whose line they were waiting on.
 
 `[if: flag.tarev_outcome == 'zharan']` Tarev's crossings opened in a week, on a telephone call from Zharan. The favour is not written anywhere.

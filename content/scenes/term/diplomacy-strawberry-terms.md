@@ -24,7 +24,13 @@ when: "((chapter == 6 && turn >= 2) || chapter == 7) && (flag.crisis_brain_drain
 
 Martin Works has asked for the meeting himself. He has no slides. Helena Kaval sits beside him, and Celeste Aroun a little apart.
 
-> **Martin Works:** "I'd rather you heard it from me. Veldmoor has offered Strawberry a building, a tax holiday and two hundred visas if the design office moves there. The factory would stay in Atiaiaba. The people who decide what the factory makes would not."
+⚙️ Who makes the offer (education dossier, review round 2). Tekoku's graduates go to Veldra and Moreya; Veldmoor is the standards partner and takes nobody's design office. So the offer comes from a Moreyan firm, or, when Lara opened the market at 3.1 (`strawberry_open`), from the Arennian brand that has been underselling Strawberry since: the dumping claim and the brain drain are the same story. When she asked for the claim to be investigated first (`strawberry_trade_review`), Works opens with what the inquiry found.
+
+> `[if: flag.strawberry_trade_review]` **Martin Works:** "First the inquiry you ordered into the dumping claim. It reported in the spring. It found that the foreign handsets were sold here below what they cost to make. It recommended nothing, and nothing followed."
+
+> `[if: !flag.strawberry_open]` **Martin Works:** "I'd rather you heard it from me. A Moreyan firm has offered Strawberry a building, a tax holiday and two hundred visas if the design office moves there. The factory would stay in Atiaiaba. The people who decide what the factory makes would not."
+
+> `[if: flag.strawberry_open]` **Martin Works:** "I'd rather you heard it from me. The Arennian brand that has sold under my cost since the market was opened has made an offer for the design office. A building in the Federation, a tax holiday and two hundred visas. The factory would stay in Atiaiaba. The people who decide what the factory makes would not."
 
 > `[if: flag.budget.education == 'cut']` **Helena Kaval:** "The university's laboratories have had no equipment budget for two years. I can't tell him his engineers will be replaced. I don't have the students to replace them with."
 
@@ -41,7 +47,7 @@ Martin Works has asked for the meeting himself. He has no slides. Helena Kaval s
 2. **"A smaller package: research posts at the university, paid for by the Treasury, if the office stays."** `[cost: 4 FC]` `[flag: strawberry_status = shrunk]` `[kaval loyalty +1]` `[approval -1 @ tekoku]` `→ after-move`
    ↳ > **Martin Works:** "Half of them will go anyway. Half will stay for that. I can take half to my board."
 3. **"Match it. A building, the tax holiday, and the places at the university."** `[cost: 10 FC]` `[flag: strawberry_status = retained]` `[+1 ECON]` `[works loyalty +2]` `[kaval loyalty +1]` `[approval +2 @ tekoku]` `[fontes loyalty -1]` `→ after-move`
-   ↳ > **Martin Works:** "10.0 and a lease. Then I tell Veldmoor no on Friday, and I owe you a product with this country's name on it."
+   ↳ > **Martin Works:** "The money and a lease. Then I tell them no on Friday, and I owe you a product with this country's name on it."
 
 ## after-move
 
