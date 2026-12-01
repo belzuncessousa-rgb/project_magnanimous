@@ -323,7 +323,8 @@ describe('Chapter 5: the calendar', () => {
     play(game, 'institution-school-term', { prefer: [/you have my word/i] });
     expect(game.state.flags.kaval_letter).toBe('held');
     expect(game.state.flags.education_restore_promise).toBe(true);
-    expect(at(5, 2).isAvailable(game.scene('institution-school-term')!)).toBe(false);
+    // the scene plays on every route since review round 2 (the cut face also covers a government that funded nothing)
+    expect(at(5, 2).isAvailable(game.scene('institution-school-term')!)).toBe(true);
   });
 
   it('the Treasury sitting comes before the green case, and both are required', () => {

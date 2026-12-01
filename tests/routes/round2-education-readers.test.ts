@@ -124,7 +124,7 @@ describe('Education and technology (B21 to B27, T9, T18, N3)', () => {
     expect(text).toMatch(/teachers in classrooms that had none/);
     expect(text).toMatch(/hub's first class started/);
     expect(text).toMatch(/told to go and come back is in the hub's first class/);
-    expect(text).toMatch(/family hour is held after four o'clock/);
+    expect(text).toMatch(/voluntary hour after class/);
     expect(text).toMatch(/Veldmoor Academy's name on the door/);
     expect(text).toMatch(/handset talks with the Federation were closed/);
     expect(text).toMatch(/keys to the cisterns hang in the estates' houses/);
