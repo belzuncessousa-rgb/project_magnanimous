@@ -246,8 +246,9 @@ describe('1.2 The debt, the Guard, the envelope', () => {
   it('disbanding the Guard costs the armed forces\' opinion and moves her toward the civil side', () => {
     const disband = at({ picks: { 'p1-defense-jaguars': [/talk about what to do with them/i, /disband them/i] } }, 1.2).game;
     const keep = at({ picks: { 'p1-defense-jaguars': [/talk about what to do with them/i, /keep them as they are/i] } }, 1.2).game;
-    // the lasting fall (opinion_rv) waits for the barracks meter: today the resting opinion is the same on both routes
-    expect(disband.state.actors.armed_forces!.base.loyalty).toBeCloseTo(keep.state.actors.armed_forces!.base.loyalty, 5);
+    // the lasting fall (opinion_rv) is applied now that the one barracks meter exists (chapters-6.test.ts shows that an
+    // ordinary government does not reach the coup with it): the resting opinion is one point lower after disbanding
+    expect(disband.state.actors.armed_forces!.base.loyalty).toBeCloseTo(keep.state.actors.armed_forces!.base.loyalty - 1, 5);
     expect(flagsOf(disband).jaguars_defunded).toBe(true);
     expect(disband.state.compass.FORCE).toBeLessThan(keep.state.compass.FORCE);
     expect(flagsOf(disband).seen_defense_briefing).toBeUndefined();

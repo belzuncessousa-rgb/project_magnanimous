@@ -10,15 +10,16 @@ import { commitMinistryTotals, countElection, inheritedBudget } from '../../src/
 
 export interface Walk { played: Set<string>; trail: Set<string>; warnings: string[]; game: Game }
 
-/** `options.mix` draws each choice from the generator's high bits: its low bits repeat with a period of eight, so a
- *  hub with eight options (the drafting table of 4.1 with the Alliance's clause) can be walked forever without them. */
-export function randomWalk(seed: number, untilChapter: number, setup?: (game: Game) => void, options: { mix?: boolean } = {}): Walk {
-  const game = Game.newGame(content);
-  setup?.(game);
+/** The fourth argument is either a game already advanced by another driver (a route played to the turn before the
+ *  chapters under test; the walk continues from there and `setup` is not applied) or the old `{ mix }` option, kept
+ *  for callers: the generator always draws from its high bits now. */
+export function randomWalk(seed: number, untilChapter: number, setup?: (game: Game) => void, startOrOptions?: Game | { mix?: boolean }): Walk {
+  const start = startOrOptions instanceof Game ? startOrOptions : undefined;
+  const game = start ?? Game.newGame(content);
+  if (!start) setup?.(game);
   let k = seed * 7919 + 13;
   // the high bits of the generator: its low bits repeat with a short period and would never draw some options
   const pick = (n: number) => Math.floor(((k = (k * 1103515245 + 12345) % 2147483648) / 2147483648) * n);
-  void options; // `mix` is kept for callers: the generator always draws from its high bits now
   const played = new Set<string>();
   const trail = new Set<string>();
   const warnings: string[] = [];

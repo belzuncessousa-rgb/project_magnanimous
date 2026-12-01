@@ -18,6 +18,9 @@ export interface CrisisDef {
   threshold: number;
   /** only evaluated while this holds */
   when?: string;
+  /** the meter is kept and its signals publish as usual, but the crisis fires only while this also holds
+   *  (a terminal event that needs a spoken warning first: the coup, the Senate's delegation) */
+  fireWhen?: string;
   terms: CrisisTerm[];
   /** true: meter accumulates Σ each turn (pressure builds); false (default): meter = Σ this turn */
   accumulate?: boolean;
@@ -85,7 +88,7 @@ export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
         state.newsQueue.push({ id });
       }
     });
-    if (c.meter >= def.threshold) {
+    if (c.meter >= def.threshold && test(state, def.fireWhen)) {
       ready.push({ def, ratio: def.threshold > 0 ? c.meter / def.threshold : c.meter });
     } else if (!c.signalled && c.meter >= signalAt) {
       c.signalled = true;

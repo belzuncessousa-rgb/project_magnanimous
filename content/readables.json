@@ -766,5 +766,29 @@
     "title": "Note from the Arennian embassy",
     "text": "The Government of the Arennian Federation informs the Government of Kunasai that it is unable this year to certify Kunasai as a state cooperating against the river trade. Preferences that depend on that certification will be reviewed.",
     "from": "Embassy of the Arennian Federation"
+  },
+  {
+    "id": "sig-barracks-clubs",
+    "location": "capital",
+    "kind": "report",
+    "title": "The officers' clubs",
+    "from": "Intelligence summary",
+    "text": "Retired generals have been on television three evenings this week, speaking about 'the dignity of the institution'. In the officers' clubs of Katanaí and St. Veldra the talk is of the government by name. General Cazal has made no public comment. Serving colonels have attended the dinners in uniform."
+  },
+  {
+    "id": "sig-tarev-crossings",
+    "location": "ibira",
+    "kind": "incident",
+    "title": "Slow days at the Santa Fé landing",
+    "from": "Governor's office, Ibira",
+    "text": "Tarev's river police have begun inspecting every Kunasaian boat at the Santa Fé crossing. A trip that took an hour now takes a day. Traders say the officers ask about cargo and then about politics. Chairman Morav's office calls the inspections routine."
+  },
+  {
+    "id": "sig-strawberry-recruiters",
+    "location": "atiaiaba",
+    "kind": "note",
+    "title": "Recruiters at the campus gate",
+    "from": "The Canopy",
+    "text": "A Veldmoor recruiting firm has taken a room opposite the university in Atiaiaba. It interviews final-year engineers on Tuesdays and Thursdays. Strawberry's design office lost eleven people last quarter. The rector says graduates have always travelled. He does not say they come back."
   }
 ]

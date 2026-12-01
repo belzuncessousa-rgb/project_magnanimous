@@ -16,6 +16,14 @@ turn: 1
 
 > **Tobias Marne:** "The host can take the first intake if the industry placements are confirmed."
 
+⚙️ The site visit comes back at the signature (Claude, skeleton; `term-project-site-second`, 6.1). One line by Marne naming who was given the laboratories that morning (`hub_partner`), so the award is signed knowing whose project it now is. No line when the visit was not made.
+
+> `[if: flag.hub_partner == 'university']` **Tobias Marne:** "The rector signs for the building, as you decided on the campus. The Minister of Education answers for the intake."
+
+> `[if: flag.hub_partner == 'strawberry']` **Tobias Marne:** "Strawberry's engineers have the laboratory keys from the first day, as you decided on the campus."
+
+> `[if: flag.hub_partner == 'veldmoor']` **Tobias Marne:** "Veldmoor's academy is named as the partner, as you decided on the campus. Their crest goes on the order beside ours."
+
 1. **"Sign the work order."** `→ operator`
 2. **"Return the estimate for revision."** `[flag: project2_held = true]` `→ END`
    ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."

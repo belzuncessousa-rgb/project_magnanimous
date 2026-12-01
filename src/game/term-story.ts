@@ -10,6 +10,7 @@ import { finishCourseEncounter, prepareCourseTurn } from './course';
 import { finishChapterFourEncounter, prepareChapterFourTurn } from './chapter-four';
 import { recordPalaceAttempt, securityTurn } from './security';
 import { finishChapterFive, prepareChapterFive } from './chapter-five';
+import { finishChapterSixEncounter, prepareChapterSixTurn } from './chapter-six';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -30,6 +31,7 @@ export function prepareStoryTurn(state: GameState): void {
   securityTurn(state);
   // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)
   prepareChapterFive(state);
+  prepareChapterSixTurn(state);
   // the Capital Party's platform, earned in office: a district settlement its members can cite (the private list or
   // the published one), the state revenue rule and the veto on separable lines
   if (state.chapter === 8 && state.turn === 1 && (flags.term_districts === 'private' || flags.term_districts === 'public') &&
@@ -229,6 +231,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   finishCourseEncounter(state, id);
   finishChapterFourEncounter(state, id);
   finishChapterFive(state, id);
+  finishChapterSixEncounter(state, id);
   if (id === 'region-tekoku-library' && (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_due = state.turnIndex + 1;
   }

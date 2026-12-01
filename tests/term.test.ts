@@ -793,6 +793,9 @@ describe('first term', () => {
     expect(game.forcedScene()?.id).toBe('fiscal-bank-reply');
     scene(game, 'fiscal-bank-reply', decision);
     expect(state.flags.fiscal_bank_instruction).toBe(result);
+    // the coalition calendar sits between the bank's answer and the final case (merged plan, 6.2)
+    expect(game.forcedScene()?.id).toBe('party-coalition-calendar');
+    scene(game, 'party-coalition-calendar', /keep you until the election/i);
     expect(game.forcedScene()?.id).toBe('term-final-allocation');
 
     const signed = result === 'signed_deferral';

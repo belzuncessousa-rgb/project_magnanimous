@@ -16,6 +16,12 @@ turn: 1
 
 > **Alexander Fontes:** "These are the receipts that cleared, and these are the payments we still owe. The project has its own page. None of its instalments appears a second time in the ministry totals."
 
+⚙️ What comes due (Claude, skeleton; chapter 6). Two lines so the forecast names the chapter's bills before they arrive, each only when true: the benches' list (`bench_debt.any`, collected at 6.2 in `party-coalition-calendar`, before the final case) and the payment date (`fiscal-payment-date`, this turn). Tone: Fontes dislikes surprises and is removing two.
+
+> `[if: flag.bench_debt.any]` **Alexander Fontes:** "Two things are not in these columns yet. The benches that voted the ceiling will read you their list before the final case. Keep something aside for it."
+
+> `[if: done.term-debt && !flag.debt_default]` **Alexander Fontes:** "And the payment notice is on my desk. I'll bring it this week."
+
 > `[if: flag.arrears > 0]` **Alexander Fontes:** "The overdue balance is on its own page. The case leaves room for it before it shows what we can add to departments."
 
 > `[if: flag.fiscal_estimate_instruction == 'transfer_review']` **Alexander Fontes:** "Treasury left the signed lines in place. The capital proposal still needs its own award against the available balance."

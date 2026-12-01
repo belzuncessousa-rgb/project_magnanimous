@@ -11,7 +11,8 @@ import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
 import { activateMandates, advanceTermRecords, applyServiceForms, applyForumAnswer, initializeTerm, recordCeiling, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
 import { electionRead } from './election';
-import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue, withCurrentOfficeholders } from './term-story';
+import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue } from './term-story';
+import { withActingMinisters } from './acting';
 import type { Scene } from '../scene/types';
 
 export interface Edition {
@@ -156,9 +157,8 @@ export class Game {
   startScene(id: string, opts: RunnerOptions = {}): SceneRunner {
     const sc = this.scene(id);
     if (!sc) throw new Error(`Unknown scene ${id}`);
-    const actingChief = this.state.flags.acting_chief_of_staff === true && sc.meta.extra.chief_of_staff === true;
-    const actingDefense = this.state.flags.voss_resigned === true && sc.meta.extra.defense_office === true;
-    const played = actingChief || actingDefense ? withCurrentOfficeholders(sc, actingChief, actingDefense) : sc;
+    // ministers who have left: their lines go to the acting officeholders (src/game/acting.ts)
+    const played = withActingMinisters(sc, this.state);
     // a minister's instructions: each programme started carries the one-time start cost (R4)
     return new SceneRunner(this.fullTerm && id.startsWith('term-mandate-') ? withProgrammeStartCost(played) : played, this.state, opts);
   }

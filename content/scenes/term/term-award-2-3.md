@@ -14,6 +14,14 @@ turn: 1
 
 ## opening
 
+⚙️ The site visit comes back at the signature (Claude, skeleton; `term-project-site-second`, 6.1). One line by Marne naming who holds the cistern keys (`water_keys`). No line when the visit was not made.
+
+> `[if: flag.water_keys == 'municipal']` **Tobias Marne:** "The order names the municipalities as keepers of the cisterns. The well-keepers' association starts its training this month."
+
+> `[if: flag.water_keys == 'state']` **Tobias Marne:** "The order names the state utility as keeper of the cisterns. It has printed the telephone number already."
+
+> `[if: flag.water_keys == 'estates']` **Tobias Marne:** "The order leaves the cisterns in the estates' keeping. Their agent has asked for six copies."
+
 > **Tobias Marne:** "The first works would reach only part of the area. The current relief deliveries have to continue."
 
 1. **"Sign the work order."** `→ operator`

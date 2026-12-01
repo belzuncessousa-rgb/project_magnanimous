@@ -312,6 +312,8 @@
           "date": "9 August · Year 3",
           "scenes": [
             "term-final-forecast",
+            "term-files-reckoning",
+            "term-project-site-second",
             "term-award-2-1",
             "term-award-2-2",
             "term-award-2-3",
@@ -325,6 +327,7 @@
           "date": "22 September · Year 3",
           "scenes": [
             "term-final-allocation",
+            "party-coalition-calendar",
             "term-mandate-health-late",
             "term-mandate-education-late",
             "term-mandate-defense-late",
@@ -338,7 +341,10 @@
           "turn": 3,
           "date": "11 December · Year 3",
           "scenes": [
-            "term-arenza"
+            "term-arenza",
+            "personal-amanda-crossroads",
+            "personal-celia-farewell",
+            "term-project-works-second"
           ]
         }
       ]

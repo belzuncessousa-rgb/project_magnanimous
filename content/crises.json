@@ -256,12 +256,96 @@
   {
     "id": "civilian_authority",
     "scene": "term-civilian-authority",
-    "threshold": 1,
-    "when": "chapter >= 5 && capacity.armed_forces >= 60 && approval < 48 && (opinion.armed_forces <= -3 || (flag.jaguars_defunded && flag.budget.defense == 'cut'))",
+    "threshold": 6,
+    "when": "chapter >= 5",
+    "fire_when": "flag.barracks_warned && ((chapter == 6 && turn >= 2) || (chapter == 7 && turn <= 2))",
+    "note": "The one barracks meter (armed-forces dossier C1; merged proposal draft 2, section B). Computed at every turn end from chapter 5, not accumulated. It fires the coup scene only after the warning was spoken (`barracks_warned`, written by the warning section of term-mandate-defense-late at 6.2 or by term-barracks-warning from 6.3), so the scene plays a turn after the warning at the earliest, never before 6.3 and never in chapter 8 (no terminal chain starts there: the last turn end at which it can fire is 7.2). Warning step: 0.75 of the threshold (4.5), read by both warning hosts as `crisis.civilian_authority >= 4.5`. A quiet government (inherited Defense, Guard kept, files left alone, ordinary approval) stays near 2 to 3. What raises it: the registers opened, the Guard disbanded, Defense cut, Voss gone, a president who preaches against the army, an army made heavy by being used for order, a weak government, and the lasting fall in the forces' opinion (the anteroom and the Guard at 1.2). What lowers it: Cazal retired, the compact on the files, a loyal Voss still in office, the officers assured at 4.1 (`command_assured`, a -1 term, not a second threshold), a conceded or delegated answer to Cazal, the Front's defence pact.",
+    "signals": [
+      {
+        "at": 0.5,
+        "readable": "sig-barracks-clubs"
+      }
+    ],
     "pressure": [
       {
-        "expr": "1",
+        "expr": "flag.archive_military_registers_open",
+        "weight": 3
+      },
+      {
+        "expr": "flag.files_outcome == 'opened' && flag.barracks_answer == 'refused'",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.jaguars_defunded && !flag.jaguars_restored",
         "weight": 1
+      },
+      {
+        "expr": "flag.budget.defense == 'cut'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.budget.defense == 'high'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.voss_resigned",
+        "weight": 1
+      },
+      {
+        "expr": "compass.FORCE <= -3",
+        "weight": 1
+      },
+      {
+        "expr": "capacity.armed_forces - 60",
+        "weight": 0.1
+      },
+      {
+        "expr": "48 - approval",
+        "weight": 0.15
+      },
+      {
+        "expr": "-opinion.armed_forces",
+        "weight": 0.4
+      },
+      {
+        "expr": "flag.cazal_retired",
+        "weight": -3
+      },
+      {
+        "expr": "flag.files_outcome == 'compact'",
+        "weight": -2
+      },
+      {
+        "expr": "flag.files_outcome == 'sealed'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.files_outcome == 'waiting'",
+        "weight": 0.5
+      },
+      {
+        "expr": "loyalty.voss >= 2 && !flag.voss_resigned",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.command_assured",
+        "weight": -1
+      },
+      {
+        "expr": "flag.barracks_answer == 'conceded'",
+        "weight": -3
+      },
+      {
+        "expr": "flag.barracks_answer == 'delegated' && loyalty.voss >= 2 && !flag.voss_resigned",
+        "weight": -2
+      },
+      {
+        "expr": "flag.barracks_answer == 'refused'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.nf_pact == 'defense'",
+        "weight": -1
       }
     ],
     "terminal": true
@@ -599,6 +683,142 @@
       {
         "expr": "flag.initiative.basic_education",
         "weight": -1
+      }
+    ]
+  },
+  {
+    "id": "legitimacy",
+    "scene": "term-senate-delegation",
+    "threshold": 0.65,
+    "when": "chapter == 6 || chapter == 7 || (chapter == 5 && turn == 3)",
+    "fire_when": "flag.legitimacy_warned && (chapter == 6 || (chapter == 7 && turn <= 2))",
+    "note": "The Senate's delegation (endings dossier NEW 3; draft 2 section B). A failing government is asked to step aside before the campaign; refusing continues the term. Earned, never caused by one choice: the heaviest term weighs 0.3 and no other more than 0.2, so at least three must hold to reach 0.65. Mertens says it alone a turn before (term-senate-warning, offered when the meter reaches the threshold: `legitimacy_warned`); the delegation comes at the next turn end if the count still stands, 7.2 at the latest (no terminal chain starts in chapter 8). Terminal-capable: it outranks the ordinary crises and may fire at the 6.1 turn end.",
+    "pressure": [
+      {
+        "expr": "approval < 36",
+        "weight": 0.3
+      },
+      {
+        "expr": "flag.budget_outcome == 'reduced'",
+        "weight": 0.2
+      },
+      {
+        "expr": "flag.strike_unresolved",
+        "weight": 0.2
+      },
+      {
+        "expr": "flag.crisis_impasse",
+        "weight": 0.2
+      },
+      {
+        "expr": "opinion.opp < 0",
+        "weight": 0.15
+      },
+      {
+        "expr": "opinion.pm <= 0",
+        "weight": 0.15
+      },
+      {
+        "expr": "flag.bench_debts == 'broken'",
+        "weight": 0.15
+      }
+    ],
+    "terminal": true
+  },
+  {
+    "id": "tarev_border",
+    "scene": "diplomacy-tarev-border",
+    "threshold": 4.8,
+    "when": "(chapter >= 6 || (chapter == 5 && turn == 3)) && !flag.crisis_cartel_war && !flag.tarev_outcome && (!flag.tarev_stance || flag.tarev_stance_known)",
+    "note": "Tarev closes the river crossings (foreign-regional dossier 10b). Fed by the stance Lara took on Tarev (`tarev_stance`, written once by the first host taken in chapters 4 and 5: pressure raises it, joint patrols lower it), Tarev's own temper, the cartels on the river and order in Ibira. It cannot fire in the turn the stance was written (`tarev_stance_known` is set at the next turn start), and it does not play alone when a cartel war is open: the war scene carries the closure as its second beat. A president who never took a stance sees it only when Tarev and the cartels are both far above their starting weight.",
+    "signals": [
+      {
+        "at": 0.75,
+        "readable": "sig-tarev-crossings"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.tarev_stance_known && flag.tarev_stance == 'pressure'",
+        "weight": 3
+      },
+      {
+        "expr": "flag.tarev_stance_known && flag.tarev_stance == 'joint'",
+        "weight": -2
+      },
+      {
+        "expr": "aggressiveness.tarev",
+        "weight": 0.5
+      },
+      {
+        "expr": "capacity.cartels - 50",
+        "weight": 0.04
+      },
+      {
+        "expr": "70 - stability@ibira",
+        "weight": 0.03
+      },
+      {
+        "expr": "flag.budget.intelligence == 'cut'",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "brain_drain",
+    "threshold": 6.5,
+    "from_chapter": 6,
+    "note": "Tekoku's graduates and its one technology firm (education dossier). No scene of its own: when it fires, diplomacy-strawberry-terms opens on the relocation (its `when` reads `crisis_brain_drain`), floating from 6.2 to 7.3. Neglect alone (no higher-education programme) stands at about 5; it takes a decision on top of it (Education cut, the market opened to finished handsets) or a Tekoku that has turned against the government. A hub awarded in either round, the research agreement or protection keep it well below. If the scene is never played the firm goes (`strawberry_status = relocated`); if the meter stood over the threshold and never got its turn, the move is announced at 8.1 (`leaving`): src/game/chapter-six.ts.",
+    "signals": [
+      {
+        "at": 0.8,
+        "readable": "sig-strawberry-recruiters"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "1",
+        "weight": 3
+      },
+      {
+        "expr": "flag.budget.education == 'cut'",
+        "weight": 2
+      },
+      {
+        "expr": "!flag.initiative.higher_ed",
+        "weight": 2
+      },
+      {
+        "expr": "flag.strawberry_open",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.strawberry_protected",
+        "weight": -1
+      },
+      {
+        "expr": "flag.strawberry_research",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.project1_awarded == 2 || flag.project2_awarded == 2",
+        "weight": -3
+      },
+      {
+        "expr": "flag.veldmoor_exchange == 'accepted'",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.tekoku_heritage_delivered",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.initiative.ballistics_institute",
+        "weight": -0.5
+      },
+      {
+        "expr": "35 - approval@tekoku",
+        "weight": 0.05
       }
     ]
   }

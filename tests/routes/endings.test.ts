@@ -4,11 +4,14 @@ import { runRoute, type Route } from './harness';
 // Early endings and the Strait crisis stay reachable on deliberate routes (author: all early endings must be reachable).
 const stand = { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] };
 describe('Early endings are reachable', () => {
-  it('a military removal: Jaguars disbanded, Defense cut, a weak government', () => {
+  // The coup is its own ending (`coup`, not the Senate's `removed`), it comes from the one barracks meter and only after
+  // the warning was spoken; the details are in chapters-6.test.ts.
+  it('a coup: Jaguars disbanded, Defense cut, a weak government', () => {
     const route: Route = { strike: 'refuse', budget: { first: { defense: 'cut', health: 'cut', education: 'cut' } }, picks: { ...stand, 'p1-defense-jaguars': [/disband them/i], 'p1-justice-briefing': [/receive her myself/i] } };
     const f = runRoute(route).game.state.flags;
     expect(f.crisis_civilian_authority).toBe(true);
-    expect(f.term_ending).toBe('removed');
+    expect(f.barracks_warned).toBe(true);
+    expect(f.term_ending).toBe('coup');
   });
 
   it('a fatal palace attempt: cartels provoked, the guard disbanded', () => {
