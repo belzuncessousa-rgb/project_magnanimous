@@ -70,6 +70,8 @@ turn: 2
 
 > `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` **Helena Kaval:** "The history syllabus. Senator Daur's office has sent me the chapters it wants removed. I will not sign a timetable a party has written."
 
+> `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'accepted']` **Helena Kaval:** "The commission's chairman signed the list of chapters before it reached my ministry. I am told you were asked about him by name."
+
 > **Helena Kaval:** "Withdraw it, or accept my resignation. I would prefer the first."
 
 1. **"A voluntary hour, outside class time. The schools lend the room and nothing else."** `[show if: flag.faith_concession == 'curriculum']` `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `[fff opinion -1]`

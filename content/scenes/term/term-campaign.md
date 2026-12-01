@@ -34,6 +34,22 @@ turn: 2
 
 > `[if: flag.fff_endorses == 'solano']` **Campaign aide:** "Faith and Family's pastors are reading Solano's name from the pulpit in Tapira and Mognagna."
 
+⚙️ Nominees who come back here (author, 2 December 2026), one clipboard line each, by chair and not by name (PLACEHOLDER slots): `nominee_cv_justice` and the Vanguard's security chairs on its ticket, `nominee_cp_planning` on the Capital Party's, `nominee_ca_audit` for the Alliance. They move nothing.
+
+> `[if: flag.candidate == 'cv' && flag.nominee.cv_justice == 'accepted']` **Campaign aide:** "The Vanguard's posters carry its name for Justice, Interior and Labour beside yours."
+
+> `[if: flag.candidate == 'cv' && flag.nominee.cv_justice == 'other_name']` **Campaign aide:** "The Vanguard has not yet printed its second name for Justice, Interior and Labour. Its halls ask who it will be."
+
+> `[if: flag.candidate == 'cv' && (flag.nominee.cv_defense == 'accepted' || flag.nominee.cv_intelligence == 'accepted')]` **Campaign aide:** "Its name for the security chair is on none of our platforms. Keln's office says that is how the conference wants it."
+
+> `[if: flag.candidate == 'cp' && flag.nominee.cp_planning == 'accepted']` **Campaign aide:** "The Capital Party's bench is telling Tapira that Planning is its chair. The farm halls are full for it."
+
+> `[if: flag.candidate == 'cp' && (flag.nominee.cp_planning == 'other_name' || flag.nominee.cp_planning == 'refused')]` **Campaign aide:** "The Capital Party's bench is campaigning in Tapira on the programme as filed. It does not mention Planning."
+
+> `[if: flag.coalition_offer.ca == 'accepted' && flag.nominee.ca_audit == 'accepted']` **Campaign aide:** "The Alliance's name for the audit office speaks at two of our halls."
+
+> `[if: flag.coalition_offer.ca == 'accepted' && flag.nominee.ca_audit == 'other_name']` **Campaign aide:** "The Alliance's name has entered the competition for the audit office, and will not speak for us until the list is published."
+
 ⚙️ Where a visit counts (election dossier 7.2 item 2). The aide names the two states where the race is closest (`record.closest.<region>`, engine) and, when `record.first_round_risk`, says the danger is the first round. The calendar allows three stops. No figures. Tone: practical, a list read from a clipboard.
 
 > **Campaign aide:** "The calendar allows three stops. Two states are close enough for a visit to change something."

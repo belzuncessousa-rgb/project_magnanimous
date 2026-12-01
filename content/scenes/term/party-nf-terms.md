@@ -16,6 +16,9 @@ turn: 3
 ⚙️ Earlier decisions answered for: the meeting in Atiaiaba (`nf_channel`); the Guard disbanded at 1.2 (`jaguars_defunded`: the Front wants it back); the benches' list of 6.2 (`bench_debts`: Daur says in one line whether the Front was paid); and Kaval's answer on the curriculum (`curriculum_answer`): if she made Lara withdraw a pulpit's hour, no party gets the syllabus either and the item is hidden; if the hour stood and she left, Daur treats the classroom as already open.
 ⚙️ Decision: `nf_pact` = tekoku / defense / curriculum, or `nf_channel = declined`. Paid in cash here, never from allocation room (the final case is signed). Who answers for it: the coalition count at the nomination and the election (`nf_pact`), the mobilization meter, Solano in the green room at 8.2, the barracks meter for the defence pact (`jaguars_restored`), and Helena Kaval for the syllabus, in whichever of her scenes comes next (`term-late-services` at 7.2). Compass: the Tekoku port +1 IDEN; defence and the Guard +1 FORCE; the syllabus +1 IDEN. The first option leaves the list unanswered: the Front stays in opposition and nothing breaks. The scene's window closes with chapter 6, so Daur says the page is offered once (review round 2, B60: his earlier line promised "the same page in March", which no scene delivers).
 
+⚙️ Nominee (author, 2 December 2026: "Lara should be able to ask who they are"; the author and ChatGPT decide who it is). The third clause is "a commission my party names", and the commission has a chair: slot `nominee_nf_commission` (PLACEHOLDER). `asked.nominee_nf_commission`; `nominee.nf_commission` = accepted (the syllabus clause as written; the commission sits now, under the Front's chair) / other_name (the clause with another chair: the Front's opinion rises by one instead of two) / refused (after asking, no clause at all). The other two clauses name no person and leave it unset. Readers: Mertens at the record review (7.1), Helena Kaval at 7.2, the epilogue.
+⚙️ IDEAS for `nominee_nf_commission` (suggestions, not decisions). (a) Edgar Monsoon (`monsoon`), owner of the Kunasai Clarion: the man whose paper writes Lara's history every morning would write the schools'; he would print the chapters in the Clarion first. (b) A historian who wrote the school primer of the military years, which ties the clause to the files and the Families (`files_petition`, `delmar`). (c) Henrick Daur himself (`daur`). Hesitation: Helena Kaval's red line is a party writing the curriculum (`curriculum_answer`), and the chair decides which chapters are removed.
+
 ## opening
 
 Henrick Daur puts one typed page on your desk, squares it with two fingers, and sits down without being asked.
@@ -47,10 +50,17 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
    ↳ > **Caio Mertens:** "12.0 from the Treasury, outside the case Fontes just closed. He will telephone you. Let him."
 3. **"Defense, and the Guard restored."** `[show if: flag.jaguars_defunded && !flag.jaguars_restored]` `[cost: 6 FC]` `[flag: nf_pact = defense]` `[flag: jaguars_restored = true]` `[+1 FORCE]` `[nf opinion +2]` `[armed_forces opinion +2]` `[approval +2 @ tekoku]` `[cv opinion -1]` `→ pact`
    ↳ > **Henrick Daur:** "6.0 and a decree. The halberds were in a museum store. I had somebody check."
-4. **"The syllabus. Your commission, my minister's signature."** `[show if: flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion +2]` `[approval +2 @ tekoku]` `[approval -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
+4. **"The syllabus. Your commission, my minister's signature."** `[show if: flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = accepted]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion +2]` `[approval +2 @ tekoku]` `[approval -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
    ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. She should not learn it from his press office."
-5. **"No clause. The Front votes as it likes, and so do I."** `[flag: nf_channel = declined]` `[nf opinion -1]` `→ END`
+5. **"No clause. The Front votes as it likes, and so do I."** `[flag: nf_channel = declined]` `[if: flag.asked.nominee_nf_commission]` `[flag: nominee.nf_commission = refused]` `[nf opinion -1]` `→ END`
    ↳ > **Henrick Daur:** "Then Edvar was right not to come. I will tell him you were courteous."
+6. **"Who would chair that commission, Senator?"** `[show if: flag.curriculum_answer != 'withdrawn']` `[once]` `[flag: asked.nominee_nf_commission = true]` `→ list`
+   ↳ > **Henrick Daur:** "The name is on the back of the page. My party chose it and vouches for it."
+   ↳ > **Henrick Daur:** "The chair decides which chapters the commission writes first, and signs the syllabus before your minister does."
+   ↳ > **Caio Mertens:** "I have a reservation about that name. Hear it before you initial anything."
+7. **"The syllabus, and your commission. Under another chair."** `[show if: flag.asked.nominee_nf_commission && flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = other_name]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion +1]` `[approval +2 @ tekoku]` `[approval -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
+   ↳ > **Henrick Daur:** "Edvar will be told that you struck out the name and signed the clause. He will decide which of the two he minds."
+   ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. The chair is not the part she will mind."
 
 ## pact
 

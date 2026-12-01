@@ -99,13 +99,25 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.bench_debts == 'honoured']` **Caio Mertens:** "Odel Harvan's people were paid what they were promised. They remember it."
 
-> `[if: flag.opp_ministry_honoured]` **Caio Mertens:** "And Odel's man has had the regional works secretariat since September. Odel mentions the secretariat in every speech, and you in every second one."
+⚙️ Nominees who come back here (author, 2 December 2026), one line each from Mertens' notes, by office and not by name (the slots are PLACEHOLDERS): `nominee_opp_works` at the regional works secretariat (`nominee.opp_works`), `nominee_opp_health` at Health (`nominee.opp_health`), `nominee_nf_commission` in the chair of the Front's history commission (`nominee.nf_commission`).
+
+> `[if: flag.opp_ministry_honoured && flag.nominee.opp_works != 'other_name']` **Caio Mertens:** "And Odel's man has had the regional works secretariat since September. Odel mentions the secretariat in every speech, and you in every second one."
+
+> `[if: flag.opp_ministry_honoured && flag.nominee.opp_works == 'other_name']` **Caio Mertens:** "And the regional works secretariat has been the OPP's since September, under the second name Odel sent. He mentions the secretariat in every speech, and the first name in none."
+
+> `[if: flag.nominee.opp_health == 'accepted']` **Caio Mertens:** "The OPP's doctor has had Health since Owin Dara left. Odel counts the chair as his."
+
+> `[if: flag.nominee.opp_health == 'other_name']` **Caio Mertens:** "Health went to the OPP's second doctor when Owin Dara left. Odel counts the chair as his, a little less loudly."
 
 > `[if: flag.bench_debts == 'renegotiated']` **Caio Mertens:** "Odel Harvan's people took less than they were promised and signed for it. They will not campaign against us. They will not campaign for us either."
 
 > `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel Harvan's people were promised things in the budget that never arrived. They will not take a promise from this office again."
 
 > `[if: flag.nf_pact]` **Caio Mertens:** "Daur's benches have their paper with us. Solano did not sign it, and he will campaign as if it did not exist."
+
+> `[if: flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'accepted']` **Caio Mertens:** "The history commission sits under the chairman Daur's page named. Its first chapters are out."
+
+> `[if: flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'other_name']` **Caio Mertens:** "The history commission sits under the chairman you asked Daur for in place of his first name. The Front has not forgotten which name that was."
 
 > `[if: flag.record.main_rival == 'solano']` **Livia Harvan:** "Solano is the one in front of us where it is close. He draws the halls in the interior."
 
@@ -168,6 +180,8 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ## telves | The Alliance's Clause
 
+⚙️ Nominee (author, 2 December 2026; the author and ChatGPT decide who it is). The audit office Lara offers has a slot behind it if she asks: `nominee_ca_audit` (PLACEHOLDER). Telves told her at 3.3 that the Alliance asks for no office, and says so again before he answers. `asked.nominee_ca_audit`; `nominee.ca_audit` = accepted (the offer stands and the Alliance's name heads it) / other_name (the office is filled by open competition: Telves is held to his own clause and approves, so it costs nothing) / refused (after asking, she declined to offer it). Readers: the campaign aide at 8.2, the epilogue.
+⚙️ IDEAS for `nominee_ca_audit` (suggestions, not decisions). (a) Maria Curite (`curite`), the Alliance's Laurel laureate, who sat beside Telves at 3.3 with a notebook and did not speak. (b) The Treasury's accountant of the Avros review (`institution-accountant`, `accountant_review`). (c) The registrar who kept the copy (`institution-registrar`). Hesitation: an audit office that publishes first reads this office too, beginning with what was paid through the district offices (`bench_debts_quiet`, `corruption`); she owes the government nothing.
 ⚙️ Roan Telves leads the Civic Alliance. He wants the thing he named at 3.3 (`party-ca-terms`): offices filled by competition, and no immunity for anyone. He reads the record like an auditor. Where Lara gave him the merit clause he says so; where she enacted immunity for herself he will not stand with her at all (hidden option, his refusal as a line).
 
 > `[if: flag.constitution.service == 'merit']` **Roan Telves:** "The first competitive lists are published. I have read them, and they were fairly drawn."
@@ -182,10 +196,16 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.ca_terms != 'education' && flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am calling to ask whether it is in the next programme."
 
-1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[ca opinion +1]` `→ calls`
+1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: nominee.ca_audit = accepted]` `[ca opinion +1]` `→ calls`
    ↳ > **Roan Telves:** "In writing, and published. Then yes."
-2. **"I wanted you to hear the list from me. That's all."** `[flag: coalition_offer.ca = declined]` `→ calls`
+2. **"I wanted you to hear the list from me. That's all."** `[flag: coalition_offer.ca = declined]` `[if: flag.asked.nominee_ca_audit]` `[flag: nominee.ca_audit = refused]` `→ calls`
    ↳ > **Roan Telves:** "Thank you for telling me yourself. Good night."
+3. **"If there were an audit office, who would you put at the head of it?"** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[once]` `[flag: asked.nominee_ca_audit = true]` `→ telves`
+   ↳ > **Roan Telves:** "You are asking a man who told you he wanted no office. Very well. The Alliance has a name it would vouch for."
+   ↳ > **Roan Telves:** "The office would read the public accounts and publish what it found. That is the whole of the post."
+   ↳ > **Livia Harvan:** "I have a reservation. An office that publishes what it finds will read this office too."
+4. **"Stand with us. The audit office is filled by open competition, your name or anyone's."** `[show if: flag.asked.nominee_ca_audit && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: nominee.ca_audit = other_name]` `[ca opinion +1]` `→ calls`
+   ↳ > **Roan Telves:** "You are holding me to my own clause. Then our name sits the competition like anyone, and I will not read the list until it is published. Yes."
 
 ## ledger | The Ledger's Call
 

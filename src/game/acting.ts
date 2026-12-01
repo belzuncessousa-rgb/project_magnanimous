@@ -24,6 +24,9 @@ interface Office {
   acting: string;
   /** front-matter key that opts a scene in; undefined = every scene */
   optIn?: string;
+  /** a successor who took the office in this term: when the flag has the value, the lines are spoken under this label
+   *  (the display name of a character slot in content/characters.json) */
+  successor?: { flag: string; value: string; name: string };
 }
 
 export const OFFICES: Office[] = [
@@ -31,7 +34,10 @@ export const OFFICES: Office[] = [
   { flags: ['voss_resigned'], id: 'voss', speakers: ['Aldric Voss', 'Voss'], acting: 'Acting Defense Minister' },
   { flags: ['salgado_resigned'], id: 'salgado', speakers: ['Renata Salgado', 'Salgado'], acting: 'Acting Justice Minister' },
   { flags: ['kaval_resigned'], id: 'kaval', speakers: ['Helena Kaval', 'Kaval'], acting: 'Acting Education Minister' },
-  { flags: ['dara_resigned'], id: 'dara', speakers: ['Owin Dara', 'Dara'], acting: 'Acting Health Minister' },
+  // the OPP's doctor (slot `nominee_opp_health`, a placeholder) takes Health when Lara accepted the name at 6.2
+  // (`party-coalition-calendar`, the departure face)
+  { flags: ['dara_resigned'], id: 'dara', speakers: ['Owin Dara', 'Dara'], acting: 'Acting Health Minister',
+    successor: { flag: 'nominee.opp_health', value: 'accepted', name: "The OPP's doctor" } },
 ];
 
 /** The offices held by an acting minister in this scene, given the state at the moment it starts. */
@@ -48,7 +54,9 @@ export function withActingMinisters(scene: Scene, state: GameState): Scene {
   const gone = new Set(offices.map(office => office.id));
   const speech = (prose: Prose): Prose => {
     const office = offices.find(o => prose.speaker !== undefined && o.speakers.includes(prose.speaker));
-    return office ? { ...prose, speaker: office.acting } : prose;
+    if (!office) return prose;
+    const named = office.successor && state.flags[office.successor.flag] === office.successor.value;
+    return { ...prose, speaker: named ? office.successor!.name : office.acting };
   };
   return {
     ...scene,

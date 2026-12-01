@@ -21,6 +21,13 @@ turn: 2
 ⚙️ Round-2 fixes (representation, budget and package reviews). Each owed bench names the vote its debt came from, so this room answers the bench round and the sitting of 4.1 as well as the ceiling of 2.2 (Vando for retention, Odel for his concession, Telves for the selection rule). The price follows the heaviest debt on the list and Livia states it: favours and deals only, district money promised to the OPP, or the ministry (which was not paid for at the vote: it is collected here, once). The three "pay" options are the same two answers at three prices; exactly one pair shows. Figures are placeholders for the balance pass. Dara's reason on the other face reads the seat schedule in force, so his leaving answers for the package.
 ⚙️ Decision, departure face: `cabinet_departure` = kept / released / coalition; released or coalition writes `dara_resigned`, and later scenes have an acting Health minister through the shared mechanism (src/game/acting.ts).
 
+⚙️ Nominees (author, 2 December 2026: "Lara should be able to ask who they are"; the author and ChatGPT decide who they are). Two posts are asked for in this room and each has a slot (content/characters.json, PLACEHOLDERS); the lines carry the function only.
+⚙️ (1) `nominee_opp_works`: Odel's man for the secretariat for regional works, the OPP's "ministry, later". `asked.nominee_opp_works`; `nominee.opp_works` = accepted (he takes the post now, with `opp_ministry_honoured`) / other_name (the secretariat is paid on the page and goes to a second name: the OPP's opinion rises by one instead of two) / refused (she broke the list after asking). Readers: Mertens at the record review (7.1), the epilogue.
+⚙️ IDEAS for `nominee_opp_works` (suggestions, not decisions). (a) Mantel Harvan (`mantel`), the OPP's bench leader and Livia's cousin (story bible): every paper from the secretariat would cross Livia's desk. (b) Odel's nephew, whose firm builds the district roads (the "nephew's firm" of the quiet payment in this scene). (c) Governor Melissa Matel's works secretary (`matel`). Hesitation: the secretariat decides which district gets which road, and the nominee is family to the people who promised them; with the merit clause in force (`constitution.service == 'merit'`) he must sit the examination.
+⚙️ (2) `nominee_opp_health`: the OPP's doctor for the Health ministry, on the other face. `asked.nominee_opp_health`; `nominee.opp_health` = accepted (the doctor takes the ministry now; later scenes give Dara's lines to the slot's label, src/game/acting.ts) / other_name (the chair is the OPP's, under a second name; one point less of its opinion) / refused (after asking, the deputy took the ministry).
+⚙️ IDEAS for `nominee_opp_health` (suggestions, not decisions). (a) Dr. Lúcia Ramos of Katanaí General (`ramos`; named in the story bible): not a party member, proposed because nobody can object to her; she answers for the Health totals Lara signed (`budget.health`) and may have treated Celia. (b) A party doctor from Governor Matel's health board. (c) The physician who telephoned at 4.2. Hesitation: whom Odel has chosen for the floor beneath her; she has never had to refuse a party a post. Note for the writer of the identity: Mertens's existing line says "He'll be at your door on Monday".
+⚙️ (3) One line from Odel about the port director of 2.1 (`nominee.opp_port`), so that appointment has a person who comes back for it.
+
 ## opening
 
 `[if: !flag.bench_debt.any]` `→ departure`
@@ -36,6 +43,14 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 > `[if: flag.bench_debt.opp && flag.bench_debt.opp != 'ministry' && flag.bench_debt_bill.opp != 'term_pec']` **Odel Harvan:** "My party voted your ceiling for a list of district works. Eleven are finished. I have the other nine here."
 
 > `[if: flag.bench_debt.opp && flag.bench_debt.opp != 'ministry' && flag.bench_debt_bill.opp == 'term_pec']` **Odel Harvan:** "My party voted your constitutional text for a concession you named in February. I have the sentence here, with the date."
+
+> `[if: flag.bench_debt.opp && flag.nominee.opp_port == 'accepted' && !flag.port_director_moved]` **Odel Harvan:** "You appointed my candidate to the port in your first year. I mention it so that you remember my names are good."
+
+> `[if: flag.bench_debt.opp && flag.nominee.opp_port == 'accepted' && flag.port_director_moved]` **Odel Harvan:** "You appointed my candidate to the port in your first year, and then you moved him to another desk. Both dates are in this diary."
+
+> `[if: flag.bench_debt.opp && flag.nominee.opp_port == 'other_name']` **Odel Harvan:** "You gave my party the port and sent back my first name for it. I wrote that down as well."
+
+> `[if: flag.bench_debt.opp && flag.nominee.opp_port == 'refused']` **Odel Harvan:** "In your first year you asked who my candidate for the port was, and then gave it to somebody else. I wrote that down as well."
 
 > `[if: flag.bench_debt.cp && flag.bench_debt_bill.cp != 'term_pec']` **Caio Mertens:** "Vando Trembolo sends a note. The Capital Party lent you its votes for a line to the farm districts. He has not seen the line."
 
@@ -67,30 +82,38 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 
 1. **"Keep the list open. It is paid from the first budget of the next term."** `[flag: bench_debts = renegotiated]` `[if: flag.bench_debt.opp]` `[opp opinion -1]` `[if: flag.bench_debt.cp]` `[cp opinion -1]` `[if: flag.bench_debt.nf]` `[nf opinion -1]` `[if: flag.bench_debt.ca]` `[ca opinion -1]` `[if: flag.bench_debt.cv]` `[cv opinion -1]` `[if: flag.bench_debt.fff]` `[fff opinion -1]` `→ after`
    ↳ > **Odel Harvan:** "A new date. I'll write it under the old one. I am running out of page."
-2. **"Pay it. All of it, on the page, before the final case."** `[show if: flag.bench_debt.opp != 'ministry' && flag.bench_debt.opp != 'money']` `[cost: 6 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: opp_ministry_honoured = true]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
+2. **"Pay it. All of it, on the page, before the final case."** `[show if: flag.bench_debt.opp != 'ministry' && flag.bench_debt.opp != 'money']` `[cost: 6 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: opp_ministry_honoured = true]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: nominee.opp_works = accepted]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
    ↳ > **Caio Mertens:** "Fontes will read the figure to you again in the case. I'll tell them it was you who paid and not me."
    ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service == 'merit']` **Odel Harvan:** "And my candidate sits your new examination like a clerk. Very well. He will pass it."
    ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service != 'merit']` **Odel Harvan:** "The secretariat for regional works, then. My man starts on the first of the month."
 3. **"Pay it through the district offices. Nothing on the page."** `[show if: flag.bench_debt.opp != 'ministry' && flag.bench_debt.opp != 'money']` `[cost: 3 FC]` `[flag: bench_debts = honoured]` `[flag: bench_debts_quiet = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion -1]` `→ after`
    ↳ > **Odel Harvan:** "Cheaper for you and quicker for us. My nephew's firm can begin the road at once."
    ↳ *It's how the last four governments paid the same list. The roads get built either way.*
-4. **"Pay it. All of it, on the page, before the final case."** `[show if: flag.bench_debt.opp == 'money']` `[cost: 10 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: opp_ministry_honoured = true]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
+4. **"Pay it. All of it, on the page, before the final case."** `[show if: flag.bench_debt.opp == 'money']` `[cost: 10 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: opp_ministry_honoured = true]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: nominee.opp_works = accepted]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
    ↳ > **Caio Mertens:** "Fontes will read the figure to you again in the case. I'll tell them it was you who paid and not me."
    ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service == 'merit']` **Odel Harvan:** "And my candidate sits your new examination like a clerk. Very well. He will pass it."
    ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service != 'merit']` **Odel Harvan:** "The secretariat for regional works, then. My man starts on the first of the month."
 5. **"Pay it through the district offices. Nothing on the page."** `[show if: flag.bench_debt.opp == 'money']` `[cost: 5 FC]` `[flag: bench_debts = honoured]` `[flag: bench_debts_quiet = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion -1]` `→ after`
    ↳ > **Odel Harvan:** "Cheaper for you and quicker for us. My nephew's firm can begin the road at once."
    ↳ *It's how the last four governments paid the same list. The roads get built either way.*
-6. **"Pay it. All of it, on the page, before the final case."** `[show if: flag.bench_debt.opp == 'ministry']` `[cost: 16 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: opp_ministry_honoured = true]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
+6. **"Pay it. All of it, on the page, before the final case."** `[show if: flag.bench_debt.opp == 'ministry']` `[cost: 16 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: opp_ministry_honoured = true]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: nominee.opp_works = accepted]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
    ↳ > **Caio Mertens:** "Fontes will read the figure to you again in the case. I'll tell them it was you who paid and not me."
    ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service == 'merit']` **Odel Harvan:** "And my candidate sits your new examination like a clerk. Very well. He will pass it."
    ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service != 'merit']` **Odel Harvan:** "The secretariat for regional works, then. My man starts on the first of the month."
 7. **"Pay it through the district offices. Nothing on the page."** `[show if: flag.bench_debt.opp == 'ministry']` `[cost: 8 FC]` `[flag: bench_debts = honoured]` `[flag: bench_debts_quiet = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion -1]` `→ after`
    ↳ > **Odel Harvan:** "Cheaper for you and quicker for us. My nephew's firm can begin the road at once."
    ↳ *It's how the last four governments paid the same list. The roads get built either way.*
-8. **"No. The votes were cast and the ceiling is spent."** `[flag: bench_debts = broken]` `[mertens loyalty -2]` `[if: flag.bench_debt.opp]` `[opp opinion -4]` `[if: flag.bench_debt.cp]` `[cp opinion -2]` `[if: flag.bench_debt.nf]` `[nf opinion -2]` `[if: flag.bench_debt.ca]` `[ca opinion -2]` `[if: flag.bench_debt.cv]` `[cv opinion -2]` `[if: flag.bench_debt.fff]` `[fff opinion -2]` `→ after`
+8. **"No. The votes were cast and the ceiling is spent."** `[flag: bench_debts = broken]` `[if: flag.bench_debt.opp == 'ministry' && flag.asked.nominee_opp_works]` `[flag: nominee.opp_works = refused]` `[mertens loyalty -2]` `[if: flag.bench_debt.opp]` `[opp opinion -4]` `[if: flag.bench_debt.cp]` `[cp opinion -2]` `[if: flag.bench_debt.nf]` `[nf opinion -2]` `[if: flag.bench_debt.ca]` `[ca opinion -2]` `[if: flag.bench_debt.cv]` `[cv opinion -2]` `[if: flag.bench_debt.fff]` `[fff opinion -2]` `→ after`
    ↳ > **Odel Harvan:** "Then I close the diary. From today my party is paid before it votes, not after."
    ↳ > **Caio Mertens:** "I'll carry that to the others. I'd ask you not to need them again this year."
+9. **"Who is your man for the secretariat, Odel?"** `[show if: flag.bench_debt.opp == 'ministry']` `[once]` `[flag: asked.nominee_opp_works = true]` `→ list`
+   ↳ > **Odel Harvan:** "The name is in the diary, under the date. I chose it myself, and my party vouches for it."
+   ↳ > **Odel Harvan:** "The secretariat decides which district works are built and in what order. I want it held by somebody who remembers what was promised."
+   ↳ > `[if: flag.constitution.service == 'merit']` **Odel Harvan:** "And my candidate will sit your examination, as the new rule says."
+   ↳ > **Livia Harvan:** "I have a reservation about that name. You should hear it before you sign anything."
+10. **"Pay it, on the page. The secretariat is the OPP's, under another name."** `[show if: flag.bench_debt.opp == 'ministry' && flag.asked.nominee_opp_works]` `[cost: 16 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[flag: opp_ministry_honoured = true]` `[flag: nominee.opp_works = other_name]` `[opp opinion +1]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
+   ↳ > **Odel Harvan:** "Then I will send you a second name. I am writing down that you asked for it."
+   ↳ > **Caio Mertens:** "Fontes will read the figure to you again in the case. The figure is the same whoever sits there."
 
 ## after
 
@@ -120,9 +143,15 @@ Mertens has asked for ten minutes and brought Owin Dara with him. The Health min
 
 1. **"I'd like to keep you until the election, Owin."** `[flag: cabinet_departure = kept]` `[dara loyalty -1]`
    ↳ > **Owin Dara:** "Then I'll stay. I'd ask you to say a word in Mognagna when the lists reopen."
-2. **"Go, with my thanks. Your deputy takes the ministry."** `[flag: cabinet_departure = released]` `[flag: dara_resigned = true]` `[dara loyalty +2]` `[approval +1 @ mognagna]`
+2. **"Go, with my thanks. Your deputy takes the ministry."** `[flag: cabinet_departure = released]` `[flag: dara_resigned = true]` `[if: flag.asked.nominee_opp_health]` `[flag: nominee.opp_health = refused]` `[dara loyalty +2]` `[approval +1 @ mognagna]`
    ↳ > **Owin Dara:** "She knows the files better than I do. Thank you. I'll leave the letter with Amanda."
-3. **"Go, with my thanks. Caio, send me the OPP's doctor."** `[show if: seats.opp > 0]` `[flag: cabinet_departure = coalition]` `[flag: dara_resigned = true]` `[opp opinion +2]` `[dara loyalty +1]` `[pm opinion -1]`
+3. **"Go, with my thanks. Caio, send me the OPP's doctor."** `[show if: seats.opp > 0]` `[flag: cabinet_departure = coalition]` `[flag: dara_resigned = true]` `[flag: nominee.opp_health = accepted]` `[opp opinion +2]` `[dara loyalty +1]` `[pm opinion -1]`
    ↳ > **Caio Mertens:** "He'll be at your door on Monday. Odel will owe you one for a change, and he'll hate it."
+4. **"Who is the OPP's doctor, Caio?"** `[show if: seats.opp > 0]` `[once]` `[flag: asked.nominee_opp_health = true]` `→ departure`
+   ↳ > **Caio Mertens:** "I have the name with me. The party vouches for its doctor, and the medical register confirms the years of practice."
+   ↳ > **Caio Mertens:** "The chair is the whole ministry: the hospitals, the clinics and the transfers. Odel would count it as his."
+   ↳ > **Livia Harvan:** "I have a reservation, and it is less about the doctor than about who comes in behind the doctor."
+5. **"Go, with my thanks. Caio, the chair is the OPP's. Send me a second name."** `[show if: seats.opp > 0 && flag.asked.nominee_opp_health]` `[flag: cabinet_departure = coalition]` `[flag: dara_resigned = true]` `[flag: nominee.opp_health = other_name]` `[opp opinion +1]` `[dara loyalty +1]` `[pm opinion -1]`
+   ↳ > **Caio Mertens:** "Odel has a second doctor. You'll have that name on Monday."
 
 → END
