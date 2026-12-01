@@ -21,6 +21,10 @@ export interface CrisisDef {
   /** the meter is kept and its signals publish as usual, but the crisis fires only while this also holds
    *  (a terminal event that needs a spoken warning first: the coup, the Senate's delegation) */
   fireWhen?: string;
+  /** the arc was never engaged (meetings skipped, letters unanswered, "not this year"): while this holds the meter
+   *  gains `TUNING.crisis.neglectPerTurn` of its threshold at every turn end (author D6: the war does not stop
+   *  because the President is ignoring it). Ordinary crises only; engaging the arc resets the count. */
+  neglect?: string;
   terms: CrisisTerm[];
   /** true: meter accumulates Σ each turn (pressure builds); false (default): meter = Σ this turn */
   accumulate?: boolean;
@@ -58,6 +62,10 @@ export function crisisFlag(id: string): string {
  *  - the queue is ordered by meter ÷ threshold, terminal crises first;
  *  - an ordinary crisis needs a quiet turn after the previous one, is capped across chapters 5–7,
  *    and never fires at the turn ends listed in `TUNING.crisis.quietTurnEnds`;
+ *  - neglect: a meter whose `neglect` expression holds grows a little every turn end, so an arc nobody attends to
+ *    reaches its crisis in the end, passing its warning notes on the way;
+ *  - warned first: from `warnedFirstFromChapter` an ordinary crisis that has warning notes fires only when one of
+ *    them was published at an earlier turn end;
  *  - no terminal chain starts in chapter 8 (continuations still fire);
  *  - nothing is evaluated once the term has ended. */
 export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
@@ -69,7 +77,8 @@ export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
     c.steps ??= [];
     if (c.fired) continue;
     if (!test(state, def.when)) continue;
-    const p = crisisPressure(state, def);
+    c.neglect = def.neglect && !def.terminal && test(state, def.neglect) ? (c.neglect ?? 0) + 1 : 0;
+    const p = crisisPressure(state, def) + c.neglect * C.neglectPerTurn * def.threshold;
     if (def.accumulate) c.meter = Math.max(0, c.meter * (1 - (def.decay ?? 0)) + p);
     else c.meter = Math.max(0, p);
     const signalAt =
@@ -82,13 +91,16 @@ export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
       const at = st.at <= 1 ? st.at * def.threshold : st.at;
       if (c.steps!.includes(i) || c.meter < at) return;
       c.steps!.push(i);
+      c.warnedTurn ??= state.turnIndex;
       // an id may be a readable/pop-up or a news item; the game ignores ids unknown to each queue
       for (const id of st.publish) {
         if (!state.popupQueue.includes(id)) state.popupQueue.push(id);
         state.newsQueue.push({ id });
       }
     });
-    if (c.meter >= def.threshold && test(state, def.fireWhen)) {
+    const unwarned = !def.terminal && (def.steps ?? []).length > 0 && state.chapter >= C.warnedFirstFromChapter
+      && !(c.warnedTurn !== undefined && c.warnedTurn < state.turnIndex);
+    if (c.meter >= def.threshold && test(state, def.fireWhen) && !unwarned) {
       ready.push({ def, ratio: def.threshold > 0 ? c.meter / def.threshold : c.meter });
     } else if (!c.signalled && c.meter >= signalAt) {
       c.signalled = true;

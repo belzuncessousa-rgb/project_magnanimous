@@ -2148,5 +2148,32 @@
     "note": "The tarev_border meter at its half, before the crossings signal at 0.75.",
     "when": "(crisis.tarev_border.meter >= 2.4 && crisis.tarev_border.meter < 3.6 && !flag.crisis_tarev_border)",
     "text": "The Government of Tarev informs the Government of Kunasai that two further police posts have been established on its bank of the river. The measure is defensive. Tarev remains open to proposals."
+  },
+  {
+    "id": "sig-strait-pilots",
+    "location": "strait",
+    "kind": "note",
+    "title": "Pilots at the narrows",
+    "from": "Port of Katanaí, masters' notice",
+    "note": "First warning of the Strait chain (strait_escalation at 0.3): the fees were the first paper, this is the second. Mondrath is slow and formal; nothing is said about why.",
+    "text": "Masters report that Mondrathi pilots now board Katanaí-bound ships an hour later than the timetable and ask to see the cargo manifest as well as the pilotage receipt. The Chancellery's harbour office calls it 'attention to detail'. No ship has been refused."
+  },
+  {
+    "id": "sig-strait-frigates",
+    "location": "strait",
+    "kind": "report",
+    "title": "A note on the Strait",
+    "from": "Celeste Aroun",
+    "note": "Second warning of the Strait chain (strait_escalation at 0.6), from the person who will carry the crisis scene. It names what is still open to do: answer the Chancellery.",
+    "text": "Madam President. Mondrath has moved two frigates from its northern station to the harbour nearest the narrows. Its Chancellery has not written to us since its last note, and it is not a ministry that stays silent by accident. If there is anything we still owe them an answer to, I would send it this month."
+  },
+  {
+    "id": "sig-strait-freighter",
+    "location": "strait",
+    "kind": "incident",
+    "title": "A freighter overdue",
+    "from": "The Katanaí Voice",
+    "note": "Warning of the second step of the Strait chain (strait_verification), printed a turn before its scene: after the standoff, a Kunasaian ship is the first to be tested.",
+    "text": "The freighter Santa Rita, three days out of Katanaí, has not reported since she reached the narrows. Her owners say the radio is silent. The Ministry of Foreign Affairs says it has asked its embassy in Mondrath to confirm a report and will not comment until it has."
   }
 ]

@@ -26,6 +26,22 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 
 > `[if: flag.minimum_wage == 'indexed']` **Lucia Brandt:** "Before the agenda. A wage that rises when output rises is something I can explain to my members."
 
+⚙️ Katanaí is the port that pays Mondrath's fees, and Brandt's members are the ones who pay them (foreign-regional dossier, review round 2). One line by what was done about the Strait: the first reply (`mondrath_reply`), the review date (`strait_port_terms == 'hold_charge_agreed'`), Vassel's calls (`vassel_port_instruction`) and how the announcement was answered (`strait_outcome`).
+
+> `[if: flag.strait_outcome == 'conceded']` **Lucia Brandt:** "And the Strait. Every sailing loses a day at the narrows because we agreed that it would. My members have put the day into their prices."
+
+> `[if: flag.strait_outcome == 'standoff']` **Lucia Brandt:** "And the Strait. There are warships at the end of my members' quay. The insurers have noticed them before the customers have."
+
+> `[if: flag.strait_outcome == 'mediated']` **Lucia Brandt:** "And the Strait. A register that two navies sign is a thing a shipping clerk can plan around. Thank you for that."
+
+> `[if: flag.strait_outcome == 'rerouted']` **Lucia Brandt:** "And the Strait. The long way round costs my members more a tonne. They prefer it to a foreign officer in the hold."
+
+> `[if: !flag.strait_outcome && flag.strait_port_terms == 'hold_charge_agreed']` **Lucia Brandt:** "One thing I did not expect to say. The pilotage charge has not moved since the review date was agreed. My members can quote a year ahead."
+
+> `[if: !flag.strait_outcome && flag.vassel_port_instruction && flag.strait_port_terms != 'hold_charge_agreed']` **Lucia Brandt:** "The evening calls at Vassel help. It is a second door, and Mondrath knows we have it."
+
+> `[if: !flag.strait_outcome && !flag.vassel_port_instruction && flag.strait_port_terms != 'hold_charge_agreed' && (flag.mondrath_reply == 0 || flag.mondrath_reply == 1)]` **Lucia Brandt:** "The pilotage fees went up fifteen in a hundred in your first year and nobody in the capital said a word about it. We pay them. I mention it because nobody else will."
+
 `[if: flag.labor_compact || flag.port_settlement == 'compact']` `→ compact`
 
 → market

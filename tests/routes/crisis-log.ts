@@ -25,7 +25,7 @@ export const skipEverything: Route['skip'] = [/./];
 
 /** "Not now" in every scene that offers it: the answers of a president who decides nothing. */
 export function notNowPicks(extra: Record<string, RegExp[]> = {}): Record<string, RegExp[]> {
-  const later = /not this year|not now|not today|not yet|another time|leave it|no comment|nothing (more )?today/i;
+  const later = /not this year|not now|not today|not yet|another time|leave it|no comment|nothing (more )?today|do nothing|no reform this year|not where the government's attention|nothing this week|no new initiative|what's in the budget|must use its own funds|no promise today/i;
   const picks: Record<string, RegExp[]> = Object.fromEntries(content.scenes.map(scene => [scene.id, Array.from({ length: 6 }, () => later)]));
   for (const [id, list] of Object.entries(extra)) picks[id] = [...list, ...(picks[id] ?? [])];
   return picks;
@@ -59,6 +59,36 @@ export function crisisLog(route: Route): CrisisLog {
     };
   } });
   return { trace, met, meters };
+}
+
+const stand = { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i], 'term-campaign': [/continue with the public appearances/i] };
+
+/** The government that ignores everything (author D6): no optional scene is opened, and every required one is
+ *  answered "not now" where it offers that answer. */
+export function ignoreEverything(): Route {
+  return { skip: skipEverything, picks: notNowPicks({ ...stand, 'p3-marco': [/here's what i can do now/i, /what's in the budget/i] }) };
+}
+
+/** The attentive middle (author D6): every meeting is taken and answered moderately, no cause is pursued. It keeps the
+ *  seats and gives the states their services, feeds the periphery, answers every letter politely, signs what is
+ *  ordinary and declines what is not. */
+export function attentiveMiddle(): Route {
+  return {
+    deals: { term_budget: { opp: 'small' }, term_pec: { opp: 'medium-ipi', cp: 'appeal', independents: 'swing' } },
+    picks: {
+      ...stand,
+      'p1-panorama': [/i'm ready to decide/i, /keep the director independent/i],
+      'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
+      'p2-pryce': [/here is our position/i, /talk to everyone/i],
+      'p3-marco': [/here's what i can do now/i, /free meals/i],
+      'p2-dry-season': [/here is what we'll do/i, /emergency programme/i],
+      'p2-mondrath': [/let's draft a reply/i, /polite acknowledgement/i],
+      'diplomacy-mondrath-note': [/answer it\. a page/i, /quiet assurance/i, /accept their date/i],
+      'p3-tax-reform': [/here's what we'll propose/i, /close the loopholes/i],
+      'term-pec-draft': [/keep the current distribution/i, /take up local powers/i, /let states administer/i, /file this draft/i],
+      'term-pec-vote': [/call the vote/i],
+    },
+  };
 }
 
 export const describeMet = (log: CrisisLog) => log.met.map(m => `${m.id}@${m.at}${m.warned.length ? ` (warned ${m.warned.join(',')})` : ' (UNWARNED)'}`).join('; ') || 'none';

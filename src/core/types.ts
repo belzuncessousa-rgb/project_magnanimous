@@ -137,7 +137,8 @@ export interface GameState {
   shownPopups: string[];
   /** pop-ups on the map this turn */
   activePopups: string[];
-  crisis: Record<string, { meter: number; fired: boolean; signalled: boolean; steps?: number[] }>;
+  /** `neglect`: turn ends in a row at which the crisis's `neglect` expression held; `warnedTurn`: turn index at which its first warning note was published */
+  crisis: Record<string, { meter: number; fired: boolean; signalled: boolean; steps?: number[]; neglect?: number; warnedTurn?: number }>;
   cooldowns: Record<string, number>;
   freeActionsUsed: Record<string, number>;
   ended: boolean;

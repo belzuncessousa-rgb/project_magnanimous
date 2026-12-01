@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { loadContent } from '../src/content/loader';
 import { validateContent } from '../src/content/validate';
 import { Game } from '../src/game/game';
+import { evaluateCrises } from '../src/core/crisis';
 import { applyDebtPolicy, debtPreview } from '../src/game/debt';
 import { projectVote, resolveVote } from '../src/game/politics';
 import { activateMandates, advanceTermRecords, budgetSettlement, commitMinistryTotals, countElection, inheritedBudget, resolveElection, resolveRunoff } from '../src/game/term';
@@ -1147,12 +1148,16 @@ describe('first term', () => {
   it('keeps the Strait announcement separate from the verified outbreak', () => {
     const game = Game.newGame(content);
     game.state.chapter = 5;
-    game.state.countries.mondrath!.relation = -8;
-    game.state.countries.mondrath!.aggressiveness = 60;
-    scene(game, 'term-strait-crisis', /confirm the report/i);
+    // the chain (author D8): a standoff, then the escort, and only then, in chapter 8, the war
+    scene(game, 'term-strait-crisis', /no kunasaian ship stops/i);
     expect(game.state.flags.term_ending).toBeUndefined();
     expect(game.state.flags.strait_verification_pending).toBe(true);
-    scene(game, 'term-strait-verification', /./);
+    scene(game, 'term-strait-verification', /navy escorts/i);
+    expect(game.state.flags.term_ending).toBeUndefined();
+    expect(game.state.flags.strait_second).toBe('held');
+    game.state.chapter = 8;
+    expect(evaluateCrises(game.state, content.crises)).toEqual(['strait_war']);
+    expect(game.state.flags.term_ending).toBe('war');
     expect(game.availableScenes().map(item => item.id)).toEqual(['term-strait-bulletin']);
     scene(game, 'term-strait-bulletin', /./);
     expect(game.state.ended).toBe(true);

@@ -240,10 +240,19 @@ export const TUNING = {
     maxPerTurn: 1,
     /** quiet turns required after an ordinary (non-terminal) crisis before the next one */
     cooldownTurns: 1,
-    /** at most this many ordinary crises across the late chapters (inclusive range) */
+    /** at most this many ordinary crises across the late chapters (inclusive range). Five is what one a turn, the
+     *  quiet turn after each and the quiet 6.1 leave room for: the cap no longer cuts a government that ignored
+     *  everything off from the crises it earned (author D6, 1 December), and an attentive one never comes near it */
     lateFromChapter: 5,
     lateToChapter: 7,
-    lateMax: 3,
+    lateMax: 5,
+    /** neglect (author D6): while a crisis's `neglect` expression holds (the arc's meetings were never taken, its
+     *  letters never answered), its meter gains this fraction of its threshold at every turn end, on top of its terms.
+     *  The count starts again from nothing the turn the arc is engaged. */
+    neglectPerTurn: 0.1,
+    /** from this chapter on, an ordinary crisis with warning notes fires only after one of them was published at an
+     *  earlier turn end: a meter that jumps over its threshold in one turn prints its note first and fires the turn after */
+    warnedFirstFromChapter: 4,
     /** turn ends ("chapter.turn") at which no ordinary crisis fires: it would land on the final allocation (6.2) or beside the count (8.3) */
     quietTurnEnds: ['6.1', '8.2'] as string[],
     /** from this chapter on no new terminal chain starts; continuations of a chain already under way still fire */

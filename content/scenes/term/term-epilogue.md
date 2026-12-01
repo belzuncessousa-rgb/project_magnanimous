@@ -448,6 +448,20 @@ turn: 3
 
 `[if: flag.record.abroad.mondrath]` In the Strait there is a neighbour who is not a friend. That file is marked for the next president's first week.
 
+`[if: flag.strait_outcome == 'mediated']` The inspections at the narrows ended at a table with the neighbours beside it. Both navies sign the same register now.
+
+`[if: flag.strait_outcome == 'rerouted']` Mondrath's frigates inspected an empty channel until they went home. Katanaí's cargo still goes the long way, and costs more for it.
+
+`[if: flag.strait_outcome == 'conceded']` Ships bound for Katanaí stop at the narrows when Mondrath asks them to. It was the price of a quiet Strait, and it is paid on every sailing.
+
+`[if: flag.strait_outcome == 'standoff']` Two corvettes are still moored at Katanaí, and three frigates at the narrows. Nobody has fired. Nobody has gone home.
+
+`[if: flag.tarev_outcome == 'held']` Tarev reopened the river crossings when it chose to. The traders of Ibira remember the weeks on the wrong bank, and whose line they were waiting on.
+
+`[if: flag.tarev_outcome == 'zharan']` Tarev's crossings opened in a week, on a telephone call from Zharan. The favour is not written anywhere.
+
+`[if: flag.tarev_outcome == 'regional']` Tarev's crossings opened after the neighbours spoke together. Nobody in Tarev could say which of them had asked.
+
 `[if: flag.arenza_freeze == 'lapsed']` Arenza's new government let the charter lapse.
 
 `[if: flag.hub_intake == 'full']` The hub's first class started on the day it was promised.
