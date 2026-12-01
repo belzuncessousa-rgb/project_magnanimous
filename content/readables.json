@@ -682,5 +682,29 @@
     "title": "The National Front in Atiaiaba",
     "when": "compass.IDEN <= -4",
     "text": "At a party meeting in Atiaiaba, Edvar Solano listed the government's foreign decisions one by one and called you 'a president who apologises for her own country'. Several deputies said the party should treat this as grounds for opposing the government on every vote. Henrick Daur went further."
+  },
+  {
+    "id": "sig-barracks-clubs",
+    "location": "capital",
+    "kind": "report",
+    "title": "The officers' clubs",
+    "from": "Intelligence summary",
+    "text": "Retired generals have been on television three evenings this week, speaking about 'the dignity of the institution'. In the officers' clubs of Katanaí and St. Veldra the talk is of the government by name. General Cazal has made no public comment. Serving colonels have attended the dinners in uniform."
+  },
+  {
+    "id": "sig-tarev-crossings",
+    "location": "ibira",
+    "kind": "incident",
+    "title": "Slow days at the Santa Fé landing",
+    "from": "Governor's office, Ibira",
+    "text": "Tarev's river police have begun inspecting every Kunasaian boat at the Santa Fé crossing. A trip that took an hour now takes a day. Traders say the officers ask about cargo and then about politics. Chairman Morav's office calls the inspections routine."
+  },
+  {
+    "id": "sig-strawberry-recruiters",
+    "location": "atiaiaba",
+    "kind": "note",
+    "title": "Recruiters at the campus gate",
+    "from": "The Canopy",
+    "text": "A Veldmoor recruiting firm has taken a room opposite the university in Atiaiaba. It interviews final-year engineers on Tuesdays and Thursdays. Strawberry's design office lost eleven people last quarter. The rector says graduates have always travelled. He does not say they come back."
   }
 ]

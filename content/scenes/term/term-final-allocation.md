@@ -24,6 +24,16 @@ turn: 2
 
 > **Alexander Fontes:** "If you keep it all in reserve, the ministers keep their current instructions and nothing new starts."
 
+⚙️ The benches' list on the first page (budget dossier review 1; draft 2 D, 6.2). `party-coalition-calendar` plays before this case; what Lara answered there is read back by Fontes in money terms. Honoured: paid, and the case opens on a smaller balance. Renegotiated: part is owed to the next budget. Broken: nothing was paid and Fontes says who will remember. Also one line when principal payments are set aside (the debit from `fiscal-payment-date`).
+
+> `[if: flag.bench_debts == 'honoured']` **Alexander Fontes:** "The benches' list is on the first page. It is paid. What you see below it is what is left."
+
+> `[if: flag.bench_debts == 'renegotiated']` **Alexander Fontes:** "The benches' list is on the first page, with half of it struck through and a date in the next term beside the rest."
+
+> `[if: flag.bench_debts == 'broken']` **Alexander Fontes:** "There is no benches' list in this case. The Treasury is richer by that much. Caio Mertens will tell you what it costs elsewhere."
+
+> `[if: flag.fiscal_payment_instruction == 'principal_review']` **Alexander Fontes:** "The principal payments you ordered are set aside before anything else. The room for the departments is smaller by that amount."
+
 > `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "This allocation keeps the interest on the payment sheet. The instalment we moved is in the next administration's schedule."
 
 1. **"Open the final allocation."** `[open: budget-final]`

@@ -69,7 +69,7 @@ She moves the envelope a little closer to you.
 
 > **Renata Salgado:** "I'd like to receive them. General Voss will hear about it within the hour. He has said he would resign if the archives were opened."
 
-1. **"I'll receive her myself."** `[flag: files_petition = 1]` `[voss loyalty -1]` `[armed_forces opinion -1]` `[-1 STRUCT]` `→ delmar`
+1. **"I'll receive her myself."** `[flag: files_petition = 1]` `[voss loyalty -1]` `[armed_forces opinion_rv -1]` `[-1 STRUCT]` `→ delmar`
 2. **"Receive them yourself, Renata. Tell them I'll write to them."** `[flag: files_petition = 2]` `[salgado loyalty +1]`
    ↳ > **Renata Salgado:** "I will. A letter from the President will matter to them."
 3. **"Not now. Thank them and ask them to be patient."** `[flag: files_petition = 3]` `[salgado loyalty -1]` `[voss loyalty +1]`

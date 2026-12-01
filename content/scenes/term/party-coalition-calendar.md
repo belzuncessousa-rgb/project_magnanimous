@@ -1,0 +1,95 @@
+---
+id: party-coalition-calendar
+title: The Coalition Calendar
+kind: briefing
+location: capital
+token: congress
+required: true
+scheduled: true
+order: -1
+when: "flag.bench_debt.any || (!flag.voss_resigned && !flag.acting_chief_of_staff && !flag.salgado_resigned && !flag.kaval_resigned)"
+chief_of_staff: true
+portraits: [mertens, odel, livia, dara]
+background: vp-office
+chapter: 6
+turn: 2
+---
+
+⚙️ Every bench debt comes due (representation dossier, "Odel's Calendar"; budget dossier 7b-4 and review 1; merged plan 6.2, draft 2 D). The Vice President's office, before the final green case (order: Fontes's letters in `fiscal-bank-reply`, then this list, then the case), so that what is paid here is out of the Treasury before Fontes opens the case. Mertens collects for the coalition and is tired; Odel Harvan, the OPP's leader, has brought a desk diary in which every promise has a date; Livia counts what each answer does to the votes that are left. Tone: dry, ledger-like; nobody raises a voice. Two faces. Something is owed (`bench_debt.any`: one flag per bench, `bench_debt.<party>` = appeal / deal / money / ministry, written by the budget vote of 2.2 and the package votes): the benches read their list, the OPP's ministry promise included. Nothing is owed: the meeting is about something else, the one further authored departure of the term (pacing dossier, "A Minister Asks to Go"); it does not appear when Voss, Salgado, Kaval or Livia has already gone.
+⚙️ Earlier decisions answered for: each whip deal and appeal of 2.2, 4.1 and 5.2, by the person who took it (Odel for the OPP; Mertens reading the others' notes: Vando Trembolo for the Capital Party, Daur for the Front, Telves for the Alliance, Keln for the Vanguard, Muul for the Faith and Family Front). Fontes warned at 5.1 that this list would arrive before the final allocation.
+⚙️ Decision, debt face: `bench_debts` = honoured / renegotiated / broken, one answer for the whole list. Honoured costs money now (and a post, when a ministry was promised: `opp_ministry_honoured`), and Fontes reads it on the first page of the final case; it is counted in the coalition at the election. The district-money version is the corruption road used as a tool: the same `honoured`, cheaper, off the page. Renegotiated pays nothing now and leaves every owed bench a little colder. Broken is free at the Treasury; every owed bench remembers, and the OPP no longer accepts "a ministry, later" in any vote (src/game/politics.ts reads `bench_debts == 'broken'`). Who answers later: Fontes in the final case (this turn), Mertens at the Senate's warning if the government is failing, the benches at the record review (7.1) and the nomination (8.1). A list left unanswered counts as broken at 7.1. No compass movement: these are bills.
+⚙️ Decision, departure face: `cabinet_departure` = kept / released / coalition; released or coalition writes `dara_resigned`, and later scenes have an acting Health minister through the shared mechanism (src/game/acting.ts).
+
+## opening
+
+`[if: !flag.bench_debt.any]` `→ departure`
+
+Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. Neither offers you theirs.
+
+> **Caio Mertens:** "You'll sign the last allocation this month. The benches would like to be remembered before you do. I'm the one they asked to remind you."
+
+> `[if: flag.bench_debt.opp == 'ministry']` **Odel Harvan:** "The promise to my party was a ministry, later. I wrote the date down. It is later."
+
+> `[if: flag.bench_debt.opp && flag.bench_debt.opp != 'ministry']` **Odel Harvan:** "My party voted your ceiling for a list of district works. Eleven are finished. I have the other nine here."
+
+> `[if: flag.bench_debt.cp]` **Caio Mertens:** "Vando Trembolo sends a note. The Capital Party lent you its votes for a line to the farm districts. He has not seen the line."
+
+> `[if: flag.bench_debt.nf]` **Caio Mertens:** "Daur, for the Front: the border road in Tekoku you agreed to look at kindly."
+
+> `[if: flag.bench_debt.ca]` **Caio Mertens:** "Telves, for the Alliance: the audit office posts you said would be filled by competition."
+
+> `[if: flag.bench_debt.cv]` **Caio Mertens:** "Keln, for the Vanguard: the housing line you appealed to them on."
+
+> `[if: flag.bench_debt.fff]` **Caio Mertens:** "Pastor Muul: the family centres. He says he prays for the budget."
+
+> `[if: flag.bench_debt.pm]` **Caio Mertens:** "And your own bench, which never asks, has asked."
+
+> **Livia Harvan:** "Paid in full, it is about 8.0 from the Treasury before Fontes opens the case. Unpaid, it is every one of those benches in the next vote."
+
+→ list
+
+## list | The List
+
+1. **"Keep the list open. It is paid from the first budget of the next term."** `[flag: bench_debts = renegotiated]` `[if: flag.bench_debt.opp]` `[opp opinion -1]` `[if: flag.bench_debt.cp]` `[cp opinion -1]` `[if: flag.bench_debt.nf]` `[nf opinion -1]` `[if: flag.bench_debt.ca]` `[ca opinion -1]` `[if: flag.bench_debt.cv]` `[cv opinion -1]` `[if: flag.bench_debt.fff]` `[fff opinion -1]` `→ after`
+   ↳ > **Odel Harvan:** "A new date. I'll write it under the old one. I am running out of page."
+2. **"Pay it. All of it, on the page, before the final case."** `[cost: 8 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[if: flag.bench_debt.opp == 'ministry']` `[flag: opp_ministry_honoured = true]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion +1]` `[if: flag.bench_debt.cv]` `[cv opinion +1]` `[if: flag.bench_debt.fff]` `[fff opinion +1]` `→ after`
+   ↳ > **Caio Mertens:** "8.0. Fontes will read it to you again in the case. I'll tell them it was you who paid and not me."
+   ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service == 'merit']` **Odel Harvan:** "And my candidate sits your new examination like a clerk. Very well. He will pass it."
+   ↳ > `[if: flag.bench_debt.opp == 'ministry' && flag.constitution.service != 'merit']` **Odel Harvan:** "The secretariat for regional works, then. My man starts on the first of the month."
+3. **"Pay it through the district offices. Nothing on the page."** `[cost: 5 FC]` `[flag: bench_debts = honoured]` `[flag: bench_debts_quiet = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[if: flag.bench_debt.opp]` `[opp opinion +2]` `[if: flag.bench_debt.cp]` `[cp opinion +1]` `[if: flag.bench_debt.nf]` `[nf opinion +1]` `[if: flag.bench_debt.ca]` `[ca opinion -1]` `→ after`
+   ↳ > **Odel Harvan:** "Cheaper for you and quicker for us. My nephew's firm can begin the road at once."
+   ↳ *It's how the last four governments paid the same list. The roads get built either way.*
+4. **"No. The votes were cast and the ceiling is spent."** `[flag: bench_debts = broken]` `[mertens loyalty -2]` `[if: flag.bench_debt.opp]` `[opp opinion -4]` `[if: flag.bench_debt.cp]` `[cp opinion -2]` `[if: flag.bench_debt.nf]` `[nf opinion -2]` `[if: flag.bench_debt.ca]` `[ca opinion -2]` `[if: flag.bench_debt.cv]` `[cv opinion -2]` `[if: flag.bench_debt.fff]` `[fff opinion -2]` `→ after`
+   ↳ > **Odel Harvan:** "Then I close the diary. From today my party is paid before it votes, not after."
+   ↳ > **Caio Mertens:** "I'll carry that to the others. I'd ask you not to need them again this year."
+
+## after
+
+> `[if: flag.bench_debts == 'honoured']` **Livia Harvan:** "That's the calendar cleared. I'll hold them to it at the nomination."
+
+> `[if: flag.bench_debts == 'renegotiated']` **Livia Harvan:** "They'll vote with us while there is still something to wait for. Not warmly."
+
+> `[if: flag.bench_debts == 'broken']` **Livia Harvan:** "I'll redo the count for every vote we have left. It will be shorter."
+
+→ END
+
+## departure | A Minister Asks to Go
+
+⚙️ The face when nothing is owed. Owin Dara, Minister of Health and Social Programs, asks to leave before the campaign. With Health cut, he says the department was starved; otherwise the transfers and the clinics have made him a name, and Mognagna's party has offered him its Senate seat. Mertens is there because a vacant ministry is a coalition matter. Tone: courteous and personal. The first option keeps him.
+
+Mertens has asked for ten minutes and brought Owin Dara with him. The Health minister has a letter in his jacket and has not taken it out.
+
+> `[if: flag.budget.health == 'cut']` **Owin Dara:** "I have run a ministry without a budget for two years. I've signed closures with my own name. I'd like to stop before the campaign asks me to defend them."
+
+> `[if: flag.budget.health != 'cut']` **Owin Dara:** "Mognagna's party has offered me its Senate seat. They want the man who signed the transfers. I'd have to leave the ministry before the lists close."
+
+> **Caio Mertens:** "A chair like that is worth something. The OPP has a doctor it would like to see in it. I'm saying so because I'm paid to."
+
+1. **"I'd like to keep you until the election, Owin."** `[flag: cabinet_departure = kept]` `[dara loyalty -1]`
+   ↳ > **Owin Dara:** "Then I'll stay. I'd ask you to say a word in Mognagna when the lists reopen."
+2. **"Go, with my thanks. Your deputy takes the ministry."** `[flag: cabinet_departure = released]` `[flag: dara_resigned = true]` `[dara loyalty +2]` `[approval +1 @ mognagna]`
+   ↳ > **Owin Dara:** "She knows the files better than I do. Thank you. I'll leave the letter with Amanda."
+3. **"Go, with my thanks. Caio, send me the OPP's doctor."** `[show if: seats.opp > 0]` `[flag: cabinet_departure = coalition]` `[flag: dara_resigned = true]` `[opp opinion +2]` `[dara loyalty +1]` `[pm opinion -1]`
+   ↳ > **Caio Mertens:** "He'll be at your door on Monday. Odel will owe you one for a change, and he'll hate it."
+
+→ END

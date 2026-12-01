@@ -207,7 +207,8 @@ export function whipOptions(bill: Bill, party: string, state?: GameState): WhipD
     // recorded as a bench debt (resolveVote) and collected before the final allocation
     return [
       { id: 'medium-ipi', label: 'A real concession', cost: { IPI: 2 }, delta: 0.6 },
-      { id: 'high', label: 'A ministry, later', cost: {}, delta: 1 },
+      // after a broken list (party-coalition-calendar, 6.2) the OPP is paid before it votes: no promise is accepted
+      ...(state?.flags.bench_debts === 'broken' ? [] : [{ id: 'high', label: 'A ministry, later', cost: {}, delta: 1 }]),
     ];
   }
   if (party === 'opp') {

@@ -10,9 +10,11 @@ import { commitMinistryTotals, countElection, inheritedBudget } from '../../src/
 
 export interface Walk { played: Set<string>; trail: Set<string>; warnings: string[]; game: Game }
 
-export function randomWalk(seed: number, untilChapter: number, setup?: (game: Game) => void): Walk {
-  const game = Game.newGame(content);
-  setup?.(game);
+/** `start`: a game already advanced by another driver (a route played to the turn before the chapters under test);
+ *  the walk then continues from there and `setup` is not applied. */
+export function randomWalk(seed: number, untilChapter: number, setup?: (game: Game) => void, start?: Game): Walk {
+  const game = start ?? Game.newGame(content);
+  if (!start) setup?.(game);
   let k = seed * 7919 + 13;
   const pick = (n: number) => (k = (k * 1103515245 + 12345) % 2147483648) % n;
   const played = new Set<string>();

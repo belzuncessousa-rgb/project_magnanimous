@@ -1,0 +1,60 @@
+---
+id: party-nf-terms
+title: Daur's List
+kind: conditional
+location: capital
+token: congress
+required: false
+when: "(flag.nf_channel == 'open' || flag.nf_channel == 'tekoku') && opinion.nf >= 0 && !flag.tekoku_external_jurisdiction && !flag.nf_pact"
+portraits: [daur, mertens]
+background: president-office
+chapter: 6
+turn: 3
+---
+
+⚙️ What an alliance with the National Front costs (nationalism dossier N3; merged plan 6.3). The palace, the last sitting week of the year. Henrick Daur, the Front's bench leader, comes with a typed list; Edvar Solano is absent on purpose, so that nothing agreed here has his face on it, and Mertens is dry about that. The Front offers its twelve senators for the rest of the term and a quieter campaign from its harder speakers. One item buys the pact. Daur blames the inside (the capital, the parties, the ministries) where Solano blames the outside; his list mixes clauses that are reasonable and clauses that are not. Tone: transactional, uncomfortable. It appears only for a president who opened a channel to the Front at 3.2 or 3.3 (`nf_channel` = open / tekoku) and has not since lost its good opinion.
+⚙️ Earlier decisions answered for: the meeting in Atiaiaba (`nf_channel`); the Guard disbanded at 1.2 (`jaguars_defunded`: the Front wants it back); the benches' list of 6.2 (`bench_debts`: Daur says in one line whether the Front was paid); and Kaval's answer on the curriculum (`curriculum_answer`): if she made Lara withdraw a pulpit's hour, no party gets the syllabus either and the item is hidden; if the hour stood and she left, Daur treats the classroom as already open.
+⚙️ Decision: `nf_pact` = tekoku / defense / curriculum, or `nf_channel = declined`. Paid in cash here, never from allocation room (the final case is signed). Who answers for it: the coalition count at the nomination and the election (`nf_pact`), the mobilization meter, Solano in the green room at 8.2, the barracks meter for the defence pact (`jaguars_restored`), and Helena Kaval for the syllabus, in whichever of her scenes comes next (`term-late-services` at 7.2). Compass: the Tekoku port +1 IDEN; defence and the Guard +1 FORCE; the syllabus +1 IDEN. The first option leaves the list unanswered: the Front stays in opposition and nothing breaks.
+
+## opening
+
+Henrick Daur puts one typed page on your desk, squares it with two fingers, and sits down without being asked.
+
+> **Caio Mertens:** "Senator Solano sends his regrets. He is in Tekoku, being photographed not being here."
+
+> **Henrick Daur:** "Edvar speaks to the squares. I speak to governments. Twelve senators, Madam President, for every vote you have left, and a campaign in which our speakers talk about Zharan and the Federation and not about you. One clause from this page buys it. You may choose which."
+
+> `[if: flag.bench_debts == 'honoured' && flag.bench_debt.nf]` **Henrick Daur:** "You paid what you owed my bench in September. That is why I came in person."
+
+> `[if: flag.bench_debts == 'broken' && flag.bench_debt.nf]` **Henrick Daur:** "You owed my bench a road and did not pay. So this time the clause is delivered before the votes are."
+
+> `[if: flag.nf_channel == 'tekoku']` **Henrick Daur:** "In Atiaiaba you spoke about Tekoku as if it mattered to you. The first clause is the test of that."
+
+→ list
+
+## list | The List
+
+> **Henrick Daur:** "One. The Tekoku port enlarged, and a second channel surveyed so that our trade does not depend on the Strait. Two. The Defense budget, and the Guard that was disbanded, restored. Three. A national history syllabus, written by a commission my party names."
+
+> `[if: flag.curriculum_answer == 'kept']` **Henrick Daur:** "On the third: your schools already give an hour to a pastor. A chapter for the nation is a smaller thing."
+
+> **Caio Mertens:** "The first costs money. The second costs money and an argument with the Vanguard. The third costs nothing today, and Helena Kaval."
+
+1. **"Leave the page with Caio. You'll have my answer before the conventions."** `→ END`
+   ↳ > **Henrick Daur:** "The page will be the same in March. The price may not be."
+2. **"The port, and the survey of the second channel."** `[cost: 12 FC]` `[flag: nf_pact = tekoku]` `[flag: nf_course += 1]` `[+1 IDEN]` `[nf opinion +2]` `[approval +3 @ tekoku]` `[cp opinion -1]` `→ pact`
+   ↳ > **Caio Mertens:** "12.0 from the Treasury, outside the case Fontes just closed. He will telephone you. Let him."
+3. **"Defense, and the Guard restored."** `[show if: flag.jaguars_defunded && !flag.jaguars_restored]` `[cost: 6 FC]` `[flag: nf_pact = defense]` `[flag: jaguars_restored = true]` `[+1 FORCE]` `[nf opinion +2]` `[armed_forces opinion +2]` `[approval +2 @ tekoku]` `[cv opinion -1]` `→ pact`
+   ↳ > **Henrick Daur:** "6.0 and a decree. The halberds were in a museum store. I had somebody check."
+4. **"The syllabus. Your commission, my minister's signature."** `[show if: flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion +2]` `[approval +2 @ tekoku]` `[approval -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
+   ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. She should not learn it from his press office."
+5. **"No clause. The Front votes as it likes, and so do I."** `[flag: nf_channel = declined]` `[nf opinion -1]` `→ END`
+   ↳ > **Henrick Daur:** "Then Edvar was right not to come. I will tell him you were courteous."
+
+## pact
+
+Daur initials the clause, turns the page for you to do the same, and folds it into his jacket.
+
+> **Henrick Daur:** "Twelve votes, from Monday. We will not be friends. We will be punctual."
+
+→ END

@@ -486,6 +486,7 @@ export function normalizeCrises(raw: unknown): CrisisDef[] {
     scene: s(c, 'scene'),
     threshold: n(c, 10, 'threshold'),
     when: s(c, 'when') ?? (pick(c, 'from_chapter', 'fromChapter') !== undefined ? `chapter >= ${n(c, 1, 'from_chapter', 'fromChapter')}` : undefined),
+    fireWhen: s(c, 'fire_when', 'fireWhen'),
     terms: listOf(pick(c, 'terms', 'inputs', 'pressure')).map((t) => ({ expr: s(t, 'expr', 'expression') ?? '0', weight: n(t, 1, 'weight', 'w') })),
     steps: Array.isArray(pick(c, 'signals'))
       ? listOf(pick(c, 'signals')).map((g) => ({ at: n(g, 0.6, 'at'), publish: [...strList(pick(g, 'readable', 'readables', 'popup')), ...strList(pick(g, 'news'))] }))

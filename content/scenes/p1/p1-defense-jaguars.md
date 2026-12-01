@@ -35,7 +35,7 @@ Voss has asked to meet in the palace courtyard. The Jaguar Guard is training the
 
 ## decision
 
-1. **"Disband them. A republic doesn't need an imperial guard."** `[flag: jaguars_defunded = true]` `[voss loyalty -3]` `[armed_forces opinion -2]` `[-1 STRUCT]` `[-1 FORCE]` `[approval +2 @ ibicui]` `[flag: path_hold += 1]`
+1. **"Disband them. A republic doesn't need an imperial guard."** `[flag: jaguars_defunded = true]` `[voss loyalty -3]` `[armed_forces opinion -1]` `[armed_forces opinion_rv -1]` `[-1 STRUCT]` `[-1 FORCE]` `[approval +2 @ ibicui]` `[flag: path_hold += 1]`
    ↳ > **Aldric Voss:** "The Guard will be transferred to the regular army by March. Your protection will pass to the federal police. I'll send you my objection in writing."
 2. **"Keep the Guard, but drop the ceremonial armour and halberds."** `[flag: jaguars_trimmed = true]` `[voss loyalty -1]` `[fontes loyalty +1]`
    ↳ > **Aldric Voss:** "They'll be offended. They'll also still be here. I can accept that."
