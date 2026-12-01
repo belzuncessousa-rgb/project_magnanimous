@@ -1,4 +1,4 @@
-import { CANDIDATES, countVotes, electionField, needsRunoff, type Candidate, type Tally } from './election';
+import { CANDIDATES, ELECTION_TUNING, countVotes, electionField, needsRunoff, type Candidate, type Tally } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
@@ -264,6 +264,8 @@ export function recordTermDecision(state: GameState, id: string): void {
     state.flags.budget_credit = Number(state.flags.budget_credit ?? 0) + credit;
     // the turn of enactment: the investment response to the lower-and-simpler reform counts from it (growth.ts)
     state.flags.tax_reform_turn = state.turnIndex;
+    // the lower-and-simpler reform is held against her by her own party until the nomination (half when watered)
+    if (state.flags.tax_reformed === 2) marketMeasure(state, 'tax', state.flags['vote.tax_reform'] === 'watered' ? 0.5 : 1);
   }
   if (state.flags.pec_redraft && (id === 'term-pec-vote' || id === 'term-lessa-return')) {
     // "Back to the draft" on the vote screen (politics.ts returnToDraft): no vote was taken. The drafting table and
@@ -288,6 +290,18 @@ export function recordTermDecision(state: GameState, id: string): void {
     state.flags.pec_passed = true;
     state.flags.pec_due = state.turnIndex + 1;
   }
+}
+
+/**
+ * Nomination tension (election dossier R9): each market measure Lara enacts costs her the Popular Movement's opinion
+ * for the rest of the term (its resting value moves, so the loss does not fade). The measures are the lower-and-simpler
+ * tax reform, the line-item veto and the revenue-retention clause; term-nomination refuses her below opinion 0.
+ */
+export function marketMeasure(state: GameState, measure: 'tax' | 'veto' | 'retention', share = 1): void {
+  const key = 'pm_market.' + measure;
+  if (state.flags[key] || !state.actors.pm) return;
+  state.flags[key] = true;
+  applyEffect(state, { type: 'actor', actor: 'pm', stat: 'loyalty', delta: -ELECTION_TUNING.pmMarketOpinion * share, rv: true });
 }
 
 /** Chief of Staff (budget dossier R7), once per chapter, called at the start of every turn: an increased total gives
@@ -411,6 +425,8 @@ function commencePackage(state: GameState): void {
   if (flags.pec_electoral_effective) regionDeltas(state, 'approval', CLAUSE_EFFECTS.countApproval);
   if (flags['constitution.finance'] === 'retention') regionDeltas(state, 'approval', CLAUSE_EFFECTS.retentionApproval);
   if (flags['constitution.finance'] === 'equalization') regionDeltas(state, 'approval', CLAUSE_EFFECTS.equalizationApproval);
+  if (flags['constitution.veto'] === 'line_item') marketMeasure(state, 'veto');
+  if (flags['constitution.finance'] === 'retention') marketMeasure(state, 'retention');
   if ((flags['constitution.immunity'] === 'president' || flags['constitution.immunity'] === 'both') && state.actors.ca) {
     applyEffect(state, { type: 'actor', actor: 'ca', stat: 'loyalty', delta: CLAUSE_EFFECTS.presidentImmunityCa });
   }

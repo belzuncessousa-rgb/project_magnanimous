@@ -30,6 +30,9 @@ export const ELECTION_TUNING = {
   solanoOffset: 0,
   /** points lost per unit of compass penalty (penalty ranges ~3–25); rivals get their own votes in every state */
   align: 1.2,
+  /** home base (package VF, R1): points per point of the state's authored starting approval above homeReference */
+  home: 0.12,
+  homeReference: 45,
 
   // ---- bucket 1: local record, per state
   /** points per CoL point gained in the state since the start of the term, capped */
@@ -41,7 +44,7 @@ export const ELECTION_TUNING = {
   /** the `local` term (project in its state and the arcs' regional outcomes, see LOCAL_INPUTS): one cap either way */
   localCap: 3,
   /** an operating Great Project, in its own state (package VF, R3) */
-  localProject: 0,
+  localProject: 2,
 
   // ---- bucket 2: national record
   /** points per percent of national output growth over the term (voters reward a growing economy), capped */
@@ -69,6 +72,8 @@ export const ELECTION_TUNING = {
 
   /** standing for a party outside the PM base */
   candidacy: { pm: 0, cv: -7, cp: -8 } as Record<string, number>,
+  /** share of the Capital Party ticket penalty that remains when its platform was earned (`cp_nomination_platform`) */
+  cpPlatformShare: 0.5,
   /** on a Capital Party run, how far voters read Lara through the CP's compass (the PM base stays behind) */
   cpBlend: 0.5,
   /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
@@ -83,6 +88,14 @@ export const ELECTION_TUNING = {
   campaign: 0.35,
   campaignMin: -4,
   campaignMax: 8,
+  /** a campaign promise lands only where the state's living conditions rose by at least this much over the term (R8) */
+  promiseCol: 3,
+  /** "what is still pending", said where living conditions fell, cancels this share of the negative living-conditions term (R8) */
+  honestRelief: 0.5,
+  /** a rival who survives to a runoff against Lara gains this in every state: the votes against the incumbent consolidate (R2) */
+  runoffRival: 2,
+  /** when Lara is not on the ballot the term's record names her successor: each rival's tilt counts this many times (R5) */
+  successorTilt: 2,
   /** rival party popularity: points per unit of 'popularity.<party>', itself clamped to popularityMin..popularityMax */
   popularity: 1.5,
   popularityMin: -2,
@@ -103,6 +116,11 @@ export const ELECTION_TUNING = {
   /** per degree of submission to the great powers (see submission); enters Solano's tilt only, under its own cap */
   tiltForeign: 0.5,
   tiltForeignCap: 3,
+
+  // ---- nomination (term-nomination reads the party opinions; the gate itself, opinion.pm >= 0, is in the scene)
+  /** the Popular Movement's opinion (lasting) lost for each market measure enacted: the lower-and-simpler tax reform
+   *  (half when it passed with amendments), the line-item veto, the revenue-retention clause (R9) */
+  pmMarketOpinion: 2.5,
 
   /** compass drift per turn: fraction of the gap closed per CoL point gained (or lost) that turn */
   drift: 0.06,
@@ -256,7 +274,7 @@ function blend(a: Compass, b: Compass, share: number): Compass {
 
 /** Population-weighted approval gain over the term. */
 function nationalApprovalGain(state: GameState): number {
-  const regions = Object.values(state.regions);
+  const regions = domesticRegions(state);
   const pop = regions.reduce((sum, r) => sum + r.population, 0) || 1;
   return regions.reduce((sum, r) => sum + (r.approval - num(state.flags['baseline.approval.' + r.id] ?? r.approval)) * r.population, 0) / pop;
 }
@@ -264,7 +282,8 @@ function nationalApprovalGain(state: GameState): number {
 /** How the term went, nationally, for the rival tilt. */
 export function termRecord(state: GameState) {
   const f = state.flags;
-  const regions = Object.values(state.regions);
+  // the states still in Kunasai: a departed Tekoku is not part of the record the voters judge (R10)
+  const regions = domesticRegions(state);
   const pop = regions.reduce((sum, r) => sum + r.population, 0) || 1;
   const output = regions.reduce((sum, r) => sum + r.output, 0);
   const output0 = regions.reduce((sum, r) => sum + num(f['baseline.output.' + r.id] ?? r.output), 0) || 1;
@@ -351,7 +370,7 @@ export interface RegionScores { lara: number; lucas: number; solano: number }
 export interface StateBreakdown {
   region: string;
   lara: {
-    standing: { base: number; fit: number; candidacy: number };
+    standing: { base: number; fit: number; candidacy: number; home: number };
     local: { col: number; approval: number; local: number };
     national: { growth: number; coalition: number; national: number };
     liability: { scandal: number };
@@ -363,6 +382,29 @@ export interface StateBreakdown {
 
 const sumOf = (terms: Record<string, number>) => Object.values(terms).reduce((total, value) => total + value, 0);
 
+/** The change in a state's living conditions since the start of the term. */
+export function colGain(state: GameState, region: Region): number {
+  return region.col - num(state.flags['baseline.col.' + region.id] ?? region.col);
+}
+
+/** The living-conditions term. Where conditions fell and Lara said at her stop there what is still pending
+ *  (`campaign.honest.<region>`), the honest answer limits the damage (R8). */
+function livingConditionsTerm(state: GameState, region: Region, t: ElectionTuning): number {
+  const term = clamp(colGain(state, region) * t.col, -t.colCap, t.colCap);
+  return term < 0 && state.flags['campaign.honest.' + region.id] ? term * (1 - t.honestRelief) : term;
+}
+
+/**
+ * What a campaign stop can claim in each state, in words (R8): `record.col.<region>` = rose / flat / fell. The stops
+ * read it: "promise what is coming" lands only where conditions rose, and backfires elsewhere.
+ */
+export function campaignRecord(state: GameState, t: ElectionTuning = ELECTION_TUNING): void {
+  for (const region of domesticRegions(state)) {
+    const gain = colGain(state, region);
+    state.flags['record.col.' + region.id] = gain >= t.promiseCol ? 'rose' : gain < 0 ? 'fell' : 'flat';
+  }
+}
+
 /** The per-state breakdown by bucket: the one place where the score is written. */
 export function electionBreakdown(state: GameState, region: Region, t: ElectionTuning = ELECTION_TUNING): StateBreakdown {
   const f = state.flags;
@@ -373,7 +415,6 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
   // the PM (author, 2026-11-29), so she is judged halfway to the CP compass and pays the candidacy penalty for the lost base.
   const laraCompass = runsCv && state.actors.cv?.compass ? blend(state.compass, state.actors.cv.compass, t.cvBlend)
     : runsCp && state.actors.cp?.compass ? blend(state.compass, state.actors.cp.compass, t.cpBlend) : state.compass;
-  const colGain = region.col - num(f['baseline.col.' + region.id] ?? region.col);
   const approvalGain = region.approval - num(f['baseline.approval.' + region.id] ?? region.approval);
   const record = termRecord(state);
   const cvRelief = runsCv ? clamp(Math.max(0, record.col) * t.cvReliefCol + Math.max(0, nationalApprovalGain(state)) * t.cvReliefApproval, 0, t.cvReliefCap) : 0;
@@ -385,10 +426,13 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
       standing: {
         base: t.base + t.laraOffset,
         fit: fit(laraCompass),
-        candidacy: (t.candidacy[String(f.candidate ?? 'pm')] ?? 0) + cvRelief,
+        // the Capital Party ticket costs half when she earned its platform in office: its members chose her on her record
+        candidacy: (t.candidacy[String(f.candidate ?? 'pm')] ?? 0) * (runsCp && f.cp_nomination_platform ? t.cpPlatformShare : 1) + cvRelief,
+        // where she started: the states that were hers on inauguration day are still her base
+        home: t.home * (num(f['baseline.approval.' + region.id] ?? t.homeReference) - t.homeReference),
       },
       local: {
-        col: clamp(colGain * t.col, -t.colCap, t.colCap),
+        col: livingConditionsTerm(state, region, t),
         approval: clamp(approvalGain * t.approval, -t.approvalCap, t.approvalCap),
         local: localTerm(state, region.id, t),
       },
@@ -464,9 +508,22 @@ export function electionField(state: GameState): Candidate[] {
   return !standing ? ['lucas', 'solano'] : state.flags.candidate === 'cp' ? ['lara', 'solano'] : [...CANDIDATES];
 }
 
-/** Each candidate's score in a state for one count. */
-export function fieldScores(state: GameState, region: Region, _field: readonly Candidate[], opts: CountOptions = {}): RegionScores {
-  return regionScores(state, region, opts.t ?? ELECTION_TUNING, opts.omit);
+/**
+ * Each candidate's score in a state for one count. Two rules depend on who is in it:
+ * - a runoff against Lara: the surviving rival gains runoffRival in every state (R2);
+ * - Lara not on the ballot: each rival's tilt from the term's record counts successorTilt times, so the economy
+ *   (Lucas) or living conditions and submission (Solano) name the successor (R5).
+ */
+export function fieldScores(state: GameState, region: Region, field: readonly Candidate[], opts: CountOptions = {}): RegionScores {
+  const t = opts.t ?? ELECTION_TUNING;
+  const b = electionBreakdown(state, region, t);
+  const scores = scoresOf(b, t, opts.omit);
+  if (opts.runoff && field.includes('lara')) for (const rival of field) if (rival !== 'lara') scores[rival] += t.runoffRival;
+  if (!field.includes('lara') && !opts.omit?.includes('rivals')) {
+    scores.lucas += (t.successorTilt - 1) * (b.lucas.economy + b.lucas.arrears);
+    scores.solano += (t.successorTilt - 1) * (b.solano.social + (opts.omit?.includes('foreign') ? 0 : b.solano.foreign));
+  }
+  return scores;
 }
 
 /** One count over the states still in Kunasai. Each candidate's share in a state is score³ over the field's sum. */
@@ -484,7 +541,8 @@ export function countVotes(state: GameState, field: readonly Candidate[], opts: 
     if (byState) totals[leader] += 1;
   }
   if (!byState) for (const candidate of field) totals[candidate] = votes[candidate];
-  const order = [...field].sort((a, b) => totals[b] - totals[a]);
+  // a tie in what is counted (states) is broken by the population-weighted vote, never by the order of the names (R6)
+  const order = [...field].sort((a, b) => totals[b] - totals[a] || votes[b] - votes[a]);
   return { totals, votes, leaders, order };
 }
 

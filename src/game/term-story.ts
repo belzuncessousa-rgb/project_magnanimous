@@ -4,7 +4,7 @@ import { storyRoll } from '../core/rng';
 import { exportTurn } from './exports';
 import { growthTurn } from './growth';
 import { chargeProjectUpkeep } from './term';
-import { compassDrift } from './election';
+import { campaignRecord, compassDrift } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
 import type { Scene, Prose } from '../scene/types';
 
@@ -19,10 +19,14 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
-  if (state.chapter === 8 && state.turn === 1 && flags.term_districts === 'private' &&
+  // the Capital Party's platform, earned in office: a district settlement its members can cite (the private list or
+  // the published one), the state revenue rule and the veto on separable lines
+  if (state.chapter === 8 && state.turn === 1 && (flags.term_districts === 'private' || flags.term_districts === 'public') &&
       flags['constitution.finance'] === 'retention' && flags['constitution.veto'] === 'line_item') {
     flags.cp_nomination_platform = true;
   }
+  // what a campaign stop can claim in each state (read by the five term-campaign-<region> scenes)
+  if (state.chapter === 8) campaignRecord(state);
   if (flags.tekoku_heritage_due === state.turnIndex && !flags.tekoku_external_jurisdiction &&
       (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_delivered = flags.tekoku_heritage;
