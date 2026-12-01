@@ -4,9 +4,11 @@ import { chargeObligation } from '../../src/core/arrears';
 import { TUNING } from '../../src/core/tuning';
 import { debtInterestDue, debtService, formulaFC, interestRate, simulateTurn, stateCost, taxRevenue } from '../../src/core/turn';
 import { applyEffect } from '../../src/core/effects';
+import type { GameState } from '../../src/core/types';
+import { budgetTurn } from '../../src/game/politics';
 import { Game } from '../../src/game/game';
 import { GROWTH_TUNING, nationalGrowth } from '../../src/game/growth';
-import { recordTermDecision } from '../../src/game/term';
+import { chapterStartStaff, recordTermDecision } from '../../src/game/term';
 
 // Permanent checks for the economy rules of the author's direction D4 (docs/story/arcs/_MERGED-PROPOSAL.md) and of
 // economy-state.md / economy-market.md, in the order they were built. The shape they produce over a whole term is
@@ -195,5 +197,68 @@ describe('A clean ledger earns a lower rate', () => {
     expect(state.flags.clean_ledger_rate).toBe(false);
     expect(interestRate(state)).toBe(TUNING.debt.interestRatePerTurn);
     expect(state.flags.clean_ledger_turns).toBe(0);
+  });
+});
+
+describe('Cutting the quiet ministries costs something a person can name (budget rule R7, provisional)', () => {
+  /** twelve turns with one department at a tier and the others on their inherited totals */
+  const after = (ministry: string, tier: 'cut' | 'low' | 'regular') => {
+    const { state } = Game.newGame(content);
+    state.flags['growth.paused'] = true;
+    state.flags.first_budget_signed = true;
+    for (const m of content.ministries) state.flags['budget.' + m.id] = m.id === ministry ? tier : 'low';
+    state.resources.FC = 5000;
+    for (let turn = 0; turn < 12; turn++) { simulateTurn(state); budgetTurn(state, content.ministries, true); }
+    return state;
+  };
+  const stability = (state: GameState, ids: string[]) => ids.reduce((sum, id) => sum + state.regions[id]!.stability, 0);
+
+  it('Defense: order in the garrison and border states, and the forces\' opinion', () => {
+    const cut = after('defense', 'cut'), low = after('defense', 'low'), regular = after('defense', 'regular');
+    expect(stability(cut, ['ibira', 'tekoku'])).toBeLessThan(stability(low, ['ibira', 'tekoku']) - 1);
+    expect(stability(regular, ['ibira', 'tekoku'])).toBeGreaterThan(stability(low, ['ibira', 'tekoku']) + 0.3);
+    expect(cut.actors.armed_forces!.loyalty).toBeLessThan(low.actors.armed_forces!.loyalty - 1);
+    expect(regular.actors.armed_forces!.loyalty).toBeGreaterThan(low.actors.armed_forces!.loyalty + 0.3);
+  });
+
+  it('Justice: the cartels\' capacity and order where they operate', () => {
+    const cut = after('justice', 'cut'), low = after('justice', 'low'), regular = after('justice', 'regular');
+    expect(cut.actors.cartels!.capacity).toBeGreaterThan(low.actors.cartels!.capacity + 2);
+    expect(regular.actors.cartels!.capacity).toBeLessThan(low.actors.cartels!.capacity - 1);
+    expect(stability(cut, ['ibira', 'ibicui'])).toBeLessThan(stability(low, ['ibira', 'ibicui']) - 0.5);
+  });
+
+  it('Intelligence: the cartels unwatched and the service worn down', () => {
+    const cut = after('intelligence', 'cut'), low = after('intelligence', 'low'), regular = after('intelligence', 'regular');
+    expect(cut.actors.cartels!.capacity).toBeGreaterThan(low.actors.cartels!.capacity + 1);
+    expect(regular.actors.cartels!.capacity).toBeLessThan(low.actors.cartels!.capacity - 0.5);
+    expect(cut.actors.kesht!.capacity).toBeLessThan(low.actors.kesht!.capacity - 5);
+    expect(cut.flags.intelligence_cut).toBe(true);
+  });
+
+  it('Chief of Staff: one IPI lost at each chapter start and the coalition benches unmanaged', () => {
+    const cut = after('chief_of_staff', 'cut'), low = after('chief_of_staff', 'low');
+    expect(cut.actors.pm!.loyalty).toBeLessThan(low.actors.pm!.loyalty - 0.3);
+    expect(cut.actors.opp!.loyalty).toBeLessThan(low.actors.opp!.loyalty - 0.3);
+    const { state } = Game.newGame(content);
+    state.chapter = 3; state.turn = 1;
+    Object.assign(state.flags, { first_budget_signed: true, 'budget.chief_of_staff': 'cut' });
+    state.resources.IPI = 3;
+    chapterStartStaff(state);
+    chapterStartStaff(state);
+    expect(state.resources.IPI).toBe(3 - TUNING.budget.chiefOfStaffCutIPI);
+    // never below the floor of the resource
+    state.chapter = 4;
+    state.resources.IPI = TUNING.resources.IPI.min;
+    chapterStartStaff(state);
+    expect(state.resources.IPI).toBe(TUNING.resources.IPI.min);
+  });
+
+  it('the inherited totals cost nothing new', () => {
+    const { state } = Game.newGame(content);
+    const before = { cartels: state.actors.cartels!.capacity, forces: state.actors.armed_forces!.loyalty };
+    const low = after('defense', 'low');
+    expect(low.actors.cartels!.capacity).toBeCloseTo(before.cartels);
+    expect(low.actors.armed_forces!.loyalty).toBeCloseTo(before.forces);
   });
 });

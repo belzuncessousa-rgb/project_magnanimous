@@ -122,6 +122,8 @@ export const TUNING = {
     taxCredit: { 1: 6, 2: -4, 3: 3 } as Record<number, number>,
     /** IPI added at the start of each chapter while the Chief of Staff total is increased */
     chiefOfStaffIPI: 1,
+    /** IPI lost at the start of each chapter while the Chief of Staff total is cut (budget rule R7, provisional) */
+    chiefOfStaffCutIPI: 1,
     /** one-time cost (bn) of starting a ministry programme, charged when the instruction is given (R4; tune 3.0 to 6.0) */
     programmeStartCost: 5,
   },

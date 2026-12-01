@@ -302,14 +302,17 @@ export function recordTermDecision(state: GameState, id: string): void {
   }
 }
 
-/** Chief of Staff at an increased total: one more IPI at the start of each chapter (budget dossier R7, Chief of Staff
- *  line only), once per chapter. Called at the start of every turn. */
+/** Chief of Staff (budget dossier R7), once per chapter, called at the start of every turn: an increased total gives
+ *  one more IPI at the start of each chapter; a cut total takes one (never below the resource's floor). */
 export function chapterStartStaff(state: GameState): void {
   const flags = state.flags;
   if (state.turn !== 1 || flags.staff_ipi_chapter === state.chapter) return;
-  if (!flags.first_budget_signed || !['regular', 'high'].includes(String(flags['budget.chief_of_staff']))) return;
+  if (!flags.first_budget_signed) return;
+  const tier = String(flags['budget.chief_of_staff']);
+  const delta = ['regular', 'high'].includes(tier) ? TUNING.budget.chiefOfStaffIPI : tier === 'cut' ? -TUNING.budget.chiefOfStaffCutIPI : 0;
+  if (!delta) return;
   flags.staff_ipi_chapter = state.chapter;
-  state.resources.IPI = Math.min(TUNING.resources.IPI.max * 2, state.resources.IPI + TUNING.budget.chiefOfStaffIPI);
+  state.resources.IPI = Math.max(Math.min(state.resources.IPI, TUNING.resources.IPI.min), Math.min(TUNING.resources.IPI.max * 2, state.resources.IPI + delta));
 }
 
 /** The seat schedule Lessa's motion enacts (term_lessa and term_lessa_return): seats by each state's output. */
