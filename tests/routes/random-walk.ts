@@ -14,7 +14,8 @@ export function randomWalk(seed: number, untilChapter: number, setup?: (game: Ga
   const game = Game.newGame(content);
   setup?.(game);
   let k = seed * 7919 + 13;
-  const pick = (n: number) => (k = (k * 1103515245 + 12345) % 2147483648) % n;
+  // the high bits of the generator: its low bits repeat with a short period and would never draw some options
+  const pick = (n: number) => Math.floor(((k = (k * 1103515245 + 12345) % 2147483648) / 2147483648) * n);
   const played = new Set<string>();
   const trail = new Set<string>();
   const warnings: string[] = [];
