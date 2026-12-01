@@ -295,7 +295,11 @@ describe('Chapter 5: the calendar', () => {
     // a crisis that fires at the end of 5.3 plays at 6.1, after these walks stop: it counts when its meter fired
     // (one crisis a turn; the scene itself is played case by case above)
     const fired = new Set(allWalks().flatMap(walk => content.crises.filter(c => walk.game.state.crisis[c.id]?.fired).map(c => c.scene)));
-    for (const id of Object.values(SKELETONS).flat()) expect(played.has(id) || (SKELETONS.crises!.includes(id) && fired.has(id)), id).toBe(true);
+    // the rally is the exception since the balance pass (2 December): without the double count of creditors and
+    // security cooperation its meter no longer crosses by 5.3 on these eighteen walks. Whole terms reach it
+    // (tests/routes/crisis-neglect.test.ts: Solano never met, by 5.1 to 6.2; submissive to Zharan, at 5.3) and the
+    // route below plays the scene
+    for (const id of Object.values(SKELETONS).flat()) if (id !== 'term-nf-rally') expect(played.has(id) || (SKELETONS.crises!.includes(id) && fired.has(id)), id).toBe(true);
   }, 300_000);
 
   it('offers three to six interactions in every turn of the chapter and requires at least one', () => {
@@ -470,10 +474,11 @@ describe('The crises of chapter 5', () => {
     expect(meter(nothing, 'nf_mobilization')).toBeLessThan(threshold('nf_mobilization'));
     const retention = at(5, 1, { flags: { ...base, 'constitution.finance': 'retention' } });
     expect(meter(retention, 'nf_mobilization')).toBeLessThan(meter(nothing, 'nf_mobilization') - 4.9);
-    const aggrieved = at(5, 1, { flags: { ...base, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true } });
+    // a creditor and the sale list are two more degrees of the same sum (submissionParts): they no longer count twice
+    const aggrieved = at(5, 1, { flags: { ...base, submission_degree: 5, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true } });
     expect(meter(aggrieved, 'nf_mobilization')).toBeGreaterThanOrEqual(threshold('nf_mobilization'));
     // the same grievances with a pact, or with the hub built in Tekoku, stay under
-    expect(meter(at(5, 1, { flags: { ...base, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true, nf_pact: 'tekoku' } }), 'nf_mobilization')).toBeLessThan(threshold('nf_mobilization'));
+    expect(meter(at(5, 1, { flags: { ...base, submission_degree: 5, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true, nf_pact: 'tekoku' } }), 'nf_mobilization')).toBeLessThan(threshold('nf_mobilization'));
     // the rally opens Tekoku's petition without any seat impasse
     const game = at(5, 2, { flags: { crisis_nf_mobilization: true }, setup: g => { g.state.regions.tekoku!.approval = 15; } });
     expect(game.isAvailable(game.scene('region-tekoku-representation-petition')!)).toBe(true);

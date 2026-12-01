@@ -1,0 +1,84 @@
+// The thresholds one writer set and only fixtures tested, on whole terms through the real calendar (balance pass,
+// 2 December 2026): the cartels' order (4), the brain drain (6.5), the Tarev border (4.8), the Senate's delegation
+// (0.65) and the open war. Each should be avoidable by an attentive government and reachable by a neglectful one.
+// Measured, as fractions of each threshold (peak over the term):
+//   attentive middle       cartels' order 0.10, brain drain 0.79, Tarev border 0.20, delegation 0.00; no crisis
+//   ignore everything      cartels' order 1.67 (fires 5.1), brain drain 1.54 (fires 7.3), Tarev border 1.54 (over from
+//                          6.3; it never gets its turn: five late crises come first), delegation 0.31
+//   the river never visited, everything else attended to: the Tarev border closes at 6.3, warned at 5.3 and 6.1
+//   open war, the army upriver: fires 5.1, won at the start of 7.1 (four war turns on this route), and the
+//                          border closes during it (6.2) unless a joint patrol was agreed; with police and courts the
+//                          war is won only at 8.3
+// Not reachable by neglect: the delegation. Its terms are a reduced budget, an open strike, the impasse and hostile
+// benches; a government that ignores everything keeps an unchanged ceiling and friendly benches and holds one term of
+// the three it takes. A hostile term does reach it (random walk, seed 210). Reported to the author, not retuned.
+import { describe, expect, it } from 'vitest';
+import { attentiveMiddle, crisisLog, ignoreEverything, type CrisisLog } from './crisis-log';
+import { content } from './harness';
+import { randomWalk } from './random-walk';
+import { crisisPressure } from '../../src/core/crisis';
+import { Game } from '../../src/game/game';
+
+const peak = (log: CrisisLog, id: string) => Math.max(0, ...Object.values(log.meters[id] ?? {}));
+const war = (border: RegExp, response = /send the army upriver/i) => {
+  const base = attentiveMiddle();
+  return { ...base, picks: { ...base.picks, 'p1-blue-room': [/make it public that we are/i], 'p2-kesht': [/arrest all three\. publicly/i],
+    'term-cartel-truce': [/move now, in ibira/i], 'term-cartel-war': [response], 'term-dry-river': [border], 'region-ibira-landing': [border] } };
+};
+const TURN_8_1 = 22;
+
+describe('Crisis thresholds on whole terms', () => {
+  it('an attentive government stays well under each; one that ignores everything crosses the cartels, the graduates and the river', () => {
+    const attentive = crisisLog(attentiveMiddle()), ignored = crisisLog(ignoreEverything());
+    expect(peak(attentive, 'cartel_dominance')).toBeLessThan(0.5);
+    expect(peak(attentive, 'tarev_border')).toBeLessThan(0.5);
+    expect(peak(attentive, 'brain_drain')).toBeLessThan(0.9);
+    expect(peak(attentive, 'legitimacy')).toBe(0);
+    for (const id of ['cartel_dominance', 'brain_drain', 'tarev_border']) expect(peak(ignored, id), id).toBeGreaterThanOrEqual(1);
+    expect(ignored.met.map(m => m.id)).toEqual(expect.arrayContaining(['cartel_dominance', 'brain_drain']));
+    // the delegation is earned by hostility, not by neglect (see the header)
+    expect(peak(ignored, 'legitimacy')).toBeLessThan(1);
+  }, 120_000);
+
+  it('the river left to itself closes the Tarev border, warned first, on an otherwise attentive term', () => {
+    const log = crisisLog({ ...attentiveMiddle(), skip: ['term-dry-river', 'region-ibira-landing', 'power-pryce-return', 'power-sadrah-port'] });
+    const closure = log.met.find(m => m.id === 'tarev_border');
+    expect(closure).toBeDefined();
+    expect(closure!.warned.length).toBeGreaterThan(0);
+    expect(log.met).toHaveLength(1);
+  }, 120_000);
+
+  it('the open war with the army is won before 8.1, and the border closes during it unless a joint patrol was agreed', () => {
+    for (const border of [/the border stays as it is/i, /follow them across the river/i]) {
+      const log = crisisLog(war(border));
+      const f = log.trace.game.state.flags;
+      expect(f.cartel_war).toBe('won');
+      expect(Number(f.cartel_war_won_turn)).toBeLessThan(TURN_8_1);
+      const closure = log.met.find(m => m.id === 'tarev_border');
+      expect(closure, String(border)).toBeDefined();
+      expect(closure!.turnIndex).toBeGreaterThanOrEqual(Number(f.cartel_war_turn) - 1);
+      expect(closure!.turnIndex).toBeLessThanOrEqual(Number(f.cartel_war_won_turn));
+    }
+    const joint = crisisLog(war(/propose a joint river patrol/i));
+    expect(joint.trace.game.state.flags.cartel_war).toBe('won');
+    expect(joint.met.map(m => m.id)).not.toContain('tarev_border');
+    expect(peak(joint, 'tarev_border')).toBeGreaterThan(0.6);
+    // police and courts: the war lasts to the end of the term
+    const police = crisisLog(war(/propose a joint river patrol/i, /police and courts/i));
+    expect(Number(police.trace.game.state.flags.cartel_war_won_turn ?? 99)).toBeGreaterThanOrEqual(TURN_8_1);
+  }, 240_000);
+
+  it('the Senate delegation is reached by a hostile term (random walk, seed 210)', () => {
+    const walk = randomWalk(210, 8);
+    expect(walk.game.state.flags.crisis_legitimacy).toBe(true);
+    expect(walk.played.has('term-senate-delegation')).toBe(true);
+  }, 120_000);
+
+  it('the inquiry into the dumping claim takes half a point off the brain drain', () => {
+    const def = content.crises.find(c => c.id === 'brain_drain')!;
+    const game = Game.newGame(content);
+    const before = crisisPressure(game.state, def);
+    game.state.flags.strawberry_trade_review = true;
+    expect(crisisPressure(game.state, def)).toBeCloseTo(before - 0.5, 6);
+  });
+});
