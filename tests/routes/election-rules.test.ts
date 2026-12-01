@@ -3,7 +3,7 @@ import { content, runRoute } from './harness';
 import { Game } from '../../src/game/game';
 import {
   ELECTION_TUNING as T, campaignRecord, candidateName, movementGrievance, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
-  defiance, electionRead, fieldScores, regionScores, rivalTilt, submission, submissionParts, termRecord, thirdCandidate,
+  defiance, electionRead, stateReason, fieldScores, regionScores, rivalTilt, submission, submissionParts, termRecord, thirdCandidate,
 } from '../../src/game/election';
 import { alignmentPenalty } from '../../src/core/alignment';
 import { marketMeasure, resolveElection, resolveRunoff } from '../../src/game/term';
@@ -419,5 +419,24 @@ describe('Review round 2: the foreign record (D7, M20) and the read of the secon
     electionRead(state);
     const sunk = decideElection(state);
     if (!sunk.runoff || !sunk.qualifiers!.includes('lara')) expect(state.flags['record.runoff_read']).toBeUndefined();
+  });
+});
+
+describe('Review round 2: a lost state has a reason the scenes can say (T29)', () => {
+  it('on another party\'s ticket the part of the fit that ticket changed is named `ticket`, and the count scenes have a line for every losing reason', () => {
+    const cp = fresh({ candidate: 'cp' }).state;
+    // Mognagna and Tapira are where the Capital Party's programme costs her most
+    const b = electionBreakdown(cp, cp.regions.mognagna!);
+    expect(b.lara.standing.ticket).toBeLessThan(-2);
+    const flat = { ...b, lara: { ...b.lara, standing: { ...b.lara.standing, fit: b.lucas.fit, home: 0 }, local: { col: 0, approval: 0, local: 0 }, national: { growth: 0, coalition: 0, national: 0 } }, lucas: { ...b.lucas, grievance: 0 } };
+    expect(stateReason(flat, 'lucas', false)).toBe('ticket');
+    // the same breakdown on the Movement's ticket never names it
+    const pm = electionBreakdown(fresh({ candidate: 'pm' }).state, cp.regions.mognagna!);
+    expect(pm.lara.standing.ticket).toBe(0);
+    for (const scene of ['term-election', 'term-runoff']) {
+      const text = JSON.stringify(content.scenes.find(row => row.id === scene));
+      for (const line of [/did not see itself in it/, /was never ours/, /Where living conditions fell/, /did not follow you to the Capital Party/, /did not follow you to the Vanguard/])
+        expect(text, scene).toMatch(line);
+    }
   });
 });

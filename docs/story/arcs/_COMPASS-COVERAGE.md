@@ -15,8 +15,8 @@ Last regenerated at the end of the skeleton pass, with all eight chapters writte
 | 5 | 0 / 7 | 5 / 1 | 4 / 6 | 3 / 0 | 2 / 3 | 1 / 2 | 9 |
 | 6 | 14 / 19 | 7 / 4 | 4 / 3 | 7 / 3 | 1 / 2 | 3 / 2 | 16 |
 | 7 | 0 / 3 | 4 / 0 | 2 / 1 | 1 / 0 | 0 / 0 | 1 / 1 | 5 |
-| 8 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 |
-| **Total** | 27 / 53 | 29 / 17 | 31 / 32 | 33 / 17 | 24 / 22 | 15 / 11 | 86 |
+| 8 | 0 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1 |
+| **Total** | 27 / 54 | 29 / 17 | 31 / 32 | 33 / 17 | 24 / 22 | 15 / 11 | 87 |
 <!-- table:end -->
 
 ## Reading the table at the end of the pass
