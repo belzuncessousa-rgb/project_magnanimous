@@ -399,7 +399,8 @@ describe('The crises of chapter 5', () => {
   });
 
   it('cartel dominance: easing off and leaving the informants alone brings the calm of Porto Jari; accepting it starts the package', () => {
-    const { game, steps } = runRoute({ until: 6.3, picks: { 'p1-blue-room': [/reduce the pressure/i], 'p2-kesht': [/do nothing/i], 'term-cartel-dominance': [/leave it as it is/i] } });
+    const { game, steps } = runRoute({ until: 6.3, picks: { 'p1-blue-room': [/reduce the pressure/i], 'p2-kesht': [/do nothing/i], 'term-cartel-truce': [/here is the government's line/i, /keep it quiet/i], 'term-cartel-dominance': [/leave it as it is/i] } });
+    // (the security cabinet of 3.3 is answered in the same spirit: its default, "keep building the cases", would retract the calm)
     const f = game.state.flags;
     expect(fired(game, 'cartel_dominance')).toBe(true);
     expect(steps.find(s => s.scene === 'term-cartel-dominance')?.at).toBe('5.2');
@@ -468,9 +469,14 @@ describe('The crises of chapter 5', () => {
   });
 
   it('the National Front: a president who refused Solano, sold to the Fund\'s list and took a foreign creditor is answered in the square', () => {
-    const { game, steps } = runRoute({ until: 6.1, picks: { 'term-debt': [/draw on the fund offer/i], 'term-debt-second': [/roll the fund's loan over/i, /renew it, without new money/i], 'term-nf-rally': [/go up there/i] },
+    const { game, steps } = runRoute({ until: 6.1, picks: { 'term-debt': [/draw on the fund offer/i], 'term-debt-second': [/roll the fund's loan over/i, /renew it, without new money/i], 'term-nf-rally': [/go up there/i],
+      // the refusal is given to Solano in person at 3.2 (`party-nf-solano`), not set from outside
+      'party-nf-solano': [/you'll have my answer/i, /i'll be plain/i],
+      // and nothing was traded with Pryce at 4.2 for the Fund's vote: she tells him Kunasai is a partner and signs
+      'power-pryce-return': [/tell your congress that kunasai is a partner/i] },
       debt: { policy: 2, amount: 40 },
-      setup: g => { const original = g.completeScene.bind(g); g.completeScene = (id: string, next?: string) => { original(id, next); if (id === 'term-results') Object.assign(g.state.flags, { nf_channel: 'refused', veldra_name_effective: true }); }; } });
+      setup: g => { const original = g.completeScene.bind(g); g.completeScene = (id: string, next?: string) => { original(id, next); if (id === 'term-results') Object.assign(g.state.flags, { veldra_name_effective: true }); }; } });
+    expect(game.state.flags.nf_channel).toBe('refused');
     expect(game.state.flags.fund_privatisation).toBe(true);
     expect(fired(game, 'nf_mobilization')).toBe(true);
     expect(steps.some(s => s.scene === 'term-nf-rally')).toBe(true);
@@ -508,11 +514,14 @@ describe('The crises of chapter 5', () => {
     expect(meter(grow({ 'vote.church_donations': 'passed', holy_visit: 'state' }, 3), 'faith_unrest')).toBeGreaterThanOrEqual(threshold('faith_unrest'));
   });
 
-  it('faith unrest: a president who cuts Education and ignores the churches meets the vigil in chapter 6', () => {
-    const { game, steps } = runRoute({ until: 7.1, budget: { first: { education: 'cut' } }, picks: { 'term-crisis-vigil': [/bring pastor muul up/i] } });
+  it('faith unrest: a president who cuts Education and ignores the churches meets the vigil, after the firm\'s notice the same cut brings', () => {
+    // the same cut fills the brain-drain meter (chapter 6 of the term), which is fuller against its threshold and takes
+    // the 6.2 turn end; the queue fires one crisis a turn with a quiet turn between, so the vigil follows in chapter 7
+    const { game, steps } = runRoute({ until: 7.3, budget: { first: { education: 'cut' } }, picks: { 'term-crisis-vigil': [/bring pastor muul up/i] } });
     expect(fired(game, 'faith_unrest')).toBe(true);
+    expect(fired(game, 'brain_drain')).toBe(true);
     const vigil = steps.find(s => s.scene === 'term-crisis-vigil');
-    expect(vigil?.at.startsWith('6.')).toBe(true);
+    expect(vigil?.at).toMatch(/^[67]\./);
     expect(game.state.flags.muul_bridge).toBe(true);
     expect(game.state.flags.fff_baal_hostile).toBe(true);
   }, 60_000);
