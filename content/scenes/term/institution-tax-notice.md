@@ -21,15 +21,15 @@ A clerk at the revenue office has put two sample forms on the counter. She helps
 
 > `[if: flag.tax_reformed == 3]` **Revenue Clerk:** "The people who received a notice want to know where to bring the supporting records."
 
-⚙️ The balance in money (Claude, skeleton; budget dossier 7b-6). One Fontes line per reform and per result (passed whole, or passed with amendments at half the rates). Must convey: what the law changes in the Treasury's income each turn, that new revenue does nothing until it is allocated, that a shortfall goes on the overdue list from this month, and how much room the mid-term green case gains or loses (the engine's tax credit: 6.0 / 3.0 / -4.0 a turn, halved when amended). The revenue figures were measured on the quiet line at 4.3 with the D4 rates (+2 points; -2 points and -1 on trade; +1 point): income after interest 39.3 before the reform, 8.6 after the whole tax cut, 25.5 after the amended one; recompute them whenever the rates or the growth engine move. Tone: Fontes, figures first.
+⚙️ The balance in money (Claude, skeleton; budget dossier 7b-6). One Fontes line per reform and per result (passed whole, or passed with amendments at half the rates). Must convey: what the law changes in the Treasury's income each turn, that new revenue does nothing until it is allocated, that a shortfall goes on the overdue list from this month, and how much room the mid-term green case gains or loses (the engine's tax credit: 8.0 / 3.0 / -4.0 a turn, halved when amended). The revenue figures were measured on the quiet line at 4.3 with the D4 rates (+2 points; -2 points and -1 on trade; +1 point): income after interest 39.5 before the reform, 8.8 after the whole tax cut, 25.7 after the amended one; recompute them whenever the rates or the growth engine move. Tone: Fontes, figures first.
 
-> `[if: flag.tax_reformed == 1 && flag.vote.tax_reform == 'passed']` **Alexander Fontes:** "The new schedule brings in about 26.0 more each turn. It does nothing until it is allocated. The mid-term case will show 6.0 a turn of new room."
+> `[if: flag.tax_reformed == 1 && flag.vote.tax_reform == 'passed']` **Alexander Fontes:** "The new schedule brings in about 25.0 more each turn. It does nothing until it is allocated. The mid-term case will show 8.0 a turn of new room."
 
-> `[if: flag.tax_reformed == 1 && flag.vote.tax_reform != 'passed']` **Alexander Fontes:** "The amended schedule brings in about 12.0 more each turn. It does nothing until it is allocated. The mid-term case will show 3.0 a turn of new room."
+> `[if: flag.tax_reformed == 1 && flag.vote.tax_reform != 'passed']` **Alexander Fontes:** "The amended schedule brings in about 12.0 more each turn. It does nothing until it is allocated. The mid-term case will show 4.0 a turn of new room."
 
 > `[if: flag.tax_reformed == 2 && flag.vote.tax_reform == 'passed']` **Alexander Fontes:** "From this month revenue falls by about 28.0 a turn. After interest that leaves about 9.0 a turn for departments that cost 23.0 today. What we cannot pay goes on the overdue list, and the mid-term case loses 4.0 a turn of room."
 
-> `[if: flag.tax_reformed == 2 && flag.vote.tax_reform != 'passed']` **Alexander Fontes:** "The smaller cut costs about 12.0 a turn. After interest that leaves about 25.0 a turn for the departments. Anything they are owed above that goes on the overdue list, and the mid-term case loses 2.0 a turn of room."
+> `[if: flag.tax_reformed == 2 && flag.vote.tax_reform != 'passed']` **Alexander Fontes:** "The smaller cut costs about 12.0 a turn. After interest that leaves about 26.0 a turn for the departments. Anything they are owed above that goes on the overdue list, and the mid-term case loses 2.0 a turn of room."
 
 > `[if: flag.tax_reformed == 3 && flag.vote.tax_reform == 'passed']` **Alexander Fontes:** "Closing the loopholes brings in about 14.0 more each turn. It does nothing until it is allocated. The mid-term case will show 3.0 a turn of new room."
 
@@ -46,11 +46,11 @@ A clerk at the revenue office has put two sample forms on the counter. She helps
 
 `[if: flag.tax_reformed != 2]` `→ END`
 
-⚙️ The gap face: the lean-state choice (Claude, skeleton; author's direction D4, economy-market T3 and its review D-b). Only after the lower-and-simpler reform. Must convey: the cut costs revenue now and the economy pays it back over several turns, not at once; until then something has to give. Fontes offers a smaller state: fewer contracts and unfilled posts, for the rest of the term (engine: `flag.lean_state` takes TUNING.resources.leanStateSaving, 4%, off the cost of the state every turn, about 14.0 a turn at this date; recompute the figure at the balance pass). Its price is said plainly and falls on the states that live on federal payrolls (Mognagna, Ibira) and on the unions. The alternative is to keep the state as it is and carry the gap with the balance, a cut department or the overdue list. Compass: lean state is ECON toward the market and STRUCT toward a smaller centre. Tone: Fontes, figures first; no one argues.
+⚙️ The gap face: the lean-state choice (Claude, skeleton; author's direction D4, economy-market T3 and its review D-b). Only after the lower-and-simpler reform. Must convey: the cut costs revenue now and the economy pays it back over several turns, not at once; until then something has to give. Fontes offers a smaller state: fewer contracts and unfilled posts, for the rest of the term (engine: `flag.lean_state` takes TUNING.resources.leanStateSaving, 6%, off the cost of the state every turn, about 22.0 a turn at this date; recompute the figure at the balance pass). Its price is said plainly and falls on the states that live on federal payrolls (Mognagna, Ibira) and on the unions. The alternative is to keep the state as it is and carry the gap with the balance, a cut department or the overdue list. Compass: lean state is ECON toward the market and STRUCT toward a smaller centre. Tone: Fontes, figures first; no one argues.
 
 > **Alexander Fontes:** "The cut costs us revenue now. The economy pays it back over several turns, if it pays it back. Until then the gap is ours."
 
-> **Alexander Fontes:** "There is one more line I can move. Procurement and payroll. Fewer contracts, and posts left unfilled as people retire. It saves about 14.0 a turn for the rest of the term."
+> **Alexander Fontes:** "There is one more line I can move. Procurement and payroll. Fewer contracts, and posts left unfilled as people retire. It saves about 22.0 a turn for the rest of the term."
 
 > **Alexander Fontes:** "Mognagna and Ibira live on those payrolls more than the other states. The unions will say so before I finish this sentence."
 

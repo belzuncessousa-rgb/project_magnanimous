@@ -372,13 +372,14 @@ describe('Expanded Health and Education totals (R2)', () => {
     const tier = (id: string) => content.ministries.find(m => m.id === id)!.tiers.high;
     expect(tier('health')?.fc).toBe(12);
     expect(tier('education')?.fc).toBe(9);
-    expect(GROWTH_TUNING.health.high).toBe(0.15);
-    expect(GROWTH_TUNING.education.high).toBe(0.2);
+    // D4: the expanded totals buy living conditions, not the same growth, so their growth terms are small
+    expect(GROWTH_TUNING.health.high).toBe(0.08);
+    expect(GROWTH_TUNING.education.high).toBe(0.1);
     const { state } = Game.newGame(content);
     const base = nationalGrowth(state).rate;
     state.flags['budget.health'] = 'high';
     state.flags['budget.education'] = 'high';
-    expect(nationalGrowth(state).rate).toBeCloseTo(base + 0.35);
+    expect(nationalGrowth(state).rate).toBeCloseTo(base + 0.18);
   });
 
   it('an expanded Health total starts both programmes in one sitting', () => {
@@ -431,7 +432,7 @@ describe('The windows respect the Senate ceiling (R5)', () => {
   });
 
   it.each([
-    ['progressive, passed', /higher taxes on high incomes/i, { opp: 'high' }, 1, 6],
+    ['progressive, passed', /higher taxes on high incomes/i, { opp: 'high' }, 1, 8],
     ['loopholes, passed', /close the loopholes/i, { opp: 'high' }, 3, 3],
     ['lower and simpler, passed', /lower and simpler taxes/i, { opp: 'high' }, 2, -4],
   ] as const)('the tax reform writes credit: %s', (_name, direction, deals, kind, credit) => {
@@ -464,8 +465,8 @@ describe('The windows respect the Senate ceiling (R5)', () => {
     Object.assign(amended.flags, { tax_reformed: 1, 'vote.tax_reform': 'watered', budget_credit: 2 });
     recordTermDecision(amended, 'p3-tax-reform');
     recordTermDecision(amended, 'p3-tax-reform');
-    expect(amended.flags.tax_credit).toBe(3);
-    expect(amended.flags.budget_credit).toBe(5);
+    expect(amended.flags.tax_credit).toBe(4);
+    expect(amended.flags.budget_credit).toBe(6);
   });
 });
 
@@ -608,7 +609,7 @@ describe('Rooms and balances are said in money', () => {
   });
 
   it.each([
-    [/higher taxes on high incomes/i, /26\.0 more each turn.*6\.0 a turn of new room/],
+    [/higher taxes on high incomes/i, /25\.0 more each turn.*8\.0 a turn of new room/],
     [/lower and simpler taxes/i, /28\.0 a turn.*overdue list.*loses 4\.0/],
     [/close the loopholes/i, /14\.0 more each turn.*3\.0 a turn of new room/],
   ])('the tax notice gives the balance in money (%s)', (direction, line) => {

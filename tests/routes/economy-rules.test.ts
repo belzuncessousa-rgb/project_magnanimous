@@ -40,16 +40,19 @@ describe('Business confidence is structure (economy-state T1)', () => {
     expect(statist.state.actors.unions!.loyalty).toBeGreaterThan(market.state.actors.unions!.loyalty);
   });
 
-  it('growth has a confidence part: business opinion against its value at the start of the term, capped', () => {
+  it('growth has a confidence part: business opinion against its value at the start of the term, beyond a tolerance, capped', () => {
     const { state } = Game.newGame(content);
-    const business = state.actors.business!;
+    const business = state.actors.business!, G = GROWTH_TUNING;
     expect(nationalGrowth(state).parts.confidence).toBe(0);
     const base = nationalGrowth(state).rate;
-    business.loyalty -= 3;
-    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(-3 * GROWTH_TUNING.confidence);
-    expect(nationalGrowth(state).rate).toBeCloseTo(base - 3 * GROWTH_TUNING.confidence);
-    business.loyalty += 5;
-    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(2 * GROWTH_TUNING.confidence);
+    // a small change of mood costs nothing
+    business.loyalty -= G.confidenceTolerance;
+    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(0);
+    business.loyalty -= 2;
+    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(-2 * G.confidence);
+    expect(nationalGrowth(state).rate).toBeCloseTo(base - 2 * G.confidence);
+    business.loyalty += 2 * G.confidenceTolerance + 4;
+    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(2 * G.confidence);
     business.loyalty = 10;
     expect(nationalGrowth(state).parts.confidence).toBeCloseTo(GROWTH_TUNING.confidenceCap);
     business.loyalty = -10;
@@ -133,8 +136,8 @@ describe('The lean state is an engine lever', () => {
     state.flags.lean_state = true;
     expect(stateCost(state)).toBeCloseTo(cost * (1 - TUNING.resources.leanStateSaving));
     expect(formulaFC(state)).toBeCloseTo(income + cost * TUNING.resources.leanStateSaving);
-    expect(cost * TUNING.resources.leanStateSaving).toBeGreaterThan(8);
-    expect(cost * TUNING.resources.leanStateSaving).toBeLessThan(20);
+    expect(cost * TUNING.resources.leanStateSaving).toBeGreaterThan(12);
+    expect(cost * TUNING.resources.leanStateSaving).toBeLessThan(30);
   });
 
   const taxNotice = (direction: RegExp, choice: RegExp) => runRoute({

@@ -76,7 +76,7 @@ export const TUNING = {
     costElasticity: 1,
     /** the lean-state choice (flag `lean_state`, the gap face of institution-tax-notice): a lasting cut of this share
      *  of the cost of the state (procurement and payroll), for the rest of the term (economy-market T3) */
-    leanStateSaving: 0.04,
+    leanStateSaving: 0.06,
     /** inherited debt interest as a share of the initial tax revenue (DECISIONS: ≈ 11%) */
     debtInterestShare: 0.11,
     /** treasury cash at inauguration, bn */
@@ -119,7 +119,7 @@ export const TUNING = {
     windowHeadroom: 5,
     /** per turn, written to budget_credit when the tax reform is enacted, by `tax_reformed`
      *  (1 progressive, 2 lower and simpler, 3 loopholes); halved when it passed with amendments */
-    taxCredit: { 1: 6, 2: -4, 3: 3 } as Record<number, number>,
+    taxCredit: { 1: 8, 2: -4, 3: 3 } as Record<number, number>,
     /** IPI added at the start of each chapter while the Chief of Staff total is increased */
     chiefOfStaffIPI: 1,
     /** IPI lost at the start of each chapter while the Chief of Staff total is cut (budget rule R7, provisional) */
