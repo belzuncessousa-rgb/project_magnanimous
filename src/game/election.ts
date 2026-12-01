@@ -20,7 +20,10 @@ import { domesticRegions } from '../core/query';
 import type { Compass, GameState, Region } from '../core/types';
 import { AXES, TUNING, type Axis } from '../core/tuning';
 
-// Calibrated 2026-11-29 against the author's targets (tests/routes/election-calibration.test.ts, CALIBRATE=1).
+// Calibrated 2026-11-30, once, after the buckets, package VF and the per-axis response of the states were in place:
+// against the route families (tests/routes/election-calibration.test.ts, CALIBRATE=1) and the 25 governments
+// (tests/routes/election-fairness.test.ts). Changed in that pass: economyCap 8 -> 6, scandalPerCorruption 3 -> 1.5,
+// tiltCap 4 -> 5.
 export const ELECTION_TUNING = {
   base: 30,
   /** Lara's base relative to the rivals' */
@@ -49,7 +52,7 @@ export const ELECTION_TUNING = {
   // ---- bucket 2: national record
   /** points per percent of national output growth over the term (voters reward a growing economy), capped */
   economy: 0.3,
-  economyCap: 8,
+  economyCap: 6,
   /** the growth voters take for granted (%, src/game/growth.ts): only growth above it rewards Lara (a shrinking economy tilts to Lucas) */
   economyReference: 6,
   /** points per coalition concession or partnership (see coalitionEntries), capped at coalitionMax entries */
@@ -60,7 +63,7 @@ export const ELECTION_TUNING = {
 
   // ---- bucket 3: liability
   /** points per unit of exposed corruption */
-  scandalPerCorruption: 3,
+  scandalPerCorruption: 1.5,
   /** added once a case that implicates her reaches a public hearing */
   scandalPublic: 8,
   /** corruption units per unit of Lara's own gain (`lara_benefit`) */
@@ -113,7 +116,7 @@ export const ELECTION_TUNING = {
   tiltEconomy: 1.2,
   tiltArrears: 0.08,
   tiltSocial: 1.5,
-  tiltCap: 4,
+  tiltCap: 5,
 
   // ---- bucket 4: foreign
   /** per degree of submission to the great powers (see submission); enters Solano's tilt only, under its own cap */
@@ -148,6 +151,9 @@ export type Candidate = 'lara' | 'lucas' | 'solano';
 export const CANDIDATES: readonly Candidate[] = ['lara', 'lucas', 'solano'];
 /** The five buckets, as they can be left out of a count (tests/routes/election-fairness.test.ts). */
 export type Bucket = 'local' | 'national' | 'liability' | 'foreign' | 'rivals';
+/** What a measurement can leave out: a whole bucket, or only the capped term of bucket 1 or 2 (the `local` term, the
+ *  `national` term), leaving living conditions, approval, growth and the coalition in. */
+export type Omitted = Bucket | 'localTerm' | 'nationalTerm';
 
 const num = (v: unknown) => (typeof v === 'number' ? v : 0);
 /** a flag that may be written as a boolean or as a count */
@@ -482,9 +488,11 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
 }
 
 /** The three scores from a breakdown, with whole buckets optionally left out (for measurement only). */
-export function scoresOf(b: StateBreakdown, t: ElectionTuning = ELECTION_TUNING, omit: readonly Bucket[] = []): RegionScores {
-  const on = (bucket: Bucket) => (omit.includes(bucket) ? 0 : 1);
-  const lara = sumOf(b.lara.standing) + on('local') * sumOf(b.lara.local) + on('national') * sumOf(b.lara.national)
+export function scoresOf(b: StateBreakdown, t: ElectionTuning = ELECTION_TUNING, omit: readonly Omitted[] = []): RegionScores {
+  const on = (bucket: Omitted) => (omit.includes(bucket) ? 0 : 1);
+  const lara = sumOf(b.lara.standing)
+    + on('local') * (b.lara.local.col + b.lara.local.approval + on('localTerm') * b.lara.local.local)
+    + on('national') * (b.lara.national.growth + b.lara.national.coalition + on('nationalTerm') * b.lara.national.national)
     + on('liability') * sumOf(b.lara.liability) + on('rivals') * sumOf(b.lara.campaign);
   // tilt plus popularity is capped per rival
   const lucas = b.lucas.base + b.lucas.fit + Math.min(t.rivalCap, on('rivals') * (b.lucas.popularity + b.lucas.economy + b.lucas.arrears));
@@ -493,7 +501,7 @@ export function scoresOf(b: StateBreakdown, t: ElectionTuning = ELECTION_TUNING,
   return { lara, lucas, solano };
 }
 
-export function regionScores(state: GameState, region: Region, t: ElectionTuning = ELECTION_TUNING, omit: readonly Bucket[] = []): RegionScores {
+export function regionScores(state: GameState, region: Region, t: ElectionTuning = ELECTION_TUNING, omit: readonly Omitted[] = []): RegionScores {
   return scoresOf(electionBreakdown(state, region, t), t, omit);
 }
 
@@ -501,10 +509,13 @@ export function regionScores(state: GameState, region: Region, t: ElectionTuning
 
 export interface CountOptions {
   t?: ElectionTuning;
-  /** buckets left out of every score (measurement only) */
-  omit?: readonly Bucket[];
+  /** buckets or capped terms left out of every score (measurement only) */
+  omit?: readonly Omitted[];
   /** this count is the second round */
   runoff?: boolean;
+  /** decideElection only: between the rounds Lara stands on the programme (term-runoff), which counts in the two
+   *  states where the first round was closest */
+  statement?: boolean;
 }
 
 export interface Tally {
@@ -574,6 +585,18 @@ export interface ElectionResult {
   laraShare: number;
 }
 
+/** Campaign points "stand on the programme" adds between the rounds, in each of the two closest states. */
+export const RUNOFF_STATEMENT = 1;
+
+/** The two states where Lara's margin over her stronger rival in this field is smallest. */
+export function closestStates(state: GameState, field: readonly Candidate[], opts: CountOptions = {}): string[] {
+  if (!field.includes('lara')) return [];
+  const rivals = field.filter(id => id !== 'lara');
+  return domesticRegions(state)
+    .map(region => { const scores = fieldScores(state, region, field, opts); return { id: region.id, margin: Math.abs(scores.lara - Math.max(...rivals.map(id => scores[id]))) }; })
+    .sort((a, b) => a.margin - b.margin).slice(0, 2).map(row => row.id);
+}
+
 /** A first round needs a second when three candidates stood and none has more than half of what is counted. */
 export function needsRunoff(field: readonly Candidate[], first: Tally): boolean {
   const total = field.reduce((sum, id) => sum + first.totals[id], 0);
@@ -588,7 +611,13 @@ export function decideElection(state: GameState, opts: CountOptions = {}): Elect
     ? tally.totals.lara / (among.reduce((sum, id) => sum + tally.totals[id], 0) || 1) : 0);
   if (!needsRunoff(field, first)) return { field, first, runoff: false, winner: first.order[0]!, laraShare: share(first, field) };
   const qualifiers: [Candidate, Candidate] = [first.order[0]!, first.order[1]!];
-  const second = countVotes(state, qualifiers, { ...opts, runoff: true });
+  let between = state;
+  if (opts.statement && qualifiers.includes('lara') && !state.flags.campaign_stopped) {
+    const flags = { ...state.flags };
+    for (const id of closestStates(state, field, opts)) flags['campaign.' + id] = num(flags['campaign.' + id]) + RUNOFF_STATEMENT;
+    between = { ...state, flags };
+  }
+  const second = countVotes(between, qualifiers, { ...opts, runoff: true });
   return { field, first, runoff: true, qualifiers, second, winner: second.order[0]!, laraShare: share(second, qualifiers) };
 }
 
@@ -731,7 +760,7 @@ export function writeElectionReasons(state: GameState, field: readonly Candidate
     f['election.reason.' + region.id] = stateReason(electionBreakdown(state, region, t), rival, margin >= 0, opts.runoff ? t.runoffRival : 0);
     rows.push({ id: region.id, margin, weight });
   }
-  if (field.includes('lara')) for (const row of [...rows].sort((a, b) => Math.abs(a.margin) - Math.abs(b.margin)).slice(0, 2)) f['election.closest.' + row.id] = true;
+  for (const id of closestStates(state, field, opts)) f['election.closest.' + id] = true;
   for (const row of [...rows].sort((a, b) => b.weight - a.weight).slice(0, 3)) f['election.decisive.' + row.id] = true;
 }
 

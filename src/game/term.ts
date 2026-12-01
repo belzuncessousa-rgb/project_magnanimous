@@ -1,4 +1,4 @@
-import { CANDIDATES, ELECTION_TUNING, countVotes, electionField, needsRunoff, writeElectionReasons, type Candidate, type Tally } from './election';
+import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, countVotes, electionField, needsRunoff, writeElectionReasons, type Candidate, type Tally } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
@@ -553,7 +553,7 @@ export function resolveRunoff(state: GameState): void {
   if (state.flags.runoff_statement === 'programme' && field.includes('lara') && !state.flags.campaign_stopped && !state.flags.runoff_statement_counted) {
     state.flags.runoff_statement_counted = true;
     for (const region of Object.values(state.regions)) {
-      if (state.flags['election.closest.' + region.id]) state.flags['campaign.' + region.id] = Number(state.flags['campaign.' + region.id] ?? 0) + 1;
+      if (state.flags['election.closest.' + region.id]) state.flags['campaign.' + region.id] = Number(state.flags['campaign.' + region.id] ?? 0) + RUNOFF_STATEMENT;
     }
   }
   finishElection(state, tally(state, field, true), Boolean(state.flags.candidate));

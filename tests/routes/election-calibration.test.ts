@@ -1,95 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { runRoute, type Route } from './harness';
+import { collect } from './election-families';
 import { ELECTION_TUNING, decideElection, type Candidate, type ElectionTuning } from '../../src/game/election';
 import type { GameState } from '../../src/core/types';
 
-// Election calibration against the author's targets (memory: project-election-target):
-//   regular routes that improved living conditions ≈ 70% reelection; coalition builders similar;
-//   unique alignments (CV) ≈ 20–25%; cuts and scandal low; the campaign only tips close races.
-// Each route is played once to the start of 8.3 and its state saved; the tally is then evaluated offline.
-// neutral answers to the great powers unless a family is about submission (the harness's default picks are deferential)
-const stand = {
-  'term-nomination': [/seek the popular movement/i, /file the popular movement/i], 'term-campaign': [/continue with the public appearances/i],
-  'p2-pryce': [/here is our position/i, /we'll talk to everyone/i], 'p2-fund-mission': [/i'll give you our position/i, /we need easier terms/i],
-};
-const project = { sanitation: /housing and sanitation/i, rail: /national railway/i, mine: /rare earths/i, none: /leave the capital uncommitted/i };
-const tax = { lower: /lower and simpler taxes/i, none: /no reform this year/i, progressive: /higher taxes on high incomes/i };
-const services = { 'term-mandate-health': [/staff additional clinics/i], 'term-mandate-education': [/expand basic education/i] };
-const transfers = { 'term-mandate-health': [/expand household transfers/i], 'term-mandate-education': [/expand basic education/i] };
-
-type Family = 'good' | 'regular' | 'coalition' | 'cuts' | 'austerity' | 'cv' | 'cvStrong' | 'cvCuts' | 'cp' | 'scandal' | 'hidden' | 'submission';
-function sample(): { family: Family; name: string; route: Route }[] {
-  const out: { family: Family; name: string; route: Route }[] = [];
-  for (const [p, pre] of Object.entries(project))
-    for (const [t, tre] of Object.entries(tax)) {
-      const base = { 'p1-great-project': [pre], 'p3-tax-reform': [/here's what we'll propose/i, tre] };
-      out.push({ family: 'good', name: `services, ${p}, tax ${t}`, route: { deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular', education: 'regular' } }, picks: { ...stand, ...base, ...services } } });
-      out.push({ family: 'good', name: `transfers, ${p}, tax ${t}`, route: { deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular', education: 'regular' } }, picks: { ...stand, ...base, ...transfers } } });
-      out.push({ family: 'regular', name: `inherited, ${p}, tax ${t}`, route: { deals: { term_budget: { opp: 'small' } }, picks: { ...stand, ...base } } });
-      out.push({ family: 'coalition', name: `coalition, ${p}, tax ${t}`, route: {
-        deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { chief_of_staff: 'regular' } },
-        picks: { ...stand, ...base, 'term-mandate-chief_of_staff': [/staff the coalition office/i], 'p1-panorama': [/i'm ready to decide/i, /let the opp nominate/i], 'term-port': [/appoint the qualified opp nominee/i, /confirm the department/i], 'term-budget-bargain': [/leave the requests with the benches/i], 'term-pec-draft': [/keep the current distribution/i, /take up local powers/i, /let states administer/i, /file this draft/i], 'term-pec-vote': [/call the vote/i] },
-      } });
-      out.push({ family: 'cuts', name: `cuts, ${p}, tax ${t}`, route: { budget: { first: { health: 'cut', planning: 'cut', education: 'cut' } }, picks: { ...stand, ...base, 'term-budget-bargain': [/keep the money in the national programme/i] } } });
-      out.push({ family: 'austerity', name: `planning cut, lower taxes, ${p}, tax lower`, route: { deals: { term_budget: { opp: 'small' } }, budget: { first: { planning: 'cut' } }, picks: { ...stand, ...base, 'p3-tax-reform': [/here's what we'll propose/i, tax.lower] } } });
-      out.push({ family: 'hidden', name: `hidden corruption, ${p}, tax ${t}`, route: {
-        deals: { term_budget: { opp: 'medium-fc' } },
-        picks: { ...stand, ...base, 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-mandate-justice': [/keep the current instructions/i], 'institution-accountant': [/acknowledge receipt/i] },
-      } });
-      out.push({ family: 'submission', name: `Zharani loan, reserved export slots, ${p === 'none' ? 'rail' : p}, tax ${t}`, route: {
-        first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
-        picks: { ...stand, 'p3-tax-reform': [/here's what we'll propose/i, tre], 'p1-great-project': [/national railway/i], 'p2-pryce': [/here is our position/i, /important partner/i], 'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
-          'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
-          'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i], 'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i],
-          'term-export-order': [/sign the zharani order/i], 'term-export-dispatch': [/keep the reserved export schedule/i] },
-      } });
-      out.push({ family: 'scandal', name: `scandal, ${p}, tax ${t}`, route: {
-        deals: { term_budget: { opp: 'medium-fc' } }, first: ['term-mandate-justice', 'p3-crisis-avros', 'term-case'],
-        budget: { first: { justice: 'regular' } }, // R1: the anti-corruption department needs an increased Justice total
-        picks: { ...stand, ...base, 'term-mandate-justice': [/staff the anti-corruption department/i], 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-case': [/submit the authorized records/i], 'term-hearing': [/answer the evidence/i] },
-      } });
-    }
-  // Communist Vanguard candidacies: the nomination needs national districts and progressive taxes
-  const cvBase = { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, tax.progressive], 'term-nomination': [/communist vanguard invitation/i, /file the communist vanguard/i], 'term-campaign': stand['term-campaign'], 'p2-pryce': stand['p2-pryce'], 'p2-fund-mission': stand['p2-fund-mission'] };
-  for (const [p, pre] of Object.entries(project))
-    for (const [d, deals] of Object.entries({ small: { opp: 'small' }, growth: { opp: 'medium-ipi' } })) {
-      out.push({ family: 'cv', name: `CV, inherited, ${p}, ${d}`, route: { deals: { term_budget: deals }, picks: { ...cvBase, 'p1-great-project': [pre] } } });
-      out.push({ family: 'cvStrong', name: `CV, clinics + schools, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'regular', education: 'regular' } }, picks: { ...cvBase, ...services, 'p1-great-project': [pre] } } });
-      out.push({ family: 'cvCuts', name: `CV, cuts, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'cut', planning: 'cut', education: 'cut' } }, picks: { ...cvBase, 'p1-great-project': [pre] } } });
-    }
-  // Capital Party candidacies: the invitation opens on the platform (private districts, revenue retention, line-item veto)
-  const cpPlatform = {
-    'p3-tax-reform': [/here's what we'll propose/i, tax.lower], 'term-budget-bargain': [/leave the requests with the benches/i],
-    'term-pec-draft': [/keep the current distribution/i, /take up state finance/i, /retain more receipts/i, /take up the veto/i, /allow a veto on separable lines/i, /file this draft/i],
-    'term-pec-vote': [/call the vote/i], 'term-nomination': [/capital party/i, /file the capital party/i],
-    'term-campaign': stand['term-campaign'], 'p2-pryce': stand['p2-pryce'], 'p2-fund-mission': stand['p2-fund-mission'],
-  };
-  for (const [p, pre] of Object.entries(project))
-    for (const [b, budget] of Object.entries<Record<string, 'regular'>>({ inherited: {}, services: { health: 'regular', education: 'regular' } }))
-      out.push({ family: 'cp', name: `CP, ${b}, ${p}`, route: {
-        deals: { term_budget: { opp: 'medium-ipi' }, tax_reform: { opp: 'high' }, term_pec: { cp: 'appeal', nf: 'appeal', fff: 'appeal', independents: 'swing' } },
-        budget: { first: budget }, picks: { ...cpPlatform, ...(b === 'services' ? services : {}), 'p1-great-project': [pre] },
-      } });
-  return out;
-}
-
-/** Election-day snapshots, taken once (the drift and every term effect are already in them). */
-let snapshots: { family: Family; name: string; state: GameState }[] | undefined;
-function collect() {
-  if (snapshots) return snapshots;
-  snapshots = [];
-  for (const { family, name, route } of sample()) {
-    let snap: GameState | undefined;
-    runRoute({ ...route, setup: g => { const start = g.startTurn.bind(g); g.startTurn = () => { const r = start(); if (g.state.chapter === 8 && g.state.turn === 3 && !snap) snap = JSON.parse(JSON.stringify(g.state)); return r; }; } });
-    if (snap && snap.flags.candidate && !snap.flags.withdrawn && !snap.flags.term_ending) snapshots.push({ family, name, state: snap });
-  }
-  return snapshots;
-}
-
+// Election calibration by route family. Targets for the pass of 2026-11-30 (after the economy stage, the five buckets,
+// package VF and the per-axis response of the states): good 85-100 %, regular 55-75 %, coalition 65-85 %, hidden
+// 50-70 %, submission 55-75 %, Capital Party ticket 30-60 %, scandal and cuts low.
+// Each route is played once to the start of 8.3 and its state saved; the tally is then evaluated offline with the
+// game's own count. The families' routes are in ./election-families.
+// A family here is few distinct terms: the project chosen does not change the result on these routes, so each family
+// has three terms (one per tax reform) and "good" has six, and a rate moves in steps of a third or a sixth.
+// Reached: regular, coalition, hidden and submission 67 %, the Capital Party ticket 50 %, scandal 17 %. Not reached:
+// good is 83 % (five of six: transfers with the progressive tax loses its runoff to Lucas 48-52, and anything that
+// lifts it makes the do-nothing government win); cuts is 0 % (its best term is third in the first round by a wide margin).
 type C = Candidate;
 /** The game's own rules (decideElection in src/game/election.ts), with a tuning override. */
 export function decide(state: GameState, t: ElectionTuning): { winner: C; runoff: boolean; share: number } {
-  const result = decideElection(state, { t });
+  // between the rounds the routes stand on the programme, as the harness does in term-runoff
+  const result = decideElection(state, { t, statement: true });
   return { winner: result.winner, runoff: result.runoff, share: result.laraShare };
 }
 
@@ -116,12 +44,27 @@ describe('Election calibration', () => {
       }
     }
     expect(Object.keys(r).length).toBeGreaterThan(3);
+    // loose bands around what the calibration reached, so a later stage that moves a family sees it here
+    const rate = (family: string) => r[family]!.wins / r[family]!.n;
+    expect(rate('good')).toBeGreaterThanOrEqual(0.8);
+    for (const family of ['regular', 'coalition', 'hidden', 'submission']) {
+      expect(rate(family), family).toBeGreaterThanOrEqual(0.5);
+      expect(rate(family), family).toBeLessThanOrEqual(0.85);
+    }
+    expect(rate('cp')).toBeGreaterThanOrEqual(0.3);
+    expect(rate('cp')).toBeLessThanOrEqual(0.6);
+    for (const family of ['cuts', 'scandal', 'cvCuts']) expect(rate(family), family).toBeLessThanOrEqual(0.35);
+    // a government that improved living conditions is reelected more often than one that only kept things running,
+    // and that one more often than one that cut
+    expect(rate('good')).toBeGreaterThan(rate('regular'));
+    expect(rate('regular')).toBeGreaterThan(rate('cuts'));
   }, 600000);
 });
 
 describe('Election calibration search (run with CALIBRATE=1)', () => {
   it.runIf(!!process.env.CALIBRATE)('coordinate search toward the targets', () => {
-    const targets: Record<string, number> = { good: 0.8, coalition: 0.7, regular: 0.45, cuts: 0.15, cv: 0.22, cvStrong: 0.55, cvCuts: 0.02, cp: 0.22, austerity: 0.25, scandal: 0.05, hidden: 0.45, submission: 0.25 };
+    // the middle of each band of the 2026-11-30 pass; families without a band keep the earlier target
+    const targets: Record<string, number> = { good: 0.92, coalition: 0.75, regular: 0.65, cuts: 0.1, cv: 0.22, cvStrong: 0.55, cvCuts: 0.02, cp: 0.45, austerity: 0.25, scandal: 0.1, hidden: 0.6, submission: 0.65 };
     const loss = (t: ElectionTuning) => {
       const r = rates(t);
       const fit = Object.entries(targets).reduce((s, [k, v]) => s + (r[k] ? (r[k]!.wins / r[k]!.n - v) ** 2 : 0), 0);
