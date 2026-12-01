@@ -46,7 +46,7 @@ The chair at the chamber of commerce lets the people from the university put the
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.tekoku`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.tekoku`, for the epilogue). The player learns which from the room's reply. No figures.
 
-1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 2 || flag.project2_operating == 2]` `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 5]`
+1. **"Talk about the work people can already use."** `[show if: flag.project.2 == 'operating']` `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 5]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 2]` `[flag: campaign.honest.tekoku = true]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."

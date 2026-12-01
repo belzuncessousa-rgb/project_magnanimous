@@ -18,9 +18,9 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 > **Resident:** "Everyone who spoke last time talked about the route. I want to know which connection we can actually use."
 
-> `[if: (flag.project1_operating == 4 || flag.project2_operating == 4) && flag.rail_award_alignment == 'tapira']` **Producer:** "The new yard has the same charges posted by both gates. Is it your office or the state that takes a complaint if the operator ignores them?"
+> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'tapira']` **Producer:** "The new yard has the same charges posted by both gates. Is it your office or the state that takes a complaint if the operator ignores them?"
 
-> `[if: (flag.project1_operating == 4 || flag.project2_operating == 4) && flag.rail_award_alignment == 'engineers']` **Producer:** "We can use the old yard again. The trucks from our village still have to take the long road to get there."
+> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'engineers']` **Producer:** "We can use the old yard again. The trucks from our village still have to take the long road to get there."
 
 > `[if: flag.great_project == 4 && flag.project1_held && flag.project2_awarded != 4]` **Producer:** "Planning gave us two maps. The lorries are still leaving from the same place."
 
@@ -52,7 +52,7 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.tapira`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.tapira`, for the epilogue). The player learns which from the room's reply. No figures.
 
-1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 4 || flag.project2_operating == 4]` `[flag: campaign_count += 1]` `[flag: campaign.tapira += 5]`
+1. **"Talk about the work people can already use."** `[show if: flag.project.4 == 'operating']` `[flag: campaign_count += 1]` `[flag: campaign.tapira += 5]`
    ↳ > **Lara:** "The opening notice lists the stops in service and the office that handles access complaints. I'll leave a copy with the hall."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.tapira += 2]` `[flag: campaign.honest.tapira = true]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."

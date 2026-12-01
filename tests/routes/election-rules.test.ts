@@ -7,6 +7,7 @@ import {
 } from '../../src/game/election';
 import { alignmentPenalty } from '../../src/core/alignment';
 import { marketMeasure, resolveElection, resolveRunoff } from '../../src/game/term';
+import { syncProjectStates } from '../../src/game/course';
 import type { GameState } from '../../src/core/types';
 
 // Package VF and the rules R1 to R10 of the election dossier (docs/story/arcs/mechanics-election.md, section 7).
@@ -179,10 +180,15 @@ describe('R8 campaign stops read the state\'s record', () => {
     const none = at82();
     campaignRecord(none.state);
     expect(stop(none, 'term-campaign-tapira', /work people can already use/i).some(label => /work people can already use/i.test(label))).toBe(false);
-    const rail = at82({ project1_operating: 4 });
-    campaignRecord(rail.state);
-    stop(rail, 'term-campaign-tapira', /work people can already use/i);
-    expect(rail.state.flags['campaign.tapira']).toBe(5);
+    // the stops read `project.<id>` (written at every turn start, src/game/course.ts), so an extra order of a round
+    // counts like the two selections (balance pass, 2 December 2026)
+    for (const flags of [{ project1_operating: 4 }, { project3_awarded: 4, project3_operating: 4 }]) {
+      const rail = at82(flags);
+      syncProjectStates(rail.state);
+      campaignRecord(rail.state);
+      stop(rail, 'term-campaign-tapira', /work people can already use/i);
+      expect(rail.state.flags['campaign.tapira']).toBe(5);
+    }
   });
 });
 

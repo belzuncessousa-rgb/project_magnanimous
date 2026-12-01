@@ -40,14 +40,14 @@ turn: 2
 ⚙️ The hub of spheres. Each topic once; "Close the address" is always there and is the default. A topic is listed only when the record has something to say in it.
 
 1. **"Close the address."** `→ close`
-2. **"Tell them what has opened."** `[show if: flag.project1_operating || flag.project2_operating]` `[once]` `[flag: address_projects = true]` `[flag: address.opened = true]` `→ topics`
+2. **"Tell them what has opened."** `[show if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` `[once]` `[flag: address_projects = true]` `[flag: address.opened = true]` `→ topics`
    ↳ > **Lara Vento:** "The local offices will publish the areas the works reach today. The remaining work needs its own dates and its own funding."
-   ↳ > `[if: flag.project1_operating == 1 || flag.project2_operating == 1]` **Lara Vento:** "In Ibira the mine is working and the yard beside it is hiring."
-   ↳ > `[if: flag.project1_operating == 2 || flag.project2_operating == 2]` **Lara Vento:** "In Tekoku the hub has taken its first class."
-   ↳ > `[if: flag.project1_operating == 3 || flag.project2_operating == 3]` **Lara Vento:** "In Mognagna the water reaches villages that used to wait for a truck."
-   ↳ > `[if: flag.project1_operating == 4 || flag.project2_operating == 4]` **Lara Vento:** "In Tapira the trains run to the port, and the growers can read the charges on the gate."
-   ↳ > `[if: flag.project1_operating == 5 || flag.project2_operating == 5]` **Lara Vento:** "On the Ibira river the boats keep a timetable."
-   ↳ > `[if: flag.project1_operating == 6 || flag.project2_operating == 6]` **Lara Vento:** "In Vila Tamarin the first streets are connected, and the list of the next ones is public."
+   ↳ > `[if: flag.project.1 == 'operating']` **Lara Vento:** "In Ibira the mine is working and the yard beside it is hiring."
+   ↳ > `[if: flag.project.2 == 'operating']` **Lara Vento:** "In Tekoku the hub has taken its first class."
+   ↳ > `[if: flag.project.3 == 'operating']` **Lara Vento:** "In Mognagna the water reaches villages that used to wait for a truck."
+   ↳ > `[if: flag.project.4 == 'operating']` **Lara Vento:** "In Tapira the trains run to the port, and the growers can read the charges on the gate."
+   ↳ > `[if: flag.project.5 == 'operating']` **Lara Vento:** "On the Ibira river the boats keep a timetable."
+   ↳ > `[if: flag.project.6 == 'operating']` **Lara Vento:** "In Vila Tamarin the first streets are connected, and the list of the next ones is public."
 3. **"Talk about the economy."** `[once]` `[flag: address.economy = true]` `[flag: address_programme = true]` `→ topics`
    ↳ > `[if: flag.record.economy_direction == 'state']` **Lara Vento:** "We kept in public hands what the country cannot do without, and we asked those who have most to pay most."
    ↳ > `[if: flag.record.economy_direction == 'market']` **Lara Vento:** "We lowered what the state takes and let those who build do the building. I was not elected to do that, and I did it because it worked."

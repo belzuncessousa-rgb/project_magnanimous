@@ -18,7 +18,7 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > **Resident:** "What did you agree with the people whose land the work crosses?"
 
-> `[if: flag.taua_award_scope == 'yard' && (flag.project1_operating == 1 || flag.project2_operating == 1)]` **Resident:** "The yard is working. The third landing still has its own hearing. We want the next office to keep it on the list."
+> `[if: flag.taua_award_scope == 'yard' && (flag.project.1 == 'operating')]` **Resident:** "The yard is working. The third landing still has its own hearing. We want the next office to keep it on the list."
 
 ⚙️ Tuyú's consent at the stop (Claude, review round 2 B44, T24): the full yard signed over two councils (`ibira_consent_breach`, `term-award-1-1`) is said to her face by Iracema Tuyú.
 
@@ -54,7 +54,7 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.ibira`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.ibira`, for the epilogue). The player learns which from the room's reply. No figures.
 
-1. **"Talk about the work people can already use."** `[show if: flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project2_operating == 5]` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 5]`
+1. **"Talk about the work people can already use."** `[show if: flag.project.1 == 'operating' || flag.project.5 == 'operating']` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 5]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.ibira += 2]` `[flag: campaign.honest.ibira = true]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
