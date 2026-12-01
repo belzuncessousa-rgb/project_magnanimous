@@ -78,3 +78,10 @@ The decisions are D1 to D10 in `docs/story/arcs/_REVIEW-ROUND-2.md`, section 1.
 - **D8, the Strait war** is the last escalation with Mondrath. There are no war mechanics in this term, so it happens only at the very end, through the total degradation of the relation, after its escalation crises.
 - **D9, incoherent governments.** No coherence system. A player who only plays the first term may do fine; such a government "will probably have a terrible second term".
 - **D10, Lucas's and Solano's personal beats.** Left entirely to ChatGPT later.
+
+## After the balance pass (2 December)
+
+- **The Vanguard's chairs.** Its end game is a communist coup, so besides Justice, Interior and Labour it demands a security chair: Defense or Intelligence, one of the two. Built: Lara names which (`cv_security`).
+- **Mondrath's ruler is the Archduke.** The scenes already say so; the Mondrath design document on `main` that says "the Duke" is the one to correct.
+- The author gave no opinion on the remaining open questions (Kaval's letter, the Senate's delegation for a government that ignores everything, the rate of an extra Great Project order, spare cash, the hub's gate) because they depend on plots and amounts the author has not yet seen in play. They stay as built and go to the revision session, where they should be shown in the game, in plain words, before being asked again. On extra projects the author's expectation is simply that an extra project gives its main outputs and may have synergies.
+- The author considers the pass done and is starting the revision in a separate session.

@@ -642,7 +642,9 @@ turn: 3
 
 `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && (flag.labor_compact || flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed')]` The people who load the ships and cut the cane voted for a government that had already signed their paper.
 
-`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_terms == 'ministries']` Ziara Keln has sent two names, for Justice and for Defense. It is the first cabinet list the Vanguard has ever written.
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_terms == 'ministries' && flag.cv_security != 'intelligence']` Ziara Keln has sent two names, for Justice and for Defense. It is the first cabinet list the Vanguard has ever written.
+
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_terms == 'ministries' && flag.cv_security == 'intelligence']` Ziara Keln has sent two names, for Justice and for Intelligence. It is the first cabinet list the Vanguard has ever written.
 
 `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_terms == 'labour']` Ziara Keln has sent one name, for Justice, Interior and Labour. It is the first cabinet chair the Vanguard has ever held.
 

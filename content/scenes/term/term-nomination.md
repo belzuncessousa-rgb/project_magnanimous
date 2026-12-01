@@ -53,7 +53,7 @@ turn: 1
 
 > `[if: (flag.nomination_requested == 'pm' && opinion.pm >= 0 && !(flag.avros_outcome == 1 && flag.accountant_review == 'referral')) || (flag.nomination_requested == 'cv' && (opinion.cv >= 4 || flag.record.vanguard)) || (flag.nomination_requested == 'cp' && (opinion.cp >= 5 || flag.cp_nomination_platform || flag.nomination_refused == 'market'))]` `[flag: nomination_approved = true]` **Election clerk:** "I have the signed return from the selection. I can register your candidacy when you give me the filing."
 
-⚙️ The Vanguard's answer and its price (author's decision D5). It asks little of a president it has just selected: two chairs in the next cabinet, the two ministries it has always coveted (Justice, Interior and Labour; Defense: canon, ministries GDD, "coveted by"). It backed her four years ago and got no ministry (story bible), and Keln says so. Who answers for earlier decisions: Keln, for the compact, the wage decree and Marco's kitchen. Her answer to the price is taken after the filing, in `vanguard`, and written to `cv_terms`, which the epilogue reads. No mechanics are promised for a second term.
+⚙️ The Vanguard's answer and its price (author's decision D5). It asks little of a president it has just selected: two chairs in the next cabinet, Justice, Interior and Labour, and one security chair, Defense or Intelligence, whichever she names (author, 2 December: the Vanguard's end game is a communist coup, so it demands one of the two). It backed her four years ago and got no ministry (story bible), and Keln says so. Who answers for earlier decisions: Keln, for the compact, the wage decree and Marco's kitchen. Her answer to the price is taken after the filing, in `vanguard`, and written to `cv_terms`, which the epilogue reads. No mechanics are promised for a second term.
 
 > `[if: flag.nomination_requested == 'cv' && flag.nomination_approved && flag.record.vanguard]` **Ziara Keln:** "The conference voted before lunch. Nobody asked for the floor against you. That has not happened in my time."
 
@@ -119,13 +119,24 @@ The election clerk leaves the filing on the table. The second line is still blan
 
 ## vanguard | Two Chairs
 
-⚙️ Her answer to the Vanguard's price (author's decision D5). `cv_terms` = ministries (both chairs) / labour (Justice, Interior and Labour only). Both are acceptable to Keln: the Vanguard is in no position to deny her, and says so. Nothing happens to the present ministers in this term; the epilogue reads the flag when she wins. NEUTRAL SKELETON.
+⚙️ Her answer to the Vanguard's price (author's decision D5). `cv_terms` = ministries (both chairs; she then names the security chair in `security`, `cv_security` = defense / intelligence) / labour (Justice, Interior and Labour only). Both are acceptable to Keln: the Vanguard is in no position to deny her, and says so. Nothing happens to the present ministers in this term; the epilogue reads the flag when she wins. NEUTRAL SKELETON.
 
 Ziara Keln has the filing in front of her and has not signed it yet. She turns the last page toward you.
 
 > **Ziara Keln:** "Two chairs. You may tell me now which of them you can give. I will sign either way. I would rather know before the campaign than after it."
 
-1. **"Both chairs. Write them into the filing."** `[flag: cv_terms = ministries]` `[cv opinion +1]` `→ END`
+1. **"Both chairs. Write them into the filing."** `[flag: cv_terms = ministries]` `[cv opinion +1]` `→ security`
    ↳ > **Ziara Keln:** "Then it is written. My members have waited a long time to read that page."
 2. **"Justice, Interior and Labour. Defense stays where it is."** `[flag: cv_terms = labour]` `→ END`
    ↳ > **Ziara Keln:** "One chair, and the one that matters to the people who work. I will take it to them as it is."
+
+## security | The Second Chair
+
+⚙️ Which security chair (author, 2 December 2026). The Vanguard's second demand is Defense or Intelligence, one of the two, and Lara says which: its long game is a communist seizure of power, and either chair is a step toward it. Keln does not say so; she says her members want to know who commands and who listens. `cv_security` = defense / intelligence, read by the epilogue. Nothing happens to the present ministers in this term. NEUTRAL SKELETON.
+
+> **Ziara Keln:** "Justice, Interior and Labour is the first. For the second my conference will take Defense or Intelligence. One of them. I would rather you chose than I did."
+
+1. **"Defense."** `[flag: cv_security = defense]` `→ END`
+   ↳ > **Ziara Keln:** "Then my members will learn the names of the regiments. Some of them know a few already."
+2. **"Intelligence."** `[flag: cv_security = intelligence]` `→ END`
+   ↳ > **Ziara Keln:** "The quieter chair. I had thought you would say that one."
