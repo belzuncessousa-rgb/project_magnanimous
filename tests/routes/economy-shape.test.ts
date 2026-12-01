@@ -161,7 +161,9 @@ export const routes: Record<string, () => Route> = {
     budget: { ...programmes.budget,
       mid: { health: 'high', education: 'high', planning: 'regular' },
       final: { health: 'high', education: 'high', planning: 'high', defense: 'regular' } },
-    picks: { 'term-debt': [/draw on the fund offer/i], 'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/open the final allocation/i],
+    // the Fund's conditions forbid an expanded total while its loan runs (src/game/fund.ts): at the Treasury sitting of
+    // 5.1 the state line sells bonds to its own savers, which repays the Fund's loan and ends the conditions
+    picks: { 'term-debt': [/draw on the fund offer/i], 'term-debt-second': [/sell bonds to our own savers/i, /issue the bonds/i], 'term-midterm-allocation': [/open the allocation/i], 'term-final-allocation': [/open the final allocation/i],
       'term-mandate-health-late': [/expand household transfers/i], 'term-mandate-education-late': [/fund research/i], 'term-mandate-planning-late': [/great project works/i] },
   }),
   // The middle: partnerships on both projects, the loopholes closed.

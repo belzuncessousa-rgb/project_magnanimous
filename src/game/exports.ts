@@ -11,6 +11,7 @@
 // that region's gain for the turn. Locally financed service-first projects (water, sanitation, hub) are unaffected.
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
+import { exportYieldFactor } from './security';
 
 export const EXPORT_TUNING = {
   /** projects whose operation gives a region export capacity, by project id */
@@ -39,6 +40,8 @@ export function exportProducers(state: GameState): string[] {
 function grow(state: GameState, regionId: string, rate: number): void {
   const r = state.regions[regionId];
   if (!r || state.flags['export_disrupted.' + regionId]) return;
+  // the cartels' toll on the upper river takes a share of the yield (security.ts); the project itself never fails
+  rate *= exportYieldFactor(state, regionId);
   r.output *= 1 + rate;
   r.base.output *= 1 + rate;
 }

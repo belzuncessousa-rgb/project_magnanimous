@@ -1,0 +1,135 @@
+// The cartel arc's engine (docs/story/arcs/cartels-security.md; _MERGED-PROPOSAL.md sections 3 and B):
+// - what an open war does every turn while it lasts, and when it is won;
+// - the cartels' order ("dominance"): the approved package, applied every turn while it stands;
+// - the toll on what the river ships (projects never fail, only their yield moves);
+// - the survival counter of the palace chain (the armed-forces dossier owns the rule, C3 with the floor of its review).
+// The two meters themselves are data (content/crises.json: cartel_war, cartel_dominance); the choices are made in
+// `term-cartel-war` and `term-cartel-dominance`. Deferred: Military Prowess as a war-meter term, the purge band at the
+// case lists (7.2), the strike meter's war term.
+import { applyEffect } from '../core/effects';
+import type { GameState } from '../core/types';
+
+export const SECURITY_TUNING = {
+  war: {
+    /** lasting capacity taken from the cartels every turn of the war, by the response chosen in `term-cartel-war` */
+    capacity: { army: -5, police: -2.5 } as Record<string, number>,
+    /** stability lost every turn of the war */
+    stability: { ibira: -1, ibicui: -0.5 } as Record<string, number>,
+    /** escorts for a Great Project under construction, per turn (bn) */
+    escort: 3,
+    /** the war is won when the cartels' capacity falls below this */
+    wonBelow: 40,
+  },
+  dominance: {
+    /** living conditions lost every turn in the two states the organisations run (lasting) */
+    col: -0.5,
+    colRegions: ['ibira', 'ibicui'],
+    /** share of Ibira's output that leaves the books when the order settles (%; no revenue with it) */
+    outputCut: 10,
+    /** the government's corruption grows by one again every this many turns */
+    corruptionEvery: 6,
+    /** Kesht's loyalty falls one a turn down to this */
+    keshtFloor: -6,
+  },
+  /** share of the export yield left to Ibira's producers while a toll is paid or the cartels' order stands */
+  tollYield: 0.8,
+  /** the palace chain: attempts survived before a fatal one (GDD: 2), never below min or above max */
+  survival: { base: 2, min: 1, max: 3 },
+} as const;
+
+/** What is left of a producer's export yield this turn. The cartels take their share on the upper river only. */
+export function exportYieldFactor(state: GameState, regionId: string): number {
+  const f = state.flags;
+  return regionId === 'ibira' && (f.cartel_toll || f.cartel_dominance) ? SECURITY_TUNING.tollYield : 1;
+}
+
+function warTurn(state: GameState): void {
+  const f = state.flags, W = SECURITY_TUNING.war;
+  if (f.cartel_war !== true) {
+    // the disruption this module set ends with the war (won or settled by a truce)
+    if (f.cartel_war_disruption) { delete f['export_disrupted.ibira']; delete f.cartel_war_disruption; }
+    return;
+  }
+  f.cartel_war_turn ??= state.turnIndex;
+  const since = state.turnIndex - Number(f.cartel_war_turn);
+  for (const [region, delta] of Object.entries(W.stability)) applyEffect(state, { type: 'region', regions: [region], index: 'stability', delta });
+  applyEffect(state, { type: 'actor', actor: 'cartels', stat: 'capacity', delta: W.capacity[String(f.cartel_war_response)] ?? W.capacity.police!, rv: true });
+  // boats and landings are shut every other turn
+  f['export_disrupted.ibira'] = since % 2 === 0;
+  f.cartel_war_disruption = true;
+  const building = [1, 2].some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']);
+  if (building) {
+    const paid = Math.min(W.escort, Math.max(0, state.resources.FC));
+    state.resources.FC -= paid;
+    f.cartel_war_escort_paid = Number(f.cartel_war_escort_paid ?? 0) + paid;
+  }
+  if ((state.actors.cartels?.capacity ?? 0) < W.wonBelow) {
+    f.cartel_war = 'won';
+    f.cartel_war_won_turn = state.turnIndex;
+    delete f['export_disrupted.ibira'];
+    delete f.cartel_war_disruption;
+  }
+}
+
+function dominanceTurn(state: GameState): void {
+  const f = state.flags, D = SECURITY_TUNING.dominance;
+  if (!f.cartel_dominance) return;
+  const ibira = state.regions.ibira;
+  if (f.cartel_dominance_turn === undefined) {
+    f.cartel_dominance_turn = state.turnIndex;
+    if (ibira) {
+      // the calm is theirs: stability stays where it stood, and part of what Ibira produces leaves the books
+      f.cartel_order_stability = ibira.stability;
+      ibira.output *= 1 - D.outputCut / 100;
+      ibira.base.output *= 1 - D.outputCut / 100;
+    }
+  }
+  const since = state.turnIndex - Number(f.cartel_dominance_turn);
+  if (ibira && typeof f.cartel_order_stability === 'number') {
+    ibira.stability = f.cartel_order_stability;
+    ibira.base.stability = f.cartel_order_stability;
+  }
+  applyEffect(state, { type: 'region', regions: [...D.colRegions], index: 'col', delta: D.col, rv: true });
+  if (since > 0 && since % D.corruptionEvery === 0) f.corruption = Number(f.corruption ?? 0) + 1;
+  const kesht = state.actors.kesht;
+  if (kesht && kesht.loyalty > D.keshtFloor) applyEffect(state, { type: 'actor', actor: 'kesht', stat: 'loyalty', delta: -1 });
+  // the Federation's demand (spoken by Salgado in the crisis scene) is answered the turn after: certification is
+  // withheld unless Kunasai already cooperates with it on the river
+  if (since === 1 && !f['security_coop.federation'] && !f.federation_certification) {
+    f.federation_certification = 'withheld';
+    applyEffect(state, { type: 'country', country: 'federation', stat: 'relation', delta: -1 });
+    if (!state.popupQueue.includes('sec-federation-certification')) state.popupQueue.push('sec-federation-certification');
+  }
+}
+
+/** At the start of every turn (hooked from prepareStoryTurn, before growth and exports). */
+export function securityTurn(state: GameState): void {
+  if (state.flags.term_ending) return;
+  warTurn(state);
+  dominanceTurn(state);
+}
+
+/** How many attempts on the President are survived (clamped: the first one always is; its scene is the warning and
+ *  carries the guard review, where the detail can be reinforced or the Guard restored). */
+export function survivalCounter(state: GameState): number {
+  const f = state.flags, S = SECURITY_TUNING.survival;
+  const guardGone = f.jaguars_defunded && !f.jaguars_restored ? 1 : 0;
+  const blind = f['budget.intelligence'] === 'cut' ? 1 : 0;
+  const reinforced = f.protection_reinforced ? 1 : 0;
+  // one Justice- or Intelligence-tier safeguard: the department, the strengthened courts, or informants still in use
+  const safeguard = f['initiative.anticorruption'] || f['initiative.judicial'] || (f.informants === 2 && !blind) ? 1 : 0;
+  return Math.max(S.min, Math.min(S.max, S.base - guardGone - blind + reinforced + safeguard));
+}
+
+/** A link of the palace chain fired: count the attempt and say how it ended. */
+export function recordPalaceAttempt(state: GameState): void {
+  const f = state.flags;
+  const survival = survivalCounter(state);
+  const attempts = Number(f.palace_attempts ?? 0) + 1;
+  f.palace_attempts = attempts;
+  const guard = !f.jaguars_defunded || !!f.jaguars_restored;
+  f.palace_incident_outcome = attempts > survival ? 'fatal'
+    : attempts === 1 ? 'survived'
+    : attempts === survival && guard ? 'guard'
+    : 'safeguard';
+}

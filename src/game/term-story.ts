@@ -7,6 +7,8 @@ import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
 import { finishCourseEncounter, prepareCourseTurn } from './course';
+import { recordPalaceAttempt, securityTurn } from './security';
+import { finishChapterFive, prepareChapterFive } from './chapter-five';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -22,6 +24,10 @@ export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
   // Lara's course, the tone of the voice, the per-project state and the skip routes of chapter 3 (course.ts)
   prepareCourseTurn(state);
+  // the cartel arc: an open war, the cartels' order, the toll (security.ts)
+  securityTurn(state);
+  // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)
+  prepareChapterFive(state);
   // the Capital Party's platform, earned in office: a district settlement its members can cite (the private list or
   // the published one), the state revenue rule and the veto on separable lines
   if (state.chapter === 8 && state.turn === 1 && (flags.term_districts === 'private' || flags.term_districts === 'public') &&
@@ -219,6 +225,7 @@ export function prepareStoryTurn(state: GameState): void {
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
   finishCourseEncounter(state, id);
+  finishChapterFive(state, id);
   if (id === 'region-tekoku-library' && (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_due = state.turnIndex + 1;
   }
@@ -293,18 +300,8 @@ export function finishStoryEncounter(state: GameState, id: string): void {
 }
 
 export function recordStoryCrises(state: GameState, fired: readonly string[]): void {
-  if (fired.some(id => id.startsWith('palace_incident'))) {
-    const flags = state.flags;
-    const otherSafeguard = flags.informants === 2 || flags['initiative.anticorruption'];
-    if (otherSafeguard) {
-      flags.palace_incident_outcome = 'safeguard';
-      return;
-    }
-    const attempts = Number(flags.palace_attempts ?? 0) + 1;
-    flags.palace_attempts = attempts;
-    const retainedGuard = !flags.jaguars_defunded;
-    flags.palace_incident_outcome = attempts <= 1 ? 'survived' : attempts === 2 && retainedGuard ? 'guard' : 'fatal';
-  }
+  // the palace chain: one survival counter (security.ts; the armed-forces dossier owns the rule)
+  if (fired.some(id => id.startsWith('palace_incident'))) recordPalaceAttempt(state);
 }
 
 export function withCurrentOfficeholders(scene: Scene, actingChief: boolean, actingDefense: boolean): Scene {

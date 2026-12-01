@@ -259,7 +259,10 @@ export function simulateTurn(state: GameState): void {
 
 /** The rate per turn on the outstanding balance: lower for a government that earned the clean-ledger rate. */
 export function interestRate(state: GameState): number {
-  return T.debt.interestRatePerTurn - (state.flags.clean_ledger_rate ? T.debt.cleanLedgerDiscount : 0);
+  // the second debt decision (5.1, src/game/chapter-five.ts): suspended payments carry no interest; a refinanced or
+  // bonded share changes the blended rate (debt_rate_relief, per turn; negative when savers ask more than the Fund)
+  if (state.flags.debt_default) return 0;
+  return Math.max(0, T.debt.interestRatePerTurn - (state.flags.clean_ledger_rate ? T.debt.cleanLedgerDiscount : 0) - Number(state.flags.debt_rate_relief ?? 0));
 }
 
 /** Interest due this turn: a share of the outstanding balance. */

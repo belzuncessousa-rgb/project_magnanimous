@@ -3,12 +3,12 @@ id: region-tapira-trial-record
 title: The Trial Register
 kind: briefing
 location: tapira
-chapter: 7
-turn: 2
 required: false
-when: "done.region-tapira-trial"
+when: "done.region-tapira-trial && chapter >= 5"
 background: president-office
 ---
+
+⚙️ The record of the Tapira trial (education-technology dossier: the trial moves to 4.3, its record to 5.1). Unslotted: it opens from 5.1 once the trial scene has been played, so it also works for a trial held later. A water engineer of the Tapira cooperative shows the register of the first trial plots (drought-resistant seed, voted by the Senate as `tapira_trial_plot`). Earlier decision answered for: the trial itself and its vote. Who answers later: the growers' association at 5.2 (`term-tapira`: with the measurements on the register, `tapira_trial_recorded`, the planting measure costs less and the grower says why). No compass: this is a record, not a decision.
 
 ## opening
 

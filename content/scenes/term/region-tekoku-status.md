@@ -4,7 +4,7 @@ title: "A Line on the Map"
 kind: briefing
 location: tekoku
 required: false
-when: "flag.crisis_impasse && approval@tekoku <= 30"
+when: "(flag.crisis_impasse || flag.crisis_nf_mobilization) && approval@tekoku <= 30"
 background: president-office
 portraits: []
 chapter: 6

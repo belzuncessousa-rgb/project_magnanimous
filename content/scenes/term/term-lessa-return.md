@@ -11,6 +11,8 @@ portraits: [mertens, lessa, livia, belzens, vando]
 
 ⚙️ The second reading of the constitutional question, hosted in the promised sitting. Open from 5.2 when no package has passed and one of three things happened: the package was held at 4.1 (`pec_deferred`), the impasse crisis fired (`crisis_impasse`), or Lara promised Lessa a new vote in that crisis (`reform_second_vote`). Three ways through: the refiled motion (the promise), a second government package, or letting the file close. One vote per state is offered only here and only after `crisis_impasse`. A package passed here takes effect the next turn (`pec_due`, src/game/term.ts recordTermDecision). After "Back to the draft" on the vote screen this scene plays again from the top, so no option is `[once]`. Tone: tired, late; Lessa wants a result she can announce.
 
+⚙️ Skeleton pass (chapter 5: what will you build or sell for the long run? Here the thing built is the rule the next election is counted by). People: Augusta Lessa wants her motion voted and keeps her signatures either way; Caio Mertens collects for the coalition and is tired of this file; Livia counts. Lucas Belzens and Vando Trembolo come up to the gallery when the count is on the table (D2), and Lucas can be spoken to alone when Lara has been decent to him before (D3: `bond.lucas` at two or more; he then holds back one of his bench's objections, `lucas_tempered`, felt in the count through the Capital Party's opinion of her). Earlier decisions answered for: the text filed or held at 4.1, the promise made to Lessa in the impasse, the Alliance's price at 3.3 (`ca_terms`). Who answers later: commencement the turn after a passed text (engine), the forum at 8.2 (`rival.lucas.charge = count` when one vote per state went on the paper), the epilogue (`pec_second_lapsed`). Compass: none of the options here carries a mark. The same clauses are unmarked at the drafting table of 4.1, and the default answers of this scene are the ones the calibrated counts take (see _COMPASS-COVERAGE.md).
+
 ## opening
 
 > `[if: flag.reform_second_vote]` **Augusta Lessa:** "The sponsors have refiled the schedule by state output for Senate seats. Today's paper leaves the presidential count and the rest of the constitution alone."
@@ -39,8 +41,24 @@ portraits: [mertens, lessa, livia, belzens, vando]
 3. **"Take up local powers."** `→ authority`
 4. **"Take up the Alliance's selection rule."** `[show if: flag.ca_terms == 'merit']` `→ service`
 5. **"Consider one presidential vote for each state."** `[show if: flag.crisis_impasse && flag.pec_representation != 'population' && flag.pec_representation != 'output']` `→ count-read`
-6. **"Call the vote on this text."** `[flag: pec_ready = true]` `[flag: pec_second_reading = true]` `[vote: term_pec]` `→ outcome`
-7. **"Leave the table."** `→ opening`
+6. **"Speak to Lucas Belzens before the vote."** `[show if: flag.bond.lucas >= 2 && !flag.lucas_tempered]` `→ lucas-word`
+7. **"Call the vote on this text."** `[flag: pec_ready = true]` `[flag: pec_second_reading = true]` `[vote: term_pec]` `→ outcome`
+8. **"Leave the table."** `→ opening`
+
+## lucas-word | A Word in the Gallery
+
+⚙️ D3 beat, offered only when the bond with Lucas Belzens stands at two or more (the state dinner at 3.2, the physician at 4.2). Lucas tempers one Capital Party objection: his bench will not be whipped against the government's text for what it does to the Treasury's receipts, so long as the presidential count stays as it is. He does it once, says why in one sentence that is not politics, and asks for nothing. Engine: no new rule. A constitutional vote already adds each bench's opinion of the President to its reading of the text (src/game/politics.ts CONSTITUTIONAL), so his word is written as the Capital Party's opinion rising; `lucas_tempered` records it for the forum and the epilogue. It does nothing against his red line. Personal detail: author and ChatGPT (the reason he gives is a placeholder about being dealt with straight, nothing about his life).
+
+Lucas Belzens is standing at the back of the gallery, away from his own senators. He comes forward when you look at him.
+
+> **Lucas Belzens:** "You have dealt with me straight twice when you did not have to. I will do it once. If the count stays as it is, my bench is not whipped against your text. They vote as they read it."
+
+> **Lucas Belzens:** "That is the whole of it. Trembolo will tell you it costs me something at home. He is right."
+
+1. **"Thank you. I'll remember who said it."** `[flag: lucas_tempered = true]` `[cp opinion +4]` `→ table`
+   ↳ > **Lucas Belzens:** "Don't thank me in public. It would cost us both."
+2. **"I'd rather win it without owing you."** `[flag: lucas_tempered = declined]` `→ table`
+   ↳ > **Lucas Belzens:** "As you like. Then they are whipped, and you know where we stand."
 
 ## seats
 
@@ -65,6 +83,8 @@ portraits: [mertens, lessa, livia, belzens, vando]
 3. **"Keep the current rule."** `[flag: pec_finance = current]` `→ table`
 
 ## authority
+
+⚙️ Local powers, as at the drafting table: who runs the eligible services. Livia speaks for the governors. State authority is what Tekoku asks for besides its money (it drains the National Front's meter, content/crises.json `nf_mobilization`).
 
 > **Livia Harvan:** "The governors' answer is the same as in February. All five would take the services."
 
@@ -165,11 +185,13 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > `[if: flag.ca_terms != 'merit']` **Livia Harvan:** "The Alliance hates it, and you have nothing of theirs in the text to hold them with."
 
-1. **"Include one presidential vote for each state."** `[flag: pec_electoral_proposed = true]` `[flag: pec_representation = equal]` `→ table`
+1. **"Include one presidential vote for each state."** `[flag: pec_electoral_proposed = true]` `[flag: pec_representation = equal]` `[flag: rival.lucas.charge = count]` `→ table`
    ↳ > **Lucas Belzens:** "Then you will have my bench against you, and my answer in public."
 2. **"Keep the current presidential count."** `[flag: pec_electoral_proposed = false]` `→ table`
 
 ## outcome
+
+⚙️ The result, read by whoever counted it. After "Back to the draft" the scene ends here and replays from the top (`pec_redraft`).
 
 `[if: flag.pec_redraft]` `→ END`
 
@@ -197,6 +219,8 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 2. **"Apply the schedule as written."** `[flag: transfer_safeguard = false]` `→ record`
 
 ## record
+
+⚙️ The sitting closes on the recorded vote (`lessa_second_sitting_closed = voted`): the constitutional question is not reopened in this term.
 
 1. **"File the recorded vote."** `[flag: lessa_second_sitting_closed = voted]`
 
