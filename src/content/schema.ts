@@ -33,6 +33,8 @@ export interface NewsItem {
   /** printed only when explicitly queued with [news: ...] */
   queuedOnly: boolean;
   repeat: boolean;
+  /** news from abroad (front matter `foreign: true`): the ambient layer prints exactly one per turn (tests/routes/ambient.test.ts) */
+  foreign?: boolean;
 }
 
 /** Readables (content/readables.json) and ambient pop-ups (content/popups.json) share this shape. */
@@ -391,6 +393,7 @@ export function parseNewsFile(path: string, src: string): NewsItem[] {
     priority: typeof meta.priority === 'number' ? meta.priority : 0,
     queuedOnly: meta.queued === true || meta.trigger === 'queued',
     repeat: meta.repeat === true,
+    ...(meta.foreign === true ? { foreign: true } : {}),
   };
   const id = meta.id != null ? String(meta.id) : base;
   // several "## Headline" sections = several items sharing the front-matter

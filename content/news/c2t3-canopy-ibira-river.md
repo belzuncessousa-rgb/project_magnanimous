@@ -3,7 +3,7 @@ id: c2t3-canopy-ibira-river
 paper: canopy
 chapter: 2
 turn: 3
-when: "true"
+when: "flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 ---
 

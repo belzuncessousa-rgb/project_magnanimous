@@ -1,8 +1,6 @@
 ---
 id: c3t2-ledger-strike
 paper: ledger
-chapter: 3
-turn: 2
 when: "flag.crisis_strikes"
 priority: 1
 ---

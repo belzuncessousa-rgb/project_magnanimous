@@ -25,6 +25,8 @@ export function applyPreferenceCut(state: GameState): void {
   const federation = state.countries.federation;
   if (federation) federation.trade *= 1 - CHAPTER_FOUR_TUNING.preferenceCut;
   f.federation_preferences_cut = true;
+  // the turn it happened, so the newspaper's other foreign item gives way that turn (ambient layer)
+  f.federation_preferences_cut_turn = state.turnIndex;
 }
 
 /**

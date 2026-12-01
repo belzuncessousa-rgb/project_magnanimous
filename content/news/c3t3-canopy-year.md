@@ -3,7 +3,7 @@ id: c3t3-canopy-year
 paper: canopy
 chapter: 3
 turn: 3
-when: "true"
+when: "flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 ---
 

@@ -15,7 +15,7 @@ scheduled: true
 
 ## opening
 
-> **Livia Harvan:** "Madam President, the Folk Festival in Mognagna is at the end of July: music, food, dancing, three days. Governor Porper has invited you to open it. Presidents usually don't go. The ones who did were remembered for it."
+> **Livia Harvan:** "Madam President, the Folk Festival in Mognagna is this month: music, food, dancing, three days. Governor Porper has invited you to open it. Presidents usually don't go. The ones who did were remembered for it."
 
 > **Livia Harvan:** "If you go, you'll have to decide what kind of visit it is. And whether the government puts money into it."
 

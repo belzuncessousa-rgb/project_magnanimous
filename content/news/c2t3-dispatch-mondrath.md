@@ -1,8 +1,8 @@
 ---
 id: c2t3-dispatch-mondrath
 paper: dispatch
-chapter: 2
-turn: 3
+chapter: 3
+turn: 1
 when: "true"
 priority: 3
 ---
