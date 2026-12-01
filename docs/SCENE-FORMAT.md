@@ -152,6 +152,16 @@ bench's opinion of Lara added to its position (0.03 a point, capped at 0.15), an
 `content/crises.json`: `[{ id, scene, threshold, from_chapter?, signals: [{ at, readable }], pressure: [{ expr, weight }] }]`
 — pressure is recomputed each turn update as Σ weight·value(expr); crossing `threshold` makes `scene` available
 (kind crisis); crossing each `signals.at` publishes that readable/news item.
+Optional `fire_when: "<expr>"`: the meter is kept and its signals publish as usual, but the crisis fires only while the
+expression also holds. Used by the two endings that need a spoken warning first (`civilian_authority`: `barracks_warned`;
+`legitimacy`: `legitimacy_warned`). `terminal: true` marks a crisis that can end the term (it outranks ordinary ones).
+
+### Acting ministers
+When a minister has left (`voss_resigned`, `salgado_resigned`, `kaval_resigned`, `dara_resigned`), every scene started
+afterwards gives that minister's lines to "Acting … Minister" and drops the portrait (src/game/acting.ts); write the
+scene with the minister's own name. Livia (`livia_resigned` / `acting_chief_of_staff`) is replaced only in scenes whose
+front matter has `chief_of_staff: true`. Front matter `former_ministers: true` opts a scene out (the former minister
+appears in person).
 
 ### Debt screen (round 4)
 `[open: debt]` opens the debt screen. Money (FC) is in billions. Options: pay down the principal (slider: bn per

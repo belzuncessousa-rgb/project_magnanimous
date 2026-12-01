@@ -36,6 +36,8 @@ export function prepareChapterSixTurn(state: GameState): void {
   }
   // the families' file: a government that never chose is still waiting when the campaign opens (armed-forces C5)
   if (reached(state, 8, 1) && f.files_outcome === undefined) f.files_outcome = 'waiting';
+  // Arguedas's draft left on the desk is a draft left unsigned (`term-arenza`, 6.3, is optional)
+  if (reached(state, 7, 1) && f.arenza_terms === undefined) f.arenza_terms = 'held';
   // a list the benches read out and nobody answered is a broken promise by the time of the record review (7.1)
   if (reached(state, 7, 1) && f['bench_debt.any'] && f.bench_debts === undefined) f.bench_debts = 'broken';
 }

@@ -914,6 +914,18 @@ describe('6.3: Daur, the second works, Arenza, Strawberry', () => {
     expect(narrow.state.flags.arenza_cattle_quota).toBeUndefined();
   });
 
+  it('skipping the optional scenes of the chapter leaves a defined state', () => {
+    const trace = runRoute({ until: 7.1, skip: [/^(party-fff-baal|party-nf-terms|term-arenza|term-project-works-second|personal-marco-kitchen|fiscal-payment-date|diplomacy-strawberry-terms)$/],
+      setup: flagsAt('6.1', { fff_negotiating_relationship: true, nf_channel: 'open' }) });
+    const f = trace.game.state.flags;
+    expect(trace.warnings).toEqual([]);
+    expect(f.arenza_terms).toBe('held');
+    for (const unset of ['faith_concession', 'pulpit_tour', 'nf_pact', 'cv_price', 'project_delayed_r2', 'fiscal_payment_instruction', 'curriculum_answer']) expect(f[unset], unset).toBeUndefined();
+    expect(f.nf_channel).toBe('open');
+    expect(f.files_outcome).toBe('waiting');
+    expect(f.amanda_status).toBe('stayed');
+  });
+
   it('the Strawberry sitting is the face of the brain-drain crisis and floats from 6.2 to 7.3', () => {
     const fired = (chapter: number, turn: number, flags: Flags = {}) => gameAt(chapter, turn, { crisis_brain_drain: true, ...flags });
     for (const [chapter, turn] of [[6, 2], [6, 3], [7, 1], [7, 3]] as const) expect(offered(fired(chapter, turn), 'diplomacy-strawberry-terms'), `${chapter}.${turn}`).toBe(true);
