@@ -4,7 +4,7 @@ import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { canAfford } from '../../src/core/effects';
 import { admittedDeals, canReturnToDraft, dealsCost, resolveVote, returnToDraft, whipOptions } from '../../src/game/politics';
-import { commitMinistryTotals, inheritedBudget, termTurnsLeft } from '../../src/game/term';
+import { commitMinistryTotals, countElection, inheritedBudget, termTurnsLeft } from '../../src/game/term';
 
 export const content = loadContent();
 
@@ -55,7 +55,7 @@ export interface Trace {
   played: string[];
 }
 
-const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.|roll\.|baseline\.|growth\.|projects\.|response\.)/;
+const BOOKKEEPING = /^(seen_|unlocked\.|read\.|nomination_tried\.|vote\.|done\.|roll\.|baseline\.|growth\.|projects\.|response\.|record\.)/;
 const EXIT = /finish|enough|leave|return|continue|keep|ready|file this|walk|close/i;
 
 function matches(list: (string | RegExp)[] | undefined, value: string): boolean {
@@ -141,6 +141,9 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
           }
           if (!resolveVote(state, bill, deals)) warnings.push(`${id}: vote on ${bill.id} not resolved`);
         }
+      } else if (item.action === 'open' && item.arg === 'election-count') {
+        // the commission counts while the scene is open, as in the game (src/ui/app.ts openScreen)
+        countElection(state);
       } else if (item.arg === 'debt') {
         // like the debt screen: when the scene's option already fixed a policy only that policy is offered; the route's
         // amount applies when it names the same policy. A loan carries its spending credit (turns left), as in the game.

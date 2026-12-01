@@ -9,7 +9,8 @@ import type { GameState } from '../core/types';
 import { createState, STATE_VERSION } from '../core/world';import type { ChapterDef, ContentBundle, FreeAction, NewsItem, Paper, Popup, TurnDef } from '../content/schema';
 import { SceneRunner, type RunnerOptions } from '../scene/runner';
 import { budgetTurn } from './politics';
-import { activateMandates, advanceTermRecords, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
+import { activateMandates, advanceTermRecords, applyForumAnswer, budgetSettlement, initializeTerm, recordTermDecision, resolveElection, resolveRunoff, returnBudgetVote, withProgrammeStartCost } from './term';
+import { electionRead } from './election';
 import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue, withCurrentOfficeholders } from './term-story';
 import type { Scene } from '../scene/types';
 
@@ -186,6 +187,12 @@ export class Game {
       resolveElection(this.state);
     }
     if (id === 'term-runoff') resolveRunoff(this.state);
+    if (id === 'term-forum') applyForumAnswer(this.state);
+    // the read follows the ticket she filed, and is written whenever the term has ended (also early) for the epilogue
+    if (id === 'term-nomination' || (flags.term_ending && !flags['record.read_final'])) {
+      electionRead(this.state);
+      if (flags.term_ending) flags['record.read_final'] = true;
+    }
     if (flags.term_ending && id === termEpilogue(String(flags.term_ending))) this.state.ended = true;
   }
 

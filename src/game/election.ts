@@ -96,6 +96,9 @@ export const ELECTION_TUNING = {
   runoffRival: 2,
   /** when Lara is not on the ballot the term's record names her successor: each rival's tilt counts this many times (R5) */
   successorTilt: 2,
+  /** the read of the race (electionRead): a state is `close` while her margin over her stronger rival is within this,
+   *  about what a campaign can still move */
+  readClose: 3,
   /** rival party popularity: points per unit of 'popularity.<party>', itself clamped to popularityMin..popularityMax */
   popularity: 1.5,
   popularityMin: -2,
@@ -587,6 +590,149 @@ export function decideElection(state: GameState, opts: CountOptions = {}): Elect
   const qualifiers: [Candidate, Candidate] = [first.order[0]!, first.order[1]!];
   const second = countVotes(state, qualifiers, { ...opts, runoff: true });
   return { field, first, runoff: true, qualifiers, second, winner: second.order[0]!, laraShare: share(second, qualifiers) };
+}
+
+// ---------------------------------------------------------------------------------------- the read and the reasons
+
+const rivalsOf = (field: readonly Candidate[]) => field.filter((id): id is 'lucas' | 'solano' => id !== 'lara');
+
+/** Lara's margin over her stronger rival in one state, and who that rival is. */
+function stateMargin(scores: RegionScores, field: readonly Candidate[]): { rival: 'lucas' | 'solano'; margin: number } {
+  const rival = rivalsOf(field).sort((a, b) => scores[b] - scores[a])[0] ?? 'solano';
+  return { rival, margin: scores.lara - scores[rival] };
+}
+
+/** The charge each rival brings to the forum when no scene recorded one: the larger part of his tilt (review, section 2). */
+function derivedCharge(state: GameState, rival: 'lucas' | 'solano', t: ElectionTuning): string {
+  const { parts } = rivalTilt(state, t);
+  const record = termRecord(state);
+  if (rival === 'lucas') {
+    if (parts.arrears > 0 && parts.arrears >= parts.economy) return 'arrears';
+    if (parts.economy > 0 || record.gdpPct < t.economyReference) return 'growth';
+    return state.flags.tax_reformed === 1 ? 'taxes' : 'none';
+  }
+  if (parts.foreign > 0 && parts.foreign >= parts.social) return 'sovereignty';
+  if (parts.social > 0 || domesticRegions(state).some(region => colGain(state, region) < 0)) return 'neglect';
+  return 'tekoku';
+}
+
+/** Whether the record contradicts a rival's charge: only then can Lara "correct the factual error" at the forum. */
+function chargeContradicted(state: GameState, charge: string, t: ElectionTuning): boolean {
+  const f = state.flags;
+  const record = termRecord(state);
+  const tekoku = state.regions.tekoku;
+  switch (charge) {
+    // Lucas
+    case 'taxes': return f['constitution.finance'] === 'retention' || f.tax_reformed === 2;
+    case 'seats': return f['constitution.representation'] === 'output' || f['constitution.representation'] === 'population';
+    case 'count': return !f.pec_electoral_effective;
+    case 'arrears': return record.arrears <= 0;
+    case 'growth': return record.gdpPct >= t.economyReference;
+    case 'port_case': return exposure(state, t) === 0;
+    // Solano
+    case 'sovereignty': return record.submission === 0;
+    case 'neglect': return record.col >= 0 && domesticRegions(state).every(region => colGain(state, region) >= 0);
+    case 'tekoku': return !!tekoku && !f.tekoku_external_jurisdiction && colGain(state, tekoku) >= t.promiseCol;
+    default: return false;
+  }
+}
+
+/**
+ * The read of the race, in words only (election dossier 7.2 items 1 and 2). ONE function serves Livia at the second
+ * reading (5.2) and at 8.1, the campaign office at 8.2 and the epilogue of an early ending, so they never disagree.
+ * It assumes Lara stands (for the Popular Movement until she has filed for another party) and writes:
+ *   record.read.<region>        ahead / close / behind: her margin over her stronger rival there, against readClose
+ *   record.main_rival.<region>  lucas / solano
+ *   record.main_rival           the rival ahead of the other nationally
+ *   record.closest.<region>     true in the two states where the margin is smallest (where a visit can count)
+ *   record.first_round_risk     true when she is third in the three-way count
+ *   record.states_leader        who would carry most states today (lara / lucas / solano / none), for one vote per state
+ *   record.col.<region>         rose / flat / fell (campaignRecord)
+ *   rival.<id>.charge           only when no scene wrote one; record.charge_wrong.<id> when the record contradicts it
+ */
+export function electionRead(state: GameState, t: ElectionTuning = ELECTION_TUNING): void {
+  const f = state.flags;
+  const field: Candidate[] = f.candidate === 'cp' ? ['lara', 'solano'] : [...CANDIDATES];
+  const regions = domesticRegions(state);
+  const margins = regions.map(region => ({ id: region.id, ...stateMargin(regionScores(state, region, t), field) }));
+  for (const { id, rival, margin } of margins) {
+    f['record.read.' + id] = margin > t.readClose ? 'ahead' : margin < -t.readClose ? 'behind' : 'close';
+    f['record.main_rival.' + id] = rival;
+  }
+  const closest = [...margins].sort((a, b) => Math.abs(a.margin) - Math.abs(b.margin)).slice(0, 2).map(m => m.id);
+  for (const region of Object.values(state.regions)) {
+    if (closest.includes(region.id)) f['record.closest.' + region.id] = true;
+    else delete f['record.closest.' + region.id];
+    // a state that left the country is no longer read
+    if (!regions.includes(region)) for (const key of ['read', 'main_rival', 'col']) delete f['record.' + key + '.' + region.id];
+  }
+  const count = countVotes({ ...state, flags: { ...f, pec_electoral_effective: false } }, field, { t });
+  f['record.main_rival'] = rivalsOf(field).sort((a, b) => count.votes[b] - count.votes[a])[0] ?? 'solano';
+  if (field.length === 3 && count.order[2] === 'lara') f['record.first_round_risk'] = true;
+  else delete f['record.first_round_risk'];
+  const carried: Record<Candidate, number> = { lara: 0, lucas: 0, solano: 0 };
+  for (const leader of Object.values(count.leaders)) carried[leader] += 1;
+  f['record.states_leader'] = field.find(id => carried[id] > regions.length / 2) ?? 'none';
+  campaignRecord(state, t);
+  if (state.chapter >= 8) {
+    for (const rival of ['lucas', 'solano'] as const) {
+      f['rival.' + rival + '.charge'] ??= derivedCharge(state, rival, t);
+      const wrong = chargeContradicted(state, String(f['rival.' + rival + '.charge']), t);
+      if (wrong) f['record.charge_wrong.' + rival] = true;
+      else delete f['record.charge_wrong.' + rival];
+    }
+  }
+}
+
+/** The largest single term in Lara's margin over one rival in one state: the largest gain where she leads, the
+ *  largest loss where she trails (election dossier 7.2 item 6). The shared base is not a reason. */
+export function stateReason(b: StateBreakdown, rival: 'lucas' | 'solano', leads: boolean, runoffRival = 0): string {
+  const other = b[rival];
+  const terms: Record<string, number> = {
+    fit: b.lara.standing.fit + b.lara.standing.candidacy - other.fit,
+    home: b.lara.standing.home,
+    col: b.lara.local.col,
+    approval: b.lara.local.approval,
+    // an operating project in the state is named when it is all of the local term
+    [b.lara.local.local === ELECTION_TUNING.localProject && b.lara.local.local > 0 ? 'project' : 'local']: b.lara.local.local,
+    growth: b.lara.national.growth,
+    coalition: b.lara.national.coalition,
+    national: b.lara.national.national,
+    scandal: b.lara.liability.scandal,
+    campaign: b.lara.campaign.campaign,
+    rival: -(other.popularity + (rival === 'lucas' ? b.lucas.economy + b.lucas.arrears : b.solano.social + b.solano.faith) + runoffRival),
+    foreign: rival === 'solano' ? -b.solano.foreign : 0,
+  };
+  const ranked = Object.entries(terms).sort((x, y) => (leads ? y[1] - x[1] : x[1] - y[1]));
+  const [name, value] = ranked[0]!;
+  return (leads ? value > 0 : value < 0) ? name : 'fit';
+}
+
+/**
+ * Why each state voted as it did, for the runoff scene, the return screen and the epilogue. Written from one count:
+ *   election.leader.<region>    who carried the state in that count
+ *   election.reason.<region>    the largest term in Lara's margin there (stateReason); only when she was in the count
+ *   election.closest.<region>   true in the two states where her margin was smallest
+ *   election.decisive.<region>  true in up to three states that weighed most in the result (population x margin of the vote)
+ */
+export function writeElectionReasons(state: GameState, field: readonly Candidate[], tally: Tally, opts: CountOptions = {}): void {
+  const f = state.flags;
+  const t = opts.t ?? ELECTION_TUNING;
+  const rows: { id: string; margin: number; weight: number }[] = [];
+  for (const region of Object.values(state.regions)) for (const key of ['leader', 'reason', 'closest', 'decisive']) delete f['election.' + key + '.' + region.id];
+  for (const region of domesticRegions(state)) {
+    const scores = fieldScores(state, region, field, opts);
+    f['election.leader.' + region.id] = tally.leaders[region.id]!;
+    const cubes = field.reduce((sum, id) => sum + Math.max(1, scores[id]) ** 3, 0);
+    const shares = [...field].map(id => Math.max(1, scores[id]) ** 3 / cubes).sort((a, b) => b - a);
+    const weight = region.population * (shares[0]! - (shares[1] ?? 0));
+    if (!field.includes('lara')) { rows.push({ id: region.id, margin: Infinity, weight }); continue; }
+    const { rival, margin } = stateMargin(scores, field);
+    f['election.reason.' + region.id] = stateReason(electionBreakdown(state, region, t), rival, margin >= 0, opts.runoff ? t.runoffRival : 0);
+    rows.push({ id: region.id, margin, weight });
+  }
+  if (field.includes('lara')) for (const row of [...rows].sort((a, b) => Math.abs(a.margin) - Math.abs(b.margin)).slice(0, 2)) f['election.closest.' + row.id] = true;
+  for (const row of [...rows].sort((a, b) => b.weight - a.weight).slice(0, 3)) f['election.decisive.' + row.id] = true;
 }
 
 // ---------------------------------------------------------------------------------------- the states answer results

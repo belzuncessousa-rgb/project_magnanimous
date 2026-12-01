@@ -30,6 +30,48 @@ turn: 3
 
 `[if: flag.election_winner == 'solano']` The certified return names Edvar Solano.
 
+⚙️ Why the country voted as it did (election dossier 7.2 item 6): two or three lines, one per decisive state. `election.decisive.<region>` marks up to three states that weighed most in the certified count; `election.leader.<region>` and `election.reason.<region>` say who carried each and the largest term in Lara's margin there. Only for an election Lara contested. No figures. Tone: the first paragraph of the morning paper. A writer may split the lines by reason (growth, scandal, the foreign papers, the campaign) later; the skeleton separates only "the record there" from the rest.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'lara' && (flag.election.reason.ibicui == 'col' || flag.election.reason.ibicui == 'approval' || flag.election.reason.ibicui == 'project' || flag.election.reason.ibicui == 'local')]` Ibicuí voted for what changed there in four years.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'lara' && !(flag.election.reason.ibicui == 'col' || flag.election.reason.ibicui == 'approval' || flag.election.reason.ibicui == 'project' || flag.election.reason.ibicui == 'local')]` Ibicuí stayed with you.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'lucas']` Ibicuí stayed with Lucas Belzens.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'solano']` Ibicuí went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lara' && (flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` Mognagna voted for what changed there in four years.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lara' && !(flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` Mognagna stayed with you.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lucas']` Mognagna stayed with Lucas Belzens.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'solano']` Mognagna went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'lara' && (flag.election.reason.tekoku == 'col' || flag.election.reason.tekoku == 'approval' || flag.election.reason.tekoku == 'project' || flag.election.reason.tekoku == 'local')]` Tekoku voted for what changed there in four years.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'lara' && !(flag.election.reason.tekoku == 'col' || flag.election.reason.tekoku == 'approval' || flag.election.reason.tekoku == 'project' || flag.election.reason.tekoku == 'local')]` Tekoku stayed with you.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'lucas']` Tekoku stayed with Lucas Belzens.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'solano']` Tekoku went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'lara' && (flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` Tapira voted for what changed there in four years.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'lara' && !(flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` Tapira stayed with you.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'lucas']` Tapira stayed with Lucas Belzens.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'solano']` Tapira went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lara' && (flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` Ibira voted for what changed there in four years.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lara' && !(flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` Ibira stayed with you.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lucas']` Ibira stayed with Lucas Belzens.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'solano']` Ibira went to Edvar Solano.
+
 `[if: flag.project1_operating || flag.project2_operating]` Planning has filed the notices for the parts of the works people are already using.
 
 `[if: !flag.project1_operating && !flag.project2_operating]` Planning has filed its work in progress with the dates the offices last confirmed.

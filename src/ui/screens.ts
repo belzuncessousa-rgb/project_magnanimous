@@ -71,6 +71,15 @@ function close(o: HTMLElement): Promise<void> {
   }, 300));
 }
 
+/** The state rows of the election return: each state still in the count and who led there (flags written by the
+ *  count, src/game/election.ts writeElectionReasons). No shares. */
+export function electionStateRows(state: GameState): { id: string; name: string; leader: string }[] {
+  return Object.values(state.regions).flatMap(region => {
+    const leader = state.flags['election.leader.' + region.id];
+    return typeof leader === 'string' ? [{ id: region.id, name: region.name, leader }] : [];
+  });
+}
+
 export function showElectionReturn(root: HTMLElement, state: GameState): Promise<void> {
   const candidates = [
     { id: 'lara', name: 'Lara Vento' },
@@ -83,6 +92,9 @@ export function showElectionReturn(root: HTMLElement, state: GameState): Promise
   const total = candidates.reduce((sum, candidate) => sum + candidate.count, 0);
   const stateCount = state.flags.pec_electoral_effective;
   const certified = Boolean(state.flags.election_winner);
+  // one row per state: who led there, in words. No shares.
+  const names: Record<string, string> = { lara: 'Lara Vento', lucas: 'Lucas Belzens', solano: 'Edvar Solano' };
+  const states = electionStateRows(state).map(row => ({ ...row, leader: names[row.leader] ?? row.leader }));
   return new Promise(resolve => {
     const dismiss = h('button', { class: 'btn primary', onclick: () => void close(dialog).then(resolve) }, 'Close');
     const dialog = overlay(root, 'election-return', h('div', { class: 'screen-card paper budget' },
@@ -90,6 +102,9 @@ export function showElectionReturn(root: HTMLElement, state: GameState): Promise
       h('div', { class: 'budget-rows' }, ...candidates.map(({ id, name, count }) => h('div', { class: 'budget-row' },
         h('div', { class: 'budget-name' }, h('strong', {}, name), state.flags.election_winner === id ? h('span', {}, 'Elected') : null),
         h('span', {}, stateCount ? `${count} ${count === 1 ? 'state' : 'states'}` : pct1(count / total * 100))))),
+      states.length ? h('div', { class: 'budget-rows election-states' }, ...states.map(({ id, name, leader }) => h('div', { class: 'budget-row', 'data-state': id },
+        h('div', { class: 'budget-name' }, h('strong', {}, name)),
+        h('span', {}, leader)))) : null,
       h('div', { class: 'screen-foot' }, dismiss)));
     dialog.addEventListener('keydown', event => { if (event.key === 'Escape') dismiss.click(); });
   });

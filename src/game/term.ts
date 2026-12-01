@@ -1,4 +1,4 @@
-import { CANDIDATES, ELECTION_TUNING, countVotes, electionField, needsRunoff, type Candidate, type Tally } from './election';
+import { CANDIDATES, ELECTION_TUNING, countVotes, electionField, needsRunoff, writeElectionReasons, type Candidate, type Tally } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
@@ -228,6 +228,8 @@ function tally(state: GameState, field: readonly Candidate[], runoff = false): T
     if (field.includes(candidate)) state.flags[key] = count.totals[candidate];
     else delete state.flags[key];
   }
+  // who carried each state and why, for the runoff scene, the return screen and the epilogue
+  writeElectionReasons(state, field, count, { runoff });
   return count;
 }
 
@@ -541,16 +543,49 @@ export function resolveElection(state: GameState): void {
     state.flags.runoff_second = first.order[1]!;
     return;
   }
-  finishElection(state, first.order[0]!, contested);
+  finishElection(state, first, contested);
 }
 
 export function resolveRunoff(state: GameState): void {
   if (state.flags.election_winner || !state.flags.runoff) return;
   const field = CANDIDATES.filter(id => id === state.flags.runoff_first || id === state.flags.runoff_second);
-  finishElection(state, tally(state, field, true).order[0]!, Boolean(state.flags.candidate));
+  // "Stand on the programme" between the rounds counts in the two states where the first round was closest
+  if (state.flags.runoff_statement === 'programme' && field.includes('lara') && !state.flags.campaign_stopped && !state.flags.runoff_statement_counted) {
+    state.flags.runoff_statement_counted = true;
+    for (const region of Object.values(state.regions)) {
+      if (state.flags['election.closest.' + region.id]) state.flags['campaign.' + region.id] = Number(state.flags['campaign.' + region.id] ?? 0) + 1;
+    }
+  }
+  finishElection(state, tally(state, field, true), Boolean(state.flags.candidate));
 }
 
-function finishElection(state: GameState, winner: Candidate, contested: boolean): void {
+function finishElection(state: GameState, count: Tally, contested: boolean): void {
+  const winner = count.order[0]!;
   state.flags.election_winner = winner;
+  // the candidate who came second in the deciding count: the other end of the election-night call
+  if (count.order[1]) state.flags['election.runner_up'] = count.order[1];
   state.flags.term_ending = winner === 'lara' ? 'reelected' : contested ? 'defeated' : 'handover';
+}
+
+/** The commission counts while a scene is still open (`[open: election-count]` in term-election and term-runoff): the
+ *  first round, or the second when one is owed. The scene can then show the return and play what follows from it. */
+export function countElection(state: GameState): void {
+  if (state.flags.runoff) resolveRunoff(state);
+  else resolveElection(state);
+}
+
+/** The forum answer (term-forum, 8.2) lands in the closest state where the rival addressed is the main rival:
+ *  correcting a charge the record contradicts +2, standing on the programme +1, conceding the point -1. */
+export function applyForumAnswer(state: GameState): void {
+  const flags = state.flags;
+  const answer = String(flags.forum_answer ?? '');
+  if (!answer || flags.forum_answer_counted) return;
+  flags.forum_answer_counted = true;
+  const rival = answer === 'correct_lucas' ? 'lucas' : answer === 'correct_solano' ? 'solano' : String(flags['record.main_rival'] ?? 'solano');
+  const points = answer.startsWith('correct_') ? 2 : answer === 'programme' ? 1 : answer === 'concede' ? -1 : 0;
+  const closest = Object.values(state.regions).filter(region => flags['record.closest.' + region.id]);
+  const target = closest.find(region => flags['record.main_rival.' + region.id] === rival) ?? closest[0];
+  if (!target || !points) return;
+  flags['campaign.' + target.id] = Number(flags['campaign.' + target.id] ?? 0) + points;
+  flags.forum_state = target.id;
 }

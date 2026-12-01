@@ -4,7 +4,7 @@ import { validateContent } from '../src/content/validate';
 import { Game } from '../src/game/game';
 import { applyDebtPolicy, debtPreview } from '../src/game/debt';
 import { projectVote, resolveVote } from '../src/game/politics';
-import { activateMandates, advanceTermRecords, budgetSettlement, commitMinistryTotals, inheritedBudget, resolveElection, resolveRunoff } from '../src/game/term';
+import { activateMandates, advanceTermRecords, budgetSettlement, commitMinistryTotals, countElection, inheritedBudget, resolveElection, resolveRunoff } from '../src/game/term';
 import { recordStoryCrises } from '../src/game/term-story';
 import { debtService, formulaFC, refreshResources } from '../src/core/turn';
 
@@ -38,6 +38,9 @@ function scene(game: Game, id: string, prefer: RegExp | ((label: string) => bool
         const choices = inheritedBudget(content);
         if (item.arg === 'budget-sign' && game.state.flags.budget_outcome === 'reduced') choices.planning = { tier: 'cut' };
         expect(commitMinistryTotals(game.state, content, choices, item.arg === 'budget-final')).toBe(true);
+      } else if (item.arg === 'election-count') {
+        // the commission counts while the scene is open, as the game does (src/ui/app.ts openScreen)
+        countElection(game.state);
       } else {
         expect(['budget-draft', 'election-result']).toContain(item.arg);
       }

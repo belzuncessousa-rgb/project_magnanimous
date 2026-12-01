@@ -51,6 +51,62 @@ turn: 1
 
 > `[if: flag.livia_handoff_release == 'president']` **Livia Harvan:** "The cleared replies are here for your approval. We can send them with the dated results if you set aside time to read them."
 
+⚙️ Livia's read of the five states (election dossier 7.2 item 1). `record.read.<region>` (ahead / close / behind), `record.main_rival.<region>` and `record.first_round_risk` are written by the engine (src/game/election.ts electionRead), the same function she read from at the second reading, so the two never disagree. One line per state, in words, no figures. Only when Lara is standing. It must tell the player where a visit can count before the campaign turn, and name the real danger when it exists: finishing third in the first round. Tone: a staff canvass read aloud, flat.
+
+> `[if: flag.candidate]` **Livia Harvan:** "The party's canvass came in this morning. State by state."
+
+> `[if: flag.candidate && flag.record.read.ibicui == 'ahead']` **Livia Harvan:** "Ibicuí is with you."
+
+> `[if: flag.candidate && flag.record.read.ibicui == 'close' && flag.record.main_rival.ibicui == 'lucas']` **Livia Harvan:** "Ibicuí is close. Lucas is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.ibicui == 'close' && flag.record.main_rival.ibicui == 'solano']` **Livia Harvan:** "Ibicuí is close. Solano is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.ibicui == 'behind' && flag.record.main_rival.ibicui == 'lucas']` **Livia Harvan:** "Ibicuí is Lucas's."
+
+> `[if: flag.candidate && flag.record.read.ibicui == 'behind' && flag.record.main_rival.ibicui == 'solano']` **Livia Harvan:** "Ibicuí is Solano's."
+
+> `[if: flag.candidate && flag.record.read.mognagna == 'ahead']` **Livia Harvan:** "Mognagna is with you."
+
+> `[if: flag.candidate && flag.record.read.mognagna == 'close' && flag.record.main_rival.mognagna == 'lucas']` **Livia Harvan:** "Mognagna is close. Lucas is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.mognagna == 'close' && flag.record.main_rival.mognagna == 'solano']` **Livia Harvan:** "Mognagna is close. Solano is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.mognagna == 'behind' && flag.record.main_rival.mognagna == 'lucas']` **Livia Harvan:** "Mognagna is Lucas's."
+
+> `[if: flag.candidate && flag.record.read.mognagna == 'behind' && flag.record.main_rival.mognagna == 'solano']` **Livia Harvan:** "Mognagna is Solano's."
+
+> `[if: flag.candidate && flag.record.read.tekoku == 'ahead']` **Livia Harvan:** "Tekoku is with you."
+
+> `[if: flag.candidate && flag.record.read.tekoku == 'close' && flag.record.main_rival.tekoku == 'lucas']` **Livia Harvan:** "Tekoku is close. Lucas is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.tekoku == 'close' && flag.record.main_rival.tekoku == 'solano']` **Livia Harvan:** "Tekoku is close. Solano is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.tekoku == 'behind' && flag.record.main_rival.tekoku == 'lucas']` **Livia Harvan:** "Tekoku is Lucas's."
+
+> `[if: flag.candidate && flag.record.read.tekoku == 'behind' && flag.record.main_rival.tekoku == 'solano']` **Livia Harvan:** "Tekoku is Solano's."
+
+> `[if: flag.candidate && flag.record.read.tapira == 'ahead']` **Livia Harvan:** "Tapira is with you."
+
+> `[if: flag.candidate && flag.record.read.tapira == 'close' && flag.record.main_rival.tapira == 'lucas']` **Livia Harvan:** "Tapira is close. Lucas is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.tapira == 'close' && flag.record.main_rival.tapira == 'solano']` **Livia Harvan:** "Tapira is close. Solano is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.tapira == 'behind' && flag.record.main_rival.tapira == 'lucas']` **Livia Harvan:** "Tapira is Lucas's."
+
+> `[if: flag.candidate && flag.record.read.tapira == 'behind' && flag.record.main_rival.tapira == 'solano']` **Livia Harvan:** "Tapira is Solano's."
+
+> `[if: flag.candidate && flag.record.read.ibira == 'ahead']` **Livia Harvan:** "Ibira is with you."
+
+> `[if: flag.candidate && flag.record.read.ibira == 'close' && flag.record.main_rival.ibira == 'lucas']` **Livia Harvan:** "Ibira is close. Lucas is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.ibira == 'close' && flag.record.main_rival.ibira == 'solano']` **Livia Harvan:** "Ibira is close. Solano is the one to beat there."
+
+> `[if: flag.candidate && flag.record.read.ibira == 'behind' && flag.record.main_rival.ibira == 'lucas']` **Livia Harvan:** "Ibira is Lucas's."
+
+> `[if: flag.candidate && flag.record.read.ibira == 'behind' && flag.record.main_rival.ibira == 'solano']` **Livia Harvan:** "Ibira is Solano's."
+
+> `[if: flag.candidate && flag.record.first_round_risk]` **Livia Harvan:** "If Lucas and Solano both hold their states, we may not reach the second round. That is the danger. Not the runoff."
+
 1. **"Release the verified results."** `[show if: flag.livia_handoff_release != 'president']` `[flag: public_record = released]`
    ↳ > **Livia Harvan:** "I’ll ask each office to send its dated page."
 2. **"Prepare the record for the next administration."** `[flag: public_record = handover]`

@@ -83,13 +83,69 @@ portraits: [mertens, lessa, livia, belzens, vando]
 
 ## count-read
 
-⚙️ Before Lara includes one vote per state, Livia gives a state-by-state read in words: who would carry each state today. STATIC SKELETON LINES. The election stage will supply this from a helper `electionRead(state)` (not built yet): replace the three lines below with its output. The point she must make: the rule that gives Tekoku parity also helps the National Front's candidate, and it lowers Ibicuí, Lara's own state.
+⚙️ Before Lara includes one vote per state, Livia gives a state-by-state read in words: who would carry each state today. The lines are gated on the engine's read (`record.read.<region>`, `record.main_rival.<region>`, `record.states_leader`; src/game/election.ts electionRead, computed every turn from 5.2 and read again by her at 8.1). The point she must make: the rule that gives Tekoku parity also helps whoever is strong in three states, which is usually the National Front's candidate, and it lowers Ibicuí. Tone: a count, no figures.
 
 > **Livia Harvan:** "One vote for each state. Five votes elect a president, and three of them win. Before you put it on paper, hear where the states stand today."
 
-> **Livia Harvan:** "Ibicuí is yours, and it would count for a fifth instead of more than a third. Mognagna leans to you. Ibira leans to you while the transfers hold."
+> `[if: flag.record.read.ibicui == 'ahead']` **Livia Harvan:** "Ibicuí is with you."
 
-> **Livia Harvan:** "Tekoku is Solano's. Tapira is the Capital Party's on a good year and Solano's on a bad one. Under this rule a candidate who is strong in three states wins without the cities. Today that reads more like Solano than like you."
+> `[if: flag.record.read.ibicui == 'close' && flag.record.main_rival.ibicui == 'lucas']` **Livia Harvan:** "Ibicuí is close. Lucas is the one to beat there."
+
+> `[if: flag.record.read.ibicui == 'close' && flag.record.main_rival.ibicui == 'solano']` **Livia Harvan:** "Ibicuí is close. Solano is the one to beat there."
+
+> `[if: flag.record.read.ibicui == 'behind' && flag.record.main_rival.ibicui == 'lucas']` **Livia Harvan:** "Ibicuí is Lucas's."
+
+> `[if: flag.record.read.ibicui == 'behind' && flag.record.main_rival.ibicui == 'solano']` **Livia Harvan:** "Ibicuí is Solano's."
+
+> `[if: flag.record.read.mognagna == 'ahead']` **Livia Harvan:** "Mognagna is with you."
+
+> `[if: flag.record.read.mognagna == 'close' && flag.record.main_rival.mognagna == 'lucas']` **Livia Harvan:** "Mognagna is close. Lucas is the one to beat there."
+
+> `[if: flag.record.read.mognagna == 'close' && flag.record.main_rival.mognagna == 'solano']` **Livia Harvan:** "Mognagna is close. Solano is the one to beat there."
+
+> `[if: flag.record.read.mognagna == 'behind' && flag.record.main_rival.mognagna == 'lucas']` **Livia Harvan:** "Mognagna is Lucas's."
+
+> `[if: flag.record.read.mognagna == 'behind' && flag.record.main_rival.mognagna == 'solano']` **Livia Harvan:** "Mognagna is Solano's."
+
+> `[if: flag.record.read.tekoku == 'ahead']` **Livia Harvan:** "Tekoku is with you."
+
+> `[if: flag.record.read.tekoku == 'close' && flag.record.main_rival.tekoku == 'lucas']` **Livia Harvan:** "Tekoku is close. Lucas is the one to beat there."
+
+> `[if: flag.record.read.tekoku == 'close' && flag.record.main_rival.tekoku == 'solano']` **Livia Harvan:** "Tekoku is close. Solano is the one to beat there."
+
+> `[if: flag.record.read.tekoku == 'behind' && flag.record.main_rival.tekoku == 'lucas']` **Livia Harvan:** "Tekoku is Lucas's."
+
+> `[if: flag.record.read.tekoku == 'behind' && flag.record.main_rival.tekoku == 'solano']` **Livia Harvan:** "Tekoku is Solano's."
+
+> `[if: flag.record.read.tapira == 'ahead']` **Livia Harvan:** "Tapira is with you."
+
+> `[if: flag.record.read.tapira == 'close' && flag.record.main_rival.tapira == 'lucas']` **Livia Harvan:** "Tapira is close. Lucas is the one to beat there."
+
+> `[if: flag.record.read.tapira == 'close' && flag.record.main_rival.tapira == 'solano']` **Livia Harvan:** "Tapira is close. Solano is the one to beat there."
+
+> `[if: flag.record.read.tapira == 'behind' && flag.record.main_rival.tapira == 'lucas']` **Livia Harvan:** "Tapira is Lucas's."
+
+> `[if: flag.record.read.tapira == 'behind' && flag.record.main_rival.tapira == 'solano']` **Livia Harvan:** "Tapira is Solano's."
+
+> `[if: flag.record.read.ibira == 'ahead']` **Livia Harvan:** "Ibira is with you."
+
+> `[if: flag.record.read.ibira == 'close' && flag.record.main_rival.ibira == 'lucas']` **Livia Harvan:** "Ibira is close. Lucas is the one to beat there."
+
+> `[if: flag.record.read.ibira == 'close' && flag.record.main_rival.ibira == 'solano']` **Livia Harvan:** "Ibira is close. Solano is the one to beat there."
+
+> `[if: flag.record.read.ibira == 'behind' && flag.record.main_rival.ibira == 'lucas']` **Livia Harvan:** "Ibira is Lucas's."
+
+> `[if: flag.record.read.ibira == 'behind' && flag.record.main_rival.ibira == 'solano']` **Livia Harvan:** "Ibira is Solano's."
+
+> **Livia Harvan:** "Ibicuí would count for a fifth instead of more than a third. Tekoku and Tapira would each count as much as Ibicuí."
+
+> `[if: flag.record.states_leader == 'solano']` **Livia Harvan:** "Under this rule a candidate who is strong in three states wins without the cities. Today that reads like Solano."
+
+> `[if: flag.record.states_leader == 'lucas']` **Livia Harvan:** "Under this rule a candidate who is strong in three states wins without the rest. Today that reads like Lucas."
+
+> `[if: flag.record.states_leader == 'lara']` **Livia Harvan:** "Counted by states, today it would be you. By one state, and Solano is second in most of the others."
+
+> `[if: flag.record.states_leader == 'none']` **Livia Harvan:** "Counted by states, nobody has three today. The small states would decide it between them."
 
 → count-capital
 

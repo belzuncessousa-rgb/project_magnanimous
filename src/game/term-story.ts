@@ -4,7 +4,7 @@ import { storyRoll } from '../core/rng';
 import { exportTurn } from './exports';
 import { growthTurn } from './growth';
 import { chargeProjectUpkeep } from './term';
-import { campaignRecord, compassResponse } from './election';
+import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
 import type { Scene, Prose } from '../scene/types';
 
@@ -25,8 +25,9 @@ export function prepareStoryTurn(state: GameState): void {
       flags['constitution.finance'] === 'retention' && flags['constitution.veto'] === 'line_item') {
     flags.cp_nomination_platform = true;
   }
-  // what a campaign stop can claim in each state (read by the five term-campaign-<region> scenes)
-  if (state.chapter === 8) campaignRecord(state);
+  // the read of the race, in words: from the second reading (5.2) to election night, and once more when the term
+  // ends early so its epilogue does not read empty values. It includes what a campaign stop can claim in each state.
+  if (state.chapter > 5 || (state.chapter === 5 && state.turn >= 2) || flags.term_ending) electionRead(state);
   if (flags.tekoku_heritage_due === state.turnIndex && !flags.tekoku_external_jurisdiction &&
       (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_delivered = flags.tekoku_heritage;
