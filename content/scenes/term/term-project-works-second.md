@@ -41,11 +41,11 @@ Marne has moved the second project to the middle of the model table. A red pin s
 
 > `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften']` **Tobias Marne:** "We left those landings alone three years ago. They have had three years to learn the road."
 
-1. **"Stop the lorries until the police have looked at that landing."** `[flag: project_delayed_r2 = true]` `[marne loyalty -1]` `→ END`
+1. **"Stop the lorries until the police have looked at that landing."** `[flag: project_delayed_r2 = true]` `[marne loyalty -1]` `→ extra`
    ↳ > **Tobias Marne:** "Some weeks of ore sitting in the yard. I'll tell the buyers."
-2. **"Federal police on the road until the first shipments are out."** `[cost: 6 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `→ END`
+2. **"Federal police on the road until the first shipments are out."** `[cost: 6 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `→ extra`
    ↳ > **Tobias Marne:** "6.0 for the detachment. The drivers will be glad of it."
-3. **"Tell the operator to settle it locally."** `[flag: cartel_toll = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[cartels opinion +1]` `→ END`
+3. **"Tell the operator to settle it locally."** `[flag: cartel_toll = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[cartels opinion +1]` `→ extra`
    ↳ > **Tobias Marne:** "Then it becomes a cost of transport, and I never heard the word for it."
    ↳ *Every road in Ibira pays somebody. This one only pays less than the others.*
 
@@ -57,11 +57,11 @@ Marne has moved the second project to the middle of the model table. A red pin s
 
 > `[if: flag.hub_partner == 'strawberry']` **Helena Kaval:** "Strawberry says it can find the same machines through a broker in Tarev. I didn't ask how."
 
-1. **"We wait for the licence. The first intake starts on what we have."** `[flag: project_delayed_r2 = true]` `[kaval loyalty +1]` `→ END`
+1. **"We wait for the licence. The first intake starts on what we have."** `[flag: project_delayed_r2 = true]` `[kaval loyalty +1]` `→ extra`
    ↳ > **Helena Kaval:** "Chalk and borrowed benches for a term. The students have had worse."
-2. **"Buy from the Federation's approved supplier."** `[cost: 5 FC]` `[flag: hub_supplier = federation]` `[federation relation +1]` `[-1 IDEN]` `→ END`
+2. **"Buy from the Federation's approved supplier."** `[cost: 5 FC]` `[flag: hub_supplier = federation]` `[federation relation +1]` `[-1 IDEN]` `→ extra`
    ↳ > **Tobias Marne:** "5.0 more, and their name on every crate. The shed empties on Monday."
-3. **"Let the broker in Tarev find the machines."** `[flag: hub_supplier = tarev]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[federation relation -1]` `→ END`
+3. **"Let the broker in Tarev find the machines."** `[flag: hub_supplier = tarev]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[federation relation -1]` `→ extra`
    ↳ > **Tobias Marne:** "They'll arrive without papers and work perfectly. I'd keep the invoice out of the ministry."
 
 ## water | The Colonel's Bend
@@ -72,22 +72,22 @@ Marne has moved the second project to the middle of the model table. A red pin s
 
 > `[if: flag.water_keys == 'municipal']` **Tobias Marne:** "The well-keepers' association photographed the stakes both times. They are the ones who told us."
 
-1. **"Send it to the Justice ministry. The works wait for the ruling."** `[flag: project_delayed_r2 = true]` `[salgado loyalty +1]` `[approval -1 @ mognagna]` `[flag: path_hold += 1]` `→ END`
+1. **"Send it to the Justice ministry. The works wait for the ruling."** `[flag: project_delayed_r2 = true]` `[salgado loyalty +1]` `[approval -1 @ mognagna]` `[flag: path_hold += 1]` `→ extra`
    ↳ > **Renata Salgado:** "Trespass and damage to federal works. I can have a judge look at it this month. The estate has better lawyers than the town has water."
-2. **"Reroute around the estate. Pay for the extra kilometres."** `[cost: 5 FC]` `→ END`
+2. **"Reroute around the estate. Pay for the extra kilometres."** `[cost: 5 FC]` `→ extra`
    ↳ > **Tobias Marne:** "5.0 and four more kilometres of trench. The town gets its water and the colonel keeps his pride."
-3. **"Let the bend stand. The estate waters its cattle and the town gets the rest."** `[flag: water_keys = estates]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[approval +1 @ mognagna]` `→ END`
+3. **"Let the bend stand. The estate waters its cattle and the town gets the rest."** `[flag: water_keys = estates]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[approval +1 @ mognagna]` `→ extra`
    ↳ > **Tobias Marne:** "On schedule, then. I'll redraw the map so the bend looks intended."
 
 ## rail | The Level Crossing
 
 > **Tobias Marne:** "A works train hit a cattle truck at an unguarded crossing outside the junction. The driver of the truck is in hospital. The union wants the section closed until every crossing has a guard."
 
-1. **"Close the section until the crossings are guarded."** `[flag: project_delayed_r2 = true]` `[unions opinion +2]` `→ END`
+1. **"Close the section until the crossings are guarded."** `[flag: project_delayed_r2 = true]` `[unions opinion +2]` `→ extra`
    ↳ > **Tobias Marne:** "A month. The growers will ship by road and say so loudly."
-2. **"Pay the family, hire the guards, and the trains run."** `[cost: 5 FC]` `[unions opinion +1]` `→ END`
+2. **"Pay the family, hire the guards, and the trains run."** `[cost: 5 FC]` `[unions opinion +1]` `→ extra`
    ↳ > **Tobias Marne:** "5.0. I'll have guards on the crossings by the end of the week."
-3. **"The operator carries it. It was their train."** `[show if: flag.control.project2 == 'private' || flag.control.project2 == 'mixed']` `[unions opinion -1]` `[business opinion -1]` `→ END`
+3. **"The operator carries it. It was their train."** `[show if: flag.control.project2 == 'private' || flag.control.project2 == 'mixed']` `[unions opinion -1]` `[business opinion -1]` `→ extra`
    ↳ > **Tobias Marne:** "The contract says so. Their lawyers will read the same clause differently."
 
 ## river | The Landing at Santa Fé
@@ -96,11 +96,11 @@ Marne has moved the second project to the middle of the model table. A red pin s
 
 > `[if: flag.cartel_line == 'pressure']` **Tobias Marne:** "We have been arresting their people for three years. They are being polite about a boat. I'd take that as a measure of how much they want the channel too."
 
-1. **"Dredge the other landings first. That one waits."** `[flag: project_delayed_r2 = true]` `→ END`
+1. **"Dredge the other landings first. That one waits."** `[flag: project_delayed_r2 = true]` `→ extra`
    ↳ > **Tobias Marne:** "The service opens with one stop missing. People will ask which one, and why."
-2. **"River police alongside the dredger."** `[cost: 6 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `→ END`
+2. **"River police alongside the dredger."** `[cost: 6 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `→ extra`
    ↳ > **Tobias Marne:** "6.0 for the patrol boats. The crew will work faster with company."
-3. **"The contractor pays what is asked. It is in their margin."** `[flag: cartel_toll = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[cartels opinion +1]` `→ END`
+3. **"The contractor pays what is asked. It is in their margin."** `[flag: cartel_toll = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[cartels opinion +1]` `→ extra`
    ↳ > **Tobias Marne:** "Then the boats will run on time, and so will theirs."
 
 ## sanitation | The Pipe Yard
@@ -109,9 +109,49 @@ Marne has moved the second project to the middle of the model table. A red pin s
 
 > `[if: flag.periphery_security]` **Tobias Marne:** "The post from the first works is still there. It needs people on the night shift, nothing more."
 
-1. **"No post. Lock the yard and finish the lower lanes first."** `[flag: project_delayed_r2 = true]` `→ END`
+1. **"No post. Lock the yard and finish the lower lanes first."** `[flag: project_delayed_r2 = true]` `→ extra`
    ↳ > **Tobias Marne:** "The upper lanes wait, then. They are used to it."
-2. **"A police post at the bottom of the hill."** `[cost: 4 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = police]` `[+1 FORCE]` `[approval -1 @ ibicui]` `→ END`
+2. **"A police post at the bottom of the hill."** `[cost: 4 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = police]` `[+1 FORCE]` `[approval -1 @ ibicui]` `→ extra`
    ↳ > **Renata Salgado:** "Twelve officers, 4.0 for the year. They will stop the lorries. They will also stop everyone else, and I will hear about it."
-3. **"A post run by the residents' committee, paid by the works."** `[cost: 2 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = community]` `[approval +1 @ ibicui]` `[unions opinion +1]` `→ END`
+3. **"A post run by the residents' committee, paid by the works."** `[cost: 2 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = community]` `[approval +1 @ ibicui]` `[unions opinion +1]` `→ extra`
    ↳ > **Tobias Marne:** "2.0, and Marco Prestes's volunteers on the gate. It is not in any manual. It may work."
+
+## extra | The Other File
+
+⚙️ The extra order of round 2 (Claude, revision pass; author's direction D4: a min-max player may take more than one Great Project per round when money is left, even at the cost of ministry projects). Hosted here because Marne is already at the model table with the first order on site; no new meeting. One more work order, offered only while the Treasury holds the whole price of a file not yet chosen, and paid in full from cash whoever runs it afterwards (no operator has bid on it and no bank has read it), so cash is the limit for a market president too. Must convey: this is the President spending what the departments could have had; Marne wants to build and says so, and passes on Fontes's objection without softening it. The first answer keeps the money and is complete. Writes `project4_awarded` and `control.project4`; the engine dates the works like the round's own (src/game/term.ts) and every per-project rule counts the slot (core/control.ts PROJECT_SLOTS). The prices are the round's (TUNING.control.project.price); nothing is repriced. Who answers later: growth, upkeep and the Treasury's income; the buyers' desk (`term-export-order`) reads a mine or a railway opened this way; the epilogue's project lines. The site and consent questions of the regular award are not asked again: the order is for the part already cleared.
+
+`[if: flag.project4_awarded || !((!flag.project.1 && resource.FC >= 65) || (!flag.project.2 && resource.FC >= 50) || (!flag.project.3 && resource.FC >= 43) || (!flag.project.4 && resource.FC >= 68) || (!flag.project.5 && resource.FC >= 40) || (!flag.project.6 && resource.FC >= 36))]` `→ END`
+
+> **Tobias Marne:** "One more page before you go. The second order is on site and the account still has capital on it. Planning has the other files from the spring. I can start one of them before the term runs out."
+
+> **Tobias Marne:** "Fontes asked me to say it his way. Nobody has bid on a file that was never on the table. The Treasury pays the whole price at signature, whoever runs it afterwards, and the departments do not see that money again."
+
+1. **"Keep the rest in the Treasury."** `→ END`
+   ↳ > **Tobias Marne:** "Then the file goes back in the drawer. It keeps."
+2. **"Order the Tauá mine as well, on the cleared yard."** `[show if: !flag.project.1 && resource.FC >= 65]` `[cost: 65 FC]` `[flag: project4_awarded = 1]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+3. **"Order the technology hub as well."** `[show if: !flag.project.2 && resource.FC >= 50]` `[cost: 50 FC]` `[flag: project4_awarded = 2]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+4. **"Order the Mognagna water system as well."** `[show if: !flag.project.3 && resource.FC >= 43]` `[cost: 43 FC]` `[flag: project4_awarded = 3]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+5. **"Order the railway as well."** `[show if: !flag.project.4 && resource.FC >= 68]` `[cost: 68 FC]` `[flag: project4_awarded = 4]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+6. **"Order the river network as well."** `[show if: !flag.project.5 && resource.FC >= 40]` `[cost: 40 FC]` `[flag: project4_awarded = 5]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+7. **"Order the sanitation works as well."** `[show if: !flag.project.6 && resource.FC >= 36]` `[cost: 36 FC]` `[flag: project4_awarded = 6]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+
+## extra-operator | Who Runs the Second Order
+
+⚙️ Who runs the extra order when it opens (`control.project4`), as at the award: a state company +2 ECON, a private operator -2 ECON, a partnership none. The Treasury has already paid the whole price; the form decides who keeps the income and how much the country gets out of it (TUNING.control.project). Marne reads the three lines; he does not recommend.
+
+> **Tobias Marne:** "The order needs the name of whoever runs it when it opens. The price is paid either way. A state company keeps the income for the Treasury. A private operator keeps it for himself and gets more out of the thing, sooner. A partnership splits both."
+
+1. **"A state company runs it."** `[flag: control.project4 = state]` `[+2 ECON]`
+   ↳ > **Tobias Marne:** "Then it is ours to run, and ours to keep running."
+2. **"A partnership runs it."** `[flag: control.project4 = mixed]`
+   ↳ > **Tobias Marne:** "I'll find the partner. He will be surprised to be asked after the bill is paid."
+3. **"A private operator runs it."** `[flag: control.project4 = private]` `[-2 ECON]`
+   ↳ > **Tobias Marne:** "Built by the Treasury and run by someone else. Fontes will say it twice in cabinet. It will also carry more."
+
+→ END

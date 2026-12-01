@@ -3,6 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import { content } from './harness';
 import { Game } from '../../src/game/game';
+import { privateShare, projectForm, projectIncome, projectIncomePerTurn, projectPrice, slotRound } from '../../src/core/control';
+import { syncProjectStates } from '../../src/game/course';
+import { EXPORT_TUNING, exportProducers, exportTurn, oreTravelsByRail } from '../../src/game/exports';
+import { advanceTermRecords } from '../../src/game/term';
 
 type Flags = Record<string, string | number | boolean>;
 
@@ -126,5 +130,90 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
     expect(note.turn).toBe(1);
     expect(String(note.when)).toMatch(/strike_palliatives/);
     expect(String(note.when)).toMatch(/wage_floor/);
+  });
+});
+
+describe('Great Projects (review round 2: B41, B25, B38, and the extra order of each round)', () => {
+  const choicesOf = (scene: string, beat: string) => content.scenes.find(s => s.id === scene)!.beats.find(b => b.id === beat)!
+    .steps.flatMap(s => (s.type === 'choices' ? s.choices : []));
+
+  it('the extra order of round one is offered at the works meeting while the cash is there, and paid in full', () => {
+    const awarded: Flags = { great_project: 4, project1_awarded: 4, 'control.project1': 'private', 'project.4': 'awarded' };
+    const game = gameAt(4, 1, awarded);
+    const played = play(game, 'p3-project-incident', [/compensate the families/i, /order the tauá mine as well/i, /a private operator runs it/i]);
+    expect(played.offered).not.toContain('"Order the railway as well."');
+    expect(game.state.flags.project3_awarded).toBe(1);
+    expect(game.state.flags['control.project3']).toBe('private');
+    expect(game.state.resources.FC).toBe(200 - 10 - projectPrice(1, 1, 'state'));
+    expect(game.state.flags.project3_due).toBe(game.state.turnIndex + 3);
+    expect(game.state.flags['project.1']).toBe('awarded');
+    // without the cash the page is never shown
+    const poor = gameAt(4, 1, awarded);
+    poor.state.resources.FC = 30;
+    const quiet = play(poor, 'p3-project-incident', [/full investigation/i]);
+    expect(quiet.beats).not.toContain('extra');
+    expect(poor.state.flags.project3_awarded).toBeUndefined();
+    // and the first answer keeps the money
+    const kept = gameAt(4, 1, awarded);
+    play(kept, 'p3-project-incident', [/full investigation/i]);
+    expect(kept.state.flags.project3_awarded).toBeUndefined();
+  });
+
+  it('the extra orders print the prices of their round and are refused to a project already chosen', () => {
+    for (const [scene, slot] of [['p3-project-incident', 3], ['term-project-works-second', 4]] as const) {
+      const orders = choicesOf(scene, 'extra').filter(c => /as well/i.test(c.label));
+      expect(orders.length, scene).toBe(slot === 3 ? 3 : 6);
+      for (const order of orders) {
+        const text = JSON.stringify(order);
+        const id = Number(/project\.(\d)/.exec(text)![1]);
+        expect(text, order.label).toContain(String(projectPrice(slotRound(slot), id, 'state')));
+        expect(text, order.label).toContain(`project${slot}_awarded`);
+      }
+    }
+    const second = gameAt(6, 3, { great_project2: 5, project2_awarded: 5, 'control.project2': 'private', 'project.5': 'awarded', 'project.4': 'operating', 'project.1': 'operating' });
+    const played = play(second, 'term-project-works-second', [/dredge the other landings/i, /order the technology hub as well/i, /a state company runs it/i]);
+    expect(played.offered.some(l => /order the railway as well/i.test(l))).toBe(false);
+    expect(played.offered.some(l => /order the river network as well/i.test(l))).toBe(false);
+    expect(second.state.flags.project4_awarded).toBe(2);
+    expect(second.state.flags.project4_due).toBe(second.state.turnIndex + 1);
+  });
+
+  it('an extra order opens like any other and every project rule counts it', () => {
+    const state = Game.newGame(content).state;
+    Object.assign(state.flags, { project3_awarded: 1, 'control.project3': 'private', project3_due: state.turnIndex });
+    advanceTermRecords(state);
+    expect(state.flags.project3_operating).toBe(1);
+    syncProjectStates(state);
+    expect(state.flags['project.1']).toBe('operating');
+    expect(exportProducers(state)).toEqual(['ibira']);
+    expect(projectForm(state, 3)).toBe('private');
+    expect(privateShare(state)).toBeGreaterThan(privateShare(Game.newGame(content).state));
+    const owned = Game.newGame(content).state;
+    Object.assign(owned.flags, { project4_awarded: 4, project4_operating: 4, 'control.project4': 'state' });
+    expect(projectIncome(owned)).toBe(projectIncomePerTurn(4, 'state'));
+  });
+
+  it('B41: ore on the railway ships more from Ibira and is off the cartels\' river', () => {
+    const run = (flags: Flags) => {
+      const state = Game.newGame(content).state;
+      Object.assign(state.flags, { project1_operating: 1, project2_operating: 4, project1_awarded: 1, project2_awarded: 4, 'control.project1': 'mixed', 'control.project2': 'mixed', export_agreement: 'standard', export_operating: true, cartel_toll: true, ...flags });
+      const before = state.regions.ibira!.output;
+      exportTurn(state);
+      return state.regions.ibira!.output / before - 1;
+    };
+    const river = run({ ore_on_rail: 'river' }), rail = run({ ore_on_rail: 'rail' });
+    expect(river).toBeCloseTo(EXPORT_TUNING.producerRate * 0.8, 6);
+    expect(rail).toBeCloseTo(EXPORT_TUNING.producerRate * EXPORT_TUNING.oreOnRail, 6);
+    const noLine = Game.newGame(content).state;
+    Object.assign(noLine.flags, { project1_operating: 1, ore_on_rail: 'rail' });
+    expect(oreTravelsByRail(noLine)).toBe(false);
+  });
+
+  it('B25, B38: Veldmoor runs the hub only after an accepted offer; both powers pay together while both relations are good', () => {
+    const partner = JSON.stringify(choicesOf('term-project-second', 'hub-partner').find(c => /veldmoor/i.test(c.label)));
+    expect(partner).toContain('"v":"academy"');
+    expect(partner).toContain('"v":"places"');
+    const both = JSON.stringify(choicesOf('term-project-second', 'finance').find(c => /both powers/i.test(c.label)));
+    expect(both).not.toMatch(/pryce_bargain/);
   });
 });

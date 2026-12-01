@@ -117,4 +117,38 @@ Marne asks for an urgent meeting at the Ministry of Planning. Salgado is with hi
 
 1. **Thank them** `[flag: seen_project_incident = true]`
 
+→ extra
+
+## extra | The Other File
+
+⚙️ The extra order of round 1 (Claude, revision pass; author's direction D4: a min-max player may take more than one Great Project per round when money is left, even at the cost of ministry projects). Hosted here because Marne is already at the model table with the first order on site; no new meeting. One more work order, offered only while the Treasury holds the whole price of a file not yet chosen, and paid in full from cash whoever runs it afterwards (no operator has bid on it and no bank has read it), so cash is the limit for a market president too. Must convey: this is the President spending what the departments could have had; Marne wants to build and says so, and passes on Fontes's objection without softening it. The first answer keeps the money and is complete. Writes `project3_awarded` and `control.project3`; the engine dates the works like the round's own (src/game/term.ts) and every per-project rule counts the slot (core/control.ts PROJECT_SLOTS). The prices are the round's (TUNING.control.project.price); nothing is repriced. Who answers later: growth, upkeep and the Treasury's income; the buyers' desk (`term-export-order`) reads a mine or a railway opened this way; the epilogue's project lines. The site and consent questions of the regular award are not asked again: the order is for the part already cleared.
+
+`[if: flag.project3_awarded || !((!flag.project.1 && resource.FC >= 61) || (!flag.project.4 && resource.FC >= 65) || (!flag.project.6 && resource.FC >= 34))]` `→ END`
+
+> **Tobias Marne:** "One more page before you go. Planning prepared three files in January and you signed one. After that order there is still capital on the account. I can put a second on site this year."
+
+> **Tobias Marne:** "Fontes asked me to say it his way. Nobody has bid on a file that was never on the table. The Treasury pays the whole price at signature, whoever runs it afterwards, and the departments do not see that money again."
+
+1. **"Keep the rest in the Treasury."** `→ END`
+   ↳ > **Tobias Marne:** "Then the file goes back in the drawer. It keeps."
+2. **"Order the Tauá mine as well, on the cleared yard."** `[show if: !flag.project.1 && resource.FC >= 61]` `[cost: 61 FC]` `[flag: project3_awarded = 1]` `[flag: taua_award_scope = yard]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+3. **"Order the railway as well."** `[show if: !flag.project.4 && resource.FC >= 65]` `[cost: 65 FC]` `[flag: project3_awarded = 4]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+4. **"Order the sanitation works as well."** `[show if: !flag.project.6 && resource.FC >= 34]` `[cost: 34 FC]` `[flag: project3_awarded = 6]` `→ extra-operator`
+   ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
+
+## extra-operator | Who Runs the Second Order
+
+⚙️ Who runs the extra order when it opens (`control.project3`), as at the award: a state company +2 ECON, a private operator -2 ECON, a partnership none. The Treasury has already paid the whole price; the form decides who keeps the income and how much the country gets out of it (TUNING.control.project). Marne reads the three lines; he does not recommend.
+
+> **Tobias Marne:** "The order needs the name of whoever runs it when it opens. The price is paid either way. A state company keeps the income for the Treasury. A private operator keeps it for himself and gets more out of the thing, sooner. A partnership splits both."
+
+1. **"A state company runs it."** `[flag: control.project3 = state]` `[+2 ECON]`
+   ↳ > **Tobias Marne:** "Then it is ours to run, and ours to keep running."
+2. **"A partnership runs it."** `[flag: control.project3 = mixed]`
+   ↳ > **Tobias Marne:** "I'll find the partner. He will be surprised to be asked after the bill is paid."
+3. **"A private operator runs it."** `[flag: control.project3 = private]` `[-2 ECON]`
+   ↳ > **Tobias Marne:** "Built by the Treasury and run by someone else. Fontes will say it twice in cabinet. It will also carry more."
+
 → END
