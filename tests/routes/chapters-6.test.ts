@@ -987,6 +987,9 @@ describe('6.3: Marco, Celia and Amanda', () => {
     expect(celiaChance(state)).toBe(0);
     state.flags['budget.health'] = 'cut';
     expect(celiaRisk(state)).toBe(4);
+    // two later decisions about her care count (B62): the care paid for at 4.3 and the physician Lucas sent
+    expect(celiaRisk(Object.assign(createState(content.world), { flags: { ...state.flags, celia_private_care_paid: true, lucas_favour: 'accepted' } }))).toBe(2);
+    expect(celiaRisk(Object.assign(createState(content.world), { flags: { ...state.flags, lucas_favour: 'declined' } }))).toBe(4);
     expect(celiaChance(state)).toBeCloseTo(CELIA_TUNING.floor + CELIA_TUNING.step);
     state.flags.seen_celia_ill = true;
     state.flags.celia_private_care_intent = true;
