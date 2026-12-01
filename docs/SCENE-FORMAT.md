@@ -155,6 +155,12 @@ bench's opinion of Lara added to its position (0.03 a point, capped at 0.15), an
 Optional `fire_when: "<expr>"`: the meter is kept and its signals publish as usual, but the crisis fires only while the
 expression also holds. Used by the two endings that need a spoken warning first (`civilian_authority`: `barracks_warned`;
 `legitimacy`: `legitimacy_warned`). `terminal: true` marks a crisis that can end the term (it outranks ordinary ones).
+Optional `neglect: "<expr>"` on an ordinary crisis (author D6, 1 December 2026): while the expression holds (the arc's meetings
+were never taken, its letters never answered) the meter gains `TUNING.crisis.neglectPerTurn` of its threshold at every
+turn end, on top of its terms; the count starts again from nothing the turn the arc is engaged. Write it over flags the
+scenes already set (`!flag.nf_channel`, `!done.<scene>`); it must be false for a president who attended, whatever she answered.
+From chapter 5 an ordinary crisis that has `signals` fires only after one of them was published at an earlier turn end.
+Optional `flags: { ... }` are set when the crisis fires (`strait_war` ends the term this way and has no scene).
 
 ### Acting ministers
 When a minister has left (`voss_resigned`, `salgado_resigned`, `kaval_resigned`, `dara_resigned`), every scene started
