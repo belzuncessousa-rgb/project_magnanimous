@@ -6,6 +6,7 @@ import { growthTurn } from './growth';
 import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
+import { finishCourseEncounter, prepareCourseTurn } from './course';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -19,6 +20,8 @@ export function termEpilogue(ending: string): string {
 
 export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
+  // Lara's course, the tone of the voice, the per-project state and the skip routes of chapter 3 (course.ts)
+  prepareCourseTurn(state);
   // the Capital Party's platform, earned in office: a district settlement its members can cite (the private list or
   // the published one), the state revenue rule and the veto on separable lines
   if (state.chapter === 8 && state.turn === 1 && (flags.term_districts === 'private' || flags.term_districts === 'public') &&
@@ -215,6 +218,7 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  finishCourseEncounter(state, id);
   if (id === 'region-tekoku-library' && (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_due = state.turnIndex + 1;
   }

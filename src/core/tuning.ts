@@ -102,6 +102,8 @@ export const TUNING = {
     payDownMaxShareOfIncome: 0.25,
     payDownStep: 0.5,
     borrowMaxShareOfBalance: 0.15,
+    /** the Fund's eased terms (longer schedule, no new conditions): this share of the ordinary offer */
+    easedBorrowShare: 0.5,
     borrowStep: 1,
   },
 

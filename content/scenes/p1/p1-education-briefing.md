@@ -11,7 +11,7 @@ turn: 3
 scheduled: true
 ---
 
-⚙️ Education meeting, held as a visit to the Federal University of Tekoku in Atiaiaba (Lara's weakest region). Overview of the two programmes for the chapter-2 budget (basic schooling vs. universities and research), emigration of graduates, Strawberry, and the link to Ibira's rare earths. Kaval's son is in Veldra.
+⚙️ Education meeting, held as a visit to the Federal University of Tekoku in Atiaiaba (Lara's weakest region). Overview of the two programmes for the chapter-2 budget (basic schooling vs. universities and research), emigration of graduates, Strawberry, and the link to Ibira's rare earths. Kaval's son is in Veldra. Kaval wants the universities kept and says so against her own preference. Earlier decision answered for: none. The student in the front row is the person this arc returns to; her role-name until the prose pass is "the student from Mognagna". What Lara says to the class is remembered as `grad_student` (asked_stay / come_back / floor_first). Who answers for it: Kaval at her instructions at 2.3 (`term-mandate-education`, which opens on "the children who never got as far as this room" after `floor_first`); the student herself at the school term (`institution-school-term`, 5.2) and if Strawberry moves (`diplomacy-strawberry-terms`, the brain-drain crisis, planned). Compass: "stay" +1 IDEN, "come back" -1 IDEN, "the children first" +1 WELF. The office beat seeds the second round of works honestly: a university and industry hub in Tekoku needs a research programme already running.
 
 ## opening
 
@@ -29,11 +29,11 @@ The students stand up when you come in. A young woman in the front row keeps her
 
 > **Helena Kaval:** "Would you say a few words to them? Short is fine."
 
-1. **"Stay if you can. I can't promise better salaries yet, but this country needs you."** `[approval +2 @ tekoku]` `[kaval loyalty +1]` `[+1 IDEN]`
+1. **"Stay if you can. I can't promise better salaries yet, but this country needs you."** `[approval +2 @ tekoku]` `[kaval loyalty +1]` `[+1 IDEN]` `[flag: grad_student = asked_stay]`
    ↳ Some of them write it down. Most just listen.
-2. **"If you go, learn everything you can, and then come back. We'll try to be ready for you."** `[approval +1 @ tekoku]` `[-1 IDEN]` `[kaval loyalty +1]`
+2. **"If you go, learn everything you can, and then come back. We'll try to be ready for you."** `[approval +1 @ tekoku]` `[-1 IDEN]` `[kaval loyalty +1]` `[flag: grad_student = come_back]`
    ↳ The young woman in the front row uncrosses her arms.
-3. **"Some of you will leave. My first duty is to the children who never got as far as this room."** `[+1 WELF]` `[approval -3 @ tekoku]` `[approval +2 @ mognagna]` `[kaval loyalty -1]` `[flag: education_floor_first = true]`
+3. **"Some of you will leave. My first duty is to the children who never got as far as this room."** `[+1 WELF]` `[approval -3 @ tekoku]` `[approval +2 @ mognagna]` `[kaval loyalty -1]` `[flag: education_floor_first = true]` `[flag: grad_student = floor_first]`
    ↳ The hall goes quiet. The young woman in the front row looks directly at you for the first time.
 
 ## office
@@ -45,6 +45,8 @@ Afterwards, in her old office, Kaval gives you the overview.
 > **Helena Kaval:** "The other is universities and research: laboratories, salaries for researchers, grants. That keeps people like the students you just met. The results come faster, but mostly here in Tekoku and in Ibicuí."
 
 > **Helena Kaval:** "The left of your party will want the schools first. Tekoku and the businesses here will want the universities. We'll decide in March."
+
+> **Helena Kaval:** "One thing for later. Tobias has a study for a university and industry hub here in Tekoku. It could go to the second round of works, if a research programme is already running by then. Without one, there would be nobody to put in the building."
 
 → questions
 

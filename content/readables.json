@@ -180,6 +180,28 @@
     "text": "Premier Daryun Kasrai extends his congratulations to President Vento and to the people of Kunasai. Zharan is ready to support Kunasai's development in infrastructure, ports and energy, on the basis of mutual benefit. A special envoy will be available to visit whenever the President wishes."
   },
   {
+    "id": "n1-belzens",
+    "chapter": 1,
+    "turn": 1,
+    "location": "st-veldra",
+    "kind": "note",
+    "from": "Senator Lucas Belzens, Capital Party",
+    "title": "A note from Lucas Belzens",
+    "note": "D3, slot 1.1 (Lucas). A handwritten note: correct, a little dry, one sentence that is not politics. Personal detail: author and ChatGPT (the last sentence is a placeholder about the palace, not about him). No flag: bond.lucas first moves at the state dinner (p2-arguedas, 3.2).",
+    "text": "Handwritten, on Senate paper. \"Madam President: my congratulations, and my party's. We will oppose a good part of what you propose, and we will say why each time. I am told the palace kitchen closes at nine. Nobody warns a new president about that.\" It is signed L. Belzens."
+  },
+  {
+    "id": "n1-solano",
+    "chapter": 1,
+    "turn": 1,
+    "location": "atiaiaba",
+    "kind": "note",
+    "from": "Edvar Solano, National Front",
+    "title": "Two lines from Edvar Solano",
+    "note": "D3, slot 1.1 (Solano). The man she beat in the runoff six weeks ago (working result 56 to 44) attends the ceremony; the handshake is the first image of him; then two lines. Personal detail: author and ChatGPT. No flag: bond.solano first moves in the ten minutes alone at Atiaiaba (party-nf-solano, 3.2 to 3.3).",
+    "text": "Edvar Solano was on the platform this morning, in the second row. Six weeks ago he lost the runoff to you. After the oath he waited in the line with the others and shook your hand without hurrying. His card reached the palace in the afternoon. \"You won it fairly. Govern for the North as well.\""
+  },
+  {
     "id": "i1-arvane-low",
     "chapter": 1,
     "turn": 1,

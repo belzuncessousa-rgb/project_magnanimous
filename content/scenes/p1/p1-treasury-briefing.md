@@ -9,6 +9,7 @@ background: treasury-office
 chapter: 1
 turn: 2
 scheduled: true
+required: true
 ---
 
 ⚙️ The in-depth debt meeting Fontes asked for in the Blue Room. He explains: the debt to the Fund and its interest (~11% of revenue), unpaid bills left by the previous government, and the Corvel contract behind Luz's unfinished sanitation works. NO debt decision (that is chapter 2). Decided here: how the news is handled and what happens to the Corvel file. Optional follow-up questions are informational.
@@ -41,6 +42,8 @@ The Ministry of the Treasury is a grey office tower near the palace. Fontes' off
 
 ## telling
 
+⚙️ Two decisions in this office: who is told about the unpaid bills, and where the Corvel binder goes. Fontes guards the Treasury and dislikes surprises; he wants the figures trusted. Earlier decision answered for: none (he reads back the inherited accounts). Who answers for these: Anselm Royce at 2.1 (`p2-fund-mission`: the Fund already has most of the numbers), Pelan Avros at 1.3 (`p1-avros-bench`, who has heard someone is reading the contract), Marne at 3.1 (`p2-contractor`, the Corvel option), and Salgado's department if it is funded (`p3-crisis-avros`). Compass: none (how the news is handled informs; it is not yet a direction). Course: public = a line held; blaming the last government = an outcome forced; the binder kept closed = a rule bent. One voice beat at most: the binder's thought is silent when "nobody" already had its own.
+
 > **Alexander Fontes:** "The first thing I can't decide for you: who do we tell about the unpaid bills and the real size of the problem, and how?"
 
 1. **"The public. This week, in plain language."** `[fontes loyalty +2]` `[flag: hole_public = true]` `[approval -3 @ all]` `[media opinion +1]` `[flag: path_hold += 1]`
@@ -67,7 +70,7 @@ He puts a thick binder on the desk. The label on the spine reads *Great Sanitati
    ↳ > "Send it."
 2. **"Keep it here for now. Nobody opens it until we've passed a budget."** `[flag: corvel_held = true]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
    ↳ He puts the binder on the shelf behind his desk.
-   ↳ *You need the PM's votes for the budget. After that, the contract can go wherever it has to go.*
+   ↳ `[if: !flag.hole_quiet]` *You need the PM's votes for the budget. After that, the contract can go wherever it has to go.*
 3. **"Work out what it would cost to finish the works at fair prices."** `[fontes loyalty +1]` `[flag: corvel_costed = true]`
    ↳ > **Alexander Fontes:** "Less than you'd think. Half the pipes are already in the ground. If we could renegotiate the prices, it would be the cheapest of the large projects. I'll prepare the figures for Tobias."
 

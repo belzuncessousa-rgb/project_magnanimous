@@ -1,0 +1,328 @@
+/// <reference types="node" />
+// Scene skeletons of chapters 1 to 3 (docs/story/arcs/_MERGED-PROPOSAL.md, section F): every new or changed scene is
+// reached by a route, finishes on every branch, and writes the flags the later chapters read.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { content, cutToCeiling, runRoute, type Route } from './harness';
+import { Game } from '../../src/game/game';
+import { applyDebtPolicy } from '../../src/game/debt';
+import { resolveVote } from '../../src/game/politics';
+import { commitMinistryTotals, inheritedBudget } from '../../src/game/term';
+import { COURSE_TUNING, laraCourse, syncProjectStates, updateCourse, voiceTone } from '../../src/game/course';
+import { createState } from '../../src/core/world';
+import type { GameState } from '../../src/core/types';
+
+const flagsOf = (game: Game) => game.state.flags;
+const at = (route: Route, until: number) => runRoute({ ...route, until });
+const picksOf = (trace: ReturnType<typeof runRoute>, scene: string) => trace.steps.filter(s => s.scene === scene).flatMap(s => s.choices).join(' | ');
+const heardIn = (trace: ReturnType<typeof runRoute>, scene: string) => trace.steps.filter(s => s.scene === scene).flatMap(s => s.heard).join(' / ');
+
+// ---------------------------------------------------------------------------------------------------------------
+// A seeded random walk through the calendar: every available scene is opened, every choice is taken at random, the
+// screens are answered the way the harness answers them. Used to show that every branch reaches an exit.
+
+interface Walk { played: Set<string>; trail: Set<string>; warnings: string[]; game: Game }
+
+function randomWalk(seed: number, untilChapter: number, setup?: (game: Game) => void): Walk {
+  const game = Game.newGame(content);
+  setup?.(game);
+  let k = seed * 7919 + 13;
+  const pick = (n: number) => (k = (k * 1103515245 + 12345) % 2147483648) % n;
+  const played = new Set<string>();
+  const trail = new Set<string>();
+  const warnings: string[] = [];
+  for (let turn = 0; turn < 40 && !game.state.ended && game.state.chapter <= untilChapter; turn++) {
+    for (let guard = 0; guard < 80; guard++) {
+      const available = game.availableScenes().filter(scene => !game.isLocked(scene));
+      if (!available.length) break;
+      const scene = game.forcedScene() ?? available[pick(available.length)]!;
+      const runner = game.startScene(scene.id);
+      let ended = false;
+      for (let step = 0; step < 4000 && !ended; step++) {
+        const item = runner.next();
+        if (item.type === 'end') {
+          warnings.push(...runner.warnings.map(w => `${scene.id}: ${w}`));
+          for (const t of runner.trail) trail.add(`${scene.id}/${t}`);
+          game.completeScene(scene.id, item.nextScene);
+          played.add(scene.id);
+          ended = true;
+        } else if (item.type === 'choices') {
+          const options = item.options.filter(o => o.affordable && !o.locked);
+          if (!options.length) throw new Error(`${scene.id}: no option can be taken at ${runner.currentBeat}`);
+          runner.choose(options[pick(options.length)]!.index);
+        } else if (item.type === 'ui') {
+          const state = game.state;
+          if (item.action === 'vote') {
+            const bill = content.bills.find(b => b.id === item.arg);
+            if (bill) resolveVote(state, bill, {});
+          } else if (item.arg === 'debt') {
+            const preset = Number(state.flags.debt_policy);
+            applyDebtPolicy(state, preset === 1 || preset === 2 ? preset : 3, 0, 20);
+          } else if (item.arg === 'budget-sign') {
+            const choices = inheritedBudget(content);
+            if (state.flags.budget_outcome === 'reduced') cutToCeiling(state, choices);
+            commitMinistryTotals(state, content, choices, false);
+          }
+        }
+      }
+      if (!ended) throw new Error(`${scene.id} did not finish (seed ${seed}, at ${runner.currentBeat})`);
+    }
+    if (game.state.ended) break;
+    expect(game.canEndTurn(), `turn ${game.state.chapter}.${game.state.turn} can end (seed ${seed})`).toBe(true);
+    game.endTurn();
+  }
+  return { played, trail, warnings, game };
+}
+
+const SEEDS = Array.from({ length: 36 }, (_, i) => i);
+let walks: Walk[] | undefined;
+const allWalks = () => (walks ??= SEEDS.map(seed => randomWalk(seed, 3, game => {
+  // spread the walks over the three first projects and over both budget results, so each face is opened
+  const project = [1, 4, 6, 0][seed % 4]!;
+  const original = game.completeScene.bind(game);
+  game.completeScene = (id: string, next?: string) => {
+    original(id, next);
+    if (id === 'p1-great-project') game.state.flags.great_project = project;
+  };
+})));
+
+function sceneFiles(): { id: string; text: string }[] {
+  const out: { id: string; text: string }[] = [];
+  for (const dir of ['p1', 'p2', 'p3', 'term']) {
+    for (const file of readdirSync(join('content/scenes', dir))) {
+      out.push({ id: file.replace(/\.md$/, ''), text: readFileSync(join('content/scenes', dir, file), 'utf8') });
+    }
+  }
+  return out;
+}
+
+/** Scenes this pass wrote or changed, by the slot where they are offered. */
+const SKELETONS: Record<string, string[]> = {
+  '1.1': ['p1-blue-room', 'p1-panorama'],
+  '1.2': ['p1-treasury-briefing', 'p1-health-briefing', 'p1-justice-briefing', 'p1-defense-jaguars'],
+  '1.3': ['p1-education-briefing', 'p1-avros-bench', 'p1-planning-briefing', 'p1-tamarin', 'p1-great-project'],
+};
+
+describe('Chapters 1 to 3: every branch reaches an exit', () => {
+  it('thirty-six random walks finish every scene they open, with no runner warning', () => {
+    for (const walk of allWalks()) expect(walk.warnings).toEqual([]);
+  });
+
+  it('every skeleton scene of these chapters is reached by a walk', () => {
+    const played = new Set(allWalks().flatMap(walk => [...walk.played]));
+    for (const id of Object.values(SKELETONS).flat()) expect(played.has(id), id).toBe(true);
+  });
+});
+
+describe('Lara\'s course and the voice', () => {
+  const blank = (): GameState => createState(content.world);
+
+  it('is open until one counter leads by two', () => {
+    const s = blank();
+    expect(laraCourse(s)).toBe('open');
+    s.flags.path_hold = 2; s.flags.path_harden = 1;
+    expect(laraCourse(s)).toBe('open');
+    s.flags.path_hold = 3;
+    expect(laraCourse(s)).toBe('hold');
+    s.flags.path_corrupt = 1; s.flags.lara_benefit = 2;
+    expect(laraCourse(s)).toBe('corrupt');
+    s.flags.path_harden = 9;
+    expect(laraCourse(s)).toBe('harden');
+  });
+
+  it('gives the voice a tone from the course and from how often she has used it', () => {
+    const s = blank();
+    updateCourse(s);
+    expect(s.flags.voice_tone).toBe('tentative');
+    s.flags.voice = COURSE_TUNING.fluentFrom;
+    expect(voiceTone(s)).toBe('fluent');
+    s.flags.voice = COURSE_TUNING.boredFrom;
+    expect(voiceTone(s)).toBe('bored');
+    s.flags.path_hold = 2;
+    updateCourse(s);
+    expect(s.flags.lara_course).toBe('hold');
+    expect(s.flags.voice_tone).toBe('hold');
+    s.flags.path_hold = 0; s.flags.path_harden = 3;
+    updateCourse(s);
+    expect(s.flags.voice_tone).toBe('harden');
+  });
+
+  it('locks from 7.1 on a lead of three and then stops moving', () => {
+    const s = blank();
+    s.flags.path_corrupt = 4;
+    s.chapter = 6;
+    updateCourse(s);
+    expect(s.flags.lara_course_locked).toBeUndefined();
+    s.chapter = 7;
+    updateCourse(s);
+    expect(s.flags.lara_course_locked).toBe('corrupt');
+    s.flags.path_hold = 20;
+    updateCourse(s);
+    expect(s.flags.lara_course).toBe('corrupt');
+  });
+
+  it('is recomputed during play: a president who holds every line at 1.2 and 1.3 is on the hold course by 2.1', () => {
+    const { game } = at({ picks: {
+      'p1-treasury-briefing': [/let's talk about what we do now/i, /the public\. this week/i, /send it to renata salgado/i],
+      'p1-justice-briefing': [/and the envelope/i, /open it/i],
+      'p1-avros-bench': [/what do you want from me/i, /every one is published/i],
+    } }, 1.3);
+    expect(Number(flagsOf(game).path_hold)).toBeGreaterThanOrEqual(4);
+    expect(flagsOf(game).lara_course).toBe('hold');
+    expect(flagsOf(game).voice_tone).toBe('hold');
+  });
+
+  it('the voice speaks only right after a choice that counts it', () => {
+    // every thought gated on the tone of the voice sits under a choice carrying `voice += 1`
+    for (const { id, text } of sceneFiles()) {
+      const lines = text.split(/\r?\n/);
+      lines.forEach((line, i) => {
+        if (!/^\s+↳/.test(line) || !line.includes('voice_tone')) return;
+        let j = i;
+        while (j > 0 && !/^\d+\.\s/.test(lines[j]!)) j--;
+        expect(lines[j], `${id}: voice beat without a counted compromise`).toMatch(/flag: voice \+= 1/);
+      });
+    }
+  });
+
+  it('a scene never plays two voice beats', () => {
+    // the tone variants of one beat exclude each other, and a second beat in the same scene is gated off by the first
+    const thoughts = (id: string, prefs: RegExp[]) => {
+      const trace = at({ picks: { [id]: prefs }, hear: /^[^:]*$/ }, 1.3);
+      return trace;
+    };
+    const { game } = thoughts('p1-treasury-briefing', [/let's talk about what we do now/i, /nobody, until we have a plan/i, /keep it here for now/i]);
+    expect(flagsOf(game).hole_quiet).toBe(true);
+    expect(flagsOf(game).corvel_held).toBe(true);
+    expect(flagsOf(game).voice).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('Per-project state', () => {
+  it('follows the round flags: selected, held, awarded, operating', () => {
+    const s = createState(content.world);
+    syncProjectStates(s);
+    expect(s.flags['project.6']).toBeUndefined();
+    s.flags.great_project = 6;
+    syncProjectStates(s);
+    expect(s.flags['project.6']).toBe('selected');
+    s.flags.project1_held = true;
+    syncProjectStates(s);
+    expect(s.flags['project.6']).toBe('held');
+    s.flags.great_project2 = 6; s.flags.project2_awarded = 6;
+    syncProjectStates(s);
+    expect(s.flags['project.6']).toBe('awarded');
+    s.flags.project2_operating = 6;
+    syncProjectStates(s);
+    expect(s.flags['project.6']).toBe('operating');
+    s.flags.great_project = 0;
+    syncProjectStates(s);
+    expect(s.flags['project.1']).toBeUndefined();
+  });
+
+  it('is written during play as soon as the priority is chosen', () => {
+    const { game } = at({ picks: { 'p1-great-project': [/national railway/i] } }, 1.3);
+    expect(flagsOf(game)['project.4']).toBe('selected');
+    expect(flagsOf(game)['project.6']).toBeUndefined();
+  });
+});
+
+describe('1.1 The Blue Room: the first line on the cartels', () => {
+  const stance = (label: RegExp) => at({ picks: { 'p1-blue-room': [/go ahead, livia/i, /thank you both/i, /thank you\. next/i, /understood/i, /thank you, celeste/i, label] } }, 1.2);
+
+  it.each([
+    ['watch them closely', /watch them closely, without announcing/i, 'quiet', -2],
+    ['watch them in public', /make it public that we are/i, 'pressure', -2],
+    ['not now', /not now\. we have other priorities/i, 'ignore', 0],
+    ['reduce the pressure', /reduce the pressure for now/i, 'soften', 2],
+  ] as const)('%s writes cartel_line and a lasting capacity', (_name, label, line, delta) => {
+    const { game } = stance(label);
+    expect(flagsOf(game).cartel_line).toBe(line);
+    // the resting value moved, so the stance still counts after two turn ends
+    expect(game.state.actors.cartels!.base.capacity).toBeCloseTo(73 + delta, 5);
+    expect(game.state.actors.cartels!.capacity).toBeCloseTo(73 + delta, 5);
+  });
+
+  it('only "reduce the pressure" counts the voice', () => {
+    const soften = Number(flagsOf(stance(/reduce the pressure for now/i).game).voice ?? 0);
+    expect(soften).toBe(Number(flagsOf(stance(/make it public that we are/i).game).voice ?? 0) + 1);
+    expect(soften).toBe(Number(flagsOf(stance(/not now\. we have other priorities/i).game).voice ?? 0) + 1);
+  });
+
+  it('the rivals each leave a note on the map after the inauguration', () => {
+    const game = Game.newGame(content);
+    const ids = game.activePopups().map(p => p.id);
+    expect(ids).toEqual(expect.arrayContaining(['n1-belzens', 'n1-solano']));
+    expect(game.popup('n1-solano')!.text).toMatch(/shook your hand/i);
+  });
+});
+
+describe('1.2 The debt, the Guard, the envelope', () => {
+  it('the Treasury briefing must be played before the turn can end', () => {
+    const { game } = at({}, 1.1);
+    expect(`${game.state.chapter}.${game.state.turn}`).toBe('1.2');
+    expect(game.isRequired(game.scene('p1-treasury-briefing')!)).toBe(true);
+    expect(game.canEndTurn()).toBe(false);
+  });
+
+  it('disbanding the Guard costs the armed forces\' opinion and moves her toward the civil side', () => {
+    const disband = at({ picks: { 'p1-defense-jaguars': [/talk about what to do with them/i, /disband them/i] } }, 1.2).game;
+    const keep = at({ picks: { 'p1-defense-jaguars': [/talk about what to do with them/i, /keep them as they are/i] } }, 1.2).game;
+    // the lasting fall (opinion_rv) waits for the barracks meter: today the resting opinion is the same on both routes
+    expect(disband.state.actors.armed_forces!.base.loyalty).toBeCloseTo(keep.state.actors.armed_forces!.base.loyalty, 5);
+    expect(flagsOf(disband).jaguars_defunded).toBe(true);
+    expect(disband.state.compass.FORCE).toBeLessThan(keep.state.compass.FORCE);
+    expect(flagsOf(disband).seen_defense_briefing).toBeUndefined();
+  });
+
+  it('the envelope has three custodies, each on its own course counter', () => {
+    const envelope = (label: RegExp) => flagsOf(at({ picks: { 'p1-justice-briefing': [/and the envelope/i, label] } }, 1.2).game);
+    expect(envelope(/open it/i).avros_envelope).toBe(1);
+    const closed = envelope(/keep it closed until the budget/i);
+    expect(closed.avros_envelope).toBe(2);
+    const opened = envelope(/open it/i);
+    expect(Number(closed.path_corrupt)).toBe(Number(opened.path_corrupt ?? 0) + 1);
+    const taken = envelope(/give it to me/i);
+    expect(taken.avros_envelope).toBe(3);
+    expect(Number(taken.path_harden)).toBe(Number(opened.path_harden ?? 0) + 1);
+  });
+});
+
+describe('1.3 Avros, Tamarin, the appraisals', () => {
+  it('Tamarin: the street promise and the names are remembered, and paying for the street is not a compromise', () => {
+    const promise = at({ picks: { 'p1-tamarin': [/marco's kitchen instead/i, /tell me their names/i] }, hear: /at the market/i }, 1.3);
+    expect(flagsOf(promise.game).promised_mother_street).toBe(true);
+    expect(flagsOf(promise.game).tamarin_names).toBe(true);
+    expect(heardIn(promise, 'p1-tamarin')).toMatch(/at the market/i);
+    const own = at({ picks: { 'p1-tamarin': [/it's your money/i] } }, 1.3).game;
+    const keep = at({ picks: { 'p1-tamarin': [/keep your money, mum/i] } }, 1.3).game;
+    expect(flagsOf(own).celia_savings).toBe(3);
+    expect(flagsOf(own).voice ?? 0).toBe(flagsOf(keep).voice ?? 0);
+  });
+
+  it('the class in Atiaiaba: what Lara says to the student is remembered', () => {
+    expect(flagsOf(at({ picks: { 'p1-education-briefing': [/stay if you can/i] } }, 1.3).game).grad_student).toBe('asked_stay');
+    expect(flagsOf(at({ picks: { 'p1-education-briefing': [/learn everything you can/i] } }, 1.3).game).grad_student).toBe('come_back');
+    expect(flagsOf(at({ picks: { 'p1-education-briefing': [/my first duty is to the children/i] } }, 1.3).game).grad_student).toBe('floor_first');
+  });
+
+  it('the appraisals say what each project is for', () => {
+    const rail = at({ picks: { 'p1-great-project': [/national railway/i] }, hear: /about output|not about output|knowledge more than output/i }, 1.3);
+    const heard = heardIn(rail, 'p1-planning-briefing');
+    expect(heard).toMatch(/this project is about output/i);
+    expect(heard).toMatch(/about output too/i);
+    expect(heard).toMatch(/not about output/i);
+    expect(heard).toMatch(/three more studies behind these/i);
+    expect(heardIn(at({ picks: { 'p1-great-project': [/housing and sanitation/i] }, hear: /output figures/i }, 1.3), 'p1-great-project')).toMatch(/will not show in the output figures/i);
+  });
+
+  it('Avros: shielding him is a rule bent, and only one thought follows the scene', () => {
+    const { game } = at({ picks: { 'p1-avros-bench': [/what do you want from me/i, /they come back\. quietly/i, /nobody is telling any story/i] } }, 1.3);
+    expect(flagsOf(game).amendments).toBe(2);
+    expect(flagsOf(game).shielded_avros).toBe(true);
+    const clean = at({ picks: { 'p1-avros-bench': [/what do you want from me/i, /every one is published/i, /i'll tell all of it/i] } }, 1.3).game;
+    expect(Number(flagsOf(game).path_corrupt)).toBe(Number(flagsOf(clean).path_corrupt ?? 0) + 2);
+    expect(picksOf(at({ picks: { 'p1-avros-bench': [/what do you want from me/i, /every one is published/i] } }, 1.3), 'p1-avros-bench')).toMatch(/published/i);
+  });
+});

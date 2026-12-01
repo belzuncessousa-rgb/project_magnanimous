@@ -11,7 +11,7 @@ turn: 2
 scheduled: true
 ---
 
-⚙️ Justice, Interior & Labour meeting. Salgado's overview of her three possible programmes (for the chapter-2 budget), an unopened anonymous envelope about Pelan Avros (seed of the Avros-scandal crisis), and the petition of the Families of the Disappeared (Military Dictatorship Files — seed only; nothing is opened in chapters 1–3).
+⚙️ Justice, Interior & Labour meeting. Salgado's overview of her three possible programmes (for the chapter-2 budget), an unopened anonymous envelope about Pelan Avros (seed of the Avros-scandal crisis), and the petition of the Families of the Disappeared (Military Dictatorship Files — seed only; nothing is opened in chapters 1–3). Salgado has a conscience and a department: she will do what the law requires and write down what she was asked. Earlier decision answered for: none. Who answers for the envelope: Salgado herself after the budget (`term-mandate-justice`, 2.3: "the budget has passed; it is still sealed", or "the envelope you took"); Avros in the crisis (`p3-crisis-avros`); the committee (`term-case`, 7.3, which asks for an envelope the President kept). Who answers for the petition: Voss the same week (`p1-defense-jaguars`), Rosa Delmar's petition on the cabinet table at 3.3 (`p2-files`), Rosa in the reading room (`term-families-close`, planned, 7.2). Compass: taking the envelope +1 STRUCT; receiving Rosa in person -1 STRUCT. The armed forces' opinion falls for the week only; the lasting fall (`opinion_rv`, armed-forces dossier C0) waits for the barracks meter of chapter 5. Course: open = a line held, closed until the budget = a rule bent (voice beat), "give it to me" = an outcome forced.
 
 ## opening
 
@@ -54,8 +54,10 @@ She moves the envelope a little closer to you.
    ↳ > **Renata Salgado:** "Names, dates and three contracts in Mognagna. Pelan Avros is named. So is an OPP deputy. It isn't enough for a case yet. But now I have to start looking."
 2. **"Keep it closed until the budget has passed."** `[salgado loyalty -2]` `[flag: avros_envelope = 2]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
    ↳ > **Renata Salgado:** "I'll keep it closed. I'll also write down the date you asked me to."
-   ↳ *You need Avros's deputies for the budget. After the budget, the law can take its course.*
-3. **"Give it to me."** `[salgado loyalty -1]` `[flag: avros_envelope = 3]` `[flag: path_harden += 1]`
+   ↳ `[if: flag.voice_tone == 'tentative']` *You need Avros's deputies for the budget. After the budget, the law can take its course.*
+   ↳ `[if: flag.voice_tone == 'hold']` *After the budget. She wrote down the date, and so will you.*
+   ↳ `[if: flag.voice_tone != 'tentative' && flag.voice_tone != 'hold']` *The budget needs Avros's bench. The envelope keeps.*
+3. **"Give it to me."** `[salgado loyalty -1]` `[flag: avros_envelope = 3]` `[+1 STRUCT]` `[flag: path_harden += 1]`
    ↳ She hesitates, then hands it over.
    ↳ > **Renata Salgado:** "Then it's your responsibility now, Madam President."
 

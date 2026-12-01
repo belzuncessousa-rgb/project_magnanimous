@@ -81,7 +81,7 @@ On the way out, Dara hands you a sheet of paper with a graph on it.
    ↳ > **Owin Dara:** "She'll be pleased. Nobody in government has said that to her before."
 2. **"Not this year. I can't take on the Trembolos now."** `[flag: tobacco_deferred = true]` `[flag: seen_health_briefing = true]`
    ↳ He folds the graph and puts it back in his pocket.
-3. **"Keep watching these numbers and bring them back to me."** `[flag: path_harden += 1]` `[flag: seen_health_briefing = true]`
+3. **"Keep watching these numbers and bring them back to me."** `[flag: seen_health_briefing = true]`
    ↳ > **Owin Dara:** "I will. Every quarter."
 
 → END

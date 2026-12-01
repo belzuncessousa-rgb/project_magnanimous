@@ -140,6 +140,12 @@ Mertens sets his cup down.
 
 > **Caio Mertens:** "They have nine seats. On questions of religion and family policy, they'll be quite firm. On other matters there is more room for discussion."
 
+⚙️ One exchange added for the religion arc (no flags): the two churches are named before the player meets either. The old church is the Communion and its Archbishop (met at 3.1, `party-communion-therecio`); the Tabernacle's party is the Front (Muul leads the bench, Baal the party; met from 4.2). Tone: dry briefing.
+
+> **Caio Mertens:** "One thing to remember. The Archbishop of Sugar Bay and the Front do not sit in the same room. The Communion is the old church. The Tabernacle is the new one, and the Front is its party."
+
+> **Livia Harvan:** "Pastor Baal leads the party. Pastor Muul leads the bench in the Senate. They are not the same kind of man."
+
 1. **"Who should we speak to?"**
    ↳ > **Caio Mertens:** "Pastor Muul leads their bench. I'll arrange a meeting if we need one."
 2. **"Thank you."**

@@ -162,6 +162,8 @@ The ministers collect their papers and leave. Fontes and Marne leave together, t
 
 ## cartels
 
+⚙️ The first security decision of the term and the seed of the cartel arc (chapter question: who will you be?). Livia carries it because the police and the ministries wait for a line from the President. Each choice writes `cartel_line` (quiet / pressure / ignore / soften) and a lasting change to the cartels' capacity (`capacity_rv`), so the stance still counts years later. Earlier decision answered for: none, this is the first turn. Who answers for this one: Darian Kesht with his three names at 2.1 (`p2-kesht`, where "do nothing" is offered only after "not now" or "reduce the pressure"); Salgado, Kesht and Voss around the river map at 3.3 (`term-cartel-truce`); the fishermen and shopkeepers of the map notes in every chapter; the case lists at 7.2 (`term-case-lists`, planned). Compass: quiet +1 STRUCT, public +1 FORCE, reduce -1 FORCE; "not now" moves nothing. The voice follows only "reduce the pressure".
+
 She takes a folder with no title from the bottom of her pile.
 
 > **Livia Harvan:** "There are two large criminal organisations in Kunasai. The Red Tree controls most of the smuggling on the rivers of Ibira. The Blue Piranhas are younger and operate mainly in the peripheries of the big cities. Since last autumn they have had an informal truce: the rivers for one, the cities for the other."
@@ -170,13 +172,13 @@ She takes a folder with no title from the bottom of her pile.
 
 > **Livia Harvan:** "The question for now is what attitude we take in the first months. The police and the ministries will follow your lead."
 
-1. **"Watch them closely, without announcing it."** `[cartels suspicion +10]` `[cartels capacity -3]` `[+1 STRUCT]` `[flag: cartels_watch_quiet = true]`
+1. **"Watch them closely, without announcing it."** `[cartels suspicion +10]` `[cartels capacity_rv -2]` `[+1 STRUCT]` `[flag: cartels_watch_quiet = true]` `[flag: cartel_line = quiet]`
    ↳ > **Livia Harvan:** "Understood. I'll tell Renata and Darian. It will be done quietly."
-2. **"Watch them, and make it public that we are."** `[cartels capacity -5]` `[cartels suspicion +20]` `[federation relation +1]` `[+1 FORCE]` `[approval +2 @ tekoku, tapira]` `[flag: cartels_watch_loud = true]`
+2. **"Watch them, and make it public that we are."** `[cartels capacity_rv -2]` `[cartels suspicion +20]` `[cartels opinion -1]` `[federation relation +1]` `[+1 FORCE]` `[approval +2 @ tekoku, tapira]` `[flag: cartels_watch_loud = true]` `[flag: cartel_line = pressure]`
    ↳ > **Livia Harvan:** "The Arennian embassy will welcome that. The cartels will notice quickly, and they may become more careful or more aggressive. We'll see which."
-3. **"Not now. We have other priorities in the first month."** `[flag: cartels_ignored = true]`
+3. **"Not now. We have other priorities in the first month."** `[flag: cartels_ignored = true]` `[flag: cartel_line = ignore]`
    ↳ > **Livia Harvan:** "Understood. Things stay as they are for now. I'll keep the file up to date."
-4. **"Reduce the pressure for now. I don't want a confrontation in the first month."** `[cartels suspicion -10]` `[cartels capacity +5]` `[col -2 @ ibira]` `[-1 FORCE]` `[flag: cartels_softened = true]` `[flag: voice += 1]`
+4. **"Reduce the pressure for now. I don't want a confrontation in the first month."** `[cartels suspicion -10]` `[cartels capacity_rv +2]` `[cartels opinion +1]` `[col -2 @ ibira]` `[-1 FORCE]` `[flag: cartels_softened = true]` `[flag: cartel_line = soften]` `[flag: voice += 1]`
    ↳ > **Livia Harvan:** "Understood. Some operations will be postponed. People in Ibira will notice."
    ↳ *You will deal with Ibira properly once the budget is clear. A month or two.*
 

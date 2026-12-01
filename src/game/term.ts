@@ -295,7 +295,11 @@ export function recordTermDecision(state: GameState, id: string): void {
     // contractor (national consortium = 1 turn faster, open tender = 1 slower) and the Great Project works office, a
     // Planning programme (1 faster, applied in advanceTermRecords). project_progress counts funded works every turn, so it is a story flag, not a pace signal.
     const base = award[1] === '1' ? 3 : 1;
-    const pace = state.flags.contractor === 1 ? -1 : state.flags.contractor === 3 ? 1 : 0;
+    // The mine reads its own table (great-projects dossier, defect 5): the scene says the Zharani partner builds the
+    // road fast and the Arennian firm is slower to negotiate, so 3 is a turn faster there and 2 a turn slower.
+    const mine = state.flags['project' + award[1] + '_awarded'] === 1;
+    const builder = Number(state.flags.contractor);
+    const pace = mine ? (builder === 2 ? 1 : builder === 1 || builder === 3 ? -1 : 0) : builder === 1 ? -1 : builder === 3 ? 1 : 0;
     state.flags['project' + award[1] + '_due'] = state.turnIndex + Math.max(1, base + pace);
   }
   if ((id === 'term-award-1-4' || id === 'term-award-2-4') &&

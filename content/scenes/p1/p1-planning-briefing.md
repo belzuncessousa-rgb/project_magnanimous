@@ -12,7 +12,7 @@ scheduled: true
 required: true
 ---
 
-⚙️ Planning & Development meeting. Tobias Marne presents the three chapter-1 great projects in detail: 1 rare-earth mining (Ibira), 4 national railway, 6 housing and sanitation in the peripheries (finishing Luz's works, Corvel contract). No choice here; the choice is the turn's closing scene. "Finish" appears once all three have been seen.
+⚙️ Planning & Development meeting. Tobias Marne presents the three chapter-1 great projects in detail: 1 rare-earth mining (Ibira), 4 national railway, 6 housing and sanitation in the peripheries (finishing Luz's works, Corvel contract). No choice here; the choice is the turn's closing scene. "Finish" appears once all three have been seen. Marne wants to build and likes railways; he does not recommend. Each pitch ends with one plain statement of what kind of project it is and what it changes for people: the mine and the railway are about output (the mine in one state, the railway spread along the line); the sanitation works are not about output and carry social value; the knowledge project (the Tekoku hub) belongs to the second round and is named at the close. Earlier decision answered for: the Corvel binder (`corvel_to_salgado`). Who answers for the choice made after this briefing: Marne and Fontes at 3.1 (`p2-contractor`), the people on the site at 3.1 (Tuyú in `p2-site-taua`, the producers in `p2-site-rail`, the residents in `p2-site-tamarin`), and the signature page at 3.3 (`term-award-1-1`, `-1-4`, `-1-6`).
 
 ## opening
 
@@ -43,6 +43,8 @@ Marne leads you to the southern end of the hall, where the forest of Ibira is mo
 
 > **Tobias Marne:** "The benefits: jobs in Ibira, which has almost none, and a valuable export. The problems: the deposit borders indigenous land on two sides, and the river is used by the cartels for smuggling."
 
+> **Tobias Marne:** "Put plainly, this project is about output. It gives the country an export it does not have. For people, the change is in Ibira: wages in a state where most work is not recorded anywhere, and a road. The rest of the country sees it in the trade figures."
+
 → rare-earths-q
 
 ## rare-earths-q
@@ -62,6 +64,8 @@ The railway is shown as a brass line across the models: from the farming region 
 > **Tobias Marne:** "The National Railway Integration. Today most goods travel by road. Grain from Tapira goes to the port in thousands of lorries. The railway would make transport cheaper and connect Mognagna and Tekoku to the rest of the network."
 
 > **Tobias Marne:** "The benefits are spread across several regions and they last a long time. The problem is that it's slow. It takes years, and most of the benefit comes after the last section is finished."
+
+> **Tobias Marne:** "This one is about output too, and it is spread wider. Freight gets cheaper for every producer on the line. What people notice is work during the building years, and prices afterwards. It builds no school and no clinic."
 
 → railway-q
 
@@ -85,6 +89,8 @@ The last model is older and dusty. A small plate reads *Great Sanitation Works �
 
 > **Tobias Marne:** "The problems: the builder, Corvel, still holds the contract at very high prices. And it was President Luz's project, so people will associate it with your party and with what went wrong."
 
+> **Tobias Marne:** "This one is not about output. It adds little to what the country produces. Its value is in how people live: a million and a half of them stop living beside open sewage, and fewer children arrive at Owin's clinics. They would feel it sooner than either of the others."
+
 *You find Vila Tamarin on the model. The blue line stops three streets above your mother's house.*
 
 → sanitation-q
@@ -101,6 +107,8 @@ The last model is older and dusty. A small plate reads *Great Sanitation Works �
 4. **"Back to the other projects."** `→ models`
 
 ## close
+
+> **Tobias Marne:** "There are three more studies behind these, for a second round in a few years: water for the dry interior of Mognagna, a river network for Ibira, and a university and technology hub in Tekoku. The hub is about knowledge more than output. None of them is ready for a decision."
 
 > **Tobias Marne:** "I'll send the full files to Livia. Whatever you decide, my ministry will build it."
 

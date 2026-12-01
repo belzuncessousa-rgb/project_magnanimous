@@ -4,10 +4,10 @@
     "scene": "p3-crisis-strikes",
     "threshold": 7.5,
     "from_chapter": 3,
-    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). With no labour compact, no sanitation project and no palliatives the value is ~8.5 (fires); the labour compact, project 6 or palliatives each pull it below the threshold.",
+    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Terms still to add with their scenes in chapters 4 to 7: strike_settled -4, compact_paused +1, periphery_security -1, cartel_war +1.",
     "signals": [
       {
-        "at": 0.6,
+        "at": 0.8,
         "readable": "sig-strikes-vote"
       }
     ],
@@ -29,7 +29,7 @@
         "weight": 1.5
       },
       {
-        "expr": "!(flag.great_project == 6)",
+        "expr": "!flag.project.6 || flag.project.6 == 'held'",
         "weight": 2
       },
       {
@@ -61,7 +61,7 @@
         "weight": 1
       },
       {
-        "expr": "flag.strike_palliatives",
+        "expr": "flag.strike_palliatives && turnIndex < flag.strike_palliatives_until",
         "weight": -4
       },
       {
@@ -70,7 +70,11 @@
       },
       {
         "expr": "flag.port_talks",
-        "weight": -1.5
+        "weight": -1
+      },
+      {
+        "expr": "flag.port_settlement == 'wage_floor' && turnIndex < flag.port_wage_floor_until",
+        "weight": -3
       },
       {
         "expr": "flag.site_visits",
@@ -250,14 +254,15 @@
     "id": "strait_escalation",
     "scene": "term-strait-crisis",
     "threshold": 1,
-    "when": "chapter >= 5 && done.p2-mondrath && relation.mondrath <= -4 && aggressiveness.mondrath >= 4",
+    "when": "chapter >= 5 && relation.mondrath <= -4 && aggressiveness.mondrath >= 4",
     "pressure": [
       {
         "expr": "1",
         "weight": 1
       }
     ],
-    "terminal": true
+    "terminal": true,
+    "note": "The letter of 3.2 is answered on every route (an unplayed p2-mondrath counts as silence, course.ts chapterThreeSkips), so the gate no longer needs the scene to have been played."
   },
   {
     "id": "strait_verification",

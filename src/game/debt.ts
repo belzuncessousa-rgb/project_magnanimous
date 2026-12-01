@@ -23,7 +23,8 @@ export function debtLimits(state: GameState): DebtLimits {
     income,
     payDownMax: roundDown(Math.max(0, income) * D.payDownMaxShareOfIncome, D.payDownStep),
     payDownStep: D.payDownStep,
-    borrowMax: roundDown((state.nation.debt ?? 0) * D.borrowMaxShareOfBalance, D.borrowStep),
+    // a longer schedule without new conditions (p2-fund-mission, `fund_terms_eased`) is a smaller offer
+    borrowMax: roundDown((state.nation.debt ?? 0) * D.borrowMaxShareOfBalance * (state.flags.fund_terms_eased ? D.easedBorrowShare : 1), D.borrowStep),
     borrowStep: D.borrowStep,
   };
 }
