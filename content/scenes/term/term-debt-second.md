@@ -64,7 +64,9 @@ He moves the thin folder to your side of the desk.
 
 > `[if: flag.fund_conditions && !flag.pryce_bargain && !flag.fund_terms_eased]` **Alexander Fontes:** "They renew on one condition. We put two of the companies on that list up for sale before the end of the term. Which two is ours to choose, later. That we sell is not."
 
-> `[if: !flag.fund_conditions || flag.pryce_bargain || flag.fund_terms_eased]` **Alexander Fontes:** "They renew without a list. The rate stays where it is."
+> `[if: (!flag.fund_conditions || flag.fund_terms_eased) && !flag.pryce_bargain]` **Alexander Fontes:** "They renew without a list. The rate stays where it is."
+
+> `[if: flag.pryce_bargain]` **Alexander Fontes:** "They renew without a list, and a little cheaper on the share they renew. The Federation's director spoke for us, as Ambassador Pryce said he would."
 
 > **Alexander Fontes:** "They will also lend a little more, if you want cash for the second project."
 
@@ -76,9 +78,13 @@ He moves the thin folder to your side of the desk.
 
 ## zharan
 
-⚙️ Zharan refinances a large share of the balance at half the Fund's rate. The collateral is the berth at Katanaí on a lease (engine: `zharan_port = lease` unless a berth was already granted at 4.3). The Federation answers with the one cut of its trade preference. Aroun says what it costs abroad; Fontes says what it saves. Sadrah is not in the room.
+⚙️ Zharan refinances a large share of the balance at half the Fund's rate (after the lease of 4.3 a little better, after a refusal clearly worse: CHAPTER_FIVE_TUNING.debt.zharanByPort; balance pass, B39 / M21). The collateral is the berth at Katanaí on a lease (engine: `zharan_port = lease` unless a berth was already granted at 4.3). The Federation answers with the one cut of its trade preference. Aroun says what it costs abroad; Fontes says what it saves. Sadrah is not in the room.
 
-> **Celeste Aroun:** "Nima Sadrah left the terms with me. Zharan takes over four tenths of what we owe the Fund, at half the rate. Their bank wants a lease on a berth at Katanaí as security."
+> `[if: flag.zharan_port != 'lease' && flag.zharan_port != 'refused']` **Celeste Aroun:** "Nima Sadrah left the terms with me. Zharan takes over four tenths of what we owe the Fund, at half the rate. Their bank wants a lease on a berth at Katanaí as security."
+
+> `[if: flag.zharan_port == 'lease']` **Celeste Aroun:** "Nima Sadrah left the terms with me. Zharan takes over four tenths of what we owe the Fund, at two fifths of the rate. He said the lease is why it is not half. Their bank wants that lease named as security."
+
+> `[if: flag.zharan_port == 'refused']` **Celeste Aroun:** "Nima Sadrah left the terms with me. Zharan takes over four tenths of what we owe the Fund, at two thirds of the rate. It was half before you refused him the port. Their bank wants a lease on a berth at Katanaí as security."
 
 > `[if: flag.zharan_port == 'berth' || flag.zharan_port == 'lease']` **Celeste Aroun:** "They already have the berth. This turns a courtesy into a mortgage."
 

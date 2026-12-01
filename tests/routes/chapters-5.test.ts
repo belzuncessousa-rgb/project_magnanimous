@@ -637,7 +637,10 @@ describe('The second debt decision (term-debt-second)', () => {
 
   it('rolling the Fund over under its conditions brings the sale list; eased terms or a bargain with Pryce do not', () => {
     expect(sitting({ flags: { fund_conditions: true } }, [/roll the fund/i, /without new money/i]).f.fund_privatisation).toBe(true);
-    expect(sitting({ flags: { fund_conditions: true, pryce_bargain: true } }, [/roll the fund/i, /without new money/i]).f.fund_privatisation).toBeUndefined();
+    const bargained = sitting({ flags: { fund_conditions: true, pryce_bargain: true } }, [/roll the fund/i, /without new money/i]);
+    expect(bargained.f.fund_privatisation).toBeUndefined();
+    // and the bargain buys the lower charge Pryce spoke of (B39 / M21)
+    expect(interestRate(bargained.game.state)).toBeCloseTo(fund * (1 - D.rollover.share * D.rollover.bargainSaved), 8);
     const fresh = sitting({ flags: {} }, [/roll the fund/i, /draw the new credit/i]);
     expect(fresh.f.fund_conditions).toBe(true);
     expect(fresh.game.state.nation.debt).toBeGreaterThan(1000);
@@ -657,6 +660,13 @@ describe('The second debt decision (term-debt-second)', () => {
     // a berth already granted stays a berth; without Sadrah's visit the offer is not on the desk
     expect(sitting({ done: ['p2-sadrah'], flags: { zharan_port: 'berth' }, setup: g => { g.state.countries.zharan!.relation = 5; } }, [/hear zharan/i, /sign with zharan/i]).f.zharan_port).toBe('berth');
     expect(sitting({ flags: {} }, [/hear zharan/i, /sign with zharan/i]).f.debt_second).toBe('hold');
+    // the rate follows the answer about the port at 4.3 (B39 / M21): best after the lease, worst after a refusal
+    const rate = (port: string) => interestRate(sitting({ done: ['p2-sadrah'], flags: { zharan_port: port }, setup: g => { g.state.countries.zharan!.relation = 5; } }, [/hear zharan/i, /sign with zharan/i]).game.state);
+    expect(rate('lease')).toBeCloseTo(fund * (1 - D.zharan.share * 0.6), 8);
+    expect(rate('berth')).toBeCloseTo(fund * (1 - D.zharan.share * 0.5), 8);
+    expect(rate('refused')).toBeCloseTo(fund * (1 - D.zharan.share * 0.35), 8);
+    // even the worst Zharani offer is cheaper than the Federation's bridge loan
+    expect(rate('refused')).toBeLessThan(fund * (1 - D.federation.share * D.federation.saved));
   });
 
   it('the Federation lends against its own ore contract and writes cooperation on the river into the loan', () => {

@@ -17,6 +17,13 @@ export const CHAPTER_FIVE_TUNING = {
   debt: {
     /** share of the balance moved to the new creditor, and the fraction of the rate saved on that share */
     zharan: { share: 0.4, saved: 0.5 },
+    /** the same saving by the answer about the port at 4.3 (review round 2 B39 / M21: Sadrah says the price depends on
+     *  it): the thirty-year lease, the berth, a refusal. `saved` above is the offer when the port was never discussed.
+     *  On the share moved that is 24%, 20% and 14% off the whole interest bill; the Federation's loan is 10%. */
+    zharanByPort: { lease: 0.6, berth: 0.5, refused: 0.35 } as Record<string, number>,
+    /** the Fund's rollover after the bargain with Pryce at 4.2 ("a longer schedule and a lower charge"): the fraction
+     *  of the rate saved on the share the Fund renews (B39 / M21): 1.2% off the interest bill */
+    rollover: { share: 0.3, bargainSaved: 0.1 },
     federation: { share: 0.3, saved: 1 / 3 },
     /** domestic bonds: share of the balance sold to savers; the rate they ask falls from `worst` to `best` with
      *  Lara's IDEN and national approval, and can be above the Fund's for an unpopular, outward-looking government */
@@ -73,7 +80,8 @@ function applyDebtSecond(state: GameState): void {
   const relief = (amount: number) => { f.debt_rate_relief = Number(f.debt_rate_relief ?? 0) + amount; };
   switch (f.debt_second) {
     case 'zharan':
-      relief(D.zharan.share * fundRate * D.zharan.saved);
+      // read before the collateral below turns a refusal into a lease
+      relief(D.zharan.share * fundRate * (D.zharanByPort[String(f.zharan_port)] ?? D.zharan.saved));
       f.debt_creditor = 'zharan';
       delete f.fund_conditions;
       // the collateral: the berth at Katanaí, on a lease, unless a berth was already granted at 4.3
@@ -116,6 +124,7 @@ function applyDebtSecond(state: GameState): void {
     case 'rollover':
       // the Fund's list of companies comes due unless the terms were eased (2.1) or bargained with Pryce (4.2)
       if (f.fund_conditions && !f.pryce_bargain && !f.fund_terms_eased) f.fund_privatisation = true;
+      if (f.pryce_bargain) relief(D.rollover.share * fundRate * D.rollover.bargainSaved);
       break;
     default:
       break; // hold, paydown: the schedule or the debt screen already says it
