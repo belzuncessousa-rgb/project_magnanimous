@@ -3,7 +3,7 @@ id: n61-canopy-built-rail
 paper: canopy
 chapter: 6
 turn: 1
-when: "flag.project.4 == 'operating' && !(flag.project.6 == 'operating')"
+when: "flag.project.4 == 'operating' && !(flag.project.6 == 'operating') && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ project.4 operating: output, and what it leaves on a platform.
 ---

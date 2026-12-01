@@ -3,7 +3,7 @@ id: n52-canopy-boat-policing
 paper: canopy
 chapter: 5
 turn: 2
-when: "flag.ibira_river_service == 'policing' && !(flag.ibira_river_service == 'funded')"
+when: "flag.ibira_river_service == 'policing' && !(flag.ibira_river_service == 'funded') && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ ibira_river_service = policing (calms the dominance meter).
 ---

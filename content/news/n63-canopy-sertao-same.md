@@ -3,7 +3,7 @@ id: n63-canopy-sertao-same
 paper: canopy
 chapter: 6
 turn: 3
-when: "!(col@mognagna >= 52)"
+when: "!(col@mognagna >= 52) && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ Living conditions in Mognagna flat.
 ---

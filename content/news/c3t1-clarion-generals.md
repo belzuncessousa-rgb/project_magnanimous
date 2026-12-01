@@ -3,7 +3,7 @@ id: c3t1-clarion-generals
 paper: clarion
 chapter: 3
 turn: 1
-when: "compass.FORCE <= -3"
+when: "compass.FORCE <= -3 && !(flag.tax_direction == 1)"
 priority: 1
 ---
 

@@ -3,7 +3,7 @@ id: n53-canopy-second-ibira
 paper: canopy
 chapter: 5
 turn: 3
-when: "(flag.great_project2 == 1 || flag.great_project2 == 5) && !(flag.great_project2 == 3)"
+when: "(flag.great_project2 == 1 || flag.great_project2 == 5) && !(flag.great_project2 == 3) && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ great_project2 = 1 (the mine) or 5 (the river network): Iracema Tuyú returns at the landing (6.1).
 ---

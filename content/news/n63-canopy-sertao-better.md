@@ -3,7 +3,7 @@ id: n63-canopy-sertao-better
 paper: canopy
 chapter: 6
 turn: 3
-when: "col@mognagna >= 52"
+when: "col@mognagna >= 52 && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ Living conditions in Mognagna rose: the dry season of 3.2, three years on.
 ---

@@ -3,7 +3,7 @@ id: n71-canopy-planting
 paper: canopy
 chapter: 7
 turn: 1
-when: "flag.planting_order && !(flag.strawberry_status == 'relocated') && !(flag.project.2 == 'operating')"
+when: "flag.planting_order && !(flag.strawberry_status == 'relocated') && !(flag.project.2 == 'operating') && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ 5.2 planting_order: term-tapira-results (7.1).
 ---

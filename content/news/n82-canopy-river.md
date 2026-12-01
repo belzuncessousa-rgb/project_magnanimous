@@ -3,7 +3,7 @@ id: n82-canopy-river
 paper: canopy
 chapter: 8
 turn: 2
-when: "true"
+when: "flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ The world without Lara, and without her rivals: the river thread from 1.1 to the end.
 ---

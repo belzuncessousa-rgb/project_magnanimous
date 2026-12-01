@@ -3,7 +3,7 @@ id: n53-canopy-mercury-again
 paper: canopy
 chapter: 5
 turn: 3
-when: "!(flag.great_project2 == 3) && !(flag.great_project2 == 1 || flag.great_project2 == 5)"
+when: "!(flag.great_project2 == 3) && !(flag.great_project2 == 1 || flag.great_project2 == 5) && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ The world without Lara: the dredges of 2.3 are still there.
 ---

@@ -3,7 +3,7 @@ id: n61-canopy-built-sanitation
 paper: canopy
 chapter: 6
 turn: 1
-when: "flag.project.6 == 'operating'"
+when: "flag.project.6 == 'operating' && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ project.6 operating: the first project seen in a ward. The remaining streets are the second phase.
 ---

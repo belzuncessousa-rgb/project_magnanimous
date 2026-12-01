@@ -3,7 +3,7 @@ id: n72-canopy-boat-year
 paper: canopy
 chapter: 7
 turn: 2
-when: "flag.ibira_river_service == 'funded' && !(crisis.faith_unrest.meter >= 4.5 && !flag.crisis_faith_unrest)"
+when: "flag.ibira_river_service == 'funded' && !(crisis.faith_unrest.meter >= 4.5 && !flag.crisis_faith_unrest) && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ ibira_river_service = funded, a year on.
 ---

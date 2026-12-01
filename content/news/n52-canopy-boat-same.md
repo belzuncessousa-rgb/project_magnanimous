@@ -3,7 +3,7 @@ id: n52-canopy-boat-same
 paper: canopy
 chapter: 5
 turn: 2
-when: "!(flag.ibira_river_service == 'funded') && !(flag.ibira_river_service == 'policing')"
+when: "!(flag.ibira_river_service == 'funded') && !(flag.ibira_river_service == 'policing') && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ No river service decided (deferred, none or no visit): the north as it was.
 ---

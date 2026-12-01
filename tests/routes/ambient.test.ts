@@ -6,7 +6,8 @@
 //     route reaches shows four to eight news items, at least two notes and exactly one item of foreign news;
 //  3. nothing is shown twice.
 // News is collected when a turn ends (it sees that turn's scenes); notes are chosen when a turn starts (they see the
-// turns before). A crisis edition is thicker: its own items are untimed and print beside the turn's listed ones.
+// turns before). A crisis edition is thicker: its own items are untimed and print beside the turn's listed ones, and
+// the Canopy Review's item gives way that turn (`flag.crisis.last_ordinary_turn != turnIndex - 1`).
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

@@ -3,7 +3,7 @@ id: c3t2-canopy-rains
 paper: canopy
 chapter: 3
 turn: 2
-when: "true"
+when: "flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 ---
 

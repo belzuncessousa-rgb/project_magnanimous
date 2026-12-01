@@ -3,7 +3,7 @@ id: n51-canopy-water-funded
 paper: canopy
 chapter: 5
 turn: 1
-when: "flag.regional_water == 'funded'"
+when: "flag.regional_water == 'funded' && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ 5.1 term-regional-water, regional_water = funded: the small immediate thing beside the long ones.
 ---

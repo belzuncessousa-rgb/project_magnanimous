@@ -3,7 +3,7 @@ id: n43-canopy-health-cut
 paper: canopy
 chapter: 4
 turn: 3
-when: "flag.budget.health == 'cut'"
+when: "flag.budget.health == 'cut' && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ The first budget's Health tier (budget.health = cut) on a nurse, two years on.
 ---

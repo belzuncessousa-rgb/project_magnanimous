@@ -3,7 +3,7 @@ id: c2t2-canopy-sertao
 paper: canopy
 chapter: 2
 turn: 2
-when: "flag.famine_relief == 1 || flag.famine_relief == 2"
+when: "(flag.famine_relief == 1 || flag.famine_relief == 2) && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 ---
 

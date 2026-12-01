@@ -3,7 +3,7 @@ id: n71-canopy-strawberry-gone
 paper: canopy
 chapter: 7
 turn: 1
-when: "flag.strawberry_status == 'relocated'"
+when: "flag.strawberry_status == 'relocated' && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ strawberry_status = relocated (diplomacy-strawberry-terms, the brain_drain crisis face).
 ---

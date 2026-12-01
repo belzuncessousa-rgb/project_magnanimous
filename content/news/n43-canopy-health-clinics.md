@@ -3,7 +3,7 @@ id: n43-canopy-health-clinics
 paper: canopy
 chapter: 4
 turn: 3
-when: "flag.initiative.public_health && !(flag.budget.health == 'cut')"
+when: "flag.initiative.public_health && !(flag.budget.health == 'cut') && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ initiative.public_health, a year on: it works and it is thin.
 ---

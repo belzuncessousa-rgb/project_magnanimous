@@ -3,7 +3,7 @@ id: n51-canopy-water-held
 paper: canopy
 chapter: 5
 turn: 1
-when: "!(flag.regional_water == 'funded')"
+when: "!(flag.regional_water == 'funded') && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ 5.1 term-regional-water held, failed in review or not played: the sertão two years after the dry season.
 ---

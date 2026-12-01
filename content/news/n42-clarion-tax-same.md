@@ -3,7 +3,7 @@ id: n42-clarion-tax-same
 paper: clarion
 chapter: 4
 turn: 2
-when: "!(flag.tax_direction == 1) && !(flag.tax_direction == 2)"
+when: "!(flag.tax_direction == 1) && !(compass.FORCE <= -3) && !(flag.tax_direction == 2)"
 priority: 2
 # ⚙️ 4.2 p3-tax-reform, loopholes or no reform, seen from Tekoku.
 ---

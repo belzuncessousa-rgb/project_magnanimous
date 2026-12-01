@@ -3,7 +3,7 @@ id: n53-canopy-second-water
 paper: canopy
 chapter: 5
 turn: 3
-when: "flag.great_project2 == 3"
+when: "flag.great_project2 == 3 && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ great_project2 = 3: water_keys is decided at the second site (6.1).
 ---

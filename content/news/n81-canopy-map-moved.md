@@ -3,7 +3,7 @@ id: n81-canopy-map-moved
 paper: canopy
 chapter: 8
 turn: 1
-when: "(col@mognagna >= 52 && col@ibira >= 28)"
+when: "(col@mognagna >= 52 && col@ibira >= 28) && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
 # ⚙️ Living conditions rose in Mognagna and Ibira over the term.
 ---

@@ -3,7 +3,7 @@ id: c3t1-voice-slopes
 paper: voice
 chapter: 3
 turn: 1
-when: "true"
+when: "!flag.celia_ill"
 priority: 1
 ---
 
