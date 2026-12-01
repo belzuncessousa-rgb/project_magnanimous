@@ -245,6 +245,24 @@ Given by the author after the package stage. It governs all scene work from here
    - **Welfare state**: strongly democratic, with wealth well distributed.
 8. **Corruption** has two valid, non-exclusive roads: for personal enrichment, and as a tool to get her politics implemented.
 
+(Budget follow-up to D4, raised by the author after the economy stage: −3 / 0 / +14 / +24 reads as either good or bad, with a 14-point jump at one vote and a worst case of a single cut. To implement after the election stage: keep the four named outcomes for what characters say, but make the amount follow the margin of the vote inside each, with a harsher floor. Working scale by yes votes: 40 or fewer −8; 43 −6; 46 −3; 47 to 52 unchanged at 0; 54 +4; 57 +7; 60 +10; 63 +13; 66 +16; 70 +19; 75 or more +22. Ordinary bargaining of two or three deals then funds three or four ministries, one deal funds one or two, a hard line forces two or three cuts, and the top needs nearly every bench and is paid for later through the bench debts collected at 6.2. Verify against cash: the top authority must not be affordable together with two Great Projects.)
+
+(Second budget follow-up, from the author, corrected by the author the same day. **Superseded reading:** the first version of this note, and the economy dossiers, treated "state-led" as funding more programmes. That is wrong. **Funding health, education or infrastructure is not statism; any government does it.** The ECON direction is about who owns, who builds, who provides, and how much is taxed.
+
+The model to implement:
+
+| | State control | Mixed | Market |
+|---|---|---|---|
+| What it is | State companies, nationalisation, higher taxes, services delivered by public bodies | Partnerships, minority stakes, regulated concessions | Private builders and operators, privatisation, lower taxes |
+| Money for the state | More, every turn (operating income, taxes) | Some | A one-time payment that is less than the income given up over the term; tax take about the same, possibly more late |
+| GDP | Lower level and slower growth; because growth compounds, the gap widens over the term | Between | Higher and faster; the more of the economy is private, the more growth is amplified |
+| Living conditions | From what the state spends: flat bonuses from services it funds with its larger income; a fatter state acting directly in people's lives | Both, weaker | From output, through the formula; rises later but keeps rising |
+| Also buys | Control of strategic assets, jobs, leverage | — | Speed; exposure to concession terms, a foreign power or corruption |
+
+Worked example the author gave, the rare earths: a state company (less output and slower growth, but income and control for the state), a private concession (a one-time payment smaller than the total income forgone, more output, faster growth), or a middle form. Every ownable thing gets the same three-way choice where it makes sense: each Great Project at its award, and a few inherited assets (the port, utilities, a state bank) that can be sold or kept.
+
+The two ends can reach similar endgames by different roads; neither is the right answer. Programmes stay available to every government and move WELF or their own axis, not ECON. ECON moves with ownership, tax level and who delivers services. Diminishing returns for stacking programmes remain a sensible rule for every government, but are not what distinguishes the lines. The measurement routes in `tests/routes/economy-shape.test.ts` are redefined accordingly: the state and market routes may fund the same programmes and differ in ownership and taxes. The formulas may be retuned freely to obtain this shape.)
+
 9. **The curve of the term (author, same day).** Compass-moving decisions belong mostly to chapters 1 to 5. Chapters 6 to 8 are progressively about tying the last threads and seeing the fruits of earlier decisions, not about changing direction: chapter 6 still decides a few things (the final allocation, the bills that come due), chapter 7 mostly shows results and closes open questions, and chapter 8 is about preparing the next term, and the epilogue while no second term exists. So the coverage target is a taper, not an even spread: the gap to fill is chapters 4 and 5 and the thin axes, and a late scene earns its place by paying something off, naming a consequence or setting up what follows.
 
 Consequences for the build: the election and compass stage implements point 4 per axis (today the states drift only on living conditions, toward Lara or toward the best-fitting rival); the scene stage applies points 1, 2, 5, 6 and 7; a coverage table by axis and chapter is regenerated after each scene batch and kept in `docs/story/arcs/_COMPASS-COVERAGE.md`.
