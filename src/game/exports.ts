@@ -12,6 +12,7 @@
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
 import { exportYieldFactor } from './security';
+import { projectFactor } from '../core/control';
 
 export const EXPORT_TUNING = {
   /** projects whose operation gives a region export capacity, by project id */
@@ -63,8 +64,11 @@ export function exportTurn(state: GameState): void {
   const revised = f.export_terms === 'revised' || f.rail_export_review === 'released';
   const concession = agreement === 'concession' && !revised;
   const k = concession ? EXPORT_TUNING.concessionMultiplier : 1;
-  for (const region of producers) grow(state, region, EXPORT_TUNING.producerRate * k);
-  if (!producers.some(region => f['export_disrupted.' + region])) grow(state, EXPORT_TUNING.port, EXPORT_TUNING.portRate * k);
+  // who runs the project decides how much of its capacity is sold (TUNING.control.project.exportYield)
+  const form = (region: string) => Math.max(...[1, 2].filter(round => EXPORT_TUNING.capacity[Number(f['project' + round + '_operating'])] === region).map(round => projectFactor(state, round, 'exportYield')));
+  for (const region of producers) grow(state, region, EXPORT_TUNING.producerRate * k * form(region));
+  const portForm = producers.reduce((sum, region) => sum + form(region), 0) / producers.length;
+  if (!producers.some(region => f['export_disrupted.' + region])) grow(state, EXPORT_TUNING.port, EXPORT_TUNING.portRate * k * portForm);
   f.export_turns = Number(f.export_turns ?? 0) + 1;
   if (concession) {
     applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: EXPORT_TUNING.concessionCol });

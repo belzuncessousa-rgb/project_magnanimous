@@ -122,6 +122,8 @@ const projects = {
     'p1-great-project': [/national railway/i], 'p2-site-rail': [/establish the direction/i, /engineers' alignment/i], 'term-award-1-4': [/existing yard/i],
     'p2-contractor': [/hear the options/i, /mixed model/i],
     'term-project-second': [/rare earths/i], 'region-taua-second-scope': [/use the cleared yard/i], 'term-award-2-1': [/sign the work order/i],
+    // a mine exports only once a buyer is signed (chapter 5, `term-export-order`): every coherent line sells at the market price
+    'term-export-order': [/keep the yard on its current schedule/i, /sell at the market price/i],
   },
 };
 const noProject = { 'p1-great-project': [/leave the capital uncommitted/i], 'term-project-second': [/leave the capital uncommitted/i] };
@@ -218,7 +220,7 @@ export const routes: Record<string, () => Route> = {
       'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'diplomacy-financing-request': [/complete offer/i, /sadrah for zharan/i, /treasury follow up/i],
       'diplomacy-financing-return': [/equipment-only offer/i], 'term-award-1-4': [/existing yard with the zharani/i],
       'p3-crisis-strikes': [/here is what we'll do/i, /decree what the treasury can pay/i],
-      'term-export-order': [/sign the zharani order/i], 'term-export-dispatch': [/keep the reserved export schedule/i],
+      'term-export-order': [/sign the zharani order/i, /give them the whole output/i, /the ore goes by rail/i], 'term-export-dispatch': [/keep the reserved export schedule/i],
       'term-labor-compact': [/keep the existing rules/i] },
   }),
 };
@@ -239,9 +241,12 @@ describe('The shape of the economy (D4)', () => {
     expect(state.share).toBeLessThan(middle.share);
     expect(middle.share).toBeLessThan(market.share);
 
-    // growth: the market line clearly ahead (60 to 80), the state line 25 to 35, the middle between, quiet lowest
-    expect(market.gdp).toBeGreaterThan(60);
-    expect(market.gdp).toBeLessThan(80);
+    // growth, on the author's targets as sharpened on 2026-12-01 (D4): a market economy played well about doubles
+    // output (85 to 110), the state line about 30 (25 to 35), the middle 50 to 70, quiet lowest (12 to 24)
+    expect(market.gdp).toBeGreaterThan(85);
+    expect(market.gdp).toBeLessThan(110);
+    expect(middle.gdp).toBeGreaterThan(50);
+    expect(middle.gdp).toBeLessThan(70);
     expect(state.gdp).toBeGreaterThan(25);
     expect(state.gdp).toBeLessThan(35);
     expect(middle.gdp).toBeGreaterThan(state.gdp + 3);

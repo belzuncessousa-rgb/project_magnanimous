@@ -141,7 +141,7 @@ export function projectIncome(state: GameState): number {
 }
 
 /** The project's growth terms, upkeep share and opening payoff under its form (1 where no form was recorded). */
-export function projectFactor(state: GameState, round: number, what: 'growth' | 'upkeepShare' | 'payoff'): number {
+export function projectFactor(state: GameState, round: number, what: 'growth' | 'upkeepShare' | 'payoff' | 'exportYield'): number {
   const form = projectForm(state, round);
   return form ? TUNING.control.project[what][form] ?? 1 : 1;
 }

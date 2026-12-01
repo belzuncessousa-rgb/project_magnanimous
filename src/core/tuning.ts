@@ -183,6 +183,10 @@ export const TUNING = {
       upkeepShare: { state: 1, mixed: 0.5, private: 0 } as Record<string, number>,
       /** multiplier on the project's own growth terms (growth.ts GROWTH_TUNING.projects) */
       growth: { state: 0.7, mixed: 1, private: 1.5 } as Record<string, number>,
+      /** multiplier on what the project ships once a buyer is signed (exports.ts): a state company sells less of what
+       *  it digs or carries than a concession does (author's direction D4: less output and slower growth, but income
+       *  and control for the state). Tuned once at the end of the skeleton pass. */
+      exportYield: { state: 0.8, mixed: 1, private: 1.15 } as Record<string, number>,
       /** multiplier on the living-conditions payoff at opening (term.ts PROJECT_PAYOFFS): a concession charges users */
       payoff: { state: 1, mixed: 1, private: 0.5 } as Record<string, number>,
       /** the works' price by round and project id (the same figures the award scenes print) */
