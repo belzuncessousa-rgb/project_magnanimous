@@ -498,7 +498,7 @@
   },
   {
     "id": "n6-vassel",
-    "chapter": 2,
+    "chapter": 3,
     "turn": 3,
     "location": "vassel",
     "kind": "note",
@@ -606,7 +606,7 @@
   {
     "id": "i8-sugarbay-rain",
     "chapter": 3,
-    "turn": 2,
+    "turn": 3,
     "location": "sugar-bay",
     "kind": "incident",
     "title": "The rains return",
@@ -615,7 +615,7 @@
   },
   {
     "id": "i8-taua-camp",
-    "chapter": 3,
+    "chapter": 4,
     "turn": 2,
     "location": "taua-hills",
     "kind": "incident",
@@ -625,8 +625,8 @@
   },
   {
     "id": "r8-katanai-hospital",
-    "chapter": 3,
-    "turn": 2,
+    "chapter": 4,
+    "turn": 3,
     "location": "katanai",
     "kind": "reaction",
     "title": "Katanaí General",
@@ -635,8 +635,8 @@
   },
   {
     "id": "r8-katanai-military",
-    "chapter": 3,
-    "turn": 2,
+    "chapter": 4,
+    "turn": 3,
     "location": "katanai",
     "kind": "reaction",
     "title": "Katanaí General",
@@ -645,12 +645,10 @@
   },
   {
     "id": "r9-tamarin-pipe",
-    "chapter": 3,
-    "turn": 3,
     "location": "vila-tamarin",
     "kind": "reaction",
     "title": "The pipe reaches the street",
-    "when": "flag.great_project == 6 && !flag.project_paused",
+    "when": "flag.project.6 == 'operating'",
     "text": "The main sewer line of the sanitation works reached Celia Vento's street in Vila Tamarin this month. The neighbours held a small party. Somebody took down the sign that said 'Works will resume soon'."
   },
   {
@@ -660,7 +658,7 @@
     "location": "veldmoor",
     "kind": "note",
     "title": "Season's greetings from Veldmoor",
-    "when": "true",
+    "when": "flag.veldmoor_exchange == 'accepted'",
     "text": "Dear President Vento, warm greetings for the end of the year. Our Academy has selected the first twenty Kunasaian researchers. We hope they will come home with good ideas. — Ottilie Varn",
     "from": "Prime Minister Ottilie Varn"
   },
@@ -790,5 +788,138 @@
     "title": "Recruiters at the campus gate",
     "from": "The Canopy",
     "text": "A Veldmoor recruiting firm has taken a room opposite the university in Atiaiaba. It interviews final-year engineers on Tuesdays and Thursdays. Strawberry's design office lost eleven people last quarter. The rector says graduates have always travelled. He does not say they come back."
+  },
+  {
+    "id": "m32-port-floor",
+    "chapter": 3,
+    "turn": 2,
+    "location": "katanai",
+    "kind": "reaction",
+    "title": "A notice at the port gate",
+    "note": "3.1 p3-marco, the operators' lever (port_concession_extension): the floor is real and so is its price. Read by the port table (4.2) and the Katanaí terms (7.2).",
+    "when": "flag.port_concession_extension",
+    "text": "The terminal operators have posted a wage floor and a timetable for a workers' bus at the main gate of the port. The notice is signed by the Katanaí Industrial Federation. Under it somebody has written the date the concession now ends, five years later than before."
+  },
+  {
+    "id": "m32-port-housing",
+    "chapter": 3,
+    "turn": 2,
+    "location": "vila-tamarin",
+    "kind": "reaction",
+    "title": "Prefabricated houses on the upper lane",
+    "note": "3.1 p3-marco, the housing palliative: it lands on the street, and Marco says it will run out (strike_palliatives_until).",
+    "when": "flag.strike_palliatives == 'housing' && !(flag.port_concession_extension)",
+    "text": "Trucks delivered forty prefabricated houses to the upper lane of Vila Tamarin this month, and a bus now runs to the port at five in the morning. Marco Prestes helped unload. He told a neighbour the houses are good and that they are temporary, and that people should remember both."
+  },
+  {
+    "id": "m32-port-meals",
+    "chapter": 3,
+    "turn": 2,
+    "location": "vila-tamarin",
+    "kind": "reaction",
+    "title": "A second sitting at the kitchen",
+    "note": "3.1 p3-marco, the meals palliative.",
+    "when": "flag.strike_palliatives == 'meals' && !(flag.port_concession_extension) && !(flag.strike_palliatives == 'housing')",
+    "text": "The community kitchen in Vila Tamarin now serves a second sitting, paid by the state. The queue starts at half past five. Marco Prestes keeps the list of who eats. He says the port workers come for breakfast and still talk about wages."
+  },
+  {
+    "id": "m32-port-talks",
+    "chapter": 3,
+    "turn": 2,
+    "location": "katanai",
+    "kind": "reaction",
+    "title": "A date for the wage talks",
+    "note": "3.1 p3-marco, wage talks opened (port_talks). Sena wants to be the one who signs and is losing the port union.",
+    "when": "flag.port_talks && !(flag.port_concession_extension) && !(flag.strike_palliatives == 'housing') && !(flag.strike_palliatives == 'meals')",
+    "text": "The Ministry of Justice, Interior and Labour has given the port workers a date for wage talks. Dorival Sena of the National Workers' Confederation says he will sign for the workers. In the church hall above Vila Tamarin, the workers have not yet said he may."
+  },
+  {
+    "id": "m32-port-refused",
+    "chapter": 3,
+    "turn": 2,
+    "location": "vila-tamarin",
+    "kind": "incident",
+    "title": "A second meeting in the church hall",
+    "note": "3.1 p3-marco, 'the government can't buy every strike off' (marco_stance = refused): the strike meter rises; the warning before p3-crisis-strikes.",
+    "when": "flag.marco_stance == 'refused' && !(flag.port_concession_extension) && !(flag.strike_palliatives == 'housing') && !(flag.strike_palliatives == 'meals') && !(flag.port_talks)",
+    "text": "Port workers met again in the church hall above Vila Tamarin. The President's answer in the kitchen was read aloud: the government will do what is in the budget. Nobody spoke for a while. Then they set a date for a third meeting."
+  },
+  {
+    "id": "m32-cathedral-state",
+    "chapter": 3,
+    "turn": 2,
+    "location": "sugar-bay",
+    "kind": "reaction",
+    "title": "Sugar Bay measures the square",
+    "note": "3.1 party-communion-therecio, holy_visit = state: the Republic chose a church, and the Tabernacle noticed (a term of the vigil meter).",
+    "when": "flag.holy_visit == 'state'",
+    "text": "The diocese of Sugar Bay has asked the municipality to measure the cathedral square for a platform. Archbishop Therecio announced from the pulpit that the Holy Father will come as a guest of the Republic. In Tapira, Pastor Suren Baal asked on his radio programme which other churches the Republic receives."
+  },
+  {
+    "id": "m32-cathedral-pastoral",
+    "chapter": 3,
+    "turn": 2,
+    "location": "sugar-bay",
+    "kind": "reaction",
+    "title": "A pastoral visit",
+    "note": "3.1 party-communion-therecio, holy_visit = pastoral.",
+    "when": "flag.holy_visit == 'pastoral' && !(flag.holy_visit == 'state')",
+    "text": "Archbishop Therecio told his parishes that the Holy Father will come to Sugar Bay as a pastor, with no state ceremony. The diocese will pay for the visit with collections. The Archbishop said the President had been courteous and clear."
+  },
+  {
+    "id": "m32-cathedral-declined",
+    "chapter": 3,
+    "turn": 2,
+    "location": "sugar-bay",
+    "kind": "reaction",
+    "title": "No visit this term",
+    "note": "3.1 party-communion-therecio, holy_visit = declined.",
+    "when": "flag.holy_visit == 'declined' && !(flag.holy_visit == 'state') && !(flag.holy_visit == 'pastoral')",
+    "text": "Archbishop Therecio read a short notice at Sunday mass: the Holy Father will not visit Kunasai during this government. He did not comment. Several parish councils in Mognagna have written to the palace."
+  },
+  {
+    "id": "m32-cathedral-unanswered",
+    "chapter": 3,
+    "turn": 2,
+    "location": "sugar-bay",
+    "kind": "note",
+    "title": "From the Archbishop's vicar",
+    "from": "Diocese of Sugar Bay",
+    "note": "Skip carrier for party-communion-therecio (3.1, optional): holy_visit stays unset; the diocese says so politely.",
+    "when": "!(flag.holy_visit == 'state') && !(flag.holy_visit == 'pastoral') && !(flag.holy_visit == 'declined')",
+    "text": "Madam President. His Grace kept a place at his table in May and understands that your calendar did not allow it. The Holy Father's secretariat has asked whether a visit would be welcome. We have answered that we do not yet know."
+  },
+  {
+    "id": "m33-sertao-programme",
+    "chapter": 3,
+    "turn": 3,
+    "location": "mognagna-sertao",
+    "kind": "reaction",
+    "title": "Federal crates in the interior",
+    "note": "3.2 p2-dry-season, famine_relief = 1 (the emergency programme): it arrives, and Porper is the one seen handing it out. Read by term-regional-water (5.1).",
+    "when": "flag.famine_relief == 1",
+    "text": "The first federal trucks reached the interior of Mognagna in August with water, food and seed. At the health post of one town, the nurse now weighs every child on Thursdays, as Minister Dara asked. Governor Porper stood on a truck for the photograph."
+  },
+  {
+    "id": "m33-sertao-army",
+    "chapter": 3,
+    "turn": 3,
+    "location": "mognagna-sertao",
+    "kind": "reaction",
+    "title": "Army trucks in the interior",
+    "note": "3.2 p2-dry-season, famine_relief = 2 (the army delivers): cheaper and faster, and nobody stayed.",
+    "when": "flag.famine_relief == 2 && !(flag.famine_relief == 1)",
+    "text": "Army trucks delivered water and food to the interior of Mognagna through August. The soldiers were quick and left the same day. The nurse at one health post says nobody weighed the children, because nobody was told to. Governor Porper was not invited to the convoy."
+  },
+  {
+    "id": "m33-sertao-state",
+    "chapter": 3,
+    "turn": 3,
+    "location": "mognagna-sertao",
+    "kind": "reaction",
+    "title": "The state's trucks",
+    "note": "3.2 p2-dry-season, famine_relief = 3 (the state first): half the towns, and Porper says whose money it is. Feeds the strike meter through the buses to Katanaí.",
+    "when": "flag.famine_relief == 3 && !(flag.famine_relief == 1) && !(flag.famine_relief == 2)",
+    "text": "Governor Porper has sent the state's own water trucks to twenty of the forty dry towns. The other twenty are on a list. On the radio he said the federal government had told him to use his own funds first, and that these were his own funds."
   }
 ]

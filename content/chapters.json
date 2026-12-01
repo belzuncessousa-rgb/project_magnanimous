@@ -167,15 +167,17 @@
             "p2-mondrath"
           ],
           "news": [
-            "c2t2-ledger-reform-for",
-            "c2t2-ledger-reform-against",
-            "c2t2-ledger-reform-sub",
-            "c2t2-ledger-reform-free",
+            "n32-ledger-builder-national",
+            "n32-ledger-builder-mixed",
+            "n32-ledger-builder-open",
+            "n32-ledger-builder-none",
             "c2t2-clarion-zharan",
             "c2t2-clarion-tekoku",
             "c2t2-voice-photo",
             "c2t2-voice-slopes",
-            "c2t2-dispatch-sadrah",
+            "c2t3-dispatch-arenza",
+            "n32-dispatch-arenza-bilateral",
+            "n32-dispatch-arenza-missed",
             "c2t2-canopy-sertao",
             "c2t2-canopy-sertao-wait"
           ]
@@ -197,6 +199,8 @@
             "c3t3-ledger-year",
             "c3t3-clarion-year",
             "c3t3-clarion-solano",
+            "n33-clarion-solano-refused",
+            "n33-clarion-solano-met",
             "c3t3-voice-year",
             "c3t3-dispatch-year",
             "c3t3-canopy-year"

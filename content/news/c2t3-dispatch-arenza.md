@@ -5,6 +5,7 @@ chapter: 2
 turn: 3
 when: "flag.np_seed >= 1"
 priority: 2
+foreign: true
 ---
 
 # Kunasai and Arenza Agree to Talk Trade

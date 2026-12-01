@@ -9,4 +9,4 @@ priority: 1
 
 # Free Vote on Senate Reform
 
-The government will take no position on the Lessa motion and has freed its deputies to vote as they choose. The result in July is now hard to predict.
+The government will take no position on the Lessa motion and has freed its deputies to vote as they choose. The result, when the motion reaches the floor next year, is now hard to predict.
