@@ -274,6 +274,8 @@ export function recordTermDecision(state: GameState, id: string): void {
     const credit = state.flags['vote.tax_reform'] === 'watered' ? whole / 2 : whole;
     state.flags.tax_credit = credit;
     state.flags.budget_credit = Number(state.flags.budget_credit ?? 0) + credit;
+    // the turn of enactment: the investment response to the lower-and-simpler reform counts from it (growth.ts)
+    state.flags.tax_reform_turn = state.turnIndex;
   }
   if (state.flags.pec_redraft && (id === 'term-pec-vote' || id === 'term-lessa-return')) {
     // "Back to the draft" on the vote screen (politics.ts returnToDraft): no vote was taken. The drafting table and

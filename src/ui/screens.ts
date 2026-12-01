@@ -3,7 +3,7 @@ import type { ResourceAmounts } from '../core/effects';
 import { canAfford } from '../core/effects';
 import type { GameState } from '../core/types';
 import { TIERS, type Bill, type Ministry, type Tier } from '../content/schema';
-import { debtInterestDue, formulaFC } from '../core/turn';
+import { debtInterestDue, formulaFC, interestRate } from '../core/turn';
 import {
   applyBudget,
   budgetCostPerTurn,
@@ -300,7 +300,7 @@ export function showDebt(root: HTMLElement, state: GameState, turnsLeft?: number
       h('div', { class: 'screen-head' },
         h('div', { class: 'executive-letterhead' }, h('img', { src: 'identity/kunasai-arms.svg', alt: '' }), h('span', {}, 'Republic of Kunasai · Ministry of the Treasury')),
         h('h2', {}, 'The Debt'),
-        h('div', { class: 'screen-sub' }, `Owed to the Fund: ${bn(state.nation.debt ?? 0)} · interest ${(TUNING.debt.interestRatePerTurn * 100).toFixed(0)}% of the balance every turn`)),
+        h('div', { class: 'screen-sub' }, `Owed to the Fund: ${bn(state.nation.debt ?? 0)} · interest ${+(interestRate(state) * 100).toFixed(1)}% of the balance every turn`)),
       options, control, preview,
       h('div', { class: 'screen-foot' },
         h('span', { class: 'budget-total' }, `Free money per turn after interest: about ${bn(lim.income)}`),

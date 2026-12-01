@@ -9,6 +9,7 @@
 //   + taxes                       lower domestic tax → more private investment (and the reverse)
 //   + borrowing                   debt above the inherited balance, spent: a loan-fuelled boom while it lasts
 //   + confidence                  the business sector's opinion against where it stood at the start of the term
+//   + tax reform                  the lower-and-simpler reform: private investment answers, a little more every turn
 //   + operating Great Project     in its own region
 //   − crises                      a one-off shock when one fires, then a drag for a few turns; an unresolved strike drags
 // The staged export channel (exports.ts) adds on top. Growth from tax cuts, borrowing and concession exports is
@@ -32,6 +33,11 @@ export const GROWTH_TUNING = {
   /** % per turn per 1% of debt above the inherited balance, capped */
   borrowing: 0.035,
   borrowingCap: 1.0,
+  /** The lower-and-simpler tax reform (tax_reformed = 2; author's direction D4): lower rates collect less at first and
+   *  about the same once the economy has grown. Private investment answers over time: % per turn added for every turn
+   *  since enactment, up to the cap; half of both when the reform passed with amendments. Counted as extractive. */
+  reformStep: 0.1,
+  reformCap: 0.6,
   /** business confidence (economy-state T1): % per turn per point of the business sector's opinion above (or below)
    *  its value at the start of the term, capped either way. The sector has a compass (content/world.json), so its
    *  opinion rests where Lara's economic line puts it: a state-led government carries this cost for the whole term. */
@@ -98,6 +104,8 @@ export function nationalGrowth(state: GameState): { rate: number; extractive: nu
   parts.confidence = business
     ? Math.max(-G.confidenceCap, Math.min(G.confidenceCap, (business.loyalty - baseline(state, 'opinion.business', business.loyalty)) * G.confidence))
     : 0;
+  const since = f.tax_reformed === 2 && typeof f.tax_reform_turn === 'number' ? state.turnIndex - f.tax_reform_turn : 0;
+  parts.reform = Math.min(G.reformCap, Math.max(0, since) * G.reformStep) * (f['vote.tax_reform'] === 'watered' ? 0.5 : 1);
   const building = [1, 2].some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']) && f['budget.planning'] !== 'cut';
   parts.construction = building ? G.projectConstruction : 0;
   // crises: shock on the turn the flag first appears, then a drag
@@ -112,7 +120,7 @@ export function nationalGrowth(state: GameState): { rate: number; extractive: nu
   if (f.strike_unresolved) crisis -= G.strikeUnresolvedDrag;
   parts.crises = crisis;
   const rate = Object.values(parts).reduce((s, v) => s + v, 0);
-  const extractive = Math.max(0, parts.taxes!) + parts.borrowing!;
+  const extractive = Math.max(0, parts.taxes!) + parts.borrowing! + parts.reform!;
   return { rate, extractive, parts };
 }
 

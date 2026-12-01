@@ -1,6 +1,6 @@
 // Debt screen ([open: debt]) logic: pay down (principal per turn), borrow (one-off), status quo. Pure, no DOM.
 import { TUNING } from '../core/tuning';
-import { debtInterestDue, formulaFC } from '../core/turn';
+import { debtInterestDue, formulaFC, interestRate } from '../core/turn';
 import type { GameState } from '../core/types';
 
 export type DebtPolicy = 1 | 2 | 3;
@@ -43,7 +43,7 @@ export interface DebtPreview {
 
 /** amount: principal per turn for policy 1, one-off loan for policy 2, ignored for 3. */
 export function debtPreview(state: GameState, policy: DebtPolicy, amount: number): DebtPreview {
-  const rate = TUNING.debt.interestRatePerTurn;
+  const rate = interestRate(state);
   const debt = state.nation.debt ?? 0;
   const borrowed = policy === 2 ? amount : 0;
   const balance = debt + borrowed;

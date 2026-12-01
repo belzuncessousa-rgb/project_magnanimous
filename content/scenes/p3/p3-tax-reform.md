@@ -12,7 +12,7 @@ turn: 2
 scheduled: true
 ---
 
-⚙️ Chapter 3 opens with the Treasury's tax reform discussion (GDD Treasury standing theme: start of chapter 3, through Congress). Fontes explains, Mertens counts. `tax_direction` 1 progressive / 2 lower and simpler / 3 modest / 0 none. If a direction is chosen, `[vote: tax_reform]`; the tax change only applies if it passes (watered = half).
+⚙️ Chapter 3 opens with the Treasury's tax reform discussion (GDD Treasury standing theme: start of chapter 3, through Congress). Fontes explains, Mertens counts. `tax_direction` 1 progressive / 2 lower and simpler / 3 modest / 0 none. If a direction is chosen, `[vote: tax_reform]`; the tax change only applies if it passes (watered = half). Rates (author's direction D4; budget dossier R9, economy-market T2): progressive +2 points, lower and simpler -2 points and -1 on trade, loopholes +1 point. The lower-and-simpler reform also starts an investment response that builds turn by turn (src/game/growth.ts `reform`), so its revenue falls first and recovers with the larger economy; the progressive reform raises revenue at once and costs business confidence and some growth.
 
 ## opening
 
@@ -61,18 +61,18 @@ It is September. The first year's accounts are almost closed. Fontes asks for a 
 
 ## applied
 
-1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +3%]` `[approval -2 @ tekoku, ibicui]` `[approval +2 @ mognagna, ibira]` `[flag: tax_reformed = 1]` `→ close`
+1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +2%]` `[approval -2 @ tekoku, ibicui]` `[approval +2 @ mognagna, ibira]` `[flag: tax_reformed = 1]` `→ close`
    ↳ > **Alexander Fontes:** "It will take a year to collect properly. After that, we'll have room we haven't had since the loan."
-2. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 2]` `[tax domestic -3%]` `[tax trade -2%]` `[federation relation +1]` `[flag: tax_reformed = 2]` `→ close`
+2. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 2]` `[tax domestic -2%]` `[tax trade -1%]` `[federation relation +1]` `[flag: tax_reformed = 2]` `→ close`
    ↳ > **Alexander Fontes:** "Revenue will fall before it rises. I'll need you to hold the budget steady."
 3. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 3]` `[tax domestic +1%]` `[flag: tax_reformed = 3]` `→ close`
    ↳ > **Alexander Fontes:** "Modest, as promised. It helps."
 
 ## applied-half
 
-1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +1.5%]` `[flag: tax_reformed = 1]` `→ close`
+1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +1%]` `[flag: tax_reformed = 1]` `→ close`
    ↳ > **Alexander Fontes:** "Half of what we asked for. Still more than we had."
-2. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 2]` `[tax domestic -1.5%]` `[flag: tax_reformed = 2]` `→ close`
+2. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 2]` `[tax domestic -1%]` `[flag: tax_reformed = 2]` `→ close`
    ↳ > **Alexander Fontes:** "A smaller cut. Easier for the budget, less useful for business."
 3. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 3]` `[tax domestic +0.5%]` `[flag: tax_reformed = 3]` `→ close`
    ↳ > **Alexander Fontes:** "Even more modest. It's something."

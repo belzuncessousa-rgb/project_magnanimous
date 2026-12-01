@@ -569,7 +569,10 @@ describe('Arrears are heard the turn after the first shortfall (R8)', () => {
     const order: string[] = [];
     const { steps } = runRoute({
       deals: { term_budget: { opp: 'small' }, tax_reform: { opp: 'high' } },
-      picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler taxes/i], 'fiscal-arrears-settlement': [/carry the balance forward/i] },
+      // D4: the smaller cut (-2 points) no longer sinks a government on the inherited totals, so this one also spends
+      // its whole increased ceiling (Planning expanded, Health raised) and keeps the state as it is
+      budget: { first: { planning: 'high', health: 'regular' } },
+      picks: { 'term-budget-bargain': [/keep the money in the national programme/i], 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler taxes/i], 'fiscal-arrears-settlement': [/carry the balance forward/i], 'institution-tax-notice': [/district offices/i, /leave the state as it is/i] },
       until: 6.1,
       setup: g => {
         const end = g.endTurn.bind(g);
@@ -605,8 +608,8 @@ describe('Rooms and balances are said in money', () => {
   });
 
   it.each([
-    [/higher taxes on high incomes/i, /42\.0 more each turn.*6\.0 a turn of new room/],
-    [/lower and simpler taxes/i, /8\.0 short.*overdue list.*loses 4\.0/],
+    [/higher taxes on high incomes/i, /26\.0 more each turn.*6\.0 a turn of new room/],
+    [/lower and simpler taxes/i, /28\.0 a turn.*overdue list.*loses 4\.0/],
     [/close the loopholes/i, /14\.0 more each turn.*3\.0 a turn of new room/],
   ])('the tax notice gives the balance in money (%s)', (direction, line) => {
     const { steps, game } = runRoute({
@@ -615,7 +618,8 @@ describe('Rooms and balances are said in money', () => {
     });
     expect(game.state.flags['vote.tax_reform']).toBe('passed');
     const heard = steps.find(s => s.scene === 'institution-tax-notice')!.heard;
-    expect(heard).toHaveLength(1);
+    // one balance line per reform; after the tax cut Fontes also prices the lean-state offer (the gap face)
+    expect(heard).toHaveLength(game.state.flags.tax_reformed === 2 ? 2 : 1);
     expect(heard[0]).toMatch(/^Alexander Fontes/);
   });
 

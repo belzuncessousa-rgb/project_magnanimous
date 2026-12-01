@@ -74,6 +74,9 @@ export const TUNING = {
     baseCostShare: 0.81,
     /** fixed costs scale with output^this (src/game/growth.ts): 1 = growth widens fiscal room only in proportion */
     costElasticity: 1,
+    /** the lean-state choice (flag `lean_state`, the gap face of institution-tax-notice): a lasting cut of this share
+     *  of the cost of the state (procurement and payroll), for the rest of the term (economy-market T3) */
+    leanStateSaving: 0.04,
     /** inherited debt interest as a share of the initial tax revenue (DECISIONS: ≈ 11%) */
     debtInterestShare: 0.11,
     /** treasury cash at inauguration, bn */
@@ -85,6 +88,10 @@ export const TUNING = {
   debt: {
     /** interest paid each turn as a fraction of the outstanding balance */
     interestRatePerTurn: 0.04,
+    /** the reward for restraint (economy-market S5): once principal has been paid on this many turns with no payment
+     *  overdue, the flag `clean_ledger_rate` takes this much off the rate per turn. Any arrears lose it. */
+    cleanLedgerTurns: 4,
+    cleanLedgerDiscount: 0.004,
     /** default principal per turn (bn) for debt_policy = 1 when the debt screen was not used */
     amortizationPerTurn: 10,
     /** default amount (bn) for debt_policy = 2 when the debt screen was not used (cash and balance) */

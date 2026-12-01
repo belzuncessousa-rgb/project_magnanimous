@@ -183,9 +183,16 @@ export function costIndex(state: GameState): number {
   return then > 0 ? Math.pow(Math.max(1, now / then), T.resources.costElasticity) : 1;
 }
 
-export function rawFC(state: GameState): number {
+/** The cost of the state this turn (salaries, pensions, running costs): per capita, following the economy
+ *  (costIndex), less the lasting saving of the lean-state choice (flag `lean_state`). */
+export function stateCost(state: GameState): number {
   const pop = nationalAvg(state, 'population');
-  return taxRevenue(state) - pop * state.nation.costPerCapita * costIndex(state) - (state.nation.debtInterest ?? 0);
+  const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;
+  return pop * state.nation.costPerCapita * costIndex(state) * lean;
+}
+
+export function rawFC(state: GameState): number {
+  return taxRevenue(state) - stateCost(state) - (state.nation.debtInterest ?? 0);
 }
 
 export function formulaFC(state: GameState): number {
@@ -241,9 +248,28 @@ export function simulateTurn(state: GameState): void {
   refreshResources(state);
 }
 
-/** Interest due this turn: a fixed share of the outstanding balance. */
+/** The rate per turn on the outstanding balance: lower for a government that earned the clean-ledger rate. */
+export function interestRate(state: GameState): number {
+  return T.debt.interestRatePerTurn - (state.flags.clean_ledger_rate ? T.debt.cleanLedgerDiscount : 0);
+}
+
+/** Interest due this turn: a share of the outstanding balance. */
 export function debtInterestDue(state: GameState): number {
-  return (state.nation.debt ?? 0) * T.debt.interestRatePerTurn;
+  return (state.nation.debt ?? 0) * interestRate(state);
+}
+
+/** The clean-ledger rate: principal paid on TUNING.debt.cleanLedgerTurns turns with nothing overdue earns it (from the
+ *  next turn's interest); any overdue payment loses it and the count starts again. */
+function recordCleanLedger(state: GameState, principal: number): void {
+  const f = state.flags;
+  if (arrears(state) > 0) {
+    if (f.clean_ledger_turns) f.clean_ledger_turns = 0;
+    if (f.clean_ledger_rate) f.clean_ledger_rate = false;
+    return;
+  }
+  if (principal <= 0) return;
+  f.clean_ledger_turns = Number(f.clean_ledger_turns ?? 0) + 1;
+  if (Number(f.clean_ledger_turns) >= T.debt.cleanLedgerTurns) f.clean_ledger_rate = true;
 }
 
 export function scheduledDebtPrincipal(state: GameState): number {
@@ -276,6 +302,7 @@ export function debtService(state: GameState): { interest: number; principal: nu
   const committed = interest + Number(state.flags.budget_signed_total ?? 0) + arrears(state);
   const principal = scheduled > 0 && state.resources.FC - committed >= scheduled ? scheduled : 0;
   n.debt = Math.max(0, n.debt - principal);
+  recordCleanLedger(state, principal);
   n.debtPaid = { interest, principal };
   return n.debtPaid;
 }
