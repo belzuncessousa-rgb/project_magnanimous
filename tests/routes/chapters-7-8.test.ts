@@ -93,7 +93,7 @@ const FACES: Flags[] = [
     'constitution.immunity': 'president', minimum_wage: 'raised', cv_price: 'declined', arenza_terms: 'signed', strait_port_terms: 'capacity_requested' },
   // a quiet government: nothing built, nothing owed, the files never answered
   { debt_repudiated: 'odious', nf_pact: 'curriculum', crisis_cartel_dominance: true, cartel_dominance: true,
-    cartel_accommodation: 1, press_story: 'published', lara_benefit: 1, amanda_status: 'moved_on', port_appointed: 'opp', debt_default: true },
+    cartel_accommodation: 1, press_story: 'published', lara_benefit: 1, lara_benefit_exposed: true, amanda_status: 'moved_on', port_appointed: 'opp', debt_default: true },
   // the Federation's bridge loan, the curated files, a clean ledger
   { debt_creditor: 'federation', files_outcome: 'curated', amanda_status: 'shield', great_project: 2, project1_awarded: 2, project1_operating: 2,
     hub_partner: 'university', tech_partner: 'zharan', 'initiative.higher_ed': true, celia_gift: 'church', brother_permit: 'asked', mother_visits_promised: true,
@@ -532,7 +532,7 @@ describe('7.3 the works, the land, the committee', () => {
   it('the committee\'s request opens from the bench, the department or the press', () => {
     const s = createState(content.world);
     expect(caseSource(s)).toBeUndefined();
-    Object.assign(s.flags, { press_story: 'published', lara_benefit: 1 });
+    Object.assign(s.flags, { press_story: 'published', lara_benefit: 1, lara_benefit_exposed: true });
     expect(caseSource(s)).toBe('press');
     s.flags.own_file = 'pending';
     expect(caseSource(s)).toBe('department');
@@ -547,7 +547,7 @@ describe('7.3 the works, the land, the committee', () => {
   });
 
   it('a skipped request sends the hearing ahead without the government\'s records', () => {
-    const game = fixture(7, 3, { press_story: 'published', lara_benefit: 2 });
+    const game = fixture(7, 3, { press_story: 'published', lara_benefit: 2, lara_benefit_exposed: true });
     expect(available(game)).toContain('term-case');
     play(game, 'term-delivery-late');
     game.endTurn();

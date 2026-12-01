@@ -4,6 +4,8 @@ Branch `story/first-term-backbones`. All eight chapters now exist as functional 
 
 How the pass was run: one orchestrator, five writers in parallel worktrees (chapter 3.2–3.3, chapter 4, chapter 5, chapter 6, chapters 7–8) coding to the flag names of the specification, then one ambient writer; the orchestrator merged, fixed the seams, re-measured and tuned once. `docs/collab/LOG.md` does not exist on this branch (it lives on `main`), so no entry for ChatGPT was added here: section 8 is written to be pasted there.
 
+**Superseded in part.** After this file was written the specialists reviewed the pass and four writers applied their fixes and the author's ten decisions: read the section "Review round 2 and its fixes" in `_STATUS.md` before sections 3, 5, 6 and 7 below.
+
 ## 1. State at handoff
 
 - `npm test`: all green (the count is in `_STATUS.md`); `npm run build` passes.

@@ -17,6 +17,7 @@
 // on an axis, the states it affects move on that axis, toward her direction after a good result and away after a bad one.
 import { alignmentPenalty } from '../core/alignment';
 import { domesticRegions } from '../core/query';
+import { PROJECT_SLOTS } from '../core/control';
 import type { Compass, GameState, Region } from '../core/types';
 import { AXES, TUNING, type Axis } from '../core/tuning';
 
@@ -256,7 +257,8 @@ export const PROJECT_SITES: Record<number, string> = { 1: 'ibira', 2: 'tekoku', 
 
 /** The states in which a Great Project is operating. */
 export function operatingProjectStates(state: GameState): string[] {
-  return [state.flags.project1_operating, state.flags.project2_operating]
+  // every slot counts, the extra order of each round included (review round 2)
+  return PROJECT_SLOTS.map(slot => state.flags['project' + slot + '_operating'])
     .map(id => PROJECT_SITES[Number(id)]).filter((site): site is string => !!site);
 }
 

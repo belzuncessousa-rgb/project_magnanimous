@@ -30,6 +30,40 @@ Tests at the end of the pass: 69 files, 1068 passing, 1 skipped (the skip predat
 
 Measured at the end of the pass: GDP over the term quiet +15.5%, state +34.6%, middle +57.1%, market +96.9%, min-max +114.4%; no coherent line in arrears. Election bands unchanged (coherent governments win 15 of 17, careless lose 6 of 9). One tuning step: exports follow who runs the project (`TUNING.control.project.exportYield`).
 
+## Review round 2 and its fixes (1 December, after the skeleton pass)
+
+All nineteen specialists reviewed the finished skeletons at `cd6f6fa`: every verdict was "satisfied with the listed fixes". Each review is the last section of its dossier; the consolidated list is `_REVIEW-ROUND-2.md`. The author answered its ten decisions (last section of `docs/AUTHOR-DIRECTION-2026-11-30.md`). Four writers then applied the decisions and eleven of the twelve work packages; their branches are merged here. Tests after the merge: 72 files, 1130 passing, 1 skipped; build green.
+
+What changed, in one line each:
+- Capital Party ticket: Lucas Belzens is the running mate, the Popular Movement fields Pelan Avros (or its bench leader), Mertens serves out the term and the OPP turns unless its opinion is high and its debts were honoured; no voluntary withdrawal after filing.
+- Faith: an alliance with the Faith and Family Front is an act (`faithAllied()` in `src/game/record.ts`); the Communion has a payoff; "the Front" alone means the National Front.
+- Communist path: `vanguardRecord()` makes the Vanguard's selection certain for a president who acted the part; Keln asks two chairs (`cv_terms`); own epilogue block.
+- Neglect: every ordinary crisis meter has a `neglect` expression (a tenth of the threshold per turn while it holds); from chapter 5 a crisis fires only after its warning note; `lateMax` is 5. An ignore-everything term meets seven crises, an attentive middle one none.
+- The Strait: `strait_escalation` (meter from decisions), `strait_verification` (chapter 7, after a standoff), `strait_war` (chapter 8, ending). No relation gate.
+- The 4.3 offer comes from Avros through his cousin's company (`lara_offer_from`); the press learns of it only when his network breaks (`lara_benefit_exposed`).
+- Bench debts: an appeal is not a debt; the OPP ministry is collected once; the honour price follows the heaviest debt.
+- Commencement is a block of the sitting that passed the text; `term-constitution-commencement` is deleted.
+- Extra Great Project order: slots 3 and 4 (`PROJECT_SLOTS`), offered by Marne at the two works meetings while the Treasury holds the full price.
+- Ore on the railway is the one combination bonus (`oreOnRail` in `src/game/exports.ts`).
+- Siding with the Coronéis is playable (`coronel_pact`, at the land register).
+
+**Paused at the author's request: the balance pass (package 12).** Known before it starts:
+- A min-max line taking both extra orders reaches +166.7% GDP (target about +100%).
+- Careless governments lose 6 of 9 (the reviewers wanted at least 7; the author ruled out a coherence system).
+- Cash at the end of the term was not re-measured after the 5.1 and 6.2 windows gained headroom.
+- `nf_mobilization` counts a foreign creditor and security cooperation twice (directly and through `submission_degree`).
+- Debt arithmetic by the 4.3 answer (B39, M21) and the brain-drain meter reading `strawberry_trade_review` are not done.
+- Second-reading compass marks (T35) were tried and removed: they move bench alignment between the count and the vote.
+
+**Waiting for the author:**
+- The Vanguard's two chairs are written as Justice/Interior/Labour and Defense (the reviewer said Defense and Intelligence).
+- The asset in the 2.1 offer is "her flat in Ibicuí", an invention.
+- Kaval's unsent letter appears for any government that funded no Education programme, which makes her departure likely on a quiet term; one writer argued against it.
+- Mondrath's ruler is "the Archduke" in some scenes and "the Duke" in others.
+- Placeholders invented for the prose pass: the freighter Santa Rita, two corvettes at Katanaí, nineteen crew; the `durres` portrait does not exist.
+
+**Not done from the list:** campaign stops and the final address do not yet count an extra project; the Arenza election roll is unweighted; the chapter 5 folds other than commencement (5.2 still offers seven scenes); `p2-files` items T1; flags with no fix proposed (`reform_stance_public`, `decentralisation_seed`, `swing_senator.*`, `arenza_commission_reply`). Nothing was opened in the running app.
+
 ## Loose ends closed in this session
 
 - The lasting fall in armed-forces opinion at `p1-defense-jaguars` / `p1-justice-briefing` is applied (the barracks meter exists).

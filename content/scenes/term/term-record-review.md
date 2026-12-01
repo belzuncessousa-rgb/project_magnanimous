@@ -149,7 +149,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 3. **"Not before the election."** `[flag: minimum_wage = refused]` `[flag: coalition_offer.cv = declined]` `[cv opinion -2]` `[if: !flag.cv_price]` `[flag: cv_price = declined]` `→ calls`
    ↳ > **Ziara Keln:** "Then we will each go to our own conference, Madam President."
 
-## muul | The Front's Pulpits
+## muul | Faith and Family's Pulpits
 
 ⚙️ Pastor Kerner Muul leads the Faith and Family Front's bench. He wants what he has asked for since the centre at 4.2: municipal money for kitchens that admit anyone, and a president who is seen at his door. He offers pulpits in Tapira and Mognagna. Accepting here opens the written endorsement at 8.2 (`party-fff-endorsement`); declining leaves the Front free, and a Front that thinks badly of her endorses Solano (engine, `fff_endorses`). No compass mark: the church question was decided at the cathedral (3.1) and at the centre (4.2).
 

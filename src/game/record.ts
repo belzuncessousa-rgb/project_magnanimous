@@ -215,7 +215,9 @@ export function caseSource(state: GameState): 'bench' | 'department' | 'press' |
   const f = state.flags;
   if (f.crisis_avros && (f.avros_outcome === 3 || n(f.corruption) >= 3)) return 'bench';
   if (f.own_file === 'cooperate' || f.own_file === 'pending') return 'department';
-  if (f.press_story === 'published' && n(f.lara_benefit) > 0) return 'press';
+  // the press case is about her payment only when the Ledger really had it (`lara_benefit_exposed`, written by the
+  // Ledger call once Avros's network broke; corruption review round 2): a story about another paper opens nothing
+  if (f.press_story === 'published' && n(f.lara_benefit) > 0 && f.lara_benefit_exposed) return 'press';
   return undefined;
 }
 
