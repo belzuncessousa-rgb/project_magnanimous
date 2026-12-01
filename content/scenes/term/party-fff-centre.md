@@ -95,7 +95,7 @@ Muul puts the meal record aside and opens the FFF proposal. It names the grant a
 
 > **Kerner Muul:** "Two units from the next services appropriation for municipal meal centres. Applicants would need to admit anyone and file a monthly register of meals served."
 
-1. **"Put the costed grant in the legislative agreement."** `[flag: fff_bill_position = submitted]` `[flag: fff_negotiating_relationship = true]` `[flag: fff_deal = grant]` `-> centre-hub`
+1. **"Put the costed grant in the legislative agreement."** `[flag: fff_bill_position = submitted]` `[flag: fff_negotiating_relationship = true]` `[flag: fff_deal = grant]` `[+1 RELIG]` `-> centre-hub`
    ↳ Muul takes the text to his bench. He says he can report its decision after the senators have read the bill.
 2. **"Bring back a programme any eligible provider can use."** `[flag: fff_bill_position = revise]` `[flag: fff_negotiating_relationship = true]` `[flag: fff_deal = open_rules]` `[flag: muul_bridge_possible = true]` `-> centre-hub`
    ↳ Muul asks whether the municipalities can administer it and which appropriation would pay for it.
