@@ -12,6 +12,10 @@ scheduled: true
 required: false
 ---
 
+⚙️ Celia in hospital (personal arc; merged plan 4.2). The private beat of the chapter: nothing here is a rule, and two people still ask Lara which rules apply to her. Celia wants to go home and not be a president's mother in a ward. Her father wants someone to decide. Owin Dara says what jumping the queue costs someone else. Earlier decisions answered for: July's visit (`mother_asked_to_move`: Celia repeats her answer), the first budget in the ward itself (`budget.health`, `initiative.public_health`: the doctor's one line on staff), the promise to the pastor (`promised_tabernacle_visit`).
+⚙️ Two visitors come into the scene (draft 2 D, D3). Lucas Belzens telephones: his family's physician, offered without conditions. Accept, thank and decline, or refuse curtly: `lucas_favour` = accepted / declined / refused, `bond.lucas` +1 on either warm answer. An accepted kindness is remembered by both; the corruption arc may read it as a favour received (the Ledger's question at 7.1), and his letter at the farewell mentions the physician. Personal detail of his family: author and ChatGPT. Pastor Ezequiel of the Tabernacle comes to the bedside and speaks the invitation: the visit itself is `party-tabernacle-visit` at 4.3 (`promised_tabernacle_visit`). Compass: accepting the pastor's invitation for the first time +1 RELIG; refusing it on principle -1 RELIG; "let me see how she is first" moves nothing. Lucas's call moves no axis and has no ballot effect.
+⚙️ Who answers later: the specialist's reply (`personal-specialist-appointment`), Celia's health roll (6.2: private care, the public ward, visits), the family Sunday (5.3), the farewell or the late family scene. If the scene is not played, Celia recovers without her daughter and the late scenes read the absence.
+
 ## opening
 
 Amanda calls shortly before the morning appointments begin.
@@ -51,6 +55,8 @@ Celia is watching the television mounted on the opposite wall.
 
 > **Celia Vento:** "I told him there was no need to call you. He doesn't listen."
 
+> `[if: flag.mother_asked_to_move]` **Celia Vento:** "And before you start: you asked me in July to move in with you. The answer is still no."
+
 1. **"How are you feeling?"** `→ conversation`
 2. **Take her hand.** `→ conversation`
 3. **Ask your father what the doctors have said.** `→ conversation`
@@ -60,6 +66,10 @@ Celia is watching the television mounted on the opposite wall.
 > **Celia Vento:** "Better than yesterday. They keep telling me I need to rest, and then somebody comes in to ask me another question."
 
 A doctor comes to the bed and introduces herself. She explains that Celia is stable, and the medical team wants to complete several assessments before she goes home.
+
+> `[if: flag.budget.health == 'cut']` **Doctor:** "It will take longer than it used to. This ward lost two nurses when the totals were reduced."
+
+> `[if: flag.initiative.public_health]` **Doctor:** "We can do them here now. The ward has had its second team since the new rota."
 
 1. **"What will she need when she leaves?"** `→ care`
 2. **"Could she receive treatment closer to our residence?"** `→ transfer`
@@ -115,18 +125,59 @@ Dara speaks with you in the corridor.
 
 ## time
 
+⚙️ Lucas Belzens's call (D3). He is the leader of the party that votes against most of what she signs, and he sat across the table at the bench round in February. He offers one thing and asks for nothing. Neutral and short; the warmth or the coldness is Lara's. Personal detail (why his family has a physician worth offering, what illness he knows): author and ChatGPT.
+
+Amanda comes in from the corridor with her telephone held against her coat.
+
+> **Amanda Troes:** "Senator Belzens is on the line. He says it is not about the Senate. He asked me to say that first."
+
+> **Lucas Belzens:** "Madam President. I heard this morning. My family has a physician who has looked after us for many years. She will see your mother today if you want her to. There are no conditions, and I will not mention it again."
+
+1. **"That is kind. Her doctors here have her. But thank you for calling."** `[flag: lucas_favour = declined]` `[flag: bond.lucas += 1]`
+   ↳ > **Lucas Belzens:** "Of course. The offer stays open. Good day, Madam President."
+2. **"Thank you, Lucas. I'd be glad if she came."** `[flag: lucas_favour = accepted]` `[flag: bond.lucas += 1]` `[celia loyalty +1]`
+   ↳ > **Lucas Belzens:** "She will be there within the hour. I hope your mother is home soon."
+3. **"My mother is not a matter between our parties, Senator."** `[flag: lucas_favour = refused]`
+   ↳ > **Lucas Belzens:** "No. She is not. I am sorry to have disturbed you."
+
+→ hours
+
+## hours
+
 Amanda waits until the doctor and your father have stepped away.
 
 > **Amanda Troes:** "We can rearrange some of your appointments. Let me know how much time you want to set aside."
 
 1. **Stay for the remainder of the day.** `[cost: 1 PT]` `[flag: stayed_with_celia = true]` `[celia loyalty +2]` `→ stay`
-2. **Spend a little longer with your parents, then return to work.** `→ goodbye`
+2. **Spend a little longer with your parents, then return to work.** `→ pastor`
 
 ## stay
 
 Later, your father goes home to collect some clothes. Celia asks you to change the television channel. A repeat of an old comedy is playing.
 
 For a while, the two of you watch it together.
+
+→ pastor
+
+## pastor | A Visitor
+
+⚙️ The Tabernacle's invitation, spoken at the bedside (religion dossier review). Pastor Ezequiel leads the hall in Vila Tamarin where Celia goes on Wednesdays; he is gentle and he is also building a congregation. If Lara promised a visit in July he asks whether she will still come; otherwise he invites her for the first time. Celia watches the answer. The visit plays at 4.3.
+
+A man in a grey jacket waits at the door of the ward until Celia waves him in. He has brought a small plant and does not know where to put it.
+
+> **Celia Vento:** "This is Pastor Ezequiel. He has come every day. Put it on the window, Pastor."
+
+> `[if: flag.promised_tabernacle_visit]` **Pastor Ezequiel:** "Madam President. In July you told your mother you would come to our hall one day. We have a service on the third Sunday of December. I wanted to ask whether you will still come."
+
+> `[if: !flag.promised_tabernacle_visit]` **Pastor Ezequiel:** "Madam President. The congregation has prayed for your mother all week. We have a service on the third Sunday of December. It would mean a great deal to them if you sat with her."
+
+1. **"Let me see how she is first, Pastor."**
+   ↳ > **Pastor Ezequiel:** "Of course. The door is open either way."
+2. **"I'll come. Put me at the back, beside her."** `[if: !flag.promised_tabernacle_visit]` `[+1 RELIG]` `[fff opinion +1]` `[if: true]` `[flag: promised_tabernacle_visit = true]` `[flag: tabernacle_invited = true]` `[celia loyalty +1]`
+   ↳ > **Celia Vento:** "At the back. She will last ten minutes at the back before someone brings her forward."
+3. **"A president does not attend one church's services, Pastor. I hope you understand."** `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_visit_status = 3]` `[celia loyalty -1]` `[fff opinion -1]` `[-1 RELIG]`
+   ↳ > **Pastor Ezequiel:** "I understand the sentence. I will tell them you asked after their prayers."
+   ↳ Celia looks at the television.
 
 → goodbye
 

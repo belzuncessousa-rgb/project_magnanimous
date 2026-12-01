@@ -7,6 +7,7 @@ import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
 import { finishCourseEncounter, prepareCourseTurn } from './course';
+import { finishChapterFourEncounter, prepareChapterFourTurn } from './chapter-four';
 import { recordPalaceAttempt, securityTurn } from './security';
 import { finishChapterFive, prepareChapterFive } from './chapter-five';
 import type { Scene, Prose } from '../scene/types';
@@ -24,6 +25,7 @@ export function prepareStoryTurn(state: GameState): void {
   const flags = state.flags;
   // Lara's course, the tone of the voice, the per-project state and the skip routes of chapter 3 (course.ts)
   prepareCourseTurn(state);
+  prepareChapterFourTurn(state);
   // the cartel arc: an open war, the cartels' order, the toll (security.ts)
   securityTurn(state);
   // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)
@@ -225,6 +227,7 @@ export function prepareStoryTurn(state: GameState): void {
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
   finishCourseEncounter(state, id);
+  finishChapterFourEncounter(state, id);
   finishChapterFive(state, id);
   if (id === 'region-tekoku-library' && (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_due = state.turnIndex + 1;

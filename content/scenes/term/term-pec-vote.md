@@ -12,11 +12,15 @@ chapter: 4
 turn: 1
 ---
 
+⚙️ The sitting: one vote, one "Back to the draft" (on the vote screen, once in the term) and "hold for the next sitting". Livia counts; Lessa keeps her motion ready. The rules are measured (content/bills.json `term_pec`, src/game/politics.ts) and are not changed here. Earlier decisions answered for: every clause filed at the drafting table (the vote screen lists them and the benches answer), the bench round (`reform_position`), and the favours of the budget votes (`bench_debt.<party>`: a bench already owed asks more for its next favour, which Livia says). Who answers later: the clerk and a governor at commencement (5.1), Lessa and the Capital Party pair at the second reading (5.2, when the package was held, withdrawn or failed), Mertens at the coalition calendar (6.2) for every favour bought on this vote. Compass: calling the vote moves nothing by itself (the clauses carry the marks); letting the current rules stand, and holding the text, move nothing.
+
 ## opening
 
 > `[if: flag.pec_ready]` **Livia Harvan:** "The clerk has the government's text. The Senate votes on that package as a whole."
 
 > `[if: !flag.pec_ready]` **Livia Harvan:** "The government has no text on the order paper."
+
+> `[if: flag.pec_ready && flag.bench_debt.any]` **Livia Harvan:** "Some benches are already owed from the budget. They will ask more for a second favour, and the Senate allows favours on two benches only for a constitutional text."
 
 > `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "The sponsors kept the change to the Senate seat count. The transfers and presidential clauses stayed with the government papers."
 

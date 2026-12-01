@@ -13,15 +13,17 @@ when: "flag.project1_awarded"
 ---
 
 ⚙️ Great-project follow-up (DECISIONS: incidents that add or save cost; projects never fail). One incident per project, routed by great_project. The choice weighs speed, cost, blame and corruption.
+⚙️ Chapter question: which rules will you change, and for whom? Here the rule is who may collect on a public work: the state, the contractor, or the men on the river. Marne wants to build and counts weeks; Salgado wants a file that will stand. Earlier decisions answered for: the builder chosen at 3.1 (`contractor`: the national consortium offers the "local arrangement" and saved on the trench), the line on the cartels (`cartel_accommodation == 2`, an explicit calm made at 3.3: the machines are not burned, Marne finds the contractor already paying), and for the sewer the street Lara came from. Who answers later: the river mayor and the case lists for the toll (`cartel_toll` lowers the mine's export yield and feeds the dominance meter; a hidden toll costs nothing at the ballot unless exposed); Marco and the port for the post in the periphery (`periphery_security = true`, `periphery_post` = police / community: a term of the strike meter and of the dominance meter; the sanitation works of round two offer the post again at 6.3). Compass: police on the road or on the line +1 FORCE; paying the toll, or ending an arrangement by leaving the road -1 FORCE / stopping it +1 FORCE; the post run with the neighbourhood -1 FORCE. Marks are on the options that are not the measured default.
 
 ## opening
 
 Marne asks for an urgent meeting at the Ministry of Planning. Salgado is with him.
 
-1. **Hear what happened** `[show if: flag.great_project == 1]` `→ mine`
-2. **Hear what happened** `[show if: flag.great_project == 4]` `→ rail`
-3. **Hear what happened** `[show if: flag.great_project == 6]` `→ sewer`
-4. **Hear what happened** `[show if: !(flag.great_project == 1 || flag.great_project == 4 || flag.great_project == 6)]` `→ none`
+1. **Hear what happened** `[show if: flag.great_project == 1 && flag.cartel_accommodation != 2]` `→ mine`
+2. **Hear what happened** `[show if: flag.great_project == 1 && flag.cartel_accommodation == 2]` `→ mine-toll`
+3. **Hear what happened** `[show if: flag.great_project == 4]` `→ rail`
+4. **Hear what happened** `[show if: flag.great_project == 6]` `→ sewer`
+5. **Hear what happened** `[show if: !(flag.great_project == 1 || flag.great_project == 4 || flag.great_project == 6)]` `→ none`
 
 ## mine
 
@@ -29,13 +31,29 @@ Marne asks for an urgent meeting at the Ministry of Planning. Salgado is with hi
 
 > **Renata Salgado:** "It's almost certainly the Red Tree. A road through the forest means police on the river. They're sending a message."
 
-1. **"Federal police on the road, as long as it takes."** `[cost: 10 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `[flag: project_progress += 1]` `[flag: road_protected = true]`
+1. **"Federal police on the road, as long as it takes."** `[cost: 10 FC]` `[cartels capacity -2]` `[cartels suspicion +10]` `[flag: project_progress += 1]` `[flag: road_protected = true]` `[+1 FORCE]`
    ↳ > **Renata Salgado:** "I'll send a unit next week."
 2. **"Pause the road until we have a plan for the river."** `[flag: project_delayed = true]` `[marne loyalty -1]`
    ↳ > **Tobias Marne:** "A pause in the forest means the forest takes the road back. But all right."
-3. **"Ask the contractor to come to an arrangement locally."** `[show if: flag.contractor == 1]` `[flag: project_progress += 1]` `[flag: corruption += 1]` `[cartels opinion +1]` `[flag: cartel_toll = true]` `[flag: voice += 1]`
+3. **"Ask the contractor to come to an arrangement locally."** `[show if: flag.contractor == 1]` `[flag: project_progress += 1]` `[flag: corruption += 1]` `[cartels opinion +1]` `[flag: cartel_toll = true]` `[flag: voice += 1]` `[-1 FORCE]`
    ↳ > **Tobias Marne:** "I won't ask what kind of arrangement."
    ↳ *The road gets built. What the contractor pays to whom is the contractor's business.*
+
+→ close
+
+## mine-toll
+
+⚙️ The mine under an explicit calm with the cartels (`cartel_accommodation == 2`): nothing is burned. Marne reports, uneasily, that the contractor's trucks pass because somebody is paid. Lara either lets the toll stand or stops it, which ends the calm (`cartel_accommodation = 1`) and provokes the Red Tree.
+
+> **Tobias Marne:** "Nothing has happened on the Tauá road. That is why I asked to see you. The other crews upriver lose a machine a month. Ours lose none."
+
+> **Renata Salgado:** "The contractor pays a fee at the second bridge, to men who are not the state. It is in his books as security. The river has been calm since your decision in November, and this is what the calm costs."
+
+1. **"Leave it. The road is being built."** `[flag: cartel_toll = true]` `[flag: project_progress += 1]` `[flag: corruption += 1]` `[cartels opinion +1]` `[flag: voice += 1]` `[-1 FORCE]`
+   ↳ > **Renata Salgado:** "Then I have not seen the contractor's books. I would like you to remember that I said so."
+   ↳ *The ore will reach the port. Something will be taken from every truck on the way.*
+2. **"Stop the payments. Federal police at the second bridge."** `[cost: 10 FC]` `[flag: cartel_accommodation = 1]` `[flag: cartels_provoked = true]` `[flag: road_protected = true]` `[cartels opinion -2]` `[cartels suspicion +10]` `[salgado loyalty +1]` `[flag: path_hold += 1]` `[+1 FORCE]`
+   ↳ > **Renata Salgado:** "I'll send a unit next week. The calm on the river ends with it. You should tell Kesht tonight."
 
 → close
 
@@ -67,6 +85,25 @@ Marne asks for an urgent meeting at the Ministry of Planning. Salgado is with hi
 3. **"Keep it quiet. Repair the houses and keep working."** `[flag: project_progress += 1]` `[flag: corruption += 1]` `[flag: trench_hushed = true]` `[flag: voice += 1]`
    ↳ > **Renata Salgado:** "I can't keep it quiet, Madam President. I can only not make it loud."
    ↳ *Nobody was hurt. The pipe is moving. A scandal now would stop it for months.*
+
+→ sewer-post
+
+## sewer-post | The Line at Night
+
+⚙️ The periphery post (cartels dossier; one fact, one flag: `periphery_security = true`, who runs it `periphery_post` = police / community). The crews on the sewer line pay a night fee to the Blue Piranhas, as the buses do. Salgado offers a police escort and a post that stays; Marne passes on what the neighbourhood association asks, which is Marco's: an office of their own, lit and staffed, with a telephone to the police. Declining is an answer: the fee goes on and the works go on. The same question returns with the sanitation works of round two (6.3) if it is not settled here.
+
+> **Tobias Marne:** "One more thing about that line. The night crews pay a fee to work above the bus terminal. So do the bus drivers. It goes to the Blue Piranhas."
+
+> **Renata Salgado:** "I can put an escort on the line and leave a police post there when the crews move on. About 5.0."
+
+> **Tobias Marne:** "The neighbourhood association asked for something else. Marco Prestes signed the letter. An office of their own on the line, lit at night, with a telephone to the police. The same 5.0."
+
+1. **"Not now. Finish the trench first."**
+   ↳ > **Tobias Marne:** "Then the crews go on paying. They have told me they would rather pay than stop."
+2. **"A police escort, and a post that stays."** `[cost: 5 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = police]` `[cartels capacity_rv -2]` `[salgado loyalty +1]` `[+1 FORCE]`
+   ↳ > **Renata Salgado:** "Twelve officers, three shifts. The Piranhas will move their collection two streets down. That is still two streets."
+3. **"Give the association its office, and the telephone."** `[cost: 5 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = community]` `[cartels capacity_rv -1]` `[marco loyalty +1]` `[unions opinion +1]` `[-1 FORCE]`
+   ↳ > **Tobias Marne:** "I'll have it wired with the site office. Marco will want to choose who sits in it."
 
 → close
 

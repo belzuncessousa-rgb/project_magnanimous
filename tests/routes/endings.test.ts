@@ -12,7 +12,8 @@ describe('Early endings are reachable', () => {
   });
 
   it('a fatal palace attempt: cartels provoked, the guard disbanded', () => {
-    const route: Route = { strike: 'refuse', budget: { first: { health: 'cut', education: 'cut' } }, first: ['p2-kesht'], picks: { ...stand, 'p2-kesht': [/arrest all three/i], 'p1-defense-jaguars': [/disband them/i] } };
+    // the port strike is left unsettled: this president never goes to the port table (region-ibicui-port-gate, chapter 4 skeletons)
+    const route: Route = { strike: 'refuse', skip: ['region-ibicui-port-gate'], budget: { first: { health: 'cut', education: 'cut' } }, first: ['p2-kesht'], picks: { ...stand, 'p2-kesht': [/arrest all three/i], 'p1-defense-jaguars': [/disband them/i] } };
     const f = runRoute(route).game.state.flags;
     expect(f.palace_incident_outcome).toBe('fatal');
     expect(f.term_ending).toBe('fatal');

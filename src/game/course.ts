@@ -19,11 +19,12 @@ export const COURSE_TUNING = {
   boredFrom: 5,
   /**
    * Turns a palliative or the operators' wage floor holds the port before it expires (the strike meter reads
-   * `strike_palliatives_until` and `port_wage_floor_until`). The labour dossier's target is 4: one lever holds until
-   * about 5.1. It stays out of reach (99) until the port table of chapters 4 and 5 exists and offers the second lever;
-   * with 4 today every route without the compact or the sanitation works strikes at 4.3 with no scene to settle it.
+   * `strike_palliatives_until` and `port_wage_floor_until`). The labour dossier's target: one lever taken at 3.1 holds
+   * through 4.1 and runs out during 4.2, the turn the port table (`region-ibicui-port-gate`) offers the second lever: a
+   * signed port deal holds for the term, and a president who stays away from the table sees the port stop at the end of
+   * 4.2. The strike face of the same table floats, so every strike has a scene that settles it.
    */
-  leverTurns: 99,
+  leverTurns: 4,
   /** the strike decree is legal for ninety days: turns until the Senate must take it up */
   decreeTurns: 2,
 };

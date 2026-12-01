@@ -4,7 +4,7 @@
     "scene": "p3-crisis-strikes",
     "threshold": 7.5,
     "from_chapter": 3,
-    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Terms still to add with their scenes in chapters 4 to 7: strike_settled -4, compact_paused +1, periphery_security -1, cartel_war +1.",
+    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Chapter 4 added, with the port table (region-ibicui-port-gate) and the periphery post (p3-project-incident): a signed port deal (port_settlement strike_deal / compact / indexed / sectoral) -4 for the term, the existing agreement kept (plain) +1, compact_paused +1, periphery_security -1; the operators' floor stops expiring when Lara holds them to it at the table (port_wage_floor_until = 999). Term still to add with its scene in chapter 5: cartel_war +1.",
     "signals": [
       {
         "at": 0.8,
@@ -78,6 +78,22 @@
       },
       {
         "expr": "flag.site_visits",
+        "weight": -1
+      },
+      {
+        "expr": "flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral'",
+        "weight": -4
+      },
+      {
+        "expr": "flag.port_settlement == 'plain'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.compact_paused",
+        "weight": 1
+      },
+      {
+        "expr": "flag.periphery_security",
         "weight": -1
       }
     ]

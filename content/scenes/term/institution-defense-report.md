@@ -12,6 +12,9 @@ chapter: 4
 turn: 1
 ---
 
+⚙️ Voss's report, in three parts: the equipment the first budget bought, the officers' first warning, and the detail at the Residence. Voss wants a president who hears the barracks from him and not from a newspaper; he opposes any intervention and says so. Earlier decisions answered for, by him: the Guard at 1.2 (`jaguars_defunded` / `jaguars_kept`), the first budget (`budget.defense`, `initiative.border_staff`, `initiative.ballistics_institute`), the families' petition at 3.3 (`files_petition == 1`: she received Rosa herself). Chapter question: which rules will you change, and for whom? Here the people asking "for whom" wear uniforms.
+⚙️ The warning is a seed only (draft 2 B). `command_assured` is a -1 term of the one barracks meter that chapter 6 builds; this scene writes the flag, not the meter, and it does not satisfy the coup's warning gate (`barracks_warned`, written at 6.2). `command_warning` = heard / assured / met / refused records the answer for the barracks warning scene and the epilogue. Note for the meter's builder: an assurance of money (`command_warning == 'assured'`) that the 5.1 allocation does not honour (`budget.defense` still `cut`) should lose its -1. Compass: promising the chiefs their line +1 FORCE; telling them the budget stands -1 FORCE; listening, or only hearing Voss, moves nothing. `protection_reinforced` is read by the survival counter (armed-forces dossier, C3).
+
 ## opening
 
 Voss brings the equipment register he mentioned in the courtyard. A pencilled note beside one of the boats gives the workshop that has it.
@@ -28,3 +31,61 @@ Voss brings the equipment register he mentioned in the courtyard. A pencilled no
    ↳ Voss sends that page back to the Institute's office for a written answer.
 3. **"Keep the current orders and report any confirmed change."** `[flag: defense_report_action = current]`
    ↳ Voss closes the register at the workshop list.
+
+## officers | Off the Register
+
+`[if: !(flag.jaguars_defunded || flag.budget.defense == 'cut' || opinion.armed_forces < 0 || flag.files_petition == 1)]` `→ quiet`
+
+⚙️ The first officers' warning. Must convey: nobody has threatened anyone; officers are asking who still speaks for them; Voss tells her before anyone else does. One line per cause, each an earlier decision. Tone: formal, uneasy. The first answer only hears him.
+
+Voss does not get up. He closes the register and keeps his hand on it.
+
+> **Aldric Voss:** "One more thing, and it is not in the register. Officers are asking who still speaks for them. Nobody has said anything improper. I would rather you heard the question from me."
+
+> `[if: flag.jaguars_defunded]` **Aldric Voss:** "The Guard was disbanded on your order. Its officers went to the line regiments. They took the story with them."
+
+> `[if: flag.budget.defense == 'cut']` **Aldric Voss:** "The Defense total was cut in the first budget. The men who counted the boats count that too."
+
+> `[if: flag.files_petition == 1]` **Aldric Voss:** "You received the families of the files yourself. Officers of that generation read it as a sign of what comes next."
+
+> **Aldric Voss:** "I tell them the Minister speaks for them, and the President decides. Some of them wanted more than that."
+
+1. **"Thank you, Aldric. Keep me informed."** `[flag: command_warning = heard]`
+   ↳ > **Aldric Voss:** "I will. I wanted it said in this room first."
+2. **"Tell the chiefs their line is restored at the next allocation."** `[flag: command_assured = true]` `[flag: command_warning = assured]` `[armed_forces opinion +2]` `[voss loyalty +1]` `[+1 FORCE]`
+   ↳ > **Aldric Voss:** "I'll tell them tonight. In February they will open the green case to see if it is true."
+3. **"Invite the chiefs to lunch. I'll listen to them myself."** `[cost: 1 PT]` `[flag: command_assured = true]` `[flag: command_warning = met]` `[armed_forces opinion +1]`
+   ↳ > **Aldric Voss:** "They will come. They will be polite and say little. That you asked is what they will remember."
+4. **"The budget stands. Officers do not ask the Republic who speaks for them."** `[flag: command_warning = refused]` `[flag: path_hold += 1]` `[-1 FORCE]`
+   ↳ > **Aldric Voss:** "I will give them that answer in my own words. Yours would be repeated."
+
+→ guard
+
+## quiet
+
+⚙️ No cause of discontent on this route: one line, so the player knows the barracks were asked about.
+
+> **Aldric Voss:** "The barracks are quiet, Madam President. I say so because I asked."
+
+→ guard
+
+## guard | The Detail
+
+`[if: !flag.cartels_provoked]` `→ close`
+
+⚙️ The first palace warning (armed-forces dossier, C4). Only for a president who provoked the cartels (`cartels_provoked`: the public arrests at 2.1 or a hard line at 3.3). The officer who commands the detail reports a pattern near the Residence. The answer is read by the survival counter if the palace chain ever fires (chapter 5 on).
+
+> `[if: !flag.jaguars_defunded]` **Guard Captain:** "The same car has passed the Residence gate on four evenings. Different plates each time. I would like six more people on the detail."
+
+> `[if: flag.jaguars_defunded]` **Federal Police Chief:** "The same car has passed the Residence gate on four evenings. Different plates each time. Since the Guard was disbanded the detail is mine. I would like six more people on it."
+
+1. **"Keep the current arrangement. Tell Kesht's office what you saw."**
+   ↳ The officer salutes and leaves the note with Voss.
+2. **"Reinforce the detail."** `[cost: 4 FC]` `[flag: protection_reinforced = true]`
+   ↳ > **Aldric Voss:** "Six people, from Monday. About 4.0 for the year."
+
+## close
+
+> `[if: capacity.armed_forces >= 75]` **Aldric Voss:** "General Cazal is enjoying the newspapers this year. He is in them often. I mention it because he does."
+
+→ END
