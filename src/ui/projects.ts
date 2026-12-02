@@ -25,7 +25,8 @@ export function projectStatus(p: Project, flags: Record<string, FlagValue>): Pro
 /** Readables whose condition mentions this project (its `great_project` value or one of its own flags). */
 export function projectDocuments(p: Project, readables: Popup[]): Popup[] {
   const own = [p.completeFlag, ...p.phases.map((x) => x.flag)].filter((x): x is string => !!x);
-  const valueRe = new RegExp(`\\bgreat_project\\s*==\\s*${p.flag}\\b`);
+  // either the choice itself (`great_project == 6`) or the state of that project's slot in the full term (`flag.project.6`)
+  const valueRe = new RegExp(`\\bgreat_project\\s*==\\s*${p.flag}\\b|\\bproject\\.${p.flag}\\b`);
   return readables.filter((r) => r.when && (valueRe.test(r.when) || own.some((f) => new RegExp(`\\b${f}\\b`).test(r.when!))));
 }
 
