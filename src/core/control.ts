@@ -7,6 +7,7 @@
 // project, who paid for it and who keeps its income. They are independent: a national consortium can build a mine
 // that a private operator runs under a concession, and a foreign tender can build a railway the state company runs.
 import assetData from '../../content/assets.json';
+import { arrears } from './arrears';
 import { domesticRegions } from './query';
 import { TUNING, clamp } from './tuning';
 import type { GameState, Region } from './types';
@@ -161,6 +162,17 @@ export function projectIncome(state: GameState): number {
   return income;
 }
 
+/** What passes through the Treasury because the state owns and provides, received and spent again in the same turn
+ *  (TUNING.control.turnover): the takings of the public sector, which grow with every point of the economy in public
+ *  hands, and the running costs of the state's own companies on the Great Projects (their receipts less what they
+ *  leave the Treasury). It is added to both stateIncome and stateCost (core/turn.ts), so it changes the size of the
+ *  state and never the money left over. */
+export function publicTurnover(state: GameState): number {
+  const V = TUNING.control.turnover;
+  const output = domesticRegions(state).reduce((sum, region) => sum + region.output, 0);
+  return Math.max(0, -above(state)) * V.perPoint * output * state.taxes.domestic + projectIncome(state) * (V.project - 1);
+}
+
 /** The project's growth terms, upkeep share and opening payoff under its form (1 where no form was recorded). */
 export function projectFactor(state: GameState, round: number, what: 'growth' | 'upkeepShare' | 'payoff' | 'exportYield'): number {
   const form = projectForm(state, round);
@@ -178,4 +190,24 @@ export function assetIncomeForgone(state: GameState): number {
  *  its Great Projects, less the income of the inherited assets it sold (theirs was inside the inherited revenue). */
 export function ownershipIncome(state: GameState): number {
   return projectIncome(state) - assetIncomeForgone(state);
+}
+
+/** How much the state really provides, in points (TUNING.control.provision): funded services free at the door, the
+ *  Great Projects it operates itself, the registered labour compact; less while its bills are overdue. Written to the
+ *  flag `state_provision` at every turn start (game/term-story.ts) for the crisis meters and the scenes to read. */
+export function stateProvision(state: GameState): number {
+  const P = TUNING.control.provision, f = state.flags;
+  let sum = 0;
+  for (const ministry of TUNING.control.service.ministries) {
+    sum += (P.tier[String(f['budget.' + ministry])] ?? 0) * (P.form[serviceForm(state, ministry)] ?? 0);
+  }
+  let operators = 0;
+  for (const slot of PROJECT_SLOTS) {
+    const form = projectForm(state, slot);
+    if (form) operators += P.operator[form] ?? 0;
+  }
+  sum += Math.min(P.operatorMax, operators);
+  if (f.labor_compact === true) sum += P.compact;
+  if (arrears(state) > 0) sum *= P.inArrears;
+  return Math.round(sum * 100) / 100;
 }

@@ -6,6 +6,7 @@ import { growthTurn } from './growth';
 import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
+import { stateProvision } from '../core/control';
 import { finishCourseEncounter, prepareCourseTurn } from './course';
 import { finishChapterFourEncounter, prepareChapterFourTurn } from './chapter-four';
 import { recordPalaceAttempt, securityTurn } from './security';
@@ -28,6 +29,8 @@ export function prepareStoryTurn(state: GameState): void {
   // Lara's course, the tone of the voice, the per-project state and the skip routes of chapter 3 (course.ts)
   prepareCourseTurn(state);
   prepareChapterFourTurn(state);
+  // how much the state really provides (core/control.ts): read by the strike and vigil meters and by the household
+  if (state.chapter >= 3 && !flags.term_ending) flags.state_provision = stateProvision(state);
   // the cartel arc: an open war, the cartels' order, the toll (security.ts)
   securityTurn(state);
   // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)

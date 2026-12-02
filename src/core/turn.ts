@@ -5,7 +5,7 @@ import type { Actor, Country, GameState, Region } from './types';
 import { domesticRegions, nationalAvg } from './query';
 import { arrears, chargeObligation } from './arrears';
 import { alignmentPenalty, interstateRelevance } from './alignment';
-import { costFactor, ownershipIncome, revenueFactor } from './control';
+import { assetIncomeForgone, costFactor, ownershipIncome, projectIncome, publicTurnover, revenueFactor } from './control';
 
 const T = TUNING;
 
@@ -192,24 +192,40 @@ export function costIndex(state: GameState): number {
 export function stateCost(state: GameState): number {
   const pop = nationalAvg(state, 'population');
   const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;
-  return pop * state.nation.costPerCapita * costIndex(state) * lean * costFactor(state);
+  return pop * state.nation.costPerCapita * costIndex(state) * lean * costFactor(state) + publicTurnover(state);
 }
 
-/** Everything the Treasury receives in a turn: taxes, and the income of what the state owns and operates. */
+/** Everything the Treasury receives in a turn: taxes, and the receipts of what the state owns and operates (the whole
+ *  takings of its companies: their running costs go out again in stateCost). */
 export function stateIncome(state: GameState): number {
-  return taxRevenue(state) + ownershipIncome(state);
+  return taxRevenue(state) + ownershipIncome(state) + publicTurnover(state);
 }
 
-/** Tax revenue split by source, in bn per period. */
-export function taxRevenueParts(state: GameState): { domestic: number; trade: number } {
-  const output = Object.values(state.regions).reduce((s, r) => s + r.output, 0);
-  const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0);
-  return { domestic: output * state.taxes.domestic, trade: trade * state.taxes.trade };
-}
-
-/** Fixed cost of running the state, in bn per period. */
-export function stateRunningCost(state: GameState): number {
-  return Object.values(state.regions).reduce((s, r) => s + r.population, 0) * state.nation.costPerCapita;
+/** The turn ledger's slip: what comes into the Treasury and what goes out of it in a turn, in the lines a player
+ *  reads. The sums are the engine's own (stateIncome, stateCost, the signed department totals, the interest due), so
+ *  the slip's net is the money the turn really leaves. Two lines exist only for a state that owns and provides:
+ *  `public` on the way in (the takings of the public sector and of the state's companies) and `publicCosts` on the
+ *  way out (the larger payroll and the companies' running costs). */
+export function treasuryFlows(state: GameState, ministryBudgets = 0): { in: Record<'domestic' | 'trade' | 'public', number>; out: Record<'state' | 'publicCosts' | 'ministries' | 'states' | 'interest', number>; totalIn: number; totalOut: number } {
+  const output = nationalAvg(state, 'output');
+  const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0) * state.taxes.trade;
+  const factor = revenueFactor(state), plain = output * state.taxes.domestic;
+  // the inherited companies' income is inside the tax take (content/assets.json); a sale takes it out of that line
+  const domestic = plain * Math.min(1, factor) - assetIncomeForgone(state);
+  const publicReceipts = plain * Math.max(0, factor - 1) + projectIncome(state) + publicTurnover(state);
+  const pop = nationalAvg(state, 'population');
+  const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;
+  const running = pop * state.nation.costPerCapita * costIndex(state) * lean;
+  const cost = costFactor(state);
+  const finance = state.flags['constitution.finance'];
+  const flows = {
+    in: { domestic, trade, public: publicReceipts },
+    out: {
+      state: running * Math.min(1, cost), publicCosts: running * Math.max(0, cost - 1) + publicTurnover(state), ministries: ministryBudgets,
+      states: finance === 'retention' ? 2 : finance === 'equalization' ? 1 : 0, interest: debtInterestDue(state),
+    },
+  };
+  return { ...flows, totalIn: flows.in.domestic + flows.in.trade + flows.in.public, totalOut: Object.values(flows.out).reduce((a, b) => a + b, 0) };
 }
 
 export function rawFC(state: GameState): number {
