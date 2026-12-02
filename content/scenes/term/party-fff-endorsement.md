@@ -27,7 +27,17 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 
 > `[if: flag.pulpit_tour]` **Elom Durres:** "Eleven churches, Madam President. Each of them remembers the Sunday you came. Pastor Baal asked me to say that before Pastor Muul reads his page."
 
-> `[if: flag.muul_bridge]` **Kerner Muul:** "You let me in on the night of the vigil, when you could have sent a policeman. My bench has not forgotten which of us you asked for."
+> `[if: flag.muul_bridge && flag.vigil_response == 'muul']` **Kerner Muul:** "You let me in on the night of the vigil, when you could have sent a policeman. My bench has not forgotten which of us you asked for."
+
+⚙️ The year's count at Sugar Bay (`party-faith-count`, 7.2; author, 2 December 2026, night): what Lara signed in the room where both churches sat (`faith_table`) is the first thing Muul answers for. One line, by outcome; unset says nothing.
+
+> `[if: flag.faith_table == 'common']` **Kerner Muul:** "The hall by the bus station in Sugar Bay has two names over its door now, the Archbishop's and mine. Half my bench came to see it open. That half sent me here."
+
+> `[if: flag.faith_table == 'tabernacle']` **Kerner Muul:** "Since the count at Sugar Bay our halls carry the municipal meals in the south. The conference counts your signature there as the first half of this page."
+
+> `[if: flag.faith_table == 'parish']` **Kerner Muul:** "At the count in Sugar Bay you asked my halls to wait a year behind the parishes. The conference heard that as an answer. I am here in spite of it."
+
+> `[if: flag.faith_table == 'open']` **Kerner Muul:** "One book for any kitchen that admits whoever comes. You signed that at Sugar Bay. It is what my bench asked for before Pastor Baal asked for more."
 
 > `[if: flag.curriculum_answer == 'voluntary']` **Kerner Muul:** "The family hour became a voluntary hour after class. The conference counted that as a promise half kept. It is why the last page is still there."
 

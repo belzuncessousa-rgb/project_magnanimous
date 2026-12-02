@@ -163,6 +163,8 @@ const FIXTURES: Record<string, { slot: [number, number]; cases: Fixture[] }> = {
   'term-tekoku': { slot: [5, 2], cases: [
     { flags: {} }, { flags: { 'constitution.authority': 'state', crisis_nf_mobilization: true, nf_rally_response: 'answered' } },
     { flags: { crisis_nf_mobilization: true, nf_rally_response: 'policed' } },
+    // the Front's table asked inside: offered only to a president who works with the Front (lived rewrite, 2 December)
+    { flags: { nf_channel: 'tekoku' } }, { flags: { nf_channel: 'refused' } },
   ] },
   'region-tekoku-representation-petition': { slot: [5, 2], cases: [{ flags: { crisis_nf_mobilization: true } }, { flags: { crisis_impasse: true } }] },
   'term-project-second': { slot: [5, 3], cases: [

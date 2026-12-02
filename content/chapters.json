@@ -344,6 +344,7 @@
             "n52-ledger-tapira-wait",
             "n52-clarion-queue-staffed",
             "n52-clarion-queue-old",
+            "n52-clarion-queue-front",
             "n52-voice-camp-titled",
             "n52-voice-camp-cleared",
             "n52-voice-camp-left",

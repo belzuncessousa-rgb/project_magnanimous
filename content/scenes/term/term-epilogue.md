@@ -383,11 +383,29 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.vigil_response == 'run']` The Wednesday vigil still gathers on the Esplanade. The police keep the road open.
 
+⚙️ The year's count at Sugar Bay (`party-faith-count`, 7.2): the one room of the term where the old church and the Tabernacle sat together. One line by what Lara signed there (`faith_table`); a president who signed nothing has no line.
+
+`[if: flag.faith_table == 'common']` In Sugar Bay there is a hall by the bus station with two names over the door. The Tabernacle serves there on Wednesdays and the parish on Thursdays. Pastor Baal has not been inside.
+
+`[if: flag.faith_table == 'tabernacle']` In the south the municipal meals pass through the Tabernacle's halls. The parish kitchens still open at noon and are in no book.
+
+`[if: flag.faith_table == 'parish']` The parishes kept the first line of the municipal meal book for another year. The halls are still asking for the second.
+
+`[if: flag.faith_table == 'open']` The municipal meal book is one list now. Any kitchen that admits whoever comes may be entered in it, and both churches are.
+
+`[if: flag.faith_table == 'law']` The Archbishop and Pastor Baal signed one paper together, and you refused it. They have not signed another.
+
+`[if: flag.faith_table == 'exempt']` A sack of beans given to a church kitchen is not entered in the register. The cheques still are.
+
+`[if: flag.faith_table == 'trucks']` The state's trucks are promised to both churches' kitchens for the next dry season. The order is in the Health ministry's file.
+
+`[if: flag.faith_table == 'witness']` Your name is in the Sugar Bay meal book for one year, as a witness, under the Archbishop's and Pastor Muul's.
+
 `[if: flag.communion_stood || (opinion.communion >= 2 && (flag.holy_visit == 'state' || flag.communion_service_operating))]` The Communion's parishes are emptier than they were four years ago. They say this government did not hurry that along.
 
 `[if: (flag.fff_endorsement_announced || flag.pulpit_tour || flag.faith_concession == 'curriculum') && opinion.communion <= -1]` Archbishop Therecio has not asked for an audience since the Tabernacle was given what it asked.
 
-`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour]` The churches are where they were. No church was given state money or a say in the timetable.
+`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour && flag.faith_table != 'common' && flag.faith_table != 'tabernacle' && flag.faith_table != 'open' && flag.faith_table != 'exempt' && flag.faith_table != 'trucks']` The churches are where they were. No church was given state money or a say in the timetable.
 
 ⚙️ Crises that were survived (endings review round 2, B31): one plain line each, so a crisis the president came through is on the last page and not only in the address. Each reads a flag its own scene wrote.
 

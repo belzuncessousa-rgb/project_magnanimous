@@ -1555,6 +1555,30 @@
   "\"Kunasai will receive him as a guest of the Republic.\"",
   "\"Not during this term.\""
  ],
+ "party-faith-count/law-decide/0": [
+  "\"No. The rule is the same for a hall, a parish and a bakery.\"",
+  "\"Food and fuel given to a kitchen stay out of the register. The Treasury will write it down.\"",
+  "\"Any kitchen in this book is paid for each meal. Both churches, the same rate.\"",
+  "\"Then one count. Archbishop, Pastor Muul: one hall, with both your names over the door.\""
+ ],
+ "party-faith-count/parish-decide/0": [
+  "\"The parishes keep their place this year. Ask me again at the next count, Pastor.\"",
+  "\"The same line in the same book, Pastor. From this year.\"",
+  "\"Then one count. Archbishop, Pastor Muul: one hall, with both your names over the door.\"",
+  "\"I'll sign the count as it stands. The rest is for another day.\""
+ ],
+ "party-faith-count/pulpit-decide/0": [
+  "Walk to the far end and sit beside the Archbishop first",
+  "\"Pastor, I'll sign beside you. Your halls carry the meals.\"",
+  "\"One book, open to any kitchen that feeds whoever comes. That is what I'll sign.\"",
+  "\"I came to hear the count. I'll sign nothing today.\""
+ ],
+ "party-faith-count/quiet-decide/0": [
+  "\"What would you have asked for, if you had thought I'd come?\"",
+  "Sign the count as a witness, under their names",
+  "\"Next dry season the state's trucks carry for both of you. Dara will put it in writing.\"",
+  "Leave them to finish the count"
+ ],
  "party-fff-baal/offer/0": [
   "\"Leave the offer with me, Pastor. I'll answer in writing.\"",
   "\"The tour, and the family hour.\"",
@@ -3314,7 +3338,8 @@
  ],
  "term-tekoku/opening/0": [
   "\"Keep the offices open for additional applications.\"",
-  "\"Use the current office and correct the notices.\""
+  "\"Use the current office and correct the notices.\"",
+  "\"Senator Daur, bring your table inside. Your volunteers fill in the forms and the clerk stamps them.\""
  ],
  "term-treasury-late/close/0": [
   "Thank him"

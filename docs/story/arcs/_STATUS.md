@@ -388,3 +388,19 @@ Left out, and why: the National Front's sitting minister (Kesht at Intelligence)
 - An `[if: …]` token on a choice conditions **every later effect token** of that choice until the next `[if: …]`, not only the next one (`src/scene/parser.ts`, `parseChoice`). A conditional flag therefore goes last, or is followed by `[if: true]`. `docs/SCENE-FORMAT.md` now says so (token table, `[if: expr]`).
 - `term-nomination`'s ticket beat now ends in a choice (the plain answer first), so a route through the Capital Party's filing makes one more pick; one count in `tests/routes/chapters-7-8.test.ts` was raised from 3 to 4.
 - Not done: the identities, names and portraits (author and ChatGPT); a line at the forum for a broken Capital Party promise; a reader for `cabinet.*` in a second term.
+
+## Lived, not reported (2 December 2026, night)
+
+The author: "what is reported instead of lived ... if there's no interaction between the old church and the tabernacle, it feels like a lost scene", and "only this kind of thing leads to this kind of arc". One scene added, two clerk scenes rewritten as rooms. All three are functional skeletons with `⚙️` notes for the prose.
+
+| Scene | Slot and host | What changed |
+|---|---|---|
+| `party-faith-count` "The Year's Count" (new) | 7.2, Sugar Bay; `follows: term-late-services` (no stop of its own) | The Archbishop, Pastor Baal and Pastor Muul bring their kitchens' books to the municipal count; Dara conducts. Four rooms by how religion was approached (pulpit, old church, secular, quiet), each with its own people at ease, asks and options. Writes `faith_table`; read by the endorsement (8.2), the Mognagna stop (8.2) and the epilogue. |
+| `term-tekoku` "The Queue in Tekoku" (rewritten) | 5.2, as before | Lara stands in the registry hall. A man with a Veldran birth certificate; Henrick Daur and the Front's folding table, three ways by `nf_channel`. One new option for a president who works with the Front (`tekoku_intake = front`; the Clarion and the Tekoku stop read it). |
+| `institution-school-term` (rewritten) | 5.2, as before; now in the sertão of Mognagna | The vacancy list is a classroom: a first-year teacher (basic schooling funded), a pupil's mother with a reading book (nothing funded; the Tabernacle's hall gives the afternoon lesson where `tabernacle_reach >= 2`), or a locked door and Kaval's letter (the total cut). Options and flags unchanged. |
+
+**The hidden door.** In `party-faith-count`, "one hall, with both your names over the door" is offered only to a president who received the Holy Father as a pastor (3.1), asked for registers and no tax (5.3) and kept a door open to Muul (6.2 `muul_bridge_possible`, or the vigil's `muul_bridge`). The Archbishop and Muul sign one line; Baal walks out; `muul_bridge`, `fff_baal_hostile`, `communion_stood` and `faith_table = common` are written.
+
+Tests: `tests/routes/faith-count.test.ts`, `tests/routes/lived-rooms.test.ts`.
+
+Not done, and why: the parties in rooms of their own (the weak point is the whole of the 4.1 sitting and needs a design, not one scene); the land threads of Mognagna, Tapira and Ibira (the land register already has Porper and Arruda in the room; the rest would be new stops); a portrait for Elom Durres, who speaks in the pulpit room.
