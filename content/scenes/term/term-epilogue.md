@@ -539,21 +539,15 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.strawberry_status == 'retained']` Strawberry stayed, and hires from Tekoku's university.
 
-⚙️ The graduate class of 1.3 (education review round 2, B22): what Lara told the students in January of the first year, answered by where they are now. One line by `grad_student`.
-
-`[if: flag.grad_student == 'asked_stay' && flag.strawberry_status != 'leaving' && flag.strawberry_status != 'relocated']` The graduate you asked to stay in the first January is teaching in Atiaiaba.
-
-`[if: flag.grad_student == 'asked_stay' && (flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The graduate you asked to stay in the first January stayed three years, and then took the offer abroad.
-
-`[if: flag.grad_student == 'come_back']` The graduate you told to learn everything and come back writes to the ministry once a year. She has not yet said when.
-
 `[if: flag.kaval_resigned]` Helena Kaval left the cabinet before the end.
 
 `[if: flag.initiative.basic_education]` There are teachers in classrooms that had none, and most of them have asked to stay.
 
+⚙️ The physics student of 1.3 (education review round 2, B22; education specialist, 3 December): what Lara told her in January of the first year, answered by where she is now. Exactly one line by `grad_student`, and none for the president who answered the class with the children who never reached it (`floor_first`). An older block of three lines about "the graduate" printed beside this one on every route and contradicted it for "come back" with a hub; it was removed.
+
 `[if: flag.grad_student == 'come_back' && flag.hub_intake]` The physics student you told to go and come back is in the hub's first class.
 
-`[if: flag.grad_student == 'come_back' && !flag.hub_intake]` The physics student you told to go and come back has not come back.
+`[if: flag.grad_student == 'come_back' && !flag.hub_intake]` The physics student you told to go and come back writes to the ministry once a year. She has not come back.
 
 `[if: flag.grad_student == 'asked_stay' && (flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The physics student you asked to stay left with Strawberry's engineers.
 

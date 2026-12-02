@@ -79,4 +79,45 @@ describe('The school term, lived', () => {
     expect(locked.beats).toEqual(['cut']);
     expect(cut.state.flags.kaval_letter).toBe('held');
   });
+
+  it('the speech of 1.3 is answered in the room it was about: one line, by what was done for those children', () => {
+    const FIRST = /first duty was to the children who never got as far as that room/i;
+    const rooms: [Record<string, string | boolean>, RegExp][] = [
+      [{ 'initiative.basic_education': true, 'budget.education': 'regular' }, /this year they have a teacher/i],
+      [{}, /nobody to put in front of them/i],
+      [{ 'budget.education': 'cut' }, /the one that was locked/i],
+    ];
+    for (const [flags, answer] of rooms) {
+      const heard = play(gameAt(5, 2, { ...flags, education_floor_first: true, grad_student: 'floor_first' }), 'institution-school-term');
+      expect(heard.lines.filter(line => FIRST.test(line)), JSON.stringify(flags)).toHaveLength(1);
+      expect(said(heard, answer), JSON.stringify(flags)).toBe(true);
+      // a president who said something else to that class hears nothing of it
+      expect(said(play(gameAt(5, 2, { ...flags, grad_student: 'asked_stay' }), 'institution-school-term'), FIRST)).toBe(false);
+    }
+  });
+
+  it('the physics student: the cut room does not send her abroad, and the epilogue has her once on every route', () => {
+    // 5.2, the Education total cut: she is still in Atiaiaba, as Kaval says at 6.x and the epilogue says at the end
+    const cut = play(gameAt(5, 2, { 'budget.education': 'cut', grad_student: 'asked_stay' }), 'institution-school-term');
+    expect(said(cut, /is still in Atiaiaba/i)).toBe(true);
+    expect(said(cut, /post in Moreya/i)).toBe(false);
+    const STUDENT = /physics student|The graduate you/i;
+    const end = (flags: Record<string, string | boolean>) =>
+      play(gameAt(8, 3, { term_ending: 'handover', ...flags }), 'term-epilogue').lines.filter(line => STUDENT.test(line));
+    const routes: [Record<string, string | boolean>, RegExp][] = [
+      [{ grad_student: 'come_back', hub_intake: 'full' }, /is in the hub's first class/],
+      [{ grad_student: 'come_back' }, /has not come back/],
+      [{ grad_student: 'asked_stay' }, /is still in Atiaiaba/],
+      [{ grad_student: 'asked_stay', 'budget.education': 'cut' }, /is still in Atiaiaba/],
+      [{ grad_student: 'asked_stay', strawberry_status: 'leaving' }, /left with Strawberry's engineers/],
+      [{ grad_student: 'asked_stay', strawberry_status: 'relocated' }, /left with Strawberry's engineers/],
+    ];
+    for (const [flags, line] of routes) {
+      const lines = end(flags);
+      expect(lines, JSON.stringify(flags)).toHaveLength(1);
+      expect(lines[0], JSON.stringify(flags)).toMatch(line);
+    }
+    expect(end({ grad_student: 'floor_first' })).toEqual([]);
+    expect(end({})).toEqual([]);
+  });
 });
