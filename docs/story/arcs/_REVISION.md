@@ -229,7 +229,7 @@ Checked from the scene lists and the designer notes, not by reading every line. 
 ## 9. Still loose
 
 - 7.2 (five to six stops) and 8.2 (six) are the busiest late turns. At 7.2 the stops are five different rooms (the case lists, the families, the port terms, Celia's kitchen, the ministers).
-- A government that leaves Defense, Justice, Intelligence and the Chief of Staff's office unfunded for the whole term is re-elected with 66% on the min-max line and meets only the strike. The barracks meter does not reach its warning from a Defense cut alone on default answers. Not retuned (question 2).
+- A government that leaves Defense, Justice, Intelligence and the Chief of Staff's office unfunded for the whole term is re-elected with 66% on the min-max line and meets only the strike. The barracks meter does not reach its warning from a Defense cut alone on default answers. Not retuned (question 2). *(Superseded by section 11: that government is now warned by the officers at 6.3 and re-elected with 62%.)*
 - The readers of a few flags written by scenes that stayed are now gone with the scenes that read them (`amanda_diary_instruction`, `planting_report`, `ibira_landing_notice`); the flags are harmless.
 - The ambient layer was not re-read. Two news items carry designer notes that name deleted scenes (`n71-canopy-planting`, `n61-canopy-built-mine`); their gates do not depend on them.
 - `main` was not touched.
@@ -238,9 +238,9 @@ Checked from the scene lists and the designer notes, not by reading every line. 
 
 Each is about something the player sees.
 
-1. **How high should the very top of the economy be?** A player who wants a second Great Project in the first round (the mine beside the railway, a year into the term) now has to find twice its price in cash. The only way to have that much so early is to leave four ministries with no money for the whole term. A player who does that ends the term with the economy grown by about 156%, against about 123% for the best a player can do with every ministry working and about 100% for a good market government. Is 156% acceptable as the prize for gutting the state, or should the first-round extra project not exist at all, leaving only the late one?
+1. **How high should the very top of the economy be?** A player who wants a second Great Project in the first round (the mine beside the railway, a year into the term) now has to find twice its price in cash. The only way to have that much so early is to leave four ministries with no money for the whole term. A player who does that ends the term with the economy grown by about 156%, against about 123% for the best a player can do with every ministry working and about 100% for a good market government. Is 156% acceptable as the prize for gutting the state, or should the first-round extra project not exist at all, leaving only the late one? **Answered, 2 December 2026: 156% is acceptable as the price of leaving those ministries with nothing. Nothing changed.**
 
-2. **Should leaving the security ministries without money be dangerous by itself?** Today a president can give Defense, Justice and Intelligence nothing for four years, answer every scene politely, and finish the term re-elected, with no warning from the generals and one strike. The coup needs more than the cut: the Guard disbanded, the families received, the files opened. Should four years of an unfunded army be enough for the officers' warning, or is it right that the coup always needs an act against them?
+2. **Should leaving the security ministries without money be dangerous by itself?** Today a president can give Defense, Justice and Intelligence nothing for four years, answer every scene politely, and finish the term re-elected, with no warning from the generals and one strike. The coup needs more than the cut: the Guard disbanded, the families received, the files opened. Should four years of an unfunded army be enough for the officers' warning, or is it right that the coup always needs an act against them? **Answered, 2 December 2026: yes, but mildly; see section 11.**
 
 3. **Every regional scene is shown in the Presidential office.** When Lara stands on the pier at Porto Jari or in a town hall in Mognagna, the screen shows her office and says "Presidential office". There are backdrops for a port office, a sertão town, a forest camp, a construction site and others, used by a handful of scenes. Should each regional scene be given the nearest backdrop that exists now, or wait for art made for it?
 
@@ -251,3 +251,29 @@ Each is about something the player sees.
 6. **The late scenes with the neighbours.** In the last year of the term the player can still be asked to answer an Arenzan delegation, ratify a charter, set port terms with Vassel and consent to its accession. They are now two meetings with Aroun instead of four stops, but they are still four decisions, and by the author's rule those chapters should mostly show consequences. Should they be reduced to one decision, with the earlier choices read back?
 
 7. **The busy turns of the second year.** In the autumn and winter of the first two years (3.1, 3.2, 4.2) the map offers six to eight meetings in one turn: the two great powers, the neighbour's state dinner, Celia, Mondrath, Solano, the drought, the Tabernacle's centre, the port. Each is a different person in a different place and most are scenes the author approved. Is that the right density for the middle of the game, or should some of these visits be offered only to the president whose earlier choices called for them?
+
+## 11. Cutting the security ministries (author's ruling, 2 December 2026)
+
+"Cut" is the bottom budget level, below the one every ministry starts at. A budget left alone triggers none of this, and every term is read while the level holds, so restoring a ministry takes its effect away. The author asked for mild penalties: a cut already costs loyalty, capacity and order every turn.
+
+| Ministry | What the cut did before | What it does now |
+|---|---|---|
+| Defense | +2 on the barracks meter (warning at 4.5, coup at 6), with the falling opinion of the forces and Voss | unchanged |
+| Intelligence | one attempt fewer survived; the cartels unwatched | also +1 on the barracks meter (nobody watches the officers' clubs). With order low in the capital's state (stability in Mognagna under 60; it starts at 65) and a weak government, an ordinary person gets too close to the President: the first attempt from chapter 5, always survived, and a second from chapter 7, after the final allocation of 6.2 where the service can be restored. The cartels are not needed for it |
+| Intelligence at its full level | nothing on the meter | -1 on the barracks meter (she is told in time). The monitoring unit, whose brief already included the President's protection, now counts as the one safeguard of the palace chain |
+| Justice | the cartels grow, order slips | also the government's corruption grows by one every four turns of the cut, and after four turns part of it can be seen (a new exposure source of 0.25, the size of the accountant's referral). Justice moves neither the barracks meter nor the palace chain |
+
+The third link of the palace chain now states what it always assumed: it is the cartels' alone.
+
+**Measured.** Tests: 78 files, 1161 passing, 4 skipped; build green. The economy table and the election of every measured line are unchanged except one:
+
+| Line | Before | Now |
+|---|---|---|
+| min-max with both extra orders, Defense, Justice, Intelligence and the Chief of Staff's office cut all term (+156.5%) | re-elected with 66%, never warned by the officers | barracks meter 5.2 at 5.2, 5.7 at 6.3 (warned), 5.8 at 7.2, the last turn end at which the coup can come: 0.2 short of it. Corruption 4 at the end where it was 0, a quarter of it seen (1.5 points at the ballot). Re-elected with 62% |
+
+So that president now hears the warning and survives it by a fifth of a point on polite answers: any one act against the army (the Guard disbanded, the registers opened, refusing Cazal) brings the coup, and conceding to Cazal or retiring him takes her clear. No attempt reaches her on that route: order in the capital's state stays above 60 there.
+
+Not seen on screen: these rules were measured by the tests only. Tests: `tests/routes/security-funding.test.ts`.
+
+For the prose pass: `term-palace-incident` and `term-palace-return` name nobody, so they serve both sources of an attempt; a note in the first says how to tell them apart if Kesht is to say which it was.
+

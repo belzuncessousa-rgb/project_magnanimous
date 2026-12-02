@@ -34,6 +34,10 @@ export const SECURITY_TUNING = {
   },
   /** share of the export yield left to Ibira's producers while a toll is paid or the cartels' order stands */
   tollYield: 0.8,
+  justice: {
+    /** while Justice is cut, the government's corruption grows by one every this many turns of the cut */
+    corruptionEvery: 4,
+  },
   /** the palace chain: attempts survived before a fatal one (GDD: 2), never below min or above max */
   survival: { base: 2, min: 1, max: 3 },
 } as const;
@@ -103,11 +107,24 @@ function dominanceTurn(state: GameState): void {
   }
 }
 
+/** A cut Justice (the bottom level) prosecutes nobody: the government's corruption grows while the cut lasts, and
+ *  what it leaves unprosecuted is one of the things the public can come to see (election.ts, exposureSources:
+ *  `justice_unfunded`). Author's ruling, 2 December 2026: Justice answers on this side, not on the barracks meter or
+ *  the palace chain. The turns are counted, not the calendar, so restoring the ministry stops the growth. */
+function justiceTurn(state: GameState): void {
+  const f = state.flags;
+  if (f['budget.justice'] !== 'cut') return;
+  const turns = Number(f.justice_cut_turns ?? 0) + 1;
+  f.justice_cut_turns = turns;
+  if (turns % SECURITY_TUNING.justice.corruptionEvery === 0) f.corruption = Number(f.corruption ?? 0) + 1;
+}
+
 /** At the start of every turn (hooked from prepareStoryTurn, before growth and exports). */
 export function securityTurn(state: GameState): void {
   if (state.flags.term_ending) return;
   warTurn(state);
   dominanceTurn(state);
+  justiceTurn(state);
 }
 
 /** How many attempts on the President are survived (clamped: the first one always is; its scene is the warning and
@@ -117,8 +134,11 @@ export function survivalCounter(state: GameState): number {
   const guardGone = f.jaguars_defunded && !f.jaguars_restored ? 1 : 0;
   const blind = f['budget.intelligence'] === 'cut' ? 1 : 0;
   const reinforced = f.protection_reinforced ? 1 : 0;
-  // one Justice- or Intelligence-tier safeguard: the department, the strengthened courts, or informants still in use
-  const safeguard = f['initiative.anticorruption'] || f['initiative.judicial'] || (f.informants === 2 && !blind) ? 1 : 0;
+  // one Justice- or Intelligence-tier safeguard: the department, the strengthened courts, informants still in use,
+  // or the monitoring unit, whose brief includes the President's protection (2 December 2026: her own choice of
+  // self-defence on the Intelligence side; it does not work with the service cut)
+  const safeguard = f['initiative.anticorruption'] || f['initiative.judicial']
+    || ((f.informants === 2 || f['initiative.domestic_monitoring']) && !blind) ? 1 : 0;
   return Math.max(S.min, Math.min(S.max, S.base - guardGone - blind + reinforced + safeguard));
 }
 

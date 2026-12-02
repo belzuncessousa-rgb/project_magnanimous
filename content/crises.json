@@ -219,8 +219,8 @@
     "id": "palace_incident",
     "scene": "term-palace-incident",
     "threshold": 1,
-    "when": "chapter >= 5 && (flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60 && opinion.cartels <= -3 && (approval < 48 || opinion.pm < 0)",
-    "note": "The palace chain (armed-forces dossier C3; survival counter in src/game/security.ts). All three links stop once the cartels have what they asked for: a truce in the war (`cartel_war == 'truce'`) or an understanding that still stands (`cartel_accommodation`). They do not try to kill a president they have a deal with (cartels dossier, review round 2).",
+    "when": "chapter >= 5 && (((flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60 && opinion.cartels <= -3) || (flag.budget.intelligence == 'cut' && stability@mognagna < 60)) && (approval < 48 || opinion.pm < 0)",
+    "note": "The palace chain (armed-forces dossier C3; survival counter in src/game/security.ts). All three links stop once the cartels have what they asked for: a truce in the war (`cartel_war == 'truce'`) or an understanding that still stands (`cartel_accommodation`). They do not try to kill a president they have a deal with (cartels dossier, review round 2). Author's ruling, 2 December 2026: there is a second door that has nothing to do with the cartels. With Intelligence cut (the bottom level, below where it starts) and order low in the capital's state (stability in Mognagna under 60; it starts at 65), an ordinary person gets too close to the President because nobody was watching; the same weak-government condition applies. It opens the first attempt from chapter 5 and the second from chapter 7, so the final allocation at 6.2 comes between them: restoring Intelligence closes the door. The last link stays the cartels' alone. The scenes name nobody, so they serve both doors.",
     "pressure": [
       {
         "expr": "1",
@@ -233,7 +233,7 @@
     "id": "palace_incident_return",
     "scene": "term-palace-return",
     "threshold": 1,
-    "when": "chapter >= 6 && done.term-palace-incident && (flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60 && (approval < 48 || opinion.pm <= 2)",
+    "when": "chapter >= 6 && done.term-palace-incident && (((flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60) || (chapter >= 7 && (flag.budget.intelligence == 'cut' && stability@mognagna < 60))) && (approval < 48 || opinion.pm <= 2)",
     "pressure": [
       {
         "expr": "1",
@@ -247,7 +247,7 @@
     "id": "palace_incident_last",
     "scene": "term-palace-last-report",
     "threshold": 1,
-    "when": "chapter >= 7 && done.term-palace-return && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 65 && approval < 47 && opinion.pm < 4",
+    "when": "chapter >= 7 && done.term-palace-return && (flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 65 && approval < 47 && opinion.pm < 4",
     "pressure": [
       {
         "expr": "1",
@@ -263,7 +263,7 @@
     "threshold": 6,
     "when": "chapter >= 5",
     "fire_when": "flag.barracks_warned && ((chapter == 6 && turn >= 2) || (chapter == 7 && turn <= 2))",
-    "note": "The one barracks meter (armed-forces dossier C1; merged proposal draft 2, section B). Computed at every turn end from chapter 5, not accumulated. It fires the coup scene only after the warning was spoken (`barracks_warned`, written by the warning section of term-mandate-defense-late at 6.2 or by term-barracks-warning from 6.3), so the scene plays a turn after the warning at the earliest, never before 6.3 and never in chapter 8 (no terminal chain starts there: the last turn end at which it can fire is 7.2). Warning step: 0.75 of the threshold (4.5), read by both warning hosts as `crisis.civilian_authority >= 4.5`. A quiet government (inherited Defense, Guard kept, files left alone, ordinary approval) stays near 2 to 3. What raises it: the registers opened, the Guard disbanded, Defense cut, Voss gone, a president who preaches against the army, an army made heavy by being used for order, a weak government, and the lasting fall in the forces' opinion (the anteroom and the Guard at 1.2). What lowers it: Cazal retired, the compact on the files, a loyal Voss still in office, the officers assured at 4.1 (`command_assured`, a -1 term, not a second threshold), a conceded or delegated answer to Cazal, the Front's defence pact.",
+    "note": "The one barracks meter (armed-forces dossier C1; merged proposal draft 2, section B). Computed at every turn end from chapter 5, not accumulated. It fires the coup scene only after the warning was spoken (`barracks_warned`, written by the warning section of term-mandate-defense-late at 6.2 or by term-barracks-warning from 6.3), so the scene plays a turn after the warning at the earliest, never before 6.3 and never in chapter 8 (no terminal chain starts there: the last turn end at which it can fire is 7.2). Warning step: 0.75 of the threshold (4.5), read by both warning hosts as `crisis.civilian_authority >= 4.5`. A quiet government (inherited Defense, Guard kept, files left alone, ordinary approval) stays near 2 to 3. What raises it: the registers opened, the Guard disbanded, Defense cut, Voss gone, a president who preaches against the army, an army made heavy by being used for order, a weak government, and the lasting fall in the forces' opinion (the anteroom and the Guard at 1.2). What lowers it: Cazal retired, the compact on the files, a loyal Voss still in office, the officers assured at 4.1 (`command_assured`, a -1 term, not a second threshold), a conceded or delegated answer to Cazal, the Front's defence pact. Author's ruling, 2 December 2026: Intelligence cut +1 (nobody is watching the officers' clubs), Intelligence at its full level -1 (she is told in time). Justice does not move this meter: a cut Justice is answered on the corruption side (src/game/security.ts, justiceTurn). Read while the level holds, so restoring a ministry takes its term away.",
     "signals": [
       {
         "at": 0.5,
@@ -349,6 +349,14 @@
       },
       {
         "expr": "flag.nf_pact == 'defense'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.budget.intelligence == 'cut'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.budget.intelligence == 'regular'",
         "weight": -1
       }
     ],

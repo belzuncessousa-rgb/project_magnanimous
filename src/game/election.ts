@@ -317,6 +317,8 @@ export function exposureSources(state: GameState): Record<string, number> {
     stayed_notice: f.avros_notice_public ? 0.5 : 0,
     charged_ally: f.avros_charged && complicit ? 0.5 : 0,
     accountant: f.accountant_review === 'referral' || f.accountant_review === 'audit' ? 0.25 : 0,
+    // a Justice left cut for a year or more of turns (security.ts, justiceTurn): cases nobody prosecuted are seen
+    justice_unfunded: Number(f.justice_cut_turns ?? 0) >= 4 ? 0.25 : 0,
   };
 }
 
