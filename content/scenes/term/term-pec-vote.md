@@ -10,6 +10,7 @@ background: president-office
 portraits: [livia, lessa, arturo, gaciarez]
 chapter: 4
 turn: 1
+follows: term-pec-draft   # merged by meeting (revision, December 2026): the drafting table and the vote are one sitting; "Back to the draft" reopens both as before
 ---
 
 ⚙️ The sitting: one vote, one "Back to the draft" (on the vote screen, once in the term) and "hold for the next sitting". Livia counts; Lessa keeps her motion ready. The rules are measured (content/bills.json `term_pec`, src/game/politics.ts) and are not changed here. Earlier decisions answered for: every clause filed at the drafting table (the vote screen lists them and the benches answer), the bench round (`reform_position`), and the favours of the budget votes (`bench_debt.<party>`: a bench already owed asks more for its next favour, which Livia says). Who answers later: the clerk and a governor in this same sitting when a text carries (the `result` beat: the former commencement scene of 5.1, folded in here), Lessa and the Capital Party pair at the second reading (5.2, when the package was held, withdrawn or failed), Mertens at the coalition calendar (6.2) for every favour bought on this vote. Compass: calling the vote moves nothing by itself (the clauses carry the marks); letting the current rules stand, and holding the text, move nothing.

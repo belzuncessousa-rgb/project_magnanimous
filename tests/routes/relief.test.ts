@@ -10,7 +10,6 @@ describe('The additional district relief', () => {
   ] as const)('confirms only what the depots were funded to deliver (%s)', (decision, delivery) => {
     const { game, steps } = runRoute({
       picks: {
-        'fiscal-relief-review': [/funded recommendation/i],
         'fiscal-relief-order': [decision],
       },
     });

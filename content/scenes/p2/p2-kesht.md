@@ -10,6 +10,8 @@ chapter: 2
 turn: 1
 scheduled: true
 required: true
+order: 2   # straight after the briefing (order 1), ahead of the budget draft (order 20), so the two play as one visit
+follows: p2-intelligence-briefing   # merged by meeting (revision, December 2026): Kesht's briefing and the three names are one visit to his office
 ---
 
 ⚙️ Security theme; the second beat of the cartel arc (chapter question: what will you pay to govern?). Kesht has files and patience, and he has waited since January for this meeting. He names three paid people inside state offices: two belong to the Red Tree (a federal police officer on the upper Ibira, a clerk in the Justice office in Ibira) and one to the Blue Piranhas (a deputy director at the Port Authority of Katanaí). Earlier decision answered for: the line Lara took in the Blue Room (`cartel_line`): Kesht says what the services did with it since January, and "do nothing" is offered only after "not now" or "reduce the pressure". Required: the truce at 3.3 builds on what is decided here.

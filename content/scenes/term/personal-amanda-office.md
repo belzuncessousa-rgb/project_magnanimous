@@ -5,7 +5,7 @@ kind: personal
 location: capital
 required: false
 scheduled: false
-when: "done.p1-first-night && flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on'"
+when: "done.p1-first-night && flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on' && (flag.amanda_private_contact || flag.amanda_jacket_callback == 1 || flag.amanda_jacket_callback == 2)"
 background: president-office
 portraits: [amanda]
 chapter: 7
@@ -13,6 +13,8 @@ turn: 2
 ---
 
 ## opening
+
+⚙️ Revision, December 2026: this scene now opens only when the afternoon of 7.3 can be asked for (a private contact, or the jacket of the first night). Its diary instruction is gone with the scene that answered it (`personal-amanda-diary`); Amanda had four scenes in three turns.
 
 Amanda is writing the dates of your next meetings on the back of an envelope. She looks up when you come in and turns it so you can read them.
 
@@ -26,20 +28,8 @@ She taps one date.
 
 > **Amanda Troes:** "This one has moved twice. I know because I moved it both times."
 
-1. **"Tell me what you need from me."** `→ responsibility`
-2. **"Let's settle the work first."** `→ schedule`
-3. **"I'd like to see you outside the palace."** `[show if: flag.amanda_private_contact || flag.amanda_jacket_callback == 1 || flag.amanda_jacket_callback == 2]` `→ invitation`
-
-## responsibility
-
-> **Amanda Troes:** "Can you tell the regional offices when they should come to me? I'd rather they heard it from you once."
-
-1. **"I'll tell them to send diary changes to you."** `[flag: amanda_diary_instruction = direct]` `→ schedule`
-   ↳ You dictate a note with the number they can use to reach her. Amanda adds the hours when someone can answer it.
-2. **"Leave the names and dates in writing."** `[flag: amanda_diary_instruction = record]` `→ schedule`
-   ↳ Amanda lists the meetings and sends the record to the Chief of Staff's office.
-3. **"I can't make that commitment today."** `→ schedule`
-   ↳ > **Amanda Troes:** "All right. I'll keep the appointments as they are until I hear from you."
+1. **"Let's settle the work first."** `→ schedule`
+2. **"I'd like to see you outside the palace."** `[show if: flag.amanda_private_contact || flag.amanda_jacket_callback == 1 || flag.amanda_jacket_callback == 2]` `→ invitation`
 
 ## schedule
 

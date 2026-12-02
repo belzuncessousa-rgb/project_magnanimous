@@ -11,6 +11,7 @@ background: president-office
 portraits: [fontes]
 chapter: 2
 turn: 3
+follows: term-debt   # merged by meeting (revision, December 2026): Fontes brings the debt schedule and the green case to the same sitting
 ---
 
 ## opening

@@ -9,6 +9,7 @@ portraits: [aroun]
 chapter: 7
 turn: 2
 when: "flag.arenza_terms == 'signed' && flag.strait_port_terms == 'capacity_requested'"
+follows: diplomacy-arenza-delegation   # merged by meeting (revision, December 2026): one meeting with Aroun on the neighbours in 7.2
 ---
 
 ## opening

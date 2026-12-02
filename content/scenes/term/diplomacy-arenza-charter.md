@@ -10,6 +10,7 @@ background: president-office
 portraits: [aroun]
 chapter: 7
 turn: 2
+follows: diplomacy-arenza-delegation   # merged by meeting (revision, December 2026): one meeting with Aroun on the neighbours in 7.2
 ---
 
 ## opening

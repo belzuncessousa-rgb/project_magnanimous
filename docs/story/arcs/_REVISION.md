@@ -5,9 +5,9 @@ Branch `story/first-term-backbones`, from `aff6ad0` to the commit that adds this
 ## 1. In short
 
 - The five routes of `tests/routes/full-term.test.ts` were played in the running app, before and after the changes. Each plays from the inauguration to its ending.
-- 18 scenes were deleted (245 to 227 files). 29 scenes no longer have a stop of their own: they play inside the meeting they belong to.
-- A whole term now has 97 to 111 stops on the map where it had 115 to 138. Chapters 5 to 8 have one to six stops a turn.
-- Choice options in the scene files: 2088 to 2039.
+- 19 scenes were deleted (245 to 226 files). 35 scenes no longer have a stop of their own: they play inside the meeting they belong to.
+- A whole term now has 92 to 106 stops on the map where it had 115 to 138. Chapters 5 to 8 have one to six stops a turn; chapters 2 to 4 lost a stop on most turns.
+- Choice options in the scene files: 2088 to 2032.
 - Economy, election and crisis measurements are unchanged, except the two that were changed on purpose (the extra Great Project order; the Senate's delegation).
 - Tests now read frozen copies of the choice labels, so any label can be reworded in the prose pass.
 
@@ -20,7 +20,10 @@ The author's rule: merge scenes when the same people would be in the room at the
 | Meeting (the stop on the map) | What now plays inside it | Why they belong together |
 |---|---|---|
 | The Treasury sitting of 5.1, `term-debt-second` | `term-midterm-allocation`, `fiscal-revised-estimate` (moved from 5.2), the ministers whose totals were raised | Fontes is in every one; it was three required stops and up to three optional ones |
-| The green case of 2.3, `term-first-allocation` | each minister's first instructions | up to five ministers came in as five separate stops |
+| Kesht's office at 2.1, `p2-intelligence-briefing` | `p2-kesht` (the three names) | one visit to the same man in the same room; it is now ordered straight after the briefing |
+| The Treasury sitting of 2.3, `term-debt` | `term-first-allocation`, then each minister's first instructions | Fontes brings the debt schedule and the green case together; up to five ministers came in as five more stops. 2.3 is one stop |
+| The security cabinet of 3.3, `p2-files` | `term-cartel-truce` | the same four people; it was already forced to play next |
+| The drafting table of 4.1, `term-pec-draft` | `term-pec-vote` | one sitting; "Back to the draft" still reopens both, once |
 | The final green case of 6.2, `term-final-allocation` | each minister's late sitting | the same; 6.2 had up to nine stops |
 | `term-budget-bargain` (2.2) | `term-budget-vote` | one afternoon in the Senate |
 | `fiscal-accounts` (4.3) | `fiscal-relief-order` | the last page of the same accounts |
@@ -30,6 +33,7 @@ The author's rule: merge scenes when the same people would be in the room at the
 | `region-mognagna-land-register` (6.3) | `region-mognagna-arrivals` (moved from 6.2) | Porper's sitting; Mognagna had two separate stops in two turns |
 | `term-archives` (5.1) | `institution-archive-search` | the request is filed where it is discussed |
 | `region-ibicui-port-gate` | `region-ibicui-port-rota`, when both fall in the same turn | the rota is read at the port table |
+| `diplomacy-arenza-delegation` (7.2) | `diplomacy-arenza-charter`, `diplomacy-vassel-terms` | one meeting with Aroun on the neighbours; three stops in the same turn before |
 | `term-nomination` (8.1) | `term-public-record` | Livia reads the record as soon as the papers are filed |
 | `term-final-address` (8.2) | `term-other-lectern`, `term-last-interview` | the rival's reply and the interview are the same evening |
 | `term-election` (8.3) | `term-runoff`, `term-epilogue` | election night runs into the epilogue without the map |
@@ -50,9 +54,11 @@ None of these was answered by a later scene, a person, a meter or the election. 
 | `institution-tobacco-commencement`, `party-civic-midterm`, `party-capital-register` | notices with no choice at all | the news layer |
 | `diplomacy-arenza-reply`, `diplomacy-arenza-customs` | a note and a customs pilot around the Arenza commission | `term-arenza` and the delegation scenes |
 | `personal-amanda-diary` | a diary instruction from Amanda's office | the afternoon (7.3) and the epilogue; Amanda had four scenes in three turns |
+| `fiscal-relief-review` (4.2) | Dara asking whether to bring a recommendation on the districts' second relief request | `fiscal-relief-order` (4.3), which now opens with Dara's three lines and asks the one real question: fund the food run, the food and the seed, or neither |
 
 ### Shortened
 
+- `personal-amanda-office` (7.2) lost its diary question, which led only to the deleted diary scene, and now opens only when the afternoon of 7.3 can be asked for. On other routes Amanda's late scenes are the crossroads (6.3) and the epilogue.
 - `term-project-second` (5.3) showed eleven options at once: six questions ("the mine first", "and the hub?") and five decisions. The six appraisals are now read out before the list, one pair of lines per project still on the table, and the list holds only the decision (at most seven options).
 
 ### Turn 5.2
@@ -113,7 +119,7 @@ Route tests choose options by matching the wording of labels (some 660 choice li
 
 ## 6. Counts before and after
 
-Scene files: 245 to 227. Choice options in them: 2088 to 2039.
+Scene files: 245 to 226. Choice options in them: 2088 to 2032.
 
 Stops on the map per turn, for a player who opens everything (a scene played inside another's meeting is not a stop):
 
@@ -122,14 +128,14 @@ Stops on the map per turn, for a player who opens everything (a scene played ins
 | 1.1 | 5 to 5 | 5 to 5 | 5 to 5 | 5 to 5 | 5 to 5 |
 | 1.2 | 5 to 5 | 5 to 5 | 5 to 5 | 5 to 5 | 5 to 5 |
 | 1.3 | 5 to 5 | 5 to 5 | 5 to 5 | 5 to 5 | 5 to 5 |
-| 2.1 | 6 to 6 | 6 to 6 | 6 to 6 | 6 to 6 | 6 to 6 |
+| 2.1 | 6 to 5 | 6 to 5 | 6 to 5 | 6 to 5 | 6 to 5 |
 | 2.2 | 3 to 2 | 3 to 2 | 3 to 2 | 3 to 2 | 3 to 2 |
-| 2.3 | 4 to 2 | 7 to 2 | 7 to 2 | 7 to 2 | 4 to 2 |
+| 2.3 | 4 to 1 | 7 to 1 | 7 to 1 | 7 to 1 | 4 to 1 |
 | 3.1 | 5 to 5 | 7 to 7 | 7 to 7 | 7 to 7 | 7 to 7 |
 | 3.2 | 6 to 6 | 8 to 8 | 7 to 7 | 7 to 7 | 7 to 7 |
-| 3.3 | 5 to 5 | 7 to 7 | 6 to 6 | 6 to 6 | 6 to 6 |
-| 4.1 | 5 to 5 | 6 to 6 | 6 to 6 | 6 to 6 | 5 to 5 |
-| 4.2 | 7 to 7 | 6 to 6 | 7 to 7 | 7 to 7 | 8 to 8 |
+| 3.3 | 5 to 4 | 7 to 6 | 6 to 5 | 6 to 5 | 6 to 5 |
+| 4.1 | 5 to 4 | 6 to 5 | 6 to 5 | 6 to 5 | 5 to 4 |
+| 4.2 | 7 to 6 | 6 to 5 | 7 to 6 | 7 to 6 | 8 to 7 |
 | 4.3 | 3 to 3 | 4 to 4 | 4 to 4 | 4 to 4 | 4 to 4 |
 | 5.1 | 5 to 4 | 5 to 4 | 8 to 4 | 8 to 4 | 6 to 5 |
 | 5.2 | 7 to 5 | 7 to 5 | 8 to 6 | 8 to 6 | 9 to 7 |
@@ -143,11 +149,11 @@ Stops on the map per turn, for a player who opens everything (a scene played ins
 | 8.1 | 2 to 1 | 2 to 1 | 2 to 1 | 2 to 1 | 2 to 1 |
 | 8.2 | 7 to 6 | 7 to 6 | 7 to 6 | 7 to 6 | 7 to 6 |
 | 8.3 | 3 to 1 | 2 to 1 | 2 to 1 | 2 to 1 | 3 to 1 |
-| Whole term | 115 to 97 | 134 to 110 | 137 to 109 | 138 to 109 | 128 to 111 |
+| Whole term | 115 to 92 | 134 to 105 | 137 to 104 | 138 to 104 | 128 to 106 |
 
-Scenes actually played in the whole term: quiet 115 to 110, market 134 to 127. The larger fall in stops comes from meetings, not from lost content. The table can be printed again with `STOPS=<file> npx vitest run tests/routes/stops-per-turn.test.ts`.
+Scenes actually played in the whole term: quiet 115 to 110, market 134 to 127, state 137 to 130. The larger fall in stops comes from meetings, not from lost content. The table can be printed again with `STOPS=<file> npx vitest run tests/routes/stops-per-turn.test.ts`.
 
-Chapters 1 to 4 were not thinned. They hold the scenes the author has approved and the chapter-4 package, and 3.2 and 4.2 (seven to eight stops) are the busiest turns left.
+Chapters 1 to 4 were thinned only by meeting: no approved scene was cut or shortened. Chapter 1 is untouched (its five required scenes at 1.1 teach the map between them, and the ministers of 1.2 and 1.3 are different rooms). 3.1, 3.2 and 4.2 (six to eight stops) are the busiest turns left; each stop there is a different person in a different place, so nothing more merges by meeting. Thinning them further means making scenes rarer or cutting approved text, which is the author's call (question 7).
 
 ## 7. Measurements
 
@@ -197,7 +203,7 @@ Fairness: coherent governments win 16 of 17, careless ones lose 6 of 9, Lara's s
 
 On the ignore-everything route the vigil moves from 7.1 to 7.2 and the brain drain from 7.3 to 8.1, because the delegation takes the turn at 7.1.
 
-**Tests**: 77 files; the count and the build result are in the commit message of this file.
+**Tests**: 77 files, 1157 passing, 4 skipped (three are tools run on request); build green.
 
 ## 8. One thread per arc
 
@@ -214,20 +220,18 @@ Checked from the scene lists and the designer notes, not by reading every line. 
 | Great Projects | What does she build, who runs it, who buys? | Marne | holds; two mechanics for one idea (the rate and the price of an extra order) are now one |
 | Labour | Who pays for the port, and does Marco stay a friend? | Marco, Sena | holds |
 | Great powers | What does each power collect, and when? | Pryce, Sadrah | holds |
-| Neighbours and the Strait | Does she keep the neighbours close enough to stay out of a war? | Aroun, Arguedas | **thin at the end**: after `term-arenza` there are still four small scenes (delegation, charter, Vassel's terms, accession) in 7.2 and 7.3, each a new decision |
+| Neighbours and the Strait | Does she keep the neighbours close enough to stay out of a war? | Aroun, Arguedas | holds, still long at the end: after `term-arenza` the delegation, the charter and Vassel's terms are one meeting at 7.2 and the accession is one at 7.3, but each still asks a new decision (question 6) |
 | Education and technology | Do Tekoku's graduates have a reason to stay? | Kaval, Works | holds; Kaval's two ways of leaving (the curriculum, the letter) now each follow an act |
 | Corruption | What does she take, and who finds out? | Avros, Salgado | holds |
-| Personal | What does the office do to Celia, Amanda and Marco? | Celia, Amanda, Marco | holds; Amanda still has three scenes in 7.2 and 7.3 |
+| Personal | What does the office do to Celia, Amanda and Marco? | Celia, Amanda, Marco | holds; Amanda's office and afternoon now appear only on the route that leads to the afternoon |
 | Mognagna water and land | Who holds the keys to the water, and whose name is on the land? | Porper | holds, but long: five stops from 3.2 to 7.3 |
 
 ## 9. Still loose
 
-- The four small Arenza and Vassel scenes of chapters 7 and 8, and Amanda's office at 7.2, were not merged. Each needs a read of the lines to decide whether it is a consequence or a new decision.
-- 7.2 (five to six stops) and 8.2 (six) are the busiest late turns.
+- 7.2 (five to six stops) and 8.2 (six) are the busiest late turns. At 7.2 the stops are five different rooms (the case lists, the families, the port terms, Celia's kitchen, the ministers).
 - A government that leaves Defense, Justice, Intelligence and the Chief of Staff's office unfunded for the whole term is re-elected with 66% on the min-max line and meets only the strike. The barracks meter does not reach its warning from a Defense cut alone on default answers. Not retuned (question 2).
 - The readers of a few flags written by scenes that stayed are now gone with the scenes that read them (`amanda_diary_instruction`, `planting_report`, `ibira_landing_notice`); the flags are harmless.
 - The ambient layer was not re-read. Two news items carry designer notes that name deleted scenes (`n71-canopy-planting`, `n61-canopy-built-mine`); their gates do not depend on them.
-- Chapters 1 to 4 were not thinned.
 - `main` was not touched.
 
 ## 10. Questions for the author
@@ -244,4 +248,6 @@ Each is about something the player sees.
 
 5. **The Senate's delegation as the end of neglect.** A president who ignores everything now receives, at 7.1, a private warning from Mertens, and at 7.2 a delegation of senators asking her to resign, accept a programme or refuse. If she refuses, the term goes on. Is that the right last consequence of ignoring everything, or should the delegation stay reserved for a government that fought its own Senate?
 
-6. **The late scenes with the neighbours.** In the last year of the term the player can still be asked to answer an Arenzan delegation, ratify a charter, set port terms with Vassel and consent to its accession, in four short scenes. By the author's rule those chapters should mostly show consequences. Should these become one meeting with Aroun in which the earlier choices are read back, with one decision left at most?
+6. **The late scenes with the neighbours.** In the last year of the term the player can still be asked to answer an Arenzan delegation, ratify a charter, set port terms with Vassel and consent to its accession. They are now two meetings with Aroun instead of four stops, but they are still four decisions, and by the author's rule those chapters should mostly show consequences. Should they be reduced to one decision, with the earlier choices read back?
+
+7. **The busy turns of the second year.** In the autumn and winter of the first two years (3.1, 3.2, 4.2) the map offers six to eight meetings in one turn: the two great powers, the neighbour's state dinner, Celia, Mondrath, Solano, the drought, the Tabernacle's centre, the port. Each is a different person in a different place and most are scenes the author approved. Is that the right density for the middle of the game, or should some of these visits be offered only to the president whose earlier choices called for them?

@@ -132,11 +132,6 @@
   "\"Fund the food run and the seed order.\"",
   "\"Keep the existing deliveries and return these requests to the budget list.\""
  ],
- "fiscal-relief-review/opening/0": [
-  "\"Bring me a funded recommendation for the unmet districts.\"",
-  "\"Bring the additional routes to the next budget review.\"",
-  "\"Keep the current authority and review after the next assessment.\""
- ],
  "fiscal-revised-estimate/opening/0": [
   "\"Protect the schedule of existing obligations.\"",
   "\"Find a lawful transfer for the pending capital priority.\"",
@@ -1739,14 +1734,8 @@
   "\"Let me know when you have an afternoon free.\""
  ],
  "personal-amanda-office/opening/0": [
-  "\"Tell me what you need from me.\"",
   "\"Let's settle the work first.\"",
   "\"I'd like to see you outside the palace.\""
- ],
- "personal-amanda-office/responsibility/0": [
-  "\"I'll tell them to send diary changes to you.\"",
-  "\"Leave the names and dates in writing.\"",
-  "\"I can't make that commitment today.\""
  ],
  "personal-amanda-office/schedule/0": [
   "\"Would you have lunch with me sometime?\"",

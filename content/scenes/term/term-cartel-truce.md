@@ -12,6 +12,7 @@ portraits: [kesht, salgado, voss, livia]
 background: president-office
 chapter: 3
 turn: 3
+follows: p2-files   # merged by meeting (revision, December 2026): the security cabinet does not leave the room between the files and the cartels' line
 ---
 
 ⚙️ The last item of the security cabinet and the mid-point of the cartel arc (cartels-security dossier, "press, loosen or keep"; merged plan 3.3). Same room and people as `p2-files`, played right after it; required, with "ignore" among the answers, so nobody passes 3.3 without a line on the river. The truce between the Red Tree (rivers of Ibira) and the Blue Piranhas (city peripheries) is breaking. Darian Kesht has the map and patience; Renata Salgado has cases and a conscience, and will not be party to an understanding; General Voss can start an operation and cannot say how it ends; Livia Harvan keeps the door and the minutes. Tone: a calm, procedural room discussing something that is not calm. This is the FORCE decision of chapter 3.
