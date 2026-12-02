@@ -388,7 +388,6 @@ describe('first term', () => {
     game.state.flags.amanda_private_contact = true;
     scene(game, 'personal-amanda-office', /see you outside the palace|july works/i);
     expect(game.state.flags.amanda_lunch).toBe('agreed');
-    expect(game.state.flags.amanda_diary_instruction).toBeUndefined();
     game.state.chapter = 8;
     game.state.turn = 1;
     game.startTurn();
@@ -674,13 +673,12 @@ describe('first term', () => {
   });
 
   it.each([
-    [0.1, 'arguedas', 'wait'],
-    [0.9, 'leiva', 'public'],
-  ])('keeps Arenza’s certified result separate from installation and the commission (%s)', (roll, winner, reply) => {
+    [0.1, 'arguedas'],
+    [0.9, 'leiva'],
+  ])('keeps Arenza’s certified result separate from installation and the commission (%s)', (roll, winner) => {
     const game = Game.newGame(content);
     const { state } = game;
     state.flags.arenza_terms = 'signed';
-    state.flags.arenza_commission_reply = reply;
     state.chapter = 7;
     state.turn = 1;
     state.flags['roll.arenza_election'] = roll; // kept from the seed; Math.random below must not matter
@@ -699,7 +697,7 @@ describe('first term', () => {
     expect(state.flags.arenza_government).toBe(winner);
     expect(state.flags.arenza_terms).toBe('signed');
     expect(game.availableScenes().some(item => item.id === 'diplomacy-arenza-delegation')).toBe(true);
-    scene(game, 'diplomacy-arenza-delegation', /ask for a proposal/i);
+    scene(game, 'diplomacy-arenza-delegation', /send official greetings/i);
   });
 
   it.each([

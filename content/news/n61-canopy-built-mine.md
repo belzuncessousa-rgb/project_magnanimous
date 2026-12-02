@@ -5,7 +5,7 @@ chapter: 6
 turn: 1
 when: "flag.project.1 == 'operating' && !(flag.project.6 == 'operating') && !(flag.project.4 == 'operating') && flag.crisis.last_ordinary_turn != turnIndex - 1"
 priority: 3
-# ⚙️ project.1 operating: Iracema Tuyú keeps the record (region-tapira-monitoring, 7.3).
+# ⚙️ project.1 operating: Iracema Tuyú keeps the record.
 ---
 
 # The First Water Samples Below the Mine
