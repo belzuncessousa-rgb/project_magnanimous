@@ -127,6 +127,8 @@ export interface GameState {
     /** FC paid last turn: interest and principal (for UI) */
     debtPaid?: { interest: number; principal: number };
     baseRevenue?: number;
+    /** the debt meter on inauguration day (core/fiscal.ts): the share of receipts the interest took; absent = meter at rest */
+    baseBurden?: number;
     /** each region's output at inauguration: fixed state costs are indexed to output growth */
     baseOutputs?: Record<string, number>;
   };

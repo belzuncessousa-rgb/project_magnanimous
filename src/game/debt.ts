@@ -1,4 +1,5 @@
 // Debt screen ([open: debt]) logic: pay down (principal per turn), borrow (one-off), status quo. Pure, no DOM.
+import { lendingRoom } from '../core/fiscal';
 import { TUNING } from '../core/tuning';
 import { debtInterestDue, formulaFC, interestRate } from '../core/turn';
 import type { GameState } from '../core/types';
@@ -23,8 +24,9 @@ export function debtLimits(state: GameState): DebtLimits {
     income,
     payDownMax: roundDown(Math.max(0, income) * D.payDownMaxShareOfIncome, D.payDownStep),
     payDownStep: D.payDownStep,
-    // a longer schedule without new conditions (p2-fund-mission, `fund_terms_eased`) is a smaller offer
-    borrowMax: roundDown((state.nation.debt ?? 0) * D.borrowMaxShareOfBalance * (state.flags.fund_terms_eased ? D.easedBorrowShare : 1), D.borrowStep),
+    // a longer schedule without new conditions (p2-fund-mission, `fund_terms_eased`) is a smaller offer; and nobody
+    // lends past the point where the interest would take too much of the receipts (core/fiscal.ts lendingRoom)
+    borrowMax: roundDown(Math.min(lendingRoom(state), (state.nation.debt ?? 0) * D.borrowMaxShareOfBalance * (state.flags.fund_terms_eased ? D.easedBorrowShare : 1)), D.borrowStep),
     borrowStep: D.borrowStep,
   };
 }

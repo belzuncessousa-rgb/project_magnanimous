@@ -7,18 +7,21 @@
 //   + Health / Education tiers    human capital (cuts hurt)
 //   + education and stability     relative to the region's start of term
 //   + taxes                       lower domestic tax → more private investment (and the reverse)
-//   + borrowing                   new loans, spent: a boom for a few turns after each one, then gone
+//   ± debt                        the debt meter (core/fiscal.ts): investment leaves above the inherited burden, returns below it
+//   ± federalism                  per state, by its output per person against the nation's (core/fiscal.ts)
 //   + confidence                  the business sector's opinion against where it stood at the start of the term
 //   + tax reform                  the lower-and-simpler reform: private investment answers, a little more every turn
 //   + operating Great Project     in its own region
 //   − crises                      a one-off shock when one fires, then a drag for a few turns; an unresolved strike drags
 //   − arrears                     unpaid bills: suppliers and departments wait, in proportion to the overdue balance
+//                                 as a share of a turn's receipts (core/fiscal.ts)
 // A turn's positive growth is then multiplied by the private share of the economy (core/control.ts growthAmplifier),
 // and a Great Project's own terms by its operating form (state company lowest, concession highest).
 // The staged export channel (exports.ts) adds on top. Growth from tax cuts, borrowing and concession exports is
 // "extractive": it does not reach ordinary households evenly, so it costs living conditions in proportion.
 import { PROJECT_SLOTS, growthAmplifier, projectFactor } from '../core/control';
 import { applyEffect } from '../core/effects';
+import { arrearsGrowth, debtGrowth, federalGrowth } from '../core/fiscal';
 import type { GameState } from '../core/types';
 
 export const GROWTH_TUNING = {
@@ -34,11 +37,6 @@ export const GROWTH_TUNING = {
   /** % per turn per percentage point of domestic tax below the reference (negative above it) */
   taxPerPoint: 0.09,
   taxReference: 0.3,
-  /** % per turn per 1% of the inherited debt borrowed in the last `borrowingTurns` turns, capped. The boom lasts while
-   *  the money is being spent and then stops (economy-market T10): the debt and its interest stay. */
-  borrowing: 0.035,
-  borrowingCap: 1.0,
-  borrowingTurns: 6,
   /** The lower-and-simpler tax reform (tax_reformed = 2; author's direction D4): lower rates collect less at first and
    *  about the same once the economy has grown. Private investment answers over time: % per turn added for every turn
    *  since enactment, up to the cap; half of both when the reform passed with amendments. Counted as extractive. */
@@ -69,10 +67,6 @@ export const GROWTH_TUNING = {
   crisisDrag: 0.3,
   crisisDragTurns: 4,
   strikeUnresolvedDrag: 0.2,
-  /** % per turn per bn of overdue payments, capped (economy-market T9, endorsed by budget rule R8): the overdue list
-   *  is a warning light with a cost, so a government that lives in it grows less than one that pays its bills */
-  arrearsDrag: 0.003,
-  arrearsDragCap: 0.6,
   /** CoL lost per turn, nationally, per % of extractive growth that turn */
   extractiveCol: 0.2,
 } as const;
@@ -109,15 +103,10 @@ export function nationalGrowth(state: GameState): { rate: number; extractive: nu
     education: tier('education', G.education),
     taxes: (G.taxReference - state.taxes.domestic) * 100 * G.taxPerPoint,
   };
-  // each rise of the balance is a loan drawn that turn; it feeds the boom for G.borrowingTurns turns
-  const debt = state.nation.debt ?? 0;
-  const debt0 = baseline(state, 'debt', debt);
-  const seen = baseline(state, 'debt_seen', debt);
-  if (debt > seen + 1e-9) f['growth.loan.' + state.turnIndex] = Number(f['growth.loan.' + state.turnIndex] ?? 0) + debt - seen;
-  f['baseline.debt_seen'] = debt;
-  let recent = 0;
-  for (let t = state.turnIndex; t > state.turnIndex - G.borrowingTurns; t--) recent += Number(f['growth.loan.' + t] ?? 0);
-  parts.borrowing = debt0 > 0 ? Math.min(G.borrowingCap, recent / debt0 * 100 * G.borrowing) : 0;
+  // borrowed money gives no growth of its own: it helps only through what it is spent on. What the debt does by
+  // itself is the meter's (core/fiscal.ts): investment leaves as the interest takes more of the receipts than it did
+  // on inauguration day, and returns as it takes less
+  parts.debt = debtGrowth(state);
   const business = state.actors.business;
   const mood = business ? business.loyalty - baseline(state, 'opinion.business', business.loyalty) : 0;
   const felt = Math.sign(mood) * Math.max(0, Math.abs(mood) - G.confidenceTolerance);
@@ -137,9 +126,10 @@ export function nationalGrowth(state: GameState): { rate: number; extractive: nu
   }
   if (f.strike_unresolved) crisis -= G.strikeUnresolvedDrag;
   parts.crises = crisis;
-  parts.arrears = -Math.min(G.arrearsDragCap, Math.max(0, Number(f.arrears ?? 0)) * G.arrearsDrag);
+  // unpaid bills, as a share of a turn's receipts: suppliers stop delivering and staff stop coming (core/fiscal.ts)
+  parts.arrears = arrearsGrowth(state);
   const rate = Object.values(parts).reduce((s, v) => s + v, 0);
-  const extractive = Math.max(0, parts.taxes!) + parts.borrowing! + parts.reform!;
+  const extractive = Math.max(0, parts.taxes!) + parts.reform!;
   return { rate, extractive, parts };
 }
 
@@ -162,7 +152,10 @@ export function growthTurn(state: GameState): void {
     const edu0 = baseline(state, 'education.' + id, r.education);
     const stab0 = baseline(state, 'stability.' + id, r.stability);
     const local = Math.max(0, r.education - edu0) * G.educationGain + (r.stability - stab0) * G.stabilityGain
-      + (localBonus[id] ?? 0);
+      + (localBonus[id] ?? 0)
+      // the constitution in force: left to themselves the richer states pull ahead and the poorer fall behind, as a
+      // share of each one's own output; equalization does the reverse (core/fiscal.ts federalGrowth)
+      + federalGrowth(state, r);
     const total = rate + local + spillover;
     scale(state, id, total > 0 ? total * amplifier : total);
   }

@@ -160,7 +160,7 @@ export const routes: Record<string, () => Route> = {
   // It pays the whole price of the railway at 3.3, before either the reform or the railway has brought anything in:
   // the Fund's loan carries it (D4: the state line carries its cost as debt).
   state: () => line('state', /higher taxes on high incomes/i, 'state', {
-    first: ['p2-fund-mission', 'term-midterm-allocation', 'term-final-allocation'], debt: { policy: 2, amount: 80 },
+    first: ['p2-fund-mission', 'term-midterm-allocation', 'term-final-allocation'], debt: { policy: 2, amount: 140 },
     // what the larger income is for: from the mid-term window the state line expands its services
     budget: { ...programmes.budget,
       mid: { health: 'high', education: 'high', planning: 'regular' },

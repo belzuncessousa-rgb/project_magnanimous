@@ -109,6 +109,94 @@ export const TUNING = {
     /** the Fund's eased terms (longer schedule, no new conditions): this share of the ordinary offer */
     easedBorrowShare: 0.5,
     borrowStep: 1,
+    /** The debt meter (src/core/fiscal.ts debtBurden): the share of what the Treasury receives each turn that the
+     *  interest on everything it owes takes, at the terms its creditors signed. Inherited: 11 of every 100. Every
+     *  consequence below is counted per point of that share above the inherited one (`stress`) or below it (`relief`). */
+    meter: {
+      /** an overdue bill weighs this many times a bill that is not yet due: lenders read arrears first */
+      arrearsWeight: 2,
+      /** added to the rate per turn for each point of stress (the risk premium), and the most it can add */
+      premiumPerPoint: 0.002,
+      premiumCap: 0.02,
+      /** approval rest value in every state, per point of stress; per point of relief; the most relief can give */
+      approval: { stress: -1.5, relief: 0.6, reliefCap: 2 },
+      /** stability rest value in every state (capital leaving, prices, closures), same three figures */
+      stability: { stress: -0.8, relief: 0.4, reliefCap: 1.5 },
+      /** the business sector's opinion rest value (confidence), same three figures; `stressCap` is the most it can lose */
+      business: { stress: -0.8, relief: 0.3, reliefCap: 1, stressCap: 6 },
+      /** private investment: % of output per turn, per point of stress (capital flight) or relief, each with its cap */
+      growth: { stress: -0.12, relief: 0.04, reliefCap: 0.15, stressCap: 0.9 },
+      /** points of stress beyond which nobody lends: the debt screen offers only what keeps the meter under it */
+      lendLimit: 2.5,
+      /** points of stress at which the debt crisis fires (content/crises.json `debt_crisis`) */
+      crisisAt: 3.5,
+      /** points the meter carries for the rest of the term after a downgrade (the crisis), a repudiation, a suspension */
+      downgrade: 1,
+      repudiated: 0.75,
+      suspended: 2.5,
+      /** the turn the crisis fires, once: approval and stability in every state, and the business sector's opinion */
+      crisisShock: { approval: -5, stability: -4, business: -2 },
+      /** a rescue by the Fund (the crisis scene) lends what is overdue plus this much, in bn */
+      rescueCushion: 30,
+    },
+  },
+
+  /** Unpaid bills (src/core/arrears.ts, src/core/fiscal.ts). The measure is the overdue balance as a share of what the
+   *  Treasury receives in one turn (`ratio`: 0.5 means half a turn's receipts are overdue). */
+  arrears: {
+    /** late fees and penalty interest: the overdue balance grows by this share every turn it is not paid */
+    penaltyRate: 0.04,
+    /** approval and stability rest values per unit of ratio, in each state, times the state's welfare sensitivity
+     *  (where wages and services go unpaid) */
+    approval: -12,
+    stability: -10,
+    /** a payment missed this turn (a one-off shock, per unit of the unpaid amount over a turn's receipts) */
+    missedApproval: -25,
+    missedStability: -20,
+    /** opinion rest value per unit of ratio: the unions (unpaid wages) and business (unpaid suppliers); and its floor */
+    unions: -5,
+    business: -2,
+    opinionCap: 6,
+    /** output lost per turn, % per unit of ratio (suppliers stop delivering, staff walk out), and the most it can take */
+    growth: -1.5,
+    growthCap: 1.5,
+  },
+
+  /** Upkeep (src/game/upkeep.ts): what the country already has wears down where its department's total does not pay
+   *  for keeping it. The measure is the unpaid share of the upkeep (0 on the increased total, about a half on the
+   *  inherited one, 1 on a total cut to nothing). */
+  upkeep: {
+    /** the department total that pays the whole upkeep */
+    needTier: 'regular',
+    /** points lost per turn in every state at a fully unpaid upkeep: Planning keeps infrastructure, Education keeps
+     *  schooling, Health keeps living conditions */
+    stock: {
+      planning: { index: 'infrastructure', perTurn: 0.4 },
+      education: { index: 'education', perTurn: 0.25 },
+      health: { index: 'col', perTurn: 0.25 },
+    } as Record<string, { index: 'infrastructure' | 'education' | 'col'; perTurn: number }>,
+    /** the services that keep order: each takes this much off the stability rest value of every state per turn at a
+     *  fully unpaid upkeep (the cut totals keep their own heavier terms in content/ministries.json) */
+    order: { ministries: ['justice', 'defense', 'intelligence'] as string[], perTurn: 0.1 },
+  },
+
+  /** Federalism in the formulas (src/core/fiscal.ts; author, 30 November 2026). The constitution's settings are one
+   *  parameter, how much is left to the states: `finance` adds its figure, `authority` adds its own. Positive: the
+   *  states keep and decide more; negative: the Union redistributes. */
+  federal: {
+    finance: { retention: 1, equalization: -1 } as Record<string, number>,
+    authority: { state: 0.5, shared: 0.25 } as Record<string, number>,
+    /** revenue retention: the share of the domestic tax each state yields that stays with that state */
+    retentionShare: 0.005,
+    /** protected equalization: the share of the domestic tax take the Union pays to the states below the national
+     *  output per person, in proportion to how far below they are and how many people live there */
+    equalizationShare: 0.0025,
+    /** growth: % of a state's own output per turn, per unit of the parameter, per unit of the state's output per
+     *  person relative to the nation's (Tapira about +0.9, Ibira about -0.65). Left alone, rich states grow faster
+     *  and poor states slower; equalization does the reverse */
+    growth: 0.2,
+    /** living conditions: points per bn a turn, per million people, that a state gains or loses in public money */
+    colPerBnPerMillion: 200,
   },
 
   /** The green case (src/game/term.ts allocationRoom) and the debt screen's effect on it. */

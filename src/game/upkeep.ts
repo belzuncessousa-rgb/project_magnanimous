@@ -1,0 +1,41 @@
+// Upkeep (economy pass, December 2026; author: a government that chooses to do nothing is a non-operating government
+// and will face a recession). What the country already has needs paying for: roads and works, schools, clinics, and
+// the services that keep order. The inherited department totals do not cover it. Each turn, each of those departments
+// compares what its total pays with what keeping things as they are costs (its increased total); the part not paid
+// wears its stock down a little in every state. Output follows through its own rest value (infrastructure, schooling
+// and order are its inputs, core/turn.ts outputMultiplier), and living conditions through their formula. A department
+// on its increased total or above holds what there is. Every number is in TUNING.upkeep.
+import ministryData from '../../content/ministries.json';
+import { applyEffect } from '../core/effects';
+import { TUNING } from '../core/tuning';
+import type { GameState } from '../core/types';
+
+type TierCosts = Record<string, { fc_per_turn?: number } | undefined>;
+const TIERS: Record<string, TierCosts> = Object.fromEntries((ministryData as { id: string; tiers: TierCosts }[]).map(m => [m.id, m.tiers]));
+
+/** The share of a department's upkeep that its total does not pay: 0 on the increased total or above, 1 on nothing. */
+export function upkeepShortfall(state: GameState, ministry: string): number {
+  const tiers = TIERS[ministry];
+  const need = tiers?.[TUNING.upkeep.needTier]?.fc_per_turn ?? 0;
+  if (!tiers || need <= 0) return 0;
+  // before the first signature the inherited totals are in force
+  const tier = String(state.flags['budget.' + ministry] ?? 'low');
+  const paid = tiers[tier]?.fc_per_turn ?? 0;
+  // squared: half the upkeep unpaid wears a quarter as fast as none of it paid (repairs put off, then things closing)
+  return Math.max(0, Math.min(1, 1 - paid / need)) ** 2;
+}
+
+/** Called at the start of every term turn. */
+export function upkeepTurn(state: GameState): void {
+  const U = TUNING.upkeep;
+  // the budget year she inherited runs until her first signature (2.3, or 3.1 after a deferral): until then nothing
+  // of hers is in force and nothing wears down on her account
+  if (state.flags['growth.paused'] || !state.flags.first_budget_signed) return;
+  for (const [ministry, rule] of Object.entries(U.stock)) {
+    const delta = -rule.perTurn * upkeepShortfall(state, ministry);
+    if (delta) applyEffect(state, { type: 'region', regions: 'all', index: rule.index, delta });
+  }
+  let order = 0;
+  for (const ministry of U.order.ministries) order += U.order.perTurn * upkeepShortfall(state, ministry);
+  if (order) applyEffect(state, { type: 'region', regions: 'all', index: 'stability', delta: -order, rv: true });
+}

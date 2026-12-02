@@ -1,6 +1,7 @@
 import { evalExpr, parseExpr, truthy, toNum, type Expr, type Value } from './expr';
 import { isAllRegions, normId, resolveActor, resolveCountry, resolveRegion } from './ids';
 import { AXES } from './tuning';
+import { arrearsRatio, debtRelief, debtState, debtStress, lendersClosed } from './fiscal';
 import type { GameState, Region, RegionIndex } from './types';
 import { REGION_INDICES } from './types';
 
@@ -107,6 +108,16 @@ export function resolveVar(state: GameState, name: string, extra: ResolveExtra =
       }
       case 'tax':
         return rest === 'trade' ? state.taxes.trade : state.taxes.domestic;
+      case 'fiscal':
+        // the debt meter and the unpaid bills, as the crises and the scenes read them (core/fiscal.ts)
+        switch (rest) {
+          case 'debt_stress': return debtStress(state);
+          case 'debt_relief': return debtRelief(state);
+          case 'debt_state': return debtState(state);
+          case 'lenders_closed': return lendersClosed(state);
+          case 'arrears_ratio': return arrearsRatio(state);
+          default: return 0;
+        }
       default: {
         // <region>.<index>, <country>.<stat>, <actor>.<stat>
         const rid = resolveRegion(state, head);

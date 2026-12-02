@@ -1,4 +1,5 @@
 // Save/load via localStorage. Every access is wrapped: storage can be missing, full or blocked.
+import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
 
 export const SAVE_KEY = 'magnanimous.save.v1';
@@ -55,7 +56,10 @@ export function loadGame(s?: StorageLike): SaveFile | null {
     const raw = storage(s)?.getItem(SAVE_KEY);
     if (!raw) return null;
     const f = JSON.parse(raw) as SaveFile;
-    return f && f.state && typeof f.state.chapter === 'number' ? f : null;
+    if (!(f && f.state && typeof f.state.chapter === 'number')) return null;
+    // a save from before the debt meter: it measures against the designed inherited share (core/fiscal.ts)
+    if (f.state.nation && f.state.nation.debt !== undefined && f.state.nation.baseBurden === undefined) f.state.nation.baseBurden = TUNING.resources.debtInterestShare;
+    return f;
   } catch {
     return null;
   }
