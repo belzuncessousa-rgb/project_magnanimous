@@ -1,5 +1,9 @@
 # Merged skeleton proposal, draft 1 (for specialist review)
 
+> **Notice (3 December 2026).** The scene lists in the arc dossiers, in `_PROPOSAL-INDEX.md` and in `_MERGED-PROPOSAL.md` predate the revision pass (`_REVISION.md`).
+> Nineteen scenes named in them were deleted and 35 now play inside another scene's meeting (`follows:`).
+> The list of deleted scenes is kept in `_STATUS.md`, section "After the revision pass".
+
 Orchestrator's merge of the nineteen dossiers in this folder. Nothing here is implemented yet. `_PROPOSAL-INDEX.md` holds every original proposal, bug, flag and conflict; this file says what will actually be built and where. Where this file is silent about a CHANGE to an existing scene that your dossier asked for, assume it is accepted as you wrote it unless a rule below overrides it.
 
 ## 0. Author decisions since the dossiers were written

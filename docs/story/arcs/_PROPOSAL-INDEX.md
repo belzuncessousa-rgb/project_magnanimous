@@ -1,5 +1,9 @@
 # Proposal index: specialist arc dossiers, consolidated
 
+> **Notice (3 December 2026).** The scene lists in the arc dossiers, in `_PROPOSAL-INDEX.md` and in `_MERGED-PROPOSAL.md` predate the revision pass (`_REVISION.md`).
+> Nineteen scenes named in them were deleted and 35 now play inside another scene's meeting (`follows:`).
+> The list of deleted scenes is kept in `_STATUS.md`, section "After the revision pass".
+
 Generated on 2026-11-30 from the sixteen dossiers in `docs/story/arcs/`: `armed-forces-files.md`, `cartels-security.md`, `corruption.md`, `economy-market.md`, `economy-state.md`, `education-technology.md`, `endings-reachability.md`, `foreign-regional.md`, `great-powers-debt.md`, `great-projects.md`, `labour-movements.md`, `nationalism-identity.md`, `pacing-quiet-government.md`, `personal-arc.md`, `religion.md`, `representation-parties.md`.
 
 Method. Every dossier was read in full and its gaps, skeleton, balance, cross-dependency and open-question sections were extracted row by row (the two economy dossiers order these as sensitivity, thin spots, proposals, cross-dependencies, open questions). Ids, slots, flags and conditions are copied from the dossiers; where a dossier gives no value the cell says `n/s`. The dossier named in each row is the source. Parts A, B, C2, D, F2 and G are extraction. Part E, the conflict tables C1 and F1, the de-duplication in D1 and the estimates in H2 are this index's own reading. Calendar slots and existing casts come from `content/chapters.json` and the scene frontmatter.
