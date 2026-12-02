@@ -225,7 +225,7 @@ Test expectations changed: the `nf_mobilization` fixture in `chapters-5.test.ts`
 
 The author's request: whenever a party asks Lara for a post, she should be able to ask who it has in mind; during the term she should meet competent, unaffiliated people she might want anyway; a celebrity for Communications; two late faces after the deals are done. The author and ChatGPT decide who all these people are. So every person is a **slot**: a placeholder entry in `content/characters.json` (`group: placeholder`, `placeholder: "PLACEHOLDER — identity to be written by the author and ChatGPT"`, a role-style display name used as the speaker label) with a stable id used in the scenes' notes, the flags and the tests. Spoken lines carry the function only (what the post is, that the party vouches, that Lara's side has a reservation, that the person had already dealt with the problem in front of her). Ideas for each identity are in a `⚙️ IDEAS` note above the slot's first appearance and in the last column below: they are suggestions, not decisions. No existing character was appointed to anything.
 
-Tests: `tests/routes/nominees.test.ts` (22 tests).
+Tests: `tests/routes/nominees.test.ts` (28 tests).
 
 ### The asks found (inventory)
 
@@ -284,6 +284,8 @@ Answers about the person are `nominee.<key>` = accepted / other_name / refused, 
 | `late_face_1` | Justice, Interior and Labour | `term-final-address` 8.2, `close`, for a president who is running | Took the hall's questions on the constitutional text without notes | A constitutional jurist; Senator Lessa (`lessa`) crossing the aisle; a judge who ruled against the government |
 | `late_face_2` | Defense | same | Corrected the hall's figures on the garrisons, with the source | A retired officer or defence scholar; the Families' lawyer (`delmar`); General Cazal's former aide |
 
+*(The next two paragraphs and the table describe the second stage; the list and its ripples were rebuilt in the third stage, see "The asks collide" below. The Communications seat and the epilogue are unchanged.)*
+
 **The list** (`term-nomination`, beats `list`, `list-<ministry>`, `list-communications`). After the filing, with Livia. It is skipped when there is nothing to decide. The first option leaves everything as promised and ends the scene, so a route's default pick changes nothing. Each ministry is one choice group, visited once, shown only when she met that ministry's person or the chair is promised. Writes `cabinet.<ministry>` = sitting / party / independent, `cabinet.<ministry>.name` (the slot id) and `cabinet_listed`. Nobody changes office in this term. It makes 8.1 longer by at most seven short groups; each is one thought, one line from Livia and two or three options.
 
 **Broken promises use what already exists; no election term was added.**
@@ -300,6 +302,57 @@ A chair promised to nobody is taken at no cost, in the list and at the address.
 **Communications.** `list-communications`: 0.5 from the Treasury, Livia winces, `cabinet.communications = celebrity`, and one campaign point in the state where they met (`campaign.mognagna += 1`, summed and clamped with every other writer of that flag by the election). The risk is one clipboard line at 8.2 (`term-campaign`): she said something on her own account. If the celebrity turns out to be Picos, the point should move to Ibicuí.
 
 **The epilogue** (`term-epilogue`, `new-term`, re-elected only): one line per nominee by answer, one per chair Lara settled herself, one for the minister replaced or kept, one for Communications, one per party whose promise was broken or betrayed. On a defeat, one line in `opening` that the list was never used (only when `cabinet_listed`).
+
+### The asks collide (third stage, 2 December 2026)
+
+The author's reaction to the first two stages: every party asked for a post nobody else wanted, so Lara could accept everyone. Now each party also asks for a **ministry** when she secures its support for the run, the ministries are the ones the design documents say it covets, and each chair is given once. The small posts above (port, regional works, the commission's chair, the audit office, the meal centres) stay as favours; they are not the coalition price.
+
+**Coveted ministries as built.** Source: `docs/gdd/03-world/3.2-political-parties-and-social-factions/<party>.md`, row "Coveted ministries", and `docs/gdd/05-mechanics-reference/ministries-and-cabinet/<ministry>.md`, row "Coveted by"; the union of the two, restricted to the six ministries of `content/ministries.json`. Treasury (Capital Party), Chief of Staff (OPP) and Exterior are left out: the game has no Treasury or Exterior ministry to give, and the Chief of Staff's office is Livia Harvan's own. The table is `COVETED` in `src/game/cabinet.ts`.
+
+| Party | First choice | Fallback | Source |
+|---|---|---|---|
+| OPP | Justice, Interior & Labour | Intelligence | party page "Justice, Chief of Staff"; `intelligence.md` "NF, OPP" |
+| National Front | Education | Defense | party page "Education, Intelligence"; `defense.md` "NF, CV". It already holds Intelligence (Darian Kesht), so its second ask is Defense, as the author expected |
+| Communist Vanguard, as an ally on another ticket | Justice, Interior & Labour | Defense | `justice-interior-and-labor.md` "CV, CP"; party page "Defense, Intelligence" |
+| Communist Vanguard, on its own ticket | the author's rule: Justice, Interior & Labour plus Defense or Intelligence (ally), or all three | — | `term-nomination`, `cv_terms`, `cv_security` |
+| Faith and Family | Education | Justice, Interior & Labour | party page "Education, Justice&Interior" |
+| Civic Alliance | Education | Justice, Interior & Labour | party page "Education, Justice&labor" |
+| Capital Party | Planning & Development | Justice, Interior & Labour | party page "Trasury, Planning"; `justice-interior-and-labor.md` "CV, CP" |
+| Popular Movement | Health & Social Programmes | Planning & Development | party page "Health & Social, Planning & Dev" |
+
+Claimants per chair: Education three first choices (Alliance, Faith and Family, National Front); Justice five (OPP first, the Vanguard, and the Alliance, Faith and Family and the Capital Party as fallback); Defense two (National Front, Vanguard); Intelligence two (OPP as fallback, the Vanguard on its own ticket); Planning two (Capital Party, Popular Movement); Health one.
+
+**Where each party asks** (one or two lines stating the first choice and the fallback, a free question "who would you send?", `ask.<party>` and `ask.<party>.fallback`):
+
+| Party | Scene / beat | Written when | New slots |
+|---|---|---|---|
+| OPP | `party-coalition-calendar` 6.2, `opening` and `list` | she answers the "ministry, later" with the new option "The ministry, then, in the next cabinet" (the rest of the list paid at the ordinary price; `bench_debts = honoured`). The existing answers still pay with the regional works secretariat now and leave no claim | `nominee_opp_justice`, `nominee_opp_intelligence` |
+| National Front | `party-nf-terms` 6.3, `pact` | any clause is initialled (`nf_pact`) | `nominee_nf_education`, `nominee_nf_defense` |
+| Vanguard (ally) | `term-record-review` 7.1, `keln` | she accepts the wage floor (`coalition_offer.cv = accepted`) | existing `nominee_cv_justice`, `nominee_cv_defense` |
+| Faith and Family | `term-record-review` 7.1, `muul` | she asks for his text (`coalition_offer.fff = accepted`) | `nominee_fff_education`, `nominee_fff_justice` |
+| Civic Alliance | `term-record-review` 7.1, `telves` | he agrees to stand with her (`coalition_offer.ca = accepted`) | `nominee_ca_education`, `nominee_ca_justice` |
+| Popular Movement | `term-nomination` 8.1, `answer` (Avros, or the bench clerk) | she files its papers | `nominee_pm_health`, `nominee_pm_planning` |
+| Capital Party | `term-nomination` 8.1, `ticket` (Vando Trembolo) | she files its papers; "No chair is promised before the count" now removes the ask and costs two points of its opinion | existing `nominee_cp_planning`, new `nominee_cp_justice` |
+| Vanguard (ticket) | `term-nomination` 8.1, `vanguard` / `security` | unchanged | existing |
+
+Ideas for the eleven new slots are in `⚙️ IDEAS` notes in those beats (suggestions only; among them Mantel Harvan or Melissa Matel for the OPP, Daur or an officer near Cazal for the Front's Defense, Muul for Faith and Family's Justice, Curite or Telves for the Alliance, Lessa for the Capital Party's Justice, Dara kept or Porper for the Movement's Health, Avros for its Planning).
+
+**The list** (`term-nomination`, `list`, `list-<ministry>`, `list-close`; this replaces what the section above says about `cabinet.<ministry> = party` and about the ripples). For each ministry the options are: leave it as it stands; the sitting minister keeps it; one option per party that asked for it or would take it as fallback and whose support she has; the person she met. `cabinet.<ministry>` = sitting / independent / a party id. The first option of the hub closes the list "as promised": each party, in the order its support was secured (OPP 6.2, National Front 6.3, the calls of 7.1 in the hub's order, then the party of the ticket), takes its first choice if the chair is free, otherwise its fallback, otherwise nothing. This default is deliberately not optimal. A chair Lara settles is never reassigned. The list is skipped, and closed the same way, when there is nothing to decide.
+
+**The outcome per party** is written once, by the engine, when the list closes (`src/game/cabinet.ts`, `closeCabinetList`; a scene asks for it by writing `cabinet_closing`, and the runner's new `afterChoice` hook runs it): `cabinet_deal.<party>` = first / second / none.
+
+| Outcome | What happens | Read by |
+|---|---|---|
+| first | nothing moves | Livia in `list-close` |
+| second (the fallback, or part of the Vanguard's page) | that party's opinion −1 | Livia in `list-close`; one epilogue line |
+| none | that party's opinion −3 (the election's coalition entries `opp_opinion`, `cp_opinion`, `cv_opinion`, and the chapter 8 rules that read opinions); `coalition_offer.<party> = declined` when it was accepted (the election's `coalition_offer` entry); National Front: `nf_pact = false`, the old value kept in `nf_pact_withdrawn` (entry `nf_pact`); Faith and Family: `fff_endorses = solano` (the election's faith term) and `party-fff-endorsement` no longer opens; OPP: `bench_debts = broken` (entry `bench_debts`, and the OPP's whip prices); `cabinet_broken.<party>` | Livia in `list-close`; the party's leader on election night (`term-election`, `night`: Keln, Odel Harvan, Daur, Muul, Telves, Vando Trembolo, the Movement's bench clerk); one epilogue line |
+| betrayed after the announcement (the late faces, `term-final-address`) | whichever party holds that chair: opinion −4 and the same withdrawal, at once (`lateCabinetSwitch`; the scene writes `cabinet_switch`); `cabinet_betrayed.<party>`, `cabinet_betrayed.<ministry>` | the same leader on election night; one epilogue line |
+
+No election term was added and none was retuned. The two late faces stay Justice and Defense.
+
+**Collisions, by test** (`tests/routes/nominees.test.ts`): one ally has no collision and nothing moves; a president who secured the National Front, Faith and Family and the Alliance in the scenes ends, by default, with the Front first, Faith and Family second and the Alliance with nothing, and whatever she settles herself at most one of the three has Education; the National Front and the Vanguard collide on Defense as soon as Education is not the Front's; the OPP's promised ministry collides with the Vanguard's page on Justice and Intelligence, and a list that gives it neither counts as broken; an independent in Planning pushes the Capital Party's bench back to Justice.
+
+Left out, and why: the National Front's sitting minister (Kesht at Intelligence) is not counted as its claim, so giving Intelligence to the OPP or the Vanguard does not yet anger the Front; the order of the three calls of 7.1 is the hub's order, not the order she telephoned; the Popular Movement asks only on its own ticket; a party that lost its chair does not get a line at the forum (election night and the epilogue answer).
 
 ### Things to know
 
