@@ -277,3 +277,106 @@ Not seen on screen: these rules were measured by the tests only. Tests: `tests/r
 
 For the prose pass: `term-palace-incident` and `term-palace-return` name nobody, so they serve both sources of an attempt; a note in the first says how to tell them apart if Kesht is to say which it was.
 
+## 12. The economy pass: debt, unpaid bills, federalism, upkeep (author's direction of 30 November; built 2 December 2026)
+
+The author asked for five things: a debt crisis; unpaid bills as a deep crisis; federalism inside the formulas; money that binds and inaction that costs; and all of it through the simulation (rest values and general rules reading simulated quantities), not through flat bonuses and flags. This section says what was built, what each route measured before and after, and why each expected table moved. Code: `src/core/fiscal.ts`, `src/core/arrears.ts`, `src/game/upkeep.ts`, `src/game/debt-crisis.ts`; every constant is in `src/core/tuning.ts` (`debt.meter`, `arrears`, `upkeep`, `federal`). Tests: `tests/routes/fiscal-rules.test.ts`. To print the tables: `sh tools/measure-fiscal.sh`.
+
+### What the rules are now
+
+**The debt meter.** One measure: of every 100 the Treasury receives in a turn, how many go to interest, at the terms the creditors signed. On inauguration day it is 11. Overdue bills count on it twice. Debt service against receipts was chosen over debt against output because it is the sentence Fontes already says, because a tax rise or a cheaper creditor moves it as they should, and because it falls by itself when the economy grows. Everything is counted per point above or below 11, with nothing felt inside a quarter of a point:
+
+| What moves | Per point above 11 | Per point below 11 |
+|---|---|---|
+| The interest rate (risk premium) | +0.2% of the balance a turn, at most +0.8% | nothing |
+| Approval rest value, every state | -1.5 (at most -12) | +0.4 (at most +1) |
+| Stability rest value, every state (capital leaving) | -0.8 (at most -7) | +0.3 (at most +0.75) |
+| The business sector's opinion rest value | -0.8 | +0.3 (at most +1) |
+| Private investment (growth a turn) | -0.12% | +0.04% (at most +0.15%) |
+
+Lenders stop at 2.5 points above: the debt screen offers only what stays under that, then nothing. At 3.5 points the debt crisis fires (`content/crises.json`, `debt_crisis`, scene `term-crisis-debt`, a skeleton with Fontes): approval -5 and order -4 in every state at once, business opinion -2, the ordinary crisis shock to output, and a downgrade the meter carries for the rest of the term (one more point; nobody lends). The answers are austerity, a rescue by the Fund on its whole list, a suspension, or nothing. The rating note prints before it.
+
+**Borrowing gives no growth of its own.** The old rule (+0.035% a turn per 1% of the inherited debt borrowed in the last six turns) is removed. Borrowed money helps only through what it is spent on.
+
+**The third-year options are priced through the meter.** Zharan's and the Federation's cheaper money lower it (their relief is a lower signed rate); a clean ledger lowers it; the Fund's surcharge raises it; a repudiation leaves 0.75 of a point on it for the rest of the term and a suspension 2.5 (while payments are suspended no interest is paid and the meter no longer counts the debt itself). After either, nobody lends.
+
+**Unpaid bills.** The overdue balance grows by 4% a turn (late fees). Each payment missed is felt the same turn in every state (approval -12 and order -8 for a whole turn's receipts missed, in proportion). The balance as a share of a turn's receipts then holds every state's approval and order lower (-12 and -10 at a whole turn overdue), the unions' and the business sector's opinion lower, output lower (up to 1.5% a turn), and adds to the port's strike meter.
+
+**Upkeep.** After her first signature, roads, schools, clinics and the services that keep order wear down where their department's total does not pay for keeping them. The increased total pays all of it; the inherited total leaves half unpaid, which wears an eighth as fast as a total cut to nothing. Output and living conditions follow through their own formulas. A security department cut to nothing keeps the author's ruling of 2 December (section 11) and adds nothing here.
+
+**Federalism.** The finance clause and the authority clause are one parameter: how much is left to the states. Retention: each state keeps 0.5% of the domestic tax it yields (about 2.0 a turn for the Treasury at the start, more as the economy grows), and each state's own growth moves by its output per person against the nation's. Equalization: 0.25% of the take (about 1.0) goes to the states below the national figure, by how far below they are, and growth moves the other way. The flat 2.0 and 1.0, and the flat half point of living conditions a chapter in Mognagna and Ibira, are removed.
+
+### Measured: the economy lines (`economy-shape.test.ts`)
+
+| Line | GDP before → now | Living conditions, end | Cash at 7.3 | Unpaid at the end | Debt | Election before → now |
+|---|---|---|---|---|---|---|
+| quiet (inherited totals, spends nothing) | +15.5% → +15.6% | +3.7 → +2.7 | 297 → 298 | 0 → 0 | 1,174 → 1,174 | won, round 2 → won, round 2 (59%) |
+| quiet, spending at the last windows | +18.6% → +19.3% | +5.6 → +5.1 | 143 → 143 | 0 → 0 | 1,174 → 1,174 | won → won, round 1 (51%) |
+| state | +34.6% → +33.1% | +18.8 → +18.9 | 106 → 105 | 0 → 0 | 1,254 → 1,314 | won, 69% → won, 69% |
+| middle | +57.0% → +61.0% | +16.8 → +17.5 | 133 → 139 | 0 → 0 | 1,114 → 1,114 | won, 68% → won, 69% |
+| market | +96.9% → +99.5% | +15.9 → +16.3 | 130 → 130 | 0 → 0 | 1,174 → 1,174 | won, 66% → won, 67% |
+| careless: state companies and a tax cut | +38.4% → +20.8% | +15.0 → +11.1 | 0 → 0 | 254 → 341 | 1,174 → 1,174 | **won, 60% → lost** in the second round (48%) |
+| careless: concessions, a tax rise, borrowed spending | +60.4% → +56.6% | +10.1 → +10.0 | 317 → 271 | 0 → 0 | 1,350 → 1,350 | won, 73% → won, 74% |
+| min-max | +115.1% → +117.6% | +12.5 → +12.0 | 114 → 110 | 0 → 0 | 1,186 → 1,186 | won, 63% → won, 64% |
+| min-max with the late extra order | +122.7% → +122.8% | +13.8 → +13.3 | 10 → 34 | 0 → 0 | 1,186 → 1,186 | won → won (the sanitation works now, not the hub: the hub's price is out of reach) |
+| min-max, both extra orders, four departments unfunded | +156.5% → +153.4% | +16.9 → +15.8 | 140 → 135 | 0 → 0 | 1,186 → 1,186 | won, 62% → won, 63% |
+
+Why they moved. The coherent lines gain a little because the economy growing out of its debt now returns a little investment and order, and lose a little to upkeep where a department sits on its inherited total. The state line borrows 140 for the railway instead of 80 (its route was changed on purpose): without the growth a loan used to give by itself, 80 no longer left enough cash at 5.1 to sign the expanded services, and its receipts carry the larger loan under the inherited burden by the mid-term. The careless tax-cutter is the case the author described: it now loses. The one careless line that still wins is the one whose tax rise pays for its borrowing: its meter stays near the inherited share.
+
+### Measured: three presidents and the debt
+
+| President | Debt at the end | Meter, highest / end (points from 11) | GDP | Approval, order (change) | Election |
+|---|---|---|---|---|---|
+| holds the schedule | 1,174 | 0 / -1.5 | +15.6% | +2.4, +0.8 | won, second round |
+| borrows the maximum and keeps it | 1,542 | +3.2 / +3.3 | -3.2% | -6.3, -5.5 | lost: not in the second round |
+| borrows the maximum and spends it | 1,552 | +1.6 / +0.5 | +23.0% | +1.2, -0.6 | won, first round, 54% |
+| pays down the maximum | 1,012 | 0 / -3.8 | +18.0% | +3.3, +1.6 | won, second round, 62% |
+
+Before the pass the maximum borrower ended with +34.8% GDP against +16.7% for holding and a better election; paying down bought nothing a player could see.
+
+### Measured: provision promised and not funded
+
+| Government | Unpaid at the end | Meter, highest | GDP | Approval | Crises | Election |
+|---|---|---|---|---|---|---|
+| the largest ceiling, expanded services and works, paid from ordinary receipts | 0 | 0 | +37.0% | +4.5 | none | won, 64%; cash 25 at 7.3 |
+| the same and a tax cut | 672 | +14.3 | -5.5% | -24.9 | strike 6.2, debt crisis 7.1, impasse 7.3 | lost |
+| the same, a tax cut and every loan | 417 | +8.7 | +13.6% | -17.8 | debt crisis 7.2, strike 8.1 | lost |
+
+Within four turns of the first unpaid bill approval is down four points or more in every one of them, and the bills are over 100.
+
+### Measured: federalism, fifteen turns from 4.1 (against the same government under the inherited rules)
+
+| State | Retention: its own output / living conditions | Retention with state authority | Equalization |
+|---|---|---|---|
+| Tapira (richest per person) | +4.8 points / +3.0 | +7.1 / +3.8 | -4.4 / -1.3 |
+| Ibicuí | +1.9 / +0.9 | +2.6 / +1.1 | -1.7 / -0.4 |
+| Tekoku | +0.3 / +0.1 | +0.4 / +0.2 | -0.3 / 0 |
+| Mognagna | -2.9 / -1.2 | -4.3 / -1.3 | +3.1 / +2.4 |
+| Ibira (poorest) | -2.6 / -1.2 | -4.1 / -1.3 | +3.3 / +2.5 |
+| The country | +1.5 points of GDP | +2.2 | -1.3 |
+
+### Measured: idle cash and the government that does not operate
+
+- A balanced president who changes nothing great (keeps roads, clinics and schools from 2.3, raises the departments that keep order at the last window): cash between 64 and 113 all term, 97 at 7.3, +25.9% GDP, won in the first round. Every window takes what the turn leaves.
+- The president who spends nothing still ends with 298. The rules do not take it from her; it costs her ten points of GDP and 2.7 of living conditions against the balanced one.
+- A government that does not operate (no optional meeting, "not now" to everything): -15.9% GDP, eight crises, lost with 4%. With every department on its lowest total: -20.1%, a coup at 6.3. With no crisis at all, eighteen turns of every department cut: -4.2%, still falling; inherited totals +10.5%; increased totals +21.0%.
+
+### Election suites
+
+- `election-calibration`: good 100% → 83% (the four that now lose raise taxes, expand transfers and leave 260 in the Treasury); regular 67%, coalition 67%, hidden 67%, scandal 8%, cvStrong 67%, submission 50%, Capital Party 50%: unchanged; austerity 100% → 0% (a tax cut with Planning cut now loses, which was the known flaw).
+- `election-fairness`: coherent governments win 16 of 17 (unchanged); careless ones lose 8 of 8, and G17 (borrow everything, cut taxes, fund every bench) ends in a coup before the vote.
+- Routes changed on purpose, each with a comment where it is defined: G2, P3, P4 and the services half of the Capital Party family pay for their tax cut with the smaller state and the port authority sold (`institution-tax-notice`, 4.3), as the market line of the economy suite always did. Left unpaid, the same cut ends in overdue bills and a debt crisis. The min-max anchor of `gdp.test.ts` no longer borrows (+84.2%, band 70 to 140).
+- Engineered crisis 1 (the market made to fail, then the orders): its route as first built now reaches the debt crisis at 6.3 and loses with a quarter of the vote. With the services and the works raised but not Justice and Defense, the bills are overdue when the Fund's man comes (36.0 at 7.1), no debt crisis fires, and she wins on the Vanguard's ticket in the second round with 55%. The route was changed to that. The door itself was not touched.
+- `big-state.test.ts`: the state line that never goes to the port table now strikes at 5.1 (it held to 6.1 before): the loan for the railway weighs on approval in Ibicuí in its first year.
+
+### Flat terms removed, and those that remain
+
+Removed: the growth bonus for borrowing; the flat 2.0 / 1.0 a turn of the finance clause; the flat half point of living conditions a chapter in Mognagna and Ibira; the growth drag per billion overdue (now a share of receipts).
+
+Remain, and why: the Fund's surcharge, the clean-ledger discount and the cheaper share refinanced at 5.1 are signed terms of a loan (and are now read by the meter); the downgrade, the repudiation and the suspension are events the meter carries as points; the seat schedule's half point a chapter in the states that lose weight belongs to the constitutional package (another writer's area); the approval answers at commencement are one-off shocks; the lean state's saving and the tiers' growth figures in `growth.ts` are settings of a decision, not consequences.
+
+### Not verified
+
+- Nothing was looked at on screen: the debt screen's two new lines, the ledger slip's sentences and the crisis scene were checked by the type checker, the build and the tests only.
+- `term-pec-draft.md` still has Fontes say "about 2.0 billion less every turn" for retention. It is true at the start and grows with the economy; the file belongs to the other writer.
+- Old saves get the designed 11% as their starting share on load; not played.
+- The debt crisis scene is a skeleton; its lines are placeholders.

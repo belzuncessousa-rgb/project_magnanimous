@@ -421,9 +421,9 @@ Rule for all steps: change engine and harness together, so route tests never mea
 
 **The Fund's ceiling** is coherent: borrowed money pays for raised totals, not expanded ones, and bonds, easier terms or a paydown at 7.1 lift it.
 
-## How it feels now (2 December)
+## How it feels now (after the economy pass, 2 December)
 
-The budget is lived in three sittings with Fontes and one afternoon in the Senate. Lara bargains for room, signs department totals in the green case and tells each minister what to start; at mid-term she decides how to owe, what to sell and what to add; before the final case the benches present their bill, and in the last year a creditor or a surplus waits. Underneath, the Senate vote sets what she may spend each turn and cash pays every start. A bargainer funds clinics and schools and leaves a reserve; a hard-liner starves one ministry to feed another; a tax-cutter or free borrower lives on overdue bills until a creditor calls, and one stubborn player can even take sold companies back. Still weak: a quiet president ends with money nobody asks for.
+The budget is lived in three sittings with Fontes and one afternoon in the Senate. Lara bargains for room, signs department totals in the green case and tells each minister what to start; at mid-term she decides how to owe, what to sell and what to add; before the final case the benches present their bill. Underneath, money now binds. Roads, schools and clinics wear down on the totals she inherited, so keeping what the country has takes what the first year leaves over, and a balanced president ends with a thin reserve, not a pile. A promise she cannot pay for becomes overdue bills: they grow every turn, wages go unpaid, every state turns against her within a few turns, the port strikes, and the lenders mark the country down. A tax cut has to be paid for with a smaller state or a sale. Still weak: a president who spends nothing keeps her pile and pays for it only in slower growth; the debt crisis is one skeleton scene.
 
 ## Problems in the night's additions (3 December)
 

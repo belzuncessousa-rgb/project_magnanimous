@@ -518,9 +518,9 @@ Missing link: no person comes back for `lean_state`. Its only effect is an immed
 - **Is the incoherent mix punished enough?** Only in the books, not in votes; see point 3.
 - **Does the story lead to Lucas as running mate?** It leads to the Capital Party, not yet to Lucas personally; change 3 fixes that.
 
-## How it feels now (2 December)
+## How it feels now (after the economy pass, 2 December)
 
-The market line is a run of meetings in which Lara gives business room and someone else pays. She opens the works to foreign tender, asks the port operators to fund Marco's wage floor, cuts taxes, then watches the receipts fall and chooses between a smaller state and selling the port, the bank or the utility. Brandt, Lucas and Pryce come back for each choice, the housekeeper's brother at the port tells her how it feels, and the economy grows fastest as more of it turns private. It can end in re-election for her own party on a booming record; or refused by her party, on Lucas's ticket; or, for a president who sold everything and still ran out of money, retaking the companies by order and standing for the Vanguard. Still weak: the strike usually settles on the state's kitchens, not the operators' bargain.
+The market line is a run of meetings in which Lara gives business room and someone else pays. She opens the works to foreign tender, asks the port operators to fund Marco's wage floor, cuts taxes, then watches the receipts fall and chooses between a smaller state and selling the port, the bank or the utility. That choice is now the hinge: a cut she pays for grows the country fastest and keeps the Treasury solvent; a cut she carries becomes unpaid bills, a strike, a downgrade and a lost election. Loans no longer make the economy grow by themselves, so the line grows through concessions, lower taxes and private investment, which returns as the debt takes less of the receipts. If the states keep more of what they raise, Tapira and Ibicuí pull ahead and Mognagna and Ibira fall behind. It can still end in re-election on a booming record, on Lucas's ticket, or by retaking the companies for the Vanguard. Still weak: the strike usually settles on the state's kitchens.
 
 ## Problems in the night's additions (3 December)
 

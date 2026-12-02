@@ -151,3 +151,21 @@ Drift rate: 3/phase
 <b>Suspicion</b> — event only. No RV.
 
 <b>Capacity to Act</b>
+
+### Fiscal terms in the rest values (economy pass, December 2026)
+
+Implemented in `src/core/fiscal.ts`; constants in `src/core/tuning.ts`. Record of what was built: `docs/story/arcs/_REVISION.md`, section 12.
+
+```txt
+DebtBurden = (Debt x SignedRate + 2 x OverdueBills x SignedRate) / TreasuryReceiptsPerTurn
+Excess     = (DebtBurden - DebtBurdenOnInaugurationDay) x 100      (points; nothing is felt inside 0.25)
+ArrearsRatio = OverdueBills / TreasuryReceiptsPerTurn              (felt up to 1)
+
+Approval RV   += -1.5 x Excess (above) or +0.4 x |Excess| (below, at most +1)   - 12 x ArrearsRatio x WelfareSensitivity
+Stability RV  += -0.8 x Excess (above) or +0.3 x |Excess| (below, at most +0.75) - 10 x ArrearsRatio x WelfareSensitivity
+Business opinion RV += -0.8 x Excess (above) or +0.3 x |Excess| (below, at most +1) - 2 x ArrearsRatio
+Unions opinion RV   += -5 x ArrearsRatio
+Conditions of Living += 200 x PublicMoneyMovedByTheFinanceClause (bn a turn per million people; 0 under the inherited rules)
+```
+
+Shocks stay shocks: a missed payment (approval and stability at once, by the unpaid share of a turn's receipts) and the debt crisis (approval -5, stability -4, business opinion -2) drift back toward rest values that the terms above hold lower.

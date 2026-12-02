@@ -1,5 +1,5 @@
 // Term growth engine (PROVISIONAL, Claude 2026-11-29; author's targets in memory project-gdp-target):
-//   a regular good term ≈ +20% GDP; a min-max economy term (cares about nothing else, leans on loans) ≈ 2×.
+//   a regular good term ≈ +20% GDP; a min-max economy term (cares about nothing else) ≈ 2×.
 //
 // Every term turn each region's output (and its rest value) grows by a rate in % per turn:
 //   trend                         the economy's own momentum
@@ -17,8 +17,9 @@
 //                                 as a share of a turn's receipts (core/fiscal.ts)
 // A turn's positive growth is then multiplied by the private share of the economy (core/control.ts growthAmplifier),
 // and a Great Project's own terms by its operating form (state company lowest, concession highest).
-// The staged export channel (exports.ts) adds on top. Growth from tax cuts, borrowing and concession exports is
-// "extractive": it does not reach ordinary households evenly, so it costs living conditions in proportion.
+// The staged export channel (exports.ts) adds on top. Growth from tax cuts, the tax reform and concession exports is
+// "extractive": it does not reach ordinary households evenly, so it costs living conditions in proportion. (Borrowing
+// is no longer one of them: since the economy pass of December 2026 a loan gives no growth of its own.)
 import { PROJECT_SLOTS, growthAmplifier, projectFactor } from '../core/control';
 import { applyEffect } from '../core/effects';
 import { arrearsGrowth, debtGrowth, federalGrowth } from '../core/fiscal';
