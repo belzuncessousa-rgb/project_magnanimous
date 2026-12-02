@@ -50,6 +50,12 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.tax_reformed]` **Alexander Fontes:** "The tax law is in force and collecting. I can defend what it raised."
 
+⚙️ A big state's money (state-economy specialist, 3 December). Where the state owns and provides, far more passes through the Treasury every turn and no more is left to spend (`public_turnover`, whole billions a turn, written at every turn start from `publicTurnover` in src/core/control.ts; the measured state line stands near 120 here, the middle road under 20, the market and quiet lines at 0). The ledger's slip shows the larger sum; this is the one place where somebody says in plain words why it is not money. Livia asks as the campaign would; Fontes answers as the Treasury.
+
+> `[if: flag.public_turnover >= 50]` **Livia Harvan:** "One thing the Clarion will ask. The Treasury takes in far more than it did when we came. People will want to know where it went."
+
+> `[if: flag.public_turnover >= 50]` **Alexander Fontes:** "It went out again in the same month. The fares of a public company come in, and its wages and its repairs go out. The takings of everything the state runs come in, and the payroll of everything the state runs goes out. A state through which more money passes has more people on its payroll. It does not have more to spend. What is left at the end of the month is what I have always shown you, and it is no larger."
+
 > `[if: flag.arrears > 0]` **Alexander Fontes:** "And this sheet. Suppliers we have not paid. Lucas Belzens has the same sheet, because the suppliers sent it to him."
 
 > `[if: flag.record.social == 'deteriorated']` **Caio Mertens:** "In some states people live worse than when we came in. Solano will say it in every one of them."

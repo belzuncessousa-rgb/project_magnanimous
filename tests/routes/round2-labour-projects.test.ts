@@ -101,6 +101,34 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
     }
   });
 
+  it('a strike in the same turn as the kitchen: Marco is at the gate until she has met it, and the lock-up is this week\'s', () => {
+    // the state line that skips the port table strikes at the end of 6.2; the crisis scene and the kitchen share 6.3
+    const under = gameAt(6, 3, { crisis_strikes: true });
+    under.state.completedScenes.push('p3-marco');
+    const kitchenScene = under.scene('personal-marco-kitchen')!;
+    expect(under.isAvailable(kitchenScene)).toBe(false);
+    // once the strike scene has been played in that turn, the kitchen opens and he says where he has been
+    const met = gameAt(6, 3, { crisis_strikes: true, seen_crisis_strikes: true, strike_outcome: 1 });
+    met.state.completedScenes.push('p3-marco');
+    met.state.flags.strike_followup_due = met.state.turnIndex + 1;
+    expect(met.isAvailable(kitchenScene)).toBe(true);
+    expect(said(play(met, 'personal-marco-kitchen'), /at gate four until this week/i)).toBe(true);
+    // arrested in the same turn: not "nine days" remembered, and the question is still asked
+    const arrested = gameAt(6, 3, { crisis_strikes: true, seen_crisis_strikes: true, strike_outcome: 3, marco_arrested: true, marco_charged: true });
+    arrested.state.completedScenes.push('p3-marco');
+    arrested.state.flags.strike_followup_due = arrested.state.turnIndex + 1;
+    const same = play(arrested, 'personal-marco-kitchen', [/i was wrong about the charge/i]);
+    expect(same.beats).toContain('arrested');
+    expect(said(same, /nine days/i)).toBe(false);
+    expect(said(same, /came out of the Katanaí lock-up this week/i)).toBe(true);
+    // a strike of an earlier year is told as before
+    const old = gameAt(6, 3, { crisis_strikes: true, seen_crisis_strikes: true, strike_outcome: 3, marco_arrested: true, marco_charged: true, strike_followup_due: 8 });
+    old.state.completedScenes.push('p3-marco');
+    const later = play(old, 'personal-marco-kitchen');
+    expect(said(later, /I spent nine days in the Katanaí lock-up/i)).toBe(true);
+    expect(said(later, /at gate four until this week|this week, on bail/i)).toBe(false);
+  });
+
   it('B49: the crews of the drought come back at the chairs (Vando) and at the Tapira stop', () => {
     const paid = gameAt(8, 2, { campaign_active: true, tapira_bailout: 'crews_first' });
     expect(said(play(paid, 'term-campaign-tapira'), /paid the crews before the growers/i)).toBe(true);

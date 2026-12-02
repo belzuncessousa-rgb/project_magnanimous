@@ -11,7 +11,7 @@
 //      turns later or not at all, and a market government is where it was.
 import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
-import { fixture } from './play';
+import { fixture, play } from './play';
 import { routes } from './economy-shape.test';
 import { privateShare, projectIncome, publicTurnover, stateProvision } from '../../src/core/control';
 import { crisisPressure } from '../../src/core/crisis';
@@ -93,7 +93,28 @@ describe('a big state: the money passes through the Treasury', () => {
     expect(market.turns['8.1']!.turnover).toBe(0);
     // and the free money is not larger for it: what the turn leaves is within a few of the middle line's
     expect(Math.abs(state.turns['8.1']!.kept - middle.turns['8.1']!.kept)).toBeLessThan(12);
+    // the engine writes the sum for the scenes (whole billions): Fontes reads it at the record review of 7.1
+    expect(Number(state.state.flags.public_turnover)).toBeGreaterThan(100);
+    expect(Number(middle.state.flags.public_turnover)).toBeLessThan(50);
+    expect(market.state.flags.public_turnover).toBe(0);
   }, 300000);
+
+  it('Fontes says in plain words why a state through which more money passes has no more to spend, only to that state', () => {
+    const SAY = /A state through which more money passes has more people on its payroll\. It does not have more to spend/;
+    const review = (turnover: number) => {
+      const game = fixture(7, 1);
+      game.state.flags.public_turnover = turnover;
+      return play(game, 'term-record-review').heard;
+    };
+    expect(review(120)).toMatch(SAY);
+    expect(review(120)).toMatch(/Livia Harvan: One thing the Clarion will ask/);
+    expect(review(20)).not.toMatch(SAY);
+    expect(review(0)).not.toMatch(SAY);
+    // the flag is the engine's own sum, written at every turn start from chapter 3
+    const mine = fixture(6, 1, { project1_awarded: 1, project1_operating: 1, 'control.project1': 'state' });
+    expect(mine.state.flags.public_turnover).toBe(Math.round(publicTurnover(mine.state)));
+    expect(fixture(2, 3).state.flags.public_turnover).toBeUndefined();
+  });
 });
 
 describe('a big state: how much the state really provides', () => {
