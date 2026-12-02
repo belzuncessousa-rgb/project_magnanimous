@@ -1,18 +1,23 @@
 # How the game feels now, arc by arc
 
-*2 December 2026. Each of the nineteen specialists read their area as it stands after the fixes, the balance pass, the cabinet and the revision, and wrote a short piece: what the player does, how differently it can go, and what is still weak. Their words are below, unedited. The first section is the orchestrator's reading of all nineteen and can be read alone.*
+*3 December 2026. Each specialist read their area as it stands and wrote a short piece: what the player does, how differently it can go, and what is still weak. Their words are below, unedited; eleven of the nineteen rewrote theirs after the night's additions. The first two sections are the orchestrator's and can be read alone.*
 
-## In one page
+## What changed overnight, from your notes
 
-**What holds.** Every arc is now carried by a small number of meetings with a named person, and each has two or three endings that are really different: a river won with a memorial wall or a tidy town its families have left; Rosa reading her brother's name or Lara leaving by the side gate; a welfare state re-elected, a Vanguard presidency, or a market president returning on Lucas's ticket. The specialists describe consequences that arrive as people coming back to collect, which was the aim of the merges.
+- **The old church and the Tabernacle now share a room.** In the last year both bring their kitchen books to a municipal count in Sugar Bay, an optional stop. There are four different rooms: a secular president finds the two rivals sitting together against her; one who courted the pulpit signs on Baal's camera while the Archbishop sits unserved; one who stood with the old church is hosted by it while Baal stays away; one who ignored faith finds they began without her. One outcome (both names over one hall door) is open only to a president who did three specific things years apart.
+- **Tekoku and the southern school are lived.** The Tekoku scene is a registry queue where Daur's volunteers fill in forms on the pavement, and he greets her warmly, coldly or not at all. The school scene moved from a desk in the capital to a classroom in the dry south: a new teacher's first day, a mother teaching thirty children, or a locked room and Kaval's letter.
+- **A state-led government looks and plays like a big state.** The turn ledger shows much more money coming in and going out when the state owns and provides; what is left to spend is unchanged. A government that really runs free clinics and schools, public companies and the labour compact meets the port strike and the vigil much later, or not at all.
+- **A housekeeper at the residence.** Five short optional moments across the term in which she says how her mother's clinic, her brother's work at the port, her cousin in the south, her niece's school and her own way home are going. She is where the player sees living conditions. She has no name or biography yet; three ideas are in the scene notes for you and ChatGPT.
+- **The first engineered crisis is built**, on your example. A president who sells the port and the bank to the Fund's list, lets the bills go unpaid and signs the Vanguard's sheet finds one extra answer when the Fund's man returns, and can take the companies back by temporary order: she keeps the sale money, the companies and their income, and the Vanguard invites her without bargaining. It costs her about twelve points at the election and raises the army's unease. No ordinary route reaches it. Two more are proposed, not built, in [_ENGINEERED-CRISES.md](_ENGINEERED-CRISES.md): a coup she lets come so she can try the officers, and playing both great powers into opening the Strait.
+- The specialists then checked all of this and found about thirty small faults; they are fixed. Nothing moved in the economy or election tables.
 
-**What the specialists keep saying, in different words.**
+## What is still weak, in one page
 
-- **Things are reported, not lived.** The old church and the Tabernacle never share a room. The parties speak through Mertens's notes. Tekoku, the southern schools and the land questions are clerks, queues and a teacher's line. On the patient road against the cartels, the middle years are newspapers. This is the most common complaint, and it is a matter of scenes and prose more than of mechanics.
-- **Quiet and careless play is under-answered.** A quiet president ends with money nobody asks for and warnings that lead nowhere. A spending spree on unpaid bills still wins the election. Careless mixes of market policy are rarely punished. Refusing the Federation never brings an exporter through the door.
-- **The state's reward feels thin.** Beside a middle-road government, free services barely show in people's lives.
-- **Some of the best material is hidden.** The rule that gives each state one presidential vote, which shapes the election most, appears only after a stalled text. Arenza's election is a coin toss.
-- **The ending is a ledger.** The epilogue reads as single sentences, not a last afternoon, and between Amanda's two readings almost nobody notices what Lara is becoming.
+- **Still reported, not lived:** the parties speak through Mertens's notes at the constitutional sitting; the land questions of Mognagna, Tapira and Ibira are told by clerks; Tekoku's departure happens at desks. These need a design of their own, not one more scene.
+- **Quiet and careless play is under-answered.** A quiet president ends with money nobody asks for. A spending spree on unpaid bills still wins. Refusing the Federation never brings an exporter through the door.
+- **The last year's sittings are long.** Few stops, but the record review, the final address and the evenings at the residence are heavy; real length can only be judged once the prose exists.
+- **For the prose pass:** the epilogue reads as a ledger of single sentences, and few political scenes notice what Lara is becoming. The style guide's rules on reactions and callbacks cover this if the writing uses them.
+- Two "still weak" sentences below were fixed after they were written: the vigil following a calm count (religion) and the student's contradictory fate (education).
 
 Nobody reported an arc as broken or unreachable.
 
@@ -50,19 +55,22 @@ The cartels meet Lara in her first cabinet, in Kesht's windowless office over th
 
 ### Nationalism and Tekoku
 
-The National Front arrives as two men in an Atiaiaba office in the first autumn: Solano and Daur, whom the player can work with on Tekoku or sovereignty, or oppose to their faces. Beneath that, a grievance grows with what Tekoku is refused, what is signed abroad, and silence. A president who gives Tekoku its money or authority, or signs Daur's list, governs with the Front's senators and faces Solano as a courteous rival. One who ignores or defies the Front meets it in the cathedral square, then hears Solano campaign against the South or the powers. One who keeps Tekoku poor and angry can watch the North negotiate its way out. Still weak: Tekoku's own scenes are clerks and queues, so the region rarely feels like this arc's heart.
+The National Front starts as two men in an Atiaiaba office: Solano and Daur, whom the player works with on Tekoku or sovereignty, or opposes to their faces. They return at a registry queue in the North, where Daur's volunteers fill in federal forms and greet her warmly, coldly or not at all. Beneath, a grievance grows with what Tekoku is refused, what is signed abroad, and silence. Giving Tekoku money or authority, or signing Daur's list, buys the Front's senators and a courteous rival. Ignoring or defying it brings the cathedral square, then Solano campaigning against the South or the powers. Keeping Tekoku poor and angry lets the North negotiate its way out. Still weak: that departure happens at desks and in Senate votes, so it reads as paperwork.
+
 
 *Specialist's dossier: [nationalism-identity.md](nationalism-identity.md)*
 
 ### Faith
 
-Faith runs through eight meetings: the Archbishop's lunch, Celia's church, the Tabernacle's meal centre and Sunday service, the donations clause, Pastor Baal's studio, Kaval's objection and the endorsement; underneath, the Tabernacle grows by itself wherever schools close and the south gets poorer. A secular president taxes church gifts, keeps the schools and the calendar, and hears the pastors preach for Solano while the cities and the rainforest warm to her. One who courts the pulpit tours Baal's churches beside a young preacher, trades a school hour or a holiday, may lose her Education minister, and gains the south. Ignoring it all brings a vigil to the palace gates. Still weak: the old church and the Tabernacle never face each other in a room; their rivalry is only reported.
+Faith runs through the Archbishop's lunch, Celia's church, the Tabernacle's meal centre and Sunday service, the donations clause, Pastor Baal's studio, Kaval's objection, and in the last year a municipal count where both churches bring their kitchen books to one table; underneath, the Tabernacle grows wherever the state provides little. A secular president finds the two rivals sitting together against her while the pastors preach for Solano. One who courts the pulpit signs on Baal's camera as the Archbishop is erased in his own city. One who stood with the old church is thanked by it and resented by the halls. A patient middle course puts both names over one hall door. Still weak: the vigil can follow a count that showed the churches calm without her.
+
 
 *Specialist's dossier: [religion.md](religion.md)*
 
 ### Labour and the port
 
-The arc is the port of Katanaí and Marco Prestes. In his kitchen Lara chooses who pays to keep the port working: the Treasury, the operators, talks, or nobody. Each lasts a season; a hidden pressure decides whether the dockers walk out. At the port table she makes it a contract or lets it lapse. Marco comes back for it at his counter, through the Vanguard's sheet and on the campaign stage. One president signs a compact, holds both sides to it, and is offered the Vanguard's ticket. Another breaks the strike, keeps Marco charged and loses him for good. A third lets the operators pay, keeps the employers and loses the slopes. Still weak: the land threads of Mognagna, Tapira and Ibira are brief, told mostly by clerks.
+The arc is the port of Katanaí and Marco Prestes. In his kitchen Lara chooses who pays to keep the docks working: the Treasury, the operators, talks, or nobody. Each lasts a season, and a government that runs clinics and schools holds out longer. At the port table she makes it a contract or lets it lapse; the housekeeper's brother says how it landed. Marco answers at his counter, with the Vanguard's sheet, on the campaign stage. One who signs a compact and holds both sides to it gets the Vanguard's ticket. One who breaks the strike loses Marco. One who sells the port, then takes it back, hears Marco call from the gate. Still weak: the land threads of Mognagna, Tapira and Ibira stay brief, told by clerks.
+
 
 *Specialist's dossier: [labour-movements.md](labour-movements.md)*
 
@@ -70,19 +78,22 @@ The arc is the port of Katanaí and Marco Prestes. In his kitchen Lara chooses w
 
 ### The budget
 
-The budget is three sittings with Fontes and one afternoon in the Senate. Lara bargains for room, signs department totals in the green case, then tells each minister what to start. She returns at mid-term to decide how to owe and what to add, and again before the final case, after the benches present their bill. Underneath, the Senate's vote sets what she may spend each turn and cash pays for every start. A president who bargains funds clinics and schools, pays the benches and leaves a reserve. A hard-liner gets less room and must starve one ministry to feed another. One who cuts taxes or borrows freely lives on overdue bills that Fontes names, until a creditor calls. Still weak: a quiet president ends with money nobody asks for.
+The budget is lived in three sittings with Fontes and one afternoon in the Senate. Lara bargains for room, signs department totals in the green case and tells each minister what to start; at mid-term she decides how to owe, what to sell and what to add; before the final case the benches present their bill, and in the last year a creditor or a surplus waits. Underneath, the Senate vote sets what she may spend each turn and cash pays every start. A bargainer funds clinics and schools and leaves a reserve; a hard-liner starves one ministry to feed another; a tax-cutter or free borrower lives on overdue bills until a creditor calls, and one stubborn player can even take sold companies back. Still weak: a quiet president ends with money nobody asks for.
+
 
 *Specialist's dossier: [mechanics-budget.md](mechanics-budget.md)*
 
 ### The state-led economy
 
-The state-led line runs through familiar meetings: the inaugural speech, the Senate bargain, ministers asking who pays for clinics and schools, the tax reform, the port table where the labour compact is signed, the Treasury sitting that borrows from Kunasai's own savers, and the awards where a state company runs the railway or mine. Underneath, public ownership gives the state more income and the country slower growth. It can end in a welfare state re-elected on the Movement's ticket; in a Vanguard presidency whose ministers come from Keln's list, carrying a revolution into a second term; or in defeat on the Vanguard's ticket for a president who cut services. Still weak, as written on 2 December: beside a middle-road government the free services barely show in people's lives, so the state's reward feels thin. *Answered the same night (`_STATUS.md`, "A big state, and the household voice"): the turn ledger now shows a state that takes in and pays out about a fifth more than the middle road while keeping the same; the port strike and the vigil come later or not at all to a government that really provides; and the housekeeper at the residence tells Lara, five times across the term, what the clinic, the school, the port and the south are like for her family. Still to do: her name and her voice, and the prose.*
+The state-led line runs through familiar meetings: the inaugural speech, the Senate bargain, ministers asking who pays for clinics and schools, the tax reform, the port table where the compact is signed, the Treasury sitting that borrows from Kunasai's own savers, and the awards where a state company runs the railway or mine. Underneath, public ownership moves far more money through the Treasury, grows the country more slowly and keeps strikes and vigils further off, while the housekeeper's family tells Lara whether the clinic, the school and the port got better. It ends in a welfare state re-elected for the Movement, in a Vanguard presidency, or, for a market president who failed, a Vanguard presidency taken by temporary order. Still weak: the extra money never becomes something Lara can spend.
+
 
 *Specialist's dossier: [economy-state.md](economy-state.md)*
 
 ### The market economy
 
-The market line is a run of meetings in which Lara gives business room and someone else pays. She opens the works to foreign tender, asks the port operators to fund Marco's wage floor, cuts and simplifies taxes, then watches the receipts fall and chooses between a smaller state and selling the port, the bank or the power utility. Brandt, Lucas and Pryce come back for each choice, and the economy grows faster as more of it passes into private hands. It can end in re-election for her own party on a booming record; or refused by her party, she returns on Lucas's ticket; or she is beaten after the poor north and Mognagna feel the cuts. Still weak: the strike is usually settled by the state's kitchens rather than the operators' bargain, and careless mixes are rarely punished.
+The market line is a run of meetings in which Lara gives business room and someone else pays. She opens the works to foreign tender, asks the port operators to fund Marco's wage floor, cuts taxes, then watches the receipts fall and chooses between a smaller state and selling the port, the bank or the utility. Brandt, Lucas and Pryce come back for each choice, the housekeeper's brother at the port tells her how it feels, and the economy grows fastest as more of it turns private. It can end in re-election for her own party on a booming record; or refused by her party, on Lucas's ticket; or, for a president who sold everything and still ran out of money, retaking the companies by order and standing for the Vanguard. Still weak: the strike usually settles on the state's kitchens, not the operators' bargain.
+
 
 *Specialist's dossier: [economy-market.md](economy-market.md)*
 
@@ -94,7 +105,8 @@ Lara picks a project in Marne's model hall, walks its site with the people livin
 
 ### Education and technology
 
-Kaval walks Lara into a physics class half bound for abroad. Then she asks for the budget, and Martin Works asks for protection from foreign phones. Graduates leave quietly while nobody invests in them. If Lara funds research and finds a partner, a hub opens in Tekoku and its first class crowds the cloister. That student comes back to it. If she cuts schooling or opens the market, Works sits down to say Strawberry's designers are leaving, and she pays to keep them or lets them go. Kaval may leave over her budget or the curriculum. The weak point is that the schools in the poor south show their worth only as a teacher's line, never as a scene of their own.
+Kaval takes Lara to a physics class half bound for abroad. Later she takes her to a school in the sertão on the first morning of term, where either a new teacher writes the date or a mother in a market apron reads to thirty children. Martin Works asks for protection from foreign phones. If Lara funds research and finds a partner, a hub opens in Tekoku, and its first class crowds an old cloister; the student she spoke to may be in it. If she cuts schooling, Kaval puts an unsent resignation letter on a school desk, and later Works comes to say a Moreyan firm wants his designers. Lara pays to keep them or lets them go. Kaval may also leave over the curriculum. Still weak: the student's fate is told in lines that sometimes contradict each other.
+
 
 *Specialist's dossier: [education-technology.md](education-technology.md)*
 
@@ -102,7 +114,8 @@ Kaval walks Lara into a physics class half bound for abroad. Then she asks for t
 
 ### The great powers and the debt
 
-The arc is a few meetings with one minister and three visitors. Fontes and the Fund's man set out the debt early. Pryce and Sadrah each come twice, first to offer, then to collect, and each second visit ends in one position: give in, trade, or refuse. Midway Fontes lays out every way to carry the debt, the chosen creditor returns in the last year, and the vote counts what was given away. One term ends owing Zharan, with a terminal leased at Katanaí; another as the Federation's partner, its officers on the river; a third trades with both, or refuses both and sells bonds to its own savers. Still weak: refusing the Federation costs a warning and a smaller income, but no exporter ever walks in.
+The arc is a few meetings with one minister and three visitors. Fontes and the Fund's man set out the debt early. Pryce and Sadrah each come twice, first to offer, then to collect, and each second visit ends in one position: give in, trade, or refuse. Midway Fontes lays out every way to carry the debt; in the last year the chosen creditor is in the anteroom, and the vote counts what was given away. One term ends owing Zharan with a terminal leased at Katanaí; another as the Federation's partner with its officers on the river; a third trades with both, or refuses both and owes its own savers; a rare one sells to the Fund's list and then takes the companies back by order. Still weak: refusing the Federation costs a warning and a smaller income, but no exporter ever walks in.
+
 
 *Specialist's dossier: [great-powers-debt.md](great-powers-debt.md)*
 
@@ -116,13 +129,15 @@ Abroad, the player lives through a handful of meetings with Celeste Aroun: Argue
 
 ### Lara's personal arc
 
-The personal arc lives in short private scenes, free to watch: the first night with Amanda, Sundays and a hospital ward with Celia and the family, Marco's kitchen, Amanda's notebook at the end of the second and third years. Underneath, the choices that bend rules, force outcomes or hold lines add up to a course that Amanda names aloud and the epilogue keeps. It can end at a family table after a defeat, with Amanda still a friend. It can end with Celia buried after a term of neglected care, and Amanda gone because Lara asked her to lose pages. Or it can end abroad, on money taken from Avros's envelope. Still weak: between Amanda's two readings, almost nobody in the political scenes notices what Lara is becoming.
+The personal arc is a run of small private scenes, free to watch: the first night with Amanda, Sundays and a hospital ward with Celia and the family, Marco's kitchen, Amanda's notebook in the second and third years, and now a housekeeper at the residence whose family shows how ordinary life goes. Underneath, the choices that bend rules, force outcomes or hold lines add up to a course that Amanda names aloud and the epilogue keeps. It can end at a family table after a defeat, with Amanda still a friend. It can end with Celia buried after neglected care, and Amanda gone because Lara asked her to lose pages. Or it can end abroad, on money from Avros's envelope. Still weak: few political scenes notice what Lara is becoming.
+
 
 *Specialist's dossier: [personal-arc.md](personal-arc.md)*
 
 ### Pacing and the quiet government
 
-The opening month is crowded with ministers. The busiest stretch runs from the first results to the tax reform, each stop a different person in a different place. From the final allocation on, each turn holds a few visits where earlier choices come back, and follow-up talks happen inside the meeting they belong to. Underneath, at most one crisis arrives per turn, after map notes have warned of it. An attentive quiet government lives a calm term ending in results and family. One that ignores everything meets a crisis nearly every turn, from the port strike to the Senate's delegation. A busy government gets more stops and seldom worse than a strike. Still weak: a quiet player's warnings often lead nowhere, and the last year can feel like waiting.
+The opening month is crowded with ministers. The busiest stretch runs from the first results to the tax reform. Later turns hold fewer stops, but the evenings grow long: the housekeeper waits at the residence after the year's end, Amanda's office and the final address, and the churches' count follows the last service report. At most one crisis comes each turn, after map notes have warned of it. An attentive quiet government lives a calm term and hears how one ordinary family fared. One that ignores everything meets a crisis nearly every turn. A rare president who sold the companies and signed Marco's sheet can take them back by decree in the last year. Still weak: the last year's few stops have become very long sittings.
+
 
 *Specialist's dossier: [pacing-quiet-government.md](pacing-quiet-government.md)*
 
