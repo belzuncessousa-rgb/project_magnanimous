@@ -1278,5 +1278,17 @@
     "portrait": "nominee_pm_planning",
     "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
     "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in term-nomination (8.1), answer; the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "household_1",
+    "name": "The housekeeper",
+    "short": "The housekeeper",
+    "role": "Slot: the housekeeper of the presidential residence, the one ordinary person in Lara's household; she admires Lara, and her family lives the country's conditions",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "household_1",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT: no name, age, region or biography is fixed, and there is no portrait (no scene lists her in `portraits:`). First appears in household-first-morning (1.1); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"The household voice\". Her mother (the clinic), her brother (the port at Katanaí), her cousin (the dry south) and her sister's girl (the school) are the working relatives of the placeholder text."
   }
 ]

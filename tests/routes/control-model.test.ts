@@ -5,7 +5,7 @@ import { content, runRoute, type ControlPick, type Route } from './harness';
 import { investmentRoute } from './builders';
 import {
   ASSETS, assetIncomeForgone, concessionPayment, costFactor, growthAmplifier, poorerState, privateShare, projectForm, projectIncome, projectIncomePerTurn,
-  projectPrice, revenueFactor, serviceColLevel, serviceCostShare, soldAssets,
+  projectPrice, publicTurnover, revenueFactor, serviceColLevel, serviceCostShare, soldAssets,
 } from '../../src/core/control';
 import { TUNING } from '../../src/core/tuning';
 import { formulaFC, stateCost, stateIncome, taxRevenue } from '../../src/core/turn';
@@ -83,7 +83,8 @@ describe('Great Projects: the operating form', () => {
     const mine = operating(1, 'state'), none = fresh();
     none.flags['control.project1'] = 'state'; // the same private share, no project
     none.flags.project1_awarded = 1;
-    expect(stateIncome(mine) - taxRevenue(mine)).toBe(C.project.income[1]);
+    // (what the company leaves: its whole takings pass through the Treasury, and its running costs go out again)
+    expect(stateIncome(mine) - publicTurnover(mine) - taxRevenue(mine)).toBeCloseTo(C.project.income[1]!);
     expect(formulaFC(mine) - formulaFC(none)).toBeCloseTo(C.project.income[1]!);
   });
 
@@ -112,7 +113,7 @@ describe('Great Projects: the operating form', () => {
     const play = (form: ControlPick) => {
       const cash: Record<string, number> = {};
       const { game, steps } = runRoute({ ...investmentRoute('rail', 'sign', 'none', 'hold', { control: { project1: form }, strike: 'avert' }), until: 6.1,
-        setup: g => { const end = g.endTurn.bind(g); g.endTurn = () => { cash[`${g.state.chapter}.${g.state.turn}`] = stateIncome(g.state) - taxRevenue(g.state); return end(); }; } });
+        setup: g => { const end = g.endTurn.bind(g); g.endTurn = () => { cash[`${g.state.chapter}.${g.state.turn}`] = stateIncome(g.state) - publicTurnover(g.state) - taxRevenue(g.state); return end(); }; } });
       const change = steps.find(s => s.scene === 'term-award-1-4')!.changes.find(c => c.startsWith('FC:'))!;
       const [before, after] = change.replace('FC: ', '').split(' → ').map(Number) as [number, number];
       return { paid: before - after, state: game.state, cash };

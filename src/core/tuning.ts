@@ -171,6 +171,16 @@ export const TUNING = {
      *  more public one a clearly larger one (`below`): a statist state is fatter, and part of what it collects goes
      *  to running itself. What is left over is for services. */
     costPerPoint: { above: 0.005, below: 0.011 },
+    /** A big state (author, 2 December 2026): where the state owns and provides, a large part of the country's money
+     *  passes through the Treasury, in and out, and what is left over each turn stays what it was. Two amounts are
+     *  received and spent again in the same turn (control.ts publicTurnover; core/turn.ts stateIncome, stateCost):
+     *  `perPoint`: for each point of the economy in public hands beyond the baseline, this share of the plain
+     *  domestic tax take (the takings of the public sector on the way in; its payroll and purchases on the way out);
+     *  `project`: what a state company takes in each turn, as a multiple of what it leaves the Treasury
+     *  (`project.income`); the rest is its wages, fuel and upkeep. A partnership passes the state's half, a
+     *  concession nothing. Measured (tests/routes/economy-shape.test.ts): at 8.1 the state line receives about 755 a
+     *  turn where the middle line receives about 650 and the market line about 590, and keeps the same as before. */
+    turnover: { perPoint: 0.02, project: 4 },
     /** Great Projects by operating form, chosen at the award (content/scenes/term/term-award-*.md, "who runs it").
      *  Who builds (flag `contractor`, p2-contractor at 3.1) is a separate fact: it sets the pace of the works and its
      *  own small step on the private share; any builder can hand over to any operator. */
@@ -217,6 +227,22 @@ export const TUNING = {
       /** living conditions lost at once when users start paying, per service, by state: the flat bonus of a free
        *  service is what is given up. Returned in full if the form is changed back. */
       col: { state: { rich: 0, poor: 0 }, mixed: { rich: -1, poor: -3 }, private: { rich: -2, poor: -5 } } as Record<string, { rich: number; poor: number }>,
+    },
+    /** How much the state really provides, in points (src/core/control.ts stateProvision; flag `state_provision`,
+     *  written at every turn start from chapter 3). The crises that fall on workers and on ordinary people's lives
+     *  read it (content/crises.json: the port strike, the vigil), and so do the household's lines at the residence.
+     *  Health and Education each count their funded total (`tier`) times who pays (`form`: free at the door counts
+     *  whole, a charge half, users paying nothing); each Great Project the state operates counts `operator`, up to
+     *  `operatorMax`; the registered labour compact counts `compact`. While bills are overdue the promise is not being
+     *  kept: the sum is multiplied by `inArrears`. A welfare state at full stretch reaches 5; the measured state line
+     *  4 from 6.2; the middle line 2.5; the market line and the quiet line 0. */
+    provision: {
+      tier: { regular: 1, high: 1.5 } as Record<string, number>,
+      form: { state: 1, mixed: 0.5, private: 0 } as Record<string, number>,
+      operator: { state: 0.5, mixed: 0.25, private: 0 } as Record<string, number>,
+      operatorMax: 1,
+      compact: 1,
+      inArrears: 0.5,
     },
     /** ECON compass points for a full step (state company, concession, sale) and for a mixed one; + is the state */
     econ: { full: 2, mixed: 1 },

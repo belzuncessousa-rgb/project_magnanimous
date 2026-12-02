@@ -4,7 +4,7 @@
     "scene": "p3-crisis-strikes",
     "threshold": 7.5,
     "from_chapter": 3,
-    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Chapter 4 added, with the port table (region-ibicui-port-gate) and the periphery post (p3-project-incident): a signed port deal (port_settlement strike_deal / compact / indexed / sectoral) -4 for the term, the existing agreement kept (plain) +1, compact_paused +1, periphery_security -1; the operators' floor stops expiring when Lara holds them to it at the table (port_wage_floor_until = 999). Term still to add with its scene in chapter 5: cartel_war +1.",
+    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Chapter 4 added, with the port table (region-ibicui-port-gate) and the periphery post (p3-project-incident): a signed port deal (port_settlement strike_deal / compact / indexed / sectoral) -4 for the term, the existing agreement kept (plain) +1, compact_paused +1, periphery_security -1; the operators' floor stops expiring when Lara holds them to it at the table (port_wage_floor_until = 999). Term still to add with its scene in chapter 5: cartel_war +1. Author, 2 December 2026: where the state really provides, the port is slower to strike. `state_provision` (src/core/control.ts stateProvision, written at every turn start from chapter 3: Health and Education funded and free at the door, state companies on the Great Projects, the labour compact; 0 to 5, halved while bills are overdue) takes 0.6 a point: a welfare state at full stretch stands about a third of the threshold further from the strike than a market government doing the same things at the port.",
     "neglect": "(chapter >= 5 || (chapter == 4 && turn >= 3)) && !done.region-ibicui-port-gate && !flag.port_settlement && !flag.labor_compact",
     "signals": [
       {
@@ -96,6 +96,10 @@
       {
         "expr": "flag.periphery_security",
         "weight": -1
+      },
+      {
+        "expr": "flag.state_provision",
+        "weight": -0.6
       }
     ]
   },
@@ -736,7 +740,7 @@
     "threshold": 7,
     "when": "chapter >= 4",
     "fire_when": "chapter >= 5",
-    "note": "The vigil (religion.md, stance model and N3). Computed each turn end from 5.1, not accumulated (the dossier asked for an accumulating meter; the counter behind it already accumulates). tabernacle_reach (src/game/chapter-five.ts) grows every chapter from chapter 3: by two where no basic schooling is funded, by nothing where it is, by one more when living conditions fell in Mognagna or Tapira. A state visit of the Holy Father +2 (the Republic chose a church), the donations clause passed +3 or watered +1.5, an Education total cut +3, the parish service operating +0.5, a declined endorsement +1, the Front's opinion. A concession or the bridge to Pastor Muul -2 each, basic schooling -1. Calibration: a president who ignores the churches, cuts Education and lets the south get poorer meets it by 6.2; one who funds basic schooling never does; the state visit alone brings it in chapter 7 unless something is given. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "note": "The vigil (religion.md, stance model and N3). Computed each turn end from 5.1, not accumulated (the dossier asked for an accumulating meter; the counter behind it already accumulates). tabernacle_reach (src/game/chapter-five.ts) grows every chapter from chapter 3: by two where no basic schooling is funded, by nothing where it is, by one more when living conditions fell in Mognagna or Tapira. A state visit of the Holy Father +2 (the Republic chose a church), the donations clause passed +3 or watered +1.5, an Education total cut +3, the parish service operating +0.5, a declined endorsement +1, the Front's opinion. A concession or the bridge to Pastor Muul -2 each, basic schooling -1. Calibration: a president who ignores the churches, cuts Education and lets the south get poorer meets it by 6.2; one who funds basic schooling never does; the state visit alone brings it in chapter 7 unless something is given. Author, 2 December 2026: `state_provision` (see the strikes meter) takes 0.5 a point: the halls fill where the state is absent, and empty a little where the clinic and the school are open and free. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
     "neglect": "!done.party-fff-centre && !done.party-tabernacle-visit && !done.party-fff-donations && !done.party-fff-baal && !flag.faith_concession && !flag.muul_bridge",
     "signals": [
       {
@@ -792,6 +796,10 @@
       {
         "expr": "flag.initiative.basic_education",
         "weight": -1
+      },
+      {
+        "expr": "flag.state_provision",
+        "weight": -0.5
       }
     ]
   },

@@ -4,7 +4,7 @@ import type { GameState } from '../core/types';
 import { h } from './dom';
 import { bn, pct1 } from './format';
 import { TUNING } from '../core/tuning';
-import { debtInterestDue, taxRevenueParts, stateRunningCost } from '../core/turn';
+import { treasuryFlows } from '../core/turn';
 import { budgetCostPerTurn, currentBudget } from '../game/politics';
 import type { Ministry } from '../content/schema';
 
@@ -77,13 +77,14 @@ export class Hud {
   }
 
   private renderFcSlip(st: GameState) {
-    const tax = taxRevenueParts(st);
-    const budget = this.ministries.length ? budgetCostPerTurn(this.ministries, currentBudget(st, this.ministries)) : 0;
-    const interest = debtInterestDue(st);
+    // the engine's own sums (core/turn.ts treasuryFlows): the slip's net is the money the turn really leaves
+    const budget = this.ministries.length ? budgetCostPerTurn(this.ministries, currentBudget(st, this.ministries), st) : 0;
+    const flows = treasuryFlows(st, budget);
     const policy = Number(st.flags.debt_policy) || 0;
     const repay = policy === 1 ? Math.min(st.nation.amortization ?? TUNING.debt.amortizationPerTurn, st.nation.debt ?? 0) : 0;
-    const income: [string, number][] = [['Domestic taxes', tax.domestic], ['Trade taxes', tax.trade]];
-    const out: [string, number][] = [['Running the state', stateRunningCost(st)], ['Ministry budgets', budget], ['Debt interest', interest]];
+    const income: [string, number][] = [['Domestic taxes', flows.in.domestic], ['Trade taxes', flows.in.trade], ['Public companies and services', flows.in.public]];
+    const out: [string, number][] = [['Running the state', flows.out.state], ['Public payroll and companies', flows.out.publicCosts], ['Ministry budgets', flows.out.ministries],
+      ['Left with the states', flows.out.states], ['Debt interest', flows.out.interest]];
     if (repay > 0) out.push(['Debt repayment', repay]);
     const net = income.reduce((a, [, v]) => a + v, 0) - out.reduce((a, [, v]) => a + v, 0);
     const row = (cls: string, label: string, v: number, sign: string) =>
@@ -92,6 +93,7 @@ export class Hud {
       h('div', { class: 'fc-slip-title' }, 'Financial Capital · per period'),
       ...income.filter(([, v]) => v > 0).map(([l, v]) => row('in', l, v, '+')),
       ...out.filter(([, v]) => v > 0).map(([l, v]) => row('out', l, v, '−')),
+      h('div', { class: 'fc-line through' }, h('span', {}, 'Through the Treasury'), h('span', {}, `${bn(flows.totalIn)} in · ${bn(flows.totalIn - net)} out`)),
       row(`net ${net >= 0 ? 'in' : 'out'}`, 'Net', net, net >= 0 ? '+' : '−'),
     );
   }
