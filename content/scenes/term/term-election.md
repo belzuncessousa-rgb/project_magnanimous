@@ -38,6 +38,10 @@ when: "flag.candidate && !flag.withdrawn"
 
 ## night | The Return
 
+⚙️ The betrayed party answers (author, 2 December 2026; `term-final-address`, the late faces): when Lara changed a chair on the Vanguard's page after the list was public (`cabinet_betrayed.cv`), Ziara Keln says one line on election night. It moves nothing here; the opinion and the withdrawn support were written when she telephoned.
+
+> `[if: flag.cabinet_betrayed.cv]` **Ziara Keln:** "My conference read your new list in a newspaper, Madam President. Whatever the count says tonight, it signed one page and you are governing on another."
+
 > `[if: flag.runoff && flag.runoff_lara]` **Livia Harvan:** "Nobody has a majority. The commission has called a second round, and your name is in it."
 
 > `[if: flag.runoff && !flag.runoff_lara]` **Livia Harvan:** "Nobody has a majority. The commission has called a second round. Your name is not in it."
