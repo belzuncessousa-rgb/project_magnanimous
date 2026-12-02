@@ -52,7 +52,7 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
    ↳ > **Henrick Daur:** "6.0 and a decree. The halberds were in a museum store. I had somebody check."
 4. **"The syllabus. Your commission, my minister's signature."** `[show if: flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = accepted]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion +2]` `[approval +2 @ tekoku]` `[approval -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
    ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. She should not learn it from his press office."
-5. **"No clause. The Front votes as it likes, and so do I."** `[flag: nf_channel = declined]` `[if: flag.asked.nominee_nf_commission]` `[flag: nominee.nf_commission = refused]` `[nf opinion -1]` `→ END`
+5. **"No clause. The Front votes as it likes, and so do I."** `[flag: nf_channel = declined]` `[nf opinion -1]` `[if: flag.asked.nominee_nf_commission]` `[flag: nominee.nf_commission = refused]` `→ END`
    ↳ > **Henrick Daur:** "Then Edvar was right not to come. I will tell him you were courteous."
 6. **"Who would chair that commission, Senator?"** `[show if: flag.curriculum_answer != 'withdrawn']` `[once]` `[flag: asked.nominee_nf_commission = true]` `→ list`
    ↳ > **Henrick Daur:** "The name is on the back of the page. My party chose it and vouches for it."
