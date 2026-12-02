@@ -2,9 +2,9 @@
 id: institution-school-term
 title: The New Term at the School
 kind: briefing
-location: capital
+location: mognagna-sertao
 required: true
-background: president-office
+background: sertao-town
 portraits: [kaval]
 chapter: 5
 turn: 2
@@ -12,16 +12,33 @@ turn: 2
 
 ⚙️ The new school term (education dossier `institution-school-term`; review round 2 B21, B22, T9). It plays on every route and is the required matter of 5.2 (revision, December 2026: the turn's former required stop, Fontes's revised estimate, moved into the Treasury sitting of 5.1). Funded face: the approved text, with one line about the physics student of 1.3 (`grad_student`), whom the 1.3 note promised here. Cut face (the Education total was cut; revision, December 2026: no longer for a government that merely funded no programme, which made her departure likely on any quiet term; she resigns over an act, not over an inherited total): Helena Kaval brings the list of posts nobody will fill and a resignation letter she has written and not sent (`kaval_letter = held`). She wants her teachers, not a scene; she shows the letter so that it is known to exist. Lara can promise to restore a minimum at the next allocation (`education_restore_promise`) or keep the budget as it is. Who answers later: `term-late-services` (7.2), where Kaval sends the letter unless the promise was made and the Education total stands at regular or above.
 
+⚙️ Lived, not reported (author, 2 December 2026, night; education dossier, "the schools in the poor south show their worth only as a teacher's line"). The same required stop, the same two faces, the same options and flags; the meeting is no longer two sheets on a desk in the capital. Helena Kaval has brought Lara to a municipal school in the sertão of Mognagna on the first morning of the term, and the vacancy list is the room they are standing in. Functional skeleton: plain working text for ChatGPT and the author. Art: `sertao-town` is a placeholder for the school yard.
+⚙️ Three rooms by what the green cases did. Basic schooling funded (`initiative.basic_education`): a first-year teacher is at the blackboard on her first day, and the prose should bring out how ordinary that looks. Nothing funded and nothing cut: the room is full and has no teacher; a pupil's mother keeps the class with a reading book until someone is sent, and where the Tabernacle has grown (`tabernacle_reach >= 2`, the counter behind the vigil) the afternoon lesson is given in its hall across the road. The Education total cut (`budget.education == 'cut'`, the `cut` beat): the classroom is locked and the children are in the yard; Kaval shows her letter at the door. No new option: the decisions are the ones the scene already had, asked where their result can be seen.
+
 ## opening
 
 `[if: flag.budget.education == 'cut']` `→ cut`
 
-Kaval lays an attendance sheet and a list of vacancies side by side. The attendance sheet has a blank beside the day the regular teacher was away.
+The school is three rooms and a yard, an hour from the nearest paved road. It is the first morning of the term. Helena Kaval asked you to come here instead of reading her return in the capital.
+
+> **Helena Kaval:** "I could have put two sheets on your desk, the attendance and the vacancies. This is the same two sheets. I wanted you to see them standing up."
+
+`[if: flag.initiative.basic_education]` In the second room a young woman is writing the date on the blackboard. Thirty children are sitting down. Some of them have not sat at a desk before and are looking at how the others do it.
+
+> `[if: flag.initiative.basic_education]` **Teacher:** "I finished my training in December, Madam President. I asked for a school near my mother's. They sent me four hundred kilometres from it, and paid the bus. I'm told the last teacher in this room left six years ago."
+
+`[if: !flag.initiative.basic_education]` In the second room thirty children are sitting at their desks. A woman in a market apron stands at the blackboard with a reading book. She is the mother of two of them.
+
+> `[if: !flag.initiative.basic_education]` **Woman at the blackboard:** "I read to them until eleven and then I go to my stall. I can read. I can't teach them sums past the times tables. I've told the district that every year."
+
+> `[if: !flag.initiative.basic_education && flag.tabernacle_reach >= 2]` **Woman at the blackboard:** "In the afternoon most of them go to the hall across the road. The pastor's wife gives a lesson there, and a plate. I don't mind it. Somebody has to have them."
+
+Kaval lays an attendance sheet and a list of vacancies side by side on an empty desk at the back. The attendance sheet has a blank beside the day the regular teacher was away.
 
 ⚙️ Competent and unaffiliated (author, 2 December 2026): the person Lara might want for Education whatever the parties ask. Slot `independent_education` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.independent_education`; the list for the run at 8.1 (`term-nomination`, beat `list`) offers the slot only when it is set. The lines carry the function only: this person had already dealt with the problem in front of her, and nobody praises them. A president who skipped this scene never met the person.
 ⚙️ IDEAS for `independent_education` (suggestions for the author and ChatGPT, not decisions). (a) A district schools officer or head teacher, who answers for the Education total (`budget.education`, `initiative.basic_education`). (b) The physics student of 1.3 grown into a post (`grad_student`), if the timeline allows. (c) The rector of the university of Tekoku or someone from the Veldmoor academy (`term-project-site-second`, `diplomacy-veldmoor-academy`). Hesitation: Helena Kaval (`kaval`) holds the line against churches and parties in the curriculum (`curriculum_answer`); a successor without her standing may not.
 
-`[flag: met.independent_education = true]` A district schools officer has brought the sheets and waits beside the table.
+`[flag: met.independent_education = true]` A district schools officer has brought the sheets and waits beside the desk.
 
 > **A district schools officer:** "The blank is the day the teacher was away, Madam President. Beside each vacancy I have put the date a replacement can really start, which is not the date on the request."
 
@@ -47,6 +64,14 @@ Kaval takes the dates as they are given.
 → END
 
 ## cut | The Unsent Letter
+
+The school is three rooms and a yard, an hour from the nearest paved road. It is the first morning of the term. Helena Kaval asked you to come here instead of reading her return in the capital.
+
+Two of the rooms have classes in them. The door of the third is locked. Its children are in the yard, in clean shirts, waiting to be told where to go.
+
+> **Caretaker:** "I have the key, Madam President. I was told not to open a room without a teacher in it. The older ones I can send home. The small ones walked an hour, and I can't send them back alone."
+
+Kaval asks him to open it. The desks are stacked against the wall. She takes one down and uses it as a table.
 
 `[flag: kaval_letter = held]` Kaval lays down one sheet: the posts that will stand empty this term, by district. Beside it she puts an envelope. It is addressed to you and it is not sealed.
 

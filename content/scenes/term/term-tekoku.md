@@ -6,7 +6,7 @@ location: tekoku
 required: false
 scheduled: true
 background: president-office
-portraits: []
+portraits: [daur]
 chapter: 5
 turn: 2
 ---
@@ -14,16 +14,55 @@ turn: 2
 ⚙️ The registry queue in Atiaiaba (nationalism dossier: services, not identity). Tekoku is the northern state: Veldran heritage, the university, the National Front's base. Its grievance is money and authority, and this is what that looks like at a counter: people sent back to an old office by notices nobody corrected. A registry clerk asks for staff to keep the offices open for the applications that piled up. Chapter question: what will you build or sell for the long run? The small answer: whether the federal state is present in the North on an ordinary Tuesday. Tone: a clerk who has explained this many times.
 ⚙️ Earlier decisions answered for, in the clerk's lines: the constitutional sitting (`constitution.authority`: with state authority the office answers to Atiaiaba now, and the clerk says who signs her hours), the rally if it has happened (`crisis_nf_mobilization`, `nf_rally_response`: what the queue says about it). Flags: `tekoku_intake` = true / existing, read by the Clarion's 5.2 item on the queue (`n52-clarion-queue-staffed`, `n52-clarion-queue-old`); `region-tekoku-library` (6.2) opens once this scene is played. Compass: none marked. Keeping the offices open is a +1 WELF decision by rights, but it is the answer the calibrated routes take by default; it is listed for the next calibration (_COMPASS-COVERAGE.md).
 
+⚙️ Lived, not reported (author, 2 December 2026, night; nationalism dossier, "Tekoku's own scenes are clerks and queues"). The same stop, the same two decisions and the same flags, rewritten as a room with people in it. Functional skeleton: plain working text for ChatGPT and the author. Lara stands in the registry hall of Atiaiaba. The clerk conducts. A man in the queue has a birth certificate written in Veldran that the old office keeps sending back; he is the grievance as one person and asks for nothing but his pension card. Henrick Daur, the National Front's bench leader, is here because the Front keeps a folding table on the pavement where its volunteers fill in federal forms: the party doing the state's small work in the North, on an ordinary Tuesday. No private life is given to anyone.
+⚙️ Three rooms by what was said in the Atiaiaba office in the first autumn (`nf_channel`, `party-nf-solano`). Worked with the Front (`tekoku` / `open`): Daur comes inside, is at ease, knows the queue by name and offers his volunteers under the clerk's stamp (the third option, only here). Opposed it (`refused`, or `declined` after the syllabus): Daur stays at his table and answers through the open door; the man in the queue will not say who filled in his form. Never met (unset): nobody from the Front speaks to her and the clerk has to tell her whose table it is. The prose should bring out that the queue is polite in all three and that only the first room is glad to see her.
+⚙️ The third option writes `tekoku_intake = front`: the queue moves at no cost to the Treasury and the Front takes the credit (`popularity.nf`, read by the count). Readers: the Clarion at 5.2 (`n52-clarion-queue-front`), one resident at the Tekoku stop (`term-campaign-tekoku`, 8.2). No compass move is marked on it, for the reason given above for the first option; a calibration may give it +1 IDEN.
+
 ## opening
+
+The federal registry of Atiaiaba is one hall with four counters. Two are open. The queue runs from the counters to the door and along the pavement outside.
+
+A registry clerk has been sent to meet you. She has a ring of keys in one hand and a stack of printed notices in the other.
 
 > **Registry clerk:** "When a place opens, somebody has to call the person who is next. The notices have been sending people back to the old office."
 
 > `[if: flag.constitution.authority == 'state']` **Registry clerk:** "Since the new rule the office answers to the state government. The hours are signed in Atiaiaba now. The money for them still comes from you."
 
+She stops beside an old man near the front of the queue. He holds a folder against his chest with both arms.
+
+> **Registry clerk:** "This gentleman has been here on four Tuesdays. Show the President the certificate, please."
+
+> **Man in the queue:** "It is my birth certificate. It is in Veldran, because that is what the parish wrote in when I was born. The old office wants a translation with a federal stamp. The federal stamp is at the old office."
+
+> **Man in the queue:** "I want my pension card. I am not asking for anything else."
+
+Outside the open door there is a folding table on the pavement. Three people sit at it, filling in forms for those who are waiting. A printed card on the table has the National Front's name on it.
+
+`[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` Henrick Daur gets up from the table and comes in. He shakes the clerk's hand first and calls the old man by his name.
+
+> `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` **Henrick Daur:** "Madam President. We said we could work together on Tekoku's services. This is a service. My volunteers have filled in ninety forms since the morning, and the clerk has nobody to stamp them."
+
+> `[if: flag.nf_channel == 'refused' || flag.nf_channel == 'declined']` **Registry clerk:** "That is Senator Daur at the table. He comes on Tuesdays. I have not asked him to leave, because the forms he sends in are filled in correctly."
+
+> `[if: flag.nf_channel == 'refused' || flag.nf_channel == 'declined']` **Henrick Daur:** "You told us you would oppose the Front in every state, Madam President. This is the state. I am on the pavement, which is municipal, filling in your forms."
+
+> `[if: flag.nf_channel == 'refused' || flag.nf_channel == 'declined']` **Man in the queue:** "Somebody helped me with the form. I would rather not say who, with everyone listening."
+
+> `[if: !flag.nf_channel]` **Registry clerk:** "That is the National Front's table. Senator Daur sits at it on Tuesdays. They asked your office for a meeting once. I don't know what came of it."
+
+> `[if: !flag.nf_channel]` **Man in the queue:** "The young woman at the table did my form. She did not ask me how I vote. Nobody from the capital has asked me anything at all."
+
 > `[if: flag.crisis_nf_mobilization && flag.nf_rally_response == 'answered']` **Registry clerk:** "People in the queue talk about the day you came to the square. Then they ask me whether the fund you promised pays for a second window."
 
 > `[if: flag.crisis_nf_mobilization && flag.nf_rally_response != 'answered']` **Registry clerk:** "Half of this queue was in the cathedral square last month. They are polite to me. They say the capital only counts the North when it votes."
 
+> **Registry clerk:** "With staff I can open all four counters and put a translator at one of them. Without staff I can correct the notices, and this hall will look the same next Tuesday."
+
 1. **"Keep the offices open for additional applications."** `[cost: 8 FC]` `[flag: tekoku_intake = true]` `[col +2 @ tekoku]`
    ↳ > **Registry clerk:** "I’ll print the new hours as soon as I have the staff."
+   ↳ The old man puts the certificate back in the folder. He keeps his place in the queue.
 2. **"Use the current office and correct the notices."** `[flag: tekoku_intake = existing]`
+   ↳ > **Man in the queue:** "Then I'll come back on Tuesday."
+3. **"Senator Daur, bring your table inside. Your volunteers fill in the forms and the clerk stamps them."** `[show if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` `[flag: tekoku_intake = front]` `[col +1 @ tekoku]` `[nf opinion +1]` `[flag: popularity.nf += 1]`
+   ↳ > **Henrick Daur:** "Inside, under the Republic's arms. I'll have the card on the table turned round, so that it can be read from the queue."
+   ↳ > **Registry clerk:** "I can stamp what is correct. I'd like it written down that they are not my staff."

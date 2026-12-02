@@ -36,6 +36,10 @@ The chair at the chamber of commerce lets the people from the university put the
 
 > `[if: flag.strawberry_status == 'retained']` **University lecturer:** "Strawberry stayed. Our question is easier than it would have been: how many places next year."
 
+⚙️ The registry queue of 5.2 (`term-tekoku`, rewritten as a lived scene on 2 December 2026): when Lara asked the Front's volunteers inside (`tekoku_intake == 'front'`) a resident says who was thanked for it.
+
+> `[if: flag.tekoku_intake == 'front']` **Resident:** "The Front's people filled in my father's form at the registry, at the table you let them bring inside. He got his pension card. He thanks them for it, and he says you were polite."
+
 > `[if: flag.solano_restraint]` **Municipal official:** "The Front held its rally last week. The speakers were local. The ones who usually come from the capital did not."
 
 > `[if: flag.constitution.finance == 'retention']` **Municipal official:** "The state keeps more of what it raises now. People here noticed. They would like to know that it stays so."

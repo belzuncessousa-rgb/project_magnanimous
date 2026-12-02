@@ -3,7 +3,7 @@ id: n52-clarion-queue-old
 paper: clarion
 chapter: 5
 turn: 2
-when: "!(flag.tekoku_intake == true)"
+when: "!(flag.tekoku_intake == true) && flag.tekoku_intake != 'front'"
 priority: 2
 # ⚙️ 5.2 term-tekoku left as it is or not played: Tekoku's grievance as a queue.
 ---
