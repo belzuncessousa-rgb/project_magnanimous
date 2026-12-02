@@ -74,6 +74,12 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` **Parish vicar:** "Archbishop Therecio asked me to come, and to say nothing from the pulpit. So I am here, in a school corridor. The parish kitchens will be open on voting day. People may make of that what they like."
 
+⚙️ The year's count at Sugar Bay (`party-faith-count`, 7.2): what Lara signed in the room with both churches (`faith_table`) is seen from the hall. One line, for the two outcomes that changed who feeds the town.
+
+> `[if: flag.faith_table == 'common']` **Resident:** "I eat at the hall by the bus station now. Wednesdays the pastor's people cook, Thursdays the parish. It's the same pot. They say you were in the room when they signed."
+
+> `[if: flag.faith_table == 'tabernacle']` **Resident:** "The meal tickets are stamped at the Tabernacle's hall now. My mother still goes to the parish kitchen. Nobody stamps anything there."
+
 > `[if: opinion.communion <= -1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` **Resident:** "The vicar said he would come tonight. Then he said the parish had been asked to keep out of it."
 
 ⚙️ The stop reads the state's record (election rule R8; `record.col.mognagna` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
