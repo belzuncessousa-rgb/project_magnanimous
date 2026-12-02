@@ -4,6 +4,14 @@ Branch: `story/first-term-backbones`. Build specification: `_MERGED-PROPOSAL.md`
 
 Agreed sequence: skeletons for all eight chapters in this pass; a full revision in a separate session; prose with ChatGPT last. The orchestrator is the only one changing code and content; it may use its own subagents to write, reviews their commits, runs `npm test` and `npm run build`, and pushes. Commits are prefixed `[claude]`.
 
+## Merged into main (2 December 2026)
+
+`main` and `story/first-term-backbones` are the same commit. The story branch's scenes, mechanics and tests now run on main's interface (desk, map, tablet, portraits). In the merge: the story-track documents took the story branch's text; the app shell kept main's desk and End Turn and gained the term's budget papers, election return and project files, which still sit as plain buttons beside End Turn; Elom Durres left the stage list of `party-fff-endorsement` until he has a portrait. Full suite on the merge: 80 files, 1165 passing, 4 skipped; build green; the title, the map and the first scene were seen on screen.
+
+Cutting the security ministries now answers for itself (commit 6b2e530): "cut" is the bottom budget level; Intelligence cut feeds the barracks meter and opens a second door to the palace attempts when order in Mognagna is low; Justice cut raises corruption over time and counts at the hearing. Rules and numbers are in `_REVISION.md` section 11. The armed-forces, cartels and corruption dossiers still describe the rules before it.
+
+How each arc feels in play, in the specialists' words: `_HOW-IT-FEELS.md`.
+
 ## After the revision pass (3 December 2026)
 
 The revision pass of 1 and 2 December is reported in `_REVISION.md`. The sections below keep the history of the earlier passes; statements the revision made false are corrected in place and marked.
