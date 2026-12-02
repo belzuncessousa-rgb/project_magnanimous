@@ -13,6 +13,7 @@ import { activateMandates, advanceTermRecords, applyServiceForms, applyForumAnsw
 import { electionRead } from './election';
 import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue } from './term-story';
 import { withActingMinisters } from './acting';
+import { cabinetAfterChoice, closeCabinetList } from './cabinet';
 import type { Scene } from '../scene/types';
 
 export interface Edition {
@@ -160,7 +161,9 @@ export class Game {
     // ministers who have left: their lines go to the acting officeholders (src/game/acting.ts)
     const played = withActingMinisters(sc, this.state);
     // a minister's instructions: each programme started carries the one-time start cost (R4)
-    return new SceneRunner(this.fullTerm && id.startsWith('term-mandate-') ? withProgrammeStartCost(played) : played, this.state, opts);
+    // the cabinet list is closed, and a late switch applied, by the engine at the choice that asks for it (src/game/cabinet.ts)
+    const options: RunnerOptions = { ...opts, afterChoice: state => { opts.afterChoice?.(state); cabinetAfterChoice(state); } };
+    return new SceneRunner(this.fullTerm && id.startsWith('term-mandate-') ? withProgrammeStartCost(played) : played, this.state, options);
   }
 
   /** Mark a scene played. A chained `→ scene:<id>` is not auto-played: it becomes available on the map. */
@@ -191,6 +194,8 @@ export class Game {
     }
     if (id === 'term-runoff') resolveRunoff(this.state);
     if (id === 'term-forum') applyForumAnswer(this.state);
+    // a filing whose list was never opened is closed as promised (src/game/cabinet.ts)
+    if (id === 'term-nomination') closeCabinetList(this.state);
     // the read follows the ticket she filed, and is written whenever the term has ended (also early) for the epilogue
     if (id === 'term-nomination' || (flags.term_ending && !flags['record.read_final'])) {
       electionRead(this.state);
