@@ -161,7 +161,8 @@ const faceSetup = (seed: number) => startAt(7, 1, FACES[seed % FACES.length]!, g
   if (seed % 2 === 1) game.state.flags.fff_negotiating_relationship = true;
 });
 
-const SEEDS = Array.from({ length: 240 }, (_, i) => i);
+// 250 and 310 are the walks that speak about accountability in the last address (about one random walk in eighty does)
+const SEEDS = [...Array.from({ length: 240 }, (_, i) => i), 250, 310];
 let walks: Walk[] | undefined;
 const allWalks = () => (walks ??= SEEDS.map(seed => soundWalk(seed, 8, faceSetup(seed))));
 let shared: Walk[] | undefined;
