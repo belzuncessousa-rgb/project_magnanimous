@@ -18,6 +18,15 @@ turn: 2
 
 Kaval lays an attendance sheet and a list of vacancies side by side. The attendance sheet has a blank beside the day the regular teacher was away.
 
+⚙️ Competent and unaffiliated (author, 2 December 2026): the person Lara might want for Education whatever the parties ask. Slot `independent_education` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.independent_education`; the list for the run at 8.1 (`term-nomination`, beat `list`) offers the slot only when it is set. The lines carry the function only: this person had already dealt with the problem in front of her, and nobody praises them. A president who skipped this scene never met the person.
+⚙️ IDEAS for `independent_education` (suggestions for the author and ChatGPT, not decisions). (a) A district schools officer or head teacher, who answers for the Education total (`budget.education`, `initiative.basic_education`). (b) The physics student of 1.3 grown into a post (`grad_student`), if the timeline allows. (c) The rector of the university of Tekoku or someone from the Veldmoor academy (`term-project-site-second`, `diplomacy-veldmoor-academy`). Hesitation: Helena Kaval (`kaval`) holds the line against churches and parties in the curriculum (`curriculum_answer`); a successor without her standing may not.
+
+`[flag: met.independent_education = true]` A district schools officer has brought the sheets and waits beside the table.
+
+> **A district schools officer:** "The blank is the day the teacher was away, Madam President. Beside each vacancy I have put the date a replacement can really start, which is not the date on the request."
+
+Kaval takes the dates as they are given.
+
 > `[if: flag.grad_student == 'asked_stay' && flag.initiative.higher_ed]` **Helena Kaval:** "The physics student you asked to stay has a supervisor now. She takes the first-year section on Thursdays."
 
 > `[if: flag.grad_student == 'asked_stay' && !flag.initiative.higher_ed]` **Helena Kaval:** "The physics student you asked to stay is still here, on a grant that ends in June. She has stopped asking me what comes after it."
