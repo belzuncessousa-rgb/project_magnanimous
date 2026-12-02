@@ -130,6 +130,13 @@ export const nonOperatingCut = (): Route => ({ ...ignoreEverything(), budget: { 
 /** The quiet president who keeps what there is: the three stock departments on their increased totals from 2.3. */
 export const quietKeeps = (): Route => { const base = quiet(); return { ...base, budget: { first: { planning: 'regular', health: 'regular', education: 'regular' } } }; };
 
+/** The balanced president who envisions no great change (author, 30 November 2026): she keeps what there is from the
+ *  first signature, raises the departments that keep order at the last window, and sends what is spare at 7.1 to the
+ *  debt. No project, no reform, no loan. */
+export const balanced = (): Route => { const base = quietKeeps(); return { ...base, first: ['term-final-allocation'],
+  budget: { ...base.budget, final: { planning: 'regular', health: 'regular', education: 'regular', defense: 'regular', justice: 'regular', intelligence: 'regular', chief_of_staff: 'regular' } },
+  picks: { ...base.picks, 'term-final-allocation': [/open the final allocation/i], 'term-treasury-late': [/pay down what we owe/i] } }; };
+
 /** Federalism: the quiet line with the constitution's finance and authority settings written directly from 4.1 on,
  *  so that the lines differ in nothing else: no vote, no bargain, no answer of the benches. */
 export const federal = (finance: 'retention' | 'equalization' | 'current', authority: 'state' | 'federal' = 'federal'): Route => {

@@ -32,17 +32,22 @@ function door(): Expr {
  *   4.2  no bargain with Pryce about the Fund's board;
  *   4.3  the tax cut is not matched by a smaller state ("we carry the gap"), and the port authority is sold;
  *   5.1  the Fund's loan is renewed with its sale list, and the development bank is sold;
- *   6.x  the bills go unpaid and she declines to settle them;
+ *   6.3  the cash runs out and the first bills go unpaid (economy pass, December 2026: one turn before the visit);
  *   6.3  she signs the Vanguard's sheet in Marco's kitchen;
  *   7.1  the Fund's man comes for the next company. The hidden answer is there.
  */
-const engineered = (extra: Record<string, RegExp[]> = {}): Route => {
+export const engineered = (extra: Record<string, RegExp[]> = {}): Route => {
   const base = routes.market!();
   return {
     ...base,
     first: ['p2-fund-mission', ...(base.first ?? []), 'personal-marco-kitchen', 'term-record-review', 'term-treasury-late'],
     debt: { policy: 2, amount: 1000 },
-    budget: { first: { health: 'regular', education: 'regular', planning: 'high', justice: 'regular', defense: 'regular' }, final: { health: 'regular', education: 'regular', planning: 'high' } },
+    // economy pass, December 2026: the failure has to be measured now. With Justice and Defense raised as well (the
+    // route as first built) the unpaid bills reach the debt crisis at 6.3 (core/fiscal.ts): the orders are still signed
+    // at 7.1, but nothing recovers in the three turns left and she loses with a quarter of the vote. With the services
+    // and the works only, the bills are overdue when the Fund's man comes (36.0 at 7.1) and the meter stays under the
+    // lenders' limit: that president wins her second round on the Vanguard's ticket
+    budget: { first: { health: 'regular', education: 'regular', planning: 'high' }, final: { health: 'regular', education: 'regular', planning: 'high' } },
     picks: {
       ...base.picks,
       'term-debt': [/draw on the fund offer/i],
@@ -50,7 +55,8 @@ const engineered = (extra: Record<string, RegExp[]> = {}): Route => {
       'institution-tax-notice': [/district offices/i, /leave the state as it is/i, /sell the katanaí port authority/i],
       'term-midterm-allocation': [/what could the state sell/i, /sell the state development bank/i, /keep the balance/i],
       'term-debt-second': [/roll the fund's loan over/i, /renew it, without new money/i],
-      'fiscal-arrears-settlement': [/carry the balance forward/i],
+      // the bills first fall overdue at 7.1 now, so Fontes asks about them after the orders: the collected accounts pay them
+      'fiscal-arrears-settlement': [/use cleared cash/i],
       'personal-marco-kitchen': [/let you get on/i, /give me your pen/i],
       'term-treasury-late': [/ask him to wait/i],
       'term-emergency-orders': [/port authority/i, /development bank/i, /that is the order/i],
@@ -99,8 +105,10 @@ describe('Engineered crisis 1: the market that was made to fail, and the orders'
     expect(f).toMatchObject({ candidate: 'cv', nomination_approved: true, cv_terms: 'ministries', 'record.country': 'vanguard' });
     // what it leaves behind in the record: who owns and who pays were decided in opposite directions
     expect(f['record.incoherent']).toBe(true);
-    // measured on 2 December 2026: this route wins on the Vanguard's ticket
+    // measured on 2 December 2026: this route wins on the Vanguard's ticket (after the economy pass: in the second
+    // round, with 55%; the debt crisis is not part of it)
     expect(f.term_ending).toBe('reelected');
+    expect(f.crisis_debt_crisis).toBeUndefined();
     if (process.env.TRACE) console.log(`engineered, orders renewed, Vanguard ticket: ${f.term_ending}, Lara ${(100 * share(game)).toFixed(0)}%`);
   }, 120_000);
 

@@ -84,7 +84,9 @@ describe('a big state: the money passes through the Treasury', () => {
     // by 6.1 about a fifth more than the middle through the Treasury, and at 8.1 still clearly more, with an economy
     // that grew far less; against the market line about a quarter more at the end and half as much again at 6.1
     expect(state.turns['6.1']!.income).toBeGreaterThan(1.15 * middle.turns['6.1']!.income);
-    expect(state.turns['8.1']!.income).toBeGreaterThan(1.12 * middle.turns['8.1']!.income);
+    // (economy pass, December 2026: 1.12 before; measured 1.116 now, because the middle line's economy pulls further
+    // ahead of the state line's once borrowing gives no growth of its own)
+    expect(state.turns['8.1']!.income).toBeGreaterThan(1.1 * middle.turns['8.1']!.income);
     expect(state.turns['8.1']!.income).toBeGreaterThan(1.22 * market.turns['8.1']!.income);
     expect(state.turns['8.1']!.cost).toBeGreaterThan(1.2 * middle.turns['8.1']!.cost);
     // a player notices it: at 8.1 more than a hundred a turn comes in and goes out again on the state line
@@ -148,7 +150,7 @@ describe('a big state: how much the state really provides', () => {
     expect(provisionTerms()).toHaveLength(2);
   });
 
-  it('played: the state line that never goes to the port table strikes five turns later; one that ignores the churches meets no vigil', () => {
+  it('played: the state line that never goes to the port table strikes later; one that ignores the churches meets no vigil', () => {
     const skipPort = (route: Route): Route => ({ ...route, skip: [...(route.skip ?? []), 'region-ibicui-port-gate'] });
     const skipChurches = (route: Route): Route => ({ ...route, skip: [...(route.skip ?? []), 'party-fff-centre', 'party-tabernacle-visit', 'party-fff-donations', 'party-fff-baal', 'party-communion-therecio'] });
     const terms = provisionTerms(), weights = terms.map(t => t.weight);
@@ -162,8 +164,11 @@ describe('a big state: how much the state really provides', () => {
     if (process.env.TRACE) console.log('without the provision terms', before, '\nwith them', after);
     // as the rules stood: the strike at 4.3, the vigil at 7.2, whoever governs
     expect(before).toEqual({ statePort: '4.3', stateChurches: '7.2', middleChurches: '7.2', marketPort: '3.1' });
-    // the state line: the port holds through the whole of chapter 5; the halls never fill
-    expect(order(after.statePort)).toBeGreaterThanOrEqual(6.1);
+    // the state line: the port holds through chapter 4; the halls never fill. Economy pass, December 2026: it held to
+    // 6.1 while the Fund's loan gave growth by itself. The loan that pays for the railway now weighs on approval in
+    // Ibicui for its first year (the debt meter, core/fiscal.ts) and the meter passes its threshold at 5.1, by 0.2
+    expect(order(after.statePort)).toBeGreaterThanOrEqual(5.1);
+    expect(order(after.statePort)).toBeGreaterThan(order(before.statePort));
     expect(after.stateChurches).toBeUndefined();
     // the middle line provides half as much and gains less: the vigil comes later, not never
     expect(order(after.middleChurches)).toBeGreaterThan(order(before.middleChurches));

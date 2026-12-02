@@ -39,16 +39,21 @@ export function contractRate(state: GameState): number {
   return Math.max(0, D.interestRatePerTurn + surcharge - (f.clean_ledger_rate ? D.cleanLedgerDiscount : 0) - Number(f.debt_rate_relief ?? 0));
 }
 
-/** Points the meter carries for what the government did to its creditors: a downgrade, a repudiation, a suspension. */
+/** Points the meter carries for what the government did to its creditors: a downgrade, a repudiation, a suspension.
+ *  The worst of them counts, not their sum: a suspension already contains the downgrade. */
 function reputation(state: GameState): number {
   const f = state.flags, M = T.debt.meter;
-  return (f.debt_downgrade ? M.downgrade : 0) + (f.debt_repudiated ? M.repudiated : 0) + (f.debt_default ? M.suspended : 0);
+  return Math.max(f.debt_downgrade ? M.downgrade : 0, f.debt_repudiated ? M.repudiated : 0, f.debt_default ? M.suspended : 0);
 }
 
-/** The debt meter: interest on the debt and (weighted) on the overdue bills, as a share of a turn's receipts. */
+/** The debt meter: interest on the debt and (weighted) on the overdue bills, as a share of a turn's receipts. While
+ *  payments are suspended the debt itself is not being served: it stands at the share it took on inauguration day,
+ *  and what moves the meter is the suspension and the bills still unpaid at home. */
 export function debtBurden(state: GameState, extraDebt = 0): number {
-  const owed = (state.nation.debt ?? 0) + extraDebt + arrears(state) * T.debt.meter.arrearsWeight;
-  return owed * contractRate(state) / fiscalRevenue(state) + reputation(state) / 100;
+  const revenue = fiscalRevenue(state), rate = contractRate(state);
+  const overdue = arrears(state) * T.debt.meter.arrearsWeight * rate / revenue;
+  const debt = state.flags.debt_default ? inheritedBurden(state) : ((state.nation.debt ?? 0) + extraDebt) * rate / revenue;
+  return debt + overdue + reputation(state) / 100;
 }
 
 /** The share on inauguration day (written by createWorld; a save from before the meter gets the designed 11% on load). */

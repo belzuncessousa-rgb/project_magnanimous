@@ -12,7 +12,8 @@ import {
 } from '../../src/game/politics';
 import { advanceTermRecords, SEAT_SCHEDULES } from '../../src/game/term';
 import { exposure } from '../../src/game/election';
-import { formulaFC } from '../../src/core/turn';
+import { formulaFC, simulateTurn } from '../../src/core/turn';
+import { federalCol } from '../../src/core/fiscal';
 import { crisisPressure } from '../../src/core/crisis';
 
 // Permanent checks for the constitutional package (docs/story/arcs/mechanics-pec.md, "Review of merged proposal,
@@ -484,16 +485,37 @@ describe('Enacted clauses: money follows the rules', () => {
   it('a transfer safeguard or equalization stops it', () => {
     expect(drift({ seats: 'output' }, true)).toEqual({});
     expect(drift({ seats: 'population' }, true)).toEqual({});
-    // equalization: no drift, and the transfer states gain
-    expect(drift({ seats: 'output', finance: 'equalization' })).toEqual({ mognagna: 1, ibira: 1 });
+    // equalization: no drift from the schedule. What the transfer states gain is no longer an amount per chapter: it
+    // is the protected payments themselves, shared by how far each state stands below the national output per person
+    // (economy pass, December 2026; core/fiscal.ts federalCol, read by the living-conditions formula every turn)
+    expect(drift({ seats: 'output', finance: 'equalization' })).toEqual({});
+    const state = commence(passed({ seats: 'output', finance: 'equalization' }));
+    expect(federalCol(state, state.regions.mognagna!)).toBeGreaterThan(1.5);
+    expect(federalCol(state, state.regions.ibira!)).toBeGreaterThan(1.5);
+    for (const rich of ['tapira', 'ibicui', 'tekoku']) expect(federalCol(state, state.regions[rich]!)).toBe(0);
   });
 
-  it('retention takes from the transfer states every chapter, on top of a schedule', () => {
-    expect(drift({ seats: 'equal', finance: 'retention' })).toEqual({ mognagna: -1, ibira: -1 });
-    expect(drift({ seats: 'output', finance: 'retention' })).toEqual({ mognagna: -2, ibira: -2 });
+  it('retention moves public money from the poorer states to the richer ones, beside a schedule', () => {
+    // economy pass, December 2026: no amount per chapter. Each state keeps a share of the tax it yields and loses its
+    // per-head part of what the Union no longer shares out (core/fiscal.ts federalCol); the schedule's own drift stays
+    expect(drift({ seats: 'equal', finance: 'retention' })).toEqual({});
+    expect(drift({ seats: 'output', finance: 'retention' })).toEqual({ mognagna: -1, ibira: -1 });
+    const state = commence(passed({ seats: 'equal', finance: 'retention' }));
+    const col = (id: string) => federalCol(state, state.regions[id]!);
+    expect(col('tapira')).toBeGreaterThan(1);
+    expect(col('ibicui')).toBeGreaterThan(0.3);
+    expect(col('mognagna')).toBeLessThan(-0.6);
+    expect(col('ibira')).toBeLessThan(-0.6);
+    // nothing is created: weighted by population the gains and the losses cancel
+    const net = Object.values(state.regions).reduce((sum, r) => sum + federalCol(state, r) * r.population, 0);
+    expect(net).toBeCloseTo(0, 6);
+    // and the living-conditions formula reads it at the next turn end
+    const before = state.regions.ibira!.col;
+    simulateTurn(state);
+    expect(state.regions.ibira!.col).toBeLessThan(before - 0.6);
   });
 
-  it('retention costs the Treasury 2.0 a turn and equalization 1.0', () => {
+  it('retention costs the Treasury about 2.0 a turn and equalization about 1.0, as shares of the domestic tax', () => {
     const base = formulaFC(commence(passed({ seats: 'equal' })));
     expect(formulaFC(commence(passed({ seats: 'equal', finance: 'retention' }))) - base).toBeCloseTo(-2);
     expect(formulaFC(commence(passed({ seats: 'equal', finance: 'equalization' }))) - base).toBeCloseTo(-1);
