@@ -1038,5 +1038,113 @@
     "portrait": "nominee_fff_centres",
     "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
     "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in party-fff-endorsement (8.2); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "independent_intelligence",
+    "name": "A service analyst",
+    "short": "A service analyst",
+    "role": "Slot: the unaffiliated, competent person Lara meets for Intelligence",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "independent_intelligence",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in p2-intelligence-briefing (2.1); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "independent_health",
+    "name": "A district health officer",
+    "short": "A district health officer",
+    "role": "Slot: the unaffiliated, competent person Lara meets for Health",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "independent_health",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in institution-health-hours (3.2); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "celebrity_communications",
+    "name": "A festival headliner",
+    "short": "A festival headliner",
+    "role": "Slot: the famous non-political person who can be offered Communications",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "celebrity_communications",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in p2-festival (3.3); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "independent_defense",
+    "name": "A quartermaster",
+    "short": "A quartermaster",
+    "role": "Slot: the unaffiliated, competent person Lara meets for Defense",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "independent_defense",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in institution-defense-report (4.1); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "independent_education",
+    "name": "A district schools officer",
+    "short": "A district schools officer",
+    "role": "Slot: the unaffiliated, competent person Lara meets for Education",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "independent_education",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in institution-school-term (5.2); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "independent_planning",
+    "name": "A site engineer",
+    "short": "A site engineer",
+    "role": "Slot: the unaffiliated, competent person Lara meets for Planning and Development",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "independent_planning",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in term-project-site-second (6.1); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "independent_justice",
+    "name": "A federal prosecutor",
+    "short": "A federal prosecutor",
+    "role": "Slot: the unaffiliated, competent person Lara meets for Justice, Interior and Labour",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "independent_justice",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in term-case-lists (7.2); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "late_face_1",
+    "name": "A jurist in the hall",
+    "short": "A jurist in the hall",
+    "role": "Slot: the first late face, met after the list is announced; a candidate for Justice, Interior and Labour",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "late_face_1",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in term-final-address (8.2), close; the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+  },
+  {
+    "id": "late_face_2",
+    "name": "A defence specialist in the hall",
+    "short": "A defence specialist in the hall",
+    "role": "Slot: the second late face, met after the list is announced; a candidate for Defense",
+    "group": "placeholder",
+    "party": null,
+    "base": "capital",
+    "portrait": "late_face_2",
+    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
+    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in term-final-address (8.2), close; the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
   }
 ]
