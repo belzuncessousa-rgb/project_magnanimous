@@ -74,6 +74,17 @@ async function run(routeName, options) {
   const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
   const knownSpeaker = name => { const n = norm(name); return actorNames().some(a => a.id === n || norm(a.name) === n || (a.aliases ?? []).includes(n) || norm(a.name).split('_').includes(n)); };
   const backgrounds = new Set(), portraits = new Set();
+  // the route's patterns were written against the frozen labels (tests/fixtures/labels.json): read each button as the
+  // tests read it, so a reworded label does not change what the walk picks
+  const frozen = await (await fetch('/tests/fixtures/labels.json')).json();
+  const asFrozen = {};
+  for (const scene of content.scenes) for (const beat of scene.beats) {
+    let n = 0;
+    for (const step of beat.steps) if (step.type === 'choices') {
+      const labels = frozen[`${scene.id}/${beat.id}/${n++}`];
+      if (labels && labels.length === step.choices.length) step.choices.forEach((c, i) => { (asFrozen[scene.id] ??= {})[c.label.replace(/\*/g, '')] = labels[i]; });
+    }
+  }
 
   const cutToCeiling = choices => {
     for (const id of ['planning', 'defense', 'intelligence', 'chief_of_staff']) {
@@ -253,7 +264,7 @@ async function run(routeName, options) {
         }
         if (options.some(b => b.classList.contains('locked'))) issue('choices', 'locked option shown', id);
         if (!enabled.length) { issue('choices', 'no option can be taken', id); options[0].disabled = false; options[0].click(); continue; }
-        const text = b => q('.label', b).textContent;
+        const text = b => { const shown = q('.label', b).textContent; return asFrozen[id]?.[shown] ?? shown; };
         let chosen;
         for (let i = 0; i < prefs.length && !chosen; i++) {
           chosen = enabled.find(b => prefs[i].test(text(b)));

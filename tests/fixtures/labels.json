@@ -1,0 +1,3367 @@
+{
+ "diplomacy-arenza-charter/opening/0": [
+  "\"Submit the charter to the Senate.\"",
+  "\"Keep our work under the bilateral commission.\""
+ ],
+ "diplomacy-arenza-charter/ratification/0": [
+  "\"Register our instrument with the embassy.\"",
+  "\"Keep the instrument here for now.\""
+ ],
+ "diplomacy-arenza-charter/senate-return/0": [
+  "\"Send the Senate's return to Arenza.\""
+ ],
+ "diplomacy-arenza-delegation/leiva/0": [
+  "\"Keep the commission. The charter can wait for another year.\"",
+  "\"Widen the quota. Send the charter to your legislature.\"",
+  "\"Then we'll build with Vassel, the two of us.\"",
+  "\"If the charter is dead, say so. We will not pretend.\""
+ ],
+ "diplomacy-arenza-delegation/opening/0": [
+  "\"Send official greetings and keep the commission papers separate.\"",
+  "\"Ask for a proposal on customs waiting times.\"",
+  "\"Keep the current instructions and wait for their next invitation.\""
+ ],
+ "diplomacy-financing-request/lenders/0": [
+  "\"Ask Pryce for the Federation's terms.\"",
+  "\"Ask Pryce for the Federation's terms.\"",
+  "\"Ask Pryce for the Federation's terms.\"",
+  "\"Ask Pryce for the Federation's terms.\"",
+  "\"Ask Pryce for the Federation's terms.\"",
+  "\"Ask Pryce for the Federation's terms.\"",
+  "\"Ask Sadrah for Zharan's terms.\"",
+  "\"Ask Sadrah for Zharan's terms.\"",
+  "\"Ask Sadrah for Zharan's terms.\"",
+  "\"Ask Sadrah for Zharan's terms.\"",
+  "\"Ask Sadrah for Zharan's terms.\"",
+  "\"Ask Sadrah for Zharan's terms.\"",
+  "\"Return to the financing schedule.\"",
+  "\"Let Treasury follow up on the requests.\""
+ ],
+ "diplomacy-financing-request/opening/0": [
+  "\"Ask for a complete offer.\"",
+  "\"Work from the domestic estimate.\"",
+  "\"Hold the financing decision and this round's award.\""
+ ],
+ "diplomacy-financing-return/opening/0": [
+  "\"Ask for a smaller foreign quote and hold this round's award.\"",
+  "\"Send the domestic estimate to the award review.\"",
+  "\"Close the financing request and reserve the capital.\"",
+  "\"Send the equipment-only offer to the first rail award.\""
+ ],
+ "diplomacy-mondrath-note/courtesy/0": [
+  "\"Leave it with the others.\"",
+  "\"Answer it. A page, in their style.\""
+ ],
+ "diplomacy-mondrath-note/talks/0": [
+  "\"Accept their date.\"",
+  "\"Thank them, and ask for an earlier date in Katanaí.\""
+ ],
+ "diplomacy-mondrath-note/tension/0": [
+  "\"A quiet assurance: Tekoku is Kunasai's, and so is its welfare.\"",
+  "\"A public rebuke. Tekoku needs no kinsman's concern.\"",
+  "\"Offer them a modest trade protocol through Ibicuí.\""
+ ],
+ "diplomacy-strait-port/opening/0": [
+  "\"Ask them to hold the existing charge pending a joint review.\"",
+  "\"Ask the port authority to verify alternative capacity.\"",
+  "\"Leave the current arrangements in force.\""
+ ],
+ "diplomacy-strawberry-reply/opening/0": [
+  "\"Circulate the matching pilot text for legislative approval.\"",
+  "\"Send the original pilot for legislative approval.\"",
+  "\"Go back on reciprocity before circulating any text.\"",
+  "\"Send the exchanges and training text to the education ministries.\"",
+  "\"Close these talks.\""
+ ],
+ "diplomacy-strawberry-terms/agenda/0": [
+  "\"Submit the twelve-month pilot for review as offered.\"",
+  "\"Ask for a six-month phase-in, reciprocal access and a review at month nine.\"",
+  "\"Ask for a separate university and training agreement.\"",
+  "\"Decline the pilot.\""
+ ],
+ "diplomacy-strawberry-terms/move/0": [
+  "\"I won't bid against a foreign treasury, Martin. Go with my good wishes.\"",
+  "\"A smaller package: research posts at the university, paid for by the Treasury, if the office stays.\"",
+  "\"Match it. A building, the tax holiday, and the places at the university.\""
+ ],
+ "diplomacy-tarev-border/opening/0": [
+  "\"We hold our line. The crossings are theirs to reopen.\"",
+  "\"Accept Zharan's good offices.\"",
+  "\"Ask Arenza and Vassel for a joint statement on the river.\""
+ ],
+ "diplomacy-vassel-accession/opening/0": [
+  "\"Give Kunasai's consent with the port safeguard.\"",
+  "\"Ask for a separate service agreement on those calls.\"",
+  "\"Leave Vassel's application open.\""
+ ],
+ "diplomacy-vassel-terms/opening/0": [
+  "\"Ask for a separate service agreement covering those calls.\"",
+  "\"Share the timetable and keep the agreements as they stand.\""
+ ],
+ "diplomacy-veldmoor-academy/close/0": [
+  "Leave for the airport"
+ ],
+ "diplomacy-veldmoor-academy/decide/0": [
+  "\"We accept the places for our researchers.\"",
+  "\"We accept the academy, with your publishing and environmental rules.\"",
+  "\"The council's doubt is fair. I will have that decision looked at again.\"",
+  "\"Kunasai's universities will set their own rules. Thank the Academy for us.\""
+ ],
+ "fiscal-accounts/opening/0": [
+  "\"Prepare a public reply with dates we can substantiate.\"",
+  "\"Give me a timetable for the orders already authorized.\"",
+  "\"Keep the present agenda.\""
+ ],
+ "fiscal-arrears-settlement/opening/0": [
+  "\"Use cleared cash to settle the overdue balance.\"",
+  "\"Carry the balance forward and give the incoming office the ledger.\""
+ ],
+ "fiscal-bank-reply/opening/0": [
+  "\"Keep the current schedule and bring me the next balance.\"",
+  "\"Ask counsel to go over the written terms and the next deadline.\"",
+  "\"Sign the one-instalment deferral.\""
+ ],
+ "fiscal-payment-date/opening/0": [
+  "\"Keep the current payment instructions in place.\"",
+  "\"Set a principal payment for each remaining turn.\"",
+  "\"Ask the Fund which revised dates it could consider.\"",
+  "\"Prepare a funding correction for the Senate.\""
+ ],
+ "fiscal-relief-order/opening/0": [
+  "\"Fund the additional food run.\"",
+  "\"Fund the food run and the seed order.\"",
+  "\"Keep the existing deliveries and return these requests to the budget list.\""
+ ],
+ "fiscal-relief-review/opening/0": [
+  "\"Bring me a funded recommendation for the unmet districts.\"",
+  "\"Bring the additional routes to the next budget review.\"",
+  "\"Keep the current authority and review after the next assessment.\""
+ ],
+ "fiscal-revised-estimate/opening/0": [
+  "\"Protect the schedule of existing obligations.\"",
+  "\"Find a lawful transfer for the pending capital priority.\"",
+  "\"Keep the available balance in reserve.\""
+ ],
+ "fiscal-senate-correction/appropriation/0": [
+  "\"Pay the verified district reimbursements.\"",
+  "\"Leave the authorization open until Treasury can pay.\""
+ ],
+ "fiscal-senate-correction/opening/0": [
+  "\"Submit the reimbursement correction to the Senate.\"",
+  "\"Keep the reserve and acknowledge the overdue balance.\""
+ ],
+ "fiscal-senate-correction/vote-return/0": [
+  "\"File the vote and keep the balance outstanding.\""
+ ],
+ "institution-accountant/opening/0": [
+  "\"Ask the protection office to contact her and refer the records.\"",
+  "\"Ask the ministry auditors to check the two references.\"",
+  "\"Acknowledge receipt and take no further executive action.\""
+ ],
+ "institution-archive-reply/opening/0": [
+  "\"Ask the registry to include the offices and reference number in each reply.\"",
+  "\"Leave the correspondence with the registry.\"",
+  "\"Read the legal study's recommendation on the military registers.\""
+ ],
+ "institution-archive-reply/registers/0": [
+  "\"Direct the registrar to open the two cleared registers.\"",
+  "\"Leave the registers under their current rules.\""
+ ],
+ "institution-archive-search/opening/0": [
+  "\"Authorize the registry to request the search.\"",
+  "\"Keep the petition with the current registry procedure.\""
+ ],
+ "institution-defense-report/guard/0": [
+  "\"Keep the current arrangement. Tell Kesht's office what you saw.\"",
+  "\"Reinforce the detail.\""
+ ],
+ "institution-defense-report/officers/0": [
+  "\"Thank you, Aldric. Keep me informed.\"",
+  "\"Tell the chiefs their line is restored at the next allocation.\"",
+  "\"Invite the chiefs to lunch. I'll listen to them myself.\"",
+  "\"The budget stands. Officers do not ask the Republic who speaks for them.\""
+ ],
+ "institution-defense-report/opening/0": [
+  "\"Give me the confirmed deliveries and the repairs still outstanding.\"",
+  "\"Ask the Institute to confirm a host and instructors.\"",
+  "\"Keep the current orders and report any confirmed change.\""
+ ],
+ "institution-health-hours/opening/0": [
+  "\"Give patients the confirmed hours and addresses.\"",
+  "\"Bring me a costed option for the people who are still waiting.\"",
+  "\"Report the next confirmed change.\""
+ ],
+ "institution-justice-referrals/opening/0": [
+  "\"Ask the registry to give every complainant a receipt with a contact office.\"",
+  "\"Show me which files the current offices can review this month.\"",
+  "\"Keep the current instructions.\""
+ ],
+ "institution-kesht-referral/avros-file/0": [
+  "\"Leave it in your safe. I don't want to know what is in it.\"",
+  "\"Give it to me.\"",
+  "\"Destroy the note, and stop listening to senators.\""
+ ],
+ "institution-kesht-referral/opening/0": [
+  "\"Ask Justice to review the material it can receive.\"",
+  "\"Record what's missing and keep the request open.\"",
+  "\"Close the executive review.\""
+ ],
+ "institution-kesht-referral/port-director/0": [
+  "\"The director stays. Nothing has been shown against him.\"",
+  "\"Move him, quietly, to a post without containers.\""
+ ],
+ "institution-mertens-petition/opening/0": [
+  "\"Send the ministries' reply to the public register.\"",
+  "\"Put the named contacts in the districts' hands.\"",
+  "\"Keep the reply on file with the petition.\""
+ ],
+ "institution-registrar/authorized/0": [
+  "\"Give the receiving office the Senate's order.\""
+ ],
+ "institution-registrar/opening/0": [
+  "\"Request a certified copy and give the accountant the status.\"",
+  "\"File the registrar's reply and keep the record open.\"",
+  "\"Read counsel's ruling on the proposed notice to Senator Avros.\""
+ ],
+ "institution-registrar/permission-return/0": [
+  "\"File the ruling with the referral.\""
+ ],
+ "institution-registrar/protection/0": [
+  "\"Ask the Senate to authorize that notice.\"",
+  "\"Keep the documents under seal and continue the ordinary records request.\"",
+  "\"Give the press the procedural status. Keep the documents under seal.\""
+ ],
+ "institution-school-term/cut/0": [
+  "\"Restore a minimum at the next allocation. You have my word.\"",
+  "\"Keep the budget as it is.\""
+ ],
+ "institution-school-term/opening/0": [
+  "\"Ask the districts for a costed staffing schedule.\"",
+  "\"Find out which research placements have a supervisor.\"",
+  "\"Report the confirmed dates through the schools.\""
+ ],
+ "institution-tax-notice/gap/0": [
+  "\"Cut procurement and payroll. A smaller state for the rest of the term.\"",
+  "\"Leave the state as it is. We carry the gap.\""
+ ],
+ "institution-tax-notice/opening/0": [
+  "\"Give district offices the same instructions.\"",
+  "\"Cost some help for people having trouble filing.\"",
+  "\"Bring the first cleared receipts to the budget review.\"",
+  "Go up to the Minister's office"
+ ],
+ "institution-tax-notice/order-book/0": [
+  "\"They'll invest when the customers are there. The schedule stands and so do I.\"",
+  "\"A five-year rule: no new taxes on investment. In writing.\"",
+  "\"Where they won't invest, the development bank will lend.\""
+ ],
+ "institution-tax-notice/sale/0": [
+  "\"Sell the Katanaí port authority.\"",
+  "\"Sell the national power utility.\"",
+  "\"Sell the state development bank.\"",
+  "\"Sell nothing. The state keeps what it owns.\""
+ ],
+ "institution-tobacco-bill/opening/0": [
+  "\"Ask the benches what support this draft has.\"",
+  "\"Cost a longer transition before we seek support.\"",
+  "\"Leave the bill here.\""
+ ],
+ "institution-tobacco-vote/desk-restricted/0": [
+  "\"Send the approved text for commencement.\""
+ ],
+ "institution-tobacco-vote/desk/0": [
+  "\"Send the approved text for commencement.\"",
+  "\"Return the levy. Leave the advertising restrictions in the bill.\""
+ ],
+ "institution-tobacco-vote/opening/0": [
+  "\"Submit the text to the Senate.\"",
+  "\"Keep the current rules in force.\""
+ ],
+ "p1-avros-bench/corvel/0": [
+  "\"I'll tell all of it, if it comes to that.\"",
+  "\"Nobody is telling any story, Pelan.\"",
+  "\"If you're in those contracts, Pelan, get out before Renata gets in.\""
+ ],
+ "p1-avros-bench/decision/0": [
+  "\"The amendments come back, but every one is published.\"",
+  "\"They come back. Quietly. Tell the deputies it was my decision.\"",
+  "\"No amendments this year. The money goes to the great project.\"",
+  "\"Ask me again after the budget.\""
+ ],
+ "p1-avros-bench/lessa/0": [
+  "\"What does the bench think of it?\"",
+  "\"Will the bench hold, whatever I decide?\""
+ ],
+ "p1-avros-bench/questions/0": [
+  "\"How much money are we talking about?\"",
+  "\"Do the other parties get them too?\"",
+  "\"I've heard some of that money never reaches the bridge.\"",
+  "\"What do you want from me?\""
+ ],
+ "p1-blue-room/cartels/0": [
+  "\"Watch them closely, without announcing it.\"",
+  "\"Watch them, and make it public that we are.\"",
+  "\"Not now. We have other priorities in the first month.\"",
+  "\"Reduce the pressure for now. I don't want a confrontation in the first month.\""
+ ],
+ "p1-blue-room/close/0": [
+  "Leave the Blue Room"
+ ],
+ "p1-blue-room/economy-q/0": [
+  "\"Alexander, why has growth stalled?\"",
+  "\"Which regions produce what?\"",
+  "\"Tobias, what are the three projects?\"",
+  "\"Thank you both. Let's continue.\""
+ ],
+ "p1-blue-room/exterior-q/0": [
+  "\"Why do both ambassadors want to see me so soon?\"",
+  "\"Why is Arenza cool with us?\"",
+  "\"Thank you, Celeste.\""
+ ],
+ "p1-blue-room/opening/0": [
+  "\"Go ahead, Livia.\"",
+  "\"Before we start: thank you all for being here. We have a lot to do.\"",
+  "\"How long will this take?\""
+ ],
+ "p1-blue-room/social-q/0": [
+  "\"Owin, how many families depend on the transfers?\"",
+  "\"Helena, how many graduates are we losing?\"",
+  "\"Owin, how serious is the dry season?\"",
+  "\"Thank you. Next.\""
+ ],
+ "p1-blue-room/state-q/0": [
+  "\"Renata, how strong are the cartels?\"",
+  "\"General, what is the Jaguar Guard, exactly?\"",
+  "\"Darian, why private?\"",
+  "\"Understood. Let's continue.\""
+ ],
+ "p1-defense-jaguars/border/0": [
+  "\"Put it in the request. We'll look at it in March.\"",
+  "\"Ask Kesht what the cartels know about our patrols.\"",
+  "\"New boats alone won't solve Ibira.\""
+ ],
+ "p1-defense-jaguars/decision/0": [
+  "\"Disband them. A republic doesn't need an imperial guard.\"",
+  "\"Keep the Guard, but drop the ceremonial armour and halberds.\"",
+  "\"Keep them as they are. I'll tell Fontes.\""
+ ],
+ "p1-defense-jaguars/files/0": [
+  "\"I understand, General.\"",
+  "\"Nobody is opening anything this year.\"",
+  "\"Then I hope your reasons are good. I'll have mine.\""
+ ],
+ "p1-defense-jaguars/questions/0": [
+  "\"How many attempts have there been?\"",
+  "\"Couldn't the federal police do the same job?\"",
+  "\"Let's talk about what to do with them.\""
+ ],
+ "p1-education-briefing/class/0": [
+  "\"Stay if you can. I can't promise better salaries yet, but this country needs you.\"",
+  "\"If you go, learn everything you can, and then come back. We'll try to be ready for you.\"",
+  "\"Some of you will leave. My first duty is to the children who never got as far as this room.\""
+ ],
+ "p1-education-briefing/close/0": [
+  "Leave for the airport"
+ ],
+ "p1-education-briefing/questions/0": [
+  "\"What does Strawberry want from us?\"",
+  "\"What does this have to do with the minerals in Ibira?\"",
+  "\"Is there a way to do both programmes?\"",
+  "\"Thank you, Helena.\""
+ ],
+ "p1-education-briefing/son/0": [
+  "Ask about her family",
+  "Keep to work",
+  "Tell her about your mother"
+ ],
+ "p1-first-night/amanda-day/0": [
+  "\"Send the unreasonable ones to Caio.\"",
+  "\"You don't have to handle everything yourself.\"",
+  "\"We'll work it out.\""
+ ],
+ "p1-first-night/arrival/0": [
+  "Look around upstairs.",
+  "Look out over the garden.",
+  "Go downstairs."
+ ],
+ "p1-first-night/close/0": [
+  "Turn off the light."
+ ],
+ "p1-first-night/departure/0": [
+  "\"Thank you for today, Amanda.\"",
+  "\"Go on. I'll see you tomorrow.\""
+ ],
+ "p1-first-night/evening/0": [
+  "\"How did the speech go, from where you were standing?\"",
+  "\"Is there a list of port nominees yet?\"",
+  "\"Are we expecting the OPP’s port candidates?\"",
+  "\"Has Odel said anything about the port?\"",
+  "\"Have they asked for another meeting about the port?\"",
+  "\"How has your first day been?\"",
+  "\"We can talk about work tomorrow.\""
+ ],
+ "p1-first-night/family-goodnight/0": [
+  "\"I'll try to visit when I can.\"",
+  "\"I'll come and see you before the budget.\"",
+  "\"Give everyone my love. Good night.\"",
+  "\"Good night, Mum.\""
+ ],
+ "p1-first-night/family-neighbourhood/0": [
+  "\"I'll ask Planning for an update on the works.\"",
+  "\"We'll be reviewing the whole programme soon.\"",
+  "\"I can't promise anything about it yet.\""
+ ],
+ "p1-first-night/late-evening/0": [
+  "Read the briefing for tomorrow.",
+  "Look through the photographs on your phone.",
+  "Sit by the window for a while.",
+  "Go to bed."
+ ],
+ "p1-first-night/memory/0": [
+  "\"You got the job, though.\"",
+  "\"And I had to wait in the corridor in my shirt.\"",
+  "\"That was a long time ago.\""
+ ],
+ "p1-first-night/port-accepted/0": [
+  "\"Yes. We can still make sure the appointments are sound.\"",
+  "\"I needed the OPP's cooperation.\"",
+  "\"I'll make sure they meet the standard I promised today.\"",
+  "\"We can deal with that tomorrow.\""
+ ],
+ "p1-first-night/port-compromise/0": [
+  "\"Thank you. I'd like to see who they're proposing.\"",
+  "\"Let Livia deal with it for now.\""
+ ],
+ "p1-first-night/port-refused/0": [
+  "\"He'll get over it.\"",
+  "\"We need to find another way to work with him.\"",
+  "\"I made a commitment about appointments today.\""
+ ],
+ "p1-first-night/sitting-room/0": [
+  "\"After today, I could eat both of them.\"",
+  "\"You know we have a kitchen staff now, right?\"",
+  "\"I'm not hungry, but sit with me for a while.\""
+ ],
+ "p1-first-night/speech-reaction/0": [
+  "\"Did anyone mention my commitments?\"",
+  "\"I wanted to leave myself some room to manoeuvre.\"",
+  "\"I'm glad so many people came.\"",
+  "\"Well, we'll see what people say tomorrow.\""
+ ],
+ "p1-first-night/telephone/0": [
+  "\"I wish you could all have been here.\"",
+  "\"You should come and see the house sometime.\"",
+  "\"How was everything at home?\""
+ ],
+ "p1-great-project/opening/0": [
+  "\"Develop the rare earths in Ibira.\"",
+  "\"Develop the national railway.\"",
+  "\"Finish the housing and sanitation works.\"",
+  "\"Leave the capital uncommitted.\""
+ ],
+ "p1-health-briefing/dry-season/0": [
+  "\"Nobody in Mognagna will go hungry while I'm in office.\"",
+  "\"We're preparing for the dry season, and we'll be honest about what it costs.\"",
+  "\"I came to listen today. Decisions will come with the budget.\""
+ ],
+ "p1-health-briefing/office-q/0": [
+  "\"How much do the transfers cost compared to the hospitals?\"",
+  "\"Which regions need hospitals most?\"",
+  "\"What would you do, if it were only up to you?\"",
+  "\"Thank you. What else should I know?\""
+ ],
+ "p1-health-briefing/opening/0": [
+  "Stop and talk to her",
+  "Ask Dara what people here usually ask about",
+  "Keep walking with Dara"
+ ],
+ "p1-health-briefing/tobacco/0": [
+  "\"Tell Deputy Sollis I'll read her bill.\"",
+  "\"Not this year. I can't take on the Trembolos now.\"",
+  "\"Keep watching these numbers and bring them back to me.\""
+ ],
+ "p1-inauguration/balcony/0": [
+  "\"My fellow Kunasaians…\"",
+  "\"Faithful people of Kunasai…\"",
+  "\"Sisters and brothers…\"",
+  "\"Dear people of Kunasai!\""
+ ],
+ "p1-inauguration/doors/0": [
+  "Nod for them to open the doors"
+ ],
+ "p1-inauguration/faith/0": [
+  "\"We will improve the lives of every Kunasaian, everywhere.\"",
+  "\"We will turn our nation into a powerhouse.\"",
+  "\"We will bring real change for the true powerhouse of this country: the people!\"",
+  "\"Public appointments will be made on merit.\""
+ ],
+ "p1-inauguration/finish/0": [
+  "Look out over the square one last time"
+ ],
+ "p1-inauguration/hub/0": [
+  "\"Let me speak first of work\"",
+  "\"Let me speak of power\"",
+  "\"We must also discuss Kunasai's place in the world\"",
+  "\"And let us not forget the people\"",
+  "\"In such times of global upheaval, we must discuss how we stand as a country\"",
+  "\"Thank you for entrusting me with this noble mission\""
+ ],
+ "p1-inauguration/long-road/0": [
+  "\"But regardless of political affiliation, I will make sure Kunasai is better for everyone.\"",
+  "\"And the support I was given by the people, I will give back to the people.\"",
+  "\"But a long road still lies ahead of us on this journey.\""
+ ],
+ "p1-inauguration/mertens/0": [
+  "Such are the ways of democracy",
+  "Soon, you will no longer need them",
+  "The OPP is a reliable partner, if nothing else"
+ ],
+ "p1-inauguration/opening/0": [
+  "You are still in this for them",
+  "All that sweat and tears has finally paid off",
+  "Now, the nation must come first"
+ ],
+ "p1-inauguration/topic-econ/0": [
+  "\"The wealth of this land has flowed upward for too long — and we are going to turn that current around.\"",
+  "\"Prosperity cannot be summoned by decree — so we will unbind the hands that build.\"",
+  "\"I will not promise you a new economy. I will promise you an honest one.\""
+ ],
+ "p1-inauguration/topic-force/0": [
+  "\"We will not be caught defenseless.\"",
+  "\"I have seen what becomes of a republic that falls in love with its own armies.\"",
+  "\"We will carry a steady hand — neither rattling the sword nor casting it aside.\""
+ ],
+ "p1-inauguration/topic-iden/0": [
+  "\"We are not an island, and I will not govern as though we were.\"",
+  "\"Our soil is our own, and our future is ours alone to write.\"",
+  "\"We need be neither a fortress nor a marketplace.\""
+ ],
+ "p1-inauguration/topic-struct/0": [
+  "\"Where the state has been a stranger to you, it will become a protector.\"",
+  "\"I would sooner govern small and honest than vast and feared.\"",
+  "\"Power is a tool, never a throne.\""
+ ],
+ "p1-inauguration/topic-welf/0": [
+  "\"No child in this country will learn hunger before they learn to read.\"",
+  "\"A compassion that outruns the treasury becomes a cruelty by the next season.\"",
+  "\"Ask, every year: are the least among us better off than we found them?\""
+ ],
+ "p1-justice-briefing/anteroom/0": [
+  "\"I'll receive her myself.\"",
+  "\"Receive them yourself, Renata. Tell them I'll write to them.\"",
+  "\"Not now. Thank them and ask them to be patient.\""
+ ],
+ "p1-justice-briefing/close/0": [
+  "Thank Salgado and leave"
+ ],
+ "p1-justice-briefing/delmar/0": [
+  "\"I know they are closed, and I know why.\"",
+  "\"I can't promise you anything yet, and I won't pretend otherwise.\"",
+  "\"Give me time. Not forever, but time.\""
+ ],
+ "p1-justice-briefing/envelope/0": [
+  "\"Open it.\"",
+  "\"Keep it closed until the budget has passed.\"",
+  "\"Give it to me.\""
+ ],
+ "p1-justice-briefing/questions/0": [
+  "\"Which would you choose if you could fund only one?\"",
+  "\"How likely are strikes without the labour agreement?\"",
+  "\"Why only one area for the courts?\"",
+  "\"And the envelope?\""
+ ],
+ "p1-lessa-visit/capital-party/0": [
+  "\"Would the party support a proposal its own members oppose?\"",
+  "\"Fair enough.\""
+ ],
+ "p1-lessa-visit/close/0": [
+  "Return to work."
+ ],
+ "p1-lessa-visit/distribution/0": [
+  "\"Would you accept a compromise combining those approaches?\"",
+  "\"Understood.\""
+ ],
+ "p1-lessa-visit/livia/0": [
+  "\"Tell him exactly what we discussed.\"",
+  "\"Let him know we haven't committed to a text.\"",
+  "\"I want to speak to him myself.\"",
+  "\"Keep this meeting within the office for now.\""
+ ],
+ "p1-lessa-visit/publicity/0": [
+  "\"You may accurately describe what I've told you.\"",
+  "\"Say that we've discussed representation. Leave my position private for now.\""
+ ],
+ "p1-lessa-visit/questions/0": [
+  "\"What distribution are you proposing?\"",
+  "\"How would the smaller states retain a meaningful voice?\"",
+  "\"Who supports the proposal?\"",
+  "\"How would this affect your own party?\"",
+  "\"Could we address the problem through decentralization instead?\"",
+  "\"What do you need from the government today?\""
+ ],
+ "p1-lessa-visit/small-states/0": [
+  "\"Would you consider safeguards for federal transfers?\"",
+  "\"I see the difficulty.\""
+ ],
+ "p1-lessa-visit/stance/0": [
+  "\"I'm open to changing the distribution of Senate seats.\"",
+  "\"I'm concerned about weakening the smaller states.\"",
+  "\"Explore decentralization before changing Senate representation.\"",
+  "\"The government has other priorities. I don't intend to pursue this now.\""
+ ],
+ "p1-panorama/close/0": [
+  "Return to your office."
+ ],
+ "p1-panorama/opening/0": [
+  "\"Please.\"",
+  "\"No, thank you.\""
+ ],
+ "p1-panorama/overview/0": [
+  "\"Who would you approach first?\"",
+  "\"What if our own coalition disagrees?\"",
+  "\"Let's go through the parties.\""
+ ],
+ "p1-panorama/parties/0": [
+  "\"How united is the Popular Movement?\"",
+  "\"Tell me about your party, Caio.\"",
+  "\"The Capital Party.\"",
+  "\"The National Front.\"",
+  "\"Faith and Family.\"",
+  "\"The Civic Alliance.\"",
+  "\"The Communist Vanguard.\"",
+  "\"What about the independents and the states?\"",
+  "\"That's enough for now.\""
+ ],
+ "p1-panorama/port-accept/0": [
+  "\"Make sure the candidates meet the requirements.\"",
+  "\"Keep me informed.\""
+ ],
+ "p1-panorama/port-decision/0": [
+  "\"Let the OPP nominate all forty officials and the director.\"",
+  "\"Keep the director independent. Consider the other nominees on merit.\"",
+  "\"No political appointments at the port.\"",
+  "\"No agreement until we've negotiated the budget.\""
+ ],
+ "p1-panorama/port-hub/0": [
+  "\"Why does Odel want the port?\"",
+  "\"Do we know who would get these jobs?\"",
+  "\"What would we get in return?\"",
+  "\"The last government fell over this port.\"",
+  "\"I promised appointments would be made on merit.\"",
+  "\"Is this the first of many requests?\"",
+  "\"I'm ready to decide.\""
+ ],
+ "p1-panorama/port-jobs/0": [
+  "\"And if they aren't qualified?\"",
+  "\"At least someone has been preparing for our government.\"",
+  "Look through the list in silence.",
+  "\"All right. Let's move on.\""
+ ],
+ "p1-panorama/port-pledge/0": [
+  "\"I want any appointments to stand up to scrutiny.\"",
+  "\"I'll take that into account.\""
+ ],
+ "p1-panorama/port-refuse/0": [
+  "\"I'll consider your proposals. Just not this one.\"",
+  "\"I don't intend to trade public offices for votes.\"",
+  "\"We'll discuss that another time.\""
+ ],
+ "p1-panorama/port-return/0": [
+  "\"Can you guarantee their support?\"",
+  "\"I'd rather have the agreement in writing.\"",
+  "\"Understood.\""
+ ],
+ "p1-panorama/q-ca/0": [
+  "\"What does he mean by qualified?\"",
+  "\"I see.\""
+ ],
+ "p1-panorama/q-cp/0": [
+  "\"Could we work with Belzens?\"",
+  "\"Will the scandal still affect them?\"",
+  "\"Let's move on.\""
+ ],
+ "p1-panorama/q-cv/0": [
+  "\"What would they consider substantial?\"",
+  "\"Let's continue.\""
+ ],
+ "p1-panorama/q-fff/0": [
+  "\"Who should we speak to?\"",
+  "\"Thank you.\""
+ ],
+ "p1-panorama/q-ind/0": [
+  "\"Has anyone proposed changing how seats are shared?\"",
+  "\"We'll come back to that later.\""
+ ],
+ "p1-panorama/q-nf/0": [
+  "\"Is there much difference between Solano and his senators?\"",
+  "\"Understood.\""
+ ],
+ "p1-panorama/q-opp/0": [
+  "\"Are there matters on which your party won't compromise?\"",
+  "\"Does an agreement on one bill help us with the next?\"",
+  "\"I understand.\""
+ ],
+ "p1-panorama/q-pm/0": [
+  "\"Will Pelan support the government's programme?\"",
+  "\"I'll speak to Pelan myself.\"",
+  "\"All right.\""
+ ],
+ "p1-planning-briefing/close/0": [
+  "\"I'll decide at the end of the month.\"",
+  "\"Which one would you choose, Tobias?\""
+ ],
+ "p1-planning-briefing/models/0": [
+  "The rare earths of Ibira",
+  "The national railway",
+  "The sanitation works",
+  "\"Thank you, Tobias. I've seen all three.\""
+ ],
+ "p1-planning-briefing/railway-q/0": [
+  "\"Who benefits most?\"",
+  "\"What about jobs?\"",
+  "\"Who could build it?\"",
+  "\"Back to the other projects.\""
+ ],
+ "p1-planning-briefing/rare-earths-q/0": [
+  "\"Who would own the mine?\"",
+  "\"Can it be done without damaging the rivers?\"",
+  "\"What would Ibira get out of it?\"",
+  "\"Back to the other projects.\""
+ ],
+ "p1-planning-briefing/sanitation-q/0": [
+  "\"Can we cancel Corvel's contract?\"",
+  "\"How long would it take to finish?\"",
+  "\"My mother lives just below where it stops.\"",
+  "\"Back to the other projects.\""
+ ],
+ "p1-tamarin/evening/0": [
+  "Get into the car"
+ ],
+ "p1-tamarin/kitchen/0": [
+  "\"Keep your money, Mum. This is the government's job.\"",
+  "\"Give it to Marco's kitchen instead. I'll make sure the street gets its sewer.\"",
+  "\"It's your money. If you want to pay for the street, pay for it.\""
+ ],
+ "p1-tamarin/marco/0": [
+  "\"Give me until the budget, Marco. Then judge me.\"",
+  "\"If you stand with them against the government, I won't be able to protect you.\"",
+  "\"Tell me their names. I want to know who they are.\""
+ ],
+ "p1-tamarin/opening/0": [
+  "\"I said I'd visit before the budget.\"",
+  "\"I had a free afternoon and I wanted to spend it here.\"",
+  "Hug her in front of the street"
+ ],
+ "p1-treasury-briefing/corvel/0": [
+  "\"Send it to Renata Salgado at Justice.\"",
+  "\"Keep it here for now. Nobody opens it until we've passed a budget.\"",
+  "\"Work out what it would cost to finish the works at fair prices.\""
+ ],
+ "p1-treasury-briefing/march/0": [
+  "\"Prepare all three options. We'll decide with the budget.\"",
+  "\"I don't want to borrow more. Note that.\"",
+  "\"I want room for a great project first. The Fund can wait.\""
+ ],
+ "p1-treasury-briefing/questions/0": [
+  "\"Who else knows all this?\"",
+  "\"How bad are Corvel's prices?\"",
+  "\"What does the Fund expect from us?\"",
+  "\"I understand. Let's talk about what we do now.\""
+ ],
+ "p1-treasury-briefing/telling/0": [
+  "\"The public. This week, in plain language.\"",
+  "\"Nobody, until we have a plan to present with it.\"",
+  "\"Tell it, and make clear it was the last government's doing.\"",
+  "\"That's an order, Alexander. Figure it out.\""
+ ],
+ "p1-tutorial/actions/0": [
+  "\"Thank you, Amanda.\""
+ ],
+ "p1-tutorial/map/0": [
+  "\"Go on.\""
+ ],
+ "p1-tutorial/markers/0": [
+  "\"Go on.\""
+ ],
+ "p1-tutorial/opening/0": [
+  "\"Go ahead.\"",
+  "\"I know how a diary works, Amanda. Skip it.\""
+ ],
+ "p1-tutorial/resources/0": [
+  "\"Go on.\""
+ ],
+ "p1-tutorial/skip/0": [
+  "\"Thank you.\""
+ ],
+ "p2-arguedas/answer/0": [
+  "\"Yes to the commission, as equals. Let's see where it leads.\"",
+  "\"Why stop at a commission? Let's announce a regional bloc now.\"",
+  "\"Trade, yes. Anything political, not yet.\"",
+  "\"We prefer to keep our relations bilateral, with everyone.\""
+ ],
+ "p2-arguedas/close/0": [
+  "See him to his car"
+ ],
+ "p2-arguedas/dinner/0": [
+  "Give the evening to President Arguedas, on your right",
+  "\"Which end? I'd like to know what it looked like from there.\"",
+  "\"Senator. I hope the fish is better than the last budget debate.\"",
+  "\"Your party has never asked for much on behalf of my end.\""
+ ],
+ "p2-arguedas/questions/0": [
+  "\"What would 'something larger' look like?\"",
+  "\"Why now?\"",
+  "\"Arenza has always seen us as a threat.\"",
+  "\"Here's my answer.\""
+ ],
+ "p2-budget/close/0": [
+  "End the meeting"
+ ],
+ "p2-budget/debt/0": [
+  "\"We start paying back the principal.\"",
+  "\"We borrow more, and accept the conditions.\"",
+  "\"We continue as we are for now.\""
+ ],
+ "p2-budget/judicial/0": [
+  "\"Renata's courts should go after the cartels.\"",
+  "\"Renata's courts should go after the big landowners.\"",
+  "Continue"
+ ],
+ "p2-budget/questions/0": [
+  "\"What happens if I cut a ministry completely?\"",
+  "\"Which requests are fixed?\"",
+  "\"Can we change this later?\"",
+  "\"Let's go through it.\""
+ ],
+ "p2-budget/reactions/0": [
+  "Hear the ministers' reactions"
+ ],
+ "p2-budget/screen/0": [
+  "Open the budget"
+ ],
+ "p2-celia/close/0": [
+  "Go down the hill"
+ ],
+ "p2-celia/health/0": [
+  "\"I'll have a doctor come to the house this week.\"",
+  "\"Then you'll go to the August appointment, like everyone else.\"",
+  "\"Come and stay in the capital for a few weeks. Just until you're better.\""
+ ],
+ "p2-celia/leaving/0": [
+  "Stay for dinner",
+  "Leave before dinner. There's work in the morning."
+ ],
+ "p2-celia/marco/0": [
+  "\"What are people saying about the government?\"",
+  "\"How long do I have?\""
+ ],
+ "p2-celia/opening/0": [
+  "\"Have you seen a doctor?\"",
+  "\"Are you taking your insulin?\"",
+  "Sit beside her and say nothing for a while"
+ ],
+ "p2-celia/pastor/0": [
+  "\"It's your church and your decision, Mum.\"",
+  "\"Please don't. They'll use it against me.\"",
+  "\"Tell him the President will visit his church herself one day.\""
+ ],
+ "p2-contractor/close/0": [
+  "Thank them"
+ ],
+ "p2-contractor/mine/0": [
+  "\"The national consortium.\"",
+  "\"The state company with Halvard Minerals.\"",
+  "\"The state company with the Zharani partner.\""
+ ],
+ "p2-contractor/opening/0": [
+  "Hear the options",
+  "Hear the options",
+  "Hear the options"
+ ],
+ "p2-contractor/rail/0": [
+  "\"Direct contracts with the Kunasaian firms.\"",
+  "\"An open international tender.\"",
+  "\"The mixed model.\""
+ ],
+ "p2-contractor/sewer/0": [
+  "\"Renegotiate. Every price in annex nine.\"",
+  "\"Pay their prices. People have waited eight years.\"",
+  "\"Cancel the contract and tender the rest.\""
+ ],
+ "p2-dry-season/close/0": [
+  "Return to Sugar Bay"
+ ],
+ "p2-dry-season/decide/0": [
+  "\"An emergency programme: water, food and seed for the forty towns.\"",
+  "\"The army can deliver water and food. It's cheaper and faster.\"",
+  "\"The state government must use its own funds first. We'll help if it gets worse.\""
+ ],
+ "p2-dry-season/questions/0": [
+  "\"What do the towns need most?\"",
+  "\"Are the transfers reaching these families?\"",
+  "\"Why do they leave for Katanaí?\"",
+  "\"Here is what we'll do.\""
+ ],
+ "p2-festival/attend/0": [
+  "Speak about the transfers, the water and what the government will give the region.",
+  "Speak about schools, clinics and the state being present here every day, not only at festivals."
+ ],
+ "p2-festival/close/0": [
+  "Fly back to the capital"
+ ],
+ "p2-festival/invest/0": [
+  "\"Fund the stage and the school.\"",
+  "\"Fund a smaller grant for the festival itself.\"",
+  "\"No money this year. Being here is enough.\""
+ ],
+ "p2-festival/opening/0": [
+  "\"I'll go.\"",
+  "\"Thank the Governor and send a message.\""
+ ],
+ "p2-festival/skip/0": [
+  "Continue"
+ ],
+ "p2-files/close/0": [
+  "Go on to the last item."
+ ],
+ "p2-files/concern/0": [
+  "\"Ask the General why he wants to speak to the officers himself.\"",
+  "\"Keep the assessment separate from any decision to release records.\""
+ ],
+ "p2-files/decision/0": [
+  "\"Commission an independent legal study.\"",
+  "\"Issue a statement acknowledging the families' right to seek answers, but defer the study.\"",
+  "\"Leave the existing arrangements in place. No new initiative.\""
+ ],
+ "p2-files/families/0": [
+  "\"I met her at the palace. What answer has she received?\"",
+  "\"What did Rosa hear from the office after you met with her?\"",
+  "\"She could not see me that day. Has the office answered her yet?\"",
+  "\"Has anyone answered the petition?\""
+ ],
+ "p2-files/questions/0": [
+  "\"What exactly would the assessment cover?\"",
+  "\"General, what is the military's concern?\"",
+  "\"Have we heard from the families directly?\"",
+  "\"I understand. Let's make a decision.\""
+ ],
+ "p2-files/referrals/0": [
+  "\"Keep the current instructions.\"",
+  "\"Ask the registry to give every complainant a receipt with a contact office.\"",
+  "\"Show me which files the current offices can review this month.\""
+ ],
+ "p2-fund-mission/answer/0": [
+  "\"We'll present a credible plan. Kunasai pays its debts.\"",
+  "\"We'll decide what is good for Kunasai first. The Fund will be informed.\"",
+  "\"We need easier terms. A longer schedule, without new conditions.\""
+ ],
+ "p2-fund-mission/close/0": [
+  "\"Then we'll choose.\""
+ ],
+ "p2-fund-mission/questions/0": [
+  "\"What conditions, exactly?\"",
+  "\"And if we simply continue as we are?\"",
+  "\"Who decides at the Fund?\"",
+  "\"Thank you. I'll give you our position.\""
+ ],
+ "p2-intelligence-briefing/briefing/0": [
+  "“What would the foreign team do?”",
+  "“What would the domestic team do?”",
+  "“What would we give up if we cut the service?”",
+  "“Thank you. I'll consider it with the rest of the budget.”"
+ ],
+ "p2-kesht/close/0": [
+  "Leave"
+ ],
+ "p2-kesht/decide/0": [
+  "\"Arrest all three. Publicly.\"",
+  "\"Leave them in place. Use them, as you said.\"",
+  "\"Move them quietly to jobs where they can't do harm.\"",
+  "\"Do nothing for now.\""
+ ],
+ "p2-kesht/questions/0": [
+  "\"The Port Authority? Who appointed him?\"",
+  "\"Why did Livia keep postponing this meeting?\"",
+  "\"What would you do?\"",
+  "\"Here's what we'll do.\""
+ ],
+ "p2-mondrath/close/0": [
+  "Return the letter to Aroun"
+ ],
+ "p2-mondrath/questions/0": [
+  "\"Is the increase legal?\"",
+  "\"Why address it to me personally?\"",
+  "\"What does it cost us?\"",
+  "\"Let's draft a reply.\""
+ ],
+ "p2-mondrath/reply/0": [
+  "\"A short, polite acknowledgement. Nothing more.\"",
+  "\"A formal protest. Kunasai expects to be consulted.\"",
+  "\"Propose talks on the Strait, together with Vassel.\"",
+  "\"Don't reply at all.\""
+ ],
+ "p2-pryce/answer/0": [
+  "\"The Federation is an important partner. We'll keep you informed and consider your companies seriously.\"",
+  "\"Kunasai will choose its partners on its own terms.\"",
+  "\"We'll talk to everyone. Make us the best offer and you'll have a fair chance.\""
+ ],
+ "p2-pryce/close/0": [
+  "Put the book on the shelf"
+ ],
+ "p2-pryce/questions/0": [
+  "\"What does 'in our favour' mean, at the Fund?\"",
+  "\"Who are the 'wrong partners' in Ibira?\"",
+  "\"And if Kunasai chooses its partners freely?\"",
+  "\"Thank you, Ambassador. Here is our position.\""
+ ],
+ "p2-reform-push/bench-capital/0": [
+  "\"Retention goes in the government's text. Tell your bench.\"",
+  "\"The Treasury cannot give up those receipts.\"",
+  "\"I won't redraw the Senate for Ibicuí.\"",
+  "\"If the seats stay as they are, the presidential count may have to change.\""
+ ],
+ "p2-reform-push/bench-lessa/0": [
+  "\"Do you answer for your party's bench?\"",
+  "\"Understood.\""
+ ],
+ "p2-reform-push/bench-livia/0": [
+  "\"And our own bench?\"",
+  "\"Understood.\""
+ ],
+ "p2-reform-push/bench-mertens/0": [
+  "\"And a schedule by output?\"",
+  "\"Understood.\""
+ ],
+ "p2-reform-push/close/0": [
+  "End the meeting"
+ ],
+ "p2-reform-push/lessa-in/0": [
+  "Tell her"
+ ],
+ "p2-reform-push/lessa/0": [
+  "\"Go ahead, Senator.\"",
+  "\"Not today. She'll have the government's position in writing.\""
+ ],
+ "p2-reform-push/position/0": [
+  "\"The government supports the motion. The states that pay should be heard.\"",
+  "\"The government opposes it. The poor regions need their senators.\"",
+  "\"We'll propose an alternative: more powers and revenue for the states, and leave the Senate as it is.\"",
+  "\"The government takes no position. Each senator votes as they see fit.\""
+ ],
+ "p2-reform-push/round/0": [
+  "\"Caio. Your party, and the Front.\"",
+  "\"Livia. The governors, the Faith and Family Front, the Vanguard.\"",
+  "\"Bring in the Capital Party.\"",
+  "\"Senator Lessa. Your motion, and the Alliance.\"",
+  "\"Let's talk about what I'll do.\""
+ ],
+ "p2-reform-vote/after/0": [
+  "\"The totals.\"",
+  "\"Read me something specific.\"",
+  "\"Not tonight, Amanda.\""
+ ],
+ "p2-reform-vote/close/0": [
+  "Go to bed"
+ ],
+ "p2-reform-vote/opening/0": [
+  "Go through the count with Mertens",
+  "Go through the count with Mertens"
+ ],
+ "p2-reform-vote/result-regional/0": [
+  "The Regional Powers Act passes",
+  "It passes in a weakened form",
+  "It fails"
+ ],
+ "p2-reform-vote/result-senate/0": [
+  "The motion passes",
+  "The motion passes in a weakened form",
+  "The motion fails"
+ ],
+ "p2-sadrah/answer/0": [
+  "\"Prepare a memorandum for this project.\"",
+  "\"We'll study it. No commitments yet.\"",
+  "\"Thank you, but Kunasai will finance this itself.\""
+ ],
+ "p2-sadrah/close/0": [
+  "Walk him to his car"
+ ],
+ "p2-sadrah/offer/0": [
+  "Hear the conditions",
+  "Hear the conditions",
+  "Hear the conditions",
+  "Hear what Zharan would consider"
+ ],
+ "p2-sadrah/questions/0": [
+  "\"What would the Federation say?\"",
+  "\"What interest rate?\"",
+  "\"What if we can't repay?\"",
+  "\"Here is our answer.\""
+ ],
+ "p2-site-rail/close/0": [
+  "Visit the facility.",
+  "Return to the capital."
+ ],
+ "p2-site-rail/decision/0": [
+  "\"Use the engineers' alignment for the next assessment.\"",
+  "\"Prioritize the state government's alternative, subject to the required assessment.\"",
+  "\"Hold consultations and compare the routes before fixing the alignment.\""
+ ],
+ "p2-site-rail/demand/0": [
+  "\"Would all producers have access on the same terms?\"",
+  "\"I'd like to see the demand figures.\"",
+  "\"Understood.\""
+ ],
+ "p2-site-rail/questions/0": [
+  "\"What would the additional route cost?\"",
+  "\"How many other producers would benefit?\"",
+  "\"What have the smaller municipalities requested?\"",
+  "\"Could an independent assessment compare the routes?\"",
+  "\"Let's establish the direction.\""
+ ],
+ "p2-site-rail/review/0": [
+  "\"Include the ownership of the land that would benefit.\"",
+  "\"Make sure the comparison is available to the state government.\""
+ ],
+ "p2-site-tamarin/close/0": [
+  "Leave the site."
+ ],
+ "p2-site-tamarin/decision/0": [
+  "\"Commission an independent audit of the outstanding work and costs.\"",
+  "\"Prepare an accelerated schedule and identify the additional funding it requires.\"",
+  "\"Arrange regular progress reports and opportunities for oversight visits.\"",
+  "\"Continue with the existing plan and notify me of significant changes.\""
+ ],
+ "p2-site-tamarin/family/0": [
+  "\"I made a commitment that the street would be connected.\"",
+  "\"Make sure it is assessed alongside the other streets.\"",
+  "\"Bring me an estimate for putting Tamarin's upper lane into the first order.\""
+ ],
+ "p2-site-tamarin/questions/0": [
+  "\"What additional work has the inspection identified?\"",
+  "\"Can we improve service for some households before the whole project is complete?\"",
+  "\"How are the neighbourhoods being kept informed?\"",
+  "\"Has the report covered the street I mentioned?\"",
+  "\"Let's decide how to follow up.\""
+ ],
+ "p2-site-tamarin/residents/0": [
+  "\"Publish an updated schedule once the milestones are verified.\"",
+  "\"Arrange regular briefings with the neighbourhood associations.\"",
+  "\"Understood.\""
+ ],
+ "p2-site-tamarin/status/0": [
+  "Review the existing-contract approach.",
+  "Review the renegotiation.",
+  "Review the proposed change of contractor.",
+  "Review the current position."
+ ],
+ "p2-site-taua/close/0": [
+  "Accept the booklet and thank her."
+ ],
+ "p2-site-taua/consultation/0": [
+  "\"Would the communities choose their own representatives?\"",
+  "\"We should provide the reports in an accessible form.\"",
+  "\"Understood.\""
+ ],
+ "p2-site-taua/decision/0": [
+  "\"Conduct formal consultation before irreversible development proceeds.\"",
+  "\"Continue authorized preparatory work while negotiating safeguards and benefits.\"",
+  "\"Prioritize the existing schedule. Resolve objections through the required procedures.\""
+ ],
+ "p2-site-taua/questions/0": [
+  "\"What would meaningful consultation involve?\"",
+  "\"Are there unresolved claims to the land?\"",
+  "\"What benefits would communities want from the project?\"",
+  "\"How does the Red Tree affect the area?\"",
+  "\"What work can safely proceed before the assessment?\"",
+  "\"Let's decide how to proceed.\""
+ ],
+ "p3-celia-ill/conversation/0": [
+  "\"What will she need when she leaves?\"",
+  "\"Could she receive treatment closer to our residence?\"",
+  "\"Let's ask her what she would prefer.\""
+ ],
+ "p3-celia-ill/dara/0": [
+  "\"Ask through the usual clinical process.\"",
+  "\"Find out if she can be seen sooner, even if someone has to wait.\"",
+  "\"Leave her care with her team.\""
+ ],
+ "p3-celia-ill/goodbye/0": [
+  "\"I'll remind him.\"",
+  "\"I'll call you tomorrow, after lunch.\""
+ ],
+ "p3-celia-ill/hours/0": [
+  "Stay for the remainder of the day.",
+  "Spend a little longer with your parents, then return to work."
+ ],
+ "p3-celia-ill/next-day/0": [
+  "Make the call after lunch.",
+  "Go to your next meeting."
+ ],
+ "p3-celia-ill/opening/0": [
+  "\"Make time for me to go.\"",
+  "\"Put me through to the ward.\"",
+  "\"Ask my father to call when there's news.\""
+ ],
+ "p3-celia-ill/pastor/0": [
+  "\"Let me see how she is first, Pastor.\"",
+  "\"I'll come. Put me at the back, beside her.\"",
+  "\"A president does not attend one church's services, Pastor. I hope you understand.\""
+ ],
+ "p3-celia-ill/preference/0": [
+  "\"If there's additional care you want, I can offer to pay for it.\"",
+  "\"Please ask the team to arrange follow-up through this hospital.\"",
+  "\"Would you both consider a temporary stay at the residence?\"",
+  "\"I want to ask Dara about getting her seen sooner.\"",
+  "\"I'll leave the arrangements with you, Mum.\"",
+  "\"Would you like me to ask Marco to bring something to the house?\""
+ ],
+ "p3-celia-ill/telephone/0": [
+  "\"Would you like me to come?\"",
+  "\"I'll call again tomorrow.\"",
+  "\"Ask Dad to tell me when the doctors have read them.\""
+ ],
+ "p3-celia-ill/time/0": [
+  "\"That is kind. Her doctors here have her. But thank you for calling.\"",
+  "\"Thank you, Lucas. I'd be glad if she came.\"",
+  "\"My mother is not a matter between our parties, Senator.\""
+ ],
+ "p3-celia-ill/ward/0": [
+  "\"How are you feeling?\"",
+  "Take her hand.",
+  "Ask your father what the doctors have said."
+ ],
+ "p3-crisis-avros/close/0": [
+  "End the meeting"
+ ],
+ "p3-crisis-avros/decide/0": [
+  "\"The PM will vote to lift his immunity. Nobody is above the law.\"",
+  "\"The government takes no position. Congress decides.\"",
+  "\"Ask Avros to resign as bench leader, quietly, in exchange for the vote failing.\""
+ ],
+ "p3-crisis-avros/questions/0": [
+  "\"How solid is the evidence?\"",
+  "\"What does this do to the bench?\"",
+  "\"Did the envelope in January have anything to do with this?\"",
+  "\"Here is the government's position.\""
+ ],
+ "p3-crisis-impasse/backlash-population/0": [
+  "\"Compensate the two states: a regional development fund, written into law.\"",
+  "\"Ask Trembolo what Tapira wants in exchange.\"",
+  "\"The schedule is law. I won't buy it a second time.\""
+ ],
+ "p3-crisis-impasse/backlash/0": [
+  "\"Compensate the poorer states: a regional development fund, written into law.\"",
+  "\"Talk to Avros directly. Whatever he wants.\"",
+  "\"The reform is law. I won't buy it a second time.\""
+ ],
+ "p3-crisis-impasse/blocked/0": [
+  "\"Give her the new vote, and the government supports her this time.\"",
+  "\"Offer a constitutional commission to study representation for a year.\"",
+  "\"Wait them out. The public will tire of a closed Congress before we do.\"",
+  "\"Ask Odel what it would cost for the OPP to break the obstruction with procedure.\""
+ ],
+ "p3-crisis-impasse/close/0": [
+  "End the meeting"
+ ],
+ "p3-crisis-impasse/opening/0": [
+  "Hear the situation",
+  "Hear the situation",
+  "Hear the situation"
+ ],
+ "p3-crisis-strikes/decide/0": [
+  "\"An emergency package. Take it to the Senate today.\"",
+  "\"I'll decree what the Treasury can pay for. The Senate can debate it later.\"",
+  "\"Reopen the port. Police first, the army if necessary.\"",
+  "\"I'm going to the port to talk to them myself.\""
+ ],
+ "p3-crisis-strikes/end/0": [
+  "Close the file"
+ ],
+ "p3-crisis-strikes/force/0": [
+  "\"Yes. Release him today.\"",
+  "\"No. The law applies to him like everyone else.\""
+ ],
+ "p3-crisis-strikes/marco/0": [
+  "\"Thank you, Marco.\"",
+  "\"You could have told them to go back a week ago.\""
+ ],
+ "p3-crisis-strikes/questions/0": [
+  "\"Renata, can we meet their demands?\"",
+  "\"Caio, would the Senate pass it?\"",
+  "\"Is Marco leading this?\"",
+  "\"Here is what we'll do.\""
+ ],
+ "p3-crisis-strikes/unresolved/0": [
+  "Keep trying"
+ ],
+ "p3-crisis-strikes/vote-result/0": [
+  "The package passes",
+  "It passes, reduced",
+  "It fails"
+ ],
+ "p3-crisis-strikes/vote/0": [
+  "Go through the count with Mertens"
+ ],
+ "p3-marco/close/0": [
+  "Serve breakfast for an hour"
+ ],
+ "p3-marco/decide/0": [
+  "\"Temporary housing, a bus service and a clinic on the slopes, starting this month.\"",
+  "\"Free meals through community kitchens like this one, paid by the state.\"",
+  "\"I'll ask Renata to open wage talks for the port immediately.\"",
+  "\"Let the operators pay. The floor and the bus, for five more years of the concession.\"",
+  "\"The government can't buy every strike off. I'll do what's in the budget.\""
+ ],
+ "p3-marco/questions/0": [
+  "\"What would stop it?\"",
+  "\"Marco, will you join them?\"",
+  "\"Mrs. Brandt, what are you proposing?\"",
+  "\"Here's what I can do now.\""
+ ],
+ "p3-project-incident/close/0": [
+  "Thank them"
+ ],
+ "p3-project-incident/extra-operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership runs it.\"",
+  "\"A private operator runs it.\""
+ ],
+ "p3-project-incident/extra/0": [
+  "\"Keep the rest in the Treasury.\"",
+  "\"Order the Tauá mine as well, on the cleared yard.\"",
+  "\"Order the railway as well.\"",
+  "\"Order the sanitation works as well.\""
+ ],
+ "p3-project-incident/mine-toll/0": [
+  "\"Leave it. The road is being built.\"",
+  "\"Stop the payments. Federal police at the second bridge.\""
+ ],
+ "p3-project-incident/mine/0": [
+  "\"Federal police on the road, as long as it takes.\"",
+  "\"Pause the road until we have a plan for the river.\"",
+  "\"Ask the contractor to come to an arrangement locally.\""
+ ],
+ "p3-project-incident/opening/0": [
+  "Hear what happened",
+  "Hear what happened",
+  "Hear what happened",
+  "Hear what happened",
+  "Hear what happened"
+ ],
+ "p3-project-incident/rail/0": [
+  "\"A full investigation. Work stops at that site until it's finished.\"",
+  "\"Compensate the families and restart quickly, with new inspections.\"",
+  "\"Blame the contractor publicly and change contractor on that section.\""
+ ],
+ "p3-project-incident/sewer-post/0": [
+  "\"Not now. Finish the trench first.\"",
+  "\"A police escort, and a post that stays.\"",
+  "\"Give the association its office, and the telephone.\""
+ ],
+ "p3-project-incident/sewer/0": [
+  "\"Rebuild the houses at the contractor's cost, and audit every trench on the line.\"",
+  "\"The government pays for the houses now. We'll argue with the contractor later.\"",
+  "\"Keep it quiet. Repair the houses and keep working.\""
+ ],
+ "p3-strawberry/close/0": [
+  "Leave the factory"
+ ],
+ "p3-strawberry/decide/0": [
+  "\"A five-year import tax on foreign phones.\"",
+  "\"No tariff. A research partnership with the universities instead.\"",
+  "\"The market stays open. Strawberry will have to compete.\"",
+  "\"First I want the dumping claim investigated. Then I'll answer.\""
+ ],
+ "p3-strawberry/questions/0": [
+  "\"How many jobs depend on Strawberry?\"",
+  "\"Helena, what do you think?\"",
+  "\"What would the Federation and Zharan say?\"",
+  "\"Here's my answer.\""
+ ],
+ "p3-tax-reform/applied-half/0": [
+  "Read Fontes's note on what changes",
+  "Read Fontes's note on what changes",
+  "Read Fontes's note on what changes"
+ ],
+ "p3-tax-reform/applied/0": [
+  "Read Fontes's note on what changes",
+  "Read Fontes's note on what changes",
+  "Read Fontes's note on what changes"
+ ],
+ "p3-tax-reform/close/0": [
+  "End the meeting"
+ ],
+ "p3-tax-reform/decide/0": [
+  "\"Higher taxes on high incomes, estates and inheritances.\"",
+  "\"Lower and simpler taxes, especially for companies.\"",
+  "\"A modest reform: close the loopholes.\"",
+  "\"No reform this year.\""
+ ],
+ "p3-tax-reform/questions/0": [
+  "\"How much would each one bring in?\"",
+  "\"Who votes for what, Caio?\"",
+  "\"What does the Fund think?\"",
+  "\"Here's what we'll propose.\""
+ ],
+ "p3-tax-reform/result/0": [
+  "The reform passes",
+  "It passes with amendments",
+  "It fails"
+ ],
+ "p3-tax-reform/vote/0": [
+  "Go through the count"
+ ],
+ "p3-year-end/commitments/0": [
+  "\"Keep the announcements with the latest replies.\"",
+  "\"That's enough for tonight.\""
+ ],
+ "p3-year-end/evening/0": [
+  "\"Yes. Tell me about your day.\"",
+  "\"Go home. I'll see you in the morning.\""
+ ],
+ "p3-year-end/family-call/0": [
+  "\"Tell her I'll call when the offices reopen.\"",
+  "\"Leave the phone on the table.\""
+ ],
+ "p3-year-end/firm-letter/0": [
+  "\"Decline it. Write him two lines.\"",
+  "\"Decline it, and send the letter to Justice.\"",
+  "\"Tell him I accept. It is paid where he says.\"",
+  "\"Let it pay for my mother's care. Nothing comes to me.\""
+ ],
+ "p3-year-end/letters/0": [
+  "\"Ask the district office to answer the letters directly.\"",
+  "\"Leave them here. I'll read the rest tomorrow.\""
+ ],
+ "p3-year-end/opening/0": [
+  "\"Thank you. Enjoy the break.\"",
+  "\"What will you be doing?\"",
+  "\"Leave the list. Let's decide what the Senate can take up when it returns.\""
+ ],
+ "p3-year-end/plans/0": [
+  "\"I'll tell our office to hold the Senate papers until you're back.\"",
+  "\"Before you go, can we decide what the Senate can take up next?\""
+ ],
+ "p3-year-end/reading-text/0": [
+  "\"Keep writing everything.\"",
+  "\"Some things don't need to be in it.\"",
+  "\"Why do you keep it?\""
+ ],
+ "p3-year-end/reading/0": [
+  "\"Not tonight, Amanda.\"",
+  "\"Read it to me.\""
+ ],
+ "p3-year-end/residence/0": [
+  "\"Let's review the commitments we have made.\"",
+  "\"Show me the outstanding correspondence.\"",
+  "\"Leave the work for another evening.\""
+ ],
+ "p3-year-end/senate-return/0": [
+  "\"Ask for a public committee session.\"",
+  "\"Bring the delegations and ministries together first.\"",
+  "\"Leave the petition with the ordinary clerk.\""
+ ],
+ "party-ca-terms/donations/0": [
+  "Return to work."
+ ],
+ "party-ca-terms/terms/0": [
+  "\"The selection rule goes in the government's text.\"",
+  "\"Not the clause. The education commitment, funded to the end of the term.\"",
+  "\"Keep your paper, Senator. The government makes no promise today.\""
+ ],
+ "party-capital-chairs/ask/0": [
+  "\"You'll have my answer in the campaign.\"",
+  "\"Publish the list. Every supplier, every date.\"",
+  "\"The Treasury's books are not your campaign leaflet.\"",
+  "\"No new taxes before the election. I'll say it this week.\"",
+  "\"I won't tie the Treasury's hands for your campaign.\""
+ ],
+ "party-capital-chairs/last-word/0": [
+  "\"I have a party, Senator.\"",
+  "\"I'll remember who said it.\""
+ ],
+ "party-capital-chairs/wing/0": [
+  "\"I'll discuss the measure with the full bench.\"",
+  "\"Bring me a proposal your group can actually support.\"",
+  "\"The government's position stands.\""
+ ],
+ "party-centre-audit-reply/opening/0": [
+  "\"Publish the procedural update without naming the supplier.\"",
+  "\"Send the update only to the offices responsible.\""
+ ],
+ "party-civic-agenda/opening/0": [
+  "\"Pilot a public submission procedure with willing councils.\"",
+  "\"Bring a statutory right to submit evidence before the vote.\"",
+  "\"Ask the councils to publish their existing procedures.\"",
+  "\"Leave it with the councils.\""
+ ],
+ "party-civic-agenda/pilot/0": [
+  "\"Ask your council to try it on transport.\"",
+  "\"Leave the procedure as it is.\""
+ ],
+ "party-civic-agenda/publish/0": [
+  "\"Please send them the application rules.\""
+ ],
+ "party-civic-agenda/statutory/0": [
+  "\"Ask for a costed draft for municipal councils.\"",
+  "\"Start with transport decisions and compare the cost.\"",
+  "\"Defer the bill.\""
+ ],
+ "party-civic-record/commencement/0": [
+  "\"Fund commencement in the municipal councils.\"",
+  "\"Fund commencement for the transport votes.\"",
+  "\"Leave commencement pending.\""
+ ],
+ "party-civic-record/opening/0": [
+  "\"Compare the bill with the sponsor.\"",
+  "\"Leave the record here.\""
+ ],
+ "party-civic-record/statutory/0": [
+  "\"File the municipal bill.\"",
+  "\"File the transport version.\"",
+  "\"Defer the bill.\""
+ ],
+ "party-coalition-calendar/departure/0": [
+  "\"I'd like to keep you until the election, Owin.\"",
+  "\"Go, with my thanks. Your deputy takes the ministry.\"",
+  "\"Go, with my thanks. Caio, send me the OPP's doctor.\"",
+  "\"Who is the OPP's doctor, Caio?\"",
+  "\"Go, with my thanks. Caio, the chair is the OPP's. Send me a second name.\""
+ ],
+ "party-coalition-calendar/list/0": [
+  "\"Keep the list open. It is paid from the first budget of the next term.\"",
+  "\"Pay it. All of it, on the page, before the final case.\"",
+  "\"Pay it through the district offices. Nothing on the page.\"",
+  "\"Pay it. All of it, on the page, before the final case.\"",
+  "\"Pay it through the district offices. Nothing on the page.\"",
+  "\"Pay it. All of it, on the page, before the final case.\"",
+  "\"Pay it through the district offices. Nothing on the page.\"",
+  "\"No. The votes were cast and the ceiling is spent.\"",
+  "\"Who is your man for the secretariat, Odel?\"",
+  "\"Pay it, on the page. The secretariat is the OPP's, under another name.\"",
+  "\"The ministry, then, in the next cabinet. The rest of the list is paid on the page.\"",
+  "\"Who would you send to the cabinet, Odel?\""
+ ],
+ "party-communion-therecio/close/0": [
+  "Leave for the airport"
+ ],
+ "party-communion-therecio/kitchens/0": [
+  "\"Leave the request with Caio. I'll read it.\"",
+  "\"Send the parishes to the municipal offices. I'll see that they are heard.\"",
+  "\"Feeding people is the state's work. The parishes may help; they won't be paid for it.\""
+ ],
+ "party-communion-therecio/questions/0": [
+  "\"Why does he want to come now?\"",
+  "\"What would a state visit cost?\"",
+  "\"Who eats in the parish kitchens?\"",
+  "\"I'll give you my answers.\""
+ ],
+ "party-communion-therecio/visit/0": [
+  "\"He's welcome as a pastor. The state stays out of it.\"",
+  "\"Kunasai will receive him as a guest of the Republic.\"",
+  "\"Not during this term.\""
+ ],
+ "party-fff-baal/offer/0": [
+  "\"Leave the offer with me, Pastor. I'll answer in writing.\"",
+  "\"The tour, and the family hour.\"",
+  "\"The tour, but not the schools. A day of prayer instead.\"",
+  "\"Not the pulpit. My door stays open to Pastor Muul.\"",
+  "\"No. The schools and the calendar belong to the Republic.\""
+ ],
+ "party-fff-centre/application/0": [
+  "\"Ask the municipality to decide the application under its current rules.\"",
+  "\"Bring me a costed programme open to eligible providers.\"",
+  "\"Keep the current funding process.\""
+ ],
+ "party-fff-centre/centre-hub/0": [
+  "\"Review the centre's grant application.\"",
+  "\"Review the records Renata can share.\"",
+  "\"Consider the Communion's service proposal.\"",
+  "\"Discuss the FFF's legislative proposal.\"",
+  "\"Finish the meeting.\""
+ ],
+ "party-fff-centre/fff/0": [
+  "\"Put the costed grant in the legislative agreement.\"",
+  "\"Bring back a programme any eligible provider can use.\"",
+  "\"Keep the grant and the bill separate.\""
+ ],
+ "party-fff-centre/finish/0": [
+  "\"Thank you. I'll review the documents we discussed.\"",
+  "\"Let's finish here.\""
+ ],
+ "party-fff-centre/records/0": [
+  "\"Refer the documented question to the proper authority.\"",
+  "\"Ask for the missing records before referring it.\"",
+  "\"Do not make a referral now.\""
+ ],
+ "party-fff-centre/service/0": [
+  "\"Approve the eligible service agreement on these terms.\"",
+  "\"Return the proposal for revised terms.\"",
+  "\"Leave meal delivery with the municipality.\""
+ ],
+ "party-fff-donations/decide/0": [
+  "\"Leave it to the Senate. The government takes no position.\"",
+  "\"The government backs the clause.\"",
+  "\"Registers, yes. No tax.\"",
+  "\"Withdraw it, Senator. Pastor, I'll want your bench's votes this year.\""
+ ],
+ "party-fff-endorsement/announcement/0": [
+  "\"Issue the statement.\"",
+  "\"Hold the statement.\"",
+  "\"Issue it. The coordinator is appointed by the ministry, by competition.\""
+ ],
+ "party-fff-endorsement/opening/0": [
+  "\"Accept the endorsement on the written terms.\"",
+  "\"Ask them to endorse the published programme.\"",
+  "\"Continue without their endorsement.\"",
+  "\"Who would hold the register of the centres?\""
+ ],
+ "party-fff-service-reply/legislative/0": [
+  "\"Put the costed grant in the legislative agreement.\"",
+  "\"Bring back a programme any eligible provider can use.\"",
+  "\"Keep the grant and the bill separate.\""
+ ],
+ "party-fff-service-reply/opening/0": [
+  "\"Approve the revised agreement under the council's authorization.\"",
+  "\"Leave meal delivery with the municipality.\"",
+  "\"Keep this under review.\""
+ ],
+ "party-livia-conference/leadership-position/0": [
+  "\"You have my public support.\"",
+  "\"I'll keep out of the party's ballot.\"",
+  "\"What would you change as leader?\""
+ ],
+ "party-livia-first-agenda/opening/0": [
+  "\"Ask him to follow the published reply dates.\"",
+  "\"Save the question for the estimates hearing.\"",
+  "\"Leave my office out of the party's agenda.\""
+ ],
+ "party-livia-handoff/opening/0": [
+  "\"Release the signed replies once the ministries have sent them.\"",
+  "\"Keep the diary moving. Bring the release to me for approval.\""
+ ],
+ "party-nf-solano/alone/0": [
+  "\"Then we'll wait for the Senator.\"",
+  "\"What was it like? The night of the count.\"",
+  "\"I expected you to leave politics. Most people would have.\""
+ ],
+ "party-nf-solano/answer/0": [
+  "\"Tekoku's ports and services: there we can work together. Nothing wider than that.\"",
+  "\"On sovereignty we want the same thing. Where we do, we work together.\"",
+  "\"I'll be plain. I will oppose the Front in every state, this one included.\"",
+  "\"I'll answer the Clarion's charge myself, in public, today. Then I'll oppose you in every state.\""
+ ],
+ "party-nf-solano/close/0": [
+  "Drive to the airport"
+ ],
+ "party-nf-solano/questions/0": [
+  "\"What does the Front want from this government?\"",
+  "\"Senator Daur, what do you mean by 'understands'?\"",
+  "\"Why ask through Kesht?\"",
+  "\"You'll have my answer.\""
+ ],
+ "party-nf-terms/list/0": [
+  "\"Leave the page with Caio. You'll have my answer before the conventions.\"",
+  "\"The port, and the survey of the second channel.\"",
+  "\"Defense, and the Guard restored.\"",
+  "\"The syllabus. Your commission, my minister's signature.\"",
+  "\"No clause. The Front votes as it likes, and so do I.\"",
+  "\"Who would chair that commission, Senator?\"",
+  "\"The syllabus, and your commission. Under another chair.\""
+ ],
+ "party-nf-terms/pact/0": [
+  "\"Twelve votes, then.\"",
+  "\"Who would the Front send to the cabinet?\""
+ ],
+ "party-tabernacle-rescheduled/opening/0": [
+  "\"I'll stay for the service.\"",
+  "\"I can't stay today. I'll come another Sunday.\"",
+  "\"I've changed my mind. Please tell my mother I won't attend.\""
+ ],
+ "party-tabernacle-rescheduled/service/0": [
+  "\"I'll stay for tea.\"",
+  "\"Thank you for having me. I should get back to the office.\""
+ ],
+ "party-tabernacle-visit/opening/0": [
+  "\"I'll stay for the service.\"",
+  "\"I can't stay today. I'll come another Sunday.\"",
+  "\"I've changed my mind. Please tell my mother I won't attend.\""
+ ],
+ "party-tabernacle-visit/service/0": [
+  "\"I'll stay for tea.\"",
+  "\"Thank you for having me. I should get back to the office.\"",
+  "\"I'll say a few words from the front.\""
+ ],
+ "party-veldra-envelopes/positions/0": [
+  "\"Who has the authority to decide?\"",
+  "\"What do you want people to hear before the vote?\"",
+  "\"I support changing the name through the city's procedure.\"",
+  "\"I will use St. Veldra. I oppose the change.\"",
+  "\"The city can decide. I won't take a position.\""
+ ],
+ "party-veldra-envelopes/statement/0": [
+  "\"You may circulate it.\"",
+  "\"Keep this between us.\""
+ ],
+ "party-veldra-record/opening/0": [
+  "\"Send both valid address forms to the federal offices.\"",
+  "\"Keep the council record with the standing address instructions.\""
+ ],
+ "personal-amanda-afternoon/bill/0": [
+  "\"I'd like to do this again.\"",
+  "\"I'm glad we had lunch. I'll let you get back to your day.\""
+ ],
+ "personal-amanda-afternoon/opening/0": [
+  "\"Did you ever buy one of your own?\"",
+  "\"What do you remember about the job?\"",
+  "\"How are things away from work?\"",
+  "\"What did you usually order here?\""
+ ],
+ "personal-amanda-crossroads/close/0": [
+  "Say goodnight"
+ ],
+ "personal-amanda-crossroads/gone/0": [
+  "Go back to your office"
+ ],
+ "personal-amanda-crossroads/offer/0": [
+  "\"Stay until the end of the term. Then take it with my name on the letter.\"",
+  "\"Take it now. You've earned it, and they need you more than I do.\""
+ ],
+ "personal-amanda-crossroads/record/0": [
+  "\"Do whatever you think is right, Amanda.\"",
+  "\"Hand over everything. The notebooks too.\"",
+  "\"Hand over the diary. The notebooks are private.\"",
+  "\"Lose the pages from that week.\"",
+  "\"Lose the pages from that week.\""
+ ],
+ "personal-amanda-office/invitation/0": [
+  "\"July works. I'll send you a message.\"",
+  "\"Let me know when you have an afternoon free.\""
+ ],
+ "personal-amanda-office/opening/0": [
+  "\"Tell me what you need from me.\"",
+  "\"Let's settle the work first.\"",
+  "\"I'd like to see you outside the palace.\""
+ ],
+ "personal-amanda-office/responsibility/0": [
+  "\"I'll tell them to send diary changes to you.\"",
+  "\"Leave the names and dates in writing.\"",
+  "\"I can't make that commitment today.\""
+ ],
+ "personal-amanda-office/schedule/0": [
+  "\"Would you have lunch with me sometime?\"",
+  "\"That will do for today.\""
+ ],
+ "personal-celia-call/opening/0": [
+  "\"Is Dad there?\"",
+  "\"I wanted to hear your voice. I won't keep you.\"",
+  "\"Just to say hello.\""
+ ],
+ "personal-celia-farewell/back-row/0": [
+  "Let him go. It was your father he came to see.",
+  "Go over and thank him for coming."
+ ],
+ "personal-celia-farewell/bill/0": [
+  "\"We share it, the three of us, as she would have wanted.\"",
+  "\"I'll pay it. From my own account.\""
+ ],
+ "personal-celia-farewell/funeral/0": [
+  "\"Family and neighbours. The press stays at the bottom of the hill.\"",
+  "\"Let them in. She belonged to this hill, and the hill is here.\""
+ ],
+ "personal-celia-farewell/offer/0": [
+  "\"Stay until the end of the term. Then go with my name on the letter.\"",
+  "\"Take it now. You've earned it.\""
+ ],
+ "personal-celia-farewell/record/0": [
+  "\"Do whatever you think is right, Amanda.\"",
+  "\"Hand over everything.\"",
+  "\"The diary. The notebooks are yours.\"",
+  "\"Lose the pages from that week.\"",
+  "\"Lose the pages from that week.\""
+ ],
+ "personal-celia-farewell/rivals/0": [
+  "\"Ask Amanda to send the usual card.\"",
+  "Write back to him yourself, tonight."
+ ],
+ "personal-celia-rides/opening/0": [
+  "\"Pay for the rides from my own account.\"",
+  "\"Use the days my sister can cover.\""
+ ],
+ "personal-celia-sunday/gift/0": [
+  "\"It's your money. I'm not choosing.\"",
+  "\"The Tabernacle's kitchen. It's where you eat.\"",
+  "\"The kitchen on Marco's street.\""
+ ],
+ "personal-celia-sunday/help/0": [
+  "\"I can't, this year. I'm sorry.\"",
+  "\"I'll pay for the course. From my own account.\"",
+  "\"I'll clear the van. From my own account.\""
+ ],
+ "personal-celia-sunday/market/0": [
+  "\"Leave when Mertens calls.\"",
+  "\"Of course she can.\"",
+  "\"No picture today. Sell me that one, the red one.\""
+ ],
+ "personal-celia-sunday/table/0": [
+  "\"Mother, what is the envelope on the dresser?\"",
+  "\"How are the two of you managing?\"",
+  "\"Leave when Mertens calls.\"",
+  "\"Tell Mertens it can wait until morning.\""
+ ],
+ "personal-declaration/holdings/0": [
+  "\"Accept the sale and report the proceeds when paid.\"",
+  "\"Keep the flat.\""
+ ],
+ "personal-declaration/opening/0": [
+  "\"File the declaration and authorize the public copy.\"",
+  "\"Ask the registrar to review the private page first.\""
+ ],
+ "personal-family-call/close/0": [
+  "\"Good night, all of you.\""
+ ],
+ "personal-family-call/opening/0": [
+  "\"I was tired. It was a long week.\"",
+  "\"What did you have for lunch?\"",
+  "Let them talk for a while"
+ ],
+ "personal-family-call/permit/0": [
+  "Listen until he has finished",
+  "\"I'll ask someone to look at it.\"",
+  "\"Go through the office like everyone else. It has to work for everyone.\""
+ ],
+ "personal-family-call/visits/0": [
+  "\"I'll come when I can, Mum.\"",
+  "\"I'll come once a month.\""
+ ],
+ "personal-marco-kitchen/arrested/0": [
+  "Say nothing. Drink the coffee.",
+  "\"I was wrong about the charge, Marco.\"",
+  "\"Yes. The port was shut and people were going hungry. I'd sign it again.\""
+ ],
+ "personal-marco-kitchen/menu/0": [
+  "\"What are people asking for now?\"",
+  "\"Is there anything I can do before you close?\"",
+  "\"I'll let you get on with closing.\""
+ ],
+ "personal-marco-kitchen/platform/0": [
+  "\"Leave the sheet with me. I'll read it properly.\"",
+  "\"Give me your pen. I'll sign it here.\"",
+  "\"I'll keep my own programme, Marco. I won't put my name under theirs.\"",
+  "\"Don't campaign against me on that sheet, Marco.\""
+ ],
+ "personal-marco-kitchen/requests/0": [
+  "\"Send me the route number so the district office can check it.\"",
+  "\"Leave it with the kitchen for now.\""
+ ],
+ "personal-regional-interview/opening/0": [
+  "\"Ask the ministries to publish where those questions go.\"",
+  "\"Tell her which questions are still waiting for a reply.\"",
+  "\"Keep the conversation off the record.\""
+ ],
+ "personal-specialist-appointment/opening/0": [
+  "\"Keep the date the clinic offered.\"",
+  "\"Keep Celia's earlier date.\"",
+  "\"Ask the clinic to put her back in the ordinary order.\"",
+  "\"Return her to the ordinary list and send the appointment record to Renata.\""
+ ],
+ "power-pryce-return/asks/0": [
+  "\"Start with the ore.\"",
+  "\"The river.\"",
+  "\"The technology package.\"",
+  "\"The Fund's board.\"",
+  "\"I've heard the list. Here is Kunasai's position.\""
+ ],
+ "power-pryce-return/close/0": [
+  "Go back to your desk"
+ ],
+ "power-pryce-return/fund/0": [
+  "\"Understood.\""
+ ],
+ "power-pryce-return/ore/0": [
+  "\"Arennian firms may bid, like anyone.\"",
+  "\"First refusal on the next ore contract. Put it in writing.\"",
+  "\"Ibira's ore is promised to nobody.\""
+ ],
+ "power-pryce-return/position/0": [
+  "\"A trade. Your Congress renews the preferences and your director votes with us at the Fund. Kunasai keeps its other doors open.\"",
+  "\"Tell your Congress that Kunasai is a partner of the Federation. It will see it in what we sign.\"",
+  "\"Kunasai's trade policy is not on the agenda of your Congress.\""
+ ],
+ "power-pryce-return/river/0": [
+  "\"Send the proposal to Justice and Intelligence. No answer today.\"",
+  "\"Intelligence only. No Arennian post on Kunasaian soil.\"",
+  "\"Agreed. The joint post, and extradition.\"",
+  "\"Kunasai polices its own river.\""
+ ],
+ "power-pryce-return/tech/0": [
+  "\"Leave the papers with Minister Kaval.\"",
+  "\"We'll sign the package.\"",
+  "\"Kunasai will learn to build its own.\""
+ ],
+ "power-sadrah-port/asks/0": [
+  "\"The river first.\"",
+  "\"The technology.\"",
+  "\"The debt.\"",
+  "\"And the port. Tell me what you are asking for.\""
+ ],
+ "power-sadrah-port/close/0": [
+  "Go down to the car"
+ ],
+ "power-sadrah-port/debt/0": [
+  "\"I understand.\""
+ ],
+ "power-sadrah-port/port/0": [
+  "\"One berth, on commercial terms, open to every line that pays.\"",
+  "\"Thirty years, the eastern terminal. Put the hiring clause on the first page.\"",
+  "\"Katanaí is not for lease, and there is no berth to spare this year.\""
+ ],
+ "power-sadrah-port/river/0": [
+  "\"Not today. Tarev is a conversation for the Exterior ministry.\"",
+  "\"Ask Chairman Morav. Kunasai will remember who did.\"",
+  "\"Limited terms, with you and with the Federation both. Each of you sees what the other is given.\"",
+  "\"Kunasai will speak to Tarev itself.\""
+ ],
+ "power-sadrah-port/tech/0": [
+  "\"Send the specification to Minister Kaval.\"",
+  "\"We'll take the package, and the depot.\"",
+  "\"Kunasai will learn to build its own.\""
+ ],
+ "region-ibicui-marco-bus/opening/0": [
+  "\"Pay for the later departure through the end of the term.\"",
+  "\"Keep the current bus and post the actual departure at the gate.\""
+ ],
+ "region-ibicui-port-gate/charges/0": [
+  "\"The charges stand. A court decides them, not this table.\"",
+  "\"Renata, ask the prosecutor to withdraw them.\""
+ ],
+ "region-ibicui-port-gate/close/0": [
+  "Go down to the gate"
+ ],
+ "region-ibicui-port-gate/compact/0": [
+  "\"The Confederation signs for the workers.\"",
+  "\"Seat the port delegates beside the Confederation.\"",
+  "\"Pause the talks. Justice files both drafts.\""
+ ],
+ "region-ibicui-port-gate/contract/0": [
+  "\"The floor becomes the rule. The operators keep paying it for the length of the concession.\"",
+  "\"Tie the raises to what the port moves.\"",
+  "\"A scale for the whole port. The Treasury stands behind the authority's share.\"",
+  "\"The existing agreement stands. The port has its contract.\""
+ ],
+ "region-ibicui-port-gate/exemption/0": [
+  "\"No exemption. The same record for every contractor.\"",
+  "\"Give the small contractors their year.\""
+ ],
+ "region-ibicui-port-gate/grievance/0": [
+  "\"Agree a temporary schedule while Labour mediates.\"",
+  "\"Run the port under the existing agreement.\"",
+  "\"Offer a permanent settlement within the port's budget.\""
+ ],
+ "region-ibicui-port-gate/opening/0": [
+  "Sit down",
+  "Sit down",
+  "Sit down",
+  "Sit down"
+ ],
+ "region-ibicui-port-gate/register/0": [
+  "\"Let the talks run. Register when the payrolls are ready.\"",
+  "\"Register it now, with the port in the text.\""
+ ],
+ "region-ibicui-port-gate/strike/0": [
+  "\"Put the settlement into the port's agreement. Both sides sign it here.\"",
+  "\"Replace the decree with a signed agreement. The Treasury covers the difference this year.\"",
+  "\"Let the decree lapse. The port's old terms stand.\"",
+  "\"Fold their demands into the compact talks. The delegates sit beside the Confederation.\"",
+  "\"The port is open and it stays open. There is nothing more to sign.\""
+ ],
+ "region-ibicui-port-rota/opening/0": [
+  "\"Give the workers the same dates payroll is using.\"",
+  "\"Keep Wednesday's meeting.\"",
+  "\"Post the schedule the port can confirm.\"",
+  "\"Post the signed rota with the usual notices.\""
+ ],
+ "region-ibira-landing/border/0": [
+  "\"Propose a joint river patrol.\"",
+  "\"Our police will follow them across the river if they must.\"",
+  "\"The border stays as it is.\"",
+  "\"I have nothing to add to what is on paper.\""
+ ],
+ "region-ibira-landing/camp/0": [
+  "\"Title the plots below the creek, after the Council is consulted.\"",
+  "\"Move the camp off the road.\"",
+  "\"Leave it as it is for now.\""
+ ],
+ "region-ibira-landing/opening/0": [
+  "\"Suspend this part until the territory and access are settled.\"",
+  "\"Offer a revised concession with access and environmental conditions.\"",
+  "\"Proceed where the government has authority.\""
+ ],
+ "region-ibira-landing/request/0": [
+  "\"Fund the clinic boat: a mechanic, fuel, every week.\"",
+  "\"Reinforce the police post.\"",
+  "\"It goes in the final allocation file, with my name on it.\"",
+  "\"I can't promise either today.\""
+ ],
+ "region-ibira-landing/town/0": [
+  "\"What does the town need?\"",
+  "\"Who are the families camped by the road?\"",
+  "\"Minister Aroun says someone has crossed the river to see me.\"",
+  "\"Take the afternoon boat back.\""
+ ],
+ "region-mognagna-arrivals/opening/0": [
+  "\"Approve the confirmed moves, with the school and housing conditions attached.\"",
+  "\"Wait for the outstanding families and bring me the revised capacity.\"",
+  "\"Fund the first water repairs.\"",
+  "\"Keep the current delivery schedule.\""
+ ],
+ "region-mognagna-land-register/opening/0": [
+  "\"Fund the registry, legal assistance and independent hearings.\"",
+  "\"Advance the filed voluntary transfer under current law.\"",
+  "\"Hold the question until the legal and fiscal review is complete.\"",
+  "\"His estate stays off the first docket. Take his trucks.\""
+ ],
+ "region-mognagna-relocation/opening/0": [
+  "\"Fund a voluntary relocation offer and ask each receiving town for a capacity limit.\"",
+  "\"Keep people in place and bring me a costed water network.\"",
+  "\"Keep the present relief and delivery arrangements.\""
+ ],
+ "region-mognagna-route/opening/0": [
+  "\"Transfer the route to the public offices.\"",
+  "\"Leave the current arrangement in place.\"",
+  "\"Keep a municipal review and right of appeal.\"",
+  "\"Fund the handover and put the regular route under the state water office.\"",
+  "\"Fund a route shared between the state water office and the federal depot.\""
+ ],
+ "region-mognagna-title-report/opening/0": [
+  "\"Leave it to the state police and the Governor.\"",
+  "\"Clear it. The law is the law.\"",
+  "\"Open a registry hearing for that corner, today.\"",
+  "\"The Republic buys the corner and settles them on it.\""
+ ],
+ "region-mognagna-title-report/registrar/0": [
+  "\"Publish the permitted findings and the review procedure.\"",
+  "\"Ask Justice for a separate estimate for the remaining claims.\"",
+  "\"Give each household its written update.\""
+ ],
+ "region-mognagna-title-report/service/0": [
+  "\"Offer to send their confirmation to the public counter.\"",
+  "\"Give the household a copy so it can decide whether to file.\""
+ ],
+ "region-tapira-trial-record/opening/0": [
+  "\"Keep the first measurements with the register.\"",
+  "\"Leave a dated copy with the cooperative.\""
+ ],
+ "region-tapira-trial/opening/0": [
+  "\"Submit the limited trial to the Senate.\"",
+  "\"Keep the proposal at the cooperative for now.\""
+ ],
+ "region-taua-second-scope/opening/0": [
+  "\"Use the cleared yard as the limit of the work order.\"",
+  "\"Keep the work order on hold for the third landing's hearing.\""
+ ],
+ "region-tekoku-library-report/opening/0": [
+  "\"Give the schools the loan dates and the library contact.\"",
+  "\"Ask the organizers to cost a second edition.\"",
+  "\"Close the funded period.\""
+ ],
+ "region-tekoku-library/opening/0": [
+  "\"Fund the festival grant.\"",
+  "\"Fund the museum and school programme.\"",
+  "\"Leave the proposals with the library.\""
+ ],
+ "region-tekoku-office-notice/federal-signature/0": [
+  "\"Register the federal settlement.\"",
+  "\"Leave the current instructions in place.\""
+ ],
+ "region-tekoku-office-notice/interim/0": [
+  "\"Give the port a copy.\""
+ ],
+ "region-tekoku-office-notice/opening/0": [
+  "\"Submit the settlement within Kunasai to the Senate.\"",
+  "\"Submit the independence agreement to the Senate.\"",
+  "\"Submit the union agreement to the Senate.\"",
+  "\"Keep the current authority and send the offices their instructions.\"",
+  "\"Keep contesting the claim.\"",
+  "\"Seek revisions while the current authority stays in place.\""
+ ],
+ "region-tekoku-office-notice/refused/0": [
+  "\"Send the vote and the interim instructions.\""
+ ],
+ "region-tekoku-office-notice/separation-signature/0": [
+  "\"Sign and issue the dated transfer notice.\"",
+  "\"Keep the instrument here.\""
+ ],
+ "region-tekoku-representation-petition/opening/0": [
+  "\"Give the assembly a date to put its case to the government.\"",
+  "\"Keep the petition on file without setting a date.\""
+ ],
+ "region-tekoku-status/opening/0": [
+  "\"Negotiate powers and funding inside the federation.\"",
+  "\"Address the port and services with the existing powers.\"",
+  "\"Reject the demand.\"",
+  "\"Ask what a negotiated separation would require.\""
+ ],
+ "region-tekoku-transition/opening/0": [
+  "\"Send the confirmed instructions to federal pensions and passenger desks.\"",
+  "\"File the clerk's account with the agreement.\""
+ ],
+ "term-archives/registry/0": [
+  "\"The answer is yours. You decide whom to tell.\"",
+  "\"The answer belongs to the families. Leave it with them.\"",
+  "\"Ask the registry about a family meeting.\""
+ ],
+ "term-arenza/cold/0": [
+  "\"Leave it. Kunasai was not at the table and will not pretend it was.\"",
+  "\"Sign the customs article. Late is better than absent.\""
+ ],
+ "term-arenza/opening/0": [
+  "\"Leave the draft unsigned.\"",
+  "\"Sign the shared operating arrangements.\"",
+  "\"Sign the customs article only. No quota, no charter.\"",
+  "\"Ask for narrower terms.\""
+ ],
+ "term-award-1-1/opening/0": [
+  "\"Sign the work order for the cleared yard.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\"",
+  "\"Sign the survey road and the landing.\"",
+  "\"Sign the full yard.\""
+ ],
+ "term-award-1-1/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-1-4/opening/0": [
+  "\"Sign the work order for the existing yard.\"",
+  "\"Sign Tapira's alignment with the published loading terms.\"",
+  "\"Keep the railway unsigned for a later investment decision.\"",
+  "\"Sign the existing yard with the Zharani equipment loan.\""
+ ],
+ "term-award-1-4/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"A state company runs it, with the equipment loan.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-1-6/opening/0": [
+  "\"Sign the work order for the lower blocks.\"",
+  "\"Sign the work order for Tamarin's upper lane.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\""
+ ],
+ "term-award-1-6/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-2-1/opening/0": [
+  "\"Sign the work order for the cleared yard.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\""
+ ],
+ "term-award-2-1/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-2-2/opening/0": [
+  "\"Sign the work order.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\""
+ ],
+ "term-award-2-2/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-2-3/opening/0": [
+  "\"Sign the work order.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\""
+ ],
+ "term-award-2-3/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-2-4/opening/0": [
+  "\"Sign the work order for the existing yard.\"",
+  "\"Sign Tapira's alignment with the published loading terms.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\"",
+  "\"Sign the order for the existing yard with the Zharani equipment loan.\""
+ ],
+ "term-award-2-4/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"A state company runs it, with the equipment loan.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-2-5/opening/0": [
+  "\"Sign the work order for agreed landings.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\""
+ ],
+ "term-award-2-5/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-award-2-6/opening/0": [
+  "\"Sign the work order for the lower blocks.\"",
+  "\"Sign the work order for Tamarin's upper lane.\"",
+  "\"Return the estimate for revision.\"",
+  "\"Reserve the capital.\""
+ ],
+ "term-award-2-6/operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership with a private operator.\"",
+  "\"A concession to a private operator.\"",
+  "\"A concession to the foreign partner already on the works.\"",
+  "\"Not today. Reserve the capital.\""
+ ],
+ "term-barracks-warning/cazal/0": [
+  "\"I've heard you, General. Leave it with me.\"",
+  "\"You will have all three.\"",
+  "\"General, you retire at the end of the month. I'll name your successor.\"",
+  "\"Minister, this is yours to settle. I expect it settled.\"",
+  "\"No. None of the three.\""
+ ],
+ "term-bench-after-avros/close/0": [
+  "Go back to the palace"
+ ],
+ "term-bench-after-avros/favour/0": [
+  "\"The review looks at what it looks at, Pelan. I won't touch it.\"",
+  "\"I'll see that the review has other priorities.\"",
+  "\"You are here because of my silence. Kesht has a file that could end it.\""
+ ],
+ "term-bench-after-avros/heir/0": [
+  "\"Confirmed.\"",
+  "\"The bench should vote on its leader. All twenty-four.\""
+ ],
+ "term-bench-after-avros/opening/0": [
+  "Hear who is asking",
+  "Hear who is asking",
+  "Hear who is asking",
+  "Hear who is asking"
+ ],
+ "term-bench-after-avros/successor/0": [
+  "\"The bench chooses. The government has no candidate.\"",
+  "\"I'd like the senator from Ibira to have the chair. Tell the bench I said so.\"",
+  "\"Before the bench votes, the deputy leader should know what Kesht's service heard on Pelan's telephone.\""
+ ],
+ "term-budget-bargain/terms/0": [
+  "\"Restore district funds and publish every allocation.\"",
+  "\"Leave the requests with the benches.\"",
+  "\"Keep the money in the national programme.\"",
+  "\"What has the bench already heard from me?\"",
+  "\"What would the opposition need in writing?\""
+ ],
+ "term-budget-draft/opening/0": [
+  "\"Review the proposed totals.\""
+ ],
+ "term-budget-vote/opening/0": [
+  "\"Call the Senate vote.\"",
+  "\"Let the existing authority stand.\""
+ ],
+ "term-campaign-ibicui/opening/0": [
+  "\"Talk about the work people can already use.\"",
+  "\"Tell them what is still pending.\"",
+  "\"Hear their questions without making a promise.\"",
+  "\"Tell them who can renew the later bus.\"",
+  "\"Put the streets still waiting on the public handover list.\"",
+  "\"Ask Marco to speak before you.\"",
+  "\"Promise what is coming next.\"",
+  "\"Promise what is coming next.\""
+ ],
+ "term-campaign-ibira/opening/0": [
+  "\"Talk about the work people can already use.\"",
+  "\"Tell them what is still pending.\"",
+  "\"Hear their questions without making a promise.\"",
+  "\"Accept the help to fill the hall.\"",
+  "\"Promise what is coming next.\"",
+  "\"Promise what is coming next.\""
+ ],
+ "term-campaign-mognagna/opening/0": [
+  "\"Talk about the work people can already use.\"",
+  "\"Tell them what is still pending.\"",
+  "\"Hear their questions without making a promise.\"",
+  "\"Give them the state dispatch contact.\"",
+  "\"Leave a copy of the registrar's public review procedure.\"",
+  "\"Give the districts the next relief contact.\"",
+  "\"Thank the parish kitchens, and say who kept them open.\"",
+  "\"Promise what is coming next.\"",
+  "\"Promise what is coming next.\""
+ ],
+ "term-campaign-tapira/opening/0": [
+  "\"Talk about the work people can already use.\"",
+  "\"Tell them what is still pending.\"",
+  "\"Hear their questions without making a promise.\"",
+  "\"Promise what is coming next.\"",
+  "\"Promise what is coming next.\""
+ ],
+ "term-campaign-tekoku/opening/0": [
+  "\"Talk about the work people can already use.\"",
+  "\"Tell them what is still pending.\"",
+  "\"Hear their questions without making a promise.\"",
+  "\"Give people the instructions now in force.\"",
+  "\"Promise what is coming next.\"",
+  "\"Promise what is coming next.\""
+ ],
+ "term-campaign/opening/0": [
+  "\"Continue with the public appearances.\"",
+  "\"End the appearances. Keep my name on the ballot.\""
+ ],
+ "term-cartel-dominance/decide/0": [
+  "\"Darian, who runs this town now?\"",
+  "\"Leave it as it is.\"",
+  "\"We take it back, town by town. Starting here.\"",
+  "\"I will say in the capital what this calm is.\""
+ ],
+ "term-cartel-truce/close/0": [
+  "End the meeting."
+ ],
+ "term-cartel-truce/decide/0": [
+  "\"Keep building the cases. No operation yet.\"",
+  "\"Move now, in Ibira and in Katanaí.\"",
+  "\"Let the Piranhas know we won't be in their way while they push the Tree off the river.\"",
+  "\"Keep it quiet. Whatever keeps the river calm.\"",
+  "\"This is not where the government's attention goes this year.\""
+ ],
+ "term-cartel-truce/questions/0": [
+  "\"Why is it breaking now?\"",
+  "\"What happens if the government does nothing?\"",
+  "\"General, could the army end it?\"",
+  "\"Here is the government's line.\""
+ ],
+ "term-cartel-war/decide/0": [
+  "\"Police and courts. It stays inside the law.\"",
+  "\"Send the army upriver.\"",
+  "\"Find out what they want. Quietly.\""
+ ],
+ "term-case-lists/decide/0": [
+  "\"Keep both lists open as they are.\"",
+  "\"Back both investigations.\"",
+  "\"Put everything on the Red Tree.\"",
+  "\"Put everything on the Piranhas.\"",
+  "\"The arrangement on the river holds. Neither folder goes to a court.\"",
+  "\"End the arrangement. From today they are cases like any other.\""
+ ],
+ "term-case/opening/0": [
+  "\"Submit the authorized records.\"",
+  "\"Answer through counsel.\""
+ ],
+ "term-civilian-authority/image/0": [
+  "Get into the car"
+ ],
+ "term-civilian-authority/opening/0": [
+  "\"Ask the legislature to assemble.\"",
+  "\"Give the clerk the official responses we have.\""
+ ],
+ "term-crisis-vigil/concession/0": [
+  "\"A national day of prayer on the calendar.\"",
+  "\"The church kitchens pay no municipal fees.\"",
+  "\"No. Not under a crowd.\""
+ ],
+ "term-crisis-vigil/decide/0": [
+  "\"Let it run. The police keep the road open and nothing else.\"",
+  "\"Bring Pastor Muul up. Without Pastor Baal.\"",
+  "\"Give them something to take home.\"",
+  "\"Clear the Esplanade tonight.\""
+ ],
+ "term-debt-second/bonds/0": [
+  "\"Issue the bonds.\"",
+  "\"Not this one.\""
+ ],
+ "term-debt-second/federation/0": [
+  "\"Sign with the Federation.\"",
+  "\"Not this one.\""
+ ],
+ "term-debt-second/fund/0": [
+  "\"Renew it, without new money.\"",
+  "\"Renew it, and draw the new credit.\"",
+  "\"Not this one.\""
+ ],
+ "term-debt-second/repudiate/0": [
+  "\"We do not owe that part. Write it off.\"",
+  "\"Not this one.\""
+ ],
+ "term-debt-second/suspend/0": [
+  "\"Suspend payments.\"",
+  "\"Not this one.\""
+ ],
+ "term-debt-second/ways/0": [
+  "\"Keep the schedule as it is.\"",
+  "\"Pay principal from the balance.\"",
+  "\"Roll the Fund's loan over.\"",
+  "\"Hear Zharan's offer.\"",
+  "\"Hear the Federation's offer.\"",
+  "\"Sell bonds to our own savers.\"",
+  "\"The sanitation loan was overpriced. We do not owe that part.\"",
+  "\"We cannot pay this quarter. Say so.\""
+ ],
+ "term-debt-second/zharan/0": [
+  "\"Sign with Zharan.\"",
+  "\"Not this one.\""
+ ],
+ "term-debt/opening/0": [
+  "\"Keep the existing schedule.\"",
+  "\"Direct some of the balance to principal.\"",
+  "\"Draw on the Fund offer.\""
+ ],
+ "term-delivery-late/opening/0": [
+  "\"Attach the outstanding payments.\"",
+  "\"Attach the next service decision.\"",
+  "\"Send the appraisal for the next investment review.\"",
+  "\"Write the note. File the list of what was not built, and why.\""
+ ],
+ "term-delivery/opening/0": [
+  "\"Publish the opening notice for this phase.\"",
+  "\"Check who still needs access.\""
+ ],
+ "term-dry-river/border/0": [
+  "\"Propose a joint river patrol.\"",
+  "\"Our police will follow them across the river if they must.\"",
+  "\"The border stays as it is.\"",
+  "\"I have nothing to add to what is on paper.\""
+ ],
+ "term-dry-river/camp/0": [
+  "\"Title the plots below the creek, after the Council is consulted.\"",
+  "\"Move the camp off the road.\"",
+  "\"Leave it as it is for now.\""
+ ],
+ "term-dry-river/pier/0": [
+  "\"What does the town need?\"",
+  "\"Who are the families camped by the road?\"",
+  "\"Minister Aroun says someone has crossed the river to see me.\"",
+  "\"Take the afternoon boat back.\""
+ ],
+ "term-dry-river/request/0": [
+  "\"Fund the clinic boat: a mechanic, fuel, every week.\"",
+  "\"Reinforce the police post.\"",
+  "\"It goes in the final allocation file, with my name on it.\"",
+  "\"I can't promise either today.\""
+ ],
+ "term-election/opening/0": [
+  "\"Wait for the return.\""
+ ],
+ "term-epilogue/amanda/0": [
+  "\"Yes. Pick somewhere.\"",
+  "\"I can't Thursday. What about next week?\"",
+  "\"I need some time. I'll call you.\""
+ ],
+ "term-epilogue/constituency-appointments/0": [
+  "\"Offer the first appointment to the district petitioners.\"",
+  "\"Keep all three appointments on the ordinary list.\""
+ ],
+ "term-epilogue/constituency-programme/0": [
+  "\"Start with the operating notices and the streets still waiting.\"",
+  "\"Start with the questions already lodged at this office.\""
+ ],
+ "term-epilogue/constituency/0": [
+  "\"Put me down for Tuesday afternoon.\"",
+  "\"I'd rather work on the programme.\"",
+  "\"Keep me off the list.\""
+ ],
+ "term-epilogue/departure/0": [
+  "\"Book passage and take the small rental.\"",
+  "\"Book passage and take the longer lease.\"",
+  "\"Ask Amanda whether she'd join me for the first week.\"",
+  "\"Stay in Kunasai.\"",
+  "\"Stay in Kunasai and tell Amanda the trip is off.\""
+ ],
+ "term-epilogue/family-without-her/0": [
+  "\"Stay for lunch.\""
+ ],
+ "term-epilogue/family/0": [
+  "\"I'll be there. Tell me what time it is.\"",
+  "\"Ask my sister if she can go with you.\"",
+  "\"Stay for lunch.\""
+ ],
+ "term-epilogue/invitation/0": [
+  "\"Confirm the first week with Amanda.\"",
+  "\"Leave her travel plans as they are.\""
+ ],
+ "term-epilogue/new-term/0": [
+  "\"Keep the morning free for Celia's appointment.\"",
+  "\"Call Celia so she can arrange another plan.\"",
+  "\"Open the new diary.\""
+ ],
+ "term-epilogue/opening/0": [
+  "\"Leave the signed papers for the first meeting.\"",
+  "\"Put the outstanding requests at the front of the handover.\"",
+  "\"Read the certified election return.\""
+ ],
+ "term-epilogue/requests/0": [
+  "\"I'll go home for lunch.\"",
+  "\"I'll take Amanda's call this afternoon.\"",
+  "\"Ask about working at the constituency office.\"",
+  "\"Leave the folder with the clerk.\"",
+  "\"Look over the arrangements for moving abroad.\""
+ ],
+ "term-export-dispatch/opening/0": [
+  "\"Keep the reserved export schedule.\"",
+  "\"Accept one shared departure and restore the morning bookings.\"",
+  "\"Send the shared timetable to both desks.\""
+ ],
+ "term-export-order/ore-rail/0": [
+  "\"The ore goes by rail. Find the cooperatives another hour.\"",
+  "\"The ore keeps to the river. The railway carries what it carries now.\""
+ ],
+ "term-export-order/ore/0": [
+  "\"Sign the departures.\"",
+  "\"Sell at the market price, departure by departure.\"",
+  "\"Give them the whole output, on their terms.\"",
+  "\"Keep the ore in the yard for now.\""
+ ],
+ "term-export-order/rail/0": [
+  "\"Sign the Zharani order with reserved morning slots.\"",
+  "\"Sign the Arenzan order on the shared schedule.\"",
+  "\"Keep the yard on its current schedule.\""
+ ],
+ "term-export-order/water-rail/0": [
+  "\"Leave Mognagna free to sell where it chooses, year by year.\"",
+  "\"Sell Mognagna's harvest to Zharan.\""
+ ],
+ "term-export-port-clearance/opening/0": [
+  "\"Register the shared window and post the crews' hours.\"",
+  "\"Keep the signed order and wait for a berth.\""
+ ],
+ "term-families-close/opening/0": [
+  "\"Send someone with a letter from me.\"",
+  "\"I'll go on Thursday.\"",
+  "\"Tell her the next term will open them. I'll put it in writing.\""
+ ],
+ "term-families-close/solano/0": [
+  "\"Then I didn't see you. I hope you find it.\"",
+  "Nod, and leave him to it",
+  "\"Say it in public. Then it would be worth something.\""
+ ],
+ "term-files-reckoning/close/0": [
+  "Go back to your office"
+ ],
+ "term-files-reckoning/decision/0": [
+  "\"We say nothing this week. Keep the room as it is.\"",
+  "\"Confirm the ledger and open the cleared registers now.\"",
+  "\"The reading room stays open. General Cazal can come and tell me what he objects to.\"",
+  "\"Truth without trials. The fates and the graves are opened; the officers' names stay sealed.\"",
+  "\"Darian, prepare the release.\"",
+  "\"The registers are sealed. Find out who gave the ledger to the Voice.\""
+ ],
+ "term-files-reckoning/own-file/0": [
+  "\"Give the department what it asks for. Keep me out of the room.\"",
+  "\"Ask them to wait until after the election.\"",
+  "\"Fold the department back into the ministry.\""
+ ],
+ "term-files-reckoning/questions/0": [
+  "\"Renata, what does the law let us do?\"",
+  "\"General, what will the barracks do?\"",
+  "\"Darian, what are you offering?\"",
+  "\"Livia, what does the Senate make of it?\"",
+  "\"I've heard enough to decide.\""
+ ],
+ "term-final-address/accountability/0": [
+  "\"Keep my remarks to the published record.\"",
+  "\"I will answer for the decisions I authorized.\""
+ ],
+ "term-final-address/close/0": [
+  "\"Thank them for listening.\"",
+  "\"Ask for their vote.\"",
+  "\"Telephone the palace: the jurist for Justice, Interior and Labour.\"",
+  "\"Telephone the palace: the specialist for Defense.\""
+ ],
+ "term-final-address/opening/0": [
+  "\"Keep it brief.\"",
+  "\"I'll speak about the government's record.\""
+ ],
+ "term-final-address/topics/0": [
+  "\"Close the address.\"",
+  "\"Tell them what has opened.\"",
+  "\"Talk about the economy.\"",
+  "\"Talk about the constitutional package.\"",
+  "\"Talk about accountability.\"",
+  "\"Review public services.\"",
+  "\"Talk about safety.\"",
+  "\"Talk about Kunasai abroad.\""
+ ],
+ "term-final-allocation/opening/0": [
+  "\"Open the final allocation.\"",
+  "\"Keep the balance in reserve.\""
+ ],
+ "term-final-forecast/opening/0": [
+  "\"Keep the signed commitments on their dates.\"",
+  "\"Put the outstanding work in the handover papers.\"",
+  "\"Send the protected payment schedule to the district offices.\""
+ ],
+ "term-first-allocation/opening/0": [
+  "\"Open the green case.\""
+ ],
+ "term-forum/green-room/0": [
+  "Shake his hand and wait for the light",
+  "\"Tekoku stays out of tonight. For both of us.\"",
+  "\"I intend to beat you on your own ground.\""
+ ],
+ "term-forum/opening/0": [
+  "\"Publish how long each approval takes.\"",
+  "\"Explain which offices have authority now.\"",
+  "\"Enter the existing programme in the record.\"",
+  "\"Read the responsible offices from the Senate register.\"",
+  "\"Correct the error in Lucas Belzens's charge.\"",
+  "\"Correct the error in Edvar Solano's charge.\"",
+  "\"Concede the point and say what changes next term.\"",
+  "\"Answer the Movement: its votes built what is in the record.\""
+ ],
+ "term-hearing/opening/0": [
+  "\"Answer the evidence at the hearing.\"",
+  "\"Sign the notice of resignation.\""
+ ],
+ "term-hub-intake/opening/0": [
+  "\"Start smaller, in the borrowed rooms.\"",
+  "\"Pay the fee. The full class starts on the day we said.\"",
+  "\"Ask the researchers who came back from Veldmoor to teach the first term.\""
+ ],
+ "term-katanai-terms/close/0": [
+  "Go back to the car"
+ ],
+ "term-katanai-terms/compact/0": [
+  "\"Fine the contractor. Discipline the section under the text.\"",
+  "\"Fine the contractor. Register the stoppage as a dispute, with no penalty.\"",
+  "\"Settle it with the contractor quietly. No notices.\""
+ ],
+ "term-katanai-terms/market/0": [
+  "\"Leave it to the ordinary schedule.\"",
+  "\"Publish them now. All of them.\"",
+  "\"Seal them for five years. Commercial confidence.\""
+ ],
+ "term-labor-compact/opening/0": [
+  "\"Register the compact for the next payroll.\"",
+  "\"Keep the existing rules while employers prepare.\""
+ ],
+ "term-last-afternoon/archive-box/0": [
+  "\"Everything goes to the archive. They are the Republic's notes.\"",
+  "\"Ask for a copy of my own notes. The originals stay.\""
+ ],
+ "term-last-afternoon/opening/0": [
+  "\"Put the transfer date in the public notice.\"",
+  "\"Release the notice with the certified return.\""
+ ],
+ "term-last-interview/opening/0": [
+  "\"Tell her about the outstanding requests.\"",
+  "\"Give her the verified operating notice.\"",
+  "\"Keep the interview to the announced dates.\""
+ ],
+ "term-late-family/after-lunch/0": [
+  "\"I'll help you find the receipt.\"",
+  "\"I'd leave the application with them.\""
+ ],
+ "term-late-family/clinic/0": [
+  "\"Send me the date. I'll come with you.\"",
+  "\"Ask someone who can keep the morning free.\""
+ ],
+ "term-late-family/opening/0": [
+  "\"How has everyone been?\"",
+  "\"I can stay a little longer today.\"",
+  "\"I have to be back at the palace after lunch.\""
+ ],
+ "term-late-family/plates/0": [
+  "\"I'm sorry I missed you. Tell me what you wanted to say.\"",
+  "\"Can we leave the call for another day?\"",
+  "\"Help me with the plates, Mum.\""
+ ],
+ "term-late-family/residence-dates/0": [
+  "\"Book the room for both of you. I'll be there on Monday.\"",
+  "\"Keep the invitation open. Leave the room free for now.\""
+ ],
+ "term-late-family/residence/0": [
+  "\"Check the dates with both of you now.\"",
+  "\"Keep the offer open while you check with the clinic.\"",
+  "\"Let's leave the accommodation as it is, then.\""
+ ],
+ "term-late-family/without-her-sister/0": [
+  "\"I'll help you find the receipt.\"",
+  "\"I'd leave the application with them.\""
+ ],
+ "term-late-family/without-her/0": [
+  "\"I can stay the afternoon.\"",
+  "\"I have to be back at the palace after lunch.\""
+ ],
+ "term-late-services/curriculum/0": [
+  "\"A voluntary hour, outside class time. The schools lend the room and nothing else.\"",
+  "\"You're right. I withdraw it. I'll tell them myself.\"",
+  "\"It stays as agreed.\""
+ ],
+ "term-late-services/letter/0": [
+  "\"I'm sorry it came to this. Thank you for the four years.\"",
+  "Take the letter without a word"
+ ],
+ "term-late-services/record/0": [
+  "\"Publish the record, with the gaps in it.\"",
+  "\"Check the unresolved cases first.\""
+ ],
+ "term-late-services/syllabus/0": [
+  "\"Withdraw the syllabus. I'll tell Senator Daur myself.\"",
+  "\"The syllabus stays as agreed with the Front.\""
+ ],
+ "term-lessa-return/authority/0": [
+  "\"Let states administer eligible services.\"",
+  "\"Share eligible services between the state and the federal office.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-lessa-return/count-capital/0": [
+  "\"Include one presidential vote for each state.\"",
+  "\"Keep the current presidential count.\""
+ ],
+ "term-lessa-return/finance/0": [
+  "\"Retain more receipts where they are raised.\"",
+  "\"Protect equalization payments.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-lessa-return/lucas-word/0": [
+  "\"Thank you. I'll remember who said it.\"",
+  "\"I'd rather win it without owing you.\""
+ ],
+ "term-lessa-return/opening/0": [
+  "\"Keep the promise and ask our bench to support the motion.\"",
+  "\"Open the government's text for a second reading.\"",
+  "\"Tell the sponsors the government is withdrawing its support.\"",
+  "\"Leave the file closed for this term.\""
+ ],
+ "term-lessa-return/record/0": [
+  "\"File the recorded vote.\""
+ ],
+ "term-lessa-return/safeguard/0": [
+  "\"Write transfer safeguards into the regulations.\"",
+  "\"Apply the schedule as written.\""
+ ],
+ "term-lessa-return/seats/0": [
+  "\"Keep the current distribution of Senate seats.\"",
+  "\"Weight the Senate by population.\"",
+  "\"Weight the Senate by GDP.\""
+ ],
+ "term-lessa-return/service/0": [
+  "\"Include the selection rule for senior offices.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-lessa-return/table/0": [
+  "\"Take up the seat schedule.\"",
+  "\"Take up state finance.\"",
+  "\"Take up local powers.\"",
+  "\"Take up the Alliance's selection rule.\"",
+  "\"Consider one presidential vote for each state.\"",
+  "\"Speak to Lucas Belzens before the vote.\"",
+  "\"Call the vote on this text.\"",
+  "\"Leave the table.\""
+ ],
+ "term-mandate-chief_of_staff-late/instructions/0": [
+  "\"Staff the coalition office\"",
+  "\"Staff the cultural fund\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-chief_of_staff/instructions/0": [
+  "\"Staff the coalition office\"",
+  "\"Staff the cultural fund\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-defense-late/barracks/0": [
+  "\"I've heard you, General. Leave it with me.\"",
+  "\"You will have all three.\"",
+  "\"General, you retire at the end of the month. I'll name your successor.\"",
+  "\"Minister, this is yours to settle. I expect it settled.\"",
+  "\"No. None of the three.\""
+ ],
+ "term-mandate-defense-late/instructions/0": [
+  "\"Fund the Ballistics Institute\"",
+  "\"Modernise the border staff\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-defense/instructions/0": [
+  "\"Fund the Ballistics Institute\"",
+  "\"Modernise the border staff\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-education-late/curriculum/0": [
+  "\"A voluntary hour, outside class time. The schools lend the room and nothing else.\"",
+  "\"You're right. I withdraw it.\"",
+  "\"The promise stands. I'm sorry, Helena.\""
+ ],
+ "term-mandate-education-late/instructions/0": [
+  "\"Expand basic education\"",
+  "\"Fund research and higher education\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-education-late/who-pays/0": [
+  "\"Leave it as it is.\"",
+  "\"Keep it free. The Treasury pays.\"",
+  "\"Keep it free. The Treasury pays.\"",
+  "\"Fees for the later years, and contracted schools.\"",
+  "\"Fees for the later years, and contracted schools.\"",
+  "\"Families pay. Private schools take the places.\"",
+  "\"Families pay. Private schools take the places.\""
+ ],
+ "term-mandate-education/instructions/0": [
+  "\"Expand basic education\"",
+  "\"Fund research and higher education\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-education/veldmoor/0": [
+  "\"Not this year. Thank the Prime Minister for the offer.\"",
+  "\"Accept. Send the twenty.\"",
+  "\"No. Our researchers do their work in Kunasai.\""
+ ],
+ "term-mandate-education/who-pays/0": [
+  "\"Keep it free. The Treasury pays.\"",
+  "\"Fees for the later years, and contracted schools.\"",
+  "\"Families pay. Private schools take the places.\""
+ ],
+ "term-mandate-health-late/instructions/0": [
+  "\"Staff additional clinics\"",
+  "\"Expand household transfers\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-health-late/who-pays/0": [
+  "\"Leave it as it is.\"",
+  "\"Keep it free. The Treasury pays.\"",
+  "\"Keep it free. The Treasury pays.\"",
+  "\"A charge at the door, and contracted clinics.\"",
+  "\"A charge at the door, and contracted clinics.\"",
+  "\"Patients and insurers pay. Private providers run the clinics.\"",
+  "\"Patients and insurers pay. Private providers run the clinics.\""
+ ],
+ "term-mandate-health/instructions/0": [
+  "\"Staff additional clinics\"",
+  "\"Expand household transfers\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-health/who-pays/0": [
+  "\"Keep it free. The Treasury pays.\"",
+  "\"A charge at the door, and contracted clinics.\"",
+  "\"Patients and insurers pay. Private providers run the clinics.\""
+ ],
+ "term-mandate-intelligence-late/instructions/0": [
+  "\"Staff the foreign shielding unit\"",
+  "\"Staff the domestic monitoring unit\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-intelligence/instructions/0": [
+  "\"Staff the foreign shielding unit\"",
+  "\"Staff the domestic monitoring unit\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-justice-late/instructions/0": [
+  "\"Strengthen judicial capacity\"",
+  "\"Staff the anti-corruption department\"",
+  "\"Open compact negotiations\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-justice/envelope/0": [
+  "\"Keep it sealed for now.\"",
+  "\"Open it now.\""
+ ],
+ "term-mandate-justice/instructions/0": [
+  "\"Strengthen judicial capacity\"",
+  "\"Staff the anti-corruption department\"",
+  "\"Open compact negotiations\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-justice/target/0": [
+  "\"The cartels.\"",
+  "\"The estates and their titles.\""
+ ],
+ "term-mandate-planning-late/instructions/0": [
+  "\"Put the Great Project works on a faster schedule\"",
+  "\"Back the municipal works programme\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-mandate-planning/instructions/0": [
+  "\"Put the Great Project works on a faster schedule\"",
+  "\"Back the municipal works programme\"",
+  "\"Keep the current instructions.\"",
+  "\"Leave the other instructions as they are.\""
+ ],
+ "term-midterm-allocation/opening/0": [
+  "\"Open the allocation.\"",
+  "\"Keep the balance for the second project.\"",
+  "\"What could the state sell?\""
+ ],
+ "term-midterm-allocation/sale/0": [
+  "\"Sell the Katanaí port authority.\"",
+  "\"Sell the national power utility.\"",
+  "\"Sell the state development bank.\"",
+  "\"Sell nothing. The state keeps what it owns.\""
+ ],
+ "term-nf-rally/decide/0": [
+  "\"Let it pass. A rally is a rally.\"",
+  "\"I'll go up there and answer them. With a fund for Tekoku in my hand.\"",
+  "\"I'll answer from the capital: this is a country of many origins.\"",
+  "\"The square is cleared by ten. Federal police.\""
+ ],
+ "term-nomination/answer/0": [
+  "\"File the Popular Movement papers.\"",
+  "\"File the Communist Vanguard papers.\"",
+  "\"File the Capital Party papers.\"",
+  "\"Let the filing deadline pass.\"",
+  "\"Ask the Popular Movement to consider my name.\"",
+  "\"Take up the Communist Vanguard's invitation.\"",
+  "\"Take up the Capital Party's invitation.\"",
+  "\"Who would the bench send to the cabinet?\""
+ ],
+ "term-nomination/list-communications/0": [
+  "\"No secretariat. The press office does the work.\"",
+  "\"Offer Communications to the headliner from the festival.\""
+ ],
+ "term-nomination/list-defense/0": [
+  "\"Defense stays as it stands.\"",
+  "\"Aldric Voss keeps Defense, whatever was promised.\"",
+  "\"Defense goes to the Vanguard's name.\"",
+  "\"Defense goes to the National Front's name.\"",
+  "\"Name the person I met for Defense.\""
+ ],
+ "term-nomination/list-education/0": [
+  "\"Education stays as it stands.\"",
+  "\"Helena Kaval keeps Education, whatever was promised.\"",
+  "\"Education goes to the Alliance's name.\"",
+  "\"Education goes to Faith and Family's name.\"",
+  "\"Education goes to the National Front's name.\"",
+  "\"Name the person I met for Education.\""
+ ],
+ "term-nomination/list-health/0": [
+  "\"Health and Social Programmes stays as it stands.\"",
+  "\"Owin Dara keeps Health and Social Programmes, whatever was promised.\"",
+  "\"Health and Social Programmes goes to the Movement bench's name.\"",
+  "\"Name the person I met for Health and Social Programmes.\""
+ ],
+ "term-nomination/list-intelligence/0": [
+  "\"Intelligence stays as it stands.\"",
+  "\"Darian Kesht keeps Intelligence, whatever was promised.\"",
+  "\"Intelligence goes to the Vanguard's name.\"",
+  "\"Intelligence goes to the OPP's name.\"",
+  "\"Name the person I met for Intelligence.\""
+ ],
+ "term-nomination/list-justice/0": [
+  "\"Justice, Interior and Labour stays as it stands.\"",
+  "\"Renata Salgado keeps Justice, Interior and Labour, whatever was promised.\"",
+  "\"Justice, Interior and Labour goes to the Vanguard's name.\"",
+  "\"Justice, Interior and Labour goes to the OPP's name.\"",
+  "\"Justice, Interior and Labour goes to the Alliance's name.\"",
+  "\"Justice, Interior and Labour goes to Faith and Family's name.\"",
+  "\"Justice, Interior and Labour goes to the Capital Party bench's name.\"",
+  "\"Name the person I met for Justice, Interior and Labour.\""
+ ],
+ "term-nomination/list-planning/0": [
+  "\"Planning and Development stays as it stands.\"",
+  "\"Tobias Marne keeps Planning and Development, whatever was promised.\"",
+  "\"Planning and Development goes to the Capital Party bench's name.\"",
+  "\"Planning and Development goes to the Movement bench's name.\"",
+  "\"Name the person I met for Planning and Development.\""
+ ],
+ "term-nomination/list/0": [
+  "\"Leave the list as it stands.\"",
+  "Defense",
+  "Justice, Interior and Labour",
+  "Intelligence",
+  "Planning and Development",
+  "Health and Social Programmes",
+  "Education",
+  "Communications"
+ ],
+ "term-nomination/opening/0": [
+  "\"Seek the Popular Movement nomination.\"",
+  "\"Accept the Communist Vanguard invitation to enter its selection.\"",
+  "\"Accept the Capital Party invitation to enter its selection.\"",
+  "\"Finish the term without standing.\""
+ ],
+ "term-nomination/security/0": [
+  "\"Defense.\"",
+  "\"Intelligence.\"",
+  "\"Who would hold each of them?\"",
+  "\"Not that name for Defense. Ask your conference for another.\"",
+  "\"Not that name for Intelligence. Ask your conference for another.\"",
+  "\"Neither, with those names. One chair, as the first line says.\""
+ ],
+ "term-nomination/ticket/0": [
+  "\"Then we have a ticket.\"",
+  "\"Lucas, who would your party bring into a cabinet?\"",
+  "\"Planning goes to your bench's name, if we win.\"",
+  "\"Planning goes to your party. Send me another name.\"",
+  "\"No chair is promised before the count.\""
+ ],
+ "term-nomination/vanguard/0": [
+  "\"Both chairs. Write them into the filing.\"",
+  "\"Justice, Interior and Labour. Defense stays where it is.\"",
+  "\"All three chairs. Write them into the filing.\"",
+  "\"Two of the three. Justice, Interior and Labour, and one security chair.\"",
+  "\"Who would sit in Justice, Interior and Labour?\"",
+  "\"And the names for Defense and Intelligence?\"",
+  "\"Not that name for Justice. Ask your conference for another.\"",
+  "\"Not that name for Defense. Ask your conference for another.\"",
+  "\"Not that name for Intelligence. Ask your conference for another.\""
+ ],
+ "term-other-lectern/opening/0": [
+  "\"Send them the paragraph I already gave. Nothing new.\"",
+  "\"He has the fact wrong. Send the page that shows it.\"",
+  "\"Let it stand. People heard us both.\""
+ ],
+ "term-palace-incident/opening/0": [
+  "\"Thank the staff for me. Keep the account private for now.\"",
+  "\"Release the confirmed account.\"",
+  "\"I want the review first.\""
+ ],
+ "term-palace-incident/review/0": [
+  "\"Keep the current arrangement.\"",
+  "\"Reinforce the detail.\"",
+  "\"Restore the Guard.\""
+ ],
+ "term-palace-return/opening/0": [
+  "\"Release the report's confirmed findings.\"",
+  "\"Keep the report with the first one.\""
+ ],
+ "term-pec-draft/authority/0": [
+  "\"Let states administer eligible services.\"",
+  "\"Share eligible services between the state and the federal office.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-pec-draft/decrees/0": [
+  "\"Require Senate review of temporary orders.\"",
+  "\"End temporary orders.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-pec-draft/finance/0": [
+  "\"Retain more receipts where they are raised.\"",
+  "\"Protect equalization payments.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-pec-draft/immunity/0": [
+  "\"Protect sitting senators from unauthorized investigative steps.\"",
+  "\"Protect the President while in office.\"",
+  "\"Protect both.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-pec-draft/opening/0": [
+  "\"Keep the current distribution of Senate seats.\"",
+  "\"Weight the Senate by population.\"",
+  "\"Weight the Senate by GDP.\"",
+  "\"Leave the government out of Lessa’s motion.\""
+ ],
+ "term-pec-draft/service/0": [
+  "\"Include the selection rule for senior offices.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-pec-draft/terms/0": [
+  "\"Take up local powers.\"",
+  "\"Take up state finance.\"",
+  "\"Take up the veto.\"",
+  "\"Take up temporary orders.\"",
+  "\"Take up immunity.\"",
+  "\"Take up the Alliance's selection rule.\"",
+  "\"Go back to the seat page.\"",
+  "\"File this draft.\""
+ ],
+ "term-pec-draft/veto/0": [
+  "\"Allow a veto on separable lines.\"",
+  "\"Let the Senate override a returned bill.\"",
+  "\"Keep the current rule.\""
+ ],
+ "term-pec-vote/confirmed/0": [
+  "\"Send her a reply.\"",
+  "\"No reply.\""
+ ],
+ "term-pec-vote/lessa/0": [
+  "\"Ask our bench to support the sponsors' motion.\"",
+  "\"Leave our bench free to vote on her text.\"",
+  "\"Tell the clerk we oppose the motion.\""
+ ],
+ "term-pec-vote/opening/0": [
+  "\"Call the vote.\"",
+  "\"Hold the package for the next sitting.\"",
+  "\"Hear Lessa's motion if the government sets its draft aside.\"",
+  "\"Let the current rules stand.\""
+ ],
+ "term-pec-vote/safeguard/0": [
+  "\"Write transfer safeguards into the regulations.\"",
+  "\"Apply the schedule as written.\""
+ ],
+ "term-port/opening/0": [
+  "\"Use the independent shortlist.\"",
+  "\"Appoint the qualified OPP nominee.\"",
+  "\"Keep the acting director.\"",
+  "\"Who is Odel's candidate?\"",
+  "\"The post is the OPP's. Ask Odel for a second name.\""
+ ],
+ "term-port/record/0": [
+  "\"Publish the board's reasons with the appointments.\"",
+  "\"Keep the board's assessment in its register.\""
+ ],
+ "term-port/staff/0": [
+  "\"Confirm the department candidates who cleared review.\"",
+  "\"Hold the department appointments for now.\""
+ ],
+ "term-project-access-reply/opening/0": [
+  "\"Give applicants the review contact and the verified boundary.\"",
+  "\"Put the uncovered requests on the next planning docket.\""
+ ],
+ "term-project-second/finance/0": [
+  "\"Keep it domestic. The Treasury pays.\"",
+  "\"Accept Lucia Brandt's co-investment.\"",
+  "\"Take the Arennian Federation's money.\"",
+  "\"Take Zharan's money.\"",
+  "\"Both powers, each on separate work.\""
+ ],
+ "term-project-second/hub-partner/0": [
+  "\"I'll decide that on the campus.\"",
+  "\"Strawberry runs the laboratories.\"",
+  "\"The public university runs it, with industry placements.\"",
+  "\"A science partnership with Veldmoor.\""
+ ],
+ "term-project-second/room/0": [
+  "\"Tobias, the mine first.\"",
+  "\"And the hub?\"",
+  "\"The water system.\"",
+  "\"The railway.\"",
+  "\"The river.\"",
+  "\"The sewers.\"",
+  "\"Develop the rare earths in Ibira.\"",
+  "\"Open a technology and university hub.\"",
+  "\"Expand the Mognagna water system.\"",
+  "\"Develop the national railway.\"",
+  "\"Develop the Ibira river network.\"",
+  "\"Finish the housing and sanitation works.\"",
+  "\"Leave the capital uncommitted.\""
+ ],
+ "term-project-site-second/campus/0": [
+  "\"The university runs it, with placements.\"",
+  "\"Strawberry runs the laboratories.\"",
+  "\"Bring Veldmoor's academy in as the partner.\""
+ ],
+ "term-project-site-second/ore/0": [
+  "\"Sell it all. The hub buys on the market.\"",
+  "\"Reserve a share for the hub.\""
+ ],
+ "term-project-site-second/rail/0": [
+  "\"Use the engineers' alignment.\"",
+  "\"Take Tapira's alternative, subject to the assessment.\"",
+  "\"Hold the consultations and compare them first.\""
+ ],
+ "term-project-site-second/sanitation/0": [
+  "\"Renegotiate annex nine before the order.\"",
+  "\"Pay their prices. These streets have waited long enough.\"",
+  "\"Cancel and tender what is left.\""
+ ],
+ "term-project-site-second/water/0": [
+  "\"The municipalities hold the keys.\"",
+  "\"The state utility holds them.\"",
+  "\"The estates hold them. They are there already.\""
+ ],
+ "term-project-works-second/campus/0": [
+  "\"We wait for the licence. The first intake starts on what we have.\"",
+  "\"Buy from the Federation's approved supplier.\"",
+  "\"Let the broker in Tarev find the machines.\""
+ ],
+ "term-project-works-second/extra-operator/0": [
+  "\"A state company runs it.\"",
+  "\"A partnership runs it.\"",
+  "\"A private operator runs it.\""
+ ],
+ "term-project-works-second/extra/0": [
+  "\"Keep the rest in the Treasury.\"",
+  "\"Order the Tauá mine as well, on the cleared yard.\"",
+  "\"Order the technology hub as well.\"",
+  "\"Order the Mognagna water system as well.\"",
+  "\"Order the railway as well.\"",
+  "\"Order the river network as well.\"",
+  "\"Order the sanitation works as well.\""
+ ],
+ "term-project-works-second/mine/0": [
+  "\"Stop the lorries until the police have looked at that landing.\"",
+  "\"Federal police on the road until the first shipments are out.\"",
+  "\"Tell the operator to settle it locally.\""
+ ],
+ "term-project-works-second/rail/0": [
+  "\"Close the section until the crossings are guarded.\"",
+  "\"Pay the family, hire the guards, and the trains run.\"",
+  "\"The operator carries it. It was their train.\""
+ ],
+ "term-project-works-second/river/0": [
+  "\"Dredge the other landings first. That one waits.\"",
+  "\"River police alongside the dredger.\"",
+  "\"The contractor pays what is asked. It is in their margin.\""
+ ],
+ "term-project-works-second/sanitation/0": [
+  "\"No post. Lock the yard and finish the lower lanes first.\"",
+  "\"A police post at the bottom of the hill.\"",
+  "\"A post run by the residents' committee, paid by the works.\""
+ ],
+ "term-project-works-second/water/0": [
+  "\"Send it to the Justice ministry. The works wait for the ruling.\"",
+  "\"Reroute around the estate. Pay for the extra kilometres.\"",
+  "\"Let the bend stand. The estate waters its cattle and the town gets the rest.\""
+ ],
+ "term-public-record/opening/0": [
+  "\"Release the verified results.\"",
+  "\"Prepare the record for the next administration.\"",
+  "\"Read the replies and approve the public release.\""
+ ],
+ "term-record-review/calls/0": [
+  "\"That's enough for tonight.\"",
+  "Call Ziara Keln, of the Communist Vanguard",
+  "Call Pastor Kerner Muul, of the Faith and Family Front",
+  "Call Roan Telves, of the Civic Alliance"
+ ],
+ "term-record-review/close/0": [
+  "Turn off the lamp"
+ ],
+ "term-record-review/keln/0": [
+  "\"Raise it now.\"",
+  "\"Raise it in steps, tied to output.\"",
+  "\"Not before the election.\"",
+  "\"Who would your conference send to the cabinet?\""
+ ],
+ "term-record-review/ledger/0": [
+  "\"No comment. Let them print what they have.\"",
+  "\"Answer with the record. Give them the page and the date.\"",
+  "\"Call the owner. Ask him to hold it until after the count.\""
+ ],
+ "term-record-review/muul/0": [
+  "\"Bring the text. We'll talk before the conference.\"",
+  "\"The programme is published. Your conference can read it.\"",
+  "\"Who would the conference send to the cabinet?\""
+ ],
+ "term-record-review/stand/0": [
+  "\"Leave it open. I haven't decided whether I'm standing.\"",
+  "\"The services. What stayed open.\"",
+  "\"What we built.\"",
+  "\"The reforms. The rules we changed.\"",
+  "\"We say what we didn't finish, before they say it for us.\""
+ ],
+ "term-record-review/telves/0": [
+  "\"Stand with us, and the audit office is yours to design.\"",
+  "\"I wanted you to hear the list from me. That's all.\"",
+  "\"If there were an audit office, who would you put at the head of it?\"",
+  "\"Stand with us. The audit office is filled by open competition, your name or anyone's.\"",
+  "\"Who would the Alliance send to the cabinet?\""
+ ],
+ "term-regional-water/appropriation/0": [
+  "\"Fund the delivery order the Senate approved.\"",
+  "\"Keep the convoy on the list for a later allocation.\""
+ ],
+ "term-regional-water/opening/0": [
+  "\"Authorize the temporary delivery order.\"",
+  "\"Send the temporary delivery order to the Senate.\"",
+  "\"Keep the convoy on the list for the ordinary allocation.\"",
+  "\"Leave the existing schedule in place.\""
+ ],
+ "term-regional-water/senate-return/0": [
+  "\"Keep the current deliveries running.\""
+ ],
+ "term-results/ceiling-vote/0": [
+  "\"Call the Senate vote.\""
+ ],
+ "term-results/review/0": [
+  "\"Bring the office’s answer back with the original request.\"",
+  "\"Keep the existing instructions.\""
+ ],
+ "term-runoff/count/0": [
+  "\"Wait for the second return.\""
+ ],
+ "term-runoff/opening/0": [
+  "\"Stand on the programme we've already published.\"",
+  "\"Make no further appearances.\"",
+  "\"Ask the transition office to prepare for the result.\"",
+  "\"Read the first-round return.\""
+ ],
+ "term-senate-delegation/answer/0": [
+  "\"I will not resign. Tell them to bring a case if they have one.\"",
+  "\"Give me a programme they can sign, and I'll sign it with them.\"",
+  "\"I'll sign the resignation.\""
+ ],
+ "term-senate-delegation/resigned/0": [
+  "Sign the notice"
+ ],
+ "term-senate-warning/opening/0": [
+  "\"Thank you for telling me, Caio.\"",
+  "\"Is it my chair they want, or yours?\""
+ ],
+ "term-strait-crisis/decide/0": [
+  "\"Let the port issue its notice. The ships will stop when they are asked.\"",
+  "\"Take the mediation offer.\"",
+  "\"Send the Katanaí traffic by the other berths until they tire of it.\"",
+  "\"No Kunasaian ship stops for a foreign frigate. Say so in public.\""
+ ],
+ "term-strait-verification/decide/0": [
+  "\"Pay the harbour charge and bring the crew home.\"",
+  "\"Ask the neighbours to sit between us.\"",
+  "\"The navy escorts the next convoy through the narrows.\""
+ ],
+ "term-tapira/opening/0": [
+  "\"Support the costed planting measure.\"",
+  "\"Support the costed planting measure.\"",
+  "\"The Treasury carries the association's season.\"",
+  "\"It carries the season, and the crews' back pay is paid first.\"",
+  "\"No bailout. The association settles with its banks.\"",
+  "\"Return after the water schedule is confirmed.\""
+ ],
+ "term-tekoku/opening/0": [
+  "\"Keep the offices open for additional applications.\"",
+  "\"Use the current office and correct the notices.\""
+ ],
+ "term-treasury-late/close/0": [
+  "Thank him"
+ ],
+ "term-treasury-late/federation/0": [
+  "\"Trainers, in a classroom, under our command.\"",
+  "\"Let them come.\""
+ ],
+ "term-treasury-late/fund/0": [
+  "\"Not this year. Tell him why.\"",
+  "\"The Katanaí port authority.\"",
+  "\"The national power utility.\"",
+  "\"The development bank.\""
+ ],
+ "term-treasury-late/kept/0": [
+  "\"Leave a reserve for the next government.\"",
+  "\"Pay down what we owe.\"",
+  "\"A housing and clinics push before winter.\"",
+  "\"The whole list, every district that asked.\""
+ ],
+ "term-treasury-late/lawyers/0": [
+  "\"Offer a partial settlement.\"",
+  "\"We hold the line. The account can stay frozen.\""
+ ],
+ "term-treasury-late/savers/0": [
+  "Sign the auction notice"
+ ],
+ "term-treasury-late/zharan/0": [
+  "\"Local hiring first. The lane can wait.\"",
+  "\"Give him the lane.\""
+ ]
+}

@@ -14,8 +14,41 @@ export function rawContentFiles(): RawFile[] {
 
 let cached: ContentBundle | undefined;
 export function loadContent(): ContentBundle {
-  cached ??= buildContent(rawContentFiles());
+  cached ??= withFrozenLabels(buildContent(rawContentFiles()));
   return cached;
+}
+
+/**
+ * TESTS ONLY. Route tests pick options by matching the wording of their labels. So that the prose can be rewritten
+ * without moving a measured route, the test setup (tests/setup-labels.ts) hands the loader the labels as they stood
+ * when they were frozen (tests/fixtures/labels.json), keyed "<scene>/<beat>/<list>" where <list> counts the choice
+ * lists of a beat from 0. A list whose number of options still matches gets its frozen labels back, in order; a list
+ * that gained or lost an option keeps its live labels (tests/labels.test.ts fails until it is frozen again). The game
+ * never calls this: on screen the labels are the ones in the scene files.
+ */
+let frozen: Record<string, string[]> | undefined;
+export function freezeLabels(labels: Record<string, string[]> | undefined): void {
+  frozen = labels;
+  cached = undefined;
+}
+
+/** Every choice list of the bundle, by its key, with the live choices: the one walk both the freeze and the check use. */
+export function choiceLists(bundle: ContentBundle): Map<string, { label: string }[]> {
+  const lists = new Map<string, { label: string }[]>();
+  for (const scene of bundle.scenes) for (const beat of scene.beats) {
+    let n = 0;
+    for (const step of beat.steps) if (step.type === 'choices') lists.set(`${scene.id}/${beat.id}/${n++}`, step.choices);
+  }
+  return lists;
+}
+
+function withFrozenLabels(bundle: ContentBundle): ContentBundle {
+  if (!frozen) return bundle;
+  for (const [key, choices] of choiceLists(bundle)) {
+    const labels = frozen[key];
+    if (labels && labels.length === choices.length) choices.forEach((choice, i) => { choice.label = labels[i]!; });
+  }
+  return bundle;
 }
 
 /**
