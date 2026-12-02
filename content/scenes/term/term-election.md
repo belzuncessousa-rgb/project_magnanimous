@@ -38,9 +38,23 @@ when: "flag.candidate && !flag.withdrawn"
 
 ## night | The Return
 
-⚙️ The betrayed party answers (author, 2 December 2026; `term-final-address`, the late faces): when Lara changed a chair on the Vanguard's page after the list was public (`cabinet_betrayed.cv`), Ziara Keln says one line on election night. It moves nothing here; the opinion and the withdrawn support were written when she telephoned.
+⚙️ The parties left without a chair answer (author, 2 December 2026; src/game/cabinet.ts). One line from the leader of each party whose support was withdrawn when the list closed (`cabinet_deal.<party> == 'none'`) or that was betrayed in public after it (`cabinet_betrayed.<party>`, the late faces of `term-final-address`). They move nothing here: the opinion and the withdrawn support were written when it happened.
 
 > `[if: flag.cabinet_betrayed.cv]` **Ziara Keln:** "My conference read your new list in a newspaper, Madam President. Whatever the count says tonight, it signed one page and you are governing on another."
+
+> `[if: flag.cabinet_deal.cv == 'none' && !flag.cabinet_betrayed.cv]` **Ziara Keln:** "My conference asked for a chair and read a list without one, Madam President. Its speakers left your platforms the same day."
+
+> `[if: flag.cabinet_deal.opp == 'none' || flag.cabinet_betrayed.opp]` **Odel Harvan:** "You promised my party a ministry and gave it to another name. I have closed the diary, Madam President."
+
+> `[if: flag.cabinet_deal.nf == 'none' || flag.cabinet_betrayed.nf]` **Henrick Daur:** "My benches asked for one chair and were given none. The paper I initialled no longer binds them."
+
+> `[if: flag.cabinet_deal.fff == 'none' || flag.cabinet_betrayed.fff]` **Kerner Muul:** "The conference asked for a chair and was given none. It read another name from its pulpits. I am sorry it came to that."
+
+> `[if: flag.cabinet_deal.ca == 'none' || flag.cabinet_betrayed.ca]` **Roan Telves:** "The Alliance stood on your platform and found itself outside your cabinet. I withdrew our letter. You were told what we read for."
+
+> `[if: flag.cabinet_deal.cp == 'none' || flag.cabinet_betrayed.cp]` **Vando Trembolo:** "My bench campaigned for a ticket that had no chair for it. It stopped campaigning before the end."
+
+> `[if: flag.cabinet_deal.pm == 'none' || flag.cabinet_betrayed.pm]` **Bench clerk:** "The Movement's delegates asked for one chair in their own government and were given none. They are watching the count with their arms folded."
 
 > `[if: flag.runoff && flag.runoff_lara]` **Livia Harvan:** "Nobody has a majority. The commission has called a second round, and your name is in it."
 

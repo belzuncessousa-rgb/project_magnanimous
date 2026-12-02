@@ -4,7 +4,7 @@ title: "The Endorsement"
 kind: briefing
 location: capital
 required: false
-when: "(flag.fff_negotiating_relationship || flag.coalition_offer.fff == 'accepted' || flag.pulpit_tour || flag.muul_bridge) && flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && seats.fff > 0"
+when: "(flag.fff_negotiating_relationship || flag.coalition_offer.fff == 'accepted' || flag.pulpit_tour || flag.muul_bridge) && flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && seats.fff > 0 && flag.cabinet_deal.fff != 'none'"
 background: president-office
 portraits: [muul, durres]
 chapter: 8

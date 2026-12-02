@@ -696,37 +696,29 @@ turn: 3
 
 ⚙️ The cabinet she would form (author, 2 December 2026: every post a party asked for has a person behind it, and somebody comes back for it). Only here, for a re-elected Lara; on defeat, removal or retirement nothing is said. One line per slot, by her answer (`nominee.<ask>` = accepted / other_name / refused; unset when she never engaged, and then nothing is said). The slots are PLACEHOLDERS and are named by chair: `nominee_cv_justice`, `nominee_cv_defense`, `nominee_cv_intelligence`, `nominee_cp_planning`, `nominee_ca_audit`, `nominee_nf_commission`, `nominee_fff_centres`, `nominee_opp_works`, `nominee_opp_health`. The ministers who lose a chair get one line (Salgado, Voss, Kesht, Marne), reading whether they are still in office. Tone: a list on a desk, read once. No mechanics are promised for a second term. When the identities are written, each line should name the person and add one detail of what they do first.
 
-`[if: flag.cabinet_listed || flag.nominee.cv_justice || flag.nominee.cv_defense || flag.nominee.cv_intelligence || flag.nominee.cp_planning || flag.nominee.ca_audit || flag.nominee.nf_commission || flag.nominee.fff_centres || flag.nominee.opp_works || flag.nominee.opp_health]` The first paper in the diary is the cabinet list. The names that came with promises are at the top.
+`[if: flag.cabinet_listed || flag.cabinet_closed || flag.nominee.cv_justice || flag.nominee.cv_defense || flag.nominee.cv_intelligence || flag.nominee.cp_planning || flag.nominee.ca_audit || flag.nominee.nf_commission || flag.nominee.fff_centres || flag.nominee.opp_works || flag.nominee.opp_health]` The first paper in the diary is the cabinet list. The names that came with promises are at the top.
 
-`[if: flag.nominee.cv_justice == 'accepted' && flag.cabinet.justice != 'independent' && flag.cabinet.justice != 'sitting']` The Vanguard's name is on it, for Justice, Interior and Labour.
+`[if: flag.nominee.cv_justice == 'accepted' && (!flag.cabinet.justice || flag.cabinet.justice == 'cv')]` The Vanguard's name is on it, for Justice, Interior and Labour.
 
-`[if: flag.nominee.cv_justice == 'other_name' && flag.cabinet.justice != 'independent' && flag.cabinet.justice != 'sitting']` The Vanguard's second name is on it, for Justice, Interior and Labour. The first was withdrawn at your request.
+`[if: flag.nominee.cv_justice == 'other_name' && (!flag.cabinet.justice || flag.cabinet.justice == 'cv')]` The Vanguard's second name is on it, for Justice, Interior and Labour. The first was withdrawn at your request.
 
-`[if: flag.nominee.cv_justice && !flag.salgado_resigned && flag.cabinet.justice != 'sitting' && flag.cabinet.justice != 'independent']` Renata Salgado cleared her own desk the morning after the count. She did not wait to be asked.
+`[if: flag.nominee.cv_defense == 'accepted' && (!flag.cabinet.defense || flag.cabinet.defense == 'cv')]` The Vanguard's name is on it, for Defense.
 
-`[if: flag.nominee.cv_defense == 'accepted' && flag.cabinet.defense != 'independent' && flag.cabinet.defense != 'sitting']` The Vanguard's name is on it, for Defense.
-
-`[if: flag.nominee.cv_defense == 'other_name' && flag.cabinet.defense != 'independent' && flag.cabinet.defense != 'sitting']` The Vanguard's second name is on it, for Defense. The first was withdrawn at your request.
+`[if: flag.nominee.cv_defense == 'other_name' && (!flag.cabinet.defense || flag.cabinet.defense == 'cv')]` The Vanguard's second name is on it, for Defense. The first was withdrawn at your request.
 
 `[if: flag.nominee.cv_defense == 'refused']` Defense is not on the Vanguard's page. Its name for that chair is on no list of yours.
 
-`[if: (flag.nominee.cv_defense == 'accepted' || flag.nominee.cv_defense == 'other_name') && !flag.voss_resigned && flag.cabinet.defense != 'sitting' && flag.cabinet.defense != 'independent']` Aldric Voss handed over the ministry in person, with the General Staff standing behind him.
+`[if: flag.nominee.cv_intelligence == 'accepted' && (!flag.cabinet.intelligence || flag.cabinet.intelligence == 'cv')]` The Vanguard's name is on it, for Intelligence.
 
-`[if: flag.nominee.cv_intelligence == 'accepted' && flag.cabinet.intelligence != 'independent' && flag.cabinet.intelligence != 'sitting']` The Vanguard's name is on it, for Intelligence.
-
-`[if: flag.nominee.cv_intelligence == 'other_name' && flag.cabinet.intelligence != 'independent' && flag.cabinet.intelligence != 'sitting']` The Vanguard's second name is on it, for Intelligence. The first was withdrawn at your request.
+`[if: flag.nominee.cv_intelligence == 'other_name' && (!flag.cabinet.intelligence || flag.cabinet.intelligence == 'cv')]` The Vanguard's second name is on it, for Intelligence. The first was withdrawn at your request.
 
 `[if: flag.nominee.cv_intelligence == 'refused']` Intelligence is not on the Vanguard's page. Its name for that chair is on no list of yours.
 
-`[if: (flag.nominee.cv_intelligence == 'accepted' || flag.nominee.cv_intelligence == 'other_name') && flag.cabinet.intelligence != 'sitting' && flag.cabinet.intelligence != 'independent']` Darian Kesht has returned his pass. The National Front holds no chair.
+`[if: flag.nominee.cp_planning == 'accepted' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` The Capital Party bench's name is on it, for Planning and Development.
 
-`[if: flag.nominee.cp_planning == 'accepted' && flag.cabinet.planning != 'independent' && flag.cabinet.planning != 'sitting']` The Capital Party bench's name is on it, for Planning and Development.
-
-`[if: flag.nominee.cp_planning == 'other_name' && flag.cabinet.planning != 'independent' && flag.cabinet.planning != 'sitting']` Planning and Development is the Capital Party's, under the second name Lucas Belzens sent.
+`[if: flag.nominee.cp_planning == 'other_name' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` Planning and Development is the Capital Party's, under the second name Lucas Belzens sent.
 
 `[if: flag.nominee.cp_planning == 'refused']` No chair on it was promised to the Capital Party. Lucas Belzens has asked for an hour on Thursday.
-
-`[if: (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name') && flag.cabinet.planning != 'sitting' && flag.cabinet.planning != 'independent']` Tobias Marne has asked which of his contracts the new minister will read first.
 
 `[if: flag.nominee.ca_audit == 'accepted' && flag.coalition_offer.ca == 'accepted']` The Alliance's name is on it, for the new audit office.
 
@@ -752,17 +744,17 @@ turn: 3
 
 `[if: flag.nominee.opp_works == 'refused']` The secretariat Odel's man was promised is on no page.
 
-`[if: flag.nominee.opp_health == 'accepted' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'sitting']` The OPP's doctor stays at Health.
+`[if: flag.nominee.opp_health == 'accepted' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'pm']` The OPP's doctor stays at Health.
 
-`[if: flag.nominee.opp_health == 'other_name' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'sitting']` Health stays with the OPP's second doctor.
+`[if: flag.nominee.opp_health == 'other_name' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'pm']` Health stays with the OPP's second doctor.
 
 `[if: flag.nominee.opp_health == 'refused']` Owin Dara's deputy keeps Health. The OPP's doctor is on no list of yours.
 
-⚙️ The list for the run, read back (author, 2 December 2026; `term-nomination`, beat `list`, and the late faces of `term-final-address`). One line per chair that Lara settled herself (`cabinet.<ministry>` = independent, by `cabinet.<ministry>.name`: the person met during the term, or a late face), one line for the sitting minister who is replaced or kept, one for Communications, and one per party whose promise was broken (`cabinet_broken.<party>`) or betrayed after the announcement (`cabinet_betrayed.cv`). The people are PLACEHOLDER slots and are named by where she met them. Words only: nothing here moves an index.
+⚙️ The list for the run, read back (author, 2 December 2026; `term-nomination`, beat `list`, and the late faces of `term-final-address`). One line per chair that Lara settled herself (`cabinet.<ministry>` = independent, by `cabinet.<ministry>.name`: the person met during the term, or a late face), one line for the sitting minister who is replaced or kept, one for Communications, and one per chair given to a party that asked for it (`cabinet.<ministry>` = a party id), and one per party by its outcome (`cabinet_deal.<party>` second; `cabinet_broken.<party>` when it got nothing; `cabinet_betrayed.<party>` after the announcement). The people are PLACEHOLDER slots and are named by where she met them. Words only: nothing here moves an index.
 
 `[if: flag.cabinet.defense == 'independent' && flag.cabinet.defense.name == 'independent_defense']` Defense goes to the quartermaster you met over the equipment register.
 
-`[if: flag.cabinet.defense == 'independent' && !flag.voss_resigned]` Aldric Voss heard it from you, in person, and asked only for the date.
+`[if: flag.cabinet.defense && flag.cabinet.defense != 'sitting' && !flag.voss_resigned]` Aldric Voss heard it from you, in person, and asked only for the date.
 
 `[if: flag.cabinet.defense == 'sitting' && !flag.voss_resigned]` Aldric Voss keeps Defense.
 
@@ -770,7 +762,7 @@ turn: 3
 
 `[if: flag.cabinet.justice == 'independent' && flag.cabinet.justice.name == 'independent_justice']` Justice, Interior and Labour goes to the prosecutor you met over the case lists.
 
-`[if: flag.cabinet.justice == 'independent' && !flag.salgado_resigned]` Renata Salgado heard it from you, in person. She had the handover notes ready.
+`[if: flag.cabinet.justice && flag.cabinet.justice != 'sitting' && !flag.salgado_resigned]` Renata Salgado heard it from you, in person. She had the handover notes ready.
 
 `[if: flag.cabinet.justice == 'sitting' && !flag.salgado_resigned]` Renata Salgado keeps Justice, Interior and Labour.
 
@@ -778,37 +770,99 @@ turn: 3
 
 `[if: flag.cabinet.intelligence == 'independent' && flag.cabinet.intelligence.name == 'independent_intelligence']` Intelligence goes to the analyst who carried in the service's files in your second year.
 
-`[if: flag.cabinet.intelligence == 'independent']` Darian Kesht returned his pass without a word about it.
+`[if: flag.cabinet.intelligence && flag.cabinet.intelligence != 'sitting']` Darian Kesht returned his pass without a word about it.
 
 `[if: flag.cabinet.intelligence == 'sitting']` Darian Kesht keeps Intelligence.
 
 `[if: flag.cabinet.planning == 'independent' && flag.cabinet.planning.name == 'independent_planning']` Planning and Development goes to the engineer you met at the second site.
 
-`[if: flag.cabinet.planning == 'independent']` Tobias Marne has asked which of his contracts the new minister will read first.
+`[if: flag.cabinet.planning && flag.cabinet.planning != 'sitting']` Tobias Marne has asked which of his contracts the new minister will read first.
 
 `[if: flag.cabinet.planning == 'sitting']` Tobias Marne keeps Planning and Development.
 
 `[if: flag.cabinet.health == 'independent' && flag.cabinet.health.name == 'independent_health']` Health and Social Programmes goes to the district officer you met at Sugar Bay.
 
-`[if: flag.cabinet.health == 'independent' && !flag.dara_resigned]` Owin Dara heard it from you, and asked for a word in Mognagna.
+`[if: flag.cabinet.health && flag.cabinet.health != 'sitting' && flag.cabinet.health != 'pm' && !flag.dara_resigned]` Owin Dara heard it from you, and asked for a word in Mognagna.
 
 `[if: flag.cabinet.health == 'sitting' && !flag.dara_resigned]` Owin Dara keeps Health and Social Programmes.
 
 `[if: flag.cabinet.education == 'independent' && flag.cabinet.education.name == 'independent_education']` Education goes to the schools officer you met at the start of the school term.
 
-`[if: flag.cabinet.education == 'independent' && !flag.kaval_resigned]` Helena Kaval heard it from you. She asked who would hold the line on the curriculum.
+`[if: flag.cabinet.education && flag.cabinet.education != 'sitting' && !flag.kaval_resigned]` Helena Kaval heard it from you. She asked who would hold the line on the curriculum.
 
 `[if: flag.cabinet.education == 'sitting' && !flag.kaval_resigned]` Helena Kaval keeps Education.
 
+`[if: flag.cabinet.defense == 'nf']` Defense goes to the National Front's name.
+
+`[if: flag.cabinet.intelligence == 'opp']` Intelligence goes to the OPP's name.
+
+`[if: flag.cabinet.justice == 'opp']` Justice, Interior and Labour goes to the OPP's name.
+
+`[if: flag.cabinet.justice == 'ca']` Justice, Interior and Labour goes to the Alliance's name.
+
+`[if: flag.cabinet.justice == 'fff']` Justice, Interior and Labour goes to Faith and Family's name.
+
+`[if: flag.cabinet.justice == 'cp']` Justice, Interior and Labour goes to the Capital Party bench's name.
+
+`[if: flag.cabinet.education == 'ca']` Education goes to the Alliance's name.
+
+`[if: flag.cabinet.education == 'fff']` Education goes to Faith and Family's name.
+
+`[if: flag.cabinet.education == 'nf']` Education goes to the National Front's name.
+
+`[if: flag.cabinet.planning == 'pm']` Planning and Development goes to the Movement bench's name.
+
+`[if: flag.cabinet.health == 'pm']` Health and Social Programmes stays the Movement's chair, as its delegates asked.
+
+`[if: flag.cabinet.justice == 'cv' && !flag.nominee.cv_justice]` Justice, Interior and Labour goes to the Vanguard's name.
+
+`[if: flag.cabinet.defense == 'cv' && !flag.nominee.cv_defense]` Defense goes to the Vanguard's name.
+
+`[if: flag.cabinet.planning == 'cp' && !flag.nominee.cp_planning]` Planning and Development goes to the Capital Party bench's name.
+
 `[if: flag.cabinet.communications == 'celebrity']` At the bottom, in a different typeface, is the Secretary for Communications. Her first announcement had more readers than the certification.
 
-`[if: flag.cabinet_broken.cv && !flag.cabinet_betrayed.cv]` The Vanguard's page was broken on one line before the campaign. Ziara Keln signed the filing anyway and has not spoken of the line since.
+`[if: flag.cabinet_broken.opp && !flag.cabinet_betrayed.opp]` The OPP asked for a chair and was given none. Odel Harvan wrote the date in his diary and closed it.
 
-`[if: flag.cabinet_betrayed.cv]` The Vanguard's page was changed after the list was public. Ziara Keln has not answered the invitation to the first meeting.
+`[if: flag.cabinet_betrayed.opp]` The OPP lost its chair after the list was public. Odel Harvan wrote the date in his diary and closed it.
 
-`[if: flag.cabinet_broken.cp]` The Capital Party's bench was promised Planning and did not get it. It will vote the first budget line by line.
+`[if: flag.cabinet_deal.opp == 'second' && !flag.cabinet_betrayed.opp]` The OPP took its second choice, and says so whenever it is asked.
 
-`[if: flag.cabinet_broken.opp]` Odel Harvan has been told that Health is not his next term. He wrote the date in his diary.
+`[if: flag.cabinet_broken.nf && !flag.cabinet_betrayed.nf]` The National Front asked for a chair and was given none. Henrick Daur's benches vote against the first budget, line by line.
+
+`[if: flag.cabinet_betrayed.nf]` The National Front lost its chair after the list was public. Henrick Daur's benches vote against the first budget, line by line.
+
+`[if: flag.cabinet_deal.nf == 'second' && !flag.cabinet_betrayed.nf]` The National Front took its second choice, and says so whenever it is asked.
+
+`[if: flag.cabinet_broken.cv && !flag.cabinet_betrayed.cv]` The Vanguard asked for a chair and was given none. Ziara Keln has not answered the invitation to the first meeting.
+
+`[if: flag.cabinet_betrayed.cv]` The Vanguard lost its chair after the list was public. Ziara Keln has not answered the invitation to the first meeting.
+
+`[if: flag.cabinet_deal.cv == 'second' && !flag.cabinet_betrayed.cv]` The Vanguard took its second choice, and says so whenever it is asked.
+
+`[if: flag.cabinet_broken.fff && !flag.cabinet_betrayed.fff]` Faith and Family asked for a chair and was given none. Its pastors read another name, and Pastor Muul has stopped coming on Tuesdays.
+
+`[if: flag.cabinet_betrayed.fff]` Faith and Family lost its chair after the list was public. Its pastors read another name, and Pastor Muul has stopped coming on Tuesdays.
+
+`[if: flag.cabinet_deal.fff == 'second' && !flag.cabinet_betrayed.fff]` Faith and Family took its second choice, and says so whenever it is asked.
+
+`[if: flag.cabinet_broken.ca && !flag.cabinet_betrayed.ca]` The Alliance asked for a chair and was given none. Roan Telves published the letter in which he withdrew his support.
+
+`[if: flag.cabinet_betrayed.ca]` The Alliance lost its chair after the list was public. Roan Telves published the letter in which he withdrew his support.
+
+`[if: flag.cabinet_deal.ca == 'second' && !flag.cabinet_betrayed.ca]` The Alliance took its second choice, and says so whenever it is asked.
+
+`[if: flag.cabinet_broken.pm && !flag.cabinet_betrayed.pm]` The Movement's bench asked for a chair and was given none. Your own delegates came to the inauguration and sat at the back.
+
+`[if: flag.cabinet_betrayed.pm]` The Movement's bench lost its chair after the list was public. Your own delegates came to the inauguration and sat at the back.
+
+`[if: flag.cabinet_deal.pm == 'second' && !flag.cabinet_betrayed.pm]` The Movement's bench took its second choice, and says so whenever it is asked.
+
+`[if: flag.cabinet_broken.cp && !flag.cabinet_betrayed.cp]` The Capital Party's bench asked for a chair and was given none. It will vote the first budget line by line.
+
+`[if: flag.cabinet_betrayed.cp]` The Capital Party's bench lost its chair after the list was public. It will vote the first budget line by line.
+
+`[if: flag.cabinet_deal.cp == 'second' && !flag.cabinet_betrayed.cp]` The Capital Party's bench took its second choice, and says so whenever it is asked.
 
 > `[if: !flag.celia_died && flag.late_family_visit == true && flag.celia_call_status == 2]` **Celia Vento:** "When you have another afternoon, give me a ring. I'll leave your father to his own telephone this time."
 

@@ -55,6 +55,14 @@ turn: 1
 
 ⚙️ The Vanguard's answer and its price (author's decision D5). It asks little of a president it has just selected: two chairs in the next cabinet, Justice, Interior and Labour, and one security chair, Defense or Intelligence, whichever she names (author, 2 December: the Vanguard's end game is a communist coup, so it demands one of the two). It backed her four years ago and got no ministry (story bible), and Keln says so. Who answers for earlier decisions: Keln, for the compact, the wage decree and Marco's kitchen. Her answer to the price is taken after the filing, in `vanguard`, and written to `cv_terms`, which the epilogue reads. No mechanics are promised for a second term.
 
+⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
+⚙️ The Popular Movement's own price on its ticket: Health and Social Programmes first, Planning and Development as its fallback. Slots `nominee_pm_health`, `nominee_pm_planning` (PLACEHOLDERS). Said by Pelan Avros while he leads the bench, otherwise by the bench clerk; written with the filing (`ask.pm`, `ask.pm.fallback`). Planning collides with the Capital Party; Health with nobody.
+⚙️ IDEAS for `nominee_pm_health` and `nominee_pm_planning` (suggestions for the author and ChatGPT, not decisions). Health: (a) Owin Dara (`dara`) kept, if he is still in office: the ask is then for the minister she has; (b) Governor Julio Porper of Mognagna (`porper`), who answers for the famine relief (`famine_relief`). Planning: (a) Pelan Avros himself (`avros`), with his cousin's company (`crisis_avros`, `avros_cousin_refused`); (b) Governor Marcia Gaciarez of Ibira (`gaciarez`). Hesitation: the Movement's names come with Avros's network, and Planning signs the contracts.
+
+> `[if: flag.nomination_requested == 'pm' && flag.nomination_approved && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "The delegates had one question, and I answered it for them. The Movement asks Health for one of its own in the next cabinet. If Health is promised elsewhere, Planning."
+
+> `[if: flag.nomination_requested == 'pm' && flag.nomination_approved && (flag.avros_charged || flag.avros_outcome == 3)]` **Bench clerk:** "The delegates attached one request to the return. The Movement asks Health for one of its own in the next cabinet. If Health is promised elsewhere, Planning."
+
 > `[if: flag.nomination_requested == 'cv' && flag.nomination_approved && flag.record.vanguard]` **Ziara Keln:** "The conference voted before lunch. Nobody asked for the floor against you. That has not happened in my time."
 
 > `[if: flag.nomination_requested == 'cv' && flag.nomination_approved && !flag.record.vanguard]` **Ziara Keln:** "The conference voted for you. It was not unanimous. They will watch the first year."
@@ -77,124 +85,149 @@ turn: 1
 
 > `[if: flag.nomination_approved && flag.nomination_requested == 'cp' && flag.nomination_refused == 'market' && !flag.cp_nomination_platform]` **Capital Party delegate:** "Our members read the Movement's statement as a recommendation. They voted this afternoon."
 
-1. **"File the Popular Movement papers."** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[flag: candidate = pm]` `→ list`
+1. **"File the Popular Movement papers."** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[flag: candidate = pm]` `[flag: ask.pm = health]` `[flag: ask.pm.fallback = planning]` `→ list`
 2. **"File the Communist Vanguard papers."** `[show if: flag.nomination_requested == 'cv' && flag.nomination_approved]` `[flag: candidate = cv]` `→ vanguard`
-3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `[flag: running_mate = lucas]` `[pm opinion -3]` `[-1 ECON]` `→ ticket`
+3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `[flag: ask.cp = planning]` `[flag: ask.cp.fallback = justice]` `[flag: running_mate = lucas]` `[pm opinion -3]` `[-1 ECON]` `→ ticket`
 4. **"Let the filing deadline pass."** `[flag: nomination_closed = true]` `[flag: retired = true]` `→ END`
 5. **"Ask the Popular Movement to consider my name."** `[show if: !flag.nomination_tried.pm && !flag.nomination_approved]` `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
 6. **"Take up the Communist Vanguard's invitation."** `[show if: !flag.nomination_tried.cv && !flag.nomination_approved && flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted' || flag.record.vanguard)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
 7. **"Take up the Capital Party's invitation."** `[show if: !flag.nomination_tried.cp && !flag.nomination_approved && ((opinion.cp >= 4 && (flag.term_districts == 'private' || flag.term_districts == 'public' || flag.constitution.veto == 'line_item')) || flag.cp_nomination_platform || flag.nomination_refused == 'market')]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`
+8. **"Who would the bench send to the cabinet?"** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[once]` `[flag: asked.nominee_pm_health = true]` `[flag: asked.nominee_pm_planning = true]` `→ answer`
+   ↳ > **Livia Harvan:** "The bench has a name for Health and another for Planning, and it vouches for both. They are your own party's names."
+   ↳ > **Livia Harvan:** "I have a reservation about each of them all the same. They are in the folder."
 
 ## list | The List for the Run
 
-⚙️ The cabinet for the run (author, 2 December 2026). After the filing, with Livia Harvan: ministry by ministry, Lara may decide whom she will announce for the next term: the sitting minister, the party's name (where the chair was promised: the Vanguard's chairs `cv_terms` / `cv_security`, the Capital Party bench's Planning `nominee.cp_planning`, the OPP's doctor at Health `nominee.opp_health`), or the competent, unaffiliated person she met during the term (only when `met.independent_<ministry>` is set). The beat is skipped when there is nothing to decide (nobody met and no chair promised). The first option leaves everything as promised and ends the scene: a player who does not care leaves at once, and a route's default pick changes nothing. Each ministry is one short choice group, visited once.
-⚙️ Writes `cabinet.<ministry>` = sitting / party / independent, `cabinet.<ministry>.name` = the slot id when independent, and `cabinet_listed` once anything was settled. Nobody changes office in this term: this is the next term's cabinet (src/game/acting.ts is untouched by it). Competence pays in words in this pass: the epilogue names the chairs.
-⚙️ Breaking a promise uses what already exists and adds no election term. Naming anyone but the party's name for a promised chair costs that party two points of opinion (the election already reads it: the coalition entries `cv_opinion`, `cp_opinion`, `opp_opinion` in src/game/election.ts; so do the hearing and the coup rules of chapter 8), and for the Vanguard it also withdraws its accepted coalition offer (`coalition_offer.cv = declined`, the entry `coalition_offer` and the aide's line at 8.2). `cabinet_broken.<party>` and `cabinet_broken.<ministry>` are written for the lines that answer (the epilogue). The public betrayal after the announcement is in `term-final-address` (8.2).
-⚙️ The thought before each choice recalls where she met the person and what she saw; the people are PLACEHOLDER slots (ideas are in the notes of the scene where each is met). Communications is a seventh, optional seat: a secretariat, not a budgeted ministry (`list-communications`).
+⚙️ The cabinet for the run (author, 2 December 2026). After the filing, with Livia Harvan: ministry by ministry, Lara decides whom she will announce for the next term. Each chair is given once. The candidates for a chair are the sitting minister, every party whose support she has that asked for it (`ask.<party>`) or would take it as its fallback (`ask.<party>.fallback`), the Vanguard's page on its own ticket (`cv_terms`, `cv_security`), and the competent, unaffiliated person she met during the term (`met.independent_<ministry>`). Writes `cabinet.<ministry>` = sitting / independent / a party id, `cabinet.<ministry>.name` (the slot id of an independent) and `cabinet_listed`. Nobody changes office in this term (src/game/acting.ts is untouched by it).
+⚙️ The asks collide on purpose (author: "she cannot make a coalition with every party"). Coveted ministries, first / fallback (docs/gdd; the note in `answer`): OPP Justice / Intelligence; National Front Education / Defense; Vanguard as an ally Justice / Defense; Faith and Family Education / Justice; Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. So Education has three first claimants, Justice up to five claimants, Defense and Intelligence two each, Planning two. Treasury, Exterior and the Chief of Staff's office are coveted in the design documents too and are left out: the game has no such ministries, and the last is Livia's own office.
+⚙️ The first option closes the list "as promised" and is the default of every route: each party, in the order its support was secured (the OPP at 6.2, the National Front at 6.3, the calls of 7.1, then the party of the ticket), takes its first choice if the chair is still free, otherwise its fallback, otherwise nothing. This default is deliberately not optimal: later claimants fall back or lose, and a player who cares should settle the contested chairs herself. A chair she settles is never reassigned. The engine closes the list (src/game/cabinet.ts, `closeCabinetList`, run at the choice that writes `cabinet_closing`, and at the end of the scene when the list was skipped) and writes `cabinet_deal.<party>` = first / second / none: second costs one point of that party's opinion; none costs three and withdraws its support through what the election already reads (`coalition_offer.<party> = declined`; `nf_pact = false`; `fff_endorses = solano`; `bench_debts = broken` for the OPP; `cabinet_broken.<party>` for the lines). No election term is added. Livia reads the result back in `list-close`; each party's leader answers on election night (`term-election`) and in the epilogue.
+⚙️ The list is skipped (and closed as promised) when there is nothing to decide: nobody met, no ally beyond the party of the ticket, and not the Vanguard's ticket. Communications is a seventh, optional seat: a secretariat, not a budgeted ministry (`list-communications`).
 
-`[if: !(flag.met.independent_defense || flag.met.independent_justice || flag.met.independent_intelligence || flag.met.independent_planning || flag.met.independent_health || flag.met.independent_education || flag.met.celebrity_communications || flag.cv_terms || (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name'))]` `→ END`
+`[if: !(flag.met.independent_defense || flag.met.independent_justice || flag.met.independent_intelligence || flag.met.independent_planning || flag.met.independent_health || flag.met.independent_education || flag.met.celebrity_communications || flag.cv_terms || flag.ask.opp || flag.ask.nf || flag.ask.cv || flag.ask.fff || flag.ask.ca)]` `→ END`
 
-> **Livia Harvan:** "The delegates asked who would be in the cabinet next term. The list goes out with the filing. You can settle a chair now, or let the list stand as it was promised."
+> **Livia Harvan:** "The delegates asked who would be in the cabinet next term. The list goes out with the filing, and each chair can be given once. Settle the ones you care about. The rest go as they were promised, in the order you promised them."
 
-1. **"Leave the list as it stands."** `→ END`
-2. **Defense** `[show if: flag.met.independent_defense || (flag.cv_terms == 'all' || flag.cv_security == 'defense')]` `[once]` `→ list-defense`
-3. **Justice, Interior and Labour** `[show if: flag.met.independent_justice || flag.cv_terms]` `[once]` `→ list-justice`
-4. **Intelligence** `[show if: flag.met.independent_intelligence || (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[once]` `→ list-intelligence`
-5. **Planning and Development** `[show if: flag.met.independent_planning || (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` `[once]` `→ list-planning`
-6. **Health and Social Programmes** `[show if: flag.met.independent_health]` `[once]` `→ list-health`
-7. **Education** `[show if: flag.met.independent_education]` `[once]` `→ list-education`
+1. **"Leave the list as it stands."** `[flag: cabinet_closing = true]` `→ list-close`
+2. **Defense** `[show if: flag.met.independent_defense || ((flag.cv_terms == 'all' || flag.cv_security == 'defense') || (flag.candidate != 'cv' && flag.ask.cv.fallback == 'defense')) || (flag.ask.nf == 'defense' || flag.ask.nf.fallback == 'defense')]` `[once]` `→ list-defense`
+3. **Justice, Interior and Labour** `[show if: flag.met.independent_justice || (flag.cv_terms || flag.ask.cv == 'justice') || (flag.ask.opp == 'justice' || flag.ask.opp.fallback == 'justice') || (flag.ask.ca == 'justice' || flag.ask.ca.fallback == 'justice') || (flag.ask.fff == 'justice' || flag.ask.fff.fallback == 'justice') || (flag.ask.cp == 'justice' || flag.ask.cp.fallback == 'justice')]` `[once]` `→ list-justice`
+4. **Intelligence** `[show if: flag.met.independent_intelligence || (flag.cv_terms == 'all' || flag.cv_security == 'intelligence') || (flag.ask.opp == 'intelligence' || flag.ask.opp.fallback == 'intelligence')]` `[once]` `→ list-intelligence`
+5. **Planning and Development** `[show if: flag.met.independent_planning || (flag.ask.cp == 'planning' || flag.ask.cp.fallback == 'planning') || (flag.ask.pm == 'planning' || flag.ask.pm.fallback == 'planning')]` `[once]` `→ list-planning`
+6. **Health and Social Programmes** `[show if: flag.met.independent_health || (flag.ask.pm == 'health' || flag.ask.pm.fallback == 'health')]` `[once]` `→ list-health`
+7. **Education** `[show if: flag.met.independent_education || (flag.ask.ca == 'education' || flag.ask.ca.fallback == 'education') || (flag.ask.fff == 'education' || flag.ask.fff.fallback == 'education') || (flag.ask.nf == 'education' || flag.ask.nf.fallback == 'education')]` `[once]` `→ list-education`
 8. **Communications** `[show if: flag.met.celebrity_communications]` `[once]` `→ list-communications`
 
 ## list-defense | Defense
 
 `[if: flag.met.independent_defense]` *The quartermaster with the equipment register. Everything missing was already marked, with the post that was doing without it.*
 
-> `[if: (flag.cv_terms == 'all' || flag.cv_security == 'defense')]` **Livia Harvan:** "Defense is on the Vanguard's page, in the filing. Another name there breaks the page."
+> `[if: ((flag.cv_terms == 'all' || flag.cv_security == 'defense') || (flag.candidate != 'cv' && flag.ask.cv.fallback == 'defense'))]` **Livia Harvan:** "The Vanguard asked for this chair."
 
-> `[if: !(flag.cv_terms == 'all' || flag.cv_security == 'defense') && !flag.voss_resigned]` **Livia Harvan:** "Defense is Aldric Voss's today, and the chair is promised to nobody."
+> `[if: (flag.ask.nf == 'defense' || flag.ask.nf.fallback == 'defense')]` **Livia Harvan:** "The National Front would take this chair as its second choice."
 
-> `[if: !(flag.cv_terms == 'all' || flag.cv_security == 'defense') && flag.voss_resigned]` **Livia Harvan:** "Defense has an acting minister, and the chair is promised to nobody."
+> `[if: !flag.voss_resigned]` **Livia Harvan:** "Defense is Aldric Voss's today."
 
-1. **"Defense stays as it stands."** `[flag: cabinet_listed = true]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'defense')]` `[flag: cabinet.defense = party]` `[if: !(flag.cv_terms == 'all' || flag.cv_security == 'defense')]` `[flag: cabinet.defense = sitting]` `→ list`
-2. **"Name the person I met for Defense."** `[show if: flag.met.independent_defense]` `[flag: cabinet_listed = true]` `[flag: cabinet.defense = independent]` `[flag: cabinet.defense.name = independent_defense]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'defense')]` `[cv opinion -2]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'defense')]` `[flag: cabinet_broken.cv = true]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'defense')]` `[flag: cabinet_broken.defense = true]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'defense')]` `[flag: coalition_offer.cv = declined]` `→ list`
-   ↳ > `[if: flag.cabinet_broken.defense]` **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
-   ↳ > `[if: !flag.cabinet_broken.defense]` **Livia Harvan:** "I'll write the name in. The minister should hear it from you."
-3. **"Aldric Voss keeps Defense, whatever was promised."** `[show if: (flag.cv_terms == 'all' || flag.cv_security == 'defense') && !flag.voss_resigned]` `[flag: cabinet_listed = true]` `[cv opinion -2]` `[flag: cabinet_broken.cv = true]` `[flag: cabinet_broken.defense = true]` `[flag: coalition_offer.cv = declined]` `[flag: cabinet.defense = sitting]` `→ list`
-   ↳ > **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
+> `[if: flag.voss_resigned]` **Livia Harvan:** "Defense has an acting minister today."
+
+1. **"Defense stays as it stands."** `→ list`
+2. **"Aldric Voss keeps Defense, whatever was promised."** `[show if: !flag.voss_resigned]` `[flag: cabinet_listed = true]` `[flag: cabinet.defense = sitting]` `→ list`
+3. **"Defense goes to the Vanguard's name."** `[show if: ((flag.cv_terms == 'all' || flag.cv_security == 'defense') || (flag.candidate != 'cv' && flag.ask.cv.fallback == 'defense'))]` `[flag: cabinet_listed = true]` `[flag: cabinet.defense = cv]` `→ list`
+4. **"Defense goes to the National Front's name."** `[show if: (flag.ask.nf == 'defense' || flag.ask.nf.fallback == 'defense')]` `[flag: cabinet_listed = true]` `[flag: cabinet.defense = nf]` `→ list`
+5. **"Name the person I met for Defense."** `[show if: flag.met.independent_defense]` `[flag: cabinet_listed = true]` `[flag: cabinet.defense = independent]` `[flag: cabinet.defense.name = independent_defense]` `→ list`
 
 ## list-justice | Justice, Interior and Labour
 
 `[if: flag.met.independent_justice]` *The prosecutor at the end of the table with the case lists. The list of what would fail in court had been written first.*
 
-> `[if: flag.cv_terms]` **Livia Harvan:** "Justice, Interior and Labour is on the Vanguard's page, in the filing. Another name there breaks the page."
+> `[if: (flag.cv_terms || flag.ask.cv == 'justice')]` **Livia Harvan:** "The Vanguard asked for this chair first."
 
-> `[if: !flag.cv_terms && !flag.salgado_resigned]` **Livia Harvan:** "Justice, Interior and Labour is Renata Salgado's today, and the chair is promised to nobody."
+> `[if: (flag.ask.opp == 'justice' || flag.ask.opp.fallback == 'justice')]` **Livia Harvan:** "The OPP asked for this chair first."
 
-> `[if: !flag.cv_terms && flag.salgado_resigned]` **Livia Harvan:** "Justice, Interior and Labour has an acting minister, and the chair is promised to nobody."
+> `[if: (flag.ask.ca == 'justice' || flag.ask.ca.fallback == 'justice')]` **Livia Harvan:** "The Alliance would take this chair as its second choice."
 
-1. **"Justice, Interior and Labour stays as it stands."** `[flag: cabinet_listed = true]` `[if: flag.cv_terms]` `[flag: cabinet.justice = party]` `[if: !flag.cv_terms]` `[flag: cabinet.justice = sitting]` `→ list`
-2. **"Name the person I met for Justice, Interior and Labour."** `[show if: flag.met.independent_justice]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = independent]` `[flag: cabinet.justice.name = independent_justice]` `[if: flag.cv_terms]` `[cv opinion -2]` `[if: flag.cv_terms]` `[flag: cabinet_broken.cv = true]` `[if: flag.cv_terms]` `[flag: cabinet_broken.justice = true]` `[if: flag.cv_terms]` `[flag: coalition_offer.cv = declined]` `→ list`
-   ↳ > `[if: flag.cabinet_broken.justice]` **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
-   ↳ > `[if: !flag.cabinet_broken.justice]` **Livia Harvan:** "I'll write the name in. The minister should hear it from you."
-3. **"Renata Salgado keeps Justice, Interior and Labour, whatever was promised."** `[show if: flag.cv_terms && !flag.salgado_resigned]` `[flag: cabinet_listed = true]` `[cv opinion -2]` `[flag: cabinet_broken.cv = true]` `[flag: cabinet_broken.justice = true]` `[flag: coalition_offer.cv = declined]` `[flag: cabinet.justice = sitting]` `→ list`
-   ↳ > **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
+> `[if: (flag.ask.fff == 'justice' || flag.ask.fff.fallback == 'justice')]` **Livia Harvan:** "Faith and Family would take this chair as its second choice."
+
+> `[if: (flag.ask.cp == 'justice' || flag.ask.cp.fallback == 'justice')]` **Livia Harvan:** "The Capital Party's bench would take this chair as its second choice."
+
+> `[if: !flag.salgado_resigned]` **Livia Harvan:** "Justice, Interior and Labour is Renata Salgado's today."
+
+> `[if: flag.salgado_resigned]` **Livia Harvan:** "Justice, Interior and Labour has an acting minister today."
+
+1. **"Justice, Interior and Labour stays as it stands."** `→ list`
+2. **"Renata Salgado keeps Justice, Interior and Labour, whatever was promised."** `[show if: !flag.salgado_resigned]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = sitting]` `→ list`
+3. **"Justice, Interior and Labour goes to the Vanguard's name."** `[show if: (flag.cv_terms || flag.ask.cv == 'justice')]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = cv]` `→ list`
+4. **"Justice, Interior and Labour goes to the OPP's name."** `[show if: (flag.ask.opp == 'justice' || flag.ask.opp.fallback == 'justice')]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = opp]` `→ list`
+5. **"Justice, Interior and Labour goes to the Alliance's name."** `[show if: (flag.ask.ca == 'justice' || flag.ask.ca.fallback == 'justice')]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = ca]` `→ list`
+6. **"Justice, Interior and Labour goes to Faith and Family's name."** `[show if: (flag.ask.fff == 'justice' || flag.ask.fff.fallback == 'justice')]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = fff]` `→ list`
+7. **"Justice, Interior and Labour goes to the Capital Party bench's name."** `[show if: (flag.ask.cp == 'justice' || flag.ask.cp.fallback == 'justice')]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = cp]` `→ list`
+8. **"Name the person I met for Justice, Interior and Labour."** `[show if: flag.met.independent_justice]` `[flag: cabinet_listed = true]` `[flag: cabinet.justice = independent]` `[flag: cabinet.justice.name = independent_justice]` `→ list`
 
 ## list-intelligence | Intelligence
 
 `[if: flag.met.independent_intelligence]` *The analyst who carried in Kesht's two files, in the second year. The column of what the service could not do was as long as the other.*
 
-> `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` **Livia Harvan:** "Intelligence is on the Vanguard's page, in the filing. Another name there breaks the page."
+> `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` **Livia Harvan:** "The Vanguard asked for this chair."
 
-> `[if: !(flag.cv_terms == 'all' || flag.cv_security == 'intelligence') && true]` **Livia Harvan:** "Intelligence is Darian Kesht's today, and the chair is promised to nobody."
+> `[if: (flag.ask.opp == 'intelligence' || flag.ask.opp.fallback == 'intelligence')]` **Livia Harvan:** "The OPP would take this chair as its second choice."
 
-1. **"Intelligence stays as it stands."** `[flag: cabinet_listed = true]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[flag: cabinet.intelligence = party]` `[if: !(flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[flag: cabinet.intelligence = sitting]` `→ list`
-2. **"Name the person I met for Intelligence."** `[show if: flag.met.independent_intelligence]` `[flag: cabinet_listed = true]` `[flag: cabinet.intelligence = independent]` `[flag: cabinet.intelligence.name = independent_intelligence]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[cv opinion -2]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[flag: cabinet_broken.cv = true]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[flag: cabinet_broken.intelligence = true]` `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[flag: coalition_offer.cv = declined]` `→ list`
-   ↳ > `[if: flag.cabinet_broken.intelligence]` **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
-   ↳ > `[if: !flag.cabinet_broken.intelligence]` **Livia Harvan:** "I'll write the name in. The minister should hear it from you."
-3. **"Darian Kesht keeps Intelligence, whatever was promised."** `[show if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[flag: cabinet_listed = true]` `[cv opinion -2]` `[flag: cabinet_broken.cv = true]` `[flag: cabinet_broken.intelligence = true]` `[flag: coalition_offer.cv = declined]` `[flag: cabinet.intelligence = sitting]` `→ list`
-   ↳ > **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
+> **Livia Harvan:** "Intelligence is Darian Kesht's today."
+
+1. **"Intelligence stays as it stands."** `→ list`
+2. **"Darian Kesht keeps Intelligence, whatever was promised."** `[flag: cabinet_listed = true]` `[flag: cabinet.intelligence = sitting]` `→ list`
+3. **"Intelligence goes to the Vanguard's name."** `[show if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` `[flag: cabinet_listed = true]` `[flag: cabinet.intelligence = cv]` `→ list`
+4. **"Intelligence goes to the OPP's name."** `[show if: (flag.ask.opp == 'intelligence' || flag.ask.opp.fallback == 'intelligence')]` `[flag: cabinet_listed = true]` `[flag: cabinet.intelligence = opp]` `→ list`
+5. **"Name the person I met for Intelligence."** `[show if: flag.met.independent_intelligence]` `[flag: cabinet_listed = true]` `[flag: cabinet.intelligence = independent]` `[flag: cabinet.intelligence.name = independent_intelligence]` `→ list`
 
 ## list-planning | Planning and Development
 
 `[if: flag.met.independent_planning]` *The engineer at the second site, with the survey. The drawings showed where each objection fell and what moving the line would cost.*
 
-> `[if: (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` **Livia Harvan:** "Planning and Development was promised to the Capital Party's bench at the ticket. Another name there breaks that word."
+> `[if: (flag.ask.cp == 'planning' || flag.ask.cp.fallback == 'planning')]` **Livia Harvan:** "The Capital Party's bench asked for this chair first."
 
-> `[if: !(flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name') && true]` **Livia Harvan:** "Planning and Development is Tobias Marne's today, and the chair is promised to nobody."
+> `[if: (flag.ask.pm == 'planning' || flag.ask.pm.fallback == 'planning')]` **Livia Harvan:** "The Movement's bench would take this chair as its second choice."
 
-1. **"Planning and Development stays as it stands."** `[flag: cabinet_listed = true]` `[if: (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` `[flag: cabinet.planning = party]` `[if: !(flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` `[flag: cabinet.planning = sitting]` `→ list`
-2. **"Name the person I met for Planning and Development."** `[show if: flag.met.independent_planning]` `[flag: cabinet_listed = true]` `[flag: cabinet.planning = independent]` `[flag: cabinet.planning.name = independent_planning]` `[if: (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` `[cp opinion -2]` `[if: (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` `[flag: cabinet_broken.cp = true]` `[if: (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` `[flag: cabinet_broken.planning = true]` `→ list`
-   ↳ > `[if: flag.cabinet_broken.planning]` **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
-   ↳ > `[if: !flag.cabinet_broken.planning]` **Livia Harvan:** "I'll write the name in. The minister should hear it from you."
-3. **"Tobias Marne keeps Planning and Development, whatever was promised."** `[show if: (flag.nominee.cp_planning == 'accepted' || flag.nominee.cp_planning == 'other_name')]` `[flag: cabinet_listed = true]` `[cp opinion -2]` `[flag: cabinet_broken.cp = true]` `[flag: cabinet_broken.planning = true]` `[flag: cabinet.planning = sitting]` `→ list`
-   ↳ > **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
+> **Livia Harvan:** "Planning and Development is Tobias Marne's today."
+
+1. **"Planning and Development stays as it stands."** `→ list`
+2. **"Tobias Marne keeps Planning and Development, whatever was promised."** `[flag: cabinet_listed = true]` `[flag: cabinet.planning = sitting]` `→ list`
+3. **"Planning and Development goes to the Capital Party bench's name."** `[show if: (flag.ask.cp == 'planning' || flag.ask.cp.fallback == 'planning')]` `[flag: cabinet_listed = true]` `[flag: cabinet.planning = cp]` `→ list`
+4. **"Planning and Development goes to the Movement bench's name."** `[show if: (flag.ask.pm == 'planning' || flag.ask.pm.fallback == 'planning')]` `[flag: cabinet_listed = true]` `[flag: cabinet.planning = pm]` `→ list`
+5. **"Name the person I met for Planning and Development."** `[show if: flag.met.independent_planning]` `[flag: cabinet_listed = true]` `[flag: cabinet.planning = independent]` `[flag: cabinet.planning.name = independent_planning]` `→ list`
 
 ## list-health | Health and Social Programmes
 
 `[if: flag.met.independent_health]` *The district officer at Sugar Bay, moving names onto the rota. Every patient who lost a session had somewhere else to be seen.*
 
-> `[if: (flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name')]` **Livia Harvan:** "Health is the OPP's chair since Owin Dara left, and Odel counts it as his. Another name next term takes it from him."
+> `[if: (flag.ask.pm == 'health' || flag.ask.pm.fallback == 'health')]` **Livia Harvan:** "The Movement's bench asked for this chair first."
 
-> `[if: !(flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name') && !flag.dara_resigned]` **Livia Harvan:** "Health and Social Programmes is Owin Dara's today, and the chair is promised to nobody."
+> `[if: !flag.dara_resigned]` **Livia Harvan:** "Health and Social Programmes is Owin Dara's today."
 
-> `[if: !(flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name') && flag.dara_resigned]` **Livia Harvan:** "Health and Social Programmes has an acting minister, and the chair is promised to nobody."
+> `[if: flag.dara_resigned]` **Livia Harvan:** "Health and Social Programmes has an acting minister today."
 
-1. **"Health and Social Programmes stays as it stands."** `[flag: cabinet_listed = true]` `[if: (flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name')]` `[flag: cabinet.health = party]` `[if: !(flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name')]` `[flag: cabinet.health = sitting]` `→ list`
-2. **"Name the person I met for Health and Social Programmes."** `[show if: flag.met.independent_health]` `[flag: cabinet_listed = true]` `[flag: cabinet.health = independent]` `[flag: cabinet.health.name = independent_health]` `[if: (flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name')]` `[opp opinion -2]` `[if: (flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name')]` `[flag: cabinet_broken.opp = true]` `[if: (flag.nominee.opp_health == 'accepted' || flag.nominee.opp_health == 'other_name')]` `[flag: cabinet_broken.health = true]` `→ list`
-   ↳ > `[if: flag.cabinet_broken.health]` **Livia Harvan:** "That chair was promised, and the promise is broken on that line. They will be told today, and they will answer in the campaign."
-   ↳ > `[if: !flag.cabinet_broken.health]` **Livia Harvan:** "I'll write the name in. The minister should hear it from you."
+1. **"Health and Social Programmes stays as it stands."** `→ list`
+2. **"Owin Dara keeps Health and Social Programmes, whatever was promised."** `[show if: !flag.dara_resigned]` `[flag: cabinet_listed = true]` `[flag: cabinet.health = sitting]` `→ list`
+3. **"Health and Social Programmes goes to the Movement bench's name."** `[show if: (flag.ask.pm == 'health' || flag.ask.pm.fallback == 'health')]` `[flag: cabinet_listed = true]` `[flag: cabinet.health = pm]` `→ list`
+4. **"Name the person I met for Health and Social Programmes."** `[show if: flag.met.independent_health]` `[flag: cabinet_listed = true]` `[flag: cabinet.health = independent]` `[flag: cabinet.health.name = independent_health]` `→ list`
 
 ## list-education | Education
 
 `[if: flag.met.independent_education]` *The schools officer with the attendance sheets. Each vacancy had the date a replacement could really start.*
 
-> `[if: !flag.kaval_resigned]` **Livia Harvan:** "Education is Helena Kaval's today, and the chair is promised to nobody."
+> `[if: (flag.ask.ca == 'education' || flag.ask.ca.fallback == 'education')]` **Livia Harvan:** "The Alliance asked for this chair first."
 
-> `[if: flag.kaval_resigned]` **Livia Harvan:** "Education has an acting minister, and the chair is promised to nobody."
+> `[if: (flag.ask.fff == 'education' || flag.ask.fff.fallback == 'education')]` **Livia Harvan:** "Faith and Family asked for this chair first."
 
-1. **"Education stays as it stands."** `[flag: cabinet_listed = true]` `[flag: cabinet.education = sitting]` `→ list`
-2. **"Name the person I met for Education."** `[show if: flag.met.independent_education]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = independent]` `[flag: cabinet.education.name = independent_education]` `→ list`
-   ↳ > **Livia Harvan:** "I'll write the name in. The minister should hear it from you."
+> `[if: (flag.ask.nf == 'education' || flag.ask.nf.fallback == 'education')]` **Livia Harvan:** "The National Front asked for this chair first."
+
+> `[if: !flag.kaval_resigned]` **Livia Harvan:** "Education is Helena Kaval's today."
+
+> `[if: flag.kaval_resigned]` **Livia Harvan:** "Education has an acting minister today."
+
+1. **"Education stays as it stands."** `→ list`
+2. **"Helena Kaval keeps Education, whatever was promised."** `[show if: !flag.kaval_resigned]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = sitting]` `→ list`
+3. **"Education goes to the Alliance's name."** `[show if: (flag.ask.ca == 'education' || flag.ask.ca.fallback == 'education')]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = ca]` `→ list`
+4. **"Education goes to Faith and Family's name."** `[show if: (flag.ask.fff == 'education' || flag.ask.fff.fallback == 'education')]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = fff]` `→ list`
+5. **"Education goes to the National Front's name."** `[show if: (flag.ask.nf == 'education' || flag.ask.nf.fallback == 'education')]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = nf]` `→ list`
+6. **"Name the person I met for Education."** `[show if: flag.met.independent_education]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = independent]` `[flag: cabinet.education.name = independent_education]` `→ list`
 
 ## list-communications | Communications
 
@@ -207,6 +240,56 @@ turn: 1
 1. **"No secretariat. The press office does the work."** `→ list`
 2. **"Offer Communications to the headliner from the festival."** `[cost: 0.5 FC]` `[flag: cabinet_listed = true]` `[flag: cabinet.communications = celebrity]` `[flag: cabinet.communications.name = celebrity_communications]` `[flag: campaign.mognagna += 1]` `→ list`
    ↳ > **Livia Harvan:** "Then I will telephone an agent. I did not expect to say that sentence in this office."
+
+## list-close | The List, Read Back
+
+⚙️ Livia reads the closed list back, one line per party whose support Lara has (`cabinet_deal.<party>`, written by the engine at the choice that closed the list). First choice: content. Fallback: one line of grumbling (one point of its opinion). Nothing: its support for the run is withdrawn. No decision here.
+
+> **Livia Harvan:** "Then the list is closed. This is how it reads to each of them."
+
+> `[if: flag.cabinet_deal.opp == 'first']` **Livia Harvan:** "The OPP has what it asked for. It will say so on your platforms."
+
+> `[if: flag.cabinet_deal.opp == 'second']` **Livia Harvan:** "The OPP has its second choice. It will take the chair and tell everyone it was the second."
+
+> `[if: flag.cabinet_deal.opp == 'none']` **Livia Harvan:** "The OPP asked for a chair and has none. Its support for the run is withdrawn as of today."
+
+> `[if: flag.cabinet_deal.nf == 'first']` **Livia Harvan:** "The National Front has what it asked for. It will say so on your platforms."
+
+> `[if: flag.cabinet_deal.nf == 'second']` **Livia Harvan:** "The National Front has its second choice. It will take the chair and tell everyone it was the second."
+
+> `[if: flag.cabinet_deal.nf == 'none']` **Livia Harvan:** "The National Front asked for a chair and has none. Its support for the run is withdrawn as of today."
+
+> `[if: flag.cabinet_deal.cv == 'first']` **Livia Harvan:** "The Vanguard has what it asked for. It will say so on your platforms."
+
+> `[if: flag.cabinet_deal.cv == 'second']` **Livia Harvan:** "The Vanguard has its second choice. It will take the chair and tell everyone it was the second."
+
+> `[if: flag.cabinet_deal.cv == 'none']` **Livia Harvan:** "The Vanguard asked for a chair and has none. Its support for the run is withdrawn as of today."
+
+> `[if: flag.cabinet_deal.fff == 'first']` **Livia Harvan:** "Faith and Family has what it asked for. It will say so on your platforms."
+
+> `[if: flag.cabinet_deal.fff == 'second']` **Livia Harvan:** "Faith and Family has its second choice. It will take the chair and tell everyone it was the second."
+
+> `[if: flag.cabinet_deal.fff == 'none']` **Livia Harvan:** "Faith and Family asked for a chair and has none. Its support for the run is withdrawn as of today."
+
+> `[if: flag.cabinet_deal.ca == 'first']` **Livia Harvan:** "The Alliance has what it asked for. It will say so on your platforms."
+
+> `[if: flag.cabinet_deal.ca == 'second']` **Livia Harvan:** "The Alliance has its second choice. It will take the chair and tell everyone it was the second."
+
+> `[if: flag.cabinet_deal.ca == 'none']` **Livia Harvan:** "The Alliance asked for a chair and has none. Its support for the run is withdrawn as of today."
+
+> `[if: flag.cabinet_deal.pm == 'first']` **Livia Harvan:** "The Movement's bench has what it asked for. It will say so on your platforms."
+
+> `[if: flag.cabinet_deal.pm == 'second']` **Livia Harvan:** "The Movement's bench has its second choice. It will take the chair and tell everyone it was the second."
+
+> `[if: flag.cabinet_deal.pm == 'none']` **Livia Harvan:** "The Movement's bench asked for a chair and has none. Its support for the run is withdrawn as of today."
+
+> `[if: flag.cabinet_deal.cp == 'first']` **Livia Harvan:** "The Capital Party's bench has what it asked for. It will say so on your platforms."
+
+> `[if: flag.cabinet_deal.cp == 'second']` **Livia Harvan:** "The Capital Party's bench has its second choice. It will take the chair and tell everyone it was the second."
+
+> `[if: flag.cabinet_deal.cp == 'none']` **Livia Harvan:** "The Capital Party's bench asked for a chair and has none. Its support for the run is withdrawn as of today."
+
+→ END
 
 ## ticket | The Second Name
 
@@ -223,6 +306,11 @@ The election clerk leaves the filing on the table. The second line is still blan
 > `[if: flag.lucas_chair_offered]` **Lucas Belzens:** "I told you once that my party had a chair. I did not expect to be the one holding it out."
 
 > **Vando Trembolo:** "The bench will campaign on the programme as filed. I have told them so."
+
+⚙️ The Capital Party bench's price on its ticket (see the note in `answer`): Planning and Development first, Justice, Interior and Labour as its fallback. Vando says it; Lucas does not. Slots `nominee_cp_planning` (below) and `nominee_cp_justice` (PLACEHOLDER). Written with the filing (`ask.cp`, `ask.cp.fallback`). Refusing any chair before the count now removes the ask and costs two points of the bench's opinion.
+⚙️ IDEAS for `nominee_cp_justice` (suggestions for the author and ChatGPT, not decisions). (a) Senator Augusta Lessa (`lessa`), the reform's champion, who answers for the package (`pec_passed`, `constitution.*`); (b) a commercial lawyer of the Katanaí Industrial Federation (`brandt`). Hesitation: Labour sits in that ministry, and the Capital Party's name would hold the inspectors of the compact (`labor_compact`).
+
+> **Vando Trembolo:** "And the bench asks one chair of the ticket it campaigns for: Planning and Development. If that is promised elsewhere, Justice, Interior and Labour."
 
 > "Sign it."
 
@@ -246,15 +334,15 @@ The election clerk leaves the filing on the table. The second line is still blan
 ⚙️ IDEAS for `nominee_cp_planning` (suggestions for the author and ChatGPT, not decisions). (a) Vando Trembolo (`vando`), in the room: the farm states' voice, who would answer for Tapira's price at the impasse (`impasse_outcome == 8`) and the drought (`tapira_bailout`); a Trembolo already governs Tapira (`arturo`). (b) Lucia Brandt (`brandt`), of the Katanaí Industrial Federation: the city's name, who answers for the port settlement and the wage floor. (c) A contractor's engineer from the Great Project awards (`contractor`). Hesitation: Planning signs every Great Project contract, and the nominee's own state or firm would be bidding.
 
 1. **"Then we have a ticket."** `→ list`
-2. **"Lucas, who would your party bring into a cabinet?"** `[once]` `[flag: asked.nominee_cp_planning = true]` `→ ticket`
-   ↳ > **Lucas Belzens:** "The ticket has no price, and this is not one. But you asked. My bench has a name for Planning and Development, and it vouches for the name."
+2. **"Lucas, who would your party bring into a cabinet?"** `[once]` `[flag: asked.nominee_cp_planning = true]` `[flag: asked.nominee_cp_justice = true]` `→ ticket`
+   ↳ > **Lucas Belzens:** "You heard the bench. It has a name for Planning and Development, and another for Justice if it comes to that. It vouches for both."
    ↳ > **Vando Trembolo:** "The bench would want the works to go where the freight is. That is all it asks of the chair."
    ↳ > **Livia Harvan:** "Planning signs every Great Project contract. I have a reservation about the name, and the chair is Tobias Marne's today. He has not been told there is a conversation."
 3. **"Planning goes to your bench's name, if we win."** `[show if: flag.asked.nominee_cp_planning]` `[flag: nominee.cp_planning = accepted]` `→ list`
    ↳ > **Lucas Belzens:** "Then the bench will hear it tonight. I will say it was offered and not asked for."
 4. **"Planning goes to your party. Send me another name."** `[show if: flag.asked.nominee_cp_planning]` `[flag: nominee.cp_planning = other_name]` `[cp opinion -1]` `→ list`
    ↳ > **Lucas Belzens:** "I will find you another. The bench will ask me what was wrong with the first."
-5. **"No chair is promised before the count."** `[show if: flag.asked.nominee_cp_planning]` `[flag: nominee.cp_planning = refused]` `→ list`
+5. **"No chair is promised before the count."** `[show if: flag.asked.nominee_cp_planning]` `[flag: nominee.cp_planning = refused]` `[flag: ask.cp = none]` `[cp opinion -2]` `→ list`
    ↳ > **Lucas Belzens:** "That is what I would have answered. I had to ask on the bench's behalf, and now I have."
 
 → END
