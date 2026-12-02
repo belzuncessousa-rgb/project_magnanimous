@@ -70,11 +70,19 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 
 > `[if: flag.bench_debt.ca && flag.bench_debt_bill.ca == 'term_pec']` **Caio Mertens:** "Telves, for the Alliance: they stayed in the room for your constitutional text. He wants the audit office posts filled by competition, as you said in the corridor."
 
-> `[if: flag.bench_debt.cv]` **Caio Mertens:** "Keln, for the Vanguard: the housing line you promised them for their votes."
+> `[if: flag.bench_debt.cv && (!flag.side.cv.council || flag.side.cv.housing)]` **Caio Mertens:** "Keln, for the Vanguard: the housing line you promised them for their votes."
+
+> `[if: flag.side.cv.council]` **Caio Mertens:** "Keln again: the seat on the wage council. Professor Babau has read ten years of minutes and has not been called to a meeting."
 
 > `[if: flag.bench_debt.fff]` **Caio Mertens:** "Pastor Muul: the family centres. He says he prays for the budget."
 
 > `[if: flag.bench_debt.pm]` **Caio Mertens:** "And your own bench, which never asks, has asked."
+
+⚙️ Side-demands (`party-benches-rooms`, 4.1; src/game/benches.ts). Each promise made in the benches' rooms is on this list as that bench's debt, and the lines above already name it (the road, the centres, the housing line, the audit posts, the works list, the ministry). One line says where they came from. The answer to the list settles each of them: honoured writes `side_kept.<party>` and the demand's own effect; broken writes `side_broken.<party>`, a second cost on top of this room's, and that bench is paid before it votes from then on.
+
+> `[if: flag.sides_taken]` **Caio Mertens:** "Some of these were said in this office in February, with the leaders in the room. They remember the chairs they sat in."
+
+> `[if: flag.side.opp.works]` **Odel Harvan:** "And the works list in my party's order. Mantel sent it to Planning the same night. I have the copy."
 
 > `[if: flag.bench_debt.opp == 'ministry']` **Livia Harvan:** "Paid in full, it is about 16.0 from the Treasury before Fontes opens the case, most of it the secretariat Odel was promised. Unpaid, it is every one of those benches in the next vote."
 

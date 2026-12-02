@@ -289,7 +289,7 @@
     "id": "term_pec",
     "title": "Constitutional Reform Package",
     "summary": "The Senate votes on the complete text. It requires sixty affirmative votes.",
-    "note": "Clause table: docs/story/arcs/mechanics-pec.md R3 (veto, decrees and immunity president/both from its section 7.1), adopted by _MERGED-PROPOSAL.md section A. Each area names the draft flag the scenes write; older flag names are kept: seats = pec_representation (equal / output / population; 'independent' means the government filed no seat clause), count = pec_electoral_proposed (true = equal_states), decrees = pec_emergency, immunity 'senators' = the flag value 'senate'. The first alternative of every area is the current rule and moves nobody. A position written as { red: reason } is a red line: that bench votes against and no deal moves it. At commencement each filed alternative is copied to constitution.<name> (representation, authority, finance, veto, emergency, immunity, service) and the count to pec_electoral_effective (src/game/term.ts).",
+    "note": "Clause table: docs/story/arcs/mechanics-pec.md R3 (veto, decrees and immunity president/both from its section 7.1), adopted by _MERGED-PROPOSAL.md section A. Each area names the draft flag the scenes write; older flag names are kept: seats = pec_representation (equal / output / population; 'independent' means the government filed no seat clause), count = pec_electoral_proposed (true = equal_states), decrees = pec_emergency, immunity 'senators' = the flag value 'senate'. The first alternative of every area is the current rule and moves nobody. A position written as { red: reason, price } is a red line (price defaults to 1): that bench votes against and no deal is offered to it, until its goodwill (its opinion of Lara, her compass against its own, and its entries for the other filed clauses) reaches the price; then it votes the text, never better than leaning for (src/game/politics.ts AGREEABILITY). At commencement each filed alternative is copied to constitution.<name> (representation, authority, finance, veto, emergency, immunity, service) and the count to pec_electoral_effective (src/game/term.ts).",
     "positions": {
       "pm": { "base": 0.16 },
       "opp": { "base": 0.28 },
@@ -307,7 +307,7 @@
           "equal": { "label": "Senate seats: twenty per state, as today" },
           "output": {
             "label": "Senate seats by GDP: Ibicuí 48, Tapira 20, Tekoku 19, Mognagna 9, Ibira 4",
-            "positions": { "pm": -0.4, "opp": { "red": "the seat change" }, "cp": 0.4, "nf": 0.1, "fff": -0.3, "ca": 0.35, "cv": { "red": "seats by GDP" }, "independents": 0 }
+            "positions": { "pm": -0.4, "opp": { "red": "the seat change" }, "cp": 0.4, "nf": 0.1, "fff": -0.3, "ca": 0.35, "cv": { "red": "seats by GDP", "price": 1.2 }, "independents": 0 }
           },
           "population": {
             "label": "Senate seats by population: Ibicuí 35, Mognagna 25, Tekoku 18, Tapira 11, Ibira 11",
@@ -397,7 +397,7 @@
           },
           "both": {
             "label": "Immunity: senators and the President protected",
-            "positions": { "opp": 0.5, "ca": { "red": "blanket immunity" }, "cv": -0.4 }
+            "positions": { "opp": 0.5, "ca": { "red": "blanket immunity", "price": 1.25 }, "cv": -0.4 }
           }
         }
       },

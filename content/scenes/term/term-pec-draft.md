@@ -17,7 +17,7 @@ turn: 1
 
 ## opening
 
-⚙️ The seat page first: Lessa asks which schedule the government files. Mertens names the red line a schedule runs into as it is chosen. One line reads the government's position from the bench round (`reform_position`).
+⚙️ The seat page first: Lessa asks which schedule the government files. Mertens names the red line a schedule runs into as it is chosen, in one line, and only for a bench Lara did not receive in person (`room.<party>`, `party-benches-rooms`): a bench she received said it itself. A red line is a price since the agreeability rules (src/game/politics.ts AGREEABILITY), so nobody here says "never". One line reads the government's position from the bench round (`reform_position`).
 
 > **Augusta Lessa:** "The seat figures are on top. The delegations have brought their questions about money and authority separately. Which page do you want them to take home?"
 
@@ -31,9 +31,15 @@ turn: 1
 
 1. **"Keep the current distribution of Senate seats."** `[flag: pec_representation = equal]` `→ terms`
 2. **"Weight the Senate by population."** `[flag: pec_representation = population]` `→ terms`
-   ↳ > **Caio Mertens:** "Odel will not vote for a seat change. That is not a price; that is the party. And the Front will not sign a text that puts Tekoku behind Mognagna. That is thirty-two seats against before you count anyone."
+   ↳ `[if: !flag.room.opp]` > **Caio Mertens:** "Odel's party is against any seat change. Its price for one is high: senators protected in the text and something outside it."
+   ↳ `[if: !flag.room.nf]` > **Caio Mertens:** "The Front is against a text that puts Tekoku behind Mognagna. It wants retention, the services and a road before it would think again."
+   ↳ > **Caio Mertens:** "That is thirty-two seats against unless both were given what they asked."
+   ↳ `[if: flag.side.opp.ministry || flag.side.opp.works || flag.side.nf.road || flag.side.nf.statement]` > **Caio Mertens:** "You made a promise in the corridor. It counts only if the rest of the text is theirs as well."
 3. **"Weight the Senate by GDP."** `[if: !flag.pec_marked.seats]` `[-1 WELF]` `[flag: pec_marked.seats = true]` `[if: true]` `[flag: pec_representation = output]` `→ terms`
-   ↳ > **Caio Mertens:** "Odel will not vote for a seat change. That is not a price; that is the party. The Vanguard will not sign a Senate by output either. Our own senators from Mognagna and Ibira will need a reason."
+   ↳ `[if: !flag.room.opp]` > **Caio Mertens:** "Odel's party is against any seat change. Its price for one is high: senators protected in the text and something outside it."
+   ↳ `[if: !flag.room.cv]` > **Caio Mertens:** "The Vanguard is against a Senate by output. Equalization and something of its own might move it."
+   ↳ > **Caio Mertens:** "Our own senators from Mognagna and Ibira will need a reason."
+   ↳ `[if: flag.side.opp.ministry || flag.side.opp.works || flag.side.cv.housing || flag.side.cv.council]` > **Caio Mertens:** "You made a promise in the corridor. It counts only if the rest of the text is theirs as well."
 4. **"Leave the government out of Lessa’s motion."** `[flag: pec_representation = independent]` `[flag: pec_ready = false]` `→ end`
 
 ## terms | The Working Copy
@@ -105,7 +111,7 @@ turn: 1
 
 ## immunity
 
-⚙️ Immunity. Salgado, who runs the investigations, says plainly what each version does to her own work, including Lara's file. The Civic Alliance will not sign immunity for both.
+⚙️ Immunity. Salgado, who runs the investigations, says plainly what each version does to her own work, including Lara's file. Immunity for both is the Civic Alliance's red line (its price is in its room, `party-benches-rooms`).
 
 > **Renata Salgado:** "Check the office and the action each clause covers. One protects sitting senators from investigative steps the Senate has not authorized. One protects the President while in office. One does both."
 
@@ -113,7 +119,8 @@ turn: 1
 2. **"Protect the President while in office."** `[if: !flag.pec_marked.immunity]` `[+1 STRUCT]` `[flag: pec_marked.immunity = true]` `[if: true]` `[flag: pec_immunity = president]` `→ terms`
    ↳ > **Renata Salgado:** "Then my department cannot open a file on you until you leave. You should hear that from me, since it is my department."
 3. **"Protect both."** `[if: !flag.pec_marked.immunity]` `[+1 STRUCT]` `[flag: pec_marked.immunity = true]` `[if: true]` `[flag: pec_immunity = both]` `→ terms`
-   ↳ > **Caio Mertens:** "The Civic Alliance will not sign that, with anything beside it. Odel will sign it twice."
+   ↳ `[if: !flag.room.ca]` > **Caio Mertens:** "The Civic Alliance is against that clause more than against anything else. It would take their selection rule, the orders ended and the audit posts to move them."
+   ↳ > **Caio Mertens:** "Odel will sign it twice."
 4. **"Keep the current rule."** `[flag: pec_immunity = current]` `→ terms`
 
 ## service

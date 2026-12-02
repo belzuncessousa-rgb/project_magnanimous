@@ -529,3 +529,21 @@ The author: "what is reported instead of lived ... if there's no interaction bet
 Tests: `tests/routes/faith-count.test.ts`, `tests/routes/lived-rooms.test.ts`.
 
 Not done, and why: the parties in rooms of their own (the weak point is the whole of the 4.1 sitting and needs a design, not one scene); the land threads of Mognagna, Tapira and Ibira (the land register already has Porper and Arruda in the room; the rest would be new stops); a portrait for Elom Durres, who speaks in the pulpit room.
+
+## The benches in person, and agreeability (3 December 2026)
+
+The author: "She should meet everyone and have the chance to, along Mertens, meet the party leaders and vice-leaders. Parties should have scores of agreeability." And: decisions become numbers through the simulation, not through flat bonuses read from flags.
+
+| What | Where |
+|---|---|
+| `party-benches-rooms` "The Benches in Person" (new) | 4.1, hosted by `p2-reform-push` (no stop of its own), before the drafting table. Seven optional rooms, leader and bench leader in each, Mertens conducting. Mantel Harvan, Amber Babau and Maria Curite speak for the first time. |
+| A red line is a price | `src/game/politics.ts` `AGREEABILITY`: goodwill (opinion of Lara, compass, the rest of the text) against the line's price (`content/bills.json`, `{ red, price }`), scaled by the bench's capacity. A bench that swallows brings three quarters of its seats. |
+| Side-demands | `src/game/benches.ts`: ten requests, four colliding pairs, three promises at most. A promise raises the party's opinion rest value; kept at 6.2 it moves the real variable (infrastructure, living conditions, an opinion); broken, the party's opinion falls for good. |
+| A bench already owed asks more | In the room a promise moves it by three in place of six; at the vote screen a favour from it costs one more point of influence. |
+| The vote screen says why | One or two sentences per bench on a constitutional vote, no figures (`benchWhy`; `src/ui/screens.ts`, `.vote-why` in `src/styles/22-congress.css`). |
+
+Tests: `tests/routes/benches-rooms.test.ts` (42). Existing tests changed: `pec-package.test.ts` (the red-line tests no longer set the bench's opinion to +10, since such a bench now swallows the line; the second reading strikes its deals at 5.2 only, because a bench bought at 4.1 is owed at 5.2) and `crisis-thresholds.test.ts` (the random walk to the Senate delegation is seed 216, the new scene having shifted the draws). The harness gained `dealsFrom`. No choice list of an existing scene changed size; the new scene's lists were added to the frozen labels.
+
+Details and the table of benches: `representation-parties.md` ("The benches in person") and `mechanics-pec.md` ("Agreeability").
+
+Not done, and why: the prose (skeleton only); a room for the Movement after Avros (no named bench leader); `term-record-review` was extended, not shortened (it is the stock-take of 7.1, not the positions of 4.1); a wide measurement of the red-line prices (one ordinary route and the fixtures only); the vote screen's new line was not looked at in a browser.

@@ -26,6 +26,9 @@ export interface Route {
   hear?: RegExp;
   /** whip deals struck in the vote screen, per bill: { billId: { partyId: dealId } } (default: none) */
   deals?: Record<string, Record<string, string>>;
+  /** the first chapter.turn at which `deals` are struck (default: every sitting of the bill). A bench bought at an
+   *  earlier sitting is owed at the next one and asks more (src/game/politics.ts owedBench). */
+  dealsFrom?: number;
   /** ministry tiers set at the desk: `first` overrides the inherited tiers at the first signature; `final` overrides the
    *  signed tiers at the final allocation (default: sign what is already in force) */
   /** the Marco warning at 3.1: 'avert' buys the palliatives, 'refuse' lets the Ibicuí strikes fire (default: the harness's first pick) */
@@ -146,7 +149,7 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
         } else if (bill) {
           // the vote screen offers only the deals this bench has on this bill and refuses a set the Treasury cannot pay:
           // a route asking for either is reported, and the vote is called without those deals so a result is always written
-          const asked = route.deals?.[bill.id] ?? {};
+          const asked = (route.dealsFrom === undefined || state.chapter + state.turn / 10 >= route.dealsFrom - 1e-9 ? route.deals?.[bill.id] : undefined) ?? {};
           let deals: Record<string, string> = {};
           for (const [party, deal] of Object.entries(asked)) {
             if (whipOptions(bill, party, state).some(option => option.id === deal)) deals[party] = deal;

@@ -12,6 +12,7 @@ scheduled: true
 order: 11
 ---
 
+⚙️ After this scene the benches themselves are along the corridor (`party-benches-rooms`, same sitting): what Mertens and Livia report here is the short version, and a red line is reported as a refusal with a high price, never as "never" (src/game/politics.ts AGREEABILITY).
 ⚙️ The bench round before the drafting table (`term-pec-draft`) and the sitting (`term-pec-vote`). Each bench says what it wants in the constitutional text and what it will not sign; the numbers behind this are the clause table in content/bills.json `term_pec`. Mertens speaks for the Order and Progress Party and the National Front, Livia for the governors, the Faith and Family Front and the Vanguard, Lucas Belzens and Vando Trembolo for the Capital Party in person, Lessa as sponsor and for the Civic Alliance. Writes `reform_position` (1 support, 2 free vote, 3 oppose, 4 substitute) and leaves Lara's 1.2 reply in `reform_stance` (1 open, 2 concerned, 3 other priorities, 4 decentralization first), which the positions below read. Writes `rival.lucas.charge` (taxes / seats / count / none) and moves `popularity.cp` by one.
 ⚙️ Chapter question: which rules will you change, and for whom? This is the room where each bench says for whom. Earlier decisions answered for, each by the person who lives with it: the January reply to Lessa (`reform_stance`, Lessa); the budget votes she bought (`bench_debt.opp`: Mertens says Odel is already owed; `bench_debt.cp`: Vando says his bench is owed and is not collecting today); the dinner at 3.2 if she spoke to Lucas there (`bond.lucas`). Who answers later for what is said here: Lucas at the forum (8.2, `rival.lucas.charge`), the same pair at the second reading (5.2, `term-lessa-return`), Mertens at the coalition calendar (6.2). Compass: refusing retention to the Capital Party keeps the receipts at the centre (+1 STRUCT); supporting the motion -1 STRUCT; opposing it for the poor regions +1 WELF; the free vote moves nothing. Conceding retention and the substitute are the default answers of the measured routes and carry no mark here: the substitute's direction is marked by the clauses filed at the drafting table (see `_COMPASS-COVERAGE.md`, choices left unmarked).
 
@@ -39,7 +40,7 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 
 ⚙️ Mertens for the Order and Progress Party: no seat change and no change to the presidential count, as party rule, not as a price; on everything else it has a price (a concession now or an office later). Then for the National Front: it asks for retention, state authority and emergency decrees left alone; its red line in his words. Dry, amused.
 
-> **Caio Mertens:** "My party first. Odel will not vote for a change to the Senate seats, and he will not vote for a change to the presidential count. That is not a price. That is the party."
+> **Caio Mertens:** "My party first. Odel is against a change to the Senate seats and against a change to the presidential count. He calls that the party and not a price. I have never seen him offered enough to find out."
 
 > **Caio Mertens:** "On everything else Odel has a price. A real concession now, or an office later. He prefers later. He likes to be owed."
 
@@ -63,7 +64,7 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 
 > **Livia Harvan:** "The Faith and Family Front wants the states to run their own services. Its voters are in Mognagna and Tapira, so it dislikes a Senate by output and is cool on one by population. It has no line it won't cross."
 
-> **Livia Harvan:** "The Vanguard does. Keln will sign equalization gladly. She will not sign a Senate weighted by output, with any clause beside it."
+> **Livia Harvan:** "The Vanguard does. Keln will sign equalization gladly. A Senate weighted by output is the clause she refuses. She would have to be given a great deal to explain it."
 
 1. **"And our own bench?"**
    ↳ > **Livia Harvan:** "By output, our Mognagna and Ibira senators lose. By population, Mognagna gains five and only Ibira loses. If you must change the seats, population is the schedule our party can vote for."

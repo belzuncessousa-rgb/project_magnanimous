@@ -12,7 +12,9 @@
 // The delegation (revision, December 2026): the crises a term has met count toward it (`crises_met`: three or more
 // 0.25, five or more another 0.2), so the government that ignores everything reaches the Senate's line late in the
 // term; before, its terms were only a reduced budget, an open strike, the impasse and hostile benches, and neglect
-// held one of the three it takes (0.31 of the line). A hostile term reaches it sooner (random walk, seed 217; it was
+// held one of the three it takes (0.31 of the line). A hostile term reaches it sooner (random walk, seed 216; it was
+// seed 217 until the benches' rooms of 4.1 added choices and shifted the draws on 3 December 2026 (of the seeds 200 to
+// 239, the first four that reach it are now 200, 216, 225 and 234), and
 // seed 210 until the household scenes of 2 December 2026 shifted the draws: about one random term in five reaches it,
 // 26 of the seeds 200 to 329 with the `state_provision` terms of the strike and the vigil, 25 without them).
 import { describe, expect, it } from 'vitest';
@@ -73,8 +75,8 @@ describe('Crisis thresholds on whole terms', () => {
     expect(Number(police.trace.game.state.flags.cartel_war_won_turn ?? 99)).toBeGreaterThanOrEqual(TURN_8_1);
   }, 240_000);
 
-  it('the Senate delegation is reached by a hostile term (random walk, seed 217)', () => {
-    const walk = randomWalk(217, 8);
+  it('the Senate delegation is reached by a hostile term (random walk, seed 216)', () => {
+    const walk = randomWalk(216, 8);
     expect(walk.game.state.flags.crisis_legitimacy).toBe(true);
     expect(walk.played.has('term-senate-delegation')).toBe(true);
   }, 120_000);

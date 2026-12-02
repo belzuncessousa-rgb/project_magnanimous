@@ -38,6 +38,12 @@ The chair at the chamber of commerce lets the people from the university put the
 
 ⚙️ The registry queue of 5.2 (`term-tekoku`, rewritten as a lived scene on 2 December 2026): when Lara asked the Front's volunteers inside (`tekoku_intake == 'front'`) a resident says who was thanked for it.
 
+⚙️ The border road promised to the Front for its votes on the constitutional text (`side.nf.road`, `party-benches-rooms`, 4.1), kept or broken at 6.2.
+
+> `[if: flag.side_kept.nf.road]` **Resident:** "There are crews on the border road. The Front says it got us the road. The sign at the works says the federal government."
+
+> `[if: flag.side_broken.nf.road]` **Resident:** "The Front says you promised a border road for its votes. I drove here on the old one."
+
 > `[if: flag.tekoku_intake == 'front']` **Resident:** "The Front's people filled in my father's form at the registry, at the table you let them bring inside. He got his pension card. He thanks them for it, and he says you were polite."
 
 ⚙️ `solano_restraint` is promised in the green room of the forum in this same turn (`term-forum`), so the line shows only when the forum came first and must not report the promise as already kept last week (nationalism specialist, 3 December): the bill for a rally still to come has changed.
