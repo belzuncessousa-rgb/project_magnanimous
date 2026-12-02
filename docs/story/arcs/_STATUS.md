@@ -220,3 +220,89 @@ Test expectations changed: the `nf_mobilization` fixture in `chapters-5.test.ts`
 2. Give the measurement routes explicit picks before any choice label is reworded.
 3. Open the game in the app and walk the five routes of `tests/routes/full-term.test.ts`.
 4. Prose with ChatGPT.
+
+## Nominees (2 December 2026)
+
+The author's request: whenever a party asks Lara for a post, she should be able to ask who it has in mind; during the term she should meet competent, unaffiliated people she might want anyway; a celebrity for Communications; two late faces after the deals are done. The author and ChatGPT decide who all these people are. So every person is a **slot**: a placeholder entry in `content/characters.json` (`group: placeholder`, `placeholder: "PLACEHOLDER — identity to be written by the author and ChatGPT"`, a role-style display name used as the speaker label) with a stable id used in the scenes' notes, the flags and the tests. Spoken lines carry the function only (what the post is, that the party vouches, that Lara's side has a reservation, that the person had already dealt with the problem in front of her). Ideas for each identity are in a `⚙️ IDEAS` note above the slot's first appearance and in the last column below: they are suggestions, not decisions. No existing character was appointed to anything.
+
+Tests: `tests/routes/nominees.test.ts` (22 tests).
+
+### The asks found (inventory)
+
+| Scene / beat | Who asks | For what | Flag written before this pass | Slot now |
+|---|---|---|---|---|
+| `term-port` 2.1, `opening` | Odel Harvan, through Mertens | Director of the Port Authority of Katanaí, for the OPP's candidate | `port_appointed` = merit / opp / acting | `nominee_opp_port` |
+| vote screen 2.2, 4.1, 5.2 ("A ministry, later", `src/game/politics.ts`), collected at `party-coalition-calendar` 6.2, `list` | Odel Harvan | The secretariat for regional works, for "my man" | `opp_ministry_promised`, `bench_debt.opp = ministry`, `bench_debts`, `opp_ministry_honoured` | `nominee_opp_works` |
+| `party-coalition-calendar` 6.2, `departure` | Mertens, for the OPP | The Health ministry when Owin Dara leaves, for "the OPP's doctor" | `cabinet_departure` = kept / released / coalition, `dara_resigned` | `nominee_opp_health` |
+| `party-nf-terms` 6.3, `list` | Henrick Daur | A history syllabus "written by a commission my party names" | `nf_pact = curriculum` | `nominee_nf_commission` (its chair) |
+| `term-record-review` 7.1, `telves` | Lara offers; Roan Telves accepts | "The audit office is yours to design" | `coalition_offer.ca` | `nominee_ca_audit` |
+| `term-nomination` 8.1, `vanguard` and `security` | Ziara Keln | Justice, Interior and Labour, and Defense or Intelligence (all three when she did not govern its way) | `cv_terms`, `cv_security` | `nominee_cv_justice`, `nominee_cv_defense`, `nominee_cv_intelligence` |
+| `term-nomination` 8.1, `ticket` | Lucas Belzens, for his bench (only if Lara asks; the ticket has no price) | Planning and Development | none (new) | `nominee_cp_planning` |
+| `party-fff-endorsement` 8.2 | Pastor Muul, for the conference (only if Lara asks who keeps the register) | National coordinator of the meal centres, a desk in the Health ministry | `fff_endorsement_announced` | `nominee_fff_centres` |
+
+Asks found and left without a slot, with the reason:
+
+- `party-ca-terms` 3.3: Telves says "we do not ask for an office". Nothing to name; his slot is at 7.1.
+- `party-capital-chairs` 5.3: the chairs are furniture. Vando and Lucas ask for policy (the farm measure, the suppliers' list, the tax pledge), not posts. Lucas's "my party has a chair" is the ticket; its person is Lucas himself.
+- `term-record-review` 7.1, Keln and Muul: a wage floor and a text, no post.
+- `party-fff-baal` 6.2: a pulpit tour and an hour in the curriculum, no post.
+- `term-bench-after-avros`: the Movement's bench asks that its new leader be confirmed. A party office, not a government post; the leader is already on the list of faces that need a name (`_HANDOFF.md`, section 8).
+- `institution-kesht-referral`: Mertens asks that the port director be moved. It is about `nominee_opp_port`, who is referred to by office there.
+- `power-pryce-return` and the Fund: "the Federation's director" is the Fund's, not a post in Lara's government. No great power or creditor asks for a post.
+- The campaign (8.2): no coalition offer names a post beyond the above.
+
+### Slots: the parties' nominees
+
+Answers about the person are `nominee.<key>` = accepted / other_name / refused, unset when she never engaged. `accepted` is written whenever the post is given (the name comes with it, asked or not); `other_name` exists only after asking; `refused` is written only when she had asked. The question writes `asked.<slot>`, is free, is offered once and returns to the same choice. Asking for another name costs one point of that party's opinion (as one point less than the plain answer gives, where the plain answer gives two), except for the Alliance, which is held to its own clause and approves.
+
+| Slot | What it is | Where it appears | Flags | Ideas offered (not decisions) and the hesitation |
+|---|---|---|---|---|
+| `nominee_opp_port` | The OPP's candidate for port director; appointed now | `term-port` `opening` (ask, answer); `party-coalition-calendar` `opening` (Odel comes back for it); by office in `p2-kesht`, `institution-kesht-referral`, `party-ca-terms`, `region-ibicui-port-gate` | `asked.nominee_opp_port`, `nominee.opp_port`, `port_appointed` | A harbour engineer who kept Governor Matel's campaign books (`matel`; Livia ran that office); a Harvan relative whose deputy is the Piranhas' man; a shipping agent from the operators' side. Hesitation: he brings the OPP's forty officials in behind him. The later scenes say "he" |
+| `nominee_opp_works` | Odel's man for the regional works secretariat; takes it now | `party-coalition-calendar` `list` (ask, answer); `term-record-review` `benches` (Mertens); epilogue `new-term` | `asked.nominee_opp_works`, `nominee.opp_works`, `opp_ministry_honoured`, `bench_debts` | Mantel Harvan (`mantel`), Livia's cousin; Odel's nephew of the road firm; Governor Matel's works secretary. Hesitation: family to the people who promised the roads; with the merit clause he sits the examination |
+| `nominee_opp_health` | The OPP's doctor for Health; takes the ministry now and later scenes give Dara's lines to the slot's label (`src/game/acting.ts`, `successor`) | `party-coalition-calendar` `departure` (ask, answer); `term-record-review` `benches`; `term-nomination` `list-health` (the chair counts as the OPP's); epilogue | `asked.nominee_opp_health`, `nominee.opp_health`, `cabinet_departure`, `dara_resigned` | Dr. Lúcia Ramos of Katanaí General (`ramos`, named in the bible), not a party member; a party doctor from Matel's health board; the physician who telephoned at 4.2. Hesitation: who comes in beneath the doctor. Mertens's existing line says "He'll be at your door" |
+| `nominee_nf_commission` | The Front's chair for the history commission; sits now | `party-nf-terms` `list` (ask, answer); `term-record-review` `benches`; `term-late-services` `curriculum` (Kaval); epilogue | `asked.nominee_nf_commission`, `nominee.nf_commission`, `nf_pact` | Edgar Monsoon (`monsoon`), owner of the Clarion; a historian who wrote the school primer of the military years; Daur himself (`daur`). Hesitation: Kaval's red line, and the chair decides which chapters are removed |
+| `nominee_ca_audit` | The Alliance's name to head the audit office | `term-record-review` `telves` (ask, answer); `term-campaign` (aide); epilogue | `asked.nominee_ca_audit`, `nominee.ca_audit`, `coalition_offer.ca` | Maria Curite (`curite`), who sat silent with a notebook at 3.3; the accountant of the Avros review; the registrar. Hesitation: an office that publishes reads this office too (`bench_debts_quiet`, `corruption`) |
+| `nominee_cv_justice` | The Vanguard's name for Justice, Interior and Labour | `term-nomination` `vanguard` (ask, answer), `list-justice`; `term-campaign`; epilogue | `asked.nominee_cv_justice`, `nominee.cv_justice`, `cv_terms` | Marco Prestes (`marco`), not a member, so easy to sign; Amber Babau (`babau`); a labour lawyer from the strike. Hesitation: no experience of police and prosecutors; a friend she could never dismiss; after an arrest, minister of the men who held him |
+| `nominee_cv_defense` | The Vanguard's name for Defense | `term-nomination` `security-names` (told), `vanguard` / `security` (answer), `list-defense`; `term-campaign`; epilogue | `asked.nominee_cv_defense`, `nominee.cv_defense`, `cv_terms`, `cv_security` | A cashiered junior officer who runs a mutual aid society for sergeants and corporals, with a register by regiment the General Staff does not hold; the organiser of the picket's stewards; a civilian from the Families' side. The ideas point at what the party wants the chair for: who the NCOs answer to |
+| `nominee_cv_intelligence` | The Vanguard's name for Intelligence | as above, `list-intelligence` | `asked.nominee_cv_intelligence`, `nominee.cv_intelligence`, `cv_terms`, `cv_security` | The party's secretary for organisation, once watched by the service; a former analyst who passed the party its file; a records lawyer from the archive arc. Her first request would be the files on serving officers and on the other parties; the chair is the National Front's only one (Kesht) |
+| `nominee_cp_planning` | The Capital Party bench's name for Planning | `term-nomination` `ticket` (ask, answer), `list-planning`; `term-campaign`; epilogue | `asked.nominee_cp_planning`, `nominee.cp_planning` | Vando Trembolo (`vando`), in the room; Lucia Brandt (`brandt`); a contractor's engineer. Hesitation: Planning signs every Great Project contract and the nominee's own state or firm would be bidding |
+| `nominee_fff_centres` | Faith and Family's coordinator for the meal centres (next term) | `party-fff-endorsement` `opening` (ask), `announcement` (answer); epilogue | `asked.nominee_fff_centres`, `nominee.fff_centres`, `fff_endorsement_announced` | Elom Durres (`durres`), Baal's heir for the screen; Pastor Muul himself (`muul`); the woman who runs the centre of 4.2. Hesitation: a preacher with a ministry desk and a public budget |
+
+**The Vanguard's price follows the record** (author, 2 December). With `record.vanguard` Keln asks two chairs (Justice, Interior and Labour, and Defense or Intelligence, which Lara names) and one chair is still an answer: `cv_terms` = ministries / labour. Without it (the conference voted for her without unanimity) she asks all three and will not sign for one: `cv_terms = all` with `cv_security = both`, or two of the three at one point of the Vanguard's opinion (`cv_terms = ministries`, `cv_security` = defense / intelligence). Existing labels are unchanged and gated. On the two-chair path Lara may close the second chair after asking about the names. Livia says which sitting minister holds each chair (`salgado_resigned`, `voss_resigned`; Kesht, the National Front's only minister, has no departure).
+
+### Slots: the cabinet for the run
+
+| Slot | Ministry | Where met | What Lara saw (function only) | Ideas offered (not decisions) |
+|---|---|---|---|---|
+| `independent_intelligence` | Intelligence | `p2-intelligence-briefing` 2.1 (required) | The summary of what the service cannot do was as long as what it can, and nobody had asked for it | The analyst who wrote the two files; a member of an oversight board; the officer who protected the three names |
+| `independent_health` | Health and Social Programmes | `institution-health-hours` 3.2 (optional) | Every patient who lost a session already had somewhere else to be seen (reads `budget.health`) | A district health officer at Sugar Bay; Dr. Lúcia Ramos (`ramos`) if she is not the OPP's doctor; the health agent of the Ibira landing |
+| `independent_defense` | Defense | `institution-defense-report` 4.1 (optional) | The register already marked what went unrepaired and which post did without (reads `jaguars_defunded`, `budget.defense`) | The quartermaster Voss mentions; a civilian defence economist; a naval officer of the Strait verification |
+| `independent_education` | Education | `institution-school-term` 5.2 (optional; not on the "cut" face) | Each vacancy had the date a replacement could really start | A district schools officer; the physics student of 1.3 (`grad_student`); the rector of Tekoku or someone from Veldmoor's academy |
+| `independent_planning` | Planning and Development | `term-project-site-second` 6.1 (when a second project is selected) | The drawings showed where each objection fell and what moving the line would cost | A site engineer; Mayor Aurelio Jatobá; Lucia Brandt (`brandt`) if she is not the Capital Party's name |
+| `independent_justice` | Justice, Interior and Labour | `term-case-lists` 7.2 (required) | The list of cases that would fail in court had been written first | A federal prosecutor; the registrar or the accountant; a judge from the hearing |
+| `celebrity_communications` | Communications (a secretariat, not a ministry) | `p2-festival` 3.3, only if she goes | The crowd followed the introduction more closely than the Governor | Marisa Picos (`picos`): exists in the cast as "Actress, PM campaign face", party pm, base Ibicuí, with a portrait id, and appears in no scene, news item or readable; a singer from the sertão; a footballer or a television cook |
+| `late_face_1` | Justice, Interior and Labour | `term-final-address` 8.2, `close`, for a president who is running | Took the hall's questions on the constitutional text without notes | A constitutional jurist; Senator Lessa (`lessa`) crossing the aisle; a judge who ruled against the government |
+| `late_face_2` | Defense | same | Corrected the hall's figures on the garrisons, with the source | A retired officer or defence scholar; the Families' lawyer (`delmar`); General Cazal's former aide |
+
+**The list** (`term-nomination`, beats `list`, `list-<ministry>`, `list-communications`). After the filing, with Livia. It is skipped when there is nothing to decide. The first option leaves everything as promised and ends the scene, so a route's default pick changes nothing. Each ministry is one choice group, visited once, shown only when she met that ministry's person or the chair is promised. Writes `cabinet.<ministry>` = sitting / party / independent, `cabinet.<ministry>.name` (the slot id) and `cabinet_listed`. Nobody changes office in this term. It makes 8.1 longer by at most seven short groups; each is one thought, one line from Livia and two or three options.
+
+**Broken promises use what already exists; no election term was added.**
+
+| Breach | Where | Existing things it moves | New flags, read by text only |
+|---|---|---|---|
+| Another name (or the sitting minister) for a Vanguard chair | `list-justice`, `list-defense`, `list-intelligence` | Vanguard opinion −2 (the election's coalition entry `cv_opinion`, and the hearing and coup rules that read that opinion); `coalition_offer.cv = declined` (the election's `coalition_offer` entry, the aide's line at 8.2) | `cabinet_broken.cv`, `cabinet_broken.<ministry>` |
+| Another name for the Capital Party bench's Planning | `list-planning` | Capital Party opinion −2 (coalition entry `cp_opinion`) | `cabinet_broken.cp`, `cabinet_broken.planning` |
+| Another name for Health where the OPP holds it | `list-health` | OPP opinion −2 (coalition entry `opp_opinion`) | `cabinet_broken.opp`, `cabinet_broken.health` |
+| A late face for a chair on the Vanguard's page, after the list is public | `term-final-address`, `close` | Vanguard opinion −4; `coalition_offer.cv = declined` | `cabinet_betrayed.cv`, `cabinet_betrayed.<ministry>`: Keln's line at `term-election` `night`, one epilogue line |
+
+A chair promised to nobody is taken at no cost, in the list and at the address.
+
+**Communications.** `list-communications`: 0.5 from the Treasury, Livia winces, `cabinet.communications = celebrity`, and one campaign point in the state where they met (`campaign.mognagna += 1`, summed and clamped with every other writer of that flag by the election). The risk is one clipboard line at 8.2 (`term-campaign`): she said something on her own account. If the celebrity turns out to be Picos, the point should move to Ibicuí.
+
+**The epilogue** (`term-epilogue`, `new-term`, re-elected only): one line per nominee by answer, one per chair Lara settled herself, one for the minister replaced or kept, one for Communications, one per party whose promise was broken or betrayed. On a defeat, one line in `opening` that the list was never used (only when `cabinet_listed`).
+
+### Things to know
+
+- An `[if: …]` token on a choice conditions **every later effect token** of that choice until the next `[if: …]`, not only the next one (`src/scene/parser.ts`, `parseChoice`). A conditional flag therefore goes last, or is followed by `[if: true]`. `docs/SCENE-FORMAT.md` does not say so.
+- `term-nomination`'s ticket beat now ends in a choice (the plain answer first), so a route through the Capital Party's filing makes one more pick; one count in `tests/routes/chapters-7-8.test.ts` was raised from 3 to 4.
+- Not done: the identities, names and portraits (author and ChatGPT); a line at the forum for a broken Capital Party promise; a reader for `cabinet.*` in a second term.
