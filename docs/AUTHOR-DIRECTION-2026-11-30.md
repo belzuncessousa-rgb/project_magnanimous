@@ -126,3 +126,8 @@ Questions asked, with what the game does today (checked in scenes and code):
 - Cartels: a quiet accommodation, backing one cartel against the other, a toll on the works road and a filled campaign hall exist. No cartel money to her, no use of a cartel against a political enemy.
 - Armed forces: deterrence does not exist (a high Defence budget raises Mondrath's aggressiveness), the war is a bulletin that ends the term, the army against the cartels is one choice, and the army in development is only drought relief and border posts.
 - Education moves at most about nine or ten points in a state over a term and reaches the vote mostly through living conditions; the epilogue has no education line.
+
+## While reading the digest (second batch): debt, and the simulation
+
+- **Debt must be dangerous.** Going deep into debt should be among the most severe hits to public opinion and should bring capital flight, felt in national output and stability. Today there is no debt crisis: no threshold, opinion and stability never read debt, and new borrowing raises growth.
+- **Balance through the simulation.** "The balancing did not use the system we made to represent decisions into numbers. That design was one of the strengths of our game and it is severely overlooked by flat bonuses and flags (that have places, but should affect scenes and choices mostly)." An audit found about 110 flag-read flat terms in `src/game` against about 25 general-rule terms, one lasting rest-value token in all scenes, and living conditions moved mostly by flat offsets instead of their formula.
