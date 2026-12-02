@@ -401,9 +401,11 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.faith_table == 'witness']` Your name is in the Sugar Bay meal book for one year, as a witness, under the Archbishop's and Pastor Muul's.
 
-`[if: flag.communion_stood || (opinion.communion >= 2 && (flag.holy_visit == 'state' || flag.communion_service_operating))]` The Communion's parishes are emptier than they were four years ago. They say this government did not hurry that along.
+⚙️ Checked against the year's count on 3 December (the endings reviewer's job, done by the fixer). Two pairs could contradict each other and no longer can: a president the Communion thought well of who then signed the municipal meals over to the Tabernacle on Baal's camera (`faith_table == 'tabernacle'`) does not read that she "did not hurry that along"; and where the Archbishop signed the common hall or kept the parishes' place (`communion_stood`), he is not also said to have stopped asking for an audience.
 
-`[if: (flag.fff_endorsement_announced || flag.pulpit_tour || flag.faith_concession == 'curriculum') && opinion.communion <= -1]` Archbishop Therecio has not asked for an audience since the Tabernacle was given what it asked.
+`[if: flag.faith_table != 'tabernacle' && (flag.communion_stood || (opinion.communion >= 2 && (flag.holy_visit == 'state' || flag.communion_service_operating)))]` The Communion's parishes are emptier than they were four years ago. They say this government did not hurry that along.
+
+`[if: (flag.fff_endorsement_announced || flag.pulpit_tour || flag.faith_concession == 'curriculum' || flag.faith_table == 'tabernacle') && opinion.communion <= -1 && !flag.communion_stood]` Archbishop Therecio has not asked for an audience since the Tabernacle was given what it asked.
 
 `[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour && flag.faith_table != 'common' && flag.faith_table != 'tabernacle' && flag.faith_table != 'open' && flag.faith_table != 'exempt' && flag.faith_table != 'trucks']` The churches are where they were. No church was given state money or a say in the timetable.
 
@@ -699,11 +701,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.emergency_orders == 'signed' && flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` One page of Amanda's notebook has only an hour of the night at the top, and under it the names of the people who were in the room.
 
-⚙️ The kind of country she leaves (endings review round 2, T30): one closing line by `record.country` (engine, src/game/record.ts `countryCourse`; the same word is written to `legacy.course`). It names the country, never her motives. `balance` is the default and is not a failure: the median government is a path worth playing (author). The `vanguard` value has its own block above.
+⚙️ The kind of country she leaves (endings review round 2, T30): one closing line by `record.country` (engine, src/game/record.ts `countryCourse`; the same word is written to `legacy.course`). It names the country, never her motives. `balance` is the default and is not a failure: the median government is a path worth playing (author). The `vanguard` value has its own block above. A market record that ended with the emergency orders still in force (`orders_status == 'renewed'`, not on the Vanguard's ticket) has its own wording, so the line does not contradict the one about the orders two lines above it (3 December).
 
 `[if: flag.record.country == 'welfare']` The country you leave is one where the state answers for how people live, and where it can still be voted out.
 
-`[if: flag.record.country == 'market']` The country you leave is one where more is decided by those who own and invest, and less by the ministries.
+`[if: flag.record.country == 'market' && flag.orders_status != 'renewed']` The country you leave is one where more is decided by those who own and invest, and less by the ministries.
+
+`[if: flag.record.country == 'market' && flag.orders_status == 'renewed']` The country you leave is one where those who own and invest decided more every year, until the night of the orders. Nobody can yet say which of the two it is.
 
 `[if: flag.record.country == 'balance' || !flag.record.country]` The country you leave kept its balance: no side took everything, and none was shut out.
 
