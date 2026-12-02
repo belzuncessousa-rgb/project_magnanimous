@@ -74,7 +74,7 @@ turn: 1
 
 ⚙️ State finance. Fontes on the money, in money: what each rule costs the federal Treasury every turn, and who pays for it in the states. Mertens answers for the bench round: what Lara told Lucas and Vando about retention an hour ago (`rival.lucas.charge`).
 
-> **Alexander Fontes:** "Two rules are on the table and they pull opposite ways. If the states retain more of what they raise, the Treasury collects about 2.0 billion less every turn, and the transfers to Mognagna and Ibira thin. If the equalization payments are protected, the Treasury commits about 1.0 billion every turn, and Tekoku will say it is paying for the others."
+> **Alexander Fontes:** "Two rules are on the table and they pull opposite ways. If the states retain more of what they raise, the Treasury collects about 2.0 billion less every turn at first, and more as the states' revenue grows, and the transfers to Mognagna and Ibira thin. If the equalization payments are protected, the Treasury commits about 1.0 billion every turn, and Tekoku will say it is paying for the others."
 
 1. **"Retain more receipts where they are raised."** `[if: !flag.pec_marked.finance]` `[-1 STRUCT]` `[flag: pec_marked.finance = true]` `[if: true]` `[flag: pec_finance = retention]` `→ terms`
    ↳ > **Alexander Fontes:** "Then the federal Treasury will collect less. I'll show which obligations still fall to us."
