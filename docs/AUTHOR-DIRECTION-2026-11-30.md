@@ -108,3 +108,21 @@ The author had read only the orchestrator's chat summary of `docs/story/arcs/_HO
 - **Engineered crises.** "There should be some exploits that are hard to find ... like 3 engineered crises that manage to give Lara some unhinged advantage." The author's example: she opens the economy to the market, makes sure it fails, and then implements hardline communist policies; "a very rewarding scene, like not only scene, but end and arc."
 - **What the digest is for.** The author will play about twice end to end, probably at the extremes, and will not know how a regular president's term goes; the per-arc digest is how they know what to expect.
 - **Sequence from here.** Read the digest; write every chapter in prose with ChatGPT; then UI and UX. No further redesign expected unless the specialists' feedback shows something badly wrong.
+
+## While reading the digest (author's comments, first batch)
+
+Direction given:
+
+- **Lara meets every party.** She should meet every party's leader and vice-leader in a room, with Mertens beside her. Mertens reading his notes on the benches is not enough.
+- **Parties have agreeability.** A party severely against one clause can still swallow the text if the rest meets its demands, or if side-demands outside the amendment are met. No absolute refusals by default.
+- **Federalism moves formulas.** It should change federal revenue and each state's growth: left alone, rich states grow faster and poor states grow less (as a share of their own output).
+- **Nationalism has two kinds.** Lara should be able to take up Kunasaian (civic) nationalism and topple the National Front with it, or join the Front if she wants to foment Veldran purism.
+- **"Quiet" means no great change.** A quiet president grows inside the system. A president who does nothing is a non-operating government and should meet crises and a recession. The digest must stop using "quiet" for both.
+- **Unfunded provision is a deep crisis.** Expanding services does not pay for itself; a president who promises provision and does not find the money should fall into a deep crisis.
+
+Questions asked, with what the game does today (checked in scenes and code):
+
+- Personal enrichment exists in one scene only (the sealed envelope at the year's end, `p3-year-end`). Nothing for promoting a bill, no kickback she asks for.
+- Cartels: a quiet accommodation, backing one cartel against the other, a toll on the works road and a filled campaign hall exist. No cartel money to her, no use of a cartel against a political enemy.
+- Armed forces: deterrence does not exist (a high Defence budget raises Mondrath's aggressiveness), the war is a bulletin that ends the term, the army against the cartels is one choice, and the army in development is only drought relief and border posts.
+- Education moves at most about nine or ten points in a state over a term and reaches the vote mostly through living conditions; the epilogue has no education line.
