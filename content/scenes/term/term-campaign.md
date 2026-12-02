@@ -50,6 +50,12 @@ turn: 2
 
 > `[if: flag.coalition_offer.ca == 'accepted' && flag.nominee.ca_audit == 'other_name']` **Campaign aide:** "The Alliance's name has entered the competition for the audit office, and will not speak for us until the list is published."
 
+⚙️ The Communications secretariat (`cabinet.communications == 'celebrity'`, slot `celebrity_communications`): two clipboard lines, the effect and the risk. The effect is the campaign point already written at 8.1; the second line is the small risk and moves nothing.
+
+> `[if: flag.cabinet.communications == 'celebrity']` **Campaign aide:** "The name you announced for Communications drew a crowd in Mognagna before we had a platform there."
+
+> `[if: flag.cabinet.communications == 'celebrity']` **Campaign aide:** "She also said something on her own account yesterday. It travelled further than our statement. Not all of it helped."
+
 ⚙️ Where a visit counts (election dossier 7.2 item 2). The aide names the two states where the race is closest (`record.closest.<region>`, engine) and, when `record.first_round_risk`, says the danger is the first round. The calendar allows three stops. No figures. Tone: practical, a list read from a clipboard.
 
 > **Campaign aide:** "The calendar allows three stops. Two states are close enough for a visit to change something."
