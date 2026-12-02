@@ -32,9 +32,9 @@ The three below sit in three different corners and have three different shapes: 
 
 No one of these is strange. A market president does the first half. A left president does the last one. Nobody does both, because each half spoils the other: the Vanguard distrusts her, the Capital Party will not forgive the sheet, and the unpaid bills help Lucas at the ballot.
 
-**The crisis.** It is the creditor's visit that already exists in the fourth year. The Fund's new head of mission is in the anteroom and wants the name of the next company. Fontes says, in so many words, that they sold the port and the bank and the suppliers are still unpaid. For this president, and only for her, there is a fifth answer: "Not this year. And ask him to wait. I want Renata Salgado here, with the statute book."
+**The crisis.** It is the creditor's visit that already exists in the fourth year. It is held after the evening's record review, so Ziara Keln's call always comes first. The Fund's new head of mission is in the anteroom and wants the name of the next company. Fontes says, in so many words, that they sold the port and the bank and the suppliers are still unpaid. For this president, and only for her, there is a fifth answer: "Not this year. And ask him to wait. I want Renata Salgado here, with the statute book."
 
-**The moment of the turn.** The same evening, the same office. Salgado reads the statute on temporary orders, the one used at the port strike: ninety days, then the Senate. Fontes, who negotiated both sales, asks what he is about to sign a receipt for. Ziara Keln arrives with her coat on, called by the president who sold the port. Voss says how the barracks will read it. Amanda has the notebook open. Lara can place each company she sold back under public administration, one order each. Or she can hear it said aloud and send them all home.
+**The moment of the turn.** The same evening, the same office. Salgado reads the statute on temporary orders: ninety days, then the Senate. Where the port strike was ended by decree she says it is the one they used then; otherwise no order of this president has rested on it before. Fontes, who negotiated both sales, asks what he is about to sign a receipt for. Ziara Keln arrives with her coat on, called by the president who sold the port. Voss says how the barracks will read it. Amanda has the notebook open. Lara can place each company she sold back under public administration, one order each. Or she can hear it said aloud and send them all home.
 
 **The unhinged advantage.**
 - She keeps the money from the sales and gets the companies back, with their income for the rest of the term and the cash in their accounts, which pays part of the suppliers.
@@ -42,13 +42,14 @@ No one of these is strange. A market president does the first half. A left presi
 - She reaches the Vanguard presidency with the growth of a market term behind her. Keln says it in the epilogue: none of her party's plans begins with a president selling the port to the Fund's list.
 
 **What it costs, and who notices.**
-- *The creditors.* The Fund is refused and its next loan is dearer. The Federation cools.
-- *Business.* Lucia Brandt, at Katanaí a month later: what is a signature on a sale worth now?
+- *The creditors.* The Fund is refused and charges a tenth more interest on what she owes for the rest of the term (about 5 a turn on the measured route; the same for any president who refuses the sale list). The Federation cools.
+- *Business.* Lucia Brandt, at Katanaí a month later: what is a signature on a sale worth now? If the port operators were given five more years of their concession for the wage floor in year two, the port order sets that aside, and Salgado and Brandt each say so.
 - *The Capital Party.* Its opinion of her collapses and its popularity rises twice. Lucas comes in person on the ninetieth day and asks her to send the orders to the chamber and lose them there.
 - *The Senate.* It was never asked. The Capital Party, the OPP and, when she renews the orders, her own bench think less of her, and those opinions are what the Senate's delegation, the hearing and a coup already read.
 - *The barracks.* The army's meter rises the night the orders are printed, and the weeks after it are the weeks in which a coup can come.
 - *Fontes and Salgado.* Each says once that they would not have signed it. Their loyalty falls.
 - *Marco.* He telephones from the port: the men have taken the operator's sign down, and he wants her to hear it from him.
+- *The street.* The companies taken back count in what the state provides, so the port strike and the vigil are a little further off, and the housekeeper's brother says the gate is the authority's again.
 - *Amanda.* Two "outcomes forced" on her page at each signature.
 - *The ninetieth day.* Two turns later the orders run out. She signs them again by her own hand, which no president has done, or sends them to the chamber, where they fall and the companies go back to their buyers. If she retreats, the Vanguard counts it and the conference refuses her again.
 - *The record.* The epilogue's line about a government whose ownership and taxes pulled in opposite directions applies to her, and the bills are still not all paid.
@@ -107,9 +108,9 @@ So the door costs about twelve points against simply governing as a market presi
 
 **In one line.** She gives both great powers so much that the game calls the country dependent, then picks the fight with Mondrath. When Mondrath detains a ship, the cargo belongs to both powers, and they open the Strait for her.
 
-**What the player has to do.** The game treats the two powers as a choice. The Federation's loan is not offered while Zharan holds the berth, and Zharan's money costs the Federation's trade preference. The good foreign endings are balance or the neighbours' bloc. The engineered player goes the other way on purpose.
+**What the player has to do.** The game treats the two powers as a choice at the mid-term debt decision: the Federation's refinancing is hidden once Zharan holds the thirty-year lease, and Zharan's money costs the Federation's trade preference. Elsewhere nothing stops her giving to both. The good foreign endings are balance or the neighbours' bloc. The engineered player goes the other way on purpose.
 - Give Zharan the thirty-year lease at Katanaí.
-- Give the Federation the first refusal on the ore and full security cooperation on the river.
+- Give the Federation the first refusal on the ore and full security cooperation on the river. The ore is asked for only when the Tauá mine is one of her Great Projects, so the mine has to be chosen in the first round.
 - Stay out of the neighbours' charter, which is the peaceful way through the Strait.
 - Protest to Mondrath, rebuke it publicly, and at the first Strait crisis say that no Kunasaian ship stops.
 
@@ -125,7 +126,7 @@ Each of these is individually a bad idea. Together they are the worst foreign re
 
 **At the election and in the epilogue.** Katanaí and the exporting states reward the money. The interior hears Solano. An epilogue line: the Strait is open, and the keys are kept in two embassies.
 
-**Built on.** The submission count, the Strait's meter and its two scenes, the lease, the ore's first refusal, the export yield. One new answer and one short scene. To check before building: whether one route can really hold the lease and the ore's first refusal together today, and what Mondrath's charges cost the exports in the engine.
+**Built on.** The submission count, the Strait's meter and its two scenes, the lease, the ore's first refusal, the export yield. One new answer and one short scene. Checked on 3 December (great-powers specialist): one route can hold both today. Sadrah's port meeting has no gate on the thirty-year lease after Pryce's ore first refusal or after full river cooperation; the only condition is that the Tauá mine is a project, or Pryce never asks for the ore. Two things to settle before building. First, this route already scores "dependent" and that fills the National Front's meter, so the Front's rally and the Strait come due together and the one-crisis-a-turn rule lets only one fire: the Strait door has to fire before the rally, or be exempt from the rule. Second, still to check: what Mondrath's charges cost the exports in the engine.
 
 ---
 
@@ -168,16 +169,16 @@ A hidden door: something only one unusual route reaches, never offered to an ord
 ## Technical appendix (crisis 1 as built)
 
 **The door.** `content/scenes/term/term-treasury-late.md`, beat `fund` (reached only with `fund_privatisation`), answer 5:
-`control.port_authority == 'private' && control.development_bank == 'private' && arrears > 0 && cv_price == 'signed' && constitution.emergency != 'review' && constitution.emergency != 'restricted'`. It writes `orders_room = open`, `creditor_answer = refused`, `fund_surcharge`.
+`control.port_authority == 'private' && control.development_bank == 'private' && arrears > 0 && cv_price == 'signed' && constitution.emergency != 'review' && constitution.emergency != 'restricted'`. It writes `orders_room = open`, `creditor_answer = refused`, `fund_surcharge`. The sitting opens only after `term-record-review` in the same turn and is on the calendar of 7.1 only. `fund_surcharge` (also written by the plain refusal) is read by `interestRate` in `src/core/turn.ts`: `TUNING.debt.fundSurcharge` (0.004 a turn, a tenth of the ordinary rate) on the balance for the rest of the term.
 
 **Scenes.**
-- `term-emergency-orders` (7.1, `follows: term-treasury-late`, required once the room is open). Hub: one order per company sold (`orders.port`, `orders.bank`, `orders.utility`, `orders_count`): `control.<asset> = state`, +2 ECON, the company's account as cash (12 / 20 / 18). Signing: `emergency_orders = signed`, `arrears_settlement = pay`, +1 STRUCT, `path_harden += 2`, `popularity.cp += 1`; opinions: Vanguard +3, Capital Party −3, OPP −1, business −2 and −2 per company, armed forces −2, Federation −2, Fontes −2. Walking away: `emergency_orders = withdrawn`.
-- `term-orders-ninety` (7.3, required when the orders are signed). `orders_status = renewed` (+2 STRUCT, `path_harden += 2`, `popularity.cp += 1`, opinions: Vanguard +2, Capital Party −2, OPP −2, Popular Movement −1, armed forces −1, press −1, Salgado −1) or `struck` (each `control.<asset>` back to `private`, −2 ECON each, Vanguard −3).
+- `term-emergency-orders` (7.1, `follows: term-treasury-late`, required once the room is open). Hub: one order per company sold (`orders.port`, `orders.bank`, `orders.utility`, `orders_count`): `control.<asset> = state`, +2 ECON, the company's account as cash (12 / 20 / 18), paid in once: the scene plays once, and nothing is paid or returned at the ninetieth day. Signing: `emergency_orders = signed`, `arrears_settlement = pay`, +1 STRUCT, `path_harden += 2`, `popularity.cp += 1`; opinions: Vanguard +3, Capital Party −3, OPP −1, business −2 and −2 per company, armed forces −2, Federation −2, Fontes −2. Walking away: `emergency_orders = withdrawn`.
+- `term-orders-ninety` (7.3, required when the orders are signed: always two turns after the signature, one before the nomination). `orders_status = renewed` (+2 STRUCT, `path_harden += 2`, `popularity.cp += 1`, opinions: Vanguard +2, Capital Party −2, OPP −2, Popular Movement −1, armed forces −1, press −1, Salgado −1) or `struck` (each `control.<asset>` back to `private`, −2 ECON each, Vanguard −3).
 
 **Existing levers it moves** (no new system): `src/core/control.ts` (`privateShare`, `assetIncomeForgone`: income back, less growth, more revenue); `src/core/arrears.ts` (settlement from cleared cash); `src/game/record.ts` (`vanguardRecord` counts `control.* = state`; `record.incoherent`; `countryCourse`); `src/game/course.ts`; the election's rival popularity, compass fit and coalition count. `port_authority_sold` and `bank_sold` stay true, so nothing can be sold twice.
 
-**Readers added.** `content/crises.json`: `civilian_authority` +1.5 and `legitimacy` +0.2 while the orders stand. Lines in `term-record-review` (Keln), `term-katanai-terms` (Brandt; its gate admits the orders), `term-nomination` (Keln, by `orders_status`), `term-epilogue` (the Vanguard variant, every other ending, Amanda).
+**Readers added.** `content/crises.json`: `civilian_authority` +1.5 and `legitimacy` +0.2 while the orders stand. `stateProvision` (`src/core/control.ts`): `TUNING.control.provision.retaken` (0.5) for each company under an order and still public, so the strike and vigil meters read it; a company that was never sold counts nothing. Lines in `term-katanai-terms` (Brandt; its gate admits the orders), `term-nomination` (Keln, by `orders_status`, and when the orders were only heard aloud), `household-last-winter` and `household-election-eve` (the housekeeper's brother, when the port was taken), `term-campaign-ibicui` (the gate), `term-epilogue` (the Vanguard variant, every other ending, Amanda).
 
 **One fix made on the way.** `term-treasury-late` wrote `development_bank_sold` where every other scene writes `bank_sold`, so a bank sold at the mid-term could be sold to the Fund a second time. It now uses `bank_sold`.
 
-**Test.** `tests/routes/engineered-crisis.test.ts`: the deliberate route end to end; three routes each missing one condition; the retreat; the walk-away; and the accident measurement. `TRACE=1` prints the table of section 1.
+**Test.** `tests/routes/engineered-crisis.test.ts`: the deliberate route end to end; three routes each missing one condition; the retreat; the walk-away; the order of the evening; the accounts collected once; the Fund's dearer money; and the accident measurement. `TRACE=1` prints the table of section 1.

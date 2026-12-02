@@ -6,7 +6,7 @@ location: capital
 token: treasury
 required: false
 scheduled: true
-when: "flag.debt_creditor || flag.fund_privatisation || flag.debt_bonds || flag.debt_repudiated || flag.debt_default || resource.FC >= 120"
+when: "done.term-record-review && (flag.debt_creditor || flag.fund_privatisation || flag.debt_bonds || flag.debt_repudiated || flag.debt_default || resource.FC >= 120)"
 background: president-office
 portraits: [fontes, aroun, dara, marne]
 chapter: 7
@@ -14,7 +14,7 @@ turn: 1
 ---
 
 ⚙️ The late Treasury sitting, two faces (economy-state `econ-surplus`; great-powers `power-creditor-collects`; draft 2 D "7.1"). The creditor face has priority: whoever Lara chose to owe at 5.1 (`term-debt-second`) comes to collect what the paper allows, and a person who lives with that choice is in the room or on the telephone. The surplus is its last section when the Treasury holds money, and the whole scene when no creditor collects. Fontes guards the Treasury and dislikes surprises; today he has one for each kind of president. Tone: the bill arriving; plain; money may be said aloud.
-⚙️ Earlier decisions answered for: the second debt decision at 5.1 (`debt_creditor` = zharan / federation, `fund_privatisation`, `debt_bonds`, `debt_repudiated`, `debt_default`), the asset sales already made (`port_authority_sold`, `utility_sold`, `bank_sold`), four years of budgets (the cash on hand). Later scenes that answer for this one: `term-delivery-late` (7.3: a reserve changes what the next Treasury inherits), `term-final-address` and `term-epilogue` (the debt line, `record.debt` and `record.debt_holder`), the campaign stops (the winter push). Skipped: the creditor acts on its own terms (`creditor_answer = default`, engine) and the money stays where it is.
+⚙️ Earlier decisions answered for: the second debt decision at 5.1 (`debt_creditor` = zharan / federation, `fund_privatisation`, `debt_bonds`, `debt_repudiated`, `debt_default`), the asset sales already made (`port_authority_sold`, `utility_sold`, `bank_sold`), four years of budgets (the cash on hand). Later scenes that answer for this one: `term-delivery-late` (7.3: a reserve changes what the next Treasury inherits), `term-final-address` and `term-epilogue` (the debt line, `record.debt` and `record.debt_holder`), the campaign stops (the winter push). Order of the evening (specialists' check, 3 December 2026): this sitting opens only once the record review of the same turn has been held (`done.term-record-review` in the gate), so Keln's call, the last place where the Vanguard's sheet can be signed, always comes before the creditor's visit and its hidden answer. It is listed at 7.1 only (`scheduled`), so it never plays later in the chapter. Skipped: the creditor acts on its own terms (`creditor_answer = default`, engine) and the money stays where it is.
 
 ## opening
 
@@ -79,7 +79,7 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 
 ## fund
 
-⚙️ The Fund's rollover came with a sale list. The mission's new head has come to hear which company goes. The three inherited assets are the ones the engine already sells (content/assets.json; same tokens and the same compass mark as the sales at 4.3 and 5.1). A company sold earlier is off the list. Refusing is possible and is remembered (`fund_surcharge`).
+⚙️ The Fund's rollover came with a sale list. The mission's new head has come to hear which company goes. The three inherited assets are the ones the engine already sells (content/assets.json; same tokens and the same compass mark as the sales at 4.3 and 5.1). A company sold earlier is off the list. Refusing is possible and is paid for: `fund_surcharge` makes the Fund's money dearer from this turn (src/core/turn.ts `interestRate`, `TUNING.debt.fundSurcharge` a turn on the balance, for as long as the balance is serviced).
 
 > **Alexander Fontes:** "The Fund's new head of mission is in the anteroom with the list we accepted. One company this year. He does not mind which."
 
@@ -90,7 +90,7 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 > `[if: flag.control.port_authority == 'private' && flag.control.development_bank == 'private' && flag.arrears > 0]` **Alexander Fontes:** "We sold the port and the bank, and the suppliers are still unpaid. He has read that sheet too. He will ask what the next sale pays for."
 
 1. **"Not this year. Tell him why."** `[flag: creditor_answer = refused]` `[flag: fund_surcharge = true]` `[federation relation -1]` `→ kept`
-   ↳ > **Alexander Fontes:** "He will note it. The next loan will cost more."
+   ↳ > **Alexander Fontes:** "He will note it. The Fund charges us more on what we owe from this month. I will show you the line when it arrives."
 2. **"The Katanaí port authority."** `[show if: !flag.port_authority_sold]` `[gain: 40 FC]` `[flag: control.port_authority = private]` `[flag: port_authority_sold = true]` `[flag: creditor_answer = sold]` `[unions opinion -1]` `[-2 ECON]` `→ kept`
    ↳ > **Alexander Fontes:** "40.0 once. The dockers will hear it from the radio before I am back at my desk."
 3. **"The national power utility."** `[show if: !flag.utility_sold]` `[gain: 65 FC]` `[flag: control.power_utility = private]` `[flag: utility_sold = true]` `[flag: creditor_answer = sold]` `[-2 ECON]` `→ kept`
@@ -98,7 +98,7 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 4. **"The development bank."** `[show if: !flag.bank_sold]` `[gain: 50 FC]` `[flag: control.development_bank = private]` `[flag: bank_sold = true]` `[flag: creditor_answer = sold]` `[-2 ECON]` `→ kept`
    ↳ > **Alexander Fontes:** "50.0 once. The cooperatives borrow somewhere else from now on."
 5. **"Not this year. And ask him to wait. I want Renata Salgado here, with the statute book."** `[show if: flag.control.port_authority == 'private' && flag.control.development_bank == 'private' && flag.arrears > 0 && flag.cv_price == 'signed' && flag.constitution.emergency != 'review' && flag.constitution.emergency != 'restricted']` `[flag: creditor_answer = refused]` `[flag: fund_surcharge = true]` `[flag: orders_room = open]` `[federation relation -1]` `→ kept`
-   ↳ > **Alexander Fontes:** "The statute book. I will ask him to wait, and I will not tell him for what."
+   ↳ > **Alexander Fontes:** "The statute book. I will ask him to wait, and I will not tell him for what. He will raise his rate on us whatever it is."
 
 ## savers
 

@@ -192,8 +192,16 @@ export function ownershipIncome(state: GameState): number {
   return projectIncome(state) - assetIncomeForgone(state);
 }
 
+/** The inherited companies an emergency order took back into public hands and that are still there (engineered
+ *  crisis 1: `orders.port`, `orders.bank`, `orders.utility`, written by `term-emergency-orders`). */
+const ORDER_FLAGS: Record<string, string> = { port_authority: 'orders.port', development_bank: 'orders.bank', power_utility: 'orders.utility' };
+export function retakenAssets(state: GameState): Asset[] {
+  return ASSETS.filter(asset => state.flags[ORDER_FLAGS[asset.id] ?? ''] === true && controlOf(state, asset.id) === 'state');
+}
+
 /** How much the state really provides, in points (TUNING.control.provision): funded services free at the door, the
- *  Great Projects it operates itself, the registered labour compact; less while its bills are overdue. Written to the
+ *  Great Projects it operates itself, the registered labour compact, the companies an emergency order took back; less
+ *  while its bills are overdue. Written to the
  *  flag `state_provision` at every turn start (game/term-story.ts) for the crisis meters and the scenes to read. */
 export function stateProvision(state: GameState): number {
   const P = TUNING.control.provision, f = state.flags;
@@ -208,6 +216,7 @@ export function stateProvision(state: GameState): number {
   }
   sum += Math.min(P.operatorMax, operators);
   if (f.labor_compact === true) sum += P.compact;
+  sum += retakenAssets(state).length * P.retaken;
   if (arrears(state) > 0) sum *= P.inArrears;
   return Math.round(sum * 100) / 100;
 }

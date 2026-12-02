@@ -35,11 +35,13 @@ turn: 1
 
 > `[if: flag.record.vanguard]` **Ziara Keln:** "Madam President. My conference has read four years of your decrees. It has asked me to invite you, and it did not ask me to bargain."
 
-⚙️ Engineered crisis 1 (docs/story/arcs/_ENGINEERED-CRISES.md): the road the Vanguard did not expect. One line by what became of the orders of 7.1 (`orders_status`, written at 7.3 in `term-orders-ninety`). Renewed: the conference is invited by a record it never planned for. Struck: she gave the companies back, the engine no longer counts them (`record.vanguard` may be false), and Keln says what her conference saw.
+⚙️ Engineered crisis 1 (docs/story/arcs/_ENGINEERED-CRISES.md): the road the Vanguard did not expect. One line by what became of the orders of 7.1 (`orders_status`, written at 7.3 in `term-orders-ninety`). Renewed: the conference is invited by a record it never planned for. Struck: she gave the companies back, the engine no longer counts them (`record.vanguard` may be false), and Keln says what her conference saw. Heard aloud and not signed (`emergency_orders == 'withdrawn'`): Keln remembers the evening (the line stood in the record review until the Treasury sitting was placed after it, 3 December).
 
 > `[if: flag.orders_status == 'renewed' && flag.cv_price != 'warned']` **Ziara Keln:** "It read the last orders more than once. Nobody in my party had planned for them to come from you."
 
 > `[if: flag.orders_status == 'struck' && flag.cv_price != 'warned']` **Ziara Keln:** "My conference watched you take back what you had sold and then send it to a chamber you knew would return it. It has not decided what to call that."
+
+> `[if: flag.emergency_orders == 'withdrawn' && flag.cv_price != 'warned']` **Ziara Keln:** "I crossed the city one night in the spring to watch you close a statute book. My conference has been told about that evening. It asked me what you had wanted to hear."
 
 1. **"Seek the Popular Movement nomination."** `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
 2. **"Accept the Communist Vanguard invitation to enter its selection."** `[show if: flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted' || flag.record.vanguard)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`

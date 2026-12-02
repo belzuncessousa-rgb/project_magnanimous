@@ -46,6 +46,12 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 
 > `[if: flag.candidate == 'cp' && (flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal') && flag.marco_bond == 'held']` **Port worker:** "Sena spoke at the gates this morning. The Confederation endorses nobody this year. She said the paper you signed at the port is the reason she went no further."
 
+⚙️ Engineered crisis 1 (state-economy specialist, 3 December): the port back in public hands, or given back, as the gate saw it. One line, only when the port authority was under an order (`orders.port`).
+
+> `[if: flag.orders.port && flag.control.port_authority == 'state']` **Port worker:** "The gate is the authority's again since your order. Marco read the rota aloud at gate four the first morning. It was the same rota. The men wanted to hear whose name was under it."
+
+> `[if: flag.orders.port && flag.orders_status == 'struck']` **Port worker:** "The operator's sign went back up at gate four after the vote. Marco stood and watched them hang it. We had the authority's rota for ninety days."
+
 > `[if: flag.cv_price == 'warned']` **Resident:** "Marco is speaking tonight at the other hall. For the Vanguard's candidate. Half the kitchen went to hear him."
 
 ⚙️ The Movement's side on a Capital Party run (Claude, review round 2 T25; author's answer 11: the Popular Movement fields Pelan Avros, or its bench's new leader). Dorival Sena says whom the Confederation backs: the Movement's candidate, unless a port deal was signed (`port_settlement` = strike_deal / compact / indexed / sectoral) and Marco still trusts her (`marco_bond == 'held'`), in which case it prints no name. Marco, where he has not broken with her, says the same thing as a neighbour. They want her to hear it from them and not from a poster. No vote moves here.

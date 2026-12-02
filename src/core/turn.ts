@@ -289,8 +289,10 @@ export function simulateTurn(state: GameState): void {
 export function interestRate(state: GameState): number {
   // the second debt decision (5.1, src/game/chapter-five.ts): suspended payments carry no interest; a refinanced or
   // bonded share changes the blended rate (debt_rate_relief, per turn; negative when savers ask more than the Fund)
+  // a refused sale list at 7.1 (`fund_surcharge`, term-treasury-late): the Fund's money is dearer for the rest of the term
   if (state.flags.debt_default) return 0;
-  return Math.max(0, T.debt.interestRatePerTurn - (state.flags.clean_ledger_rate ? T.debt.cleanLedgerDiscount : 0) - Number(state.flags.debt_rate_relief ?? 0));
+  const surcharge = state.flags.fund_surcharge === true ? T.debt.fundSurcharge : 0;
+  return Math.max(0, T.debt.interestRatePerTurn + surcharge - (state.flags.clean_ledger_rate ? T.debt.cleanLedgerDiscount : 0) - Number(state.flags.debt_rate_relief ?? 0));
 }
 
 /** Interest due this turn: a share of the outstanding balance. */

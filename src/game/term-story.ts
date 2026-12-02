@@ -6,7 +6,7 @@ import { growthTurn } from './growth';
 import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
-import { stateProvision } from '../core/control';
+import { publicTurnover, stateProvision } from '../core/control';
 import { finishCourseEncounter, prepareCourseTurn } from './course';
 import { finishChapterFourEncounter, prepareChapterFourTurn } from './chapter-four';
 import { recordPalaceAttempt, securityTurn } from './security';
@@ -31,6 +31,9 @@ export function prepareStoryTurn(state: GameState): void {
   prepareChapterFourTurn(state);
   // how much the state really provides (core/control.ts): read by the strike and vigil meters and by the household
   if (state.chapter >= 3 && !flags.term_ending) flags.state_provision = stateProvision(state);
+  // what passes through the Treasury because the state owns and provides (core/control.ts publicTurnover), in whole
+  // billions a turn: read by Fontes at the record review (7.1), who says why it is not money to spend
+  if (state.chapter >= 3 && !flags.term_ending) flags.public_turnover = Math.round(publicTurnover(state));
   // the cartel arc: an open war, the cartels' order, the toll (security.ts)
   securityTurn(state);
   // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)

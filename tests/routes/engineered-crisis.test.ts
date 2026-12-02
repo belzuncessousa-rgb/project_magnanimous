@@ -10,6 +10,10 @@ import { routes } from './economy-shape.test';
 import { governments } from './election-governments';
 import { randomWalk } from './random-walk';
 import { test as holds } from '../../src/core/query';
+import { gameAt, play } from './round2-labour-projects.test';
+import { retakenAssets, stateProvision } from '../../src/core/control';
+import { interestRate } from '../../src/core/turn';
+import { TUNING } from '../../src/core/tuning';
 import type { Game } from '../../src/game/game';
 import type { Expr } from '../../src/core/expr';
 
@@ -36,7 +40,7 @@ const engineered = (extra: Record<string, RegExp[]> = {}): Route => {
   const base = routes.market!();
   return {
     ...base,
-    first: ['p2-fund-mission', ...(base.first ?? []), 'personal-marco-kitchen', 'term-treasury-late', 'term-record-review'],
+    first: ['p2-fund-mission', ...(base.first ?? []), 'personal-marco-kitchen', 'term-record-review', 'term-treasury-late'],
     debt: { policy: 2, amount: 1000 },
     budget: { first: { health: 'regular', education: 'regular', planning: 'high', justice: 'regular', defense: 'regular' }, final: { health: 'regular', education: 'regular', planning: 'high' } },
     picks: {
@@ -74,6 +78,19 @@ describe('Engineered crisis 1: the market that was made to fail, and the orders'
     expect(played).toEqual(expect.arrayContaining(['term-emergency-orders', 'term-orders-ninety', 'term-katanai-terms', 'term-epilogue']));
     // the orders play inside the Treasury sitting (no stop of their own)
     expect(steps.find(s => s.scene === 'term-emergency-orders')!.after).toBe('term-treasury-late');
+    // the evening's order: the record review (Keln's call) first, then the Treasury sitting; the ninetieth day two
+    // turns after the signature and one turn before the nomination reads it
+    const at = (scene: string) => steps.findIndex(s => s.scene === scene);
+    expect(at('term-record-review')).toBeLessThan(at('term-treasury-late'));
+    expect(steps[at('term-treasury-late')]!.at).toBe('7.1');
+    expect(steps[at('term-emergency-orders')]!.at).toBe('7.1');
+    expect(steps[at('term-orders-ninety')]!.at).toBe('7.3');
+    expect(at('term-orders-ninety')).toBeLessThan(at('term-nomination'));
+    // refusing the Fund is paid for: its money is dearer for the rest of the term
+    expect(f.fund_surcharge).toBe(true);
+    if (process.env.TRACE) console.log(`debt at the end ${game.state.nation.debt?.toFixed(0)}, surcharge a turn ${((game.state.nation.debt ?? 0) * TUNING.debt.fundSurcharge).toFixed(1)}`);
+    // the companies taken back count in what the state provides (only those: the utility was never sold or taken)
+    expect(retakenAssets(game.state).map(a => a.id).sort()).toEqual(['development_bank', 'port_authority']);
     // the levers that already exist: the companies are public again, and cannot be sold a second time
     expect(f).toMatchObject({ 'control.port_authority': 'state', 'control.development_bank': 'state', port_authority_sold: true, bank_sold: true,
       emergency_orders: 'signed', orders_status: 'renewed', arrears_settlement: 'pay', creditor_answer: 'refused' });
@@ -118,6 +135,93 @@ describe('Engineered crisis 1: the market that was made to fail, and the orders'
     expect(f).toMatchObject({ emergency_orders: 'withdrawn', 'control.port_authority': 'private', 'control.development_bank': 'private' });
     expect(played).not.toContain('term-orders-ninety');
   }, 120_000);
+
+  // ---------------------------------------------------------------------------- specialists' check, 3 December 2026
+  const SOLD = { 'control.port_authority': 'private', 'control.development_bank': 'private', port_authority_sold: true, bank_sold: true,
+    fund_privatisation: true, arrears: 30, cv_price: 'signed', first_budget_signed: true };
+
+  it('the Treasury sitting opens only after the record review of the same turn, and only at 7.1', () => {
+    const game = gameAt(7, 1, SOLD);
+    const open = () => game.availableScenes().map(s => s.id);
+    expect(open()).toContain('term-record-review');
+    expect(open()).not.toContain('term-treasury-late');
+    game.state.completedScenes.push('term-record-review');
+    expect(open()).toContain('term-treasury-late');
+    // a sitting that was not held does not float through the chapter: the creditor acts on its own terms at 7.2
+    for (const turn of [2, 3]) {
+      const later = gameAt(7, turn, SOLD);
+      later.state.completedScenes.push('term-record-review');
+      expect(later.availableScenes().map(s => s.id), `7.${turn}`).not.toContain('term-treasury-late');
+    }
+    // so the ninetieth day (7.3) is always two turns after the signature
+    const scene = content.scenes.find(sc => sc.id === 'term-orders-ninety')!;
+    expect([scene.meta.chapter, scene.meta.turn]).toEqual([7, 3]);
+  });
+
+  it('a company\'s operating account is collected once: not on renewal, not after the orders fall, and nothing is returned', () => {
+    for (const answer of [/sign them again/i, /send them to the chamber/i]) {
+      const game = gameAt(7, 1, { ...SOLD, orders_room: 'open' });
+      const before = game.state.resources.FC;
+      play(game, 'term-emergency-orders', [/port authority/i, /development bank/i, /that is the order/i]);
+      game.state.completedScenes.push('term-emergency-orders');
+      expect(game.state.resources.FC - before).toBe(32);
+      // the room does not open twice in the same sitting, and the hub offered each order once
+      expect(game.isAvailable(game.scene('term-emergency-orders')!)).toBe(false);
+      game.state.chapter = 7; game.state.turn = 3; game.state.turnIndex += 2;
+      const cash = game.state.resources.FC;
+      play(game, 'term-orders-ninety', [answer]);
+      game.state.completedScenes.push('term-orders-ninety');
+      // the ninetieth day pays nothing and returns nothing: not the accounts, not the money of the sales
+      expect(game.state.resources.FC, String(answer)).toBe(cash);
+      const f = game.state.flags;
+      expect(f.port_authority_sold).toBe(true);
+      expect(f.bank_sold).toBe(true);
+      // after the orders fall the companies are private again, and no scene can take them (and their accounts) again
+      if (f.orders_status === 'struck') expect(f['control.port_authority']).toBe('private');
+      game.state.completedScenes.splice(game.state.completedScenes.indexOf('term-emergency-orders'), 1);
+      expect(game.isAvailable(game.scene('term-emergency-orders')!), 'the gate is closed by the flag, not only by the played list').toBe(false);
+      // nor can a company under an order be sold to the Fund a second time (the sale flags stay true)
+      const sale = content.scenes.find(sc => sc.id === 'term-treasury-late')!.beats.find(b => b.id === 'fund')!.steps.flatMap(st => (st.type === 'choices' ? st.choices : []));
+      for (const option of sale.filter(c => /port authority|development bank/i.test(c.label))) expect(holds(game.state, option.show!), option.label).toBe(false);
+    }
+  });
+
+  it('refusing the Fund\'s sale list makes its money dearer, through the rate the debt already pays', () => {
+    const game = gameAt(7, 1, { fund_privatisation: true, first_budget_signed: true });
+    game.state.completedScenes.push('term-record-review');
+    const before = interestRate(game.state);
+    play(game, 'term-treasury-late', [/not this year\. tell him why/i]);
+    expect(game.state.flags.fund_surcharge).toBe(true);
+    expect(interestRate(game.state)).toBeCloseTo(before + TUNING.debt.fundSurcharge);
+    // suspended payments carry no interest at all, surcharge or not
+    game.state.flags.debt_default = true;
+    expect(interestRate(game.state)).toBe(0);
+  });
+
+  it('a company taken back counts in what the state provides; one never sold, or given back, does not', () => {
+    const base = gameAt(7, 2, {}).state;
+    expect(stateProvision(base)).toBe(0);
+    const taken = gameAt(7, 2, { 'orders.port': true, 'control.port_authority': 'state', 'orders.bank': true, 'control.development_bank': 'state' }).state;
+    expect(stateProvision(taken)).toBe(2 * TUNING.control.provision.retaken);
+    // the baseline does not move: a state that simply never sold the port is where the country started
+    expect(stateProvision(gameAt(7, 2, { 'control.port_authority': 'state' }).state)).toBe(0);
+    // struck at the ninetieth day: the company is private again and counts nothing
+    expect(stateProvision(gameAt(8, 1, { 'orders.port': true, 'control.port_authority': 'private' }).state)).toBe(0);
+  });
+
+  it('the port order names what it breaks, and the decree is "the one we used" only where a strike decree existed', () => {
+    const room = (flags: Record<string, string | number | boolean>) => play(gameAt(7, 1, { ...SOLD, orders_room: 'open', ...flags }), 'term-emergency-orders', [/port authority/i, /that is the order/i]).lines.join('\n');
+    expect(room({ strike_outcome: 2 })).toMatch(/the one we used at the port/i);
+    for (const flags of [{}, { strike_outcome: 1 }, { strike_outcome: 3 }] as Record<string, number>[]) {
+      expect(room(flags)).not.toMatch(/the one we used at the port/i);
+      expect(room(flags)).toMatch(/no order of yours has rested on it/i);
+    }
+    expect(room({ port_concession_extension: true })).toMatch(/five more years of their concession/i);
+    expect(room({})).not.toMatch(/five more years of their concession/i);
+    const brandt = (flags: Record<string, string | number | boolean>) => play(gameAt(7, 2, { emergency_orders: 'signed', 'orders.port': true, 'control.port_authority': 'state', ...flags }), 'term-katanai-terms').lines.join('\n');
+    expect(brandt({ port_concession_extension: true })).toMatch(/the five years went with the order/i);
+    expect(brandt({})).not.toMatch(/the five years went with the order/i);
+  });
 
   // The price, printed with TRACE=1 for the design note (no assertion: the election stage owns its bands).
   it.skipIf(!process.env.TRACE)('prints what the same sabotage is worth with and without the door, on each ticket', () => {

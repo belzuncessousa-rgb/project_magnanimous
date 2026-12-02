@@ -94,6 +94,10 @@ export const TUNING = {
      *  overdue, the flag `clean_ledger_rate` takes this much off the rate per turn. Any arrears lose it. */
     cleanLedgerTurns: 4,
     cleanLedgerDiscount: 0.004,
+    /** the Fund's answer to a refused sale list (`fund_surcharge`, written at 7.1 in `term-treasury-late`): this much
+     *  more a turn on the balance for the rest of the term. A tenth of the ordinary rate: on the balance of the
+     *  measured government that renewed the Fund's loan (about 1,350) it is about 5.4 a turn. */
+    fundSurcharge: 0.004,
     /** default principal per turn (bn) for debt_policy = 1 when the debt screen was not used */
     amortizationPerTurn: 10,
     /** default amount (bn) for debt_policy = 2 when the debt screen was not used (cash and balance) */
@@ -233,7 +237,9 @@ export const TUNING = {
      *  read it (content/crises.json: the port strike, the vigil), and so do the household's lines at the residence.
      *  Health and Education each count their funded total (`tier`) times who pays (`form`: free at the door counts
      *  whole, a charge half, users paying nothing); each Great Project the state operates counts `operator`, up to
-     *  `operatorMax`; the registered labour compact counts `compact`. While bills are overdue the promise is not being
+     *  `operatorMax`; the registered labour compact counts `compact`; each inherited company taken back into public
+     *  hands by an emergency order counts `retaken` (only those: a company that was never sold is where the country
+     *  started and counts nothing, so no other government's figure moves). While bills are overdue the promise is not being
      *  kept: the sum is multiplied by `inArrears`. A welfare state at full stretch reaches 5; the measured state line
      *  4 from 6.2; the middle line 2.5; the market line and the quiet line 0. */
     provision: {
@@ -242,6 +248,7 @@ export const TUNING = {
       operator: { state: 0.5, mixed: 0.25, private: 0 } as Record<string, number>,
       operatorMax: 1,
       compact: 1,
+      retaken: 0.5,
       inArrears: 0.5,
     },
     /** ECON compass points for a full step (state company, concession, sale) and for a mixed one; + is the state */
