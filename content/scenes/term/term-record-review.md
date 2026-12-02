@@ -152,6 +152,12 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: !flag.cv_price]` **Ziara Keln:** "Madam President. My conference meets before yours. It will ask me what the workers got from four years of a president who came from Vila Tamarin."
 
+⚙️ Engineered crisis 1 (docs/story/arcs/_ENGINEERED-CRISES.md): when the orders of `term-emergency-orders` were signed earlier this evening, or heard and not signed, Keln says so before she names her price. One line each; nothing changes in the price.
+
+> `[if: flag.emergency_orders == 'signed']` **Ziara Keln:** "My people are at the gates tonight because of your order. My conference will ask what else the same pen can sign."
+
+> `[if: flag.emergency_orders == 'withdrawn']` **Ziara Keln:** "I was in your office tonight to watch a book being closed. I am calling about something smaller."
+
 > **Ziara Keln:** "A national wage floor, decreed before the election. Not the port's rate. Everyone's."
 
 ⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.

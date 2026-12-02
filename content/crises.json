@@ -358,6 +358,10 @@
       {
         "expr": "flag.budget.intelligence == 'regular'",
         "weight": -1
+      },
+      {
+        "expr": "flag.emergency_orders == 'signed'",
+        "weight": 1.5
       }
     ],
     "terminal": true
@@ -833,6 +837,10 @@
       },
       {
         "expr": "flag.crises_met >= 5",
+        "weight": 0.2
+      },
+      {
+        "expr": "flag.emergency_orders == 'signed'",
         "weight": 0.2
       }
     ],
