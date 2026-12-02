@@ -5,6 +5,7 @@ import { Game } from '../../src/game/game';
 import { availableFC, chargeObligation, settleArrears } from '../../src/core/arrears';
 import { budgetCostPerTurn } from '../../src/game/politics';
 import { inheritedBudget } from '../../src/game/term';
+import { TUNING } from '../../src/core/tuning';
 
 const large = { health: 'regular', education: 'regular', planning: 'regular', justice: 'regular' } as const;
 
@@ -25,8 +26,12 @@ describe('Arrears ledger', () => {
     });
     expect(played).toContain('fiscal-arrears-settlement');
     expect(game.state.flags.arrears_settlement).toBe(instruction);
-    expect(game.state.flags.arrears).toBe(balance);
-    expect(Number(game.state.flags.arrears_repaid_total ?? 0)).toBe(12 - balance);
+    // economy pass, December 2026: what is overdue grows by its late fees at the turn end (TUNING.arrears.penaltyRate),
+    // before anything is paid: 12.0 becomes 12.48, and that is what is settled or carried
+    const due = 12 * (1 + TUNING.arrears.penaltyRate);
+    expect(Number(game.state.flags.arrears)).toBeCloseTo(balance ? due : 0);
+    expect(Number(game.state.flags.arrears_repaid_total ?? 0)).toBeCloseTo(balance ? 0 : due);
+    expect(Number(game.state.flags.arrears_penalty_total)).toBeCloseTo(due - 12);
   });
 
   it('pays from cash and carries only the shortfall, once', () => {

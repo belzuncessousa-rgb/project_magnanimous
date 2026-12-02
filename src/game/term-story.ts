@@ -3,6 +3,7 @@ import { applyEffect } from '../core/effects';
 import { storyRoll } from '../core/rng';
 import { exportTurn } from './exports';
 import { growthTurn } from './growth';
+import { upkeepTurn } from './upkeep';
 import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
@@ -11,6 +12,7 @@ import { finishCourseEncounter, prepareCourseTurn } from './course';
 import { finishChapterFourEncounter, prepareChapterFourTurn } from './chapter-four';
 import { recordPalaceAttempt, securityTurn } from './security';
 import { finishChapterFive, prepareChapterFive } from './chapter-five';
+import { debtCrisisFired, finishDebtCrisis } from './debt-crisis';
 import { finishChapterSixEncounter, prepareChapterSixTurn } from './chapter-six';
 import { finishRecordEncounter, prepareRecordTurn } from './record';
 import { benchesStep } from './benches';
@@ -95,7 +97,7 @@ export function prepareStoryTurn(state: GameState): void {
       flags.rail_export_dispatched = true;
     }
   }
-  if (!flags.term_ending) { growthTurn(state); chargeProjectUpkeep(state); }
+  if (!flags.term_ending) { upkeepTurn(state); growthTurn(state); chargeProjectUpkeep(state); }
   if (!flags.term_ending) exportTurn(state);
   if (!flags.term_ending) compassResponse(state);
   if (state.chapter >= 2) flags.personal_balance ??= 6;
@@ -237,6 +239,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   finishCourseEncounter(state, id);
   finishChapterFourEncounter(state, id);
   finishChapterFive(state, id);
+  finishDebtCrisis(state, id);
   finishChapterSixEncounter(state, id);
   // side-demands accepted in the benches' rooms become debts; an answered list settles each of them (benches.ts)
   benchesStep(state);
@@ -305,6 +308,8 @@ export function finishStoryEncounter(state: GameState, id: string): void {
 }
 
 export function recordStoryCrises(state: GameState, fired: readonly string[]): void {
+  // the debt crisis: its one shock (debt-crisis.ts); what lasts is the debt meter's
+  debtCrisisFired(state, fired);
   // the palace chain: one survival counter (security.ts; the armed-forces dossier owns the rule)
   if (fired.some(id => id.startsWith('palace_incident'))) recordPalaceAttempt(state);
   // how many crises the term has met: the Senate reads the newspapers (content/crises.json, `legitimacy`)

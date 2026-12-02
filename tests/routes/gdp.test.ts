@@ -197,10 +197,14 @@ describe('GDP targets: regular good term and min-max economy term', () => {
     inherited: { deals: { term_budget: { opp: 'small' } }, picks: { ...stand, 'p1-great-project': [/national railway/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } },
     good: { deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular', education: 'regular' } },
       picks: { ...stand, 'term-mandate-health': [/staff additional clinics/i], 'term-mandate-education': [/expand basic education/i], 'p1-great-project': [/national railway/i], 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i] } },
-    minmax: { first: ['p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
-      debt: { policy: 2, amount: 1000 }, deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, tax_reform: { opp: 'high' } },
+    // economy pass, December 2026: this anchor used to lean on the Fund's whole offer, which gave growth by itself. A
+    // loan now gives nothing unless it is spent on something that grows, and an unpaid tax cut ends in overdue bills
+    // (core/fiscal.ts): the min-max president borrows nothing and pays for the cut with a smaller state and a sale
+    minmax: { first: ['institution-tax-notice', 'p2-sadrah', 'diplomacy-financing-request', 'diplomacy-financing-return', 'term-export-order', 'term-export-dispatch'],
+      deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, tax_reform: { opp: 'high' } },
       budget: { first: { planning: 'high', education: 'regular' } },
-      picks: { ...stand, ...zharan, 'p2-budget': [/we borrow more/i], 'term-debt': [/draw on the fund offer/i], 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler taxes/i] } },
+      picks: { ...stand, ...zharan, 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i, /sell the national power utility/i],
+        'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler taxes/i] } },
   };
   it('lands each anchor in its band', () => {
     const r = Object.fromEntries(Object.entries(routes).map(([name, route]) => [name, measure(name, route)]));

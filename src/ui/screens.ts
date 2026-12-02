@@ -4,6 +4,7 @@ import { canAfford } from '../core/effects';
 import type { GameState } from '../core/types';
 import { TIERS, type Bill, type Ministry, type Tier } from '../content/schema';
 import { debtInterestDue, formulaFC, interestRate } from '../core/turn';
+import { debtMeterWords } from '../core/fiscal';
 import {
   applyBudget,
   budgetCostPerTurn,
@@ -347,6 +348,8 @@ export function showDebt(root: HTMLElement, state: GameState, turnsLeft?: number
     const defaultAmount = (p: DebtPolicy) =>
       p === 1 ? Math.min(lim.payDownMax, TUNING.debt.amortizationPerTurn) : p === 2 ? Math.min(lim.borrowMax, TUNING.debt.borrowAmount) : 0;
     let amount = defaultAmount(policy);
+    // what the Fund would offer if the lenders had no limit: the screen says so when the limit is what binds
+    const roundOffer = Math.floor((state.nation.debt ?? 0) * TUNING.debt.borrowMaxShareOfBalance * (state.flags.fund_terms_eased ? TUNING.debt.easedBorrowShare : 1));
     const options = h('div', { class: 'debt-options' });
     const control = h('div', { class: 'debt-control' });
     const preview = h('dl', { class: 'debt-preview info-rows' });
@@ -361,6 +364,10 @@ export function showDebt(root: HTMLElement, state: GameState, turnsLeft?: number
         ['Treasury after next turn, before other spending', bn(pv.fcAfterTurn)],
       ];
       for (const [k, v] of rows) preview.append(h('dt', {}, k), h('dd', {}, v));
+      // the debt meter in plain words (core/fiscal.ts), for the balance this decision would leave
+      const meter = debtMeterWords(state, policy === 2 ? amount : 0);
+      preview.append(h('dt', {}, 'What the debt takes'), h('dd', {}, meter.share), h('dt', {}, 'What lenders see'), h('dd', {}, meter.standing));
+      if (policy === 2 && lim.borrowMax < roundOffer) preview.append(h('dt', {}, 'The offer'), h('dd', {}, lim.borrowMax > 0 ? 'The lenders will go no further than this amount.' : 'No lender will add to this balance.'));
     };
     const render = () => {
       clear(options);

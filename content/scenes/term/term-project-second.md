@@ -38,6 +38,8 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Alexander Fontes:** "After what we told the Fund in February, nobody abroad lends against these models at an ordinary rate. Whatever you choose, assume it is paid from here."
 
+> `[if: flag.debt_second != 'repudiate' && flag.debt_second != 'suspend' && fiscal.lenders_closed]` **Alexander Fontes:** "The interest already takes more of our receipts than any lender will accept. Nobody abroad adds to our balance this year. Whatever you choose, assume it is paid from here."
+
 > `[if: !(flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')) && flag.project1_awarded != 2 && flag.project3_awarded != 2]` **Tobias Marne:** "There is no model for the technology hub. It needs graduates and a partner to place them with, and we have not built either. I would rather say so than show you an empty building."
 
 ⚙️ The appraisals: one pair of lines for each project still on the table, read out before the list (revision, December 2026: they were six questions inside the list, which then showed eleven options at once; nothing was decided by asking). The price quoted is the award price in force for a state company.

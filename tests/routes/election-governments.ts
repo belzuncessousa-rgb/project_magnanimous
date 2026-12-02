@@ -10,6 +10,10 @@ const neutral = { 'p2-pryce': [/here is our position/i, /we'll talk to everyone/
 const services = { 'term-mandate-health': [/staff additional clinics/i], 'term-mandate-education': [/expand basic education/i] };
 const tax = { lower: /lower and simpler taxes/i, none: /no reform this year/i, progressive: /higher taxes on high incomes/i, loopholes: /close the loopholes/i };
 const taxPick = (t: RegExp) => ({ 'p3-tax-reform': [/here's what we'll propose/i, t] });
+// economy pass, December 2026: a tax cut that is not paid for ends in unpaid bills and a debt crisis (core/fiscal.ts).
+// A coherent government that cuts taxes takes Fontes's answer after the reform (institution-tax-notice, 4.3): a smaller
+// state and the port authority sold. The careless ones (G16, G17) still carry the gap.
+const paidFor = { 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i, /sell the katana. port authority/i] };
 
 export interface Government { name: string; kind: 'coherent' | 'careless'; route: Route }
 
@@ -30,7 +34,7 @@ export function governments(): Government[] {
       'p1-great-project': [/national railway/i], 'term-award-1-4': [/existing yard/i], 'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
       'p2-pryce': [/here is our position/i, /talk to everyone/i], 'term-budget-bargain': [/leave the requests with the benches/i],
       'p3-marco': [/here's what i can do now/i, /temporary housing/i], 'p3-strawberry': [/here's my answer/i, /market stays open/i],
-      ...taxPick(tax.lower), 'term-mandate-education': [/fund research and higher education/i], 'term-arenza': [/sign the shared operating/i],
+      ...taxPick(tax.lower), ...paidFor, 'term-mandate-education': [/fund research and higher education/i], 'term-arenza': [/sign the shared operating/i],
       'term-export-order': [/arenzan order/i], 'term-export-dispatch': [/send the shared timetable/i] } });
   add('G3 state-led line', 'coherent', {
     debt: { policy: 2, amount: 1000 }, deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, tax_reform: { opp: 'small' } },
@@ -112,7 +116,8 @@ export function governments(): Government[] {
   add('P1 CV run, clinics + schools', 'coherent', { deals: { term_budget: { opp: 'medium-ipi' } }, budget: { first: { health: 'regular', education: 'regular' } }, picks: { ...cvBase, ...services, 'p1-great-project': [/housing and sanitation/i] } });
   add('P2 CV run, inherited', 'careless', { deals: { term_budget: { opp: 'small' } }, picks: { ...cvBase, 'p1-great-project': [/housing and sanitation/i] } });
   // the Capital Party platform: private districts, revenue retention and the line-item veto, all enacted
-  const cpPlatform = { ...taxPick(tax.lower), 'term-budget-bargain': [/leave the requests with the benches/i],
+  // economy pass, December 2026: the platform pays for its tax cut (the `paidFor` picks above)
+  const cpPlatform = { ...taxPick(tax.lower), ...paidFor, 'term-budget-bargain': [/leave the requests with the benches/i],
     'term-pec-draft': [/keep the current distribution/i, /take up state finance/i, /retain more receipts/i, /take up the veto/i, /allow a veto on separable lines/i, /file this draft/i],
     'term-pec-vote': [/call the vote/i], 'term-nomination': [/capital party/i, /file the capital party/i, /seek the popular movement/i, /file the popular movement/i], 'term-campaign': stand['term-campaign'], ...neutral };
   const cpDeals = { term_budget: { opp: 'medium-ipi' }, tax_reform: { opp: 'high' }, term_pec: { cp: 'appeal', nf: 'appeal', fff: 'appeal', independents: 'swing' } };

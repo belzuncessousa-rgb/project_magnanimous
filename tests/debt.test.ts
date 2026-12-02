@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TUNING } from '../src/core/tuning';
-import { debtInterestDue, formulaFC, simulateTurn, taxRevenue } from '../src/core/turn';
+import { debtInterestDue, formulaFC, interestRate, simulateTurn, taxRevenue } from '../src/core/turn';
 import { applyDebtPolicy, debtLimits, debtPreview } from '../src/game/debt';
 import { canAfford } from '../src/core/effects';
 import { createState } from '../src/core/world';
@@ -44,10 +44,16 @@ describe('public debt (balance in FC, interest = fixed % of balance)', () => {
     const d0 = s.nation.debt!;
     const fc0 = s.resources.FC;
     simulateTurn(s);
-    expect(s.resources.FC).toBeCloseTo(fc0 + TUNING.debt.borrowAmount + formulaFC(s) - (d0 + TUNING.debt.borrowAmount) * rate, 0);
+    // economy pass, December 2026: the loan is a third of this small fixture's balance, so the debt meter adds its risk
+    // premium to the rate (core/fiscal.ts): the interest grows with the balance and with what lenders now ask
+    const dearer = interestRate(s);
+    expect(dearer).toBeGreaterThan(rate);
+    expect(dearer).toBeLessThanOrEqual(rate + TUNING.debt.meter.premiumCap);
+    expect(s.resources.FC).toBeCloseTo(fc0 + TUNING.debt.borrowAmount + formulaFC(s) - (d0 + TUNING.debt.borrowAmount) * dearer, 0);
     simulateTurn(s);
     expect(s.nation.debt).toBeCloseTo(d0 + TUNING.debt.borrowAmount);
-    expect(s.nation.debtPaid!.interest).toBeCloseTo((d0 + TUNING.debt.borrowAmount) * rate);
+    expect(s.nation.debtPaid!.interest).toBeGreaterThan((d0 + TUNING.debt.borrowAmount) * rate);
+    expect(s.nation.debtPaid!.interest).toBeLessThanOrEqual((d0 + TUNING.debt.borrowAmount) * (rate + TUNING.debt.meter.premiumCap) + 1e-9);
   });
 
   it('a fully paid debt costs nothing', () => {

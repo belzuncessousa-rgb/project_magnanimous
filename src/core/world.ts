@@ -1,6 +1,7 @@
 import { actorAliases } from './ids';
 import { newSeed } from './rng';
 import { AXES, TUNING } from './tuning';
+import { debtBurden } from './fiscal';
 import {
   calibrateActor,
   calibrateCountry,
@@ -189,6 +190,8 @@ export function createState(world: WorldInput): GameState {
   state.nation.debtInterest = 0; // interest is paid from the balance each turn (see debtService)
   state.nation.costPerCapita = pop > 0 ? (revenue * TUNING.resources.baseCostShare) / pop : 0;
   state.nation.debt = startInterest / TUNING.debt.interestRatePerTurn;
+  // the debt meter starts at rest: everything it does is measured against this share (core/fiscal.ts)
+  state.nation.baseBurden = debtBurden(state);
   state.resources = {
     PT: world.resources?.PT ?? formulaPT(state),
     FC: world.resources?.FC ?? TUNING.resources.startingFC,

@@ -5,6 +5,7 @@ import { h } from './dom';
 import { bn, pct1 } from './format';
 import { TUNING } from '../core/tuning';
 import { treasuryFlows } from '../core/turn';
+import { debtMeterWords } from '../core/fiscal';
 import { budgetCostPerTurn, currentBudget } from '../game/politics';
 import type { Ministry } from '../content/schema';
 
@@ -87,6 +88,7 @@ export class Hud {
       ['Left with the states', flows.out.states], ['Debt interest', flows.out.interest]];
     if (repay > 0) out.push(['Debt repayment', repay]);
     const net = income.reduce((a, [, v]) => a + v, 0) - out.reduce((a, [, v]) => a + v, 0);
+    const meter = debtMeterWords(st), overdue = Number(st.flags.arrears ?? 0);
     const row = (cls: string, label: string, v: number, sign: string) =>
       h('div', { class: `fc-line ${cls}` }, h('span', {}, label), h('span', {}, `${sign}${bn(Math.abs(v))}`));
     this.fcSlip.replaceChildren(
@@ -95,6 +97,10 @@ export class Hud {
       ...out.filter(([, v]) => v > 0).map(([l, v]) => row('out', l, v, '−')),
       h('div', { class: 'fc-line through' }, h('span', {}, 'Through the Treasury'), h('span', {}, `${bn(flows.totalIn)} in · ${bn(flows.totalIn - net)} out`)),
       row(`net ${net >= 0 ? 'in' : 'out'}`, 'Net', net, net >= 0 ? '+' : '−'),
+      // unpaid bills and the debt meter, in plain words (core/fiscal.ts)
+      ...(overdue > 0 ? [h('div', { class: 'fc-line out' }, h('span', {}, 'Bills overdue, growing with late fees'), h('span', {}, bn(overdue)))] : []),
+      h('div', { class: 'fc-line through note' }, h('span', {}, meter.share)),
+      h('div', { class: `fc-line note${meter.state === 'refused' || meter.state === 'crisis' ? ' harm' : ''}` }, h('span', {}, meter.standing)),
     );
   }
 }

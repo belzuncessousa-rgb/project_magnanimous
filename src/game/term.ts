@@ -439,10 +439,8 @@ export const CLAUSE_EFFECTS = {
   /** state finance, at commencement */
   retentionApproval: { tekoku: 1, ibicui: 1, tapira: 1 } as Record<string, number>,
   equalizationApproval: { tekoku: -1 } as Record<string, number>,
-  /** state finance, Conditions of Living per chapter in the states that live on transfers */
-  transferStates: ['mognagna', 'ibira'],
-  retentionCol: -0.5,
-  equalizationCol: 0.5,
+  // state finance moves living conditions through the money each state keeps or receives and through each state's
+  // growth (core/fiscal.ts federalCol, federalGrowth), not through an amount per chapter
   /** a seat schedule without a transfer safeguard or equalization: Conditions of Living per chapter in its `drift` states */
   scheduleCol: -0.5,
   /** presidential immunity (alone or with the senators'): the Civic Alliance's opinion at commencement */
@@ -516,8 +514,6 @@ function constitutionChapterEffects(state: GameState): void {
   const finance = flags['constitution.finance'];
   const schedule = seatSchedule(flags['constitution.seats_applied']);
   if (schedule && !flags.transfer_safeguard && finance !== 'equalization') col(SEAT_SCHEDULES[schedule].drift, CLAUSE_EFFECTS.scheduleCol);
-  if (finance === 'retention') col(CLAUSE_EFFECTS.transferStates, CLAUSE_EFFECTS.retentionCol);
-  if (finance === 'equalization') col(CLAUSE_EFFECTS.transferStates, CLAUSE_EFFECTS.equalizationCol);
 }
 
 export function advanceTermRecords(state: GameState): void {

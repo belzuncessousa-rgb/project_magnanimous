@@ -1125,7 +1125,6 @@
     "when": "!done.p3-strawberry && !(flag.strawberry_protected) && !(flag.strawberry_research) && !(flag.strawberry_open) && !(flag.strawberry_trade_review)",
     "text": "Madam President. We prepared the plant for your visit in November and were told the schedule had changed. Our request has not. I can come to the capital on any day you name."
   },
-  
   {
     "id": "m42-post-police",
     "chapter": 4,
@@ -2198,5 +2197,13 @@
     "from": "The Katanaí Voice",
     "note": "Warning of the second step of the Strait chain (strait_verification), printed a turn before its scene: after the standoff, a Kunasaian ship is the first to be tested.",
     "text": "The freighter Santa Rita, three days out of Katanaí, has not reported since she reached the narrows. Her owners say the radio is silent. The Ministry of Foreign Affairs says it has asked its embassy in Mondrath to confirm a report and will not comment until it has."
+  },
+  {
+    "id": "sig-debt-rating",
+    "location": "capital",
+    "kind": "note",
+    "title": "Kunasai placed under review",
+    "from": "The Ledger",
+    "text": "Two rating agencies have placed Kunasai's debt under review. Their notes give the same reason: interest now takes a larger share of what the Treasury collects than it did when this government took office, and bills to suppliers are counted with it. A bank in Moreya has stopped renewing short credit to Kunasaian importers. The Treasury says every payment due abroad has been made on its date."
   }
 ]

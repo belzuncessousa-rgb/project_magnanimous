@@ -516,9 +516,9 @@ ECON and WELF move the intended way: state companies +2 ECON, user charges −1 
 
 **5. Verdict:** satisfied with the listed fixes.
 
-## How it feels now (2 December)
+## How it feels now (after the economy pass, 2 December)
 
-The state-led line runs through familiar meetings: the inaugural speech, the Senate bargain, ministers asking who pays for clinics and schools, the tax reform, the port table where the compact is signed, the Treasury sitting that borrows from Kunasai's own savers, and the awards where a state company runs the railway or mine. Underneath, public ownership moves far more money through the Treasury, grows the country more slowly and keeps strikes and vigils further off, while the housekeeper's family tells Lara whether the clinic, the school and the port got better. It ends in a welfare state re-elected for the Movement, in a Vanguard presidency, or, for a market president who failed, a Vanguard presidency taken by temporary order. Still weak: the extra money never becomes something Lara can spend.
+The state-led line runs through familiar meetings: the inaugural speech, the Senate bargain, ministers asking who pays for clinics and schools, the tax reform, the port table, the Treasury sitting that borrows from Kunasai's own savers, and the awards where a state company runs the railway or the mine. Underneath, public ownership moves far more money through the Treasury and grows the country more slowly. Expanding a service no longer pays for itself: she finds the money in higher taxes, in a loan or in another department. The loan for the railway costs her approval for a year, until the larger receipts carry it; a welfare state funded that way is re-elected. One that promises the same and cuts taxes cannot pay its nurses within a few turns and falls apart before the vote. Protected equalization payments lift Mognagna and Ibira and slow the rich states. Still weak: the extra money through the Treasury never becomes something Lara can spend.
 
 ## Problems in the night's additions (3 December)
 

@@ -4,7 +4,7 @@
     "scene": "p3-crisis-strikes",
     "threshold": 7.5,
     "from_chapter": 3,
-    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Chapter 4 added, with the port table (region-ibicui-port-gate) and the periphery post (p3-project-incident): a signed port deal (port_settlement strike_deal / compact / indexed / sectoral) -4 for the term, the existing agreement kept (plain) +1, compact_paused +1, periphery_security -1; the operators' floor stops expiring when Lara holds them to it at the table (port_wage_floor_until = 999). Term still to add with its scene in chapter 5: cartel_war +1. Author, 2 December 2026: where the state really provides, the port is slower to strike. `state_provision` (src/core/control.ts stateProvision, written at every turn start from chapter 3: Health and Education funded and free at the door, state companies on the Great Projects, the labour compact; 0 to 5, halved while bills are overdue) takes 0.6 a point: a welfare state at full stretch stands about a third of the threshold further from the strike than a market government doing the same things at the port.",
+    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Chapter 4 added, with the port table (region-ibicui-port-gate) and the periphery post (p3-project-incident): a signed port deal (port_settlement strike_deal / compact / indexed / sectoral) -4 for the term, the existing agreement kept (plain) +1, compact_paused +1, periphery_security -1; the operators' floor stops expiring when Lara holds them to it at the table (port_wage_floor_until = 999). Term still to add with its scene in chapter 5: cartel_war +1. Author, 2 December 2026: where the state really provides, the port is slower to strike. `state_provision` (src/core/control.ts stateProvision, written at every turn start from chapter 3: Health and Education funded and free at the door, state companies on the Great Projects, the labour compact; 0 to 5, halved while bills are overdue) takes 0.6 a point: a welfare state at full stretch stands about a third of the threshold further from the strike than a market government doing the same things at the port. Economy pass, December 2026: unpaid bills count. `fiscal.arrears_ratio` (the overdue balance as a share of one turn's receipts, src/core/fiscal.ts) weighs 6: half a turn's receipts overdue is 3 points, wages and suppliers unpaid at the port and in the periphery.",
     "neglect": "(chapter >= 5 || (chapter == 4 && turn >= 3)) && !done.region-ibicui-port-gate && !flag.port_settlement && !flag.labor_compact",
     "signals": [
       {
@@ -100,6 +100,10 @@
       {
         "expr": "flag.state_provision",
         "weight": -0.6
+      },
+      {
+        "expr": "fiscal.arrears_ratio",
+        "weight": 6
       }
     ]
   },
@@ -960,5 +964,28 @@
         "weight": 0.05
       }
     ]
+  },
+  {
+    "id": "debt_crisis",
+    "scene": "term-crisis-debt",
+    "threshold": 3.5,
+    "from_chapter": 3,
+    "note": "The debt crisis (economy pass, December 2026; author: going into debt should be among the most severe things for public opinion, with capital leaving). The meter is the debt meter itself (src/core/fiscal.ts debtStress): points of the Treasury's receipts that the interest on everything owed takes above the share it took on inauguration day (11 of every 100), overdue bills counted double. Not accumulated: it is read at every turn end. Lenders stop at 2.5 points (TUNING.debt.meter.lendLimit), so borrowing alone stops short of the crisis; it takes overdue bills, falling receipts or a dearer creditor on top. The rating note prints at 2.45. When it fires the engine applies the shock and writes `debt_downgrade` (src/game/debt-crisis.ts): the meter carries one more point for the rest of the term and nobody lends. Neglect: bills left overdue with no instruction to settle them.",
+    "neglect": "fiscal.arrears_ratio > 0.1 && flag.arrears_settlement != 'pay'",
+    "signals": [
+      {
+        "at": 0.7,
+        "readable": "sig-debt-rating"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "fiscal.debt_stress",
+        "weight": 1
+      }
+    ],
+    "flags": {
+      "debt_downgrade": true
+    }
   }
 ]

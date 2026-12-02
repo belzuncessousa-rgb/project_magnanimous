@@ -107,6 +107,10 @@
 /* how much money passes through the Treasury in a turn: the size of the state, above the net */
 .ui-layer .fc-line.through { margin-top: .3em; padding-top: .3em; border-top: 1px dashed #26382d55; color: var(--ink-soft); }
 .ui-layer .fc-line.through + .fc-line.net { border-top: 0; margin-top: 0; }
+/* the debt meter in plain words (core/fiscal.ts debtMeterWords): sentences, not figures; red only when lenders have stopped */
+.ui-layer .fc-line.note { display: block; max-width: 30em; }
+.ui-layer .fc-line.note > span:last-child { font: inherit; color: var(--ink-soft); }
+.ui-layer .fc-line.note.harm > span:last-child { color: #9a2e22; }
 
 /* Author 2026-11-28 16:42: End Turn is gilt lettering tooled into the right end of the desk's bottom leather rail,
    in the same style as Menu and Actions on the top rail. Blocked = blind tooling (pressed, no gold leaf) with a small

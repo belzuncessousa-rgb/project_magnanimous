@@ -3,9 +3,10 @@
 import { AXES, TUNING, clamp, driftToward } from './tuning';
 import type { Actor, Country, GameState, Region } from './types';
 import { domesticRegions, nationalAvg } from './query';
-import { arrears, chargeObligation } from './arrears';
+import { arrears, chargeObligation, compoundArrears } from './arrears';
 import { alignmentPenalty, interstateRelevance } from './alignment';
 import { assetIncomeForgone, costFactor, ownershipIncome, projectIncome, publicTurnover, revenueFactor } from './control';
+import { contractRate, federalCol, federalTransfers, fiscalApproval, fiscalLoyalty, fiscalStability, riskPremium } from './fiscal';
 
 const T = TUNING;
 
@@ -52,11 +53,15 @@ export function regionRV(state: GameState, r: Region) {
   return {
     approval:
       r.base.approval + T.region.approvalStabilityWeight * r.stability + T.region.approvalOutputDeltaWeight * outputDeltaPct(r)
-      - T.alignment.kRegion * regionPenalty(state, r),
-    stability: r.base.stability + T.region.stabilityApprovalWeight * r.approval - r.popSensitivity * r.population,
+      - T.alignment.kRegion * regionPenalty(state, r)
+      // the debt meter and the unpaid bills (core/fiscal.ts): 0 on inauguration day
+      + fiscalApproval(state, r),
+    stability: r.base.stability + T.region.stabilityApprovalWeight * r.approval - r.popSensitivity * r.population
+      + fiscalStability(state, r),
     output: r.base.output * outputMultiplier(r) + r.output * reinvestShare(state),
     education: r.base.education,
-    col: r.base.col + colFormula(r),
+    // the public money the finance clause of the constitution moves between the states (0 under the inherited rules)
+    col: r.base.col + colFormula(r) + federalCol(state, r),
   };
 }
 
@@ -90,7 +95,7 @@ export function updateRegion(state: GameState, r: Region): void {
   r.output = Math.max(0, r.output + (rv.output - r.output) * T.drift.outputFraction);
   r.prevOutputPerCapita = prevOpc;
   // CoL: no drift, follows its formula
-  r.col = clamp(r.base.col + colFormula(r), 0, 100);
+  r.col = clamp(r.base.col + colFormula(r) + federalCol(state, r), 0, 100);
 }
 
 // ---------- countries ----------
@@ -146,7 +151,7 @@ function compassPenalty(state: GameState, a: Actor): number {
 }
 
 export function loyaltyRV(state: GameState, a: Actor): number {
-  return clamp(a.base.loyalty - compassPenalty(state, a), -10, 10);
+  return clamp(a.base.loyalty - compassPenalty(state, a) + fiscalLoyalty(state, a), -10, 10);
 }
 
 export function calibrateActor(state: GameState, a: Actor): void {
@@ -217,12 +222,11 @@ export function treasuryFlows(state: GameState, ministryBudgets = 0): { in: Reco
   const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;
   const running = pop * state.nation.costPerCapita * costIndex(state) * lean;
   const cost = costFactor(state);
-  const finance = state.flags['constitution.finance'];
   const flows = {
     in: { domestic, trade, public: publicReceipts },
     out: {
       state: running * Math.min(1, cost), publicCosts: running * Math.max(0, cost - 1) + publicTurnover(state), ministries: ministryBudgets,
-      states: finance === 'retention' ? 2 : finance === 'equalization' ? 1 : 0, interest: debtInterestDue(state),
+      states: federalTransfers(state), interest: debtInterestDue(state),
     },
   };
   return { ...flows, totalIn: flows.in.domestic + flows.in.trade + flows.in.public, totalOut: Object.values(flows.out).reduce((a, b) => a + b, 0) };
@@ -234,11 +238,9 @@ export function rawFC(state: GameState): number {
 
 export function formulaFC(state: GameState): number {
   // money in bn per turn before debt service (can be negative in a deficit)
-  // enacted state finance (constitutional package): retention leaves 2.0 a turn with the states that raise it,
-  // protected equalization payments commit 1.0 a turn
-  const finance = state.flags['constitution.finance'];
-  const retainedByStates = finance === 'retention' ? 2 : finance === 'equalization' ? 1 : 0;
-  return rawFC(state) - retainedByStates;
+  // enacted state finance (constitutional package): retention leaves each state a share of the tax it yields,
+  // protected equalization pays a share of the take to the poorer states (core/fiscal.ts federalTransfers)
+  return rawFC(state) - federalTransfers(state);
 }
 
 export function formulaIPI(state: GameState): number {
@@ -260,6 +262,8 @@ export function refreshResources(state: GameState): void {
   const R = T.resources;
   const r = state.resources;
   r.PT = formulaPT(state) + Math.floor(r.PT * R.PT.carry);
+  // what was already overdue grows by its late fees before anything is paid (core/arrears.ts)
+  compoundArrears(state);
   // income first; a negative balance and any interest the cash cannot cover go into the arrears ledger
   r.FC = r.FC * R.FC.carry + formulaFC(state);
   if (r.FC < 0) {
@@ -291,8 +295,8 @@ export function interestRate(state: GameState): number {
   // bonded share changes the blended rate (debt_rate_relief, per turn; negative when savers ask more than the Fund)
   // a refused sale list at 7.1 (`fund_surcharge`, term-treasury-late): the Fund's money is dearer for the rest of the term
   if (state.flags.debt_default) return 0;
-  const surcharge = state.flags.fund_surcharge === true ? T.debt.fundSurcharge : 0;
-  return Math.max(0, T.debt.interestRatePerTurn + surcharge - (state.flags.clean_ledger_rate ? T.debt.cleanLedgerDiscount : 0) - Number(state.flags.debt_rate_relief ?? 0));
+  // what the creditors signed, plus the risk premium the debt meter adds while it stands above the inherited share
+  return contractRate(state) + riskPremium(state);
 }
 
 /** Interest due this turn: a share of the outstanding balance. */

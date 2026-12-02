@@ -307,9 +307,9 @@ Its risk is the 5.3 withdrawal when a relation sours. Today the path exists in t
 
 **5.** Satisfied with the listed fixes.
 
-## How it feels now (2 December)
+## How it feels now (after the economy pass, 2 December)
 
-The arc is a few meetings with one minister and three visitors. Fontes and the Fund's man set out the debt early. Pryce and Sadrah each come twice, first to offer, then to collect, and each second visit ends in one position: give in, trade, or refuse. Midway Fontes lays out every way to carry the debt; in the last year the chosen creditor is in the anteroom, and the vote counts what was given away. One term ends owing Zharan with a terminal leased at Katanaí; another as the Federation's partner with its officers on the river; a third trades with both, or refuses both and owes its own savers; a rare one sells to the Fund's list and then takes the companies back by order. Still weak: refusing the Federation costs a warning and a smaller income, but no exporter ever walks in.
+The arc is a few meetings with one minister and three visitors. Fontes and the Fund's man set out the debt early; Pryce and Sadrah each come twice, to offer and then to collect; midway Fontes lays out every way to carry the debt. What is new is that the debt is felt. The Treasury's ledger says how much of every hundred it receives goes to interest, against eleven on inauguration day. As that rises the rate rises with it, businesses hold back, money leaves, order and approval fall in every state, and past a limit nobody lends; further on the agencies mark the country down and Fontes comes in before the morning papers. Zharan's cheap money and a clean ledger ease it; the Fund's surcharge, a repudiation and a suspension stay on it. Paying down buys cheaper money and a calmer country. Still weak: the crisis is one skeleton scene, and refusing the Federation still brings no exporter to her door.
 
 ## Problems in the night's additions (3 December)
 

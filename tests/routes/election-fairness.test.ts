@@ -91,8 +91,18 @@ function table(rows: Row[]): string {
 describe('Election fairness across the 25 governments', () => {
   it('coherent governments win, careless ones mostly lose, runoffs are close, and the read is right', () => {
     const rows: Row[] = [];
+    // economy pass, December 2026: a careless government can now end before the vote. G17 borrows everything it is
+    // offered, cuts taxes and funds every bench's request: its unpaid bills bring the debt crisis and the officers
+    // (core/fiscal.ts). A term that ends early is a loss and has no election to measure
+    const endedEarly: string[] = [];
     for (const government of governments()) {
       const run = play(government);
+      if (!run.at83) {
+        expect(government.kind, government.name).toBe('careless');
+        expect(run.final.flags.term_ending, government.name).toBeDefined();
+        endedEarly.push(government.name);
+        continue;
+      }
       // every government plays to the vote with Lara on the ballot, and none asks the harness for something the game refuses
       expect(run.warnings, government.name).toEqual([]);
       expect(run.at83, government.name).toBeDefined();
@@ -110,7 +120,7 @@ describe('Election fairness across the 25 governments', () => {
     const played = rows.filter(row => row.played !== undefined);
     const coherent = rows.filter(row => row.kind === 'coherent'), careless = rows.filter(row => row.kind === 'careless');
     const coherentWins = coherent.filter(row => row.result.winner === 'lara').length;
-    const carelessLosses = careless.filter(row => row.result.winner !== 'lara').length;
+    const carelessLosses = careless.filter(row => row.result.winner !== 'lara').length + endedEarly.length;
     const runoffWins = rows.filter(row => row.result.runoff && row.result.winner === 'lara').map(row => row.result.laraShare);
     const campaign = played.filter(row => row.campaignDecides).length;
     const flips = Object.fromEntries([...CAPPED, ...WHOLE].map(key => [key, played.filter(row => row.flips[key]).length]));
@@ -123,9 +133,10 @@ describe('Election fairness across the 25 governments', () => {
         + ` the 8.1 read agrees with the state leader in ${read.agree}/${read.states} states (${pct(read.agree / read.states)}), ${read.decidedRight}/${read.decided} of the states it called`);
     }
 
-    expect(played).toHaveLength(25);
+    expect(endedEarly).toEqual(['G17 borrow-and-spend incoherent']);
+    expect(played).toHaveLength(25 - endedEarly.length);
     expect(coherent).toHaveLength(17);
-    expect(careless).toHaveLength(9);
+    expect(careless).toHaveLength(9 - endedEarly.length);
     expect(coherentWins).toBeGreaterThanOrEqual(14);
     expect(carelessLosses).toBeGreaterThanOrEqual(6);
     // tension: no runoff Lara wins is a walkover

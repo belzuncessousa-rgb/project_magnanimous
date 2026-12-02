@@ -71,6 +71,22 @@ export function bondRate(state: GameState): number {
   return B.worst - (B.worst - B.best) * trust;
 }
 
+/** Payments are suspended (the Treasury sitting of 5.1, or the answer to a debt crisis): interest stops, the Fund
+ *  closes, the Federation cuts the preference, output takes one shock and living conditions fall everywhere. The debt
+ *  meter carries it for the rest of the term (TUNING.debt.meter.suspended). Once. */
+export function suspendPayments(state: GameState): void {
+  const f = state.flags, D = CHAPTER_FIVE_TUNING.debt;
+  if (f.debt_default) return;
+  f.debt_default = true;
+  f.no_more_fund = true;
+  delete f.fund_conditions;
+  state.nation.amortization = 0;
+  if (Number(f.debt_policy) === 1) f.debt_policy = 3;
+  shock(state, D.suspend.shock);
+  applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: D.suspend.col, rv: true });
+  cutTradePreference(state);
+}
+
 /** `term-debt-second` has been played: apply the way to owe that was chosen (`debt_second`), once. */
 function applyDebtSecond(state: GameState): void {
   const f = state.flags, D = CHAPTER_FIVE_TUNING.debt;
@@ -112,14 +128,7 @@ function applyDebtSecond(state: GameState): void {
       cutTradePreference(state);
       break;
     case 'suspend':
-      f.debt_default = true;
-      f.no_more_fund = true;
-      delete f.fund_conditions;
-      state.nation.amortization = 0;
-      if (Number(f.debt_policy) === 1) f.debt_policy = 3;
-      shock(state, D.suspend.shock);
-      applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: D.suspend.col, rv: true });
-      cutTradePreference(state);
+      suspendPayments(state);
       break;
     case 'rollover':
       // the Fund's list of companies comes due unless the terms were eased (2.1) or bargained with Pryce (4.2)
