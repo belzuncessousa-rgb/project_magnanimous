@@ -4,14 +4,15 @@
 // Measured, as fractions of each threshold (peak over the term):
 //   attentive middle       cartels' order 0.10, brain drain 0.79, Tarev border 0.20, delegation 0.00; no crisis
 //   ignore everything      cartels' order 1.67 (fires 5.1), brain drain 1.54 (fires 7.3), Tarev border 1.54 (over from
-//                          6.3; it never gets its turn: five late crises come first), delegation 0.31
+//                          6.3; it never gets its turn: five late crises come first), delegation 1.0 or more
 //   the river never visited, everything else attended to: the Tarev border closes at 6.3, warned at 5.3 and 6.1
 //   open war, the army upriver: fires 5.1, won at the start of 7.1 (four war turns on this route), and the
 //                          border closes during it (6.2) unless a joint patrol was agreed; with police and courts the
 //                          war is won only at 8.3
-// Not reachable by neglect: the delegation. Its terms are a reduced budget, an open strike, the impasse and hostile
-// benches; a government that ignores everything keeps an unchanged ceiling and friendly benches and holds one term of
-// the three it takes. A hostile term does reach it (random walk, seed 210). Reported to the author, not retuned.
+// The delegation (revision, December 2026): the crises a term has met count toward it (`crises_met`: three or more
+// 0.25, five or more another 0.2), so the government that ignores everything reaches the Senate's line late in the
+// term; before, its terms were only a reduced budget, an open strike, the impasse and hostile benches, and neglect
+// held one of the three it takes (0.31 of the line). A hostile term reaches it sooner (random walk, seed 210).
 import { describe, expect, it } from 'vitest';
 import { attentiveMiddle, crisisLog, ignoreEverything, type CrisisLog } from './crisis-log';
 import { content } from './harness';
@@ -36,8 +37,10 @@ describe('Crisis thresholds on whole terms', () => {
     expect(peak(attentive, 'legitimacy')).toBe(0);
     for (const id of ['cartel_dominance', 'brain_drain', 'tarev_border']) expect(peak(ignored, id), id).toBeGreaterThanOrEqual(1);
     expect(ignored.met.map(m => m.id)).toEqual(expect.arrayContaining(['cartel_dominance', 'brain_drain']));
-    // the delegation is earned by hostility, not by neglect (see the header)
-    expect(peak(ignored, 'legitimacy')).toBeLessThan(1);
+    // the delegation: since the revision of December 2026 the crises a term has met count toward it (`crises_met`),
+    // so the government that ignores everything reaches the Senate's line late in the term; an attentive one stays at 0
+    expect(peak(ignored, 'legitimacy')).toBeGreaterThanOrEqual(1);
+    expect(Number(ignored.trace.game.state.flags.crises_met)).toBeGreaterThanOrEqual(5);
   }, 120_000);
 
   it('the river left to itself closes the Tarev border, warned first, on an otherwise attentive term', () => {

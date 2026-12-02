@@ -182,7 +182,7 @@ async function run(routeName, options) {
   async function playScene(id) {
     const vn = q('.vn');
     const marker = q(`.marker[data-scene="${id}"]`);
-    const rec = { at: S.at, id, title: game.scene(id)?.meta.title, blocks: 0, choices: 0, maxOptions: 0, hubVisits: 0, picked: [] };
+    let rec = { at: S.at, id, title: game.scene(id)?.meta.title, blocks: 0, choices: 0, maxOptions: 0, hubVisits: 0, picked: [] };
     S.scenes.push(rec);
     if (marker) marker.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     else {
@@ -192,13 +192,29 @@ async function run(routeName, options) {
       else { issue('map', 'scene has no marker on the map', id); void app.playScene(id); }
     }
     await until(() => app.busy, 3000, `scene ${id} to open`);
-    const prefs = picks[id] ?? [];
-    const repeats = new Map();
-    const seenLists = new Map();
+    let prefs = picks[id] ?? [];
+    let repeats = new Map();
+    let seenLists = new Map();
     let staged = null;
     let counted = 0;
-    for (let step = 0; step < 20000; step++) {
+    const played = [id];
+    const close = r => {
+      if (r.blocks > 60) issue('length', 'scene over 60 blocks on this route', `${r.id} (${r.blocks})`);
+      if (r.hubVisits > 6) issue('length', 'the same list shown more than six times', `${r.id} (${r.hubVisits})`);
+    };
+    for (let step = 0; step < 40000; step++) {
       if (!app.busy || q('.np-return') || q('.title-screen')) break;
+      if (app.playing && app.playing !== id) {
+        // the meeting goes on with a scene that follows this one: no return to the map
+        close(rec);
+        id = app.playing;
+        played.push(id);
+        rec = { at: S.at, id, title: game.scene(id)?.meta.title, blocks: 0, choices: 0, maxOptions: 0, hubVisits: 0, picked: [], after: played[0] };
+        S.scenes.push(rec);
+        prefs = picks[id] ?? []; repeats = new Map(); seenLists = new Map(); staged = null; counted = 0;
+        await sleep(3);
+        continue;
+      }
       if (await handleScreen(id)) continue;
       if (vn.hidden) { await sleep(3); continue; }
       const room = vn.dataset.room ?? '';
@@ -259,8 +275,8 @@ async function run(routeName, options) {
     }
     await until(() => !app.busy || q('.np-return') || q('.title-screen'), 8000, `scene ${id} to close`);
     await sleep(2);
-    if (rec.blocks > 60) issue('length', 'scene over 60 blocks on this route', `${id} (${rec.blocks})`);
-    if (rec.hubVisits > 6) issue('length', 'the same list shown more than six times', `${id} (${rec.hubVisits})`);
+    close(rec);
+    return played;
   }
 
   for (let turn = 0; turn < 30 && !game.state.ended; turn++) {
@@ -280,8 +296,8 @@ async function run(routeName, options) {
         ?? optional[0];
       if (!next) { turnRec.left = available.map(s => s.id); break; }
       if (q('.title-screen')) break;
-      await playScene(next.id);
-      turnRec.played.push(next.id);
+      const meeting = await playScene(next.id);
+      turnRec.played.push(meeting.join(' + '));
       // a turn's closing scene ends the turn by itself: the edition opens without the button
       await sleep(30);
       const edition = q('.np-return');

@@ -10,6 +10,7 @@ background: president-office
 portraits: [salgado]
 chapter: 2
 turn: 3
+follows: term-first-allocation   # merged by meeting (revision, December 2026): the ministers whose totals were signed come in after the green case, one after another
 ---
 
 ⚙️ Salgado after the first signature. Two things in one sitting: the envelope of 1.2, then her instructions. Salgado has a conscience and a department; she does what she was asked and writes down the date. Earlier decision answered for: the custody of the envelope (`avros_envelope`). "Until the budget has passed" comes due now: the budget has passed and she has brought it. An envelope the President took is entered in her register, and she says so. The scene therefore plays for a government with no new room at Justice too, when an envelope is owed an answer (`when`). Who answers for the envelope here: Avros in the crisis (`p3-crisis-avros`), Salgado herself if her department reaches her own minister (`institution-salgado-own-file`, planned, 6.1), the committee at 7.3 (`term-case`: a sealed or taken envelope is an exhibit). Course: opening it now is a line held; keeping it sealed again is a rule bent, and the voice follows it.

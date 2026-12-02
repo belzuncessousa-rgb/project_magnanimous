@@ -8,7 +8,7 @@ const water = { referred: /send their confirmation to the public counter/i, copy
 
 function mognagna(r: keyof typeof route, t: keyof typeof title, w: keyof typeof water, extra: Route = {}): Route {
   return {
-    first: ['term-regional-water', 'region-mognagna-route', 'region-mognagna-land-register', 'region-mognagna-title-report', 'region-mognagna-route-notice', 'term-campaign-mognagna'],
+    first: ['term-regional-water', 'region-mognagna-route', 'region-mognagna-land-register', 'region-mognagna-title-report', 'term-campaign-mognagna'],
     ...extra,
     picks: {
       'term-pec-draft': r === 'state' ? [/keep the current distribution/i, /take up local powers/i, /let states administer/i, /file this draft/i] : [],

@@ -8,6 +8,7 @@ when: "chapter >= 5 && flag.mandate_open.defense && (flag.midterm_budget_signed 
 background: president-office
 portraits: [voss, cazal]
 defense_office: true
+follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting (revision, December 2026): the ministers whose totals were raised come in after the green case, one after another
 ---
 
 ⚙️ The barracks warning, hosted (armed-forces dossier, review repair 2; merged plan 6.2). When the one barracks meter stands at its warning step while this sitting is held in chapter 6 or 7, the minister gives the warning here, in his own office, and General Cazal is waiting in it. Otherwise the sitting is the ordinary one and `term-barracks-warning` comes on its own from 6.3. Either host writes `barracks_warned`; the coup cannot come before the turn after. The designer notes of `term-barracks-warning` apply to this section word for word (what Voss and Cazal want, which earlier decisions they count, which later scene reads the answer); keep the two texts in step. One difference of form: the 6.0 of the concession is written here as a hidden-when-unaffordable option with a negative gain, not as a `[cost: ]`, because in the ministers' sittings the only charge an option may carry is the programme start cost the engine adds (tests/routes/budget-rules.test.ts).

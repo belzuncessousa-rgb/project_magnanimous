@@ -35,6 +35,8 @@ export class App {
   private targeting: FreeAction | null = null;
   private latestEdition: Edition | null = null;
   private busy = false;
+  /** the scene on screen, for tools that drive the app (tools/app-walk) */
+  playing: string | null = null;
   private hasTutorial = false;
   private card = h('div', { class: 'readable-card paper', hidden: true });
   private tip = h('div', { class: 'ui-tip', id: 'ui-tip', role: 'tooltip', hidden: true });
@@ -581,23 +583,33 @@ export class App {
     this.layer.classList.add('hidden-ui');
     let closingDone = false;
     try {
-      if (id === 'term-first-allocation' && !g.state.flags.budget_deferred) {
-        // the first green case opens straight onto its pages. It plays as a scene when the ceiling vote was deferred
-        // (Fontes says which authority the pages carry), and the final allocation always does: Fontes has things to
-        // say before the reserve (what a reserve leaves untouched, what was kept at the mid-term review)
-        await showTermBudget(this.root, g, 'budget-sign');
-        g.completeScene(id);
-      } else {
-        // One scene at a time. A scene jump unlocks the next marker on the map.
-        const runner = g.startScene(id, { showLocked: this.devShowLocked() });
-        const next = await this.vn.play(runner, sc.meta.title);
-        if (g.turnDef()?.closing === id) closingDone = true;
-        g.completeScene(id, next);
-        for (const warning of runner.warnings) console.warn(`[scene ${id}]`, warning);
-        await this.vn.close();
+      // One meeting at a time: the scene, then every scene that belongs to the same meeting (front matter `follows`),
+      // without going back to the map in between. A scene jump unlocks the next marker on the map.
+      const held: string[] = [];
+      for (let current: string | undefined = id; current; current = g.followUp(held)?.id) {
+        held.push(current);
+        this.playing = current;
+        if (current === 'term-first-allocation' && !g.state.flags.budget_deferred) {
+          // the first green case opens straight onto its pages. It plays as a scene when the ceiling vote was deferred
+          // (Fontes says which authority the pages carry), and the final allocation always does: Fontes has things to
+          // say before the reserve (what a reserve leaves untouched, what was kept at the mid-term review)
+          await showTermBudget(this.root, g, 'budget-sign');
+          g.completeScene(current);
+        } else {
+          const runner = g.startScene(current, { showLocked: this.devShowLocked() });
+          // the last button says whether the meeting goes on: any scene written to follow this one may still open
+          const more = this.content.scenes.some((other) => g.hostsOf(other).some((host) => held.includes(host)) && !g.state.completedScenes.includes(other.id));
+          const next = await this.vn.play(runner, g.scene(current)!.meta.title, more ? 'Continue' : 'Return to the map');
+          if (g.turnDef()?.closing === current) closingDone = true;
+          g.completeScene(current, next);
+          for (const warning of runner.warnings) console.warn(`[scene ${current}]`, warning);
+        }
+        if (g.state.ended) break;
       }
+      if (!this.vn.el.hidden) await this.vn.close();
     } finally {
       this.setHighlight([]);
+      this.playing = null;
       this.busy = false;
       this.layer.classList.remove('hidden-ui');
       saveGame(g.state);

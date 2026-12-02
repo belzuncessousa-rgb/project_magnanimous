@@ -789,7 +789,7 @@
     "threshold": 0.65,
     "when": "chapter == 6 || chapter == 7 || (chapter == 5 && turn == 3)",
     "fire_when": "flag.legitimacy_warned && (chapter == 6 || (chapter == 7 && turn <= 2))",
-    "note": "The Senate's delegation (endings dossier NEW 3; draft 2 section B). A failing government is asked to step aside before the campaign; refusing continues the term. Earned, never caused by one choice: the heaviest term weighs 0.3 and no other more than 0.2, so at least three must hold to reach 0.65. Mertens says it alone a turn before (term-senate-warning, offered when the meter reaches the threshold: `legitimacy_warned`); the delegation comes at the next turn end if the count still stands, 7.2 at the latest (no terminal chain starts in chapter 8). Terminal-capable: it outranks the ordinary crises and may fire at the 6.1 turn end.",
+    "note": "The Senate's delegation (endings dossier NEW 3; draft 2 section B). A failing government is asked to step aside before the campaign; refusing continues the term. Earned, never caused by one choice: the heaviest term weighs 0.3 and no other more than 0.2, so at least three must hold to reach 0.65. Mertens says it alone a turn before (term-senate-warning, offered when the meter reaches the threshold: `legitimacy_warned`); the delegation comes at the next turn end if the count still stands, 7.2 at the latest (no terminal chain starts in chapter 8). Terminal-capable: it outranks the ordinary crises and may fire at the 6.1 turn end. Revision, December 2026: the crises the term has already met count (`crises_met`, written by recordStoryCrises): three or more weigh 0.25 and five or more another 0.2, so a government that ignores everything is asked to step aside late in the term, as the author's D6 expects of neglect; one or two crises change nothing.",
     "pressure": [
       {
         "expr": "approval < 36",
@@ -818,6 +818,14 @@
       {
         "expr": "flag.bench_debts == 'broken'",
         "weight": 0.15
+      },
+      {
+        "expr": "flag.crises_met >= 3",
+        "weight": 0.25
+      },
+      {
+        "expr": "flag.crises_met >= 5",
+        "weight": 0.2
       }
     ],
     "terminal": true

@@ -9,6 +9,7 @@ background: president-office
 portraits: []
 chapter: 5
 turn: 1
+follows: region-ibicui-port-gate   # merged by meeting (revision, December 2026): the new rota is read at the port table when both fall in the same turn
 ---
 
 ## opening

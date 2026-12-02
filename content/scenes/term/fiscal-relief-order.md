@@ -9,6 +9,7 @@ background: president-office
 portraits: [dara]
 chapter: 4
 turn: 3
+follows: fiscal-accounts   # merged by meeting (revision, December 2026): the districts still waiting are the last page of the accounts sitting
 ---
 
 ## opening

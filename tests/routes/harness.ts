@@ -56,6 +56,8 @@ export interface Step {
   choices: string[];
   changes: string[];
   heard: string[];
+  /** played inside the meeting opened by this scene (front matter `follows`): no stop of its own */
+  after?: string;
 }
 
 export interface Trace {
@@ -224,10 +226,16 @@ export function runRoute(route: Route): Trace {
         ?? available.find(scene => game.isRequired(scene))
         ?? optional[0];
       if (!next) break;
-      const before = snapshot(game);
-      const heard: string[] = [];
-      const choices = playScene(game, next.id, route, picks, warnings, heard);
-      steps.push({ at, scene: next.id, choices, changes: diff(before, snapshot(game), route), heard });
+      // the scene, then every scene of the same meeting (front matter `follows`), as the app plays them
+      const held: string[] = [];
+      const follow = () => game.availableScenes().find(sc => !held.includes(sc.id) && !game.isLocked(sc) && !matches(route.skip, sc.id) && game.hostsOf(sc).some(host => held.includes(host)))?.id;
+      for (let current: string | undefined = next.id; current && !game.state.ended; current = follow()) {
+        const before = snapshot(game);
+        const heard: string[] = [];
+        const choices = playScene(game, current, route, picks, warnings, heard);
+        steps.push({ at, scene: current, choices, changes: diff(before, snapshot(game), route), heard, ...(held.length ? { after: held[0] } : {}) });
+        held.push(current);
+      }
     }
     if (game.state.ended) break;
     const before = snapshot(game);

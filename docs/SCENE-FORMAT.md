@@ -180,3 +180,16 @@ so the choice's prose and reactions stay consistent. The engine keeps `debt_poli
 ### Money units (round 4)
 `FC` in `[cost: …]`, `[gain: …]`, `fc_per_turn` and `whip_costs` is money in **billions** and may have decimals
 (`[cost: 12.5 FC]`). 1 old FC ≈ 10 bn.
+
+### Meetings (`follows`, revision of December 2026)
+Front matter `follows: <scene id>` (or a list `[a, b]`) says a scene belongs to another scene's meeting: the same people,
+the same room, the same point in the story, whatever the topic. While the meeting it names is open in the same turn the
+scene has no marker of its own; it plays straight after that scene, without a return to the map (the last button of the
+first scene reads "Continue"). It keeps its own id, title, cast, background, `when` and flags, and `done.<id>` works
+as before. When the meeting is not on the calendar that turn (another route, an earlier turn) the scene stands alone.
+A required scene is never hidden behind an optional meeting. Several scenes may follow one meeting; they play in
+calendar order, and a scene may follow a scene that itself follows another.
+Use it to merge by meeting instead of adding a stop: the Treasury sitting of 5.1 is `term-debt-second`, then
+`term-midterm-allocation`, `fiscal-revised-estimate` and the ministers whose totals were raised.
+The harness (tests/routes/harness.ts) and the app (src/ui/app.ts) both play meetings this way; a test that walks
+`availableScenes()` by itself simply finds the follower on the map once the meeting is over.

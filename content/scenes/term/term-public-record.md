@@ -11,6 +11,7 @@ background: president-office
 portraits: [livia]
 chapter: 8
 turn: 1
+follows: term-nomination   # merged by meeting (revision, December 2026): Livia reads the public record as soon as the papers are filed
 ---
 
 ## opening

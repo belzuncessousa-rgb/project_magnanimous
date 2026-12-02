@@ -9,7 +9,10 @@
 // The list at 8.1 (`term-nomination`, beats `list-<ministry>`) writes `cabinet.<ministry>` = sitting / independent /
 // a party id. When the list closes, every chair Lara did not settle is given "as promised": each party, in the order
 // its support was secured, takes its first choice if the chair is free, otherwise its fallback, otherwise nothing.
-// That default is deliberately not optimal: later claimants fall back or lose.
+// That default is deliberately not optimal: later claimants fall back or lose. The party of her own ticket comes last
+// (kept at the revision of December 2026, after trying it first): it cannot leave the ticket, so it is the one that
+// can wait. Served first, a list closed without a word would break an ally's promise outright (the OPP's list, the
+// Front's pact) where today it costs her own party one point.
 //
 // The outcome per party is `cabinet_deal.<party>` = first / second / none. A fallback costs one point of the party's
 // opinion. Nothing at all withdraws its support through flags the election already reads (no election term is added):

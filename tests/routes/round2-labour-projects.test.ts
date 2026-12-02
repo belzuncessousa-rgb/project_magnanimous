@@ -101,9 +101,9 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
     }
   });
 
-  it('B49: the crews of the drought come back at 7.2 and at the Tapira stop', () => {
-    const paid = gameAt(7, 2, { planting_report: 'followup', tapira_bailout: 'crews_first' });
-    expect(said(play(paid, 'region-tapira-planting-estimate'), /crews were paid on the Friday/i)).toBe(true);
+  it('B49: the crews of the drought come back at the chairs (Vando) and at the Tapira stop', () => {
+    const paid = gameAt(8, 2, { campaign_active: true, tapira_bailout: 'crews_first' });
+    expect(said(play(paid, 'term-campaign-tapira'), /paid the crews before the growers/i)).toBe(true);
     const stop = gameAt(8, 2, { campaign_active: true, tapira_bailout: 'plain' });
     expect(said(play(stop, 'term-campaign-tapira'), /back pay was not in it/i)).toBe(true);
     const silent = gameAt(8, 2, { campaign_active: true });

@@ -38,7 +38,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Alexander Fontes:** "After what we told the Fund in February, nobody abroad lends against these models at an ordinary rate. Whatever you choose, assume it is paid from here."
 
-> `[if: !(flag.initiative.higher_ed && (flag.strawberry_research || flag.strawberry_trade_review || flag.tech_partner || flag.veldmoor_exchange == 'accepted')) && flag.project1_awarded != 2 && flag.project3_awarded != 2]` **Tobias Marne:** "There is no model for the technology hub. It needs graduates and a partner to place them with, and we have not built either. I would rather say so than show you an empty building."
+> `[if: !(flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')) && flag.project1_awarded != 2 && flag.project3_awarded != 2]` **Tobias Marne:** "There is no model for the technology hub. It needs graduates and a partner to place them with, and we have not built either. I would rather say so than show you an empty building."
 
 → room
 
@@ -49,7 +49,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 1. **"Tobias, the mine first."** `[once]` `[show if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` `→ room`
    ↳ > **Tobias Marne:** "Tauá, in the upper Ibira. The ore is there and the world wants it. The road is the cartels' road, and the hills belong to people who have not been asked."
    ↳ > **Alexander Fontes:** "65.0 as a state company. It is the one model on this table that pays the Treasury back."
-2. **"And the hub?"** `[once]` `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.strawberry_trade_review || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `→ room`
+2. **"And the hub?"** `[once]` `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `→ room`
    ↳ > **Helena Kaval:** "A campus wing in Atiaiaba, laboratories, and placements for every graduate. Today Veldra and Moreya take our best the month they finish. This is the only thing on the table that gives them a reason to stay."
    ↳ > **Alexander Fontes:** "50.0 as a state company. It earns little. Minister Kaval will tell you that is not the point."
 3. **"The water system."** `[once]` `[show if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` `→ room`
@@ -66,7 +66,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
    ↳ > **Alexander Fontes:** "36.0 as a state company. The cheapest. It earns almost nothing and nobody who lives there will care."
 7. **"Develop the rare earths in Ibira."** `[show if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` `[flag: great_project2 = 1]` `→ finance`
    ↳ > **Tobias Marne:** "The survey can tell us where the work could begin. It can’t tell us what the communities will agree to."
-8. **"Open a technology and university hub."** `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.strawberry_trade_review || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `[flag: great_project2 = 2]` `→ hub-partner`
+8. **"Open a technology and university hub."** `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `[flag: great_project2 = 2]` `→ hub-partner`
    ↳ > **Tobias Marne:** "The host can take the first intake if the industry placements are confirmed."
 9. **"Expand the Mognagna water system."** `[show if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` `[flag: great_project2 = 3]` `→ finance`
    ↳ > **Tobias Marne:** "The first works would reach only part of the area. The current relief deliveries have to continue."

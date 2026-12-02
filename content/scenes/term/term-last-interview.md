@@ -8,6 +8,7 @@ turn: 2
 required: false
 when: "flag.retired || flag.withdrawn || (flag.campaign_active && !flag.campaign_stopped)"
 background: president-office
+follows: term-final-address   # merged by meeting (revision, December 2026): the interview is given on the way out of the hall
 ---
 
 ## opening

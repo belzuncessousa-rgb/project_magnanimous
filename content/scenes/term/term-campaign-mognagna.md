@@ -32,8 +32,6 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.mognagna_route == 'state']` **Resident:** "The municipality took our form. The state office is on the delivery sheet now. Which number do I call if the truck misses us?"
 
-> `[if: flag.mognagna_booking_record == 'access_restored']` **Market stallholder:** "The boat queue moved to the new gate. We could use the public path all market day."
-
 > `[if: flag.mognagna_title_water == 'served']` **Resident:** "The dispatcher put our registered address on the list. We collected water on Thursday."
 
 > `[if: flag.mognagna_title_water == 'waiting']` **Resident:** "The district took the papers for our plot. We still need a date on the delivery list."

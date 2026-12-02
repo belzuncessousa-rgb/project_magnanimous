@@ -338,6 +338,7 @@ describe('Chapter 5: the calendar', () => {
     expect(game.forcedScene()?.id).toBe('term-midterm-allocation');
     expect(game.canEndTurn()).toBe(false);
     play(game, 'term-midterm-allocation');
+    play(game, 'fiscal-revised-estimate');
     expect(game.canEndTurn()).toBe(true);
     expect(game.state.flags.debt_second).toBe('hold');
     expect(game.state.flags.midterm_budget_reserved).toBe(true);

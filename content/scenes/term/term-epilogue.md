@@ -12,6 +12,7 @@ background: president-office
 portraits: [livia, mertens, salgado, amanda]
 chapter: 8
 turn: 3
+follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting (revision, December 2026): election night runs into the epilogue
 ---
 
 ## opening
@@ -264,8 +265,6 @@ turn: 3
 
 > `[if: flag.fiscal_payment_instruction == 'senate_estimate' && (!flag.fiscal_reimbursement || flag.fiscal_reimbursement == 'outstanding')]` **Alexander Fontes:** "The depots' receipts are verified. The districts still need payment authority and a date."
 
-> `[if: flag.arenza_customs_operating]` **Celeste Aroun:** "Both customs offices have begun publishing the waiting times. The next office has the reporting calendar and the contact for corrections."
-
 > `[if: flag.arenza_charter_in_force]` **Celeste Aroun:** "The charter instruments were exchanged. The council's next meeting and the decisions it can take are in the embassy's file."
 
 > `[if: flag.vassel_member]` **Celeste Aroun:** "Vassel deposited its instrument. The operator added the two evening calls to the joint timetable. Changes to those calls need Vassel's consent."
@@ -273,12 +272,6 @@ turn: 3
 > `[if: flag.arenza_charter_exchange_due && !flag.arenza_charter_in_force]` **Celeste Aroun:** "Our instrument is registered with the embassy. The exchange remains on its calendar."
 
 > `[if: flag.vassel_accession_due && !flag.vassel_member]` **Celeste Aroun:** "The council has both members' consents. Vassel's accession still waits for its instrument."
-
-> `[if: flag.mognagna_coast == 'lease_operating']` **Amanda Troes:** "The coastal lease file has the public boundary, the first sailings, and the date of the land office's next review."
-
-> `[if: flag.mognagna_booking_record == 'access_notice']` **Amanda Troes:** "The land office sent the notice on the blocked path. The next inspector has the queue plan and the date to check that the path is clear."
-
-> `[if: flag.mognagna_booking_record == 'access_restored']` **Amanda Troes:** "At reinspection the public path was clear and the queue was at the operator's gate. The land office filed the photographs with the review."
 
 > `[if: flag.mognagna_title_resolution == 'heard']` **Amanda Troes:** "The crossing boundary was corrected. The registry has sent out the review dates. The proposed sale still has its own file."
 
@@ -294,17 +287,11 @@ turn: 3
 
 > `[if: flag.mognagna_title_water == 'referred' || flag.mognagna_title_water == 'waiting']` **Amanda Troes:** "The district received the parcel confirmation. The household is still waiting for its first collection date."
 
-> `[if: flag.ibira_tourism_record == 'route_paused']` **Amanda Troes:** "Ibira sent the restricted map and the review date. The conservation office still has to decide when that section can reopen."
-
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
 
 > `[if: flag.archive_military_registers_open]` **Amanda Troes:** "The registrar has the reading-room schedule for the two public registers. The acting Defense Minister has Voss's handover papers. Family replies still go through the registry."
 
 > `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."
-
-> `[if: flag.amanda_diary_result == 'meeting']` **Amanda Troes:** "The district clerks have a date to check on each request. I put the same contacts and dates in our copy."
-
-> `[if: flag.amanda_diary_result == 'referral']` **Amanda Troes:** "The clerks have their contacts. The new diary still needs a meeting date for the ones who asked to come in."
 
 > `[if: flag.livia_handoff_release == 'president' && flag.public_record == 'handover']` **Amanda Troes:** "The signed replies are in the file. The incoming office still has to give the release its approval."
 

@@ -9,6 +9,7 @@ background: president-office
 portraits: []
 chapter: 5
 turn: 2
+follows: region-mognagna-route   # merged by meeting (revision, December 2026): one water visit to Mognagna: the delivery route, then the families who ask to move
 ---
 
 ## opening

@@ -8,7 +8,8 @@ when: "flag.mognagna_relocation == 'offered' || flag.mognagna_relocation == 'wat
 background: president-office
 portraits: []
 chapter: 6
-turn: 2
+turn: 3
+follows: region-mognagna-land-register   # merged by meeting (revision, December 2026): the arrivals list is read at the land register sitting, with Porper (it was a stop of its own at 6.2)
 ---
 
 ## opening

@@ -10,6 +10,7 @@ background: president-office
 portraits: []
 chapter: 2
 turn: 3
+follows: term-first-allocation   # merged by meeting (revision, December 2026): the ministers whose totals were signed come in after the green case, one after another
 ---
 
 ## opening

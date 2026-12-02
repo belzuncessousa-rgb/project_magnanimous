@@ -24,10 +24,6 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 > `[if: flag.ibira_consent_breach]` **Iracema Tuyú:** "You asked what we agreed. Two councils agreed to nothing, and the yard was signed over them. I have come to say that in a room where it is written down."
 
-> `[if: flag.ibira_visitor_trips_confirmed]` **Guide:** "The tourist boat stopped at the town landing. The fishing landing and the protected crossing stayed off the route."
-
-> `[if: flag.ibira_tourism_record == 'route_paused']` **Guide:** "We've sent people the review date for the widened section. The families who booked for that walk can ask the guide office for the updated map."
-
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
 > `[if: flag.rt_status == 'dismantled']` **Resident:** "The district office on the river opened again in the spring. There is a clerk in it. She is from here."

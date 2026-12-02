@@ -9,6 +9,7 @@ portraits: [fontes]
 chapter: 6
 turn: 1
 when: "done.term-debt && !flag.debt_default"
+follows: term-final-forecast   # merged by meeting (revision, December 2026): Fontes brings the creditor's date with the final forecast
 ---
 
 ⚙️ The payment date (great-powers-debt dossier; merged plan 6.1, draft 2 C and D). What was borrowed comes due, in Fontes's hands. The scene reads the second debt decision of 5.1 and offers none of it again: the domestic bonds (`debt_bonds`) are a line Fontes reads, never an option here; a new main creditor (`debt_creditor` = zharan / federation) sends the notice in place of the Fund; after a repudiation the Fund's column is empty (`debt_repudiated`); after a default this scene does not play. A principal payment set here comes out of what the final green case can add: the engine debits the allocation room from 6.2 (`allocationRoom`, the paydown debit), and Fontes says so before the option. Tone: Fontes guarding the Treasury, exact, a little pleased when the ledger is clean. Who answers later: the Fund's reply or the ratings review at 6.2 (`fiscal-bank-reply`), the final allocation, the creditor's visit at 7.1.

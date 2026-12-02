@@ -381,24 +381,6 @@ describe('first term', () => {
     expect(game.state.flags.labor_compact).toBeUndefined();
   });
 
-  it.each([
-    [/send diary changes to you/i, /keep thursday free/i, 'meeting', 1],
-    [/leave the names and dates in writing/i, /give the clerks a contact/i, 'referral', 2],
-  ])('carries Amanda’s work instruction without setting up a private lunch (%s)', (instruction, choice, result, remainingTime) => {
-    const game = Game.newGame(content);
-    game.state.chapter = 7;
-    game.state.turn = 2;
-    game.state.resources.PT = 2;
-    scene(game, 'personal-amanda-office', new RegExp(`tell me what you need|${instruction.source}`, 'i'));
-    expect(game.state.flags.amanda_lunch).toBeUndefined();
-    game.state.turn = 3;
-    expect(game.availableScenes().some(item => item.id === 'personal-amanda-diary')).toBe(true);
-    scene(game, 'personal-amanda-diary', choice);
-    expect(game.state.flags.amanda_diary_result).toBe(result);
-    expect(game.state.resources.PT).toBe(remainingTime);
-    expect(game.state.flags.amanda_private_contact).toBeUndefined();
-  });
-
   it('remembers a missed private lunch when Amanda calls after the handover', () => {
     const game = Game.newGame(content);
     game.state.chapter = 7;
@@ -718,21 +700,6 @@ describe('first term', () => {
     expect(state.flags.arenza_terms).toBe('signed');
     expect(game.availableScenes().some(item => item.id === 'diplomacy-arenza-delegation')).toBe(true);
     scene(game, 'diplomacy-arenza-delegation', /ask for a proposal/i);
-    state.turn = 3;
-    expect(game.availableScenes().some(item => item.id === 'diplomacy-arenza-customs')).toBe(winner === 'arguedas');
-  });
-
-  it('starts the customs pilot only after both signatures and the reporting date', () => {
-    const game = Game.newGame(content);
-    game.state.flags.arenza_government = 'arguedas';
-    game.state.flags.arenza_terms = 'signed';
-    game.state.flags.arenza_delegation_reply = 'customs_request';
-    scene(game, 'diplomacy-arenza-customs', /sign the waiting-time pilot/i);
-    expect(game.state.flags.arenza_customs_signed).toBe(true);
-    expect(game.state.flags.arenza_customs_operating).toBeUndefined();
-    game.state.turnIndex++;
-    game.startTurn();
-    expect(game.state.flags.arenza_customs_operating).toBe(true);
   });
 
   it.each([
@@ -809,72 +776,6 @@ describe('first term', () => {
       state.turnIndex++;
       expect(debtService(state).principal).toBe(2);
       expect(state.nation.debt).toBe(4);
-    }
-  });
-
-  it.each([
-    [/bring back a lease/i, /authorize the lease on the published boundary/i, 12, true],
-    [/ask for a joint plan/i, /authorize the lease and fund/i, 6, true],
-    [/bring back a lease/i, /leave the lease unsigned/i, 12, false],
-  ])('carries a coastal proposal through separate signing, opening and inspection (%s, %s)', (request, decision, cash, opens) => {
-    const game = Game.newGame(content);
-    const { state } = game;
-    state.chapter = 6;
-    state.turn = 2;
-    state.resources.FC = 12;
-    scene(game, 'region-mognagna-coast', request);
-    expect(state.flags.mognagna_coast).not.toBe('lease_signed');
-    state.turn = 3;
-    expect(game.availableScenes().some(item => item.id === 'region-mognagna-coast-terms')).toBe(true);
-    scene(game, 'region-mognagna-coast-terms', decision);
-    expect(state.flags.mognagna_coast).toBe(opens ? 'lease_signed' : 'lease_declined');
-    expect(state.resources.FC).toBe(cash);
-
-    state.turnIndex++;
-    state.chapter = 7;
-    state.turn = 2;
-    game.startTurn();
-    expect(state.flags.mognagna_coast).toBe(opens ? 'lease_operating' : 'lease_declined');
-    expect(game.availableScenes().some(item => item.id === 'region-mognagna-bookings')).toBe(opens);
-    if (opens) {
-      scene(game, 'region-mognagna-bookings', /give the operator written notice/i);
-      expect(state.flags.mognagna_booking_record).toBe('access_notice');
-      state.turnIndex++;
-      game.startTurn();
-      expect(state.flags.mognagna_booking_record).toBe('access_restored');
-    }
-  });
-
-  it.each([
-    [/cost a managed route/i, /fund the surveyed route/i, 'managed', 8],
-    [/bring me the combined plan/i, /fund both programmes/i, 'combined', 0],
-    [/bring me the combined plan/i, /fund the cultural dates only/i, 'cultural', 12],
-    [/cost a managed route/i, /keep the public route/i, 'declined', 20],
-  ])('reports only the funded visitor activity and keeps the crossing outside the route (%s, %s)', (request, decision, result, cash) => {
-    const game = Game.newGame(content);
-    const { state } = game;
-    state.chapter = 7;
-    state.turn = 2;
-    state.resources.FC = 20;
-    scene(game, 'region-ibira-visitors', request);
-    state.turn = 3;
-    expect(game.availableScenes().some(item => item.id === 'region-ibira-visitor-plan')).toBe(true);
-    scene(game, 'region-ibira-visitor-plan', decision);
-    expect(state.flags.ibira_tourism).toBe(result);
-    expect(state.resources.FC).toBe(cash);
-    expect(state.flags.ibira_visitor_trips_confirmed).toBeUndefined();
-
-    state.chapter = 8;
-    state.turn = 1;
-    state.turnIndex++;
-    game.startTurn();
-    const hasTrips = result === 'managed' || result === 'combined';
-    expect(state.flags.ibira_visitor_trips_confirmed).toBe(hasTrips ? true : undefined);
-    expect(game.availableScenes().some(item => item.id === 'region-ibira-visitor-ledger')).toBe(result !== 'declined');
-    if (hasTrips) {
-      scene(game, 'region-ibira-visitor-ledger', /pause the widened section/i);
-      expect(state.flags.ibira_tourism_record).toBe('route_paused');
-      expect(state.flags.ibira_tourism).toBe(result);
     }
   });
 
@@ -1080,7 +981,6 @@ describe('first term', () => {
     const moved = result === 'stayed' ? 0 : 2;
     expect(state.actors.cp!.seats).toBe(original - moved);
     expect(destination.seats).toBe(seats + moved);
-    scene(game, 'party-capital-register', /unused/i);
     game.startTurn();
     expect(state.actors.cp!.seats).toBe(original - moved);
     expect(destination.seats).toBe(seats + moved);

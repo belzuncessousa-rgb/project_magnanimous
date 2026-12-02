@@ -7,7 +7,8 @@ required: true
 background: president-office
 portraits: [fontes, livia]
 chapter: 5
-turn: 2
+turn: 1
+follows: term-midterm-allocation   # merged by meeting (revision, December 2026): Fontes's revised estimate is the last page of the same Treasury sitting (it was a required stop of its own at 5.2)
 ---
 
 ## opening

@@ -101,7 +101,29 @@ export class Game {
       if (sc.meta.turn !== undefined && sc.meta.turn > s.turn) return false;
       if (sc.meta.chapter === undefined && sc.meta.turn === undefined && sc.meta.kind !== 'crisis' && !sc.meta.when) return false;
     }
-    return test(s, sc.meta.when, { sceneId: sc.id });
+    if (!test(s, sc.meta.when, { sceneId: sc.id })) return false;
+    // part of another scene's meeting (`follows`): no stop of its own on the map while that meeting is still to be held
+    return !this.hostsOf(sc).some((host) => this.hostPending(sc, host));
+  }
+
+  /** The meetings a scene belongs to: front matter `follows: <scene id>` or a list of ids. Such a scene plays straight
+   *  after the meeting it names, with no marker of its own, when both are open in the same turn (merge by meeting:
+   *  the same people at the same point of the story, whatever the topic). When the meeting is not on the calendar it
+   *  stands alone as before. */
+  hostsOf(sc: Scene): string[] {
+    const follows = sc.meta.extra.follows;
+    return Array.isArray(follows) ? follows.map(String) : typeof follows === 'string' ? [follows] : [];
+  }
+
+  /** A required scene is never hidden behind an optional meeting: skipping the meeting must not skip it. */
+  private hostPending(guest: Scene, hostId: string): boolean {
+    const host = this.scene(hostId);
+    return !!host && host.id !== guest.id && (this.isRequired(host) || !this.isRequired(guest)) && this.isAvailable(host);
+  }
+
+  /** What plays next in the meeting just held: the first open scene that follows one of the scenes played in it. */
+  followUp(played: string[]): Scene | undefined {
+    return this.availableScenes().find((sc) => !played.includes(sc.id) && !this.isLocked(sc) && this.hostsOf(sc).some((host) => played.includes(host)));
   }
 
   /** a scene used as `closing` of some turn is never offered as an ordinary scene */

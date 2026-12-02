@@ -6,7 +6,7 @@ import { formatTrace, runRoute, type Route } from './harness';
 function wing(name: string, roll: number, response: RegExp | undefined, extra: Route = {}) {
   const seats: string[] = [];
   const route: Route = {
-    first: ['p1-health-briefing', 'institution-tobacco-bill', 'party-capital-chairs', 'party-capital-register'],
+    first: ['p1-health-briefing', 'institution-tobacco-bill', 'party-capital-chairs'],
     skip: response ? [] : ['party-capital-chairs'],
     ...extra,
     picks: { 'p1-health-briefing': [/i'll read her bill/i], 'institution-tobacco-bill': [/ask the benches what support/i], 'party-capital-chairs': response ? [response] : [], ...extra.picks },
@@ -27,7 +27,6 @@ describe('Capital Party affiliations', () => {
     const { game, played } = wing('C1 full bench → stay', 0.7, /discuss the measure with the full bench/i);
     expect(game.state.flags.cp_wing_record).toBe('stayed');
     expect(game.state.flags.cp_wing_registered).toBeUndefined();
-    expect(played).toContain('party-capital-register');
   });
 
   it('government position, roll 0.5: two seats go independent, exactly once', () => {

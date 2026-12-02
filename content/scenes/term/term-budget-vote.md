@@ -10,6 +10,7 @@ background: president-office
 portraits: [livia, fontes]
 chapter: 2
 turn: 2
+follows: term-budget-bargain   # merged by meeting (revision, December 2026): the bargain and the list at the door are one afternoon in the Senate
 ---
 
 ## opening

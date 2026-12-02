@@ -9,6 +9,7 @@ background: president-office
 portraits: [salgado]
 chapter: 5
 turn: 1
+follows: term-archives   # merged by meeting (revision, December 2026): the search request is filed at the archives sitting
 ---
 
 ## opening

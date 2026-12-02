@@ -162,7 +162,6 @@ export function prepareStoryTurn(state: GameState): void {
     flags.arenza_election_certified ??= storyRoll(state, 'arenza_election') < 0.5 ? 'arguedas' : 'leiva';
     if (state.chapter > 7 || state.turn >= 2) flags.arenza_government = flags.arenza_election_certified;
   }
-  if (flags.arenza_customs_due === state.turnIndex) flags.arenza_customs_operating = true;
   if (flags.arenza_charter_exchange_due === state.turnIndex) flags.arenza_charter_in_force = true;
   if (flags.vassel_accession_due === state.turnIndex) flags.vassel_member = true;
   const tekoku = state.regions.tekoku;
@@ -193,10 +192,6 @@ export function prepareStoryTurn(state: GameState): void {
       flags.tekoku_external_jurisdiction = flags.tekoku_assembly_return;
     }
   }
-  if (flags.mognagna_coast === 'lease_signed' && flags.mognagna_lease_open_due === state.turnIndex) {
-    flags.mognagna_coast = 'lease_operating';
-  }
-  if (flags.mognagna_access_check_due === state.turnIndex) flags.mognagna_booking_record = 'access_restored';
   if (flags.mognagna_title && !flags.mognagna_title_resolution &&
       (flags.mognagna_title_due === state.turnIndex ||
         (flags.mognagna_title_due === undefined && (state.chapter > 7 || (state.chapter === 7 && state.turn >= 3))))) {
@@ -206,7 +201,6 @@ export function prepareStoryTurn(state: GameState): void {
   if (flags.mognagna_title_water_due === state.turnIndex && flags.mognagna_title_water === 'referred') {
     flags.mognagna_title_water = ['municipal', 'state', 'shared'].includes(String(flags.mognagna_route)) ? 'served' : 'waiting';
   }
-  if (flags.ibira_visitor_start_due === state.turnIndex) flags.ibira_visitor_trips_confirmed = true;
   if (state.chapter === 6 && state.turn >= 2 && flags.fiscal_payment_instruction === 'revised_terms_requested') {
     flags.fund_deferral_offer ??= scheduledDebtPrincipal(state);
   }
@@ -280,7 +274,6 @@ export function finishStoryEncounter(state: GameState, id: string): void {
     flags.fund_deferred_principal = flags.fund_deferral_offer ?? 0;
     state.nation.debt = (state.nation.debt ?? 0) + 1;
   }
-  if (id === 'diplomacy-arenza-customs' && flags.arenza_customs_signed) flags.arenza_customs_due = state.turnIndex + 1;
   if (id === 'diplomacy-arenza-charter' && flags.arenza_charter_decision === 'ratified') {
     flags.arenza_charter_exchange_due = state.turnIndex + 1;
   }
@@ -291,18 +284,9 @@ export function finishStoryEncounter(state: GameState, id: string): void {
       (flags.tekoku_status_notice === 'federal_signed' || flags.tekoku_status_notice === 'separation_signed')) {
     flags.tekoku_agreement_due = state.turnIndex + 1;
   }
-  if (id === 'region-mognagna-coast-terms' && flags.mognagna_coast === 'lease_signed') {
-    flags.mognagna_lease_open_due = state.turnIndex + 1;
-  }
-  if (id === 'region-mognagna-bookings' && flags.mognagna_booking_record === 'access_notice') {
-    flags.mognagna_access_check_due = state.turnIndex + 1;
-  }
   if (id === 'region-mognagna-land-register' && flags.mognagna_title) flags.mognagna_title_due = state.turnIndex + 2;
   if (id === 'region-mognagna-title-report' && flags.mognagna_title_water === 'referred') {
     flags.mognagna_title_water_due = state.turnIndex + 1;
-  }
-  if (id === 'region-ibira-visitor-plan' && (flags.ibira_tourism === 'managed' || flags.ibira_tourism === 'combined')) {
-    flags.ibira_visitor_start_due = state.turnIndex + 1;
   }
   if (id === 'institution-tobacco-vote' && flags['vote.tobacco_public_health'] === 'passed') {
     flags.tobacco_commencement = state.turnIndex + (flags.tobacco_draft_action === 'cost_transition' ? 2 : 1);
@@ -312,6 +296,9 @@ export function finishStoryEncounter(state: GameState, id: string): void {
 export function recordStoryCrises(state: GameState, fired: readonly string[]): void {
   // the palace chain: one survival counter (security.ts; the armed-forces dossier owns the rule)
   if (fired.some(id => id.startsWith('palace_incident'))) recordPalaceAttempt(state);
+  // how many crises the term has met: the Senate reads the newspapers (content/crises.json, `legitimacy`)
+  const counted = fired.filter(id => !id.startsWith('palace_incident') && id !== 'legitimacy' && id !== 'civilian_authority');
+  if (counted.length) state.flags.crises_met = Number(state.flags.crises_met ?? 0) + counted.length;
 }
 
 export function withCurrentOfficeholders(scene: Scene, actingChief: boolean, actingDefense: boolean): Scene {

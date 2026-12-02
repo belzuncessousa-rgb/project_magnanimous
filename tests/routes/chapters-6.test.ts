@@ -279,6 +279,9 @@ describe('The barracks meter, the warning and the coup', () => {
   it('the warning is given in the Defense minister\'s last sitting when the meter stands at its step at 6.2', () => {
     const game = gameAt(6, 2, { 'mandate_open.defense': true, midterm_budget_signed: true, jaguars_defunded: true });
     game.state.crisis.civilian_authority = { meter: 5, fired: false, signalled: true, steps: [] };
+    // the ministers' late sittings belong to the green case (`follows`): on the map only once it has been read
+    expect(offered(game, 'term-mandate-defense-late')).toBe(false);
+    game.state.completedScenes.push('term-final-allocation');
     expect(offered(game, 'term-mandate-defense-late')).toBe(true);
     expect(offered(game, 'term-barracks-warning')).toBe(false);
     const sitting = play(game, 'term-mandate-defense-late', [/none of the three/i]);
@@ -795,7 +798,9 @@ describe('6.2: the ratings review, Baal and Kaval', () => {
     curriculum(game);
     expect(game.state.flags.faith_concession).toBe('curriculum');
     expect(game.state.flags['campaign.tapira']).toBe(2);
-    // the gate is widened: the sitting opens for the curriculum alone, with no room for a programme
+    // the gate is widened: the sitting opens for the curriculum alone, with no room for a programme (after the green
+    // case, whose meeting it belongs to)
+    game.state.completedScenes.push('term-final-allocation');
     expect(offered(game, 'term-mandate-education-late')).toBe(true);
     const sitting = play(game, 'term-mandate-education-late', [/the promise stands/i]);
     expect(sitting.beats).toEqual(['curriculum']);

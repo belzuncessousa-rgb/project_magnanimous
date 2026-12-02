@@ -52,8 +52,13 @@ describe('Great Project readers (B42, B44, B45, B46) and the lean state (T20)', 
 
 describe('Education and technology (B21 to B27, T9, T18, N3)', () => {
   it('B21, T9: the school term plays on every route; its cut face writes Kaval\'s letter and offers the promise', () => {
-    const none = gameAt(5, 2, {});
-    expect(none.availableScenes().some(s => s.id === 'institution-school-term')).toBe(true);
+    // a government that funded no Education programme and cut nothing gets the ordinary face and no letter
+    // (revision, December 2026: the letter answers a cut, not an inherited total)
+    const quiet = gameAt(5, 2, {});
+    expect(quiet.availableScenes().some(s => s.id === 'institution-school-term')).toBe(true);
+    expect(play(quiet, 'institution-school-term').beats).toEqual(['opening']);
+    expect(quiet.state.flags.kaval_letter).toBeUndefined();
+    const none = gameAt(5, 2, { 'budget.education': 'cut' });
     const promised = play(none, 'institution-school-term', [/restore a minimum/i]);
     expect(promised.beats).toEqual(['cut']);
     expect(none.state.flags.kaval_letter).toBe('held');

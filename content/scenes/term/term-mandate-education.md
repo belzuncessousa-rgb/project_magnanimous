@@ -10,6 +10,7 @@ background: president-office
 portraits: [kaval]
 chapter: 2
 turn: 3
+follows: term-first-allocation   # merged by meeting (revision, December 2026): the ministers whose totals were signed come in after the green case, one after another
 ---
 
 ⚙️ Kaval takes her instructions after the first signature. Three things in one sitting, in this order: who pays for a school place (once), Veldmoor's twenty places (once, a side question), then the programmes the signed total pays for. Earlier decision answered for: what Lara told the physics class at 1.3. After "my first duty is to the children who never got as far as this room" (`education_floor_first`) Kaval opens with the schools' list and says why. Who answers for the decisions here: the teacher or the researcher in the first results at 3.1 (`term-results`); Martin Works at 3.3 (`p3-strawberry`, where the research partnership needs a programme running); the Academy's envoy at 4.2 (`diplomacy-veldmoor-academy`, planned, which opens warmer or cooler on `veldmoor_exchange`); the student from Mognagna at the school term (`institution-school-term`, 5.2).

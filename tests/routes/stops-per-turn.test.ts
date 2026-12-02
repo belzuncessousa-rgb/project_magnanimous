@@ -18,10 +18,16 @@ it.runIf(process.env.STOPS)('prints the scenes played per turn', () => {
     const req = new Map<string, boolean>();
     const t = runRoute({ ...route, setup: g => { const c = g.completeScene.bind(g); g.completeScene = (id: string, n?: string) => { const sc = g.scene(id); if (sc) req.set(id, g.isRequired(sc)); return c(id, n); }; } });
     const per: Record<string, string[]> = {};
-    for (const s of t.steps) if (s.scene !== '(end of turn)') (per[s.at] ??= []).push(s.scene + (req.get(s.scene) ? '*' : '') + `(${s.choices.length})`);
+    for (const s of t.steps) if (s.scene !== '(end of turn)') {
+      const list = (per[s.at] ??= []);
+      const label = s.scene + (req.get(s.scene) ? '*' : '') + `(${s.choices.length})`;
+      // a scene played inside another scene's meeting is no stop of its own
+      if (s.after && list.length) list[list.length - 1] += ' + ' + label; else list.push(label);
+    }
     all[name] = per;
-    out.push(`## ${name}: ${t.game.state.flags.term_ending} ${t.game.state.flags.election_winner ?? ''}`);
-    for (const [at, list] of Object.entries(per)) out.push(`${at} [${list.length}, req ${list.filter(x => x.includes('*')).length}] ${list.join(' ')}`);
+    const scenes = Object.values(per).reduce((n, list) => n + list.reduce((m, x) => m + x.split(' + ').length, 0), 0);
+    out.push(`## ${name}: ${t.game.state.flags.term_ending} ${t.game.state.flags.election_winner ?? ''}, ${Object.values(per).reduce((n, list) => n + list.length, 0)} stops, ${scenes} scenes, ${t.steps.reduce((n, s) => n + s.choices.length, 0)} choices made`);
+    for (const [at, list] of Object.entries(per)) out.push(`${at} [${list.length} stops, required ${list.filter(x => x.split(' + ')[0]!.includes('*')).length}] ${list.join(' | ')}`);
   }
   writeFileSync(process.env.STOPS!, out.join('\n'));
 });

@@ -10,6 +10,7 @@ background: president-office
 portraits: [fontes]
 chapter: 5
 turn: 1
+follows: term-debt-second   # merged by meeting (revision, December 2026): the Treasury sitting of the mid-term is one meeting: what we owe, then what we fund
 ---
 
 ⚙️ The Treasury sitting of the mid-term, part two: what we fund (merged plan 5.1; part one is `term-debt-second`, played just before with the same minister, so Fontes opens on what was decided there). Required: keeping the balance is the refusal route (`midterm_budget_reserved`, read at 6.2 and by the forecast). Earlier decisions answered for: the Senate's ceiling of 2.2, the benches that sold it (`bench_debt.*`, collected at 6.2 in `party-coalition-calendar`), the Fund's conditions (`fund_conditions`: no department is raised to an expanded total while they run; engine src/game/fund.ts, the same rule at the final allocation), the way to owe chosen a moment ago (`debt_second`).

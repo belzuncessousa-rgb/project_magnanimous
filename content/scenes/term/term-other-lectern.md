@@ -10,6 +10,7 @@ background: president-office
 portraits: [belzens, solano, avros]
 chapter: 8
 turn: 2
+follows: term-final-address   # merged by meeting (revision, December 2026): the rival's reply is heard the same evening as the address
 ---
 
 ⚙️ The rival answers the address (endings dossier NEW 1; draft 2 D "8.2": its own short scene after the address). The campaign office, an hour later. The aide has the radio on. The rival ahead of the other (`record.main_rival`, engine) answers the weakest thing Lara said tonight: Lucas Belzens takes the economy and the accounts, Edvar Solano takes living conditions, the foreign papers and order. If what she said holds up in every sphere he attacks anyway, and then the record contradicts him (`lectern_wrong`, set by his line) and she may correct it. Brisk, adversarial, fair. NEUTRAL SKELETON for both men: what they say is their public line; nothing private is invented.

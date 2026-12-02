@@ -12,6 +12,7 @@ background: president-office
 portraits: []
 chapter: 8
 turn: 3
+follows: term-election   # merged by meeting (revision, December 2026): the second round follows the count without a return to the map
 ---
 
 ## opening
