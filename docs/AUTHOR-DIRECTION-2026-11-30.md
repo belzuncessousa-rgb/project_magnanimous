@@ -47,3 +47,50 @@ What the author decided or asked for during the arc audit and the first engine s
 - **The Senate budget vote.** "We shouldn't stop players from playing": the regular scenario should be able to fund at least half the ministries. Having to swap, and even with an increased budget defunding some to fund others, is possible, but being forced to swap should be the bad outcome of the Senate session, probably when Lara does not compromise or is hardline. The first scale (−3 / 0 / +14 / +24) felt too much either good or bad; worse options and better-spaced good ones were wanted if the added complexity is modest.
 - **Asset sales and who pays for services** are kept: clear mechanics that make clear paths for the economy and give the player more agency over the country they are building.
 - **Arrears** (unpaid bills carried on a ledger) should not be where a coherent government lives.
+
+## Answers to the handoff's open questions (1 December, after the skeleton pass)
+
+The twelve questions are in `docs/story/arcs/_HANDOFF.md`, section 7. The author's answers, and what was done with each:
+
+1. **The truce default** and 2. **Solano and the Front's popularity:** left to Claude. Decided: at the 3.3 security cabinet "keep building the cases" moves the cartel line one step toward the patient line and no further (after an understanding it only withdraws the understanding; the files stay thin). Cooperation with Solano does not lower the National Front's popularity; only an open refusal raises it.
+3. **The Faith and Family Front** (that is the party's name) "usually favours Solano, unless Lara actively allies with them". Built: with no endorsement settled, its pastors read Solano's name unless its opinion of her has been lifted out of the negative; declining its terms at 8.2 always sends it to Solano.
+4. **The Ledger's story** on a "no comment": keep.
+5. **The Capital Party ticket has no price.** She "earned its place" there; she allies with Lucas Belzens and has him as her candidate for Vice President.
+6. **The "old firm" letter is not canon.** To be checked with the specialists before it is replaced.
+7. **Coup survival** at three of six supports stays: "the game should be challenging; if it feels too easy we can think it over".
+8. **Figures invented by writers:** review in the balance pass.
+9. **Ignoring a movement can bring its crisis,** because it is the movement acting on its own to gain power. Built for the National Front (a president who never met Solano reaches the square); the Tabernacle's reach already grows by itself.
+10. **Lucas's and Solano's personal detail:** left as it is for now.
+11. **When Lara runs for the Capital Party, the Popular Movement fields its own candidate,** "probably the second in command in the party": Pelan Avros, or the bench's new leader if he is gone. Three candidates on that route.
+12. **Kaval's compromise:** left to Claude for now. Kept: a voluntary hour outside class time is a middle answer that keeps her, in line with median paths being worth playing.
+
+## Answers to the ten decisions of review round 2 (1 December, evening)
+
+The decisions are D1 to D10 in `docs/story/arcs/_REVIEW-ROUND-2.md`, section 1.
+
+- **D1, the "old firm" letter.** Not canon (said earlier). No further word from the author; the reviewers' recommended replacement is used: an offer that reaches Lara from Pelan Avros through his cousin's company.
+- **D2, the Vice President on the Capital Party ticket.** The OPP "should be kind of pissed": unless its relation with Lara is very good, it turns against her when Lucas Belzens takes the second line. Mertens serves out the term.
+- **D3, withdrawing after filing.** "Maybe that shouldn't even be an option": she decides whether to run before she files. Where a withdrawal exists for a strong story reason (a hearing, a scandal), the field left behind is Lucas and Solano.
+- **D4, the faith arc.** The author recalled the design: RELIG is an axis and must have arcs that move it, and the core is the old institution losing power (the Communion) against the growing, more fervent new faith (the Tabernacle and its party, the Faith and Family Front). That arc is built on this branch (cathedral lunch 3.1, the centre 4.2, the visit 4.3, the donations clause 5.3, the vigil, Baal 6.2, the curriculum, the endorsement 8.2). An alliance with the Faith and Family Front is an act inside that arc, not an opinion level.
+- **D5, the communist path** "should feel good to have achieved". The Vanguard is in no position to deny Lara: it is convinced by what she did (communist measures in the economy and perhaps in social affairs, and ways of empowering communists), and then asks little: one or two important nominations. It is one of her special endings, not available to Lucas or Solano, and gets its own ending.
+- **D6, ignoring everything** "will probably trigger mostly every crisis, because the war doesn't stop because you're ignoring it". This is different from the middle ground: a president who juggles and manages everything skilfully without being dedicated to a cause is not ignoring. A government that ignores everything should have plenty of crises.
+- **D7, submissive to Zharan.** It can usually lose, "but not always, especially if you use Zharan's money to improve people's lives".
+- **D8, the Strait war** is the last escalation with Mondrath. There are no war mechanics in this term, so it happens only at the very end, through the total degradation of the relation, after its escalation crises.
+- **D9, incoherent governments.** No coherence system. A player who only plays the first term may do fine; such a government "will probably have a terrible second term".
+- **D10, Lucas's and Solano's personal beats.** Left entirely to ChatGPT later.
+
+## After the balance pass (2 December)
+
+- **The Vanguard's chairs.** Its end game is a communist coup, so besides Justice, Interior and Labour it demands a security chair: Defense or Intelligence, one of the two. Built: Lara names which (`cv_security`).
+- **Mondrath's ruler is the Archduke.** The scenes already say so; the Mondrath design document on `main` that says "the Duke" is the one to correct.
+- The author gave no opinion on the remaining open questions (Kaval's letter, the Senate's delegation for a government that ignores everything, the rate of an extra Great Project order, spare cash, the hub's gate) because they depend on plots and amounts the author has not yet seen in play. They stay as built and go to the revision session, where they should be shown in the game, in plain words, before being asked again. On extra projects the author's expectation is simply that an extra project gives its main outputs and may have synergies.
+- The author considers the pass done and is starting the revision in a separate session.
+
+## Nominees and the cabinet for the run (2 December)
+
+- **People behind every ask.** Whenever a party asks Lara for a post, she should be able to ask who they have in mind: named people "with personality and stories", so she can ponder whether she wants them in her cabinet for the second term. That holds for every party.
+- **The Vanguard's ask.** A Lara who really governed as the Vanguard's ally is asked for two chairs only: one from Justice, Interior and Labour (a single ministry in the game) and one security chair, Defense or Intelligence. If she did not follow communist policies, it may demand all of them. Its end game is a communist coup, which is why it wants a security chair.
+- **Competent people outside politics.** During the term Lara should meet very competent, unaffiliated people she might want to name anyway for the ministries she considers critical: ideally one for each ministry, each appearing at some point of the story and becoming an option, "in her thoughts at least", when she assembles the final cabinet for the run.
+- **A celebrity for Communications.** A famous non-political person could be given a post such as Communications, at some small cost, raising Lara's popularity during the campaign: "a fun little twist".
+- **Two late faces.** Two more very capable people whom she only gets to meet at an event after the deals are done and the campaign is on. Naming one means betraying one of the parties, with ripples.
+- **The asks must collide.** As first built every party asked for a post nobody else wanted, so Lara could accept everyone. The author expects a collision on nearly every ministry (Defense, for one, is something the National Front would ask for), so that she cannot make a coalition with every party. The parties' coveted ministries in the design documents (`docs/gdd`, party pages and ministry pages) are the source.

@@ -33,6 +33,8 @@ export interface NewsItem {
   /** printed only when explicitly queued with [news: ...] */
   queuedOnly: boolean;
   repeat: boolean;
+  /** news from abroad (front matter `foreign: true`): the ambient layer prints exactly one per turn (tests/routes/ambient.test.ts) */
+  foreign?: boolean;
 }
 
 /** Readables (content/readables.json) and ambient pop-ups (content/popups.json) share this shape. */
@@ -393,6 +395,7 @@ export function parseNewsFile(path: string, src: string): NewsItem[] {
     priority: typeof meta.priority === 'number' ? meta.priority : 0,
     queuedOnly: meta.queued === true || meta.trigger === 'queued',
     repeat: meta.repeat === true,
+    ...(meta.foreign === true ? { foreign: true } : {}),
   };
   const id = meta.id != null ? String(meta.id) : base;
   // several "## Headline" sections = several items sharing the front-matter
@@ -492,6 +495,8 @@ export function normalizeCrises(raw: unknown): CrisisDef[] {
     scene: s(c, 'scene'),
     threshold: n(c, 10, 'threshold'),
     when: s(c, 'when') ?? (pick(c, 'from_chapter', 'fromChapter') !== undefined ? `chapter >= ${n(c, 1, 'from_chapter', 'fromChapter')}` : undefined),
+    fireWhen: s(c, 'fire_when', 'fireWhen'),
+    neglect: s(c, 'neglect'),
     terms: listOf(pick(c, 'terms', 'inputs', 'pressure')).map((t) => ({ expr: s(t, 'expr', 'expression') ?? '0', weight: n(t, 1, 'weight', 'w') })),
     steps: Array.isArray(pick(c, 'signals'))
       ? listOf(pick(c, 'signals')).map((g) => ({ at: n(g, 0.6, 'at'), publish: [...strList(pick(g, 'readable', 'readables', 'popup')), ...strList(pick(g, 'news'))] }))
@@ -503,6 +508,8 @@ export function normalizeCrises(raw: unknown): CrisisDef[] {
       ? { popups: strList((pick(c, 'signals') as Obj).popups), news: newsRefs((pick(c, 'signals') as Obj).news) }
       : undefined,
     flags: isObj(pick(c, 'flags')) ? (pick(c, 'flags') as Record<string, boolean>) : undefined,
+    terminal: pick(c, 'terminal') === true,
+    continuation: pick(c, 'continuation') === true,
   }));
 }
 
@@ -612,11 +619,36 @@ export interface BillPosition {
   ifs: { when: string; delta: number }[];
 }
 
+/** One alternative of a clause area. The first alternative of an area is "keep the current rule" and moves nobody. */
+export interface BillClauseAlternative {
+  id: string;
+  /** one line for the vote screen ("Senate seats by population") */
+  label: string;
+  /** the flag value that files this alternative (default: the alternative's id) */
+  value: string | boolean;
+  /** per bench: shift in its position on the whole text when this alternative is filed */
+  positions: Record<string, number>;
+  /** per bench: a red line, with the reason the vote screen prints ("the seat change"). No deal moves that bench. */
+  red: Record<string, string>;
+}
+
+/** A clause area of a constitutional text: the draft flag that files it and its alternatives. */
+export interface BillClauseArea {
+  id: string;
+  /** the draft flag the scenes write (`pec_<area>`; older names are kept, see content/bills.json `term_pec`) */
+  flag: string;
+  alternatives: BillClauseAlternative[];
+}
+
 export interface Bill {
   id: string;
   title: string;
   summary: string;
   positions: Record<string, BillPosition>;
+  /** clause areas whose filed alternative moves the benches (constitutional package) */
+  clauses: BillClauseArea[];
+  /** per bench: a red line on the whole bill, with its reason in words */
+  red: Record<string, string>;
   /** per party: cost of the plain whip deal (tokens like "1 IPI" or "[cost: 2 FC]") */
   whipCosts: Record<string, ResourceAmounts>;
 }
@@ -709,7 +741,42 @@ export function normalizeBills(raw: unknown, warn: (m: string) => void): Bill[] 
         else warn(`bill ${id}: cannot read whip cost for ${party}`);
       }
     }
-    return { id, title: s(b, 'title', 'name') ?? id, summary: s(b, 'summary', 'description') ?? '', positions, whipCosts };
+    const red: Record<string, string> = {};
+    const rr = pick(b, 'red', 'red_lines');
+    if (isObj(rr)) for (const [party, why] of Object.entries(rr)) red[normId(party)] = String(why);
+    const clauses: BillClauseArea[] = [];
+    const cr = pick(b, 'clauses');
+    if (isObj(cr)) {
+      for (const [area, v] of Object.entries(cr)) {
+        if (!isObj(v)) { warn(`bill ${id}: clause area ${area} is not an object`); continue; }
+        const alts = pick(v, 'alternatives');
+        const alternatives: BillClauseAlternative[] = [];
+        if (isObj(alts)) {
+          for (const [alt, av] of Object.entries(alts)) {
+            const o = isObj(av) ? av : {};
+            const deltas: Record<string, number> = {};
+            const reds: Record<string, string> = {};
+            const ps = pick(o, 'positions');
+            if (isObj(ps)) {
+              for (const [party, pv] of Object.entries(ps)) {
+                if (typeof pv === 'number') deltas[normId(party)] = pv;
+                else if (isObj(pv) && typeof pick(pv, 'red') === 'string') reds[normId(party)] = String(pick(pv, 'red'));
+                else warn(`bill ${id}: clause ${area}.${alt}: cannot read the position of ${party}`);
+              }
+            }
+            const value = pick(o, 'value');
+            alternatives.push({
+              id: alt, label: s(o, 'label') ?? alt,
+              value: typeof value === 'boolean' || typeof value === 'string' ? value : alt,
+              positions: deltas, red: reds,
+            });
+          }
+        }
+        if (!alternatives.length) warn(`bill ${id}: clause area ${area} has no alternatives`);
+        clauses.push({ id: area, flag: s(v, 'flag') ?? 'pec_' + area, alternatives });
+      }
+    }
+    return { id, title: s(b, 'title', 'name') ?? id, summary: s(b, 'summary', 'description') ?? '', positions, whipCosts, clauses, red };
   });
 }
 

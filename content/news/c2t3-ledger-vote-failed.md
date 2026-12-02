@@ -3,10 +3,10 @@ id: c2t3-ledger-vote-failed
 paper: ledger
 chapter: 2
 turn: 3
-when: "flag.reform_result == 3 || flag.reform_result == 6"
+when: "(flag.vote.term_lessa == 'failed' || (flag.vote.term_pec == 'failed' && (flag.pec_representation == 'population' || flag.pec_representation == 'output')))"
 priority: 1
 ---
 
 # Representation Reform Defeated
 
-Congress rejected the government's position on representation this week. Senator Lessa has announced she will continue the campaign. In Tekoku and Ibicuí, the result was received badly.
+The proposed change in Senate seat distribution fell short of the votes needed. The current seat schedule stays in force.

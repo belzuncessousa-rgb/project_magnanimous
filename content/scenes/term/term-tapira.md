@@ -1,0 +1,42 @@
+---
+id: term-tapira
+title: "Renewal Meeting in Tapira"
+kind: briefing
+location: tapira
+required: false
+scheduled: true
+background: president-office
+portraits: [vando]
+chapter: 5
+turn: 2
+---
+
+⚙️ The drought in Tapira and the growers' bailout (labour dossier, CHANGE `term-tapira`; education-technology: the cheaper planting measure after the trial). Tapira is the farm state: estates, cooperatives, cane and tobacco, the Capital Party's country. The rains failed. The growers' association asks the government to carry its debts for a season. Outside the door a crew foreman waits with a list of cutters who have not been paid for the last harvest. Chapter question: what will you build or sell for the long run? Here: whose season the state buys, the owners' or the crews'. Tone: a meeting in a cooperative hall; polite, with the heat in the room.
+⚙️ People. A grower who speaks for the association (she keeps the approved opening line). Vando Trembolo, the Capital Party's bench leader and a Tapira man, sits beside her: he wants the bailout plain, and he will remember it at 5.3 (`party-capital-chairs`) and when his rural wing decides whether to stay. The crew foreman wants the back pay before the owners see a coin. Earlier decisions answered for: the trial plots (`tapira_trial_recorded`: with measurements on the register the planting measure is cheaper, and the grower says so; `region-tapira-trial`, 4.3, record at 5.1), the tobacco bill (`tobacco_draft_action`), the regional water order of 5.1.
+⚙️ One decision, five answers: `tapira_bailout` = plain / crews_first / refused, or the costed planting measure (`planting_order`, the approved option), or waiting for the water schedule (`planting_wait`, the approved default). An unplayed meeting is `tapira_bailout = 'unanswered'` (src/game/chapter-five.ts). Who answers later: Vando Trembolo at the chairs (5.3, `party-capital-chairs`), the Ledger at 5.2 and the Canopy at 7.1 (the planting measure), the cane cutter at the Tapira campaign stop (`tapira_bailout`). Compass: the crews first +1 WELF; refusing the bailout -1 WELF; the plain bailout and the planting measure move nothing (any government may do either).
+
+## opening
+
+> **Grower:** "I can buy seed on a promise from the supplier. I can’t tell my workers when to come back until the water office gives me a date."
+
+> **Vando Trembolo:** "The association is not asking for a gift, Madam President. One season of its debts carried by the Treasury, 15.0, repaid when it rains. Every government of my lifetime has done it once."
+
+> `[if: flag.tapira_trial_recorded]` **Grower:** "The trial plots held through the dry weeks. With that register I can order the new seed for half the farms, and the planting measure costs less than it did."
+
+> `[if: flag.tobacco_draft_action == 'seek_support']` **Vando Trembolo:** "You asked my bench for its support on the tobacco rules. This is the week it would like to be asked for something easier."
+
+A man is standing in the doorway with his hat in his hands and a folded list. The grower does not introduce him.
+
+> **Crew foreman:** "Two hundred and ten cutters, Madam President. The last harvest was weighed in March. Nobody has been paid for it. If money comes to this hall, it stops in this hall."
+
+1. **"Support the costed planting measure."** `[show if: !flag.tapira_trial_recorded]` `[cost: 9 FC]` `[flag: planting_order = true]` `[stability +2 @ tapira]`
+   ↳ > **Grower:** "I’ll send the office the farms we can confirm."
+2. **"Support the costed planting measure."** `[show if: flag.tapira_trial_recorded]` `[cost: 5 FC]` `[flag: planting_order = true]` `[stability +2 @ tapira]`
+   ↳ > **Grower:** "I’ll send the office the farms we can confirm. The trial seed goes to those first."
+3. **"The Treasury carries the association's season."** `[cost: 15 FC]` `[flag: tapira_bailout = plain]` `[cp opinion +2]` `[business opinion +1]` `[stability +1 @ tapira]` `[approval +2 @ tapira]` `[landless opinion -1]`
+   ↳ > **Vando Trembolo:** "The association will say so in public. I will say so in the Senate."
+4. **"It carries the season, and the crews' back pay is paid first."** `[cost: 15 FC]` `[flag: tapira_bailout = crews_first]` `[cp opinion +1]` `[unions opinion +1]` `[landless opinion +1]` `[stability +1 @ tapira]` `[approval +2 @ tapira]` `[+1 WELF]`
+   ↳ > **Crew foreman:** "First. I'll tell them the word was first. I'll come back here on Friday to see it."
+5. **"No bailout. The association settles with its banks."** `[flag: tapira_bailout = refused]` `[cp opinion -2]` `[approval -4 @ tapira]` `[stability -1 @ tapira]` `[-1 WELF]`
+   ↳ > **Vando Trembolo:** "Then the banks take the small farms first. I will explain to them whose decision it was."
+6. **"Return after the water schedule is confirmed."** `[flag: planting_wait = true]`

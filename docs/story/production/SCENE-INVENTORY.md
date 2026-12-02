@@ -1,6 +1,6 @@
 # First-term scene inventory
 
-Each numbered row lists the encounters assigned to a turn. Links identify the finished player-facing prose by file or heading. Conditional lines in the manuscripts are author-facing dispatch instructions and must not appear in dialogue or narration. The order within a turn is flexible where prerequisites permit it.
+Use the [eight-chapter rewrite calendar](REWRITE-CALENDAR.md) as the current scene order. Its 24 turns supersede the earlier six-chapter map retained below as a source index. The links identify prose by file or heading. Conditional lines in manuscripts are author-facing dispatch instructions and must not appear in dialogue or narration. A conditional follow-up does not add a turn; schedule it at the next available point after its prerequisite.
 
 ## Calendar and prerequisites
 
@@ -10,6 +10,10 @@ Each numbered row lists the encounters assigned to a turn. Links identify the fi
 - **Reusable project scenes.** A project heading may appear in more than one turn because a project can have distinct awards or delivery phases. Bind each dispatch to the project identity and phase. Play a signature encounter once per newly authorized award. Reuse the delivery encounter only for a newly usable, separately recorded scope; a report about an already operating section is not a new opening.
 - **Departing officeholders.** Resolve any resignation or appointment at its effective time. Once Livia leaves as Chief of Staff after an OPP ballot, she appears only in her party role; complete any still-eligible Chief of Staff handover before scenes requiring that office. Role-based staff dialogue in the hearing, military crisis, and campaign transition uses the current Chief of Staff or acting deputy.
 - **Campaign.** Final project and programme results are independent of the nomination. Resolve Lara's decision to stand, any viable party process and commission registration before opening candidate-only campaign scenes. A candidacy remains on the ballot until the commission confirms a valid withdrawal; ending campaign appearances alone does not remove her name or preselect the result. Defer the public-record encounter while a viable nomination remains pending; after registration it prepares campaign use, and after Lara declines, has an accepted ballot withdrawal, fails to register or exhausts viable candidacies it prepares the handover. The coalition programme requires a confirmed nominee and willing partner. An effective early ending supersedes the regular handover.
+
+### Earlier six-chapter source map (historical; not current dispatch)
+
+The following 18-turn table documents the previous manuscript arrangement. Use it only to locate source prose and legacy metadata. Do not use its turn numbers to dispatch the current rewrite.
 
 | Turn | Scenes and availability |
 |---|---|
@@ -55,8 +59,8 @@ Each numbered row lists the encounters assigned to a turn. Links identify the fi
 
 ## Coverage and review record
 
-- The current draft now carries the first-term regional seeds through authored conditional scenes: Mognagna water, local brokers, voluntary relocation, land claims and coastal development; Tapira land, drought and agricultural modernization; Ibira security, environmental review and optional tourism; Tekoku autonomy, verified migration pressure, heritage, graduates and Strawberry's market position. These links do not close every branch review.
-- A cross-arc pass traced initial foreign interest through actionable terms, signing, later reporting and the relevant campaign or personal callbacks. It also checked the OPP leadership ballot, Capital Party split, FFF service agreements and endorsement, and Amanda's professional and personal paths. The separate full editorial review and branch audit are recorded in their logs; findings from both were fixed and rechecked.
-- Removed repeated conditional-row dispatches and defined project and delivery-phase keys for the two reusable project scenes. Compared every chapter/turn-bearing prototype file with its numbered inventory assignment: all 41 metadata-bearing files match, with no unlisted or mis-slotted scene. New manuscript sections use their explicit conditional gates in the inventory. Runtime dispatch keys still need implementation.
-- Final static verification: all 18 numbered turn rows are present, all 187 production-document links and heading anchors resolve, and the reviewed metadata scenes have no unresolved explicit transition targets. Authored conditional states, calendar dispatch, thresholds, effects, and parser behavior still require game integration.
+- The historical six-chapter draft carries first-term regional arcs through authored conditional scenes: Mognagna water, local brokers, voluntary relocation, land claims and coastal development; Tapira land, drought and agricultural modernization; Ibira security, environmental review and optional tourism; Tekoku autonomy, verified migration pressure, heritage, graduates and Strawberry's market position.
+- A prior cross-arc pass traced initial foreign interest through actionable terms, signing, later reporting and relevant campaign or personal callbacks. It also checked the OPP leadership ballot, Capital Party split, FFF service agreements and endorsement, and Amanda's professional and personal paths. Findings from that six-chapter editorial review and branch audit were corrected at the time; they do not certify every new placement in the eight-chapter rewrite.
+- The current rewrite calendar contains 24 turn rows and references 49 scene files; all referenced files exist. It includes dedicated first and final allocations, an early results encounter and a final forecast. This is a document/reference audit, not parser or runtime verification. Legacy metadata remains tied to the historical schedule until integration.
+- Historical static verification for the six-chapter draft found 18 numbered turn rows, 187 resolving production-document links and heading anchors, and no unresolved explicit transition targets in the reviewed metadata scenes. Those results do not certify authored conditional states, the new calendar's runtime dispatch, thresholds, effects or parser behavior.
 

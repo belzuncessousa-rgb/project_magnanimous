@@ -26,9 +26,9 @@ A member of the palace staff brings coffee. Pryce thanks her in fluent Kunasaian
 
 > **Celeste Aroun:** "Ambassador Pryce and I have already discussed several matters our governments may want to address."
 
-→ discussion
-
 > **Lionel Pryce:** "Indeed. I hope we can establish a productive relationship with your administration."
+
+→ discussion
 
 ## discussion
 

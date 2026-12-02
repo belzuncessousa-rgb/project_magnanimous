@@ -1,4 +1,5 @@
 import { actorAliases } from './ids';
+import { newSeed } from './rng';
 import { AXES, TUNING } from './tuning';
 import {
   calibrateActor,
@@ -97,7 +98,7 @@ export function createState(world: WorldInput): GameState {
       col: 0,
       popSensitivity: ri.popSensitivity ?? TUNING.region.popSensitivityDefault,
       welfareSensitivity: ri.welfareSensitivity ?? TUNING.region.welfareSensitivityDefault,
-      compass: ri.compass,
+      compass: ri.compass ? { ...ri.compass } : undefined, // a copy: drift and effects must not touch the content
       relevance: ri.relevance,
       base: { approval: 0, stability: 0, output: 0, education: 0, col: 0 },
       prevOutputPerCapita: 0,
@@ -117,7 +118,7 @@ export function createState(world: WorldInput): GameState {
       military: ci.military,
       culturalPower: ci.culturalPower,
       culturalInfluence: ci.culturalInfluence ?? 0,
-      compass: ci.compass,
+      compass: ci.compass ? { ...ci.compass } : undefined, // a copy: drift and effects must not touch the content
       relevance: ci.relevance,
       diploSensitivity: ci.diploSensitivity,
       embargo: !!ci.embargo,
@@ -138,7 +139,7 @@ export function createState(world: WorldInput): GameState {
       suspicion: ai.suspicion,
       capacity: ai.capacity,
       seats: ai.seats,
-      compass: ai.compass,
+      compass: ai.compass ? { ...ai.compass } : undefined, // a copy: drift and effects must not touch the content
       relevance: ai.relevance,
       sensitivity: ai.sensitivity,
       ipi: ai.ipi ?? ai.kind !== 'faction',
@@ -173,6 +174,7 @@ export function createState(world: WorldInput): GameState {
     cooldowns: {},
     freeActionsUsed: {},
     ended: false,
+    seed: newSeed(),
   };
   for (const r of Object.values(regions)) calibrateRegion(state, r);
   for (const c of Object.values(countries)) calibrateCountry(state, c);
@@ -183,6 +185,7 @@ export function createState(world: WorldInput): GameState {
   const pop = Object.values(regions).reduce((s, r) => s + r.population, 0);
   const startInterest = world.nation?.debtInterest ?? revenue * TUNING.resources.debtInterestShare;
   state.nation.baseRevenue = revenue;
+  state.nation.baseOutputs = Object.fromEntries(Object.values(regions).map(r => [r.id, r.output]));
   state.nation.debtInterest = 0; // interest is paid from the balance each turn (see debtService)
   state.nation.costPerCapita = pop > 0 ? (revenue * TUNING.resources.baseCostShare) / pop : 0;
   state.nation.debt = startInterest / TUNING.debt.interestRatePerTurn;

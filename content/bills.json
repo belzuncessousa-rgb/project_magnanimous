@@ -217,8 +217,8 @@
         "base": 0.8,
         "ifs": [
           {
-            "when": "flag.strike_force_used",
-            "delta": -1.2
+            "when": "flag.warned_marco",
+            "delta": -0.3
           }
         ]
       },
@@ -231,6 +231,428 @@
       "fff": "1 IPI",
       "independents": "1 IPI",
       "nf": "2 IPI"
+    }
+  },
+  {
+    "id": "term_budget",
+    "title": "The Spending Ceiling",
+    "summary": "Senate support sets the authority available to sign.",
+    "positions": {
+      "pm": 0.65,
+      "opp": {
+        "base": -0.22,
+        "ifs": [
+          {
+            "when": "flag.port_appointed == \"opp\"",
+            "delta": 0.27
+          },
+          {
+            "when": "flag.port_staff_decision == 'confirmed'",
+            "delta": 0.1
+          },
+          {
+            "when": "flag.term_districts == \"private\"",
+            "delta": 0.25
+          }
+        ]
+      },
+      "cv": {
+        "base": 0.03,
+        "ifs": [
+          {
+            "when": "flag.term_districts == \"national\"",
+            "delta": 0.2
+          }
+        ]
+      },
+      "ca": {
+        "base": 0.1,
+        "ifs": [
+          {
+            "when": "flag.term_districts == \"public\"",
+            "delta": 0.22
+          }
+        ]
+      },
+      "cp": -0.19,
+      "nf": -0.24,
+      "fff": -0.1,
+      "independents": 0
+    },
+    "whip_costs": {
+      "opp": "1 IPI",
+      "cv": "1 PT",
+      "ca": "1 PT"
+    }
+  },
+  {
+    "id": "term_pec",
+    "title": "Constitutional Reform Package",
+    "summary": "The Senate votes on the complete text. It requires sixty affirmative votes.",
+    "note": "Clause table: docs/story/arcs/mechanics-pec.md R3 (veto, decrees and immunity president/both from its section 7.1), adopted by _MERGED-PROPOSAL.md section A. Each area names the draft flag the scenes write; older flag names are kept: seats = pec_representation (equal / output / population; 'independent' means the government filed no seat clause), count = pec_electoral_proposed (true = equal_states), decrees = pec_emergency, immunity 'senators' = the flag value 'senate'. The first alternative of every area is the current rule and moves nobody. A position written as { red: reason } is a red line: that bench votes against and no deal moves it. At commencement each filed alternative is copied to constitution.<name> (representation, authority, finance, veto, emergency, immunity, service) and the count to pec_electoral_effective (src/game/term.ts).",
+    "positions": {
+      "pm": { "base": 0.16 },
+      "opp": { "base": 0.28 },
+      "ca": { "base": 0.02 },
+      "cv": { "base": 0.02 },
+      "cp": { "base": -0.26 },
+      "nf": { "base": -0.23 },
+      "fff": { "base": 0 },
+      "independents": { "base": 0 }
+    },
+    "clauses": {
+      "seats": {
+        "flag": "pec_representation",
+        "alternatives": {
+          "equal": { "label": "Senate seats: twenty per state, as today" },
+          "output": {
+            "label": "Senate seats by GDP: Ibicuí 48, Tapira 20, Tekoku 19, Mognagna 9, Ibira 4",
+            "positions": { "pm": -0.4, "opp": { "red": "the seat change" }, "cp": 0.4, "nf": 0.1, "fff": -0.3, "ca": 0.35, "cv": { "red": "seats by GDP" }, "independents": 0 }
+          },
+          "population": {
+            "label": "Senate seats by population: Ibicuí 35, Mognagna 25, Tekoku 18, Tapira 11, Ibira 11",
+            "positions": { "pm": 0.25, "opp": { "red": "the seat change" }, "cp": -0.35, "nf": { "red": "Tekoku behind Mognagna" }, "fff": -0.15, "ca": 0.1, "cv": 0, "independents": 0.1 }
+          }
+        }
+      },
+      "count": {
+        "flag": "pec_electoral_proposed",
+        "alternatives": {
+          "current": { "label": "Presidential count: by votes cast, as today", "value": false },
+          "equal_states": {
+            "label": "Presidential count: one vote per state",
+            "value": true,
+            "positions": { "pm": -0.1, "opp": { "red": "the presidential count" }, "cp": { "red": "one vote per state" }, "nf": 0.3, "fff": 0.2, "ca": -0.5, "cv": 0.2, "independents": 0.2 }
+          }
+        }
+      },
+      "authority": {
+        "flag": "pec_authority",
+        "alternatives": {
+          "federal": { "label": "Services: federal administration, as today" },
+          "shared": {
+            "label": "Services: eligible routes shared with the states",
+            "positions": { "pm": 0.1, "cp": 0.1, "nf": 0.15, "fff": 0.1 }
+          },
+          "state": {
+            "label": "Services: the states administer eligible routes",
+            "positions": { "pm": -0.1, "cp": 0.2, "nf": 0.4, "fff": 0.22, "ca": -0.1, "cv": -0.3 }
+          }
+        }
+      },
+      "finance": {
+        "flag": "pec_finance",
+        "alternatives": {
+          "current": { "label": "State finance: as today" },
+          "retention": {
+            "label": "State finance: states retain more of the receipts they raise",
+            "positions": { "pm": -0.2, "cp": 0.55, "nf": 0.4, "fff": -0.1, "ca": 0.1, "cv": -0.4 }
+          },
+          "equalization": {
+            "label": "State finance: equalization payments protected",
+            "positions": { "pm": 0.3, "cp": -0.3, "nf": -0.5, "fff": 0.1, "cv": 0.27 }
+          }
+        }
+      },
+      "veto": {
+        "flag": "pec_veto",
+        "alternatives": {
+          "current": { "label": "Veto: whole bills only, as today" },
+          "line_item": {
+            "label": "Veto: the President may return separable lines",
+            "positions": { "pm": -0.1, "opp": -0.3, "cp": 0.2, "ca": 0.15 }
+          },
+          "restricted": {
+            "label": "Veto: the Senate may override a returned bill",
+            "positions": { "opp": 0.2, "nf": -0.3, "ca": 0.1, "cv": 0.1 }
+          }
+        }
+      },
+      "decrees": {
+        "flag": "pec_emergency",
+        "alternatives": {
+          "current": { "label": "Temporary orders: as today" },
+          "review": {
+            "label": "Temporary orders: sent to the Senate for review",
+            "positions": { "nf": -0.3, "ca": 0.2, "cv": 0.1 }
+          },
+          "restricted": {
+            "label": "Temporary orders: abolished; spending waits for an allocation",
+            "positions": { "opp": 0.1, "nf": -0.5, "ca": 0.3, "cv": 0.2 }
+          }
+        }
+      },
+      "immunity": {
+        "flag": "pec_immunity",
+        "alternatives": {
+          "current": { "label": "Immunity: as today" },
+          "senators": {
+            "label": "Immunity: sitting senators protected from unauthorized investigative steps",
+            "value": "senate",
+            "positions": { "pm": 0.1, "opp": 0.4, "ca": -0.5, "cv": -0.2 }
+          },
+          "president": {
+            "label": "Immunity: the President protected while in office",
+            "positions": { "nf": 0.1, "ca": -0.4, "cv": -0.3 }
+          },
+          "both": {
+            "label": "Immunity: senators and the President protected",
+            "positions": { "opp": 0.5, "ca": { "red": "blanket immunity" }, "cv": -0.4 }
+          }
+        }
+      },
+      "service": {
+        "flag": "pec_service",
+        "alternatives": {
+          "current": { "label": "Senior offices: appointed, as today" },
+          "merit": {
+            "label": "Senior offices: filled by competitive selection",
+            "positions": { "pm": -0.1, "opp": -0.4, "cp": 0.1, "ca": 0.5 }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "term_lessa",
+    "title": "Lessa's Senate Apportionment Amendment",
+    "summary": "The sponsors propose distributing Senate seats by each state's share of national output: Ibicuí 48, Tapira 20, Tekoku 19, Mognagna 9, Ibira 4. The motion requires sixty affirmative votes. The presidential count and the government's other draft clauses are outside this motion.",
+    "note": "The motion is by GDP (_MERGED-PROPOSAL.md section A; mechanics-pec.md R5): each bench stands at +0.10 plus its entry in the GDP row of the term_pec clause table (PM -0.40, CP +0.40, NF +0.10, FFF -0.30, CA +0.35), independents at 0, with the OPP and the Communist Vanguard as red lines. The government's floor position moves the PM by 0.5 either way and the Capital Party by +0.15 on support.",
+    "positions": {
+      "pm": {
+        "base": -0.3,
+        "ifs": [
+          { "when": "flag.lessa_floor_position == 'support'", "delta": 0.5 },
+          { "when": "flag.lessa_floor_position == 'oppose'", "delta": -0.5 }
+        ]
+      },
+      "cp": { "base": 0.5, "ifs": [{ "when": "flag.lessa_floor_position == 'support'", "delta": 0.15 }] },
+      "nf": { "base": 0.2 },
+      "ca": { "base": 0.45 },
+      "fff": { "base": -0.2 },
+      "independents": { "base": 0 }
+    },
+    "red": { "opp": "the seat change", "cv": "seats by GDP" }
+  },
+  {
+    "id": "term_lessa_return",
+    "title": "Refiled Senate Apportionment Amendment",
+    "summary": "Allocates Senate seats by each state's share of national output: Ibicuí 48, Tapira 20, Tekoku 19, Mognagna 9, Ibira 4. Sixty affirmative votes are required. The presidential count remains under its existing rules.",
+    "note": "The same motion refiled at the promised sitting (term-lessa-return): same positions and red lines as term_lessa. The scene writes lessa_floor_position = support before the vote.",
+    "positions": {
+      "pm": {
+        "base": -0.3,
+        "ifs": [
+          { "when": "flag.lessa_floor_position == 'support'", "delta": 0.5 },
+          { "when": "flag.lessa_floor_position == 'oppose'", "delta": -0.5 }
+        ]
+      },
+      "cp": { "base": 0.5, "ifs": [{ "when": "flag.lessa_floor_position == 'support'", "delta": 0.15 }] },
+      "nf": { "base": 0.2 },
+      "ca": { "base": 0.45 },
+      "fff": { "base": -0.2 },
+      "independents": { "base": 0 }
+    },
+    "red": { "opp": "the seat change", "cv": "seats by GDP" }
+  },
+  {
+    "id": "civic_submissions",
+    "title": "Municipal Public Submissions Bill",
+    "summary": "Requires a council to receive eligible written evidence before deciding a covered matter. A submission received before the deadline goes into the public record even if its speaker cannot be heard in the time allotted.",
+    "positions": {
+      "pm": {
+        "base": 0.4
+      },
+      "opp": {
+        "base": 0.4
+      },
+      "cp": {
+        "base": -0.3,
+        "ifs": [
+          {
+            "when": "flag.civic_bill_scope == 'transport'",
+            "delta": 0.3
+          }
+        ]
+      },
+      "nf": {
+        "base": -0.5
+      },
+      "fff": {
+        "base": 0.1
+      },
+      "ca": {
+        "base": 0.5
+      },
+      "cv": {
+        "base": 0.4
+      },
+      "independents": {
+        "base": 0.0
+      }
+    },
+    "whip_costs": {
+      "fff": "1 IPI",
+      "cp": "1 IPI, 1 PT",
+      "independents": "1 IPI"
+    }
+  },
+  {
+    "id": "tobacco_public_health",
+    "title": "Tobacco Public Health Bill",
+    "summary": "Advertising rules and a tobacco levy under the published commencement schedule.",
+    "positions": {
+      "pm": 0.45,
+      "opp": -0.15,
+      "cv": 0.35,
+      "ca": 0.2,
+      "cp": -0.3,
+      "nf": -0.2,
+      "fff": 0.45,
+      "independents": 0
+    },
+    "whip_costs": {
+      "opp": "1 IPI",
+      "ca": "1 PT"
+    }
+  },
+  {
+    "id": "arenza_trade_charter",
+    "title": "Ratification of the Kunasai–Arenza Trade Charter",
+    "summary": "Assents to the bilateral trade charter. The joint council acts by member consent. The charter takes effect after the governments exchange their ratification instruments.",
+    "positions": {
+      "pm": 0.4,
+      "opp": 0.15,
+      "ca": 0.4,
+      "cv": 0.05,
+      "cp": 0.2,
+      "nf": -0.45,
+      "fff": 0.1
+    }
+  },
+  {
+    "id": "fiscal_reimbursement",
+    "title": "District Reimbursement Correction",
+    "summary": "Authorizes Treasury to use seven billion from the current reserve to reimburse the verified cost of temporary municipal water depots.",
+    "positions": {
+      "pm": 0.4, "opp": 0.2, "cp": -0.25, "nf": -0.2, "fff": 0.25, "ca": 0.2, "cv": 0.3
+    }
+  },
+  {
+    "id": "tekoku_federal_settlement",
+    "title": "Tekoku Federal Settlement",
+    "summary": "Authorizes the Tekoku registry to take new applications under the existing regional allocation. Federal pensions and travel papers remain in force. Passage requires sixty affirmative votes and the agreement takes effect after registration.",
+    "positions": {
+      "pm": 0.45,
+      "opp": -0.15,
+      "cp": 0.4,
+      "nf": 0.4,
+      "fff": -0.1,
+      "ca": 0.7,
+      "cv": -0.25,
+      "independents": 0.1
+    }
+  },
+  {
+    "id": "tekoku_separation",
+    "title": "Tekoku Transfer Agreement",
+    "summary": "Assents to the transfer text approved by the Tekoku Assembly. Kunasai remains responsible for pensions already awarded. Passage requires sixty affirmative votes. Jurisdiction changes on the date in the signed notice.",
+    "positions": {
+      "pm": 0.15,
+      "opp": -0.8,
+      "cp": 0.4,
+      "nf": -0.65,
+      "fff": -0.25,
+      "ca": 0.65,
+      "cv": 0.15,
+      "independents": 0.15
+    }
+  },
+  {
+    "id": "avros_records_permission",
+    "title": "Permission for the Avros Records Notice",
+    "summary": "Authorizes a compulsory notice for the specific correspondence listed in the sealed referral. The motion concerns access to records.",
+    "positions": {
+      "pm": -0.35,
+      "opp": -0.2,
+      "ca": 0.6,
+      "cv": 0.45,
+      "cp": 0.15,
+      "nf": 0.1,
+      "fff": 0.25
+    }
+  },
+  {
+    "id": "mognagna_water_order",
+    "title": "Temporary Mognagna Delivery Order",
+    "summary": "Authorizes an additional delivery round to the two settlements named in the order. Dispatch requires a separate appropriation.",
+    "positions": {
+      "pm": 0.4,
+      "opp": 0.1,
+      "cv": 0.4,
+      "ca": 0.2,
+      "cp": -0.25,
+      "nf": -0.12,
+      "fff": 0.35
+    }
+  },
+  {
+    "id": "tapira_trial_plot",
+    "title": "Agricultural Modernization Trial",
+    "summary": "Authorizes an independently evaluated field trial in Tapira.",
+    "positions": {
+      "pm": 0.35,
+      "opp": 0.15,
+      "cv": 0.25,
+      "ca": 0.35,
+      "cp": 0.1,
+      "nf": -0.2,
+      "fff": -0.12,
+      "independents": 0
+    },
+    "whip_costs": {
+      "opp": "1 IPI",
+      "cp": "1 PT"
+    }
+  },
+  {
+    "id": "church_donations",
+    "title": "Large Donations Clause",
+    "summary": "Treats large donations to churches as taxable income and requires every congregation to keep a public register of them.",
+    "note": "Religion dossier N2, filed by the Civic Alliance at 5.3 (party-fff-donations). An ordinary bill. The government's bench and the Order and Progress Party move with the President's position (church_donations_position = backed); left to the Senate on its base positions it falls short. Result read by the vigil meter (content/crises.json faith_unrest).",
+    "positions": {
+      "pm": {
+        "base": 0.1,
+        "ifs": [
+          {
+            "when": "flag.church_donations_position == 'backed'",
+            "delta": 0.5
+          }
+        ]
+      },
+      "opp": {
+        "base": -0.1,
+        "ifs": [
+          {
+            "when": "flag.church_donations_position == 'backed'",
+            "delta": 0.4
+          }
+        ]
+      },
+      "cv": 0.4,
+      "ca": 0.9,
+      "cp": -0.2,
+      "nf": -0.3,
+      "fff": -0.9,
+      "independents": {
+        "base": 0,
+        "ifs": [
+          {
+            "when": "flag.church_donations_position == 'backed'",
+            "delta": 0.3
+          }
+        ]
+      }
     }
   }
 ]

@@ -3,10 +3,10 @@ id: c2t3-clarion-vote
 paper: clarion
 chapter: 2
 turn: 3
-when: "flag.reform_result == 3 || flag.reform_result == 6"
+when: "(flag.vote.term_lessa == 'failed' || (flag.vote.term_pec == 'failed' && (flag.pec_representation == 'population' || flag.pec_representation == 'output')))"
 priority: 2
 ---
 
-# TEKOKU BETRAYED AGAIN
+# IBICUÍ'S SENATE FALLS
 
-Once again the South has outvoted the North. THE WATCHMAN asks: how many more times must Tekoku pay for a Republic that will not count it?
+The plan to give the Senate to Ibicuí has failed, and THE WATCHMAN will not mourn it. The question the capital avoided is still open: how much longer must Tekoku pay for a Republic that will not let it keep what it earns?

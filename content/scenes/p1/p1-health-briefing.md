@@ -1,13 +1,14 @@
 ---
 id: p1-health-briefing
-chapter: 1
-turn: 2
 title: Sugar Bay General
 kind: briefing
 location: sugar-bay
 token: health
 portraits: [dara]
 background: hospital-corridor
+chapter: 1
+turn: 2
+scheduled: true
 ---
 
 ⚙️ Health & Social Programmes meeting, held as a visit to Sugar Bay General Hospital with Owin Dara. Overview of the two possible programmes (public health system vs. cash transfers) for the chapter-2 budget, the dry season in Mognagna, and tobacco-related illness in Ibicuí. Follow-ups are informational; the only decisions are small (a public statement, a reply to a deputy).
@@ -80,7 +81,7 @@ On the way out, Dara hands you a sheet of paper with a graph on it.
    ↳ > **Owin Dara:** "She'll be pleased. Nobody in government has said that to her before."
 2. **"Not this year. I can't take on the Trembolos now."** `[flag: tobacco_deferred = true]` `[flag: seen_health_briefing = true]`
    ↳ He folds the graph and puts it back in his pocket.
-3. **"Keep watching these numbers and bring them back to me."** `[flag: path_harden += 1]` `[flag: seen_health_briefing = true]`
+3. **"Keep watching these numbers and bring them back to me."** `[flag: seen_health_briefing = true]`
    ↳ > **Owin Dara:** "I will. Every quarter."
 
 → END

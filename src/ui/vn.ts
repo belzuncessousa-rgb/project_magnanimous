@@ -295,7 +295,7 @@ export class VNView {
   }
 
   /** Play a runner to its end. Resolves with the next scene id if the scene chains into another. */
-  async play(runner: SceneRunner, title: string): Promise<string | undefined> {
+  async play(runner: SceneRunner, title: string, endLabel = 'Return to the map'): Promise<string | undefined> {
     clear(this.log);
     this.followLog = true;
     this.latest.hidden = true;
@@ -347,7 +347,7 @@ export class VNView {
       } else {
         this.hooks.onHighlight?.([]);
         nextScene = out.nextScene;
-        await this.waitAdvance('Return to the map');
+        await this.waitAdvance(endLabel);
         break;
       }
     }

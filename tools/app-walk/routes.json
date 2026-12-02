@@ -1,0 +1,755 @@
+{
+ "quiet": {
+  "picks": {
+   "term-nomination": [
+    "seek the popular movement",
+    "file the popular movement"
+   ],
+   "term-campaign": [
+    "continue with the public appearances"
+   ],
+   "p2-fund-mission": [
+    "i'll give you our position",
+    "credible plan"
+   ],
+   "p2-pryce": [
+    "here is our position",
+    "talk to everyone"
+   ],
+   "p2-sadrah": [
+    "hear the conditions",
+    "here is our answer",
+    "study it"
+   ],
+   "p1-panorama": [
+    "i'm ready to decide",
+    "keep the director independent"
+   ],
+   "term-port": [
+    "independent shortlist",
+    "confirm the department",
+    "publish the board"
+   ],
+   "term-mandate-planning": [
+    "keep the current instructions"
+   ],
+   "term-mandate-planning-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-health": [
+    "keep the current instructions"
+   ],
+   "term-mandate-health-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-education": [
+    "keep the current instructions"
+   ],
+   "term-mandate-education-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-justice": [
+    "keep the current instructions"
+   ],
+   "term-mandate-justice-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-chief_of_staff": [
+    "keep the current instructions"
+   ],
+   "term-mandate-chief_of_staff-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-defense": [
+    "keep the current instructions"
+   ],
+   "term-mandate-defense-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-intelligence": [
+    "keep the current instructions"
+   ],
+   "term-mandate-intelligence-late": [
+    "keep the current instructions"
+   ],
+   "p3-marco": [
+    "here's what i can do now",
+    "free meals"
+   ],
+   "p2-dry-season": [
+    "here is what we'll do",
+    "emergency programme"
+   ],
+   "p1-inauguration": [
+    "nation must come first",
+    "speak first of work",
+    "promise you an honest one",
+    "speak of power",
+    "power is a tool"
+   ],
+   "term-pec-draft": [
+    "keep the current distribution",
+    "take up local powers",
+    "let states administer",
+    "file this draft"
+   ],
+   "term-pec-vote": [
+    "call the vote"
+   ],
+   "term-midterm-allocation": [
+    "keep the balance"
+   ],
+   "term-final-allocation": [
+    "keep the balance in reserve"
+   ],
+   "term-debt": [
+    "keep the existing schedule"
+   ],
+   "term-budget-bargain": [
+    "keep the money in the national programme"
+   ],
+   "p1-great-project": [
+    "leave the capital uncommitted"
+   ],
+   "term-project-second": [
+    "leave the capital uncommitted"
+   ],
+   "p3-tax-reform": [
+    "here's what we'll propose",
+    "no reform this year"
+   ],
+   "term-award-1-1": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-1-4": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-1-6": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-1": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-2": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-3": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-4": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-5": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-6": [
+    "a partnership with a private operator",
+    "not today"
+   ]
+  },
+  "skip": [
+   "diplomacy-financing-request"
+  ],
+  "first": [],
+  "deals": {
+   "term_budget": {
+    "opp": "small"
+   },
+   "term_pec": {
+    "opp": "medium-ipi",
+    "cp": "appeal",
+    "independents": "swing"
+   }
+  },
+  "budget": {},
+  "debt": null
+ },
+ "market": {
+  "picks": {
+   "term-nomination": [
+    "seek the popular movement",
+    "file the popular movement"
+   ],
+   "term-campaign": [
+    "continue with the public appearances"
+   ],
+   "p2-fund-mission": [
+    "i'll give you our position",
+    "credible plan"
+   ],
+   "p2-pryce": [
+    "here is our position",
+    "talk to everyone"
+   ],
+   "p2-sadrah": [
+    "hear the conditions",
+    "here is our answer",
+    "study it"
+   ],
+   "p1-panorama": [
+    "i'm ready to decide",
+    "keep the director independent"
+   ],
+   "term-port": [
+    "independent shortlist",
+    "confirm the department",
+    "publish the board"
+   ],
+   "term-mandate-planning": [
+    "municipal works"
+   ],
+   "term-mandate-planning-late": [
+    "great project works"
+   ],
+   "term-mandate-health": [
+    "patients and insurers pay",
+    "staff additional clinics"
+   ],
+   "term-mandate-health-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-education": [
+    "families pay",
+    "expand basic education"
+   ],
+   "term-mandate-education-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-justice": [
+    "keep the current instructions"
+   ],
+   "term-mandate-justice-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-chief_of_staff": [
+    "keep the current instructions"
+   ],
+   "term-mandate-chief_of_staff-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-defense": [
+    "keep the current instructions"
+   ],
+   "term-mandate-defense-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-intelligence": [
+    "keep the current instructions"
+   ],
+   "term-mandate-intelligence-late": [
+    "keep the current instructions"
+   ],
+   "p3-marco": [
+    "here's what i can do now",
+    "free meals"
+   ],
+   "p2-dry-season": [
+    "here is what we'll do",
+    "emergency programme"
+   ],
+   "p1-inauguration": [
+    "nation must come first",
+    "speak first of work",
+    "unbind the hands",
+    "speak of power",
+    "small and honest"
+   ],
+   "term-pec-draft": [
+    "keep the current distribution",
+    "take up local powers",
+    "let states administer",
+    "file this draft"
+   ],
+   "term-pec-vote": [
+    "call the vote"
+   ],
+   "term-midterm-allocation": [
+    "what could the state sell",
+    "sell the state development bank",
+    "keep the balance"
+   ],
+   "term-final-allocation": [
+    "open the final allocation"
+   ],
+   "term-debt": [
+    "keep the existing schedule"
+   ],
+   "term-budget-bargain": [
+    "keep the money in the national programme"
+   ],
+   "p1-great-project": [
+    "national railway"
+   ],
+   "p2-site-rail": [
+    "establish the direction",
+    "engineers' alignment"
+   ],
+   "term-award-1-4": [
+    "existing yard",
+    "a concession to a private operator"
+   ],
+   "p2-contractor": [
+    "hear the options",
+    "open international tender"
+   ],
+   "term-project-second": [
+    "rare earths"
+   ],
+   "region-taua-second-scope": [
+    "use the cleared yard"
+   ],
+   "term-award-2-1": [
+    "sign the work order",
+    "a concession to a private operator"
+   ],
+   "term-export-order": [
+    "keep the yard on its current schedule",
+    "sell at the market price"
+   ],
+   "p3-tax-reform": [
+    "here's what we'll propose",
+    "lower and simpler"
+   ],
+   "institution-tax-notice": [
+    "district offices",
+    "cut procurement and payroll",
+    "sell the katanaí port authority"
+   ],
+   "term-award-1-1": [
+    "a concession to a private operator"
+   ],
+   "term-award-1-6": [
+    "a concession to a private operator"
+   ],
+   "term-award-2-2": [
+    "a concession to a private operator"
+   ],
+   "term-award-2-3": [
+    "a concession to a private operator"
+   ],
+   "term-award-2-4": [
+    "a concession to a private operator"
+   ],
+   "term-award-2-5": [
+    "a concession to a private operator"
+   ],
+   "term-award-2-6": [
+    "a concession to a private operator"
+   ]
+  },
+  "skip": [
+   "diplomacy-financing-request"
+  ],
+  "first": [
+   "p2-site-rail",
+   "p2-site-taua",
+   "region-taua-second-scope",
+   "institution-tax-notice",
+   "term-midterm-allocation",
+   "term-final-allocation"
+  ],
+  "deals": {
+   "term_budget": {
+    "opp": "medium-ipi"
+   },
+   "tax_reform": {
+    "opp": "small",
+    "pm": "favours"
+   },
+   "term_pec": {
+    "opp": "medium-ipi",
+    "cp": "appeal",
+    "independents": "swing"
+   },
+   "strike_package": {
+    "opp": "small",
+    "cp": "favours"
+   }
+  },
+  "budget": {
+   "first": {
+    "health": "regular",
+    "education": "regular",
+    "planning": "regular"
+   },
+   "final": {
+    "health": "regular",
+    "education": "regular",
+    "planning": "high"
+   }
+  },
+  "debt": null
+ },
+ "state": {
+  "picks": {
+   "term-nomination": [
+    "seek the popular movement",
+    "file the popular movement"
+   ],
+   "term-campaign": [
+    "continue with the public appearances"
+   ],
+   "p2-fund-mission": [
+    "i'll give you our position",
+    "credible plan"
+   ],
+   "p2-pryce": [
+    "here is our position",
+    "talk to everyone"
+   ],
+   "p2-sadrah": [
+    "hear the conditions",
+    "here is our answer",
+    "study it"
+   ],
+   "p1-panorama": [
+    "i'm ready to decide",
+    "keep the director independent"
+   ],
+   "term-port": [
+    "independent shortlist",
+    "confirm the department",
+    "publish the board"
+   ],
+   "term-mandate-planning": [
+    "municipal works"
+   ],
+   "term-mandate-planning-late": [
+    "great project works"
+   ],
+   "term-mandate-health": [
+    "staff additional clinics"
+   ],
+   "term-mandate-health-late": [
+    "expand household transfers"
+   ],
+   "term-mandate-education": [
+    "expand basic education"
+   ],
+   "term-mandate-education-late": [
+    "fund research"
+   ],
+   "term-mandate-justice": [
+    "keep the current instructions"
+   ],
+   "term-mandate-justice-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-chief_of_staff": [
+    "keep the current instructions"
+   ],
+   "term-mandate-chief_of_staff-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-defense": [
+    "keep the current instructions"
+   ],
+   "term-mandate-defense-late": [
+    "keep the current instructions"
+   ],
+   "term-mandate-intelligence": [
+    "keep the current instructions"
+   ],
+   "term-mandate-intelligence-late": [
+    "keep the current instructions"
+   ],
+   "p3-marco": [
+    "here's what i can do now",
+    "free meals"
+   ],
+   "p2-dry-season": [
+    "here is what we'll do",
+    "emergency programme"
+   ],
+   "p1-inauguration": [
+    "still in this for them",
+    "speak first of work",
+    "turn that current",
+    "not forget the people",
+    "no child in this country"
+   ],
+   "term-pec-draft": [
+    "keep the current distribution",
+    "take up local powers",
+    "let states administer",
+    "file this draft"
+   ],
+   "term-pec-vote": [
+    "call the vote"
+   ],
+   "term-midterm-allocation": [
+    "open the allocation"
+   ],
+   "term-final-allocation": [
+    "open the final allocation"
+   ],
+   "term-debt": [
+    "draw on the fund offer"
+   ],
+   "term-budget-bargain": [
+    "keep the money in the national programme"
+   ],
+   "p1-great-project": [
+    "national railway"
+   ],
+   "p2-site-rail": [
+    "establish the direction",
+    "engineers' alignment"
+   ],
+   "term-award-1-4": [
+    "existing yard",
+    "a state company runs it",
+    "not today"
+   ],
+   "p2-contractor": [
+    "hear the options",
+    "mixed model"
+   ],
+   "term-project-second": [
+    "rare earths"
+   ],
+   "region-taua-second-scope": [
+    "use the cleared yard"
+   ],
+   "term-award-2-1": [
+    "sign the work order",
+    "a state company runs it",
+    "not today"
+   ],
+   "term-export-order": [
+    "keep the yard on its current schedule",
+    "sell at the market price"
+   ],
+   "p3-tax-reform": [
+    "here's what we'll propose",
+    "higher taxes on high incomes"
+   ],
+   "term-debt-second": [
+    "sell bonds to our own savers",
+    "issue the bonds"
+   ],
+   "term-award-1-1": [
+    "a state company runs it",
+    "not today"
+   ],
+   "term-award-1-6": [
+    "a state company runs it",
+    "not today"
+   ],
+   "term-award-2-2": [
+    "a state company runs it",
+    "not today"
+   ],
+   "term-award-2-3": [
+    "a state company runs it",
+    "not today"
+   ],
+   "term-award-2-4": [
+    "a state company runs it",
+    "not today"
+   ],
+   "term-award-2-5": [
+    "a state company runs it",
+    "not today"
+   ],
+   "term-award-2-6": [
+    "a state company runs it",
+    "not today"
+   ]
+  },
+  "skip": [
+   "diplomacy-financing-request"
+  ],
+  "first": [
+   "p2-site-rail",
+   "p2-site-taua",
+   "region-taua-second-scope",
+   "p2-fund-mission",
+   "term-midterm-allocation",
+   "term-final-allocation"
+  ],
+  "deals": {
+   "term_budget": {
+    "opp": "medium-ipi",
+    "ca": "deal"
+   },
+   "tax_reform": {
+    "opp": "small",
+    "pm": "favours"
+   },
+   "term_pec": {
+    "opp": "medium-ipi",
+    "cp": "appeal",
+    "independents": "swing"
+   },
+   "strike_package": {
+    "opp": "small",
+    "cp": "favours"
+   }
+  },
+  "budget": {
+   "first": {
+    "health": "regular",
+    "education": "regular",
+    "planning": "regular"
+   },
+   "mid": {
+    "health": "high",
+    "education": "high",
+    "planning": "regular"
+   },
+   "final": {
+    "health": "high",
+    "education": "high",
+    "planning": "high",
+    "defense": "regular"
+   }
+  },
+  "debt": {
+   "policy": 2,
+   "amount": 80
+  }
+ },
+ "hard": {
+  "picks": {
+   "term-nomination": [
+    "seek the popular movement",
+    "file the popular movement"
+   ],
+   "p1-blue-room": [
+    "make it public"
+   ],
+   "p2-kesht": [
+    "arrest all three"
+   ],
+   "term-cartel-truce": [
+    "here is the government's line",
+    "move now"
+   ],
+   "term-cartel-war": [
+    "send the army"
+   ],
+   "party-nf-solano": [
+    "you'll have my answer",
+    "i'll be plain"
+   ],
+   "power-pryce-return": [
+    "not on the agenda of your congress"
+   ],
+   "term-award-1-1": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-1-4": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-1-6": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-1": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-2": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-3": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-4": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-5": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-6": [
+    "a partnership with a private operator",
+    "not today"
+   ]
+  },
+  "skip": [],
+  "first": [],
+  "deals": {},
+  "budget": {},
+  "debt": null
+ },
+ "early": {
+  "picks": {
+   "term-nomination": [
+    "seek the popular movement",
+    "file the popular movement"
+   ],
+   "p1-defense-jaguars": [
+    "disband them"
+   ],
+   "p1-justice-briefing": [
+    "receive her myself"
+   ],
+   "term-award-1-1": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-1-4": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-1-6": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-1": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-2": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-3": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-4": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-5": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "term-award-2-6": [
+    "a partnership with a private operator",
+    "not today"
+   ],
+   "p3-marco": [
+    "here's what i can do now",
+    "what's in the budget"
+   ]
+  },
+  "skip": [],
+  "first": [],
+  "deals": {},
+  "budget": {
+   "first": {
+    "defense": "cut",
+    "health": "cut",
+    "education": "cut"
+   }
+  },
+  "debt": null
+ }
+}

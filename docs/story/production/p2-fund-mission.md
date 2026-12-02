@@ -11,7 +11,7 @@ portraits: [royce, fontes]
 background: treasury-office
 ---
 
-⚙️ Staged production draft. Dates provisional under six-chapter timeline. The Fund is a multilateral lender, not identical to the Federation; the Federation has considerable voting influence. This meeting communicates the initial terms and requests a negotiating position; the actual financing decision follows. Preserve fund_tone and seen_fund_mission. Do not set fund_terms_eased or deduct EPI before the result of negotiations is resolved.
+⚙️ Staged production draft. Use the first budget window in the eight-chapter calendar. The Fund is a multilateral lender, not identical to the Federation; the Federation has considerable voting influence. This meeting communicates the initial terms and requests a negotiating position; the actual financing decision follows. Preserve fund_tone and seen_fund_mission. Do not set fund_terms_eased or deduct EPI before the result of negotiations is resolved.
 
 ## arrival
 
@@ -27,9 +27,9 @@ Fontes, seated beside him, closes a folder.
 
 Royce's assistant places a copy of the delegation's report in front of you.
 
-→ assessment
-
 > **Anselm Royce:** "Perhaps we could begin with our assessment."
+
+→ assessment
 
 ## assessment
 

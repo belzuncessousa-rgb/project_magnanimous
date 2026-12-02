@@ -26,9 +26,9 @@ He places a folder on the table.
 
 He opens the folder.
 
-→ assessment
-
 > **Darian Kesht:** "The information is not sufficient to establish criminal liability in every case. It is sufficient to warrant further attention."
+
+→ assessment
 
 ## assessment
 

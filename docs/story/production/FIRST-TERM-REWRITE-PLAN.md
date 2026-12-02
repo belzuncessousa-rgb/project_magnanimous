@@ -1,72 +1,97 @@
-# First-term rewrite plan and coordinator brief
+# First-term rewrite brief
 
-Write Lara Vento's four-year presidency in eight chapters. Use the six-chapter staged manuscript as source prose. Preserve approved characterisation, GDD initiatives, and causal history while changing scheduling and encounters. This is the story drafting pass. Playability in the engine, economic tuning and final voice editing have separate review passes.
+Start here to write Lara Vento's four-year presidency. The old six-chapter manuscript supplies characters, choices and scenes. This plan assigns their new places and consequences across eight working chapters. The approved budget redesign is recorded in [Narrative Canon](../NARRATIVE-CANON.md#two-budget-allocations-during-laras-first-term).
 
-| Use | Source |
+Use the [first-term story goal](FIRST-TERM-STORY-GOAL.md) for current production ownership, scene packets, route verification and completion criteria.
+
+| Read for | Document |
 |---|---|
-| Author decisions, including both allocations | [Narrative canon](../NARRATIVE-CANON.md#two-budget-allocations-during-laras-first-term) |
-| Where scenes move and when they open | [Eight-chapter calendar](REWRITE-CALENDAR.md) |
-| Five minister portfolios, regional effects, six Great Projects and service delivery | [Governing](REWRITE-GOVERNING.md) |
-| Coalitions, investigations, diplomacy, personal power and endings | [Institutions](REWRITE-INSTITUTIONS.md) |
-| Facts a scene consumes, changes and passes to another writer | [Scene state handoff](SCENE-STATE-HANDOFF.md) |
-| Existing player-facing text | [Scene inventory](SCENE-INVENTORY.md), [manuscript index](TERM-MANUSCRIPT.md), [style guide](../STYLE-GUIDE.md) and the three approved samples under ../calibration/ |
-| Mechanical reference | [GDD](../../gdd/INDEX.md), [ministries](../../gdd/05-mechanics-reference/ministries-and-cabinet/index.md), [content schemas](../DATA-SCHEMAS.md) |
+| Scene placement, existing material and new encounters | [Eight-chapter calendar](REWRITE-CALENDAR.md) |
+| Ministry instructions, regional economics, projects and services | [Governing decisions](REWRITE-GOVERNING.md) |
+| Coalition, foreign powers, investigations, institutions and endings | [Institutional decisions](REWRITE-INSTITUTIONS.md) |
+| Scene inputs, outputs, ownership, writer return format and source flag inventory | [Scene state handoff](SCENE-STATE-HANDOFF.md) |
+| Existing source scenes and prose | [First draft inventory](SCENE-INVENTORY.md) and [manuscript index](TERM-MANUSCRIPT.md) |
+| Character authority and calibrated voice | [Narrative canon](../NARRATIVE-CANON.md), [style guide](../STYLE-GUIDE.md) and the three samples in ../calibration/ |
+| Original mechanics and indices | [GDD index](../../gdd/INDEX.md) and [ministry tables](../../gdd/05-mechanics-reference/ministries-and-cabinet/index.md) |
 
-### Dramatic structure
+## What the player should experience
 
-| Chapter | Governing decision | What the next writer inherits |
+At inauguration Lara has won office. By the close of Chapter 2 the player should know which people helped her obtain spending room, what keeping their support might cost, and which programmes she chose herself. By Chapter 4, a worker, a patient, a deputy or a relative should have a concrete reason to ask this particular president for something. By Chapter 6, the player should want to reopen the budget because they have seen what their first one did. In Chapter 8 a player who loses office can still recognize a country they helped build.
+
+Keep the politics substantial. Give economic and social decisions equally legible consequences. A recurring payment can keep families afloat, change a regional index and never require a second cabinet meeting. A modest institutional appropriation can change who approaches Lara in private. Check the experience on individual routes. Optional social scenes alone cannot offset a run of compulsory parliamentary negotiations.
+
+## Calendar anchors and authority
+
+| Chapter | Main decision or experience | Handoff to the next chapter |
 |---|---|---|
-| 1 | Introduce Lara in public, cabinet and family settings. GP1 closes the opening with a concrete choice among mine, railway and sanitation. | Actual pledges, port and district terms, project identity. A short tutorial and a pledge-free inaugural address remain viable. |
-| 2 | Hear affected ministers and simulate before negotiating. Congress sets spending room. Debt follows the vote. Sign totals with Fontes. Give programme instructions personally. | Support actually obtained, obligations, money available, terms understood by each party, dated mandates. |
-| 3 | Put government in contact with a project site, workers, a household or regional office, and foreign counterparts. | People served, requests still outstanding, evidence acquired, consent and permissions. |
-| 4 | Confront early results alongside constitutional, tax and labour issues. Return to the public promises and to family. | Effective laws, first verified project phases, public and private knowledge, capacity to respond. |
-| 5 | Regional disputes and GP2. Gate the technology hub and extra investment on actual readiness and affordability. | Named project commitments and upcoming instalments enter the next forecast. |
-| 6 | Allocation II under existing congressional authority. Give Lara something worth funding late. Preserve the first allocation's commitments. | Additions, operating date, remaining obligations, people now entitled to expect delivery. |
-| 7 | Revisit economic choices while Lara still has leverage. Allow institutional conflicts, private life and special routes to resolve through earlier action. | An independently verifiable public record plus unresolved obligations. |
-| 8 | Decide candidacy, campaign or retire, resolve eligible terminal routes once, present national and personal outcomes. | A lost election can coexist with national achievement. Term ends on effective transfer. |
+| 1 | Introduce Lara, her circle, coalition debts and competing interests. Choose Great Project I from 1/4/6. | Only actual pledges, bargains and the selected project travel to the first budget. |
+| 2 | Complete the briefings, simulate, bargain for a ceiling, settle debt, sign department totals and give programme instructions. | Ministers can act on mandates. Political partners remember the bargain they actually made. |
+| 3 | Encounter implementation in the selected project, services and regional or foreign dealings. | Identify who received help, who is waiting, who has proof and what can still change. |
+| 4 | Govern through competing claims and early results. Let prepared institutions or local relationships open different options. | First usable project scope, unresolved cases, and actual partners shape the next investment menu. |
+| 5 | Select Great Project II from eligible appraisals. Reconcile commitments and hear competing claims on remaining resources. | Signed capital commitments and known operating burdens enter Fontes's later forecast. |
+| 6 | Make Allocation II within existing authority. Preserve earlier initiatives. Add, deepen or carry forward eligible opportunities. | Record each new instruction and its effective date. Give late-start projects time for a plausible first result. |
+| 7 | Resolve initiatives and obligations while Lara can still govern. Present the hardest conditional institutional conflicts here or when triggered. | Establish the public record, party relationships and private circumstances at campaign entry. |
+| 8 | Decide whether and how to stand, resolve eligible crises, reach certification or another effective ending, then hand over and close on lived outcomes. | National, electoral and personal legacies can point in different directions. |
 
-Chapter placement and three windows per chapter are editorial planning decisions. Individual projects mature on their own clock. Established GDD timings survive calendar moves. Use [calendar](REWRITE-CALENDAR.md) for specific encounters. Tone belongs to the later editorial pass, but each first draft must already respect the player's ownership of Lara's motives.
+Chapter and turn assignments, suggested intermediate beats, named new offers, and route examples are planning decisions. User decisions and existing GDD programmes take priority. Eight chapters with three writing slots each is a working pacing convention. Do not shorten an initiative's clock to fit this grid. Dates, resource refresh, numerical costs and interactions with simulation turns need integration/playtesting. Guest scenes with existing trigger windows can move when a prerequisite arrives late.
 
-### Meetings that connect multiple arcs
+## Budget sequence the writing must implement
 
-| Meeting | Dependencies | What changes on screen |
+| Moment | Decision, information and consequence |
+|---|---|
+| Before talks | Brief Lara on the real options, including reductions and doing nothing. Start the simulation with inherited commitments on plain working papers after Fontes's introduction. Use short choice labels and financial figures. A saved simulation records intent only. |
+| Parliamentary bargaining | Rework the district and coalition drafts around a request for spending room. Senate support determines one of four outcomes: reduction, no change, modest increase, or large increase. Record a specific concession separately from the ceiling. OPP goodwill after port appointments can improve support. Public appointments alone establish no illicit agreement. Preserve a viable principled route with alternative votes. |
+| After the vote | Fontes brings the actual settlement, existing debt service and project obligations. Offer current schedule, finance a stated gap with a finite loan, or sacrifice current resources to repay principal. Separate seeking credit from receipt of agreed funds. Show how long borrowed money can cover a recurring shortfall. A rejected growth request still leads to a playable budget using known authority. |
+| Sign at the desk | After the binding debt decision with Fontes, open the formal green case beside Lara's tablet as a separate encounter. Sign department totals. Show available room and eligible programmes with their costs for reference. Cuts can fund another line or ministry. Programme choices and scope are decided in the later ministerial encounters. See [the budget interaction in narrative canon](../NARRATIVE-CANON.md#how-lara-reads-and-signs-the-budget). |
+| Instruct ministers | Each eligible minister hears Lara's instruction. Some calls last a few exchanges, some decisions bring stakeholders together, some warrant a later follow-up. Investment scope determines the news, simulation and story. Effects start at the appropriate implementation milestone. Keep expenditure for individual capital projects separate. |
+| Final allocation | Start from actual cash, continuing commitments, outstanding implementation instalments and genuine upkeep. Obligations already included in a figure get counted once. No congressional vote. No refund or cancellation of first-round funded initiatives. The cut-and-redirect freedom in round one applies to adjustable inherited spending. In round two Lara can redirect uncommitted capacity and consider still-eligible choices. One-off implementation can be paid up while effects continue. Show any continuing cost explicitly. |
+| Legacy | Keep delivery, geographic scope, funding date, operating status, debt and private gain legible at handover. Where benefits mature after office, use an epilogue consistent with the project's established timetable and conditions. |
+
+**Intelligence and Health set opposite baselines.** At unchanged Intelligence funding the player can choose foreign shielding or domestic monitoring. A rise can deepen one or fund both with shallower reach. A late second track begins with the evidence and time still available. The GDD's named successor agencies remain second-presidential-term designs. At unchanged Health with no new initiative, inherited services and ordinary ministerial work continue. No free expansion. A cut and a hold must have distinguishable effects. For other ministries, proposed inherited cut options must be labelled as working design where the original tables only specify an initiative or a total cut.
+
+## How branches meet
+
+Carry a concise record for each decision. Give the next writer the actor and office, commitment or action, effective date, place, people who know it, subsequent change, and earliest plausible callback. Separate public knowledge from what is privately known. Use existing scene names and state where they express the same fact. Use readable conditions for new states until integration. These examples illustrate how to combine multiple decisions in one scene.
+
+| Meeting point | Upstream decisions | Result a writer can show | If an input is missing |
+|---|---|---|---|
+| First budget and port | Nomination offered or confirmed, terms kept or changed, district promise, alternative bloc actually consulted | Mertens can deliver support from deputies he persuaded. A deputy from another bloc can replace those votes at a different political cost. A larger settlement may buy clinics or border posts even on conflicting patronage histories. | Ordinary appointment and a narrower or differently assembled coalition. No corrupt financier appears merely because Lara met the OPP. |
+| Tax, land and drought | Revenue measure actually in force, receipts realized, authorized relief, local broker, continued transfers | Let a worker entitled to payment and a grower waiting for equipment face different consequences in the same district. Improved revenue expands future choices only after collection. | Treasury quotes the current receipts. Offer emergency relief, a narrower district response, outside coordination or an explicit decision to leave the request unmet. |
+| Foreign agreement and Ibira | Chosen mine or river project, lawful site access, higher research capacity, foreign financing terms | A technically attractive contract can still require new consent or make the clean-extraction route possible. A local representative can reopen a specific access question on the strength of actual terms. | Continue talks at the current authorized scope. An unbuilt mine produces no exports or royalties. |
+| Hospital and family | Public health capacity of actual facility, Celia's confirmed admission, family contact kept, earlier political statements | Lara can confront preferential treatment even after expanding public care. Let the family respond to what Lara did and what they saw; access to good care never dictates family affection. | Keep the ordinary family scene available where appropriate. No admission, appointment, or recovery follows solely from the funding flag. |
+| Education and second investment | Basic education outcomes by region, operating research, available industry partners, Strawberry status | Different education choices can bring distinct evidence of success. Higher education can enable a credible hub bid; basic expansion can change graduation, migration and household opportunity even when the hub stays unavailable. | Use another eligible Great Project or retain capital. No automatic hub because Lara attended a graduation. |
+| Investigation and campaign | Evidence obtained by a named institution, voluntary disclosure, independent referral, project papers, public finding | A private briefing can change a presidential decision. A substantiated public finding can give a rival a line in a debate or a committee grounds to act. A loyal ally can be implicated. | A rival can criticize the public bargain on its merits. They cannot recite private records they never saw. |
+
+## Parallel rewrite assignments
+
+Use one coordinator. Writers can work on separate branches or directories against the same frozen plan. Draft by scene title with the source file and heading at the top. For shared anthology files, submit replacement sections under the assignment's own draft path. The coordinator alone assembles anthologies, changes calendar/dispatch and reconciles shared names. Proposed directory layout for the writing run is docs/story/rewrite/<assignment>/. Keep engine integration and numerical tuning for a later pass.
+
+| Assignment | Owns | Receives / returns |
 |---|---|---|
-| Port and first budget | Shortlist, actual appointment, district promise to Avros, other blocs willing to vote | Mertens can deliver votes for a performed promise. An alternative coalition can win the same ceiling. At the port dispute Lara encounters the actual director and an independent union. The proposed Odel financing route requires an additional offer and decision. |
-| Drought and Treasury | Effective tax measures, actual receipts, transfers reaching specific households, relief estimate, available transport | Registered recipients can be reached quickly. A village outside the network still has to negotiate transport or local cooperation. A governor may demand credit. |
-| Financing and Ibira | Project scope, access agreement, lender conditions, research capacity | A financing offer can change procurement terms and reopen a specific community consent question. No access or finance means work cannot be represented as operating. |
-| Celia and public health | Verified admission, actual ward, Lara's family promise, local service delivered | Lara can be asked for preferential access even after improving public care. Ordinary family contact stays possible on a low-spend route. |
-| Strawberry, Education and GP2 | Research, partner readiness, actual placements, industrial outcome | Credible partners can enable a hub. Basic education yields regional gains even when the hub has no eligible bid. |
-| Inquiry and election | Evidence holder, authorized disclosure, committee receipt, public finding | A rival can criticize a public bargain. Access to a private record requires a source. A partisan ally can be implicated by a department Lara founded. |
+| A. Presidency and budget | Opening frame, Fontes, simulator, ceiling bargain and vote, debt, signatures, second allocation, budget review pages. | Owns the fiscal sequence through both allocations. Receives coalition support and capital commitments. Returns signed totals, commitments, room, debt, effective dates. |
+| B. Ministries and domestic life | Five minister instructions, services, regional economic and social follow-ups, health, campus, port labour, labour compact. | Receives A's totals, C's delivered phases and D's institutional findings. Returns mandates, capacity, who gained access and regional results. For Intelligence write the Kesht mandate; D owns subsequent investigations. |
+| C. Capital and diplomacy | Marne, both Great Project selections, site/award/operations, external offers, Arenza and Mondrath diplomacy. | Receives fiscal availability and credible evidence. Returns actual consent, signed deals, project phase, external exposure, regional scope. D owns exceptional terminal resolution. |
+| D. Institutions and parties | Opening port negotiation, appointments, PEC, taxation vote, evidence and Justice cases, archive dispute, party politics, Livia ballot, institutional crises. | Supplies vote commitments to A, enacted measures and public/private findings to all. A owns the budget vote. B owns Justice mandate and tax/land service encounters. |
+| E. Personal and electoral | Amanda, family and private life, personal wealth decisions, optional between-meeting actions, candidacy, last address, regular handover, national and personal epilogues. | Reads actual public record, living relationships, assets and delivered outcomes. D supplies exceptional ending eligibility and effective officeholder. E owns final presentation. |
+| Coordinator | Assembly, cross-arc collisions, names, existing approved samples, route review and later editorial pass. | Resolve on-paper contradictions once at the common source; post reconciled decision to all affected writers. No writer independently changes a ministry's catalogue or the ending rules. |
 
-### Parallel assignments and ownership
+**Copyable assignment prompt**
 
-One coordinator owns calendar, shared field dictionary, merges and continuity. Each writer receives a fresh scoped assignment, relevant GDD passages, source scenes and the state rows for those scenes. For shared anthology files submit scene sections separately. The coordinator assembles the anthology. Write under docs/story/rewrite/A through E, one directory per assignment. Work in chapter batches.
+> Read FIRST-TERM-REWRITE-PLAN.md and its calendar, governing, institutional and scene-state briefs in docs/story/production. Take assignment [A/B/C/D/E]. Use the calendar to locate each source scene you own. Read the source draft and relevant canon/calibration before revising it. Write complete playable exchanges for the choices and consequences specified in the brief. Preserve existing prose that already serves them. Name each upstream fact and downstream recipient outside player-facing prose. Where another assignment owns a scene, deliver its required input rather than rewriting it. Give deferral or an absent prerequisite a valid continuation. Leave exact tuning to integration. Return the drafted sections, affected handoffs, and any genuine canon conflict with both source passages.
 
-| Assignment | Owns | Inputs and outputs |
-|---|---|---|
-| A • Presidency and fiscal policy | Opening frame, working budget, congressional ceiling, Fontes, debt and both budget documents | Receives D's bloc support and C's capital commitments. Sends signed room, obligation schedule and departmental totals to B. |
-| B • Ministries and domestic life | Five minister instructions, delivery of public services, regional economics, port labour, local institutions | Receives A's allocations. Sends mandates and operational dates to D, regional conditions to C/E. B writes Kesht's instruction. D writes cases. |
-| C • Projects and diplomacy | Both project rounds, site terms, procurement, delivery, lenders and external diplomacy | Receives A's resources, B's regional readiness, D's attributable evidence. Returns signed deals, dated phases, consent and counterpart commitments. |
-| D • Political institutions | Port appointment bargain, PEC, tax enactment, party politics, investigations, extraordinary endings | Supplies support, enacted measures, verified findings, officeholder transitions. A owns budget vote prose. B owns service delivery. |
-| E • Personal life and election | Family, Amanda, personal finances, optional free actions, candidacy, speeches and epilogues | Receives publicly known outcomes, private relationship facts, lawful candidacy and ending eligibility. Owns final presentation. |
+Work can begin on A–E together after the coordinator distributes the same five files. Merge A's fiscal definitions and C's project identities first, then B/D’s branches, then E’s final conditionals. For a smaller model, give it one assignment and one chapter range per run. Use a higher-capacity reviewer on the assembled joins, particularly debt, timing of evidence and terminal outcomes. Full-term prose generation in a single run is unnecessary.
 
-### Prompt for the coordinator
+## Acceptance routes before the editorial pass
 
-> Use main as the source of truth. Read FIRST-TERM-REWRITE-PLAN.md and SCENE-STATE-HANDOFF.md in docs/story/production. Run assignments A through E with parallel subagents and fresh, task-specific context. Give each writer only their chapter range, scene names, relevant canon and GDD passages, prose samples, and incoming/outgoing state. First draft the connected sequence from the port agreement through the budget and minister instructions to the first consequence. Trace a contrasting pair of routes across the writers. Reconcile shared fields, then continue chapter by chapter through the full term. Keep changes on a rewrite branch for review. Return one integrated manuscript and route report. Escalate only a genuine canon conflict that would change an approved design.
+These are proposed reader walkthroughs for the rewritten manuscript, followed by playtests when implemented. Compare the same shared scene across contrasting routes. Every test should inspect offered choices, what NPCs know, reported outcomes and calendar progression.
 
-### Prompt for each writer
+1. **Quiet government.** No pledges, no port appointment, ordinary modest growth, flat Health, unchanged Intelligence selects foreign shielding, no optional family visit. Baseline care and crisis access exist. Budget II offers eligible unchosen options. No phantom family promise or guaranteed foreign sponsor.
+2. **A smaller settlement.** Coalition talks break down; protect transfers by reducing an adjustable inherited line. Check for an actual saving, a minister instruction and a downstream consequence in the affected region. Lara can finish both allocations and the term.
+3. **Same totals, different power.** Compare clean coalition organization with a port concession that wins the same ceiling. The ministry decisions and headline total can match. Private access, political debts and what may be investigated later must differ.
+4. **Early versus late start.** Start the Ballistics Institute in Budget I and compare a Budget II start at an eligible host. Cap and elapsed-time rules apply on their original clock. Other regional effects persist, and its twelve-turn payoff never triggers on signature.
+5. **Two intelligence histories.** Compare deep foreign shielding with shallow parallel tracks. Trace a real foreign influence finding and a domestic archive case. Then add a second track late. Existing teams retain their record; the new one has no retroactive capabilities.
+6. **Two fiscal legacies.** Compare finite borrowing to early repayment. Trace the gap to the final allocation and the epilogue. Public investment can succeed in a country with larger debt. A fiscally stronger successor can inherit after electoral defeat.
+7. **Regional divergence and capital.** Compare mine/consent with sanitation and a street awaiting connection; compare rail service with a scheduled stop still unopened. Test a conditional hub with and without valid partners. Distinguish project selection, award and delivered benefit at each date.
+8. **Office and family.** Play retirement with a fulfilled family promise, an electoral loss with public accomplishments, and an effective exceptional ending with unresolved work. Resolve exactly one transfer of office and only personal choices that remain feasible.
 
-> Take assignment [letter], chapters [range], scenes [IDs/headings]. Use the supplied canon, source prose, calibration samples and state contract. Return complete player-facing scenes and a companion row per consequential branch: entry conditions, state read, player choice, state written, who knows, next consumer and the different opportunity or line they receive. Include a valid continuation when an optional source is skipped. Use existing compatible flag names. Give proposed keys and unknown thresholds to the coordinator. Only edit your own assignment directory.
-
-### Acceptance routes
-
-1. Quiet Lara skips optional promises, keeps Health flat and chooses foreign shielding on unchanged Intelligence. Existing care and crisis access continue. Families know only what she told them.
-2. Congress delivers a contraction. Lara protects one inherited service by making a named reduction elsewhere. Both budgets and handover remain reachable.
-3. Clean coalition organizing and a patronage concession win equal totals. Services agree, but later access to the port director and political obligations differ. Neither route establishes illicit financing on its own.
-4. Compare early and late institute starts at an eligible host. Regional effects reflect elapsed time. Its twelve-turn GDP payoff never fires at signature.
-5. Compare deep foreign shielding, split Intelligence and a late domestic track. No retroactive leads, double deep access or cancellation of an existing track.
-6. Compare finite borrowing and accelerated repayment. Debt and assets persist after electoral defeat. An unsigned agreement never supplies cash.
-7. Compare mine with limited consent, railway with an unopened stop, and sanitation in a district outside Celia's street. Region-wide averages never establish delivery to a specific household.
-8. Compare retirement, certified loss and an effective exceptional ending. Candidate-only scenes require registration; effective transfer happens once. E closes on personal circumstances and actual public results.
-
-After the pilot, coordinator verifies the producer and consumer of every newly shared fact. After assembly read the quiet, transactional and institution-building routes for character voice and fatigue. Engine integration separately verifies eligibility, fiscal balance and dispatch.
+After the content pass, conduct an editorial read of a quiet, transactional and institution-building Lara. Check voices against the calibration samples, trim duplicate explanations across budget/PEC/debt, and leave enough room between political meetings for actual governing and private life. Then test the same routes in the running game. A checked prose route does not establish engine behavior.

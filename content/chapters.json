@@ -3,13 +3,10 @@
     {
       "id": 1,
       "title": "Opening the Curtain",
-      "question": "Who will you be?",
       "turns": [
         {
           "turn": 1,
-          "date": "1 January",
-          "year": 1,
-          "label": "Inauguration Day",
+          "date": "1 January · Year 1",
           "scenes": [
             "p1-inauguration",
             "p1-blue-room",
@@ -17,8 +14,6 @@
             "p1-tutorial",
             "p1-first-night"
           ],
-          "closing": null,
-          "popups": [],
           "news": [
             "c1t1-ledger-current",
             "c1t1-ledger-oath",
@@ -33,9 +28,7 @@
         },
         {
           "turn": 2,
-          "date": "8 January",
-          "year": 1,
-          "label": "The First Week",
+          "date": "8 January · Year 1",
           "scenes": [
             "p1-treasury-briefing",
             "p1-health-briefing",
@@ -43,8 +36,6 @@
             "p1-defense-jaguars",
             "p1-lessa-visit"
           ],
-          "closing": null,
-          "popups": [],
           "news": [
             "c1t2-ledger-lessa-open",
             "c1t2-ledger-lessa",
@@ -59,17 +50,15 @@
         },
         {
           "turn": 3,
-          "date": "26 January",
-          "year": 1,
-          "label": "The End of the First Month",
+          "date": "26 January · Year 1",
           "scenes": [
             "p1-education-briefing",
             "p1-avros-bench",
             "p1-planning-briefing",
-            "p1-tamarin"
+            "p1-tamarin",
+            "p1-great-project"
           ],
           "closing": "p1-great-project",
-          "popups": [],
           "news": [
             "c1t3-ledger-gp1",
             "c1t3-ledger-gp4",
@@ -85,30 +74,48 @@
             "c1t3-dispatch-gp6",
             "c1t3-canopy-gp1",
             "c1t3-canopy-mercury"
-          ],
-          "chapterEnd": true
+          ]
         }
       ]
     },
     {
       "id": 2,
-      "title": "A Herculean Task",
-      "question": "Can you govern?",
+      "title": "The First Budget",
       "turns": [
         {
           "turn": 1,
-          "date": "4 March",
-          "year": 1,
-          "label": "The First Budget",
+          "date": "4 March · Year 1",
           "scenes": [
+            "p2-intelligence-briefing",
             "p2-fund-mission",
-            "p2-budget",
-            "p2-pryce",
-            "p2-contractor",
-            "p2-kesht"
+            "p2-kesht",
+            "term-port",
+            "term-budget-draft"
+          ]
+        },
+        {
+          "turn": 2,
+          "date": "19 March · Year 1",
+          "scenes": [
+            "term-budget-bargain",
+            "term-budget-vote",
+            "personal-family-call"
+          ]
+        },
+        {
+          "turn": 3,
+          "date": "2 April · Year 1",
+          "scenes": [
+            "term-debt",
+            "term-first-allocation",
+            "term-mandate-health",
+            "term-mandate-education",
+            "term-mandate-defense",
+            "term-mandate-justice",
+            "term-mandate-intelligence",
+            "term-mandate-planning",
+            "term-mandate-chief_of_staff"
           ],
-          "closing": null,
-          "popups": [],
           "news": [
             "c2t1-ledger-debt-pay",
             "c2t1-ledger-debt-borrow",
@@ -120,136 +127,518 @@
             "c2t1-dispatch-preferences",
             "c2t1-canopy-rains"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Governing with the Money",
+      "turns": [
         {
-          "turn": 2,
-          "date": "21 May",
-          "year": 1,
-          "label": "The Lessa Motion",
+          "turn": 1,
+          "date": "24 May · Year 1",
           "scenes": [
-            "p2-reform-push",
+            "p2-contractor",
+            "p2-pryce",
             "p2-sadrah",
             "p2-site-taua",
             "p2-site-rail",
             "p2-site-tamarin",
+            "term-results",
+            "p3-marco",
+            "party-communion-therecio",
+            "term-first-allocation",
+            "term-mandate-health",
+            "term-mandate-education",
+            "term-mandate-defense",
+            "term-mandate-justice",
+            "term-mandate-intelligence",
+            "term-mandate-planning",
+            "term-mandate-chief_of_staff"
+          ]
+        },
+        {
+          "turn": 2,
+          "date": "17 July · Year 1",
+          "scenes": [
             "p2-dry-season",
-            "p2-celia"
+            "p2-celia",
+            "p2-arguedas",
+            "p2-mondrath"
           ],
-          "closing": null,
-          "popups": [],
           "news": [
-            "c2t2-ledger-reform-for",
-            "c2t2-ledger-reform-against",
-            "c2t2-ledger-reform-sub",
-            "c2t2-ledger-reform-free",
+            "n32-ledger-builder-national",
+            "n32-ledger-builder-mixed",
+            "n32-ledger-builder-open",
+            "n32-ledger-builder-none",
             "c2t2-clarion-zharan",
             "c2t2-clarion-tekoku",
             "c2t2-voice-photo",
             "c2t2-voice-slopes",
-            "c2t2-dispatch-sadrah",
+            "c2t3-dispatch-arenza",
+            "n32-dispatch-arenza-bilateral",
+            "n32-dispatch-arenza-missed",
             "c2t2-canopy-sertao",
             "c2t2-canopy-sertao-wait"
           ]
         },
         {
           "turn": 3,
-          "date": "9 July",
-          "year": 1,
-          "label": "Midsummer",
+          "date": "8 November · Year 1",
           "scenes": [
-            "p2-arguedas",
-            "p2-mondrath",
             "p2-files",
-            "p2-festival"
+            "term-cartel-truce",
+            "party-ca-terms",
+            "p2-festival",
+            "p3-strawberry",
+            "term-award-1-1",
+            "term-award-1-4",
+            "term-award-1-6"
           ],
-          "closing": "p2-reform-vote",
-          "popups": [],
           "news": [
-            "c2t3-ledger-vote-passed",
-            "c2t3-ledger-vote-watered",
-            "c2t3-ledger-vote-failed",
-            "c2t3-ledger-regional",
-            "c2t3-clarion-vote",
-            "c2t3-clarion-passed",
-            "c2t3-voice-march",
-            "c2t3-dispatch-arenza",
-            "c2t3-dispatch-mondrath",
-            "c2t3-canopy-ibira-river"
-          ],
-          "chapterEnd": true
+            "c3t3-ledger-year",
+            "c3t3-clarion-year",
+            "c3t3-clarion-solano",
+            "n33-clarion-solano-refused",
+            "n33-clarion-solano-met",
+            "c3t3-voice-year",
+            "c3t3-dispatch-year",
+            "c3t3-canopy-year"
+          ]
         }
       ]
     },
     {
-      "id": 3,
-      "title": "Burdens of Leadership",
-      "question": "Can you survive?",
+      "id": 4,
+      "title": "Institutions and Obligations",
       "turns": [
         {
           "turn": 1,
-          "date": "15 September",
-          "year": 1,
-          "label": "Autumn Session",
+          "date": "21 February · Year 2",
+          "scenes": [
+            "p2-reform-push",
+            "p3-project-incident",
+            "term-pec-draft",
+            "term-pec-vote"
+          ],
+          "news": [
+            "c2t3-ledger-vote-passed",
+            "c2t3-ledger-vote-failed",
+            "c2t3-ledger-regional",
+            "n41-ledger-pec-held",
+            "n41-ledger-pec-withdrawn",
+            "n41-ledger-pec-modest",
+            "n41-ledger-pec-fell",
+            "c2t3-clarion-passed",
+            "c2t3-clarion-vote",
+            "n41-clarion-retention",
+            "n41-clarion-nothing",
+            "c2t3-voice-march",
+            "n41-dispatch-review-cold",
+            "n41-dispatch-review",
+            "c3t2-canopy-rains"
+          ]
+        },
+        {
+          "turn": 2,
+          "date": "16 September · Year 2",
           "scenes": [
             "p3-tax-reform",
-            "p3-strawberry",
-            "p3-project-incident"
+            "p3-celia-ill"
           ],
-          "closing": null,
-          "popups": [],
           "news": [
-            "c3t1-clarion-generals",
             "c3t1-ledger-tax-1",
             "c3t1-ledger-tax-2",
             "c3t1-ledger-tax-3",
             "c3t1-ledger-tax-none",
             "c3t1-clarion-tax",
-            "c3t1-clarion-strawberry",
+            "c3t1-clarion-generals",
+            "n42-clarion-tax-lower",
+            "n42-clarion-tax-same",
             "c3t1-voice-slopes",
-            "c3t1-dispatch-phones",
+            "c3t2-voice-celia",
+            "n42-ledger-pryce-concede",
+            "n42-ledger-pryce-bargain",
+            "n42-dispatch-veldmoor-signed",
+            "n42-dispatch-veldmoor",
             "c3t1-canopy-mercury"
           ]
         },
         {
-          "turn": 2,
-          "date": "3 November",
-          "year": 1,
-          "label": "November",
+          "turn": 3,
+          "date": "18 December · Year 2",
           "scenes": [
-            "p3-celia-ill",
-            "p3-marco"
+            "p3-year-end",
+            "term-delivery"
           ],
-          "closing": null,
-          "popups": [],
           "news": [
-            "c3t2-voice-strike",
-            "c3t2-ledger-strike",
-            "c3t2-clarion-strike",
-            "c3t2-ledger-impasse",
-            "c3t2-clarion-impasse",
-            "c3t2-ledger-avros",
-            "c3t2-voice-celia",
+            "n43-ledger-sale-port",
+            "n43-ledger-sale-utility",
+            "n43-ledger-sale-bank",
+            "n43-ledger-lean",
+            "n43-ledger-pact",
+            "n43-ledger-credit",
+            "n43-ledger-year2",
+            "n43-clarion-berth-lease",
+            "n43-clarion-berth-one",
+            "n43-clarion-berth-refused",
+            "n43-clarion-berth-walk",
+            "n43-voice-port-high",
+            "n43-voice-port-low",
+            "n43-voice-port-mid",
+            "n42-ledger-pryce-concede",
+            "n42-ledger-pryce-bargain",
             "c3t2-dispatch-fund",
-            "c3t2-canopy-rains"
+            "n43-canopy-health-cut",
+            "n43-canopy-health-clinics",
+            "n43-canopy-health-same"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "The Second Investment",
+      "turns": [
+        {
+          "turn": 1,
+          "date": "4 February · Year 3",
+          "news": [
+            "n51-ledger-debt-repudiate",
+            "n51-ledger-debt-suspend",
+            "n51-ledger-debt-bonds",
+            "n51-ledger-debt-creditor",
+            "n51-ledger-debt-paydown",
+            "n51-ledger-debt-hold",
+            "n51-clarion-commence-retention",
+            "n51-clarion-commence-population",
+            "n51-clarion-commence-none",
+            "n51-voice-port-unresolved",
+            "n51-voice-port-compact",
+            "n51-voice-port-deal",
+            "n51-voice-port-floor",
+            "n51-voice-port-none",
+            "n51-dispatch-creditor-zharan",
+            "n51-dispatch-creditor-federation",
+            "n51-dispatch-fund-alarm",
+            "n51-dispatch-pryce-unanswered",
+            "n51-dispatch-creditors",
+            "n51-canopy-water-funded",
+            "n51-canopy-water-held"
+          ],
+          "scenes": [
+            "term-debt-second",
+            "term-midterm-allocation",
+            "term-archives",
+            "term-regional-water"
+          ]
+        },
+        {
+          "turn": 2,
+          "date": "27 April · Year 3",
+          "news": [
+            "n52-ledger-tapira-crews",
+            "n52-ledger-tapira-plain",
+            "n52-ledger-tapira-refused",
+            "n52-ledger-tapira-planting",
+            "n52-ledger-tapira-wait",
+            "n52-clarion-queue-staffed",
+            "n52-clarion-queue-old",
+            "n52-voice-camp-titled",
+            "n52-voice-camp-cleared",
+            "n52-voice-camp-left",
+            "n52-dispatch-tarev-joint",
+            "n52-dispatch-tarev-pressure",
+            "n52-dispatch-tarev-third",
+            "n52-dispatch-tarev-tour",
+            "n52-canopy-boat-funded",
+            "n52-canopy-boat-policing",
+            "n52-canopy-boat-same"
+          ],
+          "scenes": [
+            "term-lessa-return",
+            "term-tapira",
+            "term-tekoku"
           ]
         },
         {
           "turn": 3,
-          "date": "18 December",
-          "year": 1,
-          "label": "The End of the First Year",
-          "scenes": [],
-          "closing": "p3-year-end",
-          "popups": [],
+          "date": "12 June · Year 3",
           "news": [
-            "c3t3-ledger-year",
-            "c3t3-clarion-year",
-            "c3t3-voice-year",
-            "c3t3-dispatch-year",
-            "c3t3-canopy-year"
+            "n53-ledger-second-none",
+            "n53-ledger-second-private",
+            "n53-ledger-second-foreign",
+            "n53-ledger-second-domestic",
+            "n53-clarion-second-foreign",
+            "n53-clarion-north-high",
+            "n53-clarion-north-low",
+            "n53-voice-donations-passed",
+            "n53-voice-donations-withdrawn",
+            "n53-voice-donations-kept",
+            "n53-dispatch-mondrath-rebuke",
+            "n53-dispatch-mondrath-assure",
+            "n53-dispatch-mondrath-letters",
+            "n53-canopy-second-water",
+            "n53-canopy-second-ibira",
+            "n53-canopy-mercury-again"
           ],
-          "chapterEnd": true,
-          "gameEnd": true
+          "scenes": [
+            "term-project-second"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "The Final Allocation",
+      "turns": [
+        {
+          "turn": 1,
+          "date": "9 August · Year 3",
+          "news": [
+            "n61-ledger-award2-private",
+            "n61-ledger-award2-state",
+            "n61-ledger-award2-mixed",
+            "n61-ledger-forecast",
+            "n61-clarion-files-opened",
+            "n61-clarion-barracks-high",
+            "n61-clarion-north-asks",
+            "n61-voice-files-opened",
+            "n61-voice-files-compact",
+            "n61-voice-files-curated",
+            "n61-voice-files-sealed",
+            "n61-voice-files-waiting",
+            "n61-dispatch-partner-engineers",
+            "n61-dispatch-payment-notice",
+            "n61-dispatch-arenza-campaign",
+            "n61-canopy-built-sanitation",
+            "n61-canopy-built-rail",
+            "n61-canopy-built-mine",
+            "n61-canopy-haze"
+          ],
+          "scenes": [
+            "term-final-forecast",
+            "term-files-reckoning",
+            "term-project-site-second",
+            "term-award-2-1",
+            "term-award-2-2",
+            "term-award-2-3",
+            "term-award-2-4",
+            "term-award-2-5",
+            "term-award-2-6"
+          ]
+        },
+        {
+          "turn": 2,
+          "date": "22 September · Year 3",
+          "news": [
+            "n62-ledger-debts-broken",
+            "n62-ledger-debts-honoured",
+            "n62-ledger-debts-renegotiated",
+            "n62-ledger-final-case",
+            "n62-clarion-count-high",
+            "n62-clarion-defense-cut",
+            "n62-clarion-final",
+            "n62-voice-celia",
+            "n62-voice-compact",
+            "n62-voice-final-cut",
+            "n62-voice-final",
+            "n62-dispatch-arenza-commission",
+            "n62-dispatch-arenza-leiva",
+            "n62-canopy-drain-high",
+            "n62-canopy-drain-low"
+          ],
+          "scenes": [
+            "term-final-allocation",
+            "party-coalition-calendar",
+            "term-mandate-health-late",
+            "term-mandate-education-late",
+            "term-mandate-defense-late",
+            "term-mandate-justice-late",
+            "term-mandate-intelligence-late",
+            "term-mandate-planning-late",
+            "term-mandate-chief_of_staff-late"
+          ]
+        },
+        {
+          "turn": 3,
+          "date": "11 December · Year 3",
+          "news": [
+            "n63-ledger-year3-market",
+            "n63-ledger-year3-state",
+            "n63-ledger-year3-quiet",
+            "n63-clarion-pact",
+            "n63-clarion-pact-declined",
+            "n63-clarion-cazal",
+            "n63-clarion-third-list",
+            "n63-voice-funeral-public",
+            "n63-voice-funeral-private",
+            "n63-voice-slopes-better",
+            "n63-voice-slopes-same",
+            "n63-dispatch-arenza-signed",
+            "n63-dispatch-arenza-narrow",
+            "n63-dispatch-arenza-held",
+            "n63-dispatch-arenza-votes",
+            "n63-canopy-sertao-better",
+            "n63-canopy-sertao-same"
+          ],
+          "scenes": [
+            "term-arenza",
+            "personal-amanda-crossroads",
+            "personal-celia-farewell",
+            "term-project-works-second"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "The Public Record",
+      "turns": [
+        {
+          "turn": 1,
+          "date": "19 February · Year 4",
+          "news": [
+            "n71-ledger-accounts-arrears",
+            "n71-ledger-accounts-clean",
+            "n71-ledger-accounts",
+            "n71-clarion-authority",
+            "n71-clarion-barracks",
+            "n71-clarion-solano-opens",
+            "n71-voice-port-high",
+            "n71-voice-compact-year",
+            "n71-voice-election-year",
+            "n71-dispatch-arenza-leiva",
+            "n71-dispatch-arenza-arguedas",
+            "n71-canopy-strawberry-gone",
+            "n71-canopy-hub",
+            "n71-canopy-planting",
+            "n71-canopy-planting-lists"
+          ],
+          "scenes": [
+            "term-record-review",
+            "term-treasury-late",
+            "term-hub-intake",
+            "personal-marco-kitchen"
+          ]
+        },
+        {
+          "turn": 2,
+          "date": "3 May · Year 4",
+          "news": [
+            "n72-ledger-port-private",
+            "n72-ledger-port-lease",
+            "n72-ledger-port",
+            "n72-clarion-retention-bridge",
+            "n72-clarion-arennian-post",
+            "n72-clarion-four-years",
+            "n72-voice-families-answered",
+            "n72-voice-families-waiting",
+            "n72-dispatch-delegation-leiva",
+            "n72-dispatch-charter",
+            "n72-dispatch-vassel",
+            "n72-canopy-faith-map",
+            "n72-canopy-boat-year",
+            "n72-canopy-dredges"
+          ],
+          "scenes": [
+            "term-case-lists",
+            "term-families-close",
+            "term-katanai-terms",
+            "term-late-services",
+            "term-late-family"
+          ]
+        },
+        {
+          "turn": 3,
+          "date": "28 July · Year 4",
+          "news": [
+            "n73-ledger-hearing",
+            "n73-ledger-built-two",
+            "n73-ledger-built-one",
+            "n73-ledger-built-none",
+            "n73-clarion-hearing",
+            "n73-clarion-convention",
+            "n73-voice-vanguard-signed",
+            "n73-voice-vanguard-declined",
+            "n73-voice-vanguard",
+            "n73-dispatch-charter-ratified",
+            "n73-dispatch-observers",
+            "c2t3-canopy-ibira-river"
+          ],
+          "scenes": [
+            "term-delivery-late",
+            "term-case"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Election and Handover",
+      "turns": [
+        {
+          "turn": 1,
+          "date": "12 September · Year 4",
+          "news": [
+            "n81-ledger-ticket-cp",
+            "n81-ledger-ticket-cv",
+            "n81-ledger-ticket-retired",
+            "n81-ledger-ticket-pm",
+            "n81-ledger-ticket-open",
+            "n81-clarion-leaving",
+            "n81-clarion-three-names",
+            "n81-voice-record-released",
+            "n81-voice-record-handover",
+            "n81-dispatch-powers-federation",
+            "n81-dispatch-powers-zharan",
+            "n81-dispatch-powers-both",
+            "n81-canopy-map-moved",
+            "n81-canopy-map-same"
+          ],
+          "scenes": [
+            "term-nomination",
+            "term-public-record",
+            "term-hearing"
+          ]
+        },
+        {
+          "turn": 2,
+          "date": "19 October · Year 4",
+          "news": [
+            "n82-ledger-forum",
+            "n82-ledger-forum-cp",
+            "n82-ledger-address",
+            "n82-ledger-ten-days",
+            "n82-clarion-pastors-lara",
+            "n82-clarion-pastors-free",
+            "n82-clarion-ten-days",
+            "n82-voice-stop-honest",
+            "n82-voice-stop-boast",
+            "n82-voice-stop-none",
+            "n82-dispatch-neighbours-leiva",
+            "n82-dispatch-neighbours",
+            "n82-canopy-river"
+          ],
+          "scenes": [
+            "term-campaign-ibicui",
+            "term-campaign-mognagna",
+            "term-campaign-tekoku",
+            "term-campaign-tapira",
+            "term-campaign-ibira",
+            "term-campaign",
+            "term-final-address",
+            "term-other-lectern"
+          ]
+        },
+        {
+          "turn": 3,
+          "date": "10 December · Year 4",
+          "scenes": [
+            "term-election",
+            "term-runoff",
+            "term-epilogue"
+          ]
         }
       ]
     }

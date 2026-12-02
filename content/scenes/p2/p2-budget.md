@@ -10,6 +10,7 @@ order: 2
 when: "flag.seen_fund_mission"
 portraits: [livia, fontes, dara]
 background: blue-room
+scheduled: true
 ---
 
 ⚙️ The first budget (CABINET-NOTION / GDD Ministries & Cabinet). Livia conducts, Fontes explains the money. `[open: budget]` opens the budget screen (tiers per ministry from content/ministries.json). Afterwards: the Judicial Strengthening target (if funded), the debt decision (DECISIONS: pay principal / borrow more from the Fund / status quo), reactions.

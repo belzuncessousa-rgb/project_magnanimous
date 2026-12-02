@@ -1,8 +1,6 @@
 ---
 id: c3t2-ledger-avros
 paper: ledger
-chapter: 3
-turn: 2
 when: "flag.crisis_avros"
 priority: 0
 ---

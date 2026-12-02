@@ -27,9 +27,9 @@ She unfolds a map showing villages and the area being assessed.
 
 Marne looks at the map.
 
-→ discussion
-
 > **Tobias Marne:** "We can discuss the preliminary work separately from the operations that will require further assessment."
+
+→ discussion
 
 ## discussion
 

@@ -1,12 +1,12 @@
 [
   {
     "id": "defense", "name": "Defense", "minister": "Aldric Voss",
-    "note": "GDD Defense page. Engine: Regular funds every initiative, so the GDD's high-tier Domestic Security Deployment is the High tier's own per-turn effect. Tier effects apply every turn.",
+    "note": "GDD Defense page. Engine: Regular funds every initiative, so the GDD's high-tier Domestic Security Deployment is the High tier's own per-turn effect. Tier effects apply every turn. Budget rule R7 (provisional): a cut total wears down order in the garrison and border states and the forces' opinion of the government, turn after turn and lastingly (_rv); an increased total restores a little of both. The armed-forces stage will refine these.",
     "tiers": {
-      "cut": { "fc_per_turn": 0, "effects": "[voss loyalty -1] [armed_forces opinion -0.5] [voss capacity -3]" },
+      "cut": { "fc_per_turn": 0, "effects": "[voss loyalty -1] [armed_forces opinion -0.5] [voss capacity -3] [armed_forces opinion_rv -0.1] [stability_rv -0.15 @ ibira, tekoku]" },
       "low": { "fc_per_turn": 3, "effects": "[voss loyalty -0.3]" },
-      "regular": { "fc_per_turn": 6, "effects": "[voss loyalty +0.3]" },
-      "high": { "fc_per_turn": 10, "effects": "[voss loyalty +0.5] [cartels capacity -2] [stability +0.5 @ ibira] [col -0.3 @ ibira] [flag: domestic_security = true]" }
+      "regular": { "fc_per_turn": 6, "effects": "[voss loyalty +0.3] [armed_forces opinion_rv +0.05] [stability_rv +0.05 @ ibira, tekoku]" },
+      "high": { "fc_per_turn": 10, "effects": "[voss loyalty +0.5] [cartels capacity_rv -1.5] [stability +0.5 @ ibira] [col -0.3 @ ibira] [mondrath aggressiveness_rv +0.3] [mondrath relation -0.3] [flag: domestic_security = true]" }
     },
     "initiatives": [
       { "id": "ballistics_institute", "name": "Ballistics Institute of Technology",
@@ -14,36 +14,36 @@
         "effects_per_turn": "[education +0.5 @ tekoku] [flag: military_prowess += 0.3]", "once": "[+1 FORCE]" },
       { "id": "border_staff", "name": "Modernise Border Staff",
         "summary": "New boats, posts and equipment for the border units, especially in Ibira.",
-        "effects_per_turn": "[cartels capacity -1] [infrastructure +0.5 @ ibira]", "once": "[+1 FORCE] [+1 IDEN]" }
+        "effects_per_turn": "[cartels capacity_rv -0.7] [infrastructure +0.5 @ ibira]", "once": "[+1 FORCE] [+1 IDEN]" }
     ]
   },
   {
     "id": "justice", "name": "Justice, Interior & Labour", "minister": "Renata Salgado",
-    "note": "GDD Justice page. Judicial Strengthening's target (cartels or landowners) is chosen in p2-budget (flag judicial_target = 1 cartels / 2 landowners); per-turn effects use it.",
+    "note": "GDD Justice page. Judicial Strengthening's target (cartels or landowners) is chosen in term-mandate-justice (flag judicial_target = 1 cartels / 2 landowners; unset counts as the cartels); per-turn effects use it. What the programmes take from the cartels is lasting (capacity_rv, cartels dossier balance notes: -0.7 a turn here and for the border staff, -1.5 for an expanded Defense total). Budget rule R7 (provisional): with a cut total the cartels gain lasting capacity every turn and order slips where they operate (Ibira, the Ibicui peripheries); an increased total takes capacity from them. The cartel stage will refine these.",
     "tiers": {
-      "cut": { "fc_per_turn": 0, "effects": "[salgado loyalty -1] [salgado capacity -3]" },
+      "cut": { "fc_per_turn": 0, "effects": "[salgado loyalty -1] [salgado capacity -3] [cartels capacity_rv +0.3] [stability_rv -0.1 @ ibira, ibicui]" },
       "low": { "fc_per_turn": 3, "effects": "" },
-      "regular": { "fc_per_turn": 7, "effects": "[salgado loyalty +0.3]" }
+      "regular": { "fc_per_turn": 7, "effects": "[salgado loyalty +0.3] [cartels capacity_rv -0.2]" }
     },
     "initiatives": [
       { "id": "judicial", "name": "Judicial Strengthening",
         "summary": "More prosecutors, judges and police in one area: the cartels (Ibira and the city peripheries) or the big landowners (Tapira and Mognagna).",
-        "effects_per_turn": "[cartels capacity -1] [stability +0.3 @ ibira] [col +0.3 @ mognagna]", "once": "[flag: survival_bonus += 1] [landless opinion +1]" },
+        "effects_per_turn": "[if: flag.judicial_target != 2] [cartels capacity_rv -0.7] [stability +0.3 @ ibira] [if: flag.judicial_target == 2] [col +0.3 @ mognagna]", "once": "[flag: survival_bonus += 1] [if: flag.judicial_target == 2] [landless opinion +1]" },
       { "id": "anticorruption", "name": "Anti-Corruption Department",
         "summary": "An autonomous department that investigates public officials. It will look into the Capital Party's links with the cartels and the scheme involving Pelan Avros and OPP members.",
         "effects_per_turn": "[avros suspicion +3] [vando suspicion +3] [cartels suspicion +2]", "once": "[flag: anticorruption_formed = true] [salgado capacity +5] [ca opinion +1] [avros loyalty -2]" },
       { "id": "labor_compact", "name": "Labour Rights and Compact",
         "summary": "A formal negotiation with the unions on wages and rights. Reduces the risk of strikes in Katanaí.",
-        "effects_per_turn": "[col +0.5 @ ibicui] [unions opinion +0.3]", "once": "[+1 WELF] [cv opinion +1] [cp opinion -1] [business opinion -1] [flag: labor_compact = true]" }
+        "effects_per_turn": "[if: flag.labor_compact] [col +0.5 @ ibicui] [unions opinion +0.3]" }
     ]
   },
   {
     "id": "intelligence", "name": "Intelligence", "minister": "Darian Kesht",
-    "note": "GDD Intelligence page. Cutting intelligence lowers the survival counter (GDD 7.2).",
+    "note": "GDD Intelligence page. Cutting intelligence lowers the survival counter (GDD 7.2). Budget rule R7 (provisional): a cut total also leaves the cartels unwatched (lasting capacity every turn) and wears down the service itself; an increased total takes a little capacity from them. The cartel stage will refine these.",
     "tiers": {
-      "cut": { "fc_per_turn": 0, "effects": "[kesht loyalty -1] [flag: intelligence_cut = true]" },
+      "cut": { "fc_per_turn": 0, "effects": "[kesht loyalty -1] [kesht capacity -3] [cartels capacity_rv +0.2] [flag: intelligence_cut = true]" },
       "low": { "fc_per_turn": 3, "effects": "" },
-      "regular": { "fc_per_turn": 6, "effects": "[kesht loyalty +0.5]" }
+      "regular": { "fc_per_turn": 6, "effects": "[kesht loyalty +0.5] [cartels capacity_rv -0.1]" }
     },
     "initiatives": [
       { "id": "foreign_shielding", "name": "Foreign Intelligence Shielding",
@@ -56,29 +56,30 @@
   },
   {
     "id": "planning", "name": "Planning & Development", "minister": "Tobias Marne",
-    "note": "Round 2 decision: in term 1 the Planning budget pays for the great project chosen in chapter 1 plus municipal works. High tier = accelerated schedule. Cutting Planning pauses the great project.",
+    "note": "Round 2 decision: in term 1 the Planning budget pays for the great project chosen in chapter 1 plus municipal works. Cutting Planning pauses the great project. The pace lever is the programme great_project_works (one turn faster for awarded works, term.ts advanceTermRecords), not the high tier, which keeps its growth term only (growth.ts).",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[marne loyalty -1] [opp opinion -0.5] [flag: project_paused = true]" },
       "low": { "fc_per_turn": 5, "effects": "" },
       "regular": { "fc_per_turn": 10, "effects": "[marne loyalty +0.3]" },
-      "high": { "fc_per_turn": 15, "effects": "[marne loyalty +0.5] [flag: project_progress += 1] [flag: corruption += 0.2]" }
+      "high": { "fc_per_turn": 15, "effects": "[marne loyalty +0.5]" }
     },
     "initiatives": [
-      { "id": "great_project_works", "name": "The great project",
-        "summary": "Construction of the project chosen in January, at normal pace.",
-        "effects_per_turn": "[flag: project_progress += 1]", "once": "[flag: project_started = true]" },
+      { "id": "great_project_works", "name": "Great Project works office",
+        "summary": "Staff who keep an awarded Great Project on a faster schedule: its works open one turn sooner. project_irregularities is the trace speed leaves; nothing reads it yet.",
+        "effects_per_turn": "[flag: project_progress += 1] [flag: project_irregularities += 0.2]", "once": "[flag: project_started = true]" },
       { "id": "municipal_works", "name": "Municipal works programme",
         "summary": "Small roads, drainage and repairs requested by mayors across the country. Popular with deputies.",
-        "effects_per_turn": "[infrastructure +0.5 @ mognagna, ibira] [pm opinion +0.2] [opp opinion +0.2]", "once": "" }
+        "effects_per_turn": "[infrastructure +0.5 @ mognagna, ibira, ibicui] [pm opinion +0.2] [opp opinion +0.2]", "once": "" }
     ]
   },
   {
     "id": "health", "name": "Health & Social Programmes", "minister": "Owin Dara",
-    "note": "GDD Health page. Cutting the ministry crosses Dara's redline (transfers in Mognagna).",
+    "note": "GDD Health page. Cutting the ministry crosses Dara's redline (transfers in Mognagna). High tier (budget dossier R2): the state line's sink; it pays for both programmes (term.ts mandateRoom) and its growth term is GROWTH_TUNING.health.high.",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[dara loyalty -2] [pm opinion -0.5] [approval -1 @ mognagna, ibira] [flag: transfers_cut = true]" },
       "low": { "fc_per_turn": 4, "effects": "" },
-      "regular": { "fc_per_turn": 8, "effects": "[dara loyalty +0.3]" }
+      "regular": { "fc_per_turn": 8, "effects": "[dara loyalty +0.3]" },
+      "high": { "fc_per_turn": 12, "effects": "[dara loyalty +0.5]" }
     },
     "initiatives": [
       { "id": "public_health", "name": "Public Health System",
@@ -91,11 +92,12 @@
   },
   {
     "id": "education", "name": "Education", "minister": "Helena Kaval",
-    "note": "GDD Education page.",
+    "note": "GDD Education page. High tier (budget dossier R2): pays for both programmes; growth term GROWTH_TUNING.education.high.",
     "tiers": {
       "cut": { "fc_per_turn": 0, "effects": "[kaval loyalty -1] [ca opinion -0.5]" },
       "low": { "fc_per_turn": 3, "effects": "" },
-      "regular": { "fc_per_turn": 6, "effects": "[kaval loyalty +0.3]" }
+      "regular": { "fc_per_turn": 6, "effects": "[kaval loyalty +0.3]" },
+      "high": { "fc_per_turn": 9, "effects": "[kaval loyalty +0.5]" }
     },
     "initiatives": [
       { "id": "basic_education", "name": "Basic Education Expansion",
@@ -108,9 +110,9 @@
   },
   {
     "id": "chief_of_staff", "name": "Chief of Staff", "minister": "Livia Harvan",
-    "note": "GDD leaves Chief of Staff initiatives undefined; these two are new (round 2).",
+    "note": "GDD leaves Chief of Staff initiatives undefined; these two are new (round 2). Regular tier: +1 IPI at the start of each chapter (term.ts chapterStartStaff, TUNING.budget.chiefOfStaffIPI). Budget rule R7 (provisional): a cut total takes 1 IPI at the start of each chapter instead (TUNING.budget.chiefOfStaffCutIPI) and nobody manages the benches of the coalition, whose opinion slips a little every turn, lastingly.",
     "tiers": {
-      "cut": { "fc_per_turn": 0, "effects": "[livia loyalty -0.5]" },
+      "cut": { "fc_per_turn": 0, "effects": "[livia loyalty -0.5] [livia capacity -3] [pm opinion_rv -0.05] [opp opinion_rv -0.05]" },
       "low": { "fc_per_turn": 2, "effects": "" },
       "regular": { "fc_per_turn": 4, "effects": "[livia loyalty +0.3]" }
     },

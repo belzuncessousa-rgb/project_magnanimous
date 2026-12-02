@@ -10,7 +10,7 @@ portraits: [marne]
 background: planning-model-room
 ---
 
-⚙️ Staged rewrite. Retain first-round catalogue 1/4/6, all three core presentations before closing, optional follow-ups and planning_seen/seen_planning_briefing. No selection or costs here. Two investment rounds remain planned, with additional projects conditional on future affordability. No automatic project failure. Technical/geographic details and benefits need final world-data review.
+⚙️ Staged rewrite. Retain first-round catalogue 1/4/6, all three core presentations before closing, optional follow-ups and planning_seen/seen_planning_briefing. This is appraisal, not selection, appropriation, procurement, consent, or authority to start work. The summary sent to Treasury must carry each proposal's current scope, estimate, dependencies, unsettled contract or land questions, likely first usable phase, and any condition that could delay it; do not imply the projects are equally ready. Two investment rounds remain planned, with additional projects conditional on future appraisal and affordability. No automatic project failure. Technical/geographic details and benefits need final world-data review.
 
 ## opening
 
@@ -196,6 +196,8 @@ Marne looks at the map again.
 ## close
 
 Marne gathers the three folders.
+
+The clerk makes a copy of each estimate and marks which assumptions still need confirmation. The selected proposal will return to the President as a priority; its funded scope, legal authority, contract, and opening date will each need their own decision and record.
 
 > **Tobias Marne:** "I'll have a summary of the estimated costs and principal decisions sent to your office. We can then discuss which proposal to include in the budget."
 

@@ -110,7 +110,7 @@ describe('alignment in the game (real content)', () => {
 
   it('vote positions move with alignment toward / away from the party', () => {
     const s = fresh();
-    const bill: Bill = { id: 'b', title: 'b', summary: '', positions: {}, whipCosts: {} };
+    const bill: Bill = { id: 'b', title: 'b', summary: '', positions: {}, whipCosts: {}, clauses: [], red: {} };
     const pos0 = Object.fromEntries(projectVote(s, bill).parties.map((x) => [x.party, x.position]));
     const pm = s.actors.pm!;
     // move fully onto the PM compass: penalty falls → PM position rises

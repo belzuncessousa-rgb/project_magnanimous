@@ -1,6 +1,6 @@
 import type { Expr } from './expr';
 import { isAllRegions, normId, resolveActor, resolveCountry, resolveRegion } from './ids';
-import { test, type ResolveExtra } from './query';
+import { domesticRegions, test, type ResolveExtra } from './query';
 import { AXES, TUNING, clamp, type Axis } from './tuning';
 import type { FlagValue, GameState, RegionIndex, ResourceId } from './types';
 
@@ -43,11 +43,11 @@ function sub(name: string, ctx: ApplyContext): string {
 }
 
 export function regionIds(state: GameState, regions: string[] | 'all', ctx: ApplyContext = {}): string[] {
-  if (regions === 'all') return Object.keys(state.regions);
+  if (regions === 'all') return domesticRegions(state).map(region => region.id);
   const out: string[] = [];
   for (const raw of regions) {
     const name = sub(raw, ctx);
-    if (isAllRegions(name)) return Object.keys(state.regions);
+    if (isAllRegions(name)) return domesticRegions(state).map(region => region.id);
     const id = resolveRegion(state, name);
     if (id) out.push(id);
     else ctx.warn?.(`Unknown region '${raw}'`);
@@ -151,11 +151,46 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
   }
 }
 
+/**
+ * Applies one batch of effects: a choice, a line, a programme's start. When the batch moves the president's compass,
+ * each move is recorded as a pending impulse for the states to answer (recordCompassImpulse). The states it affects
+ * are all of them, unless the same batch carries regional effects (tokens with `@ region`): then only those regions.
+ */
 export function applyEffects(state: GameState, effects: CondEffect[], ctx: ApplyContext = {}): void {
+  const moves: [Axis, number][] = [];
+  const scope = new Set<string>();
   for (const ce of effects) {
     if (ce.cond && !test(state, ce.cond, { ...ctx, vars: { ...ctx.vars, ...(ctx.target ? { target: ctx.target } : {}) } })) continue;
-    applyEffect(state, ce.effect, ctx);
+    const e = ce.effect;
+    if (e.type === 'compass') {
+      const before = state.compass[e.axis];
+      applyEffect(state, e, ctx);
+      // what she actually moved: nothing at the end of the axis
+      if (state.compass[e.axis] !== before) moves.push([e.axis, state.compass[e.axis] - before]);
+      continue;
+    }
+    if (e.type === 'region' && e.regions !== 'all') for (const id of regionIds(state, e.regions, { target: ctx.target })) scope.add(id);
+    applyEffect(state, e, ctx);
   }
+  for (const [axis, delta] of moves) recordCompassImpulse(state, axis, delta, scope.size ? [...scope] : undefined);
+}
+
+/** The most impulses kept at once: a game that never resolves them (outside the full term) does not grow without end. */
+const IMPULSE_LIMIT = 64;
+
+/**
+ * Records a move of the president's compass on one axis as a pending impulse (author direction D5, point 4).
+ * `regions` narrows the states it affects; by default it is every state still in the country.
+ */
+export function recordCompassImpulse(state: GameState, axis: Axis, delta: number, regions?: string[]): void {
+  if (!delta) return;
+  const domestic = domesticRegions(state).map(region => region.id);
+  const ids = regions?.length ? regions.filter(id => domestic.includes(id)) : domestic;
+  if (!ids.length) return;
+  const start = Object.fromEntries(ids.map(id => [id, { col: state.regions[id]!.col, output: state.regions[id]!.output }]));
+  const pending = (state.compassImpulses ??= []);
+  pending.push({ axis, delta, turn: state.turnIndex, regions: ids, start });
+  if (pending.length > IMPULSE_LIMIT) pending.splice(0, pending.length - IMPULSE_LIMIT);
 }
 
 export function canAfford(state: GameState, cost: ResourceAmounts): boolean {

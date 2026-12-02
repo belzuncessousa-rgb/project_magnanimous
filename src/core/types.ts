@@ -80,6 +80,23 @@ export interface QueuedNews {
   id: string;
 }
 
+/**
+ * A move of the president's compass that the states have not finished answering (author direction D5, point 4).
+ * Recorded when a choice moves her on an axis; over the next turns each affected state compares its own result since
+ * the decision and moves on the same axis, toward her direction or away from it (src/game/election.ts compassResponse).
+ */
+export interface CompassImpulse {
+  axis: Axis;
+  /** how far she moved, signed */
+  delta: number;
+  /** the turn of the decision */
+  turn: number;
+  /** the states the decision affects: all of them unless the choice carried regional effects (or an explicit list) */
+  regions: string[];
+  /** each affected state's living conditions and output at the decision */
+  start: Record<string, { col: number; output: number }>;
+}
+
 export interface GameState {
   version: number;
   chapter: number;
@@ -92,6 +109,8 @@ export interface GameState {
   countries: Record<string, Country>;
   actors: Record<string, Actor>;
   compass: Compass;
+  /** moves of her compass the states are still answering (absent in older saves) */
+  compassImpulses?: CompassImpulse[];
   flags: Record<string, FlagValue>;
   resources: Resources;
   taxes: { domestic: number; trade: number };
@@ -108,6 +127,8 @@ export interface GameState {
     /** FC paid last turn: interest and principal (for UI) */
     debtPaid?: { interest: number; principal: number };
     baseRevenue?: number;
+    /** each region's output at inauguration: fixed state costs are indexed to output growth */
+    baseOutputs?: Record<string, number>;
   };
   completedScenes: string[];
   newsQueue: QueuedNews[];
@@ -116,8 +137,11 @@ export interface GameState {
   shownPopups: string[];
   /** pop-ups on the map this turn */
   activePopups: string[];
-  crisis: Record<string, { meter: number; fired: boolean; signalled: boolean; steps?: number[] }>;
+  /** `neglect`: turn ends in a row at which the crisis's `neglect` expression held; `warnedTurn`: turn index at which its first warning note was published */
+  crisis: Record<string, { meter: number; fired: boolean; signalled: boolean; steps?: number[]; neglect?: number; warnedTurn?: number }>;
   cooldowns: Record<string, number>;
   freeActionsUsed: Record<string, number>;
   ended: boolean;
+  /** per-game seed for named story outcomes (see core/rng.ts) */
+  seed: number;
 }

@@ -10,7 +10,7 @@ portraits: [mertens, lessa, livia]
 background: vp-office
 ---
 
-⚙️ Staged rewrite. The filed representation proposal introduces the broader constitutional amendment (PEC) process. No final majority, fixed seat distribution, ratification or automatic vote purchase here. Existing `reform_stance` tracks the government's private working direction; proposed `reform_draft_axis` distinguishes population and economic approaches. This meeting makes no public announcement. Additional package provisions require later negotiated text and approvals.
+⚙️ Staged rewrite. Lessa's independent motion opens the constitutional negotiation. The final PEC is one package, voted on once by the Senate as a whole; provisions are not split into separate chamber votes. Preserve equal state representation, population representation, and GDP-weighted representation as distinct proposals, with their actual consequences shown before a vote. State powers, revenues, fiscal protections and civil safeguards can be negotiated as package terms. No exact seat formula, transfer amount or constitutional threshold is invented here. Existing `reform_stance` tracks the government's private working direction; proposed `reform_draft_axis` distinguishes equal, population and GDP approaches. An optional equal-state presidential vote may be included only if the law can take effect before the election. This meeting makes no public announcement.
 
 ## opening
 
@@ -18,25 +18,25 @@ Mertens is standing by the window when you enter his office. The television show
 
 > **Caio Mertens:** "Augusta Lessa filed the motion this morning."
 
-On the screen, Augusta Lessa is speaking to a group of deputies outside the chamber.
+On the screen, Augusta Lessa is speaking to a group of senators outside the chamber.
 
-> **Caio Mertens:** "She's speaking to the deputies who signed it. Some agreed to put it on the docket and still intend to oppose it when it reaches a vote."
+> **Caio Mertens:** "She's speaking to the members who signed it. A signature lets the motion proceed; it doesn't promise a vote for the final package."
 
 Livia hands you a copy of the document.
 
-> **Livia Harvan:** "This is the initial text. It concerns Senate representation. There are also governors asking for changes to the distribution of powers and federal revenue."
-
-→ overview
+> **Livia Harvan:** "This is the initial text. It concerns Senate representation. The governors' requests on powers and federal revenue would have to be written into the same package before the Senate votes."
 
 Mertens sits down and opens his notebook.
 
-> **Caio Mertens:** "Before we decide how to approach the parties, we should establish what you want to accomplish. There may be an opportunity to address more than one constitutional question in the same process."
+> **Caio Mertens:** "Before we approach the parties, we should establish what you want to accomplish. The Senate will vote on the final package as a whole. If we include representation, powers and revenue, every senator will vote on all of them together."
+
+→ overview
 
 ## overview
 
-> **Livia Harvan:** "The Senate currently has fifteen members, three from each state. A change to its composition would affect the balance between states in the institutions where the Senate has authority."
+> **Livia Harvan:** "The Senate currently has one hundred members, twenty from each of the five states. The package could preserve that equality, weight seats by population, or weight them by each state's share of national output. Those are different principles, and each changes whose votes carry more influence."
 
-> **Caio Mertens:** "The Civic Alliance is interested. The National Front sees an opportunity to improve Tekoku's position. The Capital Party is divided, and several of your own deputies will have serious concerns."
+> **Caio Mertens:** "The Civic Alliance is interested. The National Front sees an opportunity to improve Tekoku's position. The Capital Party is divided, and several of your own senators will have serious concerns."
 
 Livia looks at him.
 
@@ -48,8 +48,8 @@ Livia looks at him.
 
 ## questions
 
-1. **"What would a population-based Senate look like?"** `[once]` `→ population`
-2. **"What about weighting representation by economic contribution?"** `[once]` `→ economic`
+1. **"What are the consequences of equal, population-based and GDP-weighted representation?"** `[once]` `→ population`
+2. **"What about weighting representation by GDP?"** `[once]` `→ economic`
 3. **"Could decentralization address some of the same concerns?"** `[once]` `→ states`
 4. **"What would it take to pass a constitutional amendment?"** `[once]` `→ procedure`
 5. **"Could we leave representation unchanged and pursue other constitutional reforms?"** `[once]` `→ alternatives`
@@ -105,9 +105,9 @@ He turns a page.
 
 Mertens takes a blank sheet from his notebook.
 
-> **Caio Mertens:** "A constitutional amendment needs more support than an ordinary bill, and changing the federal arrangement also involves the Senate. We should not assume that success in one chamber guarantees success in the other."
+> **Caio Mertens:** "The Senate considers this constitutional package in one vote. The filing and voting rules set the required threshold. It is not a sequence of chamber approvals, and a signature or negotiation count is not the result."
 
-> **Livia Harvan:** "We will need a settled text, a clear account of its financial implications and commitments from the parties. The required votes must be established before we schedule the final decision."
+> **Livia Harvan:** "We need one settled text, its financial and legal consequences, and the senators' positions on that exact package. The presiding officer will call one vote on the complete text."
 
 1. **"Can we negotiate provisions with parties individually?"**
    ↳ > **Caio Mertens:** "Yes. That's usually the only way to find a majority for something this complicated. Just make sure we don't promise two parties incompatible things."
@@ -135,10 +135,10 @@ Livia opens a clean page.
 
 1. **"Explore a population-based allocation of Senate seats."** `[flag: reform_stance = 1]` `[flag: reform_draft_axis = 1]`
    ↳ > **Caio Mertens:** "Then we'll examine the numbers and speak to the parties concerned."
-2. **"Explore representation weighted by economic contribution."** `[flag: reform_stance = 1]` `[flag: reform_draft_axis = 2]`
+2. **"Explore representation weighted by GDP."** `[flag: reform_stance = 1]` `[flag: reform_draft_axis = 2]`
    ↳ Livia looks up from her notes.
    ↳ > **Livia Harvan:** "I'll have both the constitutional and financial implications assessed."
-3. **"Retain the Senate's present composition and explore decentralization."** `[flag: reform_stance = 4]` `[flag: decentralisation_seed = true]`
+3. **"Keep equal representation and negotiate state powers and fiscal protections."** `[flag: reform_stance = 1]` `[flag: reform_draft_axis = 3]`
    ↳ > **Caio Mertens:** "I'll speak with the governors' representatives and see which parties would be interested."
 4. **"Oppose the representation proposal."** `[flag: reform_stance = 3]`
    ↳ > **Livia Harvan:** "We'll need to decide whether to present that position publicly."
@@ -161,10 +161,10 @@ Lessa arrives a few minutes later. Mertens moves his notebook aside to make spac
 1. **"We are examining a population-based allocation."** `[show if: flag.reform_stance == 1 && flag.reform_draft_axis == 1]`
    ↳ She smiles.
    ↳ > **Augusta Lessa:** "I would be very happy to work with your office on the details."
-2. **"We want to examine economic weighting."** `[show if: flag.reform_stance == 1 && flag.reform_draft_axis == 2]`
+2. **"We want to examine GDP weighting."** `[show if: flag.reform_stance == 1 && flag.reform_draft_axis == 2]`
    ↳ She looks down at her document.
    ↳ > **Augusta Lessa:** "I would prefer population. But I am prepared to discuss the alternatives."
-3. **"We are considering decentralization instead."** `[show if: flag.reform_stance == 4]`
+3. **"We want to retain equal state representation and negotiate powers and fiscal protections."** `[show if: flag.reform_stance == 1 && flag.reform_draft_axis == 3]`
    ↳ > **Augusta Lessa:** "I will want to see how your proposal addresses the concerns that led me to file mine."
 4. **"The government doesn't intend to support the proposal."** `[show if: flag.reform_stance == 3]`
    ↳ Lessa sits back.

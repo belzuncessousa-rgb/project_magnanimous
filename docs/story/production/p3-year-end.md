@@ -1,14 +1,14 @@
 ---
 id: p3-year-end
 title: A Quiet Evening
-chapter: 3
+chapter: 4
 turn: 3
 location: capital
 portraits: [amanda, mertens]
 background: residence-night
 ---
 
-<!-- Original first-year finale is now a midterm retrospective. Final placement and calendar date depend on the new eighteen-turn schedule. Only summarize decisions and verified outcomes; never infer Lara's ideology, feelings, or private motives from flags. -->
+<!-- Original first-year finale is now a midterm retrospective. Play at the midpoint in Chapter 4, according to the current calendar. Only summarize decisions and verified outcomes; never infer Lara's ideology, feelings, or private motives from flags. -->
 
 ## opening
 
@@ -18,7 +18,7 @@ Most of the offices have emptied by the time Mertens comes to see you. He has br
 
 1. **"Thank you. Enjoy the break."** `→ residence`
 2. **"What will you be doing?"** `→ plans`
-3. **"Let's review the priorities when Congress returns."** `→ residence`
+3. **"Let's review the priorities when the Senate returns."** `→ residence`
 
 ## plans
 
@@ -34,7 +34,7 @@ He considers this for a moment.
 
 Amanda is in the sitting room of the residence, with several folders on the table. One contains the government's public announcements. Another is a collection of requests and letters that have not yet been answered.
 
-> **Amanda:** I thought we could put some of these in order before the next chapter of your schedule begins. Or I could leave them for tomorrow.
+> **Amanda:** I thought we could put some of these in order before the offices open again. Or I could leave them for tomorrow.
 
 1. **"Let's review the commitments we have made."** `→ commitments`
 2. **"Show me the outstanding correspondence."** `→ letters`
@@ -46,7 +46,7 @@ Amanda opens the first folder.
 
 > **Amanda:** I put the announcement beside the latest report. We can check any of them, or leave the folder closed.
 
-Choose only a subject Lara actually announced. Each subject can be opened once; skip any subject that was never promised.
+*Offer only commitments Lara actually made. Offer the operating record separately when there is a verified service or public decision she can review.*
 
 1. **“Check the service commitment.”** `[show if: flag.promised_CoL]` `[once]` `→ services`
 2. **“Check the growth figure.”** `[show if: flag.promised_GDP]` `[once]` `→ growth`
@@ -56,13 +56,39 @@ Choose only a subject Lara actually announced. Each subject can be opened once; 
 6. **“Check the Great Project timetable.”** `[show if: flag.promised_on_time]` `[once]` `→ project-time`
 7. **“Check the Great Project publication promise.”** `[show if: flag.promised_transparency]` `[once]` `→ project-publication`
 8. **“Check the street in Vila Tamarin.”** `[show if: flag.promised_mother_street]` `[once]` `→ street`
-9. **“That's enough for tonight.”** `→ evening`
+9. **"Let's look at what the offices actually managed to do."** `[show if: a completed service, a maintained baseline, or a recorded public decision is available]` `[once]` → routine-record
+10. **“That's enough for tonight.”** `→ evening`
+
+### routine-record
+
+*Use the latest verified record. Include an unresolved request from the same office when available. For a delayed start, use the recorded reason and the last dated response.*
+
+Amanda takes a sheet from behind the public notices. She has clipped the original letter to it.
+
+> **Amanda:** "This is the answer the office sent. I thought you might want to see the two together."
+
+*If an inherited service continued and the request is still open:*
+
+> **Amanda:** "They kept the service open. She was asking for a place the office still can't offer. I can send her the right number to call while she waits."
+
+*If an authorized change is still waiting to start:*
+
+> **Amanda:** "They've told her who's handling the work. There's still a blank where the start date should go."
+
+*If there is a verified result:*
+
+> **Amanda:** "They've marked this part complete and written down who takes enquiries now. I'll make sure the people who wrote to us get that page."
+
+1. **“Put their answer with the original request.”** → response
+2. **“Keep it here. I'll read it again tomorrow.”** → commitments
 
 ### services
 
 *If the programme is operating in additional places:* Amanda turns to the report. “These are the districts where the extra service is open. This second list is where the offices still say they are waiting.” Use the dated operating record and the confirmed waiting list.
 
-*If no expansion is operating:* She shows the current rota. “The hours haven't changed. There isn't an expansion date in the schedule they sent us.” Do not imply that an announcement or appropriation has opened a service.
+*If no expansion is operating and inherited hours continue:* She shows the rota. “The hours are the same. I kept the last published notice here so we could check.”
+
+*If hours or access were cut:* “This was the old schedule. This is the one they put on the door.” She puts the notices side by side. Use the actual date and affected service.
 
 → response
 
@@ -84,13 +110,41 @@ Amanda lays the original figure beside the latest release. “This was the resul
 
 ### appointments
 
-Amanda opens the appointment register. “These are the published requirements. The next page shows which decisions can be compared with them.” If an appointment is pending, she names the stage it reached. If a review is open, she gives its actual status. If no decision can yet be compared, she does not treat an unrelated referral as an answer to the promise.
+Amanda opens the register at the published requirements.
+
+*If an appointment can be compared with the requirements that applied:*
+
+> **Amanda:** "Here's the appointment. Here are the requirements on the day it was made. The office gave us both copies."
+
+*If an application is registered and no appointment has been made:*
+
+> **Amanda:** "They've put the application on the register. The space for the person appointed is still blank."
+
+*If a relevant review is open and no finding has been recorded:*
+
+> **Amanda:** "The review office has acknowledged the file. It hasn't given us a finding."
+
+*If no appointment or review can be compared:*
+
+> **Amanda:** "I have the requirements. There isn't an appointment in this file I can put beside them."
 
 → response
 
 ### hunger
 
-Amanda sets the Mognagna report beside the announced priority. “The offices have confirmed these deliveries. The second page lists requests that have not been met yet.” Use the second sentence only when requests remain; give the actual coverage and outstanding need.
+Amanda takes out the notice from Mognagna. The corner is folded over the district heading.
+
+*If there were verified deliveries:*
+
+> **Amanda:** "These are the deliveries they confirmed. They've marked the places where somebody signed for them."
+
+*If requests remain open:*
+
+> **Amanda:** "This is what people are still asking for. The office has given me a contact. They haven't given these households a delivery date."
+
+*If neither a delivery nor an outstanding request is confirmed:*
+
+> **Amanda:** "The office gave me its latest update. There's no confirmed delivery I can put against the promise tonight."
 
 → response
 
@@ -108,11 +162,27 @@ Amanda checks the contracts against the public file. *If the promised documents 
 
 ### street
 
-*If Lara guaranteed construction:* Amanda shows the latest signed notice. “This is the construction commitment for Celia's street. It gives the responsible office and the next review date.” State only the recorded schedule; do not promise a connection before the works and opening are confirmed.
+*Play the latest verified address-specific status.*
 
-*If Lara requested an assessment without guaranteeing construction:* Amanda opens the assessment. “Planning has checked the street. The notice describes what could be built. It doesn't authorize the work.” Do not describe the request for an assessment as a construction pledge.
+*If an approved construction commitment exists and work is pending:*
 
-*If the work is complete and service is operating:* “The notice confirms the connection is operating and gives the service start date.” If work is complete but service has not opened, say that directly and name the next inspection or opening decision.
+> **Amanda:** "Here's the commitment for her street. The office has promised another review. I haven't told Celia to expect a crew."
+
+*If only an assessment exists:*
+
+> **Amanda:** "Planning checked the street. They drew where the line could go. The notice says what they're waiting for before anyone can order the work."
+
+*If construction is complete and service has yet to open:*
+
+> **Amanda:** "The work is marked complete. The notice still sends households to the service office for an opening decision."
+
+*If the connection is operating:*
+
+> **Amanda:** "The service office has signed the opening notice. This is the number people on Celia's street can call if their house still has a problem."
+
+*If the promise has no verified follow-up:*
+
+> **Amanda:** "I can find what you told her. I can't find anyone from Planning who's written back."
 
 → response
 
@@ -120,9 +190,12 @@ Amanda checks the contracts against the public file. *If the promised documents 
 
 Amanda turns the report around so the date and responsible office are visible. “Would you like me to include this in the next public status sheet, or keep it with the working file?”
 
-1. **“Include the dated report in the next public update.”** Amanda marks the selected report for publication. The update repeats only what the report confirms; it does not add a delivery promise.
-2. **“Keep it in the working file.”** Amanda returns the report to the folder. No public wording or new commitment is recorded.
-3. **“Ask the office for the next confirmed decision.”** `[show if: the report identifies an unresolved decision]` Amanda writes down the office and question. “I'll ask for a date and bring back what they confirm.” This requests information; it does not authorize work or set a date.
+1. **"Include the dated report in the next public update."** `[show if: cleared for public release]`
+   ? > **Amanda:** "I'll use the office's wording. If they send a new date before it goes out, I'll bring the copy back to you."
+2. **"Keep it in the working file."**
+   ? > **Amanda:** "I'll put the original back with it. Whoever opens it next should see what people were first told."
+3. **"Ask the office for the next confirmed decision."** `[show if: the report identifies an unresolved decision]`
+   ? > **Amanda:** "I'll ask who has it now. If they can give me a date, I'll call you before we tell anyone else."
 4. **“That's enough for tonight.”** `→ evening`
 
 → commitments

@@ -3,7 +3,7 @@ id: c3t1-clarion-strawberry
 paper: clarion
 chapter: 3
 turn: 1
-when: "!(flag.tax_direction == 1)"
+when: "true"
 priority: 2
 ---
 

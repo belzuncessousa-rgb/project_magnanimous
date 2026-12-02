@@ -178,9 +178,12 @@ describe('round 2: congress votes', () => {
     const g = Game.newGame(c);
     const p = projectVote(g.state, bill);
     const by = Object.fromEntries(p.parties.map((x) => [x.party, x.stance]));
-    expect(by).toMatchObject({ pm: 'for', opp: 'against', cv: 'leaning', ca: 'undecided', cp: 'against', ind: 'undecided' });
-    expect(p.yes).toBe(24 + 6 + 4 + 2);
-    expect(stanceOf(0.15)).toBe('leaning');
+    // graded stances: for 100%, leaning 75%, undecided 50%, leaning against 25%, against 0% of seats (rounded down)
+    expect(by).toMatchObject({ pm: 'for', opp: 'leaning_against', cv: 'for', ca: 'leaning', cp: 'against', ind: 'undecided' });
+    expect(p.yes).toBe(24 + 5 + 6 + 6 + 2);
+    expect(stanceOf(0.05)).toBe('leaning');
+    expect(stanceOf(-0.2)).toBe('leaning_against');
+    expect(stanceOf(-0.3)).toBe('against');
     expect(whipOptions(bill, 'opp').map((d) => d.id)).toEqual(['small', 'medium-ipi', 'medium-fc', 'high']);
     expect(whipOptions(bill, 'ca')[0]).toMatchObject({ id: 'deal', cost: { FC: 10 } });
 
@@ -200,9 +203,11 @@ describe('round 2: congress votes', () => {
     const c = bundle();
     const g = Game.newGame(c);
     g.state.flags.opp_price_1 = 1;
-    expect(projectVote(g.state, c.bills[0]!).parties.find((x) => x.party === 'opp')!.stance).toBe('leaning');
+    const base = Game.newGame(c);
+    const opp = (s: typeof g.state) => projectVote(s, c.bills[0]!).parties.find((x) => x.party === 'opp')!.position;
+    expect(opp(g.state)).toBeGreaterThan(opp(base.state));
     const g2 = Game.newGame(c);
     expect(resolveVote(g2.state, c.bills[0]!, {})!.result).toBe('failed');
-    expect(resolveVote(g2.state, c.bills[0]!, { opp: 'small' })!.result).toBe('watered');
+    expect(resolveVote(Game.newGame(c).state, c.bills[0]!, { ca: 'deal' })!.result).toBe('watered');
   });
 });

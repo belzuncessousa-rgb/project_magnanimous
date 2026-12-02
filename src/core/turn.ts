@@ -2,8 +2,10 @@
 // tax effects (taxation-system.md) and resources (resources.md).
 import { AXES, TUNING, clamp, driftToward } from './tuning';
 import type { Actor, Country, GameState, Region } from './types';
-import { nationalAvg } from './query';
+import { domesticRegions, nationalAvg } from './query';
+import { arrears, chargeObligation } from './arrears';
 import { alignmentPenalty, interstateRelevance } from './alignment';
+import { costFactor, ownershipIncome, revenueFactor } from './control';
 
 const T = TUNING;
 
@@ -31,7 +33,8 @@ export function reinvestShare(state: GameState): number {
 
 export function colFormula(r: Region): number {
   const w = T.region.col;
-  const opcNorm = clamp((outputPerCapita(r) / T.region.colOutputPerCapitaRef) * 100, 0, 100);
+  // no upper clamp: a state that keeps growing keeps gaining (the index itself stops at 100)
+  const opcNorm = Math.max(0, (outputPerCapita(r) / T.region.colOutputPerCapitaRef) * 100);
   return r.education * w.education + r.infrastructure * w.infrastructure + opcNorm * w.outputPerCapita + r.stability * w.stability;
 }
 
@@ -165,9 +168,36 @@ export function formulaPT(state: GameState): number {
 }
 
 export function taxRevenue(state: GameState): number {
-  const output = Object.values(state.regions).reduce((s, r) => s + r.output, 0);
+  const output = nationalAvg(state, 'output');
   const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0);
-  return output * state.taxes.domestic + trade * state.taxes.trade;
+  // the same output yields the state less the more of the economy is in private hands (control.ts)
+  return output * state.taxes.domestic * revenueFactor(state) + trade * state.taxes.trade;
+}
+
+/** Fixed state costs follow the economy (wages, procurement): domestic output now / the same regions' output at inauguration,
+ *  to TUNING.resources.costElasticity. */
+export function costIndex(state: GameState): number {
+  const base = state.nation.baseOutputs;
+  if (!base) return 1;
+  const regions = domesticRegions(state);
+  const then = regions.reduce((s, r) => s + (base[r.id] ?? r.output), 0);
+  const now = regions.reduce((s, r) => s + r.output, 0);
+  // sticky downward: a shrinking economy does not shrink wages and pensions, so a downturn opens a deficit
+  return then > 0 ? Math.pow(Math.max(1, now / then), T.resources.costElasticity) : 1;
+}
+
+/** The cost of the state this turn (salaries, pensions, running costs): per capita, following the economy
+ *  (costIndex), less the lasting saving of the lean-state choice (flag `lean_state`), and larger or smaller with the
+ *  public share of the economy (control.ts costFactor). */
+export function stateCost(state: GameState): number {
+  const pop = nationalAvg(state, 'population');
+  const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;
+  return pop * state.nation.costPerCapita * costIndex(state) * lean * costFactor(state);
+}
+
+/** Everything the Treasury receives in a turn: taxes, and the income of what the state owns and operates. */
+export function stateIncome(state: GameState): number {
+  return taxRevenue(state) + ownershipIncome(state);
 }
 
 /** Tax revenue split by source, in bn per period. */
@@ -183,13 +213,16 @@ export function stateRunningCost(state: GameState): number {
 }
 
 export function rawFC(state: GameState): number {
-  const pop = Object.values(state.regions).reduce((s, r) => s + r.population, 0);
-  return taxRevenue(state) - pop * state.nation.costPerCapita - (state.nation.debtInterest ?? 0);
+  return stateIncome(state) - stateCost(state) - (state.nation.debtInterest ?? 0);
 }
 
 export function formulaFC(state: GameState): number {
   // money in bn per turn before debt service (can be negative in a deficit)
-  return rawFC(state);
+  // enacted state finance (constitutional package): retention leaves 2.0 a turn with the states that raise it,
+  // protected equalization payments commit 1.0 a turn
+  const finance = state.flags['constitution.finance'];
+  const retainedByStates = finance === 'retention' ? 2 : finance === 'equalization' ? 1 : 0;
+  return rawFC(state) - retainedByStates;
 }
 
 export function formulaIPI(state: GameState): number {
@@ -210,16 +243,23 @@ export function formulaEPI(state: GameState): number {
 export function refreshResources(state: GameState): void {
   const R = T.resources;
   const r = state.resources;
-  const service = debtService(state);
   r.PT = formulaPT(state) + Math.floor(r.PT * R.PT.carry);
-  r.FC = Math.max(0, r.FC * R.FC.carry + formulaFC(state) - service.interest - service.principal);
+  // income first; a negative balance and any interest the cash cannot cover go into the arrears ledger
+  r.FC = r.FC * R.FC.carry + formulaFC(state);
+  if (r.FC < 0) {
+    const shortfall = -r.FC;
+    r.FC = 0;
+    chargeObligation(state, shortfall, 'state');
+  }
+  const service = debtService(state);
+  chargeObligation(state, service.interest + service.principal, 'debt');
   r.IPI = Math.min(R.IPI.max * 2, formulaIPI(state) + Math.floor(r.IPI * R.IPI.carry));
   r.EPI = Math.min(R.EPI.max * 2, formulaEPI(state) + Math.floor(r.EPI * R.EPI.carry));
 }
 
 /** Full end-of-turn simulation step (does not advance chapter/turn counters). */
 export function simulateTurn(state: GameState): void {
-  for (const r of Object.values(state.regions)) updateRegion(state, r);
+  for (const r of domesticRegions(state)) updateRegion(state, r);
   for (const c of Object.values(state.countries)) updateCountry(state, c);
   for (const a of Object.values(state.actors)) updateActor(state, a);
   for (const k of Object.keys(state.cooldowns)) {
@@ -229,16 +269,44 @@ export function simulateTurn(state: GameState): void {
   refreshResources(state);
 }
 
-/** Interest due this turn: a fixed share of the outstanding balance. */
+/** The rate per turn on the outstanding balance: lower for a government that earned the clean-ledger rate. */
+export function interestRate(state: GameState): number {
+  // the second debt decision (5.1, src/game/chapter-five.ts): suspended payments carry no interest; a refinanced or
+  // bonded share changes the blended rate (debt_rate_relief, per turn; negative when savers ask more than the Fund)
+  if (state.flags.debt_default) return 0;
+  return Math.max(0, T.debt.interestRatePerTurn - (state.flags.clean_ledger_rate ? T.debt.cleanLedgerDiscount : 0) - Number(state.flags.debt_rate_relief ?? 0));
+}
+
+/** Interest due this turn: a share of the outstanding balance. */
 export function debtInterestDue(state: GameState): number {
-  return (state.nation.debt ?? 0) * T.debt.interestRatePerTurn;
+  return (state.nation.debt ?? 0) * interestRate(state);
+}
+
+/** The clean-ledger rate: principal paid on TUNING.debt.cleanLedgerTurns turns with nothing overdue earns it (from the
+ *  next turn's interest); any overdue payment loses it and the count starts again. */
+function recordCleanLedger(state: GameState, principal: number): void {
+  const f = state.flags;
+  if (arrears(state) > 0) {
+    if (f.clean_ledger_turns) f.clean_ledger_turns = 0;
+    if (f.clean_ledger_rate) f.clean_ledger_rate = false;
+    return;
+  }
+  if (principal <= 0) return;
+  f.clean_ledger_turns = Number(f.clean_ledger_turns ?? 0) + 1;
+  if (Number(f.clean_ledger_turns) >= T.debt.cleanLedgerTurns) f.clean_ledger_rate = true;
+}
+
+export function scheduledDebtPrincipal(state: GameState): number {
+  if (Number(state.flags.debt_policy) !== 1) return 0;
+  const payableBalance = (state.nation.debt ?? 0) - Number(state.flags.fund_deferred_principal ?? 0);
+  return Math.max(0, Math.min(state.nation.amortization ?? T.debt.amortizationPerTurn, payableBalance));
 }
 
 /**
  * Debt service for this turn (mutates the balance), in bn:
  * - interest = rate × balance (always);
  * - principal while debt_policy = 1: nation.amortization (set on the debt screen), else the tuning default;
- *   capped by the balance;
+ *   capped by the balance, and skipped on a turn whose cash cannot cover it;
  * - debt_policy = 2 without the debt screen: borrow the default amount once (cash now, balance grows).
  */
 export function debtService(state: GameState): { interest: number; principal: number } {
@@ -252,8 +320,13 @@ export function debtService(state: GameState): { interest: number; principal: nu
     state.resources.FC += D.borrowAmount;
   }
   const interest = debtInterestDue(state);
-  const principal = policy === 1 ? Math.max(0, Math.min(n.amortization ?? D.amortizationPerTurn, n.debt)) : 0;
+  // principal is voluntary: it is paid only from cash that is free after this turn's interest and signed department
+  // totals, and never while payments are overdue, so paying down cannot put the Treasury into arrears
+  const scheduled = state.flags.fund_deferral_turn === state.turnIndex ? 0 : scheduledDebtPrincipal(state);
+  const committed = interest + Number(state.flags.budget_signed_total ?? 0) + arrears(state);
+  const principal = scheduled > 0 && state.resources.FC - committed >= scheduled ? scheduled : 0;
   n.debt = Math.max(0, n.debt - principal);
+  recordCleanLedger(state, principal);
   n.debtPaid = { interest, principal };
   return n.debtPaid;
 }

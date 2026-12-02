@@ -78,11 +78,19 @@ A doctor comes to the bed and introduces herself. She explains that Celia is sta
 
 > **Doctor:** We expect her to need follow-up appointments. Once the assessments are complete, we'll be able to discuss the precise arrangements with your parents.
 
+> **Lara:** "Can you tell us what you know today, and what still depends on the results?"
+
+> **Doctor:** "Today I can confirm she is stable and needs follow-up. I can't confirm the appointments or the discharge plan until the team has finished its assessment. I'll explain those options to Celia and her family before she leaves."
+
 → preference
 
 ## transfer
 
 > **Doctor:** A transfer may be possible if there is a clinical reason or if she wishes to continue her care elsewhere. I would need to discuss the available options with her.
+
+> **Lara:** "Please speak with her about the options before anyone arranges a transfer."
+
+> **Doctor:** "Of course. We won't arrange one without discussing it with Celia and confirming that another service can take over her care."
 
 → preference
 

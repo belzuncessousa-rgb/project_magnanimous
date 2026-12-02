@@ -1,6 +1,8 @@
 # First-term narrative production roadmap
 
-Status: complete first-term manuscript, 26 November 2026 review checkpoint. The six-chapter/eighteen-turn framework is author-approved; the allocation below is provisional and does not change the live calendar. All 38 original prototype scene IDs have narrative rewrites, with conditional continuations and endings collected in the manuscript index. The prose and editorial/branch reviews are complete; runtime integration remains separate.
+Status: historical six-chapter manuscript and 26 November 2026 review checkpoint. Its 18-turn arrangement is superseded for current production by the eight-chapter rewrite draft in [REWRITE-CALENDAR.md](REWRITE-CALENDAR.md). The earlier manuscript remains source prose: all original prototype scene IDs have rewrites, with conditional continuations and endings collected in the manuscript index. Its prose and editorial/branch reviews were complete at that checkpoint; current rewrite coverage and runtime integration remain separate.
+
+The current rewrite uses the [first-term story goal](FIRST-TERM-STORY-GOAL.md). The calendar and mechanics below describe the earlier checkpoint, including its former chamber assumptions.
 
 ## Writing priorities
 
@@ -63,6 +65,6 @@ Actual calendar dates, scene IDs for new encounters, availability and sequencing
 
 ## Current production state
 
-The [first-term manuscript index](TERM-MANUSCRIPT.md) links the completed prose for all six chapters, the eighteen-turn calendar, conditional encounters and endings. The [scene inventory](SCENE-INVENTORY.md) is the coverage checklist. Full editorial and branch reviews are recorded, and their findings have been corrected and rechecked. Editorial conditions, state names, effects and parser syntax remain provisional until integration.
+The [first-term manuscript index](TERM-MANUSCRIPT.md) links the source prose, current 24-turn rewrite calendar, conditional encounters and endings. The [scene inventory](SCENE-INVENTORY.md) preserves the historical source arrangement and points to the current calendar. The rewrite adds player-facing scenes for the first allocation, early programme results, the final forecast and the final allocation. A static reference audit confirms 24 turn rows and 49 existing source scene files. Earlier editorial and branch reviews apply to the six-chapter source draft; numeric effects, state names, parser syntax and runtime behavior remain for integration.
 
-All 38 legacy prototype scene IDs have rewrites, and the new manuscripts extend beyond the original three-chapter prototype. The budget vote, midterm retrospective, second-half governance scenes, campaign and endings have player-facing prose. The full scene inventory and all supported ending routes have been reviewed; identified prose and branch defects were corrected and rechecked. The manuscript is complete as a narrative draft but not integrated into the game. Numeric effects, state identifiers, calendar dispatch, parser grammar, speaker IDs, event thresholds and runtime tests remain integration work. No live game content, gameplay code or calendar was changed for this production draft.
+All 38 legacy prototype scene IDs have source rewrites, and the manuscripts extend beyond the original three-chapter prototype. The budget vote, retrospective, second-half governance scenes, campaign and endings have player-facing prose. The 24-turn rewrite now connects the existing scene set to a two-allocation sequence, a first-results encounter and an explicit final forecast. Numeric effects, state identifiers, calendar dispatch, parser grammar, speaker IDs, event thresholds and runtime behavior remain integration work. No live gameplay code or calendar has been changed for this narrative draft.

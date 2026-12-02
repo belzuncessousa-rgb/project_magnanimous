@@ -1,7 +1,5 @@
 ---
 id: p1-panorama
-chapter: 1
-turn: 1
 title: Counting Votes
 kind: fixed
 location: capital
@@ -10,144 +8,407 @@ order: 3
 when: "flag.seen_blue_room"
 portraits: [mertens, livia]
 background: vp-office
+chapter: 1
+turn: 1
+scheduled: true
 ---
 
-⚙️ New in round 2 (author feedback): political panorama by VP Mertens + Chief of Staff, blunt and practical. Mandatory overview of Congress (seats from content/world.json), optional questions per party, then the first OPP price as a worked example of how OPP charges. No resource costs (tutorial comes next).
-⚙️ Senate note: Congress is unicameral for all ordinary votes. The Senate (3 senators per state) approves judges and treaties and must ratify changes to the federal pact; how it is apportioned is the subject of the representation reform.
+⚙️ The hundred-seat party count belongs to the single Senate. Keep port flag values 1–4 as terms offered. Actual appointments and budget support are resolved separately. Reference the integrity pledge only when Lara made it.
 
 ## opening
 
-The vice president's office is in the annex behind the palace, on the ground floor. It is a plain room with a desk, a sofa and a television showing Congress with the sound off.
+The vice president's office is in an annex behind the palace. There is a small sitting area beside the windows and a television showing coverage of the inauguration.
 
-Caio Mertens is the Vice President of the Republic. He is in his mid-fifties, from Ibicuí, a quiet man in a well-pressed suit. He belongs to the OPP, which joined your coalition before the election, and his post was part of that agreement. His job in the government is Congress: he negotiates with the parties, counts votes and steers bills through the chamber. He has been a deputy, a party secretary and a minister in earlier governments.
+Mertens is pouring coffee when you arrive. He points towards an empty cup on the table.
 
-He is pouring coffee when you come in. Livia sits on the sofa with a single sheet of paper.
+> **Caio Mertens:** "Would you like some?"
 
-> **Caio Mertens:** "Madam President. I'll be direct, because that saves time. You won the election. You did not win Congress. Let me show you what you have."
+Livia is sitting on the sofa with a folder open on her lap.
 
-→ overview
+1. **"Please."**
+   ↳ He fills the cup and brings it over.
+2. **"No, thank you."**
 
 ## overview
 
-> **Livia Harvan:** "There are one hundred seats in Congress. You need fifty-one to pass an ordinary law."
+> **Livia Harvan:** "We've prepared a summary of the composition of the Senate."
 
-> **Caio Mertens:** "Your party, the PM, has twenty-four. My party, the OPP, has twenty. That's forty-four. The Communist Vanguard has six. They supported you in the election but they are not in the government. With them, you have fifty. Fifty is not a majority."
+She hands you a sheet. The parties are arranged in columns with the number of seats beside each name.
 
-> **Caio Mertens:** "The rest is opposition. The Capital Party, seventeen. The National Front, twelve. The Faith and Family Front, nine. The Civic Alliance, eight. And four independents, who vote however they like."
+> **Livia Harvan:** "One hundred seats in total. Fifty-one for an ordinary majority."
 
-> **Livia Harvan:** "So every vote that matters will need someone outside the coalition, or all of CV plus at least one other deputy."
+> **Caio Mertens:** "Twenty-four for the Popular Movement, twenty for the OPP. The Communist Vanguard supported you during the election, and they have six."
 
-1. **"Then we'll build majorities vote by vote."**
-   ↳ > **Caio Mertens:** "That's the only way anyone has governed here in twenty years."
-   ↳ `[if: compass.STRUCT <= -3]` > **Caio Mertens:** "One more thing. Your speech about a small, honest state was noticed in my party. Odel would like to know how small. The OPP lives in the parts of the state that a small state removes."
-2. **"Fifty is close. Who is easiest to bring in?"**
-   ↳ > **Caio Mertens:** "The independents, one at a time. Then the Faith and Family Front, on some subjects. Ask me about each party and I'll tell you."
-3. **"What happens if the coalition splits?"**
-   ↳ > **Caio Mertens:** "Then you have twenty-four seats and a lot of speeches. It won't split if it's paid. That's why I'm here."
+> "That makes fifty."
+
+> **Caio Mertens:** "It does. And I'd recommend against counting the Communists before we've seen what we're voting on."
+
+Livia points to the other column.
+
+> **Livia Harvan:** "Seventeen for the Capital Party, twelve for the National Front, nine for Faith and Family, eight for the Civic Alliance and four independents."
+
+Mertens sits down opposite you.
+
+> **Caio Mertens:** "Most of the time, we'll have to negotiate with two or three groups. It depends on the issue."
+
+1. **"Who would you approach first?"**
+   ↳ > **Caio Mertens:** "I'd start with the parties that have something to gain from the proposal. Then find out how many votes we're still missing."
+2. **"What if our own coalition disagrees?"**
+   ↳ > **Livia Harvan:** "We should identify its disagreements before introducing the bill. It will be considerably easier to negotiate while the text is still being prepared."
+3. **"Let's go through the parties."**
+
+→ parties
 
 ## parties
 
-⚙️ Optional questions, each once. "That's enough" moves on.
-
-1. **"Tell me about my own party's bench."** `[once]` `→ q-pm`
-2. **"Tell me honestly how the OPP works."** `[once]` `→ q-opp`
+1. **"How united is the Popular Movement?"** `[once]` `→ q-pm`
+2. **"Tell me about your party, Caio."** `[once]` `→ q-opp`
 3. **"The Capital Party."** `[once]` `→ q-cp`
 4. **"The National Front."** `[once]` `→ q-nf`
-5. **"The Faith and Family Front and the Civic Alliance."** `[once]` `→ q-fff-ca`
-6. **"The Communist Vanguard."** `[once]` `→ q-cv`
-7. **"The independents. And the Senate."** `[once]` `→ q-ind`
-8. **"That's enough for now."** `→ price`
+5. **"Faith and Family."** `[once]` `→ q-fff`
+6. **"The Civic Alliance."** `[once]` `→ q-ca`
+7. **"The Communist Vanguard."** `[once]` `→ q-cv`
+8. **"What about the independents and the states?"** `[once]` `→ q-ind`
+9. **"That's enough for now."** `→ price`
 
 ## q-pm
 
-> **Livia Harvan:** "You lead the PM as a party. But the twenty-four deputies have their own leader in Congress, Pelan Avros. He's been there for twenty years. He's from Mognagna."
+> **Livia Harvan:** "Your party has a fairly broad base. Some of its senators have spent years campaigning for social reform. Others have built their careers around particular regions or municipalities."
 
-> **Caio Mertens:** "Pelan decides how the PM bench votes, day to day. He'll call you 'our candidate' and he'll support you, as long as his deputies get what they need for their districts. He also has friends in my party. You'll hear about that."
+> **Caio Mertens:** "Pelan Avros leads the bench. He knows all of them, including the ones who don't particularly like him."
 
-> **Livia Harvan:** "Relations with the bench are good at the moment. It's the first week."
+1. **"Will Pelan support the government's programme?"**
+   ↳ > **Caio Mertens:** "I expect so, provided his people have an opportunity to influence it. I'd meet him early."
+2. **"I'll speak to Pelan myself."**
+   ↳ Livia makes a note.
+   ↳ > **Livia Harvan:** "I'll find a suitable time."
+3. **"All right."**
 
 → parties
 
 ## q-opp
 
-> **Caio Mertens:** "The OPP doesn't have an ideology. It has twenty seats and it is the same size in every region. It supports governments, and governments pay for that support."
+Mertens sets his cup down.
 
-> **Caio Mertens:** "Small things, routine laws, are paid with favours and attention. Bigger, more contested laws cost more, and sometimes money changes hands, which is risky for everyone. For the very big things, elections or the constitution, Odel wants money and ministries."
+> **Caio Mertens:** "You will rarely find twenty OPP senators with the same opinion about a policy. What Odel is very good at is finding something that gives all of them an interest in supporting it."
 
-> **Livia Harvan:** "Each price is separate. The party doesn't keep a tab. Paying well this month doesn't make next month cheaper."
+> **Livia Harvan:** "Our coalition agreement gives the party a place in government. It doesn't settle the details of every future vote."
 
-> **Caio Mertens:** "And two things the OPP will not accept at any price: prosecuting our own people, and changing how elections work."
+> **Caio Mertens:** "Exactly. Sometimes the senators will want a change to the bill. Sometimes they'll want an investment in their constituencies. And sometimes they'll want something that has very little to do with the legislation."
+
+1. **"Are there matters on which your party won't compromise?"**
+   ↳ Mertens glances at Livia.
+   ↳ > **Caio Mertens:** "Electoral reform that threatens its position. And measures directed against its own members. Those will be very difficult discussions."
+   ↳ > **Livia Harvan:** "I'd advise you to speak with Odel directly before pursuing either."
+2. **"Does an agreement on one bill help us with the next?"**
+   ↳ > **Caio Mertens:** "If you've kept your part of the agreement, yes. If you've promised him something and he is still waiting, probably not."
+3. **"I understand."**
 
 → parties
 
 ## q-cp
 
-> **Caio Mertens:** "The Capital Party is the old centre-right. Business, banks, and the big farmers of Tapira. Seventeen seats. Their leader is Lucas Belzens, who speaks for industry. Their bench leader is Vando Trembolo, who speaks for the farmers. Those two don't like each other."
+> **Caio Mertens:** "The Capital Party governed until the election. They have important supporters in the business community and among the large agricultural producers."
 
-> **Livia Harvan:** "They governed until last month, and they lost because of the bribery scandal. They're angry and careful. They'll oppose anything that looks like higher taxes or more state, and support some infrastructure, if it helps their regions."
+> **Livia Harvan:** "Lucas Belzens speaks for the national party, but Vando Trembolo has considerable influence over the senators. Their priorities don't always coincide."
+
+1. **"Could we work with Belzens?"**
+   ↳ > **Caio Mertens:** "On some subjects, certainly. He's interested in growth, industrial development and private enterprise. Vando will want to know how any agreement affects the agricultural sector."
+2. **"Will the scandal still affect them?"**
+   ↳ > **Livia Harvan:** "It will affect how they present themselves publicly. They will be particularly sensitive to allegations involving the previous government."
+3. **"Let's move on."**
 
 → parties
 
 ## q-nf
 
-> **Caio Mertens:** "The National Front. Twelve seats, mostly from Tekoku. Nationalists. They want a strong army, less foreign influence and more for Tekoku. Their leader is Edvar Solano. Their bench leader, Henrick Daur, is worse."
+> **Caio Mertens:** "Solano's party has its strongest support in Tekoku. Its senators generally favour national sovereignty, a strong defense establishment and a much more restrictive approach to foreign influence."
 
-> **Livia Harvan:** "They want you to fail before the next election. Don't expect their votes, except on defence or sovereignty, and even then they'll make you pay for it in public."
+> **Livia Harvan:** "They may support proposals on those subjects, although they have little interest in making the government look successful."
+
+> **Caio Mertens:** "Solano came rather close to sitting in your office himself."
+
+1. **"Is there much difference between Solano and his senators?"**
+   ↳ > **Caio Mertens:** "There are differences. We shouldn't assume that every member of the National Front would take the same position Solano would."
+2. **"Understood."**
 
 → parties
 
-## q-fff-ca
+## q-fff
 
-> **Caio Mertens:** "The Faith and Family Front, nine seats. Pastors from the Tabernacle churches, strong in Mognagna and Tapira. They vote for tax breaks for churches and against anything they consider immoral. Pastor Baal leads the party; Pastor Muul leads the bench. Muul is the one you can talk to."
+> **Livia Harvan:** "Faith and Family has a strong presence among congregations of the Tabernacle. Several of its leaders are pastors."
 
-> **Caio Mertens:** "The Civic Alliance, eight seats. New party, educated voters in Tekoku and Ibicuí. Roan Telves leads it. They want cleaner government and better education, and some of them want only literate people to vote. They'll help you on education and corruption, and fight you on almost everything else."
+> **Caio Mertens:** "They have nine seats. On questions of religion and family policy, they'll be quite firm. On other matters there is more room for discussion."
+
+⚙️ One exchange added for the religion arc (no flags): the two churches are named before the player meets either. The old church is the Communion and its Archbishop (met at 3.1, `party-communion-therecio`); the Tabernacle's party is the Faith and Family Front, never just "the Front", which is the National Front (Muul leads the bench, Baal the party; met from 4.2). Tone: dry briefing.
+
+> **Caio Mertens:** "One thing to remember. The Archbishop of Sugar Bay and Faith and Family do not sit in the same room. The Communion is the old church. The Tabernacle is the new one, and the Faith and Family Front is its party."
+
+> **Livia Harvan:** "Pastor Baal leads the party. Pastor Muul leads the bench in the Senate. They are not the same kind of man."
+
+1. **"Who should we speak to?"**
+   ↳ > **Caio Mertens:** "Pastor Muul leads their bench. I'll arrange a meeting if we need one."
+2. **"Thank you."**
+
+→ parties
+
+## q-ca
+
+> **Livia Harvan:** "The Civic Alliance is particularly interested in education, research and the quality of public administration. Its support is concentrated among the more educated urban population."
+
+> **Caio Mertens:** "Roan Telves is quite serious about the idea that people exercising political authority should be qualified to do so."
+
+1. **"What does he mean by qualified?"**
+   ↳ > **Livia Harvan:** "There are proposals within the party for educational requirements for certain offices. They don't all agree on how far those requirements should extend."
+   ↳ > **Caio Mertens:** "On a good education bill, we might find ourselves with eight useful votes."
+2. **"I see."**
 
 → parties
 
 ## q-cv
 
-> **Livia Harvan:** "The Communist Vanguard has six seats and a leader, Ziara Keln. They supported you in the election and got no ministry. They call it 'critical support'."
+> **Livia Harvan:** "The Communist Vanguard supported your candidacy but chose not to join the cabinet. Their cooperation will depend on the policies we pursue."
 
-> **Caio Mertens:** "It means they vote with you when you do what they want, and they charge for everything else. They're strong in the unions and in Ibira. They don't need you to be popular. They need you to deliver."
+> **Caio Mertens:** "Ziara Keln is unlikely to be persuaded by an appointment or a ceremonial post. Her party will want to see something substantial in the bill."
+
+1. **"What would they consider substantial?"**
+   ↳ > **Livia Harvan:** "Land reform, public ownership, improvements in labour rights and living conditions. They'll be particularly interested in what happens in the poorer regions."
+2. **"Let's continue."**
 
 → parties
 
 ## q-ind
 
-> **Livia Harvan:** "Four independents. A deputy for the fishermen of Mognagna, a former National Front deputy from Tekoku, a deputy from Ibira nobody knows much about, and a deputy from St. Veldra whose only subject is tobacco and health."
+> **Livia Harvan:** "The independents have different constituencies and interests. We should approach them individually when we know what we need."
 
-> **Caio Mertens:** "And the Senate. Three senators per state, fifteen in all. They approve judges and treaties and any change to the federal pact, and they don't vote on ordinary laws. Some people in Ibicuí think three senators for a state of a hundred million is unfair. You'll be hearing from one of them soon."
+> **Caio Mertens:** "The states all have the same share of those seats. An independent from Ibira and one from Ibicuí can still want opposite things from the same bill."
+
+1. **"Has anyone proposed changing how seats are shared?"**
+   ↳ > **Livia Harvan:** "Several times. The larger states have argued for a different distribution of representation."
+   ↳ > **Caio Mertens:** "There are people who intend to bring that question before you quite soon."
+2. **"We'll come back to that later."**
 
 → parties
 
 ## price
 
-Mertens puts his cup down.
+Livia takes a second sheet from her folder and slides it across the coffee table towards you. A list of departments occupies most of the page, with the requested number of appointments beside each one.
 
-> **Caio Mertens:** "Now, a practical example of what I explained. My party has its first request. It's small, by our standards."
+> **Livia Harvan:** "There's one appointment we should discuss while we're all here. The Port Authority of Katanaí."
 
-> **Caio Mertens:** "Odel would like the Port Authority of Katanaí to go to someone from the OPP, and about forty posts below it: customs, berthing, inspection."
+> **Caio Mertens:** "Odel has been asking me about that since the election."
 
-> **Livia Harvan:** "For context, Madam President: the bribery scandal that brought down the last government was at the same port. The newspapers will notice who gets the job."
+> **Livia Harvan:** "He would like to nominate the director and fill about forty positions in the authority. Most of them are supervisory posts."
 
-> "And what do you want, Caio? Apart from what Odel wants."
+> **Caio Mertens:** "He originally asked for sixty."
 
-> **Caio Mertens:** "To be useful. I've been vice-something several times. Nobody remembers you unless something goes wrong."
+Livia gives him a stern look.
 
-1. **"Give Odel the Port Authority."** `[opp opinion +2]` `[mertens loyalty +2]` `[flag: opp_price_1 = 1]` `[flag: opp_port_authority = true]` `[flag: corruption += 1]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
-   ↳ > **Caio Mertens:** "He'll be grateful. Livia will have the name on your desk tomorrow."
-   ↳ *Somebody had to be appointed to the port. It may as well be somebody whose party votes with you.*
-2. **"The forty posts, yes. The Port Authority stays with a career official."** `[mertens loyalty +1]` `[opp opinion +1]` `[flag: opp_price_1 = 2]`
-   ↳ > **Caio Mertens:** "Odel will call that half. I'll tell him it was a reasonable half."
-3. **"No. I'll pay for votes when there are votes, not for posts."** `[opp opinion -2]` `[mertens loyalty -1]` `[flag: opp_price_1 = 3]` `[flag: path_hold += 1]`
-   ↳ > **Caio Mertens:** "I'll tell him. He'll say you'll end up paying for both. He's usually right about that."
-4. **"Ask me again after the budget."** `[mertens loyalty -1]` `[flag: opp_price_1 = 4]`
-   ↳ > **Caio Mertens:** "Of course. Prices tend to go up in the spring, but of course."
+> **Livia Harvan:** "Fifty-two."
+
+> **Caio Mertens:** "Did he? Well, we got him down to forty."
+
+He smiles at her, but she is already looking back at the list.
+
+The port was at the centre of the bribery scandal that brought down the previous government. You recognise several of the departments on the page.
+
+→ port-hub
+
+## port-hub
+
+1. **"Why does Odel want the port?"** `[once]` `→ port-why`
+2. **"Do we know who would get these jobs?"** `[once]` `→ port-jobs`
+3. **"What would we get in return?"** `[once]` `→ port-return`
+4. **"The last government fell over this port."** `[once]` `→ port-scandal`
+5. **"I promised appointments would be made on merit."** `[show if: flag.promised_integrity]` `[once]` `→ port-pledge`
+6. **"Is this the first of many requests?"** `[once]` `→ port-requests`
+7. **"I'm ready to decide."** `→ port-decision`
+
+## port-why
+
+> **Caio Mertens:** "It's one of the largest public employers in the city. A few of our senators have been asking for appointments there for years. Odel can keep several people happy with one agreement."
+
+> **Livia Harvan:** "And the director has considerable discretion over spending. That's the appointment we should pay particular attention to."
+
+Mertens nods and reaches for his coffee.
+
+→ port-hub
+
+## port-jobs
+
+> **Livia Harvan:** "Not yet. I've asked the party for a list of names. We can insist on the ordinary qualification requirements."
+
+> **Caio Mertens:** "I suspect some of those names have been waiting in Odel's desk for a very long time."
+
+Livia frowns.
+
+> **Livia Harvan:** "Then I hope he's had time to check their qualifications."
+
+1. **"And if they aren't qualified?"** `→ port-qualified`
+2. **"At least someone has been preparing for our government."**
+   ↳ Mertens laughs.
+   ↳ > **Caio Mertens:** "Oh, they'd prepared for Solano's as well."
+   ↳ Livia presses her lips together, though a moment later she is smiling too.
+3. **Look through the list in silence.**
+   ↳ Livia waits while you read. Mertens finishes his coffee.
+4. **"All right. Let's move on."**
+
+→ port-hub
+
+## port-qualified
+
+> **Livia Harvan:** "We send the names back. It would be easier to establish the requirements before we agree to anything."
+
+> **Caio Mertens:** "Yes. We can make that part of any agreement you decide to offer."
+
+> "All right."
+
+Livia places the list between you again.
+
+→ port-hub
+
+## port-return
+
+> **Caio Mertens:** "A rather more cooperative coalition partner when we present the budget. I wouldn't pretend this buys you every vote for the next four years."
+
+> **Livia Harvan:** "We should agree on what support the party is committing to before we send any names to the port."
+
+Mertens tilts his head towards her.
+
+> **Caio Mertens:** "Which is precisely why I'd like to have this settled before the budget meeting."
+
+1. **"Can you guarantee their support?"**
+   ↳ He considers the question for a moment.
+   ↳ > **Caio Mertens:** "For a budget they've seen and agreed to, quite possibly. If you want them to approve a budget they haven't read, we'll have to discuss that separately."
+2. **"I'd rather have the agreement in writing."**
+   ↳ > **Livia Harvan:** "I can prepare a record of the commitments once we've negotiated them."
+   ↳ Mertens looks somewhat amused.
+   ↳ > **Caio Mertens:** "I don't think Odel will want a copy framed in his office, but we can certainly make the terms clear."
+3. **"Understood."**
+
+→ port-hub
+
+## port-scandal
+
+Livia leans forward.
+
+> **Livia Harvan:** "Yes. And the first appointments we make there will receive considerable attention. We should be prepared to explain them."
+
+Mertens glances down at the sheet.
+
+> **Caio Mertens:** "I told Odel much the same thing. He seems to think enough time has passed."
+
+> **Livia Harvan:** "It's been a month, Caio."
+
+> **Caio Mertens:** "I know."
+
+→ port-hub
+
+## port-pledge
+
+> **Livia Harvan:** "Yes. I expect the newspapers will compare our first appointments with what you said this morning."
+
+> **Caio Mertens:** "There are people in my party who could do these jobs perfectly well. We would need to establish that before any appointments were announced."
+
+1. **"I want any appointments to stand up to scrutiny."**
+   ↳ > **Livia Harvan:** "I'll make sure we have the appropriate documentation if you decide to proceed."
+2. **"I'll take that into account."**
+
+→ port-hub
+
+## port-requests
+
+Mertens smiles.
+
+> **Caio Mertens:** "From Odel? Certainly."
+
+Livia closes the folder on her lap.
+
+> **Livia Harvan:** "We'll have to establish which appointments you are willing to negotiate and which you intend to keep outside the coalition agreement. It would save us a great deal of time."
+
+→ port-hub
+
+## port-decision
+
+1. **"Let the OPP nominate all forty officials and the director."** `[flag: opp_price_1 = 1]` `→ port-accept`
+2. **"Keep the director independent. Consider the other nominees on merit."** `[flag: opp_price_1 = 2]` `→ port-compromise`
+3. **"No political appointments at the port."** `[flag: opp_price_1 = 3]` `→ port-refuse`
+4. **"No agreement until we've negotiated the budget."** `[flag: opp_price_1 = 4]` `→ port-defer`
+
+## port-accept
+
+Livia draws the sheet back towards her and writes a note at the top.
+
+> **Livia Harvan:** "I'll ask for the names today."
+
+Mertens looks pleased.
+
+> **Caio Mertens:** "I'll speak to Odel about the budget this afternoon."
+
+1. **"Make sure the candidates meet the requirements."** `[flag: port_require_qualifications = true]`
+   ↳ > **Livia Harvan:** "I'll arrange for the list to be reviewed."
+2. **"Keep me informed."**
+
+→ close
+
+## port-compromise
+
+Mertens picks up the sheet and studies the list, his brow slightly furrowed.
+
+> **Caio Mertens:** "He'll want to know which posts he's actually getting."
+
+> **Livia Harvan:** "Then he can send us the candidates and we'll tell him."
+
+He reads the list once more.
+
+> **Caio Mertens:** "Fine. Give me a day with him."
+
+→ close
+
+## port-defer
+
+> **Caio Mertens:** "I can take that back to him. He may want a little more by then."
+
+Livia makes a small note.
+
+> **Livia Harvan:** "I'll keep the appointments on hold."
+
+→ close
+
+## port-refuse
+
+Mertens's smile fades. He looks down at the list for a few seconds.
+
+> **Caio Mertens:** "All right. We'll have to find him something else."
+
+> **Livia Harvan:** "I'll have the relevant positions filled through the usual process."
+
+He folds his copy of the list and puts it into his jacket pocket. When he speaks again, his tone is more serious.
+
+> **Caio Mertens:** "If there are other restrictions on what I can negotiate, Lara, I'd like to know about them before I go back to the Senate."
+
+1. **"I'll consider your proposals. Just not this one."**
+   ↳ He nods, looking a little less concerned.
+   ↳ > **Caio Mertens:** "Fair enough."
+2. **"I don't intend to trade public offices for votes."** `[flag: patronage_redline = true]`
+   ↳ > **Caio Mertens:** "Then we'd better find something the parties want that you're willing to give them."
+   ↳ Livia looks up from her notes.
+   ↳ > **Livia Harvan:** "I'll make sure that is clear in the next round of negotiations."
+3. **"We'll discuss that another time."**
+   ↳ > **Caio Mertens:** "Of course."
+
+→ close
 
 ## close
 
-> **Livia Harvan:** "One last thing. Amanda Troes is waiting in your office. She'd like ten minutes to show you how your diary and your briefings will work. I'd recommend it."
+Livia checks her phone.
 
-1. **Go to your office** `[flag: seen_panorama = true]`
+> **Livia Harvan:** "Amanda is waiting in your office. She'd like to show you the new diary system before the end of the day."
+
+Mertens stands and starts collecting the empty cups.
+
+> **Caio Mertens:** "I'll let you know when I've spoken to Odel."
+
+1. **Return to your office.** `[flag: seen_panorama = true]`
 
 → END

@@ -2,7 +2,7 @@
 
 ## What we can give a date for
 
-*Turn 3.3. Livia leads. Use the strongest documented point of tension between a public commitment and the work the departments can actually deliver. If Lara made no relevant commitment, use the most consequential pending decision. This meeting does not depend on Lara opening Amanda's folder in A Quiet Evening.*
+*Turn 4.3. Livia leads. Use the strongest documented point of tension between a public commitment and the work the departments can actually deliver. If Lara made no relevant commitment, use the most consequential pending decision. This meeting does not depend on Lara opening Amanda's folder in A Quiet Evening.*
 
 Livia has placed the cabinet papers at each seat. At yours there is also a copy of a letter sent by a regional office. Someone has drawn a line under the words *awaiting further instructions*.
 
@@ -85,7 +85,7 @@ Fontes checks the available balance and the authorizing line. If the proposal is
 
 ## The revised estimate
 
-*Turn 4.1. Fontes presents actual receipts, existing obligations and remaining decisions. Reveal the direction and material implications before the player chooses. Conditional instructions here govern the selection of player-facing lines.*
+*Turn 5.2. Fontes presents actual receipts, existing obligations and remaining decisions. Reveal the direction and material implications before the player chooses. Conditional instructions here govern the selection of player-facing lines.*
 
 Fontes is holding the expenditure summary upright while an assistant takes the other copies around the table. He sets it flat when she reaches your chair.
 
@@ -97,7 +97,7 @@ Fontes is holding the expenditure summary upright while an assistant takes the o
 
 *If current authority cannot meet those obligations, he turns back a page.*
 
-> **Fontes:** “These payments would fall due before we can cover them. We can ask the other parties to agree to new dates. For some of them we'll need to take the numbers back to Congress.”
+> **Fontes:** “These payments would fall due before we can cover them. We can ask the other parties to agree to new dates. For some of them we'll need to take the numbers back to the Senate.”
 
 *Surplus.*
 
@@ -112,14 +112,14 @@ Fontes is holding the expenditure summary upright while an assistant takes the o
 > **Fontes:** “The items that haven't been committed. Livia has set aside the ones that need a vote. We can tell those offices when we intend to bring them back.”
 
 - **“Protect the existing schedule.”** Fontes turns to the reserve page. “Then I'll ask the departments which new starts they can move. If anything on the existing schedule needs authority we don't have, I'll bring it back to you.” Apply only lawful scheduling changes. Where the reserve cannot cover the schedule, show the residual gap before confirmation.
-- **“Move available money to the pending priority.”** Show eligible source and recipient. Livia circles both lines. “I'll tell the office losing the allocation before this is published. If the transfer needs a vote, they'll get the same figures as the deputies.” Do not spend funds until the transfer is authorized.
+- **“Move available money to the pending priority.”** Show eligible source and recipient. Livia circles both lines. “I'll tell the office losing the allocation before this is published. If the transfer needs a vote, they'll get the same figures as the senators.” Do not spend funds until the transfer is authorized.
 - **“Keep the available balance in reserve.”** Show if a balance is available. Fontes asks his assistant for the ledger. “Put the balance against the autumn estimate. If that changes, I'd like to see it before we agree another start date.”
 
 *At follow-up, the affected department reports the authorized schedule. If Lara changed a line covered by an earlier bargain, use the actual counterparty's response before assigning renewed support.*
 
 ## The payment date
 
-*Turn 5.1. Requires the debt ledger and actual loan terms. A debt payment coming due and an overdue project commitment are separate facts.*
+*Turn 6.1 or next eligible payment window. Requires the debt ledger and actual loan terms. A debt payment coming due and an overdue project commitment are separate facts.*
 
 Fontes has brought the last payment notice and a copy of the bank confirmation. He moves the confirmation aside and shows you the date on the new notice.
 
@@ -136,7 +136,7 @@ Fontes has brought the last payment notice and a copy of the bank confirmation. 
 - **“Make the scheduled payment.”** Available if funded. Fontes checks the payment instruction with the treasury officer. “I'll have the confirmation sent back to us before the office closes.” Pay from authorized funds.
 - **“Ask for revised terms.”** Available when negotiations are possible. “I'll send the schedule we're able to meet. Until they answer, the current schedule is the one the bank will use.” Counteroffer may be accepted or declined. Update the ledger only on an effective agreement.
 - **“Use the available surplus to reduce principal.”** Available only where permitted and funded. Fontes shows the balance after payment. “Have a look at what that leaves for the next quarter. If you confirm it, I'll ask the bank to put the reduction in writing.”
-- **“Bring a funding correction to Congress.”** Livia takes the department list. “I'll tell the bench what the correction pays for. They'll want to know which expenditure moves if it passes.” If the vote fails and an obligation falls overdue, show the lender's actual response and any verified budget consequence.
+- **“Bring a funding correction to the Senate.”** Livia takes the department list. “I'll tell the bench what the correction pays for. They'll want to know which expenditure moves if it passes.” If the vote fails and an obligation falls overdue, show the lender's actual response and any verified budget consequence.
 
 *If no timely payment or agreement is available, show the impending arrears before closing.*
 
@@ -247,6 +247,8 @@ The proposal is open on the cabinet table. Porper has marked the towns whose req
 
 
 ## The specialist appointment
+
+The [playable scene](../../../content/scenes/term/personal-specialist-appointment.md) gives the hospital time to return its written result after the ward encounter. Its preference route keeps the revised list provisional until Lara confirms it. The current runtime uses the signed Health tier to supply a clinic-capacity outcome. The appointment and review consequences return at Saturday Lunch and in the handover.
 
 *Conditional follow-up after Dara or the hospital confirms what happened to Lara's request for earlier specialist access. Play before the next routine family callback if a result is available. A request does not reorder the queue unless the hospital confirms the change. The clinical team retains responsibility for medical need and the safe plan.*
 

@@ -9,6 +9,7 @@ token: congress
 when: "flag.seen_reform_push"
 portraits: [mertens, livia, lessa, amanda]
 background: congress-gallery
+scheduled: true
 ---
 
 ⚙️ Closing scene of chapter 2. The Lessa motion (bill senate_reform) or, if the government proposed the substitute (reform_stance 4), the Regional Powers Act (bill decentralisation_pact), goes to Congress. `[vote: …]` opens the vote screen (whip deals per party). Outcome flags: vote.<bill> = passed | watered | failed. Then Amanda closes the chapter (personal arc).
@@ -31,7 +32,7 @@ The President of Congress reads the result. There is shouting from the Tekoku be
    ↳ > **Caio Mertens:** "It goes to the Senate now. It will pass there. Odel will call me tonight."
 2. **The motion passes in a weakened form** `[show if: flag.vote.senate_reform == 'watered']` `[approval +2 @ ibicui, tekoku]` `[approval -2 @ mognagna, ibira]` `[opp opinion -1]` `[flag: reform_result = 2]` `→ after`
    ↳ > **Caio Mertens:** "An amendment saved it: two more senators for Ibicuí and one for Tekoku, and nobody loses any. Everyone will say they won. Lessa will say she was robbed."
-3. **The motion fails** `[show if: flag.vote.senate_reform == 'failed']` `[approval -3 @ ibicui, tekoku]` `[approval +2 @ mognagna, ibira]` `[lessa loyalty -1]` `[nf opinion -1]` `[flag: reform_result = 3]` `[flag: reform_failed = true]` `→ after`
+3. **The motion fails** `[show if: flag.vote.senate_reform != 'passed' && flag.vote.senate_reform != 'watered']` `[approval -3 @ ibicui, tekoku]` `[approval +2 @ mognagna, ibira]` `[lessa loyalty -1]` `[nf opinion -1]` `[flag: reform_result = 3]` `[flag: reform_failed = true]` `→ after`
    ↳ Lessa leaves the gallery before the result is read out in full.
    ↳ > **Livia Harvan:** "She'll be on television in an hour. She'll say this isn't over."
 
@@ -41,7 +42,7 @@ The President of Congress reads the result. There is shouting from the Tekoku be
    ↳ > **Caio Mertens:** "The governors will be calling to thank you all week. Lessa will call it a bribe to the states. She'll also have nothing left to campaign on, for a while."
 2. **It passes in a weakened form** `[show if: flag.vote.decentralisation_pact == 'watered']` `[approval +1 @ all]` `[flag: reform_result = 5]` `→ after`
    ↳ > **Caio Mertens:** "They kept the powers and cut the money. It's a start."
-3. **It fails** `[show if: flag.vote.decentralisation_pact == 'failed']` `[approval -2 @ ibicui, tekoku]` `[flag: reform_result = 6]` `[flag: reform_failed = true]` `→ after`
+3. **It fails** `[show if: flag.vote.decentralisation_pact != 'passed' && flag.vote.decentralisation_pact != 'watered']` `[approval -2 @ ibicui, tekoku]` `[flag: reform_result = 6]` `[flag: reform_failed = true]` `→ after`
    ↳ > **Livia Harvan:** "Lessa will refile her own motion in the autumn. Now nobody can say the government offered an alternative that worked."
 
 ## after
@@ -58,8 +59,8 @@ She has a new notebook. The first one is full.
    ↳ `[if: flag.path_corrupt > flag.path_hold && flag.path_corrupt > flag.path_harden]` > **Amanda Troes:** "You've made a lot of arrangements. Each one has a good reason in my notebook. I wrote the reasons down as you gave them."
 2. **"Read me something specific."**
    ↳ `[if: flag.promised_no_hunger]` > **Amanda Troes:** "January, Sugar Bay. 'Nobody in Mognagna will go hungry while I'm in office.'"
-   ↳ `[if: flag.mother_visits_promised]` > **Amanda Troes:** "January, the first night. 'Every month, Mum.'"
-   ↳ `[if: flag.promised_on_time]` > **Amanda Troes:** "January, the Blue Room. 'On time and on budget.'"
+   ↳ `[if: flag.mother_visit_next_month && flag.mother_opening_visit == 'kept']` > **Amanda Troes:** "You told Celia you'd visit before the budget. We went up to Tamarin that afternoon."
+   ↳ `[if: flag.mother_visit_next_month && flag.mother_opening_visit == 'missed']` > **Amanda Troes:** "You told Celia you'd visit before the budget. The budget went in before we made it to Tamarin."
    ↳ > **Amanda Troes:** "I'll read you the rest at the end of the year."
 3. **"Not tonight, Amanda."**
    ↳ She puts the notebook back in her bag.

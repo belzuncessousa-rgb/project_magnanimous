@@ -75,7 +75,7 @@ Kaval lays out the trade office's notice and the entries the investigators were 
 
 ## staffing
 
-The technician turns the rota so you can read the dates. Use one report, based on the confirmed operating result.
+The technician turns the rota so you can read the dates. Use one report, based on the confirmed operating result. A scheduled run is completed only when the signed schedule confirms it; reduced operation or closure is a blocked result for the affected work. If no signed schedule or actual staffing result has returned, the report is not yet ready and this topic stays unavailable.
 
 *If foreign market access took effect and the company has returned its decision:* Report the changed or unchanged schedule only if Works or the signed company plan confirms it. Do not attribute a change to the agreement unless the company says it did so.
 

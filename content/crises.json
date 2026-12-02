@@ -4,29 +4,38 @@
     "scene": "p3-crisis-strikes",
     "threshold": 7.5,
     "from_chapter": 3,
-    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). With no labour compact, no sanitation project and no palliatives the value is ~8.5 (fires); the labour compact, project 6 or palliatives each pull it below the threshold.",
+    "note": "Ibicuí periphery and port strikes. Computed at each turn end from chapter 3 (not accumulated). Retuned for the skeletons of chapters 1 to 3 (labour dossier, balance notes): a player with no lever fires at the end of 3.1; one lever (palliatives, the operators' wage floor) holds for a few turns and then expires (strike_palliatives_until, port_wage_floor_until, written when p3-marco ends); port talks alone no longer avert it; the sanitation project counts while it is selected and not held, in either round (project.6). Chapter 4 added, with the port table (region-ibicui-port-gate) and the periphery post (p3-project-incident): a signed port deal (port_settlement strike_deal / compact / indexed / sectoral) -4 for the term, the existing agreement kept (plain) +1, compact_paused +1, periphery_security -1; the operators' floor stops expiring when Lara holds them to it at the table (port_wage_floor_until = 999). Term still to add with its scene in chapter 5: cartel_war +1.",
+    "neglect": "(chapter >= 5 || (chapter == 4 && turn >= 3)) && !done.region-ibicui-port-gate && !flag.port_settlement && !flag.labor_compact",
     "signals": [
       {
-        "at": 0.6,
+        "at": 0.8,
         "readable": "sig-strikes-vote"
       }
     ],
     "pressure": [
       {
         "expr": "flag.periphery_pressure",
-        "weight": 3
+        "weight": 4.5
       },
       {
         "expr": "70 - col@ibicui",
         "weight": 0.3
       },
       {
-        "expr": "!flag.labor_compact",
+        "expr": "!flag.labor_compact && !flag.initiative.labor_compact",
         "weight": 3
       },
       {
-        "expr": "!(flag.great_project == 6)",
+        "expr": "flag.initiative.labor_compact && !flag.labor_compact",
+        "weight": 1.5
+      },
+      {
+        "expr": "!flag.project.6 || flag.project.6 == 'held'",
         "weight": 2
+      },
+      {
+        "expr": "flag.project1_awarded == 6",
+        "weight": -1
       },
       {
         "expr": "flag.transfers_cut",
@@ -37,7 +46,7 @@
         "weight": 2
       },
       {
-        "expr": "45 - approval@ibicui",
+        "expr": "60 - approval@ibicui",
         "weight": 0.2
       },
       {
@@ -53,20 +62,40 @@
         "weight": 1
       },
       {
-        "expr": "flag.strike_palliatives",
+        "expr": "flag.strike_palliatives && turnIndex < flag.strike_palliatives_until",
         "weight": -4
       },
       {
+        "expr": "flag.initiative.public_health",
+        "weight": -1
+      },
+      {
         "expr": "flag.port_talks",
-        "weight": -1.5
+        "weight": -1
+      },
+      {
+        "expr": "flag.port_settlement == 'wage_floor' && turnIndex < flag.port_wage_floor_until",
+        "weight": -4
       },
       {
         "expr": "flag.site_visits",
         "weight": -1
       },
       {
-        "expr": "flag.marco_deadline && !flag.labor_compact",
+        "expr": "flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral'",
+        "weight": -4
+      },
+      {
+        "expr": "flag.port_settlement == 'plain'",
         "weight": 1
+      },
+      {
+        "expr": "flag.compact_paused",
+        "weight": 1
+      },
+      {
+        "expr": "flag.periphery_security",
+        "weight": -1
       }
     ]
   },
@@ -75,7 +104,8 @@
     "scene": "p3-crisis-impasse",
     "threshold": 7,
     "from_chapter": 3,
-    "note": "Representation impasse. Either Lessa's bloc obstructs (reform failed / refused) or the losers obstruct (reform passed). The decentralisation substitute defuses it.",
+    "note": "Representation impasse, read from the term's constitutional vote (4.1) and its exits. Lessa's bloc (Ibicuí's senators, the Civic Alliance, the Capital Party's urban wing) obstructs when the seat question is rejected or displaced: motion failed or package with a seat change failed +5; equal seats kept by a passed package or the rules left to stand +4.5; a status-quo package that fails +4 (it no longer avoids the crisis); the package held for the next sitting +2. The losers obstruct when a seat schedule takes effect, +4.5 (backlash face by schedule). State authority relieves it by 3, shared authority by 1.5. The obstructing bloc is Ibicuí's, so the meter reads approval in Ibicuí; the National Front and Tekoku terms are gone (nationalism-identity.md review, item 1): Tekoku's grievance opens on its own crisis.",
+    "neglect": "!done.p1-lessa-visit && !flag.pec_passed",
     "signals": [
       {
         "at": 0.6,
@@ -84,28 +114,36 @@
     ],
     "pressure": [
       {
-        "expr": "flag.reform_failed",
-        "weight": 4
+        "expr": "flag.vote.term_lessa == 'failed' || (flag.vote.term_pec == 'failed' && (flag.pec_representation == 'population' || flag.pec_representation == 'output'))",
+        "weight": 5
       },
       {
-        "expr": "flag.reform_result == 1",
-        "weight": 3
+        "expr": "(flag.pec_withdrawn && !flag.vote.term_lessa) || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'equal')",
+        "weight": 4.5
       },
       {
-        "expr": "flag.reform_result == 2",
-        "weight": 2
+        "expr": "flag.constitution.representation == 'population' || flag.constitution.representation == 'output'",
+        "weight": 4.5
       },
       {
-        "expr": "flag.reform_result == 4 || flag.reform_result == 5",
+        "expr": "flag.constitution.authority == 'state' || (flag.pec_passed && flag.pec_authority == 'state')",
         "weight": -3
       },
       {
-        "expr": "20 - approval@tekoku",
-        "weight": 0.15
+        "expr": "flag.constitution.authority == 'shared' || (flag.pec_passed && flag.pec_authority == 'shared')",
+        "weight": -1.5
       },
       {
-        "expr": "-opinion.nf",
-        "weight": 0.3
+        "expr": "flag.vote.term_pec == 'failed' && flag.pec_representation == 'equal'",
+        "weight": 4
+      },
+      {
+        "expr": "flag.pec_deferred && !flag.vote.term_pec",
+        "weight": 2
+      },
+      {
+        "expr": "60 - approval@ibicui",
+        "weight": 0.15
       },
       {
         "expr": "flag.opp_price_1 == 3 || flag.opp_price_1 == 4",
@@ -130,7 +168,8 @@
     "scene": "p3-crisis-avros",
     "threshold": 9,
     "when": "chapter >= 3 && flag.anticorruption_formed",
-    "note": "Avros scandal. Only if Salgado's Anti-Corruption Department was funded (DECISIONS).",
+    "note": "Avros scandal. Only if Salgado's Anti-Corruption Department was funded (DECISIONS). Calibration (Claude 2026-11-29): the department weighs 2 and suspicion 0.05, so the case fires where the government is compromised (envelope, Corvel's file, amendments) or Salgado is loyal and well resourced; a clean term with a lukewarm department need not reach it. The government's own corruption adds 1 per point: the department finds what exists.",
+    "neglect": "!done.p1-avros-bench && !flag.warned_avros && !flag.shielded_avros",
     "signals": [
       {
         "at": 0.6,
@@ -140,11 +179,15 @@
     "pressure": [
       {
         "expr": "flag.initiative.anticorruption",
-        "weight": 4
+        "weight": 2
       },
       {
         "expr": "suspicion.avros",
-        "weight": 0.1
+        "weight": 0.05
+      },
+      {
+        "expr": "flag.corruption",
+        "weight": 1
       },
       {
         "expr": "loyalty.salgado",
@@ -169,6 +212,736 @@
       {
         "expr": "flag.warned_avros",
         "weight": -1
+      }
+    ]
+  },
+  {
+    "id": "palace_incident",
+    "scene": "term-palace-incident",
+    "threshold": 1,
+    "when": "chapter >= 5 && (((flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60 && opinion.cartels <= -3) || (flag.budget.intelligence == 'cut' && stability@mognagna < 60)) && (approval < 48 || opinion.pm < 0)",
+    "note": "The palace chain (armed-forces dossier C3; survival counter in src/game/security.ts). All three links stop once the cartels have what they asked for: a truce in the war (`cartel_war == 'truce'`) or an understanding that still stands (`cartel_accommodation`). They do not try to kill a president they have a deal with (cartels dossier, review round 2). Author's ruling, 2 December 2026: there is a second door that has nothing to do with the cartels. With Intelligence cut (the bottom level, below where it starts) and order low in the capital's state (stability in Mognagna under 60; it starts at 65), an ordinary person gets too close to the President because nobody was watching; the same weak-government condition applies. It opens the first attempt from chapter 5 and the second from chapter 7, so the final allocation at 6.2 comes between them: restoring Intelligence closes the door. The last link stays the cartels' alone. The scenes name nobody, so they serve both doors.",
+    "pressure": [
+      {
+        "expr": "1",
+        "weight": 1
+      }
+    ],
+    "terminal": true
+  },
+  {
+    "id": "palace_incident_return",
+    "scene": "term-palace-return",
+    "threshold": 1,
+    "when": "chapter >= 6 && done.term-palace-incident && (((flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 60) || (chapter >= 7 && (flag.budget.intelligence == 'cut' && stability@mognagna < 60))) && (approval < 48 || opinion.pm <= 2)",
+    "pressure": [
+      {
+        "expr": "1",
+        "weight": 1
+      }
+    ],
+    "terminal": true,
+    "continuation": true
+  },
+  {
+    "id": "palace_incident_last",
+    "scene": "term-palace-last-report",
+    "threshold": 1,
+    "when": "chapter >= 7 && done.term-palace-return && (flag.cartel_war == true || flag.cartels_provoked) && flag.cartel_war != 'truce' && !flag.cartel_accommodation && capacity.cartels >= 65 && approval < 47 && opinion.pm < 4",
+    "pressure": [
+      {
+        "expr": "1",
+        "weight": 1
+      }
+    ],
+    "terminal": true,
+    "continuation": true
+  },
+  {
+    "id": "civilian_authority",
+    "scene": "term-civilian-authority",
+    "threshold": 6,
+    "when": "chapter >= 5",
+    "fire_when": "flag.barracks_warned && ((chapter == 6 && turn >= 2) || (chapter == 7 && turn <= 2))",
+    "note": "The one barracks meter (armed-forces dossier C1; merged proposal draft 2, section B). Computed at every turn end from chapter 5, not accumulated. It fires the coup scene only after the warning was spoken (`barracks_warned`, written by the warning section of term-mandate-defense-late at 6.2 or by term-barracks-warning from 6.3), so the scene plays a turn after the warning at the earliest, never before 6.3 and never in chapter 8 (no terminal chain starts there: the last turn end at which it can fire is 7.2). Warning step: 0.75 of the threshold (4.5), read by both warning hosts as `crisis.civilian_authority >= 4.5`. A quiet government (inherited Defense, Guard kept, files left alone, ordinary approval) stays near 2 to 3. What raises it: the registers opened, the Guard disbanded, Defense cut, Voss gone, a president who preaches against the army, an army made heavy by being used for order, a weak government, and the lasting fall in the forces' opinion (the anteroom and the Guard at 1.2). What lowers it: Cazal retired, the compact on the files, a loyal Voss still in office, the officers assured at 4.1 (`command_assured`, a -1 term, not a second threshold), a conceded or delegated answer to Cazal, the Front's defence pact. Author's ruling, 2 December 2026: Intelligence cut +1 (nobody is watching the officers' clubs), Intelligence at its full level -1 (she is told in time). Justice does not move this meter: a cut Justice is answered on the corruption side (src/game/security.ts, justiceTurn). Read while the level holds, so restoring a ministry takes its term away.",
+    "signals": [
+      {
+        "at": 0.5,
+        "readable": "sig-barracks-clubs"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.archive_military_registers_open",
+        "weight": 3
+      },
+      {
+        "expr": "flag.files_outcome == 'opened' && flag.barracks_answer == 'refused'",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.jaguars_defunded && !flag.jaguars_restored",
+        "weight": 1
+      },
+      {
+        "expr": "flag.budget.defense == 'cut'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.budget.defense == 'high'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.voss_resigned",
+        "weight": 1
+      },
+      {
+        "expr": "compass.FORCE <= -3",
+        "weight": 1
+      },
+      {
+        "expr": "capacity.armed_forces - 60",
+        "weight": 0.1
+      },
+      {
+        "expr": "48 - approval",
+        "weight": 0.15
+      },
+      {
+        "expr": "-opinion.armed_forces",
+        "weight": 0.4
+      },
+      {
+        "expr": "flag.cazal_retired",
+        "weight": -3
+      },
+      {
+        "expr": "flag.files_outcome == 'compact'",
+        "weight": -2
+      },
+      {
+        "expr": "flag.files_outcome == 'sealed'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.files_outcome == 'waiting'",
+        "weight": 0.5
+      },
+      {
+        "expr": "loyalty.voss >= 2 && !flag.voss_resigned",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.command_assured",
+        "weight": -1
+      },
+      {
+        "expr": "flag.barracks_answer == 'conceded'",
+        "weight": -3
+      },
+      {
+        "expr": "flag.barracks_answer == 'delegated' && loyalty.voss >= 2 && !flag.voss_resigned",
+        "weight": -2
+      },
+      {
+        "expr": "flag.barracks_answer == 'refused'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.nf_pact == 'defense'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.budget.intelligence == 'cut'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.budget.intelligence == 'regular'",
+        "weight": -1
+      }
+    ],
+    "terminal": true
+  },
+  {
+    "id": "strait_escalation",
+    "scene": "term-strait-crisis",
+    "threshold": 5,
+    "when": "chapter >= 4",
+    "fire_when": "chapter >= 5",
+    "note": "The Strait, first step of the chain with Mondrath (author D8, 1 December; foreign-regional dossier, review round 2). An ordinary, warned crisis built from decisions and no longer gated on the relation (which drifts): the reply to the Archduke's letter about the fees at 3.2 (`mondrath_reply`: protest +2, silence or the letter never opened +1, talks with Vassel -1.5), the note at 5.3 (`mondrath_note`: a public rebuke +2.5, unanswered +1, acknowledged -0.5, a quiet assurance -1; the trade protocol -1.5 more), the review date accepted (`strait_port_terms == 'hold_charge_agreed'` -1.5), the St. Veldra name in force +1.5, Tekoku's fate (status talks +1, the rally in the square +1, Tekoku's approval), an expanded Defense total +1, Lara's IDEN, and the neighbours (the Arenza charter in force -1, Vassel inside the partnership -1, the Arenza visit never made +0.5). Calibration: a polite acknowledgement and any answer to the note stays under 2 of 5; the protest and the rebuke together cross it; both letters left unanswered stand near 2.5 and reach it only through the neglect term. The scene (`term-strait-crisis`) writes `strait_outcome` = conceded / mediated / rerouted / standoff; the first three end the chain (`strait_crisis_resolved`). The Strawberry answer is not a term: no scene ties the handset market to Mondrath. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "neglect": "flag.mondrath_reply == 0 && (!flag.mondrath_note || flag.mondrath_note == 'unanswered')",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-strait-pilots"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-strait-frigates"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.mondrath_reply == 2",
+        "weight": 2
+      },
+      {
+        "expr": "flag.mondrath_reply == 0",
+        "weight": 1
+      },
+      {
+        "expr": "flag.mondrath_reply == 3",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.mondrath_note == 'rebuke'",
+        "weight": 2.5
+      },
+      {
+        "expr": "flag.mondrath_note == 'unanswered'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.mondrath_note == 'acknowledged'",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.mondrath_note == 'assure'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.mondrath_trade",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.strait_port_terms == 'hold_charge_agreed'",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.veldra_name_effective",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.tekoku_status_talks",
+        "weight": 1
+      },
+      {
+        "expr": "flag.crisis_nf_mobilization",
+        "weight": 1
+      },
+      {
+        "expr": "20 - approval@tekoku",
+        "weight": 0.05
+      },
+      {
+        "expr": "flag.budget.defense == 'high'",
+        "weight": 1
+      },
+      {
+        "expr": "compass.IDEN",
+        "weight": 0.25
+      },
+      {
+        "expr": "flag.arenza_charter_in_force",
+        "weight": -1
+      },
+      {
+        "expr": "flag.vassel_member",
+        "weight": -1
+      },
+      {
+        "expr": "flag.arenza_visit_missed",
+        "weight": 0.5
+      }
+    ]
+  },
+  {
+    "id": "strait_verification",
+    "scene": "term-strait-verification",
+    "threshold": 1,
+    "when": "chapter >= 7 && flag.strait_verification_pending && !flag.strait_crisis_resolved",
+    "note": "Second step of the Strait chain: only after a standoff at the first step, and not before chapter 7. Ordinary and warned: its note (`sig-strait-freighter`) prints at one turn end and the scene comes at a later one. The scene writes `strait_second` = conceded / mediated / held; the first two end the chain.",
+    "signals": [
+      {
+        "at": 0.5,
+        "readable": "sig-strait-freighter"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "1",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "strait_war",
+    "threshold": 1,
+    "when": "chapter == 8 && flag.strait_second == 'held' && !flag.strait_crisis_resolved",
+    "note": "The last step of the Strait chain, and the only way to the war (author D8: no war mechanics in this term, so it happens at the very end, through the total degradation of the relation, after its escalation crises). It needs both earlier steps answered with force (`strait_outcome == 'standoff'`, then `strait_second == 'held'`), each a warned scene with a de-escalation that works. A continuation: no new terminal chain starts in chapter 8, and this one started in chapter 5, 6 or 7. No scene of its own: firing ends the term (`term_ending = war`) and the next thing played is `term-strait-bulletin`, which opens on Aroun's account of how it came.",
+    "pressure": [
+      {
+        "expr": "1",
+        "weight": 1
+      }
+    ],
+    "flags": {
+      "term_ending": "war"
+    },
+    "terminal": true,
+    "continuation": true
+  },
+  {
+    "id": "cartel_war",
+    "scene": "term-cartel-war",
+    "threshold": 6,
+    "when": "chapter >= 4 && capacity.cartels >= 55 && !flag.cartel_dominance && (!flag.crisis_cartel_dominance || flag.dominance_retaken)",
+    "fire_when": "chapter >= 5",
+    "note": "Open war with the cartels (cartels-security.md; engine in src/game/security.ts). Computed each turn end from 5.1, not accumulated. Antagonising them while they are still strong fills it: public arrests (cartels_provoked) +3, an open operation at the security cabinet (cartel_strike) +3, the public watch of 1.1 +1, full cooperation with the Federation on the river +1, taking back a town after the cartels' order settled +2, their capacity above 50 and their opinion of the government. The patient path drains it: an expanded Defense total, the border staff, the courts turned on the cartels, informants still in use while Intelligence is funded, and the quiet line; an accommodation drains it most (that road leads to cartel_dominance instead). The gate on capacity (55) is what keeps the patient path out of it. Mutually exclusive with cartel_dominance. Refusing a toll already paid (the 4.1 road, `p3-project-incident`) has no term of its own: stopping the payments writes `cartels_provoked`, which is the +3 above (the old `cartel_toll_refused` term had no writer). Deferred: Military Prowess as a term. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "neglect": "(flag.cartels_provoked || flag.cartel_strike) && !flag.road_protected && !flag.periphery_security && !flag.initiative.border_staff && !flag.protection_reinforced",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-war-landings"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-war-post"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.cartels_provoked",
+        "weight": 3
+      },
+      {
+        "expr": "flag.cartel_strike",
+        "weight": 3
+      },
+      {
+        "expr": "flag.cartels_watch_loud",
+        "weight": 1
+      },
+      {
+        "expr": "flag.security_coop.federation == 'full'",
+        "weight": 1
+      },
+      {
+        "expr": "flag.dominance_retaken",
+        "weight": 2
+      },
+      {
+        "expr": "capacity.cartels - 50",
+        "weight": 0.15
+      },
+      {
+        "expr": "-opinion.cartels",
+        "weight": 0.3
+      },
+      {
+        "expr": "flag.budget.defense == 'high'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.initiative.border_staff",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.initiative.judicial && flag.judicial_target != 2",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.informants == 2 && flag.budget.intelligence != 'cut'",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.cartel_line == 'quiet'",
+        "weight": -1
+      },
+      {
+        "expr": "flag.cartel_accommodation",
+        "weight": -2
+      }
+    ]
+  },
+  {
+    "id": "cartel_dominance",
+    "scene": "term-cartel-dominance",
+    "threshold": 4,
+    "when": "chapter >= 4 && capacity.cartels >= 65 && !flag.cartel_dominance && (!flag.crisis_cartel_war || flag.cartel_war == 'truce')",
+    "fire_when": "chapter >= 5",
+    "note": "The cartels' order (cartels-security.md; the approved dominance package is in src/game/security.ts). Computed each turn end from 5.1, not accumulated. Leaving them alone while they are strong fills it: an accommodation (2.25 per degree: tacit calm 1, a deal 2), the softened pressure of 1.1, the line still on 'ignore' at chapter 5, informants left untouched, a toll paid on a project, a settler camp left to itself, their capacity above 70. An expanded Defense total, the courts, a protected road, the periphery post, police on the river and Ibira's own stability drain it. A president who ignored them and still dealt with the informants stays under it. Mutually exclusive with cartel_war (a truce in that war reopens this road). The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "neglect": "flag.cartel_line == 'ignore' && flag.informants != 1 && flag.informants != 2 && flag.informants != 3",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-order-boats"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-order-complaints"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.cartel_accommodation",
+        "weight": 2.25
+      },
+      {
+        "expr": "flag.cartels_softened",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.cartels_ignored",
+        "weight": 1
+      },
+      {
+        "expr": "flag.cartel_line == 'ignore'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.informants == 4",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.cartel_toll",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.ibira_camp == 'left'",
+        "weight": 0.5
+      },
+      {
+        "expr": "capacity.cartels - 70",
+        "weight": 0.2
+      },
+      {
+        "expr": "flag.budget.defense == 'high'",
+        "weight": -2
+      },
+      {
+        "expr": "flag.initiative.judicial && flag.judicial_target != 2",
+        "weight": -1
+      },
+      {
+        "expr": "flag.road_protected",
+        "weight": -1
+      },
+      {
+        "expr": "flag.periphery_security",
+        "weight": -1
+      },
+      {
+        "expr": "flag.ibira_river_service == 'policing'",
+        "weight": -0.5
+      },
+      {
+        "expr": "stability@ibira - 30",
+        "weight": -0.05
+      }
+    ]
+  },
+  {
+    "id": "nf_mobilization",
+    "scene": "term-nf-rally",
+    "threshold": 8,
+    "when": "chapter >= 4",
+    "fire_when": "chapter >= 5",
+    "note": "The National Front in the square, and the door to Tekoku's separatism (nationalism-identity.md N2 and review items 1 and 2; _MERGED-PROPOSAL.md section A). Computed each turn end from 5.1, not accumulated. Tekoku's grievance is money and autonomy: a constitution without revenue retention and without state authority (or no package at all) +2, either of them in force -3, a seat schedule that lowers Tekoku +1.5. Submission to the powers (submission_degree, written every turn by src/game/chapter-five.ts) 0.6 a degree; domestic bonds and repudiation take from it. Balance pass, 2 December: a foreign creditor, the Fund's sale list and full security cooperation with either power are degrees of that sum since review round 2 (submissionParts in src/game/election.ts), so their direct terms here (+1.5, +1, +1, +1) were removed: each now weighs 0.6 (a creditor granted its request at 7.1, 1.2). The weight stays 0.6: at 0.7 a government that only never met Solano stands at the threshold before the neglect term has counted a turn. Measured on whole terms, no route gained or lost the square. Also: the Veldra name in force, a cold Mondrath, the open Strawberry sale, the heritage file held, a refused channel to Solano, the Front's opinion, Tekoku's approval. A technology hub in Tekoku and a pact with the Front drain it. The Front is an autonomous movement and grows where nobody speaks to it (author, 1 December): a president who never met Solano (no `nf_channel`) +2.5, and the neglect term on top of it, a tenth of the threshold at every turn end for as long as she has not met him. Measured on whole terms (tests/routes/crisis-neglect.test.ts): the +2.5 alone did not hold the rule (a quiet government that gave Tekoku state authority stood near a quarter of the threshold without the meeting); with the neglect term every route that never meets Solano reaches the square, by 5.1 when it also deferred to the powers and by 6.2 when it did everything else for Tekoku. Refusing him to his face weighs +2 (nationalism dossier, review round 2: fighting openly should cost about as much as ignoring; talking stays the cheap road). Calibration otherwise: a quiet government that deferred to both powers and changed nothing for Tekoku stands at about three quarters of the threshold if it met Solano; one more grievance (a refused channel, a seat schedule, the Veldra name, or two more degrees of submission) brings it. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "neglect": "!flag.nf_channel",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-nf-banners"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-nf-square"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.constitution.finance != 'retention' && flag.constitution.authority != 'state'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.constitution.finance == 'retention' || flag.constitution.authority == 'state'",
+        "weight": -3
+      },
+      {
+        "expr": "flag.constitution.representation == 'population' || flag.constitution.representation == 'output'",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.submission_degree",
+        "weight": 0.6
+      },
+      {
+        "expr": "flag.debt_bonds",
+        "weight": -1
+      },
+      {
+        "expr": "flag.debt_repudiated",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.veldra_name_effective",
+        "weight": 2
+      },
+      {
+        "expr": "relation.mondrath <= -5",
+        "weight": 1
+      },
+      {
+        "expr": "flag.strawberry_open && relation.mondrath > -5",
+        "weight": 1
+      },
+      {
+        "expr": "flag.tekoku_heritage == 'held'",
+        "weight": 0.5
+      },
+      {
+        "expr": "!flag.nf_channel",
+        "weight": 2.5
+      },
+      {
+        "expr": "flag.nf_channel == 'refused'",
+        "weight": 2
+      },
+      {
+        "expr": "-opinion.nf",
+        "weight": 0.15
+      },
+      {
+        "expr": "20 - approval@tekoku",
+        "weight": 0.1
+      },
+      {
+        "expr": "flag.project.2 == 'awarded' || flag.project.2 == 'operating'",
+        "weight": -2
+      },
+      {
+        "expr": "flag.nf_pact",
+        "weight": -3
+      }
+    ]
+  },
+  {
+    "id": "faith_unrest",
+    "scene": "term-crisis-vigil",
+    "threshold": 7,
+    "when": "chapter >= 4",
+    "fire_when": "chapter >= 5",
+    "note": "The vigil (religion.md, stance model and N3). Computed each turn end from 5.1, not accumulated (the dossier asked for an accumulating meter; the counter behind it already accumulates). tabernacle_reach (src/game/chapter-five.ts) grows every chapter from chapter 3: by two where no basic schooling is funded, by nothing where it is, by one more when living conditions fell in Mognagna or Tapira. A state visit of the Holy Father +2 (the Republic chose a church), the donations clause passed +3 or watered +1.5, an Education total cut +3, the parish service operating +0.5, a declined endorsement +1, the Front's opinion. A concession or the bridge to Pastor Muul -2 each, basic schooling -1. Calibration: a president who ignores the churches, cuts Education and lets the south get poorer meets it by 6.2; one who funds basic schooling never does; the state visit alone brings it in chapter 7 unless something is given. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "neglect": "!done.party-fff-centre && !done.party-tabernacle-visit && !done.party-fff-donations && !done.party-fff-baal && !flag.faith_concession && !flag.muul_bridge",
+    "signals": [
+      {
+        "at": 0.3,
+        "readable": "sig-faith-halls"
+      },
+      {
+        "at": 0.6,
+        "readable": "sig-faith-vigils"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.tabernacle_reach",
+        "weight": 0.45
+      },
+      {
+        "expr": "flag.holy_visit == 'state'",
+        "weight": 2
+      },
+      {
+        "expr": "flag.vote.church_donations == 'passed'",
+        "weight": 3
+      },
+      {
+        "expr": "flag.vote.church_donations == 'watered'",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.budget.education == 'cut'",
+        "weight": 3
+      },
+      {
+        "expr": "flag.communion_service_operating",
+        "weight": 0.5
+      },
+      {
+        "expr": "flag.fff_endorsement_declined",
+        "weight": 1
+      },
+      {
+        "expr": "-opinion.fff",
+        "weight": 0.3
+      },
+      {
+        "expr": "flag.faith_concession",
+        "weight": -2
+      },
+      {
+        "expr": "flag.muul_bridge",
+        "weight": -2
+      },
+      {
+        "expr": "flag.initiative.basic_education",
+        "weight": -1
+      }
+    ]
+  },
+  {
+    "id": "legitimacy",
+    "scene": "term-senate-delegation",
+    "threshold": 0.65,
+    "when": "chapter == 6 || chapter == 7 || (chapter == 5 && turn == 3)",
+    "fire_when": "flag.legitimacy_warned && (chapter == 6 || (chapter == 7 && turn <= 2))",
+    "note": "The Senate's delegation (endings dossier NEW 3; draft 2 section B). A failing government is asked to step aside before the campaign; refusing continues the term. Earned, never caused by one choice: the heaviest term weighs 0.3 and no other more than 0.2, so at least three must hold to reach 0.65. Mertens says it alone a turn before (term-senate-warning, offered when the meter reaches the threshold: `legitimacy_warned`); the delegation comes at the next turn end if the count still stands, 7.2 at the latest (no terminal chain starts in chapter 8). Terminal-capable: it outranks the ordinary crises and may fire at the 6.1 turn end. Revision, December 2026: the crises the term has already met count (`crises_met`, written by recordStoryCrises): three or more weigh 0.25 and five or more another 0.2, so a government that ignores everything is asked to step aside late in the term, as the author's D6 expects of neglect; one or two crises change nothing.",
+    "pressure": [
+      {
+        "expr": "approval < 36",
+        "weight": 0.3
+      },
+      {
+        "expr": "flag.budget_outcome == 'reduced'",
+        "weight": 0.2
+      },
+      {
+        "expr": "flag.strike_unresolved",
+        "weight": 0.2
+      },
+      {
+        "expr": "flag.crisis_impasse",
+        "weight": 0.2
+      },
+      {
+        "expr": "opinion.opp < 0",
+        "weight": 0.15
+      },
+      {
+        "expr": "opinion.pm <= 0",
+        "weight": 0.15
+      },
+      {
+        "expr": "flag.bench_debts == 'broken'",
+        "weight": 0.15
+      },
+      {
+        "expr": "flag.crises_met >= 3",
+        "weight": 0.25
+      },
+      {
+        "expr": "flag.crises_met >= 5",
+        "weight": 0.2
+      }
+    ],
+    "terminal": true
+  },
+  {
+    "id": "tarev_border",
+    "scene": "diplomacy-tarev-border",
+    "threshold": 4.8,
+    "when": "(chapter >= 6 || (chapter == 5 && turn == 3)) && !flag.tarev_outcome && (!flag.tarev_stance || flag.tarev_stance_known)",
+    "note": "Tarev closes the river crossings (foreign-regional dossier 10b). Fed by the stance Lara took on Tarev (`tarev_stance`, written once by the first host taken in chapters 4 and 5: pressure raises it, joint patrols lower it), Tarev's own temper, the cartels on the river and order in Ibira. It cannot fire in the turn the stance was written (`tarev_stance_known` is set at the next turn start). An open cartel war fills it (+3: the fighting pushes boats and men onto Tarev's bank), so during a war the closure comes as the war's second beat, with its own lines by `cartel_war_response` (cartels dossier, review round 2: the war had no person between 5.1 and 7.2). A president who never took a stance and has no war sees it only when Tarev and the cartels are both far above their starting weight, or when the river was left to itself for long enough (the neglect term).",
+    "neglect": "!flag.tarev_stance || flag.tarev_stance == 'none'",
+    "signals": [
+      {
+        "at": 0.75,
+        "readable": "sig-tarev-crossings"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "flag.tarev_stance_known && flag.tarev_stance == 'pressure'",
+        "weight": 3
+      },
+      {
+        "expr": "flag.tarev_stance_known && flag.tarev_stance == 'joint'",
+        "weight": -2
+      },
+      {
+        "expr": "flag.cartel_war == true",
+        "weight": 3
+      },
+      {
+        "expr": "aggressiveness.tarev",
+        "weight": 0.5
+      },
+      {
+        "expr": "capacity.cartels - 50",
+        "weight": 0.04
+      },
+      {
+        "expr": "70 - stability@ibira",
+        "weight": 0.03
+      },
+      {
+        "expr": "flag.budget.intelligence == 'cut'",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "brain_drain",
+    "threshold": 6.5,
+    "from_chapter": 6,
+    "note": "Tekoku's graduates and its one technology firm (education dossier). No scene of its own: when it fires, diplomacy-strawberry-terms opens on the relocation (its `when` reads `crisis_brain_drain`), floating from 6.2 to 7.3. Neglect alone (no higher-education programme) stands at about 5; it takes a decision on top of it (Education cut, the market opened to finished handsets) or a Tekoku that has turned against the government. A hub awarded in either round, the research agreement or protection keep it well below; the inquiry into the dumping claim (`strawberry_trade_review`, the deferral of 3.3) takes half a point (balance pass, 2 December; education review B23). If the scene is never played the firm goes (`strawberry_status = relocated`); if the meter stood over the threshold and never got its turn, the move is announced at 8.1 (`leaving`): src/game/chapter-six.ts.",
+    "neglect": "!done.p3-strawberry && !done.diplomacy-veldmoor-academy && !flag.initiative.higher_ed",
+    "signals": [
+      {
+        "at": 0.8,
+        "readable": "sig-strawberry-recruiters"
+      }
+    ],
+    "pressure": [
+      {
+        "expr": "1",
+        "weight": 3
+      },
+      {
+        "expr": "flag.budget.education == 'cut'",
+        "weight": 2
+      },
+      {
+        "expr": "!flag.initiative.higher_ed",
+        "weight": 2
+      },
+      {
+        "expr": "flag.strawberry_open",
+        "weight": 1.5
+      },
+      {
+        "expr": "flag.strawberry_protected",
+        "weight": -1
+      },
+      {
+        "expr": "flag.strawberry_research",
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.strawberry_trade_review",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.project1_awarded == 2 || flag.project2_awarded == 2",
+        "weight": -3
+      },
+      {
+        "expr": "flag.veldmoor_exchange == 'accepted'",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.tekoku_heritage_delivered",
+        "weight": -0.5
+      },
+      {
+        "expr": "flag.initiative.ballistics_institute",
+        "weight": -0.5
+      },
+      {
+        "expr": "35 - approval@tekoku",
+        "weight": 0.05
       }
     ]
   }

@@ -122,7 +122,7 @@ Salgado moves an unmarked envelope towards the edge of her desk.
 
 She leaves the envelope where it is.
 
-> **Renata Salgado:** "I have not yet examined its contents in detail. It will need to be assessed by the appropriate authorities. I wanted to inform you because Avros leads your deputies in Congress."
+> **Renata Salgado:** "I have not yet examined its contents in detail. It will need to be assessed by the appropriate authorities. I wanted to inform you because Avros leads your senators in Congress."
 
 1. **"What do you know about the allegation?"**
    ↳ > **Renata Salgado:** "Only what was indicated when it arrived. An allegation is not proof. We need to establish whether there is anything that can be corroborated."

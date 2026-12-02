@@ -1,0 +1,22 @@
+.term-folder {
+  border-radius: 3px;
+  margin-inline-start: 0.35rem;
+  min-height: 2.1rem;
+}
+
+.btn.budget-folder {
+  background: #173f34;
+  border-color: #a38c55;
+  color: #fff2cf;
+}
+
+.btn.project-folder {
+  background: #e2bd68;
+  border-color: #977332;
+  color: #342507;
+}
+
+.term-folder:focus-visible {
+  outline: 2px solid #fff2cf;
+  outline-offset: 3px;
+}

@@ -1,7 +1,5 @@
 ---
 id: p2-site-rail
-chapter: 2
-turn: 2
 title: The First Section
 kind: conditional
 location: tapira-mines
@@ -9,46 +7,123 @@ token: project
 when: "flag.great_project == 4"
 portraits: [arturo, marne]
 background: rail-yard
+chapter: 3
+turn: 1
+scheduled: true
 ---
 
-⚙️ Great-project follow-up (project 4, railway): oversight visit in Tapira. The route of the first section and where its stations go. The landowners want stations on their land.
+⚙️ Staged railway site encounter. Keep rail_route 1 engineers' proposal, 2 governor's alternative, 3 hearings. Family interest disclosed; corruption depends on actual arrangement, not automatically on route choice. Costs, projected demand and effects require engineering/game balance. Governor Arturo Trembolo wants the stations near the land his family and his allies farm, and says the municipalities asked for it; Marne wants one alignment he can cost. Earlier decision answered for: the priority given to the railway at 1.3 and the builder chosen this turn. Who answers for the route: Trembolo on the signature page at 3.3 (`term-award-1-4`: Tapira's alignment can be signed only after the alternative or the hearings), the producers at the first export order (`term-export-order`, chapter 5), and the Capital Party's agriculture wing at 5.3 (`party-capital-chairs`). Compass: hearings before fixing the alignment -1 STRUCT; the two alignments are economy and move nothing.
 
-## opening
+## arrival
 
-The first section of the railway will run from the grain country of Tapira to the capital. You visit the survey camp outside a market town in the Tapira highlands with Marne. The land is flat and planted with soy and maize to the horizon.
+A survey team has established an office near one of the proposed railway routes in Tapira. From the road, fields extend towards the low hills. Trucks wait beside a grain storage facility near the junction.
 
-The Governor of Tapira, Arturo Trembolo, meets you there. He is in his sixties, from the family that owns the largest tobacco company in the country and a great deal of land. He belongs to the Capital Party, the opposition. He is friendly.
+Governor Arturo Trembolo is waiting at the survey office. He greets you warmly and introduces you to several local officials.
 
-> **Arturo Trembolo:** "Madam President. Welcome to Tapira. I'll say it plainly: this is the best decision your government has made. Our grain will reach the port at half the cost."
+> **Arturo Trembolo:** "Madam President. I was very pleased to hear that you had chosen the railway."
 
-> **Tobias Marne:** "The engineers have proposed a route. Governor Trembolo has proposed a different one."
+Marne lays two maps on a table beneath the awning.
 
-> **Arturo Trembolo:** "Only small changes. Three stations moved a few kilometres, closer to the towns that need them."
+> **Tobias Marne:** "The engineers have prepared a proposed alignment. The state government has suggested some changes to the locations of the stations and the route between them."
 
-> **Tobias Marne:** "Closer to the Governor's family's silos, among other things. The engineers' route is shorter and cheaper."
+> **Arturo Trembolo:** "We've spoken to several of the municipalities and producers. They believe the alternative would serve the region better."
+
+Marne points to the difference between the lines.
+
+> **Tobias Marne:** "It would also make this section longer. We have not yet established whether the additional demand justifies the cost."
+
+→ comparison
+
+## comparison
+
+The governor calls one of his officials over, who explains the proposed connections to the storage facilities.
+
+> **Arturo Trembolo:** "There is a great deal of produce moving through those towns. A station nearby would make a considerable difference."
+
+Marne turns another page.
+
+> **Tobias Marne:** "Some of the storage facilities belong to the Governor's family."
+
+Trembolo looks at him, then back at you.
+
+> **Arturo Trembolo:** "Yes. We have interests in the region, as do a number of other families. I don't think that makes the economic argument invalid."
 
 → questions
 
 ## questions
 
-1. **"How much more would the Governor's route cost?"** `[once]` `→ questions`
-   ↳ > **Tobias Marne:** "About a tenth more for this section. And six months."
-2. **"Governor, who owns the land near your stations?"** `[once]` `→ questions`
-   ↳ > **Arturo Trembolo:** "Several families. Mine among them, I won't pretend otherwise. This is Tapira; we own most of it."
-3. **"Let's decide the route."** `→ decide`
+1. **"What would the additional route cost?"** `[once]` `→ costs`
+2. **"How many other producers would benefit?"** `[once]` `→ demand`
+3. **"What have the smaller municipalities requested?"** `[once]` `→ towns`
+4. **"Could an independent assessment compare the routes?"** `[once]` `→ review`
+5. **"Let's establish the direction."** `→ decision`
 
-## decide
+## costs
 
-1. **"The engineers' route. Stations where the engineers put them."** `[arturo loyalty -2]` `[cp opinion -1]` `[fontes loyalty +1]` `[flag: rail_route = 1]` `[flag: path_hold += 1]`
-   ↳ > **Arturo Trembolo:** "As you wish. The farmers will remember who chose for them."
-2. **"The Governor's route. We need Tapira on our side."** `[cost: 10 FC]` `[arturo loyalty +3]` `[cp opinion +2]` `[approval +2 @ tapira]` `[flag: corruption += 1]` `[flag: rail_route = 2]` `[flag: voice += 1]`
-   ↳ > **Arturo Trembolo:** "Thank you, Madam President. Tapira won't forget."
-   ↳ *A tenth more, for a railway that will last a century. And Tapira's deputies will vote with you in July.*
-3. **"Public hearings in each town before the route is fixed."** `[arturo loyalty -1]` `[approval +1 @ tapira]` `[flag: rail_route = 3]`
-   ↳ > **Tobias Marne:** "That adds three months. But nobody can say we decided it in an office."
+> **Tobias Marne:** "Our preliminary estimate is that the alternative would increase the cost of this section and require additional time. The precise amount depends on the engineering work and land arrangements."
+
+> **Arturo Trembolo:** "We should also consider the additional freight that would use it."
+
+Marne nods.
+
+> **Tobias Marne:** "Certainly. That is part of the comparison we need."
+
+→ questions
+
+## demand
+
+> **Arturo Trembolo:** "There are several large producers and a number of smaller ones using the same storage and transport facilities."
+
+1. **"Would all producers have access on the same terms?"**
+   ↳ > **Arturo Trembolo:** "That would need to be established in the operation of the stations."
+   ↳ > **Tobias Marne:** "We can include the access requirements in the assessment."
+2. **"I'd like to see the demand figures."**
+   ↳ The governor asks his official to send them to Planning.
+3. **"Understood."**
+
+→ questions
+
+## towns
+
+> **Tobias Marne:** "Several municipalities want a connection. We could consult them on both routes before the final alignment is settled."
+
+> **Arturo Trembolo:** "That would take some time. Every town along the proposed route will want a station of its own."
+
+→ questions
+
+## review
+
+> **Tobias Marne:** "Yes. We can have the projected demand, costs and land arrangements reviewed together."
+
+1. **"Include the ownership of the land that would benefit."**
+   ↳ Trembolo gives you a small nod.
+   ↳ > **Arturo Trembolo:** "Very well. I would expect the assessment to include everyone with an interest."
+2. **"Make sure the comparison is available to the state government."**
+   ↳ > **Tobias Marne:** "Of course."
+
+→ questions
+
+## decision
+
+1. **"Use the engineers' alignment for the next assessment."** `[flag: rail_route = 1]`
+   ↳ Marne nods.
+   ↳ Trembolo looks down at the map.
+   ↳ > **Arturo Trembolo:** "I hope there will still be an opportunity to discuss connections to some of those facilities."
+2. **"Prioritize the state government's alternative, subject to the required assessment."** `[flag: rail_route = 2]`
+   ↳ Trembolo smiles.
+   ↳ > **Arturo Trembolo:** "Thank you. We'll provide the figures your engineers need."
+   ↳ > **Tobias Marne:** "I'll have the implications for the budget assessed."
+3. **"Hold consultations and compare the routes before fixing the alignment."** `[flag: rail_route = 3]` `[-1 STRUCT]`
+   ↳ > **Tobias Marne:** "We'll arrange that with the state and municipal authorities."
+   ↳ Trembolo nods, though he seems somewhat disappointed.
+   ↳ > **Arturo Trembolo:** "I'll ask the municipalities to prepare their proposals."
 
 ## close
 
-1. **Return to the capital** `[flag: seen_site_visit = true]`
+The governor offers to show you one of the nearby storage facilities before you leave.
+
+1. **Visit the facility.** `[flag: seen_site_visit = true]`
+   ↳ A manager explains how the harvest is transported to the ports and what a railway connection would change.
+2. **Return to the capital.** `[flag: seen_site_visit = true]`
 
 → END

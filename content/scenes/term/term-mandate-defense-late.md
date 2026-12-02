@@ -1,0 +1,88 @@
+---
+id: term-mandate-defense-late
+title: "Defense — Final instructions"
+kind: briefing
+location: capital
+required: false
+when: "chapter >= 5 && flag.mandate_open.defense && (flag.midterm_budget_signed || done.term-final-allocation)"
+background: president-office
+portraits: [voss, cazal]
+defense_office: true
+follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting (revision, December 2026): the ministers whose totals were raised come in after the green case, one after another
+---
+
+⚙️ The barracks warning, hosted (armed-forces dossier, review repair 2; merged plan 6.2). When the one barracks meter stands at its warning step while this sitting is held in chapter 6 or 7, the minister gives the warning here, in his own office, and General Cazal is waiting in it. Otherwise the sitting is the ordinary one and `term-barracks-warning` comes on its own from 6.3. Either host writes `barracks_warned`; the coup cannot come before the turn after. The designer notes of `term-barracks-warning` apply to this section word for word (what Voss and Cazal want, which earlier decisions they count, which later scene reads the answer); keep the two texts in step. One difference of form: the 6.0 of the concession is written here as a hidden-when-unaffordable option with a negative gain, not as a `[cost: ]`, because in the ministers' sittings the only charge an option may carry is the programme start cost the engine adds (tests/routes/budget-rules.test.ts).
+
+## opening
+
+`[if: (chapter == 6 || (chapter == 7 && turn <= 2)) && crisis.civilian_authority >= 4.5 && !flag.barracks_warned && !flag.authority_survived]` `→ barracks`
+
+> **Aldric Voss:** "The border posts and the Institute need different people. I can give you a schedule for either."
+
+⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
+
+> **Aldric Voss:** "Either one takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+
+→ instructions
+
+## instructions
+
+⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.defense`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
+
+1. **"Fund the Ballistics Institute"** `[show if: !flag.initiative.ballistics_institute && !flag.mandate.ballistics_institute]` `[flag: mandate.ballistics_institute = true]` `[flag: mandate_left.defense -= 1]` `→ more`
+   ↳ > **Aldric Voss:** "I’ll bring you the host and the first cohort."
+2. **"Modernise the border staff"** `[show if: !flag.initiative.border_staff && !flag.mandate.border_staff]` `[flag: mandate.border_staff = true]` `[flag: mandate_left.defense -= 1]` `→ more`
+   ↳ > **Aldric Voss:** "I’ll ask the posts to confirm who can use the equipment."
+3. **"Keep the current instructions."** `[show if: !(flag.mandate.ballistics_institute || flag.mandate.border_staff)]` `→ END`
+   ↳ > **Aldric Voss:** "I’ll leave the existing work on its schedule."
+4. **"Leave the other instructions as they are."** `[show if: flag.mandate.ballistics_institute || flag.mandate.border_staff]` `→ END`
+   ↳ > **Aldric Voss:** "I’ll start with what you have given me."
+
+## more
+
+`[if: flag.mandate_left.defense > 0]` `→ again`
+
+→ END
+
+## again
+
+⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
+
+> **Aldric Voss:** "The total you signed covers both. I can take the second instruction now."
+
+→ instructions
+
+## barracks | Before the Instructions
+
+The minister does not sit down. General Ernesto Cazal is standing by the window, in service dress, without decorations.
+
+> **Aldric Voss:** "Before the instructions. I am telling you this because nobody else will. There are colonels who think a council could run the ministries until an election. They have stopped saying it quietly."
+
+> `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Aldric Voss:** "They count the Guard you disbanded."
+
+> `[if: flag.archive_military_registers_open || flag.files_outcome == 'opened']` **Aldric Voss:** "They count the registers. Every officer has an uncle in them."
+
+> `[if: flag.command_assured]` **Aldric Voss:** "What you told the service chiefs last year still holds some of them. It will not hold all of them."
+
+> **Ernesto Cazal:** "Madam President. I command the army. I do not command what officers say at dinner. Three things would let me answer for them. The Defense budget restored. A written guarantee that no officer will be named or tried over the old files. And my own term extended past the election."
+
+1. **"I've heard you, General. Leave it with me."** `[flag: barracks_warned = true]` `→ after-cazal`
+   ↳ > **Ernesto Cazal:** "Then I will wait. I cannot promise that everyone will."
+2. **"You will have all three."** `[show if: FC >= 6]` `[gain: -6 FC]` `[flag: barracks_warned = true]` `[flag: barracks_answer = conceded]` `[flag: files_guarantee = true]` `[+1 FORCE]` `[armed_forces opinion +2]` `[cv opinion -1]` `[media opinion -1]` `[flag: voice += 1]` `→ after-cazal`
+   ↳ > **Ernesto Cazal:** "Thank you. The transfer to the ministry this month will be understood. The rest in writing, please."
+3. **"General, you retire at the end of the month. I'll name your successor."** `[show if: opinion.opp >= 0 || opinion.pm >= 2 || approval >= 45]` `[flag: barracks_warned = true]` `[flag: cazal_retired = true]` `[-1 FORCE]` `[+1 STRUCT]` `[voss loyalty -2]` `[cazal loyalty -5]` `→ after-cazal`
+   ↳ > **Ernesto Cazal:** "You have the authority to sign that. I will see whether you have the rest."
+4. **"Minister, this is yours to settle. I expect it settled."** `[show if: !flag.voss_resigned]` `[flag: barracks_warned = true]` `[flag: barracks_answer = delegated]` `→ after-cazal`
+   ↳ > **Aldric Voss:** "I will do what my name is still good for."
+5. **"No. None of the three."** `[flag: barracks_warned = true]` `[flag: barracks_answer = refused]` `[flag: path_hold += 1]` `→ after-cazal`
+   ↳ > **Ernesto Cazal:** "Then I have nothing to take back to them."
+
+## after-cazal
+
+The General leaves by the outer door. The minister waits until it has closed, and opens the folder he had under his arm.
+
+⚙️ Kept in step with `term-barracks-warning` › `end`: hearing Cazal without answering him is said aloud as what it is.
+
+> `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "You heard a general, Madam President. That is not the same as answering him. The colonels will read the silence, and they will read it their way."
+
+→ opening

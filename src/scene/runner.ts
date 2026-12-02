@@ -25,6 +25,8 @@ export type RunnerOutput =
 export interface RunnerOptions {
   /** show `[lock if]` / unmet `[req]` options greyed instead of hiding them (dev toggle) */
   showLocked?: boolean;
+  /** called after a choice's effects are applied and before its jump: lets the engine react to a flag a scene wrote */
+  afterChoice?: (state: GameState) => void;
 }
 
 interface Pos {
@@ -216,6 +218,7 @@ export class SceneRunner {
     this.trail.push(`${beat.id}:${c.n}`);
     pay(this.state, c.cost);
     applyEffects(this.state, c.effects, this.ctx());
+    this.options.afterChoice?.(this.state);
     if (c.once) {
       this.state.flags[this.onceFlag(beat, c)] = true;
       this.state.flags[`seen.${beat.id}.${c.n}`] = true;

@@ -193,12 +193,14 @@ A municipal engineer arrives with the delivery list written on the back of an ol
 
 The engineer turns the sheet around so you can see the empty spaces beside both villages.
 
-- **“Put the municipality in charge and publish the daily deliveries.”** Provide staff and capacity where available. Early coverage may be uneven where the old network withdraws help.
+- **"Put the municipality in charge and publish the daily deliveries."** `[Lara: "The municipality will set the route. Put the delivery list where every village can see it."]` The engineer takes the route sheet. "I can publish what we can staff. I won't put a village on tomorrow's list until a truck is assigned." Provide staff and capacity where available. Early coverage may be uneven where the old network withdraws help.
 - **“Use the existing routes under a temporary agreement.”** The organizer turns the route sheet around. “I can get a truck to both villages today. I need to know who settles a dispute about the list.” Lara chooses the terms for the temporary arrangement:
-  - **“The municipality approves changes and publishes the daily list.”** The organizer agrees to send the routes to the engineer before dispatch. The municipality can answer questions about where the next load is going, but it needs staff to keep up with the reports. If it cannot provide them, the delivery record remains incomplete.
-  - **“Let the organizer set the route through the end of the dry season.”** He folds the route sheet along the old crease. “Then I can use the drivers we already have. I'll tell the villages when the next load is coming.” Coverage can improve quickly, while decisions and local influence remain with his network.
-  - **“Decline the temporary agreement.”** The organizer puts the sheet back in his folder. “Then your office needs its own trucks before Friday.” The municipality can proceed only at the capacity it has confirmed; any uncovered village remains on the relief list.
-- **“Prioritize permanent water work.”** If funded, the engineer confirms when surveying can start. Current shortages still need an answer. Lara can authorize temporary relief if there is money left.
+-  - **"The municipality approves changes and publishes the daily list."** `[Lara: "Send the route to the engineer before each dispatch. The municipality approves changes and posts the list."]` The organizer agrees to send the routes to the engineer before dispatch. "I can do that. I need the list back before the truck leaves." The municipality can answer questions about where the next load is going, but it needs staff to keep up with the reports. If it cannot provide them, the delivery record remains incomplete.
+-  - **"Let the organizer set the route through the end of the dry season."** `[Lara: "Keep your drivers on the route through the dry season. Tell each village when the next load is coming."]` He folds the route sheet along the old crease. "Then I can use the drivers we already have. I'll tell the villages when the next load is coming." Coverage can improve quickly, while decisions and local influence remain with his network.
+-  - **"Decline the temporary agreement."** `[Lara: "We won't make this arrangement. Engineer, tell me what the municipality can cover with its own trucks."]` The organizer puts the sheet back in his folder. "Then your office needs its own trucks before Friday." The municipality can proceed only at the capacity it has confirmed; any uncovered village remains on the relief list.
+- **"Prioritize permanent water work."** `[Lara: "Bring me the first water works we can fund and the date a survey team can reach the site."]` The engineer marks the first survey area. "I'll confirm access with the district before I give you a date." If funded, the engineer confirms when surveying can start. Current shortages still need an answer. Lara can authorize temporary relief if there is money left.
+
+*Service record:* Keep the relief mandate (civilian, military logistics, or state-led), appropriation, named scope and operating date separate. First verified delivery comes from a receiving town's confirmation, not a dispatch ledger. Record which villages remain uncovered and whether the municipality, military or intermediary controls the route. Recipient names stay in the protected register; Lara, Dara and Porper may see only the records their offices are authorized to receive. A later public notice uses confirmed aggregate coverage and outstanding needs.
 
 ## Who signs the delivery sheet
 
@@ -274,9 +276,9 @@ The municipal engineer sets down a second map, this one showing water points tha
 
 The ministry's estimate separates travel and settling support from housing, school places, and local services in each receiving town. Those costs would fall on different budgets. The receiving municipalities have agreed to review applications, not to accept an unlimited number of arrivals. The clerk has brought two forms: one to request more information, and one to register interest without committing to move.
 
-- **“Fund a voluntary relocation offer and ask each receiving town for a capacity limit.”** Publish eligibility, travel support, school and service arrangements, and a way to withdraw before departure. The ministry returns with the number of households that choose to apply and the receiving towns' actual capacity. The sending communities lose residents only if they decide to go; receiving areas face temporary pressure on stability and public services. Do not count an application as a completed move.
-- **“Keep people in place and bring me a costed water network.”** The engineer marks the first repairs and the households they can reach. Lara may fund the work if authorized. The project addresses the underlying access problem over time; emergency delivery and food support continue separately while it is built.
-- **“Keep the present relief and delivery arrangements.”** The clerk leaves both maps on the table. Current assistance remains under its actual terms. No relocation offer or new infrastructure work begins, and the next review uses verified access, prices, and household requests.
+- **"Fund a voluntary relocation offer and ask each receiving town for a capacity limit."** `[Lara: "No one moves because a form was signed. Give every household the costs, services and a way to withdraw before departure."]` The clerk nods. "We'll record interest first. The receiving towns will tell us how many households they can actually take." Publish eligibility, travel support, school and service arrangements, and a way to withdraw before departure. The ministry returns with the number of households that choose to apply and the receiving towns' actual capacity. The sending communities lose residents only if they decide to go; receiving areas face temporary pressure on stability and public services. Do not count an application as a completed move.
+- **"Keep people in place and bring me a costed water network."** `[Lara: "Cost the repairs first. People who stay remain on the delivery list while the work is built."]` The engineer marks the first repairs and the households they can reach. "I'll separate the construction schedule from the deliveries people need now." Lara may fund the work if authorized. The project addresses the underlying access problem over time; emergency delivery and food support continue separately while it is built.
+- **"Keep the present relief and delivery arrangements."** `[Lara: "Keep the current deliveries going. Return with verified access, prices and household requests for the next review."]` The clerk leaves both maps on the table. "I'll ask the towns to keep the lists current." Current assistance remains under its actual terms. No relocation offer or new infrastructure work begins, and the next review uses verified access, prices, and household requests.
 
 If Lara approves relocation planning, follow only when applications, receiving-town capacity, and funding are confirmed. At the later report, state how many households moved, remained, or withdrew; do not treat regional education or infrastructure changes as immediate or universal. If the plan cannot be funded or no receiving town agrees, return that finding and continue the existing relief choices.
 
@@ -505,7 +507,7 @@ The registrar has put the current list on the counter and closed the old folder.
 
 *Service review completed.* Justice returns the decision to the families named in the request. State whether the evidence confirmed a denial, did not establish one, or remains incomplete. Protect private student information. The registrar follows any order actually issued.
 
-*Migration bill decided.* Counsel reads the actual status. If it passed but still requires another chamber, ratification or effective date, the registrar continues current service rules. If it failed or was withdrawn, the current rules remain. If it took effect, the offices implement only the text enacted, subject to any court order.
+*Migration bill decided.* Counsel reads the actual status. If it passed but still requires a further legally required procedure or effective date, the registrar continues current service rules. If it failed or was withdrawn, the current rules remain. If it took effect, the offices implement only the text enacted, subject to any court order.
 
 - **“Continue the funded capacity plan.”** The principal returns with its next actual cost and staffing date. Lara may authorize a new stage if funds and authority remain.
 - **“Publish the service figures and the decision.”** The registrar gives the public only the enrollment totals and findings that can lawfully be disclosed. Individual applications remain private.
@@ -523,9 +525,9 @@ The community representative asks the official beside you to move the map closer
 
 > **Representative:** “They spoke to the town hall. We found out when the surveyors arrived.”
 
-- **“Suspend this part until the territory and access are settled.”** The representative asks for the new boundary map to come back to the community. The delay affects the concession.
-- **“Offer a revised concession with access and environmental conditions.”** Negotiate the actual area and oversight. Local consent varies with terms and independently held positions.
-- **“Proceed where the government has authority.”** Open only where plausible legal or political control exists. The official records the objection. A later challenge or deterioration is possible.
+- **"Suspend this part until the territory and access are settled."** `[Lara: "No survey or work on this landing until we have the boundary and access terms in front of the community."]` The representative asks for the revised map. "Bring it back here before anyone marks the ground again." The delay affects the concession.
+- **"Offer a revised concession with access and environmental conditions."** `[Lara: "Show me a boundary that preserves the landing, with access and monitoring written into the concession."]` Marne asks the engineers to cost the revised area. The representative says, "We'll review the map when it comes back. This isn't our agreement yet." Negotiate the actual area and oversight. Local consent varies with terms and independently held positions.
+- **"Proceed where the government has authority."** `[Lara: "Proceed only on land where the government has authority. Record the objection and keep this landing out of the works."]` The official writes the instruction beside the disputed boundary. "I'll show which sections are clear and which remain contested." Open only where plausible legal or political control exists. The official records the objection. A later challenge or deterioration is possible.
 
 At the end, Renata can raise an enforcement proposal if there is an actual investigation. The security file remains separate from consent to use the territory.
 
@@ -621,7 +623,7 @@ Rosa folds her copy of the petition.
 
 ## The second selection
 
-*Turn 4.3. Use the established six-project catalogue. An existing award belongs in its own progress or extension decision. Gate the technology hub on the requisite education and industry preparation, taking the actual Strawberry outcome into account. Exact investment thresholds and ceilings remain provisional. Lara can review the available appraisals in any order and make a selection without reading all of them.*
+*Turn 5.3. Use the established six-project catalogue. An existing award belongs in its own progress or extension decision. Gate the technology hub on the requisite education and industry preparation, taking the actual Strawberry outcome into account. Exact investment thresholds and ceilings remain provisional. Lara can review the available appraisals in any order and make a selection without reading all of them.*
 
 Marne sets a stack of appraisals on the table. Fontes has brought a single page. He waits until Marne is finished laying out his copies before he places it beside them.
 
@@ -729,11 +731,11 @@ Marne gives you the survey of existing works. At several addresses the surveyor 
 
 ### close-selection | Close the selection
 
-After Lara selects a first priority, Fontes adds its estimate to the funding-review sheet. He turns his one-page statement over and writes down the balance after existing obligations and that estimate.
+*If Lara selected a first priority,* Fontes adds its estimate to the funding-review sheet. He turns his one-page statement over and writes down the balance after existing obligations and that estimate.
 
 > **Fontes:** “That is what's left on these figures. If we add another proposal, I'd like to show you the next year's payments as well.”
 
-*If a first priority has been selected and another proposal is eligible and affordable,* Fontes sets the two payment schedules side by side. He names the chosen project first and shows the remaining balance after both estimates. Show exactly one of the following options: a named eligible second project, keeping the first priority alone, or waiting for a specific revised estimate.
+*If a first priority has been selected and another proposal is eligible and affordable,* Fontes sets the two payment schedules side by side. He names the chosen project first and shows the remaining balance after both estimates. Offer each eligible additional appraisal alongside keeping the first priority alone. Offer waiting only if a specific revised estimate is due.
 
 > **Fontes:** “The first one comes to us before the second. Here is what we'd have to provide for in the later schedule if you add this proposal.”
 
@@ -752,7 +754,7 @@ After a named second project is selected, Marne records each project separately 
 
 - **“Keep the available balance in reserve.”** Fontes writes the balance at the foot of his page. “I'll keep it here for the next review. If you want to return to a proposal, we can bring back the current costs then.”
 
-Track each project by its own phase and terms. Selecting a priority does not authorize expenditure or establish a delivery date. Any second selection must be an identified appraisal, not an automatic bundle.
+Keep a separate yellow folder for each project. Its cover reads the current selection, authority and approved scope, hold or award, contractor and effective financing, actual payments, and latest usable or delayed milestone. The supporting documents are the source for the cover. A completed project keeps its folder. Selecting a priority does not authorize expenditure or establish a delivery date. An added project keeps its own estimate and approvals.
 
 ⚙️ Provisional integration keys: `second_round_primary_project` is either unset or one of `rare_earth`, `technology_hub`, `mognagna_water`, `railway`, `river_network`, or `housing_sanitation`. `second_round_secondary_project` is unset or a different eligible project. Determine eligibility and affordability from the current appraisals and remaining schedule; neither key deducts money. A later funding review and authorization remain required.
 
@@ -760,7 +762,7 @@ Track each project by its own phase and terms. Selecting a priority does not aut
 
 ## Terms with Arenza
 
-*Turn 5.1, after the joint commission has a draft and both governments have authorized talks. Skip if Lara declined the proposal or the other government withdrew it. Use the initial position recorded in Across the Border: an equal bilateral commission, exploration of a later political bloc, or trade-only cooperation. Neither a warm relationship nor discussion of a bloc establishes an agreement.*
+*Turn 6.3, after the joint commission has a draft and both governments have authorized talks. Skip if Lara declined the proposal or the other government withdrew it. Use the initial position recorded in Across the Border: an equal bilateral commission, exploration of a later political bloc, or trade-only cooperation. Neither a warm relationship nor discussion of a bloc establishes an agreement.*
 
 The room has a long table and two versions of the draft. President Arguedas has marked the translation in pencil. His foreign minister is comparing it with the Spanish original. Celeste Aroun holds the copy prepared by Kunasai's lawyers.
 
@@ -805,10 +807,10 @@ Livia has put the two letters in separate folders. Fontes has added a sheet show
 
 > **Fontes:** “The first payment is on the front page of each offer. The obligations that last longest are further back.”
 
-- **“Accept the agreed Federation terms.”** Apply the actual financing and commitments after approval. A condition incompatible with a later deal must be renegotiated or broken.
-- **“Accept the agreed Zharan terms.”** The ministry publishes the terms it is authorized to disclose. Market and infrastructure provisions take effect on their own schedules.
-- **“Negotiate limited agreements with both.”** Show only mutually compatible terms and seek both parties' consent. Either may refuse.
-- **“Use the domestic or regional option.”** Fontes revises the schedule to what the chosen resources can pay for. It can be smaller or slower.
+- **"Accept the agreed Federation terms."** `[Lara: "We accept the Federation offer on the terms in this schedule, subject to the approvals listed here."]` Fontes checks the signature page. "I'll record the effective date when both sides have signed." Apply the actual financing and commitments after approval. A condition incompatible with a later deal must be renegotiated or broken.
+- **"Accept the agreed Zharan terms."** `[Lara: "We accept the Zharan offer on the terms in this schedule, subject to the approvals listed here."]` Aroun asks the clerk to prepare the matching copy. "I'll make sure the public notice describes only the clauses we are authorized to release." The ministry publishes the terms it is authorized to disclose. Market and infrastructure provisions take effect on their own schedules.
+- **"Negotiate limited agreements with both."** `[Lara: "Separate the work so neither government receives a right over the same order. Bring back matching terms for both sides."]` Fontes marks the overlapping clause. "I'll keep both proposals open while they answer. If either declines, we return to the valid offer and the domestic schedule." Show only mutually compatible terms and seek both parties' consent. Either may refuse.
+- **"Use the domestic or regional option."** `[Lara: "Set aside both offers for now. Show me the work we can fund on domestic or regional terms."]` Fontes closes the foreign folders. "I'll revise the schedule against the money actually available." Fontes revises the schedule to what the chosen resources can pay for. It can be smaller or slower.
 
 ## The case lists
 
@@ -900,6 +902,23 @@ The port director has brought the loading schedule. The workers' delegate has a 
 - **“Keep the port operating under the existing agreement.”** Renata explains what operators can lawfully require. If a stoppage proceeds, the director identifies which shipments are delayed.
 - **“Offer a permanent settlement within the port's budget.”** Negotiate enforceable terms. If agreed, the delegate takes the signed copy to the shift meeting before the port makes its announcement.
 
+## The order for this week
+
+*During an existing disruption when a named emergency measure is ready and the office has authority to put it forward. Use this short exchange in the local response decision. The applicable rule comes from enacted law on that date. If the authority is unchanged, the existing decision remains available.*
+
+The local office has asked for an instruction in writing. Livia puts its request beside the copy counsel has cleared.
+
+> **Livia Harvan:** “They can get the temporary service running if we send this today. The order has a date on the last page. After that they'll need a decision from the Senate.”
+
+*Use that line only where temporary authority exists. With the specified restriction, Livia says:* “We can send the proposed dates to the Senate. Until it acts, the local office can only use the service it already has authority to run.”
+
+- **“Issue the temporary order and file the review date.”** *Where lawful and needed resources are available.* Record its specific locality, measure, expiry and review obligation. Credit service only when the office actually begins it.
+- **“Send the measure to the Senate.”** *Where the measure can be submitted.* The clerk receives the authorized proposal. Existing service or a narrower lawful response can continue meanwhile.
+- **“Use the interim service and leave the proposal open.”** *Where an eligible interim service exists.* Give the responsible office its confirmed scope. It cannot carry out the larger order.
+- **“Continue under the current arrangements.”** The existing authority and open requests remain in the record.
+
+*A Senate extension or replacement requires its own approval. Expiry restores the applicable prior position unless another lawful measure has taken effect.*
+
 ## The new rota
 
 *After the port talks have produced a decision or the scheduled shift arrives without an agreement. If the parties resolved the dispute before government involvement, use the result for the local notice and omit the meeting.*
@@ -947,6 +966,8 @@ The director has brought an updated list of departures. Beside two entries are t
 - **“Decline the measure.”** The current service and labour rules remain in place. No new spending is recorded.
 
 If neither a union representative nor a temporary measure is available, use the confirmed departure list and name the office that will report next. Resume the calendar with the dispute still open. Reopen this encounter only after a new proposal, vote, meeting or material service change; do not repeat the same unresolved list.
+
+*Labour and service record:* Keep the compact or local settlement, signed terms, effective shift, affected workers and separate public-service measures distinct. The first verified result is the payroll record, rota or independently confirmed service start. Preserve outstanding terms, held departures and workers or households not reached. The delegate and director know the negotiated terms; publish only what the parties have authorized or the law requires. A national compact does not authorize a community kitchen, housing or transport measure.
 
 ### Work continues without new terms
 
@@ -1025,7 +1046,7 @@ The minister lays out a draft for a small, supervised commercial trial. It inclu
 
 The minister marks two lines on the estimate. A bounded trial costs less than a district-wide programme, but it needs inspectors, training, and a public reporting process. Existing drought assistance remains a separate decision. If the proposal is delayed, producers may need more conventional relief if the dry season continues.
 
-- **“Send the bounded trial to Congress with the safeguards intact.”** The minister circulates this text, its cost, and the review date. Support belongs to this version only. If a chamber materially changes the safeguards or scope, return the new text for Lara's decision. A vote authorizes only what the law and appropriation actually permit.
+- **“Send the bounded trial to Congress with the safeguards intact.”** The minister circulates this text, its cost, and the review date. Support belongs to this version only. If senators materially change the safeguards or scope, return the new text for Lara's decision. A vote authorizes only what the law and appropriation actually permit.
 - **“Ask for another season of independent results.”** The ministry requests a further report and returns with the evidence it obtains. Keep the current farming and relief rules in force. The delay does not make the trial safe or unsafe by itself, and the drought estimate still depends on weather and funded measures.
 - **“Do not sponsor commercial use.”** The minister withdraws the government proposal. Existing research can continue only under its current authority. Lara may still authorize ordinary irrigation, relief, training, or equipment through their separate eligible routes.
 
@@ -1068,10 +1089,10 @@ A recognized representative points to the third map. “That crossing is not inc
 
 The two proposals have separate costs. The cultural programme can use the current town hall and local staff if the participants approve the calendar. The ecotourism route needs additional transport and conservation monitoring. The officer has not counted future ticket receipts as funding. If mining, commercial clearing, or a large concession has already changed the area, the ecological proposal has fewer sites it can responsibly offer.
 
-- **“Fund the cultural programme and let local participants set the calendar.”** The officer returns with the dates, participating groups and the public costs. The groups can cancel or revise an event. Visitors and revenue are counted only after the events take place; cultural participation does not grant access to protected land.
-- **“Fund the managed ecotourism route.”** Authorize only the surveyed route, agreed access, transport, and monitoring that the appropriation covers. If consent or safety approval is missing, that section stays closed. The office reports actual trips and observed site conditions; an attractive forecast is not an ecological result.
-- **“Bring me the combined plan.”** The officer prepares both budgets and identifies where they share transport or staff. Lara can fund either, both, or neither when the complete costs and approvals return. The combination may attract more visitors but costs more and does not erase ecological limits.
-- **“Leave the money for other priorities.”** The maps stay with the municipality. No tourism programme begins. Public access and conservation duties that already exist remain in force, and cartel or service decisions continue on their own tracks.
+- **"Fund the cultural programme and let local participants set the calendar."** `[Lara: "Use the town hall and let the participating groups choose the dates. Bring back the public cost before you book anything."]` The officer marks the calendar as provisional. "I'll ask each group to confirm its dates before we publish them." The groups can cancel or revise an event. Visitors and revenue are counted only after the events take place; cultural participation does not grant access to protected land.
+- **"Fund the managed ecotourism route."** `[Lara: "Cost only the surveyed route, the transport and the monitoring. Leave any unapproved crossing closed."]` The representative looks at the marked map. "Bring the final route back to us before visitors are sent through." Authorize only the surveyed route, agreed access, transport, and monitoring that the appropriation covers. If consent or safety approval is missing, that section stays closed. The office reports actual trips and observed site conditions; an attractive forecast is not an ecological result.
+- **"Bring me the combined plan."** `[Lara: "Show the cultural and ecotourism budgets separately, then show where they share staff or transport."]` The officer opens a fresh sheet. "We'll make it clear what each part costs on its own." Lara can fund either, both, or neither when the complete costs and approvals return. The combination may attract more visitors but costs more and does not erase ecological limits.
+- **"Leave the money for other priorities."** `[Lara: "Leave the money uncommitted. Keep the existing access and conservation rules in force."]` The officer closes the visitor calendar. "I'll tell the groups there is no new programme this season." No tourism programme begins. Public access and conservation duties that already exist remain in force, and cartel or service decisions continue on their own tracks.
 
 If either programme is funded, schedule [The visitor ledger](#the-visitor-ledger) only after it has operated long enough to produce a report. A cultural event does not prove ecotourism viability; visitor numbers do not prove conservation success. A measured decline in forest or water quality is reported even where visitor income was earned.
 
@@ -1249,7 +1270,7 @@ Renata turns the findings page so the available actions are visible.
 
 ## Before the equipment arrives
 
-*Turn 5.3, if a second-round award is underway and a deliverable is at risk. Use the relevant cause and a revised estimate. If work is on schedule, omit the emergency decision. At the next site visit, report the actual progress.*
+*At the next eligible oversight window if a second-round award is underway and a deliverable is at risk. Use the relevant cause and a revised estimate. If work is on schedule, omit the emergency decision. At the next site visit, report the actual progress.*
 
 Marne meets you at the site office. Behind the partition, someone is asking the clerk whether a delivery can be moved to Friday.
 

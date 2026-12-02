@@ -1,5 +1,6 @@
 // Top-level UI controller: title ↔ rest state (map) ↔ VN mode ↔ presidential tablet.
 import { resolveCountry, resolveRegion } from '../core/ids';
+import { domesticRegions } from '../core/query';
 import type { ContentBundle, FreeAction, Popup } from '../content/schema';
 import { validateContent } from '../content/validate';
 import { Game, type Edition } from '../game/game';
@@ -8,9 +9,12 @@ import { clear, h } from './dom';
 import { costText, int, militaryWord, millions, money, pct1, relationWord, stabilityWord } from './format';
 import { Hud } from './hud';
 import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
-import { showBudget, showDebt, showVote } from './screens';
+import { showBudget, showDebt, showElectionReturn, showVote } from './screens';
 import { deskProjects, projectPages } from './projects';
 import { showDossier } from './dossier';
+import { showTermBudget } from './term-budget';
+import { countElection, termTurnsLeft } from '../game/term';
+import { showProjectFiles } from './project-files';
 import { showTablet, type TabletApp, type TabletOptions, type TabletPage } from './tablet';
 import { tokenFor } from './tokens';
 import { VNView } from './vn';
@@ -34,11 +38,14 @@ export class App {
   private endTurnWrap = h('div', { class: 'bottom-right' });
   private banner = h('div', { class: 'target-banner', hidden: true });
   private toast = h('div', { class: 'toast', hidden: true });
+  private termDocuments = h('div', { role: 'group', 'aria-label': 'Executive documents' });
   private titleScreen: HTMLElement | null = null;
   private targeting: FreeAction | null = null;
   private latestEdition: Edition | null = null;
   private lastTabletPage: TabletPage = { app: 'home' };
   private busy = false;
+  /** the scene on screen, for tools that drive the app (tools/app-walk) */
+  playing: string | null = null;
   private hasTutorial = false;
   private card = h('div', { class: 'readable-card paper', hidden: true });
   private tip = h('div', { class: 'ui-tip', id: 'ui-tip', role: 'tooltip', hidden: true });
@@ -88,7 +95,8 @@ export class App {
       }
       void this.endTurn();
     });
-    this.endTurnWrap.append(this.endBtn);
+    // the term's working documents (project files, the green case) sit beside End Turn until they have a desk object
+    this.endTurnWrap.append(this.termDocuments, this.endBtn);
     this.layer.append(topLeft, this.hud.el, this.sidebar, this.endTurnWrap, this.info, this.card, this.banner, this.toast);
     this.hud.el.hidden = false;
     root.append(this.map.el, this.layer, this.vn.el, this.tip);
@@ -399,9 +407,20 @@ export class App {
     this.hud.setMinistries(this.content.ministries);
     this.hud.update(g.state, this.chapterTitle());
     const scenes = g.availableScenes();
+    clear(this.termDocuments);
+    if (g.fullTerm && (g.state.flags.great_project || g.state.flags.great_project2)) {
+      this.termDocuments.append(h('button', {
+        class: 'btn term-folder project-folder', onclick: () => { if (!this.busy) showProjectFiles(this.root, g.state); },
+      }, 'Project files'));
+    }
+    for (const sc of scenes.filter(scene => /^term-(first|final)-allocation$/.test(scene.id) && !g.isLocked(scene))) {
+      this.termDocuments.append(h('button', {
+        class: 'btn term-folder budget-folder', onclick: () => void this.playScene(sc.id),
+      }, 'Green case'));
+    }
     const foreign = new Set([...this.geo.regions.filter((r) => r.kind === 'country').map((r) => r.id), ...Object.keys(OFFMAP)]);
     // Forced-order scenes appear as map markers only after earlier scenes are completed.
-    const markers: MarkerSpec[] = scenes.filter((sc) => !g.isLocked(sc)).map((sc) => ({
+    const markers: MarkerSpec[] = scenes.filter((sc) => !g.isLocked(sc) && !/^term-(first|final)-allocation$/.test(sc.id)).map((sc) => ({
       id: sc.id,
       title: sc.meta.title,
       kind: sc.meta.kind,
@@ -527,7 +546,7 @@ export class App {
     const rid = resolveRegion(st, id);
     const cid = rid ? undefined : resolveCountry(st, id);
     if (id === 'kunasai') {
-      const regions = Object.values(st.regions);
+      const regions = domesticRegions(st);
       title = 'Kunasai';
       sub = 'Republic · national overview';
       rows.push(['Regions', String(regions.length)],
@@ -536,7 +555,9 @@ export class App {
     } else if (rid) {
       const r = st.regions[rid]!;
       title = r.name;
-      sub = 'Region of Kunasai';
+      sub = rid === 'tekoku' && st.flags.tekoku_external_jurisdiction
+        ? (st.flags.tekoku_external_jurisdiction === 'union' ? 'Under Mondrath jurisdiction' : 'Independent republic')
+        : 'Region of Kunasai';
       rows.push(['Approval', pct1(r.approval)], ['Stability', `${stabilityWord(r.stability)} (${int(r.stability)})`], ['Conditions of living', int(r.col)],
         ['Education', int(r.education)], ['Infrastructure', int(r.infrastructure)], ['Economic output', `${money(r.output)} / month`], ['Population', millions(r.population)]);
     } else if (cid) {
@@ -721,13 +742,17 @@ export class App {
     const g = this.game;
     if (!g) return;
     if (action === 'open' && arg === 'budget') await showBudget(this.root, g.state, this.content.ministries, true);
+    else if (action === 'open' && arg === 'election-result') await showElectionReturn(this.root, g.state);
+    else if (action === 'open' && arg === 'election-count') { countElection(g.state); await showElectionReturn(this.root, g.state); }
+    // the full term's budget papers (draft, signature, final reserve) are its own document; the prologue keeps the loose draft
+    else if (action === 'open' && g.fullTerm && ['budget-draft', 'budget-sign', 'budget-final'].includes(arg)) await showTermBudget(this.root, g, arg);
     else if (action === 'open' && arg === 'budget-draft') await showBudget(this.root, g.state, this.content.ministries, false);
     // `[leave: budget]` — the case is left on Lara's desk to be signed later (DECISIONS "Desk documents").
     else if (action === 'leave' && arg === 'budget') { g.state.flags.desk_budget = true; this.refresh(); }
-    else if (action === 'open' && arg === 'debt') await showDebt(this.root, g.state);
+    else if (action === 'open' && arg === 'debt') await showDebt(this.root, g.state, g.fullTerm ? termTurnsLeft(g.state, this.content) : undefined);
     else if (action === 'vote') await showVote(this.root, g.state, this.content.bills.find((b) => b.id === arg));
     else console.warn(`[ui] unknown screen ${action}: ${arg}`);
-    saveGame(g.state);
+    if (!g.fullTerm) saveGame(g.state);
   }
 
   private hideInfo() {
@@ -748,22 +773,45 @@ export class App {
     this.layer.classList.add('hidden-ui');
     let closingDone = false;
     try {
-      // one scene at a time: the player always returns to the map (a `→ scene:` jump unlocks the next marker)
-      const runner = g.startScene(id, { showLocked: this.devShowLocked() });
-      const next = await this.vn.play(runner, sc.meta.title);
-      if (g.turnDef()?.closing === id) closingDone = true;
-      g.completeScene(id, next);
-      for (const w of runner.warnings) console.warn(`[scene ${id}]`, w);
-      await this.vn.close();
+      // One meeting at a time: the scene, then every scene that belongs to the same meeting (front matter `follows`),
+      // without going back to the map in between. A scene jump unlocks the next marker on the map.
+      const held: string[] = [];
+      for (let current: string | undefined = id; current; current = g.followUp(held)?.id) {
+        held.push(current);
+        this.playing = current;
+        if (current === 'term-first-allocation' && !g.state.flags.budget_deferred) {
+          // the first green case opens straight onto its pages. It plays as a scene when the ceiling vote was deferred
+          // (Fontes says which authority the pages carry), and the final allocation always does: Fontes has things to
+          // say before the reserve (what a reserve leaves untouched, what was kept at the mid-term review)
+          await showTermBudget(this.root, g, 'budget-sign');
+          g.completeScene(current);
+        } else {
+          const runner = g.startScene(current, { showLocked: this.devShowLocked() });
+          // the last button says whether the meeting goes on: any scene written to follow this one may still open
+          const more = this.content.scenes.some((other) => g.hostsOf(other).some((host) => held.includes(host)) && !g.state.completedScenes.includes(other.id));
+          const next = await this.vn.play(runner, g.scene(current)!.meta.title, more ? 'Continue' : 'Return to the map');
+          if (g.turnDef()?.closing === current) closingDone = true;
+          g.completeScene(current, next);
+          for (const warning of runner.warnings) console.warn(`[scene ${current}]`, warning);
+        }
+        if (g.state.ended) break;
+      }
+      if (!this.vn.el.hidden) await this.vn.close();
     } finally {
       this.setHighlight([]);
+      this.playing = null;
       this.busy = false;
       this.layer.classList.remove('hidden-ui');
       saveGame(g.state);
       this.refresh();
     }
     // DATA-SCHEMAS: the turn's closing scene ends the turn when finished
-    if (closingDone && g.canEndTurn()) {
+    if (g.state.ended) {
+      await this.showEnd();
+      return;
+    }
+    // ...unless optional matters are still on the map: the player ends the turn with the button, as on any other turn
+    if (closingDone && g.canEndTurn() && g.availableScenes().length === 0) {
       void this.endTurn();
       return;
     }
@@ -804,8 +852,8 @@ export class App {
     const el = h('div', { class: 'title-screen overlay open' },
       h('div', { class: 'title-card paper' },
         h('div', { class: 'title-kicker' }, this.game?.state.dateLabel ?? ''),
-        h('h1', { class: 'title-name small' }, 'To be continued'),
-        h('div', { class: 'title-sub' }, 'This is as far as the story goes for now.'),
+        h('h1', { class: 'title-name small' }, this.game?.fullTerm ? 'End of the first term' : 'To be continued'),
+        h('div', { class: 'title-sub' }, this.game?.fullTerm ? 'Republic of Kunasai' : 'This is as far as the story goes for now.'),
         h('div', { class: 'title-buttons' }, h('button', { class: 'btn primary', onclick: () => { el.remove(); this.game = null; this.showTitle(); } }, 'Back to title'))));
     this.root.append(el);
   }

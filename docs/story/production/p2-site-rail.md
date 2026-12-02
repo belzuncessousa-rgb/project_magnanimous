@@ -27,11 +27,11 @@ Marne lays two maps on a table beneath the awning.
 
 > **Arturo Trembolo:** "We've spoken to several of the municipalities and producers. They believe the alternative would serve the region better."
 
-→ comparison
-
 Marne points to the difference between the lines.
 
 > **Tobias Marne:** "It would also make this section longer. We have not yet established whether the additional demand justifies the cost."
+
+→ comparison
 
 ## comparison
 

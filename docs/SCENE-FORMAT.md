@@ -81,7 +81,7 @@ Inline `*italic*` inside narration/speech is allowed.
 | `[gain: 1 IPI]` | resource gain |
 | `[show if: expr]` | option hidden unless expr true |
 | `[lock if: expr]` | option shown greyed (with lock) when expr true |
-| `[if: expr]` on a `↳` line or token group | only applies/plays when expr true |
+| `[if: expr]` on a `↳` line or token group | only applies/plays when expr true. Among a choice's effect tokens it is sticky: it conditions every effect token after it until the next `[if:]` (write `[if: true]` to end it), and it is evaluated token by token, so an earlier effect can change it |
 | `[once]` | in a hub, option disappears after being chosen once (sets flag `seen.<beat>.<n>`) |
 | `[news: paper-id headline-id]` | queue a newspaper item (see content/news) |
 | `[pop: popup-id]` | queue an ambient map pop-up |
@@ -137,10 +137,37 @@ player spend IPI/FC/PT on whip deals per party (OPP prices per GDD: small=IPI, m
 high=FC + ministry promise), then resolves. Result flag `vote.<bill-id> = passed|watered|failed`, and
 `vote.<bill-id>.margin` = yes seats − 50.
 
+Constitutional texts (`term_pec`, `term_lessa`, `term_lessa_return`, the Tekoku bills) need sixty yes votes and
+follow three more rules (`CONSTITUTIONAL` in src/game/politics.ts): favours on at most two benches per vote, each
+bench's opinion of Lara added to its position (0.03 a point, capped at 0.15), and red lines.
+- `red: { <party>: "<reason>" }` on a bill fixes that bench against the whole text. No deal is offered to it and the
+  vote screen row reads "Against: <reason>".
+- `clauses: { <area>: { flag: "<draft flag>", alternatives: { <id>: { label, value?, positions: { <party>: delta |
+  { red: "<reason>" } } } } } }` is the clause table of the constitutional package. The first alternative of an area
+  is the current rule. A scene files an alternative by writing the area's draft flag (`value` defaults to the
+  alternative id); the filed alternative moves each bench by its delta or fixes it with a red line. The vote screen
+  lists the filed clauses (`label`, one line each) and offers "Back to the draft" once in the term.
+
 ### Crises
 `content/crises.json`: `[{ id, scene, threshold, from_chapter?, signals: [{ at, readable }], pressure: [{ expr, weight }] }]`
 — pressure is recomputed each turn update as Σ weight·value(expr); crossing `threshold` makes `scene` available
 (kind crisis); crossing each `signals.at` publishes that readable/news item.
+Optional `fire_when: "<expr>"`: the meter is kept and its signals publish as usual, but the crisis fires only while the
+expression also holds. Used by the two endings that need a spoken warning first (`civilian_authority`: `barracks_warned`;
+`legitimacy`: `legitimacy_warned`). `terminal: true` marks a crisis that can end the term (it outranks ordinary ones).
+Optional `neglect: "<expr>"` on an ordinary crisis (author D6, 1 December 2026): while the expression holds (the arc's meetings
+were never taken, its letters never answered) the meter gains `TUNING.crisis.neglectPerTurn` of its threshold at every
+turn end, on top of its terms; the count starts again from nothing the turn the arc is engaged. Write it over flags the
+scenes already set (`!flag.nf_channel`, `!done.<scene>`); it must be false for a president who attended, whatever she answered.
+From chapter 5 an ordinary crisis that has `signals` fires only after one of them was published at an earlier turn end.
+Optional `flags: { ... }` are set when the crisis fires (`strait_war` ends the term this way and has no scene).
+
+### Acting ministers
+When a minister has left (`voss_resigned`, `salgado_resigned`, `kaval_resigned`, `dara_resigned`), every scene started
+afterwards gives that minister's lines to "Acting … Minister" and drops the portrait (src/game/acting.ts); write the
+scene with the minister's own name. Livia (`livia_resigned` / `acting_chief_of_staff`) is replaced only in scenes whose
+front matter has `chief_of_staff: true`. Front matter `former_ministers: true` opts a scene out (the former minister
+appears in person).
 
 ### Debt screen (round 4)
 `[open: debt]` opens the debt screen. Money (FC) is in billions. Options: pay down the principal (slider: bn per
@@ -171,3 +198,16 @@ move to a later scene. That is for the narrative track; the UI supports both.
 
 Initiatives may add `"cost_once": <bn>` in `content/ministries.json`; the budget sheet shows it next to the programme.
 The `summary` text is no longer shown to players.
+
+### Meetings (`follows`, revision of December 2026)
+Front matter `follows: <scene id>` (or a list `[a, b]`) says a scene belongs to another scene's meeting: the same people,
+the same room, the same point in the story, whatever the topic. While the meeting it names is open in the same turn the
+scene has no marker of its own; it plays straight after that scene, without a return to the map (the last button of the
+first scene reads "Continue"). It keeps its own id, title, cast, background, `when` and flags, and `done.<id>` works
+as before. When the meeting is not on the calendar that turn (another route, an earlier turn) the scene stands alone.
+A required scene is never hidden behind an optional meeting. Several scenes may follow one meeting; they play in
+calendar order, and a scene may follow a scene that itself follows another.
+Use it to merge by meeting instead of adding a stop: the Treasury sitting of 5.1 is `term-debt-second`, then
+`term-midterm-allocation`, `fiscal-revised-estimate` and the ministers whose totals were raised.
+The harness (tests/routes/harness.ts) and the app (src/ui/app.ts) both play meetings this way; a test that walks
+`availableScenes()` by itself simply finds the follower on the map once the meeting is over.

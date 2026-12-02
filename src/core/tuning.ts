@@ -32,9 +32,11 @@ export const TUNING = {
     welfareSensitivityDefault: 1,
     /** CoL weights: education, infrastructure, output per capita (normalised), stability */
     col: { education: 0.35, infrastructure: 0.3, outputPerCapita: 0.25, stability: 0.1 },
-    /** output per capita (bn/month per million people) that maps to 100 on the CoL scale.
-     *  GDD start: Tapira 9.0 → 90, Ibicuí 6.3 → 63, Tekoku 5.0 → 50, Mognagna 1.8 → 18, Ibira 1.7 → 17. */
-    colOutputPerCapitaRef: 10,
+    /** output per capita (bn/month per million people) that maps to 100 on the CoL scale. The scale has no ceiling of
+     *  its own (only living conditions themselves stop at 100): output raises living conditions slowly and for as
+     *  long as it grows, which is the market line's road to them. Each state's starting value is calibrated away
+     *  (calibrateRegion), so the reference only sets the slope: 0.25 x 100 / 7 = 3.6 points per bn a month per million. */
+    colOutputPerCapitaRef: 7,
   },
 
   country: {
@@ -72,6 +74,11 @@ export const TUNING = {
      *  Fixed state costs (salaries, pensions, running costs) = this share of the initial revenue, held per capita.
      *  0.81 leaves ≈ 35 bn/turn of discretionary money after debt interest with the GDD data. */
     baseCostShare: 0.81,
+    /** fixed costs scale with output^this (src/game/growth.ts): 1 = growth widens fiscal room only in proportion */
+    costElasticity: 1,
+    /** the lean-state choice (flag `lean_state`, the gap face of institution-tax-notice): a lasting cut of this share
+     *  of the cost of the state (procurement and payroll), for the rest of the term (economy-market T3) */
+    leanStateSaving: 0.06,
     /** inherited debt interest as a share of the initial tax revenue (DECISIONS: ≈ 11%) */
     debtInterestShare: 0.11,
     /** treasury cash at inauguration, bn */
@@ -83,6 +90,10 @@ export const TUNING = {
   debt: {
     /** interest paid each turn as a fraction of the outstanding balance */
     interestRatePerTurn: 0.04,
+    /** the reward for restraint (economy-market S5): once principal has been paid on this many turns with no payment
+     *  overdue, the flag `clean_ledger_rate` takes this much off the rate per turn. Any arrears lose it. */
+    cleanLedgerTurns: 4,
+    cleanLedgerDiscount: 0.004,
     /** default principal per turn (bn) for debt_policy = 1 when the debt screen was not used */
     amortizationPerTurn: 10,
     /** default amount (bn) for debt_policy = 2 when the debt screen was not used (cash and balance) */
@@ -91,7 +102,124 @@ export const TUNING = {
     payDownMaxShareOfIncome: 0.25,
     payDownStep: 0.5,
     borrowMaxShareOfBalance: 0.15,
+    /** the Fund's eased terms (longer schedule, no new conditions): this share of the ordinary offer */
+    easedBorrowShare: 0.5,
     borrowStep: 1,
+  },
+
+  /** The green case (src/game/term.ts allocationRoom) and the debt screen's effect on it. */
+  budget: {
+    /** The Senate's vote on the spending ceiling (author's direction D4 and its budget follow-up). The amount per turn,
+     *  against the inherited totals (23.0), follows the margin of the vote: rows of [yes votes of 100, amount], linear
+     *  between rows, flat beyond the ends, rounded to 0.5 (src/game/term.ts ceilingAmount). 47 to 52 is exactly unchanged.
+     *  One step of one ministry costs 2.0 to 5.0, so each bench brought over is roughly one more ministry raised.
+     *  Measured at 2.2 (tests/routes/budget-rules.test.ts): a hard line 41 to 46 yes, two or three cuts; no deal 47 to 51;
+     *  two or three ordinary deals 56 to 65, +6 to +15; nearly every bench 70 and more, +19 to +22. */
+    ceilingScale: [[40, -8], [43, -6], [46, -3], [47, 0], [52, 0], [54, 4], [57, 7], [60, 10], [63, 13], [66, 16], [70, 19], [75, 22]] as [number, number][],
+    ceilingRounding: 0.5,
+    /** the typical amount of each named outcome: used only where the name is known and the vote is not (fixtures, old saves) */
+    ceiling: { reduced: -6, flat: 0, growth: 10, large: 20 } as Record<string, number>,
+    /** yes votes (of 100) from which each named outcome starts; below `flat` the ceiling is reduced. The names are for
+     *  what characters say (reduced = a hard line; flat = no real compromise; growth = ordinary bargaining; large =
+     *  nearly every bench bought); the money comes from ceilingScale. */
+    ceilingVotes: { flat: 47, growth: 53, large: 69 },
+    /** share of the per-turn principal payment taken off the room at the 5.1 and 6.2 windows */
+    paydownDebitShare: 0.5,
+    /** per turn, what a window (5.1 or 6.2) may sign above the Senate ceiling; the same at both, not cumulative */
+    windowHeadroom: 5,
+    /** per turn, written to budget_credit when the tax reform is enacted, by `tax_reformed`
+     *  (1 progressive, 2 lower and simpler, 3 loopholes); halved when it passed with amendments */
+    taxCredit: { 1: 8, 2: -4, 3: 3 } as Record<number, number>,
+    /** IPI added at the start of each chapter while the Chief of Staff total is increased */
+    chiefOfStaffIPI: 1,
+    /** IPI lost at the start of each chapter while the Chief of Staff total is cut (budget rule R7, provisional) */
+    chiefOfStaffCutIPI: 1,
+    /** one-time cost (bn) of starting a ministry programme, charged when the instruction is given (R4; tune 3.0 to 6.0) */
+    programmeStartCost: 5,
+  },
+
+  /**
+   * Who owns, who operates and who pays (author's direction D4, second budget follow-up; src/core/control.ts).
+   * One three-way setting, `state` / `mixed` / `private`, stored as flags `control.<thing>`. Funding a ministry or a
+   * programme is not part of it: any government does that.
+   * The moral the numbers are tuned to: state control gives the state more money and less output; the gap in output
+   * compounds; output feeds living conditions slowly, public services feed them at once.
+   */
+  control: {
+    /** the private share of the economy, in points (never shown): where the country starts, and how far it can move */
+    privateBaseline: 50,
+    privateRange: [20, 90] as [number, number],
+    /** points each choice adds to the private share. Derived from the flags every time it is read (privateShare):
+     *  the operating form of each awarded Great Project; the tax reform enacted (1 progressive, 2 lower and simpler,
+     *  3 loopholes; halved when it passed with amendments); the lean state; who builds (contractor 1 Kunasaian firms
+     *  hired directly, 2 the supervised or mixed form, 3 the open tender or foreign partner); who pays for Health and
+     *  for Education; and each inherited asset sold (its own figure, content/assets.json) */
+    share: {
+      project: { state: -3, mixed: 0, private: 4 } as Record<string, number>,
+      taxReform: { 1: -3, 2: 3, 3: -1 } as Record<number, number>,
+      leanState: 3,
+      contractor: { 1: 1, 2: 0, 3: 1 } as Record<number, number>,
+      service: { state: 0, mixed: 1.5, private: 3 } as Record<string, number>,
+    },
+    /** growth amplifier: every turn's positive growth is multiplied by 1 + (private share - baseline) x this. It
+     *  compounds, so a more private economy pulls away over the term and a more public one falls behind. */
+    growthPerPoint: 0.012,
+    /** what the state collects from the same output, per point of private share above the baseline (it falls; below
+     *  the baseline it rises): state control gives the Treasury more every turn. */
+    revenuePerPoint: 0.005,
+    /** what the state itself costs, per point: a more private economy needs a somewhat smaller state (`above`), and a
+     *  more public one a clearly larger one (`below`): a statist state is fatter, and part of what it collects goes
+     *  to running itself. What is left over is for services. */
+    costPerPoint: { above: 0.005, below: 0.011 },
+    /** Great Projects by operating form, chosen at the award (content/scenes/term/term-award-*.md, "who runs it").
+     *  Who builds (flag `contractor`, p2-contractor at 3.1) is a separate fact: it sets the pace of the works and its
+     *  own small step on the private share; any builder can hand over to any operator. */
+    project: {
+      /** share of the works' price the Treasury pays at signature */
+      priceShare: { state: 1, mixed: 0.6, private: 0 } as Record<string, number>,
+      /** share of the operating income the Treasury receives every turn once the project operates */
+      incomeShare: { state: 1, mixed: 0.5, private: 0 } as Record<string, number>,
+      /** share of the upkeep (term.ts PROJECT_UPKEEP) the Treasury carries */
+      upkeepShare: { state: 1, mixed: 0.5, private: 0 } as Record<string, number>,
+      /** multiplier on the project's own growth terms (growth.ts GROWTH_TUNING.projects) */
+      growth: { state: 0.7, mixed: 1, private: 1.5 } as Record<string, number>,
+      /** multiplier on what the project ships once a buyer is signed (exports.ts): a state company sells less of what
+       *  it digs or carries than a concession does (author's direction D4: less output and slower growth, but income
+       *  and control for the state). Tuned once at the end of the skeleton pass. */
+      exportYield: { state: 0.8, mixed: 1, private: 1.15 } as Record<string, number>,
+      /** what an extra order of a round (slots 3 and 4, core/control.ts EXTRA_SLOTS) costs, as a multiple of the
+       *  works' price. Revision, December 2026: an extra order runs at the full rate once open, as the author asked;
+       *  its price is the limit. Measured: the min-max line cannot pay for the early one; a president who leaves four
+       *  departments unfunded all term can, and reaches about +156% GDP (tests/routes/economy-shape.test.ts). */
+      extraOrderPrice: 2,
+      /** multiplier on the living-conditions payoff at opening (term.ts PROJECT_PAYOFFS): a concession charges users */
+      payoff: { state: 1, mixed: 1, private: 0.5 } as Record<string, number>,
+      /** the works' price by round and project id (the same figures the award scenes print) */
+      price: { 1: { 1: 61, 4: 65, 6: 34 }, 2: { 1: 65, 2: 50, 3: 43, 4: 68, 5: 40, 6: 36 } } as Record<number, Record<number, number>>,
+      /** operating income per turn of a state company, by project id: extraction and transport earn, services little */
+      income: { 1: 8, 2: 3, 3: 2, 4: 6, 5: 4, 6: 2 } as Record<number, number>,
+      /** a concession pays once, at signature: this many turns of the state company's income, by round. It is always
+       *  clearly less than the income given up over the rest of the term (tests/routes/control-model.test.ts). */
+      concessionTurns: { 1: 2.5, 2: 1.5 } as Record<number, number>,
+      /** a foreign operator already on the works pays this much more for the concession */
+      foreignConcession: 1.3,
+    },
+    /** Who pays for services: one choice each for Health and Education (flags control.health, control.education),
+     *  separate from how much is funded. `state`: free at the point of use, paid by taxes, as inherited. `private`:
+     *  users, insurers and private providers pay. `mixed`: a co-payment and contracted providers. */
+    service: {
+      ministries: ['health', 'education'] as string[],
+      /** share of the department total the Treasury pays for the same tier */
+      costShare: { state: 1, mixed: 0.8, private: 0.6 } as Record<string, number>,
+      /** share of each programme's effect on living conditions and schooling that reaches a state: the richer states
+       *  (output per person at or above the national figure) and the poorer ones */
+      effect: { state: { rich: 1, poor: 1 }, mixed: { rich: 0.95, poor: 0.8 }, private: { rich: 0.9, poor: 0.6 } } as Record<string, { rich: number; poor: number }>,
+      /** living conditions lost at once when users start paying, per service, by state: the flat bonus of a free
+       *  service is what is given up. Returned in full if the form is changed back. */
+      col: { state: { rich: 0, poor: 0 }, mixed: { rich: -1, poor: -3 }, private: { rich: -2, poor: -5 } } as Record<string, { rich: number; poor: number }>,
+    },
+    /** ECON compass points for a full step (state company, concession, sale) and for a mixed one; + is the state */
+    econ: { full: 2, mixed: 1 },
   },
 
   /** Alignment (src/core/alignment.ts): penalty = Σ w·|player − entity|^exponent / Σ|w|; each use subtracts
@@ -113,6 +241,27 @@ export const TUNING = {
   crisis: {
     /** fraction of threshold at which signal pop-ups/news are queued (unless a crisis defines its own) */
     signalFraction: 0.6,
+    /** crises that may fire at one turn end; the others wait, unfired, for a later turn */
+    maxPerTurn: 1,
+    /** quiet turns required after an ordinary (non-terminal) crisis before the next one */
+    cooldownTurns: 1,
+    /** at most this many ordinary crises across the late chapters (inclusive range). Five is what one a turn, the
+     *  quiet turn after each and the quiet 6.1 leave room for: the cap no longer cuts a government that ignored
+     *  everything off from the crises it earned (author D6, 1 December), and an attentive one never comes near it */
+    lateFromChapter: 5,
+    lateToChapter: 7,
+    lateMax: 5,
+    /** neglect (author D6): while a crisis's `neglect` expression holds (the arc's meetings were never taken, its
+     *  letters never answered), its meter gains this fraction of its threshold at every turn end, on top of its terms.
+     *  The count starts again from nothing the turn the arc is engaged. */
+    neglectPerTurn: 0.1,
+    /** from this chapter on, an ordinary crisis with warning notes fires only after one of them was published at an
+     *  earlier turn end: a meter that jumps over its threshold in one turn prints its note first and fires the turn after */
+    warnedFirstFromChapter: 5,
+    /** turn ends ("chapter.turn") at which no ordinary crisis fires: it would land on the final allocation (6.2) or beside the count (8.3) */
+    quietTurnEnds: ['6.1', '8.2'] as string[],
+    /** from this chapter on no new terminal chain starts; continuations of a chain already under way still fire */
+    noNewTerminalFromChapter: 8,
   },
 
   /** scene kinds that must be completed before "End turn" unlocks */

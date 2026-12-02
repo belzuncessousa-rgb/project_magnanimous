@@ -1,8 +1,6 @@
 ---
 id: c3t2-ledger-impasse
 paper: ledger
-chapter: 3
-turn: 2
 when: "flag.crisis_impasse"
 priority: 1
 ---

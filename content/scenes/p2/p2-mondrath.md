@@ -1,16 +1,18 @@
 ---
 id: p2-mondrath
-chapter: 2
-turn: 3
 title: A Letter from Mondrath
 kind: conditional
 location: strait
 token: foreign
 portraits: [aroun]
 background: president-office
+chapter: 3
+turn: 2
+scheduled: true
 ---
 
-⚙️ First foreign contact with Mondrath (DECISIONS: a cold letter). Mondrath wants to be left alone; it can turn hostile if threatened. The Strait matters to Kunasai's trade. Aroun brings the letter.
+⚙️ First foreign contact with Mondrath (DECISIONS: a cold letter). Mondrath wants to be left alone; it can turn hostile if threatened. The Strait matters to Kunasai's trade. Celeste Aroun brings the letter and wants an answer she can defend in either capital; she recommends nothing. Tone: a short office meeting about a small sum that is really a test.
+⚙️ Decision, `mondrath_reply` = 1 acknowledgement / 2 protest / 3 talks with Vassel / 0 silence. Who answers for it: Vassel's note at 3.3 after talks; Aroun with the neighbours' letters at 5.3 (`diplomacy-mondrath-note`, planned); the port master of Katanaí (`diplomacy-strait-port`); the Strait crisis, whose gate reads the relation and the Archduchy's posture. Compass: the protest +1 IDEN; the others move nothing. Skip route (src/game/course.ts `chapterThreeSkips`): a letter left unopened when 3.3 begins counts as "Don't reply at all", with the same effects, and writes `mondrath_unanswered`.
 
 ## opening
 
@@ -36,15 +38,15 @@ Celeste Aroun brings you a letter delivered by the Mondrathi embassy that mornin
 
 1. **"A short, polite acknowledgement. Nothing more."** `[aroun loyalty +1]` `[flag: mondrath_reply = 1]`
    ↳ > **Celeste Aroun:** "They'll read it as acceptance. That's probably what they hoped for."
-2. **"A formal protest. Kunasai expects to be consulted."** `[mondrath relation -1]` `[+1 IDEN]` `[nf opinion +1]` `[flag: mondrath_reply = 2]`
+2. **"A formal protest. Kunasai expects to be consulted."** `[mondrath relation -1]` `[mondrath aggressiveness_rv +2]` `[+1 IDEN]` `[nf opinion +1]` `[flag: mondrath_reply = 2]`
    ↳ > **Celeste Aroun:** "They'll answer in three weeks, more coldly. It won't change the fees."
 3. **"Propose talks on the Strait, together with Vassel."** `[cost: 1 EPI]` `[mondrath relation +1]` `[flag: mondrath_reply = 3]`
    ↳ > **Celeste Aroun:** "Mondrath dislikes meetings. But it dislikes being left out of one even more. I'll write to Vassel."
-4. **"Don't reply at all."** `[mondrath relation -1]` `[flag: mondrath_reply = 0]`
+4. **"Don't reply at all."** `[mondrath relation -1]` `[mondrath aggressiveness_rv +1]` `[flag: mondrath_reply = 0]`
    ↳ > **Celeste Aroun:** "Silence is also an answer. In Mondrath's case, they may prefer it."
 
 ## close
 
-1. **Return the letter to Aroun** `[flag: seen_mondrath = true]`
+1. **Return the letter to Aroun**
 
 → END

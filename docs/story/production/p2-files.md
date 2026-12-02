@@ -116,4 +116,14 @@ Voss gives a small nod.
 
 The two ministers collect their documents. Salgado leaves the photographs on the table beside the petition.
 
+*If Lara commissioned the study,* Salgado gives her the proposed date for the first progress report only if the specialists have confirmed one. She asks whether the families should receive an acknowledgment now. The registry can confirm receipt and explain the study's scope; it cannot promise that a record exists or will be released.
+
+*If Lara issued a statement,* Salgado asks her to approve the final wording before it goes out. The press office must distinguish the right to seek an answer from any promise of access or prosecution. Rosa's petition still needs an individual response from the registry.
+
+*If Lara left the arrangements in place,* Salgado asks whether she may send the families a written status update. She can state that the petition remains unanswered and name the office holding it. She cannot imply that a search or study has begun.
+
+> **Voss:** "What should I tell the officers who asked whether this meeting changes the rules?"
+
+Lara answers according to the decision she made: the study examines the law but does not itself release records; the statement recognizes the families' request but does not decide it; or the existing arrangements continue. Voss repeats the distinction before leaving. Salgado gives the clerk the petition and asks her to keep the receipt with it, so the families have a reference for the next reply.
+
 1. **End the meeting.** `[flag: seen_files = true]` `→ END`
