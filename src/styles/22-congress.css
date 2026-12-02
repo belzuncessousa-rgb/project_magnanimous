@@ -29,6 +29,7 @@
 .vote-screen .stance-leaning .vote-stance { color: #4f8670; }
 .vote-screen .stance-undecided .vote-stance { color: #8d8571; }
 .vote-screen .stance-against .vote-stance { color: #4a535b; }
+.vote-screen .vote-why { grid-column: 1 / -1; margin: -.1em 0 .15em; font: 400 12.5px/1.4 var(--ui-sans); color: #6b6453; }
 .vote-screen .vote-deals .deal { border-color: #cdbf9e; background: #fffcf3; color: #3a3a32; }
 .vote-screen .vote-deals .deal.corrupt { border-style: dashed; border-color: #9a7a3a; }
 .vote-screen .vote-deals .deal[aria-pressed="true"] { background: #173f35; border-color: #173f35; color: #f3ecd9; }

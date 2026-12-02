@@ -121,6 +121,32 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel Harvan's people were promised things in the budget that never arrived. They will not take a promise from this office again."
 
+⚙️ Side-demands of 4.1 (`party-benches-rooms`), settled at 6.2: one line for each promise kept (`side_kept.<party>.<id>`) and one for each kind of promise broken (`side_broken.<party>`). These stand in for a general read-out: Mertens names only what was promised and what became of it.
+
+> `[if: flag.side_kept.opp.works]` **Caio Mertens:** "Odel's districts got their works in his order. He says so at every opening."
+
+> `[if: flag.side_kept.pm.districts]` **Caio Mertens:** "Our own bench got its districts first on the works list. Mognagna and Ibira have seen the crews."
+
+> `[if: flag.side_kept.cp.farms]` **Caio Mertens:** "The road to Tapira's farm districts is under way. Vando Trembolo has been photographed on it."
+
+> `[if: flag.side_kept.nf.road]` **Caio Mertens:** "The border road in Tekoku is under way. Daur tells the North he got it. He does not say from whom."
+
+> `[if: flag.side_kept.fff.centres]` **Caio Mertens:** "The family centres have their line. The pastors named you from the pulpit when it was signed."
+
+> `[if: flag.side_kept.ca.audit]` **Caio Mertens:** "The audit office published its first examination list. Telves quoted it in the Senate."
+
+> `[if: flag.side_kept.cv.housing]` **Caio Mertens:** "The Vanguard's housing line is being spent in Ibira. Keln counts the houses herself."
+
+> `[if: flag.side_kept.cv.council]` **Caio Mertens:** "Professor Babau sits on the wage council. The unions like it. The federations do not."
+
+> `[if: flag.side_broken.cp || flag.side_broken.nf]` **Caio Mertens:** "The road you promised in February was never built. That bench says so in its own state, and it wants to be paid before it votes."
+
+> `[if: flag.side_broken.cv || flag.side_broken.fff]` **Caio Mertens:** "The line in Social Programmes you promised in February never appeared. They tell their own people who promised it."
+
+> `[if: flag.side_broken.ca]` **Caio Mertens:** "The audit posts were filled the old way. Telves has the list and reads from it."
+
+> `[if: flag.side_broken.pm]` **Caio Mertens:** "Our own bench was promised its districts first and saw nothing. It has not forgotten who was in the room."
+
 > `[if: flag.nf_pact]` **Caio Mertens:** "Daur's benches have their paper with us. Solano did not sign it, and he will campaign as if it did not exist."
 
 > `[if: flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'accepted']` **Caio Mertens:** "The history commission sits under the chairman Daur's page named. Its first chapters are out."

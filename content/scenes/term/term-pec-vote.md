@@ -13,7 +13,7 @@ turn: 1
 follows: term-pec-draft   # merged by meeting (revision, December 2026): the drafting table and the vote are one sitting; "Back to the draft" reopens both as before
 ---
 
-⚙️ The sitting: one vote, one "Back to the draft" (on the vote screen, once in the term) and "hold for the next sitting". Livia counts; Lessa keeps her motion ready. The rules are measured (content/bills.json `term_pec`, src/game/politics.ts) and are not changed here. Earlier decisions answered for: every clause filed at the drafting table (the vote screen lists them and the benches answer), the bench round (`reform_position`), and the favours of the budget votes (`bench_debt.<party>`: a bench already owed asks more for its next favour, which Livia says). Who answers later: the clerk and a governor in this same sitting when a text carries (the `result` beat: the former commencement scene of 5.1, folded in here), Lessa and the Capital Party pair at the second reading (5.2, when the package was held, withdrawn or failed), Mertens at the coalition calendar (6.2) for every favour bought on this vote. Compass: calling the vote moves nothing by itself (the clauses carry the marks); letting the current rules stand, and holding the text, move nothing.
+⚙️ The sitting: one vote, one "Back to the draft" (on the vote screen, once in the term) and "hold for the next sitting". Livia counts; Lessa keeps her motion ready. The rules are measured (content/bills.json `term_pec`, src/game/politics.ts) and are not changed here. Earlier decisions answered for: every clause filed at the drafting table (the vote screen lists them and the benches answer), the bench round (`reform_position`), and the favours of the budget votes (`bench_debt.<party>`: a bench already owed asks more for its next favour, which Livia says and the vote screen now charges: one more point of influence, src/game/politics.ts owedBench), the promises made in the benches' rooms (`side.<party>.<id>`, `party-benches-rooms`: each row of the vote screen says in words why the bench stands where it does). Who answers later: the clerk and a governor in this same sitting when a text carries (the `result` beat: the former commencement scene of 5.1, folded in here), Lessa and the Capital Party pair at the second reading (5.2, when the package was held, withdrawn or failed), Mertens at the coalition calendar (6.2) for every favour bought on this vote. Compass: calling the vote moves nothing by itself (the clauses carry the marks); letting the current rules stand, and holding the text, move nothing.
 
 ## opening
 
@@ -21,7 +21,9 @@ follows: term-pec-draft   # merged by meeting (revision, December 2026): the dra
 
 > `[if: !flag.pec_ready]` **Livia Harvan:** "The government has no text on the order paper."
 
-> `[if: flag.pec_ready && flag.bench_debt.any]` **Livia Harvan:** "Some benches are already owed from the budget. They will ask more for a second favour, and the Senate allows favours on two benches only for a constitutional text."
+> `[if: flag.pec_ready && flag.bench_debt.any]` **Livia Harvan:** "Some benches are already owed. They will ask more for a second favour, and the Senate allows favours on two benches only for a constitutional text."
+
+> `[if: flag.pec_ready && flag.sides_taken]` **Livia Harvan:** "What you promised in the Vice President's office is counted. A bench that was promised something and still stands against the text wants more of its clauses in it. The sheet says which."
 
 > `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "The sponsors kept the change to the Senate seat count. The transfers and presidential clauses stayed with the government papers."
 

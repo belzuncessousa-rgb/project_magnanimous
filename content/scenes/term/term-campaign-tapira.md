@@ -32,6 +32,12 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 > `[if: flag.constitution.seats_applied == 'population' && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Producer:** "Tapira lost nine senators, and the road money went after them. Governor Trembolo asked you who decides it now. We found out."
 
+⚙️ The road to the farm districts promised to the Capital Party bench (`side.cp.farms`, `party-benches-rooms`, 4.1), kept or broken at 6.2.
+
+> `[if: flag.side_kept.cp.farms]` **Producer:** "The road to the farm districts is graded as far as our turning. Senator Trembolo says he asked for it. I came to see who signed it."
+
+> `[if: flag.side_broken.cp.farms]` **Producer:** "Senator Trembolo says a road was promised to us for his bench's votes. We are still on the long road."
+
 > `[if: flag.fff_endorses == 'solano']` **Resident:** "The pastor read Solano's name on Wednesday. Some of us are here anyway. We would like to know why he did."
 
 > `[if: flag.fff_endorsement_announced]` **Resident:** "The pastor read your name on Wednesday, and the part about the meal centres. People asked which street."

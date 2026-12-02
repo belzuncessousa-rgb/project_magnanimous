@@ -1528,6 +1528,51 @@
   "\"Bring the delegations and ministries together first.\"",
   "\"Leave the petition with the ordinary clerk.\""
  ],
+ "party-benches-rooms/corridor/0": [
+  "\"That's enough. Let's draft.\"",
+  "Receive the Order and Progress Party",
+  "Receive the Capital Party",
+  "Receive the National Front",
+  "Receive the Faith and Family Front",
+  "Receive the Civic Alliance",
+  "Receive the Communist Vanguard",
+  "Receive your own bench"
+ ],
+ "party-benches-rooms/opening/0": [
+  "\"Not today. I'll draft from what I have.\"",
+  "\"Bring them in, one at a time.\""
+ ],
+ "party-benches-rooms/room-ca-ask/0": [
+  "\"That is all I can say today.\"",
+  "\"The audit posts go to competition this year.\""
+ ],
+ "party-benches-rooms/room-cp-ask/0": [
+  "\"That is all I can say today.\"",
+  "\"The road to the farm districts goes into Planning's programme.\""
+ ],
+ "party-benches-rooms/room-cv-ask/0": [
+  "\"That is all I can say today.\"",
+  "\"The housing line goes into Social Programmes.\"",
+  "\"Professor Babau sits on the wage council.\""
+ ],
+ "party-benches-rooms/room-fff-ask/0": [
+  "\"That is all I can say today.\"",
+  "\"The family centres get their line.\""
+ ],
+ "party-benches-rooms/room-nf-ask/0": [
+  "\"That is all I can say today.\"",
+  "\"The border road goes into Planning's programme.\"",
+  "\"I'll say it in public before the vote.\""
+ ],
+ "party-benches-rooms/room-opp-ask/0": [
+  "\"That is all I can say today.\"",
+  "\"A ministry in the next cabinet. You have my word.\"",
+  "\"The works list in your order.\""
+ ],
+ "party-benches-rooms/room-pm-ask/0": [
+  "\"That is all I can say today.\"",
+  "\"Our districts first on the works list.\""
+ ],
  "party-ca-terms/donations/0": [
   "Return to work."
  ],

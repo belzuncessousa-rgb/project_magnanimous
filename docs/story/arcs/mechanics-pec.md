@@ -638,6 +638,32 @@ Gaps:
 
 **(5) Bench round, Lucas and the election:** Lucas, Vando and the 6.2 debts are present, but 6.2 doesn't link back to 4.1. In the election, the player clearly feels the count, retention and immunity, partly feels authority and the veto, and barely feels the seat schedule.
 
-## How it feels now (2 December)
+## Agreeability: a red line has a price (3 December)
 
-In the Senate in her second year, Lara hears what each party wants and refuses, writes the constitution clause by clause and calls the vote; each party votes on the text and on her, and the last votes are bought with favours that come due before the final budget. It can end with Ibicuí holding nearly half the Senate and the poorer states' money thinning; with the states keeping their own taxes and Tekoku quietening; or with the text stalled, a crisis, and a second reading where she may let each state cast one vote for president. Governors, growers and party leaders come back to say what changed. Still weak: that last rule, which shapes the election most, appears only after a stall, so most players never meet it.
+Author: "Parties should have scores of agreeability, so even a party severely against one policy could swallow it, should the rest meet their demands (or maybe some side-demands that are not in the PEC)", and the same day, decisions must become numbers through the simulation and not through flat bonuses read from flags.
+
+**Rule** (`src/game/politics.ts`, `AGREEABILITY`, `benchGoodwill`, `redLinePrice`, `swallows`). A red line no longer fixes a bench against the text for good. It has a price. The bench's goodwill is counted against it:
+
+- its opinion of Lara (the party actor's loyalty, which rests where her choices put it), 0.1 a point;
+- how far her compass has moved toward or away from the party's since the term began (the alignment term every vote already reads);
+- every other clause of the filed text, by that bench's entry in the clause table.
+
+The price is 1.0, 1.2 for the Vanguard's line (seats by GDP) and 1.25 for the Alliance's (immunity for both); they are written beside the red line in `content/bills.json` (`{ red, price }`). The price scales with the bench's capacity (a weakened bench holds its line less). When goodwill reaches the price the bench votes the text: the line still weighs 0.5 on its position, it never does better than "leaning for" (three quarters of its seats), and ordinary deals are offered to it again. Until then it is against and no deal is offered, as before.
+
+**No vote reads a promise flag.** A side-demand accepted in a bench's room (`party-benches-rooms`, see representation-parties.md) raises the party's opinion rest value (six; four for a second promise; three to a bench already owed). A broken promise lowers it for good by eight (`src/game/benches.ts`). The clause deltas are unchanged.
+
+**What is still a flat term read from a flag, and why.**
+- Livia's rule at the vote screen: a bench already owed (`bench_debt.<party>`) or betrayed (`side_broken.<party>`) charges one more point of influence for a favour, deal or concession. It is a price on a choice, not a term in the count; no variable holds "is owed".
+- A ministry promised in Odel's room is not offered a second time on the vote screen (`side.opp.ministry`): which options exist.
+- Mertens's limit of three promises and the four colliding pairs are scene conditions.
+- The 0.5 a swallowed line still costs, and the cap at "leaning for", are constants of the rule, read from no flag.
+
+**The vote screen says why.** Each row of a constitutional vote carries one or two sentences without figures (`benchWhy`): the red line, whether a promise was made or broken, what the bench thinks of the government, which clauses it likes and dislikes, how far it is from voting the text anyway, whether a favour costs more.
+
+**Measured tables.** With no promise taken the played routes give the same results as before. Three tests were changed, each for an intended reason. (1) The red-line tests of `pec-package.test.ts` used to set the bench's opinion to +10 and expect the line to hold; a bench that thinks that well of her now pays the price, so those tests check the line at the opinion the bench has. (2) The random walk that reaches the Senate delegation (`crisis-thresholds.test.ts`) is seed 216, not 217: the new scene adds choices and shifts the random draws; the share of random terms that reach it was not re-counted over the full range. (3) The second reading test (`pec-package.test.ts`, "one vote per state after the impasse"). Its harness bought the same favours at the failed sitting of 4.1 and again at 5.2; under Livia's rule those benches are owed at 5.2 and the set was no longer affordable. The test now strikes the deals at the second reading only (`dealsFrom`). The package-space table of 4.1 (R4) did not move: on the ordinary route no bench has the goodwill for its red line without a promise. It can move on other routes, by design: a president the OPP thinks well of, who files every clause the OPP likes, now gets a seat change past it without a promise.
+
+**Not verified:** play time; the feel of the prices (they were set so that what each bench says in its room is true at its starting opinion, and checked on one ordinary route); the effect on the election of kept roads (infrastructure +2 in one state), which was not measured.
+
+## How it feels now (3 December)
+
+In her second year Lara hears what each party wants and refuses, from the leaders themselves if she asks them in, writes the constitution clause by clause and calls the vote. A party's refusal is no longer final. Each party weighs the clause it hates against what it thinks of her, how close her politics are to its own, and how much of the rest of the text is what it asked for. A president who has treated a party well, or who promises it something outside the text and puts its other clauses in, can get it to vote a text it spoke against, though part of that bench stays home. The screen that shows the count says in a sentence why each party stands where it does. Promises come due before the final budget and cost more if she was already in debt. Still weak: one vote per state appears only after a stall, and the prices of the red lines were set by reasoning and one played route, not by a wide measurement.

@@ -13,6 +13,7 @@ import { recordPalaceAttempt, securityTurn } from './security';
 import { finishChapterFive, prepareChapterFive } from './chapter-five';
 import { finishChapterSixEncounter, prepareChapterSixTurn } from './chapter-six';
 import { finishRecordEncounter, prepareRecordTurn } from './record';
+import { benchesStep } from './benches';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -39,6 +40,8 @@ export function prepareStoryTurn(state: GameState): void {
   // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)
   prepareChapterFive(state);
   prepareChapterSixTurn(state);
+  // side-demands of the benches: a list left unanswered was just counted as broken (chapter-six.ts)
+  benchesStep(state);
   // the Capital Party's platform, earned in office: a district settlement its members can cite (the private list or
   // the published one), the state revenue rule and the veto on separable lines
   if (state.chapter === 8 && state.turn === 1 && (flags.term_districts === 'private' || flags.term_districts === 'public') &&
@@ -235,6 +238,8 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   finishChapterFourEncounter(state, id);
   finishChapterFive(state, id);
   finishChapterSixEncounter(state, id);
+  // side-demands accepted in the benches' rooms become debts; an answered list settles each of them (benches.ts)
+  benchesStep(state);
   if (id === 'region-tekoku-library' && (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_due = state.turnIndex + 1;
   }

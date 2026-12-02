@@ -278,7 +278,9 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
                   'data-tip': `${d.label}: ${d.id === 'high' && !Object.keys(d.cost).length ? 'a ministry promised' : costText(d.cost)}${d.flags?.opp_ministry_promised ? ' and a ministry promised' : ''}`,
                   onclick: () => { if (on) delete deals[row.party]; else deals[row.party] = d.id; render(); },
                 }, d.label);
-              }))));
+              })),
+            // why the bench stands there, in words (src/game/politics.ts benchWhy): constitutional texts only
+            ...(row.why ? [h('div', { class: 'vote-why' }, row.why)] : [])));
       }
       outlook.textContent = p.outlook;
       const cost = dealsCost(bill, deals, state);

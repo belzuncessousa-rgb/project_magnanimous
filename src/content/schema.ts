@@ -630,6 +630,9 @@ export interface BillClauseAlternative {
   positions: Record<string, number>;
   /** per bench: a red line, with the reason the vote screen prints ("the seat change"). No deal moves that bench. */
   red: Record<string, string>;
+  /** per bench: the price of that red line (`{ red, price }` in content/bills.json; default 1). The bench's goodwill
+   *  must reach it for the bench to vote the text anyway (src/game/politics.ts AGREEABILITY). */
+  redPrice?: Record<string, number>;
 }
 
 /** A clause area of a constitutional text: the draft flag that files it and its alternatives. */
@@ -756,11 +759,15 @@ export function normalizeBills(raw: unknown, warn: (m: string) => void): Bill[] 
             const o = isObj(av) ? av : {};
             const deltas: Record<string, number> = {};
             const reds: Record<string, string> = {};
+            const prices: Record<string, number> = {};
             const ps = pick(o, 'positions');
             if (isObj(ps)) {
               for (const [party, pv] of Object.entries(ps)) {
                 if (typeof pv === 'number') deltas[normId(party)] = pv;
-                else if (isObj(pv) && typeof pick(pv, 'red') === 'string') reds[normId(party)] = String(pick(pv, 'red'));
+                else if (isObj(pv) && typeof pick(pv, 'red') === 'string') {
+                  reds[normId(party)] = String(pick(pv, 'red'));
+                  if (typeof pick(pv, 'price') === 'number') prices[normId(party)] = Number(pick(pv, 'price'));
+                }
                 else warn(`bill ${id}: clause ${area}.${alt}: cannot read the position of ${party}`);
               }
             }
@@ -768,7 +775,7 @@ export function normalizeBills(raw: unknown, warn: (m: string) => void): Bill[] 
             alternatives.push({
               id: alt, label: s(o, 'label') ?? alt,
               value: typeof value === 'boolean' || typeof value === 'string' ? value : alt,
-              positions: deltas, red: reds,
+              positions: deltas, red: reds, ...(Object.keys(prices).length ? { redPrice: prices } : {}),
             });
           }
         }

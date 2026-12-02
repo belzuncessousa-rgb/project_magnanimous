@@ -113,9 +113,10 @@ describe('Constitutional package: red lines', () => {
 
   it.each(RED_LINES)('%s: no deal moves the bench (%j, %s: "%s")', (_name, pkg, party, reason) => {
     const state = withPackage(fresh(), pkg);
-    // rich enough to pay for anything, and as friendly as a bench can be: the line still holds
+    // rich enough to pay for anything: the line still holds at the opinion the bench starts with. (Until 3 December
+    // 2026 this also set the bench's opinion to +10. A red line is a price since then, and a bench that thinks that
+    // well of her pays it: tests/routes/benches-rooms.test.ts.)
     state.resources.IPI = 20; state.resources.PT = 20; state.resources.FC = 500;
-    state.actors[party]!.loyalty = 10;
     redLineHolds(pec, state, party, reason);
   });
 
@@ -169,8 +170,9 @@ describe("Lessa's motion is the schedule by GDP", () => {
     '%o: the red line of %s holds ("%s")', (bill, party, reason) => {
       const s: GameState = JSON.parse(JSON.stringify(state));
       s.flags.lessa_floor_position = 'support';
+      // at the opinion the route gave the bench: money and favours do not buy the line (opinion can, since the
+      // agreeability rules of 3 December 2026)
       s.resources.IPI = 20; s.resources.PT = 20; s.resources.FC = 500;
-      s.actors[party]!.loyalty = 10;
       redLineHolds(bill, s, party, reason);
     });
 
@@ -854,7 +856,9 @@ describe('The second reading (5.2, hosted in term-lessa-return)', () => {
     expect(carried!.cost).toBeGreaterThan(0);
     console.log(`one vote per state at the second reading: ${carried!.yes} yes with ${JSON.stringify(carried!.deals)} (IPI ${carried!.price.IPI}, PT ${carried!.price.PT}); Lara holds IPI ${open.resources.IPI}, PT ${open.resources.PT}`);
 
-    const won = runRoute({ ...afterImpasse, until: 5.3, picks: { ...picks, 'term-lessa-return': [...COUNT_TEXT] }, deals: { term_pec: carried!.deals }, hear: /Lucas Belzens|Vando Trembolo|Livia Harvan: (Tekoku is Solano|One vote for each state)/ });
+    // the deals are struck at the second reading only: a bench bought at the failed sitting of 4.1 would be owed
+    // here and ask more (Livia's rule), and the cheapest set was measured on a state that owes nothing from 4.1
+    const won = runRoute({ ...afterImpasse, until: 5.3, picks: { ...picks, 'term-lessa-return': [...COUNT_TEXT] }, deals: { term_pec: carried!.deals }, dealsFrom: 5.2, hear: /Lucas Belzens|Vando Trembolo|Livia Harvan: (Tekoku is Solano|One vote for each state)/ });
     const flags = won.game.state.flags;
     expect(flags['vote.term_pec']).toBe('passed');
     expect(Number(flags['vote.term_pec.margin']) + 50).toBe(carried!.yes);

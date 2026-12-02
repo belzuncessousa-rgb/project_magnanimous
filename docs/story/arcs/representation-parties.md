@@ -446,6 +446,28 @@ Lessa's chain is: 1.2 → 4.1 → impasse → 5.1 commencement (clerk) → 5.2 s
 Satisfied with the listed fixes. The seat arithmetic, red lines, second reading and count now tell one consistent story.
 
 
-## How it feels now (2 December)
+## The benches in person (3 December, after the author's note on rooms and agreeability)
 
-Senator Lessa brings the representation question in the first month, asking for Senate seats by wealth. It returns in the second year at one long meeting where Mertens, Livia, Lessa, Lucas and Vando say what each party wants and will not sign; underneath, every bench reads the text clause by clause, and some lines no favour moves. Whatever Lara bought is collected before the final budget and remembered at the nomination. She can give Ibicuí its seats and face the poorer states' revolt, keep the old Senate and sit through a blocked season, or, after that crisis, give each state one presidential vote, which can quietly hand Solano the election. Still weak: most parties speak through Mertens's notes rather than in rooms of their own.
+Built: `party-benches-rooms` "The Benches in Person", 4.1, hosted by the bench round (`follows: p2-reform-push`, no stop of its own) and played before the drafting table. Mertens conducts. Seven optional rooms, leader and bench leader in each: Odel and Mantel Harvan; Lucas Belzens and Vando Trembolo; Edvar Solano and Henrick Daur (Daur alone after a refusal at 3.2); Pastors Baal and Muul; Roan Telves and Maria Curite; Ziara Keln and Amber Babau; Pelan Avros for the Movement while he leads the bench. Mantel, Babau and Curite speak for the first time. This replaces the planned `party-benches-late` for the "meet everyone" purpose; the stock-take of 7.1 stays in `term-record-review`.
+
+| Bench | Will not sign | Would sign it anyway with (at the opinion it starts with) | Asks outside the text |
+|---|---|---|---|
+| Order and Progress | any seat change; the presidential count | one promise and senators' immunity in the text (no veto on separable lines, no selection rule); or, with no promise, every clause it likes | a ministry in the next cabinet; or the works list in its order |
+| Capital Party | one vote per state | one promise, retention and one more of its clauses | the federal road to Tapira's farm districts |
+| National Front | seats by population | both requests (it starts hostile), retention and state services | the border road in Tekoku; a public statement that no state ranks behind another |
+| Civic Alliance | immunity for senators and President together | one promise, the selection rule, temporary orders ended and the veto on separable lines | the audit office posts by competition |
+| Communist Vanguard | seats by GDP | one promise, equalization and temporary orders ended; or both requests and equalization | a housing line in Social Programmes; a seat for Babau on the wage council |
+| Faith and Family | nothing | (no red line) | the family centres as a line in Social Programmes |
+| Popular Movement | nothing | (no red line) | its districts first on the works list |
+
+Collisions (one of each pair): the road (Front / Capital Party), the Social Programmes line (Vanguard housing / family centres), the works list (OPP / Movement), how offices are filled (OPP ministry / Alliance audit posts). Mertens carries three promises at most. Each promise costs something on the day (influence, money or time) and goes on the list of 6.2.
+
+How a promise counts: it raises that party's opinion of Lara for good (six points; four for a second promise to the same bench; three to a bench already owed from the budget). The vote reads the opinion, not the promise. Kept at 6.2, the road is infrastructure in that state, the line is living conditions, the council seat is the unions' opinion. Broken, the party's opinion falls for good by eight, its home state's approval rests lower, and every later favour from that bench costs more. Mertens names each at the record review (7.1); a resident names the road at the Tekoku and Tapira stops (8.2).
+
+Changed in existing scenes: `p2-reform-push` (Mertens and Livia no longer say "never" of a red line), `term-pec-draft` (the red-line lines play only for a bench she did not receive), `term-pec-vote` (Livia on promises), `party-coalition-calendar`, `term-record-review`, `term-campaign-tekoku`, `term-campaign-tapira` (conditional lines). `term-record-review` was not shortened: its read-out is the stock-take of 7.1, a different subject from the positions of 4.1, and it gained one line per promise kept or broken.
+
+Not built: a room for the Movement after Avros falls (the bench has no named leader then); a reply from Lara in each room that moves nothing (left for the prose pass); the independents (no leader).
+
+## How it feels now (3 December)
+
+Senator Lessa brings the representation question in the first month, asking for Senate seats by wealth. It returns in the second year in the Vice President's office. First Mertens and Livia report; then, if Lara wants, the parties come in one at a time, leader and bench leader together, and each says what it wants in the text, the one clause it refuses, what would make it vote that clause anyway, and something it wants for itself. She can promise three things at most, and several parties want the same road or the same budget line. A promise makes that party think better of her, and that is what moves its vote; a party that already likes her needs less. Promises come due before the final budget. Kept, the road gets built. Broken, the party stays cold. Still weak: the rooms are skeletons, Lara mostly listens in them, and her own bench has no room once Avros is gone.
