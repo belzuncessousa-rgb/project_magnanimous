@@ -363,3 +363,7 @@ Mostly yes. Tuyú is in the room at the signature, Brandt answers at 7.2, Marco'
 That gives three projects. A fourth slot is the same mechanical step later.
 
 **Which combination first:** the mine with the railway, the two output projects, through fix 1.
+
+## How it feels now (2 December)
+
+Lara picks a project in Marne's model hall, walks its site with the people living there, names who will run it at the signature, and hears from Marne when the works go wrong; a wider second choice comes in the third year, and spare cash buys an extra order. Who runs it decides what it ships and what the Treasury keeps. Water whose keys stay with the villages gives Mognagna dignity and little growth; a mine forced past Ibira's councils, sold to a concession and shipped by rail grows the country fastest and loses the river towns; building nothing leaves Marne handing the next team drawings. The hub, water and river still feel lighter than the first three.

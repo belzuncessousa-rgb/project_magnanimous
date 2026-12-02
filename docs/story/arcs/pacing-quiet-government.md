@@ -383,3 +383,7 @@ I measured commit cd6f6fa with the harness on the quiet, market and state routes
 1. **Fold chapter 5's notices into the sittings that already hold those people** (as in point 1). This ties debt, project and reform together instead of adding stops.
 2. **One visit per region per chapter from 5 to 7**, so each region's story is read in one place.
 3. **Make the warnings honest.** Either have the Front's crisis fire for a president who never met Solano, or tell the author the rule needs more than that. Then let a government that ignores everything get exactly one more crisis in chapters 5–7, from the meter nearest its threshold. Let the 7.1 `term-record-review` name the meters that came close ("the vigils grew") and who noticed, so the warnings feed the campaign.
+
+## How it feels now (2 December)
+
+The opening month is crowded with ministers. The busiest stretch runs from the first results to the tax reform, each stop a different person in a different place. From the final allocation on, each turn holds a few visits where earlier choices come back, and follow-up talks happen inside the meeting they belong to. Underneath, at most one crisis arrives per turn, after map notes have warned of it. An attentive quiet government lives a calm term ending in results and family. One that ignores everything meets a crisis nearly every turn, from the port strike to the Senate's delegation. A busy government gets more stops and seldom worse than a strike. Still weak: a quiet player's warnings often lead nowhere, and the last year can feel like waiting.

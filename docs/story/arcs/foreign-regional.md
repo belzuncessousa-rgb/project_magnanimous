@@ -393,3 +393,7 @@ This is accepted, provided three things stay true:
 | `vassel_member` | −1 |
 
 **5. Verdict:** satisfied with the listed fixes.
+
+## How it feels now (2 December)
+
+Abroad, the player lives through a handful of meetings with Celeste Aroun: Arguedas's dinner and his commission, the Archduke's cold letters, Veldmoor's academy in Tekoku, a Tarev envoy on the river, and in the last year one sitting on Arenza's charter and one on who joins; underneath, each answer shifts how close a neighbour stands. A president who takes Arguedas at his word and pays Tapira's price can end with Arenza and Vassel at one table. One who stays polite and signs little ends quietly alone but safe. One who rebukes Mondrath in public meets frigates in the Strait and, if she refuses to back down, a war that ends the term. Still weak: Arenza's election is a coin toss nothing Lara does can sway.

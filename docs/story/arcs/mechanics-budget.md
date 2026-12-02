@@ -420,3 +420,7 @@ Rule for all steps: change engine and harness together, so route tests never mea
 - **The bench list at 8.0:** the one figure I would change (fix 1).
 
 **The Fund's ceiling** is coherent: borrowed money pays for raised totals, not expanded ones, and bonds, easier terms or a paydown at 7.1 lift it.
+
+## How it feels now (2 December)
+
+The budget is three sittings with Fontes and one afternoon in the Senate. Lara bargains for room, signs department totals in the green case, then tells each minister what to start. She returns at mid-term to decide how to owe and what to add, and again before the final case, after the benches present their bill. Underneath, the Senate's vote sets what she may spend each turn and cash pays for every start. A president who bargains funds clinics and schools, pays the benches and leaves a reserve. A hard-liner gets less room and must starve one ministry to feed another. One who cuts taxes or borrows freely lives on overdue bills that Fontes names, until a creditor calls. Still weak: a quiet president ends with money nobody asks for.

@@ -403,3 +403,7 @@ Keep it, and give it a cost:
 **Does the technology line end in something visible?**
 
 Yes. The hub intake reaches the campaign and the epilogue. Strawberry's fate reaches the address, campaign and epilogue, and the Canopy carries the drain signal and the hub. The academy is the exception: after Veldmoor's 7.3 answer it has no closing line of its own.
+
+## How it feels now (2 December)
+
+Kaval walks Lara into a physics class half bound for abroad. Then she asks for the budget, and Martin Works asks for protection from foreign phones. Graduates leave quietly while nobody invests in them. If Lara funds research and finds a partner, a hub opens in Tekoku and its first class crowds the cloister. That student comes back to it. If she cuts schooling or opens the market, Works sits down to say Strawberry's designers are leaving, and she pays to keep them or lets them go. Kaval may leave over her budget or the curriculum. The weak point is that the schools in the poor south show their worth only as a teacher's line, never as a scene of their own.

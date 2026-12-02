@@ -370,3 +370,7 @@ Until then Avros holds the receipt. Burying it then has a believable price that 
   - Quiet amendments, deals, buying the impasse and the Avros bargain lead, with the department, to the bench case → resignation (`avros.test.ts`) or removal (corruption ≥ 4, or ≥ 3 with a published story).
   - Without the department they lead only to the election (scandal by exposure).
 - The two roads add together in `corruptionUnits`, so they are not exclusive.
+
+## How it feels now (2 December)
+
+Corruption lives in meetings with Pelan Avros, Salgado and Amanda: a sealed envelope, the bench's district money, who builds the works, then a private envelope from Avros offering her a share. Underneath, what she arranges stays harmless until someone holds the paper. A president who opens the envelope and funds Salgado sees Avros charged, loses his bench and pays at the nomination. One who keeps Avros close and takes his money stays safe while he stands, but if his network breaks, the Ledger prints it and the hearing can remove her or let her resign and leave rich. One who trades favours only for votes usually just faces the election. Still weak: without Salgado's department, political arrangements stay invisible until the count.

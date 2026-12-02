@@ -532,3 +532,7 @@ All three tie existing flags together; none is a new system.
 3. **Make the Strait war earned through diplomacy.**
    - Make mediation succeed when the neighbours stand with Kunasai (`arenza_charter_in_force`, `vassel_member`, or `relation.vassel >= 2`), not by default. Neglecting the neighbours then becomes the ordinary road to war.
    - Assert `term_ending == 'war'` on the deliberate route in `tests/routes/endings.test.ts`.
+
+## How it feels now (2 December)
+
+The term ends at the ballot, by Lara's own hand, or cut short. She seeks a party's nomination, campaigns state by state, gives an address built from her record and waits for a count Livia has read to her; underneath, each state weighs its living conditions and her politics. A government that delivered is reelected and opens a new diary; one that cut and drifted loses to Lucas, to Solano or, on the Capital Party ticket, to her own former party. Earlier, after a warning, the Senate can remove her, its delegation can ask her to resign, the barracks can move, an assassin can succeed, or the Strait can go to war. The epilogue still reads as a ledger of single sentences rather than a last afternoon.

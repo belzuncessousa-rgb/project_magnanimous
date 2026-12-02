@@ -306,3 +306,7 @@ The bargain and the berth should stay at 0, because the middle is a position. Th
 Its risk is the 5.3 withdrawal when a relation sours. Today the path exists in the scenes but the engine reads it as isolation.
 
 **5.** Satisfied with the listed fixes.
+
+## How it feels now (2 December)
+
+The arc is a few meetings with one minister and three visitors. Fontes and the Fund's man set out the debt early. Pryce and Sadrah each come twice, first to offer, then to collect, and each second visit ends in one position: give in, trade, or refuse. Midway Fontes lays out every way to carry the debt, the chosen creditor returns in the last year, and the vote counts what was given away. One term ends owing Zharan, with a terminal leased at Katanaí; another as the Federation's partner, its officers on the river; a third trades with both, or refuses both and sells bonds to its own savers. Still weak: refusing the Federation costs a warning and a smaller income, but no exporter ever walks in.

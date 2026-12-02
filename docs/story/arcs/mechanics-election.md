@@ -984,3 +984,7 @@ it('state wins per region, start of term under VF, campaign under VF', async () 
   }
 });
 ```
+
+## How it feels now (2 December)
+
+The election fills the last chapter. At the delegates' answer Lara asks her party to stand her again, takes another party's invitation, or retires; Livia then names the states that are hers, close, or lost. She picks three campaign stops, answers a rival's charge at the forum, and hears the count explained state by state; underneath, each state weighs how well her course suits it and what her term changed there. A government that improved lives wins outright. A thin record leads the first round and loses the runoff when the other voters unite. A market president refused by her party runs beside Lucas against the Movement's candidate. A public hearing on her corruption sinks her. Still weak: a spending spree paid for with unpaid bills still wins.
