@@ -106,6 +106,10 @@ turn: 2
 
 ⚙️ What is done with the record itself. Either is an answer; neither moves an index. Read at the campaign and in the epilogue.
 
+⚙️ One line of invitation (3 December): the year's count at Sugar Bay (`party-faith-count`) is an optional stop of its own in this turn, and the Health minister says it exists. Spoken by the acting minister if Dara has left.
+
+> `[if: flag.first_budget_signed && !done.party-faith-count]` **Owin Dara:** "One more thing for your diary. Sugar Bay closes its count of the dry season this week, and both churches bring their books. Nobody expects you there. If you came, they would notice."
+
 1. **"Publish the record, with the gaps in it."** `[flag: late_service_public = true]`
    ↳ > **Owin Dara:** "Then people can find their own district on it."
 2. **"Check the unresolved cases first."** `[flag: late_service_followup = true]`

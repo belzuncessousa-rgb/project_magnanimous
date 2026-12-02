@@ -1,5 +1,5 @@
-// The year's count at Sugar Bay (`party-faith-count`, 7.2): the old church and the Tabernacle in one room, hosted by the
-// last service run. One scene, four rooms by how the president approached religion, and one hidden door.
+// The year's count at Sugar Bay (`party-faith-count`, 7.2): the old church and the Tabernacle in one room, an optional
+// stop of its own at Sugar Bay in the week of the last service run (3 December: no longer hosted inside that meeting). One scene, four rooms by how the president approached religion, and one hidden door.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { content, runRoute } from './harness';
@@ -9,23 +9,80 @@ import { faithAllied } from '../../src/game/record';
 type Flags = Record<string, string | number | boolean>;
 const ID = 'party-faith-count';
 const said = (played: Played, pattern: RegExp) => played.lines.some(line => pattern.test(line));
-const count = (flags: Flags, picks: RegExp[] = []) => {
+const count = (flags: Flags, picks: RegExp[] = [], more?: (game: ReturnType<typeof gameAt>) => void) => {
   const game = gameAt(7, 2, { first_budget_signed: true, ...flags });
   game.state.completedScenes.push('term-late-services');
+  more?.(game);
   return { game, played: play(game, ID, picks) };
 };
 const DOOR: Flags = { holy_visit: 'pastoral', church_donations_position: 'register', church_donations_scope: 'register', muul_bridge_possible: true };
 const ONE_HALL = /one hall, with both your names/i;
 
 describe('The year\'s count: one meeting for both churches', () => {
-  it('is part of the last service run: no stop of its own while that meeting is open, and it plays straight after it', () => {
+  it('is an optional stop of its own at Sugar Bay at 7.2, beside the last service run, which carries one line of invitation', () => {
     const game = gameAt(7, 2, { first_budget_signed: true });
     const scene = game.scene(ID)!;
-    expect(game.hostsOf(scene)).toEqual(['term-late-services']);
-    expect(game.availableScenes().map(s => s.id)).toContain('term-late-services');
-    expect(game.availableScenes().map(s => s.id)).not.toContain(ID);
-    play(game, 'term-late-services');
-    expect(game.followUp(['term-late-services'])?.id).toBe(ID);
+    expect(game.hostsOf(scene)).toEqual([]);
+    expect(scene.meta.location).toBe('sugar-bay');
+    expect(game.isRequired(scene)).toBe(false);
+    expect(game.availableScenes().map(s => s.id)).toEqual(expect.arrayContaining(['term-late-services', ID]));
+    const services = play(game, 'term-late-services');
+    expect(said(services, /Sugar Bay closes its count of the dry season/i)).toBe(true);
+    expect(game.followUp(['term-late-services'])).toBeUndefined();
+    // only in that turn, and the invitation is not repeated once the count has been attended
+    for (const [chapter, turn] of [[7, 1], [7, 3]]) expect(gameAt(chapter!, turn!, { first_budget_signed: true }).isAvailable(scene), `${chapter}.${turn}`).toBe(false);
+    const after = gameAt(7, 2, { first_budget_signed: true });
+    after.state.completedScenes.push(ID);
+    expect(said(play(after, 'term-late-services'), /Sugar Bay closes its count/i)).toBe(false);
+  });
+
+  it('when Owin Dara has left, the acting minister conducts and no line of narration names him', () => {
+    for (const flags of [{}, { pulpit_tour: true }, { holy_visit: 'state' }, { holy_visit: 'declined' }] as Flags[]) {
+      const { played } = count({ ...flags, dara_resigned: true });
+      expect(played.speakers).toContain('Acting Health Minister');
+      expect(played.speakers).not.toContain('Owin Dara');
+      expect(played.lines.filter(line => /Dara/.test(line)), JSON.stringify(flags)).toEqual([]);
+    }
+    // and the invitation in the service run is his successor's too
+    const game = gameAt(7, 2, { first_budget_signed: true, dara_resigned: true });
+    expect(play(game, 'term-late-services').lines.filter(line => /Sugar Bay closes/.test(line))[0]).toMatch(/^Acting Health Minister: /);
+  });
+
+  it('the quiet room does not pretend calm on the eve of the vigil: buses at the wall, and Muul says where the prayer is going', () => {
+    const meter = (value: number, fired = false) => (game: ReturnType<typeof gameAt>) => { game.state.crisis.faith_unrest = { meter: value, fired, signalled: true }; if (fired) game.state.flags.crisis_faith_unrest = true; };
+    const eve = count({}, [], meter(6.5)).played;
+    expect(said(eve, /buses drawn up along the cathedral wall/i)).toBe(true);
+    expect(said(eve, /to take it to the Federal Esplanade, under your windows/i)).toBe(true);
+    // further from it, only that the prayer has moved outside the municipal offices; far from it, nothing
+    const warned = count({}, [], meter(5)).played;
+    expect(said(warned, /meets outside the municipal offices now/i)).toBe(true);
+    expect(said(warned, /Federal Esplanade/i)).toBe(false);
+    expect(said(count({}, [], meter(3)).played, /municipal offices|Esplanade/i)).toBe(false);
+    // a vigil that already happened is told as it was answered, never as something still to come
+    const ran = count({ vigil_response: 'run' }, [], meter(7.6, true)).played;
+    expect(said(ran, /vigil is still on the Esplanade/i)).toBe(true);
+    expect(said(ran, /hired those buses/i)).toBe(false);
+    // a president who met Faith and Family, whatever she answered, is not in the meter's neglect: no buses
+    const met = count({ fff_negotiating_relationship: true }, [], game => { meter(6.5)(game); game.state.completedScenes.push('party-fff-centre'); }).played;
+    expect(said(met, /buses|Esplanade/i)).toBe(false);
+  });
+
+  it('nobody claims a vote the game never held, and "you told each of us no" is said only to a president who did', () => {
+    const pulpit = count({ fff_deal: 'donations', church_donations_position: 'withdrawn' }).played;
+    expect(said(pulpit, /voted as it promised/i)).toBe(false);
+    expect(said(pulpit, /owes you its votes/i)).toBe(true);
+    // received Muul alone on the night of the vigil: a bargain with Faith and Family's bench, not a refusal
+    const vigil = count({ vigil_response: 'muul', muul_bridge: true, fff_baal_hostile: true }).played;
+    expect(vigil.beats).toEqual(['law-decide']);
+    expect(said(vigil, /told each of us no/i)).toBe(false);
+    expect(said(vigil, /you received Pastor Muul and gave his bench your word/i)).toBe(true);
+    // only a break with Baal at his studio: neither sentence
+    const quarrel = count({ pulpit_tour: true, fff_baal_hostile: true }).played;
+    expect(said(quarrel, /told each of us no|received Pastor Muul/i)).toBe(false);
+    expect(said(quarrel, /You and I have quarrelled/i)).toBe(true);
+    // exactly one ask is spoken in every case
+    for (const p of [vigil, quarrel, count({ holy_visit: 'declined' }).played, count({ church_donations_position: 'register' }).played])
+      expect(p.lines.filter(line => /we ask together|ask together\.|We ask one thing, together/i.test(line))).toHaveLength(1);
   });
 
   it.each([
@@ -129,13 +186,13 @@ describe('The year\'s count: one meeting for both churches', () => {
 });
 
 describe('The year\'s count: reached on whole terms', () => {
-  it('a president who answered nothing sits in the quiet room, inside the last service run', () => {
+  it('a president who answered nothing sits in the quiet room, at a stop of its own in the turn of the last service run', () => {
     const { steps, warnings } = runRoute({ until: 7.2, skip: [/^party-(communion|fff|tabernacle)/, 'p2-celia'], hear: /forgive us, we began|told them you would come/i });
     expect(warnings).toEqual([]);
     const step = steps.find(s => s.scene === ID)!;
     expect(step).toBeDefined();
     expect(step.at).toBe('7.2');
-    expect(step.after).toBe('term-late-services');
+    expect(step.after).toBeUndefined();
     expect(step.heard.join()).toMatch(/forgive us, we began/i);
   }, 120_000);
 
