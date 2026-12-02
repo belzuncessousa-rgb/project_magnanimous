@@ -663,7 +663,23 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_price == 'signed' && flag.marco_bond != 'broken']` In the kitchen in Vila Tamarin, Marco Prestes has pinned the return beside the sheet you signed.
 
+⚙️ Engineered crisis 1, the variant of the Vanguard's ending (docs/story/arcs/_ENGINEERED-CRISES.md; author, 2 December 2026: "a very rewarding ... end and arc for the player, if it managed to do that"). Only when the orders of 7.1 were signed again at 7.3 (`orders_status == 'renewed'`) and she then won on the Vanguard's ticket. What it must convey: this president reached the Vanguard's ending by a road the Vanguard never planned, through the Fund's own sale list, and the vote was taken with the orders still in force, so the country ratified what the Senate was never asked. It should feel like a discovery. The two lines replace nothing: the block's other lines still play.
+
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.orders_status == 'renewed']` The companies you sold were public again on the day of the vote, under orders the Senate was never asked to pass. The people who voted knew both halves of that. The return is the only ratification the orders have had.
+
+> `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.orders_status == 'renewed']` **Ziara Keln:** "I have read every plan my party wrote for taking this country. None of them begins with a president selling the port to the Fund's list. I will have to add a chapter."
+
 `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected']` Power moved in Kunasai this year, and it moved by a vote. What it becomes is the next four years' question.
+
+⚙️ Engineered crisis 1, every other ending (one line by `orders_status`, whatever the ending and the ticket): what became of the orders. Renewed and not ratified by a win on the Vanguard's ticket: they are still in force and belong to whoever holds the office next. Struck: the Senate gave the companies back. A term that ended before the ninetieth day (a coup, a delegation) has its own line. Then Amanda's page, when she is still here.
+
+`[if: flag.orders_status == 'renewed' && !(flag.candidate == 'cv' && flag.term_ending == 'reelected')]` The orders are still in force on the day the term ends. Whoever sits at this desk next has the companies, the former owners' lawyers and a Senate that was never asked.
+
+`[if: flag.emergency_orders == 'signed' && !flag.orders_status]` The orders had not reached their ninetieth day when the term ended. Nobody has yet said what becomes of the companies.
+
+`[if: flag.orders_status == 'struck']` The Senate struck the orders. The companies went back to the people who had bought them, and the suppliers kept what the companies' accounts had paid.
+
+`[if: flag.emergency_orders == 'signed' && flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` One page of Amanda's notebook has only an hour of the night at the top, and under it the names of the people who were in the room.
 
 ⚙️ The kind of country she leaves (endings review round 2, T30): one closing line by `record.country` (engine, src/game/record.ts `countryCourse`; the same word is written to `legacy.course`). It names the country, never her motives. `balance` is the default and is not a failure: the median government is a path worth playing (author). The `vanguard` value has its own block above.
 

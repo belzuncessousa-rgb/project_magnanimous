@@ -6,7 +6,7 @@ location: katanai
 token: strike
 required: false
 scheduled: true
-when: "flag.labor_compact || flag.port_settlement == 'compact' || flag.tax_reformed == 2 || flag.export_agreement || flag.private_coinvestment || flag.port_concession_extension || flag.control.port_authority == 'private' || flag.control.project1 == 'private' || flag.control.project2 == 'private'"
+when: "flag.labor_compact || flag.port_settlement == 'compact' || flag.tax_reformed == 2 || flag.export_agreement || flag.private_coinvestment || flag.port_concession_extension || flag.control.port_authority == 'private' || flag.control.project1 == 'private' || flag.control.project2 == 'private' || flag.emergency_orders == 'signed'"
 background: port-office
 portraits: [brandt, salgado, sena]
 chapter: 7
@@ -21,6 +21,12 @@ turn: 2
 The inspectorate's office in Katanaí looks onto the container yard. Lucia Brandt is already there, standing, with her coat on.
 
 > **Lucia Brandt:** "Madam President. I was told this would take half an hour."
+
+⚙️ Engineered crisis 1 (docs/story/arcs/_ENGINEERED-CRISES.md): the business answer to the orders of 7.1 (`emergency_orders`, `orders.port`; the scene's gate admits them). Brandt's members bought neither company, but they sign contracts with the state. One line, two when the port itself was taken.
+
+> `[if: flag.emergency_orders == 'signed']` **Lucia Brandt:** "Before the agenda. My members have asked me what a signature on a sale is worth in this country now. I had no answer for them."
+
+> `[if: flag.emergency_orders == 'signed' && flag.orders.port]` **Lucia Brandt:** "There are men at the port gate this morning who are neither police nor the authority's staff. The ships are loading. My members would still like to know who they are."
 
 > `[if: flag.minimum_wage == 'raised']` **Lucia Brandt:** "Before the agenda. The wage decree. My members read it in the newspaper. They will pay it, and they will remember how they learned of it."
 

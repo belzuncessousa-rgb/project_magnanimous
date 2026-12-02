@@ -2475,6 +2475,19 @@
  "term-election/opening/0": [
   "\"Wait for the return.\""
  ],
+ "term-emergency-orders/orders/0": [
+  "\"The Katanaí port authority. Public administration, from tonight.\"",
+  "\"The development bank. The same order.\"",
+  "\"The power utility as well.\"",
+  "\"That is the order. Renata, have it printed tonight.\"",
+  "\"No. I wanted to hear it said aloud. Thank you all for coming.\""
+ ],
+ "term-emergency-orders/signed/0": [
+  "Send the Fund's head of mission home"
+ ],
+ "term-emergency-orders/withdrawn/0": [
+  "Send the Fund's head of mission home"
+ ],
  "term-epilogue/amanda/0": [
   "\"Yes. Pick somewhere.\"",
   "\"I can't Thursday. What about next week?\"",
@@ -3039,6 +3052,16 @@
   "\"Not that name for Defense. Ask your conference for another.\"",
   "\"Not that name for Intelligence. Ask your conference for another.\""
  ],
+ "term-orders-ninety/answer/0": [
+  "\"Sign them again. They run until the country has voted.\"",
+  "\"Send them to the chamber. If they fall there, they fall by a vote.\""
+ ],
+ "term-orders-ninety/renewed/0": [
+  "Close the file"
+ ],
+ "term-orders-ninety/struck/0": [
+  "Close the file"
+ ],
  "term-other-lectern/opening/0": [
   "\"Send them the paragraph I already gave. Nothing new.\"",
   "\"He has the fact wrong. Send the page that shows it.\"",
@@ -3352,7 +3375,8 @@
   "\"Not this year. Tell him why.\"",
   "\"The Katanaí port authority.\"",
   "\"The national power utility.\"",
-  "\"The development bank.\""
+  "\"The development bank.\"",
+  "\"Not this year. And ask him to wait. I want Renata Salgado here, with the statute book.\""
  ],
  "term-treasury-late/kept/0": [
   "\"Leave a reserve for the next government.\"",
