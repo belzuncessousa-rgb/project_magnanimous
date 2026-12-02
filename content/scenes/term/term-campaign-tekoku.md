@@ -40,7 +40,9 @@ The chair at the chamber of commerce lets the people from the university put the
 
 > `[if: flag.tekoku_intake == 'front']` **Resident:** "The Front's people filled in my father's form at the registry, at the table you let them bring inside. He got his pension card. He thanks them for it, and he says you were polite."
 
-> `[if: flag.solano_restraint]` **Municipal official:** "The Front held its rally last week. The speakers were local. The ones who usually come from the capital did not."
+⚙️ `solano_restraint` is promised in the green room of the forum in this same turn (`term-forum`), so the line shows only when the forum came first and must not report the promise as already kept last week (nationalism specialist, 3 December): the bill for a rally still to come has changed.
+
+> `[if: flag.solano_restraint]` **Municipal official:** "The Front has changed the bill for its rally here on Saturday. The speakers are local now. The ones who usually come from the capital have been taken off it."
 
 > `[if: flag.constitution.finance == 'retention']` **Municipal official:** "The state keeps more of what it raises now. People here noticed. They would like to know that it stays so."
 

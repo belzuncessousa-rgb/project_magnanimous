@@ -2,6 +2,7 @@
 // lived"): the registry queue of Atiaiaba (`term-tekoku`, 5.2) and the first morning of the school term in the sertão
 // (`institution-school-term`, 5.2). Same stops, same decisions; who is in the room depends on the route.
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { content } from './harness';
 import { gameAt, play, type Played } from './round2-labour-projects.test';
 
@@ -15,7 +16,9 @@ describe('The queue in Tekoku, lived', () => {
       expect(said(withFront, /this is a service/i), channel).toBe(true);
       expect(withFront.offered.some(l => INSIDE.test(l)), channel).toBe(true);
     }
-    for (const channel of ['refused', 'declined']) {
+    // `declined` is written only from 6.3 (the syllabus withdrawn), so the room of 5.2 reads `refused` alone
+    expect(readFileSync('content/scenes/term/term-tekoku.md', 'utf8')).not.toMatch(/\[if:[^\]]*declined/);
+    for (const channel of ['refused']) {
       const against = play(gameAt(5, 2, { nf_channel: channel }), 'term-tekoku');
       expect(said(against, /this is the state/i), channel).toBe(true);
       expect(said(against, /rather not say who/i), channel).toBe(true);
@@ -29,12 +32,13 @@ describe('The queue in Tekoku, lived', () => {
     expect(unmet.speakers).toContain('Man in the queue');
   });
 
-  it('asking the Front\'s table inside moves the queue for nothing and gives the Front the credit; it is read twice', () => {
+  it('asking the Front\'s table inside moves the queue for nothing and does not raise the Front\'s popularity; it is read twice', () => {
     const game = gameAt(5, 2, { nf_channel: 'tekoku' });
     const fc = game.state.resources.FC, col = game.state.regions.tekoku!.col;
     play(game, 'term-tekoku', [INSIDE]);
     expect(game.state.flags.tekoku_intake).toBe('front');
-    expect(game.state.flags['popularity.nf']).toBe(1);
+    // the author's rule: only an open refusal raises the National Front's popularity; working with it does not
+    expect(game.state.flags['popularity.nf']).toBeUndefined();
     expect(game.state.resources.FC).toBe(fc);
     expect(game.state.regions.tekoku!.col).toBeGreaterThan(col);
     const news = (id: string) => content.news.find(n => n.id === id)!;
@@ -43,6 +47,13 @@ describe('The queue in Tekoku, lived', () => {
     expect(JSON.stringify(content.chapters.find(c => c.id === 5)!.turns[1])).toContain('n52-clarion-queue-front');
     expect(said(play(gameAt(8, 2, { campaign_active: true, tekoku_intake: 'front' }), 'term-campaign-tekoku'), /table you let them bring inside/i)).toBe(true);
     expect(said(play(gameAt(8, 2, { campaign_active: true, tekoku_intake: true }), 'term-campaign-tekoku'), /bring inside/i)).toBe(false);
+    // the rally can be no later than the end of 5.1, eleven weeks before this Tuesday: "this winter", not "last month"
+    const rally = play(gameAt(5, 2, { crisis_nf_mobilization: true, nf_rally_response: 'ignored' }), 'term-tekoku');
+    expect(said(rally, /in the cathedral square this winter/i)).toBe(true);
+    // the Front's restraint is promised at the forum of the same turn: the Tekoku stop reports a changed bill, not a past rally
+    const stop = play(gameAt(8, 2, { campaign_active: true, solano_restraint: true }), 'term-campaign-tekoku');
+    expect(said(stop, /changed the bill for its rally here on Saturday/i)).toBe(true);
+    expect(said(stop, /held its rally last week/i)).toBe(false);
     // the two older answers are unchanged
     const staffed = gameAt(5, 2);
     play(staffed, 'term-tekoku', [/keep the offices open/i]);
