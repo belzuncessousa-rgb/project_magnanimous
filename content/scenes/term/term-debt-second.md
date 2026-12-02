@@ -68,11 +68,13 @@ He moves the thin folder to your side of the desk.
 
 > `[if: flag.pryce_bargain]` **Alexander Fontes:** "They renew without a list, and a little cheaper on the share they renew. The Federation's director spoke for us, as Ambassador Pryce said he would."
 
-> **Alexander Fontes:** "They will also lend a little more, if you want cash for the second project."
+> `[if: !fiscal.lenders_closed]` **Alexander Fontes:** "They will also lend a little more, if you want cash for the second project. Every hundred we add takes more of our receipts in interest, and they stop at a limit of their own."
+
+> `[if: fiscal.lenders_closed]` **Alexander Fontes:** "They will not lend more. The interest already takes too much of what we collect for their board to add to it."
 
 1. **"Renew it, without new money."** `[flag: debt_second = rollover]` `[federation relation +1]` `→ close` `[if: flag.fund_conditions && !flag.pryce_bargain && !flag.fund_terms_eased]` `[unions opinion -1]` `[cv opinion -1]` `[business opinion +1]` `[-1 ECON]`
    ↳ > **Alexander Fontes:** "I'll sign the renewal. Their mission comes back in the last year to see what we did with it."
-2. **"Renew it, and draw the new credit."** `[flag: debt_second = rollover]` `[flag: debt_policy = 2]` `[open: debt]` `[federation relation +1]` `→ close` `[if: !flag.pryce_bargain && !flag.fund_terms_eased]` `[flag: fund_conditions = true]` `[unions opinion -1]` `[cv opinion -1]` `[business opinion +1]` `[-1 ECON]`
+2. **"Renew it, and draw the new credit."** `[show if: !fiscal.lenders_closed]` `[flag: debt_second = rollover]` `[flag: debt_policy = 2]` `[open: debt]` `[federation relation +1]` `→ close` `[if: !flag.pryce_bargain && !flag.fund_terms_eased]` `[flag: fund_conditions = true]` `[unions opinion -1]` `[cv opinion -1]` `[business opinion +1]` `[-1 ECON]`
    ↳ > **Alexander Fontes:** "Cash now, a larger balance after. Their conditions run until it is repaid."
 3. **"Not this one."** `→ ways`
 

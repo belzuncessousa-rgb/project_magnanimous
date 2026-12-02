@@ -113,15 +113,18 @@ export const TUNING = {
      *  interest on everything it owes takes, at the terms its creditors signed. Inherited: 11 of every 100. Every
      *  consequence below is counted per point of that share above the inherited one (`stress`) or below it (`relief`). */
     meter: {
+      /** points either side of the inherited share inside which nothing is felt (trade and prices move it a little) */
+      tolerance: 0.25,
       /** an overdue bill weighs this many times a bill that is not yet due: lenders read arrears first */
       arrearsWeight: 2,
       /** added to the rate per turn for each point of stress (the risk premium), and the most it can add */
       premiumPerPoint: 0.002,
-      premiumCap: 0.02,
-      /** approval rest value in every state, per point of stress; per point of relief; the most relief can give */
-      approval: { stress: -1.5, relief: 0.6, reliefCap: 2 },
+      premiumCap: 0.008,
+      /** approval rest value in every state, per point of stress; per point of relief; the most relief can give; the
+       *  most stress can take (`stressCap`) */
+      approval: { stress: -1.5, relief: 0.4, reliefCap: 1, stressCap: 12 },
       /** stability rest value in every state (capital leaving, prices, closures), same three figures */
-      stability: { stress: -0.8, relief: 0.4, reliefCap: 1.5 },
+      stability: { stress: -0.8, relief: 0.3, reliefCap: 0.75, stressCap: 7 },
       /** the business sector's opinion rest value (confidence), same three figures; `stressCap` is the most it can lose */
       business: { stress: -0.8, relief: 0.3, reliefCap: 1, stressCap: 6 },
       /** private investment: % of output per turn, per point of stress (capital flight) or relief, each with its cap */
@@ -146,13 +149,16 @@ export const TUNING = {
   arrears: {
     /** late fees and penalty interest: the overdue balance grows by this share every turn it is not paid */
     penaltyRate: 0.04,
+    /** the ratio beyond which more overdue bills change nothing more in the states, the sectors and output: a whole
+     *  turn's receipts overdue is already the worst (the balance itself keeps growing, and so does the debt meter) */
+    ratioCap: 1,
     /** approval and stability rest values per unit of ratio, in each state, times the state's welfare sensitivity
      *  (where wages and services go unpaid) */
     approval: -12,
     stability: -10,
     /** a payment missed this turn (a one-off shock, per unit of the unpaid amount over a turn's receipts) */
-    missedApproval: -25,
-    missedStability: -20,
+    missedApproval: -12,
+    missedStability: -8,
     /** opinion rest value per unit of ratio: the unions (unpaid wages) and business (unpaid suppliers); and its floor */
     unions: -5,
     business: -2,
@@ -168,6 +174,9 @@ export const TUNING = {
   upkeep: {
     /** the department total that pays the whole upkeep */
     needTier: 'regular',
+    /** the wear is the unpaid share of the upkeep to this power: 3 makes the inherited totals (half unpaid) wear an
+     *  eighth as fast as a total cut to nothing */
+    steepness: 3,
     /** points lost per turn in every state at a fully unpaid upkeep: Planning keeps infrastructure, Education keeps
      *  schooling, Health keeps living conditions */
     stock: {
@@ -176,7 +185,7 @@ export const TUNING = {
       health: { index: 'col', perTurn: 0.25 },
     } as Record<string, { index: 'infrastructure' | 'education' | 'col'; perTurn: number }>,
     /** the services that keep order: each takes this much off the stability rest value of every state per turn at a
-     *  fully unpaid upkeep (the cut totals keep their own heavier terms in content/ministries.json) */
+     *  fully unpaid upkeep. A total cut to nothing is left to its own terms in content/ministries.json */
     order: { ministries: ['justice', 'defense', 'intelligence'] as string[], perTurn: 0.1 },
   },
 
@@ -194,7 +203,7 @@ export const TUNING = {
     /** growth: % of a state's own output per turn, per unit of the parameter, per unit of the state's output per
      *  person relative to the nation's (Tapira about +0.9, Ibira about -0.65). Left alone, rich states grow faster
      *  and poor states slower; equalization does the reverse */
-    growth: 0.2,
+    growth: 0.3,
     /** living conditions: points per bn a turn, per million people, that a state gains or loses in public money */
     colPerBnPerMillion: 200,
   },

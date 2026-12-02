@@ -21,8 +21,9 @@ export function upkeepShortfall(state: GameState, ministry: string): number {
   // before the first signature the inherited totals are in force
   const tier = String(state.flags['budget.' + ministry] ?? 'low');
   const paid = tiers[tier]?.fc_per_turn ?? 0;
-  // squared: half the upkeep unpaid wears a quarter as fast as none of it paid (repairs put off, then things closing)
-  return Math.max(0, Math.min(1, 1 - paid / need)) ** 2;
+  // steeply: half the upkeep unpaid (the inherited totals) wears an eighth as fast as none of it paid: repairs put
+  // off for a while, then things closing
+  return Math.max(0, Math.min(1, 1 - paid / need)) ** TUNING.upkeep.steepness;
 }
 
 /** Called at the start of every term turn. */
@@ -36,6 +37,8 @@ export function upkeepTurn(state: GameState): void {
     if (delta) applyEffect(state, { type: 'region', regions: 'all', index: rule.index, delta });
   }
   let order = 0;
-  for (const ministry of U.order.ministries) order += U.order.perTurn * upkeepShortfall(state, ministry);
+  // a security department cut to nothing is ruled by its own terms (content/ministries.json; author's ruling of
+  // 2 December 2026 on cutting them: mild penalties) and adds nothing here
+  for (const ministry of U.order.ministries) if (state.flags['budget.' + ministry] !== 'cut') order += U.order.perTurn * upkeepShortfall(state, ministry);
   if (order) applyEffect(state, { type: 'region', regions: 'all', index: 'stability', delta: -order, rv: true });
 }

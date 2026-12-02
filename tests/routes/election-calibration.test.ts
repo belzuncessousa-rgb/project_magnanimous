@@ -102,7 +102,11 @@ describe('Election calibration', () => {
 
 describe('The Capital Party ticket is earned by the record, not bought', () => {
   it('refused for her programme, without the platform and on an inherited budget, she loses to the Movement by more', () => {
-    const { route } = sample().find(row => row.family === 'cp' && /inherited, rail/.test(row.name))!;
+    // economy pass, December 2026: the family's inherited rows carry an unpaid tax cut and no longer reach the second
+    // round at all (unpaid bills, core/fiscal.ts). This comparison is about the ticket, so both runs pay for the cut
+    // with the smaller state and the port authority sold (institution-tax-notice, 4.3)
+    const row = sample().find(candidate => candidate.family === 'cp' && /inherited, rail/.test(candidate.name))!;
+    const route: typeof row.route = { ...row.route, picks: { ...row.route.picks, 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i, /sell the katana. port authority/i] } };
     const election = (picks: NonNullable<typeof route.picks>) => {
       const { game } = runRoute({ ...route, picks, until: 8.2 });
       expect(game.state.flags.candidate).toBe('cp');
@@ -118,10 +122,13 @@ describe('The Capital Party ticket is earned by the record, not bought', () => {
     for (const run of [earned, unearned]) {
       expect(run.flags.running_mate).toBe('lucas');
       expect(run.result.field).toHaveLength(3);
-      // the runoff is against the Movement's candidate (the middle slot), and a mediocre record loses it
+      // the runoff is against the Movement's candidate (the middle slot)
       expect([...run.result.qualifiers!].sort()).toEqual(['lara', 'lucas']);
-      expect(run.result.winner).toBe('lucas');
     }
+    // measured: the earned ticket wins that runoff narrowly (51.8%), the unearned one loses it (47.9%). Before the
+    // economy pass both lost: the same routes then carried the unpaid tax cut
+    expect(earned.result.winner).toBe('lara');
+    expect(unearned.result.winner).toBe('lucas');
     expect(unearned.result.laraShare).toBeLessThan(earned.result.laraShare - 0.02);
     expect(unearned.result.first.votes.lara).toBeLessThan(earned.result.first.votes.lara);
   }, 600000);

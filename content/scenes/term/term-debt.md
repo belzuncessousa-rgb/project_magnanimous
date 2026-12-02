@@ -29,6 +29,6 @@ turn: 3
 1. **"Keep the existing schedule."** `[flag: debt_policy = 3]`
    ↳ > **Alexander Fontes:** "I’ll leave the dates as they are."
 2. **"Direct some of the balance to principal."** `[flag: debt_policy = 1]` `[open: debt]`
-3. **"Draw on the Fund offer."** `[show if: done.p2-fund-mission && !flag.no_more_fund]` `[flag: debt_policy = 2]` `[open: debt]` `[if: !flag.fund_terms_eased]` `[flag: fund_conditions = true]`
+3. **"Draw on the Fund offer."** `[show if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed]` `[flag: debt_policy = 2]` `[open: debt]` `[if: !flag.fund_terms_eased]` `[flag: fund_conditions = true]`
    ↳ `[if: flag.fund_terms_eased]` > **Alexander Fontes:** "The board agreed to the longer schedule you asked Royce for, without new conditions. It also halved the amount."
    ↳ `[if: !flag.fund_terms_eased]` > **Alexander Fontes:** "It comes with the standard conditions. The Fund caps new spending while the loan runs, and it wants a list of state companies for sale. The list is due at the mid-term review.

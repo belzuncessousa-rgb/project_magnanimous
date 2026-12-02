@@ -4,6 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import { debtLines, federal, lineTable, measureLine, nonOperating, nonOperatingCut, quietKeeps, turnTable, unfunded, unfundedBorrowed, unfundedTaxCut, type FiscalLine } from './fiscal-lines';
 import { routes } from './economy-shape.test';
+import { governments } from './election-governments';
+import { sample } from './election-families';
 
 const show = (lines: FiscalLine[]) => {
   if (process.env.TRACE) console.log(lineTable(lines));
@@ -31,4 +33,10 @@ describe('Fiscal rules over a term', () => {
     if (process.env.TRACE) for (const l of lines) if (l.warnings.length) console.log(l.name, [...new Set(l.warnings)].join(' | '));
     expect(lines.length).toBeGreaterThan(0);
   }, 600000);
+
+  // measurement only (GOV=1 TRACE=1): the 25 governments and the election families under the fiscal rules
+  it.skipIf(!process.env.GOV)('the governments and the families, measured', () => {
+    const lines = [...governments().map(g => measureLine(g.kind + ' ' + g.name, g.route)), ...(process.env.GOV === '2' ? sample().map(f => measureLine(f.family + ': ' + f.name, f.route)) : [])];
+    console.log(lineTable(lines));
+  }, 1200000);
 });

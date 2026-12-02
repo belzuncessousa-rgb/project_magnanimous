@@ -63,6 +63,11 @@ export function sample(): { family: Family; name: string; route: Route }[] {
       out.push({ family: 'cvCuts', name: `CV, cuts, ${p}, ${d}`, route: { deals: { term_budget: deals }, budget: { first: { health: 'cut', planning: 'cut', education: 'cut' } }, picks: { ...cvBase, 'p1-great-project': [pre] } } });
     }
   // Capital Party candidacies: the invitation opens on the platform (private districts, revenue retention, line-item veto)
+  // economy pass, December 2026: a tax cut that is not paid for ends in unpaid bills and a debt crisis (core/fiscal.ts).
+  // The half of the family that funds clinics and schools also pays for its tax cut, with what the Capital Party itself
+  // asks for after the reform (institution-tax-notice, 4.3): a smaller state and the port authority sold. The half on
+  // the inherited budget carries the gap, and that is the mediocre record that loses
+  const paidFor = { 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i, /sell the katana. port authority/i] };
   const cpPlatform = {
     'p3-tax-reform': [/here's what we'll propose/i, tax.lower], 'term-budget-bargain': [/leave the requests with the benches/i],
     'term-pec-draft': [/keep the current distribution/i, /take up state finance/i, /retain more receipts/i, /take up the veto/i, /allow a veto on separable lines/i, /file this draft/i],
@@ -73,7 +78,7 @@ export function sample(): { family: Family; name: string; route: Route }[] {
     for (const [b, budget] of Object.entries<Record<string, 'regular'>>({ inherited: {}, services: { health: 'regular', education: 'regular' } }))
       out.push({ family: 'cp', name: `CP, ${b}, ${p}`, route: {
         deals: { term_budget: { opp: 'medium-ipi' }, tax_reform: { opp: 'high' }, term_pec: { cp: 'appeal', nf: 'appeal', fff: 'appeal', independents: 'swing' } },
-        budget: { first: budget }, picks: { ...cpPlatform, ...(b === 'services' ? services : {}), 'p1-great-project': [pre] },
+        budget: { first: budget }, picks: { ...cpPlatform, ...(b === 'services' ? { ...services, ...paidFor } : {}), 'p1-great-project': [pre] },
       } });
   return out;
 }

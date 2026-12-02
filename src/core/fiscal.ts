@@ -66,15 +66,21 @@ export function debtExcess(state: GameState, extraDebt = 0): number {
 export const debtStress = (state: GameState) => Math.max(0, debtExcess(state));
 export const debtRelief = (state: GameState) => Math.max(0, -debtExcess(state));
 
+/** The excess that is felt: nothing inside the tolerance around the inherited share, the rest beyond it. */
+export function feltExcess(state: GameState): number {
+  const e = debtExcess(state), tol = T.debt.meter.tolerance;
+  return Math.sign(e) * Math.max(0, Math.abs(e) - tol);
+}
+
 function meterTerm(state: GameState, k: { stress: number; relief: number; reliefCap: number; stressCap?: number }): number {
-  const e = debtExcess(state);
+  const e = feltExcess(state);
   if (e >= 0) return k.stressCap === undefined ? k.stress * e : Math.max(-k.stressCap, k.stress * e);
   return Math.min(k.reliefCap, k.relief * -e);
 }
 
 /** Added to the rate per turn while the meter is above the inherited share. */
 export function riskPremium(state: GameState): number {
-  return Math.min(T.debt.meter.premiumCap, debtStress(state) * T.debt.meter.premiumPerPoint);
+  return Math.min(T.debt.meter.premiumCap, Math.max(0, feltExcess(state)) * T.debt.meter.premiumPerPoint);
 }
 
 /** The most that can still be borrowed before the meter reaches the lending limit, in bn. */
@@ -111,24 +117,27 @@ export function arrearsRatio(state: GameState): number {
   return arrears(state) / fiscalRevenue(state);
 }
 
+/** The same share as the states, the sectors and output feel it: no worse than TUNING.arrears.ratioCap. */
+const feltArrears = (state: GameState) => Math.min(T.arrears.ratioCap, arrearsRatio(state));
+
 // ---------- what the states, the sectors and the economy feel ----------
 
 /** Approval rest value of a state: the debt meter and the unpaid bills. */
 export function fiscalApproval(state: GameState, r: Region): number {
-  return meterTerm(state, T.debt.meter.approval) + T.arrears.approval * arrearsRatio(state) * r.welfareSensitivity;
+  return meterTerm(state, T.debt.meter.approval) + T.arrears.approval * feltArrears(state) * r.welfareSensitivity;
 }
 
 /** Stability rest value of a state: capital leaving, and wages and services unpaid. */
 export function fiscalStability(state: GameState, r: Region): number {
-  return meterTerm(state, T.debt.meter.stability) + T.arrears.stability * arrearsRatio(state) * r.welfareSensitivity;
+  return meterTerm(state, T.debt.meter.stability) + T.arrears.stability * feltArrears(state) * r.welfareSensitivity;
 }
 
 /** Opinion rest value of the sectors that live on the Treasury's word: business (confidence, unpaid suppliers) and
  *  the unions (unpaid wages). Nothing for anyone else. */
 export function fiscalLoyalty(state: GameState, a: Actor): number {
   const A = T.arrears;
-  if (a.id === 'business') return meterTerm(state, T.debt.meter.business) + Math.max(-A.opinionCap, A.business * arrearsRatio(state));
-  if (a.id === 'unions') return Math.max(-A.opinionCap, A.unions * arrearsRatio(state));
+  if (a.id === 'business') return meterTerm(state, T.debt.meter.business) + Math.max(-A.opinionCap, A.business * feltArrears(state));
+  if (a.id === 'unions') return Math.max(-A.opinionCap, A.unions * feltArrears(state));
   return 0;
 }
 
@@ -139,7 +148,7 @@ export function debtGrowth(state: GameState): number {
 
 /** Output lost to unpaid bills (% per turn). */
 export function arrearsGrowth(state: GameState): number {
-  return Math.max(-T.arrears.growthCap, T.arrears.growth * arrearsRatio(state));
+  return Math.max(-T.arrears.growthCap, T.arrears.growth * feltArrears(state));
 }
 
 // ---------- federalism ----------
@@ -197,4 +206,23 @@ export function federalMoneyPerHead(state: GameState, r: Region): number {
 /** Living conditions that follow from that money (a level, recomputed every turn; 0 under the inherited rules). */
 export function federalCol(state: GameState, r: Region): number {
   return T.federal.colPerBnPerMillion * federalMoneyPerHead(state, r);
+}
+
+// ---------- plain words for the screens ----------
+
+const STANDING: Record<DebtState, string> = {
+  eased: 'Lenders see a government that owes less than it did. Money is a little cheaper and investment is coming back.',
+  steady: 'Lenders see what they saw on inauguration day.',
+  strained: 'Lenders are asking for more. Businesses are holding back, and people have noticed.',
+  refused: 'Nobody will lend more. Money is leaving the country and every state feels it.',
+  crisis: 'Kunasai has been marked down. Nobody lends, money is leaving, and every state blames the government.',
+};
+
+/** The debt meter as the Treasury would say it: the share in whole numbers out of 100, and where that leaves the
+ *  country. `extraDebt` previews a loan before it is signed. */
+export function debtMeterWords(state: GameState, extraDebt = 0): { share: string; standing: string; state: DebtState } {
+  const now = Math.round(debtBurden(state, extraDebt) * 100), then = Math.round(inheritedBurden(state) * 100);
+  const e = debtExcess(state, extraDebt), M = T.debt.meter;
+  const word: DebtState = state.flags.debt_downgrade || e >= M.crisisAt ? 'crisis' : e >= M.lendLimit ? 'refused' : e >= 0.75 ? 'strained' : e <= -0.75 ? 'eased' : 'steady';
+  return { share: `Of every 100 the Treasury receives, ${now} go to interest. On inauguration day it was ${then}.`, standing: STANDING[word], state: word };
 }
