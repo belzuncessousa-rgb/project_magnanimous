@@ -509,10 +509,13 @@ describe('Enacted clauses: money follows the rules', () => {
     // nothing is created: weighted by population the gains and the losses cancel
     const net = Object.values(state.regions).reduce((sum, r) => sum + federalCol(state, r) * r.population, 0);
     expect(net).toBeCloseTo(0, 6);
-    // and the living-conditions formula reads it at the next turn end
-    const before = state.regions.ibira!.col;
-    simulateTurn(state);
-    expect(state.regions.ibira!.col).toBeLessThan(before - 0.6);
+    // and the living-conditions formula reads it at the next turn end: against the same package without the clause
+    const plain = commence(passed({ seats: 'equal' }));
+    const loss = col('ibira');
+    simulateTurn(state); simulateTurn(plain);
+    // (retention also pleases the states that pay at commencement, so the two runs differ by a little more than the money)
+    expect(state.regions.ibira!.col - plain.regions.ibira!.col).toBeLessThan(-0.6);
+    expect(state.regions.ibira!.col - plain.regions.ibira!.col).toBeGreaterThan(loss - 0.3);
   });
 
   it('retention costs the Treasury about 2.0 a turn and equalization about 1.0, as shares of the domestic tax', () => {

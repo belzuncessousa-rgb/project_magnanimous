@@ -11,7 +11,7 @@ import { governments } from './election-governments';
 import { sample } from './election-families';
 import { Game } from '../../src/game/game';
 import { chargeObligation } from '../../src/core/arrears';
-import { arrearsGrowth, arrearsRatio, debtBurden, debtExcess, debtGrowth, debtMeterWords, debtState, federalCol, federalGrowth, federalTransfers, fiscalRevenue, lendersClosed, lendingRoom, relativeOutput, riskPremium } from '../../src/core/fiscal';
+import { arrearsGrowth, arrearsRatio, debtBurden, debtExcess, debtGrowth, debtMeterWords, debtState, federalCol, federalGrowth, federalTransfers, fiscalApproval, fiscalRevenue, fiscalStability, lendersClosed, lendingRoom, relativeOutput, riskPremium } from '../../src/core/fiscal';
 import { test as holds } from '../../src/core/query';
 import { TUNING } from '../../src/core/tuning';
 import { formulaFC, interestRate, loyaltyRV, regionRV, simulateTurn } from '../../src/core/turn';
@@ -51,8 +51,8 @@ describe('The debt meter (core/fiscal.ts)', () => {
     expect(debtState(s)).toBe('steady');
     expect(debtMeterWords(s).share).toBe('Of every 100 the Treasury receives, 11 go to interest. On inauguration day it was 11.');
     for (const r of Object.values(s.regions)) {
-      expect(regionRV(s, r).approval).toBeCloseTo(r.approval, 6);
-      expect(regionRV(s, r).stability).toBeCloseTo(r.stability, 6);
+      expect(fiscalApproval(s, r)).toBeCloseTo(0, 9);
+      expect(fiscalStability(s, r)).toBeCloseTo(0, 9);
     }
   });
 

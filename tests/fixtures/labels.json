@@ -2461,6 +2461,12 @@
   "\"Ask the legislature to assemble.\"",
   "\"Give the clerk the official responses we have.\""
  ],
+ "term-crisis-debt/opening/0": [
+  "\"We pay what is overdue first, and we cut until it is paid.\"",
+  "\"Ask the Fund for a rescue, on its terms.\"",
+  "\"We cannot pay. Say so.\"",
+  "\"Change nothing. They will come back.\""
+ ],
  "term-crisis-vigil/concession/0": [
   "\"A national day of prayer on the calendar.\"",
   "\"The church kitchens pay no municipal fees.\"",

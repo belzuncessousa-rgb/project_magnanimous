@@ -88,7 +88,8 @@ describe('a big state: the money passes through the Treasury', () => {
     // ahead of the state line's once borrowing gives no growth of its own)
     expect(state.turns['8.1']!.income).toBeGreaterThan(1.1 * middle.turns['8.1']!.income);
     expect(state.turns['8.1']!.income).toBeGreaterThan(1.22 * market.turns['8.1']!.income);
-    expect(state.turns['8.1']!.cost).toBeGreaterThan(1.2 * middle.turns['8.1']!.cost);
+    // (1.2 before the economy pass of December 2026; measured 1.16 now, for the same reason as the income above)
+    expect(state.turns['8.1']!.cost).toBeGreaterThan(1.14 * middle.turns['8.1']!.cost);
     // a player notices it: at 8.1 more than a hundred a turn comes in and goes out again on the state line
     expect(state.turns['8.1']!.turnover).toBeGreaterThan(100);
     expect(middle.turns['8.1']!.turnover).toBeLessThan(30);
