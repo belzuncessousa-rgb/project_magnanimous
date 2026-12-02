@@ -12,6 +12,68 @@ Cutting the security ministries now answers for itself (commit 6b2e530): "cut" i
 
 How each arc feels in play, in the specialists' words: `_HOW-IT-FEELS.md`.
 
+## A big state, and the household voice (2 December 2026, night)
+
+The state-economy specialist's last weakness was that "beside a middle-road government the free services barely show in people's lives, so the state's reward feels thin". The author's answer, the same night: a state-led economy should have a lot of money coming into the state and going out of it at the same time, without much more left over; the crises that fall on workers and on people's well-being should be lessened; and somebody ordinary in Lara's house, who adores her, should let her see how their life is going under her decisions. Three changes, no new system. Tests: `tests/routes/big-state.test.ts`, `tests/routes/household.test.ts`.
+
+### 1. The money passes through the Treasury
+
+In plain words: where the state owns and provides, far more money comes in and goes out every turn, and what is left to spend is exactly what it was.
+
+- Two amounts are received and spent again in the same turn (`TUNING.control.turnover`; `publicTurnover` in `src/core/control.ts`; added to both `stateIncome` and `stateCost` in `src/core/turn.ts`): for each point of the economy in public hands beyond where the country starts, a fiftieth of the plain domestic tax take (the takings of the public sector in, its payroll and purchases out); and for each Great Project a state company runs, four times what it leaves the Treasury (its whole takings in, its wages and upkeep out; a partnership passes the state's half, a concession nothing).
+- What the player sees: the turn ledger's slip (hover the money on the turn ledger). It is now built on the engine's own sums, so its net is the money the turn really leaves (before, it ignored who owns what). It has two lines that are large only for a state that owns and provides, "Public companies and services" on the way in and "Public payroll and companies" on the way out, and a line "Through the Treasury: so much in, so much out" above the net.
+- Measured on the lines of `economy-shape.test.ts`: the money left over each turn, cash, growth, living conditions and arrears did not move on any coherent line.
+
+| Line | Received per turn at 3.1 / 6.1 / 8.1, before | after | Left over per turn at 8.1 before debt interest, before and after | Cash at 7.3, before and after |
+|---|---|---|---|---|
+| quiet | 449 / 471 / 487 | 449 / 471 / 487 | 90 | 297 |
+| state | 445 / 537 / 611 | 445 / 641 / 750 | 126 | 106 |
+| middle | 445 / 525 / 630 | 445 / 534 / 651 | 132 | 133 |
+| market | 442 / 434 / 589 | 442 / 434 / 589 | 92 | 130 |
+
+At 8.1 the state line spends 625 a turn on the state and its companies where it spent 485; the middle line 520 (was 499); the market line 497, unchanged. So the state line now moves about a fifth more money than the middle road at 6.1 and 15% more at 8.1, with an economy that grew much less, and a quarter more than the market line at the end.
+
+### 2. The strike and the vigil read how much the state provides
+
+In plain words: a government that really runs clinics, schools and public companies is slower to meet the port strike and the vigil outside the palace. A market government is where it was.
+
+- `state_provision` (0 to 5; `stateProvision` in `src/core/control.ts`, `TUNING.control.provision`; written at every turn start from chapter 3): Health and Education each count 1 on an increased total and 1.5 on an expanded one, whole when free at the door, half with a charge, nothing where users pay; each Great Project run by a state company counts 0.5 (a partnership 0.25), up to 1; the registered labour compact counts 1; the whole is halved while bills are overdue. The measured state line stands at 2.5 by 4.3 and 4 from 6.2; the middle line at 2; the market and quiet lines at 0.
+- `content/crises.json`: the strike meter (threshold 7.5) loses 0.6 a point and the vigil's (threshold 7) 0.5 a point. At 4 points that is a third of the way to the strike and more than a quarter of the way to the vigil. No other meter reads it: the other crises are about seats, files, cartels, the Front, the neighbours and graduates, not about workers or daily life.
+- Measured on whole terms (the same play with the two terms set to nothing, then as they are):
+
+| Play | Before | After |
+|---|---|---|
+| state line, never goes to the port table | strike at 4.3 | strike at 6.2 (five turns later) |
+| state line, never meets a church | vigil at 7.2 | no vigil |
+| middle line, never meets a church | vigil at 7.2 | vigil at 8.1 |
+| market line, never goes to the port table | strike at 3.1 | strike at 3.1 |
+| careless line with concessions, a tax rise and borrowing (it funds Health fully and free) | vigil at 8.1; GDP +56.1%, living conditions +9.5 | no vigil; GDP +60.4%, living conditions +10.1 |
+| every other line of the economy table, and all 26 governments of the election table | | unchanged |
+
+- Economy table (`_REVISION.md` section 7): every row as it was except the careless row above. Election: every family of `election-calibration` and every row of `election-fairness` is exactly where it was (good 100%, regular, coalition and hidden 67%, submission 50%, Capital Party ticket 50%, Vanguard governed its way 67%, scandal 8%, cuts 0%; coherent governments win 16 of 17, careless lose 6 of 9; the state-led government G3 takes 63% in the first round, as before). Nothing was added to make the state line win by more: it already wins in the first round.
+
+### 3. The household voice
+
+The housekeeper of the residence: the one ordinary person Lara sees every week. She admires Lara and wants nothing from her. Her family is how the player sees living conditions: her mother (the clinic queue), her brother (the port at Katanaí), her cousin (the dry south: water, the price of food), her sister's girl (the school), and her own way home (safety).
+
+She is a placeholder, `household_1` in `content/characters.json` ("The housekeeper"), with no name, age, region or biography fixed and no portrait; no scene lists her in `portraits:`. Lara has no children in canon (checked in `NARRATIVE-CANON.md` and `BIBLE.md`), so she is not a governess. **Ideas for the author and ChatGPT, not decisions** (the same three are in the `⚙️ IDEAS` note of `household-first-morning`): (a) a woman in her fifties from the edge of New Veldrania, born in the Mognagna sertão, who has kept the residence under four presidents and lives with her mother; (b) a younger housekeeper from Vila Tamarin, hired by Amanda in the first week, whose mother knows Celia from the school kitchen; (c) the residence's cook instead: a man near retirement from Tapira, a Tabernacle deacon, with a daughter who nurses at a public clinic.
+
+Five moments, each a small scene that plays inside a private meeting that already exists (`follows:`), optional (the first choice of each is the way out), with no cost, no effect and no flag of its own. Every variant is chosen by values the game already keeps.
+
+| Moment | When, and inside which meeting | What it reads | The variants |
+|---|---|---|---|
+| `household-first-morning` "Before the Car" | 1.1, after `p1-first-night` | nothing (one callback: `promised_CoL`) | the baseline: the clinic's numbers run out, the brother is picked at the gate or isn't, the cousin buys water from a truck, the girl has no mathematics teacher |
+| `household-quiet-evening` "The Pantry Key" | 4.3, after `p3-year-end` | `budget.health`, `control.health`, `budget.education`, `control.education`, `initiative.transfers`; `strike_unresolved`, `labor_compact`, `port_settlement`, `crisis_strikes`; `famine_relief`, `col@mognagna` | clinic and school each: expanded and free, increased and free, as inherited, a charge, users pay, cut; the port: still stopped, on the register, a signed settlement, the operators' floor, as before; the south: better, the same, harder |
+| `household-third-year` "The Kitchen Light" | 6.3, after `personal-amanda-crossroads` (an optional stop at the residence when that meeting is not held) | the same services; `output@ibicui`, `port_authority_sold`, the state railway; `col@mognagna`, `project.3`; `done.term-palace-incident`, `cartel_war`, `cartel_dominance`, `stability@mognagna` | home as above, sharper; the port: a boom with its costs (the rent, the contractor at the gate), the register, a written day's pay, more days, some days, stopped; the south in four steps and the tap; the way home: the palace, the war, the cartels' order, a road nobody polices, or the same bus |
+| `household-last-winter` "The Market Bag" | 7.2, after `personal-amanda-office` (an optional stop at the residence when Amanda's office is closed to her) | reserved export terms, `debt_default`, `initiative.transfers`, `output@ibicui`, `utility_sold`; `state_provision` with both services funded and free; cuts; the fear test | the price of food in five versions; what her street says: her mother sends guava jam, "you did some of it", the brother praises her and the mother does not, "they're still waiting", "I don't say where I work any more" |
+| `household-election-eve` "The House Before the Vote" | 8.2, after the final address and the last interview | one face of six, in this order: fear, cuts, a state that delivered, a market boom, a middle road, a quiet term | exactly one speaks; the delivered state hears the four worries of the first morning answered and "they're all voting for you"; the boom hears the brother's shop and the mother's silence; cuts and fear are said plainly |
+
+The epilogue has one line for her, by the same six faces, where Lara sat down with her on the first morning; and its one line about services ("the schools ran as before") is carried by her niece in that case.
+
+On the four measured lines (`TRACE=1 npx vitest run tests/routes/household.test.ts` prints every line heard): the state line hears a second room at the clinic at 4.3, a doctor every day and a place at the technical school at 6.3, the jam at 7.2 and the delivered face at 8.2; the middle line hears the charge at the door, "better, and it costs", "you did some of it" and "I thought it was fair"; the market line hears the insurer's card, more ships than men and the rent, the brother's praise, and the split family; the quiet line hears "the same" four times.
+
+Left for the prose: every line is plain working text, each scene's `⚙️` notes say what each variant must bring out, and who she is decides her voice. The thresholds for "a boom" (Ibicuí's output at 850, 950 and 1100 at the three dates) and for the south (living conditions in Mognagna against the 40 Lara inherits) are set from the four measured lines and should be checked again if the economy is retuned.
+
 ## After the revision pass (3 December 2026)
 
 The revision pass of 1 and 2 December is reported in `_REVISION.md`. The sections below keep the history of the earlier passes; statements the revision made false are corrected in place and marked.
