@@ -7,6 +7,7 @@ required: false
 scheduled: false
 when: "flag.amanda_lunch == 'agreed' && turn == 3"
 portraits: [amanda]
+background: residence-garden
 chapter: 7
 turn: 3
 ---

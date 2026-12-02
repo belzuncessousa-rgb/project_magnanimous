@@ -40,43 +40,50 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: !(flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')) && flag.project1_awarded != 2 && flag.project3_awarded != 2]` **Tobias Marne:** "There is no model for the technology hub. It needs graduates and a partner to place them with, and we have not built either. I would rather say so than show you an empty building."
 
+⚙️ The appraisals: one pair of lines for each project still on the table, read out before the list (revision, December 2026: they were six questions inside the list, which then showed eleven options at once; nothing was decided by asking). The price quoted is the award price in force for a state company.
+
+> `[if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` **Tobias Marne:** "Tauá, in the upper Ibira. The ore is there and the world wants it. The road is the cartels' road, and the hills belong to people who have not been asked."
+
+> `[if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` **Alexander Fontes:** "65.0 as a state company. It is the one model on this table that pays the Treasury back."
+
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Helena Kaval:** "A campus wing in Atiaiaba, laboratories, and placements for every graduate. Today Veldra and Moreya take our best the month they finish. This is the only thing on the table that gives them a reason to stay."
+
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Alexander Fontes:** "50.0 as a state company. It earns little. Minister Kaval will tell you that is not the point."
+
+> `[if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` **Tobias Marne:** "Cisterns in the sertão and a desalination plant on the Mognagna coast. It reaches part of the dry area. The trucks keep running for the rest. Whoever holds the keys to the cisterns holds the villages."
+
+> `[if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` **Alexander Fontes:** "43.0 as a state company. It costs to run and it returns nothing I can count."
+
+> `[if: flag.project1_awarded != 4 && flag.project3_awarded != 4]` **Tobias Marne:** "Tapira to the port at Katanaí. The junction can open before the full line. It moves what the farms grow, and anything else we choose to put on it."
+
+> `[if: flag.project1_awarded != 4 && flag.project3_awarded != 4]` **Alexander Fontes:** "68.0 as a state company. The most expensive model here. It earns from the first full season."
+
+> `[if: flag.project1_awarded != 5 && flag.project3_awarded != 5]` **Tobias Marne:** "Landings and a regular boat service on the Ibira, down to Tekoku. Slow to build. It touches four states. It is also the river the Red Tree uses."
+
+> `[if: flag.project1_awarded != 5 && flag.project3_awarded != 5]` **Alexander Fontes:** "40.0 as a state company. The landings each need their own agreement, and none of those is in my figure."
+
+> `[if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` **Tobias Marne:** "The housing and sanitation works President Luz began in the Katanaí periphery and left half dug. The streets are surveyed. People there have been promised it twice."
+
+> `[if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` **Alexander Fontes:** "36.0 as a state company. The cheapest. It earns almost nothing and nobody who lives there will care."
 → room
 
 ## room
 
-⚙️ Hub: the pitches (each heard once; information only) and the priority (one choice, the approved options). A project awarded in round one is not on the table. "Leave the capital uncommitted" is the refusal route and ends the scene.
+⚙️ The priority: one choice, the approved options. A project awarded in round one is not on the table. "Leave the capital uncommitted" is the refusal route and ends the scene.
 
-1. **"Tobias, the mine first."** `[once]` `[show if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` `→ room`
-   ↳ > **Tobias Marne:** "Tauá, in the upper Ibira. The ore is there and the world wants it. The road is the cartels' road, and the hills belong to people who have not been asked."
-   ↳ > **Alexander Fontes:** "65.0 as a state company. It is the one model on this table that pays the Treasury back."
-2. **"And the hub?"** `[once]` `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `→ room`
-   ↳ > **Helena Kaval:** "A campus wing in Atiaiaba, laboratories, and placements for every graduate. Today Veldra and Moreya take our best the month they finish. This is the only thing on the table that gives them a reason to stay."
-   ↳ > **Alexander Fontes:** "50.0 as a state company. It earns little. Minister Kaval will tell you that is not the point."
-3. **"The water system."** `[once]` `[show if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` `→ room`
-   ↳ > **Tobias Marne:** "Cisterns in the sertão and a desalination plant on the Mognagna coast. It reaches part of the dry area. The trucks keep running for the rest. Whoever holds the keys to the cisterns holds the villages."
-   ↳ > **Alexander Fontes:** "43.0 as a state company. It costs to run and it returns nothing I can count."
-4. **"The railway."** `[once]` `[show if: flag.project1_awarded != 4 && flag.project3_awarded != 4]` `→ room`
-   ↳ > **Tobias Marne:** "Tapira to the port at Katanaí. The junction can open before the full line. It moves what the farms grow, and anything else we choose to put on it."
-   ↳ > **Alexander Fontes:** "68.0 as a state company. The most expensive model here. It earns from the first full season."
-5. **"The river."** `[once]` `[show if: flag.project1_awarded != 5 && flag.project3_awarded != 5]` `→ room`
-   ↳ > **Tobias Marne:** "Landings and a regular boat service on the Ibira, down to Tekoku. Slow to build. It touches four states. It is also the river the Red Tree uses."
-   ↳ > **Alexander Fontes:** "40.0 as a state company. The landings each need their own agreement, and none of those is in my figure."
-6. **"The sewers."** `[once]` `[show if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` `→ room`
-   ↳ > **Tobias Marne:** "The housing and sanitation works President Luz began in the Katanaí periphery and left half dug. The streets are surveyed. People there have been promised it twice."
-   ↳ > **Alexander Fontes:** "36.0 as a state company. The cheapest. It earns almost nothing and nobody who lives there will care."
-7. **"Develop the rare earths in Ibira."** `[show if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` `[flag: great_project2 = 1]` `→ finance`
+1. **"Develop the rare earths in Ibira."** `[show if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` `[flag: great_project2 = 1]` `→ finance`
    ↳ > **Tobias Marne:** "The survey can tell us where the work could begin. It can’t tell us what the communities will agree to."
-8. **"Open a technology and university hub."** `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `[flag: great_project2 = 2]` `→ hub-partner`
+2. **"Open a technology and university hub."** `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `[flag: great_project2 = 2]` `→ hub-partner`
    ↳ > **Tobias Marne:** "The host can take the first intake if the industry placements are confirmed."
-9. **"Expand the Mognagna water system."** `[show if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` `[flag: great_project2 = 3]` `→ finance`
+3. **"Expand the Mognagna water system."** `[show if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` `[flag: great_project2 = 3]` `→ finance`
    ↳ > **Tobias Marne:** "The first works would reach only part of the area. The current relief deliveries have to continue."
-10. **"Develop the national railway."** `[show if: flag.project1_awarded != 4 && flag.project3_awarded != 4]` `[flag: great_project2 = 4]` `→ finance`
+4. **"Develop the national railway."** `[show if: flag.project1_awarded != 4 && flag.project3_awarded != 4]` `[flag: great_project2 = 4]` `→ finance`
    ↳ > **Tobias Marne:** "The junction can come into use ahead of the full line. We still need a route the local offices can act on."
-11. **"Develop the Ibira river network."** `[show if: flag.project1_awarded != 5 && flag.project3_awarded != 5]` `[flag: great_project2 = 5]` `→ finance`
+5. **"Develop the Ibira river network."** `[show if: flag.project1_awarded != 5 && flag.project3_awarded != 5]` `[flag: great_project2 = 5]` `→ finance`
    ↳ > **Tobias Marne:** "The landings and a regular boat service need separate agreements."
-12. **"Finish the housing and sanitation works."** `[show if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` `[flag: great_project2 = 6]` `→ finance`
+6. **"Finish the housing and sanitation works."** `[show if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` `[flag: great_project2 = 6]` `→ finance`
    ↳ > **Tobias Marne:** "The survey lists the streets that can be connected first. The contract still has to cover that work."
-13. **"Leave the capital uncommitted."** `[flag: great_project2 = 0]` `→ END`
+7. **"Leave the capital uncommitted."** `[flag: great_project2 = 0]` `→ END`
    ↳ > **Alexander Fontes:** "I’ll keep the estimates. No one can order work against them."
 
 ## hub-partner | Who Runs the Hub

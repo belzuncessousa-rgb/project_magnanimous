@@ -914,15 +914,16 @@ describe('Tapira and the trial', () => {
 describe('The second selection (term-project-second)', () => {
   it('quotes the award prices in force for every project it pitches', () => {
     const text = readFileSync('content/scenes/term/term-project-second.md', 'utf8');
-    const pitch = (label: string) => { const i = text.indexOf(`**"${label}"**`); expect(i, label).toBeGreaterThan(-1); return text.slice(i, text.indexOf('\n', text.indexOf('Alexander Fontes', i))); };
-    const labels: Record<number, string> = { 1: 'Tobias, the mine first.', 2: 'And the hub?', 3: 'The water system.', 4: 'The railway.', 5: 'The river.', 6: 'The sewers.' };
-    for (const [project, label] of Object.entries(labels)) expect(pitch(label), label).toContain(`${projectPrice(2, Number(project), 'state').toFixed(1)} as a state company`);
+    // the appraisals are read out before the list (they were questions in it): Fontes's line follows each pitch
+    const pitch = (opens: string) => { const i = text.indexOf(opens); expect(i, opens).toBeGreaterThan(-1); return text.slice(i, text.indexOf('\n', text.indexOf('Alexander Fontes', i))); };
+    const opens: Record<number, string> = { 1: 'Tauá, in the upper Ibira', 2: 'A campus wing in Atiaiaba', 3: 'Cisterns in the sert', 4: 'Tapira to the port at Katanaí', 5: 'Landings and a regular boat service on the Ibira', 6: 'The housing and sanitation works President Luz began' };
+    for (const [project, line] of Object.entries(opens)) expect(pitch(line), line).toContain(`${projectPrice(2, Number(project), 'state').toFixed(1)} as a state company`);
   });
 
-  it('pitches, then the priority, then who pays: the partner\'s money arrives now and goes back if nothing is signed', () => {
+  it('the priority, then who pays: the partner\'s money arrives now and goes back if nothing is signed', () => {
     const game = at(5, 3, { setup: g => { g.state.countries.federation!.relation = 4; } });
-    const trail = play(game, 'term-project-second', { prefer: [/the river\./i, /the sewers\./i, /ibira river network/i, /lucia brandt's co-investment/i] });
-    expect(trail.map(t => t.split(':')[0])).toEqual(['room', 'room', 'room', 'finance']);
+    const trail = play(game, 'term-project-second', { prefer: [/ibira river network/i, /lucia brandt's co-investment/i] });
+    expect(trail.map(t => t.split(':')[0])).toEqual(['room', 'finance']);
     const f = game.state.flags;
     expect(f.great_project2).toBe(5);
     expect(f.project2_financing).toBe('private');
