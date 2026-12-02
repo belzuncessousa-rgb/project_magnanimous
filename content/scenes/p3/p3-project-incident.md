@@ -127,23 +127,23 @@ Marne asks for an urgent meeting at the Ministry of Planning. Salgado is with hi
 
 ## extra | The Other File
 
-⚙️ The extra order of round 1 (Claude, revision pass; author's direction D4: a min-max player may take more than one Great Project per round when money is left, even at the cost of ministry projects). Hosted here because Marne is already at the model table with the first order on site; no new meeting. One more work order, offered only while the Treasury holds the whole price of a file not yet chosen, and paid in full from cash whoever runs it afterwards (no operator has bid on it and no bank has read it), so cash is the limit for a market president too. Must convey: this is the President spending what the departments could have had; Marne wants to build and says so, and passes on Fontes's objection without softening it. The first answer keeps the money and is complete. Writes `project3_awarded` and `control.project3`; the engine dates the works like the round's own (src/game/term.ts) and every per-project rule counts the slot (core/control.ts PROJECT_SLOTS). The prices are the round's (TUNING.control.project.price); nothing is repriced. Who answers later: growth, upkeep and the Treasury's income; the buyers' desk (`term-export-order`) reads a mine or a railway opened this way; the epilogue's project lines. The site and consent questions of the regular award are not asked again: the order is for the part already cleared.
+⚙️ The extra order of round 1 (author's direction D4: a min-max player may take more than one Great Project per round when money is left, even at the cost of ministry projects). Hosted here because Marne is already at the model table with the first order on site; no new meeting. One more work order. It gives its full outputs once open (the author's expectation; the quarter rate of the balance pass is gone). Its limit is its cost: twice the works' price (`extraOrderPrice` in src/core/control.ts), in cash, whoever runs it afterwards, and only from money the Treasury did not borrow (`debt_borrowed` hides the page). Must convey: this is the President choosing a second site over what the departments could have done with the money. Marne states the price rule in one line and does not recommend. The first answer keeps the money and changes nothing.
 
-`[if: flag.project3_awarded || !((!flag.project.1 && resource.FC >= 61) || (!flag.project.4 && resource.FC >= 65) || (!flag.project.6 && resource.FC >= 34))]` `→ END`
+`[if: flag.project3_awarded || flag.debt_borrowed || !((!flag.project.1 && resource.FC >= 122) || (!flag.project.4 && resource.FC >= 130) || (!flag.project.6 && resource.FC >= 68))]` `→ END`
 
 > **Tobias Marne:** "One more page before you go. Planning prepared three files in January and you signed one. After that order there is still capital on the account. I can put a second on site this year."
 
 > **Tobias Marne:** "Fontes asked me to say it his way. Nobody has bid on a file that was never on the table. The Treasury pays the whole price at signature, whoever runs it afterwards, and the departments do not see that money again."
 
-> **Tobias Marne:** "And it will not run like the first. My engineers and my inspectors are the same people on two sites. A second order carries less and sells less than it would alone."
+> **Tobias Marne:** "And it costs twice the price you were shown. No tender, no bank, and my engineers on two sites at once. Once it opens it runs like any other."
 
 1. **"Keep the rest in the Treasury."** `→ END`
    ↳ > **Tobias Marne:** "Then the file goes back in the drawer. It keeps."
-2. **"Order the Tauá mine as well, on the cleared yard."** `[show if: !flag.project.1 && resource.FC >= 61]` `[cost: 61 FC]` `[flag: project3_awarded = 1]` `[flag: taua_award_scope = yard]` `→ extra-operator`
+2. **"Order the Tauá mine as well, on the cleared yard."** `[show if: !flag.project.1 && resource.FC >= 122]` `[cost: 122 FC]` `[flag: project3_awarded = 1]` `[flag: taua_award_scope = yard]` `→ extra-operator`
    ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
-3. **"Order the railway as well."** `[show if: !flag.project.4 && resource.FC >= 65]` `[cost: 65 FC]` `[flag: project3_awarded = 4]` `→ extra-operator`
+3. **"Order the railway as well."** `[show if: !flag.project.4 && resource.FC >= 130]` `[cost: 130 FC]` `[flag: project3_awarded = 4]` `→ extra-operator`
    ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
-4. **"Order the sanitation works as well."** `[show if: !flag.project.6 && resource.FC >= 34]` `[cost: 34 FC]` `[flag: project3_awarded = 6]` `→ extra-operator`
+4. **"Order the sanitation works as well."** `[show if: !flag.project.6 && resource.FC >= 68]` `[cost: 68 FC]` `[flag: project3_awarded = 6]` `→ extra-operator`
    ↳ > **Tobias Marne:** "I'll have the order typed tonight. Fontes will want to see your signature himself."
 
 ## extra-operator | Who Runs the Second Order

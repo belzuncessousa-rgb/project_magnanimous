@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { content } from './harness';
 import { Game } from '../../src/game/game';
-import { privateShare, projectForm, projectIncome, projectIncomePerTurn, projectPrice, slotRound } from '../../src/core/control';
+import { privateShare, projectForm, projectIncome, projectIncomePerTurn, extraOrderPrice, projectPrice, slotRound } from '../../src/core/control';
 import { syncProjectStates } from '../../src/game/course';
 import { EXPORT_TUNING, exportProducers, exportTurn, oreTravelsByRail } from '../../src/game/exports';
 import { advanceTermRecords } from '../../src/game/term';
@@ -137,14 +137,14 @@ describe('Great Projects (review round 2: B41, B25, B38, and the extra order of 
   const choicesOf = (scene: string, beat: string) => content.scenes.find(s => s.id === scene)!.beats.find(b => b.id === beat)!
     .steps.flatMap(s => (s.type === 'choices' ? s.choices : []));
 
-  it('the extra order of round one is offered at the works meeting while the cash is there, and paid in full', () => {
+  it('the extra order of round one is offered at the works meeting while the cash is there, at twice the price', () => {
     const awarded: Flags = { great_project: 4, project1_awarded: 4, 'control.project1': 'private', 'project.4': 'awarded' };
     const game = gameAt(4, 1, awarded);
     const played = play(game, 'p3-project-incident', [/compensate the families/i, /order the tauá mine as well/i, /a private operator runs it/i]);
     expect(played.offered).not.toContain('"Order the railway as well."');
     expect(game.state.flags.project3_awarded).toBe(1);
     expect(game.state.flags['control.project3']).toBe('private');
-    expect(game.state.resources.FC).toBe(200 - 10 - projectPrice(1, 1, 'state'));
+    expect(game.state.resources.FC).toBe(200 - 10 - extraOrderPrice(3, 1));
     expect(game.state.flags.project3_due).toBe(game.state.turnIndex + 3);
     expect(game.state.flags['project.1']).toBe('awarded');
     // without the cash the page is never shown
@@ -153,6 +153,9 @@ describe('Great Projects (review round 2: B41, B25, B38, and the extra order of 
     const quiet = play(poor, 'p3-project-incident', [/full investigation/i]);
     expect(quiet.beats).not.toContain('extra');
     expect(poor.state.flags.project3_awarded).toBeUndefined();
+    // nor to a Treasury that has drawn new debt: the order is paid from money it did not borrow
+    const indebted = gameAt(4, 1, { ...awarded, debt_borrowed: true });
+    expect(play(indebted, 'p3-project-incident', [/full investigation/i]).beats).not.toContain('extra');
     // and the first answer keeps the money
     const kept = gameAt(4, 1, awarded);
     play(kept, 'p3-project-incident', [/full investigation/i]);
@@ -166,7 +169,7 @@ describe('Great Projects (review round 2: B41, B25, B38, and the extra order of 
       for (const order of orders) {
         const text = JSON.stringify(order);
         const id = Number(/project\.(\d)/.exec(text)![1]);
-        expect(text, order.label).toContain(String(projectPrice(slotRound(slot), id, 'state')));
+        expect(text, order.label).toContain(`"FC":${extraOrderPrice(slot, id)}`);
         expect(text, order.label).toContain(`project${slot}_awarded`);
       }
     }

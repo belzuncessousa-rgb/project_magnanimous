@@ -608,7 +608,8 @@ export class App {
       await this.showEnd();
       return;
     }
-    if (closingDone && g.canEndTurn()) {
+    // ...unless optional matters are still on the map: the player ends the turn with the button, as on any other turn
+    if (closingDone && g.canEndTurn() && g.availableScenes().length === 0) {
       void this.endTurn();
       return;
     }

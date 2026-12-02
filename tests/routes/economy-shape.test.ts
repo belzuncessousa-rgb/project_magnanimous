@@ -229,17 +229,26 @@ export const routes: Record<string, () => Route> = {
   }),
 };
 
-// The same min-max line taking the extra order of each round when the cash is there (author's direction D4: more than
-// one Great Project per round, even at the cost of ministry projects): the Tauá mine beside the railway at 4.1, so the
-// second selection goes to the river network, and one more file at 6.3. Banded by the balance pass of 2 December 2026
-// (118 to 137). Kept out of `routes`, which other tests play as the calibrated lines.
+// The min-max line that buys the extra order of each round (author's direction D4: more than one Great Project per
+// round if money is left, even at the cost of ministry projects). An extra order gives its full outputs; its limit is
+// its cost (revision, December 2026): twice the works' price, in cash the Treasury did not borrow. The min-max line as
+// it stands cannot pay for the Tauá mine beside the railway at 4.1 (`minmaxLate` below takes only the late file). To
+// have the money a president must go without departments: this line leaves Defense, Justice, Intelligence and the
+// Chief of Staff's office unfunded for the whole term and Planning on its increased total. Kept out of `routes`,
+// which other tests play as the calibrated lines.
+const extraPicks = {
+  'p3-project-incident': [/order the tauá mine as well/i, /a private operator runs it/i],
+  'term-project-second': [/ibira river network/i],
+  'region-ibira-landing': [/proceed where the government has authority/i], 'term-award-2-5': [/sign the work order for agreed landings/i],
+  'term-project-works-second': [/order the technology hub as well/i, /order the sanitation works as well/i, /order the mognagna water system as well/i, /a private operator runs it/i] };
 export const minmaxExtra = (): Route => {
   const base = routes['min-max: output and nothing else']!();
-  return { ...base, picks: { ...base.picks,
-    'p3-project-incident': [/order the tauá mine as well/i, /a private operator runs it/i],
-    'term-project-second': [/ibira river network/i],
-    'region-ibira-landing': [/proceed where the government has authority/i], 'term-award-2-5': [/sign the work order for agreed landings/i],
-    'term-project-works-second': [/order the technology hub as well/i, /order the sanitation works as well/i, /order the mognagna water system as well/i, /a private operator runs it/i] } };
+  return { ...base, budget: { first: { planning: 'regular', defense: 'cut', justice: 'cut', intelligence: 'cut', chief_of_staff: 'cut' } }, picks: { ...base.picks, ...extraPicks } };
+};
+/** the same picks on the min-max line's own budget: the early file is out of reach, the late one is not */
+export const minmaxLate = (): Route => {
+  const base = routes['min-max: output and nothing else']!();
+  return { ...base, picks: { ...base.picks, ...extraPicks, 'term-project-second': [/rare earths/i] } };
 };
 
 // The quiet line again, as a president who changes nothing until the last windows and then spends what they allow: every
@@ -255,9 +264,10 @@ export const quietSpending = (): Route => {
 describe('The shape of the economy (D4)', () => {
   it('state, middle and market differ by control and taxes; careless lines and the min-max line land where they should', () => {
     const shapes = Object.entries(routes).map(([name, route]) => measure(name, route()));
-    const extra = measure('min-max with the extra order of each round', minmaxExtra());
+    const extra = measure('min-max with both extra orders, four departments unfunded', minmaxExtra());
+    const late = measure('min-max with the late extra order only', minmaxLate());
     const spending = measure('quiet, spending at the last windows', quietSpending());
-    if (process.env.TRACE) console.log(table([...shapes, extra, spending]) + '\n' + shapes.filter(s => s.warnings.length).map(s => `${s.name}: ${[...new Set(s.warnings)].join(' | ')}`).join('\n'));
+    if (process.env.TRACE) console.log(table([...shapes, late, extra, spending]) + '\n' + shapes.filter(s => s.warnings.length).map(s => `${s.name}: ${[...new Set(s.warnings)].join(' | ')}`).join('\n'));
     const [quiet, state, middle, market, taxcut, borrow, minmax] = shapes as [Shape, Shape, Shape, Shape, Shape, Shape, Shape];
     const coherent = [quiet, state, middle, market], careless = [taxcut, borrow];
 
@@ -334,15 +344,17 @@ describe('The shape of the economy (D4)', () => {
     expect(minmax.arrears).toBeLessThan(30);
     expect(minmax.cash).toBeLessThan(150);
 
-    // the extra orders: signed when the cash was there, never a way into arrears, and not less output than without them
-    expect(extra.projects).toMatch(/\+ /);
-    expect(extra.arrears).toBeLessThan(30);
-    expect(extra.gdp).toBeGreaterThan(minmax.gdp - 1);
-    // the very top (author: about +120%; before the balance pass this row was +166.7%): an extra order grows, ships and
-    // moves the private share at a quarter of the rate (TUNING.control.project.extraOrder); measured +132.6% with both
-    // extra orders signed
+    // the extra orders: full outputs, limited by their cost. The min-max line cannot pay for the early one; the late
+    // one (the hub beside the mine, at 6.3) takes it from +115.1% to +122.7%, inside the band asked for a min-max
+    // player (about 120 to 135). With four departments unfunded all term both are signed and the line reaches +156.5%,
+    // with no arrears: the very top, bought with the departments (docs/story/arcs/_REVISION.md)
+    expect(late.projects).toMatch(/^[^+]*\+ [^+]*$/);
+    expect(late.gdp).toBeGreaterThan(116);
+    expect(late.gdp).toBeLessThan(135);
+    expect(late.gdp).toBeGreaterThan(minmax.gdp);
     expect(extra.projects).toMatch(/\+ .*\+ /);
-    expect(extra.gdp).toBeGreaterThan(118);
-    expect(extra.gdp).toBeLessThan(137);
+    expect(extra.arrears).toBeLessThan(30);
+    expect(extra.gdp).toBeGreaterThan(140);
+    expect(extra.gdp).toBeLessThan(165);
   }, 600000);
 });

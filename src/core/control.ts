@@ -100,7 +100,7 @@ export function privateShare(state: GameState): number {
   let share = C.privateBaseline;
   for (const round of PROJECT_SLOTS) {
     const form = projectForm(state, round);
-    if (form) share += (C.share.project[form] ?? 0) * (round > 2 ? C.project.extraOrder : 1);
+    if (form) share += C.share.project[form] ?? 0;
   }
   share += (C.share.taxReform[Number(f.tax_reformed)] ?? 0) * (f['vote.tax_reform'] === 'watered' ? 0.5 : 1);
   if (f.lean_state === true) share += C.share.leanState;
@@ -134,6 +134,13 @@ export function projectPrice(round: number, project: number, form: Form): number
   return (P.price[round]?.[project] ?? 0) * (P.priceShare[form] ?? 1);
 }
 
+/** What an extra order of a round costs (slots 3 and 4): twice the works' price, whoever runs it afterwards. Nobody
+ *  tendered for it, no bank read it and the Works administration runs two sites at once. The scenes print these
+ *  figures and offer the page only to a Treasury that holds the amount and has drawn no new debt (`debt_borrowed`). */
+export function extraOrderPrice(slot: number, project: number): number {
+  return (TUNING.control.project.price[slotRound(slot)]?.[project] ?? 0) * TUNING.control.project.extraOrderPrice;
+}
+
 /** The one-time payment a concession brings at signature. */
 export function concessionPayment(round: number, project: number, foreign = false): number {
   const P = TUNING.control.project;
@@ -157,9 +164,9 @@ export function projectIncome(state: GameState): number {
 /** The project's growth terms, upkeep share and opening payoff under its form (1 where no form was recorded). */
 export function projectFactor(state: GameState, round: number, what: 'growth' | 'upkeepShare' | 'payoff' | 'exportYield'): number {
   const form = projectForm(state, round);
-  // an extra order of a round (slots 3 and 4) grows and ships at a reduced rate: the administration is stretched
-  const stretched = round > 2 && (what === 'growth' || what === 'exportYield') ? TUNING.control.project.extraOrder : 1;
-  return (form ? TUNING.control.project[what][form] ?? 1 : 1) * stretched;
+  // an extra order of a round (slots 3 and 4) runs like any other once it opens: its limit is its price (the scenes
+  // charge half as much again, in cash, whoever runs it)
+  return form ? TUNING.control.project[what][form] ?? 1 : 1;
 }
 
 /** Income given up each turn by the assets sold. */
