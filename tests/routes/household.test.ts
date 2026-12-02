@@ -4,7 +4,8 @@
 // (content/scenes/term/household-*.md), each played inside a private meeting that already exists, and one line of the
 // epilogue. She is a placeholder (`household_1`): the tests assert on the slot and on which variant is heard, never on
 // a name. Every variant is chosen by the real state of the country (the signed totals, who pays, the port, living
-// conditions and order by state, how much the state provides); the moments write nothing.
+// conditions and order by state, how much the state provides); the moments write nothing, except one flag on the
+// first morning: `household_asked`, when Lara sits down and asks about her family (3 December).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
@@ -51,8 +52,11 @@ describe('the household voice: a placeholder, hosted at home, free to watch', ()
       // free to watch: no cost, no effect and no flag on any choice or line, and the first choice offers the way out
       let first = true;
       for (const beat of s.beats) for (const step of beat.steps) {
+        // the one flag of the five moments: on the first morning, in the two answers about her family and her street
+        const asked = id === 'household-first-morning' && (beat.id === 'family' || beat.id === 'street');
+        const flags = (effects: { effect: { type: string; name?: string } }[]) => effects.map(e => `${e.effect.type} ${e.effect.name ?? ''}`.trim());
         if (step.type === 'effects') expect(step.effects, `${id} ${beat.id}`).toEqual([]);
-        if (step.type === 'prose') expect(step.prose.effects, `${id} ${beat.id}`).toEqual([]);
+        if (step.type === 'prose') expect(flags(step.prose.effects as never).filter(f => !(asked && f === 'flag household_asked')), `${id} ${beat.id}`).toEqual([]);
         if (step.type !== 'choices') continue;
         for (const choice of step.choices) {
           expect(choice.effects, `${id}: ${choice.label}`).toEqual([]);
@@ -61,7 +65,8 @@ describe('the household voice: a placeholder, hosted at home, free to watch', ()
           // canon: no figures after a choice
           expect(choice.label, id).not.toMatch(/\d/);
         }
-        if (first) { expect(step.choices).toHaveLength(2); first = false; }
+        // two ways in or out at the door; the third year has two more for the night of Celia's funeral, shown in their place
+        if (first) { expect(step.choices).toHaveLength(id === 'household-third-year' ? 4 : 2); first = false; }
       }
     }
   });
@@ -75,8 +80,19 @@ describe('the household voice: a placeholder, hosted at home, free to watch', ()
     expect(stay.heard).not.toMatch(/from the balcony/);
     const promised = play(fixture(1, 1, { promised_CoL: true }, done('p1-first-night')), 'household-first-morning', [/sit down/i, /want from a president/i, /i should go/i]);
     expect(promised.heard).toMatch(/from the balcony/);
-    const go = play(fixture(1, 1, {}, done('p1-first-night')), 'household-first-morning', [/take the cup/i]);
+    const leaving = fixture(1, 1, {}, done('p1-first-night'));
+    const go = play(leaving, 'household-first-morning', [/take the cup/i]);
     expect(go.heard).not.toMatch(/clinic/);
+    // she is known only to a president who asked: either answer about her people writes the one flag
+    expect(leaving.state.flags.household_asked).toBeUndefined();
+    for (const question of [/does your family/i, /want from a president/i]) {
+      const game = fixture(1, 1, {}, done('p1-first-night'));
+      play(game, 'household-first-morning', [/sit down/i, question, /i should go/i]);
+      expect(game.state.flags.household_asked, String(question)).toBe(true);
+    }
+    const house = fixture(1, 1, {}, done('p1-first-night'));
+    play(house, 'household-first-morning', [/sit down/i, /this house/i, /i should go/i]);
+    expect(house.state.flags.household_asked).toBeUndefined();
     // not on the map before the first night is over, nor on any later turn
     expect(fixture(1, 1).isAvailable(scene('household-first-morning'))).toBe(false);
     expect(fixture(1, 2, {}, done('p1-first-night')).isAvailable(scene('household-first-morning'))).toBe(false);
@@ -85,7 +101,7 @@ describe('the household voice: a placeholder, hosted at home, free to watch', ()
 
 describe('the household voice: what she says is the state of the country', () => {
   const evening = (flags: Flags, more?: (g: Game) => void) =>
-    play(fixture(4, 3, flags, both(done('p3-year-end', 'household-first-morning'), more ?? (() => {}))), 'household-quiet-evening',
+    play(fixture(4, 3, { household_asked: true, ...flags }, both(done('p3-year-end', 'household-first-morning'), more ?? (() => {}))), 'household-quiet-evening',
       [/sit a minute/i, /how is your mother/i, /get her teacher/i, /have work/i, /outside the capital/i, /miss your bus/i]).heard;
 
   it('4.3, the clinic and the school: free and funded is better news than a charge; users paying and cuts are heard as such', () => {
@@ -108,9 +124,26 @@ describe('the household voice: what she says is the state of the country', () =>
   });
 
   it('4.3, the port and the south: the strike, the compact, the settlement; living conditions in Mognagna as they stand', () => {
-    expect(evening({ strike_unresolved: true, crisis_strikes: true })).toMatch(/the port is still stopped/);
-    expect(evening({ labor_compact: true, port_settlement: 'compact' })).toMatch(/on the register at the port/);
-    expect(evening({ port_settlement: 'indexed', crisis_strikes: true })).toMatch(/They signed at the port[^]*He was out for the strike/);
+    // the port, as the labour specialist corrected it (3 December): exactly one line for where the port stands
+    const PORT = [/walked out this week/, /working at half/, /Nothing was signed at the port/, /on the register at the port/, /sit in the talks with the Confederation/, /They signed at the port/, /pay a floor now/, /is picked or isn't\. The same as before/];
+    const port = (flags: Flags, line: RegExp) => { const heard = evening(flags); expect(PORT.filter(re => re.test(heard)).map(String), JSON.stringify(flags)).toEqual([String(line)]); return heard; };
+    const met = { crisis_strikes: true, seen_crisis_strikes: true };
+    // an unresolved strike is a port at half capacity, as the crisis scene says, never a stopped one
+    expect(port({ ...met, strike_outcome: 4, strike_unresolved: true }, PORT[1]!)).not.toMatch(/still stopped|home since the strike/);
+    // after "the port is open and it stays open" nothing is stopped, whatever the unresolved flag says
+    port({ ...met, strike_outcome: 4, strike_unresolved: true, port_settlement: 'held_out' }, PORT[2]!);
+    // a strike that fired at the last turn end and that she has not met yet: a walk-out, and no "days without pay" in the past tense
+    expect(port({ crisis_strikes: true }, PORT[0]!)).not.toMatch(/He was out for the strike|the police reopened/);
+    // "on the register" needs the compact registered with the port in its text; the pay register alone is not the port
+    port({ labor_compact: true, port_settlement: 'compact' }, PORT[3]!);
+    port({ labor_compact: true }, PORT[7]!);
+    port({ labor_compact: true, port_settlement: 'wage_floor' }, PORT[6]!);
+    port({ port_settlement: 'compact' }, PORT[4]!);
+    // the days without pay: only once the strike was met, and not after it was broken by force
+    expect(port({ ...met, strike_outcome: 1, port_settlement: 'indexed' }, PORT[5]!)).toMatch(/They signed at the port[^]*He was out for the strike, without a day's pay while it lasted/);
+    const force = port({ ...met, strike_outcome: 3, strike_force_used: true }, PORT[7]!);
+    expect(force).toMatch(/the morning the police reopened it/);
+    expect(force).not.toMatch(/He was out for the strike/);
     expect(evening({ port_settlement: 'wage_floor' })).toMatch(/pay a floor now/);
     expect(evening({})).toMatch(/is picked or isn't\. The same as before/);
     expect(evening({ famine_relief: 1 }, region('mognagna', { col: 48 }))).toMatch(/the trucks came[^]*better in the south than it was/);
@@ -139,19 +172,34 @@ describe('the household voice: what she says is the state of the country', () =>
     expect(middle).toMatch(/A little better, in the south/);
     expect(middle).toMatch(/more days at the port than last year/);
 
-    const boom = third({ ...usersPay, port_authority_sold: true }, both(region('ibicui', { output: 870 }), region('mognagna', { col: 39 })));
+    const boom = third({ ...usersPay, port_authority_sold: true, 'control.port_authority': 'private' }, both(region('ibicui', { output: 870 }), region('mognagna', { col: 39 })));
     expect(boom).toMatch(/more ships than men/);
     expect(boom).toMatch(/rent went up twice/);
     expect(boom).toMatch(/A contractor picks the men/);
     expect(boom).toMatch(/has been inside it once this year/);
     expect(boom).toMatch(/Worse, in the south/);
 
-    expect(third({ labor_compact: true })).toMatch(/on the register at the port\. The same pay every week/);
+    expect(third({ labor_compact: true, port_settlement: 'compact' })).toMatch(/on the register at the port\. The same pay every week/);
+    expect(third({ labor_compact: true })).not.toMatch(/on the register at the port/);
+    // a port authority taken back by an emergency order has no contractor at its gate
+    expect(third({ ...usersPay, port_authority_sold: true, 'control.port_authority': 'state', 'orders.port': true }, region('ibicui', { output: 870 }))).not.toMatch(/A contractor picks the men/);
     expect(third({ port_settlement: 'indexed' })).toMatch(/written in the port's agreement now/);
     expect(third({})).toMatch(/Some days\. My brother goes to the port gate/);
-    expect(third({ strike_unresolved: true }, region('ibicui', { output: 900 }))).toMatch(/the port is still stopped/);
+    expect(third({ strike_unresolved: true, crisis_strikes: true, seen_crisis_strikes: true }, region('ibicui', { output: 900 }))).toMatch(/still working at half/);
+    expect(third({ strike_unresolved: true, port_settlement: 'held_out', crisis_strikes: true, seen_crisis_strikes: true }, region('ibicui', { output: 900 }))).toMatch(/more ships than men/);
+    // the state line that skips the port table meets its strike at the end of 6.2: at 6.3 it is under way
+    const under = third({ crisis_strikes: true }, region('ibicui', { output: 900 }));
+    expect(under).toMatch(/walked out this month/);
+    expect(under).not.toMatch(/more ships than men|working at half/);
     expect(third({ 'budget.health': 'cut', 'budget.education': 'cut' })).toMatch(/opens three days a week now[^]*lost its last two years/);
 
+    // the night of Celia's funeral: the candle, one answer, and nothing else (no port, rent or south)
+    const funeral = play(fixture(6, 3, { celia_died: true, ...welfare }), 'household-third-year', [/sit down while/i, /things at home/i, /is there work/i]);
+    expect(funeral.heard).toMatch(/I lit a candle for your mother/);
+    expect(funeral.offered).not.toMatch(/Sit down while she finishes|Don't stay for me/);
+    expect(funeral.offered).toMatch(/Thank your mother for me/);
+    expect(funeral.heard).not.toMatch(/clinic|port|south|bus/i);
+    expect(funeral.chosen).toHaveLength(1);
     // order: one line, by what is happening
     expect(third({ cartel_war: true })).toMatch(/stopped twice last week, by soldiers/);
     expect(third({ cartel_dominance: true })).toMatch(/the men at the landings aren't police/);
@@ -183,6 +231,16 @@ describe('the household voice: what she says is the state of the country', () =>
     expect(cuts.heard).toMatch(/I don't say where I work any more/);
     expect(cuts.heard).not.toMatch(/Guava/);
     expect(winter({ cartel_war: true }).heard).toMatch(/safest house in the country/);
+    // under a Health cut one line links the two mothers, by whether Celia is alive; without the cut, none
+    const TWO = /the two of them wait(ed)? in the same queue, in two different towns/;
+    expect(winter({ 'budget.health': 'cut' }).heard).toMatch(/She asks after your mother[^]*wait in the same queue/);
+    expect(winter({ 'budget.health': 'cut', celia_died: true }).heard).toMatch(/lit a candle for your mother herself[^]*waited in the same queue/);
+    expect(winter({ 'budget.education': 'cut', celia_died: true }).heard).not.toMatch(TWO);
+    expect(winter({ ...welfare, celia_died: true }).heard).not.toMatch(TWO);
+    // the port taken back by an emergency order: her brother rang; a port that was never sold, or never taken, no line
+    expect(winter({ 'orders.port': true, 'control.port_authority': 'state' }).heard).toMatch(/the port's own clerk reads the rota/);
+    expect(winter({ 'control.port_authority': 'private' }).heard).not.toMatch(/own clerk reads the rota/);
+    expect(winter({}).heard).not.toMatch(/own clerk reads the rota/);
     // a large provision without a funded clinic is not "the doctor at the clinic"
     expect(winter({ 'budget.education': 'high', project1_awarded: 4, 'control.project1': 'state', project2_awarded: 1, 'control.project2': 'state', labor_compact: true }).heard).not.toMatch(/Guava/);
   });
@@ -216,7 +274,26 @@ describe('the household voice: what she says is the state of the country', () =>
     expect(delivered).toMatch(/sees a doctor the day she needs one[^]*all voting for you/);
     expect(delivered).not.toMatch(/what a day at the port is worth/);
     expect(eve({ ...welfare, port_settlement: 'indexed' }).heard).toMatch(/knows what a day at the port is worth[^]*all voting for you/);
-    expect(eve({ ...welfare, labor_compact: true, strike_unresolved: true }).heard).not.toMatch(/what a day at the port is worth/);
+    expect(eve({ ...welfare, labor_compact: true, port_settlement: 'compact', strike_unresolved: true }).heard).not.toMatch(/what a day at the port is worth/);
+    expect(eve({ ...welfare, labor_compact: true, port_settlement: 'compact' }).heard).toMatch(/what a day at the port is worth/);
+    // the compact of the pay register alone is not the port's
+    expect(eve({ ...welfare, labor_compact: true }).heard).not.toMatch(/what a day at the port is worth/);
+    // her sister's girl reads Lara's own Education choices on the faces that did not answer for the school
+    const GIRL = [/has her mathematics teacher now/, /My sister pays for it now/, /finished without a mathematics teacher/];
+    const girl = (flags: Flags, more?: (g: Game) => void) => GIRL.filter(re => re.test(eve(flags, more).heard)).map(String);
+    expect(girl({})).toEqual([String(GIRL[2])]);
+    expect(girl({ 'budget.education': 'regular' })).toEqual([String(GIRL[0])]);
+    expect(girl({ 'budget.education': 'high' }, region('ibicui', { output: 1160 }))).toEqual([String(GIRL[0])]);
+    expect(girl(charge)).toEqual([String(GIRL[1])]);
+    expect(girl(usersPay, region('ibicui', { output: 1160 }))).toEqual([String(GIRL[1])]);
+    // the delivered face, the cuts and fear already said it: no second line about the school
+    expect(girl(welfare)).toEqual([]);
+    expect(girl({ 'budget.education': 'cut' })).toEqual([]);
+    expect(girl({ 'budget.education': 'regular', cartel_war: true })).toEqual([]);
+    // the port under an emergency order, kept or given back
+    expect(eve({ 'orders.port': true, 'control.port_authority': 'state', orders_status: 'renewed' }).heard).toMatch(/the gate at the port is the authority's again/);
+    expect(eve({ 'orders.port': true, 'control.port_authority': 'private', orders_status: 'struck' }).heard).toMatch(/then the contractor came back/);
+    expect(eve({}).heard).not.toMatch(/authority's again|contractor came back/);
     // a president who is not standing hears a different last line
     expect(eve({ retired: true }).heard).toMatch(/now that it isn't you/);
     expect(eve({}).heard).toMatch(/I'll have the house ready/);
@@ -250,7 +327,9 @@ describe('the household voice: played through whole terms', () => {
       expect(run.at('household-election-eve')?.after).toBe('term-final-address');
       expect(run.at('household-last-winter')).toBeDefined();
       // nothing she says moves anything (a topic asked once is remembered by the hub's own bookkeeping, `seen.*`)
-      for (const id of MOMENTS) expect((run.at(id)?.changes ?? []).filter(c => !c.startsWith('seen.')), id).toEqual([]);
+      // (and the one flag of the first morning: she was asked about her family)
+      for (const id of MOMENTS) expect((run.at(id)?.changes ?? []).filter(c => !c.startsWith('seen.') && !(id === 'household-first-morning' && c.startsWith('household_asked:'))), id).toEqual([]);
+      expect(run.game.state.flags.household_asked).toBe(true);
     }
     if (process.env.TRACE) for (const [name, run] of Object.entries({ state, middle, market, quiet })) {
       console.log(`\n### ${name}\n` + [...MOMENTS, 'term-epilogue'].map(id => `${run.at(id)?.at} ${id}${run.at(id)?.after ? ` (inside ${run.at(id)!.after})` : ''}:\n  ` + (run.at(id)?.heard ?? []).join('\n  ')).join('\n'));

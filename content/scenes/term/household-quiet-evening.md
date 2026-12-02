@@ -13,7 +13,8 @@ follows: p3-year-end   # the household voice: the same evening at the residence,
 ---
 
 ⚙️ The household voice, second moment (see `household-first-morning` for who she is; `household_1`, a placeholder). The end of the second year. The first decisions have reached her family: who pays at the clinic and the school and how much they were given (the first green case and the ministers' sittings of 2.3), the port (the warning of 3.1, the strike or its settlement, the port table of 4.2), the dry season of 3.2. Free to watch: no cost, no effect, no flag.
-⚙️ What each variant must bring out. Her mother's clinic reads `budget.health` and `control.health`: free and funded is plainly better news (a second room, home by lunch; on an expanded total a doctor every day); a charge at the door is a shorter queue because some people stopped coming; patients paying is her brother's money; a cut is the queue at four in the morning; the inherited total is the same queue. The girl's school reads `budget.education` and `control.education` the same way. Her brother reads the port: `strike_unresolved`, the registered compact (`labor_compact`), a signed settlement (`port_settlement`), the operators' wage floor, or nothing; one more line if the strike happened (`crisis_strikes`). Her cousin reads living conditions in Mognagna as they really stand (`col@mognagna`: 46 and above is clearly better than the 40 Lara inherited, 37 and below is worse) and the answer given in the dry season (`famine_relief`). A state-led government hears three or four good things here; a middle-road one hears one or two with a price on them; a market one hears that people are paying.
+⚙️ The port, as corrected on 3 December (labour specialist). An unresolved strike is a port at half capacity, as the crisis scene says, never a stopped port; after "the port is open and it stays open" (`port_settlement == 'held_out'`) nothing is stopped and nothing was signed. A strike that has fired and that Lara has not yet met (`crisis_strikes` without `seen_crisis_strikes`: it can be the same turn) is a walk-out under way. "On the register" needs the compact registered with the port in its text (`labor_compact` and `port_settlement == 'compact'`): the compact registered at the pay register alone covers Ibicuí's public contractors, not the port. The days without pay are said only after the strike scene was played, and a strike broken by force has its own line.
+⚙️ What each variant must bring out. Her mother's clinic reads `budget.health` and `control.health`: free and funded is plainly better news (a second room, home by lunch; on an expanded total a doctor every day); a charge at the door is a shorter queue because some people stopped coming; patients paying is her brother's money; a cut is the queue at four in the morning; the inherited total is the same queue. The girl's school reads `budget.education` and `control.education` the same way. Her brother reads the port: a walk-out under way, a port at half capacity (`strike_unresolved`), a port held open with nothing signed (`held_out`), the compact registered with the port in it, the port's delegates in the compact talks, a signed settlement (`port_settlement`), the operators' wage floor, or nothing; one more line once the strike has been met (`seen_crisis_strikes`), by how it ended. Her cousin reads living conditions in Mognagna as they really stand (`col@mognagna`: 46 and above is clearly better than the 40 Lara inherited, 37 and below is worse) and the answer given in the dry season (`famine_relief`). A state-led government hears three or four good things here; a middle-road one hears one or two with a price on them; a market one hears that people are paying.
 
 ⚙️ For the prose: change the words between the quotation marks and leave each `[if: …]` gate as it is. Inside a topic the gates are complementary, so exactly one line speaks for the clinic, one for the school, one for the port, one for the south, one for the way home and one face on the last night; lines that share a gate are spoken together. The tests (`tests/routes/household.test.ts`) quote a few words of each variant and will name the line when it is reworded.
 
@@ -23,7 +24,7 @@ The house is quiet after Amanda leaves. In the kitchen the housekeeper is lockin
 
 > **The housekeeper:** "I've left supper under the cloth, Madam President. The cook is back on the second."
 
-> `[if: done.household-first-morning]` **The housekeeper:** "You asked me about home, the first morning. Some of it has changed."
+> `[if: flag.household_asked]` **The housekeeper:** "You asked me about home, the first morning. Some of it has changed."
 
 1. **"Sit a minute before your bus."** `→ news`
 2. **"Happy new year. Go home to your mother."**
@@ -36,8 +37,8 @@ The house is quiet after Amanda leaves. In the kitchen the housekeeper is lockin
 She sits on the edge of the chair with the bag on her knees.
 
 1. **"How is your mother?"** `[once]` `→ mother`
-2. **"Did the girl get her teacher?"** `[show if: done.household-first-morning]` `[once]` `→ girl`
-3. **"Is anyone in your family at school?"** `[show if: !done.household-first-morning]` `[once]` `→ girl`
+2. **"Did the girl get her teacher?"** `[show if: flag.household_asked]` `[once]` `→ girl`
+3. **"Is anyone in your family at school?"** `[show if: !flag.household_asked]` `[once]` `→ girl`
 4. **"Does your family have work?"** `[once]` `→ brother`
 5. **"What do you hear from outside the capital?"** `[once]` `→ cousin`
 6. **"Don't miss your bus."** `→ leave`
@@ -79,17 +80,25 @@ She sits on the edge of the chair with the bag on her knees.
 
 ## brother
 
-> `[if: flag.strike_unresolved]` **The housekeeper:** "My brother is at the port in Katanaí, and the port is still stopped. He has been home since the strike began. My mother sends him what she can. He says nobody has come to talk to them."
+> `[if: flag.crisis_strikes && !flag.seen_crisis_strikes]` **The housekeeper:** "My brother is at the port in Katanaí. They walked out this week. He is at the gate with his section. My mother keeps the radio on and says she isn't listening."
 
-> `[if: !flag.strike_unresolved && flag.labor_compact]` **The housekeeper:** "My brother is on the register at the port now. He has a number and a rota, and he is paid for the day when the ship is late. He showed my mother the paper. She kept it."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && flag.strike_unresolved && flag.port_settlement != 'held_out']` **The housekeeper:** "My brother is at the port in Katanaí, and the port is working at half. His section is still out, so he has had no full week's pay since it began. My mother sends him what she can. He says nobody has come to talk to them."
 
-> `[if: !flag.strike_unresolved && !flag.labor_compact && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral' || flag.port_settlement == 'compact')]` **The housekeeper:** "They signed at the port, where my brother works. His day's pay is written in the agreement now. He is still picked at the gate each morning, but he knows what he'll get if he is."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'held_out']` **The housekeeper:** "Nothing was signed at the port, where my brother works. He is at the gate each morning for the same pay as before. He says the port is open, the way the radio says it."
 
-> `[if: !flag.strike_unresolved && !flag.labor_compact && flag.port_settlement == 'wage_floor']` **The housekeeper:** "The operators at my brother's port pay a floor now. It's more than it was. He says they pay it the way people pay a fine, and he doesn't know for how long."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.labor_compact && flag.port_settlement == 'compact']` **The housekeeper:** "My brother is on the register at the port now. He has a number and a rota, and he is paid for the day when the ship is late. He showed my mother the paper. She kept it."
 
-> `[if: !flag.strike_unresolved && !flag.labor_compact && !(flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral' || flag.port_settlement == 'compact') && flag.port_settlement != 'wage_floor']` **The housekeeper:** "My brother goes to the port gate every morning and is picked or isn't. The same as before."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && !flag.labor_compact && flag.port_settlement == 'compact']` **The housekeeper:** "The men from my brother's port sit in the talks with the Confederation now. He is still picked at the gate each morning. He says at least somebody is writing it down."
 
-> `[if: flag.crisis_strikes && !flag.strike_unresolved]` **The housekeeper:** "He was out for the strike. Three weeks without a day's pay. He says he doesn't regret it. His wife does the accounts, and she regrets it a little."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral')]` **The housekeeper:** "They signed at the port, where my brother works. His day's pay is written in the agreement now. He is still picked at the gate each morning, but he knows what he'll get if he is."
+
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'wage_floor']` **The housekeeper:** "The operators at my brother's port pay a floor now. It's more than it was. He says they pay it the way people pay a fine, and he doesn't know for how long."
+
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement != 'held_out' && flag.port_settlement != 'compact' && !(flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.port_settlement != 'wage_floor']` **The housekeeper:** "My brother goes to the port gate every morning and is picked or isn't. The same as before."
+
+> `[if: flag.seen_crisis_strikes && !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.strike_outcome != 3 && flag.port_settlement != 'held_out']` **The housekeeper:** "He was out for the strike, without a day's pay while it lasted. He says he doesn't regret it. His wife does the accounts, and she regrets it a little."
+
+> `[if: flag.seen_crisis_strikes && flag.strike_outcome == 3]` **The housekeeper:** "He was at the gate the morning the police reopened it. He was not one of the men they took. He went back that week, and he doesn't speak of it at my mother's table."
 
 → news
 
