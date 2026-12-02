@@ -81,7 +81,7 @@ Inline `*italic*` inside narration/speech is allowed.
 | `[gain: 1 IPI]` | resource gain |
 | `[show if: expr]` | option hidden unless expr true |
 | `[lock if: expr]` | option shown greyed (with lock) when expr true |
-| `[if: expr]` on a `↳` line or token group | only applies/plays when expr true |
+| `[if: expr]` on a `↳` line or token group | only applies/plays when expr true. Among a choice's effect tokens it is sticky: it conditions every effect token after it until the next `[if:]` (write `[if: true]` to end it), and it is evaluated token by token, so an earlier effect can change it |
 | `[once]` | in a hub, option disappears after being chosen once (sets flag `seen.<beat>.<n>`) |
 | `[news: paper-id headline-id]` | queue a newspaper item (see content/news) |
 | `[pop: popup-id]` | queue an ambient map pop-up |

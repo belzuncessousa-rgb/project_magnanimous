@@ -85,3 +85,11 @@ The decisions are D1 to D10 in `docs/story/arcs/_REVIEW-ROUND-2.md`, section 1.
 - **Mondrath's ruler is the Archduke.** The scenes already say so; the Mondrath design document on `main` that says "the Duke" is the one to correct.
 - The author gave no opinion on the remaining open questions (Kaval's letter, the Senate's delegation for a government that ignores everything, the rate of an extra Great Project order, spare cash, the hub's gate) because they depend on plots and amounts the author has not yet seen in play. They stay as built and go to the revision session, where they should be shown in the game, in plain words, before being asked again. On extra projects the author's expectation is simply that an extra project gives its main outputs and may have synergies.
 - The author considers the pass done and is starting the revision in a separate session.
+
+## Nominees and the cabinet for the run (2 December)
+
+- **People behind every ask.** Whenever a party asks Lara for a post, she should be able to ask who they have in mind: named people "with personality and stories", so she can ponder whether she wants them in her cabinet for the second term. That holds for every party.
+- **The Vanguard's ask.** A Lara who really governed as the Vanguard's ally is asked for two chairs only: one from Justice, Interior and Labour (a single ministry in the game) and one security chair, Defense or Intelligence. If she did not follow communist policies, it may demand all of them. Its end game is a communist coup, which is why it wants a security chair.
+- **Competent people outside politics.** During the term Lara should meet very competent, unaffiliated people she might want to name anyway for the ministries she considers critical: ideally one for each ministry, each appearing at some point of the story and becoming an option, "in her thoughts at least", when she assembles the final cabinet for the run.
+- **A celebrity for Communications.** A famous non-political person could be given a post such as Communications, at some small cost, raising Lara's popularity during the campaign: "a fun little twist".
+- **Two late faces.** Two more very capable people whom she only gets to meet at an event after the deals are done and the campaign is on. Naming one means betraying one of the parties, with ripples.
