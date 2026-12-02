@@ -105,6 +105,8 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.opp_ministry_honoured && flag.nominee.opp_works == 'other_name']` **Caio Mertens:** "And the regional works secretariat has been the OPP's since September, under the second name Odel sent. He mentions the secretariat in every speech, and the first name in none."
 
+> `[if: flag.ask.opp]` **Caio Mertens:** "And Odel was promised a chair in the next cabinet: Justice, or failing that Intelligence. It is in his diary with the date of the filing beside it."
+
 > `[if: flag.nominee.opp_health == 'accepted']` **Caio Mertens:** "The OPP's doctor has had Health since Owin Dara left. Odel counts the chair as his."
 
 > `[if: flag.nominee.opp_health == 'other_name']` **Caio Mertens:** "Health went to the OPP's second doctor when Owin Dara left. Odel counts the chair as his, a little less loudly."
@@ -152,14 +154,22 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > **Ziara Keln:** "A national wage floor, decreed before the election. Not the port's rate. Everyone's."
 
+⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
+⚙️ The Vanguard as an ally on another party's ticket asks Justice, Interior and Labour, and would take Defense: slots `nominee_cv_justice`, `nominee_cv_defense` (ideas in `term-nomination`, beat `vanguard`). The ask is written when she accepts its price here (`ask.cv`, `ask.cv.fallback`); if she later files on the Vanguard's own ticket, the nomination's rule replaces it.
+
+> **Ziara Keln:** "One thing more, for the count. If my speakers stand on your platforms, my conference will want a chair in the next cabinet: Justice, with Interior and Labour. It would take Defense in its place."
+
 > **Alexander Fontes:** "The Treasury pays part of it, in every ministry's wage bill. The employers pay the rest, and Lucia Brandt will be in this office within the week."
 
-1. **"Raise it now."** `[flag: minimum_wage = raised]` `[flag: coalition_offer.cv = accepted]` `[cv opinion +2]` `[business opinion -2]` `[unions opinion +1]` `[col +1 @ all]` `[+1 WELF]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
+1. **"Raise it now."** `[flag: minimum_wage = raised]` `[flag: coalition_offer.cv = accepted]` `[flag: ask.cv = justice]` `[flag: ask.cv.fallback = defense]` `[cv opinion +2]` `[business opinion -2]` `[unions opinion +1]` `[col +1 @ all]` `[+1 WELF]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
    ↳ > **Ziara Keln:** "Then my conference will hear your name with some patience."
-2. **"Raise it in steps, tied to output."** `[flag: minimum_wage = indexed]` `[flag: coalition_offer.cv = accepted]` `[cv opinion +1]` `[business opinion -1]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
+2. **"Raise it in steps, tied to output."** `[flag: minimum_wage = indexed]` `[flag: coalition_offer.cv = accepted]` `[flag: ask.cv = justice]` `[flag: ask.cv.fallback = defense]` `[cv opinion +1]` `[business opinion -1]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
    ↳ > **Ziara Keln:** "I will tell them it is a floor."
 3. **"Not before the election."** `[flag: minimum_wage = refused]` `[flag: coalition_offer.cv = declined]` `[cv opinion -2]` `[if: !flag.cv_price]` `[flag: cv_price = declined]` `→ calls`
    ↳ > **Ziara Keln:** "Then we will each go to our own conference, Madam President."
+4. **"Who would your conference send to the cabinet?"** `[once]` `[flag: asked.nominee_cv_justice = true]` `[flag: asked.nominee_cv_defense = true]` `→ keln`
+   ↳ > **Ziara Keln:** "It has a name for each of the two chairs, and it vouches for both. You will have them in writing."
+   ↳ > **Livia Harvan:** "I have a reservation about each of them. Ask me before you answer her."
 
 ## muul | Faith and Family's Pulpits
 
@@ -173,10 +183,18 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > **Kerner Muul:** "If you want our halls, come to the conference with the meal centres in your programme. I will bring a text."
 
-1. **"Bring the text. We'll talk before the conference."** `[flag: coalition_offer.fff = accepted]` `[fff opinion +1]` `→ calls`
+⚙️ Faith and Family's coalition price (see the note in `keln`): Education first, Justice, Interior and Labour as its fallback. Slots `nominee_fff_education`, `nominee_fff_justice` (PLACEHOLDERS). Written when she asks for his text (`ask.fff`, `ask.fff.fallback`). Education collides with the Alliance and the National Front; Helena Kaval's red line is a church writing the curriculum.
+⚙️ IDEAS for `nominee_fff_education` and `nominee_fff_justice` (suggestions for the author and ChatGPT, not decisions). Education: (a) the author of the "family formation" text Pastor Baal offered at 6.2 (`faith_concession`); (b) a head teacher of the Tabernacle's schools; (c) Elom Durres (`durres`) if he is not the centres' coordinator. Justice: (a) Pastor Kerner Muul himself (`muul`), who would leave the bench; (b) a lawyer of the Front's centres (`party-fff-centre`). Hesitation: Education under a church is what Kaval resigned or nearly resigned over (`curriculum_answer`); Justice holds the police and the family courts.
+
+> **Kerner Muul:** "And the conference will ask one thing more of a president it stands beside: a chair. Education first. Failing that, Justice with the Interior."
+
+1. **"Bring the text. We'll talk before the conference."** `[flag: coalition_offer.fff = accepted]` `[flag: ask.fff = education]` `[flag: ask.fff.fallback = justice]` `[fff opinion +1]` `→ calls`
    ↳ > **Kerner Muul:** "Then I will see you in a smaller room, nearer the day."
 2. **"The programme is published. Your conference can read it."** `[flag: coalition_offer.fff = declined]` `→ calls`
    ↳ > **Kerner Muul:** "It can. I will tell them you said so."
+3. **"Who would the conference send to the cabinet?"** `[once]` `[flag: asked.nominee_fff_education = true]` `[flag: asked.nominee_fff_justice = true]` `→ muul`
+   ↳ > **Kerner Muul:** "It has a name for Education and another for Justice, and it vouches for both. I will bring them with the text."
+   ↳ > **Livia Harvan:** "I have a reservation about each, and Helena Kaval will have a stronger one about the first."
 
 ## telves | The Alliance's Clause
 
@@ -196,7 +214,12 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.ca_terms != 'education' && flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am calling to ask whether it is in the next programme."
 
-1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: nominee.ca_audit = accepted]` `[ca opinion +1]` `→ calls`
+⚙️ The Alliance's coalition price (see the note in `keln`): Education first, Justice, Interior and Labour as its fallback. Slots `nominee_ca_education`, `nominee_ca_justice` (PLACEHOLDERS). Telves said at 3.3 that the Alliance asks for no office; a coalition is another matter, and he says so. Written when he agrees to stand with her (`ask.ca`, `ask.ca.fallback`). The audit office stays the small favour it was.
+⚙️ IDEAS for `nominee_ca_education` and `nominee_ca_justice` (suggestions for the author and ChatGPT, not decisions). Education: (a) Maria Curite (`curite`), the Laurel laureate, if she is not the audit office's name; (b) the rector of the university of Tekoku (`term-project-site-second`); (c) the author of the literacy-voting proposal (story bible). Justice: (a) Roan Telves himself (`telves`); (b) the registrar of `institution-registrar`. Hesitation: an Alliance minister publishes everything and votes with nobody; in Education the Alliance's literacy agenda meets Mognagna's schools.
+
+> `[if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "I told you in your first year that the Alliance asked for no office. A coalition is another matter. If we stand on your platform we sit in your cabinet: Education, or failing that Justice, Interior and Labour."
+
+1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = accepted]` `[ca opinion +1]` `→ calls`
    ↳ > **Roan Telves:** "In writing, and published. Then yes."
 2. **"I wanted you to hear the list from me. That's all."** `[flag: coalition_offer.ca = declined]` `[if: flag.asked.nominee_ca_audit]` `[flag: nominee.ca_audit = refused]` `→ calls`
    ↳ > **Roan Telves:** "Thank you for telling me yourself. Good night."
@@ -204,8 +227,11 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
    ↳ > **Roan Telves:** "You are asking a man who told you he wanted no office. Very well. The Alliance has a name it would vouch for."
    ↳ > **Roan Telves:** "The office would read the public accounts and publish what it found. That is the whole of the post."
    ↳ > **Livia Harvan:** "I have a reservation. An office that publishes what it finds will read this office too."
-4. **"Stand with us. The audit office is filled by open competition, your name or anyone's."** `[show if: flag.asked.nominee_ca_audit && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: nominee.ca_audit = other_name]` `[ca opinion +1]` `→ calls`
+4. **"Stand with us. The audit office is filled by open competition, your name or anyone's."** `[show if: flag.asked.nominee_ca_audit && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = other_name]` `[ca opinion +1]` `→ calls`
    ↳ > **Roan Telves:** "You are holding me to my own clause. Then our name sits the competition like anyone, and I will not read the list until it is published. Yes."
+5. **"Who would the Alliance send to the cabinet?"** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[once]` `[flag: asked.nominee_ca_education = true]` `[flag: asked.nominee_ca_justice = true]` `→ telves`
+   ↳ > **Roan Telves:** "We have a name for Education and another for Justice, and we would publish both before you decided. The Alliance vouches for them."
+   ↳ > **Livia Harvan:** "I have a reservation about each. Neither of them owes this office anything."
 
 ## ledger | The Ledger's Call
 
