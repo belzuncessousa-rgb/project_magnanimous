@@ -8,6 +8,7 @@ import { content } from './harness';
 import { Game } from '../../src/game/game';
 import { resolveVote } from '../../src/game/politics';
 import { countElection } from '../../src/game/term';
+import { coalitionEntries } from '../../src/game/election';
 
 type Flags = Record<string, string | number | boolean>;
 
@@ -174,6 +175,25 @@ describe('nominees: every ask has a slot, a question and an answer about the per
     expect(front.state.flags['nominee.nf_commission']).toBeUndefined();
   });
 
+  it('asking first never changes what the plain answers cost', () => {
+    // an [if:] token conditions every later effect of a choice: the person's flag must not swallow the existing effects
+    const pairs: [string, [number, number], Flags, RegExp, RegExp[], string[]][] = [
+      ['party-nf-terms', [6, 3], { nf_channel: 'open' }, /who would chair that commission/i, [/no clause/i], ['nf']],
+      ['party-coalition-calendar', [6, 2], { 'bench_debt.any': true, 'bench_debt.opp': 'ministry', 'bench_debt.cp': 'deal' }, /who is your man for the secretariat/i, [/the votes were cast/i], ['mertens', 'opp', 'cp']],
+      ['party-coalition-calendar', [6, 2], {}, /who is the opp's doctor/i, [/your deputy takes the ministry/i], ['dara']],
+      ['term-port', [2, 1], { opp_price_1: 1 }, /who is odel's candidate/i, [/use the independent shortlist/i], ['opp']],
+    ];
+    for (const [scene, at, flags, question, picks, actors] of pairs) {
+      const untouched = fixture(at[0], at[1], flags), plain = fixture(at[0], at[1], flags), asked = fixture(at[0], at[1], flags);
+      play(plain, scene, picks);
+      play(asked, scene, [question, ...picks]);
+      for (const id of actors) expect(asked.state.actors[id]!.loyalty, scene + ' ' + id).toBe(plain.state.actors[id]!.loyalty);
+      expect(asked.state.regions.mognagna!.approval).toBe(plain.state.regions.mognagna!.approval);
+      // and the plain answer did move something, except at the port, where the board's shortlist is free
+      if (scene !== 'term-port') expect(actors.some(id => plain.state.actors[id]!.loyalty !== untouched.state.actors[id]!.loyalty), scene).toBe(true);
+    }
+  });
+
   it('the OPP\'s doctor takes Health now: later scenes speak under the slot\'s label', () => {
     const game = fixture(6, 2);
     play(game, 'party-coalition-calendar', [/send me the opp's doctor/i]);
@@ -279,5 +299,180 @@ describe('nominees: the epilogue reads the answers', () => {
       'nominee.cv_justice': 'accepted', 'nominee.cv_defense': 'accepted', 'nominee.cv_intelligence': 'accepted' }), 'term-epilogue').heard;
     expect(heard).toMatch(/three names, for Justice, for Defense and for Intelligence/);
     expect(heard).toMatch(/Darian Kesht has returned his pass/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// The cabinet for the run (author, 2 December 2026): competent, unaffiliated people met during the term, the list at
+// 8.1, the Communications seat, and two late faces at the last address. All of them are placeholder slots.
+
+const label = (slot: string) => content.world.actors.find(a => a.id === slot)!.name;
+const spoke = (heard: string, slot: string) => heard.split('\n').some(line => line.startsWith(label(slot) + ': '));
+const pm = [/seek the popular movement/i, /file the popular movement/i];
+
+describe('the cabinet for the run: people met during the term', () => {
+  const MEETINGS: { slot: string; scene: string; at: [number, number]; flags?: Flags; picks?: RegExp[] }[] = [
+    { slot: 'independent_intelligence', scene: 'p2-intelligence-briefing', at: [2, 1] },
+    { slot: 'independent_health', scene: 'institution-health-hours', at: [3, 2] },
+    { slot: 'celebrity_communications', scene: 'p2-festival', at: [3, 3], picks: [/i'll go/i] },
+    { slot: 'independent_defense', scene: 'institution-defense-report', at: [4, 1] },
+    { slot: 'independent_education', scene: 'institution-school-term', at: [5, 2], flags: { 'budget.education': 'regular', 'initiative.basic_education': true } },
+    { slot: 'independent_planning', scene: 'term-project-site-second', at: [6, 1], flags: { great_project2: 2 } },
+    { slot: 'independent_justice', scene: 'term-case-lists', at: [7, 2] },
+  ];
+
+  it('each is met in the scene where they were placed, across the term', () => {
+    for (const m of MEETINGS) {
+      const game = fixture(m.at[0], m.at[1], m.flags);
+      expect(game.state.flags['met.' + m.slot], m.slot).toBeUndefined();
+      const { heard } = play(game, m.scene, m.picks);
+      expect(game.state.flags['met.' + m.slot], m.slot).toBe(true);
+      expect(spoke(heard, m.slot), m.slot + ' speaks under the slot label').toBe(true);
+    }
+    expect(new Set(MEETINGS.map(m => m.at[0])).size).toBeGreaterThanOrEqual(6);
+    // a president who stayed away never met the person
+    const away = fixture(3, 3);
+    play(away, 'p2-festival', [/send a message/i]);
+    expect(away.state.flags['met.celebrity_communications']).toBeUndefined();
+    const cut = fixture(5, 2, { 'budget.education': 'cut' });
+    play(cut, 'institution-school-term');
+    expect(cut.state.flags['met.independent_education']).toBeUndefined();
+  });
+
+  it('the list offers a chair only for a person she met, and its default exit changes nothing', () => {
+    const none = fixture(8, 1, {}, loyal('pm', 2));
+    const skipped = play(none, 'term-nomination', pm);
+    expect(none.state.flags.candidate).toBe('pm');
+    expect(skipped.offered).not.toMatch(/leave the list as it stands/i);
+
+    const met = fixture(8, 1, { 'met.independent_defense': true, 'met.independent_health': true }, loyal('pm', 2));
+    const cabinetFlags = (game: Game) => Object.keys(game.state.flags).filter(k => k.startsWith('cabinet'));
+    const plain = play(met, 'term-nomination', pm);
+    expect(plain.offered).toMatch(/^Defense$/m);
+    expect(plain.offered).toMatch(/^Health and Social Programmes$/m);
+    expect(plain.offered).not.toMatch(/^Education$|^Intelligence$|^Planning and Development$|^Justice, Interior and Labour$|^Communications$/m);
+    expect(plain.chosen.at(-1)).toMatch(/leave the list as it stands/i);
+    expect(cabinetFlags(met)).toEqual([]);
+
+    // naming the person where nobody was promised the chair costs nothing
+    const named = fixture(8, 1, { 'met.independent_defense': true }, loyal('pm', 2));
+    const opinions = () => ['pm', 'opp', 'cp', 'cv', 'nf', 'ca', 'fff'].map(id => named.state.actors[id]!.loyalty);
+    const before = opinions();
+    const { heard } = play(named, 'term-nomination', [...pm, /^Defense$/, /name the person i met for defense/i]);
+    expect(heard).toMatch(/quartermaster with the equipment register/);
+    expect(named.state.flags).toMatchObject({ 'cabinet.defense': 'independent', 'cabinet.defense.name': 'independent_defense', cabinet_listed: true });
+    expect(opinions()).toEqual(before);
+    expect(cabinetFlags(named).filter(k => k.startsWith('cabinet_broken'))).toEqual([]);
+    // or the chair stays with its minister
+    const kept = fixture(8, 1, { 'met.independent_defense': true }, loyal('pm', 2));
+    play(kept, 'term-nomination', [...pm, /^Defense$/, /defense stays as it stands/i]);
+    expect(kept.state.flags['cabinet.defense']).toBe('sitting');
+  });
+
+  it('naming someone else for a promised chair is a broken promise, through flags the election already reads', () => {
+    // the Vanguard's security chair
+    const game = fixture(8, 1, { ...acted, 'met.independent_defense': true, 'coalition_offer.cv': 'accepted' }, loyal('cv', 4));
+    const before = game.state.actors.cv!.loyalty;
+    play(game, 'term-nomination', [...cv, /both chairs/i, /^"Defense\."$/, /^Defense$/, /name the person i met for defense/i]);
+    expect(game.state.flags).toMatchObject({ cv_security: 'defense', 'cabinet.defense': 'independent', 'cabinet_broken.cv': true, 'cabinet_broken.defense': true, 'coalition_offer.cv': 'declined' });
+    expect(game.state.actors.cv!.loyalty).toBe(before + 1 - 2);
+    expect(coalitionEntries(game.state)).toMatchObject({ cv_opinion: false, coalition_offer: false });
+    // as promised: the chair is the party's and nothing is broken
+    const as = fixture(8, 1, { ...acted, 'met.independent_defense': true, 'coalition_offer.cv': 'accepted' }, loyal('cv', 4));
+    play(as, 'term-nomination', [...cv, /both chairs/i, /^"Defense\."$/, /^Defense$/, /defense stays as it stands/i]);
+    expect(as.state.flags).toMatchObject({ 'cabinet.defense': 'party', 'coalition_offer.cv': 'accepted' });
+    expect(as.state.flags['cabinet_broken.cv']).toBeUndefined();
+    expect(coalitionEntries(as.state)).toMatchObject({ cv_opinion: true, coalition_offer: true });
+    // the sitting minister against the promise is the same breach
+    const voss = fixture(8, 1, { ...acted }, loyal('cv', 4));
+    play(voss, 'term-nomination', [...cv, /both chairs/i, /^"Defense\."$/, /^Defense$/, /aldric voss keeps defense/i]);
+    expect(voss.state.flags).toMatchObject({ 'cabinet.defense': 'sitting', 'cabinet_broken.cv': true });
+
+    // the Capital Party bench's Planning
+    const ticket = fixture(8, 1, { cp_nomination_platform: true, 'met.independent_planning': true });
+    const cpBefore = ticket.state.actors.cp!.loyalty;
+    play(ticket, 'term-nomination', [/capital party invitation/i, /file the capital party/i, /who would your party bring/i, /planning goes to your bench's name/i, /^Planning and Development$/, /name the person i met for planning/i]);
+    expect(ticket.state.flags).toMatchObject({ 'nominee.cp_planning': 'accepted', 'cabinet.planning': 'independent', 'cabinet_broken.cp': true });
+    expect(ticket.state.actors.cp!.loyalty).toBe(cpBefore - 2);
+
+    // the OPP's doctor at Health
+    const health = fixture(8, 1, { 'nominee.opp_health': 'accepted', dara_resigned: true, 'met.independent_health': true }, loyal('pm', 2));
+    const oppBefore = health.state.actors.opp!.loyalty;
+    play(health, 'term-nomination', [...pm, /^Health and Social Programmes$/, /name the person i met for health/i]);
+    expect(health.state.flags).toMatchObject({ 'cabinet.health': 'independent', 'cabinet_broken.opp': true });
+    expect(health.state.actors.opp!.loyalty).toBe(oppBefore - 2);
+  });
+
+  it('Communications: a small cost, one campaign point the election already reads, and a risk line', () => {
+    const game = fixture(8, 1, { 'met.celebrity_communications': true }, loyal('pm', 2));
+    const money = game.state.resources.FC;
+    const { heard } = play(game, 'term-nomination', [...pm, /^Communications$/, /offer communications/i]);
+    expect(heard).toMatch(/not a ministry/);
+    expect(game.state.flags).toMatchObject({ 'cabinet.communications': 'celebrity', 'cabinet.communications.name': 'celebrity_communications', 'campaign.mognagna': 1 });
+    expect(game.state.resources.FC).toBe(money - 0.5);
+    expect(content.ministries.some(m => /communication/i.test(m.id))).toBe(false);
+    const later = fixture(8, 2, { candidate: 'pm', 'cabinet.communications': 'celebrity' });
+    expect(play(later, 'term-campaign').heard).toMatch(/said something on her own account/);
+    // declined: nothing is written
+    const no = fixture(8, 1, { 'met.celebrity_communications': true }, loyal('pm', 2));
+    play(no, 'term-nomination', [...pm, /^Communications$/, /no secretariat/i]);
+    expect(no.state.flags['cabinet.communications']).toBeUndefined();
+    expect(no.state.flags['campaign.mognagna']).toBeUndefined();
+  });
+
+  it('two late faces: a switch after the announcement betrays the party that holds the chair', () => {
+    const running: Flags = { campaign_active: true, 'coalition_offer.cv': 'accepted' };
+    const game = fixture(8, 2, { ...running, candidate: 'cv', cv_terms: 'ministries', cv_security: 'defense' }, loyal('cv', 5));
+    const before = game.state.actors.cv!.loyalty;
+    const { heard } = play(game, 'term-final-address', [/telephone the palace: the specialist for defense/i]);
+    expect(spoke(heard, 'late_face_1') && spoke(heard, 'late_face_2')).toBe(true);
+    expect(game.state.flags).toMatchObject({ 'met.late_face_1': true, 'met.late_face_2': true, 'cabinet.defense': 'independent', 'cabinet.defense.name': 'late_face_2',
+      'cabinet_betrayed.cv': true, 'cabinet_betrayed.defense': true, 'coalition_offer.cv': 'declined' });
+    expect(game.state.actors.cv!.loyalty).toBe(before - 4);
+    expect(coalitionEntries(game.state).coalition_offer).toBe(false);
+    expect(heard).toMatch(/Ziara Keln will hear it on the radio/);
+    expect(game.state.flags['cabinet.justice']).toBeUndefined();
+
+    // a chair promised to nobody is free: Justice on the Movement's ticket, Defense when the Vanguard was given Intelligence
+    const free = fixture(8, 2, { ...running, candidate: 'pm' }, loyal('cv', 5));
+    const freeBefore = free.state.actors.cv!.loyalty;
+    play(free, 'term-final-address', [/telephone the palace: the jurist/i, /telephone the palace: the specialist/i]);
+    expect(free.state.flags).toMatchObject({ 'cabinet.justice': 'independent', 'cabinet.justice.name': 'late_face_1', 'cabinet.defense.name': 'late_face_2', 'coalition_offer.cv': 'accepted' });
+    expect(free.state.flags['cabinet_betrayed.cv']).toBeUndefined();
+    expect(free.state.actors.cv!.loyalty).toBe(freeBefore);
+    const other = fixture(8, 2, { ...running, candidate: 'cv', cv_terms: 'ministries', cv_security: 'intelligence' }, loyal('cv', 5));
+    play(other, 'term-final-address', [/telephone the palace: the specialist for defense/i]);
+    expect(other.state.flags['cabinet_betrayed.cv']).toBeUndefined();
+
+    // the default route telephones nobody, and a president who is leaving meets no one
+    const plain = fixture(8, 2, { ...running, candidate: 'cv', cv_terms: 'all', cv_security: 'both' });
+    play(plain, 'term-final-address');
+    expect(Object.keys(plain.state.flags).filter(k => k.startsWith('cabinet'))).toEqual([]);
+    const retired = fixture(8, 2, { retired: true });
+    const quiet = play(retired, 'term-final-address');
+    expect(quiet.offered).not.toMatch(/telephone the palace/i);
+    expect(retired.state.flags['met.late_face_1']).toBeUndefined();
+
+    // the party's leader answers on election night
+    const night = fixture(8, 3, { candidate: 'cv', 'cabinet_betrayed.cv': true });
+    expect(play(night, 'term-election').heard).toMatch(/Ziara Keln: My conference read your new list in a newspaper/);
+  });
+
+  it('the epilogue reads the list: the chairs she settled, the party she broke with, and the list never used', () => {
+    const won: Flags = { term_ending: 'reelected', election_winner: 'lara', cabinet_listed: true };
+    const heard = play(fixture(8, 3, { ...won, candidate: 'cv', cv_terms: 'ministries', cv_security: 'defense', 'nominee.cv_justice': 'accepted', 'nominee.cv_defense': 'accepted',
+      'cabinet.defense': 'independent', 'cabinet.defense.name': 'late_face_2', 'cabinet_betrayed.cv': true, 'cabinet_betrayed.defense': true,
+      'cabinet.education': 'independent', 'cabinet.education.name': 'independent_education', 'cabinet.planning': 'sitting', 'cabinet.communications': 'celebrity' }), 'term-epilogue').heard;
+    expect(heard).toMatch(/Defense goes to the specialist you met in the hall/);
+    expect(heard).not.toMatch(/The Vanguard's name is on it, for Defense/);
+    expect(heard).toMatch(/The Vanguard's name is on it, for Justice, Interior and Labour/);
+    expect(heard).toMatch(/Education goes to the schools officer/);
+    expect(heard).toMatch(/Helena Kaval heard it from you/);
+    expect(heard).toMatch(/Tobias Marne keeps Planning and Development/);
+    expect(heard).toMatch(/Secretary for Communications/);
+    expect(heard).toMatch(/changed after the list was public/);
+    const lost = play(fixture(8, 3, { term_ending: 'defeated', election_winner: 'solano', candidate: 'pm', cabinet_listed: true, 'cabinet.education': 'independent', 'cabinet.education.name': 'independent_education' }), 'term-epilogue').heard;
+    expect(lost).toMatch(/It was never used/);
+    expect(lost).not.toMatch(/Education goes to/);
   });
 });
