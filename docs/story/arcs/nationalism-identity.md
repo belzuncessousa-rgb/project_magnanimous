@@ -376,3 +376,7 @@ Keep the second if the author wants it. It is a strong beat, but it decides part
 **Canon note outside my arc**: the content calls Mondrath's ruler "the Archduke" (11 files). The Mondrath GDD says "the Duke". This is for the foreign-regional specialist to confirm with the author.
 
 **Still open from earlier rounds**: the St. Veldra debate still opens only on Livia's civic route (`party-veldra-envelopes` `when`), and Lara's published stance still moves the council roll by only ±0.1 (`term-story.ts:102`). The meter reads the name, so the ripple exists. Widen the gate to `crisis_nf_mobilization || compass.IDEN <= -3` so the question reaches a non-civic president.
+
+## How it feels now (2 December)
+
+The National Front arrives as two men in an Atiaiaba office in the first autumn: Solano and Daur, whom the player can work with on Tekoku or sovereignty, or oppose to their faces. Beneath that, a grievance grows with what Tekoku is refused, what is signed abroad, and silence. A president who gives Tekoku its money or authority, or signs Daur's list, governs with the Front's senators and faces Solano as a courteous rival. One who ignores or defies the Front meets it in the cathedral square, then hears Solano campaign against the South or the powers. One who keeps Tekoku poor and angry can watch the North negotiate its way out. Still weak: Tekoku's own scenes are clerks and queues, so the region rarely feels like this arc's heart.

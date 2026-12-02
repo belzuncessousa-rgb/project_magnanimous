@@ -517,3 +517,7 @@ Missing link: no person comes back for `lean_state`. Its only effect is an immed
 - **Does it feel different?** Yes. The cast is Brandt, Lucas, Pryce and the buyers' desk. It sells the port authority, the bank and concessions. The strain shows at 4.3: living conditions −0.6 against +5.3 on the state line, and Marco and the unions pull away.
 - **Is the incoherent mix punished enough?** Only in the books, not in votes; see point 3.
 - **Does the story lead to Lucas as running mate?** It leads to the Capital Party, not yet to Lucas personally; change 3 fixes that.
+
+## How it feels now (2 December)
+
+The market line is a run of meetings in which Lara gives business room and someone else pays. She opens the works to foreign tender, asks the port operators to fund Marco's wage floor, cuts and simplifies taxes, then watches the receipts fall and chooses between a smaller state and selling the port, the bank or the power utility. Brandt, Lucas and Pryce come back for each choice, and the economy grows faster as more of it passes into private hands. It can end in re-election for her own party on a booming record; or refused by her party, she returns on Lucas's ticket; or she is beaten after the poor north and Mognagna feel the cuts. Still weak: the strike is usually settled by the state's kitchens rather than the operators' bargain, and careless mixes are rarely punished.

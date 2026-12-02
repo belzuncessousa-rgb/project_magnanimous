@@ -288,3 +288,7 @@ Canon facts used: `docs/gdd/04-characters/4.2-vice-presidents.md`, Mertens's hid
 1. `p3-year-end` `## firm-letter` and its four readers: Mertens's envelope, as above. Then `personal-declaration` `## holdings`: the prosecutor's fund.
 2. `src/game/celia.ts` `celiaRisk`: −1 for `celia_private_care_paid` and −1 for `lucas_favour == 'accepted'`. Fix `personal-celia-farewell:61` to `== 'accepted'`.
 3. `term-epilogue` 525–533: move the course sentence into Amanda's last folder, as what she wrote, and drop the narrator's verdict. Then free `personal-celia-call` (a no-PT "Just to say hello"; drop `PT >= 1`). Give `brother_permit == 'asked'` one Voice or Clarion item at 4.x, so the favour is seen by someone outside the family.
+
+## How it feels now (2 December)
+
+The personal arc lives in short private scenes, free to watch: the first night with Amanda, Sundays and a hospital ward with Celia and the family, Marco's kitchen, Amanda's notebook at the end of the second and third years. Underneath, the choices that bend rules, force outcomes or hold lines add up to a course that Amanda names aloud and the epilogue keeps. It can end at a family table after a defeat, with Amanda still a friend. It can end with Celia buried after a term of neglected care, and Amanda gone because Lara asked her to lose pages. Or it can end abroad, on money taken from Avros's envelope. Still weak: between Amanda's two readings, almost nobody in the political scenes notices what Lara is becoming.

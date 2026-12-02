@@ -346,3 +346,7 @@ FORCE moves the intended way: disbanding −1, opening −1, sealing +1, concedi
    - In the quiet face, Voss names him once.
    - The 4.1 Guard beat reads `jaguars_trimmed` (the same officers without the halberds), so the flag goes live.
    - The dead registry flags (`archive_reply`, `archive_search_reply`, `archive_military_release_held`) should either get one line each in the 6.1 reckoning opening (Rosa's family meeting, the traceable replies, the held order) or be deleted.
+
+## How it feels now (2 December)
+
+Rosa Delmar asks for her brother in the first month; the security cabinet takes a position that year; two years later a leaked sergeant's ledger makes Lara open the registers, trade graves for silence with the army, let Intelligence tidy the box, or seal it. Hidden pressure from the Guard, the Defense budget and the files builds in the barracks, and Voss, then General Cazal, warn her first. It can end with Rosa reading her brother's name while a colonels' coup fails because the Senate sat; with a grave and no names and a quiet army; or with Lara leaving by the side gate after a coup she was warned of, the families back outside on Thursdays. Still weak: the registry meetings before the ledger feel like paperwork.

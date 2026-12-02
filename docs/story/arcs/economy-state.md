@@ -515,3 +515,7 @@ ECON and WELF move the intended way: state companies +2 ECON, user charges −1 
    - No new system: it is the existing price beat and the existing legacy mechanism.
 
 **5. Verdict:** satisfied with the listed fixes.
+
+## How it feels now (2 December)
+
+The state-led line runs through familiar meetings: the inaugural speech, the Senate bargain, ministers asking who pays for clinics and schools, the tax reform, the port table where the labour compact is signed, the Treasury sitting that borrows from Kunasai's own savers, and the awards where a state company runs the railway or mine. Underneath, public ownership gives the state more income and the country slower growth. It can end in a welfare state re-elected on the Movement's ticket; in a Vanguard presidency whose ministers come from Keln's list, carrying a revolution into a second term; or in defeat on the Vanguard's ticket for a president who cut services. Still weak: beside a middle-road government the free services barely show in people's lives, so the state's reward feels thin.

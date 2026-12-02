@@ -445,3 +445,7 @@ Lessa's chain is: 1.2 → 4.1 → impasse → 5.1 commencement (clerk) → 5.2 s
 
 Satisfied with the listed fixes. The seat arithmetic, red lines, second reading and count now tell one consistent story.
 
+
+## How it feels now (2 December)
+
+Senator Lessa brings the representation question in the first month, asking for Senate seats by wealth. It returns in the second year at one long meeting where Mertens, Livia, Lessa, Lucas and Vando say what each party wants and will not sign; underneath, every bench reads the text clause by clause, and some lines no favour moves. Whatever Lara bought is collected before the final budget and remembered at the nomination. She can give Ibicuí its seats and face the poorer states' revolt, keep the old Senate and sit through a blocked season, or, after that crisis, give each state one presidential vote, which can quietly hand Solano the election. Still weak: most parties speak through Mertens's notes rather than in rooms of their own.

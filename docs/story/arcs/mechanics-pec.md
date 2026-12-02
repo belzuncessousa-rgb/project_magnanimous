@@ -637,3 +637,7 @@ Gaps:
    - Play the commencement lines in the turn the package takes effect, not on a fixed 5.1 date.
 
 **(5) Bench round, Lucas and the election:** Lucas, Vando and the 6.2 debts are present, but 6.2 doesn't link back to 4.1. In the election, the player clearly feels the count, retention and immunity, partly feels authority and the veto, and barely feels the seat schedule.
+
+## How it feels now (2 December)
+
+In the Senate in her second year, Lara hears what each party wants and refuses, writes the constitution clause by clause and calls the vote; each party votes on the text and on her, and the last votes are bought with favours that come due before the final budget. It can end with Ibicuí holding nearly half the Senate and the poorer states' money thinning; with the states keeping their own taxes and Tekoku quietening; or with the text stalled, a crisis, and a second reading where she may let each state cast one vote for president. Governors, growers and party leaders come back to say what changed. Still weak: that last rule, which shapes the election most, appears only after a stall, so most players never meet it.

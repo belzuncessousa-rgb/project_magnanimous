@@ -243,3 +243,7 @@ Yes. No stance breaks outright. Two stances are at risk from the merge rules: th
 - **Communion-close president:** the state visit costs the Front's goodwill and sends its pastors to Solano. Today that president gets nothing back; change 2 adds the payoff.
 
 **Verdict in one line:** satisfied with the listed fixes.
+
+## How it feels now (2 December)
+
+Faith runs through eight meetings: the Archbishop's lunch, Celia's church, the Tabernacle's meal centre and Sunday service, the donations clause, Pastor Baal's studio, Kaval's objection and the endorsement; underneath, the Tabernacle grows by itself wherever schools close and the south gets poorer. A secular president taxes church gifts, keeps the schools and the calendar, and hears the pastors preach for Solano while the cities and the rainforest warm to her. One who courts the pulpit tours Baal's churches beside a young preacher, trades a school hour or a holiday, may lose her Education minister, and gains the south. Ignoring it all brings a vigil to the palace gates. Still weak: the old church and the Tabernacle never face each other in a room; their rivalry is only reported.
