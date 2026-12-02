@@ -147,6 +147,77 @@
  "fiscal-senate-correction/vote-return/0": [
   "\"File the vote and keep the balance outstanding.\""
  ],
+ "household-election-eve/answer/0": [
+  "\"Take the room behind the pantry. As long as you want it.\"",
+  "\"Tell your mother I'll try to deserve the dress.\"",
+  "\"Tell your mother I heard her too.\"",
+  "\"Thank you. Goodnight.\""
+ ],
+ "household-election-eve/opening/0": [
+  "\"And you? What did you think?\"",
+  "\"Goodnight. Thank them for staying up.\""
+ ],
+ "household-first-morning/leave/0": [
+  "Go out to the car."
+ ],
+ "household-first-morning/opening/0": [
+  "Sit down at the kitchen table.",
+  "\"Thank you. I'll take the cup with me.\""
+ ],
+ "household-first-morning/street/0": [
+  "\"Tell me if any of it changes.\"",
+  "\"Thank you for telling me.\""
+ ],
+ "household-first-morning/table/0": [
+  "\"Does your family live in the capital?\"",
+  "\"What should I know about this house?\"",
+  "\"What do people where you live want from a president?\"",
+  "\"I should go. Thank you for the coffee.\""
+ ],
+ "household-last-winter/bag/0": [
+  "\"What do they say about me, at the market?\"",
+  "\"Thank you. I'll leave you to it.\""
+ ],
+ "household-last-winter/opening/0": [
+  "\"What did you find at the market?\"",
+  "Let her get on with it."
+ ],
+ "household-last-winter/street/0": [
+  "\"Thank your mother for me.\"",
+  "\"Thank you for telling me the truth.\"",
+  "Help her put the rest away."
+ ],
+ "household-quiet-evening/leave/0": [
+  "\"Tell her I said happy new year.\"",
+  "Walk her to the kitchen door."
+ ],
+ "household-quiet-evening/news/0": [
+  "\"How is your mother?\"",
+  "\"Did the girl get her teacher?\"",
+  "\"Is anyone in your family at school?\"",
+  "\"Does your family have work?\"",
+  "\"What do you hear from outside the capital?\"",
+  "\"Don't miss your bus.\""
+ ],
+ "household-quiet-evening/opening/0": [
+  "\"Sit a minute before your bus.\"",
+  "\"Happy new year. Go home to your mother.\""
+ ],
+ "household-third-year/leave/0": [
+  "\"Thank you.\"",
+  "\"Goodnight. Take the soup home to your mother.\""
+ ],
+ "household-third-year/opening/0": [
+  "Sit down while she finishes.",
+  "\"Goodnight. Don't stay for me.\""
+ ],
+ "household-third-year/talk/0": [
+  "\"How are things at home?\"",
+  "\"Is there work, for your family?\"",
+  "\"What do you hear from the south?\"",
+  "\"Do you still take the late bus?\"",
+  "\"Goodnight.\""
+ ],
  "institution-accountant/opening/0": [
   "\"Ask the protection office to contact her and refer the records.\"",
   "\"Ask the ministry auditors to check the two references.\"",

@@ -11,7 +11,7 @@
 //      turns later or not at all, and a market government is where it was.
 import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
-import { fixture } from './nominees.test';
+import { fixture } from './play';
 import { routes } from './economy-shape.test';
 import { privateShare, projectIncome, publicTurnover, stateProvision } from '../../src/core/control';
 import { crisisPressure } from '../../src/core/crisis';

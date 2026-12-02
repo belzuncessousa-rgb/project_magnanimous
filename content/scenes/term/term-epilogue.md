@@ -551,7 +551,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.market_access_reply == 'close']` The handset talks with the Federation were closed.
 
-`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education]` The schools ran as before. The vacant posts are still vacant.
+`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && !done.household-first-morning]` The schools ran as before. The vacant posts are still vacant.
+
+`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && done.household-first-morning]` The schools ran as before. The housekeeper's niece finished the year without a mathematics teacher.
 
 `[if: flag.press_story == 'published']` The Ledger printed its document.
 
@@ -568,6 +570,20 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 `[if: !flag.celia_died && flag.late_family_visit == true]` In Vila Tamarin your mother has kept a place at the Saturday table.
 
 `[if: !flag.celia_died && flag.late_family_visit != true]` In Vila Tamarin your mother still waits for a Sunday visit.
+
+⚙️ The household voice (author, 2 December 2026): one line for the housekeeper of the residence (`household_1`, a placeholder; `household-first-morning` and the four moments after it), only when Lara sat down with her on the first morning. It is the epilogue's line about how ordinary people live, carried by the one ordinary person Lara knew: the same six faces as `household-election-eve`, read from the real state of the country (order and fear, a cut service, a state that delivered, a market boom, a middle road, a quiet term). Exactly one prints. Plain record, no figures.
+
+`[if: done.household-first-morning && (done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60)]` The housekeeper's mother does not open her door after dark. Her brother's boy meets the housekeeper at the bus stop every night.
+
+`[if: done.household-first-morning && !(done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60) && (flag.budget.health == 'cut' || flag.budget.education == 'cut')]` The housekeeper stopped saying at the market where she works. Her mother goes to the clinic before it is light, on the days it opens.
+
+`[if: done.household-first-morning && !(done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60) && !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && (flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private')]` The housekeeper's mother sees a doctor on the day she needs one and comes home with the medicine. Her sister's girl has her teachers and her books. On her street they say your name the way they say a neighbour's.
+
+`[if: done.household-first-morning && !(done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60) && !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && output@ibicui >= 1100]` The housekeeper's brother has a shop by the port gate with the family's name over the door. Her mother says the money went to the other side of the road.
+
+`[if: done.household-first-morning && !(done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60) && !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && output@ibicui < 1100 && flag.state_provision >= 1.5]` At the housekeeper's house things are better than when you came, and some of it now has a price. Her mother says you did not lie to her.
+
+`[if: done.household-first-morning && !(done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60) && !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && output@ibicui < 1100 && flag.state_provision < 1.5]` At the housekeeper's house things are as they were on the first morning. Her mother says you kept the roof on.
 
 `[if: flag.cv_price == 'signed' || flag.marco_on_stage]` Marco Prestes stood on a platform and said you had signed what the kitchen asked.
 
