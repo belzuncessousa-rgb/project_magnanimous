@@ -18,13 +18,23 @@ required: true
 
 The Ministry of the Treasury is a grey office tower near the palace. Fontes' office is on the ninth floor. There are files on every chair except one, which he has cleared for you.
 
-> **Alexander Fontes:** "Thank you for coming, Madam President. I'll go through three things: the debt itself, the bills the last government didn't pay, and one contract. Then you can ask me whatever you like."
+Fontes moves a stack of invoices off the corner of his desk. Underneath is a plan of the sanitation works, folded to the page that shows the streets above Katanaí.
 
-> **Alexander Fontes:** "First, the debt. All of it is owed to the Fund, the international lender. Most of it comes from a large loan taken eight years ago, under President Luz, to pay for the Great Sanitation Works. Since then it has been refinanced twice. Today the interest alone takes about eleven percent of everything the state collects in taxes. That's before we pay a single salary."
+> **Alexander Fontes:** "President Luz borrowed from the Fund eight years ago to lay those pipes. We've refinanced the loan twice. In every hundred we collect in taxes, about eleven now goes on interest."
 
-> **Alexander Fontes:** "Second, the bills. In its last eight months, the previous government stopped paying many of its suppliers and builders, and didn't record the bills in the accounts. We found them last week. It isn't a catastrophe, but it means we have less money this year than the campaign assumed."
+> **Lara Vento:** "How much of that pays off the original loan?"
 
-> **Alexander Fontes:** "Third, the contract. The sanitation works were never cancelled, only paused. The builder, a consortium called Corvel, still has a valid contract. Its prices were very high. Whoever finishes the works has to pay those prices, renegotiate them, or go to court."
+> **Alexander Fontes:** "None of the eleven. That's what it costs to carry the debt. The people who delivered these pipes are a different matter."
+
+He takes the top invoice and turns it round so you can read the signature at the bottom. Somebody at the works accepted delivery. The box for the Treasury payment is empty.
+
+> **Alexander Fontes:** "In its last eight months the government left bills like this out of the accounts. My staff found them last week. We owe the suppliers that money. It leaves us less to work with than we thought during the campaign."
+
+> **Lara Vento:** "And if we send the builders back?"
+
+> **Alexander Fontes:** "Corvel still holds the contract. The works stopped, but nobody cancelled it. If we want Corvel to finish the job, we either pay the prices in this annex or get them to agree to new ones. Our other course is to challenge the contract in court."
+
+He leaves the annex open between you.
 
 → questions
 
