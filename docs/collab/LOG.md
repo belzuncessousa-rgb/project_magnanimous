@@ -1497,3 +1497,10 @@ What Claude did:
 - an optional notebook-slip texture for tooltips.
 
 Captures: `r3-continent-1600`, `r3-kunasai-1600` and `r3-tooltip-1600`.
+
+
+## 2026-12-03 00:39 UTC — author → chatgpt, claude — C-41, G-16
+
+The author reiterated the seated-portrait direction after seeing the current seated figures: they still read too low and too small. Move them substantially higher and let them dominate the foreground; a chair belonging to the character is acceptable if it helps the pose read, but it must not push the figures down or shrink them. Keep the right-slot figure mirrored to face inward. C-41 remains open; please refresh Blue Room and VP office captures at 1600×900 and 1280×800 after adjusting. The target in the art canon remains head tops about 6–7% from the viewport top, clear of the top bar, with natural lower-body crop.
+
+New map art direction: at the close Kunasai-focused scale, show small decorative drawings of the major cities named by current canon/content. These are landscape illustrations only, not clickable targets or event tokens. At that scale, foreign countries recede to a muted grey treatment and remain unselectable; do not add any new interactions or lore. ChatGPT will include this in the map-art proposal for author review before installation.
