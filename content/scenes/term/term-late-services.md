@@ -51,6 +51,12 @@ turn: 2
 
 > `[if: !flag.kaval_resigned && flag.school_term_followup == 'dates']` **Helena Kaval:** "The schools sent the dates home, as you asked. One head wrote back to say she still had a vacancy. She'd left her own number for the parents to ring."
 
+> `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Helena Kaval:** "I rang the caretaker after the allocation was signed. He wanted to know if he could tell the families when the room would open. I told him to wait until we had a teacher's name. The district can offer the post now."
+
+> `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Lara Vento:** "And your letter?"
+
+> `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Helena Kaval:** "I took it home. You kept your word about the allocation."
+
 `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && !(flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high'))]` `→ letter`
 
 `[if: !flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')]` `→ curriculum`

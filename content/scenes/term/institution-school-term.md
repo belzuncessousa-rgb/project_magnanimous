@@ -39,7 +39,23 @@ The school is three rooms and a yard, an hour from the nearest paved road. It is
 
 > `[if: !flag.initiative.basic_education && flag.tabernacle_reach >= 2]` **Woman at the blackboard:** "In the afternoon most of them go to the hall across the road. The pastor's wife gives a lesson there, and a plate. I don't mind it. Somebody has to have them."
 
-Kaval lays an attendance sheet and a list of vacancies side by side on an empty desk at the back. The attendance sheet has a blank beside the day the regular teacher was away.
+A girl in the front row has brought last year's exercise book. She holds it out, open at a page of sums. Someone has worked the first three with her. The rest are in the same small hand, right down to the bottom margin.
+
+> **Girl:** "Do I start another book? There's still paper in this one."
+
+> `[if: flag.initiative.basic_education]` **Teacher:** "Keep that one. Show me how you did the fourth."
+
+`[if: flag.initiative.basic_education]` The girl brings her chair round to the teacher's side of the desk. Halfway through explaining, she rubs out a figure with her thumb. The teacher gives her an eraser and waits while she works it again.
+
+> `[if: !flag.initiative.basic_education]` **Woman at the blackboard:** "Save me that page. My boy's at the school up the road. He can have a look at it when he comes for his lunch."
+
+`[if: !flag.initiative.basic_education]` The girl folds down the corner and puts the book on the woman's basket. There are two others there already.
+
+Kaval takes the attendance sheet to an empty desk at the back. A whole column in last term's register is blank.
+
+> **Lara Vento:** "Were they all away that day?"
+
+> **Helena Kaval:** "That's what I asked the district."
 
 ⚙️ Competent and unaffiliated (author, 2 December 2026): the person Lara might want for Education whatever the parties ask. Slot `independent_education` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.independent_education`; the list for the run at 8.1 (`term-nomination`, beat `list`) offers the slot only when it is set. The lines carry the function only: this person had already dealt with the problem in front of her, and nobody praises them. A president who skipped this scene never met the person.
 ⚙️ IDEAS for `independent_education` (suggestions for the author and ChatGPT, not decisions). (a) A district schools officer or head teacher, who answers for the Education total (`budget.education`, `initiative.basic_education`). (b) The physics student of 1.3 grown into a post (`grad_student`), if the timeline allows. (c) The rector of the university of Tekoku or someone from the Veldmoor academy (`term-project-site-second`, `diplomacy-veldmoor-academy`). Hesitation: Helena Kaval (`kaval`) holds the line against churches and parties in the curriculum (`curriculum_answer`); a successor without her standing may not.
@@ -77,7 +93,13 @@ Two of the rooms have classes in them. The door of the third is locked. Its chil
 
 > **Caretaker:** "I have the key, Madam President. I was told not to open a room without a teacher in it. The older ones I can send home. The small ones walked an hour, and I can't send them back alone."
 
-Kaval asks him to open it. The desks are stacked against the wall. She takes one down and uses it as a table.
+A boy at the door has his little sister by the hand. When the caretaker puts the key in the lock, he lets go of her.
+
+> **Boy:** "Can I go to my class now?"
+
+The caretaker looks into the other two rooms. A teacher makes space for the girl at the end of a bench. Her brother waits until she has put her bag down, then runs across the yard. There are still children by the door.
+
+Kaval helps the caretaker bring a desk out into the shade. He starts taking down the names of the children who need somebody to walk home with them. She waits until he has finished before she gets the envelope out of her bag.
 
 `[flag: kaval_letter = held]` Kaval lays down one sheet: the posts that will stand empty this term, by district. Beside it she puts an envelope. It is addressed to you and it is not sealed.
 
