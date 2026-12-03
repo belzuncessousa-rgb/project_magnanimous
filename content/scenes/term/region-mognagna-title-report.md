@@ -27,6 +27,16 @@ The justice officer meets you at the district office with a photograph: a row of
 
 > **Police commander:** "I have the men to clear it in a morning. I would like the order in writing, and I would like it to be yours and not the Governor's."
 
+Arruda asks the officer to turn the photograph round. He puts a finger on a pale strip of ground between the tents and the beans.
+
+> **Bento Arruda:** "That's where the children walk to the road for school. The foreman put his chain across it yesterday. I need to go back with something I can tell their parents this afternoon."
+
+> **Lara:** "Did he give them another way out?"
+
+> **Justice officer:** "Through the gate by his house. He opens it at seven. School starts at seven."
+
+The commander takes the photograph and looks at the gate. Arruda keeps his hand on the table until the commander gives the print back.
+
 1. **"Leave it to the state police and the Governor."** `[flag: occupation = left]` `→ registrar`
    ↳ > **Bento Arruda:** "Then Porper decides, and we both know how. The Voice already has the photograph."
 2. **"Clear it. The law is the law."** `[flag: occupation = evicted]` `[stability +1 @ mognagna]` `[landless opinion -3]` `[cv opinion -2]` `[flag: path_harden += 1]` `[+1 FORCE]` `→ registrar`

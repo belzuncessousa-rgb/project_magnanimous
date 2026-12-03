@@ -54,6 +54,8 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 > **Governor:** "The Senate assented to the assembly's text. We can register it for the next service period."
 
 1. **"Register the federal settlement."** `[flag: tekoku_status_notice = federal_signed]` `→ END`
+   ↳ > **Clerk:** "I'll give the pension office the registry number. That woman can finish her application where she started it."
+   ↳ She writes the number on her copy before the governor can take it away.
 2. **"Leave the current instructions in place."** `[flag: tekoku_status_notice = held]` `→ interim`
 
 ## separation-return
@@ -70,6 +72,9 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 
 1. **"Sign and issue the dated transfer notice."** `[flag: tekoku_status_notice = separation_signed]` `→ END`
    ↳ Lara tells the clerk to leave today's instructions up until the new service period. The transfer date goes on both copies.
+   ↳ The clerk rings the passenger desk and asks the woman there to read the date back. You hear her repeat it. There is a pause while somebody at the other end asks a question.
+   ↳ > **Clerk:** "Yes, he can come home on that ticket. Give him my number in case anybody at the gate wants to check."
+   ↳ The governor waits for her to finish. Then he asks for a copy for the electoral commission. His own name is on the federal roll in Atiaiaba.
 2. **"Keep the instrument here."** `[flag: tekoku_status_notice = held]` `→ interim`
 
 ## refused

@@ -15,6 +15,10 @@ portraits: [mertens, lessa, livia, belzens, vando, arturo, gaciarez]
 
 ## opening
 
+The clerk has left a place beside the witness rail for the sponsors' papers. Lessa sets her folder there. Several pages have come loose from the binding. She finds the seat schedule by the pencilled initials down its margin.
+
+> **Augusta Lessa:** "Most of these people were here for the first sitting. One had to catch the coach back to Ibicuí this morning. He asked me to stay for the count if there is one."
+
 > `[if: flag.reform_second_vote]` **Augusta Lessa:** "The sponsors have refiled the schedule by state output for Senate seats. Today's paper leaves the presidential count and the rest of the constitution alone."
 
 > `[if: !flag.reform_second_vote && flag.crisis_impasse]` **Caio Mertens:** "The Senate lost a season to this. The clerk has kept one constitutional sitting open. Either the government files something that can pass, or the question waits for the next president."
@@ -200,15 +204,15 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 `[if: flag.pec_redraft]` `→ END`
 
-> `[if: flag.vote.term_lessa_return == 'passed']` **Caio Mertens:** "The motion carried. The clerk will register the seat schedule at the next sitting."
+> `[if: flag.vote.term_lessa_return == 'passed']` **Caio Mertens:** "The motion carried. The clerk has the seat schedule for registration."
 
 > `[if: flag.vote.term_lessa_return == 'failed']` **Augusta Lessa:** "It went to the floor. The votes weren't there. Give our sponsors the division list."
 
-> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed']` **Caio Mertens:** "The package carried on second reading. The clerk will register it at the next sitting."
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed']` **Caio Mertens:** "The package carried on second reading. The clerk has it for registration."
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed]` **Livia Harvan:** "The next election counts states. The commission has been told."
 
-> `[if: flag.pec_second_reading && flag.vote.term_pec != 'passed']` **Caio Mertens:** "It fell short again. The clerk has closed the sitting."
+> `[if: flag.pec_second_reading && flag.vote.term_pec != 'passed']` **Caio Mertens:** "It fell short. The clerk has closed the sitting."
 
 ⚙️ Commencement, said in the sitting that passed the text (review round 2, B52, T10, T19: a text passed here takes effect next turn and used to be acknowledged by nobody until election night). The same blocks as the `result` beat of `term-pec-vote` (4.1): Livia names what commences next month, the clerk reads the seats, Livia says aloud what the schedule does to each bench, a governor telephones, and the safeguard is decided. Keep the two files in step. Then Lucas Belzens, one line on every route, read from the charge he will bring to the forum (`rival.lucas.charge`): politics only (D10: nothing personal is added).
 
@@ -244,7 +248,9 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 ⚙️ A seat schedule passed here takes effect next turn. The same one decision as at the 4.1 sitting is offered now, to the governor who has just asked: transfer safeguards in the regulations (`transfer_safeguard`), or the schedule as written.
 
-> **Livia Harvan:** "The new schedule moves federal money with it unless the regulations say otherwise. Treasury can write safeguards for the states that lose seats."
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_finance == 'equalization']` **Livia Harvan:** "The governor can point to the equalization clause when Treasury issues the payments. A regulation would give the district offices the same instruction in writing."
+
+> `[if: !flag.pec_second_reading || flag.vote.term_pec != 'passed' || flag.pec_finance != 'equalization']` **Livia Harvan:** "The new schedule moves federal money with it unless the regulations say otherwise. Treasury can write safeguards for the states that lose seats."
 
 1. **"Write transfer safeguards into the regulations."** `[cost: 1 IPI]` `[flag: transfer_safeguard = true]` `→ record`
 2. **"Apply the schedule as written."** `[flag: transfer_safeguard = false]` `→ record`

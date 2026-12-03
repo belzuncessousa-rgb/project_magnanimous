@@ -25,6 +25,14 @@ He places the resolution beside the photograph.
 
 > `[if: flag.tekoku_representation_answer == 'hearing']` **Governor:** "The assembly held its members on the joint board after your office gave us a date. I can bring back terms for the committee to consider."
 
+The last page of the resolution has two signatures. One belongs to the chair of the port committee. The other you have to ask about.
+
+> **Governor:** "The woman who supervises the passenger desk. She asked to sign. Half her staff have family on the other side. If the assembly starts talking about a border, they're the ones people ring."
+
+> **Lara:** "What have you told them so far?"
+
+> **Governor:** "That the rules are the same this morning. I want to be able to tell them what we're asking you to change."
+
 1. **"Negotiate powers and funding inside the federation."** `[flag: tekoku_status_talks = powers]`
    ↳ The governor marks the relevant provisions and asks the assembly for a negotiating mandate.
 2. **"Address the port and services with the existing powers."** `[flag: tekoku_status_talks = services]`

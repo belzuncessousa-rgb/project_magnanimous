@@ -6,7 +6,7 @@ location: capital
 required: true
 scheduled: true
 order: 13
-background: president-office
+background: congress-gallery
 portraits: [livia, lessa, arturo, gaciarez]
 chapter: 4
 turn: 1
@@ -16,6 +16,20 @@ follows: term-pec-draft   # merged by meeting (revision, December 2026): the dra
 ⚙️ The sitting: one vote, one "Back to the draft" (on the vote screen, once in the term) and "hold for the next sitting". Livia counts; Lessa keeps her motion ready. The rules are measured (content/bills.json `term_pec`, src/game/politics.ts) and are not changed here. Earlier decisions answered for: every clause filed at the drafting table (the vote screen lists them and the benches answer), the bench round (`reform_position`), and the favours of the budget votes (`bench_debt.<party>`: a bench already owed asks more for its next favour, which Livia says and the vote screen now charges: one more point of influence, src/game/politics.ts owedBench), the promises made in the benches' rooms (`side.<party>.<id>`, `party-benches-rooms`: each row of the vote screen says in words why the bench stands where it does). Who answers later: the clerk and a governor in this same sitting when a text carries (the `result` beat: the former commencement scene of 5.1, folded in here), Lessa and the Capital Party pair at the second reading (5.2, when the package was held, withdrawn or failed), Mertens at the coalition calendar (6.2) for every favour bought on this vote. Compass: calling the vote moves nothing by itself (the clauses carry the marks); letting the current rules stand, and holding the text, move nothing.
 
 ## opening
+
+From the government seats you can see the clerk matching the names on the attendance roll to the members on the floor. Augusta Lessa waits at the end of a bench until he finishes. She has the sponsors' copy folded back at the signature page.
+
+> **Augusta Lessa:** "If our motion comes up, Madam President, I'd like the sponsors to get the count today. Three of them have people waiting at their district offices."
+
+> **Livia Harvan:** "I'll see that they get a copy."
+
+> `[if: flag.side.cp.farms]` **Vando Trembolo:** "The growers keep asking which page the road is on. I've told them it goes through Planning. May I send them there when we're done here?"
+
+> `[if: flag.side.cp.farms]` **Livia Harvan:** "Send them to my office first. I'll give them the name of the person handling it."
+
+> `[if: flag.ca_clause_dropped && flag.pec_service != 'merit' && flag.pec_ready]` **Civic Alliance senator:** "I've been through our copy twice. The rule for appointments has gone. Could I have the filed copy to take back to our bench?"
+
+> `[if: flag.ca_clause_dropped && flag.pec_service != 'merit' && flag.pec_ready]` **Senate clerk:** "Yes, Senator. The wording on your desk is the wording the chamber will hear."
 
 > `[if: flag.pec_ready]` **Livia Harvan:** "The clerk has the government's text. The Senate votes on that package as a whole."
 
@@ -59,6 +73,12 @@ follows: term-pec-draft   # merged by meeting (revision, December 2026): the dra
 ⚙️ Commencement, folded into the sitting that passed the text (review round 2: pacing fold of chapter 5; mechanics-pec and representation reviews, B52, T7, T19). These are the blocks of the former scene `term-constitution-commencement` (5.1), which told the player a turn or more after the rules had changed. Plays only when the package or Lessa's motion carried; after "Back to the draft" or a failed vote the scene ends. The text takes effect at the start of next turn (src/game/term.ts), so everything is said as "from next month" and reads the draft flags (`pec_*`). Must convey: the seats by state, and, aloud, what the schedule does to each bench, because every later vote is counted in that Senate (M29). Then one governor on the telephone by branch, and the one decision (`transfer_safeguard`, read by the per-chapter drift) or, when equal seats were confirmed, whether Lessa gets a reply (`lessa_unanswered`, read at the Ibicuí campaign stop). The same blocks close the second reading (`term-lessa-return`, 5.2): keep the two in step.
 
 `[if: flag.pec_redraft]` `→ END`
+
+> `[if: flag.vote.term_lessa == 'failed']` **Augusta Lessa:** "May I have the division list now? I told the others I'd ring them myself."
+
+> `[if: flag.vote.term_pec == 'failed' && flag.vote.term_lessa != 'passed']` **Livia Harvan:** "The current rules stay in force. I'll tell the governors. They have people drawing up next month's accounts."
+
+`[if: flag.vote.term_lessa == 'failed' || flag.vote.term_pec == 'failed']` The clerk reads the last pair of names back to the tellers. Only when both have signed does he let the waiting senators take their copies.
 
 `[if: flag.vote.term_pec != 'passed' && flag.vote.term_lessa != 'passed']` `→ END`
 
@@ -117,7 +137,8 @@ The Senate clerk brings the seat schedule up from its flat drawer before the cha
 1. **"Write transfer safeguards into the regulations."** `[cost: 1 IPI]` `[flag: transfer_safeguard = true]` `→ END`
    ↳ > **Livia Harvan:** "I'll have Treasury draft it. The states that gained seats will ask why the old shares are frozen."
 2. **"Apply the schedule as written."** `[flag: transfer_safeguard = false]` `→ END`
-   ↳ > **Livia Harvan:** "Then the money follows the seats. It will take a year to show."
+   ↳ > `[if: flag.pec_finance == 'equalization' && flag.vote.term_pec == 'passed']` **Livia Harvan:** "I'll send the governor the equalization clause. Treasury can cite it directly when it issues the payments."
+   ↳ > `[if: flag.pec_finance != 'equalization' || flag.vote.term_pec != 'passed']` **Livia Harvan:** "Then the money follows the seats. It will take a year to show."
 
 ## confirmed
 
