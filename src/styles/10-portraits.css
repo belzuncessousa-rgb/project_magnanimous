@@ -16,8 +16,11 @@
   transform: translateX(-50%); object-fit: contain;
 }
 .vn .portrait .has-master .silhouette img.mirror-inward { transform: translateX(-50%) scaleX(-1); }
-/* Author 2026-11-28 16:42: the 118% treatment was too zoomed in. Seated figures are now 82% of the viewport tall,
-   bottom-anchored just past the screen edge, so crowns sit ~20% down and heads read slightly above the middle.
-   --fig-scale (src/ui/portrait-scale.ts) shrinks tightly framed masters so everyone reads at the same distance. */
-.vn .portrait[data-pose="seated"] .has-master .silhouette img { top: auto; bottom: -2vh; height: calc(82vh * var(--fig-scale, 1)); }
+/* C-41, author 2026-12-03: seated figures high and dominant. Masters are cropped at the crown, so the image top IS the
+   head line: anchor it at 6.5% of the viewport (never under the 54px top bar) and draw the figure a full viewport tall,
+   letting the lower body crop at the screen edge. --fig-scale (src/ui/portrait-scale.ts) still evens out tightly
+   framed masters; the 95vh floor keeps every figure running past the bottom edge. */
+.vn .portrait[data-pose="seated"] .has-master .silhouette img {
+  top: calc(max(6.5vh, 60px) - 54px); bottom: auto; height: max(calc(100vh * var(--fig-scale, 1)), 95vh);
+}
 .vn .portrait[data-pose="standing"] .has-master .silhouette img { height: 94%; }
