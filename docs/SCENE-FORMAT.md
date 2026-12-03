@@ -69,10 +69,13 @@ Inline `*italic*` inside narration/speech is allowed.
 | Token | Meaning |
 |---|---|
 | `[+2 ECON]` `[-1 STRUCT]` `[0 FORCE]` | compass shift. Axes: ECON WELF IDEN FORCE STRUCT RELIG |
-| `[approval +5 @ ibicui]` | regional index delta. Indices: approval, stability, col, education, infrastructure, output |
+| `[approval +5 @ ibicui]` | regional index delta: the day's reaction, a shock that drifts back. Indices: approval, stability, education, infrastructure, health, household, output |
+| `[approval_rv +3 @ ibicui]` `[stability_rv -2 @ ibira]` | a lasting move of the rest value: use it for a commitment or a standing condition (a pact, a programme, a law, a base, a renamed city, a broken promise). A speech, a visit or a scandal breaking is a reaction: no `_rv` |
+| `[health +4 @ mognagna]` `[household +4 @ ibicui]` `[infrastructure +2 @ ibira]` `[education +1 @ tekoku]` | stocks: what is built or provided stays. Health (clinics, water, sanitation) and household income (wages, transfers, prices and charges) are inputs of living conditions: 4 points of either are 1 point of living conditions. Do not write `[col ...]`: nothing adds to living conditions directly, a scene moves the input it really changes |
+| `[nation culture +1]` `[nation military +0.3]` `[nation technology +0.2]` | figures of the whole country: cultural power, the armed forces' strength (which deters neighbours), technology (each point is 1% of output potential everywhere) |
 | `[approval -5 @ ibicui, mognagna, ibira]` | several regions |
-| `[col +1 @ all]` | all regions (`@ national` = all regions too) |
-| `[mertens opinion +5]` / `[mertens loyalty +5]` | character loyalty (opinion = loyalty) |
+| `[household +2 @ all]` | all regions (`@ national` = all regions too) |
+| `[mertens opinion +5]` / `[mertens loyalty +5]` | character loyalty (opinion = loyalty); `[cp opinion_rv -1]` moves where it rests, for a commitment or a standing condition |
 | `[mertens suspicion +10]` / `[cartels capacity -5]` | character/faction suspicion or capacity |
 | `[OPP capacity -2]` `[OPP opinion +1]` | party/faction indices (ids: pm, opp, cp, nf, cv, ca, fff, armed_forces, communion, media, business, unions, indigenous, landless, cartels) |
 | `[federation relation +1]` | foreign diplomatic relation (country ids from regions.json) |

@@ -380,3 +380,100 @@ Remain, and why: the Fund's surcharge, the clean-ledger discount and the cheaper
 - `term-pec-draft.md` still has Fontes say "about 2.0 billion less every turn" for retention. It is true at the start and grows with the economy; the file belongs to the other writer.
 - Old saves get the designed 11% as their starting share on load; not played.
 - The debt crisis scene is a skeleton; its lines are placeholders.
+
+## 13. The simulation pass: consequences through rest values and inputs (author's direction of 2 December; built 2 to 3 December 2026)
+
+The author's words: "The balancing did not use the system we made to actually represent decisions into numbers. That design was one of the strengths of our game and it is severely overlooked by flat bonuses and flags (that have places, but should affect scenes and choices mostly)." And on moving effects into rest values: "yes, but bear in mind that shocks can also exist."
+
+The rule applied. A lasting consequence is a term of a rest value, or a general rule reading a simulated quantity. A one-off event is a shock that drifts back. Nothing adds to living conditions directly. Flags say what scenes show, unlock and remember. Code: `src/core/turn.ts`, `src/core/effects.ts`, `src/core/deterrence.ts`, `src/game/standing.ts`, `src/game/upkeep.ts`, `src/game/growth.ts`, `src/game/term.ts`, `src/game/security.ts`, `src/game/exports.ts`, `src/game/chapter-five.ts`, `src/game/term-story.ts`; every new constant is in `src/core/tuning.ts` or in the table of the module that owns it, with a comment in plain words. Tests: `tests/routes/simulation-rules.test.ts` (33 tests). The formulas are written out in `docs/gdd/05-mechanics-reference/indices/rest-values.md`, last section.
+
+### What was built
+
+**1. Living conditions by their formula.** The four inputs of the design stay (schooling, infrastructure, output per person, order). Two were added, because health and income support had nowhere honest to go: `health` (clinics, clean water, sanitation within reach) and `household` income (agreed wages, transfers, prices and charges), each worth a quarter of a point of living conditions per point, each starting at 50 in every state. Health also raises a state's output potential a little. Every flat amount of living conditions was removed and its cause moved to the input it changes:
+
+| Cause | Before | Now |
+|---|---|---|
+| A Great Project opens | living conditions +1.5 to +2.5 in its state | infrastructure +3 everywhere it opens; the water: health +10 in Mognagna; sanitation: health +5 and household +3 in Ibicuí; the river network: infrastructure +4 more and household +3 in Ibira; jobs (mine, railway, water) are order that lasts; the hub adds a point of technology. The welcome (+2 approval) is a shock |
+| Public health, transfers, the labour compact | living conditions +0.4, +0.6, +0.5 a turn | health +1.6, household +2.4, household +2 a turn (the same amounts through the formula); transfers also hold approval 2 higher in Mognagna and Ibira instead of +0.3 every turn |
+| Who pays at the clinic and the school | a level of living conditions | a standing level of health (clinic) and household income (school fees), returned if the form changes back |
+| A Health total below the upkeep | living conditions -0.25 a turn | health -1 a turn |
+| The cartels' order | living conditions -0.5 a turn in two states, Ibira's output cut 10% at once, its order frozen | a standing condition that deepens for ten turns: Ibira's order rests 0.5 lower each turn, its infrastructure loses 0.5, households in Ibira and Ibicuí lose 1.2. Output falls because the inputs fall. If the order ends, order and income come back; the roads do not |
+| A concession's export terms | living conditions -0.4 a turn everywhere | household income falls by what the extra shipping adds to national output (it leaves with the buyer), and order rests a little lower while the terms are kept. The lasting move of approval, 0.5 a turn, was already a rest-value term and stays |
+| Suspending payments, repudiating, a bond issue | living conditions -2; output cut for good | one shock to output, and to order for a suspension; both come back. What lasts is on the debt meter, as before |
+| Story results (the arrivals in Tekoku, the regional water, the seed) | living conditions -1, +2, +1 | health and household income |
+| Growth from a tax cut | living conditions -0.2 per point | household income -0.8 per point (the same amount) |
+| 25 scene tokens `[col ...]` | living conditions | health, household income or technology, by what the choice does |
+
+No scene, programme or rule writes living conditions any more (a test checks it).
+
+**2. Lasting effects in scenes.** 81 choices were re-marked. 40 regional tokens (33 approval, 7 order) and 116 party or sector opinion tokens became lasting; before, one regional token in 234 files was. The rule: a choice that signs, funds for the term, enacts, appoints, stations or breaks a promise is lasting (the Front's pact, a fund written into law, the wage package, the clinic boat every week, a police post, the lean state, the five-year rule for business, the coronel's pact, a lease of thirty years, the benches' list refused, a pact withdrawn). A speech, a visit, a scandal breaking, a one-off payment and a vote lost or won on the day stay reactions. Left as reactions on purpose: the emergency orders (they can fall in ninety days), the Senate's votes in chapters 2 and 3 (the schedule itself now carries the standing part), and filing for the Capital Party (the election already counts the Movement's grievance). No prose and no label changed.
+
+**3. Budget totals, taxes and crises through the system.** A department total no longer carries a growth figure. Planning builds infrastructure, Education schooling, Health health: a little on the increased total, more on the expanded one; the inherited total wears them slowly, a total cut to nothing fast. Output follows its rest value. While bills are overdue, what is built and what programmes deliver is multiplied by the share really paid. The tax reform no longer adds growth by itself: it moves where business opinion rests (progressive -2, lower and simpler +5, loopholes -1; half when amended), and investment answers through confidence, whose reach was widened (up to +0.5% a turn, down to -0.45%). A crisis no longer takes 2% and then 0.3% a turn off output for good: on the day it shocks output (2%) and order (2 points) in every state, and both come back; what stays is one point of order and three quarters of a point of business opinion for each crisis the term has met. A strike nobody settled holds Ibicuí 4 points lower in order while it lasts.
+
+**4. The constitution.** A seat schedule by output or by population, one vote per state and the finance clause keep the day's reaction (a shock, the same figures as before) and now also hold half of those figures on the approval and order rest values for as long as the clause is in force; a later schedule replaces what the earlier one held. The equal schedule confirmed has the reaction only. Presidential immunity holds the Civic Alliance's opinion one point lower. The half point of living conditions a chapter in the states that lose weight is now infrastructure (-0.5) and health (-1.4) a chapter, returned by a safeguard or by equalization.
+
+**5. Dead ends.** `cultural_power`, `military_prowess`, `research` and `survival_bonus` are no longer written. Culture is the country's figure (`[nation culture ...]`: the culture fund +0.5 a turn, the festival's stage +2) and the neighbours' cultural drift reads it. Research is technology: the universities programme +0.1 a turn, the military institute +0.05, the hub +1 on opening, either power's technical package +1; each point raises every state's output potential by 1%. The epilogue says whether the schools are better or worse than she found them. Strength deters: the Defense total builds or runs down the armed forces (+0.15 a turn increased, +0.4 expanded, -0.5 cut), the institute adds 0.3, and each neighbour's aggressiveness rests lower or higher by 0.3 per point gained or lost. The Strait's meter reads that instead of counting an expanded Defense total as a provocation: ten turns of it take about 1.2 off the meter where it used to add 1; ten turns of a Defense total cut to nothing add 1.5. `survival_bonus` was removed: the palace chain already counts the strengthened courts.
+
+### The austerity family (item 6)
+
+Measured on the starting commit and turn by turn: the president who cuts Planning to nothing and lowers taxes had 186 in the Treasury, no unpaid bill and a debt meter below the inherited share. She lost because her economy stood still for a year. A Planning total cut to nothing was charged twice: once as a growth figure of its own (-0.25% a turn) and once more as the wear the economy pass had just added (roads losing 0.4 a turn, about -0.3% a turn). Growth ended at +6.0% with living conditions flat, she came third in the first round, and a vigil in the last chapter took another 2%. It was an artefact of two rules for one cause, not a judgement on austerity. With the growth figure gone the same president grows +11.7%, living conditions +0.7, and wins the second round with 53% in six of the family's twelve routes (0 of 12 before; 12 of 12 before the economy pass; the calibration's own target for this family is one in four). Her roads still rot: Ibira ends with half the infrastructure it had.
+
+The four "good" governments that lost narrowly were the ones that raise taxes, expand transfers and leave about 260 unspent: +6.9% growth. They now win with 50 to 52%, because the increased Health and Education totals they sign build health and schooling. The family is 24 of 24.
+
+### Measured: the economy lines (`economy-shape.test.ts`), before → now
+
+| Line | GDP | Living conditions, end | Cash at 7.3 | Debt | Election |
+|---|---|---|---|---|---|
+| quiet (spends nothing) | +15.6% → +15.7% | +2.7 → +2.7 | 298 → 297 | 1,174 | won, round 2, 59% → 60% |
+| quiet, spending at the last windows | +19.3% → +18.0% | +5.1 → +6.5 | 143 → 142 | 1,174 | won, round 1, 51% → 53% |
+| state | +33.1% → +33.0% | +18.9 → +24.1 | 105 → 102 | 1,314 | won, 69% → 72% |
+| middle | +61.0% → +60.2% | +17.5 → +22.6 | 139 → 130 | 1,114 | won, 69% → 71% |
+| market | +99.5% → +96.8% | +16.3 → +19.8 | 130 → 129 | 1,174 | won, 67% → 70% |
+| careless: state companies and a tax cut | +20.8% → +19.2% | +11.1 → +13.0 | 0 → 0; unpaid 341 → 344 | 1,174 | lost, 48% → lost, 49% |
+| careless: concessions, a tax rise, borrowed spending | +56.6% → +51.0% | +10.0 → +15.4 | 271 → 247 | 1,350 | won, 74% → 76% |
+| min-max | +117.6% → +121.3% | +12.0 → +15.4 | 110 → 113 | 1,186 | won, 64% → 67% |
+| min-max, late extra order | +122.8% → +130.3% | +13.3 → +16.9 | 34 → 10 | 1,186 | won → won, 68% |
+| min-max, both extra orders | +153.4% → +162.9% | +15.8 → +18.8 | 135 → 142 | 1,186 | won, 63% → 64% |
+
+Why. Growth barely moved: the totals build about what their growth figures gave. Living conditions rose three to five points on every line that funds Planning, Health or Education, because roads, clinics and schools are living conditions by the formula and the old growth figures gave none. The order is kept (state, middle, market) and the state line's lead over the market widened from 2.6 to 4.3. At 6.3 Mognagna stands near 61 on the state line, near 51 on the middle road and under 41 on the market line, so the housekeeper's cousin says what she said before. The charge at the clinic and the school was deepened in the poorer states (from 12 and 20 points of the input to 15 and 26) to keep that true.
+
+### Measured: the fiscal lines (`fiscal-rules.test.ts`)
+
+| Line | GDP | Living | Election |
+|---|---|---|---|
+| borrows the maximum and keeps it | -3.2% → +1.1% | → +0.4 | lost → lost, not in the second round |
+| borrows the maximum and spends it | +23.0% → +20.0% | → +11.0 | won 54% → won 60% |
+| pays down | +18.0% → +18.0% | → +3.1 | won 62% → won 64% |
+| the promise alone, paid | +37.0% → +35.6% | → +21.5 | won 64% → won 66% |
+| the promise and a tax cut | -5.5% → -10.5% | → +5.2 | lost → lost; unpaid 672 → 716 |
+| the promise, a tax cut and every loan | +13.6% → +9.2% | → +13.3 | lost → lost |
+| balanced | +25.9% → +25.0% | → +9.4 | won, round 1 → won, round 1, 64% |
+| does not operate | -15.9% → -6.1% | → -4.2 | lost, 4% → lost, 5%; eight crises both times |
+| does not operate, every total cut | -20.1% → -8.0% | → -8.5 | a coup at 6.3 both times |
+| eighteen turns, no event: every total cut / inherited / increased | -4.2% / +10.5% / +21.0% → +2.5% / +10.1% / +20.2% | | |
+
+Unfunded provision is deeper than before: a clinic nobody pays builds nothing, so the promise with a tax cut ends ten points poorer and with a quarter of the living conditions of the paid one. The government that does not operate shrinks less (6% where it was 16%): its eight crises no longer each remove 3.2% of output for good. It is still a recession and still a lost election. With every total cut and no event at all, the country now stands still where it used to shrink: that shrinkage was the same double charge as the austerity family's.
+
+### Measured: elections
+
+- `election-calibration`: good 83% → 100%; austerity 0% → 50%; regular, coalition and hidden 67%, submission 50% (the six wins are still the terms that funded clinics and schools), Capital Party 50%, cvStrong 67%, scandal 8%, cuts, cv and cvCuts 0%: unchanged. No election constant was touched.
+- `election-fairness`: coherent governments win 15 of 17 (16 before): the president submissive to Zharan, who keeps the reserved export slots and spends nothing on people, now loses the second round with 49% (she won it with 51%). Careless governments lose 7 of 8 (8 of 8 before): the austerity president with a tax cut now wins with 53%, for the reason above.
+- GDP anchors (`gdp.test.ts`): inherited +10.8% / +3.6 → +11.6% / +2.7; good +14.0% / +11.1 → +16.7% / +12.3; min-max +84.2% / +9.1 → +87.6% / +12.4. The min-max term's living conditions now equal the good term's: its expanded Planning total builds infrastructure in every state. The assertion that it stayed clearly below was loosened on purpose and is a question for the author.
+- Routes changed on purpose, each with a comment where it is defined: the Strait war's hostile president no longer signs an expanded Defense total (she provokes without arming); the Capital Party ticket comparison keeps both presidents away from the port table (the route now meets the port strike, and settling it filled the coalition list on both runs); the Senate's delegation walk moved to seed 216.
+
+### Flat terms that remain in this area, and why
+
+- The Senate's spending room after the tax reform (+8, -4, +3 a turn): Fontes reads those figures out in `institution-tax-notice`. It is an institution's decision with a printed number, like a loan's signed rate. Changing it means changing prose.
+- Growth while a Great Project operates and while exports ship (a rate per project): settings of what was built, not yet worked out from inputs.
+- The trend (+0.6% a turn), the tax term and the confidence term: general rules reading a simulated quantity.
+- The education and order terms of growth (`educationGain`, `stabilityGain`): they read simulated quantities but count again what the output formula already holds. Left for a decision.
+- Per-turn loyalty of ministers by department total, the Chief of Staff's influence point, the war's order loss per turn: small standing nudges written as shocks each turn.
+- The approval a programme's start gives once, the relief trucks, the opening day of a project: one-off reactions, which is what a shock is for.
+- Everything in `src/game/election.ts` and the triggers of `content/crises.json` (except the Strait's one term): the next step.
+
+### Not verified
+
+- Nothing was looked at on screen. Health, household income, technology and strength are not shown on any screen yet.
+- Old saves get the new figures at rest on load; not played.
+- The 116 opinion tokens made lasting were chosen from the choices whose flags or labels name a pact, a signature, a law or a promise (114 candidates read one by one); the other 700 opinion tokens were not read one by one.
+- The scenes of the first three chapters that are played only in the short prototype were converted by the same rule but are measured by no whole-term route.

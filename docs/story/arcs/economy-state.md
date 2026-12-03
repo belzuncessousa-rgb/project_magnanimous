@@ -516,9 +516,9 @@ ECON and WELF move the intended way: state companies +2 ECON, user charges −1 
 
 **5. Verdict:** satisfied with the listed fixes.
 
-## How it feels now (after the economy pass, 2 December)
+## How it feels now (after the simulation pass, 3 December)
 
-The state-led line runs through familiar meetings: the inaugural speech, the Senate bargain, ministers asking who pays for clinics and schools, the tax reform, the port table, the Treasury sitting that borrows from Kunasai's own savers, and the awards where a state company runs the railway or the mine. Underneath, public ownership moves far more money through the Treasury and grows the country more slowly. Expanding a service no longer pays for itself: she finds the money in higher taxes, in a loan or in another department. The loan for the railway costs her approval for a year, until the larger receipts carry it; a welfare state funded that way is re-elected. One that promises the same and cuts taxes cannot pay its nurses within a few turns and falls apart before the vote. Protected equalization payments lift Mognagna and Ibira and slow the rich states. Still weak: the extra money through the Treasury never becomes something Lara can spend.
+The state-led line runs through the same meetings: the inaugural speech, the Senate bargain, ministers asking who pays for clinics and schools, the tax reform, the port table, the Treasury sitting, and the awards where a state company runs the railway or the mine. What changed is where its results come from. Nothing hands out living conditions any more. Clinics raise health, transfers and the labour compact raise what households have to live on, public works raise infrastructure, and living conditions are worked out from those. Mognagna ends the third year near 61 where the middle road reaches about 51 and the market line stays under 41. Growth is about 33% against 60% for the middle road: business distrusts her from the first year, and distrust can now cost more than trust can give. A promise she cannot pay fails faster, because a clinic nobody pays builds nothing. Still weak: the extra money through the Treasury never becomes something Lara can spend, and the national average hides how much better the poor states live.
 
 ## Problems in the night's additions (3 December)
 

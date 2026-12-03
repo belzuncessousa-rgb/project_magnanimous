@@ -307,9 +307,9 @@ Its risk is the 5.3 withdrawal when a relation sours. Today the path exists in t
 
 **5.** Satisfied with the listed fixes.
 
-## How it feels now (after the economy pass, 2 December)
+## How it feels now (after the simulation pass, 3 December)
 
-The arc is a few meetings with one minister and three visitors. Fontes and the Fund's man set out the debt early; Pryce and Sadrah each come twice, to offer and then to collect; midway Fontes lays out every way to carry the debt. What is new is that the debt is felt. The Treasury's ledger says how much of every hundred it receives goes to interest, against eleven on inauguration day. As that rises the rate rises with it, businesses hold back, money leaves, order and approval fall in every state, and past a limit nobody lends; further on the agencies mark the country down and Fontes comes in before the morning papers. Zharan's cheap money and a clean ledger ease it; the Fund's surcharge, a repudiation and a suspension stay on it. Paying down buys cheaper money and a calmer country. Still weak: the crisis is one skeleton scene, and refusing the Federation still brings no exporter to her door.
+The arc is still a few meetings with one minister and three visitors, and the debt is still felt through the Treasury's ledger: how much of every hundred goes to interest, against eleven on inauguration day. What changed is how a break with the creditors lands. Suspending payments is a shock: that turn output falls four percent and order falls in every state, with queues at the banks, and both come back. What stays is the mark on the meter, so investment, order and approval rest lower for the rest of the term and nobody lends. A repudiation and a bond issue work the same way, smaller. Signing with Zharan or with the Federation leaves the Front's opinion of her lower for good. Zharan's reserved export slots cost every state approval and household income each turn they are kept: a president who keeps them and spends nothing on people now loses narrowly, and one who funds clinics and schools with the money still wins. Still weak: the crisis is one skeleton scene, and refusing the Federation still brings no exporter to her door.
 
 ## Problems in the night's additions (3 December)
 

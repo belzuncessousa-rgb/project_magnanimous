@@ -14,6 +14,8 @@ Indices values are carried through the game and may move due to decisions and ev
 | Infrastructure | 0–100 | Decision/event only, no drift | Yes |
 | Population | millions | Very slow, event/investment driven | Yes |
 | Conditions of living | 0-100 | Formula-driven and events/decisions, no natural drift. This index changes automatically with it’s Rest Value formula. | Yes |
+| Health | 0–100 | Stock, decision/event only, no drift. Clinics, clean water and sanitation within reach. An input of Conditions of living and of output potential (added December 2026) | No |
+| Household income | 0–100 | Stock, decision/event only, no drift. What a household has beyond its state's output: agreed wages, transfers, prices and charges. An input of Conditions of living (added December 2026) | No |
 
 ### Foreign and Own Country Indices
 
@@ -33,6 +35,7 @@ Indices values are carried through the game and may move due to decisions and ev
 | Military Prowess | 0–100 | Event/decision only | Only general (weak \<10 /questionable 10-35/stabilished 35-65/respectable 65 - 80/ powerful 80 - 95/global power 95 - 100) |
 | National GDP | \$ value | Event/decision only. For own nation follows the Own National GDP formula described in Rest Values page | Yes |
 | Cultural Power | 0 - 100 | Decision/event only | Yes |
+| Technology | 0 and up | Own country only. Decision/event only (universities, laboratories, the hub). Each point raises every state's output potential by 1% (added December 2026) | No |
 
 ### Character Indices <i>(per character)</i>
 

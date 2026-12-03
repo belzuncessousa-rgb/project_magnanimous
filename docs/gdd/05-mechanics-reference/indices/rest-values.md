@@ -169,3 +169,46 @@ Conditions of Living += 200 x PublicMoneyMovedByTheFinanceClause (bn a turn per 
 ```
 
 Shocks stay shocks: a missed payment (approval and stability at once, by the unpaid share of a turn's receipts) and the debt crisis (approval -5, stability -4, business opinion -2) drift back toward rest values that the terms above hold lower.
+
+### Consequences through the simulation (simulation pass, December 2026)
+
+Implemented in `src/core/turn.ts`, `src/core/effects.ts`, `src/core/deterrence.ts`, `src/game/standing.ts`, `src/game/upkeep.ts`; constants in `src/core/tuning.ts`. Record of what was built: `docs/story/arcs/_REVISION.md`, section 13.
+
+The rule. A lasting consequence is a term of a rest value, or a general rule reading a simulated quantity. A one-off event is a shock that drifts back. Nothing adds to Conditions of Living directly: a cause moves the input it really changes, and the formula does the rest. Flags say what scenes show, unlock and remember.
+
+```txt
+Conditions of Living = Base
+   + 0.35 x Education + 0.30 x Infrastructure + 0.25 x Output per person (scaled) + 0.10 x Stability      (the design)
+   + 0.25 x Health + 0.25 x HouseholdIncome                                                              (added)
+
+Health           clinics, clean water and sanitation within reach. 0 to 100; 50 in every state on inauguration day.
+HouseholdIncome  what a household has beyond its state's output: agreed wages, transfers, prices and charges.
+                 0 to 100; 50 in every state on inauguration day.
+Both are stocks, like Infrastructure: what is built or provided stays until something takes it away.
+
+Output potential = Base x (1 + Education/100) x (1 + log(Population_M)/10)
+                        x (1 + 0.001 x (Health - 50)) x (1 + 0.01 x Technology)
+Technology       a figure of the whole country (universities, laboratories, the hub, a power's package); starts at 0.
+
+Aggressiveness RV (each neighbour) = Base + Events - Deterrence
+Deterrence = 0.3 x (Strength - Strength on inauguration day) x min(1, Strength / TheirMilitary), within -4 and +4
+Strength         the armed forces (starts at 40). The Defense total builds it (+0.15 a turn increased, +0.4 expanded,
+                 -0.5 cut to nothing); the military institute adds 0.3 a turn. A provocation is an Event.
+
+Cultural Power   the culture fund adds 0.5 a turn and the festival's stage 2; the Cultural Influence drift reads it.
+```
+
+What a department total builds, per turn in every state, beyond keeping what there is (inherited totals wear a little, a total cut to nothing wears fast):
+
+| Department | Wear at a total cut to nothing | Increased total | Expanded total |
+|---|---|---|---|
+| Planning (Infrastructure) | -0.4 | +0.45 | +0.65 |
+| Education (Education) | -0.25 | +0.08 | +0.15 |
+| Health (Health) | -1.0 | +0.25 | +0.6 |
+
+No total carries a growth figure. Output follows its rest value. While bills are overdue, what is built and what programmes deliver is multiplied by the share really paid.
+
+Standing conditions (`src/game/standing.ts`) hold a level on a rest value, or on a stock, for as long as they are true, and give back exactly what they held when they end: a seat schedule and the other clauses of the constitution, who pays at the clinic and the school, a concession's terms, the cartels' order, a strike nobody settled, each crisis the term has met, the tax reform's effect on business opinion.
+
+A scene token with `_rv` is a commitment or a standing condition (a pact, a programme, a law, a base, a broken promise). Without it, it is the day's reaction and fades.
+

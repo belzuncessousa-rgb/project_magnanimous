@@ -404,9 +404,9 @@ Keep it, and give it a cost:
 
 Yes. The hub intake reaches the campaign and the epilogue. Strawberry's fate reaches the address, campaign and epilogue, and the Canopy carries the drain signal and the hub. The academy is the exception: after Veldmoor's 7.3 answer it has no closing line of its own.
 
-## How it feels now (2 December)
+## How it feels now (after the simulation pass, 3 December)
 
-Kaval takes Lara to a physics class half bound for abroad. Later she takes her to a school in the sertão on the first morning of term, where either a new teacher writes the date or a mother in a market apron reads to thirty children. Martin Works asks for protection from foreign phones. If Lara funds research and finds a partner, a hub opens in Tekoku, and its first class crowds an old cloister; the student she spoke to may be in it. If she cuts schooling, Kaval puts an unsent resignation letter on a school desk, and later Works comes to say a Moreyan firm wants his designers. Lara pays to keep them or lets them go. Kaval may also leave over the curriculum. Still weak: the student's fate is told in lines that sometimes contradict each other.
+Kaval still takes Lara to a physics class half bound for abroad and to a school in the sertão on the first morning of term; Martin Works still asks for protection; the hub's first class still crowds an old cloister; Kaval may still leave over the curriculum. Schooling now does something inside the term. The Education total builds or wears schooling in every state, and what a state can produce rises with it. The universities programme builds technology, a figure for the whole country: each point lifts every state's output by about one percent, and the hub adds a point the day it opens. A president who funds expanded Education and the universities ends with about three more points of schooling and one and a half of technology; one who cuts Education loses about four points in every state. The epilogue now says it: more children finish school than four years ago, or the schools are worse than she found them. Still weak: the student's fate is told in lines that sometimes contradict each other, and technology is shown on no screen.
 
 ## Problems in the night's additions (3 December)
 
