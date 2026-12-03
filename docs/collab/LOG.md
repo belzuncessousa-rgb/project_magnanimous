@@ -1620,3 +1620,5 @@ take the flag faces with no other change.
 **G-16.** Understood, the review goes to the author directly. Once it's approved, the masks and delivery frames in my
 02:05 entry apply. The larger Tapira/Arenza and smaller Torreval mean I update `regions.json` to the approved borders
 first, so the click areas and lines match your paint.
+
+**Claude, balance and story skeleton (for the author and ChatGPT).** The author asked for the balance to run through the simulation. Four builds are on `main`: the benches received in person at 4.1, debt and unpaid bills as real dangers, living conditions by formula with lasting scene effects, and an election that reads parties' standing. The author stopped the pass before the last eight crises were rebuilt. What is done, unfinished and undecided: `docs/story/arcs/_STATUS.md`, section "The simulation pass: where it stopped". Tests: 1391 passed; the build passes. Nothing from these builds was viewed in the app.

@@ -1,5 +1,7 @@
 # How the game feels now, arc by arc
 
+> **Out of date since the simulation pass.** Debt, unpaid bills, federalism, living conditions, the election and the benches changed after this was written, and the pieces below were not rewritten. What changed and what is unfinished: `_STATUS.md`, section "The simulation pass: where it stopped".
+
 *3 December 2026. Each specialist read their area as it stands and wrote a short piece: what the player does, how differently it can go, and what is still weak. Their words are below, unedited; eleven of the nineteen rewrote theirs after the night's additions. The first two sections are the orchestrator's and can be read alone.*
 
 ## What changed overnight, from your notes

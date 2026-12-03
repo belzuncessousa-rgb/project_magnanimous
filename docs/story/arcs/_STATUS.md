@@ -547,3 +547,32 @@ Tests: `tests/routes/benches-rooms.test.ts` (42). Existing tests changed: `pec-p
 Details and the table of benches: `representation-parties.md` ("The benches in person") and `mechanics-pec.md` ("Agreeability").
 
 Not done, and why: the prose (skeleton only); a room for the Movement after Avros (no named bench leader); `term-record-review` was extended, not shortened (it is the stock-take of 7.1, not the positions of 4.1); a wide measurement of the red-line prices (one ordinary route and the fixtures only); the vote screen's new line was not looked at in a browser.
+
+## The simulation pass: where it stopped (read this before changing balance)
+
+The author read the digest and asked for the balance to go back through the designed simulation (rest values, opinion, compass) and away from flat bonuses read from flags, with shocks kept for one-off events. Four builds landed and are on `main`; the author then stopped the work because changes planned with ChatGPT may overturn parts of it. Details and old-to-new figures are in `_REVISION.md` sections 12 to 14; the author's words are in `docs/AUTHOR-DIRECTION-2026-11-30.md`, last three sections.
+
+**Done and merged**
+- The benches in person at 4.1 (`party-benches-rooms`), with Mertens; a red line is a price paid in a party's goodwill; three promises outside the amendment at most, kept or broken with lasting effect (`src/game/benches.ts`).
+- Debt: a meter ("of every 100 the Treasury receives, N go to interest"), lenders' limit, a debt crisis (`term-crisis-debt`), no growth bonus for borrowing (`src/core/fiscal.ts`, `src/game/debt-crisis.ts`). Unpaid bills compound and hit approval and order. Federalism changes federal revenue and each state's growth. Upkeep wears roads, schools and clinics (`src/game/upkeep.ts`).
+- Living conditions follow a formula with two added inputs, health and household income; 156 scene effects are lasting (`rv`); budgets act through what they build; armed strength deters Mondrath; culture and technology are real figures (`src/game/standing.ts`).
+- The election reads the simulation: a rival is as strong as his party, the coalition is the benches' opinion, submission is relations plus the identity axis, graft is a figure with a rest value (`src/game/integrity.ts`). A government that does not operate ends in recession.
+
+**Not finished**
+- Eight crises still run mostly on flags: `strikes`, `impasse`, `civilian_authority`, `cartel_war`, `cartel_dominance`, `brain_drain`, `legitimacy`, most of `faith_unrest`. Rebuilding them moves crisis timing in many route tests.
+- Nothing from these four builds was looked at in the app. The new figures (debt meter apart: health, household income, technology, armed strength, graft) are shown nowhere in the interface.
+- `_HOW-IT-FEELS.md` was not rebuilt: its numbers and several statements (borrowing is close to free, the parties speak through notes, a quiet president ends with money nobody asks for) are from before this pass.
+- `term-record-review` gained lines on the benches and was not shortened. The Movement has no room once Avros is gone (no named bench leader).
+- Engineered crisis 1 (the hidden answer in `term-treasury-late`) now loses to the debt crisis unless the failure is kept small.
+
+**Balance results the author has not ruled on**
+- Austerity with a tax cut never wins (target was one in four). Careful presidents who expand transfers under the higher tax lose narrowly to Lucas ("good" family 83%).
+- A president who trades warmly with both powers is charged with submission (market line 70% to 61%); Zharan's relation starts near the top of its scale, so "signed everything" and "trades well" look alike.
+- One maximum loan left unspent loses the election. Idle cash is punished only by slower growth.
+- Should very high opinion alone buy a red line; is three promises the right limit; should the Front need both its requests.
+
+**Asked for by the author and not started**
+- Nationalism: Lara taking up Kunasaian (civic) nationalism to topple the Front, or joining the Front to foment Veldran purism. Canon and the older design notes disagree on whether Solano or Daur carries purism; the author has not answered.
+- Personal enrichment beyond the one envelope; an alliance with the cartels beyond accommodation; the army in development and a build-up against Mondrath as an arc; education as a meaningful result.
+- The parties at the constitutional sitting itself, the land threads and Tekoku's departure are still reported, not lived.
+
