@@ -132,14 +132,17 @@ describe('The Capital Party ticket is earned by the record, not bought', () => {
     for (const run of [earned, unearned]) {
       expect(run.flags.running_mate).toBe('lucas');
       expect(run.result.field).toHaveLength(3);
-      // the runoff is against the Movement's candidate (the middle slot)
-      expect([...run.result.qualifiers!].sort()).toEqual(['lara', 'lucas']);
+      // she is in the second round on both runs
+      expect(run.result.qualifiers).toContain('lara');
     }
-    // measured: the earned ticket wins that runoff narrowly (52.4%; 51.8% before the simulation pass), the unearned
-    // one loses it (48.8%; 47.9% before). Before the economy pass both lost: the same routes then carried the unpaid
-    // tax cut
+    // Simulation pass, the vote (December 2026). What the earned platform is worth at the ballot is no longer an
+    // entry on a list: the Capital Party, whose ticket she heads, campaigns for her as hard as it thinks well of
+    // her, and a candidate who earned its platform is embraced by it when she files (its opinion of her rests five
+    // points higher). Measured: the earned ticket wins the second round with 54.1% (52.4% before); the unearned one
+    // loses it with 49.4% (48.8% before), now to Solano: the charge of standing too close to the powers puts him
+    // ahead of the Movement's candidate on this route
     expect(earned.result.winner).toBe('lara');
-    expect(unearned.result.winner).toBe('lucas');
+    expect(unearned.result.winner).not.toBe('lara');
     expect(unearned.result.laraShare).toBeLessThan(earned.result.laraShare - 0.02);
     expect(unearned.result.first.votes.lara).toBeLessThan(earned.result.first.votes.lara);
   }, 600000);

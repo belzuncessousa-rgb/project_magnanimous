@@ -76,26 +76,27 @@ describe('Bucket 2: the coalition is the partner parties\' opinion of her', () =
     const seats = (id: string) => state.actors[id]!.seats!;
     const start = coalitionTerm(state);
     expect(start).toBeCloseTo((seats('opp') * state.actors.opp!.loyalty + seats('cv') * state.actors.cv!.loyalty) * T.coalitionPerSeatPoint);
-    // a post given, a promise kept: the OPP's opinion rests two points higher (the token of the scene)
-    applyEffect(state, { type: 'actor', actor: 'opp', stat: 'loyalty', delta: 2, rv: true });
-    expect(coalitionTerm(state) - start).toBeCloseTo(2 * seats('opp') * T.coalitionPerSeatPoint);
+    // a promise kept: the OPP's opinion rests a point higher (the token of the scene)
+    applyEffect(state, { type: 'actor', actor: 'opp', stat: 'loyalty', delta: 1, rv: true });
+    expect(coalitionTerm(state) - start).toBeCloseTo(seats('opp') * T.coalitionPerSeatPoint);
     for (const region of Object.keys(state.regions)) expect(breakdown(state, region).lara.national.coalition).toBeCloseTo(coalitionTerm(state));
     // a list broken: the opinion falls below zero and the party brings nothing (never less than nothing)
-    applyEffect(state, { type: 'actor', actor: 'opp', stat: 'loyalty', delta: -8, rv: true });
+    applyEffect(state, { type: 'actor', actor: 'opp', stat: 'loyalty', delta: -9, rv: true });
     expect(coalitionTerm(state)).toBeCloseTo(seats('cv') * state.actors.cv!.loyalty * T.coalitionPerSeatPoint);
     // every bench delighted is still the cap
     for (const id of coalitionPartners(state)) state.actors[id]!.loyalty = 10;
     expect(coalitionTerm(state)).toBe(T.coalitionCap);
   });
 
-  it('the rivals\' parties are not partners, and on another ticket neither is the party she stands for', () => {
+  it('the rivals\' parties are not partners, the party whose ticket she heads is', () => {
     const state = fresh();
     state.actors.cp!.loyalty = 10; state.actors.nf!.loyalty = 10; state.actors.pm!.loyalty = 10;
     const before = coalitionTerm(fresh());
     expect(coalitionTerm(state)).toBeCloseTo(before);
-    expect(coalitionPartners(fresh({ candidate: 'cv' })).sort()).toEqual(['ca', 'fff', 'independents', 'opp']);
+    // the Vanguard, whose ticket she heads, campaigns for her as hard as it thinks well of her
+    expect(coalitionPartners(fresh({ candidate: 'cv' })).sort()).toEqual(['ca', 'cv', 'fff', 'independents', 'opp']);
     // on the Capital Party ticket the Movement fields its own candidate, and Lucas's party is hers
-    expect(coalitionPartners(fresh({ candidate: 'cp' })).sort()).toEqual(['ca', 'cv', 'fff', 'independents', 'opp']);
+    expect(coalitionPartners(fresh({ candidate: 'cp' })).sort()).toEqual(['ca', 'cp', 'cv', 'fff', 'independents', 'opp']);
   });
 });
 

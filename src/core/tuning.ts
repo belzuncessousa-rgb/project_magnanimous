@@ -483,7 +483,7 @@ export const TUNING = {
      *  and to their opinion of her. Points per seat and per point of opinion above zero, and the most it can give.
      *  A promise kept, a pact signed and a post given raise that opinion for good in the scenes; a broken list
      *  lowers it for good (src/game/benches.ts). */
-    coalitionPerSeatPoint: 0.04,
+    coalitionPerSeatPoint: 0.045,
     coalitionCap: 3.75,
     /** On a Capital Party run the Movement's candidate gains by how far the Popular Movement's opinion of her fell
      *  since inauguration day: points per point, and the most. */
@@ -499,7 +499,7 @@ export const TUNING = {
      *  that fell takes the charge from him, up to `foreignDefianceCap` points. And the sovereignty axis: each point
      *  of her identity axis below zero is `foreignPerIden` for him, each point above it the same against him. */
     foreignPowers: ['federation', 'zharan'] as string[],
-    foreignPerRelation: 1,
+    foreignPerRelation: 1.2,
     foreignTolerance: 1,
     foreignCap: 5,
     foreignDefianceCap: 1.5,
@@ -566,10 +566,10 @@ export const TUNING = {
    *  crises and a recession"). Two rules, both read by order (stability), by the business sector's confidence and,
    *  through them, by output and approval. */
   absent: {
-    /** Services not delivered. For each of the three service departments (roads and works, schools, clinics) the
-     *  unpaid share of its upkeep (src/game/upkeep.ts: 0 on the increased total, an eighth on the inherited one,
-     *  1 on a total cut to nothing) holds every state's order this much lower, and the business sector's opinion
-     *  this much lower. */
+    /** Services not delivered. For each of the three service departments (roads and works, schools, clinics) whose
+     *  total is below the inherited one, the share of its upkeep left unpaid beyond what the inherited total left
+     *  (src/game/upkeep.ts: 0 on the inherited total and above, 1 on a total cut to nothing) holds every state's
+     *  order this much lower, and the business sector's opinion this much lower. */
     serviceOrder: -2.5,
     serviceConfidence: -1,
     /** Files nobody opens. Each arc of the country that the government is neglecting (a crisis meter whose

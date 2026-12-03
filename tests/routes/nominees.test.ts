@@ -515,7 +515,8 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(heard).toMatch(/Planning and Development\. If that is promised elsewhere, Justice, Interior and Labour/);
     expect(chairs(game)).toEqual({ planning: 'independent', justice: 'cp' });
     expect(deals(game)).toEqual({ cp: 'second' });
-    expect(game.state.actors.cp!.loyalty).toBe(before - 1);
+    // the party embraces a candidate who earned its platform (+5, lasting), and its second choice of chair costs one
+    expect(game.state.actors.cp!.loyalty).toBe(before + 5 - 1);
   });
 
   it('a late switch betrays whichever party holds the chair', () => {

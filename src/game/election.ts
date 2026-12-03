@@ -52,7 +52,9 @@ export const ELECTION_TUNING = {
   /** Lara's base relative to the rivals' */
   laraOffset: -9,
   /** each rival's party machine, relative to the shared base (0 = compass fit alone decides) */
-  lucasOffset: 2,
+  /** (2 until the simulation pass of December 2026: his party's opinion of her now gives him about half a point on
+   *  an ordinary term, which this gives back) */
+  lucasOffset: 1.5,
   solanoOffset: 0,
   /** points lost per unit of compass penalty (penalty ranges ~3–25); rivals get their own votes in every state */
   align: 1.2,
@@ -228,14 +230,14 @@ export function operatingProjectStates(state: GameState): string[] {
 
 /**
  * The parties that field nobody against her. The National Front always fields Solano; the Capital Party fields
- * Lucas unless he is her running mate, and then the Popular Movement fields its own candidate. Her own base (the
- * Movement, and the party she stands for) is not a partner: it is in her standing.
+ * Lucas unless he is her running mate, and then the Popular Movement fields its own candidate. The Movement she
+ * was elected with is not a partner: that base is in her standing. A party whose ticket she heads instead (the
+ * Vanguard, the Capital Party) is one: it campaigns for her as hard as it thinks well of her.
  */
 export function coalitionPartners(state: GameState): string[] {
-  const own = String(state.flags.candidate ?? 'pm');
   const against = ['nf', thirdCandidate(state) === 'pm' ? 'pm' : 'cp'];
   return Object.values(state.actors)
-    .filter(actor => actor.kind === 'party' && (actor.seats ?? 0) > 0 && actor.id !== 'pm' && actor.id !== own && !against.includes(actor.id))
+    .filter(actor => actor.kind === 'party' && (actor.seats ?? 0) > 0 && actor.id !== 'pm' && !against.includes(actor.id))
     .map(actor => actor.id);
 }
 

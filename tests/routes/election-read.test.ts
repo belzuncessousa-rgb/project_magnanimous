@@ -130,6 +130,8 @@ describe('Livia reads the states aloud', () => {
   it('at 8.1, one line per state and no figures', () => {
     const game = at(8, 1, { candidate: 'pm' });
     give(game.state, 'mognagna', 'lara');
+    // a president no other bench thinks well of: nothing comes to her from the coalition, and she is third
+    for (const id of ['opp', 'cv']) game.state.actors[id]!.loyalty = 0;
     electionRead(game.state);
     const { heard } = play(game, 'term-public-record');
     const lines = said(heard, stateLine);

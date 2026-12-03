@@ -26,8 +26,10 @@ const BUCKET_OF: Record<string, string> = {
   movement: 'rivals', ticket: 'standing',
 };
 /** the capped inputs, left out one at a time; `local` and `national` whole are printed for reference */
-const CAPPED: Omitted[] = ['machine', 'coalition', 'liability', 'foreign', 'rivals'];
-const WHOLE: Omitted[] = ['local', 'national'];
+const CAPPED: Omitted[] = ['machine', 'liability', 'foreign', 'rivals'];
+// (the coalition is the partner parties' opinion of her since December 2026: part of the record, printed like the
+// whole buckets)
+const WHOLE: Omitted[] = ['local', 'national', 'coalition'];
 
 interface Row {
   name: string;
