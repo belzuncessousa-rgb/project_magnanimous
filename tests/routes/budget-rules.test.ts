@@ -1,3 +1,4 @@
+import { upkeepTurn } from '../../src/game/upkeep';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -372,18 +373,21 @@ describe('Late instructions follow the room, not the 6.2 signature (D6)', () => 
 // Step 3 (R2): expanded Health and Education totals, the state-led line's sink.
 
 describe('Expanded Health and Education totals (R2)', () => {
-  it('cost 12.0 and 9.0 a turn and carry their own growth terms', () => {
+  it('cost 12.0 and 9.0 a turn and build health and schooling instead of carrying a growth figure', () => {
     const tier = (id: string) => content.ministries.find(m => m.id === id)!.tiers.high;
     expect(tier('health')?.fc).toBe(12);
     expect(tier('education')?.fc).toBe(9);
-    // D4: the expanded totals buy living conditions, not the same growth, so their growth terms are small
-    expect(GROWTH_TUNING.health.high).toBe(0.08);
-    expect(GROWTH_TUNING.education.high).toBe(0.1);
     const { state } = Game.newGame(content);
     const base = nationalGrowth(state).rate;
     state.flags['budget.health'] = 'high';
     state.flags['budget.education'] = 'high';
-    expect(nationalGrowth(state).rate).toBeCloseTo(base + 0.18);
+    // no growth term of their own: what they do for output arrives through schooling and health
+    expect(nationalGrowth(state).rate).toBeCloseTo(base);
+    state.flags.first_budget_signed = true;
+    const before = { health: state.regions.mognagna!.health, education: state.regions.mognagna!.education };
+    upkeepTurn(state);
+    expect(state.regions.mognagna!.health - before.health).toBeCloseTo(TUNING.upkeep.build.health!.high!);
+    expect(state.regions.mognagna!.education - before.education).toBeCloseTo(TUNING.upkeep.build.education!.high!);
   });
 
   it('an expanded Health total starts both programmes in one sitting', () => {

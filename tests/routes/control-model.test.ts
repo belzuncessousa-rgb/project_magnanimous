@@ -5,7 +5,7 @@ import { content, runRoute, type ControlPick, type Route } from './harness';
 import { investmentRoute } from './builders';
 import {
   ASSETS, assetIncomeForgone, concessionPayment, costFactor, growthAmplifier, poorerState, privateShare, projectForm, projectIncome, projectIncomePerTurn,
-  projectPrice, publicTurnover, revenueFactor, serviceColLevel, serviceCostShare, soldAssets,
+  projectPrice, publicTurnover, revenueFactor, serviceAccessLevel, serviceCostShare, soldAssets,
 } from '../../src/core/control';
 import { TUNING } from '../../src/core/tuning';
 import { formulaFC, stateCost, stateIncome, taxRevenue } from '../../src/core/turn';
@@ -14,7 +14,7 @@ import { Game } from '../../src/game/game';
 import { growthTurn } from '../../src/game/growth';
 import { budgetCostPerTurn, budgetTurn } from '../../src/game/politics';
 import {
-  advanceTermRecords, allocationRefusal, applyServiceForms, chargeProjectUpkeep, commitMinistryTotals, inheritedBudget, PROJECT_UPKEEP, recordCeiling, termTurnsLeft,
+  advanceTermRecords, allocationRefusal, applyServiceForms, chargeProjectUpkeep, commitMinistryTotals, inheritedBudget, PROJECT_OPENING, PROJECT_PAYOFFS, PROJECT_UPKEEP, recordCeiling, termTurnsLeft,
 } from '../../src/game/term';
 
 // The control model (author's direction D4, second budget follow-up): who owns, who operates, who pays.
@@ -152,8 +152,10 @@ describe('Great Projects: the operating form', () => {
       expect(state.flags.project1_operating).toBe(3);
       return state.regions.mognagna!.col - before;
     };
-    expect(opening('state')).toBeCloseTo(2.5);
-    expect(opening('private')).toBeCloseTo(2.5 * C.project.payoff.private!);
+    // through the formula: the works are infrastructure either way, the water is health, halved where users pay
+    const works = PROJECT_OPENING.infrastructure * TUNING.region.col.infrastructure, water = PROJECT_PAYOFFS[3]!.find(e => e.index === 'health')!.delta * TUNING.region.colExtra.health;
+    expect(opening('state')).toBeCloseTo(works + water);
+    expect(opening('private')).toBeCloseTo(works + water * C.project.payoff.private!);
   });
 
   it('who builds and who operates are separate: a national consortium can build what a private operator runs', () => {
@@ -305,7 +307,8 @@ describe('Who pays for services', () => {
     ...extra,
     picks: { 'term-mandate-health': [...(label ? [label] : []), /staff additional clinics/i], 'term-mandate-education': [/expand basic education/i], ...extra.picks },
   });
-  const col = (s: GameState, id: string) => s.regions[id]!.col;
+  // what users paying takes is the clinics' reach (the `health` input); living conditions follow by the formula
+  const col = (s: GameState, id: string) => s.regions[id]!.health * TUNING.region.colExtra.health;
 
   it('played at the first sitting: users pay, people lose something at once, the poorer states most', () => {
     const free = sitting(undefined).game.state, mixed = sitting(/a charge at the door/i).game.state, paid = sitting(/patients and insurers pay/i).game.state;
@@ -354,8 +357,8 @@ describe('Who pays for services', () => {
     const first = sitting(/patients and insurers pay/i);
     expect(first.steps.filter(s => s.scene === 'term-mandate-health').flatMap(s => s.choices).filter(c => /pay/i.test(c))).toHaveLength(1);
     const state = structuredClone(first.game.state);
-    const lost = serviceColLevel(state, 'health', state.regions.mognagna!);
-    expect(lost).toBe(S.col.private!.poor);
+    const lost = serviceAccessLevel(state, 'health', state.regions.mognagna!) * TUNING.region.colExtra.health;
+    expect(serviceAccessLevel(state, 'health', state.regions.mognagna!)).toBe(S.access.private!.poor);
     const before = col(state, 'mognagna');
     state.flags['control.health'] = 'state';
     applyServiceForms(state, content);

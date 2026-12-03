@@ -295,10 +295,14 @@ describe('Upkeep (game/upkeep.ts)', () => {
     };
     const cut = run('cut'), inherited = run('low'), kept = run('regular');
     if (process.env.TRACE) console.log(`18 turns with no event: every department cut ${(100 * cut.end).toFixed(1)}%, inherited totals ${(100 * inherited.end).toFixed(1)}%, increased totals ${(100 * kept.end).toFixed(1)}%`);
-    // a recession: output is below where it started, and still falling at the end
-    expect(cut.end).toBeLessThan(-0.03);
-    expect(cut.path[17]!).toBeLessThan(cut.path[11]!);
-    expect(cut.path[11]!).toBeLessThan(cut.path[5]!);
+    // Simulation pass, December 2026. Before it a total cut to nothing was charged twice, once as a growth figure of
+    // its own and once as wear, and eighteen such turns ended at -4.2%. The growth figures are gone: what a total
+    // does to output is what it builds or lets wear. Measured now: every department cut +2.5%, inherited +10%,
+    // increased +20%. With nothing else happening the country stands still while its roads, schools and clinics go:
+    // a fifth of what the inherited totals give, and slowing. The recession is what a term adds to that (below)
+    expect(cut.end).toBeLessThan(0.04);
+    expect(cut.end).toBeLessThan(inherited.end - 0.06);
+    expect(cut.path[17]! - cut.path[11]!).toBeLessThan(cut.path[5]!);
     // the inherited totals grow, slower than a government that pays for what the country has
     expect(inherited.end).toBeGreaterThan(0.05);
     expect(kept.end).toBeGreaterThan(inherited.end + 0.03);
@@ -437,12 +441,16 @@ describe('Fiscal rules over a whole term', () => {
     show([absent, lowest]);
     for (const line of [absent, lowest]) {
       // output ends well below where it started, with many crises on the way, and she does not win
-      expect(line.gdp, line.name).toBeLessThan(-10);
+      // (simulation pass, December 2026: a crisis no longer takes a flat 3.2% off output for good. It shocks output and
+      // order that day, both come back, and each crisis met leaves order and business confidence resting a little
+      // lower. Measured: -6.1% with the inherited totals after eight crises, where it was -15.9%; -8.0% with every
+      // total cut, which ends in a coup at 6.3, where it was -20.1%. Still a country that produces less than it did)
+      expect(line.gdp, line.name).toBeLessThan(-4);
       expect(line.crises.length, line.name).toBeGreaterThanOrEqual(5);
       expect(line.won, line.name).toBe(false);
       // falling receipts lift the debt meter by themselves: nothing was borrowed
       expect(line.debt, line.name).toBeCloseTo(row(line, '1.1').debt, 6);
-      expect(line.excessPeak, line.name).toBeGreaterThan(1.5);
+      expect(line.excessPeak, line.name).toBeGreaterThan(0.5);
     }
     // with every department on its lowest total the slide is the rules' own: output also falls on turn ends at which
     // no crisis fired and none had fired the turn before (the unit test above shows it with no crisis at all)
@@ -452,7 +460,9 @@ describe('Fiscal rules over a whole term', () => {
       const [a, b] = [lowest.rows[i - 1]!, lowest.rows[i]!];
       if (!crisisTurns.has(a.at) && !crisisTurns.has(lowest.rows[i - 2]!.at) && b.gdp < a.gdp) quietFalls++;
     }
-    expect(quietFalls).toBeGreaterThanOrEqual(2);
+    // (simulation pass: one such turn now, where there were two or more. A total cut to nothing is no longer charged
+    // twice, so with no crisis near the country stands still more often than it shrinks: see the unit test above)
+    expect(quietFalls).toBeGreaterThanOrEqual(1);
   }, 600000);
 
   // measurement only (GOV=1 TRACE=1): the 25 governments and the election families under the fiscal rules

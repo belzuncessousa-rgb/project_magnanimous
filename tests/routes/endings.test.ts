@@ -25,7 +25,9 @@ describe('Early endings are reachable', () => {
 
   // The Strait war is the last escalation with Mondrath (author D8): a meter built from decisions, two warned crisis
   // scenes with a de-escalation that works, and the war only in chapter 8, only after both were answered with force.
-  const hostile: Route = { deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' } }, budget: { first: { defense: 'high' } },
+  // (2 December 2026: an expanded Defense total is strength, and strength deters. The hostile president provokes
+  // without arming: the inherited Defense total. The armed one is measured below.)
+  const hostile: Route = { deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' } },
     picks: { ...stand, 'p2-mondrath': [/let's draft a reply/i, /formal protest/i], 'diplomacy-mondrath-note': [/public rebuke/i, /leave it with the others/i] } };
   const withAnswers = (first: RegExp, second?: RegExp): Route => ({ ...hostile, picks: { ...hostile.picks, 'term-strait-crisis': [first], ...(second ? { 'term-strait-verification': [second] } : {}) } });
 

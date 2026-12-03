@@ -429,8 +429,10 @@ describe('The crises of chapter 5', () => {
     // the Federation's answer the turn after, since nothing was agreed with it on the river
     expect(f.federation_certification).toBe('withheld');
     expect(game.state.shownPopups).toContain('sec-federation-certification');
-    // Ibira's calm is frozen where it stood
-    expect(game.state.regions.ibira!.stability).toBe(f.cartel_order_stability);
+    // the order is theirs: Ibira rests lower in order and its households pay the levy, deeper each turn it stands
+    expect(Number(f['standing.cartel_order.stability.ibira'])).toBeLessThan(0);
+    expect(Number(f['standing.cartel_order.household.ibira'])).toBeLessThan(0);
+    expect(f.cartel_order_stability).toBeUndefined();
     expect(exportYieldFactor(game.state, 'ibira')).toBe(SECURITY_TUNING.tollYield);
     expect(exportYieldFactor(game.state, 'tapira')).toBe(1);
   }, 60_000);
@@ -718,14 +720,14 @@ describe('The second debt decision (term-debt-second)', () => {
     expect(f.trade_preference_cut).toBe(true);
   });
 
-  it('suspending payments is only for a government already behind: interest stops, the shock is larger, living conditions fall', () => {
+  it('suspending payments is only for a government already behind: interest stops, the shock is larger, order falls that turn', () => {
     expect(sitting({ flags: {} }, [/we cannot pay/i]).f.debt_second).toBe('hold');
-    const col = at(5, 1).state.regions.ibicui!.col;
+    const order = at(5, 1).state.regions.ibicui!.stability;
     const { game, f } = sitting({ flags: { arrears: 30, debt_policy: 1 } }, [/we cannot pay/i, /suspend payments/i]);
     expect(f.debt_default).toBe(true);
     expect(interestRate(game.state)).toBe(0);
     expect(f.debt_policy).toBe(3);
-    expect(game.state.regions.ibicui!.col).toBeCloseTo(col + D.suspend.col, 6);
+    expect(game.state.regions.ibicui!.stability).toBeCloseTo(order + D.suspend.stability, 6);
     expect(Object.values(game.state.crisis).some(c => c.fired)).toBe(false);
   });
 });

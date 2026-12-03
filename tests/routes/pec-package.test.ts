@@ -10,7 +10,7 @@ import { Game } from '../../src/game/game';
 import {
   admittedDeals, canReturnToDraft, CONSTITUTIONAL, dealsCost, favoursLeft, filedClauses, immovableParties, projectVote, redLines, resolveVote, returnToDraft, whipOptions,
 } from '../../src/game/politics';
-import { advanceTermRecords, SEAT_SCHEDULES } from '../../src/game/term';
+import { advanceTermRecords, SEAT_SCHEDULES, STANDING_SHARE } from '../../src/game/term';
 import { exposure } from '../../src/game/election';
 import { formulaFC, simulateTurn } from '../../src/core/turn';
 import { federalCol } from '../../src/core/fiscal';
@@ -433,32 +433,52 @@ describe('Commencement: the enacted seat schedule changes the Senate', () => {
 });
 
 describe('Commencement: the regions answer', () => {
-  const answer = (p: Package) => { const state = passed(p); const before = approvals(state); commence(state); return { state, approval: moved(approvals(state), before) }; };
+  // The day a clause takes effect the states answer (`approval`, a shock that fades). A clause that changes
+  // something also stands: half of the same figures is held on the approval rest value for as long as it is in force
+  // (`rest`). The equal schedule confirmed changes nothing that stands.
+  const rests = (state: GameState) => Object.fromEntries(Object.values(state.regions).map(r => [r.id, r.base.approval]));
+  const half = (figures: Record<string, number>) => Object.fromEntries(Object.entries(figures).map(([k, v]) => [k, v * STANDING_SHARE]));
+  const answer = (p: Package) => {
+    const state = passed(p); const before = approvals(state), restBefore = rests(state), order = state.regions.ibira!.base.stability;
+    commence(state);
+    return { state, approval: moved(approvals(state), before), rest: moved(rests(state), restBefore), order: state.regions.ibira!.base.stability - order };
+  };
 
   it('by population: Ibicuí and Mognagna gain, Tekoku, Tapira and Ibira lose', () => {
-    expect(answer({ seats: 'population' }).approval).toEqual({ ibicui: 4, mognagna: 2, tekoku: -2, tapira: -4, ibira: -4 });
+    const { approval, rest } = answer({ seats: 'population' });
+    expect(approval).toEqual({ ibicui: 4, mognagna: 2, tekoku: -2, tapira: -4, ibira: -4 });
+    expect(rest).toEqual(half({ ibicui: 4, mognagna: 2, tekoku: -2, tapira: -4, ibira: -4 }));
   });
 
   it('by GDP: Ibicuí gains, Mognagna loses, Ibira loses most and its stability with it', () => {
-    const { state, approval } = answer({ seats: 'output' });
+    const { state, approval, rest, order } = answer({ seats: 'output' });
     expect(approval).toEqual({ ibicui: 4, mognagna: -4, ibira: -6 });
+    expect(rest).toEqual(half({ ibicui: 4, mognagna: -4, ibira: -6 }));
     expect(state.regions.ibira!.stability).toBe(48);
     expect(state.regions.tapira!.stability).toBe(50);
+    // and Ibira's order rests lower while the schedule stands
+    expect(order).toBe(-2 * STANDING_SHARE);
   });
 
-  it('the current schedule confirmed: Tapira and Ibira a little up, Ibicuí a little down', () => {
-    expect(answer({ seats: 'equal' }).approval).toEqual({ tapira: 2, ibira: 2, ibicui: -2 });
+  it('the current schedule confirmed: Tapira and Ibira a little up, Ibicuí a little down, on the day only', () => {
+    const { approval, rest } = answer({ seats: 'equal' });
+    expect(approval).toEqual({ tapira: 2, ibira: 2, ibicui: -2 });
+    expect(rest).toEqual({});
   });
 
   it('one vote per state: Tapira and Ibira a little up, Ibicuí down, in place of the confirmation', () => {
-    const { state, approval } = answer({ seats: 'equal', count: true });
+    const { state, approval, rest } = answer({ seats: 'equal', count: true });
     expect(state.flags.pec_electoral_effective).toBe(true);
     expect(approval).toEqual({ tapira: 2, ibira: 2, ibicui: -4 });
+    expect(rest).toEqual(half({ tapira: 2, ibira: 2, ibicui: -4 }));
   });
 
   it('state finance: retention pleases the states that pay, equalization costs Tekoku', () => {
-    expect(answer({ seats: 'equal', finance: 'retention' }).approval).toEqual({ tapira: 3, ibira: 2, ibicui: -1, tekoku: 1 });
-    expect(answer({ seats: 'equal', finance: 'equalization' }).approval).toEqual({ tapira: 2, ibira: 2, ibicui: -2, tekoku: -1 });
+    const retention = answer({ seats: 'equal', finance: 'retention' }), equalization = answer({ seats: 'equal', finance: 'equalization' });
+    expect(retention.approval).toEqual({ tapira: 3, ibira: 2, ibicui: -1, tekoku: 1 });
+    expect(equalization.approval).toEqual({ tapira: 2, ibira: 2, ibicui: -2, tekoku: -1 });
+    expect(retention.rest).toEqual(half({ tapira: 1, ibicui: 1, tekoku: 1 }));
+    expect(equalization.rest).toEqual(half({ tekoku: -1 }));
   });
 });
 

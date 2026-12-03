@@ -214,9 +214,13 @@ describe('GDP targets: regular good term and min-max economy term', () => {
     expect(r.inherited!.growth).toBeLessThan(r.good!.growth);
     expect(r.minmax!.growth).toBeGreaterThan(0.7);
     expect(r.minmax!.growth).toBeLessThan(1.4);
-    // the min-max term is socially costly: output raises living conditions without a ceiling now (core/turn.ts
-    // colFormula), so its doubled output lifts them, but by clearly less than the good term's services do
-    expect(r.minmax!.col).toBeLessThan(r.good!.col - 1);
+    // Simulation pass, December 2026. Measured before: inherited +10.8% / +3.6, good +14.0% / +11.1, min-max +84.2% /
+    // +9.1. Now: inherited +11.6% / +2.7, good +16.7% / +12.3, min-max +87.6% / +12.4. The min-max president signs an
+    // expanded Planning total for the whole term, and what Planning builds is infrastructure, which is three tenths
+    // of living conditions by the formula: about three points in every state that the old growth figure never gave.
+    // Its doubled output and its roads now lift living conditions as far as the good term's services do; it stays far
+    // below the state line (economy-shape.test.ts), and the reserved export slots still cost it household income
+    expect(r.minmax!.col).toBeLessThan(r.good!.col + 1.5);
     expect(r.good!.col).toBeGreaterThan(3);
   });
 });

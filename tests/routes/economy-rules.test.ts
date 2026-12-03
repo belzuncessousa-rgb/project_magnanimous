@@ -56,8 +56,10 @@ describe('Business confidence is structure (economy-state T1)', () => {
     expect(nationalGrowth(state).parts.confidence).toBeCloseTo(2 * G.confidence);
     business.loyalty = 10;
     expect(nationalGrowth(state).parts.confidence).toBeCloseTo(GROWTH_TUNING.confidenceCap);
+    // fear runs further than hope: the floor is lower than the cap is high
     business.loyalty = -10;
-    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(-GROWTH_TUNING.confidenceCap);
+    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(-GROWTH_TUNING.confidenceFloor);
+    expect(GROWTH_TUNING.confidenceFloor).toBeLessThan(GROWTH_TUNING.confidenceCap + 0.2);
   });
 });
 
@@ -69,29 +71,25 @@ describe('The tax reform has a sign (D4)', () => {
     return state;
   };
 
-  it('lower and simpler: the investment response builds turn by turn from enactment, to a cap', () => {
+  it('lower and simpler: the reform moves where business opinion rests, and investment answers through confidence', () => {
     const state = enact(2);
     expect(state.flags.tax_reform_turn).toBe(state.turnIndex);
-    expect(nationalGrowth(state).parts.reform).toBe(0);
-    state.turnIndex += 1;
-    expect(nationalGrowth(state).parts.reform).toBeCloseTo(GROWTH_TUNING.reformStep);
-    state.turnIndex += 2;
-    expect(nationalGrowth(state).parts.reform).toBeCloseTo(3 * GROWTH_TUNING.reformStep);
-    state.turnIndex += 40;
-    expect(nationalGrowth(state).parts.reform).toBeCloseTo(GROWTH_TUNING.reformCap);
-    // it is growth that does not reach households evenly
-    expect(nationalGrowth(state).extractive).toBeGreaterThanOrEqual(GROWTH_TUNING.reformCap);
+    const business = state.actors.business!;
+    const mood = TUNING.taxReform.confidence[2]!;
+    // a lasting move of the rest value, not a growth figure of its own
+    expect(business.base.loyalty - Game.newGame(content).state.actors.business!.base.loyalty).toBeCloseTo(mood);
+    expect(nationalGrowth(state).parts.reform).toBeUndefined();
+    expect(nationalGrowth(state).parts.confidence).toBeCloseTo(Math.min(GROWTH_TUNING.confidenceCap, (mood - GROWTH_TUNING.confidenceTolerance) * GROWTH_TUNING.confidence));
+    // enacted once: the scene played again adds nothing
+    recordTermDecision(state, 'p3-tax-reform');
+    expect(business.base.loyalty - Game.newGame(content).state.actors.business!.base.loyalty).toBeCloseTo(mood);
   });
 
-  it('an amended reform builds half the response; the other reforms build none', () => {
-    const amended = enact(2, 'watered');
-    amended.turnIndex += 40;
-    expect(nationalGrowth(amended).parts.reform).toBeCloseTo(GROWTH_TUNING.reformCap / 2);
-    for (const kind of [1, 3] as const) {
-      const state = enact(kind);
-      state.turnIndex += 40;
-      expect(nationalGrowth(state).parts.reform).toBe(0);
-    }
+  it('an amended reform moves it half as far; the progressive reform and the closed loopholes move it down', () => {
+    const fresh = Game.newGame(content).state.actors.business!.base.loyalty;
+    expect(enact(2, 'watered').actors.business!.base.loyalty - fresh).toBeCloseTo(TUNING.taxReform.confidence[2]! / 2);
+    for (const kind of [1, 3] as const) expect(enact(kind).actors.business!.base.loyalty - fresh).toBeCloseTo(TUNING.taxReform.confidence[kind]!);
+    expect(TUNING.taxReform.confidence[1]!).toBeLessThan(0);
   });
 
   // the same quiet government with each reform, whipped through whole with the OPP's ministry deal

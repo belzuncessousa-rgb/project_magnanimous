@@ -35,6 +35,10 @@ import type { GameState } from '../../src/core/types';
 // terms that funded clinics and schools), Capital Party ticket 50 %, cvStrong 67 %, cv and cvCuts 0 %, cuts 0 %,
 // scandal 8 %, austerity 100 % (accepted for now by the author). The two "not reached" lines above are out of date:
 // good is 100 % since the fairness package.
+// 2026-12-03, simulation pass (consequences through rest values and inputs). No election constant was changed.
+// Reached: good 100 % (24 of 24; 83 % after the economy pass), austerity 50 % (0 % after the economy pass, when a
+// Planning total cut to nothing was charged twice; 100 % before it), every other family where it was: regular,
+// coalition and hidden 67 %, submission 50 %, Capital Party 50 %, cvStrong 67 %, scandal 8 %, cuts, cv and cvCuts 0 %.
 type C = Candidate;
 /** The game's own rules (decideElection in src/game/election.ts), with a tuning override. */
 export function decide(state: GameState, t: ElectionTuning): { winner: C; runoff: boolean; share: number } {
@@ -106,7 +110,12 @@ describe('The Capital Party ticket is earned by the record, not bought', () => {
     // round at all (unpaid bills, core/fiscal.ts). This comparison is about the ticket, so both runs pay for the cut
     // with the smaller state and the port authority sold (institution-tax-notice, 4.3)
     const row = sample().find(candidate => candidate.family === 'cp' && /inherited, rail/.test(candidate.name))!;
-    const route: typeof row.route = { ...row.route, picks: { ...row.route.picks, 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i, /sell the katana. port authority/i] } };
+    const route: typeof row.route = { ...row.route, picks: { ...row.route.picks, 'institution-tax-notice': [/district offices/i, /cut procurement and payroll/i, /sell the katana. port authority/i],
+ },
+      // simulation pass, December 2026: this government now meets the port strike (each crisis a term meets leaves
+      // order resting a little lower). Settled at the port table it would fill the coalition list on both runs and
+      // hide the ticket, so neither run goes to that table
+      skip: [...(row.route.skip ?? []), 'region-ibicui-port-gate'] };
     const election = (picks: NonNullable<typeof route.picks>) => {
       const { game } = runRoute({ ...route, picks, until: 8.2 });
       expect(game.state.flags.candidate).toBe('cp');
@@ -116,6 +125,7 @@ describe('The Capital Party ticket is earned by the record, not bought', () => {
     // national districts: the Capital Party's platform is not earned, and her own delegates refuse her first
     const unearned = election({ ...route.picks, 'term-budget-bargain': [/keep the money in the national programme/i],
       'term-nomination': [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i] });
+    if (process.env.TRACE) console.log('CP ticket: earned', earned.result.winner, (100 * earned.result.laraShare).toFixed(1), 'unearned', unearned.result.winner, (100 * unearned.result.laraShare).toFixed(1));
     expect(earned.flags.cp_nomination_platform).toBe(true);
     expect(unearned.flags.cp_nomination_platform).toBeUndefined();
     expect(unearned.flags.nomination_refused).toBe('market');
@@ -125,8 +135,9 @@ describe('The Capital Party ticket is earned by the record, not bought', () => {
       // the runoff is against the Movement's candidate (the middle slot)
       expect([...run.result.qualifiers!].sort()).toEqual(['lara', 'lucas']);
     }
-    // measured: the earned ticket wins that runoff narrowly (51.8%), the unearned one loses it (47.9%). Before the
-    // economy pass both lost: the same routes then carried the unpaid tax cut
+    // measured: the earned ticket wins that runoff narrowly (52.4%; 51.8% before the simulation pass), the unearned
+    // one loses it (48.8%; 47.9% before). Before the economy pass both lost: the same routes then carried the unpaid
+    // tax cut
     expect(earned.result.winner).toBe('lara');
     expect(unearned.result.winner).toBe('lucas');
     expect(unearned.result.laraShare).toBeLessThan(earned.result.laraShare - 0.02);
