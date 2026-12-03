@@ -477,3 +477,99 @@ Unfunded provision is deeper than before: a clinic nobody pays builds nothing, s
 - Old saves get the new figures at rest on load; not played.
 - The 116 opinion tokens made lasting were chosen from the choices whose flags or labels name a pact, a signature, a law or a promise (114 candidates read one by one); the other 700 opinion tokens were not read one by one.
 - The scenes of the first three chapters that are played only in the short prototype were converted by the same rule but are measured by no whole-term route.
+
+## 14. The vote, the scandal, the crises and the absent government through the simulation (author's direction of 2 December; built 4 December 2026)
+
+The author's words: "The balancing did not use the system we made to actually represent decisions into numbers. That design was one of the strengths of our game and it is severely overlooked by flat bonuses and flags (that have places, but should affect scenes and choices mostly)." "Bear in mind that shocks can also exist." And on a president who does nothing: "That is not a quiet government, it is a non-operating government and probably will face lots of crises and a recession."
+
+The rule applied, as in section 13: a lasting consequence is a term of a rest value or a general rule reading a simulated quantity; a one-off event is a shock that fades; flags say what scenes show, unlock and remember. Code: `src/game/election.ts`, `src/game/integrity.ts` (new), `src/game/upkeep.ts`, `src/core/query.ts`, `src/core/crisis.ts`, `content/crises.json`; constants in `src/core/tuning.ts` (`vote`, `campaign`, `integrity`, `absent`, `cartelsFall`, `wingLeft`). Tests: `tests/routes/election-buckets.test.ts` (rewritten, 21 tests), `tests/routes/country-first.test.ts` (new, 9 tests), and the suites named below.
+
+### What was built
+
+**1. Rivals and parties.** A rival is as strong as his party. Lucas's and Solano's standing reads the Capital Party's and the National Front's capacity against inauguration day (0.375 of a point of score per point of capacity, between -3 and +4.5) and how the party's opinion of her moved (0.15 a point, at most 1.5 either way). The twenty `popularity.cp` / `popularity.nf` tokens became `[cp capacity_rv +4]` for each old point; a charge left unanswered at the other lectern is a shock to capacity that fades. The coalition term reads the parties that field nobody against her: seats times opinion above zero, 0.045 a seat-point, at most 3.75. The list of thirteen entries is gone. The Movement's grievance on a Capital Party run is how far the Movement's opinion of her fell (0.25 a point, at most 3); the Faith Front's pulpits speak for Solano in Tapira and Mognagna by how ill it thinks of her. Solano's charge of submission reads the relation with the Federation and with Zharan against inauguration day (1.2 a point beyond the first, at most 5; a relation that fell takes up to 1.5 from him) and her identity axis (0.25 a point). The table of eighteen flags stays only for the record's words.
+
+**2. Scandal.** Two figures of the country. Graft rests on the deeds she tolerated, on the Justice total (cut to nothing +3, inherited +0.5, increased 0, expanded -1) and on the cartels (their capacity above inauguration day, their opinion of the government). A deed counts at once; the rest drifts a quarter of a point a turn. The counters that added one point every four or six turns are gone. Scandal rests at graft, and Lara's own gain, times how much of it can be seen. An exposure is an event: approval falls in every state that day by the graft newly seen, and a public hearing that implicates her adds 8 to the scandal, which fades half a point a turn. The vote reads the scandal; the hearing's finding and the Avros meter read graft. Lara's gain stays a fact the scenes keep.
+
+**3. Local and campaign terms.** Removed from the count, because the states' own figures now carry them: an operating project (+2), the files' outcome (+1 / -1), a dismantled organisation (+1.5), the open war (-1), the survived authority crisis (+2 everywhere), a minister's departure (+1). Where a scene gave nothing lasting, a token was added: the opened registers hold approval two points higher in three states and two lower in Tapira; an organisation that falls gives its state four points of order and three of approval; the officers faced down is a shock of five and two that stay. What is left in the `local` term is one rule: where the cartels rule they deliver votes to a government they are content with (their opinion above zero times their capacity). The campaign is approval: the 41 `campaign.<state>` tokens became approval in that state (1.5 a point at a stop, a shock; one point lasting for a standing arrangement such as the pulpit tour). Approval drifts back a point a turn, so a stop at 8.2 counts for more than one at 8.1.
+
+**4. Crises.** Six meters now read the country. The Strait reads Mondrath: his readiness to act and the relation lost since inauguration day; the eleven terms that read which letter was sent are gone, because every answer already moved both in its scene. The river reads Tarev's readiness and the relation; a joint patrol keeps a term. The Front's meter reads the Front's capacity and its opinion of her, and Solano's charge as the vote counts it. The Avros meter reads graft. The vigil reads the Faith Front's opinion against inauguration day. Not rebuilt: the port strike, the impasse, the barracks, the two cartel meters, the brain drain and the Senate's delegation (see "what remains").
+
+**5. The absent government.** Two rules, both read by order, by business confidence and, through them, by output and approval. Services not delivered: each of the three service departments below its inherited total holds every state's order up to 2.5 lower and the business sector's opinion up to 1 lower (the whole of it on a total cut to nothing; nothing on the inherited total). Files nobody opens: each arc of the country being neglected (the crisis table already counts it) holds order 0.8 lower and business opinion 0.6 lower while it lasts, up to eight arcs; taking the meeting gives it back.
+
+### Measured: the government that does not operate
+
+| Government | Before | Now |
+|---|---|---|
+| does not operate (no meeting taken, "not now" to everything, inherited totals) | -6.1%, eight crises, lost with 5% | -11.8%, eight crises, lost with 2% |
+| does not operate, every total cut | -8.0%, a coup at 6.3 | -16.2%, a coup at 6.3 |
+| eighteen turns, no event: every total cut / inherited / increased | +2.5% / +10.1% / +20.2% | -10.3% / +10.1% / +20.2% |
+
+### Measured: the economy lines (`economy-shape.test.ts`), before -> now
+
+| Line | GDP | Living conditions | Election |
+|---|---|---|---|
+| quiet (spends nothing) | +15.7% -> +15.7% | +2.7 -> +2.7 | won, round 2, 60% -> 61% |
+| quiet, spending at the last windows | +18.0% -> +18.0% | +6.5 -> +6.6 | won, round 1, 53% -> 53% |
+| state | +33.0% -> +32.9% | +24.1 -> +24.1 | won, 72% -> 66% |
+| middle | +60.2% -> +60.1% | +22.6 -> +22.6 | won, 71% -> 69% |
+| market | +96.8% -> +96.7% | +19.8 -> +19.8 | won, 70% -> 61% |
+| careless: state companies and a tax cut | +19.2% -> +19.0% | +13.0 -> +12.9 | lost, 49% -> lost, 50% |
+| careless: concessions, a tax rise, borrowed spending | +51.0% -> +51.0% | +15.4 -> +15.5 | won, 76% -> 74% |
+| min-max | +121.3% -> +121.2% | +15.4 -> +15.4 | won, 67% -> 59% |
+| min-max, late extra order | +130.3% -> +130.3% | +16.9 -> +16.9 | won, 68% -> 59% |
+| min-max, both extra orders | +162.9% -> +157.1% | +18.8 -> +18.1 | won, 64% -> 56% |
+
+Why. Growth and living conditions did not move: the coherent lines neglect no arc and cut no service. The shares fell where the country moved closer to the powers: the market and min-max lines trade with both, and Solano's charge now reads that closeness, where it used to read a count of signed concessions.
+
+Fiscal lines (`fiscal-rules.test.ts`): borrows the maximum and keeps it +1.1% -> +1.0%, lost; borrows and spends +20.0% -> +19.8%, won 60% -> 59%; pays down +18.0%, won 64%; the promise paid +35.6% -> +35.5%, won 66%; the promise and a tax cut -10.5% -> -10.8%, lost; with every loan +9.2% -> +8.9%, lost; balanced +25.0% -> +24.9%, won 64%. GDP anchors (`gdp.test.ts`): inherited +11.6% / +2.7 -> +11.5% / +2.7; good +16.7% / +12.3 -> +16.6% / +12.3; min-max +87.6% / +12.4 -> +83.4% / +11.9.
+
+### Measured: elections
+
+One retune, against the same families: `lucasOffset` 2 -> 1.5 (his party's opinion of her now gives him about half a point on an ordinary term).
+
+| Family | Before | Now |
+|---|---|---|
+| good | 100% | 83% (the four that lose expand transfers under the progressive tax and lose the second round to Lucas with 48%) |
+| regular, coalition, hidden | 67% | 67% |
+| submission | 50% | 50% (the six wins are still the terms that funded clinics and schools) |
+| Capital Party ticket | 50% | 50% |
+| cvStrong | 67% | 67% |
+| scandal | 8% | 8% |
+| austerity | 50% | 0% (a Planning total cut to nothing is now felt as order lost in every state) |
+| cuts, cv, cvCuts | 0% | 0% |
+
+`election-fairness`: coherent governments win 14 of 17 (15 before): G5, G11 and G12 lose. G11, submissive to the Federation, is new among them: it now meets the Front in the square and loses the second round to Solano with 45%. Careless governments lose 8 of 8 that reach the vote (7 of 8 before: the austerity president with a tax cut no longer wins), and G17 still ends in a coup.
+
+Route and test changes made on purpose, each with a comment where it stands: the Capital Party ticket comparison (the earned ticket wins with 54.1%, 52.4% before; the unearned one loses with 49.4%, now to Solano and not to the Movement's candidate); G11 in the neglect table (three crises, one before); the government that ignores everything now meets the Strait and the Tarev border in turn, and the graduates' crisis waits behind them; fixtures that set a flag where a scene now moves a figure were given the figure.
+
+### The two balance notes of section 13
+
+- The min-max route is not best at everything. Among the four lines the state route still buys the most living conditions (+24.1, against +22.6 middle, +19.8 market, +15.4 min-max) and the market route grows most of the coherent three (+96.7%). Min-max grows most (+121%) and has the lowest living conditions and the lowest share of the four (59%). It equals the "good" anchor of `gdp.test.ts` only because that anchor is a modest services term, not the state route.
+- The president submissive to Zharan loses with 49%, and it follows from the rules: the charge of submission is at its ceiling, she spent nothing on people, and living conditions fell in two states. The same president who funds clinics and schools wins (six of the family's twelve). It is close to the line, not an artefact.
+
+### Flag terms, counted
+
+`src/game/election.ts`: about 60 flag reads in the count before (2 popularity, the hearing and the counter, 10 of the coalition's 13 entries, 6 local inputs, 2 national, 5 campaign counters and 5 honest answers, 18 of submission, 6 of the Movement's grievance, the endorsement). Now none of them. What the count still reads from flags: who is on the ballot and on which ticket, whether one vote per state is in force, whether Tekoku left, the starting figures; and, in the scandal, the six facts that say what the public has seen (a hearing held, a story printed, a notice public, an ally charged, the accountant's review, her own file), with immunity and the department.
+
+`content/crises.json`: 133 flag terms and 36 that read the country before; 121 and 43 now, and the 43 weigh more than they did. Remain as flags, and why: the port strike's levers (their twin figures, household income and health in Ibicuí, move too slowly in the first two years to fire the strike at 3.1 where the dossier sets it); the impasse (it is the Senate's votes); the barracks (who was retired, what was opened, what was promised: each also moves the forces' opinion, but not by the same amount); the two cartel meters (the cartels' suspicion is the natural twin and the tokens do not match the weights); the brain drain; the Senate's delegation (tried with order lost since inauguration day and reverted: four scenes of the delegation rely on the count of crises met); the constitution's clauses in the Front's meter; and 0.45 a degree of the scenes' count of concessions there.
+
+### Not verified
+
+- Nothing was looked at on screen. Graft, scandal, a party's capacity and the charge of submission are shown on no screen.
+- Old saves: the new starting figures are filled on first use from the values as loaded; not played.
+- Seeds are random in every route (a wing leaving the Capital Party, the St. Veldra council). The families were calibrated on one fixed seed; the whole suite then passed twice on random seeds. Rows within a point of the line can change sides on another seed.
+- The 30 scene files whose tokens changed were checked by the parser, the frozen labels and the suites, not read as scenes.
+- The six crisis meters not rebuilt were not re-measured beyond the suites.
+
+### Not finished
+
+The work was stopped here at the author's request, before a further pass. The last full `npx vitest run` (90 files, 1,391 tests passed, 6 skipped) and `npx tsc --noEmit` covered the final code; only this list was written after it. `npm run build` was run after it as well.
+
+- Item 1, rivals and parties: complete.
+- Item 2, scandal: complete. The six facts that say what the public has seen are still flags (`src/game/integrity.ts`, `exposureSources`).
+- Item 3, local and campaign terms: complete.
+- Item 4, crises read the country first: PARTIAL. Six meters were rebuilt (the Strait, the Tarev border, the Front, Avros, the vigil in part, the debt crisis already was). Not rebuilt in `content/crises.json`: `strikes` (18 flag terms), `impasse` (9), `civilian_authority` (17), `cartel_war` (11), `cartel_dominance` (12), `brain_drain` (10), `legitimacy` (7), and most of `faith_unrest` (10). 121 flag terms remain against 43 that read the country.
+- Item 5, the non-operating government: complete for the two measured governments (-11.8% and -16.2%) and for the government that cuts everything (-10.3% in eighteen turns with no event).
+- Item 6, the two balance notes: answered above from the measured routes; no rule was changed for them.
+- Calibration left as measured, not pursued further: the "good" family is at 83% (it was 100%), austerity at 0% (the calibration's own target is 25%), coherent governments win 14 of 17 (15 before).
+- The Front's meter still reads the scenes' count of concessions at 0.45 a degree beside the relations, because the relation with Zharan starts near the top of its scale.

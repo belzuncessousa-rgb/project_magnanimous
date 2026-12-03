@@ -388,3 +388,7 @@ The National Front starts as two men in an Atiaiaba office: Solano and Daur, who
 3. In `term-campaign-tekoku`, the official's "the Front held its rally last week" reads `solano_restraint`, a promise made in the same turn's forum green room, so it shows only if the forum came first and then reports as past a promise made hours earlier.
 4. In `term-tekoku`, the clerk's "in the cathedral square last month" is wrong: the rally can fire no later than the end of 5.1, about eleven weeks before 27 April; "this winter" fits.
 5. A designer note in `party-faith-count` calls Kerner Muul "the Front's bench leader" for the Faith and Family Front, against the rule that "the Front" alone means the National Front, so a writer could seat him at Daur's table.
+
+### After the vote and the crises were moved into the simulation (4 December)
+
+The Front is now a party with a size. Refusing Solano to his face, answering the square badly or refusing the Senate's delegation each make it larger for the rest of the term, and that size is his strength at the vote and part of what brings the square. A pact makes the Front think better of her, which is read directly. His charge of submission is no longer a list of signatures: it is how much closer the country stands to the Federation and to Zharan than on inauguration day. A president who trades warmly with both powers is charged too, which the market line now feels.

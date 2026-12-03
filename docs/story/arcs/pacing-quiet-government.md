@@ -395,3 +395,7 @@ The opening month is crowded with ministers, the busiest stretch runs from the f
 3. At 4.3 `household-quiet-evening` (about 1,700 words) follows `p3-year-end` (about 2,400), which already holds the firm's letter and Amanda's reading, so the midpoint "quiet evening" becomes one sitting of about 4,000 words.
 4. At 8.2 the final address now carries the last interview, the rival's reply and `household-election-eve` in one evening; together with the campaign stops, the election turn is the longest sitting of chapter 8.
 5. 1.1 and 6.3 only grow by one optional scene each (the first morning, and the kitchen light after Amanda's crossroads, which reads Celia's death correctly); acceptable as they are.
+
+### After the vote and the crises were moved into the simulation (4 December)
+
+A quiet president who takes her meetings and keeps the inherited budgets is where she was: growing a little inside the system. A president who does nothing is now clearly different. Each matter she never opens leaves the country a little less orderly and business a little less willing, and that returns only when she takes the meeting. Departments cut below what the country was used to do the same. She meets eight crises, loses about twelve points of output and almost every vote; with every department cut she loses sixteen and the officers come.

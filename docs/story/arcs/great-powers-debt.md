@@ -317,3 +317,7 @@ The arc is still a few meetings with one minister and three visitors, and the de
 2. `_ENGINEERED-CRISES.md` proposal 3 is buildable today: `power-sadrah-port` has no gate on the thirty-year lease after Pryce's ore first refusal or full river cooperation at 4.2, so one route can hold both, but only if the Tauá mine is a project (the ore ask is hidden otherwise); the proposal's "the Federation's loan is not offered while Zharan holds the berth" is wrong, as it is hidden only by the lease.
 3. Proposal 3 should also note that this route already scores "dependent" and fills the National Front's meter, so its Strait door must fire before the rally or the two crises compete for the same turn under the one-crisis rule.
 
+
+### After the vote and the crises were moved into the simulation (4 December)
+
+Every concession to a power already moved the relation with it in its scene; the vote and the Front now read that relation. Standing closer to the Federation or to Zharan than on inauguration day is Solano's charge, and walking away from a power takes the charge from him. The president submissive to Zharan still usually loses, by a point, unless its money visibly reached clinics and schools. One limit: Zharan starts close to the top of the scale, so the game cannot tell a president who signed everything from one who only trades well.

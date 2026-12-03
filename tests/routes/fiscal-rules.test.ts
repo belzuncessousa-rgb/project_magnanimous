@@ -299,8 +299,11 @@ describe('Upkeep (game/upkeep.ts)', () => {
     // its own and once as wear, and eighteen such turns ended at -4.2%. The growth figures are gone: what a total
     // does to output is what it builds or lets wear. Measured now: every department cut +2.5%, inherited +10%,
     // increased +20%. With nothing else happening the country stands still while its roads, schools and clinics go:
-    // a fifth of what the inherited totals give, and slowing. The recession is what a term adds to that (below)
-    expect(cut.end).toBeLessThan(0.04);
+    // a fifth of what the inherited totals give, and slowing. The recession is what a term adds to that (below).
+    // The absent government (the pass after it): services not delivered now hold order and business confidence lower
+    // (TUNING.absent), and the same eighteen turns end at -10.3%: a government that cuts everything shrinks by the
+    // rules alone. Inherited +10.1% and increased +20.2% are unchanged
+    expect(cut.end).toBeLessThan(-0.05);
     expect(cut.end).toBeLessThan(inherited.end - 0.06);
     expect(cut.path[17]! - cut.path[11]!).toBeLessThan(cut.path[5]!);
     // the inherited totals grow, slower than a government that pays for what the country has
@@ -445,7 +448,9 @@ describe('Fiscal rules over a whole term', () => {
       // order that day, both come back, and each crisis met leaves order and business confidence resting a little
       // lower. Measured: -6.1% with the inherited totals after eight crises, where it was -15.9%; -8.0% with every
       // total cut, which ends in a coup at 6.3, where it was -20.1%. Still a country that produces less than it did)
-      expect(line.gdp, line.name).toBeLessThan(-4);
+      // (the absent government, December 2026: files nobody opens and services not delivered hold order and
+      // confidence lower. Measured: -11.8% with the inherited totals, -16.2% with every total cut)
+      expect(line.gdp, line.name).toBeLessThan(-9);
       expect(line.crises.length, line.name).toBeGreaterThanOrEqual(5);
       expect(line.won, line.name).toBe(false);
       // falling receipts lift the debt meter by themselves: nothing was borrowed

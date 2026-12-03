@@ -212,3 +212,29 @@ Standing conditions (`src/game/standing.ts`) hold a level on a rest value, or on
 
 A scene token with `_rv` is a commitment or a standing condition (a pact, a programme, a law, a base, a broken promise). Without it, it is the day's reaction and fades.
 
+
+### The vote, the scandal and the absent government (simulation pass, the vote; December 2026)
+
+Implemented in `src/game/election.ts`, `src/game/integrity.ts`, `src/game/upkeep.ts`; constants in `src/core/tuning.ts` (`vote`, `campaign`, `integrity`, `absent`). Record: `docs/story/arcs/_REVISION.md`, section 14.
+
+```txt
+Graft RV   = Deeds tolerated + Justice total (cut +3, inherited +0.5, increased 0, expanded -1)
+             + 0.1 x (Cartel capacity - on inauguration day, within -2 and +2) + 0.4 x max(0, Cartel opinion)
+             drift 0.25 a turn; a deed counts at once
+Scandal RV = (Graft + 2 x Lara's own gain) x 1.5 x Exposure       (Exposure 0 to 1: the largest thing the public has seen)
+             a public hearing that implicates her: +8 at once; the scandal falls back 0.5 a turn
+An exposure: Approval in every state - (Graft newly seen), at most 8, as a shock
+
+Stability RV (every state) += -2.5 x ServiceGap - 0.8 x NeglectedArcs
+Business opinion RV         += -1.0 x ServiceGap - 0.6 x NeglectedArcs
+ServiceGap     for Planning, Health and Education: 0 on the inherited total or above, 1 on a total cut to nothing (summed)
+NeglectedArcs  crisis meters whose neglect expression holds and whose crisis has not fired (at most 8)
+
+The vote, per state:
+Rival's party   0.375 x (Capacity - on inauguration day), within -3 and +4.5
+                + 0.15 x (Opinion on inauguration day - Opinion), within -1.5 and +1.5
+Coalition       0.045 x sum over parties that field nobody against her of Seats x max(0, Opinion), at most 3.75
+Submission      1.2 x (Relation gained with each power beyond 1 point), at most 5, less the same for Relation lost (at most 1.5)
+                - 0.25 x her Identity axis (within -1.5 and +1.5)                      (Solano's score only)
+Campaign        a stop is Approval in its state, a shock: it fades 1 a turn
+```

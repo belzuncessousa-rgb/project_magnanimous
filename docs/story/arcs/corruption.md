@@ -374,3 +374,7 @@ Until then Avros holds the receipt. Burying it then has a believable price that 
 ## How it feels now (2 December)
 
 Corruption lives in meetings with Pelan Avros, Salgado and Amanda: a sealed envelope, the bench's district money, who builds the works, then a private envelope from Avros offering her a share. Underneath, what she arranges stays harmless until someone holds the paper. A president who opens the envelope and funds Salgado sees Avros charged, loses his bench and pays at the nomination. One who keeps Avros close and takes his money stays safe while he stands, but if his network breaks, the Ledger prints it and the hearing can remove her or let her resign and leave rich. One who trades favours only for votes usually just faces the election. Still weak: without Salgado's department, political arrangements stay invisible until the count.
+
+### After the vote and the crises were moved into the simulation (4 December)
+
+Corruption now has a figure behind it. What she tolerates adds to graft at once; a Justice department left without money lets it grow by itself, quietly, and funding the courts brings it down again; cartels she has an understanding with add to it. None of it costs a vote while it is hidden. When a story is printed or a case reaches a hearing, every state turns against her that week, and the hearing's weight fades only slowly. The hearing's finding reads the same figure, so a clean president with a broke Justice department can still be found wanting.
