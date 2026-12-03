@@ -6,6 +6,7 @@ import { domesticRegions, nationalAvg } from './query';
 import { arrears, chargeObligation, compoundArrears } from './arrears';
 import { alignmentPenalty, interstateRelevance } from './alignment';
 import { assetIncomeForgone, costFactor, ownershipIncome, projectIncome, publicTurnover, revenueFactor } from './control';
+import { aggressivenessRV, deterrence } from './deterrence';
 import { contractRate, federalCol, federalTransfers, fiscalApproval, fiscalLoyalty, fiscalStability, riskPremium } from './fiscal';
 
 const T = TUNING;
@@ -18,9 +19,21 @@ export function outputPerCapita(r: Region): number {
 
 /** Potential * efficiency, without the calibrated Base multiplier. */
 export function outputMultiplier(r: Region): number {
-  const potential = (1 + r.education / 100) * (1 + Math.log(Math.max(r.population, 1)) / 10);
+  // a healthier workforce (TUNING.region.outputPerHealth): 1 at the level of inauguration day
+  const workforce = 1 + (inputOf(r, 'health') - T.region.colInputStart) * T.region.outputPerHealth;
+  const potential = (1 + r.education / 100) * (1 + Math.log(Math.max(r.population, 1)) / 10) * workforce;
   const efficiency = (r.infrastructure + r.stability) / 200;
   return potential * efficiency;
+}
+
+/** `health` or `household` of a state (a state built before the two inputs existed stands at their start). */
+export function inputOf(r: Region, index: 'health' | 'household'): number {
+  return r[index] ?? T.region.colInputStart;
+}
+
+/** What the country knows how to make (nation.technology): a factor on every state's output potential. */
+export function technologyFactor(state: GameState): number {
+  return 1 + (state.nation.technology ?? 0) * T.nationStats.technologyOutput;
 }
 
 export function reinvestmentRate(state: GameState): number {
@@ -36,7 +49,9 @@ export function colFormula(r: Region): number {
   const w = T.region.col;
   // no upper clamp: a state that keeps growing keeps gaining (the index itself stops at 100)
   const opcNorm = Math.max(0, (outputPerCapita(r) / T.region.colOutputPerCapitaRef) * 100);
-  return r.education * w.education + r.infrastructure * w.infrastructure + opcNorm * w.outputPerCapita + r.stability * w.stability;
+  const x = T.region.colExtra;
+  return r.education * w.education + r.infrastructure * w.infrastructure + opcNorm * w.outputPerCapita + r.stability * w.stability
+    + inputOf(r, 'health') * x.health + inputOf(r, 'household') * x.household;
 }
 
 export function outputDeltaPct(r: Region): number {
@@ -58,7 +73,7 @@ export function regionRV(state: GameState, r: Region) {
       + fiscalApproval(state, r),
     stability: r.base.stability + T.region.stabilityApprovalWeight * r.approval - r.popSensitivity * r.population
       + fiscalStability(state, r),
-    output: r.base.output * outputMultiplier(r) + r.output * reinvestShare(state),
+    output: r.base.output * outputMultiplier(r) * technologyFactor(state) + r.output * reinvestShare(state),
     education: r.base.education,
     // the public money the finance clause of the constitution moves between the states (0 under the inherited rules)
     col: r.base.col + colFormula(r) + federalCol(state, r),
@@ -69,7 +84,7 @@ export function regionRV(state: GameState, r: Region) {
 export function calibrateRegion(state: GameState, r: Region): void {
   r.base.approval = r.approval - T.region.approvalStabilityWeight * r.stability + T.alignment.kRegion * regionPenalty(state, r);
   r.base.stability = r.stability - T.region.stabilityApprovalWeight * r.approval + r.popSensitivity * r.population;
-  const mult = outputMultiplier(r);
+  const mult = outputMultiplier(r) * technologyFactor(state);
   r.base.output = mult > 0 ? (r.output * (1 - reinvestShare(state))) / mult : 0;
   r.base.education = r.education;
   r.base.col = r.col - colFormula(r);
@@ -118,7 +133,7 @@ export function relationRV(state: GameState, c: Country): number {
 
 export function calibrateCountry(state: GameState, c: Country): void {
   c.base.relation = c.relation - relationFormula(c) + diploTerm(state, c);
-  c.base.aggressiveness = c.aggressiveness;
+  c.base.aggressiveness = c.aggressiveness + deterrence(state, c);
 }
 
 export function updateCountry(state: GameState, c: Country): void {
@@ -137,7 +152,7 @@ export function updateCountry(state: GameState, c: Country): void {
   c.relation = clamp(relationRV(state, c), T.country.relationMin, T.country.relationMax);
   // Rest Values page: CI_drift = (YourCulturalPower − TheirCulturalPower) / 100 per phase.
   c.culturalInfluence = clamp(c.culturalInfluence + (state.nation.culturalPower - c.culturalPower) * T.drift.culturalInfluencePerPower, -10, 10);
-  c.aggressiveness = clamp(driftToward(c.aggressiveness, c.base.aggressiveness, T.drift.aggressiveness), -10, 10);
+  c.aggressiveness = clamp(driftToward(c.aggressiveness, aggressivenessRV(state, c), T.drift.aggressiveness), -10, 10);
 }
 
 // ---------- actors ----------

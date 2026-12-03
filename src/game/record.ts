@@ -29,6 +29,9 @@ export const RECORD_TUNING = {
   limitedMax: 1,
   /** the balance counts as `less` / `more` than the one she found beyond this share of it */
   debtBand: 0.1,
+  /** schooling: the country's average education against inauguration day (weighted by people). From `rose` points
+   *  up the epilogue says the schools are better; from `fell` points down, that they are worse */
+  education: { rose: 2, fell: 1 },
   /** what "pay down" at the late Treasury sitting takes off the principal (the scene charges the same amount) */
   paydown: 60,
   /** the case lists: cartel capacity below which a backed investigation dismantles its organisation */
@@ -169,6 +172,19 @@ function cartelsRecord(state: GameState): string {
   return 'active';
 }
 
+/** How far the country's schooling moved since inauguration day, in points of the education index, weighted by
+ *  people. The starting figures are the ones the growth engine keeps (`baseline.education.<state>`). */
+export function educationGain(state: GameState): number {
+  let people = 0, gained = 0;
+  for (const r of Object.values(state.regions)) {
+    const start = state.flags['baseline.education.' + r.id];
+    if (typeof start !== 'number') continue;
+    people += r.population;
+    gained += (r.education - start) * r.population;
+  }
+  return people > 0 ? gained / people : 0;
+}
+
 /** Written from 7.1 on at the start of every turn, and whenever the term has ended, so no late scene reads an empty value. */
 export function sphereRecord(state: GameState): void {
   const f = state.flags;
@@ -186,6 +202,8 @@ export function sphereRecord(state: GameState): void {
     : exposure(state) >= 0.5 && corruptionUnits(state) > 0 ? 'scandal'
     : n(f.corruption) === 0 && !n(f.lara_benefit) ? 'clean' : 'mixed';
   f['record.social'] = record.col >= ELECTION_TUNING.promiseCol ? 'broad' : record.col < 0 ? 'deteriorated' : 'limited';
+  const schooling = educationGain(state), E = RECORD_TUNING.education;
+  f['record.education'] = schooling >= E.rose ? 'rose' : schooling <= -E.fell ? 'fell' : 'held';
   const cartels = cartelsRecord(state);
   f['record.cartels'] = cartels;
   f['record.security'] = cartels === 'dominance' || n(f.palace_attempts) >= 2 || f.tekoku_assembly_return === 'contested' ? 'severe'

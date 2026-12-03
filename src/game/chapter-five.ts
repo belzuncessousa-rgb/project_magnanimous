@@ -28,10 +28,12 @@ export const CHAPTER_FIVE_TUNING = {
     /** domestic bonds: share of the balance sold to savers; the rate they ask falls from `worst` to `best` with
      *  Lara's IDEN and national approval, and can be above the Fund's for an unpopular, outward-looking government */
     bonds: { share: 0.15, worst: 0.05, best: 0.025, crowding: 0.4 },
-    /** repudiating the overpriced share: part of the balance written off, one shock to output (%) */
+    /** repudiating the overpriced share: part of the balance written off, one shock to output (%) that turn */
     repudiate: { writeOff: 0.15, shock: 2 },
-    /** suspending payments: interest stops, a larger shock (%), living conditions fall everywhere */
-    suspend: { shock: 4, col: -2 },
+    /** suspending payments: interest stops; that turn output takes a larger shock (%) and order falls in every
+     *  state (queues at the banks). Both come back; what lasts is on the debt meter (TUNING.debt.meter.suspended):
+     *  investment, order and approval rest lower for the rest of the term */
+    suspend: { shock: 4, stability: -4 },
     /** the Federation's trade preference, cut once (multiplier on its trade with Kunasai) */
     tradeCut: 0.75,
   },
@@ -48,10 +50,13 @@ export const CHAPTER_FIVE_TUNING = {
 
 const reached = (state: GameState, chapter: number, turn: number) => state.chapter > chapter || (state.chapter === chapter && state.turn >= turn);
 
-function shock(state: GameState, pct: number): void {
+/** One turn's loss of output in every state, in %. The rest value is not touched: production comes back to where
+ *  the economy's inputs put it. */
+export function outputShock(state: GameState, pct: number): void {
   const k = 1 - pct / 100;
-  for (const r of Object.values(state.regions)) { r.output *= k; r.base.output *= k; }
+  for (const r of Object.values(state.regions)) r.output *= k;
 }
+const shock = outputShock;
 
 /** The Federation's trade preference is cut once in the term, whichever scene causes it (`trade_preference_cut`). */
 export function cutTradePreference(state: GameState): void {
@@ -72,8 +77,8 @@ export function bondRate(state: GameState): number {
 }
 
 /** Payments are suspended (the Treasury sitting of 5.1, or the answer to a debt crisis): interest stops, the Fund
- *  closes, the Federation cuts the preference, output takes one shock and living conditions fall everywhere. The debt
- *  meter carries it for the rest of the term (TUNING.debt.meter.suspended). Once. */
+ *  closes, the Federation cuts the preference, output and order take one shock. The debt meter carries it for the
+ *  rest of the term (TUNING.debt.meter.suspended). Once. */
 export function suspendPayments(state: GameState): void {
   const f = state.flags, D = CHAPTER_FIVE_TUNING.debt;
   if (f.debt_default) return;
@@ -83,7 +88,7 @@ export function suspendPayments(state: GameState): void {
   state.nation.amortization = 0;
   if (Number(f.debt_policy) === 1) f.debt_policy = 3;
   shock(state, D.suspend.shock);
-  applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: D.suspend.col, rv: true });
+  applyEffect(state, { type: 'region', regions: 'all', index: 'stability', delta: D.suspend.stability });
   cutTradePreference(state);
 }
 

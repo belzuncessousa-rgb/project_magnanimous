@@ -37,6 +37,30 @@ export const TUNING = {
      *  long as it grows, which is the market line's road to them. Each state's starting value is calibrated away
      *  (calibrateRegion), so the reference only sets the slope: 0.25 x 100 / 7 = 3.6 points per bn a month per million. */
     colOutputPerCapitaRef: 7,
+    /** Two more inputs of living conditions, beside the four of the design (author, 2 December 2026: living
+     *  conditions follow their formula; nothing adds to them directly). `health`: clinics, clean water and sanitation
+     *  within reach. `household`: what a household has to live on beyond the state's output: agreed wages, transfers,
+     *  prices and charges. A point of either is worth this many points of living conditions. */
+    colExtra: { health: 0.25, household: 0.25 },
+    /** where both start in every state. Each state's starting living conditions are calibrated away, so the figure
+     *  only leaves room to rise and to fall: the number is what was gained or lost since inauguration day */
+    colInputStart: 50,
+    /** a healthier workforce produces more: each point of `health` away from the start moves the state's output
+     *  potential by this share (10 points of health is 1% of output) */
+    outputPerHealth: 0.001,
+  },
+
+  /** Figures of the whole country that its neighbours and its economy read (src/core/turn.ts). */
+  nationStats: {
+    /** each point of technology (universities and laboratories, nation.technology) raises every state's output
+     *  potential by this share */
+    technologyOutput: 0.01,
+    /** Deterrence: a neighbour's readiness to act against Kunasai (its aggressiveness rest value) falls by this much
+     *  for each point the armed forces gained since inauguration day, and rises the same for each point they lost.
+     *  It counts in full against a neighbour no stronger than Kunasai and less against a stronger one (own strength /
+     *  theirs). `cap` is the most strength alone can move a neighbour, either way. Provocations are separate: they
+     *  are the tokens that move the same rest value in the scenes. */
+    deterrence: { perPoint: 0.3, cap: 4 },
   },
 
   country: {
@@ -178,12 +202,24 @@ export const TUNING = {
      *  eighth as fast as a total cut to nothing */
     steepness: 3,
     /** points lost per turn in every state at a fully unpaid upkeep: Planning keeps infrastructure, Education keeps
-     *  schooling, Health keeps living conditions */
+     *  schooling, Health keeps the clinics (the `health` input of living conditions: 1 point of it is a quarter of a
+     *  point of living conditions). Output and living conditions follow by their formulas. */
     stock: {
       planning: { index: 'infrastructure', perTurn: 0.4 },
       education: { index: 'education', perTurn: 0.25 },
-      health: { index: 'col', perTurn: 0.25 },
-    } as Record<string, { index: 'infrastructure' | 'education' | 'col'; perTurn: number }>,
+      health: { index: 'health', perTurn: 1 },
+    } as Record<string, { index: 'infrastructure' | 'education' | 'health'; perTurn: number }>,
+    /** What a total above the bare upkeep builds, in points per turn in every state: the increased total and the
+     *  expanded one. This is all a department total does for growth: roads and works raise how much of a state's
+     *  potential is used, schooling and health raise the potential itself, and output follows its rest value
+     *  (core/turn.ts outputMultiplier). There is no growth figure per total any more. Sized so that the same totals
+     *  give about the growth they gave before: a point of infrastructure is about 0.75% of national output, a point
+     *  of schooling about 0.6%, a point of health about 0.1%. */
+    build: {
+      planning: { regular: 0.45, high: 0.65 },
+      education: { regular: 0.08, high: 0.15 },
+      health: { regular: 0.25, high: 0.6 },
+    } as Record<string, Record<string, number>>,
     /** the services that keep order: each takes this much off the stability rest value of every state per turn at a
      *  fully unpaid upkeep. A total cut to nothing is left to its own terms in content/ministries.json */
     order: { ministries: ['justice', 'defense', 'intelligence'] as string[], perTurn: 0.1 },
@@ -207,6 +243,33 @@ export const TUNING = {
     /** living conditions: points per bn a turn, per million people, that a state gains or loses in public money */
     colPerBnPerMillion: 200,
   },
+
+  /** A crisis fires (src/game/term-story.ts recordStoryCrises): the day's damage is a shock, and it fades. Its own
+   *  scene does the rest through the tokens of the answer chosen. */
+  crisisDay: {
+    /** output lost that turn in every state, in % (it is not taken from the rest value: production comes back) */
+    output: 2,
+    /** order lost that turn in every state (it drifts back; while it is low, output and approval rest lower) */
+    stability: -2,
+    /** what stays, for each crisis the term has met (the count, not which one): every state's order rests this
+     *  much lower, up to `orderCap` (people have seen the state fail once more), and the business sector's opinion
+     *  rests `confidence` lower (a country that has crises is a riskier place to invest; growth reads it as
+     *  confidence, src/game/growth.ts). Output, approval and living conditions follow by their formulas: one crisis
+     *  costs a little under 1% of output for the rest of the term (the old flat figure was 3.2%); eight, with what
+     *  each of them leaves standing, cost a recession */
+    order: -1,
+    orderCap: 8,
+    confidence: -0.75,
+  },
+
+  /** The tax reform (p3-tax-reform, src/game/term.ts): beside the rates themselves, which every formula already
+   *  reads, the reform moves where the business sector's opinion rests, by its kind (1 progressive, 2 lower and
+   *  simpler, 3 loopholes closed); half when it passed with amendments. Investment answers through confidence. */
+  taxReform: { confidence: { 1: -2, 2: 5, 3: -1 } as Record<number, number> },
+
+  /** A strike nobody settled (flag `strike_unresolved`): while it stands, the port's state rests this much lower in
+   *  order; its output follows (src/game/growth.ts). */
+  strike: { region: 'ibicui', stability: -4 },
 
   /** The green case (src/game/term.ts allocationRoom) and the debt screen's effect on it. */
   budget: {
@@ -303,7 +366,8 @@ export const TUNING = {
        *  its price is the limit. Measured: the min-max line cannot pay for the early one; a president who leaves four
        *  departments unfunded all term can, and reaches about +156% GDP (tests/routes/economy-shape.test.ts). */
       extraOrderPrice: 2,
-      /** multiplier on the living-conditions payoff at opening (term.ts PROJECT_PAYOFFS): a concession charges users */
+      /** multiplier on what a project's opening gives households and their health (term.ts PROJECT_PAYOFFS, the
+       *  entries marked `charged`): a concession charges its users. What is built is built either way. */
       payoff: { state: 1, mixed: 1, private: 0.5 } as Record<string, number>,
       /** the works' price by round and project id (the same figures the award scenes print) */
       price: { 1: { 1: 61, 4: 65, 6: 34 }, 2: { 1: 65, 2: 50, 3: 43, 4: 68, 5: 40, 6: 36 } } as Record<number, Record<number, number>>,
@@ -325,9 +389,15 @@ export const TUNING = {
       /** share of each programme's effect on living conditions and schooling that reaches a state: the richer states
        *  (output per person at or above the national figure) and the poorer ones */
       effect: { state: { rich: 1, poor: 1 }, mixed: { rich: 0.95, poor: 0.8 }, private: { rich: 0.9, poor: 0.6 } } as Record<string, { rich: number; poor: number }>,
-      /** living conditions lost at once when users start paying, per service, by state: the flat bonus of a free
-       *  service is what is given up. Returned in full if the form is changed back. */
-      col: { state: { rich: 0, poor: 0 }, mixed: { rich: -1, poor: -3 }, private: { rich: -2, poor: -5 } } as Record<string, { rich: number; poor: number }>,
+      /** what users paying takes from each state while that form stands (returned in full if the form is changed
+       *  back): a charge at the clinic takes people out of reach of it (`health`), school fees come out of the
+       *  household's money (`household`). In points of that input: 4 points are one point of living conditions.
+       *  (Deepened in the poorer states in the simulation pass, from 12 and 20: roads and works now reach living
+       *  conditions by the formula on every line, and the charge is what keeps the south of a market government
+       *  worse off than it found it, as the housekeeper's cousin says.) */
+      access: { state: { rich: 0, poor: 0 }, mixed: { rich: -4, poor: -15 }, private: { rich: -8, poor: -26 } } as Record<string, { rich: number; poor: number }>,
+      /** which input each service's charge falls on */
+      accessIndex: { health: 'health', education: 'household' } as Record<string, 'health' | 'household'>,
     },
     /** How much the state really provides, in points (src/core/control.ts stateProvision; flag `state_provision`,
      *  written at every turn start from chapter 3). The crises that fall on workers and on ordinary people's lives

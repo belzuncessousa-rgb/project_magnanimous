@@ -1,4 +1,5 @@
 // Budget (content/ministries.json) and Congress votes (content/bills.json). Pure, no DOM.
+import { paidShare } from '../core/fiscal';
 import { chargeObligation, settleArrears } from '../core/arrears';
 import { serviceCostShare, serviceEffectShare } from '../core/control';
 import { applyEffects, canAfford, pay, regionIds, type CondEffect, type ResourceAmounts } from '../core/effects';
@@ -51,8 +52,19 @@ function serviceEffects(state: GameState, ministry: string, effects: CondEffect[
   if (!TUNING.control.service.ministries.includes(ministry)) return effects;
   return effects.flatMap((item): CondEffect[] => {
     const e = item.effect;
-    if (e.type !== 'region' || (e.index !== 'col' && e.index !== 'education') || e.delta <= 0) return [item];
+    if (e.type !== 'region' || !['col', 'education', 'health', 'household'].includes(e.index) || e.delta <= 0) return [item];
     return regionIds(state, e.regions).map(id => ({ ...item, effect: { ...e, regions: [id], delta: e.delta * serviceEffectShare(state, ministry, state.regions[id]!) } }));
+  });
+}
+
+/** What a programme delivers this turn while bills are overdue: only the paid share of what it builds or provides
+ *  (schooling, infrastructure, health, household income). Nothing else about it changes. */
+function delivered(state: GameState, effects: CondEffect[]): CondEffect[] {
+  const share = paidShare(state);
+  if (share >= 1) return effects;
+  return effects.map((item): CondEffect => {
+    const e = item.effect;
+    return e.type === 'region' && e.delta > 0 && ['education', 'infrastructure', 'health', 'household'].includes(e.index) ? { ...item, effect: { ...e, delta: e.delta * share } } : item;
   });
 }
 
@@ -90,7 +102,7 @@ export function budgetTurn(state: GameState, ministries: Ministry[], inherited =
     const active = state.flags.first_budget_signed
       ? m.initiatives.filter(i => state.flags[`initiative.${i.id}`]).map(i => i.id)
       : fundedInitiatives(m, c);
-    for (const id of active) applyEffects(state, serviceEffects(state, m.id, m.initiatives.find((i) => i.id === id)?.perTurn ?? []));
+    for (const id of active) applyEffects(state, delivered(state, serviceEffects(state, m.id, m.initiatives.find((i) => i.id === id)?.perTurn ?? [])));
   }
 }
 

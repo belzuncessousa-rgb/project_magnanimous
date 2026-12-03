@@ -89,9 +89,10 @@ export function serviceEffectShare(state: GameState, ministry: string, region: R
   return row ? (poorerState(state, region) ? row.poor : row.rich) : 1;
 }
 
-/** The living-conditions level a service's form sets in this state (0 while it is free at the point of use). */
-export function serviceColLevel(state: GameState, ministry: string, region: Region): number {
-  const row = TUNING.control.service.col[serviceForm(state, ministry)];
+/** What a service's form takes from this state while it stands (0 while it is free at the point of use): points of
+ *  `health` for the clinics, of `household` income for school fees (TUNING.control.service.access, accessIndex). */
+export function serviceAccessLevel(state: GameState, ministry: string, region: Region): number {
+  const row = TUNING.control.service.access[serviceForm(state, ministry)];
   return row ? (poorerState(state, region) ? row.poor : row.rich) : 0;
 }
 

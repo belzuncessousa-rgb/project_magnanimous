@@ -59,6 +59,16 @@ export function loadGame(s?: StorageLike): SaveFile | null {
     if (!(f && f.state && typeof f.state.chapter === 'number')) return null;
     // a save from before the debt meter: it measures against the designed inherited share (core/fiscal.ts)
     if (f.state.nation && f.state.nation.debt !== undefined && f.state.nation.baseBurden === undefined) f.state.nation.baseBurden = TUNING.resources.debtInterestShare;
+    // a save from before health, household income, strength and technology were simulated: all start at rest
+    for (const r of Object.values(f.state.regions ?? {})) {
+      r.health ??= TUNING.region.colInputStart;
+      r.household ??= TUNING.region.colInputStart;
+    }
+    if (f.state.nation) {
+      f.state.nation.militaryProwess ??= 40;
+      f.state.nation.baseProwess ??= f.state.nation.militaryProwess;
+      f.state.nation.technology ??= 0;
+    }
     return f;
   } catch {
     return null;

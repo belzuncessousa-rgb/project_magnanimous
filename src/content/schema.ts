@@ -329,6 +329,7 @@ export function normalizeWorld(worldRaw: unknown, charactersRaw: unknown): World
     nation: {
       culturalPower: typeof nation.culturalPower === 'number' ? nation.culturalPower : typeof nation.culture === 'number' ? nation.culture : undefined,
       debtInterest: typeof nation.debtInterest === 'number' ? nation.debtInterest : undefined,
+      military: typeof nation.military === 'number' ? nation.military : undefined,
     },
     start: { chapter: typeof start.chapter === 'number' ? start.chapter : undefined, turn: typeof start.turn === 'number' ? start.turn : undefined },
   };

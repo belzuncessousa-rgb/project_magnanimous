@@ -1,3 +1,4 @@
+import { deterrence } from './deterrence';
 import { evalExpr, parseExpr, truthy, toNum, type Expr, type Value } from './expr';
 import { isAllRegions, normId, resolveActor, resolveCountry, resolveRegion } from './ids';
 import { AXES } from './tuning';
@@ -92,6 +93,11 @@ export function resolveVar(state: GameState, name: string, extra: ResolveExtra =
         const id = resolveCountry(state, rest);
         return id ? state.countries[id]![head] : 0;
       }
+      case 'deterrence': {
+        // what Kunasai's strength takes off this neighbour's readiness to act (core/deterrence.ts)
+        const id = resolveCountry(state, rest);
+        return id ? deterrence(state, state.countries[id]!) : 0;
+      }
       case 'done':
       case 'scene':
         return state.completedScenes.includes(rest);
@@ -103,6 +109,10 @@ export function resolveVar(state: GameState, name: string, extra: ResolveExtra =
       }
       case 'national':
       case 'nation': {
+        // figures of the whole country (core/turn.ts): strength, culture, technology
+        if (rest === 'military') return state.nation.militaryProwess ?? 0;
+        if (rest === 'culture') return state.nation.culturalPower;
+        if (rest === 'technology') return state.nation.technology ?? 0;
         const idx = regionIndexName(rest);
         return idx ? nationalAvg(state, idx) : 0;
       }

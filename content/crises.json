@@ -380,7 +380,7 @@
     "threshold": 5,
     "when": "chapter >= 4",
     "fire_when": "chapter >= 5",
-    "note": "The Strait, first step of the chain with Mondrath (author D8, 1 December; foreign-regional dossier, review round 2). An ordinary, warned crisis built from decisions and no longer gated on the relation (which drifts): the reply to the Archduke's letter about the fees at 3.2 (`mondrath_reply`: protest +2, silence or the letter never opened +1, talks with Vassel -1.5), the note at 5.3 (`mondrath_note`: a public rebuke +2.5, unanswered +1, acknowledged -0.5, a quiet assurance -1; the trade protocol -1.5 more), the review date accepted (`strait_port_terms == 'hold_charge_agreed'` -1.5), the St. Veldra name in force +1.5, Tekoku's fate (status talks +1, the rally in the square +1, Tekoku's approval), an expanded Defense total +1, Lara's IDEN, and the neighbours (the Arenza charter in force -1, Vassel inside the partnership -1, the Arenza visit never made +0.5). Calibration: a polite acknowledgement and any answer to the note stays under 2 of 5; the protest and the rebuke together cross it; both letters left unanswered stand near 2.5 and reach it only through the neglect term. The scene (`term-strait-crisis`) writes `strait_outcome` = conceded / mediated / rerouted / standoff; the first three end the chain (`strait_crisis_resolved`). The Strawberry answer is not a term: no scene ties the handset market to Mondrath. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "note": "The Strait, first step of the chain with Mondrath (author D8, 1 December; foreign-regional dossier, review round 2). An ordinary, warned crisis built from decisions and no longer gated on the relation (which drifts): the reply to the Archduke's letter about the fees at 3.2 (`mondrath_reply`: protest +2, silence or the letter never opened +1, talks with Vassel -1.5), the note at 5.3 (`mondrath_note`: a public rebuke +2.5, unanswered +1, acknowledged -0.5, a quiet assurance -1; the trade protocol -1.5 more), the review date accepted (`strait_port_terms == 'hold_charge_agreed'` -1.5), the St. Veldra name in force +1.5, Tekoku's fate (status talks +1, the rally in the square +1, Tekoku's approval), deterrence (`deterrence.mondrath`, core/deterrence.ts: the armed forces' strength gained since inauguration day comes off the meter, about -1 after ten turns of an expanded Defense total; strength lost adds to it, about +1.5 after ten turns of a Defense total cut to nothing), Lara's IDEN, and the neighbours (the Arenza charter in force -1, Vassel inside the partnership -1, the Arenza visit never made +0.5). Calibration: a polite acknowledgement and any answer to the note stays under 2 of 5; the protest and the rebuke together cross it; both letters left unanswered stand near 2.5 and reach it only through the neglect term. The scene (`term-strait-crisis`) writes `strait_outcome` = conceded / mediated / rerouted / standoff; the first three end the chain (`strait_crisis_resolved`). The Strawberry answer is not a term: no scene ties the handset market to Mondrath. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
     "neglect": "flag.mondrath_reply == 0 && (!flag.mondrath_note || flag.mondrath_note == 'unanswered')",
     "signals": [
       {
@@ -446,8 +446,8 @@
         "weight": 0.05
       },
       {
-        "expr": "flag.budget.defense == 'high'",
-        "weight": 1
+        "expr": "deterrence.mondrath",
+        "weight": -1
       },
       {
         "expr": "compass.IDEN",

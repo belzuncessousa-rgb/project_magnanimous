@@ -125,6 +125,12 @@ export function arrearsRatio(state: GameState): number {
 /** The same share as the states, the sectors and output feel it: no worse than TUNING.arrears.ratioCap. */
 const feltArrears = (state: GameState) => Math.min(T.arrears.ratioCap, arrearsRatio(state));
 
+/** The share of what the departments were promised that is really being paid: 1 with nothing overdue, falling to 0
+ *  with a whole turn's receipts overdue. What the department totals build and what their programmes deliver each
+ *  turn is multiplied by it (src/game/upkeep.ts, src/game/politics.ts): works and services nobody pays for do not
+ *  happen. */
+export const paidShare = (state: GameState) => 1 - feltArrears(state);
+
 // ---------- what the states, the sectors and the economy feel ----------
 
 /** Approval rest value of a state: the debt meter and the unpaid bills. */

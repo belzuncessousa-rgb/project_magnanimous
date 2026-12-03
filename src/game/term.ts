@@ -2,7 +2,7 @@ import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, candidateOf, candidateWo
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
 import { alignmentPenalty } from '../core/alignment';
-import { EXTRA_SLOTS, PROJECT_SLOTS, projectFactor, serviceColLevel, slotRound } from '../core/control';
+import { EXTRA_SLOTS, PROJECT_SLOTS, projectFactor, serviceAccessLevel, slotRound } from '../core/control';
 import { applyEffects, applyEffect } from '../core/effects';
 import { domesticRegions } from '../core/query';
 import { TUNING } from '../core/tuning';
@@ -11,6 +11,7 @@ import type { GameState } from '../core/types';
 import type { Choice, Scene } from '../scene/types';
 import { budgetCostPerTurn, currentBudget, type BudgetChoice } from './politics';
 import { FUND_REFUSAL_TEXT, fundConditionsBlock } from './fund';
+import { hold, holdOpinion } from './standing';
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
   // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the names sit apart from a bare majority.
@@ -231,19 +232,16 @@ export function refreshMandateRoom(state: GameState, content: ContentBundle): vo
 
 /**
  * Who pays for Health and Education took effect (the "who pays" section of the minister's sitting, flags
- * `control.health` and `control.education`): living conditions move at once to the level that form sets in each state
- * (TUNING.control.service.col: free at the point of use is the inherited level; a charge takes more from the poorer
- * states), and what the Treasury pays for the signed totals is counted again. Changing the form back returns the level.
+ * `control.health` and `control.education`). It is a standing condition: while users pay, each state stands that
+ * much lower in the input the charge falls on (the clinics' reach for Health, the household's money for school
+ * fees; TUNING.control.service.access: a charge takes more from the poorer states), and living conditions follow by
+ * their formula. Changing the form back returns it. What the Treasury pays for the signed totals is counted again.
  */
 export function applyServiceForms(state: GameState, content: ContentBundle): void {
   for (const ministry of TUNING.control.service.ministries) {
-    for (const region of domesticRegions(state)) {
-      const key = 'control.' + ministry + '.col.' + region.id;
-      const level = serviceColLevel(state, ministry, region), applied = Number(state.flags[key] ?? 0);
-      if (level === applied) continue;
-      applyEffect(state, { type: 'region', regions: [region.id], index: 'col', delta: level - applied });
-      state.flags[key] = level;
-    }
+    const index = TUNING.control.service.accessIndex[ministry];
+    if (!index) continue;
+    for (const region of domesticRegions(state)) hold(state, 'service.' + ministry, region.id, index, serviceAccessLevel(state, ministry, region));
   }
   if (typeof state.flags.budget_signed_total === 'number') {
     state.flags.budget_signed_total = budgetCostPerTurn(content.ministries, currentBudget(state, content.ministries), state);
@@ -333,8 +331,11 @@ export function recordTermDecision(state: GameState, id: string): void {
     const credit = state.flags['vote.tax_reform'] === 'watered' ? whole / 2 : whole;
     state.flags.tax_credit = credit;
     state.flags.budget_credit = Number(state.flags.budget_credit ?? 0) + credit;
-    // the turn of enactment: the investment response to the lower-and-simpler reform counts from it (growth.ts)
     state.flags.tax_reform_turn = state.turnIndex;
+    // what the reform does beyond its rates: where the business sector's opinion rests from now on (half when
+    // amended). Private investment answers through confidence (growth.ts), not through a growth figure of its own
+    const mood = TUNING.taxReform.confidence[Number(state.flags.tax_reformed)] ?? 0;
+    holdOpinion(state, 'tax_reform', 'business', state.flags['vote.tax_reform'] === 'watered' ? mood / 2 : mood);
     // the lower-and-simpler reform is held against her by her own party until the nomination (half when watered)
     if (state.flags.tax_reformed === 2) marketMeasure(state, 'tax', state.flags['vote.tax_reform'] === 'watered' ? 0.5 : 1);
   }
@@ -398,10 +399,14 @@ export type SeatSchedule = 'equal' | 'output' | 'population';
  * - `states`: seats per state, 100 in all.
  * - `parties`: the change in each bench's seats against the equal schedule (mechanics-pec.md R2), applied through the
  *   ordinary seats effect so every later vote counts the new Senate. Each row sums to zero.
- * - `approval` / `stability`: the regions' answer at commencement (representation-parties.md R3; small 2, medium 4,
- *   large 6).
+ * - `approval` / `stability`: the states' answer the day the schedule takes effect (representation-parties.md R3;
+ *   small 2, medium 4, large 6): a shock, which fades. A schedule that changes the seats is also a standing
+ *   arrangement: for as long as it is in force each state's approval and order rest higher or lower by
+ *   STANDING_SHARE of the same figures (the rest value moves; a later schedule replaces it). The equal schedule
+ *   confirmed by a passed package changes nothing that stands: it has the day's reaction only.
  * - `drift`: the states that lose federal money when it follows the new weights. Without a transfer safeguard or
- *   equalization their Conditions of Living fall a little every chapter for the rest of the term.
+ *   equalization their roads and clinics get less of it every chapter for the rest of the term
+ *   (CLAUSE_EFFECTS.scheduleMoney), and their living conditions follow by the formula.
  */
 export const SEAT_SCHEDULES: Record<SeatSchedule, {
   states: Record<string, number>; parties: Record<string, number>; approval: Record<string, number>;
@@ -410,7 +415,7 @@ export const SEAT_SCHEDULES: Record<SeatSchedule, {
   equal: {
     states: { ibicui: 20, mognagna: 20, tekoku: 20, tapira: 20, ibira: 20 },
     parties: {},
-    // the current schedule confirmed by a passed package
+    // the current schedule confirmed by a passed package: the day's reaction, not a standing change
     approval: { tapira: 2, ibira: 2, ibicui: -2 },
     stability: {},
     drift: [],
@@ -431,19 +436,28 @@ export const SEAT_SCHEDULES: Record<SeatSchedule, {
   },
 };
 
-/** What the other enacted clauses do in the regions and to the benches at commencement and every chapter after
+/** The part of a clause's figures that stands for as long as the clause is in force, as a share of the day's
+ *  reaction. Half: a reaction of four points fades in four turns; two points that stay to the election weigh more
+ *  than that already. */
+export const STANDING_SHARE = 0.5;
+
+/** What the other enacted clauses do in the states and to the benches: the day's reaction (a shock), and
+ *  STANDING_SHARE of the same figures held on the rest value for as long as the clause is in force
  *  (mechanics-pec.md section 7.1, last column; the money side of state finance is in core/turn.ts formulaFC). */
 export const CLAUSE_EFFECTS = {
-  /** one vote per state, at commencement (representation-parties.md R3); replaces the "current schedule confirmed" answer */
+  /** one vote per state (representation-parties.md R3); replaces the "current schedule confirmed" answer */
   countApproval: { tapira: 2, ibira: 2, ibicui: -4 } as Record<string, number>,
-  /** state finance, at commencement */
+  /** state finance */
   retentionApproval: { tekoku: 1, ibicui: 1, tapira: 1 } as Record<string, number>,
   equalizationApproval: { tekoku: -1 } as Record<string, number>,
   // state finance moves living conditions through the money each state keeps or receives and through each state's
   // growth (core/fiscal.ts federalCol, federalGrowth), not through an amount per chapter
-  /** a seat schedule without a transfer safeguard or equalization: Conditions of Living per chapter in its `drift` states */
-  scheduleCol: -0.5,
-  /** presidential immunity (alone or with the senators'): the Civic Alliance's opinion at commencement */
+  /** a seat schedule without a transfer safeguard or equalization: federal works and clinics follow the votes. In
+   *  its `drift` states, per chapter since it took effect and up to `chapters` chapters: infrastructure and health
+   *  (together about half a point of living conditions a chapter, by the formula; output follows the roads). A
+   *  safeguard, equalization or a schedule that restores their weight gives it back. */
+  scheduleMoney: { infrastructure: -0.5, health: -1.4, chapters: 5 },
+  /** presidential immunity (alone or with the senators'): where the Civic Alliance's opinion rests while it stands */
   presidentImmunityCa: -1,
 };
 
@@ -451,10 +465,15 @@ function seatSchedule(value: unknown): SeatSchedule | undefined {
   return value === 'equal' || value === 'output' || value === 'population' ? value : undefined;
 }
 
-function regionDeltas(state: GameState, index: 'approval' | 'stability' | 'col', deltas: Record<string, number>): void {
+function regionDeltas(state: GameState, index: 'approval' | 'stability', deltas: Record<string, number>): void {
   for (const [region, delta] of Object.entries(deltas)) {
     if (state.regions[region] && delta) applyEffect(state, { type: 'region', regions: [region], index, delta });
   }
+}
+
+/** A standing arrangement holds these levels on the states' rest values (and gives back what an earlier one held). */
+function holdLevels(state: GameState, key: string, index: 'approval' | 'stability' | 'infrastructure' | 'health', levels: Record<string, number>, share = 1): void {
+  for (const region of Object.keys(state.regions)) hold(state, key, region, index, (levels[region] ?? 0) * share);
 }
 
 /**
@@ -472,6 +491,11 @@ export function enactSeatSchedule(state: GameState, schedule: SeatSchedule, answ
   }
   flags['constitution.representation'] = schedule;
   flags['constitution.seats_applied'] = schedule;
+  // a schedule that moved the seats stands: it holds part of its figures on the rest values, in place of the one before
+  const stands = schedule !== 'equal';
+  holdLevels(state, 'seats', 'approval', stands ? SEAT_SCHEDULES[schedule].approval : {}, STANDING_SHARE);
+  holdLevels(state, 'seats', 'stability', stands ? SEAT_SCHEDULES[schedule].stability : {}, STANDING_SHARE);
+  // the day's reaction
   if (answer) {
     regionDeltas(state, 'approval', SEAT_SCHEDULES[schedule].approval);
     regionDeltas(state, 'stability', SEAT_SCHEDULES[schedule].stability);
@@ -491,29 +515,40 @@ function commencePackage(state: GameState): void {
   // 'independent' means the government filed no seat clause: the schedule in force stays as it is
   const schedule = seatSchedule(flags.pec_representation);
   if (schedule) enactSeatSchedule(state, schedule, !(schedule === 'equal' && flags.pec_electoral_effective));
+  // the other clauses: the day's reaction, and part of it held on the rest value for as long as they are in force
+  const finance = flags['constitution.finance'];
+  const financeAnswer = finance === 'retention' ? CLAUSE_EFFECTS.retentionApproval : finance === 'equalization' ? CLAUSE_EFFECTS.equalizationApproval : {};
   if (flags.pec_electoral_effective) regionDeltas(state, 'approval', CLAUSE_EFFECTS.countApproval);
-  if (flags['constitution.finance'] === 'retention') regionDeltas(state, 'approval', CLAUSE_EFFECTS.retentionApproval);
-  if (flags['constitution.finance'] === 'equalization') regionDeltas(state, 'approval', CLAUSE_EFFECTS.equalizationApproval);
+  regionDeltas(state, 'approval', financeAnswer);
+  holdLevels(state, 'count', 'approval', flags.pec_electoral_effective ? CLAUSE_EFFECTS.countApproval : {}, STANDING_SHARE);
+  holdLevels(state, 'finance', 'approval', financeAnswer, STANDING_SHARE);
   if (flags['constitution.veto'] === 'line_item') marketMeasure(state, 'veto');
   if (flags['constitution.finance'] === 'retention') marketMeasure(state, 'retention');
-  if ((flags['constitution.immunity'] === 'president' || flags['constitution.immunity'] === 'both') && state.actors.ca) {
-    applyEffect(state, { type: 'actor', actor: 'ca', stat: 'loyalty', delta: CLAUSE_EFFECTS.presidentImmunityCa });
-  }
+  const immune = flags['constitution.immunity'] === 'president' || flags['constitution.immunity'] === 'both';
+  holdOpinion(state, 'immunity', 'ca', immune ? CLAUSE_EFFECTS.presidentImmunityCa : 0);
 }
 
 /**
- * Once per chapter, at the start of its second turn, in every chapter that begins after a commencement: federal money
- * follows the enacted rules. The second turn leaves time for the transfer safeguard, decided in the sitting that passed the text (the `result` beat of term-pec-vote, the `safeguard` beat of term-lessa-return).
+ * Federal money follows the enacted seats. Counted once per chapter, at the start of its second turn, in every
+ * chapter that begins after a commencement (the second turn leaves time for the transfer safeguard, decided in the
+ * sitting that passed the text: the `result` beat of term-pec-vote, the `safeguard` beat of term-lessa-return).
+ * The states that lost weight stand lower in infrastructure and health by the chapters counted so far; a safeguard,
+ * equalization or a schedule that restores their weight gives it back.
  */
 function constitutionChapterEffects(state: GameState): void {
-  const flags = state.flags;
+  const flags = state.flags, M = CLAUSE_EFFECTS.scheduleMoney;
   const since = flags['constitution.commenced_chapter'];
-  if (typeof since !== 'number' || state.turn !== 2 || state.chapter <= since || flags['constitution.drift_chapter'] === state.chapter) return;
-  flags['constitution.drift_chapter'] = state.chapter;
-  const col = (regions: string[], delta: number) => regionDeltas(state, 'col', Object.fromEntries(regions.map(r => [r, delta])));
-  const finance = flags['constitution.finance'];
+  if (typeof since !== 'number') return;
   const schedule = seatSchedule(flags['constitution.seats_applied']);
-  if (schedule && !flags.transfer_safeguard && finance !== 'equalization') col(SEAT_SCHEDULES[schedule].drift, CLAUSE_EFFECTS.scheduleCol);
+  const losing = schedule && !flags.transfer_safeguard && flags['constitution.finance'] !== 'equalization' ? SEAT_SCHEDULES[schedule].drift : [];
+  if (state.turn === 2 && state.chapter > since && flags['constitution.drift_chapter'] !== state.chapter) {
+    flags['constitution.drift_chapter'] = state.chapter;
+    if (losing.length) flags['constitution.drift_chapters'] = Math.min(M.chapters, Number(flags['constitution.drift_chapters'] ?? 0) + 1);
+  }
+  const depth = Number(flags['constitution.drift_chapters'] ?? 0);
+  const level = (perChapter: number) => Object.fromEntries(losing.map(region => [region, perChapter * depth]));
+  holdLevels(state, 'seats_money', 'infrastructure', level(M.infrastructure));
+  holdLevels(state, 'seats_money', 'health', level(M.health));
 }
 
 export function advanceTermRecords(state: GameState): void {
@@ -568,10 +603,29 @@ export function advanceTermRecords(state: GameState): void {
     // second-term inheritance: what the next office takes over
     flags['legacy.project' + id] = true;
     if (id === 6) flags.luz_works_resumed = true;
-    applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: 3 });
-    applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: 2 });
-    // a concession charges its users: the living-conditions payoff at opening is smaller (TUNING.control.project.payoff)
-    for (const e of PROJECT_PAYOFFS[id] ?? []) applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta: e.delta * (e.index === 'col' ? projectFactor(state, round, 'payoff') : 1) });
+    openProject(state, round, id, region);
+  }
+}
+
+/** What every Great Project gives its state the day it opens: what was built, and the day's welcome. */
+export const PROJECT_OPENING = {
+  /** infrastructure: it stays, and output and living conditions follow by their formulas */
+  infrastructure: 3,
+  /** approval in its state that day: a reaction, which fades */
+  approval: 2,
+};
+
+/** A Great Project opens. Nothing is added to living conditions directly: the works are infrastructure, the water
+ *  and the sewers are health, cheaper freight and rent are household income, jobs are order that lasts
+ *  (a rest value), and living conditions and output follow by their formulas. The welcome is a shock that fades. */
+export function openProject(state: GameState, round: number, id: number, region: string): void {
+  applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: PROJECT_OPENING.infrastructure });
+  applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: PROJECT_OPENING.approval });
+  for (const e of PROJECT_PAYOFFS[id] ?? []) {
+    // a concession charges its users: what reaches households and their health is smaller (TUNING.control.project.payoff)
+    const delta = e.delta * (e.charged ? projectFactor(state, round, 'payoff') : 1);
+    if (e.index === 'technology') applyEffect(state, { type: 'nation', stat: 'technology', delta });
+    else applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta, rv: e.index === 'stability' });
   }
 }
 
@@ -587,15 +641,19 @@ export function chargeProjectUpkeep(state: GameState): void {
   chargeObligation(state, due, 'projects');
 }
 
-/** What each Great Project gives its region on opening, beyond infrastructure and approval (PROVISIONAL, Claude 2026-11-29).
- *  Growth comes separately (src/game/growth.ts projectOperating, and the railway's export scenes). */
-export const PROJECT_PAYOFFS: Record<number, { region: string; index: 'col' | 'stability' | 'education' | 'infrastructure'; delta: number }[]> = {
+/** What each Great Project gives on opening, beyond the works themselves (PROJECT_OPENING). Each entry moves the
+ *  thing the project really changes. `stability` is a standing gain (jobs and order: the rest value moves); the
+ *  others are stocks. `charged` entries are halved under a concession. Growth while operating is separate
+ *  (src/game/growth.ts `projects`, and the export scenes). In living-conditions points, by the formula: the water
+ *  about 3.4 in Mognagna, the river network about 2.9 in Ibira, the sanitation works about 2.9 in Ibicui. */
+export const PROJECT_PAYOFFS: Record<number, { region: string; index: 'stability' | 'education' | 'infrastructure' | 'health' | 'household' | 'technology'; delta: number; charged?: boolean }[]> = {
   1: [{ region: 'ibira', index: 'stability', delta: 4 }],                                         // rare earths: jobs and order
-  2: [{ region: 'tekoku', index: 'education', delta: 3 }, { region: 'ibicui', index: 'education', delta: 1 }], // technology hub
-  3: [{ region: 'mognagna', index: 'col', delta: 2.5 }, { region: 'mognagna', index: 'stability', delta: 3 }], // water
+  2: [{ region: 'tekoku', index: 'education', delta: 3 }, { region: 'ibicui', index: 'education', delta: 1 },
+      { region: 'tekoku', index: 'technology', delta: 1 }],                                       // technology hub: schooling there, know-how everywhere
+  3: [{ region: 'mognagna', index: 'health', delta: 10, charged: true }, { region: 'mognagna', index: 'stability', delta: 3 }], // water
   4: [{ region: 'tapira', index: 'stability', delta: 2 }],                                        // railway (exports via scenes)
-  5: [{ region: 'ibira', index: 'col', delta: 1.5 }, { region: 'ibira', index: 'infrastructure', delta: 2 }],   // river network
-  6: [{ region: 'ibicui', index: 'col', delta: 2 }],                                             // housing and sanitation
+  5: [{ region: 'ibira', index: 'infrastructure', delta: 4 }, { region: 'ibira', index: 'household', delta: 3, charged: true }], // river network: landings, cheaper freight
+  6: [{ region: 'ibicui', index: 'health', delta: 5, charged: true }, { region: 'ibicui', index: 'household', delta: 3, charged: true }], // housing and sanitation
 };
 
 export function resolveElection(state: GameState): void {

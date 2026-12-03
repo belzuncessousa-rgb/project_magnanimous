@@ -1,6 +1,6 @@
 // The cartel arc's engine (docs/story/arcs/cartels-security.md; _MERGED-PROPOSAL.md sections 3 and B):
 // - what an open war does every turn while it lasts, and when it is won;
-// - the cartels' order ("dominance"): the approved package, applied every turn while it stands;
+// - the cartels' order ("dominance"): a standing condition on Ibira's order and roads and on households' income;
 // - the toll on what the river ships (projects never fail, only their yield moves);
 // - the survival counter of the palace chain (the armed-forces dossier owns the rule, C3 with the floor of its review).
 // The two meters themselves are data (content/crises.json: cartel_war, cartel_dominance); the choices are made in
@@ -9,6 +9,7 @@
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
 import { PROJECT_SLOTS } from '../core/control';
+import { hold } from './standing';
 
 export const SECURITY_TUNING = {
   war: {
@@ -22,11 +23,15 @@ export const SECURITY_TUNING = {
     wonBelow: 40,
   },
   dominance: {
-    /** living conditions lost every turn in the two states the organisations run (lasting) */
-    col: -0.5,
-    colRegions: ['ibira', 'ibicui'],
-    /** share of Ibira's output that leaves the books when the order settles (%; no revenue with it) */
-    outputCut: 10,
+    /** The cartels' order is a standing condition in the two states they run. While it stands, each turn deepens
+     *  it, up to `turns` turns: Ibira rests lower in order (the peace is theirs, not the Republic's) and loses
+     *  infrastructure (roads and landings nobody keeps but the men who toll them); households in both states lose
+     *  income to the levy. Output and living conditions follow by their formulas. If the order ends, order and
+     *  household income are given back; what was left to rot is not. */
+    stability: { ibira: -0.5 } as Record<string, number>,
+    infrastructure: { ibira: -0.5 } as Record<string, number>,
+    household: { ibira: -1.2, ibicui: -1.2 } as Record<string, number>,
+    turns: 10,
     /** the government's corruption grows by one again every this many turns */
     corruptionEvery: 6,
     /** Kesht's loyalty falls one a turn down to this */
@@ -78,23 +83,21 @@ function warTurn(state: GameState): void {
 
 function dominanceTurn(state: GameState): void {
   const f = state.flags, D = SECURITY_TUNING.dominance;
-  if (!f.cartel_dominance) return;
-  const ibira = state.regions.ibira;
-  if (f.cartel_dominance_turn === undefined) {
-    f.cartel_dominance_turn = state.turnIndex;
-    if (ibira) {
-      // the calm is theirs: stability stays where it stood, and part of what Ibira produces leaves the books
-      f.cartel_order_stability = ibira.stability;
-      ibira.output *= 1 - D.outputCut / 100;
-      ibira.base.output *= 1 - D.outputCut / 100;
+  if (!f.cartel_dominance) {
+    // the order ended: what it held on order and on households is given back
+    if (f.cartel_dominance_turn !== undefined) {
+      for (const region of Object.keys(D.stability)) hold(state, 'cartel_order', region, 'stability', 0);
+      for (const region of Object.keys(D.household)) hold(state, 'cartel_order', region, 'household', 0);
+      delete f.cartel_dominance_turn;
     }
+    return;
   }
+  f.cartel_dominance_turn ??= state.turnIndex;
   const since = state.turnIndex - Number(f.cartel_dominance_turn);
-  if (ibira && typeof f.cartel_order_stability === 'number') {
-    ibira.stability = f.cartel_order_stability;
-    ibira.base.stability = f.cartel_order_stability;
-  }
-  applyEffect(state, { type: 'region', regions: [...D.colRegions], index: 'col', delta: D.col, rv: true });
+  const depth = Math.min(since + 1, D.turns);
+  for (const [region, perTurn] of Object.entries(D.stability)) hold(state, 'cartel_order', region, 'stability', perTurn * depth);
+  for (const [region, perTurn] of Object.entries(D.household)) hold(state, 'cartel_order', region, 'household', perTurn * depth);
+  if (since < D.turns) for (const [region, perTurn] of Object.entries(D.infrastructure)) applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: perTurn });
   if (since > 0 && since % D.corruptionEvery === 0) f.corruption = Number(f.corruption ?? 0) + 1;
   const kesht = state.actors.kesht;
   if (kesht && kesht.loyalty > D.keshtFloor) applyEffect(state, { type: 'actor', actor: 'kesht', stat: 'loyalty', delta: -1 });

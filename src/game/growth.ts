@@ -1,36 +1,32 @@
-// Term growth engine (PROVISIONAL, Claude 2026-11-29; author's targets in memory project-gdp-target):
-//   a regular good term ≈ +20% GDP; a min-max economy term (cares about nothing else) ≈ 2×.
+// Term growth engine (author's targets: a regular good term about +20% GDP; a min-max economy term about 2x).
 //
-// Every term turn each region's output (and its rest value) grows by a rate in % per turn:
+// Output has a rest value (core/turn.ts regionRV): a state's potential (schooling, health, people, technology)
+// times how much of it is used (infrastructure and order). What a government builds, keeps, lets wear or breaks
+// reaches output through that formula: department totals (src/game/upkeep.ts), Great Projects opening (term.ts),
+// the cartels' order (security.ts), a strike nobody settled, a crisis. This engine adds only what the formula
+// does not hold, as a rate in % per turn applied to each state's output and its rest value:
 //   trend                         the economy's own momentum
-//   + Planning tier               public works (cut pauses them, high accelerates)
-//   + Health / Education tiers    human capital (cuts hurt)
-//   + education and stability     relative to the region's start of term
-//   + taxes                       lower domestic tax → more private investment (and the reverse)
-//   ± debt                        the debt meter (core/fiscal.ts): investment leaves above the inherited burden, returns below it
-//   ± federalism                  per state, by its output per person against the nation's (core/fiscal.ts)
+//   + taxes                       lower domestic tax, more private investment (and the reverse)
+//   +/- debt                      the debt meter (core/fiscal.ts): investment leaves above the inherited burden, returns below it
+//   +/- federalism                per state, by its output per person against the nation's (core/fiscal.ts)
 //   + confidence                  the business sector's opinion against where it stood at the start of the term
-//   + tax reform                  the lower-and-simpler reform: private investment answers, a little more every turn
-//   + operating Great Project     in its own region
-//   − crises                      a one-off shock when one fires, then a drag for a few turns; an unresolved strike drags
-//   − arrears                     unpaid bills: suppliers and departments wait, in proportion to the overdue balance
-//                                 as a share of a turn's receipts (core/fiscal.ts)
+//                                 (the tax reform and every crisis move where that opinion rests)
+//   + education and stability     relative to the state's start of term
+//   + operating Great Project     in its own state, and a little everywhere
+//   - arrears                     unpaid bills, as a share of a turn's receipts (core/fiscal.ts)
 // A turn's positive growth is then multiplied by the private share of the economy (core/control.ts growthAmplifier),
 // and a Great Project's own terms by its operating form (state company lowest, concession highest).
-// The staged export channel (exports.ts) adds on top. Growth from tax cuts, the tax reform and concession exports is
-// "extractive": it does not reach ordinary households evenly, so it costs living conditions in proportion. (Borrowing
-// is no longer one of them: since the economy pass of December 2026 a loan gives no growth of its own.)
+// The staged export channel (exports.ts) adds on top. Growth from tax cuts is "extractive": it does not reach
+// ordinary households evenly, so household income (an input of living conditions) falls in proportion.
 import { PROJECT_SLOTS, growthAmplifier, projectFactor } from '../core/control';
 import { applyEffect } from '../core/effects';
 import { arrearsGrowth, debtGrowth, federalGrowth } from '../core/fiscal';
+import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
+import { hold } from './standing';
 
 export const GROWTH_TUNING = {
   trend: 0.6,
-  planning: { cut: -0.25, low: 0, regular: 0.3, high: 0.45 } as Record<string, number>,
-  /** the high tiers (budget dossier R2, economy-state T3) are the state-led line's sink: 12.0 and 9.0 a turn */
-  health: { cut: -0.1, low: 0, regular: 0.03, high: 0.08 } as Record<string, number>,
-  education: { cut: -0.1, low: 0, regular: 0.05, high: 0.1 } as Record<string, number>,
   /** % per turn per point of education gained in the region this term */
   educationGain: 0.03,
   /** % per turn per point of stability above (or below) the region's start of term */
@@ -38,21 +34,19 @@ export const GROWTH_TUNING = {
   /** % per turn per percentage point of domestic tax below the reference (negative above it) */
   taxPerPoint: 0.09,
   taxReference: 0.3,
-  /** The lower-and-simpler tax reform (tax_reformed = 2; author's direction D4): lower rates collect less at first and
-   *  about the same once the economy has grown. Private investment answers over time: % per turn added for every turn
-   *  since enactment, up to the cap; half of both when the reform passed with amendments. Counted as extractive. */
-  reformStep: 0.1,
-  reformCap: 0.5,
   /** business confidence (economy-state T1): % per turn per point of the business sector's opinion above (or below)
    *  its value at the start of the term, capped either way. The sector has a compass (content/world.json), so its
    *  opinion rests where Lara's economic line puts it: a state-led government carries this cost for the whole term. */
   confidence: 0.12,
-  confidenceCap: 0.3,
+  confidenceCap: 0.5,
+  /** the most a loss of confidence can take off growth (% per turn): fear runs further than hope */
+  confidenceFloor: 0.45,
   /** the sector shrugs at a small change of mood: only the part of the change beyond this many points counts */
   confidenceTolerance: 1.5,
   /** Great Projects are different visions, not one ladder (author, 2026-11-29): % per turn in the host state (local) and
-   *  nationally (spillover) while operating. Extraction and transport pay in output; water and sanitation pay in living
-   *  conditions (term.ts PROJECT_PAYOFFS) and social peace (the strike meter), with little output of their own. */
+   *  nationally (spillover) while operating. Extraction and transport pay in output; water and sanitation pay in
+   *  health and household income (term.ts PROJECT_PAYOFFS) and social peace (the strike meter), with little output
+   *  of their own. */
   projects: {
     1: { local: 0.9, spillover: 0.3 },   // rare earths, Ibira
     2: { local: 0.4, spillover: 0.15 },  // technology hub, Tekoku (plus education)
@@ -63,13 +57,9 @@ export const GROWTH_TUNING = {
   } as Record<number, { local: number; spillover: number }>,
   /** % per turn nationally while a project is under construction */
   projectConstruction: 0.1,
-  /** crisis shock (% once, national) and drag (% per turn for dragTurns turns) */
-  crisisShock: 2,
-  crisisDrag: 0.3,
-  crisisDragTurns: 4,
-  strikeUnresolvedDrag: 0.2,
-  /** CoL lost per turn, nationally, per % of extractive growth that turn */
-  extractiveCol: 0.2,
+  /** household income lost per turn, in every state, per % of extractive growth that turn (a point of household
+   *  income is a quarter of a point of living conditions) */
+  extractiveHousehold: 0.8,
 } as const;
 
 const SITES: Record<number, string> = { 1: 'ibira', 2: 'tekoku', 3: 'mognagna', 4: 'tapira', 5: 'ibira', 6: 'ibicui' };
@@ -96,12 +86,8 @@ function scale(state: GameState, regionId: string, pct: number): void {
 /** National component (%) and its extractive share, for this turn. */
 export function nationalGrowth(state: GameState): { rate: number; extractive: number; parts: Record<string, number> } {
   const G = GROWTH_TUNING, f = state.flags;
-  const tier = (m: string, table: Record<string, number>) => table[String(f['budget.' + m] ?? 'low')] ?? 0;
   const parts: Record<string, number> = {
     trend: G.trend,
-    planning: tier('planning', G.planning),
-    health: tier('health', G.health),
-    education: tier('education', G.education),
     taxes: (G.taxReference - state.taxes.domestic) * 100 * G.taxPerPoint,
   };
   // borrowed money gives no growth of its own: it helps only through what it is spent on. What the debt does by
@@ -111,26 +97,13 @@ export function nationalGrowth(state: GameState): { rate: number; extractive: nu
   const business = state.actors.business;
   const mood = business ? business.loyalty - baseline(state, 'opinion.business', business.loyalty) : 0;
   const felt = Math.sign(mood) * Math.max(0, Math.abs(mood) - G.confidenceTolerance);
-  parts.confidence = Math.max(-G.confidenceCap, Math.min(G.confidenceCap, felt * G.confidence));
-  const since = f.tax_reformed === 2 && typeof f.tax_reform_turn === 'number' ? state.turnIndex - f.tax_reform_turn : 0;
-  parts.reform = Math.min(G.reformCap, Math.max(0, since) * G.reformStep) * (f['vote.tax_reform'] === 'watered' ? 0.5 : 1);
+  parts.confidence = Math.max(-G.confidenceFloor, Math.min(G.confidenceCap, felt * G.confidence));
   const building = PROJECT_SLOTS.some(round => f['project' + round + '_awarded'] && !f['project' + round + '_operating']) && f['budget.planning'] !== 'cut';
   parts.construction = building ? G.projectConstruction : 0;
-  // crises: shock on the turn the flag first appears, then a drag
-  let crisis = 0;
-  for (const id of Object.keys(state.crisis)) {
-    if (!state.crisis[id]!.fired) continue;
-    const k = 'growth.crisis_turn.' + id;
-    if (typeof f[k] !== 'number') { f[k] = state.turnIndex; crisis -= G.crisisShock; }
-    const since = state.turnIndex - Number(f[k]);
-    if (since < G.crisisDragTurns) crisis -= G.crisisDrag;
-  }
-  if (f.strike_unresolved) crisis -= G.strikeUnresolvedDrag;
-  parts.crises = crisis;
   // unpaid bills, as a share of a turn's receipts: suppliers stop delivering and staff stop coming (core/fiscal.ts)
   parts.arrears = arrearsGrowth(state);
   const rate = Object.values(parts).reduce((s, v) => s + v, 0);
-  const extractive = Math.max(0, parts.taxes!) + parts.reform!;
+  const extractive = Math.max(0, parts.taxes!);
   return { rate, extractive, parts };
 }
 
@@ -139,6 +112,8 @@ export function growthTurn(state: GameState): void {
   const G = GROWTH_TUNING, f = state.flags;
   // tests of unrelated fiscal or electoral arithmetic can hold the economy still
   if (f['growth.paused']) return;
+  // a strike nobody settled: the port's state rests lower in order for as long as it stands, and its output follows
+  hold(state, 'strike', TUNING.strike.region, 'stability', f.strike_unresolved ? TUNING.strike.stability : 0);
   const { rate, extractive } = nationalGrowth(state);
   const amplifier = growthAmplifier(state);
   const localBonus: Record<string, number> = {};
@@ -160,6 +135,6 @@ export function growthTurn(state: GameState): void {
     const total = rate + local + spillover;
     scale(state, id, total > 0 ? total * amplifier : total);
   }
-  if (extractive > 0) applyEffect(state, { type: 'region', regions: 'all', index: 'col', delta: -G.extractiveCol * extractive });
+  if (extractive > 0) applyEffect(state, { type: 'region', regions: 'all', index: 'household', delta: -G.extractiveHousehold * extractive });
   f['growth.turns'] = Number(f['growth.turns'] ?? 0) + 1;
 }

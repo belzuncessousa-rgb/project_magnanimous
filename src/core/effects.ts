@@ -18,6 +18,8 @@ export type Effect =
   | { type: 'news'; paper?: string; id: string }
   | { type: 'popup'; id: string }
   | { type: 'embargo'; country: string; value: boolean }
+  /** a figure of the whole country: `[nation culture +1]`, `[nation military +0.3]`, `[nation technology +0.2]` */
+  | { type: 'nation'; stat: 'culture' | 'military' | 'technology'; delta: number }
   /** UI request: `[open: budget]` → {action:'open', arg:'budget'}, `[vote: bill]` → {action:'vote', arg:'bill'} */
   | { type: 'ui'; action: string; arg: string };
 
@@ -36,6 +38,13 @@ export interface ApplyContext extends ResolveExtra {
 }
 
 const LOYALTY = { min: -10, max: 10 };
+/** regional indices that are stocks: what is built, taught or provided stays until something takes it away */
+/** what a point of each stock is worth in living conditions (core/turn.ts colFormula) */
+const COL_WEIGHT: Record<string, number> = {
+  education: TUNING.region.col.education, infrastructure: TUNING.region.col.infrastructure,
+  health: TUNING.region.colExtra.health, household: TUNING.region.colExtra.household,
+};
+const STOCKS: readonly string[] = ['education', 'infrastructure', 'health', 'household', 'population'];
 
 function sub(name: string, ctx: ApplyContext): string {
   if (ctx.target && /^(\$?target|\{target\})$/i.test(name.trim())) return ctx.target;
@@ -70,14 +79,21 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
     case 'region': {
       for (const id of regionIds(state, e.regions, ctx)) {
         const r = state.regions[id]!;
-        if (e.rv) {
+        if (STOCKS.includes(e.index)) {
+          // a stock has no rest value of its own: built or lost, it stays (with or without `rv`)
+          const before = r[e.index] ?? TUNING.region.colInputStart;
+          r[e.index] = clampRegion(e.index, before + e.delta);
+          if (e.index === 'education') r.base.education += e.delta;
+          // living conditions follow their formula at once (the turn's end recomputes the whole of it)
+          const weight = COL_WEIGHT[e.index];
+          if (weight) r.col = clampRegion('col', r.col + (r[e.index] - before) * weight);
+        } else if (e.rv) {
           if (e.index in r.base) r.base[e.index as keyof typeof r.base] += e.delta;
           if (e.index === 'col') r.col = clampRegion('col', r.col + e.delta);
         } else {
           r[e.index] = clampRegion(e.index, r[e.index] + e.delta);
           // CoL has no drift: a shock is a lasting change to its formula offset
           if (e.index === 'col') r.base.col += e.delta;
-          if (e.index === 'education') r.base.education += e.delta;
         }
       }
       return;
@@ -140,6 +156,13 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
     case 'ui':
       ctx.onUi?.(e.action, e.arg);
       return;
+    case 'nation': {
+      const n = state.nation;
+      if (e.stat === 'culture') n.culturalPower = clamp(n.culturalPower + e.delta, 0, 100);
+      else if (e.stat === 'military') n.militaryProwess = clamp((n.militaryProwess ?? 0) + e.delta, 0, 100);
+      else n.technology = Math.max(0, (n.technology ?? 0) + e.delta);
+      return;
+    }
     case 'embargo': {
       const id = resolveCountry(state, sub(e.country, ctx));
       if (id) {

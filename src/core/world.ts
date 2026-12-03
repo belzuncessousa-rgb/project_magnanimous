@@ -27,6 +27,8 @@ export interface RegionInput {
   education: number;
   infrastructure: number;
   col?: number;
+  health?: number;
+  household?: number;
   compass?: Compass;
   relevance?: Compass;
   popSensitivity?: number;
@@ -76,7 +78,7 @@ export interface WorldInput {
   taxes?: { domestic?: number; trade?: number };
   resources?: Partial<Resources>;
   flags?: Record<string, FlagValue>;
-  nation?: { culturalPower?: number; debtInterest?: number };
+  nation?: { culturalPower?: number; debtInterest?: number; military?: number };
   start?: { chapter?: number; turn?: number; dateLabel?: string };
 }
 
@@ -97,6 +99,8 @@ export function createState(world: WorldInput): GameState {
       infrastructure: ri.infrastructure,
       population: ri.population,
       col: 0,
+      health: ri.health ?? TUNING.region.colInputStart,
+      household: ri.household ?? TUNING.region.colInputStart,
       popSensitivity: ri.popSensitivity ?? TUNING.region.popSensitivityDefault,
       welfareSensitivity: ri.welfareSensitivity ?? TUNING.region.welfareSensitivityDefault,
       compass: ri.compass ? { ...ri.compass } : undefined, // a copy: drift and effects must not touch the content
@@ -104,7 +108,10 @@ export function createState(world: WorldInput): GameState {
       base: { approval: 0, stability: 0, output: 0, education: 0, col: 0 },
       prevOutputPerCapita: 0,
     };
-    r.col = ri.col ?? Math.round(colFormula(r));
+    // a world that gives no figure starts where the four inputs of the design put it: health and household income
+    // stand at their start in every state and add nothing of their own on inauguration day
+    const extras = r.health * TUNING.region.colExtra.health + r.household * TUNING.region.colExtra.household;
+    r.col = ri.col ?? Math.round(colFormula(r) - extras);
     regions[r.id] = r;
   }
   const countries: Record<string, Country> = {};
@@ -164,7 +171,7 @@ export function createState(world: WorldInput): GameState {
       domestic: world.taxes?.domestic ?? TUNING.taxes.domesticDefault,
       trade: world.taxes?.trade ?? TUNING.taxes.tradeDefault,
     },
-    nation: { debtInterest: 0, culturalPower: world.nation?.culturalPower ?? 40, costPerCapita: 0 },
+    nation: { debtInterest: 0, culturalPower: world.nation?.culturalPower ?? 40, costPerCapita: 0, militaryProwess: world.nation?.military ?? 40, baseProwess: world.nation?.military ?? 40, technology: 0 },
     completedScenes: [],
     newsQueue: [],
     printedNews: [],

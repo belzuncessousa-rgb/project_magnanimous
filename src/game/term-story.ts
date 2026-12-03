@@ -13,6 +13,9 @@ import { finishChapterFourEncounter, prepareChapterFourTurn } from './chapter-fo
 import { recordPalaceAttempt, securityTurn } from './security';
 import { finishChapterFive, prepareChapterFive } from './chapter-five';
 import { debtCrisisFired, finishDebtCrisis } from './debt-crisis';
+import { outputShock } from './chapter-five';
+import { hold, holdOpinion } from './standing';
+import { TUNING } from '../core/tuning';
 import { finishChapterSixEncounter, prepareChapterSixTurn } from './chapter-six';
 import { finishRecordEncounter, prepareRecordTurn } from './record';
 import { benchesStep } from './benches';
@@ -79,7 +82,9 @@ export function prepareStoryTurn(state: GameState): void {
     if (flags.mognagna_arrivals === 'approved') {
       flags.mognagna_arrival_result = flags.tekoku_external_jurisdiction ? 'awaiting_authority' : 'confirmed';
       if (flags.mognagna_arrival_result === 'confirmed') {
-        applyEffect(state, { type: 'region', regions: ['tekoku'], index: 'col', delta: -1 });
+        // the arrivals share Tekoku's clinics and its rents: the two inputs move, living conditions follow
+        applyEffect(state, { type: 'region', regions: ['tekoku'], index: 'health', delta: -2 });
+        applyEffect(state, { type: 'region', regions: ['tekoku'], index: 'household', delta: -2 });
       }
     }
     if (flags.mognagna_arrivals === 'repairs') flags.mognagna_repair_result = 'operating';
@@ -217,7 +222,8 @@ export function prepareStoryTurn(state: GameState): void {
   }
   if (flags.regional_water === 'funded' && flags.regional_water_due === state.turnIndex) {
     flags.regional_water = 'delivered';
-    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 2 });
+    // water in the taps of the forty towns is health
+    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'health', delta: 8 });
   }
   if (!flags.fiscal_relief_delivered && flags.fiscal_relief_due === state.turnIndex &&
       (flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
@@ -227,7 +233,8 @@ export function prepareStoryTurn(state: GameState): void {
   }
   if (state.chapter >= 6 && flags.fiscal_relief_delivered === 'food_and_seed' && !flags.fiscal_relief_seed_planted) {
     flags.fiscal_relief_seed_planted = true;
-    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'col', delta: 1 });
+    // the seed is next season's harvest: household income
+    applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'household', delta: 4 });
   }
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
@@ -315,6 +322,19 @@ export function recordStoryCrises(state: GameState, fired: readonly string[]): v
   // how many crises the term has met: the Senate reads the newspapers (content/crises.json, `legitimacy`)
   const counted = fired.filter(id => !id.startsWith('palace_incident') && id !== 'legitimacy' && id !== 'civilian_authority');
   if (counted.length) state.flags.crises_met = Number(state.flags.crises_met ?? 0) + counted.length;
+  // the day a crisis fires (TUNING.crisisDay): output and order take a shock in every state and come back; what
+  // stays is that the business sector's opinion rests a little lower for each crisis the term has met
+  const C = TUNING.crisisDay;
+  for (const id of counted) {
+    outputShock(state, C.output);
+    // the debt crisis carries its own shock to order (debt-crisis.ts)
+    if (id !== 'debt_crisis') applyEffect(state, { type: 'region', regions: 'all', index: 'stability', delta: C.stability });
+  }
+  if (counted.length) {
+    const met = Number(state.flags.crises_met ?? 0);
+    holdOpinion(state, 'crises', 'business', C.confidence * met);
+    for (const region of Object.keys(state.regions)) hold(state, 'crises', region, 'stability', Math.max(-C.orderCap, C.order * met));
+  }
 }
 
 export function withCurrentOfficeholders(scene: Scene, actingChief: boolean, actingDefense: boolean): Scene {

@@ -3,7 +3,7 @@ import type { Axis } from './tuning';
 export type Compass = Record<Axis, number>;
 export type FlagValue = boolean | number | string;
 
-export const REGION_INDICES = ['approval', 'stability', 'col', 'education', 'infrastructure', 'output', 'population'] as const;
+export const REGION_INDICES = ['approval', 'stability', 'col', 'education', 'infrastructure', 'output', 'population', 'health', 'household'] as const;
 export type RegionIndex = (typeof REGION_INDICES)[number];
 
 export interface Region {
@@ -16,6 +16,12 @@ export interface Region {
   infrastructure: number;
   population: number;
   col: number;
+  /** health services within reach (clinics, clean water, sanitation): 0 to 100; every state starts at
+   *  TUNING.region.colInputStart, so the figure is what was gained or lost since inauguration day */
+  health: number;
+  /** what a household has to live on beyond what the state's output gives: wages agreed, transfers, prices and
+   *  charges, and what people can earn undisturbed. Same scale and start as `health` */
+  household: number;
   popSensitivity: number;
   welfareSensitivity: number;
   /** calibration constants so the starting state is at rest + accumulated "Events" modifiers */
@@ -117,6 +123,12 @@ export interface GameState {
   nation: {
     debtInterest: number;
     culturalPower: number;
+    /** the armed forces' strength (content/world.json `military`); `baseProwess` is where it stood on inauguration day */
+    militaryProwess?: number;
+    baseProwess?: number;
+    /** what the universities and laboratories have added to what the country knows how to make, in points: each
+     *  point raises every state's output potential by 1% (TUNING.nationStats.technologyOutput) */
+    technology?: number;
     costPerCapita: number;
     /** legacy (pre-billions saves) */
     fcBracket?: number;
