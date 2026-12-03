@@ -1,5 +1,7 @@
 # Scene state and parallel writer handoff
 
+Read the [mechanics for scene design](MECHANICS-FOR-SCENE-DESIGN.md) before using this handoff. Apply its fiscal and resource rules where older scene cards differ.
+
 Use this with the [calendar](REWRITE-CALENDAR.md). A–E are the assignments in the [master brief](FIRST-TERM-REWRITE-PLAN.md#parallel-rewrite-assignments). The first table specifies cross-writer facts in readable notation. These are proposed narrative fields. Preserve a compatible existing key and its values when binding a field to the engine. No parser support for dotted records is assumed.
 
 Each scene card identifies its producer, entry conditions, facts read, all mutually exclusive choices, facts changed by each choice, who learns them, and the next consumer. Include a valid exit for deferral or unavailable evidence. Absence means unknown unless a specific rule establishes false. Record an effective turn for delivery. Repeatable reports read current state and do not pay, award, publish or reveal twice.
