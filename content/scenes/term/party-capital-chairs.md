@@ -17,6 +17,8 @@ turn: 3
 
 ## opening
 
+> `[if: flag.planting_wait]` **Vando Trembolo:** "Madam President, the cutters in Tapira asked me if they should come back to the hall. I told them to wait for a call from your office. I have no date to give them yet."
+
 `[if: flag.cp_agriculture_dispute || flag.tobacco_draft_action == 'seek_support']` `→ wing`
 
 → line
@@ -66,7 +68,7 @@ Vando Trembolo has brought three chairs' worth of senators and left two of them 
 
 > `[if: flag.tapira_bailout == 'refused']` **Vando Trembolo:** "Tapira's growers were sent to their banks in a drought. Eleven small farms have changed hands since. I have the names if you want them."
 
-> `[if: flag.tapira_bailout == 'unanswered' || (!flag.tapira_bailout && !flag.planting_order)]` **Vando Trembolo:** "The growers' association asked the government for a meeting during the drought. It is still asking."
+> `[if: flag.tapira_bailout == 'unanswered' || (!flag.tapira_bailout && !flag.planting_order && !flag.planting_wait)]` **Vando Trembolo:** "The growers' association asked the government for a meeting during the drought. It is still asking."
 
 > `[if: flag.planting_order && !flag.tapira_bailout]` **Vando Trembolo:** "The planting measure reached the farms. It was the smaller thing we asked for. It arrived, which is more than I usually report."
 

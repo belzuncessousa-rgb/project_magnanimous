@@ -137,3 +137,26 @@ describe('Education and technology (B21 to B27, T9, T18, N3)', () => {
     expect(text).toMatch(/Trains run from Tapira/);
   });
 });
+
+describe('Continuity from the school and the Tapira hall', () => {
+  it('Kaval returns the staffing sheet only if Lara requested it', () => {
+    const requested = gameAt(7, 2, { first_budget_signed: true, school_term_followup: 'staffing' });
+    expect(said(play(requested, 'term-late-services'), /cost the empty posts/)).toBe(true);
+    expect(said(play(gameAt(7, 2, { first_budget_signed: true }), 'term-late-services'), /cost the empty posts/)).toBe(false);
+  });
+
+  it('Kaval remembers a refusal when she hands in her letter', () => {
+    const refused = gameAt(7, 2, { first_budget_signed: true, kaval_letter: 'held' });
+    const meeting = play(refused, 'term-late-services');
+    expect(said(meeting, /told me to keep the budget/)).toBe(true);
+    expect(said(meeting, /You said the next allocation/)).toBe(false);
+  });
+
+  it('Trembolo remembers a postponed visit on either face of the chairs meeting', () => {
+    for (const dispute of [true, false]) {
+      const meeting = play(gameAt(5, 3, { planting_wait: true, cp_agriculture_dispute: dispute }), 'party-capital-chairs');
+      expect(said(meeting, /cutters in Tapira asked me/)).toBe(true);
+      expect(said(meeting, /still asking/)).toBe(false);
+    }
+  });
+});

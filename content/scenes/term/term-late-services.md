@@ -43,6 +43,14 @@ turn: 2
 
 > `[if: flag.kaval_resigned]` **Acting Education Minister:** "The ministry's return is in the folder, Madam President. The vacancies are listed by district."
 
+> `[if: !flag.kaval_resigned && flag.school_term_followup == 'staffing']` **Helena Kaval:** "You asked the districts to cost the empty posts. Here, beside each salary, is the date somebody signed on. Where that space is blank, the school is still looking."
+
+> `[if: !flag.kaval_resigned && flag.school_term_followup == 'supervisors' && flag.initiative.higher_ed]` **Helena Kaval:** "I brought the names you asked for. Each student has the name of the supervisor who'll meet them on their first day."
+
+> `[if: !flag.kaval_resigned && flag.school_term_followup == 'supervisors' && !flag.initiative.higher_ed]` **Helena Kaval:** "I have the supervisors' names. I've asked them to hold off writing to students until there's money for the places."
+
+> `[if: !flag.kaval_resigned && flag.school_term_followup == 'dates']` **Helena Kaval:** "The schools sent the dates home, as you asked. One head wrote back to say she still had a vacancy. She'd left her own number for the parents to ring."
+
 `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && !(flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high'))]` `→ letter`
 
 `[if: !flag.curriculum_answer && !flag.kaval_resigned && (flag.faith_concession == 'curriculum' || flag.nf_pact == 'curriculum')]` `→ curriculum`
@@ -55,7 +63,9 @@ turn: 2
 
 ⚙️ The letter she did not send at 5.2. The budget was not restored at the final allocation, so she sends it now. No choice changes it; Lara chooses only how she takes it. Helena Kaval is the one further authored departure of the term.
 
-> **Helena Kaval:** "Last year I showed you a letter and put it back in my bag. You said the next allocation would restore a minimum. I have read the final allocation. I am sending the letter today."
+> `[if: flag.education_restore_promise]` **Helena Kaval:** "Last year I showed you a letter and put it back in my bag. You said the next allocation would restore a minimum. I have read the final allocation. I am sending the letter today."
+
+> `[if: !flag.education_restore_promise]` **Helena Kaval:** "When I showed you this at the school, you told me to keep the budget as it was. I stayed for the final allocation. I've read it now. My letter is signed."
 
 1. **"I'm sorry it came to this. Thank you for the four years."** `[flag: kaval_resigned = true]` `[flag: kaval_exit = thanked]` `→ record`
    ↳ > **Helena Kaval:** "I would rather have had the teachers."

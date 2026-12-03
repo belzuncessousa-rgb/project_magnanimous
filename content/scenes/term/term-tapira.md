@@ -40,3 +40,5 @@ A man is standing in the doorway with his hat in his hands and a folded list. Th
 5. **"No bailout. The association settles with its banks."** `[flag: tapira_bailout = refused]` `[cp opinion -2]` `[approval -4 @ tapira]` `[stability -1 @ tapira]` `[-1 WELF]`
    ↳ > **Vando Trembolo:** "Then the banks take the small farms first. I will explain to them whose decision it was."
 6. **"Return after the water schedule is confirmed."** `[flag: planting_wait = true]`
+   ↳ The foreman opens his list and writes the palace telephone number under the last name.
+   ↳ > **Crew foreman:** "I'll ring your office when the water dates come through. Some of these men are taking work up the road. I'll need a day's notice to get them here."
