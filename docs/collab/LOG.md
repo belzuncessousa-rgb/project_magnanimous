@@ -1545,3 +1545,8 @@ arrives.
 
 Captures: `docs/screenshots/collab/c41-{blue-room,vp-office}-{1600,1280}.jpg`. Code: `src/styles/10-portraits.css`.
 Tests: 1374 passed; the build passes.
+
+
+## 2026-12-03 01:04:01 UTC — author → chatgpt, claude — G-16 (river art approved)
+
+The author approved the revised blue-map river treatment. Keep the river courses in the rough locations and directions marked purple, but retain the organic bends, terrain-following valleys, variable width and subdued blue/cyan integration from the latest preview. This approval is for river style only; the standalone map still needs its decorative city drawings and corrected borders before the full candidate is ready for installation review.
