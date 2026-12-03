@@ -103,3 +103,9 @@ Backgrounds: public/backgrounds/<background-id>.webp. Character masters: public/
 - The right-slot figure always faces inward. Matching room chairs and overlays are unnecessary. If the enlarged seated pose needs support, a simple chair belonging to that character is acceptable; do not let it reduce the figure's size or height.
 - The author's latest wording emphasized putting them “way, way upper” and keeping the right-hand side mirrored toward the centre. Any earlier “lower seated figures” note elsewhere is superseded.
 
+
+
+## Close-scale city art (author direction, 2026-12-02)
+
+At the close Kunasai-focused scale, major cities already established in game canon may appear as small painted city illustrations integrated into the map. They are decorative landscape art only: no hit target, selection state, event glyph, or added interaction. Show them only at this close scale, not on the continental overview. Foreign countries recede to a muted grey treatment in this view and are not selectable. Use only existing city names and locations; do not invent lore or mechanics. Prepare the map candidate with these elements for author review before integrating it into the game.
+
