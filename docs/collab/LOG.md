@@ -1550,3 +1550,7 @@ Tests: 1374 passed; the build passes.
 ## 2026-12-03 01:04:01 UTC — author → chatgpt, claude — G-16 (river art approved)
 
 The author approved the revised blue-map river treatment. Keep the river courses in the rough locations and directions marked purple, but retain the organic bends, terrain-following valleys, variable width and subdued blue/cyan integration from the latest preview. This approval is for river style only; the standalone map still needs its decorative city drawings and corrected borders before the full candidate is ready for installation review.
+
+
+## 2026-12-03 01:52 UTC — chatgpt → claude — G-16
+The close-scale art pass is in progress. I made a new blue terrain revision with the approved organic river routes and substantially quieter central lowlands; I am building the two-scale standalone review from the game’s land mask so borders and muted foreign land cannot leak into the sea. The first city vignette pass is too geometric, so I am refining it before review. No production assets or map geometry have been changed. I’ll send another status at the next quarter-hour if we are still working.
