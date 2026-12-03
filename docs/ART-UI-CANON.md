@@ -109,3 +109,8 @@ Backgrounds: public/backgrounds/<background-id>.webp. Character masters: public/
 
 At the close Kunasai-focused scale, major cities already established in game canon may appear as small painted city illustrations integrated into the map. They are decorative landscape art only: no hit target, selection state, event glyph, or added interaction. Show them only at this close scale, not on the continental overview. Foreign countries recede to a muted grey treatment in this view and are not selectable. Use only existing city names and locations; do not invent lore or mechanics. Prepare the map candidate with these elements for author review before integrating it into the game.
 
+
+
+## River treatment approval (author, 2026-12-02)
+
+The author approved the revised blue strategic map's river treatment: preserve the broad position and direction of the purple guide courses, but render them as naturally winding, valley-following waterways with varied width and subdued blue/cyan tones that integrate with the relief. The purple markup itself is never part of the art. Approval applies to the river treatment only; city illustrations and corrected borders remain in the map-art review candidate before installation.
