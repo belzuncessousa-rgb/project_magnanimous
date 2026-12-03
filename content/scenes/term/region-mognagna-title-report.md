@@ -33,7 +33,7 @@ The justice officer meets you at the district office with a photograph: a row of
    ↳ > **Police commander:** "Thursday at first light. I will send you the report before noon."
 3. **"Open a registry hearing for that corner, today."** `[show if: flag.initiative.judicial]` `[cost: 6 FC]` `[flag: occupation = hearing]` `[flag: mognagna_title_resolution = heard]` `[landless opinion +1]` `[opp opinion -1]` `→ registrar`
    ↳ > **Justice officer:** "The panel sits in this building. I can have it on the docket this afternoon, with the three files that were already waiting."
-4. **"The Republic buys the corner and settles them on it."** `[cost: 10 FC]` `[flag: occupation = settled]` `[landless opinion +2]` `[cp opinion -1]` `[col +1 @ mognagna]` `[+1 WELF]` `→ registrar`
+4. **"The Republic buys the corner and settles them on it."** `[cost: 10 FC]` `[flag: occupation = settled]` `[landless opinion +2]` `[cp opinion -1]` `[household +4 @ mognagna]` `[+1 WELF]` `→ registrar`
    ↳ > **Bento Arruda:** "Forty titles. I will read the names out myself, if you will let me."
 
 ## registrar

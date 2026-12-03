@@ -40,7 +40,7 @@ Livia shows in Roan Telves, who leads the Civic Alliance, and Maria Curite, who 
 
 1. **"The selection rule goes in the government's text."** `[flag: ca_terms = merit]` `→ donations`
    ↳ > **Roan Telves:** "Then you will find it on the drafting table, in our wording. We will read the filed text before we vote."
-2. **"Not the clause. The education commitment, funded to the end of the term."** `[cost: 1 IPI]` `[flag: ca_terms = education]` `[ca opinion +2]` `→ donations`
+2. **"Not the clause. The education commitment, funded to the end of the term."** `[cost: 1 IPI]` `[flag: ca_terms = education]` `[ca opinion_rv +2]` `→ donations`
    ↳ > **Roan Telves:** "We will look at the final allocation, not at this conversation."
 3. **"Keep your paper, Senator. The government makes no promise today."** `[flag: ca_terms = none]` `[ca opinion -1]` `→ donations`
    ↳ > **Roan Telves:** "Then we will vote on each clause as we read it. You have been told what we read for."

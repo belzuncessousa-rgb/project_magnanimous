@@ -45,13 +45,13 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 > `[if: !flag.marco_arrested || flag.marco_released]` **Marco Prestes:** "They will sign what they can read, Lara. Put the Sunday shift and the night bus in it, in numbers."
 
-1. **"Put the settlement into the port's agreement. Both sides sign it here."** `[show if: flag.strike_outcome == 1 || flag.strike_outcome == 4 || !flag.strike_outcome]` `[flag: port_settlement = strike_deal]` `[flag: strike_unresolved = false]` `[flag: ibicui_port_rota = pending]` `[unions opinion +1]` `[business opinion -1]` `[col +1 @ ibicui]` `→ charges`
+1. **"Put the settlement into the port's agreement. Both sides sign it here."** `[show if: flag.strike_outcome == 1 || flag.strike_outcome == 4 || !flag.strike_outcome]` `[flag: port_settlement = strike_deal]` `[flag: strike_unresolved = false]` `[flag: ibicui_port_rota = pending]` `[unions opinion_rv +1]` `[business opinion_rv -1]` `[household +4 @ ibicui]` `→ charges`
    ↳ The delegate reads the hours and the scale twice. Sena signs first. Brandt signs for the operators and asks for her copy.
-2. **"Replace the decree with a signed agreement. The Treasury covers the difference this year."** `[show if: flag.strike_outcome == 2]` `[cost: 6 FC]` `[flag: port_settlement = strike_deal]` `[flag: ibicui_port_rota = pending]` `[unions opinion +1]` `[business opinion -1]` `→ charges`
+2. **"Replace the decree with a signed agreement. The Treasury covers the difference this year."** `[show if: flag.strike_outcome == 2]` `[cost: 6 FC]` `[flag: port_settlement = strike_deal]` `[flag: ibicui_port_rota = pending]` `[unions opinion_rv +1]` `[business opinion_rv -1]` `→ charges`
    ↳ > **Lucia Brandt:** "6.0 from the Treasury this year, and from my members after that. I'll sign. I'll also remember who asked."
-3. **"Let the decree lapse. The port's old terms stand."** `[show if: flag.strike_outcome == 2]` `[flag: port_settlement = lapsed]` `[flag: ibicui_port_rota = existing]` `[unions opinion -2]` `[cv opinion -1]` `[marco loyalty -1]` `[business opinion +1]` `[-1 WELF]` `→ charges`
+3. **"Let the decree lapse. The port's old terms stand."** `[show if: flag.strike_outcome == 2]` `[flag: port_settlement = lapsed]` `[flag: ibicui_port_rota = existing]` `[unions opinion_rv -2]` `[cv opinion_rv -1]` `[marco loyalty -1]` `[business opinion_rv +1]` `[-1 WELF]` `→ charges`
    ↳ > **Dorival Sena:** "Then on the ninety-first day I have nothing to show them. You should know what that does to the man who told them to wait."
-4. **"Fold their demands into the compact talks. The delegates sit beside the Confederation."** `[show if: flag.initiative.labor_compact && !flag.labor_compact]` `[flag: port_settlement = compact]` `[flag: compact_partner = delegates]` `[flag: strike_unresolved = false]` `[flag: ibicui_port_rota = temporary]` `[unions opinion +1]` `[cv opinion +1]` `[+1 WELF]` `→ charges`
+4. **"Fold their demands into the compact talks. The delegates sit beside the Confederation."** `[show if: flag.initiative.labor_compact && !flag.labor_compact]` `[flag: port_settlement = compact]` `[flag: compact_partner = delegates]` `[flag: strike_unresolved = false]` `[flag: ibicui_port_rota = temporary]` `[unions opinion_rv +1]` `[cv opinion_rv +1]` `[+1 WELF]` `→ charges`
    ↳ > **Renata Salgado:** "Then the port is in the compact's text, and the men outside have a chair. Registration will take longer. It will hold longer."
 5. **"The port is open and it stays open. There is nothing more to sign."** `[show if: flag.strike_outcome == 3 || flag.strike_outcome == 4]` `[flag: port_settlement = held_out]` `[flag: ibicui_port_rota = existing]` `[business opinion +1]` `[unions opinion -1]` `[+1 FORCE]` `→ charges`
    ↳ > **Lucia Brandt:** "My members will be relieved. I would not call it settled."
@@ -109,7 +109,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 1. **"Let the talks run. Register when the payrolls are ready."** `[if: flag.compact_partner == 'delegates']` `[flag: port_settlement = compact]` `[flag: ibicui_port_rota = temporary]` `→ close`
    ↳ > **Renata Salgado:** "Then Wednesday's session stands, and the one after it."
-2. **"Register it now, with the port in the text."** `[flag: labor_compact = true]` `[flag: port_settlement = compact]` `[flag: ibicui_port_rota = pending]` `[cv opinion +1]` `[cp opinion -1]` `[business opinion -1]` `[+1 WELF]` `→ close`
+2. **"Register it now, with the port in the text."** `[flag: labor_compact = true]` `[flag: port_settlement = compact]` `[flag: ibicui_port_rota = pending]` `[cv opinion_rv +1]` `[cp opinion_rv -1]` `[business opinion_rv -1]` `[+1 WELF]` `→ close`
    ↳ Renata sends the effective date and the contractors' list to the inspectorate. Both sides get the registered copy.
 
 ## contract | The Port Contract
@@ -128,13 +128,13 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 1. **"The floor becomes the rule. The operators keep paying it for the length of the concession."** `[show if: flag.port_settlement == 'wage_floor']` `[flag: port_wage_floor_until = 999]` `[flag: ibicui_port_rota = pending]` `→ close`
    ↳ > **Lucia Brandt:** "For the length of the concession. I'll tell them it was always going to be."
-2. **"Tie the raises to what the port moves."** `[flag: port_settlement = indexed]` `[flag: ibicui_port_rota = pending]` `[unions opinion +1]` `→ close`
+2. **"Tie the raises to what the port moves."** `[flag: port_settlement = indexed]` `[flag: ibicui_port_rota = pending]` `[unions opinion_rv +1]` `→ close`
    ↳ > **Lucia Brandt:** "Then a good year pays them and a bad year does not ruin us. I can sign that."
    ↳ > **Delegate:** "We'll sign it. We would have liked a number."
-3. **"A scale for the whole port. The Treasury stands behind the authority's share."** `[show if: !flag.port_authority_sold]` `[cost: 12 FC]` `[flag: port_settlement = sectoral]` `[flag: ibicui_port_rota = pending]` `[unions opinion +2]` `[business opinion -2]` `[col +1 @ ibicui]` `[+1 ECON]` `[+1 WELF]` `→ close`
+3. **"A scale for the whole port. The Treasury stands behind the authority's share."** `[show if: !flag.port_authority_sold]` `[cost: 12 FC]` `[flag: port_settlement = sectoral]` `[flag: ibicui_port_rota = pending]` `[unions opinion_rv +2]` `[business opinion_rv -2]` `[household +4 @ ibicui]` `[+1 ECON]` `[+1 WELF]` `→ close`
    ↳ > **Dorival Sena:** "A scale, signed by the state. That I can take to the gate today."
    ↳ > **Lucia Brandt:** "12.0 from the Treasury, and my members pay the same scale without the Treasury behind them."
-4. **"The existing agreement stands. The port has its contract."** `[flag: port_settlement = plain]` `[flag: ibicui_port_rota = existing]` `[unions opinion -1]` `[business opinion +1]` `[-1 WELF]` `→ close`
+4. **"The existing agreement stands. The port has its contract."** `[flag: port_settlement = plain]` `[flag: ibicui_port_rota = existing]` `[unions opinion_rv -1]` `[business opinion_rv +1]` `[-1 WELF]` `→ close`
    ↳ > **Delegate:** "Then we go back and tell them the President came, and sat down, and it is the same."
 
 ## grievance | The Sunday Shift
@@ -149,9 +149,9 @@ The port office has brought the loading schedule. The workers' delegate has a co
 
 1. **"Agree a temporary schedule while Labour mediates."** `[flag: ibicui_port_rota = temporary]` `→ close`
    ↳ The delegate checks the hours and pay. Both sides sign the Sunday schedule and give Labour a copy.
-2. **"Run the port under the existing agreement."** `[flag: ibicui_port_rota = existing]` `[flag: port_settlement = plain]` `[unions opinion -1]` `[business opinion +1]` `[-1 WELF]` `→ close`
+2. **"Run the port under the existing agreement."** `[flag: ibicui_port_rota = existing]` `[flag: port_settlement = plain]` `[unions opinion_rv -1]` `[business opinion_rv +1]` `[-1 WELF]` `→ close`
    ↳ The director asks the operators to report departures and any changes before the next shift.
-3. **"Offer a permanent settlement within the port's budget."** `[show if: (flag.port_appointed == 'merit' || flag.port_appointed == 'opp') && !flag.port_director_moved && !flag.port_authority_sold]` `[flag: ibicui_port_rota = pending]` `[flag: port_settlement = sectoral]` `[unions opinion +1]` `[+1 WELF]` `→ close`
+3. **"Offer a permanent settlement within the port's budget."** `[show if: (flag.port_appointed == 'merit' || flag.port_appointed == 'opp') && !flag.port_director_moved && !flag.port_authority_sold]` `[flag: ibicui_port_rota = pending]` `[flag: port_settlement = sectoral]` `[unions opinion_rv +1]` `[+1 WELF]` `→ close`
    ↳ The delegate takes the terms to the members before the port makes its announcement.
 
 ## close

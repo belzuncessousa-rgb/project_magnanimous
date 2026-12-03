@@ -45,10 +45,10 @@ Martin Works, chief executive of Strawberry, invites you to the company's main f
 
 ## decide
 
-1. **"A five-year import tax on foreign phones."** `[tax trade +1%]` `[approval +3 @ tekoku]` `[federation relation -1]` `[zharan relation -1]` `[works loyalty +3]` `[+1 IDEN]` `[+1 ECON]` `[flag: strawberry_protected = true]`
+1. **"A five-year import tax on foreign phones."** `[tax trade +1%]` `[approval_rv +3 @ tekoku]` `[federation relation -1]` `[zharan relation -1]` `[works loyalty +3]` `[+1 IDEN]` `[+1 ECON]` `[flag: strawberry_protected = true]`
    ↳ > **Martin Works:** "Thank you. We'll use the time well."
    ↳ > **Helena Kaval:** "Then use it to hire, Mr Works. Five years of tariff should buy the country some engineers in return."
-2. **"No tariff. A research partnership with the universities instead."** `[show if: flag.initiative.higher_ed || flag.initiative.ballistics_institute]` `[works loyalty +1]` `[kaval loyalty +2]` `[approval +1 @ tekoku]` `[flag: strawberry_research = true]`
+2. **"No tariff. A research partnership with the universities instead."** `[show if: flag.initiative.higher_ed || flag.initiative.ballistics_institute]` `[works loyalty +1]` `[kaval loyalty +2]` `[approval_rv +1 @ tekoku]` `[flag: strawberry_research = true]`
    ↳ > **Martin Works:** "It's slower. It may also be better. I'll send my people to Minister Kaval."
 3. **"The market stays open. Strawberry will have to compete."** `[-1 ECON]` `[federation relation +1]` `[zharan relation +1]` `[works loyalty -3]` `[approval -2 @ tekoku]` `[flag: strawberry_open = true]`
    ↳ > **Martin Works:** "Then the Arennian and Zharani brands will have this market in three years, and I'll start planning for a smaller company."

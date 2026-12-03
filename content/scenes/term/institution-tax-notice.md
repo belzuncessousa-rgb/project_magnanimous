@@ -60,7 +60,7 @@ A clerk at the revenue office has put two sample forms on the counter. She helps
 
 > **Alexander Fontes:** "Mognagna and Ibira live on those payrolls more than the other states. The unions will say so before I finish this sentence."
 
-1. **"Cut procurement and payroll. A smaller state for the rest of the term."** `[flag: lean_state = true]` `[-1 ECON]` `[-1 STRUCT]` `[unions opinion -2]` `[business opinion +1]` `[col -1 @ mognagna, ibira]` `[approval -2 @ mognagna, ibira]` `→ sale`
+1. **"Cut procurement and payroll. A smaller state for the rest of the term."** `[flag: lean_state = true]` `[-1 ECON]` `[-1 STRUCT]` `[unions opinion_rv -2]` `[business opinion_rv +1]` `[health -4 @ mognagna, ibira]` `[approval_rv -2 @ mognagna, ibira]` `→ sale`
    ↳ > **Alexander Fontes:** "I'll send the instruction to every department today. It applies from this turn."
 2. **"Leave the state as it is. We carry the gap."** `[flag: lean_state = false]` `→ sale`
    ↳ > **Alexander Fontes:** "Then the gap comes out of the balance. When the balance is gone it goes on the overdue list."
@@ -106,7 +106,7 @@ Lucia Brandt is in the Minister's office with a ledger of her own. Livia has com
 
 1. **"They'll invest when the customers are there. The schedule stands and so do I."** `[flag: confidence_ignored = true]`
    ↳ > **Lucia Brandt:** "Then I'll tell them the President is confident. They will ask me what I am."
-2. **"A five-year rule: no new taxes on investment. In writing."** `[flag: business_pact = true]` `[business opinion +3]` `[cp opinion +1]` `[cv opinion -1]` `[-1 ECON]`
+2. **"A five-year rule: no new taxes on investment. In writing."** `[flag: business_pact = true]` `[business opinion_rv +3]` `[cp opinion_rv +1]` `[cv opinion_rv -1]` `[-1 ECON]`
    ↳ > **Lucia Brandt:** "In writing. Then some of these orders go back in the book this month."
    ↳ > **Alexander Fontes:** "I'll draft it. I'd like it noted that I was asked."
 3. **"Where they won't invest, the development bank will lend."** `[show if: !flag.bank_sold]` `[cost: 15 FC]` `[flag: public_credit = true]` `[business opinion -1]` `[cv opinion +1]` `[unions opinion +1]` `[+1 ECON]`

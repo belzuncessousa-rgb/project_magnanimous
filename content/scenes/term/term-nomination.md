@@ -377,11 +377,11 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
 
 > `[if: !flag.record.vanguard && flag.voss_resigned]` **Livia Harvan:** "Defense has had an acting minister since Aldric Voss left. Intelligence is Darian Kesht's, and it is the one chair the National Front holds."
 
-1. **"Both chairs. Write them into the filing."** `[show if: flag.record.vanguard]` `[flag: cv_terms = ministries]` `[cv opinion +1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ security`
+1. **"Both chairs. Write them into the filing."** `[show if: flag.record.vanguard]` `[flag: cv_terms = ministries]` `[cv opinion_rv +1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ security`
    ↳ > **Ziara Keln:** "Then it is written. My members have waited a long time to read that page."
 2. **"Justice, Interior and Labour. Defense stays where it is."** `[show if: flag.record.vanguard]` `[flag: cv_terms = labour]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ list`
    ↳ > **Ziara Keln:** "One chair, and the one that matters to the people who work. I will take it to them as it is."
-3. **"All three chairs. Write them into the filing."** `[show if: !flag.record.vanguard]` `[flag: cv_terms = all]` `[flag: cv_security = both]` `[cv opinion +1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `[if: !flag.nominee.cv_defense]` `[flag: nominee.cv_defense = accepted]` `[if: !flag.nominee.cv_intelligence]` `[flag: nominee.cv_intelligence = accepted]` `→ list`
+3. **"All three chairs. Write them into the filing."** `[show if: !flag.record.vanguard]` `[flag: cv_terms = all]` `[flag: cv_security = both]` `[cv opinion_rv +1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `[if: !flag.nominee.cv_defense]` `[flag: nominee.cv_defense = accepted]` `[if: !flag.nominee.cv_intelligence]` `[flag: nominee.cv_intelligence = accepted]` `→ list`
    ↳ > **Ziara Keln:** "Then it is written, all of it. My conference will be surprised. I will let it be."
 4. **"Two of the three. Justice, Interior and Labour, and one security chair."** `[show if: !flag.record.vanguard]` `[flag: cv_terms = ministries]` `[cv opinion -1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ security`
    ↳ > **Ziara Keln:** "Two. My conference asked for three and will count the difference. I will sign, and I will tell them who subtracted."

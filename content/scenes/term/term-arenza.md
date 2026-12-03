@@ -30,7 +30,7 @@ turn: 3
 
 1. **"Leave the draft unsigned."** `[flag: arenza_terms = held]`
    ↳ > **Tomás Arguedas:** "Then our commission begins with Vassel. There will be a chair for Kunasai. I cannot say for how long."
-2. **"Sign the shared operating arrangements."** `[show if: flag.arenza_scope != 'trade']` `[flag: arenza_terms = signed]` `[flag: arenza_cattle_quota = true]` `[arenza relation +3]` `[approval -1 @ tapira]` `[cp opinion -1]`
+2. **"Sign the shared operating arrangements."** `[show if: flag.arenza_scope != 'trade']` `[flag: arenza_terms = signed]` `[flag: arenza_cattle_quota = true]` `[arenza relation +3]` `[approval_rv -1 @ tapira]` `[cp opinion_rv -1]`
    ↳ > **Tomás Arguedas:** "I’ll send the start notice to both offices."
 3. **"Sign the customs article only. No quota, no charter."** `[flag: arenza_terms = narrow]` `[arenza relation +1]`
    ↳ > **Tomás Arguedas:** "One article. Our customs officers will share a shed and nothing else. It is a beginning; I will call it that at home."

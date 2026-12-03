@@ -94,7 +94,7 @@ He moves the thin folder to your side of the desk.
 
 > **Alexander Fontes:** "It is the cheapest money in the folder. The Fund's conditions end with the Fund's share. I would want the lease terms read by someone who is not grateful."
 
-1. **"Sign with Zharan."** `[flag: debt_second = zharan]` `[zharan relation +2]` `[federation relation -3]` `[nf opinion -1]` `[fontes loyalty -1]` `[-1 IDEN]` `→ close`
+1. **"Sign with Zharan."** `[flag: debt_second = zharan]` `[zharan relation +2]` `[federation relation -3]` `[nf opinion_rv -1]` `[fontes loyalty -1]` `[-1 IDEN]` `→ close`
    ↳ > **Celeste Aroun:** "I'll tell Sadrah today and Pryce tomorrow. He will ask why he heard second."
 2. **"Not this one."** `→ ways`
 
@@ -108,7 +108,7 @@ He moves the thin folder to your side of the desk.
 
 > **Alexander Fontes:** "Three tenths of the balance, at two thirds of what the Fund charges. The Fund's conditions go with the share it replaces."
 
-1. **"Sign with the Federation."** `[flag: debt_second = federation]` `[flag: zharan_financing_closed = true]` `[federation relation +2]` `[zharan relation -3]` `[nf opinion -1]` `[-1 IDEN]` `→ close` `[if: !flag.security_coop.federation]` `[flag: security_coop.federation = limited]`
+1. **"Sign with the Federation."** `[flag: debt_second = federation]` `[flag: zharan_financing_closed = true]` `[federation relation +2]` `[zharan relation -3]` `[nf opinion_rv -1]` `[-1 IDEN]` `→ close` `[if: !flag.security_coop.federation]` `[flag: security_coop.federation = limited]`
    ↳ > **Celeste Aroun:** "I'll tell Pryce. Sadrah will ask for a meeting and I'll have nothing to give him."
 2. **"Not this one."** `→ ways`
 

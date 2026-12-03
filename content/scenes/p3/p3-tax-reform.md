@@ -67,7 +67,7 @@ It is September. The first year's accounts are almost closed. Fontes asks for a 
 
 ## applied
 
-1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +2%]` `[approval -2 @ tekoku, ibicui]` `[approval +2 @ mognagna, ibira]` `[flag: tax_reformed = 1]` `→ close`
+1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +2%]` `[approval_rv -2 @ tekoku, ibicui]` `[approval_rv +2 @ mognagna, ibira]` `[flag: tax_reformed = 1]` `→ close`
    ↳ > **Alexander Fontes:** "It will take a year to collect properly. After that, we'll have room we haven't had since the loan."
 2. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 2]` `[tax domestic -2%]` `[tax trade -1%]` `[federation relation +1]` `[flag: tax_reformed = 2]` `→ close`
    ↳ > **Alexander Fontes:** "Revenue will fall before it rises. I'll need you to hold the budget steady."

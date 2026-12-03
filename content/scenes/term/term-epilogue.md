@@ -479,6 +479,10 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.economy_outcome == 'contraction']` The country produces less than it did.
 
+`[if: flag.record.education == 'rose']` More children finish school than four years ago, and more of them stay to study further.
+
+`[if: flag.record.education == 'fell']` The schools are worse than you found them. Fewer teachers, shorter years.
+
 `[if: flag.record.debt == 'less']` The balance is less than you found.
 
 `[if: flag.record.debt == 'more']` The balance is more than you found.

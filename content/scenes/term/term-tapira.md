@@ -29,9 +29,9 @@ A man is standing in the doorway with his hat in his hands and a folded list. Th
 
 > **Crew foreman:** "Two hundred and ten cutters, Madam President. The last harvest was weighed in March. Nobody has been paid for it. If money comes to this hall, it stops in this hall."
 
-1. **"Support the costed planting measure."** `[show if: !flag.tapira_trial_recorded]` `[cost: 9 FC]` `[flag: planting_order = true]` `[stability +2 @ tapira]`
+1. **"Support the costed planting measure."** `[show if: !flag.tapira_trial_recorded]` `[cost: 9 FC]` `[flag: planting_order = true]` `[stability_rv +2 @ tapira]`
    ↳ > **Grower:** "I’ll send the office the farms we can confirm."
-2. **"Support the costed planting measure."** `[show if: flag.tapira_trial_recorded]` `[cost: 5 FC]` `[flag: planting_order = true]` `[stability +2 @ tapira]`
+2. **"Support the costed planting measure."** `[show if: flag.tapira_trial_recorded]` `[cost: 5 FC]` `[flag: planting_order = true]` `[stability_rv +2 @ tapira]`
    ↳ > **Grower:** "I’ll send the office the farms we can confirm. The trial seed goes to those first."
 3. **"The Treasury carries the association's season."** `[cost: 15 FC]` `[flag: tapira_bailout = plain]` `[cp opinion +2]` `[business opinion +1]` `[stability +1 @ tapira]` `[approval +2 @ tapira]` `[landless opinion -1]`
    ↳ > **Vando Trembolo:** "The association will say so in public. I will say so in the Senate."

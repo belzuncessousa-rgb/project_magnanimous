@@ -35,7 +35,7 @@ Tarev closed the river crossings at dawn, after a shooting at the Santa Fé land
 
 > **Celeste Aroun:** "Envoy Sadrah telephoned within the hour. Zharan offers its good offices. Tarev listens to Zharan."
 
-1. **"We hold our line. The crossings are theirs to reopen."** `[flag: tarev_outcome = held]` `[stability -2 @ ibira]` `[approval -2 @ ibira]` `[cartels capacity -2]` `[nf opinion +1]`
+1. **"We hold our line. The crossings are theirs to reopen."** `[flag: tarev_outcome = held]` `[stability_rv -2 @ ibira]` `[approval_rv -2 @ ibira]` `[cartels capacity -2]` `[nf opinion +1]`
    ↳ > **Aldric Voss:** "Then it lasts some weeks. The posts will hold. The traders will remember who made them wait."
 2. **"Accept Zharan's good offices."** `[flag: tarev_outcome = zharan]` `[-1 IDEN]` `[zharan relation +1]` `[federation relation -1]` `[approval +1 @ ibira]`
    ↳ > **Celeste Aroun:** "The crossings will open within the week. Sadrah will not send an invoice. He will remember that he did not."

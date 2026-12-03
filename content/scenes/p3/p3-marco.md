@@ -61,13 +61,13 @@ A woman in a grey coat is standing beside the door, away from the queue. Sena in
 
 ## decide
 
-1. **"Temporary housing, a bus service and a clinic on the slopes, starting this month."** `[cost: 20 FC]` `[col +2 @ ibicui]` `[unions opinion +2]` `[marco loyalty +1]` `[fontes loyalty -1]` `[cp opinion -1]` `[flag: strike_palliatives = housing]`
+1. **"Temporary housing, a bus service and a clinic on the slopes, starting this month."** `[cost: 20 FC]` `[health +4 @ ibicui]` `[household +4 @ ibicui]` `[unions opinion +2]` `[marco loyalty +1]` `[fontes loyalty -1]` `[cp opinion -1]` `[flag: strike_palliatives = housing]`
    ↳ > **Dorival Sena:** "That buys time. Maybe a lot of it."
 2. **"Free meals through community kitchens like this one, paid by the state."** `[cost: 10 FC]` `[marco loyalty +2]` `[unions opinion +1]` `[cp opinion -1]` `[flag: strike_palliatives = meals]`
    ↳ > **Marco Prestes:** "That's a start. It's not a pipe."
 3. **"I'll ask Renata to open wage talks for the port immediately."** `[cost: 1 PT]` `[salgado loyalty +1]` `[unions opinion +1]` `[business opinion -1]` `[flag: port_talks = true]`
    ↳ > **Dorival Sena:** "Talks help if they finish."
-4. **"Let the operators pay. The floor and the bus, for five more years of the concession."** `[unions opinion -1]` `[business opinion +2]` `[cp opinion +1]` `[marco loyalty -1]` `[-1 ECON]` `[flag: port_settlement = wage_floor]` `[flag: port_concession_extension = true]`
+4. **"Let the operators pay. The floor and the bus, for five more years of the concession."** `[unions opinion_rv -1]` `[business opinion_rv +2]` `[cp opinion_rv +1]` `[marco loyalty -1]` `[-1 ECON]` `[flag: port_settlement = wage_floor]` `[flag: port_concession_extension = true]`
    ↳ > **Lucia Brandt:** "The first payment goes out with this month's wages. My lawyers will send the extension to Minister Marne."
    ↳ > **Marco Prestes:** "A floor paid by the people who own the cranes. They'll take it. They won't thank anyone for it."
 5. **"The government can't buy every strike off. I'll do what's in the budget."** `[marco loyalty -1]` `[unions opinion -1]` `[fontes loyalty +1]` `[cp opinion +1]` `[business opinion +1]` `[-1 WELF]` `[flag: marco_stance = refused]` `[flag: path_harden += 1]`

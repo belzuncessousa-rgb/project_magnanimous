@@ -50,7 +50,7 @@ Livia has gathered Salgado, Mertens, Voss and Dorival Sena in the Blue Room.
 ## decide
 
 1. **"An emergency package. Take it to the Senate today."** `→ vote`
-2. **"I'll decree what the Treasury can pay for. The Senate can debate it later."** `[cost: 30 FC]` `[col +2 @ ibicui]` `[unions opinion +2]` `[cp opinion -2]` `[+1 STRUCT]` `[flag: strike_outcome = 2]` `→ marco`
+2. **"I'll decree what the Treasury can pay for. The Senate can debate it later."** `[cost: 30 FC]` `[household +8 @ ibicui]` `[unions opinion +2]` `[cp opinion -2]` `[+1 STRUCT]` `[flag: strike_outcome = 2]` `→ marco`
    ↳ > **Renata Salgado:** "It's legal, for ninety days. After that it needs the Senate."
 3. **"Reopen the port. Police first, the army if necessary."** `[flag: strike_force_used = true]` `[flag: marco_arrested = true]` `[flag: strike_outcome = 3]` `[stability +5 @ ibicui]` `[approval -6 @ ibicui]` `[approval +2 @ tekoku, tapira]` `[unions opinion -4]` `[cv opinion -4]` `[marco loyalty -4]` `[+2 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 2]` `→ force`
 4. **"I'm going to the port to talk to them myself."** `[once]` `[cost: 2 PT]` `[marco loyalty +1]` `[unions opinion +1]` `[flag: lara_at_gates = true]` `→ gates`
@@ -73,9 +73,9 @@ You speak for twenty minutes, without a microphone, to the people nearest you. T
 
 ## vote-result | The Result
 
-1. **The package passes** `[show if: flag.vote.strike_package == 'passed']` `[col +3 @ ibicui]` `[unions opinion +3]` `[cv opinion +2]` `[approval +3 @ ibicui]` `[flag: strike_outcome = 1]` `→ marco`
+1. **The package passes** `[show if: flag.vote.strike_package == 'passed']` `[household +12 @ ibicui]` `[unions opinion_rv +3]` `[cv opinion_rv +2]` `[approval_rv +3 @ ibicui]` `[flag: strike_outcome = 1]` `→ marco`
    ↳ > **Caio Mertens:** "It passed. By a hair, but it passed."
-2. **It passes, reduced** `[show if: flag.vote.strike_package == 'watered']` `[col +1 @ ibicui]` `[unions opinion +1]` `[flag: strike_outcome = 1]` `→ marco`
+2. **It passes, reduced** `[show if: flag.vote.strike_package == 'watered']` `[household +4 @ ibicui]` `[unions opinion +1]` `[flag: strike_outcome = 1]` `→ marco`
    ↳ > **Caio Mertens:** "They cut the wage supplement. Housing and buses survived."
 3. **It fails** `[show if: flag.vote.strike_package != 'passed' && flag.vote.strike_package != 'watered']` `[unions opinion -2]` `[approval -3 @ ibicui]` `[flag: strike_outcome = 4]` `→ unresolved`
    ↳ > **Caio Mertens:** "It failed. The strikers will hear it on the radio before you can tell them."

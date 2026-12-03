@@ -76,7 +76,7 @@ turn: 2
 
 1. **"A voluntary hour, outside class time. The schools lend the room and nothing else."** `[show if: flag.faith_concession == 'curriculum']` `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `[fff opinion -1]`
    ↳ > **Helena Kaval:** "I can accept that. I will stay."
-2. **"You're right. I withdraw it. I'll tell them myself."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +2]` `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` `[-1 IDEN]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]`
+2. **"You're right. I withdraw it. I'll tell them myself."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +2]` `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` `[-1 IDEN]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion_rv -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion_rv -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]`
    ↳ > **Helena Kaval:** "Thank you. They will say you broke your word."
 3. **"It stays as agreed."** `[flag: curriculum_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion +1]` `[if: flag.faith_concession != 'curriculum']` `[+1 IDEN]` `[if: flag.faith_concession == 'curriculum']` `[+1 RELIG]` `[fff opinion +1]`
    ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the hour is worth a ministry."
@@ -95,7 +95,7 @@ turn: 2
 
 > **Helena Kaval:** "There is a second paper. Senator Daur's office has sent me the chapters of the history syllabus it wants removed. A room after four o'clock is one thing. This is the classroom. Withdraw it, or accept my resignation."
 
-1. **"Withdraw the syllabus. I'll tell Senator Daur myself."** `[flag: syllabus_answer = withdrawn]` `[kaval loyalty +2]` `[-1 IDEN]` `[nf opinion -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]`
+1. **"Withdraw the syllabus. I'll tell Senator Daur myself."** `[flag: syllabus_answer = withdrawn]` `[kaval loyalty +2]` `[-1 IDEN]` `[nf opinion_rv -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]`
    ↳ > **Helena Kaval:** "Thank you. He will say you broke your word. The children will read the whole book."
 2. **"The syllabus stays as agreed with the Front."** `[flag: syllabus_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[nf opinion +1]` `[+1 IDEN]`
    ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the chapters are worth a ministry."

@@ -42,11 +42,11 @@ Martin Works has asked for the meeting himself. He has no slides. Helena Kaval s
 
 > **Martin Works:** "I haven't signed. I'd like a reason not to that I can show my board."
 
-1. **"I won't bid against a foreign treasury, Martin. Go with my good wishes."** `[flag: strawberry_status = relocated]` `[works loyalty -1]` `[approval -3 @ tekoku]` `[nf opinion +1]` `→ after-move`
+1. **"I won't bid against a foreign treasury, Martin. Go with my good wishes."** `[flag: strawberry_status = relocated]` `[works loyalty -1]` `[approval_rv -3 @ tekoku]` `[nf opinion +1]` `→ after-move`
    ↳ > **Martin Works:** "That's an honest answer. The factory will keep its workers. The country will buy back what they used to invent."
-2. **"A smaller package: research posts at the university, paid for by the Treasury, if the office stays."** `[cost: 4 FC]` `[flag: strawberry_status = shrunk]` `[kaval loyalty +1]` `[approval -1 @ tekoku]` `→ after-move`
+2. **"A smaller package: research posts at the university, paid for by the Treasury, if the office stays."** `[cost: 4 FC]` `[flag: strawberry_status = shrunk]` `[kaval loyalty +1]` `[approval_rv -1 @ tekoku]` `→ after-move`
    ↳ > **Martin Works:** "Half of them will go anyway. Half will stay for that. I can take half to my board."
-3. **"Match it. A building, the tax holiday, and the places at the university."** `[cost: 10 FC]` `[flag: strawberry_status = retained]` `[+1 ECON]` `[works loyalty +2]` `[kaval loyalty +1]` `[approval +2 @ tekoku]` `[fontes loyalty -1]` `→ after-move`
+3. **"Match it. A building, the tax holiday, and the places at the university."** `[cost: 10 FC]` `[flag: strawberry_status = retained]` `[+1 ECON]` `[works loyalty +2]` `[kaval loyalty +1]` `[approval_rv +2 @ tekoku]` `[fontes loyalty -1]` `→ after-move`
    ↳ > **Martin Works:** "The money and a lease. Then I tell them no on Friday, and I owe you a product with this country's name on it."
 
 ## after-move

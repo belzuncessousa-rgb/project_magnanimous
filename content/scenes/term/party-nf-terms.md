@@ -46,11 +46,11 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
 1. **"Leave the page with Caio. You'll have my answer before the conventions."** `→ END`
    ↳ > **Henrick Daur:** "The page is offered once, Madam President. After the conventions my benches answer to Edvar and not to me."
    ↳ > **Caio Mertens:** "He means it. There is no second sitting for this list."
-2. **"The port, and the survey of the second channel."** `[cost: 12 FC]` `[flag: nf_pact = tekoku]` `[flag: nf_course += 1]` `[+1 IDEN]` `[nf opinion +2]` `[approval +3 @ tekoku]` `[cp opinion -1]` `→ pact`
+2. **"The port, and the survey of the second channel."** `[cost: 12 FC]` `[flag: nf_pact = tekoku]` `[flag: nf_course += 1]` `[+1 IDEN]` `[nf opinion_rv +2]` `[approval_rv +3 @ tekoku]` `[cp opinion_rv -1]` `→ pact`
    ↳ > **Caio Mertens:** "12.0 from the Treasury, outside the case Fontes just closed. He will telephone you. Let him."
-3. **"Defense, and the Guard restored."** `[show if: flag.jaguars_defunded && !flag.jaguars_restored]` `[cost: 6 FC]` `[flag: nf_pact = defense]` `[flag: jaguars_restored = true]` `[+1 FORCE]` `[nf opinion +2]` `[armed_forces opinion +2]` `[approval +2 @ tekoku]` `[cv opinion -1]` `→ pact`
+3. **"Defense, and the Guard restored."** `[show if: flag.jaguars_defunded && !flag.jaguars_restored]` `[cost: 6 FC]` `[flag: nf_pact = defense]` `[flag: jaguars_restored = true]` `[+1 FORCE]` `[nf opinion_rv +2]` `[armed_forces opinion_rv +2]` `[approval_rv +2 @ tekoku]` `[cv opinion_rv -1]` `→ pact`
    ↳ > **Henrick Daur:** "6.0 and a decree. The halberds were in a museum store. I had somebody check."
-4. **"The syllabus. Your commission, my minister's signature."** `[show if: flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = accepted]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion +2]` `[approval +2 @ tekoku]` `[approval -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
+4. **"The syllabus. Your commission, my minister's signature."** `[show if: flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = accepted]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion_rv +2]` `[approval_rv +2 @ tekoku]` `[approval_rv -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
    ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. She should not learn it from his press office."
 5. **"No clause. The Front votes as it likes, and so do I."** `[flag: nf_channel = declined]` `[nf opinion -1]` `[if: flag.asked.nominee_nf_commission]` `[flag: nominee.nf_commission = refused]` `→ END`
    ↳ > **Henrick Daur:** "Then Edvar was right not to come. I will tell him you were courteous."
@@ -58,7 +58,7 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
    ↳ > **Henrick Daur:** "The name is on the back of the page. My party chose it and vouches for it."
    ↳ > **Henrick Daur:** "The chair decides which chapters the commission writes first, and signs the syllabus before your minister does."
    ↳ > **Caio Mertens:** "I have a reservation about that name. Hear it before you initial anything."
-7. **"The syllabus, and your commission. Under another chair."** `[show if: flag.asked.nominee_nf_commission && flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = other_name]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion +1]` `[approval +2 @ tekoku]` `[approval -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
+7. **"The syllabus, and your commission. Under another chair."** `[show if: flag.asked.nominee_nf_commission && flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = other_name]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion_rv +1]` `[approval_rv +2 @ tekoku]` `[approval_rv -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
    ↳ > **Henrick Daur:** "Edvar will be told that you struck out the name and signed the clause. He will decide which of the two he minds."
    ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. The chair is not the part she will mind."
 

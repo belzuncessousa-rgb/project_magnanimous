@@ -44,7 +44,7 @@ General Ernesto Cazal stands when you come in. He is in service dress, without d
 
 1. **"I've heard you, General. Leave it with me."** `[flag: barracks_warned = true]` `→ end`
    ↳ > **Ernesto Cazal:** "Then I will wait. I cannot promise that everyone will."
-2. **"You will have all three."** `[cost: 6 FC]` `[flag: barracks_warned = true]` `[flag: barracks_answer = conceded]` `[flag: files_guarantee = true]` `[+1 FORCE]` `[armed_forces opinion +2]` `[cv opinion -1]` `[media opinion -1]` `[flag: voice += 1]` `→ end`
+2. **"You will have all three."** `[cost: 6 FC]` `[flag: barracks_warned = true]` `[flag: barracks_answer = conceded]` `[flag: files_guarantee = true]` `[+1 FORCE]` `[armed_forces opinion_rv +2]` `[cv opinion_rv -1]` `[media opinion_rv -1]` `[flag: voice += 1]` `→ end`
    ↳ > **Ernesto Cazal:** "Thank you. The transfer to the ministry this month will be understood. The rest in writing, please."
    ↳ *It's only a letter. The reading room stays open. Nobody is tried who would have been tried anyway.*
 3. **"General, you retire at the end of the month. I'll name your successor."** `[show if: opinion.opp >= 0 || opinion.pm >= 2 || approval >= 45]` `[flag: barracks_warned = true]` `[flag: cazal_retired = true]` `[-1 FORCE]` `[+1 STRUCT]` `[voss loyalty -2]` `[cazal loyalty -5]` `→ end`

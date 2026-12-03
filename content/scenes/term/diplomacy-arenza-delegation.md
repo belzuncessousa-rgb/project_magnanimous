@@ -48,7 +48,7 @@ Aroun asks whether you will take a call from the new President of Arenza. It has
 
 1. **"Keep the commission. The charter can wait for another year."** `[flag: arenza_freeze = kept]` `→ END`
    ↳ > **Celeste Aroun:** "Then we keep what we have."
-2. **"Widen the quota. Send the charter to your legislature."** `[cost: 1 EPI]` `[flag: arenza_freeze = bargained]` `[approval -1 @ tapira]` `[arenza relation +1]` `→ END`
+2. **"Widen the quota. Send the charter to your legislature."** `[cost: 1 EPI]` `[flag: arenza_freeze = bargained]` `[approval_rv -1 @ tapira]` `[arenza relation +1]` `→ END`
    ↳ > **Inés Leiva:** "I will send it. I do not promise how they vote."
 3. **"Then we'll build with Vassel, the two of us."** `[show if: flag.strait_port_terms == 'capacity_requested']` `[flag: arenza_freeze = kept]` `[flag: vassel_port_instruction = separate_agreement]` `→ END`
    ↳ > **Celeste Aroun:** "Vassel will sign with us alone."

@@ -21,7 +21,7 @@ Renata puts the signed union and employer copies on the table. The compact cover
 
 > **Employer delegate:** "Our members signed. Smaller contractors still want another period to change their payroll. We can keep meeting while they do that."
 
-1. **"Register the compact for the next payroll."** `[flag: labor_compact = true]` `[+1 WELF]` `[cv opinion +1]` `[cp opinion -1]` `[business opinion -1]`
+1. **"Register the compact for the next payroll."** `[flag: labor_compact = true]` `[+1 WELF]` `[cv opinion_rv +1]` `[cp opinion_rv -1]` `[business opinion_rv -1]`
    ↳ Renata sends the effective date and the contractors' list to the inspectorate. Both sides get the registered copy.
 2. **"Keep the existing rules while employers prepare."** `[flag: labor_compact_status = deferred]`
    ↳ Both sides take a copy of the unsigned registration sheet. The inspectorate keeps its current instructions.

@@ -101,7 +101,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 1. **"Leave the papers with Minister Kaval."**
    ↳ > **Lionel Pryce:** "With pleasure. She was my next visit."
-2. **"We'll sign the package."** `[flag: tech_partner = federation]` `[federation relation +2]` `[zharan relation -1]` `[col +1 @ all]` `[-1 IDEN]`
+2. **"We'll sign the package."** `[flag: tech_partner = federation]` `[federation relation +2]` `[zharan relation -1]` `[nation technology +1]` `[household +2 @ all]` `[-1 IDEN]`
    ↳ > **Lionel Pryce:** "Then your children will learn on our screens. I mean that kindly."
 3. **"Kunasai will learn to build its own."** `[kaval loyalty +1]` `[+1 IDEN]`
    ↳ > **Celeste Aroun:** "Then Helena will need a budget that says so."

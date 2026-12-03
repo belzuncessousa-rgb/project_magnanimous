@@ -31,7 +31,7 @@ Mertens comes to see you with Livia.
 
 1. **"Give her the new vote, and the government supports her this time."** `[flag: impasse_outcome = 1]` `[flag: reform_second_vote = true]` `[approval +4 @ ibicui]` `[approval -4 @ mognagna, ibira]` `[opp opinion -2]` `[lessa loyalty +3]` `[pm opinion -1]`
    ↳ > **Caio Mertens:** "I'll have the sponsors refile their motion at the next sitting. I'll count the votes again. Odel has already asked to see the date."
-2. **"Offer a constitutional commission to study representation for a year."** `[cost: 2 IPI]` `[flag: impasse_outcome = 2]` `[lessa loyalty +1]` `[stability +2 @ ibicui]`
+2. **"Offer a constitutional commission to study representation for a year."** `[cost: 2 IPI]` `[flag: impasse_outcome = 2]` `[lessa loyalty +1]` `[stability_rv +2 @ ibicui]`
    ↳ > **Livia Harvan:** "She'll accept, because it's a victory she can announce. She'll also know it's a delay."
 3. **"Wait them out. The public will tire of a closed Congress before we do."** `[flag: impasse_outcome = 3]` `[stability -4 @ ibicui]` `[approval -3 @ ibicui]` `[flag: path_harden += 1]`
    ↳ > **Caio Mertens:** "Possibly. Possibly the public will blame whoever is president."
@@ -49,7 +49,7 @@ Mertens comes to see you with Livia.
 
 > **Livia Harvan:** "Governor Porper says the poor states will 'never accept being silenced'. There were demonstrations in Sugar Bay."
 
-1. **"Compensate the poorer states: a regional development fund, written into law."** `[cost: 20 FC]` `[flag: impasse_outcome = 5]` `[approval +4 @ mognagna, ibira]` `[pm opinion +2]` `[porper loyalty +2]`
+1. **"Compensate the poorer states: a regional development fund, written into law."** `[cost: 20 FC]` `[flag: impasse_outcome = 5]` `[approval_rv +4 @ mognagna, ibira]` `[pm opinion_rv +2]` `[porper loyalty +2]`
    ↳ > **Caio Mertens:** "That will bring most of your senators back. Avros will claim the credit."
 2. **"Talk to Avros directly. Whatever he wants."** `[flag: impasse_outcome = 6]` `[avros loyalty +2]` `[pm opinion +2]` `[flag: corruption += 1]` `[flag: shielded_avros = true]` `[flag: voice += 1]`
    ↳ > **Livia Harvan:** "What he wants is for Renata's department to slow down. You should know that before you call him."
@@ -69,7 +69,7 @@ Mertens comes to see you with Livia.
 
 > **Livia Harvan:** "Tapira and Ibira go from twenty seats to eleven each. Trembolo says the farms feed a country that has just voted to stop listening to them. Governor Gaciarez has sent the same message from Ibira in fewer words."
 
-1. **"Compensate the two states: a regional development fund, written into law."** `[cost: 20 FC]` `[flag: impasse_outcome = 5]` `[approval +4 @ tapira, ibira]` `[cp opinion +1]` `[pm opinion +1]`
+1. **"Compensate the two states: a regional development fund, written into law."** `[cost: 20 FC]` `[flag: impasse_outcome = 5]` `[approval_rv +4 @ tapira, ibira]` `[cp opinion_rv +1]` `[pm opinion_rv +1]`
    ↳ > **Caio Mertens:** "That will bring Ibira back. Trembolo will take the money and say it was owed."
 2. **"Ask Trembolo what Tapira wants in exchange."** `[cost: 2 IPI]` `[flag: impasse_outcome = 8]` `[cp opinion +2]`
    ↳ > **Livia Harvan:** "He will ask for the agriculture schedule and a hearing on what the states keep. He will ask in writing."

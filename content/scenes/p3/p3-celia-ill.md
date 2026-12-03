@@ -175,7 +175,7 @@ A man in a grey jacket waits at the door of the ward until Celia waves him in. H
    ↳ > **Pastor Ezequiel:** "Of course. The door is open either way."
 2. **"I'll come. Put me at the back, beside her."** `[if: !flag.promised_tabernacle_visit]` `[+1 RELIG]` `[fff opinion +1]` `[if: true]` `[flag: promised_tabernacle_visit = true]` `[flag: tabernacle_invited = true]` `[celia loyalty +1]`
    ↳ > **Celia Vento:** "At the back. She will last ten minutes at the back before someone brings her forward."
-3. **"A president does not attend one church's services, Pastor. I hope you understand."** `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_visit_status = 3]` `[celia loyalty -1]` `[fff opinion -1]` `[-1 RELIG]`
+3. **"A president does not attend one church's services, Pastor. I hope you understand."** `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_visit_status = 3]` `[celia loyalty -1]` `[fff opinion_rv -1]` `[-1 RELIG]`
    ↳ > **Pastor Ezequiel:** "I understand the sentence. I will tell them you asked after their prayers."
    ↳ Celia looks at the television.
 

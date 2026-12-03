@@ -35,7 +35,7 @@ turn: 3
 4. **"Sign the survey road and the landing."** `[show if: flag.taua_consulted]` `[flag: taua_award_scope = road]` `[approval +2 @ ibira]` `→ operator`
    ↳ > **Tobias Marne:** "It is a season slower. I'll plan the yard for the second order."
    ↳ > **Iracema Tuyú:** "I'll take the signed page back up the river myself."
-5. **"Sign the full yard."** `[show if: flag.taua_forced]` `[flag: taua_award_scope = full]` `[flag: ibira_consent_breach = true]` `[approval -3 @ ibira]` `→ operator`
+5. **"Sign the full yard."** `[show if: flag.taua_forced]` `[flag: taua_award_scope = full]` `[flag: ibira_consent_breach = true]` `[approval_rv -3 @ ibira]` `→ operator`
    ↳ > **Tobias Marne:** "The crews can start at the yard this month."
    ↳ Tuyú writes the date in a small notebook and leaves before the others.
 

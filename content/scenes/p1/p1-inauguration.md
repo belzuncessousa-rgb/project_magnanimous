@@ -20,7 +20,7 @@ scheduled: true
 
 As you hear the muffled roar of the crowd waiting outside, the reality of it hits you all at once. You have actually been elected president of Kunasai. The nation is waiting to see what kind of leader you will be — and standing here, you find you are wondering the very same thing. Your mind goes back to all those years in the NGOs and at the party rallies, the work of standing beside the people who needed the state the most and were the most thoroughly forgotten by it.
 
-1. **You are still in this for them** `[+1 WELF]` `[col +1 @ all]`
+1. **You are still in this for them** `[+1 WELF]` `[approval +2 @ all]`
    ↳ *The work toward a more equal country is yours for life, and you will do everything in your power to see it through.*
 2. **All that sweat and tears has finally paid off** `[approval +5 @ all]`
    ↳ *You won millions of faithful voters. Now you can focus on what really matters.*

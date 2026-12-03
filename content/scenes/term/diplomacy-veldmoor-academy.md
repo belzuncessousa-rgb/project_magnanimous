@@ -55,7 +55,7 @@ The Federal University of Tekoku has lent its council room. The envoy of the Vel
 
 1. **"We accept the places for our researchers."** `[flag: veldmoor_terms = places]` `[veldmoor relation +1]` `[kaval loyalty +1]`
    ↳ > **Helena Kaval:** "I'll have the list ready by the end of term. This time I know who to send."
-2. **"We accept the academy, with your publishing and environmental rules."** `[show if: !flag.veldmoor_withdrawn]` `[flag: veldmoor_terms = academy]` `[veldmoor relation +2]` `[education +1 @ tekoku]` `[approval +2 @ tekoku]` `[kaval loyalty +2]` `[-1 IDEN]` `[if: !flag.tech_partner]` `[flag: tech_partner = veldmoor]`
+2. **"We accept the academy, with your publishing and environmental rules."** `[show if: !flag.veldmoor_withdrawn]` `[flag: veldmoor_terms = academy]` `[veldmoor relation +2]` `[education +1 @ tekoku]` `[approval_rv +2 @ tekoku]` `[kaval loyalty +2]` `[-1 IDEN]` `[if: !flag.tech_partner]` `[flag: tech_partner = veldmoor]`
    ↳ > **Academy Envoy:** "Then the first researchers arrive with the dry season. The Academy does not announce things. You may."
    ↳ > **Helena Kaval:** "Tekoku has waited thirty years for a laboratory nobody in the capital could close."
 3. **"The council's doubt is fair. I will have that decision looked at again."** `[show if: flag.veldmoor_objection && !flag.veldmoor_withdrawn]` `[flag: veldmoor_terms = academy]` `[flag: veldmoor_condition = cartels]` `[if: flag.veldmoor_objection == 'files']` `[flag: veldmoor_condition = files]` `[if: flag.veldmoor_objection == 'taua']` `[flag: veldmoor_condition = taua]` `[if: true]` `[veldmoor relation +1]` `[education +1 @ tekoku]` `[kaval loyalty +1]` `[flag: path_hold += 1]` `[if: !flag.tech_partner]` `[flag: tech_partner = veldmoor]`

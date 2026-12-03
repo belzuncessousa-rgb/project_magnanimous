@@ -28,7 +28,7 @@ People continue talking while the last chairs are moved into place.
 
 1. **"I'll stay for the service."** `-> service`
 2. **"I can't stay today. I'll come another Sunday."** `[flag: tabernacle_visit_status = 1]` `-> reschedule`
-3. **"I've changed my mind. Please tell my mother I won't attend."** `[flag: tabernacle_visit_status = 3]` `[flag: promised_tabernacle_visit = false]` `[celia loyalty -1]` `[fff opinion -1]` `-> withdraw`
+3. **"I've changed my mind. Please tell my mother I won't attend."** `[flag: tabernacle_visit_status = 3]` `[flag: promised_tabernacle_visit = false]` `[celia loyalty -1]` `[fff opinion_rv -1]` `-> withdraw`
 
 ## service
 

@@ -58,11 +58,11 @@ Outside the open door there is a folding table on the pavement. Three people sit
 
 > **Registry clerk:** "With staff I can open all four counters and put a translator at one of them. Without staff I can correct the notices, and this hall will look the same next Tuesday."
 
-1. **"Keep the offices open for additional applications."** `[cost: 8 FC]` `[flag: tekoku_intake = true]` `[col +2 @ tekoku]`
+1. **"Keep the offices open for additional applications."** `[cost: 8 FC]` `[flag: tekoku_intake = true]` `[household +8 @ tekoku]`
    ↳ > **Registry clerk:** "I’ll print the new hours as soon as I have the staff."
    ↳ The old man puts the certificate back in the folder. He keeps his place in the queue.
 2. **"Use the current office and correct the notices."** `[flag: tekoku_intake = existing]`
    ↳ > **Man in the queue:** "Then I'll come back on Tuesday."
-3. **"Senator Daur, bring your table inside. Your volunteers fill in the forms and the clerk stamps them."** `[show if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` `[flag: tekoku_intake = front]` `[col +1 @ tekoku]` `[nf opinion +1]`
+3. **"Senator Daur, bring your table inside. Your volunteers fill in the forms and the clerk stamps them."** `[show if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` `[flag: tekoku_intake = front]` `[household +4 @ tekoku]` `[nf opinion +1]`
    ↳ > **Henrick Daur:** "Inside, under the Republic's arms. I'll have the card on the table turned round, so that it can be read from the queue."
    ↳ > **Registry clerk:** "I can stamp what is correct. I'd like it written down that they are not my staff."

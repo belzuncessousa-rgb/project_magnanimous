@@ -82,10 +82,10 @@ Archbishop Therecio is seated at the far end with his vicar and his own book. Th
 1. **Walk to the far end and sit beside the Archbishop first** `[once]` `[therecio loyalty +1]` `→ pulpit-decide`
    ↳ You take the chair beside the Archbishop. One camera turns to follow. Baal goes on smiling.
    ↳ > **Archbishop Therecio:** "You need not, Madam President. But thank you. The vicar will find you a cup."
-2. **"Pastor, I'll sign beside you. Your halls carry the meals."** `[flag: faith_table = tabernacle]` `[fff opinion +2]` `[baal loyalty +2]` `[communion opinion -2]` `[therecio loyalty -2]` `[+1 RELIG]` `[flag: campaign.mognagna += 1]` `→ close`
+2. **"Pastor, I'll sign beside you. Your halls carry the meals."** `[flag: faith_table = tabernacle]` `[fff opinion_rv +2]` `[baal loyalty +2]` `[communion opinion_rv -2]` `[therecio loyalty -2]` `[+1 RELIG]` `[flag: campaign.mognagna += 1]` `→ close`
    ↳ The Archbishop closes his book before the secretary reaches his page. His vicar carries it out.
    ↳ > **Suren Baal:** "On Wednesday night two million people will see that signature. Elom, keep the lamp on her."
-3. **"One book, open to any kitchen that feeds whoever comes. That is what I'll sign."** `[flag: faith_table = open]` `[communion opinion +1]` `[muul loyalty +1]` `[baal loyalty -1]` `→ close`
+3. **"One book, open to any kitchen that feeds whoever comes. That is what I'll sign."** `[flag: faith_table = open]` `[communion opinion_rv +1]` `[muul loyalty +1]` `[baal loyalty -1]` `→ close`
    ↳ > **Suren Baal:** "An open list. That is Kerner's phrase. Very well. In two years most of the list will be ours, and the Archbishop knows it."
    ↳ > **Archbishop Therecio:** "I do know it. I would still rather be on a list than under a door."
 4. **"I came to hear the count. I'll sign nothing today."** `[fff opinion -1]` `→ close`
@@ -212,7 +212,7 @@ Archbishop Therecio and Pastor Kerner Muul are already at the middle table with 
    ↳ > **Suren Baal:** "Nothing. I would rather owe the Archbishop a truck than owe a government."
 2. **Sign the count as a witness, under their names** `[flag: faith_table = witness]` `[therecio loyalty +1]` `[muul loyalty +1]` `→ close`
    ↳ The secretary rules a line under the two signatures and writes "witness" beside yours.
-3. **"Next dry season the state's trucks carry for both of you. Dara will put it in writing."** `[cost: 4 FC]` `[flag: faith_table = trucks]` `[communion opinion +1]` `[fff opinion +1]` `[approval +1 @ mognagna]` `[+1 WELF]` `→ close`
+3. **"Next dry season the state's trucks carry for both of you. Dara will put it in writing."** `[cost: 4 FC]` `[flag: faith_table = trucks]` `[communion opinion_rv +1]` `[fff opinion_rv +1]` `[approval_rv +1 @ mognagna]` `[+1 WELF]` `→ close`
    ↳ > **Kerner Muul:** "I'll believe the truck when I can read its plate. I hope to."
 4. **Leave them to finish the count** `→ close`
    ↳ They sit down again before you reach the door.

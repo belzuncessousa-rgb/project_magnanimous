@@ -80,7 +80,7 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 1. **"Send the specification to Minister Kaval."**
    ↳ > **Nima Sadrah:** "With pleasure."
-2. **"We'll take the package, and the depot."** `[cost: 6 FC]` `[flag: tech_partner = zharan]` `[zharan relation +2]` `[federation relation -1]` `[col +1 @ all]` `[-1 IDEN]`
+2. **"We'll take the package, and the depot."** `[cost: 6 FC]` `[flag: tech_partner = zharan]` `[zharan relation +2]` `[federation relation -1]` `[nation technology +1]` `[household +2 @ all]` `[-1 IDEN]`
    ↳ > **Nima Sadrah:** "The first shipment can be here before the school year."
 3. **"Kunasai will learn to build its own."** `[kaval loyalty +1]` `[+1 IDEN]`
    ↳ > **Nima Sadrah:** "An admirable ambition. We had it once. It took forty years."
@@ -115,7 +115,7 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 1. **"One berth, on commercial terms, open to every line that pays."** `[cost: 1 EPI]` `[flag: zharan_port = berth]` `[zharan relation +1]` `[aroun loyalty +1]`
    ↳ > **Nima Sadrah:** "A berth among others. It is less than I hoped and more than I feared. Thank you."
-2. **"Thirty years, the eastern terminal. Put the hiring clause on the first page."** `[gain: 25 FC]` `[flag: zharan_port = lease]` `[zharan relation +3]` `[federation relation -2]` `[unions opinion -1]` `[nf opinion -1]` `[-1 IDEN]` `[-1 ECON]`
+2. **"Thirty years, the eastern terminal. Put the hiring clause on the first page."** `[gain: 25 FC]` `[flag: zharan_port = lease]` `[zharan relation +3]` `[federation relation -2]` `[unions opinion_rv -1]` `[nf opinion_rv -1]` `[-1 IDEN]` `[-1 ECON]`
    ↳ > **Nima Sadrah:** "On the first page. Premier Kasrai will want to thank you himself."
    ↳ The delegate puts his cap back on and goes down the stairs without waiting for the lift.
 3. **"Katanaí is not for lease, and there is no berth to spare this year."** `[flag: zharan_port = refused]` `[zharan relation -2]` `[nf opinion +1]` `[+1 IDEN]`

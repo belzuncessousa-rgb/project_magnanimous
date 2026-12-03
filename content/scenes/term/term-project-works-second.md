@@ -111,9 +111,9 @@ Marne has moved the second project to the middle of the model table. A red pin s
 
 1. **"No post. Lock the yard and finish the lower lanes first."** `[flag: project_delayed_r2 = true]` `→ extra`
    ↳ > **Tobias Marne:** "The upper lanes wait, then. They are used to it."
-2. **"A police post at the bottom of the hill."** `[cost: 4 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = police]` `[+1 FORCE]` `[approval -1 @ ibicui]` `→ extra`
+2. **"A police post at the bottom of the hill."** `[cost: 4 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = police]` `[+1 FORCE]` `[approval_rv -1 @ ibicui]` `→ extra`
    ↳ > **Renata Salgado:** "Twelve officers, 4.0 for the year. They will stop the lorries. They will also stop everyone else, and I will hear about it."
-3. **"A post run by the residents' committee, paid by the works."** `[cost: 2 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = community]` `[approval +1 @ ibicui]` `[unions opinion +1]` `→ extra`
+3. **"A post run by the residents' committee, paid by the works."** `[cost: 2 FC]` `[flag: periphery_security = true]` `[flag: periphery_post = community]` `[approval_rv +1 @ ibicui]` `[unions opinion +1]` `→ extra`
    ↳ > **Tobias Marne:** "2.0, and Marco Prestes's volunteers on the gate. It is not in any manual. It may work."
 
 ## extra | The Other File

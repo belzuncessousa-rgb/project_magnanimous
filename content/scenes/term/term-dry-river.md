@@ -56,9 +56,9 @@ Upriver, two gold dredges are working the far bank. The clinic boat is moored be
 
 > **Mayor Jatobá:** "And the post has six men. I do not ask you for both. I have learned to ask for one."
 
-1. **"Fund the clinic boat: a mechanic, fuel, every week."** `[cost: 4 FC]` `[flag: ibira_river_service = funded]` `[approval +3 @ ibira]` `[col +1 @ ibira]` `[indigenous opinion +1]` `[+1 WELF]` `→ pier`
+1. **"Fund the clinic boat: a mechanic, fuel, every week."** `[cost: 4 FC]` `[flag: ibira_river_service = funded]` `[approval_rv +3 @ ibira]` `[health +4 @ ibira]` `[indigenous opinion +1]` `[+1 WELF]` `→ pier`
    ↳ > **Community health agent:** "Every week. I will write the days on the pier so people believe it."
-2. **"Reinforce the police post."** `[cost: 3 FC]` `[flag: ibira_river_service = policing]` `[cartels capacity -1]` `[stability +1 @ ibira]` `[indigenous opinion -1]` `[+1 FORCE]` `→ pier`
+2. **"Reinforce the police post."** `[cost: 3 FC]` `[flag: ibira_river_service = policing]` `[cartels capacity -1]` `[stability_rv +1 @ ibira]` `[indigenous opinion -1]` `[+1 FORCE]` `→ pier`
    ↳ > **Mayor Jatobá:** "Twelve men, then. I will find them beds. Tell them who pays them, and tell them often."
 3. **"It goes in the final allocation file, with my name on it."** `[flag: ibira_river_service = deferred]` `→ pier`
    ↳ > **Mayor Jatobá:** "A file. Good. I will ask your Treasury for its number."
@@ -77,7 +77,7 @@ Upriver, two gold dredges are working the far bank. The clinic boat is moored be
 
 > **Land officer:** "I can title the plots below the creek after a consultation. That takes a season and a surveyor. Or the federal police can move the camp off the road. Or it stays as it is, and I file nothing."
 
-1. **"Title the plots below the creek, after the Council is consulted."** `[cost: 8 FC]` `[flag: ibira_camp = titled]` `[landless opinion +2]` `[indigenous opinion +1]` `[col +1 @ ibira]` `[+1 WELF]` `[-1 STRUCT]` `→ pier`
+1. **"Title the plots below the creek, after the Council is consulted."** `[cost: 8 FC]` `[flag: ibira_camp = titled]` `[landless opinion +2]` `[indigenous opinion +1]` `[household +4 @ ibira]` `[+1 WELF]` `[-1 STRUCT]` `→ pier`
    ↳ > **Bento Arruda:** "A season is a long time in a tent. They will wait if there is a date on the paper."
 2. **"Move the camp off the road."** `[flag: ibira_camp = cleared]` `[stability +1 @ ibira]` `[landless opinion -2]` `[cv opinion -1]` `[+1 FORCE]` `→ pier`
    ↳ > **Bento Arruda:** "Then they go back to Tapira with nothing, and I tell them who decided."

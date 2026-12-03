@@ -31,9 +31,9 @@ Fontes comes in before the morning papers. He has one sheet, already creased.
 
 > **Alexander Fontes:** "Nobody will lend to us this year at any rate I would sign. I need to know what we tell them."
 
-1. **"We pay what is overdue first, and we cut until it is paid."** `[flag: debt_crisis_response = austerity]` `[flag: arrears_settlement = pay]` `[unions opinion -2]` `[pm opinion -1]` `[business opinion +1]` `[fontes loyalty +1]` `[-1 WELF]`
+1. **"We pay what is overdue first, and we cut until it is paid."** `[flag: debt_crisis_response = austerity]` `[flag: arrears_settlement = pay]` `[unions opinion_rv -2]` `[pm opinion_rv -1]` `[business opinion_rv +1]` `[fontes loyalty +1]` `[-1 WELF]`
    ↳ > **Alexander Fontes:** "Then every payment order waits behind the overdue list. The ministers will hear it from me today. They would rather hear it from you."
-2. **"Ask the Fund for a rescue, on its terms."** `[show if: !flag.no_more_fund && !flag.debt_default && !flag.debt_repudiated]` `[flag: debt_crisis_response = rescue]` `[flag: fund_conditions = true]` `[flag: fund_privatisation = true]` `[flag: arrears_settlement = pay]` `[federation relation +1]` `[unions opinion -2]` `[cv opinion -2]` `[nf opinion -1]` `[-1 ECON]` `[-1 IDEN]`
+2. **"Ask the Fund for a rescue, on its terms."** `[show if: !flag.no_more_fund && !flag.debt_default && !flag.debt_repudiated]` `[flag: debt_crisis_response = rescue]` `[flag: fund_conditions = true]` `[flag: fund_privatisation = true]` `[flag: arrears_settlement = pay]` `[federation relation +1]` `[unions opinion_rv -2]` `[cv opinion_rv -2]` `[nf opinion_rv -1]` `[-1 ECON]` `[-1 IDEN]`
    ↳ > **Alexander Fontes:** "They will lend once, against the whole list. The companies, the spending cap, a mission in this building every quarter. I will ask for the letter today."
 3. **"We cannot pay. Say so."** `[show if: !flag.debt_default]` `[flag: debt_crisis_response = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[flag: popularity.cp += 2]`
    ↳ > **Alexander Fontes:** "Then I draft the notice tonight. I will sign it. I will not tell you it is a plan."

@@ -84,7 +84,7 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 3. **"The reading room stays open. General Cazal can come and tell me what he objects to."** `[show if: flag.archive_military_registers_open]` `[flag: files_outcome = opened]` `[flag: barracks_answer = summoned]` `[-1 FORCE]` `[salgado loyalty +1]` `[cv opinion +1]` `→ opened`
 4. **"Truth without trials. The fates and the graves are opened; the officers' names stay sealed."** `[show if: !flag.voss_resigned && (loyalty.voss >= 1 || capacity.armed_forces >= 70)]` `[cost: 1 PT]` `[flag: files_outcome = compact]` `[salgado loyalty -2]` `[voss loyalty +1]` `[cv opinion -1]` `[approval +1 @ mognagna]` `→ compact`
 5. **"Darian, prepare the release."** `[show if: flag.informants == 2 && loyalty.kesht >= 2 && !flag.voss_resigned]` `[flag: files_outcome = curated]` `[flag: curated_release = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[kesht loyalty +1]` `[salgado loyalty -1]` `→ curated`
-6. **"The registers are sealed. Find out who gave the ledger to the Voice."** `[flag: files_outcome = sealed]` `[+1 FORCE]` `[voss loyalty +2]` `[salgado loyalty -2]` `[cv opinion -2]` `[media opinion -1]` `[approval -2 @ mognagna]` `[flag: path_harden += 1]` `→ sealed`
+6. **"The registers are sealed. Find out who gave the ledger to the Voice."** `[flag: files_outcome = sealed]` `[+1 FORCE]` `[voss loyalty +2]` `[salgado loyalty -2]` `[cv opinion -2]` `[media opinion -1]` `[approval_rv -2 @ mognagna]` `[flag: path_harden += 1]` `→ sealed`
 
 ## waiting
 

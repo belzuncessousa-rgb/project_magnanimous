@@ -26,7 +26,7 @@ turn: 1
 
 1. **"Use the independent shortlist."** `[flag: port_appointed = merit]` `[if: flag.asked.nominee_opp_port]` `[flag: nominee.opp_port = refused]` `→ staff`
    ↳ > **Livia Harvan:** "The board will file its assessment with the appointment notice."
-2. **"Appoint the qualified OPP nominee."** `[show if: flag.opp_price_1 == 1]` `[flag: port_appointed = opp]` `[flag: nominee.opp_port = accepted]` `[opp opinion +2]` `→ staff`
+2. **"Appoint the qualified OPP nominee."** `[show if: flag.opp_price_1 == 1]` `[flag: port_appointed = opp]` `[flag: nominee.opp_port = accepted]` `[opp opinion_rv +2]` `→ staff`
    ↳ > **Caio Mertens:** "I'll send Odel the appointment notice and ask what he can support when he sees the budget."
 3. **"Keep the acting director."** `[flag: port_appointed = acting]` `[if: flag.asked.nominee_opp_port]` `[flag: nominee.opp_port = refused]` `→ staff`
    ↳ > **Livia Harvan:** "The acting authority stays in place."

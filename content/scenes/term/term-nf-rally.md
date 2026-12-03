@@ -56,7 +56,7 @@ The telephone is Caio Mertens, from the Senate.
 
 1. **"Let it pass. A rally is a rally."** `[flag: nf_rally_response = passed]` `→ after`
    ↳ > **Darian Kesht:** "Then we drive back. They will say you came as far as the corner."
-2. **"I'll go up there and answer them. With a fund for Tekoku in my hand."** `[cost: 6 FC]` `[flag: nf_rally_response = answered]` `[flag: tekoku_fund = true]` `[approval +4 @ tekoku]` `[stability +1 @ tekoku]` `[nf opinion +1]` `[flag: nf_course += 1]` `[flag: popularity.nf -= 1]` `[-1 STRUCT]` `→ after`
+2. **"I'll go up there and answer them. With a fund for Tekoku in my hand."** `[cost: 6 FC]` `[flag: nf_rally_response = answered]` `[flag: tekoku_fund = true]` `[approval_rv +4 @ tekoku]` `[stability_rv +1 @ tekoku]` `[nf opinion +1]` `[flag: nf_course += 1]` `[flag: popularity.nf -= 1]` `[-1 STRUCT]` `→ after`
    ↳ The platform makes room. Solano gives you the microphone himself and stands one step behind you while you speak.
 3. **"I'll answer from the capital: this is a country of many origins."** `[flag: nf_rally_response = speech]` `[approval +2 @ ibicui, ibira]` `[approval -2 @ tekoku]` `[nf opinion -1]` `[flag: nf_course -= 1]` `[flag: popularity.nf += 1]` `[-1 IDEN]` `→ after`
    ↳ > **Caio Mertens:** "It is a good speech for four states. In the fifth they will hear that you did not come."

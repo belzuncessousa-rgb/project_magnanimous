@@ -193,9 +193,9 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > **Alexander Fontes:** "The Treasury pays part of it, in every ministry's wage bill. The employers pay the rest, and Lucia Brandt will be in this office within the week."
 
-1. **"Raise it now."** `[flag: minimum_wage = raised]` `[flag: coalition_offer.cv = accepted]` `[flag: ask.cv = justice]` `[flag: ask.cv.fallback = defense]` `[cv opinion +2]` `[business opinion -2]` `[unions opinion +1]` `[col +1 @ all]` `[+1 WELF]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
+1. **"Raise it now."** `[flag: minimum_wage = raised]` `[flag: coalition_offer.cv = accepted]` `[flag: ask.cv = justice]` `[flag: ask.cv.fallback = defense]` `[cv opinion_rv +2]` `[business opinion_rv -2]` `[unions opinion_rv +1]` `[household +4 @ all]` `[+1 WELF]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
    ↳ > **Ziara Keln:** "Then my conference will hear your name with some patience."
-2. **"Raise it in steps, tied to output."** `[flag: minimum_wage = indexed]` `[flag: coalition_offer.cv = accepted]` `[flag: ask.cv = justice]` `[flag: ask.cv.fallback = defense]` `[cv opinion +1]` `[business opinion -1]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
+2. **"Raise it in steps, tied to output."** `[flag: minimum_wage = indexed]` `[flag: coalition_offer.cv = accepted]` `[flag: ask.cv = justice]` `[flag: ask.cv.fallback = defense]` `[cv opinion_rv +1]` `[business opinion_rv -1]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
    ↳ > **Ziara Keln:** "I will tell them it is a floor."
 3. **"Not before the election."** `[flag: minimum_wage = refused]` `[flag: coalition_offer.cv = declined]` `[cv opinion -2]` `[if: !flag.cv_price]` `[flag: cv_price = declined]` `→ calls`
    ↳ > **Ziara Keln:** "Then we will each go to our own conference, Madam President."
@@ -220,7 +220,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > **Kerner Muul:** "And the conference will ask one thing more of a president it stands beside: a chair. Education first. Failing that, Justice with the Interior."
 
-1. **"Bring the text. We'll talk before the conference."** `[flag: coalition_offer.fff = accepted]` `[flag: ask.fff = education]` `[flag: ask.fff.fallback = justice]` `[fff opinion +1]` `→ calls`
+1. **"Bring the text. We'll talk before the conference."** `[flag: coalition_offer.fff = accepted]` `[flag: ask.fff = education]` `[flag: ask.fff.fallback = justice]` `[fff opinion_rv +1]` `→ calls`
    ↳ > **Kerner Muul:** "Then I will see you in a smaller room, nearer the day."
 2. **"The programme is published. Your conference can read it."** `[flag: coalition_offer.fff = declined]` `→ calls`
    ↳ > **Kerner Muul:** "It can. I will tell them you said so."
@@ -251,7 +251,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "I told you in your first year that the Alliance asked for no office. A coalition is another matter. If we stand on your platform we sit in your cabinet: Education, or failing that Justice, Interior and Labour."
 
-1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = accepted]` `[ca opinion +1]` `→ calls`
+1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = accepted]` `[ca opinion_rv +1]` `→ calls`
    ↳ > **Roan Telves:** "In writing, and published. Then yes."
 2. **"I wanted you to hear the list from me. That's all."** `[flag: coalition_offer.ca = declined]` `[if: flag.asked.nominee_ca_audit]` `[flag: nominee.ca_audit = refused]` `→ calls`
    ↳ > **Roan Telves:** "Thank you for telling me yourself. Good night."
@@ -259,7 +259,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
    ↳ > **Roan Telves:** "You are asking a man who told you he wanted no office. Very well. The Alliance has a name it would vouch for."
    ↳ > **Roan Telves:** "The office would read the public accounts and publish what it found. That is the whole of the post."
    ↳ > **Livia Harvan:** "I have a reservation. An office that publishes what it finds will read this office too."
-4. **"Stand with us. The audit office is filled by open competition, your name or anyone's."** `[show if: flag.asked.nominee_ca_audit && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = other_name]` `[ca opinion +1]` `→ calls`
+4. **"Stand with us. The audit office is filled by open competition, your name or anyone's."** `[show if: flag.asked.nominee_ca_audit && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = other_name]` `[ca opinion_rv +1]` `→ calls`
    ↳ > **Roan Telves:** "You are holding me to my own clause. Then our name sits the competition like anyone, and I will not read the list until it is published. Yes."
 5. **"Who would the Alliance send to the cabinet?"** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[once]` `[flag: asked.nominee_ca_education = true]` `[flag: asked.nominee_ca_justice = true]` `→ telves`
    ↳ > **Roan Telves:** "We have a name for Education and another for Justice, and we would publish both before you decided. The Alliance vouches for them."

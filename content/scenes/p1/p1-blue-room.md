@@ -178,7 +178,7 @@ She takes a folder with no title from the bottom of her pile.
    ↳ > **Livia Harvan:** "The Arennian embassy will welcome that. The cartels will notice quickly, and they may become more careful or more aggressive. We'll see which."
 3. **"Not now. We have other priorities in the first month."** `[flag: cartels_ignored = true]` `[flag: cartel_line = ignore]`
    ↳ > **Livia Harvan:** "Understood. Things stay as they are for now. I'll keep the file up to date."
-4. **"Reduce the pressure for now. I don't want a confrontation in the first month."** `[cartels suspicion -10]` `[cartels capacity_rv +2]` `[cartels opinion +1]` `[col -2 @ ibira]` `[-1 FORCE]` `[flag: cartels_softened = true]` `[flag: cartel_line = soften]` `[flag: voice += 1]`
+4. **"Reduce the pressure for now. I don't want a confrontation in the first month."** `[cartels suspicion -10]` `[cartels capacity_rv +2]` `[cartels opinion +1]` `[household -8 @ ibira]` `[-1 FORCE]` `[flag: cartels_softened = true]` `[flag: cartel_line = soften]` `[flag: voice += 1]`
    ↳ > **Livia Harvan:** "Understood. Some operations will be postponed. People in Ibira will notice."
    ↳ *You will deal with Ibira properly once the budget is clear. A month or two.*
 

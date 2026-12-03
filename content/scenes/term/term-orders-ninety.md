@@ -46,7 +46,7 @@ Livia opens the door to the next room, and Ziara Keln comes in without sitting d
 
 ## answer
 
-1. **"Sign them again. They run until the country has voted."** `[flag: orders_status = renewed]` `[+2 STRUCT]` `[flag: path_harden += 2]` `[cv opinion +2]` `[cp opinion -2]` `[opp opinion -2]` `[pm opinion -1]` `[armed_forces opinion -1]` `[media opinion -1]` `[salgado loyalty -1]` `[flag: popularity.cp += 1]` `→ renewed`
+1. **"Sign them again. They run until the country has voted."** `[flag: orders_status = renewed]` `[+2 STRUCT]` `[flag: path_harden += 2]` `[cv opinion_rv +2]` `[cp opinion_rv -2]` `[opp opinion_rv -2]` `[pm opinion_rv -1]` `[armed_forces opinion_rv -1]` `[media opinion_rv -1]` `[salgado loyalty -1]` `[flag: popularity.cp += 1]` `→ renewed`
 2. **"Send them to the chamber. If they fall there, they fall by a vote."** `[flag: orders_status = struck]` `[flag: path_hold += 1]` `[cv opinion -3]` `[cp opinion +1]` `[opp opinion +1]` `[marco loyalty -1]` `[unions opinion -2]` `[if: flag.orders.port]` `[flag: control.port_authority = private]` `[-2 ECON]` `[approval -3 @ ibicui]` `[if: flag.orders.bank]` `[flag: control.development_bank = private]` `[-2 ECON]` `[if: flag.orders.utility]` `[flag: control.power_utility = private]` `[-2 ECON]` `[if: true]` `→ struck`
 
 ## renewed | Under Her Hand

@@ -130,9 +130,9 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
    ↳ > `[if: flag.record.debt_holder == 'federation']` **Alexander Fontes:** "60.0 to the Federation's Treasury."
    ↳ > `[if: flag.record.debt_holder == 'savers']` **Alexander Fontes:** "60.0 back to our own savers. They will lend it to us again, more cheaply."
    ↳ > `[if: flag.record.debt_holder == 'repudiated' || flag.record.debt_holder == 'default']` **Alexander Fontes:** "60.0 to the creditors who are still speaking to us."
-3. **"A housing and clinics push before winter."** `[cost: 60 FC]` `[flag: treasury_kept = push]` `[col +2 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
+3. **"A housing and clinics push before winter."** `[cost: 60 FC]` `[flag: treasury_kept = push]` `[health +4 @ ibicui, mognagna, ibira]` `[household +4 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
    ↳ > **Owin Dara:** "The teams can be on the road in three weeks. I will send you the first district's name when they arrive."
-4. **"The whole list, every district that asked."** `[show if: resource.FC >= 250]` `[cost: 120 FC]` `[flag: treasury_kept = push]` `[col +4 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
+4. **"The whole list, every district that asked."** `[show if: resource.FC >= 250]` `[cost: 120 FC]` `[flag: treasury_kept = push]` `[health +8 @ ibicui, mognagna, ibira]` `[household +8 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
    ↳ > **Owin Dara:** "Every district on the list, then. 120.0. I did not expect to say that number in this room."
 
 ## close

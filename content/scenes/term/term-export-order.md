@@ -57,7 +57,7 @@ portraits: [aroun, marne, pryce, sadrah]
    ↳ > **Lionel Pryce:** "Then the first ship is booked for next month. My government will remember who kept the appointment."
 2. **"Sell at the market price, departure by departure."** `[show if: flag.export_agreement != 'concession']` `[flag: export_agreement = standard]` `[flag: export_order = signed]` `[flag: ore_offtake = standard]` `[marne loyalty +1]` `→ ore-rail-gate`
    ↳ > **Tobias Marne:** "Slower money, and it stays ours to renegotiate. I'll book the first departure."
-3. **"Give them the whole output, on their terms."** `[show if: flag.export_agreement != 'concession']` `[flag: export_agreement = concession]` `[flag: export_order = signed]` `[flag: ore_offtake = concession]` `[federation relation +2]` `[zharan relation -1]` `[business opinion +1]` `[nf opinion -1]` `[-1 IDEN]` `→ ore-rail-gate`
+3. **"Give them the whole output, on their terms."** `[show if: flag.export_agreement != 'concession']` `[flag: export_agreement = concession]` `[flag: export_order = signed]` `[flag: ore_offtake = concession]` `[federation relation +2]` `[zharan relation -1]` `[business opinion_rv +1]` `[nf opinion_rv -1]` `[-1 IDEN]` `→ ore-rail-gate`
    ↳ > **Celeste Aroun:** "They will sign this week. Zharan will ask why it was not shown the sheet."
 4. **"Keep the ore in the yard for now."** `[flag: ore_offtake = declined]` `→ ore-rail-gate`
    ↳ > **Tobias Marne:** "Then it waits in the yard, and I explain to Ibira why the trucks are parked."
@@ -76,7 +76,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 > **Celeste Aroun:** "The Tapira cooperatives hold those slots. They will ask what the railway was built for."
 
-1. **"The ore goes by rail. Find the cooperatives another hour."** `[flag: ore_on_rail = rail]` `[infrastructure +2 @ ibira]` `[approval -2 @ tapira]` `[marne loyalty +1]` `→ water-rail-gate`
+1. **"The ore goes by rail. Find the cooperatives another hour."** `[flag: ore_on_rail = rail]` `[infrastructure +2 @ ibira]` `[approval_rv -2 @ tapira]` `[marne loyalty +1]` `→ water-rail-gate`
    ↳ > **Tobias Marne:** "I'll redraw the timetable. The growers get the afternoon."
 2. **"The ore keeps to the river. The railway carries what it carries now."** `[flag: ore_on_rail = river]` `→ water-rail-gate`
    ↳ > **Tobias Marne:** "Then the river company keeps the freight, and whoever takes a share on the river keeps taking it."
@@ -97,5 +97,5 @@ portraits: [aroun, marne, pryce, sadrah]
 
 1. **"Leave Mognagna free to sell where it chooses, year by year."** `[flag: zharan_trade = declined]` `[zharan relation -1]` `→ END`
    ↳ > **Nima Sadrah:** "As you prefer. The offer does not improve with waiting."
-2. **"Sell Mognagna's harvest to Zharan."** `[flag: zharan_trade = mognagna]` `[zharan relation +1]` `[federation relation -1]` `[col +1 @ mognagna]` `[approval +2 @ mognagna]` `[-1 IDEN]` `→ END`
+2. **"Sell Mognagna's harvest to Zharan."** `[flag: zharan_trade = mognagna]` `[zharan relation +1]` `[federation relation -1]` `[household +4 @ mognagna]` `[approval_rv +2 @ mognagna]` `[-1 IDEN]` `→ END`
    ↳ > **Nima Sadrah:** "The first wagons can load in the autumn. Your farmers will know the price before they plant."

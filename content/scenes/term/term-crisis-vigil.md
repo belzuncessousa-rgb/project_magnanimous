@@ -63,8 +63,8 @@ Pastor Suren Baal has the microphone on the sound truck. Pastor Kerner Muul is a
 
 ⚙️ What is given, in the crowd's own terms. The holiday is a national day of prayer: Kaval objects in one line (the school calendar). The kitchens: the church meal halls are freed of municipal fees and inspections fees, which Fontes will count later as a small sum.
 
-1. **"A national day of prayer on the calendar."** `[flag: vigil_response = concession]` `[flag: faith_concession = holiday]` `[fff opinion +2]` `[ca opinion -2]` `[kaval loyalty -1]` `[+1 RELIG]` `→ END`
+1. **"A national day of prayer on the calendar."** `[flag: vigil_response = concession]` `[flag: faith_concession = holiday]` `[fff opinion_rv +2]` `[ca opinion_rv -2]` `[kaval loyalty -1]` `[+1 RELIG]` `→ END`
    ↳ > **Helena Kaval:** "Then I lose a school day and they gain a pulpit. I'll change the calendar. I wanted you to hear me say it."
-2. **"The church kitchens pay no municipal fees."** `[cost: 4 FC]` `[flag: vigil_response = concession]` `[flag: faith_concession = kitchens]` `[fff opinion +2]` `[communion opinion +1]` `[ca opinion -1]` `[+1 RELIG]` `→ END`
+2. **"The church kitchens pay no municipal fees."** `[cost: 4 FC]` `[flag: vigil_response = concession]` `[flag: faith_concession = kitchens]` `[fff opinion_rv +2]` `[communion opinion_rv +1]` `[ca opinion_rv -1]` `[+1 RELIG]` `→ END`
    ↳ > **Kerner Muul:** "That I can carry down. The Archbishop's kitchens will thank you too, though not aloud."
 3. **"No. Not under a crowd."** `→ decide`
