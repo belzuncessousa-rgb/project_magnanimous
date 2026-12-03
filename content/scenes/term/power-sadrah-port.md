@@ -23,7 +23,7 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 > **Nima Sadrah:** "Madam President. Thank you for coming to Katanaí again. Premier Kasrai remembers that you came the first time."
 
-> `[if: flag.zharan_financing]` **Nima Sadrah:** "The memorandum has served both our countries. My bank speaks of Kunasai as a client now, which is a warmer word than it sounds."
+> `[if: flag.zharan_financing]` **Nima Sadrah:** "You asked the bank to draw up terms last year. The board has kept the correspondence. Today I'd like to discuss the port itself."
 
 > `[if: flag.zharan_financing_studied && !flag.zharan_financing]` **Nima Sadrah:** "Last year you said you would study our offer. We have not hurried you. We do not hurry anyone."
 
@@ -107,17 +107,17 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 > **Nima Sadrah:** "The eastern terminal is half used. Zharan's lines would lease it for thirty years, rebuild it, and pay 25.0 at signature. Or, if that is too much to ask of a friend, one berth with priority for our ships."
 
-> **Celeste Aroun:** "Thirty years is six presidents. In other countries a lease like this became the place where their navy refuels. The Federation will read it that way the same afternoon."
+> **Celeste Aroun:** "The lease would still be running when the apprentices down there are training their replacements. At other ports their navy has used a leased terminal to refuel. The Federation will read it that way the same afternoon."
 
 > **Delegate:** "Ask him who hires the crane drivers on a leased terminal, Madam President. Ask him in front of me."
 
 > **Nima Sadrah:** "We bring our supervisors and hire your workers. It is in every contract we sign."
 
 1. **"One berth, on commercial terms, open to every line that pays."** `[cost: 1 EPI]` `[flag: zharan_port = berth]` `[zharan relation +1]` `[aroun loyalty +1]`
-   ↳ > **Nima Sadrah:** "A berth among others. It is less than I hoped and more than I feared. Thank you."
+   ↳ > **Nima Sadrah:** "I'll tell our ships' agents to book through the port office. They'd hoped for priority. I'll make sure they understand the queue applies to them too."
 2. **"Thirty years, the eastern terminal. Put the hiring clause on the first page."** `[gain: 25 FC]` `[flag: zharan_port = lease]` `[zharan relation +3]` `[federation relation -2]` `[unions opinion_rv -1]` `[nf opinion_rv -1]` `[-1 IDEN]` `[-1 ECON]`
    ↳ > **Nima Sadrah:** "On the first page. Premier Kasrai will want to thank you himself."
-   ↳ The delegate puts his cap back on and goes down the stairs without waiting for the lift.
+   ↳ Aroun has the hiring clause brought forward before you sign. The delegate asks for a copy for the hiring hall. He folds it once and takes the stairs down to the quay.
 3. **"Katanaí is not for lease, and there is no berth to spare this year."** `[flag: zharan_port = refused]` `[zharan relation -2]` `[nf opinion +1]` `[+1 IDEN]`
    ↳ > **Nima Sadrah:** "This year. I will write it down as this year."
 

@@ -24,7 +24,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > `[if: flag.pryce_tone == 2]` **Lionel Pryce:** "Madam President. When we last met you said Kunasai would choose its partners on its own terms. I passed that on exactly, as I promised."
 
-> `[if: flag.pryce_tone == 3]` **Lionel Pryce:** "Madam President. When we last met you proposed an auction. I told you we were good at those. I have come to bid."
+> `[if: flag.pryce_tone == 3]` **Lionel Pryce:** "Madam President. When we last met you proposed an auction. I told you we were good at those. I've brought the terms my government authorized me to offer."
 
 > `[if: !flag.pryce_tone]` **Lionel Pryce:** "Madam President. Last year your Exterior ministry received me very correctly. I am glad to be received by you."
 
@@ -32,7 +32,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > `[if: flag.contractor == 3 || flag.zharan_in_ibira]` **Lionel Pryce:** "There is a Zharani partner in the Tauá Hills. That is noticed at home as well."
 
-> `[if: flag.zharan_financing]` **Lionel Pryce:** "And there is a memorandum with Mr. Sadrah's bank. I have read the parts that were published."
+> `[if: flag.zharan_financing]` **Lionel Pryce:** "My office saw that you asked Mr. Sadrah for a memorandum. Our firms would like to know whether they can still tender."
 
 > **Lionel Pryce:** "Our Congress reviews trade preferences for the region every year. This year Kunasai is on the list for a closer look. I would like to go back with something to show."
 

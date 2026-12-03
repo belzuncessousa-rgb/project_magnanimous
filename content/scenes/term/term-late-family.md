@@ -86,7 +86,7 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 ## after-lunch
 
-> `[if: flag.communion_kitchens == 'offered']` **Celia Vento:** "The parish took its papers in to the municipal office. The priest keeps the stamped receipt by the kitchen door. I've seen it every time I've been in."
+> `[if: flag.communion_kitchens == 'offered']` **Celia Vento:** "The parish took its papers in to the municipal office. The priest keeps the receipt with the municipal stamp by the kitchen door. I've seen it every time I've been in."
 
 > `[if: flag.celia_gift == 'church']` **Celia Vento:** "I gave my sewing money to the woman who cooks on Wednesdays. She made the pastor wash up while she counted it with me."
 

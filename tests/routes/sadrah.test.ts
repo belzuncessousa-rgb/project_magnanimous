@@ -1,3 +1,4 @@
+import { gameAt, play } from './round2-labour-projects.test';
 import { describe, expect, it } from 'vitest';
 import { formatTrace, runRoute, type Route } from './harness';
 
@@ -173,5 +174,21 @@ describe('Sadrah regressions', () => {
     });
     expect(game.state.flags.project_financing_instruction).toBe(instruction);
     expect(game.state.flags.zharan_financing_project).toBeUndefined();
+  });
+});
+
+describe('The foreign papers at the last interview', () => {
+  it('distinguishes an open berth, an active refusal, a skipped meeting and loan collateral', () => {
+    function interview(port: string, attended: boolean, refinanced = false) {
+      const game = gameAt(8, 2, { candidate: true, campaign_active: true, zharan_port: port });
+      if (attended) game.state.completedScenes.push('power-sadrah-port');
+      if (refinanced) game.state.flags.debt_second = 'zharan';
+      return play(game, 'term-last-interview', [/outstanding requests/i, /reader.s question/i]).lines.join('\n');
+    }
+    expect(interview('berth', true)).toContain('no place ahead of another customer');
+    expect(interview('refused', true)).toContain('without a berth or a lease');
+    expect(interview('refused', false)).not.toContain('shipping agent');
+    expect(interview('lease', false, true)).toContain('behind those payments');
+    expect(interview('berth', true, true)).not.toContain('no place ahead of another customer');
   });
 });
