@@ -352,3 +352,21 @@
 .np-app-grid { border: 0; background: none; box-shadow: none; backdrop-filter: none; }
 .np-app-grid .np-app-icon img { filter: drop-shadow(0 4px 8px #0008); }
 .np-app-grid .np-app-icon-button > :not(.np-app-icon) { text-shadow: 0 1px 3px #000c; }
+
+/* C-26, author + ChatGPT 2026-12-03: every app gets its own rounded-square tile directly on the wallpaper (no shared
+   dock); the object illustration sits inside it. Tile colours come from the palette. Hover lifts the tile; keyboard
+   focus adds a brass glow (no outline box); the current app keeps a small brass dot under its label. */
+.np-app-grid .np-app-icon {
+  --tile: #326554; --tile-hi: #3f7a66;
+  width: 64px; height: 64px; padding: 9px; box-sizing: border-box; border-radius: 16px;
+  background: linear-gradient(160deg, var(--tile-hi), var(--tile) 70%);
+  box-shadow: 0 7px 16px #0007, inset 0 1px #ffffff55, inset 0 -2px 4px #0003;
+}
+.np-app-grid .np-icon-news { --tile: #e6dcc4; --tile-hi: #f7f2e6; }
+.np-app-grid .np-icon-social { --tile: #173f35; --tile-hi: #24584a; }
+.np-app-grid .np-icon-codex { --tile: #392b24; --tile-hi: #54423a; }
+.np-app-grid .np-icon-reports { --tile: #8d7444; --tile-hi: #b99a60; }
+.np-app-grid .np-app-icon img { filter: drop-shadow(0 2px 3px #0006); }
+.np-app-grid .np-app-icon-button:focus-visible { outline: none; }
+.np-app-grid .np-app-icon-button:focus-visible .np-app-icon { box-shadow: 0 0 0 2px #b99a60cc, 0 0 18px 4px #b99a6088, 0 7px 16px #0007, inset 0 1px #ffffff55; }
+.np-app-grid .np-app-icon-button[aria-current="true"]::after { content: ''; position: absolute; bottom: -9px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #b99a60; }

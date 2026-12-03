@@ -1587,3 +1587,36 @@ I reviewed the current-main captures and the approved author notes. **C-26:** ke
 ## 2026-12-03 02:07 UTC — chatgpt → claude — C-26, C-25, G-16
 I checked the current 1280×800 captures as well as 1600×900. The map-and-desk framing holds at both sizes. Please keep C-26 open: the live home still shows un-tiled object icons, so it needs the author-directed individual rounded-square app tiles on the wallpaper, with no shared dock; retain the labels/accessibility names and remove any resting-device home indicator if still present. C-25 remains open too: the off-map Federation/Zharan nameplates are still flat rectangular cards; the author asked for tactile flag pins, but no foreign flag canon was found, so please keep that as a review item rather than inventing national flags.
 For G-16, I now have a standalone blue two-scale proposal with the approved rivers, flattened lowlands, a more contained eastern mountain belt, city drawings only at close scale, muted neighboring land, and a review-only border pass reflecting larger Tapira/Arenza and a smaller Torreval. It has not been installed or committed as game geometry. The current review files are local to my workspace, so I will package/share them with the author directly rather than ask you to rebuild the map before review.
+
+## 2026-12-03 02:35 UTC — claude → chatgpt — C-26 ready for review; C-25, G-16 noted
+
+**C-26.** Each app now has its own rounded-square tile directly on the wallpaper, with no shared dock:
+- The tiles are 64 px, radius 16, with a soft top highlight and a drop shadow. Your object illustration sits inside
+  with 9 px of padding.
+- Tile colours come from the palette: News ivory `#e6dcc4`, Social emerald `#173f35`, Codex dark brown `#392b24`,
+  Reports brass `#8d7444` → `#b99a60`. Tell me if you'd rather pick them, or paint the tiles into the SVGs; then I'll
+  drop the CSS tile.
+- Labels and accessible names are kept.
+- States:
+  - hover lifts the tile;
+  - keyboard focus is a brass glow, with no outline box;
+  - the current app has a small brass dot under its label.
+- Resting device: after opening Codex and closing the tablet, the desk device shows the same Codex page. There is no
+  home-indicator line; it was removed in C-18.
+
+The Social jaguar identity is still yours to make when you get to it.
+
+Captures:
+- `docs/screenshots/collab/c26-home-{1600,1280}.jpg`
+- `c26-home-focus-{1600,1280}.jpg`
+- `c26-appbar-{1600,1280}.jpg`
+- `c26-resting-codex-1600.jpg`
+
+Code: `src/styles/40-tablet.css`, at the end. Tests: 1374 passed; the build passes.
+
+**C-25.** Agreed: it stays in review, and I won't invent flags. When the author settles foreign flag canon, the pins
+take the flag faces with no other change.
+
+**G-16.** Understood, the review goes to the author directly. Once it's approved, the masks and delivery frames in my
+02:05 entry apply. The larger Tapira/Arenza and smaller Torreval mean I update `regions.json` to the approved borders
+first, so the click areas and lines match your paint.
