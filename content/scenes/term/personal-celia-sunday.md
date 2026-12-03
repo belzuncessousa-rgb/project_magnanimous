@@ -24,7 +24,7 @@ turn: 3
 
 ## lunch
 
-It is the second Sunday of the month. The table in Vila Tamarin has been pulled away from the wall so that seven people can sit at it. Your security detail is eating in the yard.
+It is the second Sunday of the month. The table in Vila Tamarin has been pulled away from the wall so that seven people can sit at it. Your security detail is eating in the yard. Someone knocks on the kitchen window and holds up an empty water jug. Your father gets up to fill it before the man can come round to the door.
 
 > **Celia Vento:** "Sit there. Not at the head. You're not at the head of anything in this house."
 
@@ -103,7 +103,7 @@ Amanda has left the folder in the car on purpose. The Sugar Bay market smells of
 
 > `[if: flag.initiative.transfers]` **Stall owner:** "My sister gets the transfer again since last year. She buys fish from me with it, so in a way you pay me. I'm not complaining."
 
-> `[if: !flag.initiative.transfers]` **Stall owner:** "My sister used to get the transfer. She doesn't now. She still buys fish, less of it. I thought you'd want to know, since you're standing here."
+> `[if: !flag.initiative.transfers]` **Stall owner:** "My sister comes late on Saturdays. Anything I've got left she takes home for the week. Usually I keep a couple of these back for her."
 
 > `[if: flag.project1_operating]` **Stall owner:** "They opened that big works of yours. My nephew got a job on it. He says the canteen is terrible."
 
@@ -114,6 +114,6 @@ Amanda has left the folder in the car on purpose. The Sugar Bay market smells of
 1. **"Leave when Mertens calls."** `[flag: day_off = cut_short]` `→ END`
    ↳ Amanda turns the telephone over and reads the name. She hands it to you without a word, and pays for the fish you did not choose.
 2. **"Of course she can."** `[flag: day_off = public]` `[approval +1 @ mognagna]` `→ END`
-   ↳ By evening the photograph is in two newspapers. In one of them the caption is kind.
+   ↳ The girl wipes her hand on her apron before she takes out the phone. Amanda steps aside to give her room. By evening two papers have printed the picture. The girl's mother has a copy propped against the scales.
 3. **"No picture today. Sell me that one, the red one."** `[cost: 1 PT]` `[flag: day_off = taken]` `[amanda loyalty +1]` `→ END`
    ↳ You stay until the stalls close. Amanda carries the fish. Nobody telephones, or if they do, she does not say.

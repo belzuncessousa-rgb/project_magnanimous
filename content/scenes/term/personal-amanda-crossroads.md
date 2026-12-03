@@ -21,7 +21,7 @@ turn: 3
 
 Amanda's office is the only lit room on the corridor. The grey notebooks stand in a row on her shelf, one for every two months since the inauguration. The last one is open on the desk.
 
-> **Amanda Troes:** "I was reading the first one. You asked me that night to write down what you promised, so that somebody would know."
+> **Amanda Troes:** "I was looking for an appointment in the first one. Here, look. For the first week I put 'President Vento' every time you spoke. After that I went back to writing 'Lara'."
 
 > `[if: flag.lara_course == 'hold']` **Amanda Troes:** "You've kept more of it than I expected. You said no to people who were used to yes, and you paid for it each time. I wrote the price down too."
 
@@ -49,7 +49,7 @@ Amanda's office is the only lit room on the corridor. The grey notebooks stand i
    ↳ > **Amanda Troes:** "All of it. Some pages won't flatter you. I think you know which."
 3. **"Hand over the diary. The notebooks are private."** `[flag: amanda_status = shield]` `[flag: voice += 1]` `→ close`
    ↳ > **Amanda Troes:** "They are private. I'll say so if they ask twice."
-   ↳ *They're her notebooks. Nobody is hiding anything that was ever official.*
+   ↳ She staples the request to the back of the official diary. Her own book stays open beside it.
 4. **"Lose the pages from that week."** `[show if: flag.amanda_private_contact || flag.amanda_lunch == 'attended']` `[flag: amanda_status = resigned]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`
    ↳ > **Amanda Troes:** "No. I won't lose anything. And I can't sit in this room after you've asked me to."
 5. **"Lose the pages from that week."** `[show if: !(flag.amanda_private_contact || flag.amanda_lunch == 'attended')]` `[flag: amanda_status = estranged]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`

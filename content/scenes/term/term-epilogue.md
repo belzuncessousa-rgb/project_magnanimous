@@ -1021,7 +1021,11 @@ The adviser sets the travel confirmation beside the private statement. Passage a
 
 `[if: flag.celia_died]` `→ family-without-her`
 
-Someone has moved the sugar bowl to make room for another plate. Your mother brings lunch over from the stove.
+Your mother has set a place for you by the window. The sun is in your eyes. When you pull your chair round the corner of the table she passes you her plate as well.
+
+> **Celia Vento:** "Here, serve me while you're over there. A little of the rice. Your father thinks I still eat as much as he does."
+
+He brings the pot over with a towel round the handle and waits for you to help yourself.
 
 > `[if: flag.celia_move_offer_status == 3]` **Celia Vento:** "When we got home from the residence, your father still had the clinic card in his coat. He was sure he'd left it with you."
 
@@ -1039,7 +1043,13 @@ Someone has moved the sugar bowl to make room for another plate. Your mother bri
 
 Someone has moved the sugar bowl to make room for another plate. Your father brings lunch over from the stove. Her chair is pushed in at the end of the table.
 
-> **Father:** "Your sister is coming at two. Sit down. It is her recipe and I have nearly got it right."
+> **Father:** "Your sister is coming at two. Taste this for me, will you? Your mother wrote down how much rice to use. Where the water ought to be it just says 'the usual'."
+
+He gives you a spoon and takes one himself. For a minute the two of you stand at the stove eating out of the pot.
+
+> **Father:** "I think I can give your sister some of that."
+
+He turns the heat off. There's a pencil by the shopping list. Before he sits down he writes the amount of water on the back of the recipe.
 
 1. **"Stay for lunch."** `→ END`
 

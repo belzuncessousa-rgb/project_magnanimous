@@ -94,7 +94,7 @@ The house is full until dark. People you met at the kitchen wash the cups. Amand
 
 ## record | What Was Asked For
 
-> **Amanda Troes:** "This is the wrong day and there is no other. An office has asked for your diary and my notebooks, from the first budget to now. I haven't answered. What do you want me to do?"
+> **Amanda Troes:** "There's a letter in my bag. I've had it since yesterday. They want your diary and my notebooks back to the first budget. They're collecting the papers in the morning. I can give them an answer myself, if you'd like."
 
 1. **"Do whatever you think is right, Amanda."** `[flag: amanda_status = her_call]` `→ END`
    ↳ > **Amanda Troes:** "Then I keep everything, and give them what is theirs."
@@ -109,7 +109,7 @@ The house is full until dark. People you met at the kitchen wash the cups. Amand
 
 ## offer | Her Own Offer
 
-> **Amanda Troes:** "This is the wrong day and there is no other. The party has asked me to run its district offices. They want an answer before the campaign. I wanted to ask you first."
+> **Amanda Troes:** "The party rang yesterday. They want me to run the district offices. I asked them to let me have today with your family. I said I'd call them in the morning."
 
 1. **"Stay until the end of the term. Then go with my name on the letter."** `[flag: amanda_status = stayed]` `[amanda loyalty +1]` `→ END`
    ↳ > **Amanda Troes:** "Until the handover. I'd have stayed this month whatever you said."

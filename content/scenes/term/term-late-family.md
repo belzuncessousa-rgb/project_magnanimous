@@ -86,7 +86,9 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 ## after-lunch
 
-> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Celia Vento:** "The parish kitchen has a municipal stamp on the door now. The priest shows it to everyone who comes in."
+> `[if: flag.communion_kitchens == 'offered']` **Celia Vento:** "The parish took its papers in to the municipal office. The priest keeps the stamped receipt by the kitchen door. I've seen it every time I've been in."
+
+> `[if: flag.celia_gift == 'church']` **Celia Vento:** "I gave my sewing money to the woman who cooks on Wednesdays. She made the pastor wash up while she counted it with me."
 
 > `[if: flag.celia_gift == 'kitchen']` **Celia Vento:** "Marco's kitchen bought the big pot with what I gave them. They wrote my name on it."
 
@@ -144,7 +146,10 @@ When you arrive, three places are set at the kitchen table. Your father has cook
 
 > `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.personal-celia-farewell]` **Sister:** "She asked after you every Sunday. I am telling you once and then I am going to pass the bread."
 
-> `[if: flag.communion_kitchens == 'offered' || flag.celia_gift == 'church']` **Father:** "The parish said the mass for her. The priest mentioned the kitchen."
+> `[if: flag.communion_kitchens == 'offered']` **Father:** "The parish said the mass for her. The priest mentioned the kitchen."
+
+> `[if: flag.celia_gift == 'church']` **Father:** "The woman who cooks at the Tabernacle brought her account book round. She wanted me to see what they'd spent your mother's sewing money on."
+
 
 1. **"I can stay the afternoon."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `→ without-her-sister`
    ↳ Your father puts more water on. "Good. I cooked for four."
