@@ -65,10 +65,10 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 
 > **Campaign aide:** "The statement commits you to submitting the appropriation. The Senate would still have to pass it. Muul can read the joint statement outside when you give the word."
 
-1. **"Issue the statement."** `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[flag: campaign.tapira += 2]` `[flag: nominee.fff_centres = accepted]`
+1. **"Issue the statement."** `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[approval +3 @ tapira]` `[flag: nominee.fff_centres = accepted]`
    ↳ Muul reads the approved statement to the press.
 2. **"Hold the statement."** `[flag: fff_endorsement_declined = true]` `[if: flag.asked.nominee_fff_centres]` `[flag: nominee.fff_centres = refused]`
-3. **"Issue it. The coordinator is appointed by the ministry, by competition."** `[show if: flag.asked.nominee_fff_centres]` `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[flag: campaign.tapira += 2]` `[flag: nominee.fff_centres = other_name]` `[fff opinion -1]`
+3. **"Issue it. The coordinator is appointed by the ministry, by competition."** `[show if: flag.asked.nominee_fff_centres]` `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[approval +3 @ tapira]` `[flag: nominee.fff_centres = other_name]` `[fff opinion -1]`
    ↳ > **Kerner Muul:** "The conference will take that from me. I will tell it the name may apply like anyone."
    ↳ Muul strikes one line from the last page, initials it, and reads the statement to the press.
 

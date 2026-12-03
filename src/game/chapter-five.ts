@@ -11,7 +11,7 @@
 import { applyEffect } from '../core/effects';
 import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
-import { submission } from './election';
+import { foreignCharge, submission } from './election';
 
 export const CHAPTER_FIVE_TUNING = {
   debt: {
@@ -189,8 +189,8 @@ export function chapterFiveSkips(state: GameState): void {
     if (!done('party-fff-donations') && f.church_donations_position === undefined) f.church_donations_position = 'unanswered';
     if (!done('diplomacy-mondrath-note') && f.mondrath_note === undefined) {
       f.mondrath_note = 'unanswered';
-      const mondrath = state.countries.mondrath;
-      if (mondrath && mondrath.relation <= -5) applyEffect(state, { type: 'country', country: 'mondrath', stat: 'relation', delta: -1 });
+      // a note nobody answered costs the relation what leaving it with the others costs in the scene
+      applyEffect(state, { type: 'country', country: 'mondrath', stat: 'relation', delta: -1 });
     }
   }
   if (reached(state, 6, 2) && f.tarev_stance === undefined) f.tarev_stance = 'none';
@@ -222,7 +222,9 @@ function reopenExportOrder(state: GameState): void {
 export function prepareChapterFive(state: GameState): void {
   const f = state.flags;
   if (f.term_ending) return;
-  if (state.chapter >= 4) f.submission_degree = submission(state);
+  // `submission_degree` is the scenes' own count (Kesht's line at the rally reads it); `foreign_charge` is what the
+  // Front's meter reads: Solano's charge as the vote counts it, from the relations with the powers and her compass
+  if (state.chapter >= 4) { f.submission_degree = submission(state); f.foreign_charge = Math.round(foreignCharge(state).total * 100) / 100; }
   // what Fontes says of the savers at the Treasury sitting (5.1): would they lend below the Fund's rate or above it
   if (state.chapter === 5 && !f.debt_second) f.bond_offer = bondRate(state) < TUNING.debt.interestRatePerTurn ? 'better' : 'worse';
   tabernacleReach(state);

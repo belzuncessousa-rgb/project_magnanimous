@@ -54,7 +54,11 @@ describe('Neglect and attention (D6)', () => {
       'econ quiet': 0, 'econ state': 0, 'econ middle': 0, 'econ market': 1,
       'G1 quiet services': 0, 'G2 market line': 1, 'G3 state-led line': 0, 'G4 big projects (rail + water, planning high)': 0,
       'G5 reform by population': 2, 'G6 reform by GDP': 0, 'G7 status quo package': 0, 'G7b equal-state count enacted': 1,
-      'G8 security first': 0, 'G9 corrupt, unexposed': 0, 'G11 submissive to the Federation': 1, 'G12 submissive to Zharan': 2,
+      'G8 security first': 0, 'G9 corrupt, unexposed': 0,
+      // simulation pass, the crises (December 2026): the Front's meter reads how close the country stands to the powers and
+      // the Front's own standing. The president submissive to the Federation now meets the Front in the square (7.1),
+      // and the vigil after it (8.1): both warned from 4.1
+      'G11 submissive to the Federation': 3, 'G12 submissive to Zharan': 2,
       'G13 nationalist': 2, 'G20 coalition builder': 0, 'P1 CV run, clinics + schools': 0, 'P3 CP run, services': 1,
       'P4 same platform, refused by the PM, runs for the CP': 1,
     };

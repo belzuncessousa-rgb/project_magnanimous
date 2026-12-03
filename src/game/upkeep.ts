@@ -15,21 +15,40 @@ import { paidShare } from '../core/fiscal';
 import { domesticRegions } from '../core/query';
 import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
+import { hold, holdOpinion } from './standing';
 
 type TierCosts = Record<string, { fc_per_turn?: number } | undefined>;
 const TIERS: Record<string, TierCosts> = Object.fromEntries((ministryData as { id: string; tiers: TierCosts }[]).map(m => [m.id, m.tiers]));
 
 /** The share of a department's upkeep that its total does not pay: 0 on the increased total or above, 1 on nothing. */
-export function upkeepShortfall(state: GameState, ministry: string): number {
+export function upkeepShortfall(state: GameState, ministry: string, tier = String(state.flags['budget.' + ministry] ?? 'low')): number {
   const tiers = TIERS[ministry];
   const need = tiers?.[TUNING.upkeep.needTier]?.fc_per_turn ?? 0;
   if (!tiers || need <= 0) return 0;
-  // before the first signature the inherited totals are in force
-  const tier = String(state.flags['budget.' + ministry] ?? 'low');
+  // (before the first signature the inherited totals are in force)
   const paid = tiers[tier]?.fc_per_turn ?? 0;
   // steeply: half the upkeep unpaid (the inherited totals) wears an eighth as fast as none of it paid: repairs put
   // off for a while, then things closing
   return Math.max(0, Math.min(1, 1 - paid / need)) ** TUNING.upkeep.steepness;
+}
+
+/**
+ * Files nobody opens (TUNING.absent; author: a president who does nothing runs "a non-operating government"). The
+ * crisis table already counts, for each arc of the country, the turn ends in a row at which it was neglected
+ * (src/core/crisis.ts: meetings never taken, letters never answered). Each arc being neglected now holds order and
+ * the business sector's opinion a little lower in every state; taking the meeting gives it back. An arc whose
+ * crisis has fired no longer counts here: the crisis leaves its own mark.
+ */
+export function neglectedArcs(state: GameState): number {
+  return Object.values(state.crisis).filter(c => !c.fired && (c.neglect ?? 0) > 0).length;
+}
+
+export function absentTurn(state: GameState): void {
+  if (state.flags['growth.paused']) return;
+  const A = TUNING.absent;
+  const arcs = Math.min(A.neglectMax, neglectedArcs(state));
+  for (const region of Object.keys(state.regions)) hold(state, 'neglect', region, 'stability', A.neglectOrder * arcs);
+  holdOpinion(state, 'neglect', 'business', A.neglectConfidence * arcs);
 }
 
 /** Called at the start of every term turn. */
@@ -50,6 +69,18 @@ export function upkeepTurn(state: GameState): void {
       if (delta) applyEffect(state, { type: 'region', regions: [region.id], index: rule.index, delta });
     }
   }
+  // services not delivered (TUNING.absent): the unpaid share of the three service departments' upkeep holds order
+  // lower in every state and the business sector's opinion lower, for as long as it is unpaid. Output and approval
+  // follow by their own formulas, within the term; paying for the services gives it back
+  // (measured against the inherited totals: what the country was used to is not felt as a service withdrawn; the
+  // roads, schools and clinics still wear under them, above)
+  let gap = 0;
+  for (const ministry of Object.keys(U.stock)) {
+    const inherited = upkeepShortfall(state, ministry, 'low');
+    gap += Math.max(0, upkeepShortfall(state, ministry) - inherited) / Math.max(1e-9, 1 - inherited);
+  }
+  for (const region of Object.keys(state.regions)) hold(state, 'services', region, 'stability', TUNING.absent.serviceOrder * gap);
+  holdOpinion(state, 'services', 'business', TUNING.absent.serviceConfidence * gap);
   let order = 0;
   // a security department cut to nothing is ruled by its own terms (content/ministries.json; author's ruling of
   // 2 December 2026 on cutting them: mild penalties) and adds nothing here

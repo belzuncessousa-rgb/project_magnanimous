@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { governments, play, type Played } from './election-governments';
 import { ELECTION_TUNING as T, closestStates, decideElection, electionField, type ElectionResult, type Omitted } from '../../src/game/election';
 import { resolveElection } from '../../src/game/term';
+import { integrityStep } from '../../src/game/integrity';
 import type { GameState } from '../../src/core/types';
 
 // Is the election fair, readable and tense? The 25 governments of the election dossier
@@ -25,8 +26,10 @@ const BUCKET_OF: Record<string, string> = {
   movement: 'rivals', ticket: 'standing',
 };
 /** the capped inputs, left out one at a time; `local` and `national` whole are printed for reference */
-const CAPPED: Omitted[] = ['localTerm', 'nationalTerm', 'liability', 'foreign', 'rivals'];
-const WHOLE: Omitted[] = ['local', 'national'];
+const CAPPED: Omitted[] = ['machine', 'liability', 'foreign', 'rivals'];
+// (the coalition is the partner parties' opinion of her since December 2026: part of the record, printed like the
+// whole buckets)
+const WHOLE: Omitted[] = ['local', 'national', 'coalition'];
 
 interface Row {
   name: string;
@@ -45,9 +48,10 @@ interface Row {
 /** The game's rules from the state at the start of 8.3. Between the rounds the routes stand on the programme, as the harness does. */
 const decide = (state: GameState, omit: Omitted[] = []) => decideElection(state, { omit, statement: true });
 
+/** The campaign is approval now: `points` are added to each state's approval as the last stops would add them. */
 function withCampaign(state: GameState, points: Record<string, number>): GameState {
   const copy = structuredClone(state);
-  for (const id of REGIONS) copy.flags['campaign.' + id] = points[id] ?? 0;
+  for (const id of REGIONS) if (copy.regions[id]) copy.regions[id]!.approval = Math.max(0, Math.min(100, copy.regions[id]!.approval + (points[id] ?? 0)));
   return copy;
 }
 
@@ -58,10 +62,11 @@ function measure(name: string, kind: Played['kind'], state: GameState, read81: R
   resolveElection(counted);
   const closest = closestStates(state, electionField(state))[0] ?? '';
   const decidedBy = BUCKET_OF[String(counted.flags['election.reason.' + closest])] ?? 'none';
-  // the campaign's reach: no stops at all, what was said, three strong stops in the largest states, three boasts there
+  // the campaign's reach: what was said, three more strong stops in the largest states (7.5 points of approval each,
+  // "the work people can already use"), three boasts there (3 points lost each)
   const winners = new Set([
-    result.winner, decide(withCampaign(state, {})).winner,
-    decide(withCampaign(state, { ibicui: 5, mognagna: 5, tekoku: 5 })).winner, decide(withCampaign(state, { ibicui: -2, mognagna: -2, tekoku: -2 })).winner,
+    result.winner,
+    decide(withCampaign(state, { ibicui: 7.5, mognagna: 7.5, tekoku: 7.5 })).winner, decide(withCampaign(state, { ibicui: -3, mognagna: -3, tekoku: -3 })).winner,
   ]);
   const flips = Object.fromEntries([...CAPPED, ...WHOLE].map(key => [key, decide(state, [key]).winner !== result.winner]));
   const read = { agree: 0, decided: 0, decidedRight: 0, states: 0 };
@@ -114,6 +119,8 @@ describe('Election fairness across the 25 governments', () => {
       if (government.name.startsWith('G9 ')) {
         const exposed = structuredClone(run.at83!);
         Object.assign(exposed.flags, { crisis_avros: true, hearing_requested: true });
+        // the hearing is an event: approval and the scandal take their shocks (src/game/integrity.ts)
+        integrityStep(exposed);
         rows.push(measure('G9x the same record, its case at a public hearing (forced)', 'careless', exposed, {}));
       }
     }

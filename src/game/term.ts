@@ -681,7 +681,7 @@ export function resolveRunoff(state: GameState): void {
   if (state.flags.runoff_statement === 'programme' && field.includes('lara') && !state.flags.campaign_stopped && !state.flags.runoff_statement_counted) {
     state.flags.runoff_statement_counted = true;
     for (const region of Object.values(state.regions)) {
-      if (state.flags['election.closest.' + region.id]) state.flags['campaign.' + region.id] = Number(state.flags['campaign.' + region.id] ?? 0) + RUNOFF_STATEMENT;
+      if (state.flags['election.closest.' + region.id]) applyEffect(state, { type: 'region', regions: [region.id], index: 'approval', delta: RUNOFF_STATEMENT });
     }
   }
   finishElection(state, tally(state, field, true), Boolean(state.flags.candidate));
@@ -702,8 +702,9 @@ export function countElection(state: GameState): void {
   else resolveElection(state);
 }
 
-/** The forum answer (term-forum, 8.2) lands in the closest state where the rival addressed is the main rival:
- *  correcting a charge the record contradicts +2, standing on the programme +1, conceding the point -1. */
+/** The forum answer (term-forum, 8.2) lands in the closest state where the rival addressed is the main rival, as a
+ *  shock to approval there (TUNING.campaign.forum): correcting a charge the record contradicts, standing on the
+ *  programme, conceding the point. */
 export function applyForumAnswer(state: GameState): void {
   const flags = state.flags;
   const answer = String(flags.forum_answer ?? '');
@@ -711,10 +712,11 @@ export function applyForumAnswer(state: GameState): void {
   flags.forum_answer_counted = true;
   // `record.main_rival` may be `pm` (the Movement's candidate on a Capital Party run); the per-state flags use the same word
   const rival = answer === 'correct_lucas' ? 'lucas' : answer === 'correct_solano' ? 'solano' : String(flags['record.main_rival'] ?? 'solano');
-  const points = answer.startsWith('correct_') ? 2 : answer === 'programme' ? 1 : answer === 'concede' ? -1 : 0;
+  const F = TUNING.campaign.forum;
+  const points = answer.startsWith('correct_') ? F.correct : answer === 'programme' ? F.programme : answer === 'concede' ? F.concede : 0;
   const closest = Object.values(state.regions).filter(region => flags['record.closest.' + region.id]);
   const target = closest.find(region => flags['record.main_rival.' + region.id] === rival) ?? closest[0];
   if (!target || !points) return;
-  flags['campaign.' + target.id] = Number(flags['campaign.' + target.id] ?? 0) + points;
+  applyEffect(state, { type: 'region', regions: [target.id], index: 'approval', delta: points });
   flags.forum_state = target.id;
 }

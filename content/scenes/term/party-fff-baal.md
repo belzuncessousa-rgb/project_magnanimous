@@ -42,10 +42,10 @@ The studio is colder than the street. Three cameras stand under covers. Pastor S
 
 1. **"Leave the offer with me, Pastor. I'll answer in writing."** `→ END`
    ↳ > **Suren Baal:** "Of course. I'll send a note to remind you. I send very good notes."
-2. **"The tour, and the family hour."** `[flag: pulpit_tour = true]` `[flag: faith_concession = curriculum]` `[+2 RELIG]` `[flag: campaign.tapira += 2]` `[flag: campaign.mognagna += 1]` `[fff opinion_rv +3]` `[kaval loyalty -3]` `[approval_rv -1 @ ibicui]` `→ END`
+2. **"The tour, and the family hour."** `[flag: pulpit_tour = true]` `[flag: faith_concession = curriculum]` `[+2 RELIG]` `[approval_rv +2 @ tapira]` `[approval_rv +1 @ mognagna]` `[fff opinion_rv +3]` `[kaval loyalty -3]` `[approval_rv -1 @ ibicui]` `→ END`
    ↳ > **Suren Baal:** "Then we begin in Tapira on the first Sunday of the month. Elom, write to the schools office."
    ↳ > **Kerner Muul:** "Minister Kaval will hear of it by tonight. She will not telephone me. She will telephone you."
-3. **"The tour, but not the schools. A day of prayer instead."** `[flag: pulpit_tour = true]` `[flag: faith_concession = holiday]` `[+1 RELIG]` `[flag: campaign.tapira += 1]` `[fff opinion_rv +2]` `[communion opinion_rv -1]` `→ END`
+3. **"The tour, but not the schools. A day of prayer instead."** `[flag: pulpit_tour = true]` `[flag: faith_concession = holiday]` `[+1 RELIG]` `[approval_rv +1 @ tapira]` `[fff opinion_rv +2]` `[communion opinion_rv -1]` `→ END`
    ↳ > **Suren Baal:** "A day in the calendar. The children will thank you for the holiday and I will thank you for the reason."
 4. **"Not the pulpit. My door stays open to Pastor Muul."** `[flag: muul_bridge_possible = true]` `[fff opinion -1]` `[muul loyalty +1]` `→ END`
    ↳ > **Kerner Muul:** "I'll come on a Tuesday. I always do."

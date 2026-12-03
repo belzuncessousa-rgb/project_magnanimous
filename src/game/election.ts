@@ -1,15 +1,20 @@
 // Presidential election scoring and the term-long shift of the states' compasses (PROVISIONAL, Claude 2026-11-30).
 //
 // Each candidate's score in a state starts from how well their compass fits the state's compass (weighted by the
-// state's relevance). On top of that structure the term is counted in five buckets, each written once here and each
-// with one cap (mechanics-election.md, "Review of merged proposal", section 3):
-//   1. local record, per state: the change in living conditions and in approval there, plus a `local` term
-//      (an operating Great Project in its state, and the arcs' regional outcomes), capped at 3 either way;
-//   2. national record: growth, one coalition list under one cap, and a `national` term capped at 2;
-//   3. liability: one scandal formula; exposure is the largest of its sources, never their sum;
-//   4. foreign: one submission() sum that enters Solano's tilt only, with its own cap;
-//   5. rivals and campaign: each rival's popularity (clamped) plus the tilt the term's record gives him, capped
-//      together; every writer of `campaign.<region>` summed and clamped, so the campaign tips races and never makes them.
+// state's relevance). On top of that structure the term is counted in five buckets. Since the simulation pass of
+// December 2026 every term of every bucket reads a simulated quantity (a state's living conditions and approval,
+// output, a party's opinion and capacity, a country's relation, her compass, graft and scandal); no term reads a
+// flag that a scene wrote as a bonus. Flags remain where they say who is on the ballot and which count is in force.
+//   1. local record, per state: the change in living conditions and in approval there (a project that opened, a
+//      register that was opened, a campaign stop: each moved one of the two, lastingly or as a shock that fades),
+//      and where the cartels rule, the votes they deliver to a government they are content with (`local`);
+//   2. national record: growth, and the coalition: the opinion of the parties that field nobody against her,
+//      weighted by their seats;
+//   3. liability: the scandal (src/game/integrity.ts): graft that can be seen, and the shock of a public hearing;
+//   4. foreign: Solano's charge of submission, from how much closer Kunasai stands to the great powers than on
+//      inauguration day and from her identity axis;
+//   5. rivals: each rival's party (its capacity against inauguration day, and how its opinion of her moved) plus
+//      the tilt the term's record gives him, capped together.
 // electionBreakdown() returns every term per state; regionScores() is its sum. The count itself (countVotes,
 // decideElection) is pure and lives here too, so the game (src/game/term.ts) and the route tests use one rule.
 //
@@ -20,6 +25,9 @@ import { domesticRegions } from '../core/query';
 import { PROJECT_SLOTS } from '../core/control';
 import type { Compass, GameState, Region } from '../core/types';
 import { AXES, TUNING, type Axis } from '../core/tuning';
+import { exposure, exposureSources, scandal } from './integrity';
+
+export { exposure, exposureSources, scandal };
 
 // Calibrated 2026-11-30, once, after the buckets, package VF and the per-axis response of the states were in place:
 // against the route families (tests/routes/election-calibration.test.ts, CALIBRATE=1) and the 25 governments
@@ -35,12 +43,18 @@ import { AXES, TUNING, type Axis } from '../core/tuning';
 //   movementOffset 0 -> 1  the Movement's grievance stopped being a constant 3 (it is the forum's charge sheet now and
 //                          sits at 1 or 2 on the measured routes); the machine it keeps without its president makes up
 //                          the difference, and the Capital Party family stays at 50 %.
+// Rebuilt 2026-12-04 (simulation pass, the vote): the terms that read flags were replaced by terms that read the
+// simulation; their constants are TUNING.vote (src/core/tuning.ts) and are spread into this table so the
+// calibration can still override them.
 export const ELECTION_TUNING = {
+  ...TUNING.vote,
   base: 30,
   /** Lara's base relative to the rivals' */
   laraOffset: -9,
   /** each rival's party machine, relative to the shared base (0 = compass fit alone decides) */
-  lucasOffset: 2,
+  /** (2 until the simulation pass of December 2026: his party's opinion of her now gives him about half a point on
+   *  an ordinary term, which this gives back) */
+  lucasOffset: 1.5,
   solanoOffset: 0,
   /** points lost per unit of compass penalty (penalty ranges ~3–25); rivals get their own votes in every state */
   align: 1.2,
@@ -55,10 +69,6 @@ export const ELECTION_TUNING = {
   /** points per approval point above the state's starting approval, capped */
   approval: 0.4,
   approvalCap: 6,
-  /** the `local` term (project in its state and the arcs' regional outcomes, see LOCAL_INPUTS): one cap either way */
-  localCap: 3,
-  /** an operating Great Project, in its own state (package VF, R3) */
-  localProject: 2,
 
   // ---- bucket 2: national record
   /** points per percent of national output growth over the term (voters reward a growing economy), capped */
@@ -66,23 +76,7 @@ export const ELECTION_TUNING = {
   economyCap: 6,
   /** the growth voters take for granted (%, src/game/growth.ts): only growth above it rewards Lara (a shrinking economy tilts to Lucas) */
   economyReference: 6,
-  /** points per coalition concession or partnership (see coalitionEntries), capped at coalitionMax entries */
-  coalition: 1.25,
-  coalitionMax: 3,
-  /** the `national` term (see NATIONAL_INPUTS): one cap either way */
-  nationalCap: 2,
-
-  // ---- bucket 3: liability
-  /** points per unit of exposed corruption */
-  scandalPerCorruption: 1.5,
-  /** added once a case that implicates her reaches a public hearing */
-  scandalPublic: 8,
-  /** corruption units per unit of Lara's own gain (`lara_benefit`) */
-  scandalBenefit: 2,
-  /** corruption units for cartel dominance and for the cartel toll: like all corruption, they cost only what is exposed */
-  scandalCartel: 1,
-  /** exposure is multiplied by this when the anti-corruption department exists (it publishes what it finds), capped at 1 */
-  exposureDepartment: 1.5,
+  // (the coalition's figures are TUNING.vote; bucket 3, liability, is src/game/integrity.ts and TUNING.integrity)
 
   /** standing for a party outside the PM base. The Capital Party ticket has no price as such (author, 2026-12-01):
    *  she earned her place on it, and the base she left is counted as a real rival (see "the Movement's candidate") */
@@ -92,14 +86,7 @@ export const ELECTION_TUNING = {
   // ---- the Movement's candidate (the middle slot on a Capital Party run; see thirdCandidate)
   /** the Popular Movement's machine without its president, relative to the shared base */
   movementOffset: 1,
-  /** points for the Movement's candidate per line of the charge sheet he reads at the forum (movementGrievance()):
-   *  the market measures the delegates count against her (`pm_market.tax`, `.veto`, `.retention`; at most
-   *  movementMeasuresCap of them), one for the bench's own debt broken, one for the day the department came for Avros
-   *  and the government took no position, less one when the benches' debts were honoured. Capped at
-   *  movementGrievanceCap; inside rivalCap like every rival's gain */
-  movementGrievance: 1,
-  movementMeasuresCap: 2,
-  movementGrievanceCap: 3,
+  // (what the Movement's voters hold against her is the Movement's opinion of her: TUNING.vote, movementGrievance())
   /** a CV run: voters read Lara's compass blended with the Vanguard's by this share */
   cvBlend: 0.3,
   /** the CV candidacy penalty shrinks with Lara's national record (CoL gain and approval gain), up to cvReliefCap */
@@ -107,15 +94,9 @@ export const ELECTION_TUNING = {
   cvReliefApproval: 0.4,
   cvReliefCap: 6,
 
-  // ---- bucket 5: rivals and campaign
-  /** campaign points are scaled down so they only tip close races; the sum of every writer of `campaign.<region>` is clamped first */
-  campaign: 0.35,
-  campaignMin: -4,
-  campaignMax: 8,
+  // ---- bucket 5: rivals (the campaign is approval now: a stop is a shock to approval in its state, and it fades)
   /** a campaign promise lands only where the state's living conditions rose by at least this much over the term (R8) */
   promiseCol: 3,
-  /** "what is still pending", said where living conditions fell, cancels this share of the negative living-conditions term (R8) */
-  honestRelief: 0.5,
   /** a rival who survives to a runoff against Lara gains this in every state: the votes against the incumbent consolidate (R2) */
   runoffRival: 2,
   /** when Lara is not on the ballot the term's record names her successor: each rival's tilt counts this many times (R5) */
@@ -125,15 +106,7 @@ export const ELECTION_TUNING = {
   readClose: 3,
   /** the read of a second round (`record.runoff_read`): `close` while her share of it is within this of one half */
   runoffReadClose: 0.03,
-  /** rival party popularity: points per unit of 'popularity.<party>', itself clamped to popularityMin..popularityMax */
-  popularity: 1.5,
-  popularityMin: -2,
-  popularityMax: 3,
-  /** the Faith and Family Front's endorsement of Solano (`fff_endorses == 'solano'`): points for him in Tapira and
-   *  Mognagna. It is the default since 1 December (the Front favours him unless Lara allied with it), so it is worth
-   *  less than when it was a punishment: 0.5, measured to leave every reelection band where it was. */
-  faithEndorsement: 0.5,
-  /** popularity plus tilt (plus the endorsement) never gives a rival more than this in a state */
+  /** his party's standing plus the tilt (plus the pulpits) never gives a rival more than this in a state */
   rivalCap: 6,
   /** the term's record tilts which rival gains: a poor economy helps Lucas (Capital Party); poor living conditions or
    *  submission to the great powers help Solano (National Front). Points per unit. tiltCap caps Lucas's tilt and the
@@ -143,12 +116,7 @@ export const ELECTION_TUNING = {
   tiltSocial: 1.5,
   tiltCap: 5,
 
-  // ---- bucket 4: foreign
-  /** per degree of submission to the great powers (see submission); enters Solano's tilt only, under its own cap */
-  tiltForeign: 0.5,
-  tiltForeignCap: 4,
-  /** degrees of open defiance that count against Solano's foreign term (so its range is -1.5..+4) */
-  defianceCap: 3,
+  // (bucket 4, foreign, is TUNING.vote: foreignCharge())
 
   // ---- nomination (term-nomination reads the party opinions; the gate itself, opinion.pm >= 0, is in the scene)
   /** the Popular Movement's opinion (lasting) lost for each market measure enacted: the lower-and-simpler tax reform
@@ -186,10 +154,12 @@ export const CANDIDATES: readonly Candidate[] = ['lara', 'lucas', 'solano'];
 // (candidateWord): `record.third_candidate`, `record.main_rival*`, `record.states_leader`, `election.leader.*`,
 // `runoff_first` / `runoff_second`, `election_winner`, `election.runner_up`. His score (electionBreakdown):
 //   - the shared base plus movementOffset, and the fit of the Popular Movement's compass with each state;
-//   - no `popularity.cp` (Lucas is beside her: his standing neither helps nor hurts her) and no tilt from a poor
-//     economy or arrears (that charge was the Capital Party's, and the Capital Party is on her ticket);
-//   - `grievance`: the charge sheet he reads at the forum (movementGrievance below), so the number moves with things
-//     the player did and heard about; capped at movementGrievanceCap and, like every rival's gain, inside rivalCap.
+//   - nothing from the Capital Party's standing (Lucas is beside her: his party neither helps nor hurts her) and no
+//     tilt from a poor economy or arrears (that charge was the Capital Party's, and the Capital Party is on her ticket);
+//   - `grievance`: how far the Popular Movement's opinion of her fell since inauguration day (movementGrievance
+//     below). The market measures its delegates hold against her, a broken list and the Avros day each lowered that
+//     opinion for good where they happened, so the number moves with things the player did and heard about; capped
+//     at movementCap and, like every rival's gain, inside rivalCap.
 // Lara herself pays no flat penalty for the ticket; she is still read halfway to the Capital Party's compass (cpBlend).
 // Leaving the ballot after filing (author's decision D3, review round 2): she decides whether to run BEFORE she
 // files, so no scene offers a voluntary withdrawal any more. `withdrawn` is written only when a story event forces
@@ -215,18 +185,14 @@ export function candidateOf(word: unknown): Candidate | undefined {
 }
 
 /**
- * The lines of the Movement's charge sheet (term-forum, the third lectern on a Capital Party run), counted: the
- * market measures (at most movementMeasuresCap), the bench's debt broken, the Avros day, less one for debts honoured.
- * Never below zero, never above movementGrievanceCap (review round 2, M19).
+ * What the Movement's voters hold against a president who left: how far the Popular Movement's opinion of her fell
+ * since inauguration day (TUNING.vote.movementPerOpinion a point), never below zero, never above movementCap. The
+ * forum's charge sheet (term-forum) still reads its lines from the flags the scenes wrote; the count reads the opinion.
  */
 export function movementGrievance(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
-  const f = state.flags;
-  const measures = Math.min(t.movementMeasuresCap, ['tax', 'veto', 'retention'].filter(measure => f['pm_market.' + measure]).length);
-  const lines = measures
-    + (f['bench_debt.pm'] && f.bench_debts === 'broken' ? 1 : 0)
-    + (f.avros_outcome === 2 ? 1 : 0)
-    - (f.bench_debts === 'honoured' ? 1 : 0);
-  return t.movementGrievance * Math.min(t.movementGrievanceCap, Math.max(0, lines));
+  const pm = state.actors.pm;
+  if (!pm) return 0;
+  return clamp(((pm.opinionStart ?? pm.loyalty) - pm.loyalty) * t.movementPerOpinion, 0, t.movementCap);
 }
 
 /** The Movement's candidate is Pelan Avros while he leads the bench (the test the nomination scene uses). */
@@ -243,13 +209,11 @@ export function candidateName(state: GameState, id: Candidate): string {
 }
 /** The five buckets, as they can be left out of a count (tests/routes/election-fairness.test.ts). */
 export type Bucket = 'local' | 'national' | 'liability' | 'foreign' | 'rivals';
-/** What a measurement can leave out: a whole bucket, or only the capped term of bucket 1 or 2 (the `local` term, the
- *  `national` term), leaving living conditions, approval, growth and the coalition in. */
-export type Omitted = Bucket | 'localTerm' | 'nationalTerm';
+/** What a measurement can leave out: a whole bucket, or only the cartels' votes (`machine`, the `local` term of
+ *  bucket 1) or only the coalition, leaving living conditions, approval and growth in. */
+export type Omitted = Bucket | 'machine' | 'coalition';
 
 const num = (v: unknown) => (typeof v === 'number' ? v : 0);
-/** a flag that may be written as a boolean or as a count */
-const units = (v: unknown) => (typeof v === 'number' ? v : v ? 1 : 0);
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
 /** Where each Great Project stands (the same table as advanceTermRecords in term.ts). */
@@ -265,103 +229,72 @@ export function operatingProjectStates(state: GameState): string[] {
 // ---------------------------------------------------------------------------------------- bucket 2: coalition
 
 /**
- * Concessions and partnerships that build a broad cluster with the other parties: ONE list under ONE cap
- * (coalitionMax entries). The last four entries are slots for flags later stages write; an absent flag adds nothing.
+ * The parties that field nobody against her. The National Front always fields Solano; the Capital Party fields
+ * Lucas unless he is her running mate, and then the Popular Movement fields its own candidate. The Movement she
+ * was elected with is not a partner: that base is in her standing. A party whose ticket she heads instead (the
+ * Vanguard, the Capital Party) is one: it campaigns for her as hard as it thinks well of her.
  */
-export function coalitionEntries(state: GameState): Record<string, boolean> {
-  const f = state.flags;
-  const a = state.actors;
-  return {
-    port_appointment: f.port_appointed === 'opp',
-    district_funds: f.term_districts === 'private' || f.term_districts === 'public',
-    state_powers: f['constitution.finance'] === 'retention' || f['constitution.authority'] === 'state',
-    coalition_office: f['initiative.coalition_office'] === true,
-    // the registered pay agreement, or (slot, labour arc) the port settlement reached at the table
-    labour_settlement: f.labor_compact === true || f.port_settlement === 'compact' || f.port_settlement === 'strike_deal',
-    package_passed: f['vote.term_pec'] === 'passed',
-    opp_opinion: (a.opp?.loyalty ?? -10) >= 2,
-    cp_opinion: (a.cp?.loyalty ?? -10) >= 0,
-    cv_opinion: (a.cv?.loyalty ?? -10) >= 4,
-    // slot (nationalism arc, party-nf-terms 6.3): a written pact with the National Front's benches
-    nf_pact: Boolean(f.nf_pact),
-    // slot (budget and representation arcs, party-coalition-calendar 6.2): the bench debts were paid as promised
-    bench_debts: f.bench_debts === 'honoured',
-    // slot (representation arc): any accepted coalition offer, `coalition_offer.<party> = accepted`
-    coalition_offer: Object.entries(f).some(([key, value]) => key.startsWith('coalition_offer.') && value === 'accepted'),
-    // slot (market economy arc): the concession terms were published
-    concession_terms: f.concession_terms_public === true,
-  };
+export function coalitionPartners(state: GameState): string[] {
+  const against = ['nf', thirdCandidate(state) === 'pm' ? 'pm' : 'cp'];
+  return Object.values(state.actors)
+    .filter(actor => actor.kind === 'party' && (actor.seats ?? 0) > 0 && actor.id !== 'pm' && !against.includes(actor.id))
+    .map(actor => actor.id);
 }
 
-export function coalitionCount(state: GameState): number {
-  return Object.values(coalitionEntries(state)).filter(Boolean).length;
+/** What each partner brings: its seats times its opinion of her above zero. A party that thinks ill of her brings
+ *  nothing (its voters were never hers). */
+export function coalitionSupport(state: GameState): Record<string, number> {
+  return Object.fromEntries(coalitionPartners(state).map(id => {
+    const party = state.actors[id]!;
+    return [id, (party.seats ?? 0) * Math.max(0, party.loyalty)];
+  }));
 }
 
-// ---------------------------------------------------------------------------------------- bucket 3: liability
-
-/**
- * What the public can see of Lara's corruption, by source. Exposure is the LARGEST of these, never their sum.
- * `charged_ally` is keyed on Lara's complicity with the charged man (corruption.md review 2a): lifting Avros's
- * immunity is what charges him, so the charge alone exposes nothing; having shielded him does.
- * `own_file` and `press_story` are slots for the corruption arc (the department's file on the President once a
- * hearing exists; a published Ledger story).
- */
-export function exposureSources(state: GameState): Record<string, number> {
-  const f = state.flags;
-  const hearing = Boolean(f.hearing_requested || f.hearing_answered);
-  const complicit = f.amendments === 2 || Boolean(f.shielded_avros) || f.avros_envelope === 2 || Boolean(f.corvel_held) || f.impasse_outcome === 6;
-  return {
-    hearing: f.crisis_avros && hearing ? 1 : 0,
-    own_file: f.own_file && hearing ? 1 : 0,
-    press_story: f.press_story === 'published' ? 0.5 : 0,
-    stayed_notice: f.avros_notice_public ? 0.5 : 0,
-    charged_ally: f.avros_charged && complicit ? 0.5 : 0,
-    accountant: f.accountant_review === 'referral' || f.accountant_review === 'audit' ? 0.25 : 0,
-    // a Justice left cut for a year or more of turns (security.ts, justiceTurn): cases nobody prosecuted are seen
-    justice_unfunded: Number(f.justice_cut_turns ?? 0) >= 4 ? 0.25 : 0,
-  };
-}
-
-/**
- * How much of Lara's corruption the public can see (0 = hidden). Undiscovered corruption costs nothing at the ballot;
- * it matters because it opens the routes that expose it (the accountant's records at 2, the committee case at 3).
- */
-export function exposure(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
-  const f = state.flags;
-  const seen = Math.max(0, ...Object.values(exposureSources(state)));
-  // the anti-corruption department publishes what it finds: every source below a hearing weighs more with it
-  const department = f.anticorruption_formed || f['initiative.anticorruption'] ? t.exposureDepartment : 1;
-  // enacted presidential immunity (alone or with the senators'): while Lara is in office her own file cannot be
-  // opened, so half as much of it reaches the public
-  const immunity = f['constitution.immunity'] === 'president' || f['constitution.immunity'] === 'both' ? 0.5 : 1;
-  return Math.min(1, seen * department) * immunity;
-}
-
-/** Corruption units the scandal formula counts: the government's corruption, Lara's own gain, and (slots, cartels
- *  arc) cartel dominance and the cartel toll. All of them are multiplied by exposure: a hidden toll costs nothing. */
-export function corruptionUnits(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
-  const f = state.flags;
-  return num(f.corruption) + t.scandalBenefit * units(f.lara_benefit)
-    + (f.cartel_dominance ? t.scandalCartel : 0) + (f.cartel_toll ? t.scandalCartel : 0);
-}
-
-/** Ballot cost of exposed corruption; a case that reached a hearing adds the public-scandal penalty. One formula. */
-export function scandal(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
-  const e = exposure(state, t);
-  const corruption = corruptionUnits(state, t);
-  // a public case only sinks a president it implicates: a clean Lara whose own department exposed Avros is not punished
-  return corruption * t.scandalPerCorruption * e + (e >= 1 && corruption > 0 ? t.scandalPublic : 0);
+/** The coalition term: points for Lara in every state, capped. */
+export function coalitionTerm(state: GameState, t: ElectionTuning = ELECTION_TUNING): number {
+  const support = Object.values(coalitionSupport(state)).reduce((sum, value) => sum + value, 0);
+  return Math.min(t.coalitionCap, support * t.coalitionPerSeatPoint);
 }
 
 // ---------------------------------------------------------------------------------------- bucket 4: foreign
 
+export interface ForeignCharge {
+  /** points of relation gained with the great powers since inauguration day, beyond the tolerance (summed) */
+  closer: number;
+  /** points of relation lost with them, beyond the tolerance (summed) */
+  further: number;
+  /** the part of the charge that comes from the relations, and the part from her identity axis */
+  relations: number;
+  sovereignty: number;
+  /** what Solano gains (negative: she took the charge from him) */
+  total: number;
+}
+
 /**
- * Degrees of submission by power, signed: deference and concessions count up, open defiance counts down. ONE table
- * (review round 2, M20; author's decision D7). It follows the mechanics-election reviewer's table and floors, with the
- * flag names the scenes and the engine really write: `debt_creditor` (not `debt_second`) for the 5.1 creditor, at +1
- * because a Zharani loan already brings the lease (+2); from the great-powers reviewer `tech_partner` (+1 to its
- * side) and `fund_privatisation` (+1, the Fund's sale list); from the great-projects reviewer `zharan_trade` (+1, B43).
- * The middle answers are a position and count 0: the bargain with Pryce, the open berth, limited cooperation.
+ * Solano's charge of submission, read from the simulation (author, 2 December 2026). Every concession to a power
+ * raises Kunasai's relation with it in the scene where it is made, and every deference moves her identity axis
+ * down; a refusal does the reverse. The charge is how much closer the country stands to each power than on
+ * inauguration day, less how much further, plus where her identity axis stands. It enters Solano's score only.
+ */
+export function foreignCharge(state: GameState, t: ElectionTuning = ELECTION_TUNING): ForeignCharge {
+  let closer = 0, further = 0;
+  for (const id of t.foreignPowers) {
+    const country = state.countries[id];
+    if (!country) continue;
+    const moved = country.relation - (country.relationStart ?? country.relation);
+    closer += Math.max(0, moved - t.foreignTolerance);
+    further += Math.max(0, -moved - t.foreignTolerance);
+  }
+  const relations = Math.min(t.foreignCap, closer * t.foreignPerRelation) - Math.min(t.foreignDefianceCap, further * t.foreignPerRelation);
+  const sovereignty = clamp(-(state.compass.IDEN ?? 0) * t.foreignPerIden, -t.foreignIdenCap, t.foreignIdenCap);
+  return { closer, further, relations, sovereignty, total: clamp(relations + sovereignty, -t.foreignDefianceCap, t.foreignCap) };
+}
+
+/**
+ * Degrees of submission by power, signed, counted from what the scenes recorded: deference and concessions count up,
+ * open defiance counts down. The vote no longer reads this table (foreignCharge does that from the relations and her
+ * compass). It remains what the scenes and the record's words read: the epilogue's `record.abroad` and whether the
+ * country is called dependent (src/game/record.ts).
  */
 export function submissionParts(state: GameState): { federation: number; zharan: number } {
   const f = state.flags;
@@ -391,21 +324,11 @@ export function submissionParts(state: GameState): { federation: number; zharan:
   return { federation: sum(federation), zharan: sum(zharan) };
 }
 
-/**
- * Degrees of submission to the great powers (the Arennian Federation and Zharan): ONE sum, never below zero. Each
- * power is floored by itself, so a refusal to one never cancels a concession to the other. It enters Solano's tilt
- * only (rivalTilt), never Lara's own score: one deference line would otherwise cost twice.
- */
+/** Degrees of submission, as the scenes recorded them: one sum, never below zero, each power floored by itself.
+ *  For the record's words only (see submissionParts). */
 export function submission(state: GameState): number {
   const { federation, zharan } = submissionParts(state);
   return Math.max(0, federation) + Math.max(0, zharan);
-}
-
-/** Degrees of open defiance (the negative side of submissionParts): what she refused the powers to their faces.
- *  It takes Solano's charge from him, up to defianceCap degrees (rivalTilt). */
-export function defiance(state: GameState): number {
-  const { federation, zharan } = submissionParts(state);
-  return Math.max(0, -federation) + Math.max(0, -zharan);
 }
 
 function blend(a: Compass, b: Compass, share: number): Compass {
@@ -430,14 +353,14 @@ export function termRecord(state: GameState) {
   const output = regions.reduce((sum, r) => sum + r.output, 0);
   const output0 = regions.reduce((sum, r) => sum + num(f['baseline.output.' + r.id] ?? r.output), 0) || 1;
   const col = regions.reduce((sum, r) => sum + (r.col - num(f['baseline.col.' + r.id] ?? r.col)) * r.population, 0) / pop;
-  return { gdpPct: (output / output0 - 1) * 100, arrears: num(f.arrears), col, submission: submission(state), defiance: defiance(state) };
+  return { gdpPct: (output / output0 - 1) * 100, arrears: num(f.arrears), col };
 }
 
 export interface RivalTilt {
   lucas: number;
   solano: number;
-  /** the parts, after their caps: a shrinking economy and arrears for Lucas; falling living conditions and submission
-   *  (less open defiance, so `foreign` can be negative) for Solano */
+  /** the parts, after their caps: a shrinking economy and arrears for Lucas; falling living conditions and the charge
+   *  of submission (foreignCharge: negative when she took it from him) for Solano */
   parts: { economy: number; arrears: number; social: number; foreign: number };
 }
 
@@ -449,60 +372,34 @@ export function rivalTilt(state: GameState, t: ElectionTuning = ELECTION_TUNING)
   const lucas = clamp(economyRaw + arrearsRaw, 0, t.tiltCap);
   const share = economyRaw + arrearsRaw > 0 ? lucas / (economyRaw + arrearsRaw) : 0;
   const social = clamp(Math.max(0, -r.col) * t.tiltSocial, 0, t.tiltCap);
-  // a president who refused the powers has taken part of Solano's charge: defiance counts against his foreign term
-  const foreign = clamp(r.submission * t.tiltForeign, 0, t.tiltForeignCap) - Math.min(r.defiance, t.defianceCap) * t.tiltForeign;
+  const foreign = foreignCharge(state, t).total;
   return { lucas, solano: social + foreign, parts: { economy: economyRaw * share, arrears: arrearsRaw * share, social, foreign } };
 }
 
-// ---------------------------------------------------------------------------------------- buckets 1 and 2: the capped terms
-
-const NOWHERE: Record<string, number> = {};
+// ---------------------------------------------------------------------------------------- bucket 1: where the cartels rule
 
 /**
- * Bucket 1, the `local` term: what the term left in ONE state beyond living conditions and approval. Every entry is
- * points for Lara in the named states; the sum is clamped to ±localCap per state. `project` is live; the others are
- * slots for outcomes later stages write, and add nothing while their flag is absent.
+ * Bucket 1, the `local` term. It used to hold the arcs' regional outcomes as flat points (an operating project, the
+ * files, a dismantled organisation, a survived crisis). Each of those now moves the state itself where it happens
+ * (infrastructure, health and household income when a project opens; approval and order when the registers are
+ * opened or an organisation falls), so living conditions and approval carry them and nothing is counted twice.
+ * What is left is the one thing the state's own figures do not show: where the cartels rule, they deliver votes to
+ * a government they are content with. It reads the cartels' opinion of the government and their capacity.
  */
-export const LOCAL_INPUTS: Record<string, (state: GameState, t: ElectionTuning) => Record<string, number>> = {
-  /** an operating Great Project counts in its own state */
-  project: (state, t) => Object.fromEntries(operatingProjectStates(state).map(site => [site, t.localProject])),
-  /** corruption arc: Avros charged on a clean route (p3-crisis-avros outcome 1) */
-  clean_case: state => (state.flags.clean_case ? { tekoku: 1, ibicui: 1, mognagna: -1 } : NOWHERE),
-  /** armed-forces arc: what became of the military files (term-files-reckoning) */
-  files_outcome: state => ({
-    opened: { ibicui: 1, tekoku: 1, mognagna: 1, tapira: -1 },
-    compact: { mognagna: 1 },
-    sealed: { mognagna: -1 },
-  } as Record<string, Record<string, number>>)[String(state.flags.files_outcome)] ?? {},
-  /** cartels arc: dominance delivers votes where the organisations rule (the cap keeps it at what an honest state can earn) */
-  cartel_dominance: state => (state.flags.cartel_dominance ? { ibira: 3, ibicui: 3 } : NOWHERE),
-  /** cartels arc: the organisation based in the state was dismantled (Red Tree in Ibira, the Piranhas in Ibicuí) */
-  cartels_dismantled: state => ({
-    ...(state.flags.rt_status === 'dismantled' ? { ibira: 1.5 } : {}),
-    ...(state.flags.bp_status === 'dismantled' ? { ibicui: 1.5 } : {}),
-  }),
-  /** cartels arc: an open war in the last chapter */
-  cartel_war: state => (state.flags.cartel_war === true && state.chapter >= 8 ? { ibira: -1 } : NOWHERE),
-};
-
-/** Bucket 2, the `national` term: the same points in every state, clamped to ±nationalCap. Slots for later stages. */
-export const NATIONAL_INPUTS: Record<string, (state: GameState) => number> = {
-  /** armed-forces arc: the civilian authority crisis was survived */
-  authority_survived: state => (state.flags.authority_survived ? 2 : 0),
-  /** quiet-government arc: a minister's departure handled as a coalition opening */
-  cabinet_departure: state => (state.flags.cabinet_departure === 'coalition' ? 1 : 0),
-};
-
-function localTerm(state: GameState, regionId: string, t: ElectionTuning): number {
-  let sum = 0;
-  for (const input of Object.values(LOCAL_INPUTS)) sum += input(state, t)[regionId] ?? 0;
-  return clamp(sum, -t.localCap, t.localCap);
+export function machineTerm(state: GameState, regionId: string, t: ElectionTuning = ELECTION_TUNING): number {
+  const cartels = state.actors.cartels;
+  if (!cartels || !t.machineStates.includes(regionId)) return 0;
+  return clamp(Math.max(0, cartels.loyalty) * (cartels.capacity / 100) * t.machinePerOpinion, 0, t.machineCap);
 }
 
-function nationalTerm(state: GameState, t: ElectionTuning): number {
-  let sum = 0;
-  for (const input of Object.values(NATIONAL_INPUTS)) sum += input(state);
-  return clamp(sum, -t.nationalCap, t.nationalCap);
+/** A rival's party, against inauguration day: its capacity to act, and how its opinion of her moved (points for him). */
+export function partyStanding(state: GameState, partyId: string, t: ElectionTuning = ELECTION_TUNING): { capacity: number; opinion: number } {
+  const party = state.actors[partyId];
+  if (!party) return { capacity: 0, opinion: 0 };
+  return {
+    capacity: clamp((party.capacity - (party.capacityStart ?? party.capacity)) * t.rivalPerCapacity, t.rivalCapacityMin, t.rivalCapacityMax),
+    opinion: clamp(((party.opinionStart ?? party.loyalty) - party.loyalty) * t.rivalPerOpinion, -t.rivalOpinionCap, t.rivalOpinionCap),
+  };
 }
 
 // ---------------------------------------------------------------------------------------- the breakdown
@@ -517,14 +414,15 @@ export interface StateBreakdown {
     /** `fit` is her own compass against the state's; `ticket` is what standing for another party's programme changes
      *  in that fit (the blend on a Capital Party or Vanguard run; 0 on the Movement's ticket) */
     standing: { base: number; fit: number; ticket: number; candidacy: number; home: number };
+    /** `local` is the cartels' votes (machineTerm) */
     local: { col: number; approval: number; local: number };
-    national: { growth: number; coalition: number; national: number };
+    national: { growth: number; coalition: number };
     liability: { scandal: number };
-    campaign: { campaign: number };
   };
-  /** the middle slot: Lucas Belzens, or on a Capital Party run the Movement's candidate (then `grievance` is his only gain) */
-  lucas: { base: number; fit: number; popularity: number; economy: number; arrears: number; grievance: number };
-  solano: { base: number; fit: number; popularity: number; social: number; foreign: number; faith: number };
+  /** the middle slot: Lucas Belzens, or on a Capital Party run the Movement's candidate (then `grievance` is his only
+   *  gain). `capacity` and `opinion` are his party's standing against inauguration day (partyStanding) */
+  lucas: { base: number; fit: number; capacity: number; opinion: number; economy: number; arrears: number; grievance: number };
+  solano: { base: number; fit: number; capacity: number; opinion: number; social: number; foreign: number; faith: number };
 }
 
 const sumOf = (terms: Record<string, number>) => Object.values(terms).reduce((total, value) => total + value, 0);
@@ -534,11 +432,9 @@ export function colGain(state: GameState, region: Region): number {
   return region.col - num(state.flags['baseline.col.' + region.id] ?? region.col);
 }
 
-/** The living-conditions term. Where conditions fell and Lara said at her stop there what is still pending
- *  (`campaign.honest.<region>`), the honest answer limits the damage (R8). */
+/** The living-conditions term. */
 function livingConditionsTerm(state: GameState, region: Region, t: ElectionTuning): number {
-  const term = clamp(colGain(state, region) * t.col, -t.colCap, t.colCap);
-  return term < 0 && state.flags['campaign.honest.' + region.id] ? term * (1 - t.honestRelief) : term;
+  return clamp(colGain(state, region) * t.col, -t.colCap, t.colCap);
 }
 
 /**
@@ -568,7 +464,8 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
   const record = termRecord(state);
   const cvRelief = runsCv ? clamp(Math.max(0, record.col) * t.cvReliefCol + Math.max(0, nationalApprovalGain(state)) * t.cvReliefApproval, 0, t.cvReliefCap) : 0;
   const tilt = rivalTilt(state, t);
-  const popularity = (value: number) => clamp(value, t.popularityMin, t.popularityMax) * t.popularity;
+  const capital = partyStanding(state, 'cp', t), front = partyStanding(state, 'nf', t);
+  const faith = state.actors.fff;
   return {
     region: region.id,
     lara: {
@@ -583,30 +480,30 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
       local: {
         col: livingConditionsTerm(state, region, t),
         approval: clamp(approvalGain * t.approval, -t.approvalCap, t.approvalCap),
-        local: localTerm(state, region.id, t),
+        local: machineTerm(state, region.id, t),
       },
       national: {
         // reward only: a shrinking economy already tilts votes to Lucas (rivalTilt), so it is not counted twice
         growth: clamp((record.gdpPct - t.economyReference) * t.economy, 0, t.economyCap),
-        coalition: Math.min(coalitionCount(state), t.coalitionMax) * t.coalition,
-        national: nationalTerm(state, t),
+        coalition: coalitionTerm(state, t),
       },
-      liability: { scandal: -scandal(state, t) },
-      campaign: { campaign: clamp(num(f['campaign.' + region.id]), t.campaignMin, t.campaignMax) * t.campaign },
+      liability: { scandal: -scandal(state) },
     },
     lucas: movement ? {
       // the Movement's candidate (see the comment block at thirdCandidate)
       base: t.base + t.movementOffset,
       fit: fit(state.actors.pm?.compass),
-      popularity: 0,
+      capacity: 0,
+      opinion: 0,
       economy: 0,
       arrears: 0,
       grievance: movementGrievance(state, t),
     } : {
       base: t.base + t.lucasOffset,
       fit: fit(state.actors.cp?.compass),
-      // the rural wing leaving the Capital Party is one of the writers of his standing, inside the same clamp
-      popularity: popularity(num(f['popularity.cp']) - (f.cp_wing_registered ? 2 : 0)),
+      // the Capital Party's own standing: a charge she handed it, a wing that left it, how it regards her
+      capacity: capital.capacity,
+      opinion: capital.opinion,
       economy: tilt.parts.economy,
       arrears: tilt.parts.arrears,
       grievance: 0,
@@ -614,11 +511,12 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
     solano: {
       base: t.base + t.solanoOffset,
       fit: fit(state.actors.nf?.compass),
-      popularity: popularity(num(f['popularity.nf'])),
+      capacity: front.capacity,
+      opinion: front.opinion,
       social: tilt.parts.social,
       foreign: tilt.parts.foreign,
-      // slot (religion arc): the Faith and Family Front endorses Solano where its churches are strong
-      faith: f.fff_endorses === 'solano' && (region.id === 'tapira' || region.id === 'mognagna') ? t.faithEndorsement : 0,
+      // the Faith and Family Front's pulpits speak for him where its churches are strong, by how ill it thinks of her
+      faith: faith && t.faithStates.includes(region.id) ? clamp(-faith.loyalty * t.faithPerOpinion, 0, t.faithCap) : 0,
     },
   };
 }
@@ -627,13 +525,13 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
 export function scoresOf(b: StateBreakdown, t: ElectionTuning = ELECTION_TUNING, omit: readonly Omitted[] = []): RegionScores {
   const on = (bucket: Omitted) => (omit.includes(bucket) ? 0 : 1);
   const lara = sumOf(b.lara.standing)
-    + on('local') * (b.lara.local.col + b.lara.local.approval + on('localTerm') * b.lara.local.local)
-    + on('national') * (b.lara.national.growth + b.lara.national.coalition + on('nationalTerm') * b.lara.national.national)
-    + on('liability') * sumOf(b.lara.liability) + on('rivals') * sumOf(b.lara.campaign);
-  // tilt plus popularity is capped per rival
-  const lucas = b.lucas.base + b.lucas.fit + Math.min(t.rivalCap, on('rivals') * (b.lucas.popularity + b.lucas.economy + b.lucas.arrears + b.lucas.grievance));
+    + on('local') * (b.lara.local.col + b.lara.local.approval + on('machine') * b.lara.local.local)
+    + on('national') * (b.lara.national.growth + on('coalition') * b.lara.national.coalition)
+    + on('liability') * sumOf(b.lara.liability);
+  // his party's standing plus the tilt is capped per rival
+  const lucas = b.lucas.base + b.lucas.fit + Math.min(t.rivalCap, on('rivals') * (b.lucas.capacity + b.lucas.opinion + b.lucas.economy + b.lucas.arrears + b.lucas.grievance));
   const solano = b.solano.base + b.solano.fit
-    + Math.min(t.rivalCap, on('rivals') * (b.solano.popularity + b.solano.social + b.solano.faith) + on('foreign') * b.solano.foreign);
+    + Math.min(t.rivalCap, on('rivals') * (b.solano.capacity + b.solano.opinion + b.solano.social + b.solano.faith) + on('foreign') * b.solano.foreign);
   return { lara, lucas, solano };
 }
 
@@ -649,8 +547,8 @@ export interface CountOptions {
   omit?: readonly Omitted[];
   /** this count is the second round */
   runoff?: boolean;
-  /** decideElection only: between the rounds Lara stands on the programme (term-runoff), which counts in the two
-   *  states where the first round was closest */
+  /** decideElection only: between the rounds Lara stands on the programme (term-runoff): approval in the two
+   *  states where the first round was closest takes the statement's shock (TUNING.campaign.statement) */
   statement?: boolean;
 }
 
@@ -722,8 +620,8 @@ export interface ElectionResult {
   laraShare: number;
 }
 
-/** Campaign points "stand on the programme" adds between the rounds, in each of the two closest states. */
-export const RUNOFF_STATEMENT = 1;
+/** Approval "stand on the programme" adds between the rounds, in each of the two closest states. */
+export const RUNOFF_STATEMENT = TUNING.campaign.statement;
 
 /** The two states where Lara's margin over her stronger rival in this field is smallest. */
 export function closestStates(state: GameState, field: readonly Candidate[], opts: CountOptions = {}): string[] {
@@ -750,9 +648,9 @@ export function decideElection(state: GameState, opts: CountOptions = {}): Elect
   const qualifiers: [Candidate, Candidate] = [first.order[0]!, first.order[1]!];
   let between = state;
   if (opts.statement && qualifiers.includes('lara') && !state.flags.campaign_stopped) {
-    const flags = { ...state.flags };
-    for (const id of closestStates(state, field, opts)) flags['campaign.' + id] = num(flags['campaign.' + id]) + RUNOFF_STATEMENT;
-    between = { ...state, flags };
+    const regions = { ...state.regions };
+    for (const id of closestStates(state, field, opts)) if (regions[id]) regions[id] = { ...regions[id]!, approval: Math.min(100, regions[id]!.approval + RUNOFF_STATEMENT) };
+    between = { ...state, regions };
   }
   const second = countVotes(between, qualifiers, { ...opts, runoff: true });
   return { field, first, runoff: true, qualifiers, second, winner: second.order[0]!, laraShare: share(second, qualifiers) };
@@ -794,9 +692,9 @@ function chargeContradicted(state: GameState, charge: string, t: ElectionTuning)
     case 'count': return !f.pec_electoral_effective;
     case 'arrears': return record.arrears <= 0;
     case 'growth': return record.gdpPct >= t.economyReference;
-    case 'port_case': return exposure(state, t) === 0;
+    case 'port_case': return exposure(state) === 0;
     // Solano
-    case 'sovereignty': return record.submission === 0;
+    case 'sovereignty': return foreignCharge(state, t).total <= 0;
     case 'neglect': return record.col >= 0 && domesticRegions(state).every(region => colGain(state, region) >= 0);
     case 'tekoku': return !!tekoku && !f.tekoku_external_jurisdiction && colGain(state, tekoku) >= t.promiseCol;
     default: return false;
@@ -881,14 +779,11 @@ export function stateReason(b: StateBreakdown, rival: 'lucas' | 'solano', leads:
     home: b.lara.standing.home,
     col: b.lara.local.col,
     approval: b.lara.local.approval,
-    // an operating project in the state is named when it is all of the local term
-    [b.lara.local.local === ELECTION_TUNING.localProject && b.lara.local.local > 0 ? 'project' : 'local']: b.lara.local.local,
+    local: b.lara.local.local,
     growth: b.lara.national.growth,
     coalition: b.lara.national.coalition,
-    national: b.lara.national.national,
     scandal: b.lara.liability.scandal,
-    campaign: b.lara.campaign.campaign,
-    rival: -(other.popularity + (rival === 'lucas' ? b.lucas.economy + b.lucas.arrears : b.solano.social + b.solano.faith) + runoffRival),
+    rival: -(other.capacity + other.opinion + (rival === 'lucas' ? b.lucas.economy + b.lucas.arrears : b.solano.social + b.solano.faith) + runoffRival),
     // what the Movement's voters hold against a president who left (the middle slot on a Capital Party run)
     movement: rival === 'lucas' ? -b.lucas.grievance : 0,
     foreign: rival === 'solano' ? -b.solano.foreign : 0,

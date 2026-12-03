@@ -98,6 +98,28 @@ export function resolveVar(state: GameState, name: string, extra: ResolveExtra =
         const id = resolveCountry(state, rest);
         return id ? deterrence(state, state.countries[id]!) : 0;
       }
+      case 'since': {
+        // how far a simulated quantity has moved since inauguration day: `since.relation.mondrath`,
+        // `since.aggressiveness.tarev`, `since.opinion.nf`, `since.capacity.nf`, and `since.stability` (the
+        // country's order, weighted by people, against each state's start of term)
+        if (rest === 'stability') {
+          const regions = domesticRegions(state);
+          const pop = regions.reduce((s, r) => s + r.population, 0) || 1;
+          return regions.reduce((s, r) => { const b = state.flags['baseline.stability.' + r.id]; return s + (r.stability - (typeof b === 'number' ? b : r.stability)) * r.population; }, 0) / pop;
+        }
+        const cut = rest.indexOf('.');
+        const stat = rest.slice(0, cut), who = rest.slice(cut + 1);
+        if (stat === 'relation' || stat === 'aggressiveness') {
+          const id = resolveCountry(state, who);
+          const c = id ? state.countries[id]! : undefined;
+          if (!c) return 0;
+          return stat === 'relation' ? c.relation - (c.relationStart ?? c.relation) : c.aggressiveness - (c.aggressivenessStart ?? c.aggressiveness);
+        }
+        const id = resolveActor(state, who);
+        const a = id ? state.actors[id]! : undefined;
+        if (!a) return 0;
+        return stat === 'capacity' ? a.capacity - (a.capacityStart ?? a.capacity) : a.loyalty - (a.opinionStart ?? a.loyalty);
+      }
       case 'done':
       case 'scene':
         return state.completedScenes.includes(rest);
@@ -113,6 +135,9 @@ export function resolveVar(state: GameState, name: string, extra: ResolveExtra =
         if (rest === 'military') return state.nation.militaryProwess ?? 0;
         if (rest === 'culture') return state.nation.culturalPower;
         if (rest === 'technology') return state.nation.technology ?? 0;
+        // graft and scandal (src/game/integrity.ts): a deed recorded since the last step counts already
+        if (rest === 'graft') return Math.max(0, (state.nation.graft ?? 0) + (typeof state.flags.corruption === 'number' ? state.flags.corruption : 0) - (state.nation.graftDeeds ?? 0));
+        if (rest === 'scandal') return state.nation.scandal ?? 0;
         const idx = regionIndexName(rest);
         return idx ? nationalAvg(state, idx) : 0;
       }

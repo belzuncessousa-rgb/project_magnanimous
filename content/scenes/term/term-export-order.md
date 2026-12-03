@@ -26,7 +26,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 > `[if: flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow']` **Tobias Marne:** "The Arenzan buyer can take one shared departure a week. The commission has confirmed the customs hours. We'll leave the current farm bookings in place."
 
-1. **"Sign the Zharani order with reserved morning slots."** `[show if: flag.rail_equipment_loan_drawn]` `[flag: rail_export_order = reserved]`
+1. **"Sign the Zharani order with reserved morning slots."** `[show if: flag.rail_equipment_loan_drawn]` `[flag: rail_export_order = reserved]` `[zharan relation +2]`
    ↳ The operator sends the accepted order to the buyer and sends revised loading times to the cooperatives.
 2. **"Sign the Arenzan order on the shared schedule."** `[show if: flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow']` `[flag: rail_export_order = shared]`
    ↳ The operator issues the buyer a booking and leaves the cooperative times on the board.

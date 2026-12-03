@@ -38,7 +38,7 @@ describe('The queue in Tekoku, lived', () => {
     play(game, 'term-tekoku', [INSIDE]);
     expect(game.state.flags.tekoku_intake).toBe('front');
     // the author's rule: only an open refusal raises the National Front's popularity; working with it does not
-    expect(game.state.flags['popularity.nf']).toBeUndefined();
+    expect(game.state.actors.nf!.base.capacity).toBe(50);
     expect(game.state.resources.FC).toBe(fc);
     expect(game.state.regions.tekoku!.col).toBeGreaterThan(col);
     const news = (id: string) => content.news.find(n => n.id === id)!;

@@ -8,7 +8,7 @@ import { content } from './harness';
 import { Game } from '../../src/game/game';
 import { resolveVote } from '../../src/game/politics';
 import { countElection } from '../../src/game/term';
-import { coalitionEntries } from '../../src/game/election';
+import { coalitionSupport } from '../../src/game/election';
 import { COVETED, MINISTRIES } from '../../src/game/cabinet';
 
 type Flags = Record<string, string | number | boolean>;
@@ -416,7 +416,8 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(chairs(game)).toEqual({ education: 'ca', health: 'pm' });
     expect(['pm', 'ca'].map(id => game.state.actors[id]!.loyalty)).toEqual(before);
     expect(game.state.flags['coalition_offer.ca']).toBe('accepted');
-    expect(coalitionEntries(game.state).coalition_offer).toBe(true);
+    // the offer accepted is a lasting point of the Alliance's opinion (the scene's token); the coalition term reads that opinion
+    expect(game.state.actors.ca!.base.loyalty).toBeGreaterThan(Game.newGame(content).state.actors.ca!.base.loyalty);
   });
 
   it('three allies cannot all have their first choice: Education is asked for by the Front, Faith and Family and the Alliance', () => {
@@ -471,7 +472,7 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(offered).toMatch(/Defense goes to the Vanguard's name/);
     expect(deals(kept)).toEqual({ nf: 'none', cv: 'first' });
     expect(kept.state.flags).toMatchObject({ nf_pact: false, nf_pact_withdrawn: 'tekoku', 'cabinet_broken.nf': true });
-    expect(coalitionEntries(kept.state).nf_pact).toBe(false);
+
     // with Education free there is no collision between the two
     const free = start();
     play(free, 'term-nomination', [...cv, /both chairs/i, /^"Defense\."$/]);
@@ -500,7 +501,9 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(deals(game)).toEqual({ opp: 'none', cv: 'first' });
     expect(game.state.flags.bench_debts).toBe('broken');
     expect(game.state.actors.opp!.loyalty).toBe(before - 3);
-    expect(coalitionEntries(game.state).bench_debts).toBe(false);
+    // a party that was promised a ministry and got none thinks less of her: it brings less to the ballot
+    expect(game.state.actors.opp!.loyalty).toBeLessThan(plain.state.actors.opp!.loyalty);
+    expect(coalitionSupport(game.state).opp!).toBeLessThanOrEqual(coalitionSupport(plain.state).opp!);
     move(game, 8, 3);
     expect(play(game, 'term-election').heard).toMatch(/Odel Harvan: You promised my party a ministry and gave it to another name/);
   });
@@ -512,7 +515,8 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(heard).toMatch(/Planning and Development\. If that is promised elsewhere, Justice, Interior and Labour/);
     expect(chairs(game)).toEqual({ planning: 'independent', justice: 'cp' });
     expect(deals(game)).toEqual({ cp: 'second' });
-    expect(game.state.actors.cp!.loyalty).toBe(before - 1);
+    // the party embraces a candidate who earned its platform (+5, lasting), and its second choice of chair costs one
+    expect(game.state.actors.cp!.loyalty).toBe(before + 5 - 1);
   });
 
   it('a late switch betrays whichever party holds the chair', () => {
@@ -538,7 +542,9 @@ describe('the cabinet for the run: people met during the term', () => {
     const money = game.state.resources.FC;
     const { heard } = play(game, 'term-nomination', [...pm, /^Communications$/, /offer communications/i]);
     expect(heard).toMatch(/not a ministry/);
-    expect(game.state.flags).toMatchObject({ 'cabinet.communications': 'celebrity', 'cabinet.communications.name': 'celebrity_communications', 'campaign.mognagna': 1 });
+    expect(game.state.flags).toMatchObject({ 'cabinet.communications': 'celebrity', 'cabinet.communications.name': 'celebrity_communications' });
+    // the name fills halls where she is from: approval in Mognagna, for the days of the campaign
+    expect(game.state.regions.mognagna!.approval).toBeCloseTo(Game.newGame(content).state.regions.mognagna!.approval + 1.5);
     expect(game.state.resources.FC).toBe(money - 0.5);
     expect(content.ministries.some(m => /communication/i.test(m.id))).toBe(false);
     const later = fixture(8, 2, { candidate: 'pm', 'cabinet.communications': 'celebrity' });
@@ -547,7 +553,7 @@ describe('the cabinet for the run: people met during the term', () => {
     const no = fixture(8, 1, { 'met.celebrity_communications': true }, loyal('pm', 2));
     play(no, 'term-nomination', [...pm, /^Communications$/, /no secretariat/i]);
     expect(no.state.flags['cabinet.communications']).toBeUndefined();
-    expect(no.state.flags['campaign.mognagna']).toBeUndefined();
+    expect(no.state.regions.mognagna!.approval).toBe(Game.newGame(content).state.regions.mognagna!.approval);
   });
 
   it('two late faces: a switch after the announcement betrays the party that holds the chair', () => {
@@ -559,7 +565,7 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(game.state.flags).toMatchObject({ 'met.late_face_1': true, 'met.late_face_2': true, 'cabinet.defense': 'independent', 'cabinet.defense.name': 'late_face_2',
       'cabinet_betrayed.cv': true, 'cabinet_betrayed.defense': true, 'coalition_offer.cv': 'declined' });
     expect(game.state.actors.cv!.loyalty).toBe(before - 4);
-    expect(coalitionEntries(game.state).coalition_offer).toBe(false);
+
     expect(heard).toMatch(/Its leader will hear it on the radio/);
     expect(game.state.flags).toMatchObject({ 'cabinet.justice': 'cv', 'cabinet_deal.cv': 'second' });
 

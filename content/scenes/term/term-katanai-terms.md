@@ -97,7 +97,7 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 
 1. **"Leave it to the ordinary schedule."** `[flag: concession_terms = scheduled]` `→ close`
    ↳ > **Lucia Brandt:** "Then nothing changes."
-2. **"Publish them now. All of them."** `[flag: concession_terms = public]` `[flag: concession_terms_public = true]` `[media opinion +1]` `[flag: path_hold += 1]` `→ close`
+2. **"Publish them now. All of them."** `[flag: concession_terms = public]` `[flag: concession_terms_public = true]` `[media opinion +1]` `[ca opinion_rv +1]` `[flag: path_hold += 1]` `→ close`
    ↳ > **Lucia Brandt:** "Two of my members will telephone me tonight. I will tell them they signed what they signed."
 3. **"Seal them for five years. Commercial confidence."** `[flag: concession_terms = sealed]` `[media opinion_rv -1]` `[if: flag.port_settlement == 'plain']` `[flag: corruption += 0.5]` `→ close`
    ↳ > **Lucia Brandt:** "I did not ask for that, Madam President. I would like that to be remembered if someone asks later."

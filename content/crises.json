@@ -176,7 +176,7 @@
     "scene": "p3-crisis-avros",
     "threshold": 9,
     "when": "chapter >= 3 && flag.anticorruption_formed",
-    "note": "Avros scandal. Only if Salgado's Anti-Corruption Department was funded (DECISIONS). Calibration (Claude 2026-11-29): the department weighs 2 and suspicion 0.05, so the case fires where the government is compromised (envelope, Corvel's file, amendments) or Salgado is loyal and well resourced; a clean term with a lukewarm department need not reach it. The government's own corruption adds 1 per point: the department finds what exists.",
+    "note": "Avros scandal. Only if Salgado's Anti-Corruption Department was funded (DECISIONS). Calibration (Claude 2026-11-29): the department weighs 2 and suspicion 0.05, so the case fires where the government is compromised (envelope, Corvel's file, amendments) or Salgado is loyal and well resourced; a clean term with a lukewarm department need not reach it. The government's own corruption adds 1 per point: the department finds what exists. Simulation pass: the meter reads graft (src/game/integrity.ts), not the count of deeds: what Justice leaves unprosecuted and what the cartels buy weigh on it too.",
     "neglect": "!done.p1-avros-bench && !flag.warned_avros && !flag.shielded_avros",
     "signals": [
       {
@@ -192,10 +192,6 @@
       {
         "expr": "suspicion.avros",
         "weight": 0.05
-      },
-      {
-        "expr": "flag.corruption",
-        "weight": 1
       },
       {
         "expr": "loyalty.salgado",
@@ -220,6 +216,10 @@
       {
         "expr": "flag.warned_avros",
         "weight": -1
+      },
+      {
+        "expr": "nation.graft",
+        "weight": 1
       }
     ]
   },
@@ -380,7 +380,7 @@
     "threshold": 5,
     "when": "chapter >= 4",
     "fire_when": "chapter >= 5",
-    "note": "The Strait, first step of the chain with Mondrath (author D8, 1 December; foreign-regional dossier, review round 2). An ordinary, warned crisis built from decisions and no longer gated on the relation (which drifts): the reply to the Archduke's letter about the fees at 3.2 (`mondrath_reply`: protest +2, silence or the letter never opened +1, talks with Vassel -1.5), the note at 5.3 (`mondrath_note`: a public rebuke +2.5, unanswered +1, acknowledged -0.5, a quiet assurance -1; the trade protocol -1.5 more), the review date accepted (`strait_port_terms == 'hold_charge_agreed'` -1.5), the St. Veldra name in force +1.5, Tekoku's fate (status talks +1, the rally in the square +1, Tekoku's approval), deterrence (`deterrence.mondrath`, core/deterrence.ts: the armed forces' strength gained since inauguration day comes off the meter, about -1 after ten turns of an expanded Defense total; strength lost adds to it, about +1.5 after ten turns of a Defense total cut to nothing), Lara's IDEN, and the neighbours (the Arenza charter in force -1, Vassel inside the partnership -1, the Arenza visit never made +0.5). Calibration: a polite acknowledgement and any answer to the note stays under 2 of 5; the protest and the rebuke together cross it; both letters left unanswered stand near 2.5 and reach it only through the neglect term. The scene (`term-strait-crisis`) writes `strait_outcome` = conceded / mediated / rerouted / standoff; the first three end the chain (`strait_crisis_resolved`). The Strawberry answer is not a term: no scene ties the handset market to Mondrath. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "note": "The Strait, first step of the chain with Mondrath (author D8, 1 December; foreign-regional dossier, review round 2). An ordinary, warned crisis built from decisions and no longer gated on the relation (which drifts): the reply to the Archduke's letter about the fees at 3.2 (`mondrath_reply`: protest +2, silence or the letter never opened +1, talks with Vassel -1.5), the note at 5.3 (`mondrath_note`: a public rebuke +2.5, unanswered +1, acknowledged -0.5, a quiet assurance -1; the trade protocol -1.5 more), the review date accepted (`strait_port_terms == 'hold_charge_agreed'` -1.5), the St. Veldra name in force +1.5, Tekoku's fate (status talks +1, the rally in the square +1, Tekoku's approval), deterrence (`deterrence.mondrath`, core/deterrence.ts: the armed forces' strength gained since inauguration day comes off the meter, about -1 after ten turns of an expanded Defense total; strength lost adds to it, about +1.5 after ten turns of a Defense total cut to nothing), Lara's IDEN, and the neighbours (the Arenza charter in force -1, Vassel inside the partnership -1, the Arenza visit never made +0.5). Calibration: a polite acknowledgement and any answer to the note stays under 2 of 5; the protest and the rebuke together cross it; both letters left unanswered stand near 2.5 and reach it only through the neglect term. The scene (`term-strait-crisis`) writes `strait_outcome` = conceded / mediated / rerouted / standoff; the first three end the chain (`strait_crisis_resolved`). The Strawberry answer is not a term: no scene ties the handset market to Mondrath. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene. Simulation pass, the crises (December 2026): the meter reads Mondrath itself. Every answer to the Archduke moves his readiness to act and the relation in its scene (a protest +2 and -1, silence +1 and -1, talks with Vassel +1 on the relation, a rebuke +1 and -1, the review date accepted -1 and +1, the trade protocol -1 and +2), so the eleven terms that read which letter was sent are gone: `since.aggressiveness.mondrath` weighs 1 and the relation lost since inauguration day 1. Deterrence is inside his readiness already (it rests lower as the armed forces grow), and her identity axis is inside the relation, so neither has a term of its own any more. What stays as flags are facts of the story that are not Mondrath's mood: the St. Veldra name, Tekoku's status talks, the rally, the charter, Vassel.",
     "neglect": "flag.mondrath_reply == 0 && (!flag.mondrath_note || flag.mondrath_note == 'unanswered')",
     "signals": [
       {
@@ -394,40 +394,12 @@
     ],
     "pressure": [
       {
-        "expr": "flag.mondrath_reply == 2",
-        "weight": 2
-      },
-      {
-        "expr": "flag.mondrath_reply == 0",
+        "expr": "since.aggressiveness.mondrath",
         "weight": 1
       },
       {
-        "expr": "flag.mondrath_reply == 3",
-        "weight": -1.5
-      },
-      {
-        "expr": "flag.mondrath_note == 'rebuke'",
-        "weight": 2.5
-      },
-      {
-        "expr": "flag.mondrath_note == 'unanswered'",
+        "expr": "-since.relation.mondrath",
         "weight": 1
-      },
-      {
-        "expr": "flag.mondrath_note == 'acknowledged'",
-        "weight": -0.5
-      },
-      {
-        "expr": "flag.mondrath_note == 'assure'",
-        "weight": -1
-      },
-      {
-        "expr": "flag.mondrath_trade",
-        "weight": -1.5
-      },
-      {
-        "expr": "flag.strait_port_terms == 'hold_charge_agreed'",
-        "weight": -1.5
       },
       {
         "expr": "flag.veldra_name_effective",
@@ -444,14 +416,6 @@
       {
         "expr": "20 - approval@tekoku",
         "weight": 0.05
-      },
-      {
-        "expr": "deterrence.mondrath",
-        "weight": -1
-      },
-      {
-        "expr": "compass.IDEN",
-        "weight": 0.25
       },
       {
         "expr": "flag.arenza_charter_in_force",
@@ -659,7 +623,7 @@
     "threshold": 8,
     "when": "chapter >= 4",
     "fire_when": "chapter >= 5",
-    "note": "The National Front in the square, and the door to Tekoku's separatism (nationalism-identity.md N2 and review items 1 and 2; _MERGED-PROPOSAL.md section A). Computed each turn end from 5.1, not accumulated. Tekoku's grievance is money and autonomy: a constitution without revenue retention and without state authority (or no package at all) +2, either of them in force -3, a seat schedule that lowers Tekoku +1.5. Submission to the powers (submission_degree, written every turn by src/game/chapter-five.ts) 0.6 a degree; domestic bonds and repudiation take from it. Balance pass, 2 December: a foreign creditor, the Fund's sale list and full security cooperation with either power are degrees of that sum since review round 2 (submissionParts in src/game/election.ts), so their direct terms here (+1.5, +1, +1, +1) were removed: each now weighs 0.6 (a creditor granted its request at 7.1, 1.2). The weight stays 0.6: at 0.7 a government that only never met Solano stands at the threshold before the neglect term has counted a turn. Measured on whole terms, no route gained or lost the square. Also: the Veldra name in force, a cold Mondrath, the open Strawberry sale, the heritage file held, a refused channel to Solano, the Front's opinion, Tekoku's approval. A technology hub in Tekoku and a pact with the Front drain it. The Front is an autonomous movement and grows where nobody speaks to it (author, 1 December): a president who never met Solano (no `nf_channel`) +2.5, and the neglect term on top of it, a tenth of the threshold at every turn end for as long as she has not met him. Measured on whole terms (tests/routes/crisis-neglect.test.ts): the +2.5 alone did not hold the rule (a quiet government that gave Tekoku state authority stood near a quarter of the threshold without the meeting); with the neglect term every route that never meets Solano reaches the square, by 5.1 when it also deferred to the powers and by 6.2 when it did everything else for Tekoku. Refusing him to his face weighs +2 (nationalism dossier, review round 2: fighting openly should cost about as much as ignoring; talking stays the cheap road). Calibration otherwise: a quiet government that deferred to both powers and changed nothing for Tekoku stands at about three quarters of the threshold if it met Solano; one more grievance (a refused channel, a seat schedule, the Veldra name, or two more degrees of submission) brings it. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "note": "The National Front in the square, and the door to Tekoku's separatism (nationalism-identity.md N2 and review items 1 and 2; _MERGED-PROPOSAL.md section A). Computed each turn end from 5.1, not accumulated. Tekoku's grievance is money and autonomy: a constitution without revenue retention and without state authority (or no package at all) +2, either of them in force -3, a seat schedule that lowers Tekoku +1.5. Submission to the powers (submission_degree, written every turn by src/game/chapter-five.ts) 0.6 a degree; domestic bonds and repudiation take from it. Balance pass, 2 December: a foreign creditor, the Fund's sale list and full security cooperation with either power are degrees of that sum since review round 2 (submissionParts in src/game/election.ts), so their direct terms here (+1.5, +1, +1, +1) were removed: each now weighs 0.6 (a creditor granted its request at 7.1, 1.2). The weight stays 0.6: at 0.7 a government that only never met Solano stands at the threshold before the neglect term has counted a turn. Measured on whole terms, no route gained or lost the square. Also: the Veldra name in force, a cold Mondrath, the open Strawberry sale, the heritage file held, a refused channel to Solano, the Front's opinion, Tekoku's approval. A technology hub in Tekoku and a pact with the Front drain it. The Front is an autonomous movement and grows where nobody speaks to it (author, 1 December): a president who never met Solano (no `nf_channel`) +2.5, and the neglect term on top of it, a tenth of the threshold at every turn end for as long as she has not met him. Measured on whole terms (tests/routes/crisis-neglect.test.ts): the +2.5 alone did not hold the rule (a quiet government that gave Tekoku state authority stood near a quarter of the threshold without the meeting); with the neglect term every route that never meets Solano reaches the square, by 5.1 when it also deferred to the powers and by 6.2 when it did everything else for Tekoku. Refusing him to his face weighs +2 (nationalism dossier, review round 2: fighting openly should cost about as much as ignoring; talking stays the cheap road). Calibration otherwise: a quiet government that deferred to both powers and changed nothing for Tekoku stands at about three quarters of the threshold if it met Solano; one more grievance (a refused channel, a seat schedule, the Veldra name, or two more degrees of submission) brings it. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene. Simulation pass, the crises: three terms now read the simulation. `foreign_charge` (0.2 a point, at most 5 points) is Solano's charge of submission as the vote counts it (src/game/election.ts foreignCharge: how much closer the country stands to the powers than on inauguration day, and her identity axis), written every turn; it carries a part of what the count of concessions used to; the count itself keeps 0.45 a degree (it was 0.6), because the relation with Zharan starts near its ceiling and cannot tell a president who trades with both powers from one who signed everything Zharan put in front of her. The Front's own capacity gained since inauguration day (0.5 a point) replaces the refused channel: refusing him to his face gives his party four points, and so does anything else that builds it. Its opinion of her against inauguration day (0.75 a point) carries half of what a pact used to (a pact raises that opinion by two for good); the pact itself keeps -1.5.",
     "neglect": "!flag.nf_channel",
     "signals": [
       {
@@ -683,10 +647,6 @@
       {
         "expr": "flag.constitution.representation == 'population' || flag.constitution.representation == 'output'",
         "weight": 1.5
-      },
-      {
-        "expr": "flag.submission_degree",
-        "weight": 0.6
       },
       {
         "expr": "flag.debt_bonds",
@@ -717,10 +677,6 @@
         "weight": 2.5
       },
       {
-        "expr": "flag.nf_channel == 'refused'",
-        "weight": 2
-      },
-      {
         "expr": "-opinion.nf",
         "weight": 0.15
       },
@@ -734,7 +690,23 @@
       },
       {
         "expr": "flag.nf_pact",
-        "weight": -3
+        "weight": -1.5
+      },
+      {
+        "expr": "flag.foreign_charge",
+        "weight": 0.2
+      },
+      {
+        "expr": "since.capacity.nf",
+        "weight": 0.5
+      },
+      {
+        "expr": "-since.opinion.nf",
+        "weight": 0.75
+      },
+      {
+        "expr": "flag.submission_degree",
+        "weight": 0.45
       }
     ]
   },
@@ -744,7 +716,7 @@
     "threshold": 7,
     "when": "chapter >= 4",
     "fire_when": "chapter >= 5",
-    "note": "The vigil (religion.md, stance model and N3). Computed each turn end from 5.1, not accumulated (the dossier asked for an accumulating meter; the counter behind it already accumulates). tabernacle_reach (src/game/chapter-five.ts) grows every chapter from chapter 3: by two where no basic schooling is funded, by nothing where it is, by one more when living conditions fell in Mognagna or Tapira. A state visit of the Holy Father +2 (the Republic chose a church), the donations clause passed +3 or watered +1.5, an Education total cut +3, the parish service operating +0.5, a declined endorsement +1, the Front's opinion. A concession or the bridge to Pastor Muul -2 each, basic schooling -1. Calibration: a president who ignores the churches, cuts Education and lets the south get poorer meets it by 6.2; one who funds basic schooling never does; the state visit alone brings it in chapter 7 unless something is given. Author, 2 December 2026: `state_provision` (see the strikes meter) takes 0.5 a point: the halls fill where the state is absent, and empty a little where the clinic and the school are open and free. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene.",
+    "note": "The vigil (religion.md, stance model and N3). Computed each turn end from 5.1, not accumulated (the dossier asked for an accumulating meter; the counter behind it already accumulates). tabernacle_reach (src/game/chapter-five.ts) grows every chapter from chapter 3: by two where no basic schooling is funded, by nothing where it is, by one more when living conditions fell in Mognagna or Tapira. A state visit of the Holy Father +2 (the Republic chose a church), the donations clause passed +3 or watered +1.5, an Education total cut +3, the parish service operating +0.5, a declined endorsement +1, the Front's opinion. A concession or the bridge to Pastor Muul -2 each, basic schooling -1. Calibration: a president who ignores the churches, cuts Education and lets the south get poorer meets it by 6.2; one who funds basic schooling never does; the state visit alone brings it in chapter 7 unless something is given. Author, 2 December 2026: `state_provision` (see the strikes meter) takes 0.5 a point: the halls fill where the state is absent, and empty a little where the clinic and the school are open and free. The meter is kept, and its warning notes print, from chapter 4; it fires from chapter 5 (`fire_when`), so its first note can come a turn before its scene. Simulation pass, the crises: a concession raises the Front's opinion of her for good in its scene; the meter reads that opinion against inauguration day (0.35 a point) and the concession keeps -1 of its own. The bridge to Pastor Muul moves no party's opinion and keeps its -2.",
     "neglect": "!done.party-fff-centre && !done.party-tabernacle-visit && !done.party-fff-donations && !done.party-fff-baal && !flag.faith_concession && !flag.muul_bridge",
     "signals": [
       {
@@ -791,7 +763,7 @@
       },
       {
         "expr": "flag.faith_concession",
-        "weight": -2
+        "weight": -1
       },
       {
         "expr": "flag.muul_bridge",
@@ -804,6 +776,10 @@
       {
         "expr": "flag.state_provision",
         "weight": -0.5
+      },
+      {
+        "expr": "-since.opinion.fff",
+        "weight": 0.35
       }
     ]
   },
@@ -844,15 +820,15 @@
         "weight": 0.15
       },
       {
+        "expr": "flag.emergency_orders == 'signed'",
+        "weight": 0.2
+      },
+      {
         "expr": "flag.crises_met >= 3",
         "weight": 0.25
       },
       {
         "expr": "flag.crises_met >= 5",
-        "weight": 0.2
-      },
-      {
-        "expr": "flag.emergency_orders == 'signed'",
         "weight": 0.2
       }
     ],
@@ -863,7 +839,7 @@
     "scene": "diplomacy-tarev-border",
     "threshold": 4.8,
     "when": "(chapter >= 6 || (chapter == 5 && turn == 3)) && !flag.tarev_outcome && (!flag.tarev_stance || flag.tarev_stance_known)",
-    "note": "Tarev closes the river crossings (foreign-regional dossier 10b). Fed by the stance Lara took on Tarev (`tarev_stance`, written once by the first host taken in chapters 4 and 5: pressure raises it, joint patrols lower it), Tarev's own temper, the cartels on the river and order in Ibira. It cannot fire in the turn the stance was written (`tarev_stance_known` is set at the next turn start). An open cartel war fills it (+3: the fighting pushes boats and men onto Tarev's bank), so during a war the closure comes as the war's second beat, with its own lines by `cartel_war_response` (cartels dossier, review round 2: the war had no person between 5.1 and 7.2). A president who never took a stance and has no war sees it only when Tarev and the cartels are both far above their starting weight, or when the river was left to itself for long enough (the neglect term).",
+    "note": "Tarev closes the river crossings (foreign-regional dossier 10b). Fed by the stance Lara took on Tarev (`tarev_stance`, written once by the first host taken in chapters 4 and 5: pressure raises it, joint patrols lower it), Tarev's own temper, the cartels on the river and order in Ibira. It cannot fire in the turn the stance was written (`tarev_stance_known` is set at the next turn start). An open cartel war fills it (+3: the fighting pushes boats and men onto Tarev's bank), so during a war the closure comes as the war's second beat, with its own lines by `cartel_war_response` (cartels dossier, review round 2: the war had no person between 5.1 and 7.2). A president who never took a stance and has no war sees it only when Tarev and the cartels are both far above their starting weight, or when the river was left to itself for long enough (the neglect term). Simulation pass, the crises: pressing Tarev raises its readiness to act by 2 and costs 2 of the relation in the scene; the meter reads those (1 a point, and 0.5 a point of relation lost) instead of the stance. A joint patrol is a standing arrangement and keeps a term (-1.5); the relation it gained counts beside it.",
     "neglect": "!flag.tarev_stance || flag.tarev_stance == 'none'",
     "signals": [
       {
@@ -873,12 +849,8 @@
     ],
     "pressure": [
       {
-        "expr": "flag.tarev_stance_known && flag.tarev_stance == 'pressure'",
-        "weight": 3
-      },
-      {
         "expr": "flag.tarev_stance_known && flag.tarev_stance == 'joint'",
-        "weight": -2
+        "weight": -1.5
       },
       {
         "expr": "flag.cartel_war == true",
@@ -899,6 +871,14 @@
       {
         "expr": "flag.budget.intelligence == 'cut'",
         "weight": 1
+      },
+      {
+        "expr": "since.aggressiveness.tarev",
+        "weight": 1
+      },
+      {
+        "expr": "-since.relation.tarev",
+        "weight": 0.5
       }
     ]
   },

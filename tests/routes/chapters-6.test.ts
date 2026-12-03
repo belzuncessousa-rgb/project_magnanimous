@@ -386,7 +386,7 @@ describe('The Senate\'s delegation', () => {
     expect(typeof f.legitimacy_warned_turn).toBe('number');
     expect(f.delegation_answer).toBe('refused');
     expect(f.term_ending).toBeUndefined();
-    expect(f['popularity.nf']).toBe(1);
+    expect(trace.game.state.actors.nf!.base.capacity).toBeGreaterThanOrEqual(54);
     expect(trace.game.state.chapter).toBe(7);
   });
 
@@ -480,7 +480,11 @@ describe('Crisis rules on the turns of chapter 6', () => {
     state.chapter = 6; state.turn = 2; state.turnIndex = 16;
     const quiet = crisisPressure(state, def);
     expect(quiet).toBeLessThan(def.threshold);
+    // pressing Tarev, as the scene writes it: its readiness to act and the relation move with the stance
     state.flags.tarev_stance = 'pressure';
+    state.countries.tarev!.aggressiveness += 2;
+    state.countries.tarev!.relation -= 2;
+    state.flags.tarev_stance_known = false;
     expect(evaluateCrises(state, content.crises)).toEqual([]);
     prepareChapterSixTurn(state);
     expect(state.flags.tarev_stance_known).toBe(true);
@@ -797,7 +801,8 @@ describe('6.2: the ratings review, Baal and Kaval', () => {
     const game = gameAt(6, 2, asked);
     curriculum(game);
     expect(game.state.flags.faith_concession).toBe('curriculum');
-    expect(game.state.flags['campaign.tapira']).toBe(2);
+    // the tour is a standing arrangement: approval in Tapira rests two points higher
+    expect(game.state.regions.tapira!.base.approval).toBeCloseTo(gameAt(6, 2, asked).state.regions.tapira!.base.approval + 2);
     // the gate is widened: the sitting opens for the curriculum alone, with no room for a programme (after the green
     // case, whose meeting it belongs to)
     game.state.completedScenes.push('term-final-allocation');

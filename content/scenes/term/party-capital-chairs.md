@@ -98,13 +98,13 @@ Vando Trembolo has brought three chairs' worth of senators and left two of them 
 
 1. **"You'll have my answer in the campaign."** `→ last-word`
    ↳ > **Lucas Belzens:** "Then I will ask again where more people are listening. Thank you for the chair."
-2. **"Publish the list. Every supplier, every date."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = none]` `[flag: arrears_published = true]` `[flag: popularity.cp -= 1]` `[cp opinion +1]` `[business opinion +1]` `[fontes loyalty -1]` `[-1 STRUCT]` `→ last-word`
+2. **"Publish the list. Every supplier, every date."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = none]` `[flag: arrears_published = true]` `[cp capacity_rv -4]` `[cp opinion +1]` `[business opinion +1]` `[fontes loyalty -1]` `[-1 STRUCT]` `→ last-word`
    ↳ > **Lucas Belzens:** "Good. I will say you did it before I asked twice. I will also read the total."
-3. **"The Treasury's books are not your campaign leaflet."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = arrears]` `[flag: popularity.cp += 1]` `→ last-word`
+3. **"The Treasury's books are not your campaign leaflet."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = arrears]` `[cp capacity_rv +4]` `→ last-word`
    ↳ > **Lucas Belzens:** "Then you have told me what my first question at the forum is."
-4. **"No new taxes before the election. I'll say it this week."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = none]` `[flag: no_new_taxes_pledge = true]` `[flag: popularity.cp -= 1]` `[cp opinion +1]` `[business opinion +2]` `[unions opinion -1]` `[-1 ECON]` `→ last-word`
+4. **"No new taxes before the election. I'll say it this week."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = none]` `[flag: no_new_taxes_pledge = true]` `[cp capacity_rv -4]` `[cp opinion +1]` `[business opinion +2]` `[unions opinion -1]` `[-1 ECON]` `→ last-word`
    ↳ > **Lucas Belzens:** "Then I lose a speech and my voters gain a year. I can live with that. Vando, you heard it."
-5. **"I won't tie the Treasury's hands for your campaign."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = taxes]` `[flag: popularity.cp += 1]` `→ last-word`
+5. **"I won't tie the Treasury's hands for your campaign."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = taxes]` `[cp capacity_rv +4]` `→ last-word`
    ↳ > **Lucas Belzens:** "Then I will tell them you were asked and declined. That is all I need to say."
 
 ## last-word | Before He Goes

@@ -71,7 +71,7 @@ Celeste Aroun has three envelopes. She puts two of them aside.
 
 > **Celeste Aroun:** "The rest is ceremony. The fees stand, the Strait is open, His Highness sends his regards to the President of the Republic. It wants an answer only in the sense that everything they send wants one."
 
-1. **"Leave it with the others."** `[flag: mondrath_note = unanswered]` `→ END`
+1. **"Leave it with the others."** `[flag: mondrath_note = unanswered]` `[mondrath relation -1]` `→ END`
    ↳ > **Celeste Aroun:** "Then they will mention it in the next one."
 2. **"Answer it. A page, in their style."** `[cost: 1 PT]` `[flag: mondrath_note = acknowledged]` `[mondrath relation +1]` `[aroun loyalty +1]` `→ END`
    ↳ > **Celeste Aroun:** "I'll draft it tonight. It costs us a page and saves us a paragraph next year."

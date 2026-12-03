@@ -32,17 +32,11 @@ export const SECURITY_TUNING = {
     infrastructure: { ibira: -0.5 } as Record<string, number>,
     household: { ibira: -1.2, ibicui: -1.2 } as Record<string, number>,
     turns: 10,
-    /** the government's corruption grows by one again every this many turns */
-    corruptionEvery: 6,
     /** Kesht's loyalty falls one a turn down to this */
     keshtFloor: -6,
   },
   /** share of the export yield left to Ibira's producers while a toll is paid or the cartels' order stands */
   tollYield: 0.8,
-  justice: {
-    /** while Justice is cut, the government's corruption grows by one every this many turns of the cut */
-    corruptionEvery: 4,
-  },
   /** the palace chain: attempts survived before a fatal one (GDD: 2), never below min or above max */
   survival: { base: 2, min: 1, max: 3 },
 } as const;
@@ -98,7 +92,6 @@ function dominanceTurn(state: GameState): void {
   for (const [region, perTurn] of Object.entries(D.stability)) hold(state, 'cartel_order', region, 'stability', perTurn * depth);
   for (const [region, perTurn] of Object.entries(D.household)) hold(state, 'cartel_order', region, 'household', perTurn * depth);
   if (since < D.turns) for (const [region, perTurn] of Object.entries(D.infrastructure)) applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: perTurn });
-  if (since > 0 && since % D.corruptionEvery === 0) f.corruption = Number(f.corruption ?? 0) + 1;
   const kesht = state.actors.kesht;
   if (kesht && kesht.loyalty > D.keshtFloor) applyEffect(state, { type: 'actor', actor: 'kesht', stat: 'loyalty', delta: -1 });
   // the Federation's demand (spoken by Salgado in the crisis scene) is answered the turn after: certification is
@@ -110,24 +103,17 @@ function dominanceTurn(state: GameState): void {
   }
 }
 
-/** A cut Justice (the bottom level) prosecutes nobody: the government's corruption grows while the cut lasts, and
- *  what it leaves unprosecuted is one of the things the public can come to see (election.ts, exposureSources:
- *  `justice_unfunded`). Author's ruling, 2 December 2026: Justice answers on this side, not on the barracks meter or
- *  the palace chain. The turns are counted, not the calendar, so restoring the ministry stops the growth. */
-function justiceTurn(state: GameState): void {
-  const f = state.flags;
-  if (f['budget.justice'] !== 'cut') return;
-  const turns = Number(f.justice_cut_turns ?? 0) + 1;
-  f.justice_cut_turns = turns;
-  if (turns % SECURITY_TUNING.justice.corruptionEvery === 0) f.corruption = Number(f.corruption ?? 0) + 1;
-}
+// A cut Justice (the bottom level) prosecutes nobody. Author's ruling, 2 December 2026: Justice answers on the
+// corruption side, not on the barracks meter or the palace chain. It is a term of where graft rests now
+// (src/game/integrity.ts, TUNING.integrity.justice): while the total is cut graft drifts up, restoring it lets it fall
+// again, and enough of it is seen without any case (the `talk` source of exposure). The cartels' order feeds the
+// same figure through their capacity and their opinion of the government. No counter is kept here any more.
 
 /** At the start of every turn (hooked from prepareStoryTurn, before growth and exports). */
 export function securityTurn(state: GameState): void {
   if (state.flags.term_ending) return;
   warTurn(state);
   dominanceTurn(state);
-  justiceTurn(state);
 }
 
 /** How many attempts on the President are survived (clamped: the first one always is; its scene is the warning and

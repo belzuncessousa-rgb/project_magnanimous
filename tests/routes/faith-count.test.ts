@@ -137,7 +137,8 @@ describe('The year\'s count: one meeting for both churches', () => {
   it('signing on Baal\'s camera costs the Communion; keeping the parishes\' place is the Communion\'s answer', () => {
     const { game } = count({ pulpit_tour: true }, [/sit beside the archbishop/i, /sign beside you/i]);
     expect(game.state.flags.faith_table).toBe('tabernacle');
-    expect(game.state.flags['campaign.mognagna']).toBe(1);
+    // the halls carry the meals: approval in Mognagna rests a point higher
+    expect(game.state.regions.mognagna!.base.approval).toBeCloseTo(gameAt(7, 2).state.regions.mognagna!.base.approval + 1);
     expect(game.state.actors.communion!.loyalty).toBeLessThan(gameAt(7, 2).state.actors.communion!.loyalty);
     const parish = count({ holy_visit: 'state' }, [/keep their place this year/i]).game;
     expect(parish.state.flags.faith_table).toBe('parish');

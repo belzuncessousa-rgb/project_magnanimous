@@ -15,7 +15,10 @@
 // Also here: the skip routes of chapter 7, the case lists' resolution, and the small engine rules of the last turns.
 import crisisData from '../../content/crises.json';
 import type { GameState } from '../core/types';
-import { ELECTION_TUNING, corruptionUnits, exposure, submission, submissionParts, termRecord } from './election';
+import { applyEffect } from '../core/effects';
+import { TUNING } from '../core/tuning';
+import { ELECTION_TUNING, submission, submissionParts, termRecord } from './election';
+import { exposure, graft, graftSeen } from './integrity';
 
 export type ForeignStance = 'bloc' | 'federation' | 'zharan' | 'limited' | 'dependent' | 'balanced';
 
@@ -198,9 +201,10 @@ export function sphereRecord(state: GameState): void {
   const strengthened = f.civic_right_in_force || f.archive_military_registers_open || f.files_outcome === 'opened' || f['constitution.emergency'] === 'review'
     || f['constitution.emergency'] === 'restricted' || f['constitution.service'] === 'merit';
   f['record.democracy'] = f.authority_survived ? 'crisis_survived' : eroded && !strengthened ? 'eroded' : strengthened && !eroded ? 'strengthened' : 'held';
-  f['record.corruption'] = n(f.corruption) >= 4 || cartelOrderStands(state) ? 'captured'
-    : exposure(state) >= 0.5 && corruptionUnits(state) > 0 ? 'scandal'
-    : n(f.corruption) === 0 && !n(f.lara_benefit) ? 'clean' : 'mixed';
+  // read from graft itself (src/game/integrity.ts): what she tolerated, what Justice left unprosecuted, what the cartels bought
+  f['record.corruption'] = graft(state) >= 4 || cartelOrderStands(state) ? 'captured'
+    : exposure(state) >= 0.5 && graftSeen(state) > 0 ? 'scandal'
+    : graft(state) < 1 && !n(f.lara_benefit) ? 'clean' : 'mixed';
   f['record.social'] = record.col >= ELECTION_TUNING.promiseCol ? 'broad' : record.col < 0 ? 'deteriorated' : 'limited';
   const schooling = educationGain(state), E = RECORD_TUNING.education;
   f['record.education'] = schooling >= E.rose ? 'rose' : schooling <= -E.fell ? 'fell' : 'held';
@@ -231,7 +235,7 @@ export function sphereRecord(state: GameState): void {
  */
 export function caseSource(state: GameState): 'bench' | 'department' | 'press' | undefined {
   const f = state.flags;
-  if (f.crisis_avros && (f.avros_outcome === 3 || n(f.corruption) >= 3)) return 'bench';
+  if (f.crisis_avros && (f.avros_outcome === 3 || graft(state) >= 3)) return 'bench';
   if (f.own_file === 'cooperate' || f.own_file === 'pending') return 'department';
   // the press case is about her payment only when the Ledger really had it (`lara_benefit_exposed`, written by the
   // Ledger call once Avros's network broke; corruption review round 2): a story about another paper opens nothing
@@ -267,6 +271,15 @@ export function resolveCaseLists(state: GameState): void {
   };
   f.rt_status = status('tree');
   f.bp_status = status('piranhas');
+  // an organisation that falls gives its state back to the Republic: order and approval rest higher there from
+  // then on (the vote reads them; there is no separate bonus for a dismantled organisation)
+  const fall = TUNING.cartelsFall;
+  for (const [id, region] of Object.entries(fall.home)) {
+    if (f[id === 'tree' ? 'rt_status' : 'bp_status'] !== 'dismantled') continue;
+    applyEffect(state, { type: 'region', regions: [region], index: 'stability', delta: fall.stability, rv: true });
+    applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: fall.approval, rv: true });
+    applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: fall.approval });
+  }
 }
 
 /** At the start of every turn (one line in prepareStoryTurn). `crises`: the crisis table, for the brain-drain threshold. */
@@ -338,17 +351,17 @@ export function finishRecordEncounter(state: GameState, id: string): void {
       // a correction is heard in the closest state where that rival is the one to beat (as the forum answer is)
       const closest = Object.values(state.regions).filter(region => f['record.closest.' + region.id]);
       const target = closest.find(region => f['record.main_rival.' + region.id] === rival) ?? closest[0];
-      if (target) f['campaign.' + target.id] = n(f['campaign.' + target.id]) + 1;
+      if (target) applyEffect(state, { type: 'region', regions: [target.id], index: 'approval', delta: TUNING.campaign.lectern });
     }
+    // a charge left standing is his party's for the day: its capacity takes a shock, which fades
     if (f.lectern_answer === 'unanswered' && rival !== 'pm') {
-      const key = 'popularity.' + (rival === 'lucas' ? 'cp' : 'nf');
-      f[key] = n(f[key]) + 0.5;
+      applyEffect(state, { type: 'actor', actor: rival === 'lucas' ? 'cp' : 'nf', stat: 'capacity', delta: TUNING.campaign.lecternUnanswered });
     }
   }
   if (id === 'term-final-address' && f.address_asked && !f.address_counted) {
-    // asking for the vote on a stated position is a modest campaign act, the same in every state
+    // asking for the vote on a stated position is a modest campaign act, the same in every state: approval, which fades
     f.address_counted = true;
-    for (const region of Object.values(state.regions)) f['campaign.' + region.id] = n(f['campaign.' + region.id]) + 1;
+    applyEffect(state, { type: 'region', regions: 'all', index: 'approval', delta: TUNING.campaign.address });
   }
   if (id === 'term-delivery-late' && f.project_handover === 'unbuilt') f['legacy.handover'] = 'unbuilt';
   if (f.term_ending || state.chapter >= 7) sphereRecord(state);

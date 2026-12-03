@@ -134,6 +134,11 @@ export function relationRV(state: GameState, c: Country): number {
 export function calibrateCountry(state: GameState, c: Country): void {
   c.base.relation = c.relation - relationFormula(c) + diploTerm(state, c);
   c.base.aggressiveness = c.aggressiveness + deterrence(state, c);
+  // where the relation settles with nothing done: a neighbour with no recorded trade is credited the informal
+  // trade floor on the first turn (updateCountry), and that is not something the President did
+  const floored = c.embargo ? 0 : Math.max(0, T.country.tradeFloor - c.trade) / Math.max(c.weight, 1) * T.country.relationTradeWeight;
+  c.relationStart = clamp(c.relation + floored, T.country.relationMin, T.country.relationMax);
+  c.aggressivenessStart = c.aggressiveness;
 }
 
 export function updateCountry(state: GameState, c: Country): void {
@@ -173,6 +178,8 @@ export function calibrateActor(state: GameState, a: Actor): void {
   a.base.loyalty = a.loyalty + compassPenalty(state, a);
   a.alignStart = actorPenalty(state, a);
   a.base.capacity = a.capacity;
+  a.opinionStart = a.loyalty;
+  a.capacityStart = a.capacity;
 }
 
 export function updateActor(state: GameState, a: Actor): void {

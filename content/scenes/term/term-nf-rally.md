@@ -56,11 +56,11 @@ The telephone is Caio Mertens, from the Senate.
 
 1. **"Let it pass. A rally is a rally."** `[flag: nf_rally_response = passed]` `→ after`
    ↳ > **Darian Kesht:** "Then we drive back. They will say you came as far as the corner."
-2. **"I'll go up there and answer them. With a fund for Tekoku in my hand."** `[cost: 6 FC]` `[flag: nf_rally_response = answered]` `[flag: tekoku_fund = true]` `[approval_rv +4 @ tekoku]` `[stability_rv +1 @ tekoku]` `[nf opinion +1]` `[flag: nf_course += 1]` `[flag: popularity.nf -= 1]` `[-1 STRUCT]` `→ after`
+2. **"I'll go up there and answer them. With a fund for Tekoku in my hand."** `[cost: 6 FC]` `[flag: nf_rally_response = answered]` `[flag: tekoku_fund = true]` `[approval_rv +4 @ tekoku]` `[stability_rv +1 @ tekoku]` `[nf opinion +1]` `[flag: nf_course += 1]` `[nf capacity_rv -4]` `[-1 STRUCT]` `→ after`
    ↳ The platform makes room. Solano gives you the microphone himself and stands one step behind you while you speak.
-3. **"I'll answer from the capital: this is a country of many origins."** `[flag: nf_rally_response = speech]` `[approval +2 @ ibicui, ibira]` `[approval -2 @ tekoku]` `[nf opinion -1]` `[flag: nf_course -= 1]` `[flag: popularity.nf += 1]` `[-1 IDEN]` `→ after`
+3. **"I'll answer from the capital: this is a country of many origins."** `[flag: nf_rally_response = speech]` `[approval +2 @ ibicui, ibira]` `[approval -2 @ tekoku]` `[nf opinion -1]` `[flag: nf_course -= 1]` `[nf capacity_rv +4]` `[-1 IDEN]` `→ after`
    ↳ > **Caio Mertens:** "It is a good speech for four states. In the fifth they will hear that you did not come."
-4. **"The square is cleared by ten. Federal police."** `[flag: nf_rally_response = policed]` `[flag: rival.solano.charge = order]` `[stability -3 @ tekoku]` `[approval -3 @ tekoku]` `[approval +1 @ ibicui]` `[nf opinion -2]` `[kesht loyalty -1]` `[flag: popularity.nf += 1]` `[+1 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 1]` `→ after`
+4. **"The square is cleared by ten. Federal police."** `[flag: nf_rally_response = policed]` `[flag: rival.solano.charge = order]` `[stability -3 @ tekoku]` `[approval -3 @ tekoku]` `[approval +1 @ ibicui]` `[nf opinion -2]` `[kesht loyalty -1]` `[nf capacity_rv +4]` `[+1 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 1]` `→ after`
    ↳ > **Darian Kesht:** "I will pass the order on. I would like it noted that I did not recommend it."
 
 ## after

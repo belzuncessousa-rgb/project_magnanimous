@@ -76,7 +76,8 @@ export function evaluateCrises(state: GameState, defs: CrisisDef[]): string[] {
     const c = (state.crisis[def.id] ??= { meter: 0, fired: false, signalled: false });
     c.steps ??= [];
     if (c.fired) continue;
-    if (!test(state, def.when)) continue;
+    // an arc that is not live yet (or no longer) is not being neglected
+    if (!test(state, def.when)) { c.neglect = 0; continue; }
     c.neglect = def.neglect && !def.terminal && test(state, def.neglect) ? (c.neglect ?? 0) + 1 : 0;
     const p = crisisPressure(state, def) + c.neglect * C.neglectPerTurn * def.threshold;
     if (def.accumulate) c.meter = Math.max(0, c.meter * (1 - (def.decay ?? 0)) + p);

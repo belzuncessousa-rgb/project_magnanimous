@@ -140,7 +140,7 @@ He moves the thin folder to your side of the desk.
 
 > **Alexander Fontes:** "The markets will punish us once, this year. I have costed that too. It is not small."
 
-1. **"We do not owe that part. Write it off."** `[flag: debt_second = repudiate]` `[federation relation -3]` `[fontes loyalty -1]` `[nf opinion +2]` `[cv opinion +1]` `[business opinion -2]` `[flag: popularity.cp += 1]` `[+1 IDEN]` `→ close`
+1. **"We do not owe that part. Write it off."** `[flag: debt_second = repudiate]` `[federation relation -3]` `[fontes loyalty -1]` `[nf opinion +2]` `[cv opinion +1]` `[business opinion -2]` `[cp capacity_rv +4]` `[+1 IDEN]` `→ close`
    ↳ > **Alexander Fontes:** "I'll file the notice with the costing attached. I would like my objection minuted, and then I will defend it in public as if it were mine."
 2. **"Not this one."** `→ ways`
 
@@ -152,7 +152,7 @@ He moves the thin folder to your side of the desk.
 
 > **Alexander Fontes:** "I will sign it if you tell me to. I will not tell you it is a plan."
 
-1. **"Suspend payments."** `[flag: debt_second = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[flag: popularity.cp += 2]` `→ close`
+1. **"Suspend payments."** `[flag: debt_second = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[cp capacity_rv +8]` `→ close`
    ↳ > **Alexander Fontes:** "Then I draft the notice tonight, and the letter to the banks before it."
 2. **"Not this one."** `→ ways`
 

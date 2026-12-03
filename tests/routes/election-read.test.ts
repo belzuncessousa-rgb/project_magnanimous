@@ -1,3 +1,4 @@
+import { integrityStep } from '../../src/game/integrity';
 import { describe, expect, it } from 'vitest';
 import { content, runRoute } from './harness';
 import { Game } from '../../src/game/game';
@@ -129,6 +130,8 @@ describe('Livia reads the states aloud', () => {
   it('at 8.1, one line per state and no figures', () => {
     const game = at(8, 1, { candidate: 'pm' });
     give(game.state, 'mognagna', 'lara');
+    // a president no other bench thinks well of: nothing comes to her from the coalition, and she is third
+    for (const id of ['opp', 'cv']) game.state.actors[id]!.loyalty = 0;
     electionRead(game.state);
     const { heard } = play(game, 'term-public-record');
     const lines = said(heard, stateLine);
@@ -174,8 +177,9 @@ describe('Livia reads the states aloud', () => {
 });
 
 describe('The forum: each rival puts the charge recorded for him', () => {
-  const forum = (flags: Record<string, unknown>, picks: RegExp[] = []) => {
+  const forum = (flags: Record<string, unknown>, picks: RegExp[] = [], setup?: (game: Game) => void) => {
     const game = at(8, 2, { candidate: 'pm', campaign_active: true, ...flags });
+    setup?.(game);
     electionRead(game.state);
     return { game, ...play(game, 'term-forum', picks) };
   };
@@ -186,7 +190,8 @@ describe('The forum: each rival puts the charge recorded for him', () => {
     expect(said(written.heard, /Treasury could not give up its receipts/)).toHaveLength(1);
     expect(written.game.state.flags['rival.lucas.charge']).toBe('taxes');
     // nothing written: arrears are Lucas's charge, submission is Solano's
-    const derived = forum({ arrears: 30, zharan_in_ibira: true });
+    // (the charge of submission reads the relation: a Zharani partner in the mine is three points closer to Zharan)
+    const derived = forum({ arrears: 30, zharan_in_ibira: true }, [], game => { game.state.countries.zharan!.relation += 3; });
     expect(derived.game.state.flags['rival.lucas.charge']).toBe('arrears');
     expect(derived.game.state.flags['rival.solano.charge']).toBe('sovereignty');
     expect(said(derived.heard, /owes its suppliers/)).toHaveLength(1);
@@ -223,11 +228,14 @@ describe('The forum: each rival puts the charge recorded for him', () => {
     const f = corrected.game.state.flags;
     const target = String(f.forum_state);
     expect(f['record.closest.' + target]).toBe(true);
-    expect(f['campaign.' + target]).toBe(2);
+    // the answer is approval in that state, for the day (TUNING.campaign.forum)
+    const base = forum({}, []).game.state.regions;
+    const moved = (run: { game: Game }) => { const id = String(run.game.state.flags.forum_state); return run.game.state.regions[id]!.approval - base[id]!.approval; };
+    expect(moved(corrected)).toBeCloseTo(3);
     const programme = forum({}, [/enter the existing programme/i]);
-    expect(programme.game.state.flags['campaign.' + programme.game.state.flags.forum_state]).toBe(1);
+    expect(moved(programme)).toBeCloseTo(1.5);
     const concede = forum({}, [/concede the point/i]);
-    expect(concede.game.state.flags['campaign.' + concede.game.state.flags.forum_state]).toBe(-1);
+    expect(moved(concede)).toBeCloseTo(-1.5);
     // the older answers are still there and count nothing
     const other = forum({}, [/explain which offices/i]);
     expect(other.game.state.flags.forum_state).toBeUndefined();
@@ -265,18 +273,22 @@ describe('The reasons: why each state voted as it did', () => {
     expect(stateReason({ ...b, lara: { ...b.lara, standing: { ...b.lara.standing, fit: b.solano.fit } } }, 'solano', true)).toBe('col');
     // a hearing that implicates her is the largest loss where she trails
     Object.assign(state.flags, { corruption: 3, crisis_avros: true, hearing_requested: true });
+    integrityStep(state);
     const exposed = electionBreakdown(state, state.regions.tapira!);
     expect(exposed.lara.liability.scandal).toBeLessThan(-10);
     expect(stateReason({ ...exposed, lara: { ...exposed.lara, standing: { ...exposed.lara.standing, fit: exposed.lucas.fit } } }, 'lucas', false)).toBe('scandal');
-    // an operating project that is the whole local term is named as the project
-    const built = at(8, 3, { candidate: 'pm', project1_operating: 4 }).state;
-    const tapira = electionBreakdown(built, built.regions.tapira!);
-    const only = { ...tapira, lara: { ...tapira.lara, standing: { base: 21, fit: tapira.solano.fit, ticket: 0, candidacy: 0, home: 0 }, local: { col: 0, approval: 0, local: tapira.lara.local.local }, national: { growth: 0, coalition: 0, national: 0 } } };
-    expect(stateReason(only, 'solano', true)).toBe('project');
+    // where the cartels deliver the vote and nothing else moved, the reason is the local term
+    const ruled = at(8, 3, { candidate: 'pm' }).state;
+    ruled.actors.cartels!.loyalty = 3;
+    const ibira = electionBreakdown(ruled, ruled.regions.ibira!);
+    const only = { ...ibira, lara: { ...ibira.lara, standing: { base: 21, fit: ibira.solano.fit, ticket: 0, candidacy: 0, home: 0 }, local: { col: 0, approval: 0, local: ibira.lara.local.local }, national: { growth: 0, coalition: 0 }, liability: { scandal: 0 } } };
+    expect(ibira.lara.local.local).toBeGreaterThan(0);
+    expect(stateReason(only, 'solano', true)).toBe('local');
     // submission is Solano's gain and nobody else's
-    const deferent = at(8, 3, { candidate: 'pm', zharan_in_ibira: true, rail_equipment_loan_drawn: true, rail_export_order: 'reserved' }).state;
+    const deferent = at(8, 3, { candidate: 'pm' }).state;
+    deferent.countries.zharan!.relation += 5;
     const d = electionBreakdown(deferent, deferent.regions.tekoku!);
-    const flat = { ...d, lara: { ...d.lara, standing: { ...d.lara.standing, fit: d.solano.fit, home: 0 }, local: { col: 0, approval: 0, local: 0 }, national: { growth: 0, coalition: 0, national: 0 } } };
+    const flat = { ...d, lara: { ...d.lara, standing: { ...d.lara.standing, fit: d.solano.fit, home: 0 }, local: { col: 0, approval: 0, local: 0 }, national: { growth: 0, coalition: 0 } } };
     expect(stateReason(flat, 'solano', false)).toBe('foreign');
     expect(stateReason(flat, 'lucas', false)).toBe('fit');
   });
@@ -330,17 +342,19 @@ describe('Between the rounds and on the night', () => {
     play(stand, 'term-election');
     const closest = REGIONS.filter(region => stand.state.flags['election.closest.' + region]);
     expect(closest).toHaveLength(2);
-    const before = closest.map(region => Number(stand.state.flags['campaign.' + region] ?? 0));
+    const approval = (game: Game) => Object.fromEntries(REGIONS.map(region => [region, game.state.regions[region]!.approval]));
+    const before = approval(stand);
     play(stand, 'term-runoff', [/stand on the programme/i, /wait for the second return/i]);
-    expect(closest.map(region => Number(stand.state.flags['campaign.' + region] ?? 0))).toEqual(before.map(value => value + 1));
-    for (const region of REGIONS) if (!closest.includes(region)) expect(stand.state.flags['campaign.' + region]).toBeUndefined();
+    // the statement is approval in the two closest states (TUNING.campaign.statement), and nowhere else
+    for (const region of REGIONS) expect(stand.state.regions[region]!.approval).toBeCloseTo(before[region]! + (closest.includes(region) ? 1.5 : 0));
     const quiet = split();
     play(quiet, 'term-election');
+    const quietBefore = approval(quiet);
     play(quiet, 'term-runoff', [/make no further appearances/i, /wait for the second return/i]);
-    for (const region of REGIONS) expect(quiet.state.flags['campaign.' + region]).toBeUndefined();
+    expect(approval(quiet)).toEqual(quietBefore);
     // counted once, however often the count is asked for
     resolveRunoff(stand.state);
-    expect(closest.map(region => Number(stand.state.flags['campaign.' + region] ?? 0))).toEqual(before.map(value => value + 1));
+    for (const region of closest) expect(stand.state.regions[region]!.approval).toBeCloseTo(before[region]! + 1.5);
   });
 
   it('the election-night call goes whichever way the result went, and is warmer when a bond exists', () => {
@@ -442,7 +456,7 @@ describe('The Capital Party ticket: Lucas beside her, the Movement against her',
     // the answer to the Movement counts as standing on the programme
     const answered = forum({}, [/answer the movement/i]);
     expect(answered.game.state.flags.forum_answer).toBe('programme');
-    expect(answered.game.state.flags['campaign.' + answered.game.state.flags.forum_state]).toBe(1);
+    expect(answered.game.state.flags.forum_state).toBeDefined();
     // on her own ticket none of it plays
     const own = at(8, 2, { candidate: 'pm', campaign_active: true });
     electionRead(own.state);

@@ -3,7 +3,7 @@ import { applyEffect } from '../core/effects';
 import { storyRoll } from '../core/rng';
 import { exportTurn } from './exports';
 import { growthTurn } from './growth';
-import { upkeepTurn } from './upkeep';
+import { absentTurn, upkeepTurn } from './upkeep';
 import { chargeProjectUpkeep } from './term';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
@@ -19,6 +19,7 @@ import { TUNING } from '../core/tuning';
 import { finishChapterSixEncounter, prepareChapterSixTurn } from './chapter-six';
 import { finishRecordEncounter, prepareRecordTurn } from './record';
 import { benchesStep } from './benches';
+import { integrityStep, integrityTurn } from './integrity';
 import type { Scene, Prose } from '../scene/types';
 
 const terminalEpilogues: Record<string, string> = {
@@ -42,6 +43,8 @@ export function prepareStoryTurn(state: GameState): void {
   if (state.chapter >= 3 && !flags.term_ending) flags.public_turnover = Math.round(publicTurnover(state));
   // the cartel arc: an open war, the cartels' order, the toll (security.ts)
   securityTurn(state);
+  // graft drifts toward where it rests; a scandal above what is still in sight fades (integrity.ts)
+  integrityTurn(state);
   // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)
   prepareChapterFive(state);
   prepareChapterSixTurn(state);
@@ -102,7 +105,7 @@ export function prepareStoryTurn(state: GameState): void {
       flags.rail_export_dispatched = true;
     }
   }
-  if (!flags.term_ending) { upkeepTurn(state); growthTurn(state); chargeProjectUpkeep(state); }
+  if (!flags.term_ending) { upkeepTurn(state); absentTurn(state); growthTurn(state); chargeProjectUpkeep(state); }
   if (!flags.term_ending) exportTurn(state);
   if (!flags.term_ending) compassResponse(state);
   if (state.chapter >= 2) flags.personal_balance ??= 6;
@@ -170,6 +173,8 @@ export function prepareStoryTurn(state: GameState): void {
       applyEffect(state, { type: 'actor', actor: 'cp', stat: 'seats', delta: -2 });
       applyEffect(state, { type: 'actor', actor: destination, stat: 'seats', delta: 2 });
       flags.cp_wing_registered = flags.cp_wing_record;
+      // a party that lost a wing is a weaker party: its capacity rests lower (the vote reads it, election.ts)
+      applyEffect(state, { type: 'actor', actor: 'cp', stat: 'capacity', delta: TUNING.wingLeft, rv: true });
     }
   }
   if (state.chapter >= 5 && flags.ibicui_port_rota === 'pending') flags.ibicui_port_rota = 'settled';
@@ -250,6 +255,8 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   finishChapterSixEncounter(state, id);
   // side-demands accepted in the benches' rooms become debts; an answered list settles each of them (benches.ts)
   benchesStep(state);
+  // a deed recorded in the scene counts at once; a new exposure is an event (integrity.ts)
+  integrityStep(state);
   if (id === 'region-tekoku-library' && (flags.tekoku_heritage === 'festival' || flags.tekoku_heritage === 'museum')) {
     flags.tekoku_heritage_due = state.turnIndex + 1;
   }

@@ -95,7 +95,7 @@ turn: 1
 
 1. **"File the Popular Movement papers."** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[flag: candidate = pm]` `[flag: ask.pm = health]` `[flag: ask.pm.fallback = planning]` `→ list`
 2. **"File the Communist Vanguard papers."** `[show if: flag.nomination_requested == 'cv' && flag.nomination_approved]` `[flag: candidate = cv]` `→ vanguard`
-3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `[flag: ask.cp = planning]` `[flag: ask.cp.fallback = justice]` `[flag: running_mate = lucas]` `[pm opinion -3]` `[-1 ECON]` `→ ticket`
+3. **"File the Capital Party papers."** `[show if: flag.nomination_requested == 'cp' && flag.nomination_approved]` `[flag: candidate = cp]` `[flag: ask.cp = planning]` `[flag: ask.cp.fallback = justice]` `[flag: running_mate = lucas]` `[pm opinion -3]` `[-1 ECON]` `[if: flag.cp_nomination_platform]` `[cp opinion_rv +5]` `→ ticket`
 4. **"Let the filing deadline pass."** `[flag: nomination_closed = true]` `[flag: retired = true]` `→ END`
 5. **"Ask the Popular Movement to consider my name."** `[show if: !flag.nomination_tried.pm && !flag.nomination_approved]` `[flag: nomination_requested = pm]` `[flag: nomination_tried.pm = true]` `→ answer`
 6. **"Take up the Communist Vanguard's invitation."** `[show if: !flag.nomination_tried.cv && !flag.nomination_approved && flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted' || flag.record.vanguard)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
@@ -246,7 +246,7 @@ turn: 1
 > **Livia Harvan:** "A secretariat for Communications. It is an office and a small budget, not a ministry, and it costs 0.5 to open before the campaign. The name you have in mind would fill halls. I am not sure what else it would fill."
 
 1. **"No secretariat. The press office does the work."** `→ list`
-2. **"Offer Communications to the headliner from the festival."** `[cost: 0.5 FC]` `[flag: cabinet_listed = true]` `[flag: cabinet.communications = celebrity]` `[flag: cabinet.communications.name = celebrity_communications]` `[flag: campaign.mognagna += 1]` `→ list`
+2. **"Offer Communications to the headliner from the festival."** `[cost: 0.5 FC]` `[flag: cabinet_listed = true]` `[flag: cabinet.communications = celebrity]` `[flag: cabinet.communications.name = celebrity_communications]` `[approval +1.5 @ mognagna]` `→ list`
    ↳ > **Livia Harvan:** "Then I will telephone an agent. I did not expect to say that sentence in this office."
 
 ## list-close | The List, Read Back

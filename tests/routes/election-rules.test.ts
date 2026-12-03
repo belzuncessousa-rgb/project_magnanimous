@@ -3,8 +3,9 @@ import { content, runRoute } from './harness';
 import { Game } from '../../src/game/game';
 import {
   ELECTION_TUNING as T, campaignRecord, candidateName, movementGrievance, candidateWord, countVotes, decideElection, electionBreakdown, electionField,
-  defiance, electionRead, stateReason, fieldScores, regionScores, rivalTilt, submission, submissionParts, termRecord, thirdCandidate,
+  electionRead, foreignCharge, stateReason, fieldScores, regionScores, rivalTilt, submission, submissionParts, termRecord, thirdCandidate,
 } from '../../src/game/election';
+import { applyEffect } from '../../src/core/effects';
 import { alignmentPenalty } from '../../src/core/alignment';
 import { marketMeasure, resolveElection, resolveRunoff } from '../../src/game/term';
 import { syncProjectStates } from '../../src/game/course';
@@ -43,12 +44,12 @@ describe('R1 home base and R3 the project in its state', () => {
     expect(lara(state, 'mognagna').standing.home).toBeCloseTo(T.home * 35);
   });
 
-  it('an operating Great Project is worth 2 in its own state and nothing elsewhere', () => {
+  it('an operating Great Project has no bonus of its own: what it built is in the state\'s living conditions and approval', () => {
+    // simulation pass, December 2026: the project's opening moves infrastructure, health, household income and (for a
+    // day) approval in its state (src/game/term.ts PROJECT_PAYOFFS); the vote reads those, and nothing reads the flag
     const { state } = fresh({ project1_operating: 3 });
-    expect(lara(state, 'mognagna').local.local).toBe(T.localProject);
-    expect(lara(state, 'ibicui').local.local).toBe(0);
-    // an awarded project that is not operating counts nothing
-    expect(lara(fresh({ project1_awarded: 3 }).state, 'mognagna').local.local).toBe(0);
+    expect(lara(state, 'mognagna').local.local).toBe(0);
+    expect(regionScores(state, state.regions.mognagna!)).toEqual(regionScores(fresh().state, fresh().state.regions.mognagna!));
   });
 });
 
@@ -76,7 +77,8 @@ describe('R2 runoff consolidation, R5 successor by record, R6 tie-break, R10 the
     const region = arrears.regions.tapira!;
     expect(fieldScores(arrears, region, ['lucas', 'solano']).lucas - regionScores(arrears, region).lucas).toBeCloseTo((T.successorTilt - 1) * 40 * T.tiltArrears);
     // submission is Solano's
-    const deferent = fresh({ candidate: undefined, retired: true, zharan_in_ibira: true, rail_equipment_loan_drawn: true }).state;
+    const deferent = fresh({ candidate: undefined, retired: true }).state;
+    deferent.countries.zharan!.relation += 4;
     const d = countVotes(deferent, ['lucas', 'solano']);
     expect(d.votes.solano - base.votes.solano).toBeGreaterThan(0);
     expect(decideElection(deferent).winner).toBe(d.order[0]);
@@ -133,6 +135,9 @@ describe('R8 campaign stops read the state\'s record', () => {
     return game;
   };
 
+  const START: Record<string, number> = Object.fromEntries(Object.values(fresh().state.regions).map(region => [region.id, region.approval]));
+  const approvalBefore = (_game: Game, region = 'mognagna') => START[region]!;
+
   it('"promise what is coming" lands where living conditions rose and backfires where they did not', () => {
     const rose = at82();
     rose.state.regions.mognagna!.col += 4;
@@ -141,7 +146,9 @@ describe('R8 campaign stops read the state\'s record', () => {
     const offered = stop(rose, 'term-campaign-mognagna', /promise what is coming/i);
     // one option on screen, whatever the record
     expect(offered.filter(label => /promise what is coming/i.test(label))).toHaveLength(1);
-    expect(rose.state.flags['campaign.mognagna']).toBe(2);
+    // a stop is a shock to approval in its state (1.5 for each old campaign point); nothing is written to a counter
+    expect(rose.state.regions.mognagna!.approval).toBeCloseTo(approvalBefore(rose) + 3);
+    expect(rose.state.flags['campaign.mognagna']).toBeUndefined();
     expect(rose.state.flags['campaign.boast.mognagna']).toBeUndefined();
 
     for (const change of [0, 2, -3]) {
@@ -150,7 +157,7 @@ describe('R8 campaign stops read the state\'s record', () => {
       campaignRecord(flat.state);
       expect(flat.state.flags['record.col.mognagna']).toBe(change < 0 ? 'fell' : 'flat');
       expect(stop(flat, 'term-campaign-mognagna', /promise what is coming/i).filter(label => /promise what is coming/i.test(label))).toHaveLength(1);
-      expect(flat.state.flags['campaign.mognagna']).toBe(-2);
+      expect(flat.state.regions.mognagna!.approval).toBeCloseTo(approvalBefore(flat) - 3);
       expect(flat.state.flags['campaign.boast.mognagna']).toBe(true);
       expect(flat.state.flags.campaign_count).toBe(1);
     }
@@ -165,15 +172,19 @@ describe('R8 campaign stops read the state\'s record', () => {
       expect(before.local.col).toBeCloseTo(-5 * T.col);
       stop(game, 'term-campaign-' + region, /what is still pending/i);
       const after = lara(game.state, region);
-      expect(after.local.col).toBeCloseTo(-5 * T.col * (1 - T.honestRelief));
-      expect(after.campaign.campaign).toBeCloseTo(2 * T.campaign);
+      // the living-conditions term is what it was; the honest answer is heard as approval: the stop's own 3 points
+      // and 3 more where conditions fell
+      expect(after.local.col).toBeCloseTo(before.local.col);
+      expect(game.state.regions[region]!.approval).toBeCloseTo(approvalBefore(game, region) + 6);
+      expect(after.local.approval - before.local.approval).toBeCloseTo(6 * T.approval);
     }
-    // where conditions rose the honest answer is worth its campaign points and nothing more
+    // where conditions rose the honest answer is worth the stop and nothing more
     const game = at82();
     game.state.regions.tapira!.col += 5;
     campaignRecord(game.state);
     stop(game, 'term-campaign-tapira', /what is still pending/i);
     expect(lara(game.state, 'tapira').local.col).toBeCloseTo(5 * T.col);
+    expect(game.state.regions.tapira!.approval).toBeCloseTo(approvalBefore(game, 'tapira') + 3);
   });
 
   it('"work people can use" still needs an operating project in the state', () => {
@@ -187,7 +198,7 @@ describe('R8 campaign stops read the state\'s record', () => {
       syncProjectStates(rail.state);
       campaignRecord(rail.state);
       stop(rail, 'term-campaign-tapira', /work people can already use/i);
-      expect(rail.state.flags['campaign.tapira']).toBe(5);
+      expect(rail.state.regions.tapira!.approval).toBeCloseTo(approvalBefore(rail, 'tapira') + 7.5);
     }
   });
 });
@@ -223,7 +234,12 @@ describe('R9 nomination tension', () => {
   });
 
   it('on the Capital Party ticket the field is three, and the middle slot is the Movement\'s candidate', () => {
-    const { state } = fresh({ candidate: 'cp', 'popularity.cp': 3, arrears: 40, 'pm_market.tax': true, 'pm_market.veto': true });
+    const { state } = fresh({ candidate: 'cp', arrears: 40 });
+    // the Capital Party stronger than on inauguration day, and two market measures enacted (each lowers the
+    // Movement's opinion of her for good: marketMeasure)
+    applyEffect(state, { type: 'actor', actor: 'cp', stat: 'capacity', delta: 8, rv: true });
+    marketMeasure(state, 'tax');
+    marketMeasure(state, 'veto');
     expect(electionField(state)).toEqual(['lara', 'lucas', 'solano']);
     expect(thirdCandidate(state)).toBe('pm');
     expect(candidateWord(state, 'lucas')).toBe('pm');
@@ -231,24 +247,28 @@ describe('R9 nomination tension', () => {
     expect(candidateName({ ...state, flags: { ...state.flags, avros_charged: true } }, 'lucas')).toBe('The Movement\'s bench leader');
     const region = state.regions.mognagna!;
     const slot = electionBreakdown(state, region).lucas;
-    // scored as the Movement's candidate: the Movement's compass, no Capital Party popularity, no tilt from the
-    // economy or arrears, and one point per market measure the delegates count against her (capped)
-    const other = electionBreakdown(fresh({ 'popularity.cp': 3, arrears: 40 }).state, region);
+    // scored as the Movement's candidate: the Movement's compass, nothing from the Capital Party's standing, no tilt
+    // from the economy or arrears, and what the Movement's opinion of her lost since inauguration day
+    const lucasRun = fresh({ arrears: 40 }).state;
+    applyEffect(lucasRun, { type: 'actor', actor: 'cp', stat: 'capacity', delta: 8, rv: true });
+    const other = electionBreakdown(lucasRun, region);
     expect(slot.fit).toBeCloseTo(-T.align * alignmentPenalty(state.actors.pm!.compass!, region.compass, region.relevance));
     expect(slot.fit).not.toBeCloseTo(other.lucas.fit);
-    expect(slot).toMatchObject({ base: T.base + T.movementOffset, popularity: 0, economy: 0, arrears: 0, grievance: 2 * T.movementGrievance });
-    expect(other.lucas.popularity).toBeGreaterThan(0);
+    expect(slot).toMatchObject({ base: T.base + T.movementOffset, capacity: 0, opinion: 0, economy: 0, arrears: 0 });
+    expect(slot.grievance).toBeCloseTo(2 * T.pmMarketOpinion * T.movementPerOpinion);
+    expect(other.lucas.capacity).toBeCloseTo(8 * T.rivalPerCapacity);
     expect(other.lucas.arrears).toBeGreaterThan(0);
     expect(other.lucas.grievance).toBe(0);
-    // M19: the grievance is the forum's charge sheet. The measures count twice at most; the bench's broken debt and
-    // the Avros day add a line each; debts honoured take one off; never below 0, never above the cap
-    state.flags['pm_market.retention'] = true;
-    expect(electionBreakdown(state, region).lucas.grievance).toBe(T.movementMeasuresCap * T.movementGrievance);
-    Object.assign(state.flags, { bench_debts: 'honoured' });
-    expect(movementGrievance(state)).toBe(1);
-    Object.assign(state.flags, { bench_debts: 'broken', 'bench_debt.pm': 'deal', avros_outcome: 2 });
-    expect(movementGrievance(state)).toBe(T.movementGrievanceCap);
-    expect(movementGrievance(fresh({ candidate: 'cp', bench_debts: 'honoured' }).state)).toBe(0);
+    // the grievance is the Movement's opinion of her against inauguration day: a third measure lowers it again, a
+    // promise kept to its bench raises it, a list broken sinks it; never below 0, never above the cap. The flags the
+    // forum's charge sheet reads move nothing by themselves
+    marketMeasure(state, 'retention');
+    expect(electionBreakdown(state, region).lucas.grievance).toBeCloseTo(Math.min(T.movementCap, 3 * T.pmMarketOpinion * T.movementPerOpinion));
+    applyEffect(state, { type: 'actor', actor: 'pm', stat: 'loyalty', delta: 2, rv: true });
+    expect(movementGrievance(state)).toBeCloseTo(Math.min(T.movementCap, (3 * T.pmMarketOpinion - 2) * T.movementPerOpinion));
+    applyEffect(state, { type: 'actor', actor: 'pm', stat: 'loyalty', delta: -20, rv: true });
+    expect(movementGrievance(state)).toBe(T.movementCap);
+    expect(movementGrievance(fresh({ candidate: 'cp', bench_debts: 'broken', 'bench_debt.pm': 'deal', avros_outcome: 2, 'pm_market.tax': true }).state)).toBe(0);
     // off that ticket nothing changed: Lucas Belzens holds the slot
     expect(thirdCandidate(fresh().state)).toBe('cp');
     expect(candidateName(fresh().state, 'lucas')).toBe('Lucas Belzens');
@@ -386,7 +406,7 @@ describe('R9 nomination tension', () => {
 });
 
 describe('Review round 2: the foreign record (D7, M20) and the read of the second round (T28)', () => {
-  it('one table: the concessions of chapters 4 and 5 count, each power is floored by itself, and defiance takes part of Solano\'s charge', () => {
+  it('the record\'s table still counts the concessions of chapters 4 and 5; the vote reads the relations and her compass', () => {
     const parts = (flags: Record<string, string | number | boolean>) => submissionParts(fresh(flags).state);
     expect(parts({})).toEqual({ federation: 0, zharan: 0 });
     // Federation: the ore's first refusal 2, conceding to Pryce 1, full cooperation 1, its technology 1, creditor 1 (+1 granted), the sale list 1
@@ -399,12 +419,29 @@ describe('Review round 2: the foreign record (D7, M20) and the read of the secon
     const mixed = fresh({ pryce_position: 'refuse', pryce_tone: 2, zharan_port: 'lease' }).state;
     expect(submissionParts(mixed)).toEqual({ federation: -2, zharan: 2 });
     expect(submission(mixed)).toBe(2);
-    expect(defiance(mixed)).toBe(2);
-    // defiance: a president who refused both powers has taken Solano's charge (his foreign term goes below zero, to -1.5 at most)
-    const defiant = fresh({ pryce_position: 'refuse', pryce_tone: 2, fund_tone: 2, zharan_port: 'refused' }).state;
-    expect(submission(defiant)).toBe(0);
-    expect(rivalTilt(defiant).parts.foreign).toBeCloseTo(-T.defianceCap * T.tiltForeign);
-    expect(rivalTilt(fresh({ zharan_port: 'lease', zharan_in_ibira: true, rail_equipment_loan_drawn: true, debt_creditor: 'zharan', zharan_financing: true }).state).parts.foreign).toBe(T.tiltForeignCap);
+    // the table is for the record's words: by itself it moves no vote
+    expect(rivalTilt(mixed).parts.foreign).toBeCloseTo(rivalTilt(fresh().state).parts.foreign);
+    // the vote: every concession is a relation gained in its scene. The lease (+3 with Zharan, -2 with the Federation,
+    // one point down the identity axis), played as the scene writes it
+    const leased = fresh().state;
+    applyEffect(leased, { type: 'country', country: 'zharan', stat: 'relation', delta: 3 });
+    applyEffect(leased, { type: 'country', country: 'federation', stat: 'relation', delta: -2 });
+    applyEffect(leased, { type: 'compass', axis: 'IDEN', delta: -1 });
+    const charge = foreignCharge(leased);
+    expect(charge.closer).toBeCloseTo(3 - T.foreignTolerance);
+    expect(charge.further).toBeCloseTo(2 - T.foreignTolerance);
+    expect(rivalTilt(leased).parts.foreign).toBeGreaterThan(rivalTilt(fresh().state).parts.foreign + 1);
+    // a president who walked away from both powers has taken Solano's charge (his foreign term goes below zero, to the floor)
+    const defiant = fresh().state;
+    applyEffect(defiant, { type: 'country', country: 'zharan', stat: 'relation', delta: -6 });
+    applyEffect(defiant, { type: 'country', country: 'federation', stat: 'relation', delta: -6 });
+    applyEffect(defiant, { type: 'compass', axis: 'IDEN', delta: 3 });
+    expect(rivalTilt(defiant).parts.foreign).toBeCloseTo(-T.foreignDefianceCap);
+    // and one who gave both everything is charged the cap
+    const dependent = fresh().state;
+    applyEffect(dependent, { type: 'country', country: 'zharan', stat: 'relation', delta: 5 });
+    applyEffect(dependent, { type: 'country', country: 'federation', stat: 'relation', delta: 7 });
+    expect(rivalTilt(dependent).parts.foreign).toBe(T.foreignCap);
   });
 
   it('the read says how a second round would go, and against whom', () => {
