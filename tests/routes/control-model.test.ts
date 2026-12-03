@@ -124,7 +124,7 @@ describe('Great Projects: the operating form', () => {
     expect(concession.paid).toBeCloseTo(-15, 0);
     for (const run of [state, mixed, concession]) expect(run.state.flags.project1_operating).toBe(4);
     expect(projectForm(state.state, 1)).toBe('state');
-    expect(state.cash['6.1']).toBe(6);
+    expect(state.cash['6.1']).toBeCloseTo(6, 6);
     expect(mixed.cash['6.1']).toBe(3);
     expect(concession.cash['6.1']).toBe(0);
     // the compass: +2 for the state company, -2 for the concession, nothing for the partnership

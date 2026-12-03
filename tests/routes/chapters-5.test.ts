@@ -474,16 +474,19 @@ describe('The crises of chapter 5', () => {
   });
 
   it('the National Front: money and authority for Tekoku drain the meter, new creditors and a refused channel fill it', () => {
-    const base = { submission_degree: 3 } as Flags;
+    // `foreign_charge` is Solano's charge as the vote counts it (relations with the powers, her identity axis)
+    const base = { foreign_charge: 3, submission_degree: 3 } as Flags;
+    const refusedHim = (g: Game) => { g.state.actors.nf!.capacity += 4; };
     const nothing = at(5, 1, { flags: base });
     expect(meter(nothing, 'nf_mobilization')).toBeLessThan(threshold('nf_mobilization'));
     const retention = at(5, 1, { flags: { ...base, 'constitution.finance': 'retention' } });
     expect(meter(retention, 'nf_mobilization')).toBeLessThan(meter(nothing, 'nf_mobilization') - 4.9);
     // a creditor and the sale list are two more degrees of the same sum (submissionParts): they no longer count twice
-    const aggrieved = at(5, 1, { flags: { ...base, submission_degree: 5, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true } });
+    // (refusing him to his face is four points of his party's capacity, as the scene writes it)
+    const aggrieved = at(5, 1, { flags: { ...base, foreign_charge: 5, submission_degree: 5, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true }, setup: refusedHim });
     expect(meter(aggrieved, 'nf_mobilization')).toBeGreaterThanOrEqual(threshold('nf_mobilization'));
     // the same grievances with a pact, or with the hub built in Tekoku, stay under
-    expect(meter(at(5, 1, { flags: { ...base, submission_degree: 5, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true, nf_pact: 'tekoku' } }), 'nf_mobilization')).toBeLessThan(threshold('nf_mobilization'));
+    expect(meter(at(5, 1, { flags: { ...base, foreign_charge: 5, submission_degree: 5, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true, nf_pact: 'tekoku' }, setup: g => { refusedHim(g); g.state.actors.nf!.loyalty += 2; } }), 'nf_mobilization')).toBeLessThan(threshold('nf_mobilization'));
     // the rally opens Tekoku's petition without any seat impasse
     const game = at(5, 2, { flags: { crisis_nf_mobilization: true }, setup: g => { g.state.regions.tekoku!.approval = 15; } });
     expect(game.isAvailable(game.scene('region-tekoku-representation-petition')!)).toBe(true);
@@ -550,10 +553,12 @@ describe('The crises of chapter 5', () => {
   }, 60_000);
 
   it('one crisis fires per turn end: with two meters full the fuller one comes first and the other waits its turn', () => {
-    const game = at(5, 1, { flags: { cartels_softened: true, cartel_accommodation: 2, informants: 4, nf_channel: 'refused', debt_creditor: 'zharan', fund_privatisation: true, veldra_name_effective: true, 'security_coop.federation': 'full', 'security_coop.zharan': 'full' },
+    const game = at(5, 1, { flags: { cartels_softened: true, cartel_accommodation: 2, informants: 4, nf_channel: 'refused', foreign_charge: 5, debt_creditor: 'zharan', fund_privatisation: true, veldra_name_effective: true, 'security_coop.federation': 'full', 'security_coop.zharan': 'full' },
       // the older meters are out of the way: this is about the queue
       // and both meters under test printed their notes in chapter 4, as they do in play (an ordinary crisis is warned first)
       setup: g => {
+        g.state.actors.nf!.capacity += 6; g.state.actors.nf!.base.capacity += 6;
+        g.state.countries.zharan!.relation = 10; g.state.countries.zharan!.base.relation += 5;
         for (const id of ['strikes', 'impasse', 'avros']) g.state.crisis[id] = { meter: 0, fired: true, signalled: true };
         for (const id of ['cartel_dominance', 'nf_mobilization']) g.state.crisis[id] = { meter: 0, fired: false, signalled: false, steps: [0, 1], warnedTurn: 0 };
       } });

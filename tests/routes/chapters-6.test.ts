@@ -480,7 +480,11 @@ describe('Crisis rules on the turns of chapter 6', () => {
     state.chapter = 6; state.turn = 2; state.turnIndex = 16;
     const quiet = crisisPressure(state, def);
     expect(quiet).toBeLessThan(def.threshold);
+    // pressing Tarev, as the scene writes it: its readiness to act and the relation move with the stance
     state.flags.tarev_stance = 'pressure';
+    state.countries.tarev!.aggressiveness += 2;
+    state.countries.tarev!.relation -= 2;
+    state.flags.tarev_stance_known = false;
     expect(evaluateCrises(state, content.crises)).toEqual([]);
     prepareChapterSixTurn(state);
     expect(state.flags.tarev_stance_known).toBe(true);

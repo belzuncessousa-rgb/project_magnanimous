@@ -44,7 +44,9 @@ describe('Crisis thresholds on whole terms', () => {
     expect(peak(attentive, 'brain_drain')).toBeLessThan(0.9);
     expect(peak(attentive, 'legitimacy')).toBe(0);
     for (const id of ['cartel_dominance', 'brain_drain', 'tarev_border']) expect(peak(ignored, id), id).toBeGreaterThanOrEqual(1);
-    expect(ignored.met.map(m => m.id)).toEqual(expect.arrayContaining(['cartel_dominance', 'brain_drain']));
+    // (simulation pass, the crises: the Strait and the river now read Mondrath and Tarev themselves and come in turn;
+    // the graduates' meter stands over its line and waits behind them, announced at 8.1 as before)
+    expect(ignored.met.map(m => m.id)).toEqual(expect.arrayContaining(['cartel_dominance', 'strait_escalation', 'tarev_border']));
     // the delegation: since the revision of December 2026 the crises a term has met count toward it (`crises_met`),
     // so the government that ignores everything reaches the Senate's line late in the term; an attentive one stays at 0
     expect(peak(ignored, 'legitimacy')).toBeGreaterThanOrEqual(1);

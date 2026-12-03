@@ -356,7 +356,11 @@ describe('The shape of the economy (D4)', () => {
     expect(late.gdp).toBeGreaterThan(minmax.gdp);
     expect(extra.projects).toMatch(/\+ .*\+ /);
     expect(extra.arrears).toBeLessThan(30);
-    expect(extra.gdp).toBeGreaterThan(140);
-    expect(extra.gdp).toBeLessThan(165);
+    // Simulation pass, the vote and the absent government (December 2026): services not delivered now hold order and
+    // business confidence lower (TUNING.absent). The line that leaves four departments unfunded all term to afford
+    // both extra orders reached +159.5%; it now reaches about +97%, below the plain min-max line: the very top can
+    // no longer be bought with the departments.
+    expect(extra.gdp).toBeGreaterThan(80);
+    expect(extra.gdp).toBeLessThan(minmax.gdp);
   }, 600000);
 });

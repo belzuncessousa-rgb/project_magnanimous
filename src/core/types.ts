@@ -51,6 +51,8 @@ export interface Country {
   /** the relation on inauguration day: the vote and the Front's meter read how far Kunasai has moved toward or away
    *  from a power since then (absent in older saves: the relation as loaded) */
   relationStart?: number;
+  /** its readiness to act against Kunasai on inauguration day (crisis meters read the change) */
+  aggressivenessStart?: number;
   compass?: Compass;
   relevance?: Compass;
   diploSensitivity?: number;

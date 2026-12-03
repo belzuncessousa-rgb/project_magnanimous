@@ -394,7 +394,8 @@ describe('Strength deters, provocation provokes', () => {
     const strait = content.crises.find(c => c.id === 'strait_escalation')!;
     const text = JSON.stringify(strait);
     expect(text).not.toMatch(/budget\.defense/);
-    expect(text).toMatch(/deterrence\.mondrath/);
+    // it reads Mondrath's own readiness to act, which rests lower as the armed forces grow (deterrence is inside it)
+    expect(text).toMatch(/since\.aggressiveness\.mondrath/);
   });
 });
 
