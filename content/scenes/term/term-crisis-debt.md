@@ -35,7 +35,7 @@ Fontes comes in before the morning papers. He has one sheet, already creased.
    ↳ > **Alexander Fontes:** "Then every payment order waits behind the overdue list. The ministers will hear it from me today. They would rather hear it from you."
 2. **"Ask the Fund for a rescue, on its terms."** `[show if: !flag.no_more_fund && !flag.debt_default && !flag.debt_repudiated]` `[flag: debt_crisis_response = rescue]` `[flag: fund_conditions = true]` `[flag: fund_privatisation = true]` `[flag: arrears_settlement = pay]` `[federation relation +1]` `[unions opinion_rv -2]` `[cv opinion_rv -2]` `[nf opinion_rv -1]` `[-1 ECON]` `[-1 IDEN]`
    ↳ > **Alexander Fontes:** "They will lend once, against the whole list. The companies, the spending cap, a mission in this building every quarter. I will ask for the letter today."
-3. **"We cannot pay. Say so."** `[show if: !flag.debt_default]` `[flag: debt_crisis_response = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[flag: popularity.cp += 2]`
+3. **"We cannot pay. Say so."** `[show if: !flag.debt_default]` `[flag: debt_crisis_response = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[cp capacity_rv +8]`
    ↳ > **Alexander Fontes:** "Then I draft the notice tonight. I will sign it. I will not tell you it is a plan."
 4. **"Change nothing. They will come back."** `[flag: debt_crisis_response = none]` `[fontes loyalty -1]`
    ↳ > **Alexander Fontes:** "I'll tell the banks the schedule stands. They will ask what it stands on."

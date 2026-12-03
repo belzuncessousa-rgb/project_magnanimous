@@ -30,7 +30,7 @@ The Chief of Staff hands you the statement the broadcaster has received. They ke
 
 ## response
 
-`[if: (opinion.opp >= 2) + (opinion.pm >= 3) + (!flag.voss_resigned && loyalty.voss >= 1) + (flag.cazal_retired == true) + (approval >= 48) + (flag.authority_response == 'senate' && opinion.opp >= 0) >= 3]` `[flag: authority_survived = true]` The telephones in the outer office begin to ring, one after another.
+`[if: (opinion.opp >= 2) + (opinion.pm >= 3) + (!flag.voss_resigned && loyalty.voss >= 1) + (flag.cazal_retired == true) + (approval >= 48) + (flag.authority_response == 'senate' && opinion.opp >= 0) >= 3]` `[flag: authority_survived = true]` `[if: flag.authority_survived]` `[approval +5 @ all]` `[if: flag.authority_survived]` `[approval_rv +2 @ all]` The telephones in the outer office begin to ring, one after another.
 
 `[if: flag.authority_survived]` `→ survived`
 

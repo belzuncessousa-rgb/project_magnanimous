@@ -1043,7 +1043,8 @@ describe('Scenes of the constitutional package', () => {
       }
       const text = heard.join('\n');
       expect(game.state.flags['rival.lucas.charge']).toBe(charge);
-      expect(game.state.flags['popularity.cp']).toBe(popularity);
+      // the Capital Party's capacity rests four points higher or lower for each point of the old popularity
+      expect(game.state.actors.cp!.base.capacity - 50).toBe(4 * (popularity ?? 0));
       // the split of the Capital Party, in their own mouths
       expect(text).toMatch(/Lucas Belzens: .*By population Ibicuí gains fifteen/);
       expect(text).toMatch(/Vando Trembolo: .*By population I do not/);

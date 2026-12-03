@@ -58,15 +58,15 @@ The chair at the chamber of commerce lets the people from the university put the
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.tekoku`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.tekoku`, for the epilogue). The player learns which from the room's reply. No figures.
 
-1. **"Talk about the work people can already use."** `[show if: flag.project.2 == 'operating']` `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 5]`
+1. **"Talk about the work people can already use."** `[show if: flag.project.2 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ tekoku]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
-2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 2]` `[flag: campaign.honest.tekoku = true]`
+2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ tekoku]` `[flag: campaign.honest.tekoku = true]` `[if: flag.record.col.tekoku == 'fell']` `[approval +3 @ tekoku]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
-3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 1]`
+3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ tekoku]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
-4. **"Give people the instructions now in force."** `[show if: flag.tekoku_federal_settlement_effective && flag.tekoku_transition_circulated]` `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 2]`
+4. **"Give people the instructions now in force."** `[show if: flag.tekoku_federal_settlement_effective && flag.tekoku_transition_circulated]` `[flag: campaign_count += 1]` `[approval +3 @ tekoku]`
    ↳ > **Lara:** "Bring a new registry application to the state counter. The federal pension office is still responsible for your father's card. The two addresses are on this notice."
-5. **"Promise what is coming next."** `[show if: flag.record.col.tekoku == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.tekoku += 2]`
+5. **"Promise what is coming next."** `[show if: flag.record.col.tekoku == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ tekoku]`
    ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
-6. **"Promise what is coming next."** `[show if: flag.record.col.tekoku != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.tekoku -= 2]` `[flag: campaign.boast.tekoku = true]`
+6. **"Promise what is coming next."** `[show if: flag.record.col.tekoku != 'rose']` `[flag: campaign_count += 1]` `[approval -3 @ tekoku]` `[flag: campaign.boast.tekoku = true]`
    ↳ > **Resident:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"

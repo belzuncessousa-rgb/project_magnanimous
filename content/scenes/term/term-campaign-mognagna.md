@@ -88,21 +88,21 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.mognagna`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.mognagna`, for the epilogue). The player learns which from the room's reply. No figures.
 
-1. **"Talk about the work people can already use."** `[show if: flag.project.3 == 'operating']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 5]`
+1. **"Talk about the work people can already use."** `[show if: flag.project.3 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ mognagna]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
-2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]` `[flag: campaign.honest.mognagna = true]`
+2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ mognagna]` `[flag: campaign.honest.mognagna = true]` `[if: flag.record.col.mognagna == 'fell']` `[approval +3 @ mognagna]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
-3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 1]`
+3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ mognagna]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
-4. **"Give them the state dispatch contact."** `[show if: flag.mognagna_route == 'state']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`
+4. **"Give them the state dispatch contact."** `[show if: flag.mognagna_route == 'state']` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]`
    ↳ > **Lara:** "Use the municipal counter to file. Use the state number on this sheet to check a missed delivery. I can leave a copy at the cooperative."
-5. **"Leave a copy of the registrar's public review procedure."** `[show if: flag.mognagna_title_report == 'published']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`
+5. **"Leave a copy of the registrar's public review procedure."** `[show if: flag.mognagna_title_report == 'published']` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]`
    ↳ > **Lara:** "You can take this to the district office. It has the filing address and explains how the office answers a request for review."
-6. **"Give the districts the next relief contact."** `[show if: flag.fiscal_relief_delivered]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]` `[flag: fiscal_relief_contact = true]`
+6. **"Give the districts the next relief contact."** `[show if: flag.fiscal_relief_delivered]` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]` `[flag: fiscal_relief_contact = true]`
    ↳ > **Lara:** "The depot signed for what it received. The district office on this sheet takes the outstanding requests and can answer against those receipts."
-9. **"Thank the parish kitchens, and say who kept them open."** `[show if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 3]` `[flag: communion_stood = true]`
+9. **"Thank the parish kitchens, and say who kept them open."** `[show if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` `[flag: campaign_count += 1]` `[approval +4.5 @ mognagna]` `[flag: communion_stood = true]`
    ↳ > **Parish vicar:** "I will not say a name on Sunday. I will say who was at the kitchen door when it was cold. They can count."
-7. **"Promise what is coming next."** `[show if: flag.record.col.mognagna == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna += 2]`
+7. **"Promise what is coming next."** `[show if: flag.record.col.mognagna == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]`
    ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
-8. **"Promise what is coming next."** `[show if: flag.record.col.mognagna != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.mognagna -= 2]` `[flag: campaign.boast.mognagna = true]`
+8. **"Promise what is coming next."** `[show if: flag.record.col.mognagna != 'rose']` `[flag: campaign_count += 1]` `[approval -3 @ mognagna]` `[flag: campaign.boast.mognagna = true]`
    ↳ > **Resident:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"

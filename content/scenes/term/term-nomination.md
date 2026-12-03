@@ -246,7 +246,7 @@ turn: 1
 > **Livia Harvan:** "A secretariat for Communications. It is an office and a small budget, not a ministry, and it costs 0.5 to open before the campaign. The name you have in mind would fill halls. I am not sure what else it would fill."
 
 1. **"No secretariat. The press office does the work."** `→ list`
-2. **"Offer Communications to the headliner from the festival."** `[cost: 0.5 FC]` `[flag: cabinet_listed = true]` `[flag: cabinet.communications = celebrity]` `[flag: cabinet.communications.name = celebrity_communications]` `[flag: campaign.mognagna += 1]` `→ list`
+2. **"Offer Communications to the headliner from the festival."** `[cost: 0.5 FC]` `[flag: cabinet_listed = true]` `[flag: cabinet.communications = celebrity]` `[flag: cabinet.communications.name = celebrity_communications]` `[approval +1.5 @ mognagna]` `→ list`
    ↳ > **Livia Harvan:** "Then I will telephone an agent. I did not expect to say that sentence in this office."
 
 ## list-close | The List, Read Back

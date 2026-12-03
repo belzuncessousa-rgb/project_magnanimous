@@ -27,7 +27,7 @@ turn: 1
    ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."
 4. **"Reserve the capital."** `[flag: project2_held = true]` `→ END`
    ↳ > **Tobias Marne:** "I’ll tell the site there is no order to begin."
-5. **"Sign the order for the existing yard with the Zharani equipment loan."** `[show if: flag.zharan_financing_project == 4 && flag.project_financing_followup == 'smaller_quote']` `[flag: rail_award_alignment = engineers]` `[flag: rail_equipment_loan_signed = true]` `→ operator`
+5. **"Sign the order for the existing yard with the Zharani equipment loan."** `[show if: flag.zharan_financing_project == 4 && flag.project_financing_followup == 'smaller_quote']` `[flag: rail_award_alignment = engineers]` `[flag: rail_equipment_loan_signed = true]` `[zharan relation +2]` `→ operator`
    ↳ > **Tobias Marne:** "I'll send the signed order to the supplier and put the bank's payment on the equipment schedule."
 
 ## operator | Who Runs It

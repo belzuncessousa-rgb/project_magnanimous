@@ -55,7 +55,7 @@ Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks 
    ↳ > **Ziara Keln:** "The cooperatives in the interior were refused by that bank all last year. They will know by the weekend who answers the counter now."
 3. **"The power utility as well."** `[show if: flag.control.power_utility == 'private' && !flag.orders.utility]` `[flag: control.power_utility = state]` `[flag: orders.utility = true]` `[flag: orders_count += 1]` `[gain: 18 FC]` `[+2 ECON]` `[business opinion -2]` `[household +4 @ mognagna, ibira]` `→ orders`
    ↳ > **Renata Salgado:** "Then the tariff notice of the spring is suspended with it. I will write that in."
-4. **"That is the order. Renata, have it printed tonight."** `[show if: flag.orders_count >= 1]` `[flag: emergency_orders = signed]` `[flag: arrears_settlement = pay]` `[+1 STRUCT]` `[cv opinion +3]` `[cp opinion -3]` `[opp opinion -1]` `[business opinion -2]` `[armed_forces opinion -2]` `[federation relation -2]` `[fontes loyalty -2]` `[flag: popularity.cp += 1]` `[flag: path_harden += 2]` `→ signed`
+4. **"That is the order. Renata, have it printed tonight."** `[show if: flag.orders_count >= 1]` `[flag: emergency_orders = signed]` `[flag: arrears_settlement = pay]` `[+1 STRUCT]` `[cv opinion +3]` `[cp opinion -3]` `[opp opinion -1]` `[business opinion -2]` `[armed_forces opinion -2]` `[federation relation -2]` `[fontes loyalty -2]` `[cp capacity_rv +4]` `[flag: path_harden += 2]` `→ signed`
 5. **"No. I wanted to hear it said aloud. Thank you all for coming."** `[show if: !flag.orders_count]` `[flag: emergency_orders = withdrawn]` `[cv opinion -1]` `→ withdrawn`
 
 ## signed | Printed Tonight

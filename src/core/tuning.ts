@@ -464,6 +464,130 @@ export const TUNING = {
     noNewTerminalFromChapter: 8,
   },
 
+  /** The vote reads the simulation (src/game/election.ts; author, 2 December 2026: a lasting consequence is a rest
+   *  value or a rule reading a simulated quantity; flags say what scenes show and remember). Each figure below is
+   *  points of a candidate's score in a state, per unit of something the game simulates. */
+  vote: {
+    /** A rival's standing is his party's own standing. Its capacity to act (the party actor's `capacity`: its
+     *  organisation, money and audience) against inauguration day: points per point gained or lost, and the least
+     *  and the most it can give him. Scenes move it with `[cp capacity_rv +4]` (a lasting gain: a charge she handed
+     *  him, a rally she answered badly) or `[cp capacity +4]` (the day's noise, which fades one point a turn). */
+    rivalPerCapacity: 0.375,
+    rivalCapacityMin: -3,
+    rivalCapacityMax: 4.5,
+    /** and how his party regards her: each point its opinion of her fell since inauguration day is points for him
+     *  (a party she provoked campaigns harder); each point it rose takes the same from him. Capped either way. */
+    rivalPerOpinion: 0.15,
+    rivalOpinionCap: 1.5,
+    /** The coalition: the parties that field nobody against her bring their voters in proportion to their seats
+     *  and to their opinion of her. Points per seat and per point of opinion above zero, and the most it can give.
+     *  A promise kept, a pact signed and a post given raise that opinion for good in the scenes; a broken list
+     *  lowers it for good (src/game/benches.ts). */
+    coalitionPerSeatPoint: 0.04,
+    coalitionCap: 3.75,
+    /** On a Capital Party run the Movement's candidate gains by how far the Popular Movement's opinion of her fell
+     *  since inauguration day: points per point, and the most. */
+    movementPerOpinion: 0.25,
+    movementCap: 3,
+    /** The Faith and Family Front's pulpits speak for Solano in the two states where its churches are strong, by
+     *  how far its opinion of her is below zero: points per point, and the most. Nothing when it thinks well of her. */
+    faithPerOpinion: 0.25,
+    faithCap: 1,
+    faithStates: ['tapira', 'mognagna'] as string[],
+    /** Solano's charge of submission. How much closer Kunasai stands to each great power than on inauguration day
+     *  (its diplomatic relation, beyond `foreignTolerance` points): points per point, up to `foreignCap`. A relation
+     *  that fell takes the charge from him, up to `foreignDefianceCap` points. And the sovereignty axis: each point
+     *  of her identity axis below zero is `foreignPerIden` for him, each point above it the same against him. */
+    foreignPowers: ['federation', 'zharan'] as string[],
+    foreignPerRelation: 1,
+    foreignTolerance: 1,
+    foreignCap: 5,
+    foreignDefianceCap: 1.5,
+    foreignPerIden: 0.25,
+    foreignIdenCap: 1.5,
+    /** Where the cartels rule they deliver votes to a government they are content with: in the two river states,
+     *  points per point of the cartels' opinion above zero, times their capacity (as a share of 100). Capped. */
+    machinePerOpinion: 1.2,
+    machineCap: 3,
+    machineStates: ['ibira', 'ibicui'] as string[],
+  },
+
+  /** The campaign is approval, and it fades (author, 2 December 2026): a stop, a forum answer, a statement between
+   *  the rounds are shocks to approval in a state. Approval drifts back one point a turn, so a late stop counts
+   *  for more than an early one. The stops' own figures are tokens in their scenes; these are the engine's. */
+  campaign: {
+    /** between the rounds, "stand on the programme": approval in each of the two closest states */
+    statement: 1.5,
+    /** the forum answer (8.2), in the closest state where the rival addressed is the one to beat: correcting a
+     *  charge the record contradicts, standing on the programme, conceding the point */
+    forum: { correct: 3, programme: 1.5, concede: -1.5 },
+    /** the other lectern: a correction, in the closest state */
+    lectern: 1.5,
+    /** a charge left unanswered at the other lectern: the rival's party gains this much capacity for the day */
+    lecternUnanswered: 2,
+    /** the final address that asks for the vote: approval in every state */
+    address: 1.5,
+  },
+
+  /** Graft and scandal (src/game/integrity.ts; author, 2 December 2026: corruption needs a simulated home). */
+  integrity: {
+    /** graft moves toward its rest value by this much a turn (a deed done counts at once) */
+    drift: 0.25,
+    /** what the Justice total adds to where graft rests: cut to nothing, nobody prosecutes; inherited, cases wait;
+     *  increased, the courts keep up; expanded, they catch up */
+    justice: { cut: 3, low: 0.5, regular: 0, high: -1 } as Record<string, number>,
+    /** the cartels buy officials: per point of their capacity above inauguration day, and the most; and per point
+     *  of their opinion of the government above zero (an understanding is paid for somewhere) */
+    cartelPerCapacity: 0.1,
+    cartelCapacityCap: 2,
+    cartelPerOpinion: 0.4,
+    /** Lara's own gain (`lara_benefit`, a fact the scenes keep) counts as this many points of graft once seen */
+    benefit: 2,
+    /** a government that runs on favours is seen to: from this much graft, this much of it is in plain sight even
+     *  when no story was printed and no case opened */
+    talkFrom: 4,
+    talk: 0.25,
+    /** what can be seen is multiplied by this when the anti-corruption department exists (it publishes what it
+     *  finds); a public hearing is already all of it */
+    exposureDepartment: 1.5,
+    /** scandal rests at graft x this x how much of it the public can see (0 to 1, src/game/election.ts exposure) */
+    scandalPerGraft: 1.5,
+    /** the day a case that implicates her reaches a public hearing: added to the scandal at once; it fades */
+    hearingShock: 8,
+    /** scandal moves toward its rest value by this much a turn: what was seen is remembered for a long time */
+    scandalDrift: 0.5,
+    /** an exposure (a story printed, a notice made public, an ally charged, a hearing) is a shock to approval in
+     *  every state: points per point of graft seen for the first time that day, and the most one day can take */
+    approvalPerGraft: 1,
+    approvalCap: 8,
+  },
+
+  /** A government that does not operate (author: "not a quiet government, a non-operating government ... lots of
+   *  crises and a recession"). Two rules, both read by order (stability), by the business sector's confidence and,
+   *  through them, by output and approval. */
+  absent: {
+    /** Services not delivered. For each of the three service departments (roads and works, schools, clinics) the
+     *  unpaid share of its upkeep (src/game/upkeep.ts: 0 on the increased total, an eighth on the inherited one,
+     *  1 on a total cut to nothing) holds every state's order this much lower, and the business sector's opinion
+     *  this much lower. */
+    serviceOrder: -2.5,
+    serviceConfidence: -1,
+    /** Files nobody opens. Each arc of the country that the government is neglecting (a crisis meter whose
+     *  `neglect` expression holds: meetings never taken, letters never answered) holds every state's order and the
+     *  business sector's opinion this much lower while it lasts, up to `neglectMax` arcs. Taking the meeting gives
+     *  it back. */
+    neglectOrder: -0.8,
+    neglectConfidence: -0.6,
+    neglectMax: 8,
+  },
+
+  /** An organisation dismantled at the case lists (src/game/record.ts): in the state where it was based, order and
+   *  approval rest this much higher from then on, and approval takes the same again that day. */
+  cartelsFall: { home: { tree: 'ibira', piranhas: 'ibicui' } as Record<string, string>, stability: 4, approval: 3 },
+
+  /** The Capital Party's rural wing leaves it (src/game/term-story.ts): the party's capacity rests this much lower. */
+  wingLeft: -8,
+
   /** scene kinds that must be completed before "End turn" unlocks */
   requiredKinds: ['fixed', 'crisis', 'personal'] as string[],
 } as const;

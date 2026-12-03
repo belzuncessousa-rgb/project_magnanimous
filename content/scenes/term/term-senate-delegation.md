@@ -32,7 +32,7 @@ They come at eleven, by appointment, and nobody sits until you do.
 
 ## answer
 
-1. **"I will not resign. Tell them to bring a case if they have one."** `[flag: delegation_answer = refused]` `[flag: path_harden += 1]` `[flag: popularity.nf += 1]` `[flag: popularity.cp += 1]` `[pm opinion -1]` `→ stays`
+1. **"I will not resign. Tell them to bring a case if they have one."** `[flag: delegation_answer = refused]` `[flag: path_harden += 1]` `[nf capacity_rv +4]` `[cp capacity_rv +4]` `[pm opinion -1]` `→ stays`
    ↳ > **Caio Mertens:** "I'll tell them in those words. They have no case. They have a calendar."
 2. **"Give me a programme they can sign, and I'll sign it with them."** `[cost: 2 IPI, 6 FC]` `[flag: delegation_answer = programme]` `[opp opinion +2]` `[pm opinion +1]` `→ stays`
    ↳ > **Caio Mertens:** "Three pages, their words, your signature. 6.0 for the districts that asked loudest. I can sell that."

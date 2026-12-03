@@ -94,13 +94,13 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 
 > `[if: flag.bench_debt.cp]` **Vando Trembolo:** "My bench voted your budget and is owed for it. I am not collecting today. I am reminding you."
 
-1. **"Retention goes in the government's text. Tell your bench."** `[flag: rival.lucas.charge = none]` `[flag: popularity.cp -= 1]` `[cp opinion +1]`
+1. **"Retention goes in the government's text. Tell your bench."** `[flag: rival.lucas.charge = none]` `[cp capacity_rv -4]` `[cp opinion +1]`
    ↳ > **Lucas Belzens:** "Then we have less to argue about than I expected. I will say so, in public."
-2. **"The Treasury cannot give up those receipts."** `[flag: rival.lucas.charge = taxes]` `[flag: popularity.cp += 1]` `[+1 STRUCT]`
+2. **"The Treasury cannot give up those receipts."** `[flag: rival.lucas.charge = taxes]` `[cp capacity_rv +4]` `[+1 STRUCT]`
    ↳ > **Lucas Belzens:** "Then Ibicuí's taxes stay in the capital. I will say that too, in public."
-3. **"I won't redraw the Senate for Ibicuí."** `[flag: rival.lucas.charge = seats]` `[flag: popularity.cp += 1]`
+3. **"I won't redraw the Senate for Ibicuí."** `[flag: rival.lucas.charge = seats]` `[cp capacity_rv +4]`
    ↳ > **Lucas Belzens:** "A president from Ibicuí who leaves it a fifth of the Senate. People at home will ask me about that."
-4. **"If the seats stay as they are, the presidential count may have to change."** `[flag: rival.lucas.charge = count]` `[flag: popularity.cp += 1]`
+4. **"If the seats stay as they are, the presidential count may have to change."** `[flag: rival.lucas.charge = count]` `[cp capacity_rv +4]`
    ↳ > **Lucas Belzens:** "Then you have heard my answer before you asked. I will repeat it wherever I am invited to speak."
    ↳ > **Vando Trembolo:** "Mine was different."
 

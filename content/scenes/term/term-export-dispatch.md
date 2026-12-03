@@ -17,7 +17,7 @@ portraits: [marne]
 
 > `[if: flag.rail_export_order == 'reserved' && !flag.rail_export_port_clearance]` **Tobias Marne:** "The buyer will release the morning slots if we reduce its order to one shared departure. We can also keep the signed schedule."
 
-1. **"Keep the reserved export schedule."** `[show if: flag.rail_export_order == 'reserved' && !flag.rail_export_port_clearance]` `[flag: rail_export_review = retained]`
+1. **"Keep the reserved export schedule."** `[show if: flag.rail_export_order == 'reserved' && !flag.rail_export_port_clearance]` `[flag: rail_export_review = retained]` `[zharan relation +1]`
    ↳ The operator renews the morning reservations. The cooperatives can still use the afternoon run under the posted terms.
 2. **"Accept one shared departure and restore the morning bookings."** `[show if: flag.rail_export_order == 'reserved' && !flag.rail_export_port_clearance]` `[flag: rail_export_review = released]`
    ↳ The buyer countersigns the smaller order. The yard restores the cooperative times for the next loading day.

@@ -111,10 +111,10 @@ Solano does not answer him. He turns his glass a quarter turn and waits for you.
 2. **"On sovereignty we want the same thing. Where we do, we work together."** `[flag: nf_channel = open]` `[flag: nf_course += 1]` `[nf opinion +1]` `[livia loyalty -1]` `[+1 IDEN]` `[if: flag.pryce_tone == 1 || flag.fund_tone == 1 || flag.fund_conditions || flag.zharan_financing]` `[flag: rival.solano.charge = sovereignty]`
    ↳ > **Edvar Solano:** "Then the next paper a foreign bank puts in front of you, I would like to hear of it before the Clarion does."
    ↳ > **Henrick Daur:** "Your Chief of Staff will not like this meeting."
-3. **"I'll be plain. I will oppose the Front in every state, this one included."** `[flag: nf_channel = refused]` `[flag: popularity.nf += 1]` `[flag: rival.solano.charge = refused]` `[nf opinion -1]` `[approval +1 @ ibicui]`
+3. **"I'll be plain. I will oppose the Front in every state, this one included."** `[flag: nf_channel = refused]` `[nf capacity_rv +4]` `[flag: rival.solano.charge = refused]` `[nf opinion -1]` `[approval +1 @ ibicui]`
    ↳ > **Edvar Solano:** "Thank you. I campaign better against someone who says it to my face."
    ↳ Daur is already standing.
-4. **"I'll answer the Clarion's charge myself, in public, today. Then I'll oppose you in every state."** `[show if: compass.IDEN <= -3]` `[flag: nf_channel = refused]` `[flag: nf_public_rebuttal = true]` `[flag: popularity.nf += 1]` `[flag: rival.solano.charge = refused]` `[nf opinion -1]` `[approval +1 @ ibicui]` `[-1 IDEN]`
+4. **"I'll answer the Clarion's charge myself, in public, today. Then I'll oppose you in every state."** `[show if: compass.IDEN <= -3]` `[flag: nf_channel = refused]` `[flag: nf_public_rebuttal = true]` `[nf capacity_rv +4]` `[flag: rival.solano.charge = refused]` `[nf opinion -1]` `[approval +1 @ ibicui]` `[-1 IDEN]`
    ↳ > **Edvar Solano:** "The square is yours. It is a public square. I will listen from the back."
    ↳ You say it on the steps of the university an hour later. The Clarion prints every word and adds its own.
 

@@ -641,7 +641,8 @@ describe('first term', () => {
     expect(state.flags.mognagna_route).toBe(route);
     expect(state.resources.FC).toBe(cash);
     scene(game, 'term-campaign-mognagna', effective ? /give them the state dispatch contact/i : /hear their questions/i);
-    expect(state.flags['campaign.mognagna']).toBe(effective ? 2 : 1);
+    // a stop is a shock to approval in its state: 1.5 for each old campaign point
+    expect(state.regions.mognagna!.approval).toBeCloseTo(Game.newGame(content).state.regions.mognagna!.approval + (effective ? 3 : 1.5));
   });
 
   it('applies retained state receipts to the federal forecast and to collection', () => {
@@ -875,7 +876,7 @@ describe('first term', () => {
       region.compass = { ...state.compass };
       state.flags['baseline.col.' + id] = region.col - 10;
       state.flags['baseline.approval.' + id] = 0;
-      state.flags['campaign.' + id] = 100;
+      region.approval = 100;
     }
     resolveElection(state);
     expect(state.flags['election.total.lara']).toBe(2);

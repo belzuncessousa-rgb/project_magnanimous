@@ -831,7 +831,7 @@ describe('3.2 to 3.3 The man who nearly won', () => {
     expect(flagsOf(cold).solano_ten_minutes).toBe('cold');
     expect(flagsOf(cold)['bond.solano']).toBeUndefined();
     expect(asked.state.compass).toEqual(cold.state.compass);
-    expect(flagsOf(asked)['popularity.nf']).toBe(flagsOf(cold)['popularity.nf']);
+    expect(asked.state.actors.nf!.base.capacity).toBe(cold.state.actors.nf!.base.capacity);
   });
 
   it('Solano reads her foreign record back to her', () => {
@@ -852,7 +852,7 @@ describe('3.2 to 3.3 The man who nearly won', () => {
     expect(f.nf_channel).toBe('tekoku');
     expect(f.nf_course).toBe(1);
     expect(f['rival.solano.charge']).toBe('tekoku');
-    expect(f['popularity.nf']).toBeUndefined();
+    expect(tekoku.state.actors.nf!.base.capacity).toBe(50);
     expect(tekoku.state.compass).toEqual(none.state.compass);
     expect(f.nf_meeting_missed).toBeUndefined();
   });
@@ -880,7 +880,8 @@ describe('3.2 to 3.3 The man who nearly won', () => {
     const refused = answerOf(/i will oppose the front in every state/i).game;
     const f = flagsOf(refused);
     expect(f.nf_channel).toBe('refused');
-    expect(f['popularity.nf']).toBe(1);
+    // the Front's capacity rests four points higher: his standing at the ballot (election.ts partyStanding)
+    expect(refused.state.actors.nf!.base.capacity).toBe(54);
     expect(f['rival.solano.charge']).toBe('refused');
     expect(f.nf_public_rebuttal).toBeUndefined();
     expect(f.nf_course).toBeUndefined();
@@ -906,7 +907,7 @@ describe('3.2 to 3.3 The man who nearly won', () => {
     const f = flagsOf(rebuttal.game);
     expect(f.nf_public_rebuttal).toBe(true);
     expect(f.nf_channel).toBe('refused');
-    expect(f['popularity.nf']).toBe(1);
+    expect(rebuttal.game.state.actors.nf!.base.capacity).toBe(54);
     expect(picksOf(rebuttal, 'party-nf-solano')).toMatch(/clarion's charge/i);
     const refused = answerOf(/i will oppose the front in every state/i, { setup: identity(-3) });
     expect(rebuttal.game.state.compass.IDEN).toBe(refused.game.state.compass.IDEN - 1);

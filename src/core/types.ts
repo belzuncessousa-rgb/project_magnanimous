@@ -48,6 +48,9 @@ export interface Country {
   /** context neighbours: newspaper/map only, excluded from EPI */
   context: boolean;
   base: { relation: number; aggressiveness: number };
+  /** the relation on inauguration day: the vote and the Front's meter read how far Kunasai has moved toward or away
+   *  from a power since then (absent in older saves: the relation as loaded) */
+  relationStart?: number;
   compass?: Compass;
   relevance?: Compass;
   diploSensitivity?: number;
@@ -75,6 +78,10 @@ export interface Actor {
   /** alignment penalty at game start (votes compare against it) */
   alignStart?: number;
   base: { loyalty: number; capacity: number };
+  /** opinion of the President and capacity to act on inauguration day: the vote reads how far a party's standing
+   *  has moved since (absent in older saves: the values as loaded) */
+  opinionStart?: number;
+  capacityStart?: number;
   aliases: string[];
 }
 
@@ -129,6 +136,17 @@ export interface GameState {
     /** what the universities and laboratories have added to what the country knows how to make, in points: each
      *  point raises every state's output potential by 1% (TUNING.nationStats.technologyOutput) */
     technology?: number;
+    /** graft: how much of the government's business is done by favour (src/game/integrity.ts). 0 on inauguration
+     *  day; it drifts toward a rest value (deeds tolerated, the Justice total, the cartels' strength) */
+    graft?: number;
+    /** scandal: what the public currently holds against the government over it. It rests at what can be seen of
+     *  the graft; a hearing that implicates the President is a shock on top, which fades */
+    scandal?: number;
+    /** bookkeeping of src/game/integrity.ts: the deeds already counted in `graft`, the most exposure the public has
+     *  seen so far, and whether the shock of a public hearing was taken */
+    graftDeeds?: number;
+    exposureSeen?: number;
+    hearingSeen?: boolean;
     costPerCapita: number;
     /** legacy (pre-billions saves) */
     fcBracket?: number;

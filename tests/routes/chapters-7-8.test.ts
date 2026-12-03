@@ -9,7 +9,7 @@ import { Game } from '../../src/game/game';
 import { evaluateCrises, type CrisisDef } from '../../src/core/crisis';
 import { resolveVote } from '../../src/game/politics';
 import { countElection } from '../../src/game/term';
-import { coalitionEntries } from '../../src/game/election';
+import { coalitionSupport } from '../../src/game/election';
 import { RECORD_TUNING, caseSource, faithAllied, foreignStance, mondrathTension, partnershipStage, prepareRecordTurn, resolveCaseLists, sphereRecord, vanguardRecord } from '../../src/game/record';
 import { createState } from '../../src/core/world';
 import type { GameState } from '../../src/core/types';
@@ -678,7 +678,9 @@ describe('8.2 the forum, the address, the other lectern', () => {
     expect(f['address.abroad']).toBe(true);
     expect(f['address.economy']).toBe(true);
     expect(f.address_asked).toBe(true);
-    for (const region of Object.keys(game.state.regions)) expect(f['campaign.' + region]).toBe(1);
+    // asking for the vote is approval in every state, for the day (TUNING.campaign.address)
+    const plain = fixture(8, 2, { candidate: 'pm', campaign_active: true, debt_bonds: true });
+    for (const region of Object.keys(game.state.regions)) expect(game.state.regions[region]!.approval).toBeCloseTo(plain.state.regions[region]!.approval + 1.5);
     expect(f.address_neighbours).toBeUndefined();
     expect(f['record.foreign']).toBeUndefined();
     // brief: nothing to ask on, nothing moves
@@ -708,13 +710,16 @@ describe('8.2 the forum, the address, the other lectern', () => {
     expect(good.heard).toHaveLength(1);
     expect(good.game.state.flags.lectern_wrong).toBe(true);
     expect(good.game.state.flags.lectern_answer).toBe('correct');
-    expect(Object.keys(good.game.state.flags).filter(key => /^campaign\.[a-z]+$/.test(key))).toHaveLength(1);
+    // the correction is heard in one state: approval there, for the day
+    const fresh82 = fixture(8, 2, { candidate: 'pm', campaign_active: true });
+    expect(Object.keys(good.game.state.regions).filter(id => good.game.state.regions[id]!.approval > fresh82.state.regions[id]!.approval + 1)).toHaveLength(1);
     const bad = lectern({ 'address.economy': true }, [/he has the fact wrong/i, /let it stand/i], g => { for (const r of Object.values(g.state.regions)) g.state.flags['baseline.output.' + r.id] = r.output * 2; });
     expect(bad.heard).toHaveLength(1);
     expect(bad.game.state.flags.lectern_wrong).toBeUndefined();
     expect(bad.game.state.flags.lectern_answer).toBe('unanswered');
     const rival = bad.game.state.flags['record.main_rival'] === 'lucas' ? 'cp' : 'nf';
-    expect(bad.game.state.flags['popularity.' + rival]).toBe(0.5);
+    // a charge left standing is his party's for the day: its capacity takes a shock (it fades), its rest value does not move
+    expect(bad.game.state.actors[rival]!.capacity).toBe(bad.game.state.actors[rival]!.base.capacity + 2);
     // the default restates, and moves nothing
     const plain = lectern({ 'address.services': true }, []);
     expect(plain.game.state.flags.lectern_answer).toBe('restated');
@@ -941,9 +946,12 @@ describe('8.1 the nomination after review round 2', () => {
     // T31 / B70: filing for the Capital Party makes the Movement's bench an opposition bench and marks the compass
     expect(good.game.state.actors.pm!.loyalty).toBe(good.before.pm - 3);
     expect(good.game.state.compass.ECON).toBe(good.before.econ - 1);
-    // the OPP's hostility has the consequence it already had: below 2 it is no coalition entry at the ballot
+    // the OPP's hostility has its consequence at the ballot: the coalition term reads its opinion of her, and a
+    // party that thinks ill of her brings nothing
     const turned = run({}, 3);
-    expect(coalitionEntries(turned.game.state).opp_opinion).toBe(false);
+    expect(turned.game.state.actors.opp!.loyalty).toBeLessThan(0);
+    expect(coalitionSupport(turned.game.state).opp).toBe(0);
+    expect(coalitionSupport(good.game.state).opp).toBeGreaterThan(0);
   });
 
   it('D3: no scene offers a withdrawal after filing', () => {
@@ -1052,7 +1060,8 @@ describe('review round 2: endings, faith and the two squares', () => {
     const parish = fixture(8, 2, { candidate: 'pm', campaign_active: true, holy_visit: 'state' }, loyal('communion', 2));
     const stop = play(parish, 'term-campaign-mognagna', [/thank the parish kitchens/i], /Parish vicar/);
     expect(stop.chosen.join()).toMatch(/parish kitchens/i);
-    expect(parish.state.flags).toMatchObject({ communion_stood: true, 'campaign.mognagna': 3 });
+    expect(parish.state.flags).toMatchObject({ communion_stood: true });
+    expect(parish.state.regions.mognagna!.approval).toBeCloseTo(fixture(8, 2, { candidate: 'pm', campaign_active: true, holy_visit: 'state' }, loyal('communion', 2)).state.regions.mognagna!.approval + 4.5);
     const none = fixture(8, 2, { candidate: 'pm', campaign_active: true }, loyal('communion', 2));
     expect(play(none, 'term-campaign-mognagna', [/thank the parish kitchens/i]).chosen.join()).not.toMatch(/parish kitchens/i);
   });

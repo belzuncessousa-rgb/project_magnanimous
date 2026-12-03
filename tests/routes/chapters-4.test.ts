@@ -145,7 +145,7 @@ describe('4.1 The bench round and the drafting table', () => {
     expect(r.heard).toMatch(/Vando Trembolo: My bench voted your budget and is owed/);
     expect(r.heard).toMatch(/Caio Mertens: He is already owed/);
     expect(f['rival.lucas.charge']).toBe('taxes');
-    expect(f['popularity.cp']).toBe(1);
+    expect(game.state.actors.cp!.base.capacity).toBe(54);
     expect(f.reform_position).toBe(2);
     expect(game.state.compass.STRUCT).toBe(struct + 1);
   });
@@ -154,7 +154,7 @@ describe('4.1 The bench round and the drafting table', () => {
     const game = startOf('4.1');
     play(game, 'p2-reform-push', [/bring in the capital party/i, /retention goes in/i, /let's talk about what/i]);
     expect(flagsOf(game)['rival.lucas.charge']).toBe('none');
-    expect(flagsOf(game)['popularity.cp']).toBe(-1);
+    expect(game.state.actors.cp!.base.capacity).toBe(46);
   });
 
   it('each clause area marks her once, however often the clause is refiled', () => {

@@ -1006,7 +1006,7 @@ describe('The Capital Party at mid-term (party-capital-chairs)', () => {
     expect(split).toEqual(['wing:1', 'ask:3']);
     expect(wing.state.flags.cp_agriculture_response).toBe('full_bench');
     expect(wing.state.flags['rival.lucas.charge']).toBe('arrears');
-    expect(wing.state.flags['popularity.cp']).toBe(1);
+    expect(wing.state.actors.cp!.base.capacity).toBe(54);
     // putting him off leaves what the table at 4.1 wrote
     const later = at(5, 3, { flags: { 'rival.lucas.charge': 'seats' } });
     play(later, 'party-capital-chairs');

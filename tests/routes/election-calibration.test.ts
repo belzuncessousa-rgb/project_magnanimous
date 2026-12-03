@@ -161,12 +161,10 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       ['laraOffset', Array.from({ length: 41 }, (_, i) => -20 + i)],
       ['col', [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.4]],
       ['align', [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2]],
-      ['coalition', [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3]],
-      ['coalitionMax', [2, 3, 4, 5, 6, 8]],
+      ['coalitionPerSeatPoint', [0.02, 0.03, 0.04, 0.05, 0.06]],
+      ['coalitionCap', [2.5, 3.75, 5]],
       ['colCap', [6, 8, 10, 12, 16, 20]],
       ['approval', [0, 0.2, 0.4, 0.8]],
-      ['scandalPublic', [4, 6, 8, 10, 12, 16, 20]],
-      ['scandalPerCorruption', [0.5, 1, 1.5, 2, 3]],
       ['cv', [-14, -12, -10, -9, -8, -7, -6, -5, -4, -3]],
       ['cvBlend', [0, 0.15, 0.3, 0.45, 0.6]],
       ['cp', [-14, -12, -10, -9, -8, -7, -6, -5, -4, -3, -2, 0]],
@@ -177,7 +175,8 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       // the author's rule: a shrinking economy helps Lucas, so this never goes to 0
       ['tiltEconomy', [0.6, 1.2, 2, 3]],
       ['tiltSocial', [0, 0.75, 1.5, 2.5, 4]],
-      ['tiltForeign', [0, 0.25, 0.5, 0.75, 1, 1.5]],
+      ['foreignPerRelation', [0.5, 0.8, 1, 1.2, 1.5]],
+      ['rivalPerOpinion', [0, 0.1, 0.15, 0.25]],
       ['economy', [0, 0.15, 0.3, 0.5, 0.8, 1.2]],
       ['economyCap', [3, 5, 8, 12]],
       ['economyReference', [0, 3, 6, 9, 12, 15]],
@@ -189,7 +188,7 @@ describe('Election calibration search (run with CALIBRATE=1)', () => {
       for (const [k, values] of knobs)
         for (const v of values) { const c = set(t, k, v); const l = loss(c); if (l < best - 1e-9) { best = l; t = c; } }
     const r = rates(t);
-    console.log('BEST', JSON.stringify({ lucasOffset: t.lucasOffset, solanoOffset: t.solanoOffset, tiltEconomy: t.tiltEconomy, tiltSocial: t.tiltSocial, tiltForeign: t.tiltForeign, tiltCap: t.tiltCap, economy: t.economy, economyCap: t.economyCap, economyReference: t.economyReference, laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalition: t.coalition, coalitionMax: t.coalitionMax, scandalPublic: t.scandalPublic, scandalPerCorruption: t.scandalPerCorruption, cv: t.candidacy.cv, cp: t.candidacy.cp, cvBlend: t.cvBlend, cvReliefCol: t.cvReliefCol, cvReliefCap: t.cvReliefCap }), 'loss', best.toFixed(4));
+    console.log('BEST', JSON.stringify({ lucasOffset: t.lucasOffset, solanoOffset: t.solanoOffset, tiltEconomy: t.tiltEconomy, tiltSocial: t.tiltSocial, foreignPerRelation: t.foreignPerRelation, rivalPerOpinion: t.rivalPerOpinion, tiltCap: t.tiltCap, economy: t.economy, economyCap: t.economyCap, economyReference: t.economyReference, laraOffset: t.laraOffset, col: t.col, colCap: t.colCap, approval: t.approval, align: t.align, coalitionPerSeatPoint: t.coalitionPerSeatPoint, coalitionCap: t.coalitionCap, cv: t.candidacy.cv, cp: t.candidacy.cp, cvBlend: t.cvBlend, cvReliefCol: t.cvReliefCol, cvReliefCap: t.cvReliefCap }), 'loss', best.toFixed(4));
     for (const [k, o] of Object.entries(r)) console.log(`RATE ${k} ${o.wins}/${o.n} = ${Math.round(100 * o.wins / o.n)}% (target ${Math.round(100 * (targets[k] ?? 0))}%) share ${(100 * o.min).toFixed(0)}–${(100 * o.max).toFixed(0)}% losses lucas/solano ${o.lucas}/${o.solano}`);
     expect(best).toBeGreaterThanOrEqual(0);
   }, 900000);

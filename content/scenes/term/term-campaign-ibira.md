@@ -50,15 +50,15 @@ The meeting has waited for the boat from the far bank. The last passengers put t
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.ibira`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.ibira`, for the epilogue). The player learns which from the room's reply. No figures.
 
-1. **"Talk about the work people can already use."** `[show if: flag.project.1 == 'operating' || flag.project.5 == 'operating']` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 5]`
+1. **"Talk about the work people can already use."** `[show if: flag.project.1 == 'operating' || flag.project.5 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ ibira]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
-2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.ibira += 2]` `[flag: campaign.honest.ibira = true]`
+2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ ibira]` `[flag: campaign.honest.ibira = true]` `[if: flag.record.col.ibira == 'fell']` `[approval +3 @ ibira]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
-3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[flag: campaign.ibira += 1]`
+3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ ibira]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
-4. **"Accept the help to fill the hall."** `[show if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 2]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: cartel_hall = true]`
+4. **"Accept the help to fill the hall."** `[show if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` `[flag: campaign_count += 1]` `[approval +3 @ ibira]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: cartel_hall = true]`
    ↳ By evening there is no room to stand. Nobody in the hall asks a question.
-5. **"Promise what is coming next."** `[show if: flag.record.col.ibira == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibira += 2]`
+5. **"Promise what is coming next."** `[show if: flag.record.col.ibira == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ ibira]`
    ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
-6. **"Promise what is coming next."** `[show if: flag.record.col.ibira != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.ibira -= 2]` `[flag: campaign.boast.ibira = true]`
+6. **"Promise what is coming next."** `[show if: flag.record.col.ibira != 'rose']` `[flag: campaign_count += 1]` `[approval -3 @ ibira]` `[flag: campaign.boast.ibira = true]`
    ↳ > **Resident:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"

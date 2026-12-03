@@ -134,6 +134,7 @@ export function relationRV(state: GameState, c: Country): number {
 export function calibrateCountry(state: GameState, c: Country): void {
   c.base.relation = c.relation - relationFormula(c) + diploTerm(state, c);
   c.base.aggressiveness = c.aggressiveness + deterrence(state, c);
+  c.relationStart = c.relation;
 }
 
 export function updateCountry(state: GameState, c: Country): void {
@@ -173,6 +174,8 @@ export function calibrateActor(state: GameState, a: Actor): void {
   a.base.loyalty = a.loyalty + compassPenalty(state, a);
   a.alignStart = actorPenalty(state, a);
   a.base.capacity = a.capacity;
+  a.opinionStart = a.loyalty;
+  a.capacityStart = a.capacity;
 }
 
 export function updateActor(state: GameState, a: Actor): void {

@@ -58,13 +58,13 @@ An evening shift comes in together and stands by the back wall. One woman has br
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.tapira`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.tapira`, for the epilogue). The player learns which from the room's reply. No figures.
 
-1. **"Talk about the work people can already use."** `[show if: flag.project.4 == 'operating']` `[flag: campaign_count += 1]` `[flag: campaign.tapira += 5]`
+1. **"Talk about the work people can already use."** `[show if: flag.project.4 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ tapira]`
    ↳ > **Lara:** "The opening notice lists the stops in service and the office that handles access complaints. I'll leave a copy with the hall."
-2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[flag: campaign.tapira += 2]` `[flag: campaign.honest.tapira = true]`
+2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ tapira]` `[flag: campaign.honest.tapira = true]` `[if: flag.record.col.tapira == 'fell']` `[approval +3 @ tapira]`
    ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
-3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[flag: campaign.tapira += 1]`
+3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ tapira]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
-4. **"Promise what is coming next."** `[show if: flag.record.col.tapira == 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.tapira += 2]`
+4. **"Promise what is coming next."** `[show if: flag.record.col.tapira == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ tapira]`
    ↳ > **Producer:** "Some of what you promised last time arrived. We will hold you to the rest."
-5. **"Promise what is coming next."** `[show if: flag.record.col.tapira != 'rose']` `[flag: campaign_count += 1]` `[flag: campaign.tapira -= 2]` `[flag: campaign.boast.tapira = true]`
+5. **"Promise what is coming next."** `[show if: flag.record.col.tapira != 'rose']` `[flag: campaign_count += 1]` `[approval -3 @ tapira]` `[flag: campaign.boast.tapira = true]`
    ↳ > **Producer:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"

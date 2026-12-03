@@ -386,7 +386,7 @@ describe('The Senate\'s delegation', () => {
     expect(typeof f.legitimacy_warned_turn).toBe('number');
     expect(f.delegation_answer).toBe('refused');
     expect(f.term_ending).toBeUndefined();
-    expect(f['popularity.nf']).toBe(1);
+    expect(trace.game.state.actors.nf!.base.capacity).toBeGreaterThanOrEqual(54);
     expect(trace.game.state.chapter).toBe(7);
   });
 
@@ -797,7 +797,8 @@ describe('6.2: the ratings review, Baal and Kaval', () => {
     const game = gameAt(6, 2, asked);
     curriculum(game);
     expect(game.state.flags.faith_concession).toBe('curriculum');
-    expect(game.state.flags['campaign.tapira']).toBe(2);
+    // the tour is a standing arrangement: approval in Tapira rests two points higher
+    expect(game.state.regions.tapira!.base.approval).toBeCloseTo(gameAt(6, 2, asked).state.regions.tapira!.base.approval + 2);
     // the gate is widened: the sitting opens for the curriculum alone, with no room for a programme (after the green
     // case, whose meeting it belongs to)
     game.state.completedScenes.push('term-final-allocation');

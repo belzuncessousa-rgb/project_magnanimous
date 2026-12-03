@@ -8,8 +8,10 @@ import { content } from './harness';
 import { Game } from '../../src/game/game';
 import { crisisPressure } from '../../src/core/crisis';
 import { test as holds } from '../../src/core/query';
-import { SECURITY_TUNING, securityTurn, survivalCounter } from '../../src/game/security';
+import { survivalCounter } from '../../src/game/security';
 import { exposureSources } from '../../src/game/election';
+import { graft, integrityTurn } from '../../src/game/integrity';
+import { TUNING } from '../../src/core/tuning';
 
 const crisis = (id: string) => content.crises.find(c => c.id === id)!;
 function gameAt(chapter: number, turn: number, flags: Record<string, string | number | boolean> = {}): Game {
@@ -65,22 +67,28 @@ describe('Cutting the security ministries', () => {
     expect(survivalCounter(gameAt(5, 1, { 'initiative.domestic_monitoring': true, 'budget.intelligence': 'cut' }).state)).toBe(base - 1);
   });
 
-  it('a cut Justice lets the government\'s corruption grow while the cut lasts, and it is seen after a year of it', () => {
-    const every = SECURITY_TUNING.justice.corruptionEvery;
-    const game = gameAt(3, 1, { 'budget.justice': 'cut' });
-    for (let i = 0; i < every - 1; i++) securityTurn(game.state);
+  it('a cut Justice lets graft grow while the cut lasts, part of it is seen, and restoring the ministry lets it fall', () => {
+    const I = TUNING.integrity;
+    const game = gameAt(3, 1, { 'budget.justice': 'cut', first_budget_signed: true });
+    integrityTurn(game.state);
+    // it drifts: a quarter of a point a turn toward where a Justice total cut to nothing leaves it
+    expect(graft(game.state)).toBeCloseTo(I.drift);
+    expect(exposureSources(game.state).talk).toBe(0);
+    for (let i = 0; i < 40; i++) integrityTurn(game.state);
+    expect(graft(game.state)).toBeCloseTo(I.justice.cut!);
+    // no deed was recorded: the scenes' own count is untouched
     expect(game.state.flags.corruption ?? 0).toBe(0);
-    expect(exposureSources(game.state).justice_unfunded).toBe(0);
-    securityTurn(game.state);
-    expect(game.state.flags.corruption).toBe(1);
-    expect(exposureSources(game.state).justice_unfunded).toBe(0.25);
-    // restored: the growth stops
-    game.state.flags['budget.justice'] = 'low';
-    for (let i = 0; i < 2 * every; i++) securityTurn(game.state);
-    expect(game.state.flags.corruption).toBe(1);
-    // a budget never touched does nothing
+    // one tolerated deed on top of it and it is in plain sight without any case
+    game.state.flags.corruption = 1;
+    expect(graft(game.state)).toBeGreaterThanOrEqual(I.talkFrom);
+    expect(exposureSources(game.state).talk).toBe(I.talk);
+    // restored: it falls back to the deed
+    game.state.flags['budget.justice'] = 'regular';
+    for (let i = 0; i < 40; i++) integrityTurn(game.state);
+    expect(graft(game.state)).toBeCloseTo(1);
+    // a budget never touched does nothing before the first signature
     const untouched = gameAt(3, 1);
-    for (let i = 0; i < 3 * every; i++) securityTurn(untouched.state);
-    expect(untouched.state.flags.corruption ?? 0).toBe(0);
+    for (let i = 0; i < 12; i++) integrityTurn(untouched.state);
+    expect(graft(untouched.state)).toBe(0);
   });
 });
