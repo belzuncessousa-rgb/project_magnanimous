@@ -12,7 +12,13 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ## opening
 
-> **Owin Dara:** "The clinics need people on the rota. A payment can reach a household sooner. Which should my office start with?"
+There are two slips clipped to the district returns. One is a clinic rota with the names of the nurses pencilled into the margins. The other is a receipt with a thumbprint in the space for a signature.
+
+> `[if: flag.initiative.public_health]` **Owin Dara:** "The clinic sent the names of the people who've taken the extra sessions. I can tell you who's on duty on Thursday. The payment office still has families on its waiting list."
+
+> `[if: flag.initiative.transfers && !flag.initiative.public_health]` **Owin Dara:** "The receipt is from a woman who collected her first payment last Friday. She can get to the clinic now. If she goes on Thursday she'll still find the door shut."
+
+> `[if: !flag.initiative.transfers && !flag.initiative.public_health]` **Owin Dara:** "The district wants to know whether it can offer the extra sessions or put another group of families on the payment roll. Both requests are still open."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
@@ -26,7 +32,11 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Who pays, second and last time (Claude, skeleton). The same choice as at the first sitting, offered once in the late mandate; the form in force is the first option. Must convey: this is the last chance to change it this term, and changing back returns what was lost at once (engine: applyServiceForms). Compass as at the first sitting, by the step taken from the form in force. Tone: brief; the minister has seen a year of the current arrangement.
 
-> **Owin Dara:** "Before the instructions. This is the last time this term we can change who pays."
+> **Owin Dara:** "Before I send these back, the clinics need the notice that goes on the door. This is our last chance this term to change who pays."
+
+> `[if: flag.control.health == 'mixed']` **Owin Dara:** "The charge is small enough that most patients find it. The nurse at Sugar Bay tells me she can tell when the payments are due by how many people come in the next morning."
+
+> `[if: flag.control.health == 'private']` **Owin Dara:** "A woman sent me a receipt because she thought the ministry would pay her back. Her insurer covered the appointment. The receipt was for a second visit her policy didn't cover. I had to send it back to her."
 
 1. **"Leave it as it is."** `[flag: who_pays_asked_late.health = true]` `→ instructions`
    ↳ > **Owin Dara:** "Then the arrangement stays."

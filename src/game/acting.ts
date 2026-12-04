@@ -34,10 +34,10 @@ export const OFFICES: Office[] = [
   { flags: ['voss_resigned'], id: 'voss', speakers: ['Aldric Voss', 'Voss'], acting: 'Acting Defense Minister' },
   { flags: ['salgado_resigned'], id: 'salgado', speakers: ['Renata Salgado', 'Salgado'], acting: 'Acting Justice Minister' },
   { flags: ['kaval_resigned'], id: 'kaval', speakers: ['Helena Kaval', 'Kaval'], acting: 'Acting Education Minister' },
-  // the OPP's doctor (slot `nominee_opp_health`, a placeholder) takes Health when Lara accepted the name at 6.2
+  // the OPP's doctor (slot `nominee_opp_health`) takes Health when Lara accepted the name at 6.2
   // (`party-coalition-calendar`, the departure face)
   { flags: ['dara_resigned'], id: 'dara', speakers: ['Owin Dara', 'Dara'], acting: 'Acting Health Minister',
-    successor: { flag: 'nominee.opp_health', value: 'accepted', name: "The OPP's doctor" } },
+    successor: { flag: 'nominee.opp_health', value: 'accepted', name: 'Dr. Ivo Valim' } },
 ];
 
 /** The offices held by an acting minister in this scene, given the state at the moment it starts. */

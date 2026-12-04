@@ -21,12 +21,15 @@ Owin Dara meets you at the entrance. He worked here as a doctor for twenty years
 
 > **Owin Dara:** "Thank you for coming, Madam President. This is one of the better hospitals in the region. I thought you should see it before we talk about the others."
 
-A young woman holding a sleeping baby recognises you. She stays seated so as not to wake the child.
+A young woman holding a sleeping boy raises two fingers to Dara. Her ticket is folded between them.
 
-> **Owin Dara:** "She probably took the first bus this morning. Most people here are on the transfer programme. The payments are funded until April."
+> **Woman:** "Doctor Dara. You used to see my mother on Thursdays. She'll be cross she missed you."
 
-1. **Stop and talk to her**
-   ↳ She tells you about her baby's fever and the long wait. She doesn't ask you for anything. Dara waits until you have finished.
+He asks after her mother. The woman says she's well enough to collect the older children from school today, which is lucky because the bus back leaves at three.
+
+1. **Stop and talk to her** `[flag: sugar_bay_bus = true]`
+   ↳ You take the empty chair beside her. Her son has had a fever since yesterday. While you talk he wakes and works a finger under the hinge of her purse. She moves the return fare into her blouse pocket without looking down.
+   ↳ > **Woman:** "Last time they called us at ten past three. My mother says to ask them for a morning appointment. I do ask. The girl at the desk only has the one book."
 2. **Ask Dara what people here usually ask about**
    ↳ > **Owin Dara:** "Whether the transfers will continue after April. Then about the waiting times."
 3. **Keep walking with Dara**
@@ -34,13 +37,13 @@ A young woman holding a sleeping baby recognises you. She stays seated so as not
 
 ## office
 
-Dara's old office is at the end of the wing, with a window onto the bay. He offers you a chair and stays standing.
+On the way to Dara's old office you pass a sign for children's outpatients. An arrow in blue pen points back the way you came. Through the courtyard windows you can see the old department with boards over two windows. The children are being seen in another wing while the director waits for money to repair this one.
 
-> **Owin Dara:** "Here is the overview. In the budget, my ministry can fund two kinds of programme."
+In the office Dara unrolls a map against the glass of the window. You hold one corner for him. He runs a finger inland along the bus route.
 
-> **Owin Dara:** "The first is a proper public health system: new hospitals and clinics, staff, medicines, in the places that don't have them. It costs a lot and takes years before people feel the difference."
+> **Owin Dara:** "There used to be a clinic here on Thursdays. The nurse still lives above it. She has no doctor to work with and nowhere to send a sample. That's how a child with a fever ends up all the way out here at Sugar Bay. That's one thing we can spend on."
 
-> **Owin Dara:** "The second is the cash transfers. They keep poor families fed now, especially in Mognagna and Ibira. People feel the difference the same month. But in ten years the hospitals will be the same as today."
+> **Owin Dara:** "Then there are the cash transfers. The money lasts until April. Families in Mognagna and Ibira use it for food, for rent, for the fare out here. A new clinic takes time. People know the day a payment is missing."
 
 > **Owin Dara:** "We'll need to decide how much of each in March. I wanted you to see this place first."
 
@@ -75,13 +78,13 @@ On the way out, Dara hands you a sheet of paper with a graph on it.
 
 > **Owin Dara:** "One more thing, from Ibicuí. Hospital admissions for lung and breathing problems in the old tobacco-growing districts of Katanaí and St. Veldra. They've gone up every year for ten years."
 
-> **Owin Dara:** "An independent deputy, Ana Sollis, has a bill to restrict tobacco advertising and raise the tax on it. Congress hasn't scheduled it. The Trembolo family, who own the largest tobacco company, have a lot of friends in Congress."
+> **Owin Dara:** "Ana Sollis has a bill to restrict tobacco advertising and raise the tax. She can't get a date in the Senate. The Trembolos own the biggest tobacco company in the country. Half the people she needs to talk to have already had lunch with them."
 
 1. **"Tell Deputy Sollis I'll read her bill."** `[cp opinion -1]` `[approval +1 @ ibicui]` `[flag: tobacco_bill_interest = true]` `[flag: seen_health_briefing = true]`
    ↳ > **Owin Dara:** "She'll be pleased. Nobody in government has said that to her before."
 2. **"Not this year. I can't take on the Trembolos now."** `[flag: tobacco_deferred = true]` `[flag: seen_health_briefing = true]`
    ↳ He folds the graph and puts it back in his pocket.
-3. **"Keep watching these numbers and bring them back to me."** `[flag: seen_health_briefing = true]`
+3. **"Keep watching these numbers and bring them back to me."** `[flag: tobacco_reports = true]` `[flag: seen_health_briefing = true]`
    ↳ > **Owin Dara:** "I will. Every quarter."
 
 → END

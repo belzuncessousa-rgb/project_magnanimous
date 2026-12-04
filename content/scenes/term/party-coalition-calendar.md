@@ -23,9 +23,7 @@ turn: 2
 
 ⚙️ Nominees (author, 2 December 2026: "Lara should be able to ask who they are"; the author and ChatGPT decide who they are). Two posts are asked for in this room and each has a slot (content/characters.json, PLACEHOLDERS); the lines carry the function only.
 ⚙️ (1) `nominee_opp_works`: Odel's man for the secretariat for regional works, the OPP's "ministry, later". `asked.nominee_opp_works`; `nominee.opp_works` = accepted (he takes the post now, with `opp_ministry_honoured`) / other_name (the secretariat is paid on the page and goes to a second name: the OPP's opinion rises by one instead of two) / refused (she broke the list after asking). Readers: Mertens at the record review (7.1), the epilogue.
-⚙️ IDEAS for `nominee_opp_works` (suggestions, not decisions). (a) Mantel Harvan (`mantel`), the OPP's bench leader and Livia's cousin (story bible): every paper from the secretariat would cross Livia's desk. (b) Odel's nephew, whose firm builds the district roads (the "nephew's firm" of the quiet payment in this scene). (c) Governor Melissa Matel's works secretary (`matel`). Hesitation: the secretariat decides which district gets which road, and the nominee is family to the people who promised them; with the merit clause in force (`constitution.service == 'merit'`) he must sit the examination.
 ⚙️ (2) `nominee_opp_health`: the OPP's doctor for the Health ministry, on the other face. `asked.nominee_opp_health`; `nominee.opp_health` = accepted (the doctor takes the ministry now; later scenes give Dara's lines to the slot's label, src/game/acting.ts) / other_name (the chair is the OPP's, under a second name; one point less of its opinion) / refused (after asking, the deputy took the ministry).
-⚙️ IDEAS for `nominee_opp_health` (suggestions, not decisions). (a) Dr. Lúcia Ramos of Katanaí General (`ramos`; named in the story bible): not a party member, proposed because nobody can object to her; she answers for the Health totals Lara signed (`budget.health`) and may have treated Celia. (b) A party doctor from Governor Matel's health board. (c) The physician who telephoned at 4.2. Hesitation: whom Odel has chosen for the floor beneath her; she has never had to refuse a party a post. Note for the writer of the identity: Mertens's existing line says "He'll be at your door on Monday".
 ⚙️ (3) One line from Odel about the port director of 2.1 (`nominee.opp_port`), so that appointment has a person who comes back for it.
 
 ## opening
@@ -121,10 +119,10 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
    ↳ > **Odel Harvan:** "Then I close the diary. From today my party is paid before it votes, not after."
    ↳ > **Caio Mertens:** "I'll carry that to the others. I'd ask you not to need them again this year."
 9. **"Who is your man for the secretariat, Odel?"** `[show if: flag.bench_debt.opp == 'ministry']` `[once]` `[flag: asked.nominee_opp_works = true]` `→ list`
-   ↳ > **Odel Harvan:** "The name is in the diary, under the date. I chose it myself, and my party vouches for it."
+   ↳ > **Odel Harvan:** "Rui Saldan, Melissa Matel's works secretary. During the floods he had the district engineers telephone him at six every morning. By the time the school buses went out, every driver knew which bridges were open."
    ↳ > **Odel Harvan:** "The secretariat decides which district works are built and in what order. I want it held by somebody who remembers what was promised."
    ↳ > `[if: flag.constitution.service == 'merit']` **Odel Harvan:** "And my candidate will sit your examination, as the new rule says."
-   ↳ > **Livia Harvan:** "I have a reservation about that name. You should hear it before you sign anything."
+   ↳ > **Livia Harvan:** "Rui sent me his first list of roads. Every one needs resurfacing. Then I asked him for the applications he left out. Three councils on that list had been waiting longer. All three had voted against Melissa."
 10. **"Pay it, on the page. The secretariat is the OPP's, under another name."** `[show if: flag.bench_debt.opp == 'ministry' && flag.asked.nominee_opp_works]` `[cost: 16 FC]` `[flag: bench_debts = honoured]` `[mertens loyalty +1]` `[flag: opp_ministry_honoured = true]` `[flag: nominee.opp_works = other_name]` `[opp opinion_rv +1]` `[if: flag.bench_debt.cp]` `[cp opinion_rv +1]` `[if: flag.bench_debt.nf]` `[nf opinion_rv +1]` `[if: flag.bench_debt.ca]` `[ca opinion_rv +1]` `[if: flag.bench_debt.cv]` `[cv opinion_rv +1]` `[if: flag.bench_debt.fff]` `[fff opinion_rv +1]` `→ after`
    ↳ > **Odel Harvan:** "Then I will send you a second name. I am writing down that you asked for it."
    ↳ > **Caio Mertens:** "Fontes will read the figure to you again in the case. The figure is the same whoever sits there."
@@ -166,11 +164,11 @@ Mertens has asked for ten minutes and brought Owin Dara with him. The Health min
 2. **"Go, with my thanks. Your deputy takes the ministry."** `[flag: cabinet_departure = released]` `[flag: dara_resigned = true]` `[dara loyalty +2]` `[approval +1 @ mognagna]` `[if: flag.asked.nominee_opp_health]` `[flag: nominee.opp_health = refused]`
    ↳ > **Owin Dara:** "She knows the files better than I do. Thank you. I'll leave the letter with Amanda."
 3. **"Go, with my thanks. Caio, send me the OPP's doctor."** `[show if: seats.opp > 0]` `[flag: cabinet_departure = coalition]` `[flag: dara_resigned = true]` `[flag: nominee.opp_health = accepted]` `[opp opinion_rv +2]` `[dara loyalty +1]` `[pm opinion_rv -1]`
-   ↳ > **Caio Mertens:** "He'll be at your door on Monday. Odel will owe you one for a change, and he'll hate it."
+   ↳ > **Caio Mertens:** "Dr. Valim will be at your door on Monday. Odel will owe you one for a change, and he'll hate it."
 4. **"Who is the OPP's doctor, Caio?"** `[show if: seats.opp > 0]` `[once]` `[flag: asked.nominee_opp_health = true]` `→ departure`
-   ↳ > **Caio Mertens:** "I have the name with me. The party vouches for its doctor, and the medical register confirms the years of practice."
+   ↳ > **Caio Mertens:** "Dr. Ivo Valim. He ran the night clinic at the Katanaí docks for eleven years. When two shipping lines pulled their contributions he kept it open by getting the stevedores and the ferry crews into the same fund."
    ↳ > **Caio Mertens:** "The chair is the whole ministry: the hospitals, the clinics and the transfers. Odel would count it as his."
-   ↳ > **Livia Harvan:** "I have a reservation, and it is less about the doctor than about who comes in behind the doctor."
+   ↳ > **Livia Harvan:** "Valim agreed on condition he could bring his appointments secretary. Odel's office has already sent that man the list of district vacancies. I'd want to hear from Valim who gets to fill them."
 5. **"Go, with my thanks. Caio, the chair is the OPP's. Send me a second name."** `[show if: seats.opp > 0 && flag.asked.nominee_opp_health]` `[flag: cabinet_departure = coalition]` `[flag: dara_resigned = true]` `[flag: nominee.opp_health = other_name]` `[opp opinion +1]` `[dara loyalty +1]` `[pm opinion -1]`
    ↳ > **Caio Mertens:** "Odel has a second doctor. You'll have that name on Monday."
 

@@ -12,18 +12,27 @@ background: president-office
 
 ## opening
 
+Sollis takes a photograph out of the bill folder. The shopkeeper who wrote to her has gone across the street to get the whole frontage in the picture. On the back she's sketched the tobacco sign that belongs to her and the awning underneath that belongs to her landlord. There's a tear in the canvas.
+
 > `[if: flag.tobacco_draft_action == 'cost_transition']` **Ana Sollis:** "Treasury has returned the longer transition. The shops get a second notice before the rule changes. We can put that version to the Senate."
 
 > `[if: flag.tobacco_draft_action == 'seek_support']` **Ana Sollis:** "The benches have seen the text. If you send it to the floor, the clerk will publish the effective date with the return."
 
 1. **"Submit the text to the Senate."** `[vote: tobacco_public_health]` `→ result`
 2. **"Keep the current rules in force."** `[flag: tobacco_draft_action = hold]` `→ END`
+   ↳ Sollis turns the photograph over. "I can at least give her an answer about the awning. She's been putting off getting the tear mended."
 
 ## result
 
 `[if: flag.vote.tobacco_public_health == 'passed' && flag.constitution.veto == 'line_item']` `→ desk`
 
 `[if: flag.vote.tobacco_public_health == 'passed' && flag.constitution.veto == 'restricted']` `→ desk-restricted`
+
+`[if: flag.vote.tobacco_public_health == 'passed']` Sollis copies out the two commencement clauses for the shopkeeper. On the advertising notice she underlines the date. The woman can leave the awning up when the sign comes down.
+
+`[if: flag.vote.tobacco_public_health == 'failed']` The clerk reads the count. Sollis slips the photograph into her coat pocket. "I'll telephone her from here. There's no sense letting her learn it from the tobacco salesman."
+
+`[if: flag.vote.tobacco_public_health == 'watered']` The benches will take a different text. The clerk leaves the commencement date blank. Sollis asks for the proposed wording so she can tell the shopkeeper what the benches have actually offered.
 
 → END
 

@@ -38,7 +38,11 @@ Livia has not brought folders. She has asked each ministry to send one person fr
 
 > `[if: flag.initiative.higher_ed && flag.grad_student == 'asked_stay']` **The student from Mognagna:** "You asked our class to stay. I took the grant and turned down the laboratory in Moreya. It pays less. The laboratories ask when the second call opens."
 
-> `[if: flag.initiative.higher_ed && flag.grad_student != 'asked_stay']` **The student from Mognagna:** "I was in the physics class you visited in January. I took the grant and turned down the laboratory in Moreya. It pays less. The laboratories ask when the second call opens."
+> `[if: flag.initiative.higher_ed && flag.grad_student == 'floor_first']` **The student from Mognagna:** "I got one of the grants. I sent the first money to my sister. Remember I told you she paid for my trip to sit the exam? She rang to ask whether I'd kept enough for the rent."
+
+> `[if: flag.initiative.higher_ed && flag.grad_student == 'come_back']` **Graduate from Tekoku:** "I took one of the research grants. My old lab partner in Moreya sends me her results and I send her mine. Our supervisor used to have to do both halves of the work."
+
+> `[if: flag.initiative.higher_ed && !flag.grad_student]` **Graduate from Tekoku:** "My grant pays enough to give up my shifts at the port. I can use the laboratory in the morning now, when there's somebody there to show me the equipment."
 
 > `[if: flag.budget.education == 'cut']` **Head teacher:** "We merged classes to cover the term. The vacancies stay on the list, and so do the children waiting for them."
 

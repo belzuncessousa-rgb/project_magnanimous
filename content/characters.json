@@ -921,39 +921,36 @@
   },
   {
     "id": "nominee_opp_port",
-    "name": "The OPP's candidate for the port",
-    "short": "The OPP's candidate for the port",
-    "role": "Slot: the OPP's nominee for Director of the Port Authority of Katanaí",
-    "group": "placeholder",
+    "name": "Álvaro Neri",
+    "short": "Neri",
+    "role": "Harbour engineer and OPP nominee for Director of the Port Authority of Katanaí",
+    "group": "party",
     "party": "opp",
     "base": "capital",
     "portrait": "nominee_opp_port",
-    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
-    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in term-port (2.1); the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+    "note": "Rebuilt the east quay while keeping two berths open. Kept the books for Melissa Matel's campaign and worked with Livia Harvan there."
   },
   {
     "id": "nominee_opp_works",
-    "name": "The OPP's name for regional works",
-    "short": "The OPP's name for regional works",
-    "role": "Slot: the OPP's nominee for the regional works secretariat (\"a ministry, later\")",
-    "group": "placeholder",
+    "name": "Rui Saldan",
+    "short": "Saldan",
+    "role": "Governor Matel's works secretary and OPP nominee for regional works",
+    "group": "party",
     "party": "opp",
-    "base": "capital",
+    "base": "ibicui",
     "portrait": "nominee_opp_works",
-    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
-    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in party-coalition-calendar (6.2), list; the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+    "note": "Organised road inspections after the floods. His first federal list leaves out three older requests from opposition councils."
   },
   {
     "id": "nominee_opp_health",
-    "name": "The OPP's doctor",
-    "short": "The OPP's doctor",
-    "role": "Slot: the OPP's nominee for Health when Owin Dara leaves",
-    "group": "placeholder",
+    "name": "Dr. Ivo Valim",
+    "short": "Dr. Valim",
+    "role": "Dockside clinic physician and OPP nominee for Health",
+    "group": "party",
     "party": "opp",
-    "base": "capital",
+    "base": "ibicui",
     "portrait": "nominee_opp_health",
-    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
-    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in party-coalition-calendar (6.2), departure; the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+    "note": "Kept the night clinic open with a joint fund for stevedores and ferry crews. His appointments secretary has ties to Odel's office."
   },
   {
     "id": "nominee_cv_justice",
@@ -1017,15 +1014,14 @@
   },
   {
     "id": "nominee_nf_commission",
-    "name": "The Front's chair for the history commission",
-    "short": "The Front's chair for the history commission",
-    "role": "Slot: the National Front's nominee to chair the history syllabus commission",
-    "group": "placeholder",
+    "name": "Tomás Veiga",
+    "short": "Veiga",
+    "role": "School history author and National Front nominee for the syllabus commission",
+    "group": "party",
     "party": "nf",
-    "base": "capital",
+    "base": "tekoku",
     "portrait": "nominee_nf_commission",
-    "placeholder": "PLACEHOLDER — identity to be written by the author and ChatGPT",
-    "note": "PLACEHOLDER — identity to be written by the author and ChatGPT. First appears in party-nf-terms (6.3), list; the ideas offered are in the ⚙️ IDEAS note there and in docs/story/arcs/_STATUS.md, section \"Nominees\"."
+    "note": "Kept the same closing date through three editions of his textbook, leaving out the years of the disappearances."
   },
   {
     "id": "nominee_fff_centres",

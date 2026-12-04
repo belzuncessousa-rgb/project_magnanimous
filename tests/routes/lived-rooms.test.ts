@@ -9,6 +9,26 @@ import { gameAt, play, type Played } from './round2-labour-projects.test';
 const said = (played: Played, pattern: RegExp) => played.lines.some(line => pattern.test(line));
 const INSIDE = /bring your table inside/i;
 
+it('the health review remembers the corridor conversation and the reports Lara requested independently', () => {
+  for (const spoke of [true, false]) {
+    for (const requested of [true, false]) {
+      const visit = gameAt(1, 2);
+      play(visit, 'p1-health-briefing', [
+        spoke ? /stop and talk/iu : /keep walking/iu,
+        /thank you. what else/iu,
+        /came to listen/iu,
+        requested ? /keep watching/iu : /not this year/iu,
+      ]);
+      const review = gameAt(7, 2, { ...visit.state.flags, 'initiative.public_health': true, 'initiative.transfers': true });
+      const report = play(review, 'term-late-services');
+      expect(said(report, /bus leaves/i)).toBe(spoke);
+      expect(said(report, /quarterly returns/i)).toBe(requested);
+      expect(said(report, /clinic hours/i)).toBe(true);
+      expect(said(report, /approved payment/i)).toBe(true);
+    }
+  }
+});
+
 describe('The queue in Tekoku, lived', () => {
   it('Daur is in the room three ways, by what was said in the Atiaiaba office', () => {
     for (const channel of ['tekoku', 'open']) {

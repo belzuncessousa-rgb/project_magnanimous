@@ -19,7 +19,9 @@ required: true
 
 Dara asked you to come to a town in the sertão, the dry interior of Mognagna, four hours by road from Sugar Bay. The rains came in March on the coast, but very little fell inland. The reservoir outside the town is a cracked mud basin. Water trucks arrive twice a week.
 
-Governor Julio Porper meets you at the town hall. He is a PM governor in his seventies, a close ally of former President Luz, and very popular in the region.
+Governor Julio Porper meets you at the town hall. A woman has brought a jar of seed beans for the governor to look at. She tips a handful into his palm. He breaks one with his thumbnail and gives her the two halves back. She puts both in the jar.
+
+> **Woman with the beans:** "My husband wants to keep these to plant. We've eaten all the ones I put away for the table. I told him I'd come and find out when the baskets were coming, and then we'd decide."
 
 > **Julio Porper:** "Madam President. Forty towns are like this one. The crops have failed. People are eating their seed stock. If nothing arrives by August, some families will go hungry, and many will leave for Katanaí."
 
@@ -41,12 +43,13 @@ Governor Julio Porper meets you at the town hall. He is a PM governor in his sev
 ## decide
 
 1. **"An emergency programme: water, food and seed for the forty towns."** `[cost: 20 FC]` `[approval +5 @ mognagna]` `[health +4 @ mognagna]` `[household +4 @ mognagna]` `[dara loyalty +2]` `[porper loyalty +2]` `[flag: famine_relief = 1]`
-   ↳ > **Julio Porper:** "Thank you. I'll have the lists ready tomorrow."
+   ↳ Porper asks the woman for the name of her village. She gives him two names. "It's one place. We call it by the chapel. The truck drivers know it by the mill." He puts both on the list and gives her the number at the town hall where she can ask about delivery.
 2. **"The army can deliver water and food. It's cheaper and faster."** `[cost: 10 FC]` `[approval +3 @ mognagna]` `[voss loyalty +1]` `[+1 FORCE]` `[flag: famine_relief = 2]`
-   ↳ > **Owin Dara:** "People here remember the army. Some of them fondly. That's not my concern today."
+   ↳ > **Woman with the beans:** "Food and water. So I'd better keep these." She screws the lid down. Porper finds her a pencil so she can give him the name of the mill where the truck should turn.
 3. **"The state government must use its own funds first. We'll help if it gets worse."** `[porper loyalty -2]` `[dara loyalty -1]` `[approval -3 @ mognagna]` `[-1 WELF]` `[flag: famine_relief = 3]` `[flag: famine_pressure = true]`
    ↳ > **Julio Porper:** "The state has no funds, Madam President. But I'll tell them you said so."
-   ↳ `[if: flag.promised_no_hunger]` *In January you said on the radio that nobody in Mognagna would go hungry while you were in office. Porper remembers it. So do you.*
+   ↳ `[if: flag.promised_no_hunger]` > **Julio Porper:** "You went on the radio in Sugar Bay and said nobody in Mognagna would go hungry. They heard you out here. I'll announce the state's decision myself. I'd like you to stay while I do it."
+   ↳ The woman is still holding the jar. "Can I tell my husband there's a date?" Porper shakes his head. She thanks him for telling her.
 
 ## close
 

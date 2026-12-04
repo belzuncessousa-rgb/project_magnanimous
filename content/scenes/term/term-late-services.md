@@ -19,15 +19,21 @@ turn: 2
 
 > `[if: flag.initiative.transfers]` **Owin Dara:** "The first approved payment appears here. When someone says they’re still waiting, I want to know which office has their request."
 
-> `[if: !flag.initiative.transfers && flag.initiative.public_health]` **Owin Dara:** "The longer clinic hours ran to the end of the year in every district that got them. This is the list of districts that did not, and why."
+> `[if: flag.initiative.public_health]` **Owin Dara:** "The longer clinic hours ran to the end of the year in every district that got them. This is the list of districts that did not, and why."
 
 > `[if: !flag.initiative.transfers && !flag.initiative.public_health]` **Owin Dara:** "We ran what we inherited. The clinics opened on the days they always opened. This is the count of people who came on the other days."
 
 > `[if: flag.control.health == 'private' || flag.control.health == 'mixed']` **Owin Dara:** "Since the charge came in, fewer people come in the last week of the month."
 
+`[if: flag.sugar_bay_bus]` Among the returns from Sugar Bay General is a page from the children's appointment book. You recognise the town the woman with the little boy came from. The receptionist has marked its patients with a small pencilled three.
+
+> `[if: flag.sugar_bay_bus]` **Owin Dara:** "That's when their bus leaves. She puts those names up for morning appointments when a place comes free. I asked her how she found out the times. She said the mothers had been telling her for years."
+
 ⚙️ The lean state at the counter (Claude, review round 2 T20): after the lower-and-simpler tax law Lara cut procurement and payroll (`lean_state`, `institution-tax-notice` at 4.3). Dara, or the acting minister, names where the hours went: the district offices of Mognagna and Ibira. One line; it is the price of that choice said by the person who runs the counters.
 
 > `[if: flag.lean_state == true]` **Owin Dara:** "The payroll cut of two years ago is in this table too. The district offices in Mognagna and Ibira open three days a week now. The requests did not fall by two days."
+
+`[if: flag.tobacco_reports]` At the back are the quarterly returns you asked for at Sugar Bay. The two hospitals in Ibicuí have begun marking repeat admissions. A patient who goes home and comes back three times appears on the old graph as three separate cases. On the new sheet you can follow the same person through the year.
 
 → schools
 

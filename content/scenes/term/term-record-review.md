@@ -107,13 +107,13 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ⚙️ Nominees who come back here (author, 2 December 2026), one line each from Mertens' notes, by office and not by name (the slots are PLACEHOLDERS): `nominee_opp_works` at the regional works secretariat (`nominee.opp_works`), `nominee_opp_health` at Health (`nominee.opp_health`), `nominee_nf_commission` in the chair of the Front's history commission (`nominee.nf_commission`).
 
-> `[if: flag.opp_ministry_honoured && flag.nominee.opp_works != 'other_name']` **Caio Mertens:** "And Odel's man has had the regional works secretariat since September. Odel mentions the secretariat in every speech, and you in every second one."
+> `[if: flag.opp_ministry_honoured && flag.nominee.opp_works != 'other_name']` **Caio Mertens:** "Rui Saldan has run regional works since September. He makes the engineers sign the waiting list as well as the work orders. Three mayors brought copies to Odel's office last week."
 
 > `[if: flag.opp_ministry_honoured && flag.nominee.opp_works == 'other_name']` **Caio Mertens:** "And the regional works secretariat has been the OPP's since September, under the second name Odel sent. He mentions the secretariat in every speech, and the first name in none."
 
 > `[if: flag.ask.opp]` **Caio Mertens:** "And Odel was promised a chair in the next cabinet: Justice, or failing that Intelligence. It is in his diary with the date of the filing beside it."
 
-> `[if: flag.nominee.opp_health == 'accepted']` **Caio Mertens:** "The OPP's doctor has had Health since Owin Dara left. Odel counts the chair as his."
+> `[if: flag.nominee.opp_health == 'accepted']` **Caio Mertens:** "Dr. Valim has had Health since Owin Dara left. Odel let him use the party office for his first district interviews. The next lot are at the ministry. The doctor asked for a room with a door he could shut."
 
 > `[if: flag.nominee.opp_health == 'other_name']` **Caio Mertens:** "Health went to the OPP's second doctor when Owin Dara left. Odel counts the chair as his, a little less loudly."
 
@@ -149,7 +149,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.nf_pact]` **Caio Mertens:** "Daur's benches have their paper with us. Solano did not sign it, and he will campaign as if it did not exist."
 
-> `[if: flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'accepted']` **Caio Mertens:** "The history commission sits under the chairman Daur's page named. Its first chapters are out."
+> `[if: flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'accepted']` **Caio Mertens:** "Tomás Veiga has sent the schools two chapters to try. A teacher in Sugar Bay sent him her pupils' questions about the years his old book left out. She copied them to us."
 
 > `[if: flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'other_name']` **Caio Mertens:** "The history commission sits under the chairman you asked Daur for in place of his first name. The Front has not forgotten which name that was."
 

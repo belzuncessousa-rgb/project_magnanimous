@@ -775,9 +775,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.nominee.ca_audit == 'refused']` There is no audit office on it, and the Alliance's name is on no list of yours.
 
-`[if: flag.nominee.nf_commission == 'accepted' && flag.curriculum_answer != 'withdrawn']` Under it is the history commission's first report, signed by the chairman the Front named.
+`[if: flag.nominee.nf_commission == 'accepted' && flag.curriculum_answer != 'withdrawn' && flag.syllabus_answer != 'withdrawn']` Tomás Veiga signs the history commission's first report. In the back, after the reading list, are the questions the Sugar Bay pupils sent in.
 
-`[if: flag.nominee.nf_commission == 'other_name' && flag.curriculum_answer != 'withdrawn']` Under it is the history commission's first report, signed by the chairman you asked for in place of the Front's first name.
+`[if: flag.nominee.nf_commission == 'other_name' && flag.curriculum_answer != 'withdrawn' && flag.syllabus_answer != 'withdrawn']` Under it is the history commission's first report, signed by the chairman you asked for in place of the Front's first name.
 
 `[if: flag.nominee.nf_commission == 'refused']` The Front's name for the history commission chairs nothing.
 
@@ -787,13 +787,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.nominee.fff_centres == 'refused']` Faith and Family's name for the meal centres is on no page of it.
 
-`[if: flag.nominee.opp_works == 'accepted']` Odel's man stays at the regional works secretariat.
+`[if: flag.nominee.opp_works == 'accepted']` Rui Saldan stays at regional works. The district engineers receive the next round of road orders with the date of each council's first application printed beside its name.
 
 `[if: flag.nominee.opp_works == 'other_name']` The regional works secretariat stays with the OPP, under the name Odel sent second.
 
 `[if: flag.nominee.opp_works == 'refused']` The secretariat Odel's man was promised is on no page.
 
-`[if: flag.nominee.opp_health == 'accepted' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'pm']` The OPP's doctor stays at Health.
+`[if: flag.nominee.opp_health == 'accepted' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'pm']` Dr. Ivo Valim stays at Health. He asks the district nurses to send somebody who has worked a night shift to the first staffing meeting.
 
 `[if: flag.nominee.opp_health == 'other_name' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'pm']` Health stays with the OPP's second doctor.
 

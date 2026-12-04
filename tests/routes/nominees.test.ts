@@ -71,6 +71,7 @@ interface Ask {
   question: RegExp;
   /** a line that is heard only after the question */
   lines: RegExp;
+  reservation?: RegExp;
   /** the flag written for the person: nominee.<key> */
   key: string;
   /** picks after the question, and the value each writes */
@@ -85,20 +86,20 @@ const acted: Flags = { 'control.project1': 'state', labor_compact: true, cv_pric
 const cv = [/communist vanguard invitation/i, /file the communist vanguard/i];
 
 const ASKS: Ask[] = [
-  { slot: 'nominee_opp_port', scene: 'term-port', at: [2, 1], flags: { opp_price_1: 1 }, question: /who is odel's candidate/i, lines: /Odel vouches for the candidate/, key: 'opp_port',
+  { slot: 'nominee_opp_port', scene: 'term-port', at: [2, 1], flags: { opp_price_1: 1 }, question: /who is odel's candidate/i, lines: /Álvaro Neri.*Harbour engineer/, reservation: /He'd be signing their appointments/, key: 'opp_port',
     answers: [
       { picks: [/appoint the qualified opp nominee/i], value: 'accepted', also: { port_appointed: 'opp' } },
       { picks: [/ask odel for a second name/i], value: 'other_name', also: { port_appointed: 'opp' } },
       { picks: [/use the independent shortlist/i], value: 'refused', also: { port_appointed: 'merit' } },
     ], onlyAfterAsking: /ask odel for a second name/i, plain: [/appoint the qualified opp nominee/i] },
   { slot: 'nominee_opp_works', scene: 'party-coalition-calendar', at: [6, 2], flags: { 'bench_debt.any': true, 'bench_debt.opp': 'ministry', 'bench_debt_bill.opp': 'term_budget' },
-    question: /who is your man for the secretariat/i, lines: /my party vouches for it/, key: 'opp_works',
+    question: /who is your man for the secretariat/i, lines: /Rui Saldan, Melissa Matel's works secretary/, reservation: /three councils.*waiting longer/i, key: 'opp_works',
     answers: [
       { picks: [/pay it\. all of it, on the page/i], value: 'accepted', also: { bench_debts: 'honoured', opp_ministry_honoured: true } },
       { picks: [/under another name/i], value: 'other_name', also: { bench_debts: 'honoured', opp_ministry_honoured: true } },
       { picks: [/the votes were cast/i], value: 'refused', also: { bench_debts: 'broken' } },
     ], onlyAfterAsking: /under another name/i, plain: [/pay it\. all of it, on the page/i] },
-  { slot: 'nominee_opp_health', scene: 'party-coalition-calendar', at: [6, 2], question: /who is the opp's doctor/i, lines: /party vouches for its doctor/, key: 'opp_health',
+  { slot: 'nominee_opp_health', scene: 'party-coalition-calendar', at: [6, 2], question: /who is the opp's doctor/i, lines: /Dr. Ivo Valim.*night clinic/, reservation: /appointments secretary/i, key: 'opp_health',
     answers: [
       { picks: [/send me the opp's doctor/i], value: 'accepted', also: { cabinet_departure: 'coalition', dara_resigned: true } },
       { picks: [/send me a second name/i], value: 'other_name', also: { cabinet_departure: 'coalition', dara_resigned: true } },
@@ -122,7 +123,7 @@ const ASKS: Ask[] = [
       { picks: [/filled by open competition/i], value: 'other_name', also: { 'coalition_offer.ca': 'accepted' } },
       { picks: [/i wanted you to hear the list from me/i], value: 'refused', also: { 'coalition_offer.ca': 'declined' } },
     ], onlyAfterAsking: /filled by open competition/i, plain: [/the audit office is yours to design/i] },
-  { slot: 'nominee_nf_commission', scene: 'party-nf-terms', at: [6, 3], flags: { nf_channel: 'open' }, question: /who would chair that commission/i, lines: /My party chose it and vouches for it/, key: 'nf_commission',
+  { slot: 'nominee_nf_commission', scene: 'party-nf-terms', at: [6, 3], flags: { nf_channel: 'open' }, question: /who would chair that commission/i, lines: /Tomás Veiga.*school history/, reservation: /year before the disappearances/i, key: 'nf_commission',
     answers: [
       { picks: [/the syllabus\. your commission/i], value: 'accepted', also: { nf_pact: 'curriculum' } },
       { picks: [/under another chair/i], value: 'other_name', also: { nf_pact: 'curriculum' } },
@@ -138,7 +139,7 @@ const ASKS: Ask[] = [
 ];
 
 describe('nominees: every ask has a slot, a question and an answer about the person', () => {
-  it('every slot is a placeholder entry in the cast', () => {
+  it('every nominee has an entry in the cast', () => {
     const raw = content.world.actors;
     for (const slot of [...ASKS.map(a => a.slot), 'nominee_cv_defense', 'nominee_cv_intelligence']) expect(raw.some(a => a.id === slot), slot).toBe(true);
   });
@@ -151,7 +152,7 @@ describe('nominees: every ask has a slot, a question and an answer about the per
         const { heard, chosen } = play(game, ask.scene, [...(ask.reach ?? []), ask.question, ...answer.picks]);
         expect(chosen.some(label => ask.question.test(label)), 'the question is offered').toBe(true);
         expect(heard).toMatch(ask.lines);
-        expect(heard).toMatch(/reservation/);
+        expect(heard).toMatch(ask.reservation ?? /reservation/);
         expect(game.state.flags['asked.' + ask.slot]).toBe(true);
         expect(game.state.flags['nominee.' + ask.key], answer.value).toBe(answer.value);
         if (answer.also) expect(game.state.flags).toMatchObject(answer.also);
@@ -273,6 +274,16 @@ describe('nominees: the Vanguard\'s price follows the record', () => {
 
 describe('nominees: the epilogue reads the answers', () => {
   const won: Flags = { term_ending: 'reelected', election_winner: 'lara' };
+
+  it('the history commission cannot report after Lara separately withdraws the syllabus', () => {
+    for (const chair of ['accepted', 'other_name']) {
+      const flags = { ...won, 'nominee.nf_commission': chair, curriculum_answer: 'voluntary' };
+      const signed = play(fixture(8, 3, { ...flags, syllabus_answer: 'kept' }), 'term-epilogue').heard;
+      const withdrawn = play(fixture(8, 3, { ...flags, syllabus_answer: 'withdrawn' }), 'term-epilogue').heard;
+      expect(signed).toMatch(/history commission's first report/);
+      expect(withdrawn).not.toMatch(/history commission's first report/);
+    }
+  });
 
   it('names an accepted and a refused chair for a re-elected president, and nothing on a defeat', () => {
     const flags: Flags = { ...acted, candidate: 'cv', cv_terms: 'ministries', cv_security: 'defense',
