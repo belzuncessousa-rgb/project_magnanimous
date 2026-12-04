@@ -114,13 +114,21 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 
 > **Augusta Lessa:** "My motion is short. Senate seats by each state's share of national output. Nothing else is in it."
 
-> `[if: flag.reform_stance == 1]` **Augusta Lessa:** "In January you told me you were open to changing the seats. I have repeated that to nobody who could misuse it."
+> `[if: flag.reform_stance_public && flag.reform_stance == 1]` **Augusta Lessa:** "In January you told me you were open to changing the seats. The first page gives you the gain or loss in each delegation."
 
-> `[if: flag.reform_stance == 2]` **Augusta Lessa:** "In January you told me you were concerned for the smaller states. I have brought the alternatives I promised to show you."
+> `[if: flag.reform_stance_public && flag.reform_stance == 2]` **Augusta Lessa:** "In January you told me you were concerned for the smaller states. I have brought the alternatives I promised to show you."
 
-> `[if: flag.reform_stance == 3]` **Augusta Lessa:** "In January you told me you had other priorities. The motion was filed without you."
+> `[if: flag.reform_stance_public && flag.reform_stance == 3]` **Augusta Lessa:** "In January you told me you had other priorities. The motion was filed without you."
 
-> `[if: flag.reform_stance == 4]` **Augusta Lessa:** "In January you asked about decentralization first. My office drafted the possibilities. They are a different bill."
+> `[if: flag.reform_stance_public && flag.reform_stance == 4]` **Augusta Lessa:** "In January you asked about decentralization first. My office drafted the possibilities. They are a different bill."
+
+`[if: !flag.reform_stance_public && flag.reform_stance == 1]` She gives you a copy of the motion. A slip inside, in her own hand, says, *You said you would consider it. I would be glad of ten minutes once you have read it.*
+
+`[if: !flag.reform_stance_public && flag.reform_stance == 2]` Inside your copy she has tucked a second table. The smaller states keep a minimum delegation under this version. She has circled the seats that would have to come from Ibicuí.
+
+`[if: !flag.reform_stance_public && flag.reform_stance == 3]` Your copy comes with the clerk's receipt folded inside. Lessa filed the motion under her own name.
+
+`[if: !flag.reform_stance_public && flag.reform_stance == 4]` Lessa gives you a separate envelope marked *For the President*. Inside is the draft on state powers you asked for in January. It carries no signatures.
 
 > **Augusta Lessa:** "The Civic Alliance signs with me. It wants seats by contribution and its rule on how senior offices are filled. It will not sign a text that protects senators and the President together from investigation."
 
@@ -136,14 +144,17 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 
 1. **"The government supports the motion. The states that pay should be heard."** `[flag: reform_position = 1]` `[approval +3 @ ibicui]` `[approval -4 @ mognagna, ibira]` `[opp opinion -2]` `[mertens loyalty -1]` `[lessa loyalty +2]` `[cv opinion -1]` `[-1 STRUCT]`
    ↳ > **Caio Mertens:** "Then I'll count for it, even though my party will vote against. That's my job."
-   ↳ `[if: flag.reform_stance == 3]` > **Augusta Lessa:** "In January this was not a priority. I will not ask what changed."
+   ↳ `[if: flag.reform_stance == 3 && !flag.reform_stance_public]` Lessa looks up from the motion. She turns it over and writes down the date.
+   ↳ `[if: flag.reform_stance == 3 && flag.reform_stance_public]` > **Augusta Lessa:** "In January this was not a priority. I will not ask what changed."
 2. **"The government opposes it. The poor regions need their senators."** `[flag: reform_position = 3]` `[approval +3 @ mognagna, ibira]` `[approval -4 @ ibicui]` `[opp opinion +1]` `[lessa loyalty -2]` `[+1 WELF]`
    ↳ > **Caio Mertens:** "Then it will fail. Lessa will make it a campaign."
-   ↳ `[if: flag.reform_stance == 1]` `[lessa loyalty -1]` > **Augusta Lessa:** "In January you were open. I wrote the word down."
+   ↳ `[if: flag.reform_stance == 1 && !flag.reform_stance_public]` `[lessa loyalty -1]` Lessa takes the copy she had set aside for you and puts it back in her case.
+   ↳ `[if: flag.reform_stance == 1 && flag.reform_stance_public]` `[lessa loyalty -1]` > **Augusta Lessa:** "In January you were open. I wrote the word down."
 3. **"We'll propose an alternative: more powers and revenue for the states, and leave the Senate as it is."** `[flag: reform_position = 4]` `[flag: decentralisation_seed = true]` `[livia loyalty +1]` `[lessa loyalty -1]` `[approval +1 @ all]`
    ↳ > **Caio Mertens:** "A substitute bill. It's an old manoeuvre, but a good one. The OPP can live with it. Lessa will call it a trick."
    ↳ > **Livia Harvan:** "The governors will like it. All five of them, for different reasons."
-   ↳ `[if: flag.reform_stance == 4]` > **Augusta Lessa:** "You said as much in January. I cannot say I was not told."
+   ↳ `[if: flag.reform_stance == 4 && !flag.reform_stance_public]` She has the draft on state powers ready when Mertens asks for it.
+   ↳ `[if: flag.reform_stance == 4 && flag.reform_stance_public]` > **Augusta Lessa:** "You said as much in January. I cannot say I was not told."
 4. **"The government takes no position. Each senator votes as they see fit."** `[flag: reform_position = 2]` `[flag: reform_bench_freed = true]` `[pm opinion +1]` `[lessa loyalty +1]`
    ↳ > **Caio Mertens:** "A free vote. It looks democratic and it lets your senators go home safe. It probably means the motion fails narrowly."
 

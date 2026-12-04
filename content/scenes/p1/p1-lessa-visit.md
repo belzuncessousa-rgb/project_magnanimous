@@ -15,7 +15,7 @@ scheduled: true
 
 ## arrival
 
-Livia accompanies Senator Augusta Lessa into your office. Lessa has represented Ibicuí in the Senate for twelve years and belongs to the Capital Party. You are familiar with her from your own time in Congress; she is a persistent speaker on matters affecting your home state.
+Livia accompanies Senator Augusta Lessa into your office. Lessa has represented Ibicuí in the Senate for twelve years and belongs to the Capital Party. You are familiar with her from your own time in the Senate; she is a persistent speaker on matters affecting your home state.
 
 She places a folder on the table and shakes your hand.
 
@@ -175,14 +175,14 @@ Livia remains seated. She looks down at her notes and then up at you.
 
 > **Livia Harvan:** "Odel will be interested in that meeting. The OPP has serious reservations about changes to electoral arrangements. I would recommend that we speak with him before a proposal is presented publicly."
 
-1. **"Tell him exactly what we discussed."**
-   ↳ > **Livia Harvan:** "I'll arrange a conversation."
-2. **"Let him know we haven't committed to a text."**
+1. **"Tell him exactly what we discussed."** `[flag: lessa_odel_message = full]`
+   ↳ > **Livia Harvan:** "I'll ring him before his bench sits."
+2. **"Let him know we haven't committed to a text."** `[flag: lessa_odel_message = no_text]`
    ↳ She nods.
    ↳ > **Livia Harvan:** "That should be clear enough for now."
-3. **"I want to speak to him myself."**
-   ↳ > **Livia Harvan:** "I'll find a time."
-4. **"Keep this meeting within the office for now."**
+3. **"I want to speak to him myself."** `[flag: lessa_odel_message = personal]`
+   ↳ > **Livia Harvan:** "I'll leave that conversation to you."
+4. **"Keep this meeting within the office for now."** `[flag: lessa_odel_message = office]`
    ↳ She hesitates.
    ↳ > **Livia Harvan:** "Understood. I can't guarantee what he may hear from the senator or her colleagues."
 

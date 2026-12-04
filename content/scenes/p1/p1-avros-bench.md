@@ -11,13 +11,13 @@ turn: 3
 scheduled: true
 ---
 
-⚙️ Lara leads the PM as a party, but Pelan Avros leads its 24 deputies in Congress. He wants the deputies' district funds ("amendments") restored. Reacts to Lara's position on the representation reform and to the Corvel contract. Sets up the chapter-2 votes. Avros wants his bench fed and his own name left out of the sanitation story. Earlier decisions answered for: what Lara told Lessa at 1.2 (`reform_stance`; he reports how the bench took it) and where the Corvel binder went (`corvel_to_salgado`, `corvel_held`: he has heard someone is reading it). Who answers for these: Avros and Mertens at the budget bargain (2.2, `term-budget-bargain`, where a refused bench is harder to hold); Salgado, when the sealed envelope comes back after the budget (2.3, `term-mandate-justice`); Avros himself in the crisis (`p3-crisis-avros`) and the bench after him (`term-bench-after-avros`, planned). Compass: none (the district funds are patronage, not a direction; the corruption counter carries the quiet version). Course: published and "I'll tell all of it" = lines held; quiet amendments and "nobody is telling any story" = rules bent; no amendments and the warning = outcomes forced. One voice beat at most: after the quiet amendments, or after "nobody is telling any story" when the amendments were not quiet.
+⚙️ Lara leads the PM as a party, but Pelan Avros leads its 24 senators in the Senate. He wants the senators' district funds ("amendments") restored. Reacts to Lara's position on the representation reform and to the Corvel contract. Sets up the chapter-2 votes. Avros wants his bench fed and his own name left out of the sanitation story. Earlier decisions answered for: what Lara told Lessa at 1.2 (`reform_stance`; he reports how the bench took it) and where the Corvel binder went (`corvel_to_salgado`, `corvel_held`: he has heard someone is reading it). Who answers for these: Avros and Mertens at the budget bargain (2.2, `term-budget-bargain`, where a refused bench is harder to hold); Salgado, when the sealed envelope comes back after the budget (2.3, `term-mandate-justice`); Avros himself in the crisis (`p3-crisis-avros`) and the bench after him (`term-bench-after-avros`, planned). Compass: none (the district funds are patronage, not a direction; the corruption counter carries the quiet version). Course: published and "I'll tell all of it" = lines held; quiet amendments and "nobody is telling any story" = rules bent; no amendments and the warning = outcomes forced. One voice beat at most: after the quiet amendments, or after "nobody is telling any story" when the amendments were not quiet.
 
 ## opening
 
-Pelan Avros's office is on the ground floor of Congress, next to the cafeteria. There are three telephones on his desk and a framed photograph of former President Tercilio Luz opening a hospital, with a younger Avros standing behind him.
+Pelan Avros's office is on the ground floor of the Senate, next to the cafeteria. There are three telephones on his desk and a framed photograph of former President Tercilio Luz opening a hospital, with a younger Avros standing behind him.
 
-Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a deputy for twenty years and has led the PM's deputies for eight of them. He decides, in practice, how the party votes day to day. He embraces you at the door.
+Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a senator for twenty years and has led the PM's senators for eight of them. He decides, in practice, how the party votes day to day. He embraces you at the door.
 
 > **Pelan Avros:** "Our President. Sit down. You look tired. Are they feeding you?"
 
@@ -29,18 +29,18 @@ Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a de
 
 ## bench
 
-> **Pelan Avros:** "Let me tell you where the bench stands. Twenty-four deputies, all loyal to you. They campaigned with your face on their posters."
+> **Pelan Avros:** "Let me tell you where the bench stands. Twenty-four senators, all loyal to you. They campaigned with your face on their posters."
 
-> **Pelan Avros:** "Every year, each deputy can direct a small part of the budget to projects in their own district: a health post, a bridge, a sports ground. We call them amendments. The last government froze them. My deputies would like them back. Without them, it's hard for them to go home and face their voters."
+> **Pelan Avros:** "Every year, each senator can direct a small part of the budget to projects in their own district: a health post, a bridge, a sports ground. We call them amendments. The last government froze them. My senators would like them back. Without them, it's hard for them to go home and face their voters."
 
 → questions
 
 ## questions
 
 1. **"How much money are we talking about?"** `[once]` `→ questions`
-   ↳ > **Pelan Avros:** "Not much, divided among a hundred deputies. A small part of the budget. But for a town in the interior, a new bridge is everything."
+   ↳ > **Pelan Avros:** "Not much, divided among a hundred senators. A small part of the budget. But for a town in the interior, a new bridge is everything."
 2. **"Do the other parties get them too?"** `[once]` `→ questions`
-   ↳ > **Pelan Avros:** "All hundred deputies. That's why it's popular. Mertens will tell you the OPP cares about them more than about any ministry."
+   ↳ > **Pelan Avros:** "All hundred senators. That's why it's popular. Mertens will tell you the OPP cares about them more than about any ministry."
 3. **"I've heard some of that money never reaches the bridge."** `[once]` `→ questions`
    ↳ > **Pelan Avros:** "Some of it. In every party. Less than people say."
 4. **"What do you want from me?"** `→ decision`
@@ -50,8 +50,8 @@ Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a de
 > **Pelan Avros:** "Just a yes. The details are Fontes's problem."
 
 1. **"The amendments come back, but every one is published."** `[pm opinion +1]` `[avros loyalty +1]` `[flag: amendments = 1]` `[flag: path_hold += 1]`
-   ↳ > **Pelan Avros:** "Published. Fine. The deputies will be happy to see their bridges in the newspapers."
-2. **"They come back. Quietly. Tell the deputies it was my decision."** `[pm opinion +3]` `[avros loyalty +3]` `[gain: 1 IPI]` `[flag: amendments = 2]` `[flag: corruption += 1]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
+   ↳ > **Pelan Avros:** "Published. Fine. The senators will be happy to see their bridges in the newspapers."
+2. **"They come back. Quietly. Tell the senators it was my decision."** `[pm opinion +3]` `[avros loyalty +3]` `[gain: 1 IPI]` `[flag: amendments = 2]` `[flag: corruption += 1]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
    ↳ > **Pelan Avros:** "Thank you, Lara. They won't forget."
    ↳ `[if: flag.voice_tone == 'tentative']` *A bridge is still a bridge, even if some of the money goes elsewhere. The towns need them.*
    ↳ `[if: flag.voice_tone == 'fluent']` *The towns get their bridges and the bench gets its reason to vote. It costs what it costs.*
@@ -59,7 +59,7 @@ Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a de
    ↳ `[if: flag.voice_tone == 'hold']` *Quietly. You heard yourself say the word.*
    ↳ `[if: flag.voice_tone == 'harden']` *The towns need bridges and you need the bench. That is the whole of it.*
 3. **"No amendments this year. The money goes to the great project."** `[pm opinion -2]` `[avros loyalty -3]` `[flag: amendments = 3]` `[flag: path_harden += 1]`
-   ↳ > **Pelan Avros:** "Then I hope the project is a good one. Twenty-four deputies will have to explain it at home."
+   ↳ > **Pelan Avros:** "Then I hope the project is a good one. Twenty-four senators will have to explain it at home."
 4. **"Ask me again after the budget."** `[avros loyalty -1]` `[flag: amendments = 4]`
    ↳ > **Pelan Avros:** "The last government said that too. But all right."
 
@@ -68,13 +68,14 @@ Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a de
 > **Pelan Avros:** "And Senator Lessa's proposal."
 
 1. **"What does the bench think of it?"**
-   ↳ `[if: flag.reform_stance == 1]` > **Pelan Avros:** "Eleven of my deputies are from Mognagna and Ibira. They read that you're 'open' to it. They are not happy, Lara."
-   ↳ `[if: flag.reform_stance == 2]` > **Pelan Avros:** "They were glad to hear you're sceptical. Lessa will make you pay for it in Ibicuí."
-   ↳ `[if: flag.reform_stance == 3]` > **Pelan Avros:** "They're relieved. Lessa's people in Ibicuí will be angry, and Ibicuí is where you live."
-   ↳ `[if: flag.reform_stance == 4]` > **Pelan Avros:** "More powers for the states instead. The governors will like it. Getting the governors to agree on anything is another matter."
+   ↳ `[if: flag.reform_stance_public && flag.reform_stance == 1]` > **Pelan Avros:** "Eleven of my senators are from Mognagna and Ibira. They read that you're 'open' to it. They are not happy, Lara."
+   ↳ `[if: flag.reform_stance_public && flag.reform_stance == 2]` > **Pelan Avros:** "They were glad to hear you're sceptical. Lessa will make you pay for it in Ibicuí."
+   ↳ `[if: flag.reform_stance_public && flag.reform_stance == 3]` > **Pelan Avros:** "They're relieved. Lessa's people in Ibicuí will be angry, and Ibicuí is where you live."
+   ↳ `[if: flag.reform_stance_public && flag.reform_stance == 4]` > **Pelan Avros:** "More powers for the states instead. The governors will like it. Getting the governors to agree on anything is another matter."
+   ↳ `[if: flag.lessa_met && !flag.reform_stance_public]` > **Pelan Avros:** "Eleven of our senators come from Mognagna and Ibira. They sent me to ask whether Lessa got a yes out of you. I told them if you wanted us to hear it, we'd hear it from you."
    ↳ `[if: !flag.lessa_met]` > **Pelan Avros:** "You haven't met her yet? Be careful when you do. She's very good."
 2. **"Will the bench hold, whatever I decide?"**
-   ↳ > **Pelan Avros:** "The bench holds when the deputies can go home with something to show. That's all a bench is."
+   ↳ > **Pelan Avros:** "The bench holds when the senators can go home with something to show. That's all a bench is."
 
 ## corvel
 

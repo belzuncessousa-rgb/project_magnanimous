@@ -55,6 +55,12 @@ Lessa and the two Capital Party senators have left. Mertens stays in his chair a
 
 Odel Harvan leads the Order and Progress Party, the Vice President's party and the second bench of your government. He is an old man and carries a desk diary. Mantel Harvan leads the party's twenty senators on the floor. He sits a little behind Odel and has a list of names.
 
+> `[if: flag.lessa_odel_message == 'full']` **Odel Harvan:** "Livia rang me after Lessa came to you. I appreciated hearing what you said before somebody asked me to vote on it."
+
+> `[if: flag.lessa_odel_message == 'no_text']` **Odel Harvan:** "I have Livia's message here from January. 'The President has agreed to no text.' I read that sentence to Mantel when he wanted to start counting votes."
+
+> `[if: flag.lessa_odel_message == 'personal']` **Lara Vento:** "Odel, I wanted to hear you myself before we put anything on paper. You've had Lessa's figures. Which of them can you take back to your bench?"
+
 > **Caio Mertens:** "Odel, Mantel. The President wants to hear it from you. Start with what you want in the text."
 
 > **Odel Harvan:** "Very little. My party likes the constitution it has. If you are writing a new one, protect sitting senators from investigations the Senate has not authorized. And leave the offices alone. No examinations for posts a government is entitled to fill."

@@ -35,7 +35,7 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 
 > `[if: flag.archive_military_registers_open]` **Aldric Voss:** "The service chiefs do not come to this ministry any more. Under General Voss they came every week."
 
-> `[if: flag.files_promise_voss && !flag.voss_resigned]` **Aldric Voss:** "You told me in my first week that nobody was opening anything. I repeated it to people who believed me."
+> `[if: flag.files_promise_voss && !flag.voss_resigned]` **Aldric Voss:** "You gave me your word for the first year. When the chiefs asked about the second, I had to tell them exactly where your promise ended."
 
 > `[if: flag.files_petition == 1]` **Renata Salgado:** "You received Rosa Delmar yourself, in the anteroom. She has not forgotten that. She called my office this morning and asked for you by name."
 

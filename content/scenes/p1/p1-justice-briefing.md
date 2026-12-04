@@ -15,7 +15,7 @@ scheduled: true
 
 ## opening
 
-The Ministry of Justice is an old stone building across the square from Congress. Salgado's office still has her predecessor's portrait leaning against the wall, facing it. She has not decided what to do with it.
+The Ministry of Justice is an old stone building across the square from the Senate. Salgado's office still has her predecessor's portrait leaning against the wall, facing it. She has not decided what to do with it.
 
 On her desk there are three folders side by side, and a sealed envelope a little apart from them.
 
@@ -25,7 +25,7 @@ On her desk there are three folders side by side, and a sealed envelope a little
 
 > **Renata Salgado:** "The second is a labour agreement: a formal negotiation with the unions on wages and rights. It would reduce the risk of strikes, especially in Katanaí."
 
-> **Renata Salgado:** "The third is an independent anti-corruption department. It would investigate public officials, including people in Congress, without needing my approval or yours."
+> **Renata Salgado:** "The third is an independent anti-corruption department. It would investigate public officials, including people in the Senate, without needing my approval or yours."
 
 → questions
 
@@ -45,16 +45,16 @@ She moves the envelope a little closer to you.
 
 > **Renata Salgado:** "This arrived the day after the election, with no sender. I haven't opened it. If I open it and it contains evidence of a crime, I'm required by law to act on it."
 
-> **Renata Salgado:** "I think it concerns Pelan Avros, the leader of the PM in Congress. There have been rumours about him for years, about public contracts in Mognagna."
+> **Renata Salgado:** "I think it concerns Pelan Avros, the leader of the PM in the Senate. There have been rumours about him for years, about public contracts in Mognagna."
 
 *If it is Avros, it probably involves people in the OPP as well. Avros has worked with them for years.*
 
 1. **"Open it."** `[salgado loyalty +2]` `[avros suspicion +10]` `[flag: avros_envelope = 1]` `[flag: path_hold += 1]`
    ↳ She opens it and reads the two pages inside, then turns them face down.
-   ↳ > **Renata Salgado:** "Names, dates and three contracts in Mognagna. Pelan Avros is named. So is an OPP deputy. It isn't enough for a case yet. But now I have to start looking."
+   ↳ > **Renata Salgado:** "Names, dates and three contracts in Mognagna. Pelan Avros is named. So is an OPP senator. It isn't enough for a case yet. But now I have to start looking."
 2. **"Keep it closed until the budget has passed."** `[salgado loyalty -2]` `[flag: avros_envelope = 2]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
    ↳ > **Renata Salgado:** "I'll keep it closed. I'll also write down the date you asked me to."
-   ↳ `[if: flag.voice_tone == 'tentative']` *You need Avros's deputies for the budget. After the budget, the law can take its course.*
+   ↳ `[if: flag.voice_tone == 'tentative']` *You need Avros's senators for the budget. After the budget, the law can take its course.*
    ↳ `[if: flag.voice_tone == 'hold']` *After the budget. She wrote down the date, and so will you.*
    ↳ `[if: flag.voice_tone != 'tentative' && flag.voice_tone != 'hold']` *The budget needs Avros's bench. The envelope keeps.*
 3. **"Give it to me."** `[salgado loyalty -1]` `[flag: avros_envelope = 3]` `[+1 STRUCT]` `[flag: path_harden += 1]`

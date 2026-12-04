@@ -23,7 +23,7 @@ The ministers are already seated when you come in. They stand up, and you ask th
 
 At the far end of the table, a woman in a grey suit is arranging folders in front of each chair. This is Livia Harvan, your Chief of Staff. She runs the President's office: your diary, who gets to see you, and the paperwork between you and the ministries. She also manages relations with the parties in the coalition. She is in her late thirties, from Ibicuí, and she comes from the OPP. Her uncle, Odel Harvan, leads that party. She has a reputation for being very well organised.
 
-Caio Mertens, your vice president, sits on your right. He will attend most cabinet meetings but rarely speak in them. His work is mainly in Congress.
+Caio Mertens, your vice president, sits on your right. He will attend most cabinet meetings but rarely speak in them. His work is mainly in the Senate.
 
 > **Livia Harvan:** "Good afternoon, Madam President. With your permission, I'll run this first meeting."
 
@@ -75,7 +75,7 @@ Tobias Marne is the Minister of Planning and Development. His ministry plans and
 
 > **Livia Harvan:** "Next, the social ministries. Health and Social Programmes, then Education."
 
-Owin Dara is the Minister of Health and Social Programmes. His ministry runs the public hospitals and clinics, and also the cash transfers that many poor families depend on. He is in his sixties, from Mognagna, and worked for many years as a doctor in a public hospital in Sugar Bay before going into politics. He is a PM member and close to the party's leader in Congress, Pelan Avros. He was reading a message on his phone when Livia called his name. He puts it away.
+Owin Dara is the Minister of Health and Social Programmes. His ministry runs the public hospitals and clinics, and also the cash transfers that many poor families depend on. He is in his sixties, from Mognagna, and worked for many years as a doctor in a public hospital in Sugar Bay before going into politics. He is a PM member and close to the party's leader in the Senate, Pelan Avros. He was reading a message on his phone when Livia called his name. He puts it away.
 
 > **Owin Dara:** "Madam President. Two areas. Hospitals and clinics are underfunded everywhere and missing in many places, especially in Mognagna and Ibira. The transfer programmes are what keep many families in those regions fed."
 
@@ -105,7 +105,7 @@ Helena Kaval is the Minister of Education. Her ministry is responsible for schoo
 
 Renata Salgado is the Minister of Justice, Interior and Labour. It is a large ministry: the federal police, the prisons, relations with the courts, relations between the federal government and the states, and labour law and the unions. She is in her fifties and had a long career as a judge before the PM invited her to join the party. She sits very straight and speaks from short notes.
 
-> **Renata Salgado:** "Madam President. Three areas need attention. Organised crime is strong in Ibira and in the peripheries of the big cities. Corruption cases from the last two governments are still open, and some of them reach people in Congress. And the unions want a formal negotiation on wages and labour rights."
+> **Renata Salgado:** "Madam President. Three areas need attention. Organised crime is strong in Ibira and in the peripheries of the big cities. Corruption cases from the last two governments are still open, and some of them reach people in the Senate. And the unions want a formal negotiation on wages and labour rights."
 
 > **Renata Salgado:** "There is also a petition from the families of people who disappeared under the dictatorship. They are asking for the military archives to be opened. I'd like to discuss that with you separately."
 
@@ -156,7 +156,7 @@ Celeste Aroun is the Minister of Exterior, in charge of embassies and relations 
 
 The ministers collect their papers and leave. Fontes and Marne leave together, talking. Dara is on his phone again before he reaches the door. Mertens stays in his seat, and so does Livia.
 
-> **Livia Harvan:** "Madam President, one more thing before you go, and the Vice President will want to brief you on Congress afterwards. It's about the cartels."
+> **Livia Harvan:** "Madam President, one more thing before you go, and the Vice President will want to brief you on the Senate afterwards. It's about the cartels."
 
 → cartels
 

@@ -77,7 +77,7 @@ Henrick Daur comes in without knocking. He leads the Front's bench in the Senate
 
 > **Henrick Daur:** "That is abroad. I'll say the part at home. Tekoku sends more to the capital than it sees again, and what it sends goes south, to states that will never send it back."
 
-> `[if: flag.reform_stance == 1]` **Henrick Daur:** "And in January you told Senator Lessa you were open to her Senate. Ibicuí's Senate. We heard that here the same week."
+> `[if: flag.reform_stance_public && flag.reform_stance == 1]` **Henrick Daur:** "And in January you told Senator Lessa you were open to her Senate. Ibicuí's Senate. We heard that here the same week."
 
 > `[if: flag.strawberry_open]` **Henrick Daur:** "You have just told eleven thousand people in this city that their factory must compete with phones sold below cost. They vote here."
 

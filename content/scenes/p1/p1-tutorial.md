@@ -69,7 +69,7 @@ The screen shows Kunasai and its neighbours. `[highlight: map]`
 
 `[highlight: hud-fc]` Financial Capital (FC) is money the government can actually use, after salaries, pensions and debt interest are paid. Unspent FC is kept for later periods.
 
-`[highlight: hud-ipi]` Internal Political Influence (IPI) is your leverage at home: in Congress, in the cabinet and with institutions. It comes mostly from how loyal and capable your ministers and allies are. Half of it carries over to the next period.
+`[highlight: hud-ipi]` Internal Political Influence (IPI) is your leverage at home: in the Senate, in the cabinet and with institutions. It comes mostly from how loyal and capable your ministers and allies are. Half of it carries over to the next period.
 
 `[highlight: hud-epi]` External Political Influence (EPI) is your leverage abroad. It depends on your relations with other countries, weighted by how important they are. Half of it carries over.
 

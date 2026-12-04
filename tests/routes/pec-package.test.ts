@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
+import { fixture, play as playScene } from './play';
 import { tekokuRoute } from './builders';
 import {
   cheapest, draftPicks, measure, OUTCOMES, packagesOf, pec, stateAt, withPackage, type Outcome, type OutcomeSummary, type Package,
@@ -1056,7 +1057,7 @@ describe('Scenes of the constitutional package', () => {
       // the 1.2 reply stays where it was written, and the 4.1 position reads it
       expect(game.state.flags.reform_stance).toBe(1);
       expect(game.state.flags.reform_position).toBe(3);
-      expect(text).toMatch(/Augusta Lessa: .*In January you were open/);
+      expect(text).toContain('puts it back in her case');
     }
     const scene = Game.newGame(content).scene('p2-reform-push')!;
     expect(scene.meta.portraits).toEqual(expect.arrayContaining(['belzens', 'vando']));
@@ -1128,5 +1129,26 @@ describe('Scenes of the constitutional package', () => {
     };
     expect(invited({ pec_veto: 'line_item' })).not.toMatch(/capital party invitation/i);
     expect(invited({ 'constitution.veto': 'line_item' })).toMatch(/capital party invitation/i);
+  });
+});
+
+describe('Lessa and the January Senate conversation', () => {
+  it.each([true, false])('keeps the party briefing separate from permission to speak publicly (%s)', publicly => {
+    const game = fixture(1, 2);
+    playScene(game, 'p1-lessa-visit', [
+      /what do you need from the government/i, /open to changing/i,
+      publicly ? /accurately describe/i : /leave my position private/i, /tell him exactly/i,
+    ]);
+    expect(game.state.flags.lessa_odel_message).toBe('full');
+    const avros = playScene(game, 'p1-avros-bench', [/what does the bench think/i]).heard;
+    expect(avros.includes("They read that you're 'open'")).toBe(publicly);
+    expect(avros.includes('whether Lessa got a yes')).toBe(!publicly);
+    const front = playScene(game, 'party-nf-solano').heard;
+    expect(front.includes('We heard that here the same week')).toBe(publicly);
+    const lessa = playScene(game, 'p2-reform-push', [/your motion, and the alliance/i]).heard;
+    expect(lessa.includes('you told me you were open')).toBe(publicly);
+    expect(lessa.includes('A slip inside')).toBe(!publicly);
+    const odel = playScene(game, 'party-benches-rooms', [/bring them in/i, /receive the order and progress/i]).heard;
+    expect(odel).toContain('Livia rang me');
   });
 });
