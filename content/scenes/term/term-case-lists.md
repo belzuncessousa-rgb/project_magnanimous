@@ -25,12 +25,9 @@ Kesht has two folders on the table and does not open either. They are the same g
 
 > `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The ministry will say what a court can accept, Madam President. Minister Salgado's notes on these files end in the spring."
 
-⚙️ Competent and unaffiliated (author, 2 December 2026): the person Lara might want for Justice, Interior and Labour whatever the parties ask. Slot `independent_justice` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.independent_justice`; the list for the run at 8.1 (`term-nomination`, beat `list`) offers the slot only when it is set. The lines carry the function only: this person had already dealt with the problem in front of her, and nobody praises them. A president who skipped this scene never met the person.
-⚙️ IDEAS for `independent_justice` (suggestions for the author and ChatGPT, not decisions). (a) A federal prosecutor who built these case lists, who answers for the cartel line Lara chose (`cartel_line`, `cartel_cases_late`, `informants`). (b) The registrar or the accountant of the Avros review (`institution-registrar`, `institution-accountant`). (c) A judge from the hearing (`term-hearing`). Hesitation: Renata Salgado (`salgado`) is the Movement's cleanest name; on the Vanguard's ticket this chair is promised (`cv_terms`), and naming anyone else breaks the page.
+`[flag: met.independent_justice = true]` At the end of the table, federal prosecutor Rosa Vilar turns two files face down so you can see the labels on their backs. Both carry the same witness number.
 
-`[flag: met.independent_justice = true]` A federal prosecutor sits at the end of the table with the indictments that are ready, and a second pile of those that are not.
-
-> **A federal prosecutor:** "I can tell you which of these a court will hear this year, Madam President, which will fail, and why. I wrote the second list first."
+> **Rosa Vilar:** "These looked like two accounts until we checked them. It's one person telling the same story twice. I've left both on the list so whoever takes them next knows why I haven't signed."
 
 ⚙️ One line on how the term's line turned out, from the person who carried it.
 

@@ -9,6 +9,20 @@ import { gameAt, play, type Played } from './round2-labour-projects.test';
 const said = (played: Played, pattern: RegExp) => played.lines.some(line => pattern.test(line));
 const INSIDE = /bring your table inside/i;
 
+it('the last service review brings back the instruction Vidal received in Sugar Bay', () => {
+  const choices: [RegExp, RegExp][] = [
+    [/confirmed hours and addresses/i, /notice you asked the district/i],
+    [/costed option/i, /wages for an extra Saturday/i],
+    [/next confirmed change/i, /crossed out “patients seen”/i],
+  ];
+  for (const [choice, expected] of choices) {
+    const visit = gameAt(3, 2);
+    play(visit, 'institution-health-hours', [choice]);
+    const review = play(gameAt(7, 2, visit.state.flags), 'term-late-services');
+    for (const [, possible] of choices) expect(said(review, possible)).toBe(possible === expected);
+  }
+});
+
 it('the health review remembers the corridor conversation and the reports Lara requested independently', () => {
   for (const spoke of [true, false]) {
     for (const requested of [true, false]) {

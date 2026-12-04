@@ -17,7 +17,6 @@ turn: 2
 ⚙️ Review round 2 (author's decision D4; religion review, change 1; B65, B24). An alliance with Faith and Family is an act, not an opinion level: the scene also opens for the president who took Pastor Baal's pulpit tour at 6.2 (`pulpit_tour`) or kept a door open to Muul at the vigil (`muul_bridge`). On the tour path Elom Durres is in the room, as Baal's scene promised. Kaval's voluntary hour (`curriculum_answer == 'voluntary'`) is a promise half kept: Muul says so, and it is why the terms are still asked. Asking them to endorse the published programme is not an act: unless one already stands, the pastors read Solano's name at 8.3. Player-facing lines say "Faith and Family", never "the Front" alone.
 
 ⚙️ Nominee (author, 2 December 2026: "Lara should be able to ask who they are"; the author and ChatGPT decide who it is). The last page asks for an appropriation and for a register of meals; the register has a keeper. If Lara asks, the conference names a national coordinator with a desk in the Health ministry: slot `nominee_fff_centres` (PLACEHOLDER). `asked.nominee_fff_centres`; `nominee.fff_centres` = accepted (the statement is issued as written) / other_name (issued, the coordinator chosen by the ministry: one point of Faith and Family's opinion) / refused (after asking, no agreement). A post for the next term: nothing changes in this one. Reader: the epilogue.
-⚙️ IDEAS for `nominee_fff_centres` (suggestions, not decisions). (a) Elom Durres (`durres`), the young preacher Pastor Baal presented in the studio at 6.2 ("in ten years he will be standing where I stand"; he told Lara he voted for her): Baal's choice, where Muul would have chosen an accountant. (b) Pastor Kerner Muul himself (`muul`), leaving the bench for the desk. (c) The woman who runs the Front's centre of 4.2 (`party-fff-centre`). Hesitation: a preacher with a ministry desk and a public budget, a year before he has a television hour of his own; the Communion's bishops will say so (`communion`).
 
 Muul asks the campaign staff for a smaller room. While they look for one, he reads the statement he has brought and makes a correction in the first paragraph.
 
@@ -39,7 +38,6 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 
 > `[if: flag.faith_table == 'open']` **Kerner Muul:** "One book for any kitchen that admits whoever comes. You signed that at Sugar Bay. It is what my bench asked for before Pastor Baal asked for more."
 
-> `[if: flag.curriculum_answer == 'voluntary']` **Kerner Muul:** "The family hour became a voluntary hour after class. The conference counted that as a promise half kept. It is why the last page is still there."
 
 > **Lara Vento:** "Are there conditions in the statement?"
 
@@ -51,22 +49,31 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 
 > **Kerner Muul:** "The conference approved asking you to submit a two-unit appropriation for municipal meal centres. Eligibility would be open to centres that admit anyone and file a monthly register of meals served."
 
+Muul points to the last line before the signatures. The conference is proposing Joana Reis to keep the national register if the Senate votes the money.
+
+`[if: done.party-fff-centre]` You recognise the name. She was the woman who checked the calendar before she let Muul borrow the room. At three she had promised it to the children.
+
+→ offer
+
+## offer
+
 1. **"Accept the endorsement on the written terms."** `-> announcement`
 2. **"Ask them to endorse the published programme."** `[flag: fff_endorsement_counteroffer = true]` `-> end`
    ↳ He takes another copy of Lara's programme to submit to the party.
 3. **"Continue without their endorsement."** `[flag: fff_endorsement_declined = true]` `[flag: fff_endorses = solano]` `[if: flag.asked.nominee_fff_centres]` `[flag: nominee.fff_centres = refused]` `-> end`
    ↳ > **Kerner Muul:** "I'll tell our conference we didn't reach an agreement."
-4. **"Who would hold the register of the centres?"** `[once]` `[flag: asked.nominee_fff_centres = true]` `-> opening`
-   ↳ > **Kerner Muul:** "The conference asks for a national coordinator of the register, with a desk in the Health ministry. It has a name, and it vouches for the name."
-   ↳ > **Kerner Muul:** "The coordinator would visit the centres and sign the monthly count. The name is on the last page, under the appropriation."
-   ↳ > **Campaign aide:** "We have a reservation about that name. I can give it to you before you answer."
+4. **"Why does the conference want Joana for the post?"** `[once]` `[flag: asked.nominee_fff_centres = true]` `-> offer`
+   ↳ > **Kerner Muul:** "Joana Reis. She runs the lunch register at our community centre. She was the first to ask the council how she ought to count a plate somebody takes home. It turned out the kitchens had been doing it three different ways."
+   ↳ > **Kerner Muul:** "She'd visit the centres and sign the count for the ministry. She made us put the travelling expenses in writing. Her husband has the use of their van on Tuesdays."
+   ↳ > **Campaign aide:** "Her own kitchen would send her a return every month. Who signs off on that one?"
+   ↳ > **Kerner Muul:** "At present I take it to the town clerk. I'd be happy to put that in the statement." He waits with the cap off his pen.
 
 ## announcement
 
 > **Campaign aide:** "The statement commits you to submitting the appropriation. The Senate would still have to pass it. Muul can read the joint statement outside when you give the word."
 
 1. **"Issue the statement."** `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[approval +3 @ tapira]` `[flag: nominee.fff_centres = accepted]`
-   ↳ Muul reads the approved statement to the press.
+   ↳ Muul reads the statement to the press. When a reporter asks when the money will arrive, he folds his copy. "We have a sponsor for the bill. Ask me again after the vote."
 2. **"Hold the statement."** `[flag: fff_endorsement_declined = true]` `[if: flag.asked.nominee_fff_centres]` `[flag: nominee.fff_centres = refused]`
 3. **"Issue it. The coordinator is appointed by the ministry, by competition."** `[show if: flag.asked.nominee_fff_centres]` `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[approval +3 @ tapira]` `[flag: nominee.fff_centres = other_name]` `[fff opinion -1]`
    ↳ > **Kerner Muul:** "The conference will take that from me. I will tell it the name may apply like anyone."

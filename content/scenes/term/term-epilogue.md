@@ -747,31 +747,31 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.cabinet_listed || flag.cabinet_closed || flag.nominee.cv_justice || flag.nominee.cv_defense || flag.nominee.cv_intelligence || flag.nominee.cp_planning || flag.nominee.ca_audit || flag.nominee.nf_commission || flag.nominee.fff_centres || flag.nominee.opp_works || flag.nominee.opp_health]` The first paper in the diary is the cabinet list. The names that came with promises are at the top.
 
-`[if: flag.nominee.cv_justice == 'accepted' && (!flag.cabinet.justice || flag.cabinet.justice == 'cv')]` The Vanguard's name is on it, for Justice, Interior and Labour.
+`[if: flag.nominee.cv_justice == 'accepted' && (!flag.cabinet.justice || flag.cabinet.justice == 'cv')]` Eva Amaro takes Justice, Interior and Labour. The dockworkers have the name of the lawyer who will sit in her chair next Friday.
 
 `[if: flag.nominee.cv_justice == 'other_name' && (!flag.cabinet.justice || flag.cabinet.justice == 'cv')]` The Vanguard's second name is on it, for Justice, Interior and Labour. The first was withdrawn at your request.
 
-`[if: flag.nominee.cv_defense == 'accepted' && (!flag.cabinet.defense || flag.cabinet.defense == 'cv')]` The Vanguard's name is on it, for Defense.
+`[if: flag.nominee.cv_defense == 'accepted' && (!flag.cabinet.defense || flag.cabinet.defense == 'cv')]` Bruno Sera takes Defense. At the pension society his old chair stays empty until its members elect a successor.
 
 `[if: flag.nominee.cv_defense == 'other_name' && (!flag.cabinet.defense || flag.cabinet.defense == 'cv')]` The Vanguard's second name is on it, for Defense. The first was withdrawn at your request.
 
 `[if: flag.nominee.cv_defense == 'refused']` Defense is not on the Vanguard's page. Its name for that chair is on no list of yours.
 
-`[if: flag.nominee.cv_intelligence == 'accepted' && (!flag.cabinet.intelligence || flag.cabinet.intelligence == 'cv')]` The Vanguard's name is on it, for Intelligence.
+`[if: flag.nominee.cv_intelligence == 'accepted' && (!flag.cabinet.intelligence || flag.cabinet.intelligence == 'cv')]` Ada Urbel takes Intelligence. She leaves the letter about her own file with the registrar and asks for a receipt like any other applicant.
 
 `[if: flag.nominee.cv_intelligence == 'other_name' && (!flag.cabinet.intelligence || flag.cabinet.intelligence == 'cv')]` The Vanguard's second name is on it, for Intelligence. The first was withdrawn at your request.
 
 `[if: flag.nominee.cv_intelligence == 'refused']` Intelligence is not on the Vanguard's page. Its name for that chair is on no list of yours.
 
-`[if: flag.nominee.cp_planning == 'accepted' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` The Capital Party bench's name is on it, for Planning and Development.
+`[if: flag.nominee.cp_planning == 'accepted' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` Lia Veras takes Planning and Development. She asks for the railway estimates with the loading times entered separately for small consignments.
 
 `[if: flag.nominee.cp_planning == 'other_name' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` Planning and Development is the Capital Party's, under the second name Lucas Belzens sent.
 
 `[if: flag.nominee.cp_planning == 'refused']` No chair on it was promised to the Capital Party. Lucas Belzens has asked for an hour on Thursday.
 
-`[if: flag.nominee.ca_audit == 'accepted' && flag.coalition_offer.ca == 'accepted']` The Alliance's name is on it, for the new audit office.
+`[if: flag.nominee.ca_audit == 'accepted' && flag.coalition_offer.ca == 'accepted']` Leonor Paes takes the new audit office. Her first bulletin gives each department a space to print its reply alongside her findings.
 
-`[if: flag.nominee.ca_audit == 'other_name' && flag.coalition_offer.ca == 'accepted']` The audit office will be filled by competition. The Alliance's name has entered it, and Roan Telves says he will not read the list until it is published.
+`[if: flag.nominee.ca_audit == 'other_name' && flag.coalition_offer.ca == 'accepted']` The audit office will be filled by competition. Leonor Paes has entered it. Roan Telves tells the selection clerk to send him the list on the day everybody else can read it.
 
 `[if: flag.nominee.ca_audit == 'refused']` There is no audit office on it, and the Alliance's name is on no list of yours.
 
@@ -781,9 +781,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.nominee.nf_commission == 'refused']` The Front's name for the history commission chairs nothing.
 
-`[if: flag.nominee.fff_centres == 'accepted']` Lower down is Faith and Family's name, coordinator of the meal centres once the appropriation passes.
+`[if: flag.nominee.fff_centres == 'accepted']` Joana Reis has sent a sample page for the national meal register. There is a narrow column for meals carried home. She is still doing lunches at the community centre while the appropriation waits for a vote.
 
-`[if: flag.nominee.fff_centres == 'other_name']` The meal centres' coordinator will be chosen by the ministry. Faith and Family's name may apply like anyone.
+`[if: flag.nominee.fff_centres == 'other_name']` The meal centres' coordinator will be chosen by the ministry. Joana Reis asks the ministry to send the application to her home. Letters addressed to the kitchen have a way of getting grease on them.
 
 `[if: flag.nominee.fff_centres == 'refused']` Faith and Family's name for the meal centres is on no page of it.
 
@@ -801,75 +801,77 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ⚙️ The list for the run, read back (author, 2 December 2026; `term-nomination`, beat `list`, and the late faces of `term-final-address`). One line per chair that Lara settled herself (`cabinet.<ministry>` = independent, by `cabinet.<ministry>.name`: the person met during the term, or a late face), one line for the sitting minister who is replaced or kept, one for Communications, and one per chair given to a party that asked for it (`cabinet.<ministry>` = a party id), and one per party by its outcome (`cabinet_deal.<party>` second; `cabinet_broken.<party>` when it got nothing; `cabinet_betrayed.<party>` after the announcement). The people are PLACEHOLDER slots and are named by where she met them. Words only: nothing here moves an index.
 
-`[if: flag.cabinet.defense == 'independent' && flag.cabinet.defense.name == 'independent_defense']` Defense goes to the quartermaster you met over the equipment register.
+`[if: flag.cabinet.defense == 'independent' && flag.cabinet.defense.name == 'independent_defense']` Davi Rios takes Defense. He asks the depots to correct his copy of the inventory before the new minister signs for what is in it.
 
 `[if: flag.cabinet.defense && flag.cabinet.defense != 'sitting' && !flag.voss_resigned]` Aldric Voss heard it from you, in person, and asked only for the date.
 
 `[if: flag.cabinet.defense == 'sitting' && !flag.voss_resigned]` Aldric Voss keeps Defense.
 
-`[if: flag.cabinet.defense.name == 'late_face_2']` Defense goes to the specialist you met in the hall on the night of the last address.
+`[if: flag.cabinet.defense.name == 'late_face_2']` Teresa Aral takes Defense. Her first statement includes a correction to the figures your campaign distributed at the last address.
 
-`[if: flag.cabinet.justice == 'independent' && flag.cabinet.justice.name == 'independent_justice']` Justice, Interior and Labour goes to the prosecutor you met over the case lists.
+`[if: flag.cabinet.justice == 'independent' && flag.cabinet.justice.name == 'independent_justice']` Rosa Vilar takes Justice, Interior and Labour. The cases she declined to sign go to her successor with her reasons on the covers.
 
 `[if: flag.cabinet.justice && flag.cabinet.justice != 'sitting' && !flag.salgado_resigned]` Renata Salgado heard it from you, in person. She had the handover notes ready.
 
 `[if: flag.cabinet.justice == 'sitting' && !flag.salgado_resigned]` Renata Salgado keeps Justice, Interior and Labour.
 
-`[if: flag.cabinet.justice.name == 'late_face_1']` Justice, Interior and Labour goes to the jurist you met in the hall on the night of the last address.
+`[if: flag.cabinet.justice.name == 'late_face_1']` Lídia Foz takes Justice, Interior and Labour. She asks that the front desk keep a plain-language copy of each new circular for people who come in off the street.
 
-`[if: flag.cabinet.intelligence == 'independent' && flag.cabinet.intelligence.name == 'independent_intelligence']` Intelligence goes to the analyst who carried in the service's files in your second year.
+`[if: flag.cabinet.intelligence == 'independent' && flag.cabinet.intelligence.name == 'independent_intelligence']` Nuno Sá takes Intelligence. His first staffing return leaves a vacancy on one team that used to be filled on paper by somebody working on the other.
 
 `[if: flag.cabinet.intelligence && flag.cabinet.intelligence != 'sitting']` Darian Kesht returned his pass without a word about it.
 
 `[if: flag.cabinet.intelligence == 'sitting']` Darian Kesht keeps Intelligence.
 
-`[if: flag.cabinet.planning == 'independent' && flag.cabinet.planning.name == 'independent_planning']` Planning and Development goes to the engineer you met at the second site.
+`[if: flag.cabinet.planning == 'independent' && flag.cabinet.planning.name == 'independent_planning']` Iara Melo takes Planning and Development. For the first site meeting she sends the district three clean copies of the drawing and asks for all three back.
 
 `[if: flag.cabinet.planning && flag.cabinet.planning != 'sitting']` Tobias Marne has asked which of his contracts the new minister will read first.
 
 `[if: flag.cabinet.planning == 'sitting']` Tobias Marne keeps Planning and Development.
 
-`[if: flag.cabinet.health == 'independent' && flag.cabinet.health.name == 'independent_health']` Health and Social Programmes goes to the district officer you met at Sugar Bay.
+`[if: flag.cabinet.health == 'independent' && flag.cabinet.health.name == 'independent_health']` Inês Vidal takes Health and Social Programmes. The first thing she asks the ministry for is the number of people who came to an appointment last month and found the clinic shut.
 
 `[if: flag.cabinet.health && flag.cabinet.health != 'sitting' && flag.cabinet.health != 'pm' && !flag.dara_resigned]` Owin Dara heard it from you, and asked for a word in Mognagna.
 
 `[if: flag.cabinet.health == 'sitting' && !flag.dara_resigned]` Owin Dara keeps Health and Social Programmes.
 
-`[if: flag.cabinet.education == 'independent' && flag.cabinet.education.name == 'independent_education']` Education goes to the schools officer you met at the start of the school term.
+`[if: flag.cabinet.education == 'independent' && flag.cabinet.education.name == 'independent_education']` Marta Leal takes Education. Her first circular asks each district to give parents a telephone number where somebody knows which teaching posts are still vacant.
 
 `[if: flag.cabinet.education && flag.cabinet.education != 'sitting' && !flag.kaval_resigned]` Helena Kaval heard it from you. She asked who would hold the line on the curriculum.
 
 `[if: flag.cabinet.education == 'sitting' && !flag.kaval_resigned]` Helena Kaval keeps Education.
 
-`[if: flag.cabinet.defense == 'nf']` Defense goes to the National Front's name.
+`[if: flag.cabinet.defense == 'nf']` Bento Prado comes out of retirement to take Defense. The pension office is the first stop on his printed schedule.
 
-`[if: flag.cabinet.intelligence == 'opp']` Intelligence goes to the OPP's name.
+`[if: flag.cabinet.intelligence == 'opp']` Gil Arantes takes Intelligence. He signs for the same archive he once handed over to Kesht.
 
-`[if: flag.cabinet.justice == 'opp']` Justice, Interior and Labour goes to the OPP's name.
+`[if: flag.cabinet.justice == 'opp']` Cecília Moura takes Justice, Interior and Labour. Her former clients are sent copies of their briefs and the name of the lawyer who will appear for them.
 
-`[if: flag.cabinet.justice == 'ca']` Justice, Interior and Labour goes to the Alliance's name.
+`[if: flag.cabinet.justice == 'ca']` Vera Domar takes Justice, Interior and Labour. She asks the appointments board for the number of applicants still waiting to hear their appeals.
 
-`[if: flag.cabinet.justice == 'fff']` Justice, Interior and Labour goes to Faith and Family's name.
+`[if: flag.cabinet.justice == 'fff']` Samuel Orta takes Justice, Interior and Labour. Both kitchens whose appeals he handled receive a letter naming their new solicitor.
 
-`[if: flag.cabinet.justice == 'cp']` Justice, Interior and Labour goes to the Capital Party bench's name.
+`[if: flag.cabinet.justice == 'cp']` João Faria takes Justice, Interior and Labour. The carriers have retained another lawyer for their cases with the inspectorate.
 
-`[if: flag.cabinet.education == 'ca']` Education goes to the Alliance's name.
+`[if: flag.cabinet.education == 'ca']` Maria Curite takes Education. The first examination notice gives candidates the right to see their marked paper.
 
-`[if: flag.cabinet.education == 'fff']` Education goes to Faith and Family's name.
+`[if: flag.cabinet.education == 'fff']` Dina Salém takes Education. She gives her replacement the keys to the night school before she leaves for the capital.
 
-`[if: flag.cabinet.education == 'nf']` Education goes to the National Front's name.
+`[if: flag.cabinet.education == 'nf']` Ana Vilas takes Education. Her opening meeting is with the colleges that train the people who will have to teach the syllabus.
 
-`[if: flag.cabinet.planning == 'pm']` Planning and Development goes to the Movement bench's name.
+`[if: flag.cabinet.planning == 'pm']` Elisa Monte takes Planning. The next call for road applications asks each district to state when its last request was made.
 
-`[if: flag.cabinet.health == 'pm']` Health and Social Programmes stays the Movement's chair, as its delegates asked.
+`[if: flag.cabinet.health == 'pm' && !flag.dara_resigned]` The Movement gets its first choice for Health. Owin Dara goes back to his office and opens the district returns that came in over the weekend.
 
-`[if: flag.cabinet.justice == 'cv' && !flag.nominee.cv_justice]` Justice, Interior and Labour goes to the Vanguard's name.
+`[if: flag.cabinet.health == 'pm' && flag.dara_resigned]` Julio Porper takes Health for the Movement. His new office circulates its Sunday number to the district offices in all five states.
 
-`[if: flag.cabinet.defense == 'cv' && !flag.nominee.cv_defense]` Defense goes to the Vanguard's name.
+`[if: flag.cabinet.justice == 'cv' && !flag.nominee.cv_justice]` Eva Amaro takes Justice, Interior and Labour for the Vanguard.
 
-`[if: flag.cabinet.planning == 'cp' && !flag.nominee.cp_planning]` Planning and Development goes to the Capital Party bench's name.
+`[if: flag.cabinet.defense == 'cv' && !flag.nominee.cv_defense]` Bruno Sera takes Defense for the Vanguard.
 
-`[if: flag.cabinet.communications == 'celebrity']` At the bottom, in a different typeface, is the Secretary for Communications. Her first announcement had more readers than the certification.
+`[if: flag.cabinet.planning == 'cp' && !flag.nominee.cp_planning]` Lia Veras leaves the freight exchange for Planning and Development.
+
+`[if: flag.cabinet.communications == 'celebrity']` Nara Luzia signs for the Communications office in the looping hand she uses on record sleeves. Two members of the palace staff have brought copies for her to sign.
 
 `[if: flag.cabinet_broken.opp && !flag.cabinet_betrayed.opp]` The OPP asked for a chair and was given none. Odel Harvan wrote the date in his diary and closed it.
 

@@ -27,15 +27,14 @@ const region = (id: string, values: Record<string, number>) => (g: Game) => Obje
 const both = (...fs: ((g: Game) => void)[]) => (g: Game) => fs.forEach(f => f(g));
 const done = (...ids: string[]) => (g: Game) => { g.state.completedScenes.push(...ids); };
 
-describe('the household voice: a placeholder, hosted at home, free to watch', () => {
-  it('she is a placeholder in the cast, without a name or a portrait on any stage', () => {
+describe('the household voice: Irene at home, free to watch', () => {
+  it('the named housekeeper is introduced at home and has no stage portrait', () => {
     expect(content.world.actors.some(a => a.id === 'household_1')).toBe(true);
     const entry = (JSON.parse(readFileSync('content/characters.json', 'utf8')) as Record<string, unknown>[]).find(c => c.id === 'household_1')!;
-    expect(String(entry.note)).toMatch(/no name, age, region or biography is fixed/);
-    expect(entry.group).toBe('placeholder');
-    expect(entry.name).toBe('The housekeeper');
+    expect(scene('household-first-morning').beats.flatMap(b => b.steps).some(step => step.type === 'prose' && step.prose.text.includes(String(entry.name)))).toBe(true);
+    expect(entry.group).toBe('personal');
+    expect(entry.name).toBe('Irene Mourão');
     for (const s of content.scenes) expect(s.meta.portraits, s.id).not.toContain('household_1');
-    // the ideas for who she is are offered, not decided, above her first appearance
     expect(content.scenes.some(s => s.id === 'household-first-morning')).toBe(true);
   });
 
@@ -303,7 +302,7 @@ describe('the household voice: what she says is the state of the country', () =>
 });
 
 describe('the household voice: played through whole terms', () => {
-  const hear = /The housekeeper|housekeeper's/;
+  const hear = /Irene Mourão|The housekeeper|housekeeper's/;
   const term = (name: string, extra: Route = {}) => {
     const base = routes[name]!();
     const trace = runRoute({ ...base, ...extra, hear, picks: { ...base.picks,

@@ -19,11 +19,11 @@ turn: 2
 
 The community centre lends its front room to the Tabernacle three afternoons a week. When you arrive, two volunteers are clearing the tables after lunch. One keeps a plate covered for a man who has gone to collect his daughter.
 
-Pastor Kerner Muul is waiting near the office door. He asks a volunteer whether they can use the room for another twenty minutes. She checks a calendar pinned beside the door.
+Pastor Kerner Muul is waiting near the office door. He asks a volunteer whether they can use the room for another twenty minutes. She introduces herself as Joana Reis and checks a calendar pinned beside the door.
 
-> **Volunteer:** "Until three. After that the children have it."
+> **Joana Reis:** "Until three. After that the children have it."
 
-Muul takes a chair beside the window. The volunteer sits at the other end of the table with last month's meal record.
+Muul takes a chair beside the window. Joana sits at the other end of the table with last month's meal record.
 
 > **Kerner Muul:** "We asked the municipality for a grant in January. They told us to apply again after the budget. Our senators would like to know whether the next agreement will include centres like this."
 
@@ -35,7 +35,7 @@ Muul takes a chair beside the window. The volunteer sits at the other end of the
 
 > **Lara Vento:** "Who decides who can use the service?"
 
-> **Volunteer:** "Anyone can eat here. Usually we run out around half past one. The names in this book are people we've agreed to deliver to."
+> **Joana Reis:** "Anyone can eat here. Usually we run out around half past one. The names in this book are people we've agreed to deliver to."
 
 `[if: (flag.initiative.transfers || flag.communion_kitchens_offered) && !flag.communion_service_proposal_ready] [flag: communion_service_proposal_ready = true] [flag: communion_service_authorized = true] [flag: communion_service_appropriated = true]` The municipal clerk sets aside a second appointment for the Communion. Its proposal has a schedule, the open-access rules, a reporting form and the council's signed funding authorization for two kitchens.
 

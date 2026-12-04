@@ -105,19 +105,19 @@ const ASKS: Ask[] = [
       { picks: [/send me a second name/i], value: 'other_name', also: { cabinet_departure: 'coalition', dara_resigned: true } },
       { picks: [/your deputy takes the ministry/i], value: 'refused', also: { cabinet_departure: 'released' } },
     ], onlyAfterAsking: /send me a second name/i, plain: [/send me the opp's doctor/i] },
-  { slot: 'nominee_cv_justice', scene: 'term-nomination', at: [8, 1], flags: acted, more: loyal('cv', 1), reach: cv, question: /who would sit in justice/i, lines: /one name for that ministry, and it vouches/, key: 'cv_justice',
+  { slot: 'nominee_cv_justice', scene: 'term-nomination', at: [8, 1], flags: acted, more: loyal('cv', 1), reach: cv, question: /who would sit in justice/i, lines: /Eva Amaro.*Friday sitting/, reservation: /clients ought to hear that from her/, key: 'cv_justice',
     answers: [
       { picks: [/both chairs/i], value: 'accepted', also: { cv_terms: 'ministries' } },
       { picks: [/not that name for justice/i, /defense stays where it is/i], value: 'other_name', also: { cv_terms: 'labour' } },
     ], onlyAfterAsking: /not that name for justice/i, plain: [/defense stays where it is/i] },
   { slot: 'nominee_cp_planning', scene: 'term-nomination', at: [8, 1], flags: { cp_nomination_platform: true }, reach: [/capital party invitation/i, /file the capital party/i],
-    question: /who would your party bring/i, lines: /It has a name for Planning and Development/, key: 'cp_planning',
+    question: /who would your party bring/i, lines: /Lia Veras for Planning/, reservation: /owns a share in the exchange/i, key: 'cp_planning',
     answers: [
       { picks: [/planning goes to your bench's name/i], value: 'accepted' },
       { picks: [/send me another name/i], value: 'other_name' },
       { picks: [/no chair is promised/i], value: 'refused' },
     ], onlyAfterAsking: /planning goes to your bench's name/i, plain: [] },
-  { slot: 'nominee_ca_audit', scene: 'term-record-review', at: [7, 1], reach: [/call roan telves/i], question: /who would you put at the head of it/i, lines: /The Alliance has a name it would vouch for/, key: 'ca_audit',
+  { slot: 'nominee_ca_audit', scene: 'term-record-review', at: [7, 1], reach: [/call roan telves/i], question: /who would you put at the head of it/i, lines: /Leonor Paes, the Justice registrar/, reservation: /we sign the district payments/i, key: 'ca_audit',
     answers: [
       { picks: [/the audit office is yours to design/i], value: 'accepted', also: { 'coalition_offer.ca': 'accepted' } },
       { picks: [/filled by open competition/i], value: 'other_name', also: { 'coalition_offer.ca': 'accepted' } },
@@ -130,7 +130,7 @@ const ASKS: Ask[] = [
       { picks: [/no clause/i], value: 'refused', also: { nf_channel: 'declined' } },
     ], onlyAfterAsking: /under another chair/i, plain: [/the syllabus\. your commission/i] },
   { slot: 'nominee_fff_centres', scene: 'party-fff-endorsement', at: [8, 2], flags: { campaign_active: true, candidate: 'pm', 'coalition_offer.fff': 'accepted' },
-    question: /who would hold the register/i, lines: /It has a name, and it vouches for the name/, key: 'fff_centres',
+    question: /who would hold the register|why does the conference want Joana/i, lines: /Joana Reis.*lunch register/, reservation: /Who signs off on that one/, key: 'fff_centres',
     answers: [
       { picks: [/accept the endorsement/i, /issue the statement/i], value: 'accepted', also: { fff_endorsement_announced: true } },
       { picks: [/accept the endorsement/i, /appointed by the ministry/i], value: 'other_name', also: { fff_endorsement_announced: true } },
@@ -211,12 +211,20 @@ describe('nominees: every ask has a slot, a question and an answer about the per
 });
 
 describe('nominees: the Vanguard\'s price follows the record', () => {
+  it('a prior Defense inquiry still allows Lara to hear the Intelligence name at the filing', () => {
+    const game = fixture(8, 1, { ...acted, 'asked.nominee_cv_defense': true }, loyal('cv', 1));
+    const filing = play(game, 'term-nomination', [...cv, /both chairs/i, /who would hold each of them/i, /^"Intelligence\."$/]);
+    expect(filing.heard).toMatch(/Ada Urbel for Intelligence/);
+    expect(filing.heard.match(/Two chairs\. You may tell me now/g)).toHaveLength(1);
+    expect(game.state.flags.cv_security).toBe('intelligence');
+  });
+
   it('a president who governed as its ally is asked for two chairs, names the security chair, and may ask about both names', () => {
     const game = fixture(8, 1, acted, loyal('cv', 1));
     expect(game.state.flags['record.vanguard']).toBe(true);
     const { heard, offered } = play(game, 'term-nomination', [...cv, /both chairs/i, /who would hold each of them/i, /not that name for intelligence/i, /^"Defense\."$/]);
     expect(heard).toMatch(/two chairs in the next cabinet/);
-    expect(heard).toMatch(/For Defense my conference has one name, and for Intelligence another/);
+    expect(heard).toMatch(/Bruno Sera for Defense[\s\S]*Ada Urbel for Intelligence/);
     expect(offered).not.toMatch(/all three chairs|two of the three/i);
     expect(game.state.flags).toMatchObject({ candidate: 'cv', cv_terms: 'ministries', cv_security: 'defense',
       'asked.nominee_cv_defense': true, 'asked.nominee_cv_intelligence': true,
@@ -250,7 +258,7 @@ describe('nominees: the Vanguard\'s price follows the record', () => {
     const { heard, offered } = play(game, 'term-nomination', [...cv, /and the names for defense and intelligence/i, /not that name for defense/i, /all three chairs/i]);
     expect(heard).toMatch(/three chairs in the next cabinet/);
     expect(heard).toMatch(/my conference will not sign for one/);
-    expect(heard).toMatch(/For Defense my conference has one name, and for Intelligence another/);
+    expect(heard).toMatch(/Bruno Sera for Defense[\s\S]*Ada Urbel for Intelligence/);
     expect(offered).not.toMatch(/both chairs|defense stays where it is/i);
     expect(game.state.flags).toMatchObject({ candidate: 'cv', cv_terms: 'all', cv_security: 'both',
       'nominee.cv_justice': 'accepted', 'nominee.cv_defense': 'other_name', 'nominee.cv_intelligence': 'accepted' });
@@ -291,8 +299,8 @@ describe('nominees: the epilogue reads the answers', () => {
       'cabinet.justice': 'cv', 'cabinet.defense': 'cv', cabinet_closed: true };
     const heard = play(fixture(8, 3, { ...flags, ...won }), 'term-epilogue').heard;
     expect(heard).toMatch(/The first paper in the diary is the cabinet list/);
-    expect(heard).toMatch(/The Vanguard's name is on it, for Justice, Interior and Labour/);
-    expect(heard).toMatch(/The Vanguard's name is on it, for Defense/);
+    expect(heard).toMatch(/Eva Amaro takes Justice, Interior and Labour/);
+    expect(heard).toMatch(/Bruno Sera takes Defense/);
     expect(heard).toMatch(/Intelligence is not on the Vanguard's page/);
     expect(heard).toMatch(/Renata Salgado heard it from you/);
     expect(heard).toMatch(/in place of the Front's first name/);
@@ -300,7 +308,7 @@ describe('nominees: the epilogue reads the answers', () => {
     expect(heard).not.toMatch(/Darian Kesht returned his pass/);
 
     const lost = play(fixture(8, 3, { ...flags, term_ending: 'defeated', election_winner: 'solano' }), 'term-epilogue').heard;
-    expect(lost).not.toMatch(/cabinet list|The Vanguard's name is on it|on no page/);
+    expect(lost).not.toMatch(/cabinet list|Eva Amaro takes Justice|on no page/);
 
     // nobody engaged: no list at all
     const quiet = play(fixture(8, 3, { candidate: 'pm', ...won }), 'term-epilogue').heard;
@@ -376,7 +384,7 @@ describe('the cabinet for the run: people met during the term', () => {
     const opinions = () => ['pm', 'opp', 'cp', 'cv', 'nf', 'ca', 'fff'].map(id => named.state.actors[id]!.loyalty);
     const before = opinions();
     const { heard } = play(named, 'term-nomination', [...pm, /^Defense$/, /name the person i met for defense/i]);
-    expect(heard).toMatch(/quartermaster with the equipment register/);
+    expect(heard).toMatch(/Davi Rios, the quartermaster/);
     expect(named.state.flags).toMatchObject({ 'cabinet.defense': 'independent', 'cabinet.defense.name': 'independent_defense', cabinet_listed: true });
     expect(opinions()).toEqual(before);
     expect(cabinetFlags(named).filter(k => k.startsWith('cabinet_broken'))).toEqual([]);
@@ -559,7 +567,7 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(game.state.resources.FC).toBe(money - 0.5);
     expect(content.ministries.some(m => /communication/i.test(m.id))).toBe(false);
     const later = fixture(8, 2, { candidate: 'pm', 'cabinet.communications': 'celebrity' });
-    expect(play(later, 'term-campaign').heard).toMatch(/said something on her own account/);
+    expect(play(later, 'term-campaign').heard).toMatch(/Nara said to bring a sandwich/);
     // declined: nothing is written
     const no = fixture(8, 1, { 'met.celebrity_communications': true }, loyal('pm', 2));
     play(no, 'term-nomination', [...pm, /^Communications$/, /no secretariat/i]);
@@ -611,13 +619,13 @@ describe('the cabinet for the run: people met during the term', () => {
     const heard = play(fixture(8, 3, { ...won, candidate: 'cv', cv_terms: 'ministries', cv_security: 'defense', 'nominee.cv_justice': 'accepted', 'nominee.cv_defense': 'accepted',
       'cabinet.defense': 'independent', 'cabinet.defense.name': 'late_face_2', 'cabinet_betrayed.cv': true, 'cabinet_betrayed.defense': true,
       'cabinet.education': 'independent', 'cabinet.education.name': 'independent_education', 'cabinet.planning': 'sitting', 'cabinet.communications': 'celebrity' }), 'term-epilogue').heard;
-    expect(heard).toMatch(/Defense goes to the specialist you met in the hall/);
-    expect(heard).not.toMatch(/The Vanguard's name is on it, for Defense/);
-    expect(heard).toMatch(/The Vanguard's name is on it, for Justice, Interior and Labour/);
-    expect(heard).toMatch(/Education goes to the schools officer/);
+    expect(heard).toMatch(/Teresa Aral takes Defense/);
+    expect(heard).not.toMatch(/Bruno Sera takes Defense/);
+    expect(heard).toMatch(/Eva Amaro takes Justice, Interior and Labour/);
+    expect(heard).toMatch(/Marta Leal takes Education/);
     expect(heard).toMatch(/Helena Kaval heard it from you/);
     expect(heard).toMatch(/Tobias Marne keeps Planning and Development/);
-    expect(heard).toMatch(/Secretary for Communications/);
+    expect(heard).toMatch(/Nara Luzia signs for the Communications office/);
     expect(heard).toMatch(/The Vanguard lost its chair after the list was public/);
     const lost = play(fixture(8, 3, { term_ending: 'defeated', election_winner: 'solano', candidate: 'pm', cabinet_listed: true, 'cabinet.education': 'independent', 'cabinet.education.name': 'independent_education' }), 'term-epilogue').heard;
     expect(lost).toMatch(/It was never used/);

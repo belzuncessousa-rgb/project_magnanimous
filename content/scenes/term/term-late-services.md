@@ -35,6 +35,13 @@ turn: 2
 
 `[if: flag.tobacco_reports]` At the back are the quarterly returns you asked for at Sugar Bay. The two hospitals in Ibicuí have begun marking repeat admissions. A patient who goes home and comes back three times appears on the old graph as three separate cases. On the new sheet you can follow the same person through the year.
 
+
+`[if: flag.sugar_bay_hours_response == 'notice']` Inês Vidal encloses the notice you asked the district to send out. The printer had left off the Saturday hours to make the addresses fit. Vidal has put them back by hand on the copy pinned at the bus station.
+
+`[if: flag.sugar_bay_hours_response == 'cost']` Vidal's estimate from Sugar Bay gives the wages for an extra Saturday alongside the number of patients who could catch the bus that day. The line for an authorising signature is empty. You asked her what it would cost.
+
+`[if: flag.sugar_bay_hours_response == 'report']` In the Sugar Bay return, Inês Vidal has crossed out “patients seen” and written “appointments offered”. Underneath she has entered the smaller number who actually made it to the desk.
+
 → schools
 
 ## schools

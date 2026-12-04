@@ -200,8 +200,8 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 3. **"Not before the election."** `[flag: minimum_wage = refused]` `[flag: coalition_offer.cv = declined]` `[cv opinion -2]` `[if: !flag.cv_price]` `[flag: cv_price = declined]` `→ calls`
    ↳ > **Ziara Keln:** "Then we will each go to our own conference, Madam President."
 4. **"Who would your conference send to the cabinet?"** `[once]` `[flag: asked.nominee_cv_justice = true]` `[flag: asked.nominee_cv_defense = true]` `→ keln`
-   ↳ > **Ziara Keln:** "It has a name for each of the two chairs, and it vouches for both. You will have them in writing."
-   ↳ > **Livia Harvan:** "I have a reservation about each of them. Ask me before you answer her."
+   ↳ > **Ziara Keln:** "Eva Amaro for Justice. The dockworkers keep a chair in the hall for her on Fridays and send people in one at a time with their pay slips. For Defense, Bruno Sera. Half the old soldiers in my street had their pension appeals heard because he took them up."
+   ↳ > **Livia Harvan:** "I'd ask them both the same question. Which of those people have cases open against the ministry they'd take over? We owe those people a hearing too."
 
 ## muul | Faith and Family's Pulpits
 
@@ -216,7 +216,6 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 > **Kerner Muul:** "If you want our halls, come to the conference with the meal centres in your programme. I will bring a text."
 
 ⚙️ Faith and Family's coalition price (see the note in `keln`): Education first, Justice, Interior and Labour as its fallback. Slots `nominee_fff_education`, `nominee_fff_justice` (PLACEHOLDERS). Written when she asks for his text (`ask.fff`, `ask.fff.fallback`). Education collides with the Alliance and the National Front; Helena Kaval's red line is a church writing the curriculum.
-⚙️ IDEAS for `nominee_fff_education` and `nominee_fff_justice` (suggestions for the author and ChatGPT, not decisions). Education: (a) the author of the "family formation" text Pastor Baal offered at 6.2 (`faith_concession`); (b) a head teacher of the Tabernacle's schools; (c) Elom Durres (`durres`) if he is not the centres' coordinator. Justice: (a) Pastor Kerner Muul himself (`muul`), who would leave the bench; (b) a lawyer of the Front's centres (`party-fff-centre`). Hesitation: Education under a church is what Kaval resigned or nearly resigned over (`curriculum_answer`); Justice holds the police and the family courts.
 
 > **Kerner Muul:** "And the conference will ask one thing more of a president it stands beside: a chair. Education first. Failing that, Justice with the Interior."
 
@@ -225,13 +224,12 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 2. **"The programme is published. Your conference can read it."** `[flag: coalition_offer.fff = declined]` `→ calls`
    ↳ > **Kerner Muul:** "It can. I will tell them you said so."
 3. **"Who would the conference send to the cabinet?"** `[once]` `[flag: asked.nominee_fff_education = true]` `[flag: asked.nominee_fff_justice = true]` `→ muul`
-   ↳ > **Kerner Muul:** "It has a name for Education and another for Justice, and it vouches for both. I will bring them with the text."
-   ↳ > **Livia Harvan:** "I have a reservation about each, and Helena Kaval will have a stronger one about the first."
+   ↳ > **Kerner Muul:** "Education would go to Dina Salém. She teaches the oldest class at our night school. My father learned his letters there after he retired. For Justice we propose Samuel Orta, the solicitor who got the municipal kitchens the right to appeal a closure."
+   ↳ > **Livia Harvan:** "Dina helped write the family-hour lessons. I'd ask her who picks the books in a school that doesn't want her course. Samuel still has two closure appeals pending. His clients will need another solicitor."
 
 ## telves | The Alliance's Clause
 
 ⚙️ Nominee (author, 2 December 2026; the author and ChatGPT decide who it is). The audit office Lara offers has a slot behind it if she asks: `nominee_ca_audit` (PLACEHOLDER). Telves told her at 3.3 that the Alliance asks for no office, and says so again before he answers. `asked.nominee_ca_audit`; `nominee.ca_audit` = accepted (the offer stands and the Alliance's name heads it) / other_name (the office is filled by open competition: Telves is held to his own clause and approves, so it costs nothing) / refused (after asking, she declined to offer it). Readers: the campaign aide at 8.2, the epilogue.
-⚙️ IDEAS for `nominee_ca_audit` (suggestions, not decisions). (a) Maria Curite (`curite`), the Alliance's Laurel laureate, who sat beside Telves at 3.3 with a notebook and did not speak. (b) The Treasury's accountant of the Avros review (`institution-accountant`, `accountant_review`). (c) The registrar who kept the copy (`institution-registrar`). Hesitation: an audit office that publishes first reads this office too, beginning with what was paid through the district offices (`bench_debts_quiet`, `corruption`); she owes the government nothing.
 ⚙️ Roan Telves leads the Civic Alliance. He wants the thing he named at 3.3 (`party-ca-terms`): offices filled by competition, and no immunity for anyone. He reads the record like an auditor. Where Lara gave him the merit clause he says so; where she enacted immunity for herself he will not stand with her at all (hidden option, his refusal as a line).
 
 > `[if: flag.constitution.service == 'merit']` **Roan Telves:** "The first competitive lists are published. I have read them, and they were fairly drawn."
@@ -247,7 +245,6 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 > `[if: flag.ca_terms != 'education' && flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am calling to ask whether it is in the next programme."
 
 ⚙️ The Alliance's coalition price (see the note in `keln`): Education first, Justice, Interior and Labour as its fallback. Slots `nominee_ca_education`, `nominee_ca_justice` (PLACEHOLDERS). Telves said at 3.3 that the Alliance asks for no office; a coalition is another matter, and he says so. Written when he agrees to stand with her (`ask.ca`, `ask.ca.fallback`). The audit office stays the small favour it was.
-⚙️ IDEAS for `nominee_ca_education` and `nominee_ca_justice` (suggestions for the author and ChatGPT, not decisions). Education: (a) Maria Curite (`curite`), the Laurel laureate, if she is not the audit office's name; (b) the rector of the university of Tekoku (`term-project-site-second`); (c) the author of the literacy-voting proposal (story bible). Justice: (a) Roan Telves himself (`telves`); (b) the registrar of `institution-registrar`. Hesitation: an Alliance minister publishes everything and votes with nobody; in Education the Alliance's literacy agenda meets Mognagna's schools.
 
 > `[if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "I told you in your first year that the Alliance asked for no office. A coalition is another matter. If we stand on your platform we sit in your cabinet: Education, or failing that Justice, Interior and Labour."
 
@@ -256,14 +253,15 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 2. **"I wanted you to hear the list from me. That's all."** `[flag: coalition_offer.ca = declined]` `[if: flag.asked.nominee_ca_audit]` `[flag: nominee.ca_audit = refused]` `→ calls`
    ↳ > **Roan Telves:** "Thank you for telling me yourself. Good night."
 3. **"If there were an audit office, who would you put at the head of it?"** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[once]` `[flag: asked.nominee_ca_audit = true]` `→ telves`
-   ↳ > **Roan Telves:** "You are asking a man who told you he wanted no office. Very well. The Alliance has a name it would vouch for."
-   ↳ > **Roan Telves:** "The office would read the public accounts and publish what it found. That is the whole of the post."
-   ↳ > **Livia Harvan:** "I have a reservation. An office that publishes what it finds will read this office too."
+   ↳ > **Roan Telves:** "Leonor Paes, the Justice registrar. When an office sends back half the papers she asked for, she thanks them for what came and puts the other half on tomorrow's list. I once watched a permanent secretary try to get his name off that list. He had to send the papers."
+   ↳ `[if: done.institution-registrar]` You remember the carbon copy she carried into Salgado's office to settle a single digit.
+   ↳ > **Roan Telves:** "She'd take it if she could publish the outstanding requests alongside the findings. Even when the signatures she's waiting for belong to us."
+   ↳ > **Livia Harvan:** "We sign the district payments. The day she asks for our accounts, our name goes on that page. It'll still be there when the newspapers go to print, even if we send the papers next morning."
 4. **"Stand with us. The audit office is filled by open competition, your name or anyone's."** `[show if: flag.asked.nominee_ca_audit && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = other_name]` `[ca opinion_rv +1]` `→ calls`
    ↳ > **Roan Telves:** "You are holding me to my own clause. Then our name sits the competition like anyone, and I will not read the list until it is published. Yes."
 5. **"Who would the Alliance send to the cabinet?"** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[once]` `[flag: asked.nominee_ca_education = true]` `[flag: asked.nominee_ca_justice = true]` `→ telves`
-   ↳ > **Roan Telves:** "We have a name for Education and another for Justice, and we would publish both before you decided. The Alliance vouches for them."
-   ↳ > **Livia Harvan:** "I have a reservation about each. Neither of them owes this office anything."
+   ↳ > **Roan Telves:** "Maria Curite for Education. You've heard her argue for filling posts by examination. Ask her about the exam her own department set last year. For Justice, Vera Domar. She ran the legal clinic that got its marks released to the unsuccessful candidates."
+   ↳ > **Livia Harvan:** "Curite would ask a teacher in the sertão to sit the same paper as one from Atiaiaba. Will the ministry pay the fare? Domar would publish appointment appeals, including any against us. I'd ask how she'd protect the applicants' names."
 
 ## ledger | The Ledger's Call
 

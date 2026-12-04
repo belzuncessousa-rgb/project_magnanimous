@@ -24,12 +24,9 @@ Marne has asked for one morning before you sign anything.
 
 > **Tobias Marne:** "The order is ready. I'd like you to see who it lands on before your name is under it."
 
-⚙️ Competent and unaffiliated (author, 2 December 2026): the person Lara might want for Planning and Development whatever the parties ask. Slot `independent_planning` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.independent_planning`; the list for the run at 8.1 (`term-nomination`, beat `list`) offers the slot only when it is set. The lines carry the function only: this person had already dealt with the problem in front of her, and nobody praises them. A president who skipped this scene never met the person.
-⚙️ IDEAS for `independent_planning` (suggestions for the author and ChatGPT, not decisions). (a) A site engineer of the works office, who answers for the first award and how it was run (`project1_awarded`, `control.project1`, `contractor`). (b) Mayor Aurelio Jatobá of Porto Jari, if he is to be more than a mayor. (c) Lucia Brandt (`brandt`), if she is not used as the Capital Party's name. Hesitation: Tobias Marne (`marne`) came from the OPP and his red line is an audit that names his contractors; an engineer in his chair reads every contract.
+`[flag: met.independent_planning = true]` Site engineer Iara Melo kneels on one corner of the survey to hold it flat. Three people have drawn on it in different inks. She has written their names in the margin.
 
-`[flag: met.independent_planning = true]` A site engineer is waiting with the survey under one arm.
-
-> **A site engineer:** "The order lands on three groups of people, Madam President. I have walked the line with each of them. The drawings show where each objection falls, and what moving the line would cost."
+> **Iara Melo:** "I took a clean copy out to each group. People say different things to an engineer on her own. I've put the changes on one sheet so everybody can see them before we price anything."
 
 Marne lets the engineer do the explaining.
 

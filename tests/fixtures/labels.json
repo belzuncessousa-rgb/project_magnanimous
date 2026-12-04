@@ -1792,7 +1792,7 @@
   "\"Hold the statement.\"",
   "\"Issue it. The coordinator is appointed by the ministry, by competition.\""
  ],
- "party-fff-endorsement/opening/0": [
+ "party-fff-endorsement/offer/0": [
   "\"Accept the endorsement on the written terms.\"",
   "\"Ask them to endorse the published programme.\"",
   "\"Continue without their endorsement.\"",
@@ -2777,7 +2777,7 @@
   "\"Keep my remarks to the published record.\"",
   "\"I will answer for the decisions I authorized.\""
  ],
- "term-final-address/close/0": [
+ "term-final-address/last-choices/0": [
   "\"Thank them for listening.\"",
   "\"Ask for their vote.\"",
   "\"Telephone the palace: the jurist for Justice, Interior and Labour.\"",
@@ -3200,7 +3200,7 @@
   "\"Accept the Capital Party invitation to enter its selection.\"",
   "\"Finish the term without standing.\""
  ],
- "term-nomination/security/0": [
+ "term-nomination/security-terms/0": [
   "\"Defense.\"",
   "\"Intelligence.\"",
   "\"Who would hold each of them?\"",
@@ -3208,14 +3208,14 @@
   "\"Not that name for Intelligence. Ask your conference for another.\"",
   "\"Neither, with those names. One chair, as the first line says.\""
  ],
- "term-nomination/ticket/0": [
+ "term-nomination/ticket-terms/0": [
   "\"Then we have a ticket.\"",
   "\"Lucas, who would your party bring into a cabinet?\"",
   "\"Planning goes to your bench's name, if we win.\"",
   "\"Planning goes to your party. Send me another name.\"",
   "\"No chair is promised before the count.\""
  ],
- "term-nomination/vanguard/0": [
+ "term-nomination/vanguard-terms/0": [
   "\"Both chairs. Write them into the filing.\"",
   "\"Justice, Interior and Labour. Defense stays where it is.\"",
   "\"All three chairs. Write them into the filing.\"",

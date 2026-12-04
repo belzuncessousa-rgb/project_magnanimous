@@ -25,16 +25,13 @@ Voss brings the equipment register he mentioned in the courtyard. A pencilled no
 
 > `[if: flag.initiative.ballistics_institute]` **Aldric Voss:** "The Institute has a separate list. Its first students need a host and instructors before it can send an opening date."
 
-⚙️ Competent and unaffiliated (author, 2 December 2026): the person Lara might want for Defense whatever the parties ask. Slot `independent_defense` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.independent_defense`; the list for the run at 8.1 (`term-nomination`, beat `list`) offers the slot only when it is set. The lines carry the function only: this person had already dealt with the problem in front of her, and nobody praises them. A president who skipped this scene never met the person.
-⚙️ IDEAS for `independent_defense` (suggestions for the author and ChatGPT, not decisions). (a) The quartermaster Voss already mentions in this scene, who answers for the Defense total and the Guard (`budget.defense`, `jaguars_defunded`, `initiative.border_staff`). (b) A civilian defence economist from the Ballistics Institute (`initiative.ballistics_institute`). (c) A naval officer from the Strait verification (`term-strait-verification`). Hesitation: a serving officer as minister is what the files arc is about (`files_petition`, `cazal`); a civilian will be tested by the barracks in the first month.
+`[flag: met.independent_defense = true]` Quartermaster Davi Rios puts the equipment register down in front of Voss. The spine has split along a strip of green cloth. Rios holds it open at the right month while Voss reads.
 
-`[flag: met.independent_defense = true]` A quartermaster has come with the register and stands a pace behind Voss.
+> `[if: flag.jaguars_defunded || flag.budget.defense == 'cut']` **Davi Rios:** "The reduced total is already in the register, Madam President. Each item that went unrepaired is marked, with the post that is doing without it."
 
-> `[if: flag.jaguars_defunded || flag.budget.defense == 'cut']` **A quartermaster:** "The reduced total is already in the register, Madam President. Each item that went unrepaired is marked, with the post that is doing without it."
+> `[if: !(flag.jaguars_defunded || flag.budget.defense == 'cut')]` **Davi Rios:** "Every entry is matched to a depot receipt, Madam President. The three that are not are marked, with the reason."
 
-> `[if: !(flag.jaguars_defunded || flag.budget.defense == 'cut')]` **A quartermaster:** "Every entry is matched to a depot receipt, Madam President. The three that are not are marked, with the reason."
-
-Voss does not correct a line of it.
+Voss catches a pencilled entry at the bottom of the page. Rios shows him the depot's copy. The delivery date had been moved after both men signed. Voss amends his own book.
 
 1. **"Give me the confirmed deliveries and the repairs still outstanding."** `[flag: defense_report_action = equipment]`
    ↳ Voss marks the depot receipts the quartermaster can reconcile against the register.

@@ -67,7 +67,6 @@ Daur initials the clause, turns the page for you to do the same, and folds it in
 
 ⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
 ⚙️ The National Front's coalition price: Education first, Defense as its fallback (it already holds Intelligence through Darian Kesht). Slots `nominee_nf_education`, `nominee_nf_defense` (PLACEHOLDERS). Written here, with the pact (`ask.nf`, `ask.nf.fallback`). Education collides with the Alliance and Faith and Family; Defense collides with the Vanguard. If the Front gets neither chair at 8.1 the pact is withdrawn (`nf_pact = false`, the old value kept in `nf_pact_withdrawn`).
-⚙️ IDEAS for `nominee_nf_education` and `nominee_nf_defense` (suggestions for the author and ChatGPT, not decisions). Education: (a) the chair of the history commission (`nominee_nf_commission`), promoted from the syllabus to the ministry; (b) a rector from Tekoku who answers for the transition there (`region-tekoku-transition`). Defense: (a) Henrick Daur himself (`daur`); (b) a retired general close to Ernesto Cazal (`cazal`), who answers for the Guard and the files (`jaguars_restored`, `files_petition`). Hesitation: Education is Kaval's red line again; Defense for the Front, beside Intelligence, gives one party both security chairs.
 
 > `[flag: ask.nf = education]` `[flag: ask.nf.fallback = defense]` **Henrick Daur:** "A paper for the run has one more line. We hold Intelligence already. In the next cabinet my party asks Education, and if Education is spoken for, Defense."
 
@@ -75,7 +74,7 @@ Daur initials the clause, turns the page for you to do the same, and folds it in
 
 1. **"Twelve votes, then."** `→ END`
 2. **"Who would the Front send to the cabinet?"** `[once]` `[flag: asked.nominee_nf_education = true]` `[flag: asked.nominee_nf_defense = true]` `→ pact`
-   ↳ > **Henrick Daur:** "There is a name for each chair. My party chose them and vouches for both."
-   ↳ > **Caio Mertens:** "I have a reservation about each, and they are not the same reservation."
+   ↳ > **Henrick Daur:** "Ana Vilas for Education. She's run a teachers' college in Tekoku for twelve years. Ask the students who arrived without the money for their books. And for Defense, Captain Bento Prado, retired. He got the survivors' pensions paid before the barracks where he served closed."
+   ↳ > **Caio Mertens:** "Vilas signed Daur's petition to give the party a say in the history course. Prado used to answer to General Cazal. I'd like to hear from him when he last disagreed with the general."
 
 → END

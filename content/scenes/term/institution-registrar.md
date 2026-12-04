@@ -13,7 +13,7 @@ turn: 1
 
 ## opening
 
-Salgado checks the registrar's copy against the accountant's original receipt. One reference matches the invoice Justice already holds. The other is on the list of outstanding requests.
+Leonor Paes, the registrar, waits for Salgado to check her copy against the accountant's receipt before she sits down. There's a faint line through the last digit. Paes brought the carbon underneath so they can read it together. One reference matches the invoice Justice already holds. The other is on the list of outstanding requests.
 
 > `[if: flag.accountant_review == 'referral']` **Renata Salgado:** "The receiving office acknowledged the referral. It's still waiting on the accounts office for the second payment record."
 
@@ -27,9 +27,9 @@ Salgado checks the registrar's copy against the accountant's original receipt. O
 
 ## protection
 
-> **Justice registrar:** "The referral office linked the payment reference to an entry in the Avros file. It wants a compulsory notice for his own contract correspondence. Counsel says the new protection applies because he still holds his seat."
+> **Leonor Paes:** "The referral office linked the payment reference to an entry in the Avros file. It wants a compulsory notice for his own contract correspondence. Counsel says the new protection applies because he still holds his seat."
 
-> **Justice registrar:** "The Senate can authorize that notice. I can still seek the second invoice from the accounts office on the existing authority."
+> **Leonor Paes:** "The Senate can authorize that notice. I can still seek the second invoice from the accounts office on the existing authority."
 
 1. **"Ask the Senate to authorize that notice."** `[vote: avros_records_permission]` `→ permission-return`
 2. **"Keep the documents under seal and continue the ordinary records request."** `[flag: avros_notice_status = stayed]` `→ END`
@@ -41,13 +41,13 @@ Salgado checks the registrar's copy against the accountant's original receipt. O
 
 `[if: flag.vote.avros_records_permission == 'passed']` `→ authorized`
 
-> **Justice registrar:** "The Senate declined permission for this notice. The accounts office can still certify its invoice."
+> **Leonor Paes:** "The Senate declined permission for this notice. The accounts office can still certify its invoice."
 
 1. **"File the ruling with the referral."** `[flag: avros_notice_status = refused]` `→ END`
 
 ## authorized
 
-> **Justice registrar:** "The Senate authorized the notice for the correspondence listed in the petition. The receiving office can serve it within that scope."
+> **Leonor Paes:** "The Senate authorized the notice for the correspondence listed in the petition. The receiving office can serve it within that scope."
 
 1. **"Give the receiving office the Senate's order."** `[flag: avros_notice_status = authorized]` `→ END`
    ↳ The registrar sends the order under seal and asks for a receipt when the notice is served.

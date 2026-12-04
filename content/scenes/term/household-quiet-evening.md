@@ -22,9 +22,9 @@ follows: p3-year-end   # the household voice: the same evening at the residence,
 
 The house is quiet after Amanda leaves. In the kitchen the housekeeper is locking the pantry for the holiday. She has her coat on, and a bag of oranges on the table that she is taking to her mother.
 
-> **The housekeeper:** "I've left supper under the cloth, Madam President. The cook is back on the second."
+> **Irene Mourão:** "I've left supper under the cloth, Madam President. The cook is back on the second."
 
-> `[if: flag.household_asked]` **The housekeeper:** "You asked me about home, the first morning. Some of it has changed."
+> `[if: flag.household_asked]` **Irene Mourão:** "You asked me about home, the first morning. Some of it has changed."
 
 1. **"Sit a minute before your bus."** `→ news`
 2. **"Happy new year. Go home to your mother."**
@@ -45,76 +45,76 @@ She sits on the edge of the chair with the bag on her knees.
 
 ## mother
 
-> `[if: flag.budget.health == 'high' && flag.control.health != 'mixed' && flag.control.health != 'private']` **The housekeeper:** "There is a doctor at the clinic every day now. They opened a second room and they don't run out of numbers. She was seen the same morning and she came home with the medicine in her hand. She didn't have to buy it."
+> `[if: flag.budget.health == 'high' && flag.control.health != 'mixed' && flag.control.health != 'private']` **Irene Mourão:** "There is a doctor at the clinic every day now. They opened a second room and they don't run out of numbers. She was seen the same morning and she came home with the medicine in her hand. She didn't have to buy it."
 
-> `[if: flag.budget.health == 'regular' && flag.control.health != 'mixed' && flag.control.health != 'private']` **The housekeeper:** "They opened a second room at the clinic. She still goes early, out of habit, but she got her number at seven and was home for lunch. She says the nurse has time to look at her now."
+> `[if: flag.budget.health == 'regular' && flag.control.health != 'mixed' && flag.control.health != 'private']` **Irene Mourão:** "They opened a second room at the clinic. She still goes early, out of habit, but she got her number at seven and was home for lunch. She says the nurse has time to look at her now."
 
-> `[if: flag.budget.health != 'cut' && flag.budget.health != 'regular' && flag.budget.health != 'high' && flag.control.health != 'mixed' && flag.control.health != 'private']` **The housekeeper:** "The same. She leaves before it's light to get a number at the clinic. Some days the numbers run out."
+> `[if: flag.budget.health != 'cut' && flag.budget.health != 'regular' && flag.budget.health != 'high' && flag.control.health != 'mixed' && flag.control.health != 'private']` **Irene Mourão:** "The same. She leaves before it's light to get a number at the clinic. Some days the numbers run out."
 
-> `[if: flag.budget.health != 'cut' && flag.control.health == 'mixed']` **The housekeeper:** "There is a charge at the clinic door now. The queue is shorter. My mother says it's shorter because half the street stopped going."
+> `[if: flag.budget.health != 'cut' && flag.control.health == 'mixed']` **Irene Mourão:** "There is a charge at the clinic door now. The queue is shorter. My mother says it's shorter because half the street stopped going."
 
-> `[if: flag.budget.health != 'cut' && flag.control.health == 'private']` **The housekeeper:** "The clinic takes a card now, from the insurer. She has no card. My brother pays for the visit when the port has paid him."
+> `[if: flag.budget.health != 'cut' && flag.control.health == 'private']` **Irene Mourão:** "The clinic takes a card now, from the insurer. She has no card. My brother pays for the visit when the port has paid him."
 
-> `[if: flag.budget.health == 'cut']` **The housekeeper:** "They closed the clinic's afternoon shift. She goes at four in the morning now, and I go with her when I'm not here, because of the dark."
+> `[if: flag.budget.health == 'cut']` **Irene Mourão:** "They closed the clinic's afternoon shift. She goes at four in the morning now, and I go with her when I'm not here, because of the dark."
 
-> `[if: flag.initiative.transfers]` **The housekeeper:** "And the assistance comes on the first of the month. She puts it in the tin and tells nobody how much."
+> `[if: flag.initiative.transfers]` **Irene Mourão:** "And the assistance comes on the first of the month. She puts it in the tin and tells nobody how much."
 
 → news
 
 ## girl
 
-> `[if: flag.budget.education == 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **The housekeeper:** "My sister's girl has a mathematics teacher, and a second one for the afternoons. They gave her the books. She wants to be an engineer this month. Last month it was a judge."
+> `[if: flag.budget.education == 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl has a mathematics teacher, and a second one for the afternoons. They gave her the books. She wants to be an engineer this month. Last month it was a judge."
 
-> `[if: flag.budget.education == 'regular' && flag.control.education != 'mixed' && flag.control.education != 'private']` **The housekeeper:** "My sister's girl has a mathematics teacher again. He came in March and he has stayed. She complains about the homework, so I know it's real."
+> `[if: flag.budget.education == 'regular' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl has a mathematics teacher again. He came in March and he has stayed. She complains about the homework, so I know it's real."
 
-> `[if: flag.budget.education != 'cut' && flag.budget.education != 'regular' && flag.budget.education != 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **The housekeeper:** "My sister's girl still has no mathematics teacher. They share one with the school across the road. She teaches the younger ones what she remembers."
+> `[if: flag.budget.education != 'cut' && flag.budget.education != 'regular' && flag.budget.education != 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl still has no mathematics teacher. They share one with the school across the road. She teaches the younger ones what she remembers."
 
-> `[if: flag.budget.education != 'cut' && flag.control.education == 'mixed']` **The housekeeper:** "The school asks a fee for the later years now. My sister is putting money by for it. Her girl has two years before it comes, and she counts them."
+> `[if: flag.budget.education != 'cut' && flag.control.education == 'mixed']` **Irene Mourão:** "The school asks a fee for the later years now. My sister is putting money by for it. Her girl has two years before it comes, and she counts them."
 
-> `[if: flag.budget.education != 'cut' && flag.control.education == 'private']` **The housekeeper:** "My sister pays the school every month now. She took a second job for it, cleaning offices at night. Her girl knows what it costs and studies as if somebody were watching."
+> `[if: flag.budget.education != 'cut' && flag.control.education == 'private']` **Irene Mourão:** "My sister pays the school every month now. She took a second job for it, cleaning offices at night. Her girl knows what it costs and studies as if somebody were watching."
 
-> `[if: flag.budget.education == 'cut']` **The housekeeper:** "They put two classes in one room at my sister's girl's school. Sixty children. She sits at the front so she can hear."
+> `[if: flag.budget.education == 'cut']` **Irene Mourão:** "They put two classes in one room at my sister's girl's school. Sixty children. She sits at the front so she can hear."
 
 
 → news
 
 ## brother
 
-> `[if: flag.crisis_strikes && !flag.seen_crisis_strikes]` **The housekeeper:** "My brother is at the port in Katanaí. They walked out this week. He is at the gate with his section. My mother keeps the radio on and says she isn't listening."
+> `[if: flag.crisis_strikes && !flag.seen_crisis_strikes]` **Irene Mourão:** "My brother is at the port in Katanaí. They walked out this week. He is at the gate with his section. My mother keeps the radio on and says she isn't listening."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && flag.strike_unresolved && flag.port_settlement != 'held_out']` **The housekeeper:** "My brother is at the port in Katanaí, and the port is working at half. His section is still out, so he has had no full week's pay since it began. My mother sends him what she can. He says nobody has come to talk to them."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && flag.strike_unresolved && flag.port_settlement != 'held_out']` **Irene Mourão:** "My brother is at the port in Katanaí, and the port is working at half. His section is still out, so he has had no full week's pay since it began. My mother sends him what she can. He says nobody has come to talk to them."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'held_out']` **The housekeeper:** "Nothing was signed at the port, where my brother works. He is at the gate each morning for the same pay as before. He says the port is open, the way the radio says it."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'held_out']` **Irene Mourão:** "Nothing was signed at the port, where my brother works. He is at the gate each morning for the same pay as before. He says the port is open, the way the radio says it."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.labor_compact && flag.port_settlement == 'compact']` **The housekeeper:** "My brother is on the register at the port now. He has a number and a rota, and he is paid for the day when the ship is late. He showed my mother the paper. She kept it."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.labor_compact && flag.port_settlement == 'compact']` **Irene Mourão:** "My brother is on the register at the port now. He has a number and a rota, and he is paid for the day when the ship is late. He showed my mother the paper. She kept it."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && !flag.labor_compact && flag.port_settlement == 'compact']` **The housekeeper:** "The men from my brother's port sit in the talks with the Confederation now. He is still picked at the gate each morning. He says at least somebody is writing it down."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && !flag.labor_compact && flag.port_settlement == 'compact']` **Irene Mourão:** "The men from my brother's port sit in the talks with the Confederation now. He is still picked at the gate each morning. He says at least somebody is writing it down."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral')]` **The housekeeper:** "They signed at the port, where my brother works. His day's pay is written in the agreement now. He is still picked at the gate each morning, but he knows what he'll get if he is."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral')]` **Irene Mourão:** "They signed at the port, where my brother works. His day's pay is written in the agreement now. He is still picked at the gate each morning, but he knows what he'll get if he is."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'wage_floor']` **The housekeeper:** "The operators at my brother's port pay a floor now. It's more than it was. He says they pay it the way people pay a fine, and he doesn't know for how long."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'wage_floor']` **Irene Mourão:** "The operators at my brother's port pay a floor now. It's more than it was. He says they pay it the way people pay a fine, and he doesn't know for how long."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement != 'held_out' && flag.port_settlement != 'compact' && !(flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.port_settlement != 'wage_floor']` **The housekeeper:** "My brother goes to the port gate every morning and is picked or isn't. The same as before."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement != 'held_out' && flag.port_settlement != 'compact' && !(flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.port_settlement != 'wage_floor']` **Irene Mourão:** "My brother goes to the port gate every morning and is picked or isn't. The same as before."
 
-> `[if: flag.seen_crisis_strikes && !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.strike_outcome != 3 && flag.port_settlement != 'held_out']` **The housekeeper:** "He was out for the strike, without a day's pay while it lasted. He says he doesn't regret it. His wife does the accounts, and she regrets it a little."
+> `[if: flag.seen_crisis_strikes && !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.strike_outcome != 3 && flag.port_settlement != 'held_out']` **Irene Mourão:** "He was out for the strike, without a day's pay while it lasted. He says he doesn't regret it. His wife does the accounts, and she regrets it a little."
 
-> `[if: flag.seen_crisis_strikes && flag.strike_outcome == 3]` **The housekeeper:** "He was at the gate the morning the police reopened it. He was not one of the men they took. He went back that week, and he doesn't speak of it at my mother's table."
+> `[if: flag.seen_crisis_strikes && flag.strike_outcome == 3]` **Irene Mourão:** "He was at the gate the morning the police reopened it. He was not one of the men they took. He went back that week, and he doesn't speak of it at my mother's table."
 
 → news
 
 ## cousin
 
-> `[if: flag.famine_relief == 1]` **The housekeeper:** "My cousin is in the dry country, in the south. In the dry months the trucks came, with water and food and seed. She said the men had lists and her name was on them."
+> `[if: flag.famine_relief == 1]` **Irene Mourão:** "My cousin is in the dry country, in the south. In the dry months the trucks came, with water and food and seed. She said the men had lists and her name was on them."
 
-> `[if: flag.famine_relief == 2]` **The housekeeper:** "My cousin is in the dry country, in the south. In the dry months the army came with water and food. She said the soldiers were polite and left when the tank was empty."
+> `[if: flag.famine_relief == 2]` **Irene Mourão:** "My cousin is in the dry country, in the south. In the dry months the army came with water and food. She said the soldiers were polite and left when the tank was empty."
 
-> `[if: flag.famine_relief == 3]` **The housekeeper:** "My cousin is in the dry country, in the south. In the dry months they were told to ask the state government. She asked. She sold the goats in the end."
+> `[if: flag.famine_relief == 3]` **Irene Mourão:** "My cousin is in the dry country, in the south. In the dry months they were told to ask the state government. She asked. She sold the goats in the end."
 
-> `[if: col@mognagna >= 46]` **The housekeeper:** "It's better in the south than it was. There's a health post in my cousin's town on market days, and the children eat at the school. She has stopped talking about coming to the city."
+> `[if: col@mognagna >= 46]` **Irene Mourão:** "It's better in the south than it was. There's a health post in my cousin's town on market days, and the children eat at the school. She has stopped talking about coming to the city."
 
-> `[if: col@mognagna > 37 && col@mognagna < 46]` **The housekeeper:** "It's much the same in the south. My cousin buys her water from the truck. She asks me what things cost in the capital, and then she doesn't come."
+> `[if: col@mognagna > 37 && col@mognagna < 46]` **Irene Mourão:** "It's much the same in the south. My cousin buys her water from the truck. She asks me what things cost in the capital, and then she doesn't come."
 
-> `[if: col@mognagna <= 37]` **The housekeeper:** "It's harder in the south than it was. The health post asks for money now and the water truck costs more. My cousin has sent her two older ones to her sister in Katanaí."
+> `[if: col@mognagna <= 37]` **Irene Mourão:** "It's harder in the south than it was. The health post asks for money now and the water truck costs more. My cousin has sent her two older ones to her sister in Katanaí."
 
 
 → news
@@ -123,10 +123,10 @@ She sits on the edge of the chair with the bag on her knees.
 
 She stands and takes up the oranges.
 
-> **The housekeeper:** "My mother asks about you every night. I tell her you eat, and she doesn't believe me."
+> **Irene Mourão:** "My mother asks about you every night. I tell her you eat, and she doesn't believe me."
 
 1. **"Tell her I said happy new year."**
-   ↳ > **The housekeeper:** "She'll tell the whole street."
+   ↳ > **Irene Mourão:** "She'll tell the whole street."
 2. **Walk her to the kitchen door.**
 
 → END

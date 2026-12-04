@@ -46,15 +46,15 @@ turn: 2
 
 > `[if: flag.candidate == 'cp' && (flag.nominee.cp_planning == 'other_name' || flag.nominee.cp_planning == 'refused')]` **Campaign aide:** "The Capital Party's bench is campaigning in Tapira on the programme as filed. It does not mention Planning."
 
-> `[if: flag.coalition_offer.ca == 'accepted' && flag.nominee.ca_audit == 'accepted']` **Campaign aide:** "The Alliance's name for the audit office speaks at two of our halls."
+> `[if: flag.coalition_offer.ca == 'accepted' && flag.nominee.ca_audit == 'accepted']` **Campaign aide:** "Leonor Paes will speak at two of our halls. She asked us to set aside half her time for questions from the floor."
 
-> `[if: flag.coalition_offer.ca == 'accepted' && flag.nominee.ca_audit == 'other_name']` **Campaign aide:** "The Alliance's name has entered the competition for the audit office, and will not speak for us until the list is published."
+> `[if: flag.coalition_offer.ca == 'accepted' && flag.nominee.ca_audit == 'other_name']` **Campaign aide:** "Leonor Paes has entered the competition for the audit office. She sent back both invitations. She says she can sit the examination or speak at our halls, and she'd prefer to sit the examination."
 
 ⚙️ The Communications secretariat (`cabinet.communications == 'celebrity'`, slot `celebrity_communications`): two clipboard lines, the effect and the risk. The effect is the campaign point already written at 8.1; the second line is the small risk and moves nothing.
 
-> `[if: flag.cabinet.communications == 'celebrity']` **Campaign aide:** "The name you announced for Communications drew a crowd in Mognagna before we had a platform there."
+> `[if: flag.cabinet.communications == 'celebrity']` **Campaign aide:** "Nara drew a crowd in Mognagna before we had a platform there. She did the morning radio slot and gave out the address while the announcer was still finding our statement."
 
-> `[if: flag.cabinet.communications == 'celebrity']` **Campaign aide:** "She also said something on her own account yesterday. It travelled further than our statement. Not all of it helped."
+> `[if: flag.cabinet.communications == 'celebrity']` **Campaign aide:** "A caller asked if the President would be on time. Nara said to bring a sandwich. That bit's been on every station since breakfast."
 
 ⚙️ Where a visit counts (election dossier 7.2 item 2). The aide names the two states where the race is closest (`record.closest.<region>`, engine) and, when `record.first_round_risk`, says the danger is the first round. The calendar allows three stops. No figures. Tone: practical, a list read from a clipboard.
 

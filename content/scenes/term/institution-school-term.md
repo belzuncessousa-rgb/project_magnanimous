@@ -51,20 +51,21 @@ A girl in the front row has brought last year's exercise book. She holds it out,
 
 `[if: !flag.initiative.basic_education]` The girl folds down the corner and puts the book on the woman's basket. There are two others there already.
 
-Kaval takes the attendance sheet to an empty desk at the back. A whole column in last term's register is blank.
+Kaval takes the attendance sheet to an empty desk at the back. The register for the oldest class lies open there. A whole column in it is blank.
 
 > **Lara Vento:** "Were they all away that day?"
 
 > **Helena Kaval:** "That's what I asked the district."
 
-⚙️ Competent and unaffiliated (author, 2 December 2026): the person Lara might want for Education whatever the parties ask. Slot `independent_education` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.independent_education`; the list for the run at 8.1 (`term-nomination`, beat `list`) offers the slot only when it is set. The lines carry the function only: this person had already dealt with the problem in front of her, and nobody praises them. A president who skipped this scene never met the person.
-⚙️ IDEAS for `independent_education` (suggestions for the author and ChatGPT, not decisions). (a) A district schools officer or head teacher, who answers for the Education total (`budget.education`, `initiative.basic_education`). (b) The physics student of 1.3 grown into a post (`grad_student`), if the timeline allows. (c) The rector of the university of Tekoku or someone from the Veldmoor academy (`term-project-site-second`, `diplomacy-veldmoor-academy`). Hesitation: Helena Kaval (`kaval`) holds the line against churches and parties in the curriculum (`curriculum_answer`); a successor without her standing may not.
+`[flag: met.independent_education = true]` The district schools officer pulls up a pupil's chair. She introduces herself as Marta Leal. With the flat of her hand she holds down the page that keeps turning in the draught.
 
-`[flag: met.independent_education = true]` A district schools officer has brought the sheets and waits beside the desk.
+> **Marta Leal:** "The teacher was away. He walked the class register down to my office on Friday because he found somebody had filled in the names for him. Those children got marked present for a lesson they never had."
 
-> **A district schools officer:** "The blank is the day the teacher was away, Madam President. Beside each vacancy I have put the date a replacement can really start, which is not the date on the request."
+She shows you where he drew his ruler down the column and rubbed the marks out.
 
-Kaval takes the dates as they are given.
+> **Marta Leal:** "On the vacancy sheet, a date in ink means I've spoken to the teacher and she can be here that morning. In pencil means I'm still asking. If you're sending dates home, please copy the ink."
+
+Kaval takes the pencil from behind her ear and underlines the heading on her own copy.
 
 > `[if: flag.grad_student == 'asked_stay' && flag.initiative.higher_ed]` **Helena Kaval:** "The physics student you asked to stay has a supervisor now. She takes the first-year section on Thursdays."
 

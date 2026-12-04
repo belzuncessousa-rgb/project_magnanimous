@@ -1046,7 +1046,7 @@ describe('review round 2: endings, faith and the two squares', () => {
     const tour = fixture(8, 2, { candidate: 'pm', campaign_active: true, pulpit_tour: true, faith_concession: 'curriculum', curriculum_answer: 'voluntary' });
     const heard = all(tour, 'party-fff-endorsement', [/ask them to endorse the published programme/i]);
     expect(heard).toMatch(/Elom Durres: Eleven churches/);
-    expect(heard).toMatch(/promise half kept/);
+    expect(heard.match(/half a promise kept/g)).toHaveLength(1);
     // a counteroffer is not an act, but the tour was: the pastors do not go to Solano
     tour.state.chapter = 8; tour.state.turn = 3; prepareRecordTurn(tour.state);
     expect(tour.state.flags.fff_endorses).toBeUndefined();

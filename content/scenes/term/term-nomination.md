@@ -65,7 +65,6 @@ turn: 1
 
 ⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
 ⚙️ The Popular Movement's own price on its ticket: Health and Social Programmes first, Planning and Development as its fallback. Slots `nominee_pm_health`, `nominee_pm_planning` (PLACEHOLDERS). Said by Pelan Avros while he leads the bench, otherwise by the bench clerk; written with the filing (`ask.pm`, `ask.pm.fallback`). Planning collides with the Capital Party; Health with nobody.
-⚙️ IDEAS for `nominee_pm_health` and `nominee_pm_planning` (suggestions for the author and ChatGPT, not decisions). Health: (a) Owin Dara (`dara`) kept, if he is still in office: the ask is then for the minister she has; (b) Governor Julio Porper of Mognagna (`porper`), who answers for the famine relief (`famine_relief`). Planning: (a) Pelan Avros himself (`avros`), with his cousin's company (`crisis_avros`, `avros_cousin_refused`); (b) Governor Marcia Gaciarez of Ibira (`gaciarez`). Hesitation: the Movement's names come with Avros's network, and Planning signs the contracts.
 
 > `[if: flag.nomination_requested == 'pm' && flag.nomination_approved && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "The delegates had one question, and I answered it for them. The Movement asks Health for one of its own in the next cabinet. If Health is promised elsewhere, Planning."
 
@@ -101,8 +100,9 @@ turn: 1
 6. **"Take up the Communist Vanguard's invitation."** `[show if: !flag.nomination_tried.cv && !flag.nomination_approved && flag.cv_price != 'warned' && ((opinion.cv >= 3 && (flag.term_districts == 'national' || flag.labor_compact)) || flag.cv_price == 'signed' || flag.coalition_offer.cv == 'accepted' || flag.record.vanguard)]` `[flag: nomination_requested = cv]` `[flag: nomination_tried.cv = true]` `→ answer`
 7. **"Take up the Capital Party's invitation."** `[show if: !flag.nomination_tried.cp && !flag.nomination_approved && ((opinion.cp >= 4 && (flag.term_districts == 'private' || flag.term_districts == 'public' || flag.constitution.veto == 'line_item')) || flag.cp_nomination_platform || flag.nomination_refused == 'market')]` `[flag: nomination_requested = cp]` `[flag: nomination_tried.cp = true]` `→ answer`
 8. **"Who would the bench send to the cabinet?"** `[show if: flag.nomination_requested == 'pm' && flag.nomination_approved]` `[once]` `[flag: asked.nominee_pm_health = true]` `[flag: asked.nominee_pm_planning = true]` `→ answer`
-   ↳ > **Livia Harvan:** "The bench has a name for Health and another for Planning, and it vouches for both. They are your own party's names."
-   ↳ > **Livia Harvan:** "I have a reservation about each of them all the same. They are in the folder."
+   ↳ > `[if: !flag.dara_resigned]` **Livia Harvan:** "Owin Dara for Health. He's already got a full in-tray. He'd like to finish what's in it. If you let the bench claim his appointment, it will expect a say in who comes after him."
+   ↳ > `[if: flag.dara_resigned]` **Livia Harvan:** "Julio Porper for Health. He wants the mayors to have somebody they can ring on Sunday. Most of the mayors who have his home number are in Mognagna."
+   ↳ > **Livia Harvan:** "For Planning, Elisa Monte. She priced the repairs on the interior roads. Three of the districts whose applications she'd be ranking have paid for her work. I'd ask her how the fourth district gets a hearing."
 
 ## list | The List for the Run
 
@@ -126,11 +126,13 @@ turn: 1
 
 ## list-defense | Defense
 
-`[if: flag.met.independent_defense]` *The quartermaster with the equipment register. Everything missing was already marked, with the post that was doing without it.*
+`[if: flag.met.independent_defense]` *Davi Rios, the quartermaster. You remember Voss taking a pencil to his own book after Rios showed him the depot copy.*
 
-> `[if: ((flag.cv_terms == 'all' || flag.cv_security == 'defense') || (flag.candidate != 'cv' && flag.ask.cv.fallback == 'defense'))]` **Livia Harvan:** "The Vanguard asked for this chair."
+> `[if: ((flag.cv_terms == 'all' || flag.cv_security == 'defense') || (flag.candidate != 'cv' && flag.ask.cv.fallback == 'defense')) && flag.nominee.cv_defense != 'other_name']` **Livia Harvan:** "The Vanguard asked for this chair. The name on the page is Bruno Sera."
 
-> `[if: (flag.ask.nf == 'defense' || flag.ask.nf.fallback == 'defense')]` **Livia Harvan:** "The National Front would take this chair as its second choice."
+> `[if: ((flag.cv_terms == 'all' || flag.cv_security == 'defense') || (flag.candidate != 'cv' && flag.ask.cv.fallback == 'defense')) && flag.nominee.cv_defense == 'other_name']` **Livia Harvan:** "Bruno Sera was struck out at your request. The Vanguard still wants the chair for its replacement."
+
+> `[if: (flag.ask.nf == 'defense' || flag.ask.nf.fallback == 'defense')]` **Livia Harvan:** "The National Front would take this chair as its second choice. Captain Bento Prado is its nominee."
 
 > `[if: !flag.voss_resigned]` **Livia Harvan:** "Defense is Aldric Voss's today."
 
@@ -144,17 +146,19 @@ turn: 1
 
 ## list-justice | Justice, Interior and Labour
 
-`[if: flag.met.independent_justice]` *The prosecutor at the end of the table with the case lists. The list of what would fail in court had been written first.*
+`[if: flag.met.independent_justice]` *Rosa Vilar, who turned the case files over and showed you the same witness number on both.*
 
-> `[if: (flag.cv_terms || flag.ask.cv == 'justice')]` **Livia Harvan:** "The Vanguard asked for this chair first."
+> `[if: (flag.cv_terms || flag.ask.cv == 'justice') && flag.nominee.cv_justice != 'other_name']` **Livia Harvan:** "The Vanguard asked for this chair first. The name on the page is Eva Amaro."
 
-> `[if: (flag.ask.opp == 'justice' || flag.ask.opp.fallback == 'justice')]` **Livia Harvan:** "The OPP asked for this chair first."
+> `[if: (flag.cv_terms || flag.ask.cv == 'justice') && flag.nominee.cv_justice == 'other_name']` **Livia Harvan:** "Eva Amaro was struck out at your request. The Vanguard still wants the chair for its replacement."
 
-> `[if: (flag.ask.ca == 'justice' || flag.ask.ca.fallback == 'justice')]` **Livia Harvan:** "The Alliance would take this chair as its second choice."
+> `[if: (flag.ask.opp == 'justice' || flag.ask.opp.fallback == 'justice')]` **Livia Harvan:** "The OPP asked for this chair first. Cecília Moura would leave her practice to take it."
 
-> `[if: (flag.ask.fff == 'justice' || flag.ask.fff.fallback == 'justice')]` **Livia Harvan:** "Faith and Family would take this chair as its second choice."
+> `[if: (flag.ask.ca == 'justice' || flag.ask.ca.fallback == 'justice')]` **Livia Harvan:** "The Alliance would take this chair as its second choice. Vera Domar runs its legal clinic."
 
-> `[if: (flag.ask.cp == 'justice' || flag.ask.cp.fallback == 'justice')]` **Livia Harvan:** "The Capital Party's bench would take this chair as its second choice."
+> `[if: (flag.ask.fff == 'justice' || flag.ask.fff.fallback == 'justice')]` **Livia Harvan:** "Faith and Family would take this chair as its second choice. Their solicitor, Samuel Orta, has agreed to serve."
+
+> `[if: (flag.ask.cp == 'justice' || flag.ask.cp.fallback == 'justice')]` **Livia Harvan:** "The Capital Party's bench would take this chair as its second choice. João Faria is the lawyer it proposes."
 
 > `[if: !flag.salgado_resigned]` **Livia Harvan:** "Justice, Interior and Labour is Renata Salgado's today."
 
@@ -171,11 +175,13 @@ turn: 1
 
 ## list-intelligence | Intelligence
 
-`[if: flag.met.independent_intelligence]` *The analyst who carried in Kesht's two files, in the second year. The column of what the service could not do was as long as the other.*
+`[if: flag.met.independent_intelligence]` *Nuno Sá, who spotted the translator carried at full time on two different staffing lists.*
 
-> `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence')]` **Livia Harvan:** "The Vanguard asked for this chair."
+> `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence') && flag.nominee.cv_intelligence != 'other_name']` **Livia Harvan:** "The Vanguard asked for this chair. The name on the page is Ada Urbel."
 
-> `[if: (flag.ask.opp == 'intelligence' || flag.ask.opp.fallback == 'intelligence')]` **Livia Harvan:** "The OPP would take this chair as its second choice."
+> `[if: (flag.cv_terms == 'all' || flag.cv_security == 'intelligence') && flag.nominee.cv_intelligence == 'other_name']` **Livia Harvan:** "Ada Urbel was struck out at your request. The Vanguard still wants the chair for its replacement."
+
+> `[if: (flag.ask.opp == 'intelligence' || flag.ask.opp.fallback == 'intelligence')]` **Livia Harvan:** "The OPP would take this chair as its second choice. Gil Arantes worked in the service archive."
 
 > **Livia Harvan:** "Intelligence is Darian Kesht's today."
 
@@ -187,11 +193,13 @@ turn: 1
 
 ## list-planning | Planning and Development
 
-`[if: flag.met.independent_planning]` *The engineer at the second site, with the survey. The drawings showed where each objection fell and what moving the line would cost.*
+`[if: flag.met.independent_planning]` *Iara Melo, the engineer who let each group draw on a clean copy of the survey before bringing them together.*
 
-> `[if: (flag.ask.cp == 'planning' || flag.ask.cp.fallback == 'planning')]` **Livia Harvan:** "The Capital Party's bench asked for this chair first."
+> `[if: (flag.ask.cp == 'planning' || flag.ask.cp.fallback == 'planning') && flag.nominee.cp_planning != 'other_name']` **Livia Harvan:** "The Capital Party's bench asked for this chair first. The name on the page is Lia Veras."
 
-> `[if: (flag.ask.pm == 'planning' || flag.ask.pm.fallback == 'planning')]` **Livia Harvan:** "The Movement's bench would take this chair as its second choice."
+> `[if: (flag.ask.cp == 'planning' || flag.ask.cp.fallback == 'planning') && flag.nominee.cp_planning == 'other_name']` **Livia Harvan:** "Lia Veras was struck out at your request. The Capital Party still wants the chair for its replacement."
+
+> `[if: (flag.ask.pm == 'planning' || flag.ask.pm.fallback == 'planning')]` **Livia Harvan:** "The Movement's bench would take this chair as its second choice. Their engineer, Elisa Monte, has already asked to see the district road estimates."
 
 > **Livia Harvan:** "Planning and Development is Tobias Marne's today."
 
@@ -203,13 +211,15 @@ turn: 1
 
 ## list-health | Health and Social Programmes
 
-`[if: flag.met.independent_health]` *The district officer at Sugar Bay, moving names onto the rota. Every patient who lost a session had somewhere else to be seen.*
+`[if: flag.met.independent_health]` *Inês Vidal's name is on the list. You remember the bus timetable under the glass at her desk in Sugar Bay.*
 
 > `[if: (flag.ask.pm == 'health' || flag.ask.pm.fallback == 'health')]` **Livia Harvan:** "The Movement's bench asked for this chair first."
 
 > `[if: !flag.dara_resigned]` **Livia Harvan:** "Health and Social Programmes is Owin Dara's today."
 
-> `[if: flag.dara_resigned]` **Livia Harvan:** "Health and Social Programmes has an acting minister today."
+> `[if: flag.dara_resigned && flag.nominee.opp_health != 'accepted']` **Livia Harvan:** "Health and Social Programmes has an acting minister today."
+
+> `[if: flag.dara_resigned && flag.nominee.opp_health == 'accepted']` **Livia Harvan:** "Dr. Valim holds Health. He came in under your agreement with the OPP when Owin left."
 
 1. **"Health and Social Programmes stays as it stands."** `→ list`
 2. **"Owin Dara keeps Health and Social Programmes, whatever was promised."** `[show if: !flag.dara_resigned]` `[flag: cabinet_listed = true]` `[flag: cabinet.health = sitting]` `→ list`
@@ -218,13 +228,13 @@ turn: 1
 
 ## list-education | Education
 
-`[if: flag.met.independent_education]` *The schools officer with the attendance sheets. Each vacancy had the date a replacement could really start.*
+`[if: flag.met.independent_education]` *Marta Leal, the district schools officer in Mognagna. Dates in ink for the teachers who had said yes. Dates in pencil for the ones she was still ringing.*
 
-> `[if: (flag.ask.ca == 'education' || flag.ask.ca.fallback == 'education')]` **Livia Harvan:** "The Alliance asked for this chair first."
+> `[if: (flag.ask.ca == 'education' || flag.ask.ca.fallback == 'education')]` **Livia Harvan:** "The Alliance asked for this chair first. Maria Curite is prepared to take it."
 
-> `[if: (flag.ask.fff == 'education' || flag.ask.fff.fallback == 'education')]` **Livia Harvan:** "Faith and Family asked for this chair first."
+> `[if: (flag.ask.fff == 'education' || flag.ask.fff.fallback == 'education')]` **Livia Harvan:** "Faith and Family asked for this chair first. Dina Salém would leave her night school for it."
 
-> `[if: (flag.ask.nf == 'education' || flag.ask.nf.fallback == 'education')]` **Livia Harvan:** "The National Front asked for this chair first."
+> `[if: (flag.ask.nf == 'education' || flag.ask.nf.fallback == 'education')]` **Livia Harvan:** "The National Front asked for this chair first. Ana Vilas directs the teachers' college in Tekoku."
 
 > `[if: !flag.kaval_resigned]` **Livia Harvan:** "Education is Helena Kaval's today."
 
@@ -241,9 +251,9 @@ turn: 1
 
 ⚙️ The seventh seat (author, 2 December 2026: "a fun little twist"). A Secretary for Communications, not a ministry (nothing is added to content/ministries.json and nothing is budgeted), offered to the slot `celebrity_communications` (PLACEHOLDER; ideas in `p2-festival`, where she is met). It costs a little now (0.5 from the Treasury, and Livia winces) and raises Lara's popularity in the campaign through ONE input the election already reads: a campaign point in the state where they met (`campaign.mognagna`, summed and clamped with every other writer of it, src/game/election.ts). The risk is one line: at 8.2 the campaign aide reports that she said something on her own account (`term-campaign`). `cabinet.communications = celebrity`, `cabinet.communications.name`.
 
-*The festival in Mognagna. The crowd followed the introduction more closely than it followed the Governor.*
+*At the festival Nara Luzia got half the square to finish a song for her while somebody mended her shoe.*
 
-> **Livia Harvan:** "A secretariat for Communications. It is an office and a small budget, not a ministry, and it costs 0.5 to open before the campaign. The name you have in mind would fill halls. I am not sure what else it would fill."
+> **Livia Harvan:** "A secretariat for Communications. It is an office and a small budget, not a ministry, and it costs 0.5 to open before the campaign. Nara would fill a hall. I wonder if anyone has ever got her to read a statement exactly as it was written."
 
 1. **"No secretariat. The press office does the work."** `→ list`
 2. **"Offer Communications to the headliner from the festival."** `[cost: 0.5 FC]` `[flag: cabinet_listed = true]` `[flag: cabinet.communications = celebrity]` `[flag: cabinet.communications.name = celebrity_communications]` `[approval +1.5 @ mognagna]` `→ list`
@@ -316,7 +326,6 @@ The election clerk leaves the filing on the table. The second line is still blan
 > **Vando Trembolo:** "The bench will campaign on the programme as filed. I have told them so."
 
 ⚙️ The Capital Party bench's price on its ticket (see the note in `answer`): Planning and Development first, Justice, Interior and Labour as its fallback. Vando says it; Lucas does not. Slots `nominee_cp_planning` (below) and `nominee_cp_justice` (PLACEHOLDER). Written with the filing (`ask.cp`, `ask.cp.fallback`). Refusing any chair before the count now removes the ask and costs two points of the bench's opinion.
-⚙️ IDEAS for `nominee_cp_justice` (suggestions for the author and ChatGPT, not decisions). (a) Senator Augusta Lessa (`lessa`), the reform's champion, who answers for the package (`pec_passed`, `constitution.*`); (b) a commercial lawyer of the Katanaí Industrial Federation (`brandt`). Hesitation: Labour sits in that ministry, and the Capital Party's name would hold the inspectors of the compact (`labor_compact`).
 
 > **Vando Trembolo:** "And the bench asks one chair of the ticket it campaigns for: Planning and Development. If that is promised elsewhere, Justice, Interior and Labour."
 
@@ -339,13 +348,16 @@ The election clerk leaves the filing on the table. The second line is still blan
 > `[if: flag.avros_charged || flag.avros_outcome == 3]` **Bench clerk:** "The conference has voted to send its own name against you. It is the bench's leader. The commission has the filing."
 
 ⚙️ Nominee (author, 2 December 2026). The ticket has no price, and Lucas says so again; but a ticket implies a cabinet, and Lara may ask whom his party would bring. Slot `nominee_cp_planning` (PLACEHOLDER): the bench's name for Planning and Development, Tobias Marne's chair today. `asked.nominee_cp_planning`; `nominee.cp_planning` = accepted / other_name (one point of the Capital Party's opinion) / refused. It moves no vote. The first option leaves the matter unspoken, as before. Nothing about Lucas's private life (author and ChatGPT).
-⚙️ IDEAS for `nominee_cp_planning` (suggestions for the author and ChatGPT, not decisions). (a) Vando Trembolo (`vando`), in the room: the farm states' voice, who would answer for Tapira's price at the impasse (`impasse_outcome == 8`) and the drought (`tapira_bailout`); a Trembolo already governs Tapira (`arturo`). (b) Lucia Brandt (`brandt`), of the Katanaí Industrial Federation: the city's name, who answers for the port settlement and the wage floor. (c) A contractor's engineer from the Great Project awards (`contractor`). Hesitation: Planning signs every Great Project contract, and the nominee's own state or firm would be bidding.
+
+→ ticket-terms
+
+## ticket-terms
 
 1. **"Then we have a ticket."** `→ list`
-2. **"Lucas, who would your party bring into a cabinet?"** `[once]` `[flag: asked.nominee_cp_planning = true]` `[flag: asked.nominee_cp_justice = true]` `→ ticket`
-   ↳ > **Lucas Belzens:** "You heard the bench. It has a name for Planning and Development, and another for Justice if it comes to that. It vouches for both."
-   ↳ > **Vando Trembolo:** "The bench would want the works to go where the freight is. That is all it asks of the chair."
-   ↳ > **Livia Harvan:** "Planning signs every Great Project contract. I have a reservation about the name, and the chair is Tobias Marne's today. He has not been told there is a conversation."
+2. **"Lucas, who would your party bring into a cabinet?"** `[once]` `[flag: asked.nominee_cp_planning = true]` `[flag: asked.nominee_cp_justice = true]` `→ ticket-terms`
+   ↳ > **Lucas Belzens:** "Lia Veras for Planning. She ran the freight exchange at Katanaí. The small growers used to lose half a day there waiting for a lorry with space. She got the depots to post their empty loads the night before."
+   ↳ > **Vando Trembolo:** "She knows what it costs to leave a wagon sitting in a siding. For Justice we'd put up João Faria. He drew up the first agreement the carriers and their drivers both signed."
+   ↳ > **Livia Harvan:** "Lia still owns a share in the exchange. A rail order could change what it's worth in an afternoon. And João acts for the carriers when an inspector takes one of them to court. Before Tobias hears his job offered round I'd like an answer on those two things."
 3. **"Planning goes to your bench's name, if we win."** `[show if: flag.asked.nominee_cp_planning]` `[flag: nominee.cp_planning = accepted]` `→ list`
    ↳ > **Lucas Belzens:** "Then the bench will hear it tonight. I will say it was offered and not asked for."
 4. **"Planning goes to your party. Send me another name."** `[show if: flag.asked.nominee_cp_planning]` `[flag: nominee.cp_planning = other_name]` `[cp opinion -1]` `→ list`
@@ -359,9 +371,6 @@ The election clerk leaves the filing on the table. The second line is still blan
 
 ⚙️ Her answer to the Vanguard's price (author's decision D5; rule of 2 December 2026). `cv_terms` = labour (Justice, Interior and Labour only) / ministries (that chair and one security chair, named in `security`: `cv_security` = defense / intelligence) / all (all three chairs, `cv_security` = both). With `record.vanguard` she is asked for two chairs and may give one: both answers are acceptable to Keln, who is in no position to deny her. Without it the conference asks for all three and will not sign for one: she gives all three, or two of the three at a cost in the Vanguard's opinion. Nothing happens to the present ministers in this term; the epilogue reads the flags when she wins. NEUTRAL SKELETON.
 ⚙️ Nominees (author, 2 December 2026: "Lara should be able to ask who they are"; the author and ChatGPT decide who they are). Three slots stand behind the three chairs: `nominee_cv_justice`, `nominee_cv_defense`, `nominee_cv_intelligence` (content/characters.json, each a PLACEHOLDER). She may ask about each before she answers (`asked.nominee_cv_justice`, `asked.nominee_cv_defense`, `asked.nominee_cv_intelligence`); the questions are free and return to the same choice. Her answer about each person is `nominee.cv_justice` / `nominee.cv_defense` / `nominee.cv_intelligence` = accepted (the chair is given and the name stands) / other_name (the chair is given and she asked the conference for another name: one point of the Vanguard's opinion each) / refused (the chair is not given, after she asked about the name). Unset when she never engaged. The spoken lines carry the function only: the post, that the party vouches for the name, that Lara's side has a reservation. Livia says which sitting minister holds each chair (`salgado_resigned`, `voss_resigned`; Kesht has no departure).
-⚙️ IDEAS for `nominee_cv_justice` (suggestions for the author and ChatGPT, not decisions). (a) Marco Prestes (`marco`): close to the Vanguard and not a member, so the first name is one she can sign easily; he would answer for the strike and the kitchen (`marco_arrested`, `strike_amnesty`, `cv_price`, `marco_bond`), and after an arrest he would be minister of the police who held him. (b) Amber Babau (`babau`), the party's theorist: a professor given the police, the prisons and the prosecutors. (c) A labour lawyer from the port strike who defended the forty-one files (`strike_outcome`). Hesitation: no experience of the police and prosecution side of the ministry; or a friend she could never dismiss.
-⚙️ IDEAS for `nominee_cv_defense` (suggestions; the ideas should let an attentive player sense what the party wants the chair for, without anyone saying it). (a) A former junior officer cashiered under military rule who now runs a mutual aid society for sergeants and corporals, with a register of members by regiment and quarters that the General Staff does not hold. (b) The organiser of the stewards who kept order on the port picket (`strike_outcome`): disciplined men who take orders from the party. (c) A civilian from the Families of the Disappeared's side of the files (`files_petition`), whom the barracks would read as a purge. Hesitation: what he would know about the garrisons near the capital, and whom the NCOs would answer to.
-⚙️ IDEAS for `nominee_cv_intelligence` (suggestions; same aim). (a) The party's secretary for organisation, watched by the service in her youth, who rebuilt the party's branches: the same craft from the other side of the door. (b) A former analyst of the service who passed the party its own file. (c) A records lawyer from the archive arc (`term-archives`). Hesitation: her first request would be the files the service keeps on serving officers and on the other parties; the chair is the National Front's only one (Kesht).
 
 Ziara Keln has the filing in front of her and has not signed it yet. She turns the last page toward you.
 
@@ -377,6 +386,10 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
 
 > `[if: !flag.record.vanguard && flag.voss_resigned]` **Livia Harvan:** "Defense has had an acting minister since Aldric Voss left. Intelligence is Darian Kesht's, and it is the one chair the National Front holds."
 
+→ vanguard-terms
+
+## vanguard-terms
+
 1. **"Both chairs. Write them into the filing."** `[show if: flag.record.vanguard]` `[flag: cv_terms = ministries]` `[cv opinion_rv +1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ security`
    ↳ > **Ziara Keln:** "Then it is written. My members have waited a long time to read that page."
 2. **"Justice, Interior and Labour. Defense stays where it is."** `[show if: flag.record.vanguard]` `[flag: cv_terms = labour]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ list`
@@ -385,16 +398,16 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
    ↳ > **Ziara Keln:** "Then it is written, all of it. My conference will be surprised. I will let it be."
 4. **"Two of the three. Justice, Interior and Labour, and one security chair."** `[show if: !flag.record.vanguard]` `[flag: cv_terms = ministries]` `[cv opinion -1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ security`
    ↳ > **Ziara Keln:** "Two. My conference asked for three and will count the difference. I will sign, and I will tell them who subtracted."
-5. **"Who would sit in Justice, Interior and Labour?"** `[once]` `[flag: asked.nominee_cv_justice = true]` `→ vanguard`
-   ↳ > **Ziara Keln:** "My conference has one name for that ministry, and it vouches for the name. You will have it in writing with the filing."
-   ↳ > **Ziara Keln:** "The chair is the whole ministry: the police, the prisons, the prosecutors and the labour inspectors. My members care most about the last."
-   ↳ > **Livia Harvan:** "I have a reservation about that name. I would rather you heard it before you answer than after."
+5. **"Who would sit in Justice, Interior and Labour?"** `[once]` `[flag: asked.nominee_cv_justice = true]` `→ vanguard-terms`
+   ↳ > **Ziara Keln:** "Eva Amaro. She takes the Friday sitting for the dockworkers. I once brought her a man who had been given a full day's wages for a week of lifting. She got him his week's pay and sent me back to the hall to find the other seven men on the same shift."
+   ↳ > **Ziara Keln:** "She's willing to leave her practice. She asked me who gets the letters the inspectors send up from the ports. For a lawyer who has spent years waiting for answers, that's a considerable inducement."
+   ↳ > **Livia Harvan:** "She still represents people with claims against the ministry. I'd want to know who takes those cases on Monday. Her clients ought to hear that from her."
 6. **"And the names for Defense and Intelligence?"** `[show if: !flag.record.vanguard]` `[once]` `[flag: asked.nominee_cv_defense = true]` `[flag: asked.nominee_cv_intelligence = true]` `→ security-names`
-7. **"Not that name for Justice. Ask your conference for another."** `[show if: flag.asked.nominee_cv_justice && !flag.nominee.cv_justice]` `[once]` `[flag: nominee.cv_justice = other_name]` `[cv opinion -1]` `→ vanguard`
+7. **"Not that name for Justice. Ask your conference for another."** `[show if: flag.asked.nominee_cv_justice && !flag.nominee.cv_justice]` `[once]` `[flag: nominee.cv_justice = other_name]` `[cv opinion -1]` `→ vanguard-terms`
    ↳ > **Ziara Keln:** "Then my conference chooses again. You will have another name before the convention."
-8. **"Not that name for Defense. Ask your conference for another."** `[show if: !flag.record.vanguard && flag.asked.nominee_cv_defense && !flag.nominee.cv_defense]` `[once]` `[flag: nominee.cv_defense = other_name]` `[cv opinion -1]` `→ vanguard`
+8. **"Not that name for Defense. Ask your conference for another."** `[show if: !flag.record.vanguard && flag.asked.nominee_cv_defense && !flag.nominee.cv_defense]` `[once]` `[flag: nominee.cv_defense = other_name]` `[cv opinion -1]` `→ vanguard-terms`
    ↳ > **Ziara Keln:** "My conference chose that name with some care. It will choose again, with the same care."
-9. **"Not that name for Intelligence. Ask your conference for another."** `[show if: !flag.record.vanguard && flag.asked.nominee_cv_intelligence && !flag.nominee.cv_intelligence]` `[once]` `[flag: nominee.cv_intelligence = other_name]` `[cv opinion -1]` `→ vanguard`
+9. **"Not that name for Intelligence. Ask your conference for another."** `[show if: !flag.record.vanguard && flag.asked.nominee_cv_intelligence && !flag.nominee.cv_intelligence]` `[once]` `[flag: nominee.cv_intelligence = other_name]` `[cv opinion -1]` `→ vanguard-terms`
    ↳ > **Ziara Keln:** "I will make a note of it. You will be sent another name."
 
 ## security | The Second Chair
@@ -408,14 +421,18 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
 
 > `[if: flag.record.vanguard && flag.voss_resigned]` **Livia Harvan:** "Defense has had an acting minister since Aldric Voss left. Intelligence is Darian Kesht's, and it is the one chair the National Front holds."
 
+→ security-terms
+
+## security-terms
+
 1. **"Defense."** `[flag: cv_security = defense]` `[if: !flag.nominee.cv_defense]` `[flag: nominee.cv_defense = accepted]` `[if: flag.asked.nominee_cv_intelligence]` `[flag: nominee.cv_intelligence = refused]` `→ list`
    ↳ > **Ziara Keln:** "Then my members will learn the names of the regiments. Some of them know a few already."
 2. **"Intelligence."** `[flag: cv_security = intelligence]` `[if: !flag.nominee.cv_intelligence]` `[flag: nominee.cv_intelligence = accepted]` `[if: flag.asked.nominee_cv_defense]` `[flag: nominee.cv_defense = refused]` `→ list`
    ↳ > **Ziara Keln:** "The quieter chair. I had thought you would say that one."
-3. **"Who would hold each of them?"** `[show if: !flag.asked.nominee_cv_defense]` `[once]` `[flag: asked.nominee_cv_defense = true]` `[flag: asked.nominee_cv_intelligence = true]` `→ security-names`
-4. **"Not that name for Defense. Ask your conference for another."** `[show if: flag.asked.nominee_cv_defense && !flag.nominee.cv_defense]` `[once]` `[flag: nominee.cv_defense = other_name]` `[cv opinion -1]` `→ security`
+3. **"Who would hold each of them?"** `[show if: !flag.asked.nominee_cv_defense || !flag.asked.nominee_cv_intelligence]` `[once]` `[flag: asked.nominee_cv_defense = true]` `[flag: asked.nominee_cv_intelligence = true]` `→ security-names`
+4. **"Not that name for Defense. Ask your conference for another."** `[show if: flag.asked.nominee_cv_defense && !flag.nominee.cv_defense]` `[once]` `[flag: nominee.cv_defense = other_name]` `[cv opinion -1]` `→ security-terms`
    ↳ > **Ziara Keln:** "My conference chose that name with some care. It will choose again, with the same care."
-5. **"Not that name for Intelligence. Ask your conference for another."** `[show if: flag.asked.nominee_cv_intelligence && !flag.nominee.cv_intelligence]` `[once]` `[flag: nominee.cv_intelligence = other_name]` `[cv opinion -1]` `→ security`
+5. **"Not that name for Intelligence. Ask your conference for another."** `[show if: flag.asked.nominee_cv_intelligence && !flag.nominee.cv_intelligence]` `[once]` `[flag: nominee.cv_intelligence = other_name]` `[cv opinion -1]` `→ security-terms`
    ↳ > **Ziara Keln:** "I will make a note of it. You will be sent another name."
 6. **"Neither, with those names. One chair, as the first line says."** `[show if: flag.record.vanguard && flag.asked.nominee_cv_defense]` `[flag: cv_terms = labour]` `[cv opinion -1]` `[flag: nominee.cv_defense = refused]` `[flag: nominee.cv_intelligence = refused]` `→ list`
    ↳ > **Ziara Keln:** "You asked who they were and then closed the page. I will tell my conference it was the names and not the chairs."
@@ -424,12 +441,12 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
 
 ⚙️ The two security nominees, told once, from either choice (the three-chair answer in `vanguard`, or the second chair in `security`); the last line returns to the choice she came from. Slots `nominee_cv_defense` and `nominee_cv_intelligence`, each a PLACEHOLDER (ideas in the notes of `vanguard`). The lines carry the function only: the party vouches for each name, and Livia has a reservation about each. When the identities are written, Keln's description should be a colleague's, flattering and guarded, and Livia's reservation should let an attentive player sense what the party wants these two chairs for; nobody says it.
 
-> **Ziara Keln:** "For Defense my conference has one name, and for Intelligence another. It vouches for both. So do I."
+> **Ziara Keln:** "Bruno Sera for Defense. When my brother died it took the pensions office nine months to decide he had served. Bruno turned up with the missing papers on a Sunday. My mother still sets a place for him at Christmas."
 
-> **Ziara Keln:** "The first would answer for the armed forces and their budget. The second for the service and its files. You will have both names in writing with the filing."
+> **Ziara Keln:** "Ada Urbel for Intelligence. She was nineteen when the service opened a file on her. Years later she helped families read the files that had been kept on them. She can tell a witness's words from a clerk's guess, even when they're typed on the same page."
 
-> **Livia Harvan:** "I have a reservation about each of them. They are different reservations. Both are in the folder in front of you."
+> **Livia Harvan:** "Sera still chairs the society that disputes those pension decisions. He'd hear appeals against his own ministry. Urbel wrote to Kesht asking to see her file. He hasn't answered. If she takes his chair, somebody else ought to answer that letter."
 
-`[if: flag.cv_terms == 'ministries']` `→ security`
+`[if: flag.cv_terms == 'ministries']` `→ security-terms`
 
-→ vanguard
+→ vanguard-terms

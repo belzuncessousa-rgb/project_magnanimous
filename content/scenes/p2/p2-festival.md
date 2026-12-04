@@ -36,12 +36,15 @@ The festival is held in the main square of a market town in the sertão. It is v
 
 > **Julio Porper:** "They've been waiting since morning. Say a few words and they'll talk about it for years."
 
-⚙️ The celebrity (author, 2 December 2026: a famous person who talks about things that are not politics, whom Lara could later give a post such as Communications, "a fun little twist"). Slot `celebrity_communications` (content/characters.json, PLACEHOLDER — identity to be written by the author and ChatGPT). The moment writes `met.celebrity_communications`; the list for the run at 8.1 (`term-nomination`, beat `list-communications`) offers the secretariat only when it is set, so a president who sent a message to the festival never has the option.
-⚙️ IDEAS for `celebrity_communications` (suggestions for the author and ChatGPT, not decisions). (a) Marisa Picos (`picos`), probably the person the author remembers: she exists in content/characters.json as "Actress, PM campaign face", party pm, base Ibicuí, loyalty 5, capacity 20, suspicion 0, with a portrait id, and appears in no scene, news item or readable yet. If it is her, the campaign point should move to her home state (it is written to Mognagna, where they meet). (b) A singer from the sertão who headlines this festival. (c) A football player or a television cook with a large following. Hesitation: she speaks on her own account, and a serious government winces; if it is Picos she is already the Movement's face, which matters on a Vanguard or Capital Party ticket.
+`[flag: met.celebrity_communications = true]` The singer Nara Luzia comes off the stage with one shoe in her hand. The heel has come loose. Porper begins to introduce you, but a little girl at the barrier wants to know what happened to the last verse.
 
-`[flag: met.celebrity_communications = true]` A festival headliner comes off the main stage and is brought across to be introduced. The crowd follows the introduction more closely than it followed the Governor.
+> **Nara Luzia:** "I forgot it. I was rather hoping you'd do it for me."
 
-> **A festival headliner:** "Madam President. Out there I only talk about music and food. They seem to prefer it."
+The girl sings the first line. A whole row of people waiting for fried cakes joins in. By the time they finish, the man at the stall has found a tack for the shoe.
+
+> **Nara Luzia:** "There, Governor. You've had an encore and you haven't had to pay us twice."
+
+She puts the shoe back on and shakes your hand. Porper looks at the microphone. Somebody has already switched it on.
 
 1. **Speak about the transfers, the water and what the government will give the region.** `[approval +5 @ mognagna]` `[+1 WELF]` `[cv opinion +1]` `[fff opinion +1]` `[approval -1 @ tekoku, ibicui]` `[flag: festival = 1]`
    ↳ The crowd cheers each promise. Porper stands close behind you.
