@@ -90,6 +90,7 @@ describe('the epilogue and the year\'s count', () => {
 describe('the epilogue and the housekeeper', () => {
   const FACES = [/does not open her door after dark/, /stopped saying at the market where she works/, /say your name the way they say a neighbour's/, /shop by the port gate/, /some of it now has a price/, /as they were on the first morning/];
   const SCHOOL = [/The vacant posts are still vacant/, /finished the year without a mathematics teacher/, /has her mathematics teacher/, /sister pays for her girl/, /takes two buses/];
+  const publicSchool = [/vacant posts are still vacant/, /kept teachers on the payroll/, /enrolment forms for the later years/, /schools that lost their final two years/];
   const welfare: Flags = { 'budget.health': 'high', 'budget.education': 'high', state_provision: 4 };
 
   it('she is in the epilogue only for a president who asked about her family, with exactly one of six faces', () => {
@@ -113,7 +114,9 @@ describe('the epilogue and the housekeeper', () => {
     ];
     for (const [flags, line] of cases) {
       expect(SCHOOL.map(re => count(epilogue({ ...flags, household_asked: true }), re)), JSON.stringify(flags)).toEqual(SCHOOL.map((_, i) => (i === line ? 1 : 0)));
-      expect(SCHOOL.map(re => count(epilogue(flags), re)), JSON.stringify(flags)).toEqual([1, 0, 0, 0, 0]);
+      const publicEnding = epilogue(flags);
+      expect(publicSchool.map(re => count(publicEnding, re)), JSON.stringify(flags)).toEqual(publicSchool.map((_, i) => Number(i === line - 1)));
+      expect(count(publicEnding, /housekeeper/i)).toBe(0);
     }
     // where the epilogue already has a line about the schools, the default is silent
     expect(SCHOOL.map(re => count(epilogue({ household_asked: true, 'initiative.basic_education': true }), re))).toEqual([0, 0, 0, 0, 0]);

@@ -571,9 +571,15 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.market_access_reply == 'close']` The handset talks with the Federation were closed.
 
-⚙️ The default line about the schools, and the housekeeper's niece (education and personal-arc specialists, 3 December). When Lara asked the housekeeper about her family on the first morning (`household_asked`) the line is carried by the niece, and it reads Lara's own Education choices: the inherited total, a raised total that stayed free, a school that families pay for, or a cut. Exactly one of the five lines prints.
+⚙️ The default line about the schools, and the housekeeper's niece (education and personal-arc specialists, 3 December). When Lara asked the housekeeper about her family on the first morning (`household_asked`) the line is carried by the niece, and it reads Lara's own Education choices: the inherited total, a raised total that stayed free, a school that families pay for, or a cut. The public version follows the same budget and fee decisions when Lara never asked about the family.
 
-`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && !flag.household_asked]` The schools ran as before. The vacant posts are still vacant.
+`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && !flag.household_asked && flag.budget.education != 'cut' && flag.budget.education != 'regular' && flag.budget.education != 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` The schools ran as before. The vacant posts are still vacant.
+
+`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && !flag.household_asked && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private']` The larger Education budget kept teachers on the payroll. In September the district sent parents the names beside the classes their children would take.
+
+`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && !flag.household_asked && flag.budget.education != 'cut' && (flag.control.education == 'mixed' || flag.control.education == 'private')]` The enrolment forms for the later years now come with a bill. The district office takes payment on the same morning it gives out the timetables.
+
+`[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && !flag.household_asked && flag.budget.education == 'cut' && !((flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private')]` The district timetable still lists the schools that lost their final two years. Beside each address someone has written the bus that goes on to the next school.
 
 `[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && flag.household_asked && flag.budget.education != 'cut' && flag.budget.education != 'regular' && flag.budget.education != 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` The schools ran as before. The housekeeper's niece finished the year without a mathematics teacher.
 
