@@ -24,7 +24,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > `[if: flag.pryce_tone == 2]` **Lionel Pryce:** "Madam President. When we last met you said Kunasai would choose its partners on its own terms. I passed that on exactly, as I promised."
 
-> `[if: flag.pryce_tone == 3]` **Lionel Pryce:** "Madam President. When we last met you proposed an auction. I told you we were good at those. I've brought the terms my government authorized me to offer."
+> `[if: flag.pryce_tone == 3]` **Lionel Pryce:** "Madam President. When we last met you proposed an auction. I told you we were good at those. I have come to bid."
 
 > `[if: !flag.pryce_tone]` **Lionel Pryce:** "Madam President. Last year your Exterior ministry received me very correctly. I am glad to be received by you."
 

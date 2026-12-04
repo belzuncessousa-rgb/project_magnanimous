@@ -118,3 +118,24 @@ describe('Opening promises: the visit before the budget', () => {
     expect(steps.find(s => s.scene === 'p2-site-tamarin')?.choices.join()).toMatch(/commitment that the street/i);
   });
 });
+
+describe('The optional inaugural address', () => {
+  const shortAddress = [/go straight to the address/i, /continue without making/i, /thank you for entrusting/i];
+
+  it('can close without a pledge or a policy topic', () => {
+    const { game, warnings } = runRoute({ until: 1.1, picks: { 'p1-inauguration': shortAddress } });
+    expect(warnings).toEqual([]);
+    expect(game.state.flags.address_topics ?? 0).toBe(0);
+    expect(game.state.flags.promised_integrity).toBeUndefined();
+    expect(game.state.flags.promised_CoL).toBeUndefined();
+  });
+
+  it('can make more than one distinct public pledge and omit every topic', () => {
+    const picks = [/appointments will be made on merit/i, /make a public commitment/i, /substantial economic growth/i, /return to the address/i, /thank you for entrusting/i];
+    const { game, warnings } = runRoute({ until: 1.1, picks: { 'p1-inauguration': picks } });
+    expect(warnings).toEqual([]);
+    expect(game.state.flags.promised_integrity).toBe(true);
+    expect(game.state.flags.promised_GDP).toBe(true);
+    expect(game.state.flags.address_topics ?? 0).toBe(0);
+  });
+});

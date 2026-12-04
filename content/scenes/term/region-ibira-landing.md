@@ -24,6 +24,18 @@ The community representative asks the official beside you to move the map closer
 
 > **Representative:** “They spoke to the town hall. We found out when the surveyors arrived.”
 
+She asks for a pencil. At the edge of the surveyor's blue line she draws a short stroke up the bank, then another one further inland.
+
+> **Representative:** "First mark's where my father ties up this month. In the rains he takes the boat up to the second. Which one would you put on your map?"
+
+The official turns the plan over to check its date. It was drawn in the dry season.
+
+> **Lara:** "Where do people come down to meet him?"
+
+> **Representative:** "There's a path between those marks. If a fence goes across it, it doesn't matter where he ties up."
+
+She leaves the pencil on the plan. The surveyor waits for your instruction before he adds anything to his copy.
+
 1. **"Suspend this part until the territory and access are settled."** `[flag: ibira_landing = suspended]` `→ town`
    ↳ > **Representative:** "Bring it back here before anyone marks the ground again."
 2. **"Offer a revised concession with access and environmental conditions."** `[flag: ibira_landing = revision]` `→ town`
@@ -74,6 +86,14 @@ The community representative asks the official beside you to move the map closer
 > **Iracema Tuyú:** "The upper edge of that camp is inside the line our Council filed nine years ago. They can stay below the creek. Ask us before you draw above it."
 
 > **Land officer:** "I can title the plots below the creek after a consultation. Or the federal police can move the camp off the road. Or it stays as it is, and I file nothing."
+
+A woman from the camp has been listening with a child asleep against her shoulder. She asks the land officer to point out the creek. He shows her where his finger crosses the blue line.
+
+> **Woman from the camp:** "That's where my stove is. My boys sleep on the other side. If I give you my name today, where do I say we live?"
+
+> **Iracema Tuyú:** "Come down with me when we're finished here. I'll show you where our people marked it. Bring the surveyor too, if he's coming."
+
+The land officer writes her name on a separate sheet. He leaves the parcel number blank.
 
 1. **"Title the plots below the creek, after the Council is consulted."** `[cost: 8 FC]` `[flag: ibira_camp = titled]` `[landless opinion +2]` `[indigenous opinion +1]` `[household +4 @ ibira]` `[+1 WELF]` `[-1 STRUCT]` `→ town`
    ↳ > **Bento Arruda:** "They will wait if there is a date on the paper."

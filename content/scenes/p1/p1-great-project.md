@@ -5,8 +5,8 @@ kind: briefing
 location: capital
 required: true
 scheduled: true
-background: president-office
-portraits: [marne, fontes]
+background: blue-room
+portraits: [livia, marne, fontes, mertens]
 chapter: 1
 turn: 3
 ---
@@ -15,9 +15,105 @@ turn: 3
 
 ## opening
 
-Marne spreads the appraisals across the table. Fontes leaves the payment schedule beside them.
+The Blue Room is much quieter than it was during your first cabinet meeting. Four chairs have been arranged at one end of the table, and the staff have left three project summaries at your place.
 
-> **Tobias Marne:** "We can give an office a priority today. The work order comes when the price, access and financing are settled."
+Livia is standing beside a small display board.
+
+> **Livia Harvan:** "We've received the updated proposals from Planning and Treasury. Planning has the staff to prepare a first order. Tobias needs to know which set of drawings to send them back with."
+
+Fontes opens his folder.
+
+> **Alexander Fontes:** "I would recommend establishing a priority today. We can examine whether there is room for additional investment once the full budget is prepared."
+
+Marne nods.
+
+> **Tobias Marne:** "That will allow us to begin the detailed work on the proposal you select."
+
+Fontes has left the signature box on his payment schedule empty.
+
+Mertens takes his seat.
+
+> **Caio Mertens:** "And give me something to discuss with the senators."
+
+→ counsel
+
+## counsel
+
+1. **"Alexander, what can Treasury expect back?"** `[once]` `→ finance`
+2. **"Tobias, where could we begin work first?"** `[once]` `→ delivery`
+3. **"Livia, what are the wider consequences?"** `[once]` `→ politics`
+4. **"Caio, what should I expect from Congress?"** `[once]` `→ congress`
+5. **"Could we undertake more than one?"** `[once]` `→ additional`
+6. **"I'm ready to select a priority."** `→ choice`
+
+## finance
+
+Fontes gives you his copy of the estimates. Two columns run down the page, one for Treasury receipts and one for what it will cost to keep each project operating.
+
+> **Alexander Fontes:** "The mineral development has substantial initial costs and the potential to generate considerable revenue later. The railway would require a sustained commitment over several years, with much of the financial benefit accruing indirectly through economic activity."
+
+> **Alexander Fontes:** "Finishing the sanitation works would ordinarily be the least expensive of the three, because much of the infrastructure has already been built. The outstanding contractual terms will matter."
+
+1. **"Which has the most predictable financial return?"**
+   ↳ > **Alexander Fontes:** "They have different types of return. The mine depends on production and market conditions. The railway depends on usage and economic development. Much of the value of sanitation is in living conditions, health and the costs families currently bear."
+2. **"Thank you."**
+
+→ counsel
+
+## delivery
+
+> **Tobias Marne:** "The mine requires several preliminary agreements, assessments and supporting facilities. The railway can be developed in sections, although coordination will be important. The sanitation works need an inspection and a resolution of the outstanding contract."
+
+1. **"Can we monitor the projects directly from the presidency?"**
+   ↳ > **Tobias Marne:** "Certainly. My office can prepare progress reports and arrange visits when there are particular matters you want to review."
+2. **"All right."**
+
+→ counsel
+
+## politics
+
+Livia points to the three project locations.
+
+> **Livia Harvan:** "The mineral development will attract international interest and require engagement with the communities in Ibira. The railway has a broad regional constituency, particularly among producers and businesses. The sanitation works will be important to a great many families in the cities."
+
+> **Livia Harvan:** "The last of those is also associated with President Luz and our coalition's leading party. We should be prepared for questions about the previous contracts."
+
+1. **"What would the indigenous communities expect from the government?"**
+   ↳ > **Livia Harvan:** "We would need to speak with the affected communities. Their concerns may include land, environmental protection and the arrangements for sharing any local benefits."
+2. **"Which regions would see the earliest improvements?"**
+   ↳ > **Livia Harvan:** "That will depend on the proposal and its implementation. Sanitation could deliver relatively direct improvements once connections are completed. The other two have more extensive preparatory work."
+3. **"Understood."**
+
+→ counsel
+
+## congress
+
+> **Caio Mertens:** "We'll need sufficient support for the budget. Most parties have members who would welcome at least one of these proposals, though they will want to see the details."
+
+> **Caio Mertens:** "If we choose the railway, several senators will have suggestions about the route. If we choose the mine, there will be questions about the partners. And with sanitation, I expect the contracts to receive particular attention."
+
+1. **"I won't make commitments to contractors in exchange for support."** `[show if: flag.patronage_redline]`
+   ↳ He nods.
+   ↳ > **Caio Mertens:** "I remember. I'll focus on the proposal and the interests of the constituencies."
+2. **"We'll discuss congressional support when the budget is ready."**
+   ↳ > **Caio Mertens:** "I'll prepare the ground in the meantime."
+3. **"Thank you."**
+
+→ counsel
+
+## additional
+
+Fontes glances at Marne.
+
+> **Alexander Fontes:** "Potentially. It would depend on the funding available, the terms of any external financing and what you intend to spend on other priorities."
+
+> **Tobias Marne:** "There are other projects under preparation as well. We can review the investment programme again once we have a clearer picture of the government's capacity."
+
+> **Alexander Fontes:** "I would prefer not to commit the same money twice."
+
+→ counsel
+
+## choice
 
 1. **"Develop the rare earths in Ibira."** `[flag: great_project = 1]`
    ↳ > **Tobias Marne:** "The survey can tell us where the work could begin. It can’t tell us what the communities will agree to."

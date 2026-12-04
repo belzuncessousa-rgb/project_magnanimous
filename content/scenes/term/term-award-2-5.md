@@ -14,7 +14,15 @@ turn: 1
 
 ## opening
 
-> **Tobias Marne:** "The landings and a regular boat service need separate agreements."
+Tobias opens the river plan beside a sheet of sailing times. The times have been pencilled in. The work order has a place for your signature.
+
+> **Tobias Marne:** "This pays for the landings. To run a regular boat, we'll still need an operator and a timetable."
+
+> `[if: flag.ibira_landing == 'suspended']` **Tobias Marne:** "I've marked where you stopped the survey. I can't sign off this estimate while it includes that stretch."
+
+> `[if: flag.ibira_landing == 'revision']` **Tobias Marne:** "The community is waiting to see the revised plan. This is the old drawing. If I take it back today, the new estimate can include the path down to the water."
+
+> `[if: flag.ibira_landing == 'excluded']` **Tobias Marne:** "I've taken the disputed stretch off the order. It covers the landings we have authority to build."
 
 1. **"Sign the work order for agreed landings."** `[show if: flag.ibira_landing != 'suspended' && flag.ibira_landing != 'revision']` `→ operator`
 2. **"Return the estimate for revision."** `[flag: project2_held = true]` `→ END`

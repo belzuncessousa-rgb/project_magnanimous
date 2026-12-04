@@ -39,7 +39,10 @@ Livia has gathered Salgado, Mertens, Voss and Dorival Sena in the Blue Room.
 ## questions
 
 1. **"Renata, can we meet their demands?"** `[once]` `→ questions`
-   ↳ > **Renata Salgado:** "Partly. An emergency package in the Senate could cover housing, buses and a temporary wage supplement. Mertens says it's close. Or you could decree some of it, if the Treasury can pay."
+   ↳ > **Renata Salgado:** "The Senate can vote money for the housing works, the buses and a temporary wage supplement. Caio has a count. I would let him give you that himself."
+   ↳ > `[if: flag.constitution.emergency == 'restricted']` **Renata Salgado:** "Under the new constitution the spending has to go through the Senate. I can't give you a temporary order for it."
+   ↳ > `[if: flag.constitution.emergency != 'restricted']` **Renata Salgado:** "If Treasury has the money, you can also cover part of it by temporary order."
+
 2. **"Caio, would the Senate pass it?"** `[once]` `→ questions`
    ↳ > **Caio Mertens:** "Narrowly, with the Vanguard and some help. The Capital Party will vote against anything that looks like rewarding a strike."
 3. **"Is Marco leading this?"** `[once]` `→ questions`
@@ -50,8 +53,10 @@ Livia has gathered Salgado, Mertens, Voss and Dorival Sena in the Blue Room.
 ## decide
 
 1. **"An emergency package. Take it to the Senate today."** `→ vote`
-2. **"I'll decree what the Treasury can pay for. The Senate can debate it later."** `[cost: 30 FC]` `[household +8 @ ibicui]` `[unions opinion +2]` `[cp opinion -2]` `[+1 STRUCT]` `[flag: strike_outcome = 2]` `→ marco`
-   ↳ > **Renata Salgado:** "It's legal, for ninety days. After that it needs the Senate."
+2. **"I'll decree what the Treasury can pay for. The Senate can debate it later."** `[show if: flag.constitution.emergency != 'restricted']` `[cost: 30 FC]` `[household +8 @ ibicui]` `[unions opinion +2]` `[cp opinion -2]` `[+1 STRUCT]` `[flag: strike_outcome = 2]` `→ marco`
+   ↳ > `[if: flag.constitution.emergency != 'review']` **Renata Salgado:** "It's legal, for ninety days. After that it needs the Senate."
+   ↳ > `[if: flag.constitution.emergency == 'review']` **Renata Salgado:** "I'll send the signed order to the Senate for review. The port needs the expiry date on every notice it puts up."
+
 3. **"Reopen the port. Police first, the army if necessary."** `[flag: strike_force_used = true]` `[flag: marco_arrested = true]` `[flag: strike_outcome = 3]` `[stability +5 @ ibicui]` `[approval -6 @ ibicui]` `[approval +2 @ tekoku, tapira]` `[unions opinion -4]` `[cv opinion -4]` `[marco loyalty -4]` `[+2 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 2]` `→ force`
 4. **"I'm going to the port to talk to them myself."** `[once]` `[cost: 2 PT]` `[marco loyalty +1]` `[unions opinion +1]` `[flag: lara_at_gates = true]` `→ gates`
 
@@ -63,7 +68,20 @@ You go to the port gates with Amanda and four guards. The crowd parts to let you
 
 > **Marco Prestes:** "These people don't want speeches. They want to know what you'll do before the cold weather is over."
 
-You speak for twenty minutes, without a microphone, to the people nearest you. They pass your words back through the crowd. Some people shout. Most listen.
+A driver has brought the timetable from the bus stop outside the gate. He holds it up by one corner so the people behind him can see. Somebody at the back asks him to read it out.
+
+> **Bus driver:** "Last bus up the hill, ten past ten. The people who clean the cranes come out at half past. Shall I tell you how many I can get in my car?"
+
+1. **Return to the decision.** `→ decide`
+2. **"What time would get the cleaners home?"** `[once]` `→ gates-heard`
+   ↳ > **Bus driver:** "Eleven. Gives them time to wash and change. The operator has a bus standing empty at that hour. What he hasn't got is anybody paid to drive it."
+3. **"Marco, who can speak for the crews?"** `[once]` `→ gates-heard`
+   ↳ Marco beckons to a woman in an orange work jacket. He holds the timetable for her while she gets a folded sheet from her sleeve.
+   ↳ > **Crew delegate:** "I've got the names from nights. If you send a paper, send a second copy. The morning shift took the last one home to read and we never saw it."
+
+## gates-heard
+
+A man beside the gate repeats the answer for the people at the back. Amanda gives the driver the office number and asks for a copy of the timetable. He lets her take this one.
 
 → decide
 
@@ -74,7 +92,7 @@ You speak for twenty minutes, without a microphone, to the people nearest you. T
 ## vote-result | The Result
 
 1. **The package passes** `[show if: flag.vote.strike_package == 'passed']` `[household +12 @ ibicui]` `[unions opinion_rv +3]` `[cv opinion_rv +2]` `[approval_rv +3 @ ibicui]` `[flag: strike_outcome = 1]` `→ marco`
-   ↳ > **Caio Mertens:** "It passed. By a hair, but it passed."
+   ↳ > **Caio Mertens:** "It passed. The clerk is sending the figures over now. Labour can tell the crews what was voted."
 2. **It passes, reduced** `[show if: flag.vote.strike_package == 'watered']` `[household +4 @ ibicui]` `[unions opinion +1]` `[flag: strike_outcome = 1]` `→ marco`
    ↳ > **Caio Mertens:** "They cut the wage supplement. Housing and buses survived."
 3. **It fails** `[show if: flag.vote.strike_package != 'passed' && flag.vote.strike_package != 'watered']` `[unions opinion -2]` `[approval -3 @ ibicui]` `[flag: strike_outcome = 4]` `→ unresolved`
@@ -84,7 +102,11 @@ You speak for twenty minutes, without a microphone, to the people nearest you. T
 
 That evening Marco calls you on the private line, from a public phone near the port.
 
-> **Marco Prestes:** "I've read it. It's not everything. It's real. I'll tell them to go back on Monday."
+> `[if: flag.strike_outcome == 2]` **Marco Prestes:** "I read them the ninety days. One of the cleaners wrote the last day on the notice in red. They're going back on Monday."
+
+> `[if: flag.strike_outcome == 1 && flag.vote.strike_package == 'watered']` **Marco Prestes:** "I had to read the wages part twice. Half the men thought I'd missed a line. They understand the buses and the housing money are in there. I'll ask them to go back on Monday."
+
+> `[if: flag.strike_outcome == 1 && flag.vote.strike_package == 'passed']` **Marco Prestes:** "We read it out at the gate. The drivers stayed to hear the bus money, then they went to get the first shift sorted. I'll ask the dock crews to go back on Monday."
 
 1. **"Thank you, Marco."** `[marco loyalty +2]` `→ end`
    ↳ > **Marco Prestes:** "Don't thank me. Build the pipe."

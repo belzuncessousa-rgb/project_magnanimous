@@ -41,9 +41,9 @@ Marne leads you to the southern end of the hall, where the forest of Ibira is mo
 
 > **Tobias Marne:** "To mine it we would need a road, a river port, electricity and specialised engineers. We don't have enough engineers, so we'd need foreign partners. The Arennian Federation and Zharan would both be interested, and both would want a share of the output."
 
-> **Tobias Marne:** "The benefits: jobs in Ibira, which has almost none, and a valuable export. The problems: the deposit borders indigenous land on two sides, and the river is used by the cartels for smuggling."
+An engineer lays a clear sheet over the model. The coloured edges of two Indigenous territories come right up to the deposit. The proposed landing is farther downriver.
 
-> **Tobias Marne:** "Put plainly, this project is about output. It gives the country an export it does not have. For people, the change is in Ibira: wages in a state where most work is not recorded anywhere, and a road. The rest of the country sees it in the trade figures."
+> **Tobias Marne:** "We can put a value on the ore we could sell. For Ibira there's the road and a payroll in a place where people work all their lives without drawing a regular wage. But that's somebody's river landing already. The people using it have to deal with the cartels. Nobody's asked them yet what they make of us."
 
 → rare-earths-q
 
@@ -52,7 +52,8 @@ Marne leads you to the southern end of the hall, where the forest of Ibira is mo
 1. **"Who would own the mine?"** `[once]` `→ rare-earths-q`
    ↳ > **Tobias Marne:** "That depends on the deal. It could be a state company with foreign partners, or a concession to foreign companies. That would be decided later."
 2. **"Can it be done without damaging the rivers?"** `[once]` `→ rare-earths-q`
-   ↳ > **Tobias Marne:** "Yes, with the right methods and the right people. Helena Kaval will tell you we don't have enough of those people yet."
+   ↳ The engineer turns the clear sheet back. Two streams run from the hills into the same bend of the river.
+   ↳ > **Tobias Marne:** "I couldn't promise that on the strength of this survey. We need somebody qualified to check the water, and the people who fish here can tell us where to take samples. Helena Kaval and I have been counting how many chemists we could actually hire."
 3. **"What would Ibira get out of it?"** `[once]` `→ rare-earths-q`
    ↳ > **Tobias Marne:** "A road, jobs, and probably a clinic and schools if we write them into the contract. We should."
 4. **"Back to the other projects."** `→ models`
@@ -63,9 +64,9 @@ The railway is shown as a brass line across the models: from the farming region 
 
 > **Tobias Marne:** "The National Railway Integration. Today most goods travel by road. Grain from Tapira goes to the port in thousands of lorries. The railway would make transport cheaper and connect Mognagna and Tekoku to the rest of the network."
 
-> **Tobias Marne:** "The benefits are spread across several regions and they last a long time. The problem is that it's slow. It takes years, and most of the benefit comes after the last section is finished."
+Marne lifts out the short piece of brass at the Tapira junction. There is a little goods shed under his thumb.
 
-> **Tobias Marne:** "This one is about output too, and it is spread wider. Freight gets cheaper for every producer on the line. What people notice is work during the building years, and prices afterwards. It builds no school and no clinic."
+> **Tobias Marne:** "Open this stretch first and a grower can have a lorry back on the farm by lunchtime. The grain goes the rest of the way by rail. Out here in Mognagna, it'll be years before anybody can do that. What I can offer them sooner is work laying the line."
 
 → railway-q
 

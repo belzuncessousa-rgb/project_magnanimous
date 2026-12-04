@@ -26,7 +26,11 @@ The east wing of the old monastery in Atiaiaba has new windows and no furniture 
 
 > `[if: flag.hub_partner == 'strawberry']` **Martin Works:** "Thirty of those names already work for me in the evenings. I would rather they studied here than left for Saint Alder."
 
-> `[if: flag.grad_student == 'come_back']` **Placement officer:** "One of them wrote on her form that the President told her to come back. She has. She is number forty-one."
+> `[if: flag.grad_student == 'come_back']` **Placement officer:** "Number forty-one asked us to send her letters to her grandmother in Mognagna. We did. She took two buses to be here this morning."
+
+`[if: flag.grad_student == 'come_back']` You find her halfway down the cloister, where somebody has pinned the second sheet too high to read. She's copying the names onto the back of a bus timetable for the people behind her.
+
+> `[if: flag.grad_student == 'come_back']` **Physics graduate:** "My grandmother rang me in Moreya and read me the whole letter. Even the bit about office hours. She's waiting by the phone to hear about today."
 
 > `[if: flag.tech_partner == 'federation']` **Tobias Marne:** "The snag. Half the laboratory is in crates at Katanaí. Arennian crates. Customs wants a fee and a form the supplier did not send."
 

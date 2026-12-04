@@ -77,6 +77,14 @@ Upriver, two gold dredges are working the far bank. The clinic boat is moored be
 
 > **Land officer:** "I can title the plots below the creek after a consultation. That takes a season and a surveyor. Or the federal police can move the camp off the road. Or it stays as it is, and I file nothing."
 
+A woman from the camp has been listening with a child asleep against her shoulder. She asks the land officer to point out the creek. He shows her where his finger crosses the blue line.
+
+> **Woman from the camp:** "That's where my stove is. My boys sleep on the other side. If I give you my name today, where do I say we live?"
+
+> **Iracema Tuyú:** "Come down with me when we're finished here. I'll show you where our people marked it. Bring the surveyor too, if he's coming."
+
+The land officer writes her name on a separate sheet. He leaves the parcel number blank.
+
 1. **"Title the plots below the creek, after the Council is consulted."** `[cost: 8 FC]` `[flag: ibira_camp = titled]` `[landless opinion +2]` `[indigenous opinion +1]` `[household +4 @ ibira]` `[+1 WELF]` `[-1 STRUCT]` `→ pier`
    ↳ > **Bento Arruda:** "A season is a long time in a tent. They will wait if there is a date on the paper."
 2. **"Move the camp off the road."** `[flag: ibira_camp = cleared]` `[stability +1 @ ibira]` `[landless opinion -2]` `[cv opinion -1]` `[+1 FORCE]` `→ pier`

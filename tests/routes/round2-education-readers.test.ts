@@ -6,6 +6,16 @@ import { gameAt, play, type Played } from './round2-labour-projects.test';
 const said = (played: Played, pattern: RegExp) => played.lines.some(line => pattern.test(line));
 const stop = (flags: Record<string, string | number | boolean>) => gameAt(8, 2, { campaign_active: true, ...flags });
 
+it('the campaign teacher remembers the exercise book only after teaching the class Lara visited', () => {
+  for (const fundedAtVisit of [true, false]) {
+    const visit = gameAt(5, 2, { 'initiative.basic_education': fundedAtVisit });
+    play(visit, 'institution-school-term');
+    expect(Boolean(visit.state.flags.school_visit_teacher)).toBe(fundedAtVisit);
+    const campaign = stop({ ...visit.state.flags, campaign_active: true, 'initiative.basic_education': true });
+    expect(said(play(campaign, 'term-campaign-mognagna'), /old exercise book/)).toBe(fundedAtVisit);
+  }
+});
+
 describe('Great Project readers (B42, B44, B45, B46) and the lean state (T20)', () => {
   it('B44: after a forced consent the councils close the road, the police cross them, and Tuyú says it at the stop', () => {
     const forced = gameAt(4, 1, { great_project: 1, project1_awarded: 1, ibira_consent_breach: true });

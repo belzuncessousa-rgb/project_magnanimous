@@ -539,7 +539,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.hub_intake == 'full']` The hub's first class started on the day it was promised.
 
-`[if: flag.hub_intake == 'reduced' || flag.hub_intake == 'returnees']` The hub's first class is small and meets in borrowed rooms.
+`[if: flag.hub_intake == 'reduced']` The hub's first class is small and meets in borrowed rooms.
+
+`[if: flag.hub_intake == 'returnees']` The hub's first class meets in borrowed rooms. The researchers who came home from Veldmoor took turns teaching it. Their names are on the timetable beside the door.
 
 `[if: flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated']` Strawberry moved its engineers abroad. Its graduates are applying abroad too.
 

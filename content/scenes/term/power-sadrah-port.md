@@ -107,7 +107,7 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 > **Nima Sadrah:** "The eastern terminal is half used. Zharan's lines would lease it for thirty years, rebuild it, and pay 25.0 at signature. Or, if that is too much to ask of a friend, one berth with priority for our ships."
 
-> **Celeste Aroun:** "The lease would still be running when the apprentices down there are training their replacements. At other ports their navy has used a leased terminal to refuel. The Federation will read it that way the same afternoon."
+> **Celeste Aroun:** "Thirty years. The apprentices down there could be training their replacements while that lease is still running. At other ports their navy has used a leased terminal to refuel. The Federation will read it that way the same afternoon."
 
 > **Delegate:** "Ask him who hires the crane drivers on a leased terminal, Madam President. Ask him in front of me."
 

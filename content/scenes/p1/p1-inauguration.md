@@ -12,33 +12,36 @@ turn: 1
 scheduled: true
 ---
 
-⚙️ Source: the author's "Inauguration Address" (docs/gdd/06-scenes/p1-opening-the-curtain/inauguration-address.md). Structure, choices and choice labels kept. Round 2: the spoken topic texts are toned down per STYLE-GUIDE §1 (same length, shorter sentences, fewer names and examples); FINISH is hidden (not greyed) until two topics have been spoken.
+⚙️ Source: the author's "Inauguration Address" (docs/gdd/06-scenes/p1-opening-the-curtain/inauguration-address.md). Opening narration and private motives follow the calibrated manuscript. All public pledges and topics are optional.
 ⚙️ No RELIG topic (faith emerges later). Every topic starts as skipped (`address_skipped_<axis> = true`, set on the door nod) and is cleared when spoken. Skipped topics get a witness at the end.
 ⚙️ Flags: address_skipped_{econ,struct,iden,welf,force}; address_{axis} = 1 (+2 pole) / 2 (−2 pole) / 3 (centre); address_topics; greeting 1–4; promised_CoL / promised_GDP / promised_power.
 
 ## opening
 
-As you hear the muffled roar of the crowd waiting outside, the reality of it hits you all at once. You have actually been elected president of Kunasai. The nation is waiting to see what kind of leader you will be — and standing here, you find you are wondering the very same thing. Your mind goes back to all those years in the NGOs and at the party rallies, the work of standing beside the people who needed the state the most and were the most thoroughly forgotten by it.
+You can hear the crowd from inside the palace. People have been gathering in Plateau Square since early this morning, and several of the surrounding streets have been closed to traffic.
 
-1. **You are still in this for them** `[+1 WELF]` `[approval +2 @ all]`
-   ↳ *The work toward a more equal country is yours for life, and you will do everything in your power to see it through.*
-2. **All that sweat and tears has finally paid off** `[approval +5 @ all]`
-   ↳ *You won millions of faithful voters. Now you can focus on what really matters.*
-3. **Now, the nation must come first** `[stability +1 @ all]`
-   ↳ *Kunasai itself must be your priority above all. Prosperity will follow.*
+From one of the tall windows overlooking the square, you can see the people closest to the palace. Some are wearing the colours of your party. Others have brought national flags, homemade signs and photographs of you from the election campaign.
+
+Less than five years ago, you were still working as a public prosecutor. Much of the country first came to know your name during the corruption investigation that preceded your election to the Senate.
+
+Today, you assume the presidency of Kunasai.
+
+1. **I finally have the means to help the people I used to represent.** `[flag: inaugural_motive = 1]`
+2. **Everything I have worked for has brought me here.** `[flag: inaugural_motive = 2]`
+3. **There is so much this country could become.** `[flag: inaugural_motive = 3]`
 
 ## mertens
 
-You glance at your vice president, Caio Mertens. He was the price you had to pay the OPP to hold the coalition together and win today. He will not be the last cost the OPP asks of you.
+Caio Mertens, your vice president, comes over with a glass of water. You have known him since your days in the Senate. He helped bring the Order and Progress Party into the coalition that won you this election.
 
-*You think, a little worried.*
+> **Caio Mertens:** "They're ready for us. Where would you like the party leaders to stand?"
 
-1. **Such are the ways of democracy** `[-1 STRUCT]`
-   ↳ *Allying yourself with an ideological rival only makes a government more mindful, more careful.*
-2. **Soon, you will no longer need them** `[opp capacity -2]`
-   ↳ *The OPP will matter much less once you have proven your worth.*
-3. **The OPP is a reliable partner, if nothing else** `[mertens opinion +5]`
-   ↳ *Their political and institutional experience will be of real value to your government.*
+1. **"Bring both parties up together."** `[-1 STRUCT]`
+   ↳ Mertens sends an usher to collect the leaders of both benches.
+2. **"Today I'd like the Movement in front."** `[opp capacity -2]`
+   ↳ He leaves the front row to your party. The OPP delegation waits for him at the side of the doors.
+3. **"Come up beside me, Caio. We won this together."** `[mertens opinion +5]`
+   ↳ He puts the water down and takes the place beside you.
 
 ## doors
 
@@ -57,6 +60,18 @@ You step out into the sun. The crowd filling Plateau Square starts cheering. It 
 3. **"Sisters and brothers…"** `[+1 ECON]` `[flag: greeting = 3]`
 4. **"Dear people of Kunasai!"** `[flag: greeting = 4]`
 
+## first-words
+
+The microphones carry your greeting back across the square. The people at the far barrier turn towards the loudspeakers.
+
+1. **"This office belongs to the people who spent years waiting at its door."** `[show if: flag.inaugural_motive == 1]` `[+1 WELF]` `[approval +2 @ all]`
+   ↳ > "I used to go to government offices with people who needed somebody to go with them. I remember what it took to get a hearing."
+2. **"To everyone who put me here, you have my thanks."** `[show if: flag.inaugural_motive == 2]` `[approval +5 @ all]`
+   ↳ The volunteers along the barrier recognise the words you used on election night. You wait for the applause to settle.
+3. **"People across the country are counting on an orderly handover."** `[show if: flag.inaugural_motive == 3]` `[stability +1 @ all]`
+   ↳ > "The outgoing ministers have handed over their files. Our offices will open as usual in the morning."
+4. **Go straight to the address.**
+
 ## long-road
 
 > "We have come a long way in this election."
@@ -67,7 +82,7 @@ You step out into the sun. The crowd filling Plateau Square starts cheering. It 
 
 ## faith
 
-> "I know that many of you have lost faith in the honesty of government, after the administrations that came before. But know this:"
+The first page of your notes has room for a promise you want people to remember in four years. You can speak from it or turn the page.
 
 1. **"We will improve the lives of every Kunasaian, everywhere."** `[flag: promised_CoL = true]`
    ↳ > "We will keep working until every woman, man and child has the same opportunities and the same rights, whatever their colour or background."
@@ -78,22 +93,26 @@ You step out into the sun. The crowd filling Plateau Square starts cheering. It 
 4. **"Public appointments will be made on merit."** `[flag: promised_integrity = true]`
    ↳ > "When we name someone to serve the public, we will show the qualifications on which we made the decision."
 
+5. **Continue without making a pledge.** `→ address`
+
 ## address | The Address
 
-The square goes quiet. Thousands of people are looking up at you. You have imagined this moment for years. Now you have to decide where to begin.
+The microphone picks up the sound of the page turning. People near the speakers look up.
 
 → hub
 
 ## hub
 
-⚙️ Hub: each topic once. FINISH appears only after two topics have been spoken (show if, per STYLE-GUIDE §5).
+⚙️ Each topic can be addressed once. Lara may close the address immediately.
 
 1. **"Let me speak first of work"** `[once]` `→ topic-econ`
 2. **"Let me speak of power"** `[once]` `→ topic-struct`
 3. **"We must also discuss Kunasai's place in the world"** `[once]` `→ topic-iden`
 4. **"And let us not forget the people"** `[once]` `→ topic-welf`
 5. **"In such times of global upheaval, we must discuss how we stand as a country"** `[once]` `→ topic-force`
-6. **"Thank you for entrusting me with this noble mission"** `[show if: flag.address_topics >= 2]` `→ finish`
+6. **"Thank you for entrusting me with this noble mission"** `→ finish`
+
+7. **Make a public commitment.** `[show if: !flag.promised_CoL || !flag.promised_GDP || !flag.promised_power || !flag.promised_integrity]` `→ promises`
 
 ## topic-econ | Work
 
@@ -160,6 +179,44 @@ The square goes quiet. Thousands of people are looking up at you. You have imagi
 
 → hub
 
+## promises | Commitments
+
+⚙️ Each explicit pledge is optional, individually selectable once. These are broad outcome commitments; exact end-of-term measurement needs design and dependency audit. No instant economic improvement or automatic declaration of integrity.
+
+1. **"Living standards will improve in every region."** `[show if: !flag.promised_CoL]` `[flag: promised_CoL = true]` `→ promise-col`
+2. **"We will achieve substantial economic growth."** `[show if: !flag.promised_GDP]` `[flag: promised_GDP = true]` `→ promise-gdp`
+3. **"Ordinary citizens will have a greater voice in government."** `[show if: !flag.promised_power]` `[flag: promised_power = true]` `→ promise-power`
+4. **"Public appointments will be made on merit."** `[show if: !flag.promised_integrity]` `[flag: promised_integrity = true]` `→ promise-integrity`
+5. **Return to the address.** `→ hub`
+
+## promise-col
+
+> "At the end of these four years, I want every region of Kunasai to be a better place to live. That includes the communities furthest from the capital. We will measure our progress, and I will be answerable to you for the results."
+
+Applause comes from several parts of the square.
+
+→ promises
+
+## promise-gdp
+
+> "I want to leave the next government with an economy considerably stronger than the one we inherit today. We should be creating new opportunities here in Kunasai, and producing more of the goods and services on which our future depends."
+
+→ promises
+
+## promise-power
+
+> "I will seek changes that give people a greater say in the decisions that affect their lives. I want citizens across the country to have a meaningful opportunity to influence the work of their government."
+
+→ promises
+
+## promise-integrity
+
+> "I ask everyone entrusted with public office under this administration to remember whom they serve. Appointments will be made according to the qualifications of the people who hold them. I intend to uphold that standard throughout my government."
+
+A group near the front starts applauding, and others join them.
+
+→ promises
+
 ## finish | Thank You
 
 > "I make you no promises today that I do not mean to keep on the hard mornings to come — in the budget rooms, on the floor of the chamber, in the long and unglamorous work of governing that no balcony will ever show you. Promises are easy in the sunlight. I ask only that you hold me to mine when the sky turns grey."
@@ -169,14 +226,14 @@ The square goes quiet. Thousands of people are looking up at you. You have imagi
 ⚙️ Witnesses for skipped topics. Plain statements; each person returns later (Fontes, Salgado, the Arennian ambassador, Marco Prestes, Voss).
 
 1. **Look out over the square one last time**
-   ↳ `[if: flag.address_skipped_econ]` Behind you, the new Treasury minister closes the notebook he opened when you began. He had not written anything in it.
-   ↳ `[if: flag.address_skipped_struct]` Renata Salgado, your Justice minister, had been waiting for you to mention the courts. You did not, and she noticed.
-   ↳ `[if: flag.address_skipped_iden]` In the diplomatic stand, the Arennian ambassador puts his phone away. He had been ready to report a line about his country.
+   ↳ `[if: flag.address_skipped_econ]` As you step back, the Treasury minister slips his pencil into the spine of his notebook. The page facing you is blank.
+   ↳ `[if: flag.address_skipped_struct]` Renata Salgado, your Justice minister, folds her copy of the notes at the page marked Courts.
+   ↳ `[if: flag.address_skipped_iden]` In the diplomatic stand, the Arennian ambassador puts his phone away. He leans across to say something to the woman beside him.
    ↳ `[if: flag.address_skipped_welf]` Near the barrier, an old man in a union cap stops clapping. You know him well: Marco Prestes, from your old neighbourhood. He looks at you for a moment, then turns and leaves.
-   ↳ `[if: flag.address_skipped_force]` General Aldric Voss, your Defense minister, stands at the edge of the balcony in uniform. He expected a word about the armed forces. He keeps his eyes on the crowd.
+   ↳ `[if: flag.address_skipped_force]` General Aldric Voss, your Defense minister, stands at the edge of the balcony in uniform. He moves aside to give the ushers room.
 
 ## curtain
 
-The square is louder than anything you have heard in your life. Standing in the middle of it, you feel very quiet. You raise your hand one last time, to remember this. Then you turn, the great doors close behind you, and the work begins.
+One of the guards holds the door open for you. Inside the palace, a member of staff is waiting to escort you to the next reception.
 
 → END

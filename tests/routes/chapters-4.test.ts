@@ -826,7 +826,7 @@ describe('4.3 Zharan\'s berth', () => {
     const berth = startOf('4.3');
     const epi = berth.state.resources.EPI, compass = { ...berth.state.compass };
     const b = play(berth, 'power-sadrah-port', [/and the port/i, /one berth, on commercial terms/i]);
-    expect(b.heard).toMatch(/Celeste Aroun: Thirty years is six presidents/);
+    expect(b.heard).toMatch(/Celeste Aroun: Thirty years.*lease is still running/);
     expect(flagsOf(berth).zharan_port).toBe('berth');
     expect(berth.state.resources.EPI).toBe(epi - 1);
     expect(berth.state.compass).toEqual(compass);
@@ -1067,5 +1067,26 @@ describe('Chapter 4 marks the compass on every axis it was asked to', () => {
       }
     }
     for (const axis of ['FORCE', 'RELIG', 'IDEN', 'STRUCT', 'ECON', 'WELF']) expect([...(marks[axis] ?? [])].sort().join(''), axis).toBe('+-');
+  });
+});
+
+describe('The legal and political limits of a strike settlement', () => {
+  it('reads the enacted emergency power before offering a temporary order', () => {
+    for (const rule of ['restricted', 'review']) {
+      const game = startOf('4.2');
+      flagsOf(game)['constitution.emergency'] = rule;
+      game.state.resources.FC = 100;
+      const scene = play(game, 'p3-crisis-strikes', [/can we meet their demands/i, /here is what/i, /decree what/i]);
+      expect(scene.offered.some(label => /decree what/i.test(label))).toBe(rule === 'review');
+      expect(scene.heard).toContain(rule === 'review' ? 'Senate for review' : 'through the Senate');
+    }
+  });
+
+  it('remembers the lost wage supplement at the port bargaining table', () => {
+    const game = startOf('4.2');
+    Object.assign(flagsOf(game), { crisis_strikes: true, strike_outcome: 1, 'vote.strike_package': 'watered' });
+    const meeting = play(game, 'region-ibicui-port-gate');
+    expect(meeting.heard).toContain('Senate took the supplement out');
+    expect(meeting.heard).not.toContain("package is on the pay slips");
   });
 });

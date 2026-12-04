@@ -66,7 +66,9 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.occupation == 'evicted']` **Settler:** "They cleared the corner on a Thursday. The beans were a week from ready. The foreman's cattle ate them."
 
-> `[if: flag.initiative.basic_education]` **Teacher:** "I was posted here in your second year. I am still here. So are thirty-one children who used to walk to the next town."
+> `[if: flag.initiative.basic_education && flag.school_visit_teacher]` **Teacher:** "You came on my first day. Remember the girl who wanted to finish her old exercise book? She does the change at her mother's stall now. Her mother came in on Friday to ask what on earth I'd taught her. Apparently she'd been giving everybody too much."
+
+> `[if: flag.initiative.basic_education && !flag.school_visit_teacher]` **Teacher:** "I took the district posting when it came up. Thirty-one children used to walk to the next town. These days I know who's away by the sound they make coming in."
 
 > `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team put a roof on the clinic at the crossing. We had asked three governments for it."
 

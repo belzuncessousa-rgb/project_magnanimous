@@ -520,11 +520,37 @@
   "\"You should come and see the house sometime.\"",
   "\"How was everything at home?\""
  ],
- "p1-great-project/opening/0": [
+ "p1-great-project/choice/0": [
   "\"Develop the rare earths in Ibira.\"",
   "\"Develop the national railway.\"",
   "\"Finish the housing and sanitation works.\"",
   "\"Leave the capital uncommitted.\""
+ ],
+ "p1-great-project/congress/0": [
+  "\"I won't make commitments to contractors in exchange for support.\"",
+  "\"We'll discuss congressional support when the budget is ready.\"",
+  "\"Thank you.\""
+ ],
+ "p1-great-project/counsel/0": [
+  "\"Alexander, what can Treasury expect back?\"",
+  "\"Tobias, where could we begin work first?\"",
+  "\"Livia, what are the wider consequences?\"",
+  "\"Caio, what should I expect from Congress?\"",
+  "\"Could we undertake more than one?\"",
+  "\"I'm ready to select a priority.\""
+ ],
+ "p1-great-project/delivery/0": [
+  "\"Can we monitor the projects directly from the presidency?\"",
+  "\"All right.\""
+ ],
+ "p1-great-project/finance/0": [
+  "\"Which has the most predictable financial return?\"",
+  "\"Thank you.\""
+ ],
+ "p1-great-project/politics/0": [
+  "\"What would the indigenous communities expect from the government?\"",
+  "\"Which regions would see the earliest improvements?\"",
+  "\"Understood.\""
  ],
  "p1-health-briefing/dry-season/0": [
   "\"Nobody in Mognagna will go hungry while I'm in office.\"",
@@ -560,10 +586,17 @@
   "\"We will improve the lives of every Kunasaian, everywhere.\"",
   "\"We will turn our nation into a powerhouse.\"",
   "\"We will bring real change for the true powerhouse of this country: the people!\"",
-  "\"Public appointments will be made on merit.\""
+  "\"Public appointments will be made on merit.\"",
+  "Continue without making a pledge."
  ],
  "p1-inauguration/finish/0": [
   "Look out over the square one last time"
+ ],
+ "p1-inauguration/first-words/0": [
+  "\"This office belongs to the people who spent years waiting at its door.\"",
+  "\"To everyone who put me here, you have my thanks.\"",
+  "\"People across the country are counting on an orderly handover.\"",
+  "Go straight to the address."
  ],
  "p1-inauguration/hub/0": [
   "\"Let me speak first of work\"",
@@ -571,7 +604,8 @@
   "\"We must also discuss Kunasai's place in the world\"",
   "\"And let us not forget the people\"",
   "\"In such times of global upheaval, we must discuss how we stand as a country\"",
-  "\"Thank you for entrusting me with this noble mission\""
+  "\"Thank you for entrusting me with this noble mission\"",
+  "Make a public commitment."
  ],
  "p1-inauguration/long-road/0": [
   "\"But regardless of political affiliation, I will make sure Kunasai is better for everyone.\"",
@@ -587,6 +621,13 @@
   "You are still in this for them",
   "All that sweat and tears has finally paid off",
   "Now, the nation must come first"
+ ],
+ "p1-inauguration/promises/0": [
+  "\"Living standards will improve in every region.\"",
+  "\"We will achieve substantial economic growth.\"",
+  "\"Ordinary citizens will have a greater voice in government.\"",
+  "\"Public appointments will be made on merit.\"",
+  "Return to the address."
  ],
  "p1-inauguration/topic-econ/0": [
   "\"The wealth of this land has flowed upward for too long — and we are going to turn that current around.\"",
@@ -1347,6 +1388,11 @@
  "p3-crisis-strikes/force/0": [
   "\"Yes. Release him today.\"",
   "\"No. The law applies to him like everyone else.\""
+ ],
+ "p3-crisis-strikes/gates/0": [
+  "Return to the decision.",
+  "\"What time would get the cleaners home?\"",
+  "\"Marco, who can speak for the crews?\""
  ],
  "p3-crisis-strikes/marco/0": [
   "\"Thank you, Marco.\"",

@@ -29,7 +29,7 @@ The school is three rooms and a yard, an hour from the nearest paved road. It is
 
 > `[if: flag.education_floor_first && !flag.initiative.basic_education]` **Helena Kaval:** "In your first month you told a physics class that your first duty was to the children who never got as far as that room. These are those children. I have nobody to put in front of them."
 
-`[if: flag.initiative.basic_education]` In the second room a young woman is writing the date on the blackboard. Thirty children are sitting down. Some of them have not sat at a desk before and are looking at how the others do it.
+`[if: flag.initiative.basic_education]` `[flag: school_visit_teacher = true]` In the second room a young woman is writing the date on the blackboard. Thirty children are sitting down. Some of them have not sat at a desk before and are looking at how the others do it.
 
 > `[if: flag.initiative.basic_education]` **Teacher:** "I finished my training in December, Madam President. I asked for a school near my mother's. They sent me four hundred kilometres from it, and paid the bus. I'm told the last teacher in this room left six years ago."
 

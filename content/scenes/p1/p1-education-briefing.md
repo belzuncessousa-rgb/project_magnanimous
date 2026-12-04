@@ -25,22 +25,28 @@ Helena Kaval meets you at the gate. The porters greet her as "Rector", her old t
 
 ## class
 
-The students stand up when you come in. A young woman in the front row keeps her arms crossed. Kaval tells you quietly that she has an offer from a laboratory in Moreya, and that her grandmother lives in Mognagna.
+The students stand up when you come in. The rector asks a few of them what comes next. One is going home to teach. Another starts on Monday at an engineering firm near the port. A young woman in the front row has an offer from a laboratory in Moreya.
+
+> **Helena Kaval:** "When do you leave?"
+
+> **Physics student:** "July, if the visa comes through. They let me book time on the equipment myself. Here I've had to send my samples away and wait for somebody to tell me what was in them."
+
+The rector asks where she gets her samples. Her grandmother posts them from Mognagna. This gets a laugh from the students. They've all seen the parcels arrive.
 
 > **Helena Kaval:** "Would you say a few words to them? Short is fine."
 
 1. **"Stay if you can. I can't promise better salaries yet, but this country needs you."** `[approval +2 @ tekoku]` `[kaval loyalty +1]` `[+1 IDEN]` `[flag: grad_student = asked_stay]`
-   ↳ Some of them write it down. Most just listen.
+   ↳ The young woman in the front row puts up her hand. "Can I give the lab here your office number? They need somebody on nights. The rector keeps telling me they can't pay me." Kaval gives her a card and writes a direct number on the back.
 2. **"If you go, learn everything you can, and then come back. We'll try to be ready for you."** `[approval +1 @ tekoku]` `[-1 IDEN]` `[kaval loyalty +1]` `[flag: grad_student = come_back]`
-   ↳ The young woman in the front row uncrosses her arms.
+   ↳ The young woman in the front row asks Kaval for the department's address. "My university account closes when I graduate. If a job comes up, could somebody write to my grandmother? She always knows where I am." Kaval turns over the attendance sheet and takes down the address.
 3. **"Some of you will leave. My first duty is to the children who never got as far as this room."** `[+1 WELF]` `[approval -3 @ tekoku]` `[approval +2 @ mognagna]` `[kaval loyalty -1]` `[flag: education_floor_first = true]` `[flag: grad_student = floor_first]`
-   ↳ The hall goes quiet. The young woman in the front row looks directly at you for the first time.
+   ↳ "My sister teaches those children," says the young woman in the front row. "She sent me the fare to come up here for the entrance exam. She'd like to hear what you decide." Somebody at the back starts to clap. The student sits down before anyone joins in.
 
 ## office
 
-Afterwards, in her old office, Kaval gives you the overview.
+Afterwards, in her old office, Kaval pulls out the chair on the visitor's side for herself. A student knocks to ask for the rector. For a moment she starts to answer.
 
-> **Helena Kaval:** "In the budget, Education can fund two programmes. One is basic schooling: teachers and schools in Mognagna and Ibira, where many children leave school early. The results take fifteen years to show."
+> **Helena Kaval:** "In Mognagna and Ibira we have children of ten who have already left school. Pay a teacher to take the empty post and some of those children can go back on Monday. It'll be fifteen years before you meet one in a room like this as the lecturer."
 
 > **Helena Kaval:** "The other is universities and research: laboratories, salaries for researchers, grants. That keeps people like the students you just met. The results come faster, but mostly here in Tekoku and in Ibicuí."
 

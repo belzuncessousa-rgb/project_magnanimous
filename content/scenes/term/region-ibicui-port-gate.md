@@ -31,7 +31,9 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 ⚙️ The strike's middle, a turn after the crisis. One opening per way it ended. Tired, procedural, people counting hours. The decisions close it: a signed agreement (`strike_deal`), the decree left to lapse (`lapsed`), the demands folded into the compact talks (`compact`), or the line held (`held_out`, which leaves an unresolved strike unresolved). Then the charges, if Marco was arrested.
 
-> `[if: flag.strike_outcome == 1]` **Dorival Sena:** "The Senate's package is on the pay slips. The housing list is posted at the gate. What we do not have is a port agreement with those figures in it. Next year's director could take them out."
+> `[if: flag.strike_outcome == 1 && flag.vote.strike_package != 'watered']` **Dorival Sena:** "The Senate's package is on the pay slips. The housing list is posted at the gate. What we do not have is a port agreement with those figures in it. Next year's director could take them out."
+
+> `[if: flag.strike_outcome == 1 && flag.vote.strike_package == 'watered']` **Dorival Sena:** "The bus money got through. So did the housing list. The crews brought their pay slips because the Senate took the supplement out. They want to know what the port itself will sign."
 
 > `[if: flag.strike_outcome == 2]` **Dorival Sena:** "Your decree is paying the supplement. It is good for ninety days and we are past sixty. On the ninety-first the old scale comes back, unless something is signed."
 

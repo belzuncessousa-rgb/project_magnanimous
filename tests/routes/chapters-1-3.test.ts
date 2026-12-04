@@ -286,10 +286,10 @@ describe('1.3 Avros, Tamarin, the appraisals', () => {
   });
 
   it('the appraisals say what each project is for', () => {
-    const rail = at({ picks: { 'p1-great-project': [/national railway/i] }, hear: /about output|not about output|knowledge more than output/i }, 1.3);
+    const rail = at({ picks: { 'p1-great-project': [/national railway/i] }, hear: /ore we could sell|grain goes the rest|about output|knowledge more than output/i }, 1.3);
     const heard = heardIn(rail, 'p1-planning-briefing');
-    expect(heard).toMatch(/this project is about output/i);
-    expect(heard).toMatch(/about output too/i);
+    expect(heard).toMatch(/ore we could sell/i);
+    expect(heard).toMatch(/a lorry back on the farm by lunchtime/i);
     expect(heard).toMatch(/not about output/i);
     expect(heard).toMatch(/three more studies behind these/i);
     expect(heardIn(at({ picks: { 'p1-great-project': [/housing and sanitation/i] }, hear: /output figures/i }, 1.3), 'p1-great-project')).toMatch(/will not show in the output figures/i);

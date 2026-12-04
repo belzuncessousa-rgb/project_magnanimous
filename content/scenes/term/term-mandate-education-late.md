@@ -55,7 +55,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 1. **"Expand basic education"** `[show if: !flag.initiative.basic_education && !flag.mandate.basic_education]` `[flag: mandate.basic_education = true]` `[flag: mandate_left.education -= 1]` `→ more`
    ↳ > **Helena Kaval:** "I’ll start with the schools that can fill the posts."
 2. **"Fund research and higher education"** `[show if: !flag.initiative.higher_ed && !flag.mandate.higher_ed]` `[flag: mandate.higher_ed = true]` `[flag: mandate_left.education -= 1]` `→ more`
-   ↳ > **Helena Kaval:** "I’ll ask the host to confirm what it can staff."
+   ↳ > **Helena Kaval:** "I'll ring the department heads before they go home. There are graduates waiting to hear whether they can afford to take a place."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.basic_education || flag.mandate.higher_ed)]` `→ END`
    ↳ > **Helena Kaval:** "I’ll leave the existing work on its schedule."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.basic_education || flag.mandate.higher_ed]` `→ END`

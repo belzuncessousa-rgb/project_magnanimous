@@ -30,7 +30,9 @@ The chair at the chamber of commerce lets the people from the university put the
 
 > `[if: flag.hub_intake == 'full']` **University lecturer:** "The hub's first class started on the day you said. I teach two of them. Our question is whether there is a second class."
 
-> `[if: flag.hub_intake == 'reduced' || flag.hub_intake == 'returnees']` **University lecturer:** "The hub opened in our borrowed rooms with a smaller class. Our question is when the others on the list are called."
+> `[if: flag.hub_intake == 'reduced']` **University lecturer:** "The hub opened in our borrowed rooms with a smaller class. Our question is when the others on the list are called."
+
+> `[if: flag.hub_intake == 'returnees']` **University lecturer:** "I went to Veldmoor on one of the twenty places. Now I teach in the afternoons at the hub. When one of my students asks about going abroad, I take them down the corridor to talk to somebody who stayed. They ought to hear both of us."
 
 > `[if: flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated']` **University lecturer:** "Strawberry is moving its engineers abroad. Our graduates are asking us where they should send their applications now."
 
