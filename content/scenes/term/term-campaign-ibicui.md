@@ -14,9 +14,13 @@ turn: 2
 
 ## opening
 
-Someone has set folding chairs along the school corridor at Vila Tamarin. The people by the door pass a copy of the works notice from hand to hand.
+Someone has set folding chairs along the school corridor at Vila Tamarin. At the door, a woman lends her pen to each person signing the attendance sheet. Someone has added a column headed *Street*.
 
-> `[if: !flag.sanitation_first_service || flag.project.6 != 'operating']` **Resident:** "Does the sewer connection reach our block yet, or do we still have to call the old number?"
+> `[if: !flag.sanitation_first_service && flag.celia_savings == 3]` **Resident:** "I've nearly paid off my share of the pipe your mother bought. I still pay for the tank. Which office do I take the two receipts to?"
+
+> `[if: !flag.sanitation_first_service && flag.celia_savings != 3]` **Resident:** "The tank lorry comes on Wednesdays. My husband loses half a shift waiting for it. Has anybody put our street on an order yet?"
+
+> `[if: flag.sanitation_first_service && flag.project.6 != 'operating']` **Resident:** "The site office has the order pinned to its window. The tank driver says nobody has told him when to stop coming. Who tells us when it's safe to connect?"
 
 > `[if: flag.sanitation_first_service == 'lower_blocks' && (flag.project.6 == 'operating')]` **Resident:** "My sister in the lower blocks got her connection card. We're still on the tanks up here. Who can put the upper lane on the next order?"
 
@@ -39,12 +43,6 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 > `[if: flag.compact_enforced == 'waived']` **Port worker:** "The contractor with the two payrolls paid nothing. We read about it in the Voice. We had a signed paper and it made no difference."
 
 > `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` **Port worker:** "The floor went up. My daughter's first payslip is higher than my first ten were."
-
-⚙️ On a Capital Party run the Confederation says whom it backs (labour review round 2, T25): the Movement's candidate, unless the port deal was signed and Marco still stands with her (`port_settlement` compact or strike_deal, `marco_bond == 'held'`), in which case Sena endorses nobody. One line from a docker who heard her at the gates.
-
-> `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal') && flag.marco_bond == 'held')]` **Port worker:** "Sena spoke at the gates this morning. The Confederation is with the Movement's candidate. She said you would know why."
-
-> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal') && flag.marco_bond == 'held']` **Port worker:** "Sena spoke at the gates this morning. The Confederation endorses nobody this year. She said the paper you signed at the port is the reason she went no further."
 
 ⚙️ Engineered crisis 1 (state-economy specialist, 3 December): the port back in public hands, or given back, as the gate saw it. One line, only when the port authority was under an order (`orders.port`).
 
@@ -79,7 +77,9 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. The pe
 1. **"Talk about the work people can already use."** `[show if: flag.project.6 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ ibicui]`
    ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: campaign.honest.ibicui = true]` `[if: flag.record.col.ibicui == 'fell']` `[approval +3 @ ibicui]`
-   ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
+   ↳ `[if: !flag.sanitation_first_service]` > **Lara:** "We haven't signed an order for the first street here. Planning owes you that decision. Keep the tank booking."
+   ↳ `[if: flag.sanitation_first_service && flag.project.6 != 'operating']` > **Lara:** "We've signed for the first streets. The utility still has to test those connections. Until you get its card with your address on it, keep the tank booking."
+   ↳ `[if: flag.sanitation_first_service && flag.project.6 == 'operating']` > **Lara:** "The people holding connection cards can stop paying for the tank. The next streets still need an order from Planning. I haven't signed that one."
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ ibicui]`
    ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
 

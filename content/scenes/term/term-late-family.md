@@ -151,6 +151,10 @@ When you arrive, three places are set at the kitchen table. Your father has cook
 > `[if: flag.celia_gift == 'church']` **Father:** "The woman who cooks at the Tabernacle brought her account book round. She wanted me to see what they'd spent your mother's sewing money on."
 
 
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Father:** "Ivone brought our connection card up herself. She wanted it kept in this kitchen. Here, the utility number is on the back."
+
+> `[if: flag.mother_street_guaranteed && !(flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6))]` **Father:** "Ivone still brings me the tank bill. She used to bring it to your mother because of what you promised the street."
+
 1. **"I can stay the afternoon."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `→ without-her-sister`
    ↳ Your father puts more water on. "Good. I cooked for four."
 2. **"I have to be back at the palace after lunch."** `[flag: late_family_visit = true]` `→ without-her-sister`

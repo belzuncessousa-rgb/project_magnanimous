@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { fixture, play } from './play';
 import { formatTrace, runRoute, type Route } from './harness';
 
 const watch = [/celia|late_family|epilogue_personal|sister_|term_ending|election_winner|candidate$|mother_|stayed_/];
@@ -18,6 +19,37 @@ const run = { 'term-nomination': [/popular movement/i] };
 const retire = { 'term-nomination': [/finish the term without standing/i] };
 
 describe('Celia: from the admission to the private epilogue', () => {
+  it.each([
+    [/keep your money/i, /corner of the envelope/i, /amount still owing/i],
+    [/give it to marco/i, /paid the grocer/i, /everybody in the shop signed/i],
+    [/if you want to pay for the street/i, /first payment up on Friday/i, /neighbours can pay us/i],
+  ])('carries the January savings decision through the July visit and the funeral (%s)', (choice, july, funeral) => {
+    const game = fixture(1, 3);
+    play(game, 'p1-tamarin', [choice]);
+    const sunday = play(game, 'p2-celia', [/what are people saying/i]).heard;
+    expect(sunday).toMatch(july);
+    expect(play(game, 'personal-celia-farewell').heard).toMatch(funeral);
+  });
+
+  it.each([
+    ['', '', /keep the tank booking/i, /two receipts/i],
+    ['upper_lane', 'awarded', /test those connections/i, /order pinned to its window/i],
+    ['upper_lane', 'operating', /next streets still need an order/i, /neighbour looks after her father/i],
+  ])('answers the hill at the campaign meeting for the actual service stage (%s, %s)', (phase, status, answer, question) => {
+    const game = fixture(8, 2, { celia_savings: 3, sanitation_first_service: String(phase), project1_awarded: status ? 6 : 0, project1_operating: status === 'operating' ? 6 : 0 });
+    const stop = play(game, 'term-campaign-ibicui', [/tell them what is still pending/i]);
+    expect(stop.heard).toMatch(question);
+    expect(stop.heard).toMatch(answer);
+  });
+
+  it.each([
+    [0, /still brings me the tank bill/i],
+    [6, /our connection card/i],
+  ] as const)('her father can answer for the street after her death (operating project %s)', (operating, outcome) => {
+    const game = fixture(7, 2, { celia_died: true, mother_street_guaranteed: true, sanitation_first_service: 'upper_lane', project2_operating: operating });
+    expect(play(game, 'term-late-family').heard).toMatch(outcome);
+  });
+
   it.each([
     [/my own account/i, 'booked', 4],
     [/my sister can cover/i, 'family', 6],

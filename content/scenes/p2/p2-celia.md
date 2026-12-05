@@ -33,13 +33,15 @@ Your mother is sitting down when you arrive, which is unusual. Her ankles are sw
 > `[if: flag.mother_visits_promised && !flag.celia_visits]` **Celia Vento:** "Once a month, you said. It's on the pharmacy calendar. This is the first one I can cross out."
 
 1. **"Have you seen a doctor?"**
-   ↳ > **Celia Vento:** "The clinic gave me an appointment for August."
+   ↳ > **Celia Vento:** "The nurse saw me on Thursday. She took my pressure twice. Ask Ivone if you don't believe me."
 2. **"Are you taking your insulin?"**
    ↳ > **Celia Vento:** "Mostly."
 3. **Sit beside her and say nothing for a while**
    ↳ She takes your hand and pats it, as if you were the one who fainted.
 
 ## health
+
+Ivone takes the August appointment slip off the fridge and lays it by your cup. Your mother turns it round so you can read it.
 
 1. **"I'll have a doctor come to the house this week."** `[celia loyalty -1]` `[flag: celia_doctor = true]`
    ↳ > **Celia Vento:** "A private doctor, sent by the President, to Vila Tamarin. Everyone will talk."
@@ -69,18 +71,26 @@ Your mother is sitting down when you arrive, which is unusual. Her ankles are sw
    ↳ She doesn't say anything else for a while.
 3. **"Tell him the President will visit his church herself one day."** `[fff opinion +2]` `[+1 RELIG]` `[flag: promised_tabernacle_visit = true]` `[flag: voice += 1]`
    ↳ > **Celia Vento:** "He'll faint too."
-   ↳ *Pastor Muul's deputies have nine votes. A visit to a church costs nothing.*
+   ↳ *Pastor Muul's party has nine votes. A visit to a church costs nothing.*
 
 ## marco
 
 Marco comes in at four, with bread from the kitchen.
+
+`[if: flag.celia_savings == 1]` Your mother takes the lid off the biscuit tin for Marco. Under the biscuits you can still see the corner of the envelope. He chooses a broken one and gives you the other half.
+
+> `[if: flag.celia_savings == 2]` **Marco Prestes:** "Your mother paid the grocer. First time in eight years I've been able to walk past his shop without crossing the road."
+
+> `[if: flag.celia_savings == 2]` **Celia Vento:** "He was pleased to see you too. He gave you the bread you're eating."
+
+> `[if: flag.celia_savings == 3]` **Ivone:** "I brought my first payment up on Friday. She made me sign beside my name, then she tore the page in half so I'd have a receipt too."
 
 > **Marco Prestes:** "The slopes are fuller than in January. More families from the sertão every week."
 
 1. **"What are people saying about the government?"**
    ↳ `[if: flag.initiative.labor_compact]` > **Marco Prestes:** "They heard about the talks with the unions. They want to see what comes of them."
    ↳ `[if: !flag.initiative.labor_compact]` > **Marco Prestes:** "That the budget had money for many things. Not much for them."
-   ↳ `[if: flag.great_project == 6]` > **Marco Prestes:** "They can see the pipe moving, at least. Slowly."
+   ↳ `[if: flag.great_project == 6]` > **Marco Prestes:** "Ivone saw the engineers measuring at the plant. She asked me when that means she can stop paying for the tank. I told her to keep the money by."
    ↳ `[if: !(flag.great_project == 6)]` > **Marco Prestes:** "The pipe is still where it was."
    ↳ `[if: compass.ECON >= 4]` > **Marco Prestes:** "Some of the young ones say you talk about the state more than the Vanguard does. Ziara Keln has noticed. She asked me whether you're trying to take her voters."
 2. **"How long do I have?"**

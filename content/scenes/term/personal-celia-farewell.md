@@ -49,6 +49,12 @@ Your father stands at the door and shakes every hand. Your sister has your mothe
 
 ## bill
 
+`[if: flag.celia_savings == 1]` Your father has brought the envelope from the biscuit tin. The funeral office has counted it towards the bill. Your brother has written the amount still owing underneath.
+
+`[if: flag.celia_savings == 2]` Your brother has an envelope from Marco with the name of the grocer your mother paid. Inside is a card from his family. Everybody in the shop signed it, down to the boy who brings the bread.
+
+> `[if: flag.celia_savings == 3]` **Father:** "Ivone wanted to collect the rest of what the street owes her. I told her the neighbours can pay us when they can, just as your mother said."
+
 1. **"We share it, the three of us, as she would have wanted."** `[flag: funeral_shared = true]` `→ rivals`
    ↳ > **Father:** "She'd have checked the invoice twice. I'll do it for her."
 2. **"I'll pay it. From my own account."** `[show if: flag.personal_balance >= 3]` `[flag: personal_balance -= 3]` `→ rivals`

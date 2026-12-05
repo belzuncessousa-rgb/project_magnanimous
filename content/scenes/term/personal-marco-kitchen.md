@@ -56,9 +56,13 @@ Marco does not come round the counter this time. A volunteer pours your coffee a
 
 ## menu
 
-> `[if: (flag.project.6 == 'awarded' || flag.project.6 == 'operating') && flag.periphery_security && flag.periphery_post == 'community']` **Marco Prestes:** "The post at the bottom of the hill has our own people on the night shift. The pipes went in and nobody took a metre of them. First works I've seen finish with all their copper."
+> `[if: flag.project.6 == 'awarded' && flag.periphery_security && flag.periphery_post == 'community']` **Marco Prestes:** "The new night watch is taking names at the works yard. The woman who does Tuesdays eats here. People keep asking her when they can empty their tanks for the last time. She says they gave her the key to the gate and that's all they gave her."
 
-> `[if: (flag.project.6 == 'awarded' || flag.project.6 == 'operating') && flag.periphery_security && flag.periphery_post != 'community']` **Marco Prestes:** "The police post at the bottom of the hill kept the pipe crews safe. It also asks my volunteers for their papers every night. Both things are true."
+> `[if: flag.project.6 == 'operating' && flag.periphery_security && flag.periphery_post == 'community']` **Marco Prestes:** "The post at the bottom of the hill has our own people on the night shift. The first streets have their connections now. The woman who watched the works yard on Tuesdays got one."
+
+> `[if: flag.project.6 == 'awarded' && flag.periphery_security && flag.periphery_post != 'community']` **Marco Prestes:** "The police post has the works yard on its rounds now. My volunteers walk past with the empty pots at closing time. They carry their papers even for that."
+
+> `[if: flag.project.6 == 'operating' && flag.periphery_security && flag.periphery_post != 'community']` **Marco Prestes:** "The police post at the bottom of the hill kept the pipe crews safe. It also asks my volunteers for their papers every night."
 
 1. **"What are people asking for now?"** `→ requests`
 2. **"Is there anything I can do before you close?"** `[cost: 1 PT]` `[marco loyalty +1]` `[flag: marco_kitchen_help = true]` `→ platform`
