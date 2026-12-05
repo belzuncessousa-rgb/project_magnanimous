@@ -27,7 +27,11 @@ Dorival Sena is there too. He is the president of the National Workers' Confeder
 
 > **Marco Prestes:** "I tell them to eat breakfast. It's what I do."
 
-> `[if: flag.marco_deadline]` **Marco Prestes:** "In January you asked me for time until the budget. The budget passed in March. I told them what was in it, line by line."
+> `[if: flag.marco_deadline && !flag.budget_deferred]` **Marco Prestes:** "In January you asked me for time until the budget. The budget passed in March. I told them what was in it, line by line."
+
+> `[if: flag.marco_deadline && flag.budget_deferred && !flag.budget_vote_returned]` **Marco Prestes:** "In January you asked me for time until the budget. In March I came down here with the paper to explain the vote. We read the whole thing over breakfast. There hadn't been one."
+
+> `[if: flag.marco_deadline && flag.budget_deferred && flag.budget_vote_returned]` **Marco Prestes:** "In January you asked me for time until the budget. The vote finally came. The woman who opens this kitchen with me wants to know when the rota changes. Have you got anything I can tell her?"
 
 > `[if: flag.warned_marco]` **Marco Prestes:** "In January you told me you couldn't protect me if I stood with them. I have thought about it since. I will stand where I said."
 

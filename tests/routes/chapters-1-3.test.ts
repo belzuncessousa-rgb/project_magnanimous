@@ -407,6 +407,10 @@ describe('2.1 and 2.3 The Fund', () => {
     expect(heardIn(plain, 'term-debt')).toMatch(/standard conditions/i);
     expect(flagsOf(eased.game).fund_conditions).toBeUndefined();
     expect(heardIn(eased, 'term-debt')).toMatch(/board agreed to the longer schedule/i);
+    expect(plain.game.state.printedNews).toContain('c2t1-ledger-debt-borrow');
+    expect(plain.game.state.printedNews).toContain('c2t1-clarion-fund');
+    expect(eased.game.state.printedNews).toContain('c2t1-ledger-debt-eased');
+    expect(eased.game.state.printedNews).not.toContain('c2t1-clarion-fund');
     const loan = (g: Game) => Number(flagsOf(g).debt_borrowed_amount);
     expect(loan(eased.game)).toBeGreaterThan(0);
     expect(loan(eased.game)).toBeLessThanOrEqual(loan(plain.game) / 2 + 1);

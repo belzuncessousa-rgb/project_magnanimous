@@ -18,7 +18,7 @@ Avros is still on the telephone when you arrive. Fontes has left a copy of the b
 
 > **Pelan Avros:** "No, I see the school on the list. Is the work listed under Education or under the municipality?"
 
-He writes down the name of the municipality and puts down the telephone.
+He writes the municipality's name beside the school. You can hear the senator thanking him as he puts down the receiver.
 
 > **Pelan Avros:** "I have a senator asking about two closed classrooms. Your people can give the municipality a date even if the answer is no."
 
@@ -43,6 +43,7 @@ He writes down the name of the municipality and puts down the telephone.
    ↳ `[if: flag.amendments == 1]` > **Pelan Avros:** "I told them you would restore district funds and publish the allocations. Some have already asked their mayors for estimates."
    ↳ `[if: flag.amendments == 2]` > **Pelan Avros:** "I told them the funds would return and that we'd discuss allocations privately. Some have spoken with the ministries."
    ↳ `[if: flag.amendments == 3]` > **Pelan Avros:** "I told them you wanted the money to stay in the national programme. This senator asked about the school year."
+   ↳ `[if: flag.amendments == 4]` > **Pelan Avros:** "You asked me to come back when we had a budget. I told the mayors to hold on to their estimates. This afternoon they'll want an answer."
    ↳ `[if: !flag.amendments]` > **Pelan Avros:** "They've seen the first estimate. They're still waiting for instructions from us."
 5. **"What would the opposition need in writing?"** `[once]` `→ terms`
    ↳ > **Caio Mertens:** "Can our senators submit requests? That's the first question. If they can, they'll ask who signs the refusal."
@@ -60,10 +61,10 @@ He writes down the name of the municipality and puts down the telephone.
 
 > **Caio Mertens:** "Agree with no one and you keep what you inherited. Then anything new is paid by cutting something else."
 
-> **Caio Mertens:** "Refuse them here after refusing them at the port, and they will cut the ceiling. You would have to close two departments to stay inside it."
+> **Caio Mertens:** "Refuse them here after refusing them at the port, and they will cut the ceiling. Even cuts in two departments might only just cover the difference."
 
 > **Caio Mertens:** "Buy most of the benches and you get the most room. You will also owe the most, and they will come to collect."
 
-Avros folds the page with the name of the municipality showing. Mertens takes his coat from the back of the chair.
+Avros folds the page with the name of the municipality showing. Mertens buttons his coat. He holds the door while Avros gets up.
 
 → END

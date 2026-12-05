@@ -15,11 +15,11 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Tobias Marne:** "The capital project needs its own work order. This instruction can give the planning offices staff for defined work."
+> **Tobias Marne:** "Here are the two piles on my desk. In one, the towns have sent drawings for small works they can start themselves. In the other, I've got engineers waiting to prepare the first site that gets a federal contract."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Tobias Marne:** "Either one takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+> **Tobias Marne:** "I need 5.0 to put either team together. Their wages after that are in my estimate."
 
 → instructions
 

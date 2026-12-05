@@ -18,7 +18,7 @@ required: false
 
 ## opening
 
-It is Sunday evening, and the Senate voted this week. The telephone in the study rings at the hour your mother always calls.
+On Sunday evening you hear the telephone in the study. Your mother rings at this hour because your father has finished washing up and can come to the phone too.
 
 > **Celia Vento:** "It's me. Your father is here, and your brother came for lunch and hasn't left. I'm putting you where everyone can hear."
 

@@ -2,11 +2,11 @@
 id: c2t1-ledger-debt-pay
 paper: ledger
 chapter: 2
-turn: 1
+turn: 3
 when: "flag.debt_policy == 1"
 priority: 1
 ---
 
-# Government Will Start Paying Down the Debt
+# Treasury Sets Out Principal Payments
 
-The Treasury confirmed that Kunasai will begin repaying the principal of its debt to the Fund this year. The decision means tighter budgets for most ministries. Bond prices rose. Alexander Fontes said the government wanted to 'reduce the share of every tax that goes abroad before it reaches a school'.
+Treasury has opened a separate line for payments against principal. A supplier who has been waiting for the works ministry to settle an invoice asked whether the line covered him. The Treasury office referred him back to the ministry. The Fund and the suppliers keep separate accounts.

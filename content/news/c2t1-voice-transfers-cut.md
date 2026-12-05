@@ -2,11 +2,11 @@
 id: c2t1-voice-transfers-cut
 paper: voice
 chapter: 2
-turn: 1
-when: "flag.transfers_cut"
+turn: 3
+when: "flag.budget.health == 'cut'"
 priority: 1
 ---
 
-# The Transfers Stop in April
+# District Offices Ask for Revised Hours
 
-The government's budget does not renew the cash transfers that keep many families in Mognagna and Ibira fed. Governor Porper called the decision 'a betrayal of the people who elected this President'. The Voice agrees with him, for once.
+The new total for Health and Social Programmes is lower. A district clerk in Sugar Bay has asked the ministry which clinic hours it can still cover. She has left the old rota on the wall until she gets an answer. People in the queue are already asking about Thursday.

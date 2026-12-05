@@ -66,6 +66,18 @@ Livia has not brought folders. She has asked each ministry to send one person fr
 
 > `[if: flag.budget.intelligence == 'cut']` **Darian Kesht:** "I have closed two desks. The people who sat at them have other work. What they were watching is no longer watched."
 
+> `[if: flag.initiative.ballistics_institute]` **Institute applicant:** "Defense took my application and gave me a number. I teach on Mondays. When I asked which Mondays to keep free, they said they were still looking for a place to hold the classes."
+
+> `[if: flag.initiative.coalition_office]` **Senate clerk:** "I used to copy every letter three times in case somebody at the palace lost it. Your office gave me a name and an extension. I rang on Friday. The woman who answered had my letter in her hand."
+
+> `[if: flag.initiative.culture_fund]` **Theatre treasurer:** "We used to borrow the ticket money to hire the hall. The grant covered the deposit this time. I could tell the woman who cleans up after us exactly when she'd be paid."
+
+> `[if: flag.term_districts == 'public']` **Visiting head teacher:** "Ours are the two classrooms the senator telephoned about. The municipality's estimate is on the district list now. I showed the parents the space where the approval date would go. It's still empty."
+
+> `[if: flag.term_districts == 'private']` **Visiting head teacher:** "The senator has our estimate for the two classrooms. A father asked me to show him where we stood on the list. I had to give him the senator's number."
+
+> `[if: flag.term_districts == 'national']` **Visiting head teacher:** "Education took our application for the two classrooms. They asked for the register as well as the estimate. Now somebody in the ministry can see how many children are sharing the other room."
+
 > `[if: flag.arrears > 0]` **Alexander Fontes:** "One thing from my side. We are already behind on payments. The overdue amounts are on their own page, and the suppliers on it have started to telephone."
 
 → review
@@ -95,5 +107,20 @@ Livia has not brought folders. She has asked each ministry to send one person fr
 ## ceiling-result
 
 > **Alexander Fontes:** "The Senate has voted. The green case is back on your desk with the new ceiling. The ministers can take new instructions once you sign it."
+
+`[if: flag.avros_envelope == 2 && !flag.envelope_asked]` `→ sealed-file`
+
+→ END
+
+## sealed-file
+
+Salgado lets the last visitor out and shuts the door. The date across the flap of the envelope is still January's.
+
+> **Renata Salgado:** "You told me to wait for the budget vote. We have the clerk's return now. Shall I open it?"
+
+1. **"Open it now."** `[flag: avros_envelope = 1]` `[flag: envelope_asked = true]` `[salgado loyalty +1]` `[avros suspicion +10]` `[flag: path_hold += 1]`
+   ↳ She reads the pages to herself first. "Three public contracts in Mognagna. They name Pelan Avros and an OPP senator. I'll ask the registry for the originals."
+2. **"Keep it sealed for now."** `[flag: envelope_sealed_after_budget = true]` `[flag: envelope_asked = true]` `[salgado loyalty -1]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
+   ↳ Salgado enters the time of the vote in her register and writes your new instruction underneath.
 
 → END

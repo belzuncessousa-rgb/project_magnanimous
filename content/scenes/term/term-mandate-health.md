@@ -15,11 +15,11 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Owin Dara:** "The clinics need people on the rota. A payment can reach a household sooner. Which should my office start with?"
+> **Owin Dara:** "The clinic sent me the names of two nurses who can take mornings. The payment office sent addresses for families it has already interviewed. I can put either list to work."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Owin Dara:** "Either one takes a one-time 5.0 to start. After that it runs inside the total you signed."
+> **Owin Dara:** "Opening either programme takes 5.0 from Treasury now. The rota or the payments after that come out of Health."
 
 `[if: !flag.who_pays_asked.health]` `→ who-pays`
 

@@ -19,9 +19,9 @@ follows: p2-intelligence-briefing   # merged by meeting (revision, December 2026
 
 ## opening
 
-The Ministry of Intelligence has no sign on its building. Kesht receives you in a windowless room on the third floor, with a table, two chairs and a single folder.
+Once Livia and Sá have gone, Kesht pulls a second chair up to the table. He has kept one folder back.
 
-> **Darian Kesht:** "Thank you for coming, Madam President. I asked for this meeting in January."
+> **Darian Kesht:** "This is the part I wanted to discuss with you alone, Madam President."
 
 > `[if: flag.cartel_line == 'quiet']` **Darian Kesht:** "You asked us to watch them without announcing it. We have. That is how the third name reached me."
 

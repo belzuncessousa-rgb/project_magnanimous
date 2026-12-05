@@ -15,11 +15,11 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Aldric Voss:** "The border posts and the Institute need different people. I can give you a schedule for either."
+> **Aldric Voss:** "The Institute is asking who can teach its first intake. The border districts want people who can keep their existing boats in service. Both need an answer before they offer anyone a post."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Aldric Voss:** "Either one takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+> **Aldric Voss:** "Allow 5.0 to start each programme. I can meet the continuing cost from Defense."
 
 → instructions
 

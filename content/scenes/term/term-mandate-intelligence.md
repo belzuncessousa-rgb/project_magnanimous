@@ -15,11 +15,11 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Darian Kesht:** "I can put analysts on foreign operations or monitoring here. Each file needs its own instructions."
+> **Darian Kesht:** "If a ministry brings me a report about a foreign service, I need someone who can check the source. The domestic desk handles a different question. Before it takes a case, the staff need to know what they have authority to examine."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Darian Kesht:** "Either file takes a one-time 5.0 to open. After that it runs inside the total you signed."
+> **Darian Kesht:** "Each desk costs 5.0 to open. Its staff are in the total you've already signed."
 
 → instructions
 

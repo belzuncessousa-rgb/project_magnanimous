@@ -13,7 +13,7 @@ background: intelligence-office
 
 ⚙️ Before the first budget simulation. Always available with the ministry briefings, including when Kesht has no case to discuss. This meeting records attendance only. Lara chooses the actual mandate after the Senate vote, debt decision and signature of her department totals.
 
-## briefing
+## opening
 
 Kesht sets two files on the desk. Both fit under one hand. Livia has brought the current staffing list, with the vacancies clipped to the back.
 
@@ -26,6 +26,10 @@ Kesht sets two files on the desk. Both fit under one hand. Livia has brought the
 > **Nuno Sá:** “Each file has one page on top, Madam President. The left column is what that team can do with the staff it has. The right column is what it cannot.”
 
 The last name on both team lists is the same translator. Kesht asks which team she works for. “Whichever gets to her office first,” Sá says. Livia circles the name on her staffing list.
+
+→ briefing
+
+## briefing
 
 1. **“What would the foreign team do?”** `[once]` → foreign
 2. **“What would the domestic team do?”** `[once]` → domestic
@@ -60,6 +64,6 @@ Kesht closes the file and leaves it on the desk.
 
 Livia keeps the staffing list. Kesht takes the two files with him.
 
-*The working budget can now refer to the two tracks. A read-through or skipped briefing establishes no funding, lead, operation or surveillance authority. The first instruction meeting reads the signed total and actually eligible tracks.*
+At the door, Sá asks Livia for the translator's name again. She shows him the circle on her list. He copies it onto both files.
 
 → END

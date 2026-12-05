@@ -53,7 +53,7 @@ The Fund's review mission has spent a week at the Treasury. Its head, Anselm Roy
 
 After they leave, Fontes stays behind.
 
-> **Alexander Fontes:** "The budget meeting is this afternoon. Livia has the ministries' requests. They add up to more than we have."
+> **Alexander Fontes:** "When you see the ministry requests, remember what Royce can sign for and what he has to take back to his board. We can put an offer in the margin. We can only enter money in the accounts when we draw it."
 
 1. **"Then we'll choose."** `[flag: seen_fund_mission = true]`
 

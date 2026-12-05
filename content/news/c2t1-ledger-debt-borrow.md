@@ -2,11 +2,11 @@
 id: c2t1-ledger-debt-borrow
 paper: ledger
 chapter: 2
-turn: 1
-when: "flag.debt_policy == 2"
+turn: 3
+when: "flag.debt_policy == 2 && flag.debt_borrowed_amount > 0 && !flag.fund_terms_eased"
 priority: 1
 ---
 
-# New Fund Loan, With Conditions
+# Treasury Draws on the Fund
 
-The government has agreed in principle to a new loan from the Fund. In exchange it will accept a ceiling on public spending and sell at least one state company. The Ledger has long argued for both. It notes that the PM's own deputies are less enthusiastic.
+The Fund has transferred the sum requested by Treasury. In return Kunasai has accepted a ceiling on new spending and agreed to submit a list of state companies for possible sale at the mid-term review. The ministry has yet to name a company.

@@ -24,11 +24,19 @@ turn: 3
 
 > `[if: flag.budget_outcome == 'large']` **Alexander Fontes:** "They gave us more room than the first estimate. I still need to put the obligations in date order."
 
+Fontes sets the green case aside. On the debt schedule he has marked the next payment in red. There is a separate space for anything you decide to pay off early.
+
+> `[if: flag.no_more_fund]` **Alexander Fontes:** "You asked me in January to leave further borrowing out. The dates here assume we do."
+
+> `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed && flag.fund_terms_eased]` **Alexander Fontes:** "The board agreed to the longer schedule Royce recommended. Half the original offer and no new conditions. You can still leave the money with them."
+
+> `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed && !flag.fund_terms_eased]` **Alexander Fontes:** "Before you choose a sum, read what comes with it. The Fund wants a ceiling on new spending and a list of state companies for sale at the mid-term review."
+
 > **Alexander Fontes:** "I'll leave the allocations in the green case on your desk for you to sign. The ministers will come for their instructions afterward."
 
 1. **"Keep the existing schedule."** `[flag: debt_policy = 3]`
    ↳ > **Alexander Fontes:** "I’ll leave the dates as they are."
 2. **"Direct some of the balance to principal."** `[flag: debt_policy = 1]` `[open: debt]`
 3. **"Draw on the Fund offer."** `[show if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed]` `[flag: debt_policy = 2]` `[open: debt]` `[if: !flag.fund_terms_eased]` `[flag: fund_conditions = true]`
-   ↳ `[if: flag.fund_terms_eased]` > **Alexander Fontes:** "The board agreed to the longer schedule you asked Royce for, without new conditions. It also halved the amount."
-   ↳ `[if: !flag.fund_terms_eased]` > **Alexander Fontes:** "It comes with the standard conditions. The Fund caps new spending while the loan runs, and it wants a list of state companies for sale. The list is due at the mid-term review.
+   ↳ `[if: flag.fund_terms_eased]` > **Alexander Fontes:** "I'll attach the longer schedule to your copy and send the signed amount to Royce."
+   ↳ `[if: !flag.fund_terms_eased]` > **Alexander Fontes:** "I'll enter the draw under the standard conditions. I'll need the sale list when we meet for the mid-term review."

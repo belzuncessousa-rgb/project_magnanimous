@@ -486,6 +486,30 @@ describe('The windows respect the Senate ceiling (R5)', () => {
 // ---------------------------------------------------------------------------------------------------------------
 // Step 5: scene rules (deferral, bench debts, arrears timing, legibility lines, Chief of Staff, the pace lever).
 
+describe('What reaches the district after the first budget', () => {
+  it.each([
+    [/restore district funds/i, /Ours are the two classrooms/i],
+    [/leave the requests with the benches/i, /senator has our estimate/i],
+    [/keep the money in the national programme/i, /Education took our application/i],
+  ] as const)('answers the head teacher who asked Avros about the classrooms (%s)', (instruction, answer) => {
+    const route = runRoute({ until: 3.1, hear: /Visiting head teacher:/,
+      picks: { 'term-budget-bargain': [instruction] } });
+    const lines = route.steps.find(step => step.scene === 'term-results')!.heard;
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(answer);
+  });
+
+  it('puts the transfer expansion in the paper only when Dara received the order', () => {
+    for (const expand of [true, false]) {
+      const route = runRoute({ until: 3.1, deals: { term_budget: large }, budget: { first: { health: 'regular' } },
+        hear: /payment came on the fifth/i, picks: { 'term-mandate-health': [expand ? /expand household/i : /keep the current instructions/i] } });
+      expect(route.game.state.printedNews.includes('c2t1-voice-transfers-start')).toBe(expand);
+      expect(route.game.state.printedNews.includes('c2t1-voice-budget')).toBe(!expand);
+      expect(route.steps.find(step => step.scene === 'term-results')!.heard.length).toBe(Number(expand));
+    }
+  });
+});
+
 describe('Deferring the ceiling vote', () => {
   const defer = (extra: Route = {}): Route => ({
     ...extra,
@@ -509,6 +533,23 @@ describe('Deferring the ceiling vote', () => {
     f['mandate.foreign_shielding'] = true;
     activateMandates(game.state, content);
     expect(f['initiative.foreign_shielding']).toBeUndefined();
+  });
+
+  it.each([
+    [/open it now/i, 1],
+    [/keep it sealed for now/i, 2],
+  ] as const)('keeps January’s envelope sealed until the actual vote, then honours the answer (%s)', (answer, custody) => {
+    const { game, steps } = runRoute(defer({
+      until: 3.1, hear: /vote|budget has passed|budget had passed|register/i,
+      picks: { 'p1-justice-briefing': [/keep it closed until/i], 'term-results': [answer] },
+    }));
+    const april = steps.find(step => step.scene === 'term-mandate-justice' && step.at === '2.3')!;
+    expect(april.choices).toEqual([]);
+    expect(april.heard.join()).not.toMatch(/budget has passed/i);
+    const returned = steps.find(step => step.scene === 'term-results')!;
+    expect(returned.choices.at(-1)).toMatch(answer);
+    expect(game.state.flags.avros_envelope).toBe(custody);
+    expect(game.state.flags.envelope_asked).toBe(true);
   });
 
   it('the vote returns inside term-results at 3.1 and the green case reopens that turn', () => {
@@ -757,7 +798,8 @@ describe('Programme start cost (R4)', () => {
     const mandates = content.scenes.filter(s => s.id.startsWith('term-mandate-'));
     expect(mandates).toHaveLength(14);
     for (const scene of mandates) {
-      expect(JSON.stringify(scene.beats[0]), scene.id).toContain(`one-time ${cost.toFixed(1)}`);
+      const opening = scene.beats[0]!.steps.flatMap(step => step.type === 'prose' ? [step.prose.text] : []);
+      expect(opening.some(line => line.includes(cost.toFixed(1)) && /open|start|once|set up|put either team together/i.test(line)), scene.id).toBe(true);
       // the scene files carry no charge of their own: the engine adds it from the tuning constant
       const options = scene.beats.flatMap(b => b.steps).flatMap(s => (s.type === 'choices' ? s.choices : []));
       expect(options.every(o => !o.cost.FC), scene.id).toBe(true);

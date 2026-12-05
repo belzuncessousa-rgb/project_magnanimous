@@ -17,6 +17,8 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
+`[if: flag.avros_envelope == 2 && !flag.envelope_asked && flag.budget_deferred && !flag.budget_vote_returned]` `→ pending-vote`
+
 `[if: flag.avros_envelope == 2 && !flag.envelope_asked]` `→ envelope`
 
 `[if: flag.avros_envelope == 3 && !flag.envelope_asked]` `→ taken`
@@ -27,9 +29,17 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Renata Salgado:** "Each of them takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+> **Renata Salgado:** "Treasury charges 5.0 once for each office we start. I can pay the people who work there from the total you signed."
 
 → instructions
+
+## pending-vote
+
+Salgado has the Justice register under her arm. The envelope is still at her ministry.
+
+> **Renata Salgado:** "You gave me a date for opening it. After the Senate vote. The clerk has just told me you left the existing authority in place, so I've kept your instruction on file. I'll bring it when they vote."
+
+→ END
 
 ## envelope | The Envelope, Again
 
@@ -66,7 +76,9 @@ Salgado puts the envelope on your desk before she sits down. It is still sealed.
 
 ⚙️ A government that signed no new room at Justice: the sitting ends after the envelope.
 
-> **Renata Salgado:** "The total you signed leaves my ministry where it was. I have no new instructions to take."
+> `[if: flag.budget.justice != 'cut']` **Renata Salgado:** "The total you signed leaves my ministry where it was. The registry will take new referrals in the usual order."
+
+> `[if: flag.budget.justice == 'cut']` **Renata Salgado:** "I've given the registry the reduced figure. People can still bring us complaints. They'll wait longer for somebody to read them."
 
 → END
 

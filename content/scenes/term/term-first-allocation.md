@@ -22,6 +22,8 @@ follows: term-debt   # merged by meeting (revision, December 2026): Fontes bring
 
 > `[if: flag.budget_vote_returned]` **Alexander Fontes:** "The Senate has voted. These pages carry the new ceiling, and you can sign the totals again."
 
-> **Alexander Fontes:** "The totals are on the pages inside. The ministers will come to you for their instructions after you sign."
+Fontes turns the case so the department tabs face you. Each minister has initialled the figure requested. The space beside it, for the figure authorized, is yours.
+
+> **Alexander Fontes:** "Enter what each department can spend. Where there's room to start work, the minister will ask which request to take first."
 
 1. **"Open the green case."** `[open: budget-sign]`

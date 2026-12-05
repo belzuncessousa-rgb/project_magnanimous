@@ -3526,6 +3526,10 @@
   "\"Bring the office’s answer back with the original request.\"",
   "\"Keep the existing instructions.\""
  ],
+ "term-results/sealed-file/0": [
+  "\"Open it now.\"",
+  "\"Keep it sealed for now.\""
+ ],
  "term-runoff/count/0": [
   "\"Wait for the second return.\""
  ],

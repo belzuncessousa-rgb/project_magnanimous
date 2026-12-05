@@ -120,11 +120,13 @@
           "news": [
             "c2t1-ledger-debt-pay",
             "c2t1-ledger-debt-borrow",
+            "c2t1-ledger-debt-eased",
             "c2t1-ledger-debt-hold",
             "c2t1-clarion-fund",
             "c2t1-clarion-pryce",
             "c2t1-voice-transfers-cut",
             "c2t1-voice-budget",
+            "c2t1-voice-transfers-start",
             "c2t1-dispatch-preferences",
             "c2t1-canopy-rains"
           ]

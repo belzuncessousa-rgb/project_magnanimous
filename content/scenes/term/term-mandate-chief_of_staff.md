@@ -15,11 +15,11 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Livia Harvan:** "I have two things the office could take on. We can leave both pending if you prefer."
+> **Livia Harvan:** "This morning a theatre company rang the Senate switchboard to ask about a grant. Then one of our own benches sent its terms to the theatre office. I'd like to be able to give each of them a name to ring."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Livia Harvan:** "Either one takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+> **Livia Harvan:** "Treasury wants 5.0 to open either office. I can cover the running costs on my allocation."
 
 → instructions
 
