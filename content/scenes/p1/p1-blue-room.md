@@ -17,146 +17,341 @@ scheduled: true
 
 ## opening
 
-The Blue Room is the cabinet room of the palace. It has a long table, blue curtains and portraits of former presidents along one wall. It is cold, because the air conditioning is set very low.
+The cabinet room is on the same floor as your office. A member of staff opens the door and announces you, and the conversations around the table come to an end.
 
-The ministers are already seated when you come in. They stand up, and you ask them to sit.
+Your ministers rise as you enter.
 
-At the far end of the table, a woman in a grey suit is arranging folders in front of each chair. This is Livia Harvan, your Chief of Staff. She runs the President's office: your diary, who gets to see you, and the paperwork between you and the ministries. She also manages relations with the parties in the coalition. She is in her late thirties, from Ibicuí, and she comes from the OPP. Her uncle, Odel Harvan, leads that party. She has a reputation for being very well organised.
+> "Please, sit."
 
-Caio Mertens, your vice president, sits on your right. He will attend most cabinet meetings but rarely speak in them. His work is mainly in the Senate.
+At each place there is a glass of water and a blue folder. The curtains have been drawn partway across the windows to keep the afternoon sun off the table.
 
-> **Livia Harvan:** "Good afternoon, Madam President. With your permission, I'll run this first meeting."
+Livia Harvan is seated to your left. As your Chief of Staff, she will coordinate the work of the ministries and make sure the decisions you take reach the people responsible for carrying them out. She is also one of the representatives of the Order and Progress Party in your government.
 
-> **Livia Harvan:** "The purpose is simple. Each minister will give you a short overview of their area: where things stand, and what we will need to discuss in the first months. Nothing needs to be decided today. Each area will have its own meeting with you later."
+She opens her folder.
 
-1. **"Go ahead, Livia."**
-   ↳ She nods and opens the first folder.
-2. **"Before we start: thank you all for being here. We have a lot to do."**
-   ↳ A few ministers nod. Livia waits a moment, then opens the first folder.
-3. **"How long will this take?"**
-   ↳ > **Livia Harvan:** "About two hours, if everyone keeps to time. I've asked them to."
+> **Livia Harvan:** "Good afternoon. I've asked each of you to give the President an overview of your ministry. We'll schedule separate meetings for the matters that need a decision."
 
-## economy | The Economy
+She looks around the table.
 
-> **Livia Harvan:** "We'll start with the economy. Treasury first, then Planning."
+> **Livia Harvan:** "If there's something particularly urgent, please let us know today. Otherwise, we'll try to keep this to two hours."
 
-Alexander Fontes is the Minister of the Treasury. He will help you with the budget, taxes and public debt. He is about sixty, thin, with reading glasses he takes on and off while he talks. He was deputy governor of the Central Bank some years ago and taught economics after that. He is not a member of any party. He has an old desk calculator in front of him, the kind that prints on a paper roll.
+Mertens, seated on your right, quietly puts his watch on the table.
 
-> **Alexander Fontes:** "Madam President. In brief: the economy is not in crisis, but it is not growing. Output has been almost flat for two years. Prices are stable. Unemployment is high in the cities and higher in the interior."
+> **Caio Mertens:** "Is that two hours including coffee?"
 
-> **Alexander Fontes:** "Most of our revenue comes from taxes on economic activity, and more than half of that activity is in Ibicuí. The second source is taxes on trade, mostly through the port of Katanaí. Tapira's farming and Tekoku's industry and services make up most of the rest."
+> **Livia Harvan:** "Including coffee."
 
-> **Alexander Fontes:** "On the spending side, the largest items are salaries and pensions, then health and social programmes, then interest on the public debt."
+1. **"Before we begin, thank you all for being here."**
+   ↳ > "I appreciate the work you've done to prepare for today. I look forward to working with you."
+   ↳ A few ministers smile or nod in acknowledgment. Livia waits until the room has settled.
+2. **"Let's hear where things stand."**
+3. **"Two hours sounds reasonable."**
+   ↳ Mertens puts his watch back on.
 
-> **Alexander Fontes:** "One item needs your attention soon: the debt. I would like a separate meeting with you next week to go through it properly."
+## economy
 
-Tobias Marne is the Minister of Planning and Development. His ministry plans and runs the large public works: roads, railways, water, housing. He is a civil engineer in his late fifties, a big man with a loud voice, and a former mayor of a river town in Tapira. He belongs to the OPP. He has brought rolled-up maps and keeps one hand on them.
+> **Livia Harvan:** "Alexander, would you begin with the economy?"
 
-> **Tobias Marne:** "Madam President. Planning has a number of large projects studied and ready. Three of them are ready for a decision this month. I'll present them to you properly at a separate meeting, with the files."
+Alexander Fontes is the Minister of the Treasury. He has worked at the Central Bank and taught economics, and has never belonged to a political party. His reading glasses are resting low on his nose as he turns to the first page of his briefing.
 
-> **Tobias Marne:** "For today: the country needs investment in infrastructure, almost everywhere. Ibira has very little. The rail network was mostly built a long time ago. The cities have grown faster than their water and sewage systems."
+> **Alexander Fontes:** "The economy has grown very little over the past two years. Businesses are reluctant to invest, and a great many people are looking for work. We do have reasonably stable prices at present."
+
+He unfolds a sheet with several columns of figures.
+
+> **Alexander Fontes:** "Our largest source of revenue is domestic economic activity, particularly the industrial and service sectors in Ibicuí. Agriculture and foreign trade make substantial contributions as well. Most of what we collect is already committed to the ordinary operation of the state."
+
+> "And the debt?"
+
+> **Alexander Fontes:** "That's the matter I'd like to discuss with you separately. Interest alone accounts for a significant share of our revenue, and the Treasury's figures still need some work after the handover."
+
+Livia looks up.
+
+> **Livia Harvan:** "How soon can we have a complete account?"
+
+> **Alexander Fontes:** "Within the next few weeks. I can show the President what we have sooner."
+
+She notes this in the margin of her folder.
+
+> **Livia Harvan:** "Tobias?"
+
+Tobias Marne, your Minister of Planning and Development, is a civil engineer and former mayor. His ministry oversees major public works and helps coordinate investment between the federal government and the states. He has brought several rolled maps with him.
+
+> **Tobias Marne:** "We've had a number of projects under study for years. Some of them are ready to proceed, subject to the budget."
+
+He moves one of the maps away from his water glass.
+
+> **Tobias Marne:** "There are places where improving transport alone would make an enormous difference to the local economy. Then there are basic services. In the larger cities, housing has expanded well beyond the water and sewage networks. We have quite a bit of catching up to do."
+
+> **Alexander Fontes:** "We should also establish the cost of completing projects that have already been started."
+
+> **Tobias Marne:** "Yes. I've asked my people to look at those contracts."
 
 → economy-q
 
 ## economy-q
 
-⚙️ Optional follow-ups: information only.
+1. **"Why has growth been so slow?"** `[once]` `→ growth`
+2. **"Where is most of our economic activity concentrated?"** `[once]` `→ regions`
+3. **"What projects are ready to consider?"** `[once]` `→ projects`
+4. **"Thank you. Let's continue."** `→ social`
 
-1. **"Alexander, why has growth stalled?"** `[once]` `→ economy-q`
-   ↳ > **Alexander Fontes:** "Several reasons. Investment fell during the last government's scandal. Credit is expensive because of the debt. And our exports are mostly food and raw materials, so we depend on prices we don't control."
-2. **"Which regions produce what?"** `[once]` `→ economy-q`
-   ↳ > **Alexander Fontes:** "Ibicuí has industry, finance and services, and the main port. Tekoku has technology, finance and some industry. Tapira has grain and cattle, and it exports a great deal. Mognagna has cotton, textiles and small farming. Ibira produces very little that is recorded."
-   ↳ > **Alexander Fontes:** "Ibira may have more under the ground. Tobias will tell you about that."
-3. **"Tobias, what are the three projects?"** `[once]` `→ economy-q`
-   ↳ > **Tobias Marne:** "A rare-earth mine in Ibira, a national railway, and completing the sanitation works in the peripheries of Ibicuí. Each has advantages and problems. I'd rather go through them with the files."
-4. **"Thank you both. Let's continue."**
+## growth
 
-## social | Health and Education
+> **Alexander Fontes:** "Several things have contributed. Credit is expensive, investment fell during the last government's difficulties, and many of our exporters depend on international prices."
 
-> **Livia Harvan:** "Next, the social ministries. Health and Social Programmes, then Education."
+> **Tobias Marne:** "There are also investments that never happened because the transport network couldn't support them. We have industrial land in some parts of the country that nobody wants to develop."
 
-Owin Dara is the Minister of Health and Social Programmes. His ministry runs the public hospitals and clinics, and also the cash transfers that many poor families depend on. He is in his sixties, from Mognagna, and worked for many years as a doctor in a public hospital in Sugar Bay before going into politics. He is a PM member and close to the party's leader in the Senate, Pelan Avros. He was reading a message on his phone when Livia called his name. He puts it away.
+1. **"Is there a prospect of recovery without major intervention?"**
+   ↳ > **Alexander Fontes:** "Certainly. But I would be cautious about making the budget depend on a recovery that hasn't happened yet."
+2. **"We'll discuss it with the budget."**
 
-> **Owin Dara:** "Madam President. Two areas. Hospitals and clinics are underfunded everywhere and missing in many places, especially in Mognagna and Ibira. The transfer programmes are what keep many families in those regions fed."
+→ economy-q
 
-> **Owin Dara:** "The current transfers are funded until April. After that they need to be renewed in the budget. And the dry season has started early in Mognagna, which we need to watch."
+## regions
 
-Helena Kaval is the Minister of Education. Her ministry is responsible for schools and public universities. She is in her fifties, from Tekoku, and was rector of the Federal University of Tekoku in Atiaiaba for eight years. She does not belong to a party. She has a book open on the table in front of her and closes it when she starts speaking.
+> **Alexander Fontes:** "Ibicuí is our largest economy. It has the main commercial port, much of our industry and a large service sector. Tapira, for example, carries a substantial share of the agricultural exports."
 
-> **Helena Kaval:** "Madam President. Education in Kunasai is very unequal. In Tekoku and Ibicuí, most young people finish school. In Mognagna and Ibira, many don't. At the other end, our best graduates are leaving for Veldra and Moreya, because the jobs and salaries are better there."
+Fontes turns the page. Marne opens the folder beside him.
 
-> **Helena Kaval:** "In the first months we'll need to discuss where to put our money: schools in the poorer regions, or universities and research. I'd like to do that with you in more detail."
+→ economy-q
+
+## projects
+
+> **Tobias Marne:** "Three proposals are sufficiently advanced for us to consider soon: mineral development in Ibira, railway integration and the unfinished housing and sanitation programme."
+
+> **Alexander Fontes:** "The last one has contractual complications."
+
+Marne nods.
+
+> **Tobias Marne:** "Which we will need to resolve, yes. I'll bring you the figures and the plans."
+
+→ economy-q
+
+## social
+
+> **Livia Harvan:** "Owin, let's move on to health and social programmes."
+
+Owin Dara, a physician who entered politics after years of working in public hospitals, represents your party. He takes a pair of glasses out of his jacket pocket.
+
+> **Owin Dara:** "I'd like to begin with something I saw a few days ago. I visited a clinic outside Sugar Bay. The doctor there is responsible for six communities, and when she's away, patients have to travel to the city."
+
+He puts his glasses on.
+
+> **Owin Dara:** "There are places where we have adequate facilities. In much of Mognagna and Ibira, people have difficulty reaching even basic medical care. We also need to renew the funding for the existing family assistance programmes. A great many households depend on them."
+
+> **Livia Harvan:** "Is there anything that needs to be addressed before the budget?"
+
+> **Owin Dara:** "We're watching the dry season. It's started rather early. I'd like the President to visit Sugar Bay when there's an opportunity."
+
+Livia turns to Helena Kaval.
+
+Your Education Minister was a university rector in Tekoku. She has worked in both schools and higher education, and she is reading a report covered in handwritten notes.
+
+> **Helena Kaval:** "We have two quite different problems. In some regions, a substantial number of children leave school without completing their education. In others, our schools and universities produce graduates whom we then lose to employers overseas."
+
+She looks towards Fontes.
+
+> **Helena Kaval:** "I realise both problems will have financial implications."
+
+> **Alexander Fontes:** "Most things today seem to."
+
+Kaval gives him a brief smile.
+
+> **Helena Kaval:** "I'd be interested in discussing what we can accomplish within the first term. Building a new university takes time, but we can improve some existing institutions considerably sooner."
 
 → social-q
 
 ## social-q
 
-1. **"Owin, how many families depend on the transfers?"** `[once]` `→ social-q`
-   ↳ > **Owin Dara:** "About one in three in Mognagna, and more in Ibira. In Ibicuí it's mostly the peripheries of the big cities."
-2. **"Helena, how many graduates are we losing?"** `[once]` `→ social-q`
-   ↳ > **Helena Kaval:** "Nobody counts it properly. My estimate is about a third of our engineers and scientists, within five years of graduating."
-3. **"Owin, how serious is the dry season?"** `[once]` `→ social-q`
-   ↳ > **Owin Dara:** "Too early to say. If the rains come in March, it will be a hard year. If they don't, it could be much worse. I'll keep you informed."
-4. **"Thank you. Next."**
+1. **"How many families depend on the assistance programmes?"** `[once]` `→ transfers`
+2. **"Why are graduates leaving Kunasai?"** `[once]` `→ graduates`
+3. **"How concerned should we be about the dry season?"** `[once]` `→ dry`
+4. **"Thank you both."** `→ security`
 
-## state | Justice, Defense and Intelligence
+## transfers
 
-> **Livia Harvan:** "Now the ministries of the state. Justice, Interior and Labour; then Defense; then Intelligence."
+> **Owin Dara:** "A considerable proportion of households in Mognagna and Ibira. There are also many recipients in the outskirts of our larger cities. I'll bring the regional figures to our next meeting."
 
-Renata Salgado is the Minister of Justice, Interior and Labour. It is a large ministry: the federal police, the prisons, relations with the courts, relations between the federal government and the states, and labour law and the unions. She is in her fifties and had a long career as a judge before the PM invited her to join the party. She sits very straight and speaks from short notes.
+1. **"How well are the payments administered?"**
+   ↳ Dara takes a moment to consider the question.
+   ↳ > **Owin Dara:** "It varies. Some local administrations keep very good records. Others rely heavily on intermediaries, and we need to understand what happens between an approved payment and the family receiving it."
+2. **"I'll read the figures before our meeting."**
 
-> **Renata Salgado:** "Madam President. Three areas need attention. Organised crime is strong in Ibira and in the peripheries of the big cities. Corruption cases from the last two governments are still open, and some of them reach people in the Senate. And the unions want a formal negotiation on wages and labour rights."
+→ social-q
 
-> **Renata Salgado:** "There is also a petition from the families of people who disappeared under the dictatorship. They are asking for the military archives to be opened. I'd like to discuss that with you separately."
+## graduates
 
-Aldric Voss is the Minister of Defense. He is responsible for the armed forces and the borders, and for the Jaguar Guard, which protects the President. He is a retired general in his sixties, and he is not a member of any party. He wears a dark suit but sits as if he were in uniform.
+> **Helena Kaval:** "Often for very ordinary reasons. Someone finishes an engineering degree, receives an offer abroad and discovers that the salary would be several times what they can earn at home."
 
-> **Aldric Voss:** "Madam President. The armed forces are in reasonable order. Our equipment is old, particularly on the borders with Tarev and in Ibira, where patrols are difficult. I will present a list of needs for the budget. That's all for today."
+> **Tobias Marne:** "And then I spend six months trying to find an engineer for a project."
 
-Darian Kesht is the Minister of Intelligence. His ministry gathers information on threats to the state, from abroad and at home. He is in his fifties and spent thirty years in the intelligence service before becoming minister. He is a member of the National Front, an opposition party; he was kept in the post because the service trusts him. He has no papers in front of him.
+Kaval nods.
 
-> **Darian Kesht:** "Madam President. Foreign services are active in Kunasai, as they always are. The cartels have people inside some state institutions. I would prefer to brief you on details in private."
+> **Helena Kaval:** "Exactly. My ministry can train people, but they need opportunities here."
 
-→ state-q
+→ social-q
 
-## state-q
+## dry
 
-1. **"Renata, how strong are the cartels?"** `[once]` `→ state-q`
-   ↳ > **Renata Salgado:** "Strong enough to control some territory in Ibira and some neighbourhoods in the cities. There are two large groups. Livia has a briefing on them for you after this meeting."
-2. **"General, what is the Jaguar Guard, exactly?"** `[once]` `→ state-q`
-   ↳ > **Aldric Voss:** "A guard unit older than the republic. About three hundred and forty people. They protect the President and the palace. The ceremonial armour is expensive, and the Treasury has asked about it before."
-3. **"Darian, why private?"** `[once]` `→ state-q`
-   ↳ > **Darian Kesht:** "Because some of what I know comes from sources that could be identified. I'll ask Livia for a time."
-   ↳ Livia makes a note without looking up.
-4. **"Understood. Let's continue."**
+> **Owin Dara:** "The next rains will tell us more. At present, some towns have already begun bringing in water by truck. I don't want to wait until their reserves have run out before we consider what to do."
 
-## exterior | Foreign Affairs
+→ social-q
 
-> **Livia Harvan:** "Last, Exterior."
+## security
 
-Celeste Aroun is the Minister of Exterior, in charge of embassies and relations with other governments. She is in her sixties and a career diplomat; she was ambassador to Arenza and to the Arennian Federation. She speaks slowly and precisely.
+> **Livia Harvan:** "Renata, would you take us through the situation at Justice?"
 
-> **Celeste Aroun:** "Madam President. Our relations are stable but not close. The Arennian Federation and Zharan both want to know which way this government will lean. Both ambassadors have asked for meetings. Arenza, our neighbour, has been cool with us for years. Mondrath has said nothing, which is normal for Mondrath."
+Renata Salgado sits opposite you. You worked together during the corruption investigation that brought you to national attention. She has since taken responsibility for a particularly wide ministry, covering federal policing, relations with the courts and states, and labour affairs.
 
-> **Celeste Aroun:** "Several governments will send messages of congratulation in the next days. I'll pass them to you. Nothing needs to be decided yet."
+She closes a file she has been reading.
 
-→ exterior-q
+> **Renata Salgado:** "There are investigations continuing from previous administrations, some involving public officials. I'd like to discuss with you how we make sure the institutions responsible for them have the resources to finish their work."
 
-## exterior-q
+> **Renata Salgado:** "Organised crime is also a substantial problem, particularly in Ibira and in the larger cities. Our investigators have had difficulty working in areas where local authorities are under pressure from criminal groups."
 
-1. **"Why do both ambassadors want to see me so soon?"** `[once]` `→ exterior-q`
-   ↳ > **Celeste Aroun:** "The Federation will want to talk about the debt and about Ibira's minerals. Zharan will want to talk about investment. Each will want to be first."
-2. **"Why is Arenza cool with us?"** `[once]` `→ exterior-q`
-   ↳ > **Celeste Aroun:** "Old rivalry. A border war a century ago, and competition for trade since then. It can change, but slowly."
-3. **"Thank you, Celeste."**
+Mertens is turning a pen between his fingers. He puts it down when she mentions public officials.
+
+> **Renata Salgado:** "The third matter is labour. Several unions have asked to meet with us. I expect wages and conditions at the port to feature quite prominently."
+
+She looks towards Livia.
+
+> **Renata Salgado:** "I've sent you the requests."
+
+> **Livia Harvan:** "I have them."
+
+Aldric Voss, a retired general, is your Minister of Defense. He has brought a thin folder containing photographs of equipment and installations.
+
+> **Aldric Voss:** "Our personnel are well trained, but a considerable amount of our equipment is approaching the end of its service life. Maintaining a presence along the longer borders is particularly difficult. I'll present our requirements with the budget."
+
+He removes one photograph from the folder and passes it towards Livia.
+
+> **Aldric Voss:** "My office also has responsibility for presidential security. If anyone in the President's staff has concerns, I would prefer they come to us promptly."
+
+> **Caio Mertens:** "I'll let you know if the Senate becomes particularly dangerous."
+
+Voss gives him a polite smile.
+
+The final member of this group is Darian Kesht, the Minister of Intelligence. He has spent much of his career in the service and is a member of the National Front. He kept the post through the change of government.
+
+> **Darian Kesht:** "There are matters I'd prefer to discuss with you privately, Madam President. In general terms, foreign intelligence services are active here, and we have evidence of criminal groups cultivating contacts within public institutions."
+
+Salgado turns towards him.
+
+> **Renata Salgado:** "Anything that could support a criminal investigation should reach my office through the proper channels."
+
+> **Darian Kesht:** "Where we can establish the reliability of the information, of course."
+
+There is a short pause. Livia glances between them before making another note.
+
+→ security-q
+
+## security-q
+
+1. **"What do we know about the criminal organisations?"** `[once]` `→ crime-q`
+2. **"Are there immediate concerns about our borders?"** `[once]` `→ borders`
+3. **"Why can't we discuss intelligence here?"** `[once]` `→ private`
+4. **"Renata, is there anything else the courts need?"** `[once]` `→ courts`
+5. **"Understood. Let's continue."** `→ exterior`
+
+## crime-q
+
+> **Renata Salgado:** "Two organisations account for much of the activity we're concerned about. They operate differently, and it is important that we understand those differences."
+
+> **Darian Kesht:** "Livia has a short briefing for you. I'll arrange the more detailed one."
+
+→ security-q
+
+## borders
+
+> **Aldric Voss:** "No immediate military threat that I would bring before the cabinet today. We do have continuing difficulties with illicit cross-border activity, and some of the areas concerned are difficult to reach."
+
+1. **"How closely do you work with the federal police?"**
+   ↳ > **Aldric Voss:** "We cooperate where our responsibilities overlap. Renata and I will need to review some of those arrangements."
+   ↳ Salgado nods.
+2. **"We'll discuss the equipment separately."**
+
+→ security-q
+
+## private
+
+> **Darian Kesht:** "Some of the information comes from people whose identities we need to protect. I can give you a clearer account when there are fewer people in the room."
+
+Livia looks up from her agenda.
+
+> **Livia Harvan:** "I'll arrange something."
+
+→ security-q
+
+## courts
+
+> **Renata Salgado:** "People. Experienced prosecutors, investigators and court staff. Some of the cases we're dealing with have been waiting for years."
+
+> **Renata Salgado:** "You know how long it can take to establish a case properly."
+
+→ security-q
+
+## exterior
+
+> **Livia Harvan:** "Finally, foreign affairs. Celeste?"
+
+Celeste Aroun has served as ambassador to several countries. As Minister of Exterior she will advise you on diplomacy, treaties and relations with other governments. She has brought a single page, which she sets down in front of her.
+
+> **Celeste Aroun:** "Our embassies are receiving congratulations on your election. Several governments have already asked for meetings, including the Arennian Federation and Zharan."
+
+> **Celeste Aroun:** "Both are interested in our economy and our future relationship with them. We'll have opportunities to discuss trade and investment. We'll also need to consider the consequences for our other partners."
+
+> **Alexander Fontes:** "I'd be grateful if your office could keep mine informed of any financial proposals."
+
+> **Celeste Aroun:** "Of course."
+
+> **Celeste Aroun:** "Closer to home, our relationship with Arenza could be considerably better. I would like to explore that when we have an opportunity. There are also a number of smaller neighbours whose governments seldom receive much attention from us."
+
+→ foreign-q
+
+## foreign-q
+
+1. **"Why are the two larger powers so interested in us?"** `[once]` `→ powers`
+2. **"What has held back relations with Arenza?"** `[once]` `→ arenza`
+3. **"Is there any news from Mondrath?"** `[once]` `→ mondrath`
+4. **"Thank you, Celeste."** `→ adjourn`
+
+## powers
+
+> **Celeste Aroun:** "We are a large market, a significant producer of agricultural goods and potentially an important supplier of minerals. We also occupy a useful position in Arvane. Both governments have their own ideas about how we might develop that relationship."
+
+1. **"I'd like to hear both before taking a position."**
+   ↳ > **Celeste Aroun:** "I'll arrange the meetings."
+2. **"We'll consider the proposals when they arrive."**
+
+→ foreign-q
+
+## arenza
+
+> **Celeste Aroun:** "Partly competition. We sell many of the same goods, and both countries have at various times regarded themselves as the principal power in our part of the continent."
+
+She smiles slightly.
+
+> **Celeste Aroun:** "Our neighbours have not always enjoyed hearing us describe ourselves that way."
+
+→ foreign-q
+
+## mondrath
+
+> **Celeste Aroun:** "Nothing beyond the customary diplomatic acknowledgment. The Archduchy generally prefers a fairly limited relationship with us. I see no reason to expect a change immediately."
+
+→ foreign-q
 
 ## adjourn
 
-> **Livia Harvan:** "Thank you, everyone. That's the overview. My office will schedule each of you for a separate meeting with the President over the next weeks."
+Livia closes her folder.
 
-The ministers collect their papers and leave. Fontes and Marne leave together, talking. Dara is on his phone again before he reaches the door. Mertens stays in his seat, and so does Livia.
+> **Livia Harvan:** "Thank you, everyone. My office will confirm your individual appointments with the President."
 
-> **Livia Harvan:** "Madam President, one more thing before you go, and the Vice President will want to brief you on the Senate afterwards. It's about the cartels."
+Chairs move back and people begin gathering their papers. Fontes and Marne stop near the door to discuss the cost figures, and Dara waves to Kaval as he leaves.
+
+Mertens stays at the table. Livia waits for the last minister to leave before drawing a separate folder towards her.
+
+> **Livia Harvan:** "One more thing, if you have a moment."
 
 → cartels
 

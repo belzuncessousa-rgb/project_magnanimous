@@ -9,4 +9,4 @@ priority: 1
 
 # Forty Thousand Signatures in a Supermarket Bag
 
-The Families of the Disappeared waited in an anteroom of the Ministry of Justice from seven in the morning. Their petition — forty thousand names asking for the dictatorship's archives to be opened — was received with courtesy and returned with a promise. Rosa Delmar said the families have received many promises from previous governments and will keep coming back.
+Rosa Delmar brought forty thousand signatures to the Ministry of Justice on Tuesday. The box split on the bus into town. A passenger gave her a shopping bag and helped her gather up the last sheets before her stop. The families are asking for access to the military archives. They have kept a second copy of every name.

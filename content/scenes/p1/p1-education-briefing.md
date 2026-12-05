@@ -50,7 +50,7 @@ Afterwards, in her old office, Kaval pulls out the chair on the visitor's side f
 
 > **Helena Kaval:** "The other is universities and research: laboratories, salaries for researchers, grants. That keeps people like the students you just met. The results come faster, but mostly here in Tekoku and in Ibicuí."
 
-> **Helena Kaval:** "The left of your party will want the schools first. Tekoku and the businesses here will want the universities. We'll decide in March."
+> **Helena Kaval:** "The left of your party will want the schools first. Tekoku and the businesses here will want the universities. Once the Senate votes the ceiling, I'll bring you what we can afford."
 
 > **Helena Kaval:** "One thing for later. Tobias has a study for a university and industry hub here in Tekoku. It could go to the second round of works, if a research programme is already running by then. Without one, there would be nobody to put in the building."
 

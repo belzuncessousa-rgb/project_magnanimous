@@ -365,6 +365,10 @@
   "\"I've heard some of that money never reaches the bridge.\"",
   "\"What do you want from me?\""
  ],
+ "p1-blue-room/borders/0": [
+  "\"How closely do you work with the federal police?\"",
+  "\"We'll discuss the equipment separately.\""
+ ],
  "p1-blue-room/cartels/0": [
   "\"Watch them closely, without announcing it.\"",
   "\"Watch them, and make it public that we are.\"",
@@ -375,32 +379,46 @@
   "Leave the Blue Room"
  ],
  "p1-blue-room/economy-q/0": [
-  "\"Alexander, why has growth stalled?\"",
-  "\"Which regions produce what?\"",
-  "\"Tobias, what are the three projects?\"",
-  "\"Thank you both. Let's continue.\""
+  "\"Why has growth been so slow?\"",
+  "\"Where is most of our economic activity concentrated?\"",
+  "\"What projects are ready to consider?\"",
+  "\"Thank you. Let's continue.\""
  ],
- "p1-blue-room/exterior-q/0": [
-  "\"Why do both ambassadors want to see me so soon?\"",
-  "\"Why is Arenza cool with us?\"",
+ "p1-blue-room/foreign-q/0": [
+  "\"Why are the two larger powers so interested in us?\"",
+  "\"What has held back relations with Arenza?\"",
+  "\"Is there any news from Mondrath?\"",
   "\"Thank you, Celeste.\""
  ],
+ "p1-blue-room/growth/0": [
+  "\"Is there a prospect of recovery without major intervention?\"",
+  "\"We'll discuss it with the budget.\""
+ ],
  "p1-blue-room/opening/0": [
-  "\"Go ahead, Livia.\"",
-  "\"Before we start: thank you all for being here. We have a lot to do.\"",
-  "\"How long will this take?\""
+  "\"Before we begin, thank you all for being here.\"",
+  "\"Let's hear where things stand.\"",
+  "\"Two hours sounds reasonable.\""
+ ],
+ "p1-blue-room/powers/0": [
+  "\"I'd like to hear both before taking a position.\"",
+  "\"We'll consider the proposals when they arrive.\""
+ ],
+ "p1-blue-room/security-q/0": [
+  "\"What do we know about the criminal organisations?\"",
+  "\"Are there immediate concerns about our borders?\"",
+  "\"Why can't we discuss intelligence here?\"",
+  "\"Renata, is there anything else the courts need?\"",
+  "\"Understood. Let's continue.\""
  ],
  "p1-blue-room/social-q/0": [
-  "\"Owin, how many families depend on the transfers?\"",
-  "\"Helena, how many graduates are we losing?\"",
-  "\"Owin, how serious is the dry season?\"",
-  "\"Thank you. Next.\""
+  "\"How many families depend on the assistance programmes?\"",
+  "\"Why are graduates leaving Kunasai?\"",
+  "\"How concerned should we be about the dry season?\"",
+  "\"Thank you both.\""
  ],
- "p1-blue-room/state-q/0": [
-  "\"Renata, how strong are the cartels?\"",
-  "\"General, what is the Jaguar Guard, exactly?\"",
-  "\"Darian, why private?\"",
-  "\"Understood. Let's continue.\""
+ "p1-blue-room/transfers/0": [
+  "\"How well are the payments administered?\"",
+  "\"I'll read the figures before our meeting.\""
  ],
  "p1-defense-jaguars/border/0": [
   "\"Put it in the request. We'll look at it in March.\"",
@@ -413,14 +431,29 @@
   "\"Keep them as they are. I'll tell Fontes.\""
  ],
  "p1-defense-jaguars/files/0": [
-  "\"I understand, General.\"",
-  "\"Nobody is opening anything this year.\"",
-  "\"Then I hope your reasons are good. I'll have mine.\""
+  "\"Mrs. Delmar has already been to see me.\"",
+  "\"Renata is handling the petition.\"",
+  "Hear him out."
+ ],
+ "p1-defense-jaguars/opening/0": [
+  "\"I'd like to watch for a moment.\"",
+  "\"Let's see the figures.\""
+ ],
+ "p1-defense-jaguars/police/0": [
+  "\"Would you help them take it over?\"",
+  "Return to the estimate."
  ],
  "p1-defense-jaguars/questions/0": [
   "\"How many attempts have there been?\"",
   "\"Couldn't the federal police do the same job?\"",
+  "\"How much does the ceremony cost?\"",
   "\"Let's talk about what to do with them.\""
+ ],
+ "p1-defense-jaguars/settlement/0": [
+  "\"I understand, General.\"",
+  "\"Nobody is opening anything this year.\"",
+  "\"Then I hope your reasons are good. I'll have mine.\"",
+  "\"I'll examine the question before I decide.\""
  ],
  "p1-education-briefing/class/0": [
   "\"Stay if you can. I can't promise better salaries yet, but this country needs you.\"",

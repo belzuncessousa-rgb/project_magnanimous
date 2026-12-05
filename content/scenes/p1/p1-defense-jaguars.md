@@ -15,45 +15,108 @@ scheduled: true
 
 ## opening
 
-Voss has asked to meet in the palace courtyard. The Jaguar Guard is training there: about forty men and women in green ceremonial breastplates, carrying rifles and long halberds, moving in formation.
+You find General Voss beside the steps to the courtyard. He has a folder under his arm and is watching the Jaguar Guard rehearse. You recognise the green armour from the inauguration. There are about forty guards on the gravel, and a few people have stopped at the fence to watch.
 
-> **Aldric Voss:** "Madam President. The Treasury has the Jaguars on its list of possible cuts. I wanted you to see them before you decide anything."
+> **Aldric Voss:** "Good morning, Madam President. I had intended to show you the Treasury figures upstairs. Since the Guard was out, I thought we could start here."
 
-> **Aldric Voss:** "The Guard was founded under the empire, before the republic. There are three hundred and forty of them. They protect the President, the palace and the Residence. The ceremonial armour and equipment cost more each year than boots for a whole regiment. That is what the Treasury objects to."
+> **Lara Vento:** "What's the rehearsal for?"
 
-> **Aldric Voss:** "My view is simple. In this country's history, every attempt on a president's life has been stopped by them."
+> **Aldric Voss:** "A presentation of honours. They'll do the entrance once more before they finish."
+
+1. **"I'd like to watch for a moment."**
+   ↳ At the officer's call, two lines of guards turn to face each other. An officer walks between them towards the steps. They lift their halberds as he passes. At the far end, one of the guards lifts hers a little early, and the officer asks the last pair to do it again.
+   ↳ A boy at the fence points to the guard.
+   ↳ > **Boy:** "That's my sister."
+   ↳ The woman beside him has her phone raised. She lowers it a little so he can see the screen. You stay at the steps until the pair have tried it again.
+   ↳ > **Aldric Voss:** "They'll do another rehearsal with the band. That usually takes longer."
+2. **"Let's see the figures."**
+   ↳ Voss takes the estimate out of his folder. When the officer calls for the last pair to repeat the turn, he waits for the courtyard to quiet down before he speaks.
+
+## estimate
+
+Voss sets the folder on the wide stone railing beside the steps. The first page has been marked by Treasury.
+
+> **Aldric Voss:** "Fontes asked what we'd save if we stopped paying for the armour and the halberds. He also asked what we'd save if we had no Guard at all. We can answer the first question from this page."
+
+> **Lara Vento:** "What else would he need for the second?"
+
+> **Aldric Voss:** "A figure from the federal police. The work at the palace and the Residence would still have to be done, and they'd take over your protection as well. The Guard has three hundred and forty people. Most of them won't spend a day this month on a parade ground."
+
+He turns the estimate so you can read it.
+
+> **Aldric Voss:** "I'd keep the Guard as it is. If you need a saving from Defense, I can work with an ordinary uniform for these occasions. I'd leave the protection staff and their training alone. If we abolish the unit, I'd be concerned about how long the police would need to take over the work safely."
 
 → questions
 
 ## questions
 
 1. **"How many attempts have there been?"** `[once]` `→ questions`
-   ↳ > **Aldric Voss:** "Four in the last sixty years that we know of. Two under the dictatorship, two since. The last was eleven years ago."
-2. **"Couldn't the federal police do the same job?"** `[once]` `→ questions`
-   ↳ > **Aldric Voss:** "They could learn to. It would take years, and in the meantime you'd be protected by people who have never done it."
-3. **"Let's talk about what to do with them."** `→ decision`
+   ↳ > **Aldric Voss:** "Four in sixty years, as far as the records go. Two under the military government and two since. The Guard kept the president alive each time. The last was eleven years ago."
+   ↳ He rests a hand on the folder.
+   ↳ > **Aldric Voss:** "I can tell you what the Guard has done. I can't tell you how often you'll need them."
+2. **"Couldn't the federal police do the same job?"** `[once]` `→ police`
+3. **"How much does the ceremony cost?"** `[once]` `→ questions`
+   ↳ Voss points out the replacements and repairs on the estimate.
+   ↳ > **Aldric Voss:** "In a year, about what it costs us to put boots on a regiment."
+   ↳ > **Lara Vento:** "Is that Fontes's comparison?"
+   ↳ > **Aldric Voss:** "Mine. He asked me what else we could buy with the money and I told him."
+   ↳ He looks back at the guards, who are waiting while the officer speaks to the last pair.
+   ↳ > **Aldric Voss:** "The armour goes back to the imperial Guard. We still use it when we present honours or receive a head of state. I'd be sorry to lose that part of the ceremony. I'd also be glad to stop putting off some of the smaller orders in my budget."
+4. **"Let's talk about what to do with them."** `→ decision`
+
+## police
+
+Voss looks up from the estimate.
+
+> **Aldric Voss:** "I understand why a president might want the police to have it. They're a civilian service, and their responsibility would be clear. My concern is the changeover. The Guard has people who've done this work for years. The police would have to build that experience."
+
+1. **"Would you help them take it over?"**
+   ↳ > **Aldric Voss:** "Of course. I'd ask to sit down with their director this week. I'd want you to hear from both of us before we settle the date."
+2. **Return to the estimate.**
+
+→ questions
 
 ## decision
 
 1. **"Disband them. A republic doesn't need an imperial guard."** `[flag: jaguars_defunded = true]` `[voss loyalty -3]` `[armed_forces opinion -1]` `[armed_forces opinion_rv -1]` `[-1 STRUCT]` `[-1 FORCE]` `[approval +2 @ ibicui]` `[flag: path_hold += 1]`
-   ↳ > **Aldric Voss:** "The Guard will be transferred to the regular army by March. Your protection will pass to the federal police. I'll send you my objection in writing."
+   ↳ Voss takes a moment to write down the decision.
+   ↳ > **Aldric Voss:** "I'll arrange the transfer. The guards will return to regular army assignments. I'll put my objection in writing, and I'll speak to their commander myself."
 2. **"Keep the Guard, but drop the ceremonial armour and halberds."** `[flag: jaguars_trimmed = true]` `[voss loyalty -1]` `[fontes loyalty +1]`
-   ↳ > **Aldric Voss:** "They'll be offended. They'll also still be here. I can accept that."
+   ↳ He turns back to the first page and marks two lines on the estimate.
+   ↳ > **Aldric Voss:** "These orders can come out. I'll tell the commander which duties are staying before we send the figures back to Treasury. I'd like her to be able to answer her people when they ask."
 3. **"Keep them as they are. I'll tell Fontes."** `[flag: jaguars_kept = true]` `[voss loyalty +2]` `[fontes loyalty -1]` `[+1 FORCE]`
-   ↳ > **Aldric Voss:** "Thank you, Madam President."
+   ↳ Voss closes the folder.
+   ↳ > **Aldric Voss:** "Thank you. When you speak to Fontes, tell him I'll bring him the other estimates myself. I owe him an answer on where else we can find a saving."
 
 ## files
 
-Voss walks with you to the covered arcade, away from the training ground. He takes off his cap.
+At the bottom of the steps, the officer dismisses the formation. Voss waits while two guards pass on their way into the palace.
 
-> **Aldric Voss:** "There is something else I want you to hear from me directly. You will be asked many times to open the archives of the military period. The people asking will have good reasons."
+> **Aldric Voss:** "There's something I'd like to discuss with you in private. Do you have another minute?"
 
-> **Aldric Voss:** "If those archives are opened, I will resign and explain my reasons publicly."
+You follow him into the covered arcade.
+
+> **Aldric Voss:** "It's about the archives from the military period. The families are going to ask you to open them."
+
+1. **"Mrs. Delmar has already been to see me."** `[show if: flag.files_petition == 1]`
+   ↳ > **Aldric Voss:** "I heard. I'm glad she had the chance to speak to you herself. I've seen some of the replies her group has had from my ministry. They were very short."
+2. **"Renata is handling the petition."** `[show if: flag.files_petition == 2]`
+   ↳ > **Aldric Voss:** "I'll make sure she has someone at Defense she can speak to directly."
+3. **Hear him out.**
+
+## settlement
+
+Voss takes off his cap.
+
+> **Aldric Voss:** "Some of the officers I deal with today were already serving when civilian government returned. They understood that the records would stay closed under the settlement. I've told them I would defend that arrangement."
+
+> **Lara Vento:** "What would you do if we opened them?"
+
+> **Aldric Voss:** "I'd resign. And I would explain publicly why I'd done it. I thought you should hear that from me before you discuss it with the cabinet."
 
 1. **"I understand, General."**
-   ↳ `[if: flag.files_petition == 1]` > **Aldric Voss:** "I'm told you received Mrs. Delmar on Tuesday. I understand that too."
    ↳ He puts his cap back on.
-   ↳ `[if: compass.FORCE <= -3]` > **Aldric Voss:** "I'll add one thing. Since the inauguration, the officers' clubs talk about very little except what you said about armies. I tell them a president is entitled to her opinions. They ask me whether she is entitled to their budget."
+   ↳ `[if: flag.address_force == 2]` > **Aldric Voss:** "I'll add one thing. Since the inauguration, the officers' clubs talk about very little except what you said about armies. I tell them a president is entitled to her opinions. They ask me whether she is entitled to their budget."
 2. **"Nobody is opening anything this year."** `[voss loyalty +1]` `[flag: files_promise_voss = true]` `[flag: voice += 1]`
    ↳ > **Aldric Voss:** "This year. I'll remember that you said 'this year'."
    ↳ `[if: flag.delmar_time_asked]` *You told Rosa Delmar "not forever" and Voss "not this year". Both are true, for now.*
@@ -62,6 +125,8 @@ Voss walks with you to the covered arcade, away from the training ground. He tak
    ↳ `[if: !flag.delmar_time_asked && flag.voice_tone != 'tentative' && flag.voice_tone != 'hold']` *A year is long enough to pass a budget with the army quiet.*
 3. **"Then I hope your reasons are good. I'll have mine."** `[voss loyalty -1]` `[flag: path_hold += 1]`
    ↳ > **Aldric Voss:** "I'm sure we both will."
+4. **"I'll examine the question before I decide."**
+   ↳ > **Aldric Voss:** "I'll send you the ministry's reading of the settlement. I expect Renata will want to give you hers."
 
 ## border
 
@@ -73,5 +138,8 @@ Voss walks with you to the covered arcade, away from the training ground. He tak
    ↳ > **Aldric Voss:** "He'll know something. He won't tell me how he knows it."
 3. **"New boats alone won't solve Ibira."** `[-1 FORCE]`
    ↳ > **Aldric Voss:** "No. But the old ones are a problem anyway."
+
+Voss walks with you as far as the door to the palace offices. His aide stays behind to gather the budget papers.
+
 
 → END

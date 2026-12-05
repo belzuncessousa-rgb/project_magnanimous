@@ -80,7 +80,7 @@ On the way out, Dara hands you a sheet of paper with a graph on it.
 
 > **Owin Dara:** "Ana Sollis has a bill to restrict tobacco advertising and raise the tax. She can't get a date in the Senate. The Trembolos own the biggest tobacco company in the country. Half the people she needs to talk to have already had lunch with them."
 
-1. **"Tell Deputy Sollis I'll read her bill."** `[cp opinion -1]` `[approval +1 @ ibicui]` `[flag: tobacco_bill_interest = true]` `[flag: seen_health_briefing = true]`
+1. **"Tell Senator Sollis I'll read her bill."** `[cp opinion -1]` `[approval +1 @ ibicui]` `[flag: tobacco_bill_interest = true]` `[flag: seen_health_briefing = true]`
    ↳ > **Owin Dara:** "She'll be pleased. Nobody in government has said that to her before."
 2. **"Not this year. I can't take on the Trembolos now."** `[flag: tobacco_deferred = true]` `[flag: seen_health_briefing = true]`
    ↳ He folds the graph and puts it back in his pocket.

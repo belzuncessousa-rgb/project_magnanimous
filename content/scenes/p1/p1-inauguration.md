@@ -219,9 +219,11 @@ A group near the front starts applauding, and others join them.
 
 ## finish | Thank You
 
-> "I make you no promises today that I do not mean to keep on the hard mornings to come — in the budget rooms, on the floor of the chamber, in the long and unglamorous work of governing that no balcony will ever show you. Promises are easy in the sunlight. I ask only that you hold me to mine when the sky turns grey."
+> "In the coming months, my ministers and I will meet with the states, the Senate and the organisations that serve our communities."
 
-> "Thank you, Kunasai — for your trust, and for the noble work you have placed in my hands. This country was always yours. Today, we only make it official."
+> "Thank you for the trust you have placed in me, and for sharing this day with me. Long live Kunasai."
+
+A man near the front raises his daughter onto his shoulders. She waves a small national flag above the heads of the people around her.
 
 ⚙️ Witnesses for skipped topics. Plain statements; each person returns later (Fontes, Salgado, the Arennian ambassador, Marco Prestes, Voss).
 

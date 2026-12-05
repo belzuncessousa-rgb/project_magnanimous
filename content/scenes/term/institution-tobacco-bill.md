@@ -13,7 +13,7 @@ turn: 1
 
 ## opening
 
-Deputy Ana Sollis has put her bill on the table beside a letter from a shopkeeper. She leaves the letter open at a paragraph about stock already ordered.
+Senator Ana Sollis has put her bill on the table beside a letter from a shopkeeper. She leaves the letter open at a paragraph about stock already ordered.
 
 > **Ana Sollis:** "She wants to know when she'd have to take the signs down. She's asking about the cartons she's already paid for, too."
 

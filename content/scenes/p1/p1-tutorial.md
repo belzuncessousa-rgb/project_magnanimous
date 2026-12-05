@@ -25,7 +25,7 @@ Amanda Troes is waiting at a small table by the window with a laptop and a grey 
 > **Amanda Troes:** "Ten minutes. Livia's people have set up the system the way they set it up for every president. I'd like you to know how it works before they start using it on you."
 
 1. **"Go ahead."** `→ map`
-2. **"I know how a diary works, Amanda. Skip it."** `→ skip`
+2. **"Just give me the essentials, Amanda."** `→ skip`
 
 ## map | The Map
 
@@ -45,7 +45,7 @@ The screen shows Kunasai and its neighbours. `[highlight: map]`
 
 > **Amanda Troes:** "Each marker is a meeting, a visit or an event that needs you. They sit where the thing happens: a briefing here in the capital, a visit to Sugar Bay, a problem on a river in Ibira."
 
-`[highlight: markers]` Markers show the main interactions of the current period. You can take them in any order.
+`[highlight: markers]` Markers show the main interactions of the current period. You can choose among the meetings that are open. Some appear after an earlier conversation.
 
 > **Amanda Troes:** "Some of them you must do before the period ends. Others are optional, and some will go away if you leave them."
 

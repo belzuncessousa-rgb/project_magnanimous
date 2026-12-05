@@ -310,6 +310,48 @@ describe('1.3 Avros, Tamarin, the appraisals', () => {
 
 const growth = { term_budget: { opp: 'medium-ipi' } };
 
+describe('January closes and the first budget opens', () => {
+  it('reaches the budget when Lara declines optional visits and gives a short address', () => {
+    const route = at({
+      skip: ['p1-lessa-visit', 'p1-tamarin', 'household-first-morning', 'p1-defense-jaguars'],
+      picks: { 'p1-inauguration': [/continue without making a pledge/i, /thank you for entrusting/i], 'p1-great-project': [/leave the capital uncommitted/i] },
+    }, 2.3);
+    expect(route.warnings).toEqual([]);
+    expect(route.game.state.flags.first_budget_signed).toBe(true);
+    expect(route.played).not.toContain('p1-lessa-visit');
+    expect(route.played).not.toContain('p1-tamarin');
+    expect(route.game.state.flags.files_promise_voss).toBeUndefined();
+    expect(route.game.state.flags.mother_street_guaranteed).toBeUndefined();
+    for (const pledge of ['promised_CoL', 'promised_GDP', 'promised_power', 'promised_integrity']) expect(route.game.state.flags[pledge]).toBeFalsy();
+    expect(route.game.state.printedNews).not.toContain('c1t2-ledger-lessa-open');
+    expect(route.game.state.printedNews).toContain('c1t3-ledger-held');
+  });
+
+  it.each([
+    [/rare earths in ibira/i, 1, 'c1t3-ledger-gp1'],
+    [/national railway/i, 4, 'c1t3-ledger-gp4'],
+    [/housing and sanitation/i, 6, 'c1t3-ledger-gp6'],
+    [/leave the capital uncommitted/i, 0, 'c1t3-ledger-held'],
+  ] as const)('carries the actual capital instruction and public record through the first allocation (%s)', (selection, project, story) => {
+    const disclose = project === 1;
+    const route = at({ picks: {
+      'p1-lessa-visit': [/what do you need from the government/i, /open to changing/i, disclose ? /accurately describe/i : /leave my position private/i],
+      'p1-defense-jaguars': [disclose ? /watch for a moment/i : /see the figures/i, /how much does the ceremony cost/i, /talk about what to do/i],
+      'p1-great-project': [/ready to select/i, selection],
+    }, hear: /my sister|boots on a regiment/i }, 2.3);
+    expect(route.warnings).toEqual([]);
+    expect(route.game.state.flags.great_project).toBe(project);
+    expect(route.game.state.flags.first_budget_signed).toBe(true);
+    expect(heardIn(route, 'p1-defense-jaguars')).toContain('boots on a regiment');
+    expect(heardIn(route, 'p1-defense-jaguars').includes("my sister")).toBe(disclose);
+    expect(route.game.state.printedNews).toContain(story);
+    expect(route.game.state.printedNews.includes('c1t2-ledger-lessa-open')).toBe(disclose);
+    expect(route.game.state.printedNews.includes('c1t2-ledger-lessa')).toBe(!disclose);
+    const opening = content.chapters[0]!.turns.flatMap(turn => turn.scenes);
+    for (const id of [...opening, 'household-first-morning']) expect(route.played, id).toContain(id);
+  });
+});
+
 describe('2.1 The list', () => {
   const kesht = (blueRoom: RegExp, label: RegExp, extra: Route = {}) => at({
     ...extra, hear: /you asked us to watch|you said in public|other priorities|postponed/i,

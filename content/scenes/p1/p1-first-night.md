@@ -35,8 +35,6 @@ There is a small sitting room adjoining the bedroom. Beyond its windows, a row o
 
 When you enter the sitting room, Amanda is kneeling beside the coffee table, taking food out of a paper bag.
 
-You have known Amanda Troes since law school. She now serves as your personal secretary, and today she has spent most of her time arranging meetings and dealing with the people who want to see you.
-
 > **Amanda Troes:** "Have you eaten?"
 
 She looks up at you.
