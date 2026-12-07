@@ -28,9 +28,31 @@ export function shortfallForecast(state: GameState): { net: number; turns: numbe
   return { net, turns: net >= 0 ? NO_SHORTFALL : Math.min(NO_SHORTFALL, Math.floor(cash / -net)) };
 }
 
+/** BAL-03: the rates each direction of the tax reform writes when it passes whole (content/scenes/p3/p3-tax-reform.md,
+ *  `applied`). Kept here only to read the forecast before the vote; the scene remains what changes the rates. */
+export const REFORM_RATES: Record<number, { domestic: number; trade: number }> = {
+  1: { domestic: 0.02, trade: 0 }, 2: { domestic: -0.02, trade: -0.01 }, 3: { domestic: 0.01, trade: 0 },
+};
+
+/** Written at every turn start and again after every scene (BAL-03: spending in a scene shows in the same turn):
+ *  fiscal_forecast_turn is the turn index of the last refresh. Before the tax reform is voted, in chapter 4 up to its
+ *  sitting, the forecast is also written for each direction passing whole: fiscal_shortfall_if_reform.d<n>. */
 export function writeShortfallForecast(state: GameState): void {
-  if (!state.flags.first_budget_signed || state.flags.term_ending) return;
+  const f = state.flags;
+  if (!f.first_budget_signed || f.term_ending) return;
   const { net, turns } = shortfallForecast(state);
-  state.flags.fiscal_net_turn = Math.round(net * 10) / 10;
-  state.flags.fiscal_shortfall_in = turns;
+  f.fiscal_net_turn = Math.round(net * 10) / 10;
+  f.fiscal_shortfall_in = turns;
+  f.fiscal_forecast_turn = state.turnIndex;
+  const open = state.chapter === 4 && state.turn <= 2 && f['vote.tax_reform'] === undefined && f.tax_direction === undefined;
+  // the reform's forecast is for the decision only: it goes once the direction is chosen or the sitting has passed
+  if (!open) for (const d of Object.keys(REFORM_RATES)) delete f['fiscal_shortfall_if_reform.d' + d];
+  if (open) {
+    for (const [d, r] of Object.entries(REFORM_RATES)) {
+      const { domestic, trade } = state.taxes;
+      state.taxes.domestic = domestic + r.domestic;
+      state.taxes.trade = trade + r.trade;
+      try { f['fiscal_shortfall_if_reform.d' + d] = shortfallForecast(state).turns; } finally { state.taxes.domestic = domestic; state.taxes.trade = trade; }
+    }
+  }
 }
