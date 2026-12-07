@@ -19,11 +19,13 @@ Fontes comes in before the morning papers. He has one sheet, already creased.
 
 > **Alexander Fontes:** "The agencies marked us down at midnight. Two grades. The letter says the interest takes too much of what we collect, and they do not believe it will take less."
 
-> `[if: fiscal.arrears_ratio > 0]` **Alexander Fontes:** "They counted the bills we have not paid. Suppliers, contractors, two months of the hospital cooperatives. They counted those twice. A lender always does."
+> `[if: fiscal.arrears_ratio > 0]` **Alexander Fontes:** "They gave extra weight to the overdue bills. Their letter has the suppliers' ledger beside the debt schedule."
 
 > `[if: flag.debt_borrowed_amount > 0]` **Alexander Fontes:** "They also counted what we drew. The loans were inside the limit when we signed them. The receipts did not follow."
 
-> `[if: flag.debt_creditor == 'zharan']` **Alexander Fontes:** "Envoy Sadrah's bank has asked for the lease papers on the berth. It is entitled to ask."
+> `[if: flag.debt_creditor == 'zharan' && flag.zharan_port == 'berth']` **Alexander Fontes:** "Sadrah's bank asked for the commercial berth terms again. Those are the papers we kept in force when they took over their share of the debt."
+
+> `[if: flag.debt_creditor == 'zharan' && flag.zharan_port != 'berth']` **Alexander Fontes:** "Sadrah's bank asked for the lease papers at Katanaí. The loan names the lease as security."
 
 > `[if: flag.debt_creditor == 'federation']` **Alexander Fontes:** "The Federation's Treasury sent no letter. Ambassador Pryce asked for an hour this week."
 
@@ -32,9 +34,9 @@ Fontes comes in before the morning papers. He has one sheet, already creased.
 > **Alexander Fontes:** "Nobody will lend to us this year at any rate I would sign. I need to know what we tell them."
 
 1. **"We pay what is overdue first, and we cut until it is paid."** `[flag: debt_crisis_response = austerity]` `[flag: arrears_settlement = pay]` `[unions opinion_rv -2]` `[pm opinion_rv -1]` `[business opinion_rv +1]` `[fontes loyalty +1]` `[-1 WELF]`
-   ↳ > **Alexander Fontes:** "Then every payment order waits behind the overdue list. The ministers will hear it from me today. They would rather hear it from you."
+   ↳ > **Alexander Fontes:** "I'll use the cleared cash for overdue bills after the signed payments fall due. The ministers will have to defer anything they were about to start."
 2. **"Ask the Fund for a rescue, on its terms."** `[show if: !flag.no_more_fund && !flag.debt_default && !flag.debt_repudiated]` `[flag: debt_crisis_response = rescue]` `[flag: fund_conditions = true]` `[flag: fund_privatisation = true]` `[flag: arrears_settlement = pay]` `[federation relation +1]` `[unions opinion_rv -2]` `[cv opinion_rv -2]` `[nf opinion_rv -1]` `[-1 ECON]` `[-1 IDEN]`
-   ↳ > **Alexander Fontes:** "They will lend once, against the whole list. The companies, the spending cap, a mission in this building every quarter. I will ask for the letter today."
+   ↳ > **Alexander Fontes:** "The rescue adds one loan to the balance. It covers the overdue bills, with a little cash left over. The board wants the spending cap and the sale list in force. I'll have Treasury enter both conditions."
 3. **"We cannot pay. Say so."** `[show if: !flag.debt_default]` `[flag: debt_crisis_response = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[cp capacity_rv +8]`
    ↳ > **Alexander Fontes:** "Then I draft the notice tonight. I will sign it. I will not tell you it is a plan."
 4. **"Change nothing. They will come back."** `[flag: debt_crisis_response = none]` `[fontes loyalty -1]`

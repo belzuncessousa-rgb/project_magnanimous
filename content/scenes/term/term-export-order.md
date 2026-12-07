@@ -4,7 +4,7 @@ title: "The Loading Schedule"
 kind: briefing
 location: capital
 required: false
-when: "((flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow') && !flag.rail_export_order) || ((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !flag.ore_offtake) || ((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && !flag.ore_on_rail) || ((flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && done.p2-sadrah && !flag.zharan_trade)"
+when: "((flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow') && !flag.rail_export_order) || (((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !(flag.project1_operating == 1 && flag.taua_award_scope == 'road')) && !flag.ore_offtake) || (((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !(flag.project1_operating == 1 && flag.taua_award_scope == 'road')) && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && !flag.ore_on_rail) || ((flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && done.p2-sadrah && !flag.zharan_trade)"
 background: president-office
 portraits: [aroun, marne, pryce, sadrah]
 ---
@@ -20,11 +20,11 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## rail
 
-> **Celeste Aroun:** "The yard has checked the offers on this sheet. The buyers need a booking before they send their first order to the depot."
+> **Celeste Aroun:** "The yard has put the offers next to the bookings it already has. Each buyer needs a slot before the depot can give it a dispatch date."
 
 > `[if: flag.rail_equipment_loan_drawn]` **Celeste Aroun:** "The Zharani buyer will take two departures a week for the rest of the term if we reserve the morning slots. The small cooperatives use those slots now. The supplier loan is due under its own terms whichever schedule you choose."
 
-> `[if: flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow']` **Tobias Marne:** "The Arenzan buyer can take one shared departure a week. The commission has confirmed the customs hours. We'll leave the current farm bookings in place."
+> `[if: flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow']` **Tobias Marne:** "The Arenzan buyer can take one shared departure a week. The customs desks have given the yard their hours. The farms can keep the bookings already on the board."
 
 1. **"Sign the Zharani order with reserved morning slots."** `[show if: flag.rail_equipment_loan_drawn]` `[flag: rail_export_order = reserved]` `[zharan relation +2]`
    ↳ The operator sends the accepted order to the buyer and sends revised loading times to the cooperatives.
@@ -37,7 +37,9 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## ore-gate
 
-`[if: (flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !flag.ore_offtake]` `→ ore`
+> `[if: flag.project1_operating == 1 && flag.taua_award_scope == 'road']` **Tobias Marne:** "The survey road and landing at Tauá are open. I left the ore off the freight list. The councils have yet to agree to a loading yard."
+
+`[if: ((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !(flag.project1_operating == 1 && flag.taua_award_scope == 'road')) && !flag.ore_offtake]` `→ ore`
 
 → ore-rail-gate
 
@@ -45,7 +47,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ⚙️ The ore offtake (economy-market S3 `diplomacy-mine-offtake`, hosted here). The mine in Ibira is open and its rare earths need a buyer. If the first refusal was granted to the Federation at 4.2 the contract already exists and Lionel Pryce only comes to confirm the departures: the choice is whether to sign them or let them wait. Otherwise two contracts are on the sheet: a standard offtake at the market price, or a concession, which pays and ships more and lets the buyer set terms (engine: a faster export rate, with living conditions and approval paying for it while the terms are kept). Marne wants the mine shipping this quarter. Aroun says what each signature says abroad. Leaving the ore in the yard is the non-committal answer (and the one a route with no plan takes): a mine ships only when the President signs a buyer.
 
-> **Tobias Marne:** "The mine at Tauá is loading its first stock. Ore that sits in the yard pays nobody. I need a buyer's name on the departures."
+> **Tobias Marne:** "The yard at Tauá can take the loads under its existing order. I need a buyer's name before it can arrange the first dispatch."
 
 > `[if: flag.cartel_toll || flag.cartel_dominance]` **Tobias Marne:** "One thing for this room only. Part of every load on that river is paid for before it reaches the scale. The contractor calls it insurance."
 
@@ -54,9 +56,9 @@ portraits: [aroun, marne, pryce, sadrah]
 > `[if: flag.export_agreement != 'concession']` **Celeste Aroun:** "There are two contracts. An Arennian consortium will buy at the market price, departure by departure. Or it takes the whole output for ten years, pays more and sooner, and writes the terms."
 
 1. **"Sign the departures."** `[show if: flag.export_agreement == 'concession']` `[flag: export_order = signed]` `[flag: ore_offtake = concession]` `[federation relation +1]` `→ ore-rail-gate`
-   ↳ > **Lionel Pryce:** "Then the first ship is booked for next month. My government will remember who kept the appointment."
+   ↳ > **Lionel Pryce:** "I'll give the buyer the signed terms. Let its shipping office know the first date the yard can confirm."
 2. **"Sell at the market price, departure by departure."** `[show if: flag.export_agreement != 'concession']` `[flag: export_agreement = standard]` `[flag: export_order = signed]` `[flag: ore_offtake = standard]` `[marne loyalty +1]` `→ ore-rail-gate`
-   ↳ > **Tobias Marne:** "Slower money, and it stays ours to renegotiate. I'll book the first departure."
+   ↳ > **Tobias Marne:** "I'll enter the market-price terms. Each departure will have its own price and booking."
 3. **"Give them the whole output, on their terms."** `[show if: flag.export_agreement != 'concession']` `[flag: export_agreement = concession]` `[flag: export_order = signed]` `[flag: ore_offtake = concession]` `[federation relation +2]` `[zharan relation -1]` `[business opinion_rv +1]` `[nf opinion_rv -1]` `[-1 IDEN]` `→ ore-rail-gate`
    ↳ > **Celeste Aroun:** "They will sign this week. Zharan will ask why it was not shown the sheet."
 4. **"Keep the ore in the yard for now."** `[flag: ore_offtake = declined]` `→ ore-rail-gate`
@@ -64,7 +66,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## ore-rail-gate
 
-`[if: (flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && !flag.ore_on_rail]` `→ ore-rail`
+`[if: ((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !(flag.project1_operating == 1 && flag.taua_award_scope == 'road')) && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && !flag.ore_on_rail]` `→ ore-rail`
 
 → water-rail-gate
 
@@ -72,14 +74,14 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ⚙️ Mine and railway both open (great-projects combo 1+4). Ibira's ore can go down the river as it does, or by road to the railhead at Tapira and by rail to Katanaí, which is faster and takes it off the cartels' river. It needs the morning slots, which the cooperatives use. Marne wants it; the cooperatives' representative is the same grower the President met in Tapira. `ore_on_rail` = rail / river. Engine (review round 2 B41, the one combination between output projects): with the ore on the railway Ibira ships more and the cartels' share on the river is no longer taken from it (src/game/exports.ts `oreOnRail`), which is what Marne's two lines promise; the cooperatives' lost mornings are the price. The gates read `project.<id>` beside the round flags so that a mine or a railway opened as an extra order reaches this desk.
 
-> **Tobias Marne:** "With the mine and the line both open, the ore need not use the river at all. Road to the railhead, rail to the port. Two days instead of nine. It needs loading slots in the morning."
+> **Tobias Marne:** "The rail estimate is two days from the road to the port. The river schedule allows nine. For the rail estimate to work, the freight office needs morning slots for the ore."
 
 > **Celeste Aroun:** "The Tapira cooperatives hold those slots. They will ask what the railway was built for."
 
 1. **"The ore goes by rail. Find the cooperatives another hour."** `[flag: ore_on_rail = rail]` `[infrastructure +2 @ ibira]` `[approval_rv -2 @ tapira]` `[marne loyalty +1]` `→ water-rail-gate`
    ↳ > **Tobias Marne:** "I'll redraw the timetable. The growers get the afternoon."
 2. **"The ore keeps to the river. The railway carries what it carries now."** `[flag: ore_on_rail = river]` `→ water-rail-gate`
-   ↳ > **Tobias Marne:** "Then the river company keeps the freight, and whoever takes a share on the river keeps taking it."
+   ↳ > **Tobias Marne:** "I'll keep the river booking on the freight schedule. The growers keep their railway times."
 
 ## water-rail-gate
 
@@ -98,4 +100,4 @@ portraits: [aroun, marne, pryce, sadrah]
 1. **"Leave Mognagna free to sell where it chooses, year by year."** `[flag: zharan_trade = declined]` `[zharan relation -1]` `→ END`
    ↳ > **Nima Sadrah:** "As you prefer. The offer does not improve with waiting."
 2. **"Sell Mognagna's harvest to Zharan."** `[flag: zharan_trade = mognagna]` `[zharan relation +1]` `[federation relation -1]` `[household +4 @ mognagna]` `[approval_rv +2 @ mognagna]` `[-1 IDEN]` `→ END`
-   ↳ > **Nima Sadrah:** "The first wagons can load in the autumn. Your farmers will know the price before they plant."
+   ↳ > **Nima Sadrah:** "I'll send the price to the growers before planting. The first autumn loading dates can go on the freight schedule when the yard confirms them."

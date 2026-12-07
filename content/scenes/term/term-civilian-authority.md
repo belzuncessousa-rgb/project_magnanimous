@@ -19,9 +19,9 @@ background: president-office
 
 The Chief of Staff hands you the statement the broadcaster has received. They keep their copy on the table.
 
-> `[if: !flag.cazal_retired]` **Livia Harvan:** "It is signed by General Cazal and a council of four officers. They have named an authority to act in your place. The legislature hasn't done that."
+> `[if: !flag.cazal_retired]` **Livia Harvan:** "General Cazal signed it with four other officers. It names someone to act in your place. The Senate clerk has sent no such notice."
 
-> `[if: flag.cazal_retired]` **Livia Harvan:** "It is signed by six colonels. General Cazal's name is not on it; he no longer commands anyone. They have named an authority to act in your place. The legislature hasn't done that."
+> `[if: flag.cazal_retired]` **Livia Harvan:** "Six colonels signed it. Cazal is retired and his name is absent. The statement claims to name the acting authority. The Senate clerk has sent no such notice."
 
 > **Aldric Voss:** "My office did not authorize this. I can send the legislature the position of the ministry."
 
@@ -40,13 +40,13 @@ The Chief of Staff hands you the statement the broadcaster has received. They ke
 
 ⚙️ The government holds. Must convey: it held because people chose to sit, to stay in barracks, to answer the telephone; and the army comes out of it lighter. Back to the map and the ordinary calendar.
 
-> **Clerk:** "The senators have confirmed a session. The civil offices will receive their instruction from the presiding officer."
+> **Clerk:** "The senators have confirmed a session. The presiding officer will send its decision to the civil offices through the clerk."
 
-> `[if: !flag.voss_resigned && loyalty.voss >= 1]` **Aldric Voss:** "I have ordered every unit to remain in its barracks. The order went out in my name. It was obeyed."
+> `[if: !flag.voss_resigned && loyalty.voss >= 1]` **Aldric Voss:** "I sent the ministry's instruction under my own name. I've had confirmation that the commands are observing it."
 
 > **Caio Mertens:** "They offered me your chair an hour ago. I told them the Senate fills that chair, and the Senate is sitting."
 
-`[armed_forces capacity_rv -15]` `[armed_forces opinion +2]` `[approval +3 @ all]` `[media opinion +1]` By evening the statement has been withdrawn. The officers who signed it are in their quarters, waiting to be told what happens to them.
+`[armed_forces capacity_rv -15]` `[armed_forces opinion +2]` `[approval +3 @ all]` `[media opinion +1]` By evening the broadcaster has read the withdrawal. The clerk calls from the chamber to ask which of tomorrow's papers he should put back on the order sheet.
 
 → END
 
@@ -58,7 +58,7 @@ The Chief of Staff hands you the statement the broadcaster has received. They ke
 
 > **Livia Harvan:** "The Senate is sitting. It will not recognise the council. It will swear in the Vice President this afternoon, and the council has said it can accept that."
 
-> **Caio Mertens:** "I didn't ask for this and I voted against it in the corridor. I'll take the oath in the chamber, not here. Somebody has to hold the office until there is an election to give it back to."
+> **Caio Mertens:** "I told them in the corridor I wouldn't take the chair from the council. I'll take the oath in the chamber. The clerk is keeping the election date on the calendar."
 
 → image
 

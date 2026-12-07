@@ -16,9 +16,9 @@ portraits: [livia, avros]
 
 ## opening
 
-Livia has the bench list on one page, with pencil marks beside nineteen of the twenty-four names.
+The chief of staff spreads the Movement's bench list on the table and sets a second copy aside for the whip.
 
-> **Livia Harvan:** "Our bench has met twice without telling me the room. They vote with us this week. I would not promise next week until they have had an answer."
+> **Chief of Staff:** "The Movement's bench has met twice without inviting our office. The whip can give us the votes he has today. He won't put names beside next week's business until we've answered the bench."
 
 1. **Hear who is asking** `[show if: flag.avros_outcome == 1]` `→ successor`
 2. **Hear who is asking** `[show if: flag.avros_outcome == 2]` `→ favour`
@@ -29,17 +29,17 @@ Livia has the bench list on one page, with pencil marks beside nineteen of the t
 
 ⚙️ Immunity was lifted with the government's votes. The bench remembers who gave them. Two candidates: the deputy leader, a Statist who served under Avros for fifteen years, and a younger senator from Ibira who voted to lift. The first answer leaves the choice to the bench, which chooses the Statist.
 
-> **Livia Harvan:** "Pelan's chair is empty. The deputy leader expects it. A senator from Ibira who voted to lift his immunity has eleven signatures and wants it too."
+> **Chief of Staff:** "Pelan's chair is empty. The deputy leader expects it. A senator from Ibira who voted to lift his immunity has eleven signatures and wants it too."
 
 > **Deputy Leader:** "Madam President. The bench followed you when you asked it to give up one of its own. It would like to know that it still chooses its own leader."
 
 1. **"The bench chooses. The government has no candidate."** `[flag: bench_leader = statist]` `[pm opinion +1]`
    ↳ > **Deputy Leader:** "Thank you. I will remember that you did not make me ask twice."
 2. **"I'd like the senator from Ibira to have the chair. Tell the bench I said so."** `[flag: bench_leader = reformer]` `[pm opinion -2]` `[ca opinion +1]` `[flag: path_hold += 1]`
-   ↳ > **Livia Harvan:** "Then she wins by three or four votes, and the Statists sit on their hands for a season. I'll count them each morning."
+   ↳ > **Chief of Staff:** "Then I'll tell her she has your support. The Statists will remember whose name you put forward when we ask them for votes."
 3. **"Before the bench votes, the deputy leader should know what Kesht's service heard on Pelan's telephone."** `[show if: flag.kesht_avros_file]` `[flag: bench_leader = statist]` `[flag: bench_disciplined = true]` `[pm opinion +1]` `[flag: path_harden += 1]` `[+1 STRUCT]`
-   ↳ The deputy leader reads the page standing up. He folds it once and gives it back.
-   ↳ > **Deputy Leader:** "I understand the terms. The bench will be very disciplined."
+   ↳ The deputy leader reads the page standing up. He keeps his hand on it until you've asked him whether the bench will support the government.
+   ↳ > **Deputy Leader:** "I understand what you are asking. You will have the bench."
 
 → close
 
@@ -49,9 +49,9 @@ Livia has the bench list on one page, with pencil marks beside nineteen of the t
 
 > **Pelan Avros:** "Madam President. I am still here, which I owe partly to your silence. I will not pretend otherwise."
 
-> **Pelan Avros:** "One thing. My cousin's firm has the paving contract on the works. Renata's people are looking at every contract with my name near it. His is clean. I would like it left alone."
+> **Pelan Avros:** "One thing. My cousin's firm has the paving contract. Justice is asking for contracts associated with my name. I've told him his papers are in order. I would like his file left where it is."
 
-> **Livia Harvan:** "He still has sixteen of our twenty-four. He can deliver them or not."
+> **Chief of Staff:** "He still has sixteen of our twenty-four. He can deliver them or not."
 
 1. **"The review looks at what it looks at, Pelan. I won't touch it."** `[flag: bench_leader = avros]` `[flag: avros_cousin_refused = true]` `[avros loyalty -2]` `[pm opinion -1]` `[flag: path_hold += 1]`
    ↳ > **Pelan Avros:** "Then I will tell my cousin to find a lawyer, and the bench to read the order paper carefully."
@@ -66,24 +66,26 @@ Livia has the bench list on one page, with pencil marks beside nineteen of the t
 
 ⚙️ Avros stepped down as leader quietly, the vote failed, and Salgado left. The deputy leader already sits in the chair. Livia introduces the acting Justice minister, who was Salgado's deputy and will say little all term. Confirming the heir is the cheap answer. Asking the bench to vote splits it and gives the reformers their chance.
 
-> **Livia Harvan:** "Pelan gave up the chair as agreed. The deputy leader took it the same afternoon. Nobody voted."
+> **Chief of Staff:** "The deputy leader is sitting in the chair. He wants the government to treat that as settled. The bench hasn't voted."
 
-> **Livia Harvan:** "And Renata's office has an acting minister. She was Renata's deputy. She asked me to say she has read every file on her desk and will not discuss any of them."
+`[if: flag.avros_outcome == 3]` The chief of staff hands you the bench clerk's note confirming the time Avros stepped down.
+
+> `[if: flag.salgado_resigned]` **Chief of Staff:** "Renata's office has an acting minister. Justice will answer for the case through that office."
 
 > **Deputy Leader:** "The bench is calm, Madam President. It would be calmer if the palace said the word 'confirmed'."
 
 1. **"Confirmed."** `[flag: bench_leader = statist]` `[pm opinion +1]`
    ↳ > **Deputy Leader:** "Thank you."
 2. **"The bench should vote on its leader. All twenty-four."** `[flag: bench_leader = reformer]` `[pm opinion -2]` `[ca opinion +1]` `[flag: path_hold += 1]` `[-1 STRUCT]`
-   ↳ > **Livia Harvan:** "A vote. He will lose it by two, to the senator from Ibira, and he will not forget who called it."
+   ↳ > **Chief of Staff:** "I'll ask the clerk to give every senator a ballot. The deputy leader knows the senator from Ibira has been counting too."
 
 → close
 
 ## close
 
-> `[if: flag.bench_leader == 'reformer']` **Livia Harvan:** "The delegates at next year's convention come mostly from the Statists. I'll start on them now."
+> `[if: flag.bench_leader == 'reformer']` **Chief of Staff:** "The Statists have a lot of the convention delegates. I'll ask which districts they've already spoken to."
 
-> `[if: flag.bench_leader != 'reformer']` **Livia Harvan:** "They'll vote. I'll keep the list."
+> `[if: flag.bench_leader != 'reformer']` **Chief of Staff:** "I'll leave the whip's list with the order paper. We'll check it again before the allocation."
 
 1. **Go back to the palace**
 

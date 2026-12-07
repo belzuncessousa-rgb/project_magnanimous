@@ -18,13 +18,13 @@ turn: 2
 
 ⚙️ Nominee (author, 2 December 2026: "Lara should be able to ask who they are"; the author and ChatGPT decide who it is). The last page asks for an appropriation and for a register of meals; the register has a keeper. If Lara asks, the conference names a national coordinator with a desk in the Health ministry: slot `nominee_fff_centres` (PLACEHOLDER). `asked.nominee_fff_centres`; `nominee.fff_centres` = accepted (the statement is issued as written) / other_name (issued, the coordinator chosen by the ministry: one point of Faith and Family's opinion) / refused (after asking, no agreement). A post for the next term: nothing changes in this one. Reader: the epilogue.
 
-Muul asks the campaign staff for a smaller room. While they look for one, he reads the statement he has brought and makes a correction in the first paragraph.
+Muul asks where the campaign staff will speak to the press. Then he asks for a smaller room to go over the statement. He keeps the press copy inside his folder.
 
-> **Kerner Muul:** "Our conference authorized this wording. There's a copy for you. They'll ask me to read it exactly as it stands."
+> **Kerner Muul:** "I've got the wording our conference authorised. Read the last page before I give anyone outside a copy."
 
 `[if: flag.pulpit_tour]` Elom Durres has come with him. He stands by the door with the programme of the tour under his arm.
 
-> `[if: flag.pulpit_tour]` **Elom Durres:** "Eleven churches, Madam President. Each of them remembers the Sunday you came. Pastor Baal asked me to say that before Pastor Muul reads his page."
+> `[if: flag.pulpit_tour]` **Elom Durres:** "Eleven churches, Madam President. I brought the programme with the dates on it. The people who put chairs out at each stop wanted the conference to have a copy."
 
 > `[if: flag.muul_bridge && flag.vigil_response == 'muul']` **Kerner Muul:** "You let me in on the night of the vigil, when you could have sent a policeman. My bench has not forgotten which of us you asked for."
 
@@ -41,15 +41,15 @@ Muul asks the campaign staff for a smaller room. While they look for one, he rea
 
 > **Lara Vento:** "Are there conditions in the statement?"
 
-> **Kerner Muul:** "The policy commitments are on the last page. If we agree on those, we can announce the endorsement this afternoon."
+> **Kerner Muul:** "The conference can endorse you this afternoon if we agree to what's on the last page. The Senate still has its own vote on the money."
 
 ⚙️ One line added by the education writer (review round 2 B24; nothing else in this scene was touched): when Kaval's compromise stands (`curriculum_answer == 'voluntary'`), Muul says how the conference counts it, as half a promise. It moves nothing here; the terms themselves belong to the endorsement rules.
 
-> `[if: flag.curriculum_answer == 'voluntary']` **Kerner Muul:** "The conference also asked me to say this. Pastor Baal was promised an hour in the classroom and was given a room after four o'clock. We count that as half a promise kept. It is why the last page is as long as it is."
+> `[if: flag.curriculum_answer == 'voluntary']` **Kerner Muul:** "The conference counts the family hour as half a promise kept. The school lends a room after class and families decide whether to come. Our proposal for the meal centres is on its own page."
 
-> **Kerner Muul:** "The conference approved asking you to submit a two-unit appropriation for municipal meal centres. Eligibility would be open to centres that admit anyone and file a monthly register of meals served."
+> **Kerner Muul:** "We want you to put a two-unit appropriation for municipal meal centres before the Senate. Any centre that admits whoever comes and files a monthly count could apply. Today's statement promises to submit the bill."
 
-Muul points to the last line before the signatures. The conference is proposing Joana Reis to keep the national register if the Senate votes the money.
+Muul points to the last line before the signatures. It proposes Joana Reis to keep the national register if the Senate votes the money.
 
 `[if: done.party-fff-centre]` You recognise the name. She was the woman who checked the calendar before she let Muul borrow the room. At three she had promised it to the children.
 
@@ -59,24 +59,27 @@ Muul points to the last line before the signatures. The conference is proposing 
 
 1. **"Accept the endorsement on the written terms."** `-> announcement`
 2. **"Ask them to endorse the published programme."** `[flag: fff_endorsement_counteroffer = true]` `-> end`
-   ↳ He takes another copy of Lara's programme to submit to the party.
+   ↳ Muul puts your published programme on top of the draft and takes both back to the conference. The copy for the press stays in his folder.
 3. **"Continue without their endorsement."** `[flag: fff_endorsement_declined = true]` `[flag: fff_endorses = solano]` `[if: flag.asked.nominee_fff_centres]` `[flag: nominee.fff_centres = refused]` `-> end`
    ↳ > **Kerner Muul:** "I'll tell our conference we didn't reach an agreement."
 4. **"Why does the conference want Joana for the post?"** `[once]` `[flag: asked.nominee_fff_centres = true]` `-> offer`
-   ↳ > **Kerner Muul:** "Joana Reis. She runs the lunch register at our community centre. She was the first to ask the council how she ought to count a plate somebody takes home. It turned out the kitchens had been doing it three different ways."
-   ↳ > **Kerner Muul:** "She'd visit the centres and sign the count for the ministry. She made us put the travelling expenses in writing. Her husband has the use of their van on Tuesdays."
+   ↳ > **Kerner Muul:** "Joana Reis runs the lunch register at our community centre. She asked the council how to count a plate someone takes home. Three kitchens gave her three answers."
+   ↳ He has brought the sample page she drew up. In the margin she has written, *Count it when it leaves the kitchen. Put a mark beside it so you can see who still needs the meal brought round.*
+   ↳ > **Kerner Muul:** "She'd visit the centres and sign the count for the ministry. She asked for the travelling expenses in writing. Her husband needs the van on Tuesdays, so she gave us the bus fare for those visits."
    ↳ > **Campaign aide:** "Her own kitchen would send her a return every month. Who signs off on that one?"
-   ↳ > **Kerner Muul:** "At present I take it to the town clerk. I'd be happy to put that in the statement." He waits with the cap off his pen.
+   ↳ > **Kerner Muul:** "I take her kitchen's count to the town clerk now. He can check it while the other returns go to her. I'll put that in the statement if you want it there."
+   ↳ He waits with the cap off his pen.
 
 ## announcement
 
-> **Campaign aide:** "The statement commits you to submitting the appropriation. The Senate would still have to pass it. Muul can read the joint statement outside when you give the word."
+> **Campaign aide:** "Muul can read the endorsement downstairs when you give the word. The centres can apply once the Senate passes the appropriation and the ministry opens the list."
 
 1. **"Issue the statement."** `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[approval +3 @ tapira]` `[flag: nominee.fff_centres = accepted]`
    ↳ Muul reads the statement to the press. When a reporter asks when the money will arrive, he folds his copy. "We have a sponsor for the bill. Ask me again after the vote."
 2. **"Hold the statement."** `[flag: fff_endorsement_declined = true]` `[if: flag.asked.nominee_fff_centres]` `[flag: nominee.fff_centres = refused]`
+   ↳ Muul gives the campaign aide his press copy. The aide takes it off the lectern.
 3. **"Issue it. The coordinator is appointed by the ministry, by competition."** `[show if: flag.asked.nominee_fff_centres]` `[flag: fff_endorsement_announced = true]` `[flag: fff_campaign_appropriation_promised = true]` `[approval +3 @ tapira]` `[flag: nominee.fff_centres = other_name]` `[fff opinion -1]`
-   ↳ > **Kerner Muul:** "The conference will take that from me. I will tell it the name may apply like anyone."
+   ↳ > **Kerner Muul:** "I'll tell the conference the funding request still stands. Joana can apply when the ministry advertises the job."
    ↳ Muul strikes one line from the last page, initials it, and reads the statement to the press.
 
 ## end

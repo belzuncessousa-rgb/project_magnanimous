@@ -15,11 +15,11 @@ background: president-office
 
 ## green-room | The Green Room
 
-`[if: flag.candidate != 'cp']` The studio has one waiting room for the candidates, and tonight two of you are in it. Lucas Belzens is still in make-up. Edvar Solano is standing by the window with his notes folded in his pocket.
+`[if: flag.candidate != 'cp']` A floor manager shows you to the waiting room while Lucas Belzens is still in make-up. Edvar Solano is by the window. He pushes his folded notes into his pocket when you come in.
 
 ⚙️ The Capital Party ticket (author's decision, 1 December 2026): Lucas Belzens is her running mate and has no lectern tonight; the third lectern is the Popular Movement's. One line from Lucas at the door, coloured by `bond.lucas`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
-`[if: flag.candidate == 'cp']` The studio has one waiting room for the candidates, and tonight two of you are in it. The Movement's candidate is still in make-up. Lucas Belzens has walked you as far as the door: the second name on a ticket has no lectern. Edvar Solano is standing by the window with his notes folded in his pocket.
+`[if: flag.candidate == 'cp']` The Movement's candidate is still in make-up. Lucas Belzens walks you to the waiting room, where Edvar Solano has his notes out by the window. The floor manager shows Lucas the door to the audience seats.
 
 > `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Answer the Movement as you answered me across the table. I will be in the front row."
 
@@ -36,16 +36,16 @@ background: president-office
 1. **Shake his hand and wait for the light** `[flag: forum_green = handshake]` `→ opening`
    ↳ He shakes it. Neither of you sits down.
 2. **"Tekoku stays out of tonight. For both of us."** `[show if: !flag.tekoku_external_jurisdiction]` `[flag: forum_green = truce]` `[if: flag.bond.solano >= 2]` `[flag: solano_restraint = true]` `→ opening`
-   ↳ > `[if: flag.bond.solano >= 2]` **Edvar Solano:** "I can do better than tonight. Some of my speakers go further than I do. They will find they are not needed in Atiaiaba this month."
+   ↳ > `[if: flag.bond.solano >= 2]` **Edvar Solano:** "I'll leave the dispute out of my opening. Some of my speakers go further than I do. They will find they are not needed in Atiaiaba this month."
    ↳ > `[if: !(flag.bond.solano >= 2)]` **Edvar Solano:** "Tekoku is why I am standing, Madam President. Ask me for something else."
 3. **"I intend to beat you on your own ground."** `[flag: forum_green = challenge]` `→ opening`
-   ↳ > **Edvar Solano:** "Then we will both have an interesting evening."
+   ↳ > **Edvar Solano:** "Then the moderator had better give us both the same time."
 
 ## opening
 
-The moderator has put a clock on the table between the lecterns. She asks each candidate to wait for the light before answering. From your place you can see the last row of seats filling while she explains the rules.
+The moderator sets the clock where all three lecterns can see it. A woman in the last row is still taking off her coat when the moderator explains the lights. The first light comes on before the woman finds her seat.
 
-> `[if: flag.candidate != 'cp']` **Lucas Belzens:** "This tells an investor when a decision is expected. It doesn't tell an applicant when the office will answer. What are you prepared to publish about that?"
+> `[if: flag.candidate != 'cp']` **Lucas Belzens:** "I can find a date for the budget. The people who have written to my office for building approvals have been given a receipt and nothing else. What date are you prepared to give them?"
 
 ⚙️ The third lectern on a Capital Party run: the Movement's candidate, Pelan Avros while he leads the bench (`!avros_charged && avros_outcome != 3`), otherwise the bench's new leader (unnamed). He brings no charge the engine derives. He answers for decisions that already happened and says what the Movement got for four years of its votes: the market measures its delegates counted (`pm_market.tax`, `.veto`, `.retention`), the bench's own request left unpaid (`bench_debt.pm` with `bench_debts = broken`) and, in Avros's mouth, the day the department came for him and the government took no position (`avros_outcome == 2`). One opening question, then only the lines that apply. None of it is a factual error, so no correction is offered: she stands on the programme, answers him, or concedes.
 
@@ -61,11 +61,13 @@ The moderator has put a clock on the table between the lecterns. She asks each c
 
 > `[if: flag.candidate == 'cp' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "The Movement's bench voted this President's budgets for four years. Tonight she stands under another party's name. What did the Movement get for its votes?"
 
-> `[if: flag.candidate == 'cp' && (flag.avros_charged || flag.avros_outcome == 3) && (flag.pm_market.tax || flag.pm_market.veto || flag.pm_market.retention)]` **Movement bench leader:** "The tax law and the clauses passed with the Capital Party's votes. Tell the people who elected you who asked for them."
+> `[if: flag.candidate == 'cp' && (flag.avros_charged || flag.avros_outcome == 3) && (flag.pm_market.tax || flag.pm_market.veto || flag.pm_market.retention)]` **Movement bench leader:** "The Capital Party got changes it asked for. Tell the people who elected you which of its proposals you took, and what your old bench got in return."
 
 > `[if: flag.candidate == 'cp' && (flag.avros_charged || flag.avros_outcome == 3) && flag.bench_debt.pm && flag.bench_debts == 'broken']` **Movement bench leader:** "The bench asked this government for one thing in four years. It was not paid."
 
-> **Edvar Solano:** "People in Tekoku have heard what their local officials think. They'd like to know what the President is prepared to do, and which office has the authority to do it."
+> `[if: !flag.solano_restraint && !flag.tekoku_external_jurisdiction]` **Edvar Solano:** "People in Tekoku have heard more than one office speak for them. Which instructions would you tell a clerk there to use on Monday?"
+
+> `[if: flag.solano_restraint || flag.tekoku_external_jurisdiction]` **Edvar Solano:** "People are losing a day of work to find out which office takes their papers. Which instructions would you give the people behind the counters on Monday?"
 
 ⚙️ Each rival puts the charge recorded for him (`rival.lucas.charge`, `rival.solano.charge`). A scene wrote it when Lara met him during the term (the bench round at 4.1 for Lucas: taxes / seats / count / none); when no scene did, the engine derives it at 8.1 from the larger part of what the term's record gives him (Lucas: arrears / growth / taxes; Solano: sovereignty / neglect / tekoku). The player should recognise an exchange already had. One line each, a question that is also an accusation. No figures. The values `port_case`, `order` and `betrayal` are for scenes still to be written.
 
@@ -81,23 +83,27 @@ The moderator has put a clock on the table between the lecterns. She asks each c
 
 > `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none' && !(flag.rival.lucas.charge == 'count' && flag.lucas_tempered == true)]` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes' && flag.lucas_tax_pledge_refused]` **Lucas Belzens:** "I asked you for a promise of no new taxes before the election. You said you wouldn't tie the Treasury's hands. Which taxes did you want to keep open?"
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes' && flag.lucas_tax_pledge_refused]` **Lucas Belzens:** "I asked you for a promise of no new taxes before the election. You said you wouldn't tie the Treasury's hands. The rates and the share the capital keeps are still the same. What did you need that freedom for?"
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes' && !flag.lucas_tax_pledge_refused]` **Lucas Belzens:** "At the table you told my bench the Treasury could not give up its receipts. The states are still waiting for them. Why?"
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes' && !flag.lucas_tax_pledge_refused]` **Lucas Belzens:** "At the table you told my bench the Treasury could not give up its receipts. It still takes the same share from the states, and the taxes stayed as they were. What did the states get for waiting?"
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'seats']` **Lucas Belzens:** "You told me you would not redraw the Senate for Ibicuí. Tell Ibicuí why its vote weighs what it weighs."
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'seats']` **Lucas Belzens:** "You told me you would not redraw the Senate for Ibicuí. It still sits under the old allotment of seats. Tell people at home why you left it there."
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && flag.lucas_tempered != true]` **Lucas Belzens:** "You told me the presidential count might have to change. Tell the country whose votes you meant to count for less."
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'count' && flag.lucas_tempered != true]` **Lucas Belzens:** "You told me the presidential count might have to change. Under your rule the winner takes a state's one vote. Tell people whose ballots stopped counting in the national total."
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'arrears']` **Lucas Belzens:** "The Treasury owes its suppliers and has not paid them. Who is paid first, and when?"
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'arrears']` **Lucas Belzens:** "The Treasury owes its suppliers. There are bills still past due. Who's getting paid first, and when?"
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'growth']` **Lucas Belzens:** "Four years, and the economy stands about where you found it. What did the country get for them?"
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'growth']` **Lucas Belzens:** "After four years the country makes about as much as it did when you took office. Did any of your budgets change that?"
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'port_case']` **Lucas Belzens:** "A senator of your own party was charged over the port contracts. What did you know, and when?"
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'port_case']` **Lucas Belzens:** "There is already public evidence tying your office to the port contracts. What did you know about those contracts when they went through?"
 
-> `[if: flag.rival.solano.charge == 'sovereignty']` **Edvar Solano:** "You signed what the foreign banks and embassies put in front of you. Which of those papers would you sign again?"
+> `[if: flag.rival.solano.charge == 'sovereignty']` **Edvar Solano:** "The foreign banks and embassies have more say here than they had four years ago. Which of the terms they put in front of you would you sign again?"
 
-> `[if: flag.rival.solano.charge == 'neglect']` **Edvar Solano:** "There are states where people live worse than four years ago. Name them, and say why."
+> `[if: flag.rival.solano.charge == 'neglect']` **Edvar Solano:** "There are states where people live worse than four years ago. Tell them where they were in your budgets."
+
+> `[if: flag.rival.solano.charge == 'tekoku' && !flag.solano_restraint]` **Edvar Solano:** "Whatever the notices say, Tekoku is slipping out of our jurisdiction and families there are no better off. What did our government do with these four years?"
+
+> `[if: flag.rival.solano.charge == 'tekoku' && flag.solano_restraint]` **Edvar Solano:** "My question is about the figures from one of our northern states. Families there are no better off today. What do you have to show them?"
 
 > `[if: flag.rival.solano.charge == 'order']` **Edvar Solano:** "You sent police to stand around my party's meetings. Tell the people who came why they needed watching."
 
@@ -110,19 +116,30 @@ The moderator has put a clock on the table between the lecterns. She asks each c
 1. **"Publish how long each approval takes."** `[show if: flag.candidate != 'cp']` `[flag: forum_publication_undertaking = true]`
    ↳ > **Lara Vento:** "Applicants should be able to see when a file arrived and when the office expects to decide it."
 2. **"Explain which offices have authority now."** `[flag: forum_authority = stated]`
-   ↳ > **Lara Vento:** "The state office can answer questions on the services it runs. A transfer of authority would need to be set out in the measure that authorizes it."
+   ↳ > **Lara Vento:** "For the services the state runs, ask at the state counter. If a law moves a service, the notice has to say which desk will take new applications and when. Until that date, keep using the current instructions."
 3. **"Enter the existing programme in the record."** `[flag: forum_unchanged = true]` `[flag: forum_answer = programme]`
+   ↳ > **Lara Vento:** "I came here with a programme the parties have seen. I'll put it on the broadcast record. On the works, my first obligation is to say which contracts are signed, what we've set aside for them and which towns they reach. You can hold the next budget against that list."
 4. **"Read the responsible offices from the Senate register."** `[show if: flag.mertens_petition_result == 'public_register']` `[flag: forum_authority = register]`
    ↳ > **Lara Vento:** "The district petition has a public reference. I'll read the entries for transport and clinic access. Anyone who was sent elsewhere can cite the office listed here."
 5. **"Correct the error in Lucas Belzens's charge."** `[show if: flag.candidate != 'cp' && flag.record.charge_wrong.lucas]` `[flag: forum_answer = correct_lucas]`
-   ↳ > **Lara Vento:** "The record says otherwise, and the record is public. I'll read the page."
+   ↳ `[if: flag.rival.lucas.charge == 'taxes' && flag.constitution.finance == 'retention']` > **Lara Vento:** "The retention clause changed what comes to the federal Treasury. Under the new rule the states keep more of the revenue they raise. That's the share you asked me about."
+   ↳ `[if: flag.rival.lucas.charge == 'taxes' && flag.constitution.finance != 'retention' && flag.tax_reformed == 2]` > **Lara Vento:** "The tax rates didn't all stay where they were. We cut the domestic rate. That is the rate on the new schedule."
+   ↳ `[if: flag.rival.lucas.charge == 'seats' && flag.constitution.representation == 'output']` > **Lara Vento:** "The Senate's seats are allocated by state output now. Ibicuí's delegation is counted under that rule, along with the others."
+   ↳ `[if: flag.rival.lucas.charge == 'seats' && flag.constitution.representation == 'population']` > **Lara Vento:** "The Senate's seats are allocated by state population now. Ibicuí's delegation is counted under that rule, along with the others."
+   ↳ `[if: flag.rival.lucas.charge == 'count']` > **Lara Vento:** "We discussed a vote for each state. The proposal never took effect. The election office still counts the individual ballots in the national total."
+   ↳ `[if: flag.rival.lucas.charge == 'arrears']` > **Lara Vento:** "The Treasury's accounts show no outstanding arrears now. That is the balance on overdue bills. The ordinary bills still have their own payment dates."
+   ↳ `[if: flag.rival.lucas.charge == 'growth']` > **Lara Vento:** "Total output is higher than it was when we took office. Use the national accounts for those two dates. A household's wages are a separate question."
+   ↳ `[if: flag.rival.lucas.charge == 'port_case']` > **Lara Vento:** "No public evidence has tied my office to the port contracts. Any charge against a senator is for the court to hear. My office has to answer for what it signed."
 6. **"Correct the error in Edvar Solano's charge."** `[show if: flag.record.charge_wrong.solano]` `[flag: forum_answer = correct_solano]`
-   ↳ > **Lara Vento:** "The record says otherwise, and the record is public. I'll read the page."
+   ↳ `[if: flag.rival.solano.charge == 'sovereignty']` > **Lara Vento:** "We signed agreements and answered for their terms here. Over the term the two powers, taken together, gained no greater hold over our decisions. If you want to ask about a particular agreement, name it and I'll answer for its terms."
+   ↳ `[if: flag.rival.solano.charge == 'neglect']` > **Lara Vento:** "The living conditions measure is at least where it was at the start of the term in every state still in the Republic. There are households doing worse. I'll answer for them without attributing that fall to a whole state."
+   ↳ `[if: flag.rival.solano.charge == 'tekoku' && !flag.solano_restraint]` > **Lara Vento:** "Tekoku is still within Kunasai's jurisdiction. Its living conditions measure is above where it stood four years ago. The registry and pension desks still owe people an answer when a file goes astray."
+   ↳ `[if: flag.rival.solano.charge == 'tekoku' && flag.solano_restraint]` > **Lara Vento:** "The returns from the state you mean show a rise in living conditions over the term. A family still waiting at the registry should be given a date and a desk to come back to."
 7. **"Concede the point and say what changes next term."** `[flag: forum_answer = concede]`
-   ↳ > **Lara Vento:** "That is a fair charge. Here is what I would do differently."
+   ↳ > **Lara Vento:** "People have had to come back to the same offices with the same papers. That's on my government. In the next term I'd give every counter a date for its reply and publish which department has to answer when it misses that date."
 8. **"Answer the Movement: its votes built what is in the record."** `[show if: flag.candidate == 'cp']` `[flag: forum_answer = programme]`
-   ↳ > **Lara Vento:** "The Movement's votes built what is in the record. I did not leave that behind. I am standing on it."
+   ↳ > **Lara Vento:** "The Movement voted the budgets my government brought here. The votes are on the register. So are the bills it opposed. I'll give the chamber's clerks the list of the services those budgets paid for, with the dates the money reached the districts. Its members can ask me about any of them."
 
-The moderator reads your answer back. When the red light goes out, the audience still waits for her to tell them they can stand.
+The moderator lifts her hand as the clock runs out. For a moment after the red light goes off, the audience is still watching her. Then someone at the back reaches for a coat.
 
 → END

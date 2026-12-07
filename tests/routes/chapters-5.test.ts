@@ -783,6 +783,16 @@ describe('The loading schedule (term-export-order)', () => {
     expect(refusal.state.flags.ore_offtake).toBe('concession');
   });
 
+  it('opening the survey road allows ordinary rail bookings but no ore contract or freight', () => {
+    const road = { project1_operating: 1, taua_award_scope: 'road' };
+    const alone = at(5, 2, { flags: road });
+    expect(alone.isAvailable(alone.scene('term-export-order')!)).toBe(false);
+    const game = at(6, 2, { flags: { ...road, project2_operating: 4, rail_equipment_loan_drawn: true } });
+    play(game, 'term-export-order', { prefer: [/sign the zharani order/i, /market price/i, /the ore goes by rail/i] });
+    expect(game.state.flags.rail_export_order).toBe('reserved');
+    for (const key of ['export_order', 'ore_offtake', 'ore_on_rail']) expect(game.state.flags[key]).toBeUndefined();
+  });
+
   it('a route with no plan signs nothing: the ore waits and Mognagna stays free to sell', () => {
     const game = at(6, 2, { flags: { project1_operating: 1, project2_operating: 3 }, done: ['p2-sadrah'] });
     play(game, 'term-export-order');

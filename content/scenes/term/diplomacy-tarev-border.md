@@ -17,29 +17,30 @@ background: president-office
 
 ## opening
 
-Tarev closed the river crossings at dawn, after a shooting at the Santa Fé landing. Four hundred Ibira traders are on the wrong bank with their boats.
+Tarev closed the river crossings at dawn after a shooting at the Santa Fé landing. Four hundred traders from Ibira are waiting on the far bank. Some have produce aboard that will miss the market even if the crossing opens that afternoon.
 
 > **Celeste Aroun:** "Chairman Morav's office says the closure is a police measure and will last as long as it is needed. They have not asked us for anything. That is the message."
 
-> `[if: flag.tarev_stance == 'pressure']` **Celeste Aroun:** "We pressed them on the river for a year. This is the bill for that."
+> `[if: flag.tarev_stance == 'pressure']` **Celeste Aroun:** "Morav's office has attached our earlier demands about the river. It treats this closure as its answer."
 
 ⚙️ The war's second beat: who is on the river since the morning after, by the answer given then.
 
-> `[if: flag.cartel_war == true && flag.cartel_war_response == 'army']` **Aldric Voss:** "Two battalions have been on the upper river since you gave the order. The Red Tree moved its boats to the far bank to get away from them. Tarev has closed the door on our war."
+> `[if: flag.cartel_war == true && flag.cartel_war_response == 'army']` **Aldric Voss:** "Two battalions are assigned to the upper river. Tarev still controls its landing. The traders need permission from its authorities to go home."
 
-> `[if: flag.cartel_war == true && flag.cartel_war_response != 'army']` **Renata Salgado:** "My prosecutors have warrants for nine men who crossed at Santa Fé last month. Tarev will not serve them. Closing the landing is its way of saying so."
+> `[if: flag.cartel_war == true && flag.cartel_war_response != 'army']` **Renata Salgado:** "Justice has warrants in the Santa Fé case. They run on our side of the river. Tarev's authorities would have to decide what their own courts can do."
 
-> **Aldric Voss:** "The traders are not the ones who shot. The landing belongs to the Blue Piranhas in everything but name, and Tarev knows which boats are whose."
+> **Aldric Voss:** "The landing sent a list of crews waiting with their cargo. The closure applies to every name on it."
 
-> **Renata Salgado:** "The governor of Ibira has four hundred families asking when the boats come home. She has asked me. I am asking you."
+> **Renata Salgado:** "Governor Gaciarez has asked where families can get a date for the boats to come home. The office in Santa Fé is taking their names. It has a list of boats and no date to give them."
 
 > **Celeste Aroun:** "Envoy Sadrah telephoned within the hour. Zharan offers its good offices. Tarev listens to Zharan."
 
 1. **"We hold our line. The crossings are theirs to reopen."** `[flag: tarev_outcome = held]` `[stability_rv -2 @ ibira]` `[approval_rv -2 @ ibira]` `[cartels capacity -2]` `[nf opinion +1]`
    ↳ > **Aldric Voss:** "Then it lasts some weeks. The posts will hold. The traders will remember who made them wait."
 2. **"Accept Zharan's good offices."** `[flag: tarev_outcome = zharan]` `[-1 IDEN]` `[zharan relation +1]` `[federation relation -1]` `[approval +1 @ ibira]`
-   ↳ > **Celeste Aroun:** "The crossings will open within the week. Sadrah will not send an invoice. He will remember that he did not."
+   ↳ > **Celeste Aroun:** "I'll ask Sadrah to take the crossing request to Morav. Gaciarez needs the reopening date in writing before the traders set out."
 3. **"Ask Arenza and Vassel for a joint statement on the river."** `[show if: flag.arenza_charter_in_force || flag.arenza_terms == 'signed']` `[flag: tarev_outcome = regional]` `[arenza relation +1]` `[aroun loyalty +1]`
-   ↳ > **Celeste Aroun:** "President Arguedas will sign by tomorrow. It is slower than Zharan, and Tarev will open the landings without being able to say who made it."
+   ↳ > `[if: flag.arenza_government == 'leiva']` **Celeste Aroun:** "I'll send President Leiva the proposed statement and ask Vassel for its assent. It asks Tarev for a crossing date the traders can use."
+   ↳ > `[if: flag.arenza_government != 'leiva']` **Celeste Aroun:** "I'll send President Arguedas the proposed statement and ask Vassel for its assent. It asks Tarev for a crossing date the traders can use."
 
 → END

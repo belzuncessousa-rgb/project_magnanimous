@@ -11,9 +11,11 @@ portraits: [marne]
 
 ## opening
 
-> **Tobias Marne:** "The operator matched the train's waybill to the buyer's receipt. The first shipment has arrived."
+Marne lays the railway's waybill beside a receipt signed by the buyer. The two carry the same consignment number.
 
-> `[if: flag.rail_export_order == 'reserved' && !flag.rail_export_port_clearance]` **Cooperative secretary:** "Our truck lost its morning slot. The afternoon run reaches our buyers after their market closes. We brought the missed delivery slips."
+> **Tobias Marne:** "Here is the first load the buyer signed for. The depot can use this copy to close its dispatch record."
+
+> `[if: flag.rail_export_order == 'reserved' && !flag.rail_export_port_clearance]` **Cooperative secretary:** "Our truck lost its morning slot. By the time the afternoon load reaches the market, the stalls have closed. These are the orders we brought back."
 
 > `[if: flag.rail_export_order == 'reserved' && !flag.rail_export_port_clearance]` **Tobias Marne:** "The buyer will release the morning slots if we reduce its order to one shared departure. We can also keep the signed schedule."
 

@@ -1,6 +1,6 @@
 ---
 id: term-mandate-justice-late
-title: "Renata Salgado — Final instructions"
+title: "Justice — Final instructions"
 kind: briefing
 location: capital
 required: false
@@ -12,7 +12,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ## opening
 
-> **Renata Salgado:** "Tell me what work you want the additional capacity to do. The terms will have to leave room for an independent decision."
+> **Renata Salgado:** "The new posts can take referrals, examine public contracts or bring the employers and workers to the table. The people signing for each piece of work need their own authority."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
@@ -27,11 +27,11 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 1. **"Strengthen judicial capacity"** `[show if: !flag.initiative.judicial && !flag.mandate.judicial]` `[flag: mandate.judicial = true]` `[flag: mandate_left.justice -= 1]` `→ more`
    ↳ > **Renata Salgado:** "I’ll give the regional offices people who can examine the referrals."
 2. **"Staff the anti-corruption department"** `[show if: !flag.initiative.anticorruption && !flag.mandate.anticorruption]` `[flag: mandate.anticorruption = true]` `[flag: mandate_left.justice -= 1]` `→ more`
-   ↳ > **Renata Salgado:** "I’ll set out the department’s reporting terms."
+   ↳ > **Renata Salgado:** "I'll set out who receives the referrals and where the department files its findings."
 3. **"Open compact negotiations"** `[show if: !flag.initiative.labor_compact && !flag.mandate.labor_compact]` `[flag: mandate.labor_compact = true]` `[flag: mandate_left.justice -= 1]` `→ more`
-   ↳ > **Renata Salgado:** "I’ll ask the workers and employers whether they will come."
+   ↳ > **Renata Salgado:** "I'll send the employers and the workers the same invitation. An agreement will need both signatures before it comes back here."
 4. **"Keep the current instructions."** `[show if: !(flag.mandate.judicial || flag.mandate.anticorruption || flag.mandate.labor_compact)]` `→ END`
-   ↳ > **Renata Salgado:** "I’ll leave the existing work on its schedule."
+   ↳ > **Renata Salgado:** "The regional offices will keep working through the referrals already registered."
 5. **"Leave the other instructions as they are."** `[show if: flag.mandate.judicial || flag.mandate.anticorruption || flag.mandate.labor_compact]` `→ END`
    ↳ > **Renata Salgado:** "I’ll begin with the instruction I have."
 
@@ -45,6 +45,6 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
 
-> **Renata Salgado:** "The total you signed leaves room for another instruction."
+> **Renata Salgado:** "There is still room in the total for a second assignment. I can put it under a separate instruction."
 
 → instructions

@@ -24,9 +24,9 @@ On the table there are five state schedules and the final list of names from the
 
 > `[if: flag.record_focus == 'services']` **Campaign aide:** "We've put the service record first, as you asked. The district offices can tell us which of the figures people will recognize from their own town."
 
-> `[if: flag.record_focus == 'works' && (flag.project1_operating || flag.project2_operating)]` **Campaign aide:** "Marne has given us the operating notices for the works speech. The sites that still need inspection are listed with the signed orders."
+> `[if: flag.record_focus == 'works' && (flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating)]` **Campaign aide:** "Marne has given us the operating notices for the works speech. The sites that still need inspection are listed with the signed orders."
 
-> `[if: flag.record_focus == 'works' && !flag.project1_operating && !flag.project2_operating]` **Campaign aide:** "Marne can give us the dates on the signed orders. The works speech can say where the crews are and what the sites still need before opening."
+> `[if: flag.record_focus == 'works' && !flag.project1_operating && !flag.project2_operating && !flag.project3_operating && !flag.project4_operating]` **Campaign aide:** "Marne can give us the dates on the signed orders. The works speech can say where the crews are and what the sites still need before opening."
 
 > `[if: flag.record_focus == 'reforms']` **Campaign aide:** "The first page gives the rules you changed and the dates they took effect. The staff put the proposals that stayed in the Senate on the briefing sheet."
 

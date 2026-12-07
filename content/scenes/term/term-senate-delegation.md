@@ -18,13 +18,13 @@ background: president-office
 
 ## opening
 
-They come at eleven, by appointment, and nobody sits until you do.
+They come at eleven. Mertens pulls a chair out for the clerk and waits for you to sit.
 
 > **Caio Mertens:** "Madam President. I said I would come back with other people if the numbers did not change. They did not change."
 
 > `[if: !flag.crisis_avros]` **Pelan Avros:** "The delegates in my districts have stopped putting your name on the leaflets. I'm not telling you what I think. I'm telling you what they print."
 
-> `[if: flag.crisis_avros]` **Livia Harvan:** "The Popular Movement's bench sent its clerk, not a senator. He has a letter with thirty-one signatures."
+> `[if: flag.crisis_avros]` **Livia Harvan:** "The Popular Movement's bench sent its clerk. He brought the letter the senators asked him to read."
 
 > **Caio Mertens:** "The coalition asks you to step aside before the campaign opens. The Senate would swear me in to finish the term, and the parties would choose their candidates freely. I am carrying this. I did not write it, and I don't want your office."
 
@@ -33,16 +33,18 @@ They come at eleven, by appointment, and nobody sits until you do.
 ## answer
 
 1. **"I will not resign. Tell them to bring a case if they have one."** `[flag: delegation_answer = refused]` `[flag: path_harden += 1]` `[nf capacity_rv +4]` `[cp capacity_rv +4]` `[pm opinion -1]` `→ stays`
-   ↳ > **Caio Mertens:** "I'll tell them in those words. They have no case. They have a calendar."
+   ↳ > **Caio Mertens:** "I'll tell them in those words. The letter asks you to resign. The clerk hasn't brought a motion or a case number."
 2. **"Give me a programme they can sign, and I'll sign it with them."** `[cost: 2 IPI, 6 FC]` `[flag: delegation_answer = programme]` `[opp opinion +2]` `[pm opinion +1]` `→ stays`
-   ↳ > **Caio Mertens:** "Three pages, their words, your signature. 6.0 for the districts that asked loudest. I can sell that."
+   ↳ > **Caio Mertens:** "Put the work for the districts on the first page and the 6.0 beside it. I'll take it to the benches to sign and give the clerks a copy for the next sitting."
 3. **"I'll sign the resignation."** `[flag: delegation_answer = resigned]` `[flag: term_ending = resigned]` `[flag: resignation_reason = delegation]` `[flag: ending_free_to_travel = true]` `[flag: ending_private_contact_available = true]` `→ resigned`
 
 ## stays
 
 The delegation leaves as it came. Mertens is the last out, and stops at the door.
 
-> **Caio Mertens:** "For what it's worth, I told them you would say that."
+> `[if: flag.delegation_answer == 'refused']` **Caio Mertens:** "I'll read your answer to them when the benches meet."
+
+> `[if: flag.delegation_answer == 'programme']` **Caio Mertens:** "I'll bring you their copy when it's signed. Keep this one for Treasury."
 
 → END
 

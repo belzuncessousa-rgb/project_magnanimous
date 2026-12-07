@@ -13,21 +13,23 @@ portraits: [kesht]
 
 ## opening
 
-`[if: flag.palace_incident_outcome == 'fatal']` `[flag: term_ending = fatal]` The afternoon schedule is still pinned to the board in the press room. A member of staff comes in through the side door and hands the spokesperson a sheet of paper.
+`[if: flag.palace_incident_outcome == 'fatal']` `[flag: term_ending = fatal]` The afternoon schedule is still on the board in the press room. The spokesperson waits while a staff member finishes a call to the family. A clerk leaves room beside the microphone for the succession notice to follow.
 
-`[if: flag.palace_incident_outcome != 'fatal']` The official brings a new report. The first one is still in your desk.
+`[if: flag.palace_incident_outcome != 'fatal']` The official brings a new report. The first is still in your desk. On the new schedule someone has written *please call back* beside a visitor's name.
 
 > `[if: flag.palace_incident_outcome == 'guard']` **Official:** "The review puts the Guard's intervention on the record. The rest of the inquiry is still open."
 
-> `[if: flag.palace_incident_outcome == 'guard' && flag.jaguars_restored]` **Official:** "The captain asks me to say that the men at the door were among those you called back in the autumn."
+> `[if: flag.palace_incident_outcome == 'guard' && flag.jaguars_restored]` **Official:** "The Guard office has added the date its service resumed to the staffing record. That's the date the review can cite."
 
-> `[if: flag.palace_incident_outcome == 'safeguard']` **Official:** "The offices have confirmed the warning they acted on. The review can publish that much."
+> `[if: flag.palace_incident_outcome == 'safeguard']` **Official:** "The review has enough to confirm that you are safe. The inquiry is still open. The diary office wants to know what it can tell the people whose meetings were cancelled."
 
-> `[if: flag.palace_incident_outcome == 'safeguard' && flag.protection_reinforced]` **Official:** "The officers added to the detail after the first report were the ones who acted on it."
+> `[if: flag.palace_incident_outcome == 'safeguard' && flag.protection_reinforced]` **Official:** "The approval you gave after the first report is in the file. We've sent a separate confirmation to the staff."
 
-> `[if: flag.palace_incident_outcome != 'fatal' && (flag.initiative.foreign_shielding || flag.initiative.domestic_monitoring)]` **Darian Kesht:** "One line for you alone. The money behind the man at the door passed through a fuel depot on the upper Ibira. I can't prove whose depot it is. I know whose river it is."
+> `[if: flag.palace_incident_outcome != 'fatal' && (flag.initiative.foreign_shielding || flag.initiative.domestic_monitoring)]` **Darian Kesht:** "The inquiry is checking a possible link to the river cases. Justice has the reference. Keep it out of the release until someone there can answer for it."
 
 1. **"Release the report's confirmed findings."** `[show if: !flag.term_ending]` `[flag: palace_account = public]`
+   ↳ The press office takes the confirmed findings. The contact list goes back to the clerks who are rescheduling the visits.
 2. **"Keep the report with the first one."** `[show if: !flag.term_ending]` `[flag: palace_account = private]`
+   ↳ The official files the two accounts together. The diary office releases only the new appointments and the number visitors can call.
 
 → END

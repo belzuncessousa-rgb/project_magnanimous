@@ -109,13 +109,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'solano']` Ibira went to Edvar Solano.
 
-`[if: flag.project1_operating || flag.project2_operating]` Planning has filed the notices for the parts of the works people are already using.
+`[if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` Planning has filed the notices for the parts of the works people are already using.
 
-`[if: !flag.project1_operating && !flag.project2_operating]` Planning has filed its work in progress with the dates the offices last confirmed.
+`[if: !flag.project1_operating && !flag.project2_operating && !flag.project3_operating && !flag.project4_operating]` Planning has filed its work in progress with the dates the offices last confirmed.
 
 `[if: flag.legacy.handover == 'owed' && !flag.legacy.reserve]` The works' outstanding payments are attached to the handover. The next Treasury inherits the bill.
 
-`[if: flag.legacy.handover == 'owed' && flag.legacy.reserve]` The works' outstanding payments are attached to the handover, and so is the reserve that covers them. The next Treasury does not inherit the bill.
+`[if: flag.legacy.handover == 'owed' && flag.legacy.reserve]` The handover lists the outstanding payments beside the reserve. The next Treasury can see how much falls due before the first receipts come in.
 
 `[if: flag.legacy.handover == 'unbuilt']` Planning's handover is one page: the works that were appraised and not built, and Tobias Marne's note on which reason he would not accept again.
 
@@ -127,9 +127,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.interview_record == 'requests']` Asked who holds the files still waiting, you answered with the handover list. The next office starts from each request and the office that has it.
 
-`[if: flag.interview_record == 'delivery']` Asked the same question, you gave the operating notice. The addresses the first phase covers are public, and the places still waiting are on their own page.
+`[if: flag.interview_record == 'delivery']` In the last interview you told a listener where to find the operating notice. It names the office in charge of the first phase.
 
-`[if: flag.interview_record == 'dates']` Asked the same question, you stayed with the announced dates. The interviewer's second question went unanswered on air.
+`[if: flag.interview_record == 'dates']` On the recording of your last interview you can hear the rustle of paper as the interviewer puts her second question away. You gave her the dates already announced.
 
 `[if: flag.project1_access_reply == 'docket']` The first project's uncovered requests have a docket reference. The next office still owes an estimate.
 
@@ -147,7 +147,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.sanitation_remaining_published && flag.sanitation_first_service == 'lower_blocks']` Planning has published Tamarin's upper lane as still waiting for an order, with the office holding its estimate.
 
-> `[if: flag.midpoint_letters == 'forwarded']` **Amanda Troes:** "The district put its return address on the replies this time. People can write back without going through the palace."
+> `[if: flag.midpoint_letters == 'forwarded']` **Handover clerk:** "The district put its return address on the replies this time. People can write back without going through the palace."
 
 > `[if: flag.mertens_petition_result == 'public_register']` **Caio Mertens:** "The clerk gave the district petition a permanent reference. Anyone can look up which office promised to answer."
 
@@ -165,17 +165,17 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.pec_passed && flag.constitution.representation == 'equal' && !flag.pec_electoral_effective]` **Livia Harvan:** "The package confirmed twenty seats for each state. Senator Lessa's motion is still in the clerk's drawer."
 
-> `[if: flag.vote.term_lessa == 'passed' && flag.constitution.representation == 'output']` **Amanda Troes:** "Lessa's amendment carried at its first sitting. The schedule by state output is in the handover."
+> `[if: flag.vote.term_lessa == 'passed' && flag.constitution.representation == 'output']` **Handover clerk:** "Lessa's amendment carried at its first sitting. The schedule by state output is in the handover."
 
 > `[if: flag.pec_electoral_effective]` **Livia Harvan:** "The presidential count is one vote for each state. The commission has reprinted its forms."
 
-> `[if: flag.constitution.authority == 'state']` **Livia Harvan:** "The states administer the eligible services. Each handover has its own file."
+> `[if: flag.constitution.authority == 'state']` **Livia Harvan:** "The states can take over the services named in the clause. The handover file says which offices have actually taken them."
 
-> `[if: flag.constitution.authority == 'shared']` **Livia Harvan:** "Eligible services are shared between the states and the federal offices. Each route has two signatures."
+> `[if: flag.constitution.authority == 'shared']` **Livia Harvan:** "The shared-service clause gives both offices a part in the handover. Where they have signed for a route, the file says who provides the drivers and who takes the requests."
 
 > `[if: flag.constitution.finance == 'retention']` **Livia Harvan:** "The states keep the larger share of what they raise. The federal estimate starts from what is left."
 
-> `[if: flag.constitution.finance == 'equalization']` **Livia Harvan:** "The equalization payments are protected in the text. They are the first line of the next budget."
+> `[if: flag.constitution.finance == 'equalization']` **Livia Harvan:** "The text protects the equalization payments. The next Treasury will have to account for them in its estimates."
 
 > `[if: flag.constitution.veto == 'line_item']` **Livia Harvan:** "The next president can return one line of a bill and sign the rest."
 
@@ -191,51 +191,51 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.constitution.immunity == 'both']` **Livia Harvan:** "Senators and the President are both protected from investigation while they hold office."
 
-> `[if: flag.constitution.service == 'merit']` **Livia Harvan:** "Senior offices are filled by competitive selection. The first lists are published."
+> `[if: flag.constitution.service == 'merit']` **Livia Harvan:** "The rule calls for competitive selection for the senior posts it covers. The appointment files say which vacancies still have to be advertised."
 
-> `[if: flag.pec_second_lapsed]` **Amanda Troes:** "The constitutional sitting closed without a text. The file goes to the next office with the sponsors' signatures."
+> `[if: flag.pec_second_lapsed]` **Handover clerk:** "The constitutional sitting closed without a text. The file goes to the next office with the sponsors' signatures."
 
 > `[if: flag.vote.civic_submissions == 'passed' && !flag.civic_right_in_force]` **Livia Harvan:** "The Senate approved the submissions bill. The clerk still needs a commencement notice before councils use it."
 
-> `[if: flag.reform_second_vote && !flag.lessa_second_sitting_closed]` **Amanda Troes:** "The sponsors still have our promise of a sitting. Their motion has no recorded vote."
+> `[if: flag.reform_second_vote && !flag.lessa_second_sitting_closed]` **Handover clerk:** "The sponsors still have our promise of a sitting. Their motion has no recorded vote."
 
-> `[if: flag.lessa_second_sitting_closed == 'withdrawn']` **Amanda Troes:** "The sponsors filed our withdrawal alongside the order paper."
+> `[if: flag.lessa_second_sitting_closed == 'withdrawn']` **Handover clerk:** "The sponsors filed our withdrawal alongside the order paper."
 
-> `[if: flag.vote.term_lessa_return == 'failed']` **Amanda Troes:** "The second division list went to the sponsors. The existing seat schedule stayed in force."
+> `[if: flag.vote.term_lessa_return == 'failed']` **Handover clerk:** "The second division list went to the sponsors. The existing seat schedule stayed in force."
 
-> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'output']` **Amanda Troes:** "The clerk registered the schedule by state output after the second vote. The handover has the new seat list."
+> `[if: flag.vote.term_lessa_return == 'passed' && flag.constitution.representation == 'output']` **Handover clerk:** "The clerk registered the schedule by state output after the second vote. The handover has the new seat list."
 
-> `[if: flag.equalization_schedule_shared]` **Amanda Troes:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
+> `[if: flag.equalization_schedule_shared]` **Handover clerk:** "The districts have the dates Treasury gave them for the protected payments. I put the next checks and the contact for missing receipts in the handover."
 
-> `[if: flag.labor_compact]` **Amanda Troes:** "The inspectorate has the registered pay agreement and the names of the contractors it covers."
+> `[if: flag.labor_compact]` **Handover clerk:** "The inspectorate has the registered pay agreement and the names of the contractors it covers."
 
-> `[if: flag.communion_service_operating == 'two_kitchens']` **Amanda Troes:** "The municipality has the first meal registers from both kitchens. The other sites remain on the equipment list."
+> `[if: flag.communion_service_operating == 'two_kitchens']` **Handover clerk:** "Both kitchens sent their first meal registers to the municipality. The other sites still need equipment."
 
-> `[if: flag.communion_service_operating == 'market_kitchen']` **Amanda Troes:** "The Communion filed the first market-kitchen register. The second kitchen stayed with the municipality."
+> `[if: flag.communion_service_operating == 'market_kitchen']` **Handover clerk:** "The Communion filed the first market-kitchen register. The second kitchen stayed with the municipality."
 
-> `[if: flag.communion_service_decision == 3]` **Amanda Troes:** "The revised Communion schedule is still in the file. The municipal kitchens have their existing instructions."
+> `[if: flag.communion_service_decision == 3]` **Handover clerk:** "The revised Communion schedule is still in the file. The municipal kitchens have their existing instructions."
 
-> `[if: flag.centre_audit_reply_ready && flag.centre_audit_referral == 'referred']` **Amanda Troes:** "The municipal auditor issued a recovery notice for the duplicate payment. The next office still needs the supplier's reply and the Treasury receipt."
+> `[if: flag.centre_audit_reply_ready && flag.centre_audit_referral == 'referred']` **Handover clerk:** "The auditor issued the recovery notice for the duplicate payment. The supplier owes a reply. Treasury has yet to record the money coming back."
 
-> `[if: flag.centre_audit_reply_ready && flag.centre_audit_referral == 'evidence_requested']` **Amanda Troes:** "The audit office has a copy of the dispatch sheet. The request for the original is still open."
+> `[if: flag.centre_audit_reply_ready && flag.centre_audit_referral == 'evidence_requested']` **Handover clerk:** "The audit office has a copy of the dispatch sheet. The request for the original is still open."
 
-> `[if: flag.initiative.labor_compact && !flag.labor_compact]` **Amanda Troes:** "Justice has the contractor and union papers. The existing payroll rules still apply."
+> `[if: flag.initiative.labor_compact && !flag.labor_compact]` **Handover clerk:** "Justice has the contractor and union papers. The existing payroll rules still apply."
 
-> `[if: flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."
+> `[if: flag.tekoku_federal_settlement_effective]` **Handover clerk:** "Tekoku is taking new registry applications. Existing pensions are still on the federal schedule."
 
-> `[if: flag.tekoku_heritage_delivered == 'museum' && !flag.tekoku_external_jurisdiction]` **Amanda Troes:** "The library has the school-loan register and the librarian's dates for the funded period."
+> `[if: flag.tekoku_heritage_delivered == 'museum' && !flag.tekoku_external_jurisdiction]` **Handover clerk:** "The library has the school-loan register and the librarian's dates for the funded period."
 
-> `[if: flag.tekoku_heritage_report == 'next_edition' && !flag.tekoku_external_jurisdiction]` **Amanda Troes:** "The festival closed its first edition. A second still needs a budget decision."
+> `[if: flag.tekoku_heritage_report == 'next_edition' && !flag.tekoku_external_jurisdiction]` **Handover clerk:** "The festival closed its first edition. A second still needs a budget decision."
 
-> `[if: flag.tekoku_external_jurisdiction == 'independent']` **Amanda Troes:** "Tekoku's own registry is open. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
+> `[if: flag.tekoku_external_jurisdiction == 'independent']` **Handover clerk:** "Tekoku's own registry is open. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
 
-> `[if: flag.tekoku_external_jurisdiction == 'union']` **Amanda Troes:** "Mondrath has taken over the Tekoku passenger desks. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
+> `[if: flag.tekoku_external_jurisdiction == 'union']` **Handover clerk:** "Mondrath has taken over the Tekoku passenger desks. Treasury has removed the state from the domestic receipts and kept the pension obligations in the transfer file."
 
-> `[if: flag.tekoku_assembly_return == 'contested']` **Amanda Troes:** "The desks are still giving different instructions. The port clerk sent us the hours and the papers each desk has been taking."
+> `[if: flag.tekoku_assembly_return == 'contested']` **Handover clerk:** "The desks are still giving different instructions. The port clerk sent us the hours and the papers each desk has been taking."
 
-> `[if: flag.tekoku_joint_board_suspended && !flag.tekoku_external_jurisdiction && flag.tekoku_assembly_return != 'contested']` **Amanda Troes:** "Tekoku's seats on the joint appointments board are still vacant. The port sent us the shifts it can cover with the staff it has."
+> `[if: flag.tekoku_joint_board_suspended && !flag.tekoku_external_jurisdiction && flag.tekoku_assembly_return != 'contested']` **Handover clerk:** "Tekoku's seats on the joint appointments board are still vacant. The port sent us the shifts it can cover with the staff it has."
 
-> `[if: (flag.tekoku_assembly_return == 'federal' || flag.tekoku_assembly_return == 'independent' || flag.tekoku_assembly_return == 'union') && !flag.tekoku_external_jurisdiction && !flag.tekoku_federal_settlement_effective]` **Amanda Troes:** "The assembly's text is in the handover. The federal offices are still working under the current instructions."
+> `[if: (flag.tekoku_assembly_return == 'federal' || flag.tekoku_assembly_return == 'independent' || flag.tekoku_assembly_return == 'union') && !flag.tekoku_external_jurisdiction && !flag.tekoku_federal_settlement_effective]` **Handover clerk:** "The assembly's text is in the handover. The federal offices are still working under the current instructions."
 
 > `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The Fund moved one principal instalment to the first payment after the handover. The new balance and the confirmed date are on Treasury's first page."
 
@@ -247,21 +247,21 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.fiscal_reimbursement == 'paid']` **Alexander Fontes:** "The districts receipted the depot reimbursements. The balance is cleared."
 
-> `[if: flag.fiscal_relief_delivered == 'food_and_seed' && !flag.fiscal_relief_seed_planted]` **Amanda Troes:** "Two districts sent receipts for baskets and seed. The next team has the dates for the planting reports."
+> `[if: flag.fiscal_relief_delivered == 'food_and_seed' && !flag.fiscal_relief_seed_planted]` **Handover clerk:** "Two districts sent receipts for baskets and seed. The next team has the dates for the planting reports."
 
-> `[if: flag.fiscal_relief_seed_planted]` **Amanda Troes:** "The cooperative filed the planted acreage for the districts that received seed. The harvest figures are still due."
+> `[if: flag.fiscal_relief_seed_planted]` **Handover clerk:** "The cooperative filed the planted acreage for the districts that received seed. The harvest figures are still due."
 
-> `[if: flag.fiscal_relief_delivered == 'food']` **Amanda Troes:** "Two districts signed for the additional baskets. The cooperative seed requests are still on file."
+> `[if: flag.fiscal_relief_delivered == 'food']` **Handover clerk:** "Two districts signed for the additional baskets. The cooperative seed requests are still on file."
 
-> `[if: flag.mognagna_arrival_result == 'confirmed']` **Amanda Troes:** "The receiving office confirmed one household arrived, collected its room key, and enrolled its child. The other applications stayed with the district."
+> `[if: flag.mognagna_arrival_result == 'confirmed']` **Handover clerk:** "The receiving office confirmed one household arrived, collected its room key, and enrolled its child. The other applications stayed with the district."
 
-> `[if: flag.mognagna_arrivals == 'waiting' || flag.mognagna_arrival_result == 'awaiting_authority']` **Amanda Troes:** "The receiving office still owes a confirmation. The households remain on their current relief lists."
+> `[if: flag.mognagna_arrivals == 'waiting' || flag.mognagna_arrival_result == 'awaiting_authority']` **Handover clerk:** "The receiving office still owes a confirmation. The households remain on their current relief lists."
 
-> `[if: flag.mognagna_repair_result == 'operating']` **Amanda Troes:** "The engineer certified both repaired water points. The dispatch office keeps the trucks on the schedule for settlements beyond them."
+> `[if: flag.mognagna_repair_result == 'operating']` **Handover clerk:** "The engineer certified both repaired water points. The dispatch office keeps the trucks on the schedule for settlements beyond them."
 
-> `[if: flag.fiscal_relief_order == 'held']` **Amanda Troes:** "The districts' additional relief request is still in the papers. The depot has its current schedule."
+> `[if: flag.fiscal_relief_order == 'held']` **Handover clerk:** "The districts' additional relief request is still in the papers. The depot has its current schedule."
 
-> `[if: flag.fiscal_relief_contact]` **Amanda Troes:** "The districts have the contact you gave the cooperative. The office can match the outstanding requests to the existing receipts."
+> `[if: flag.fiscal_relief_contact]` **Handover clerk:** "The districts have the contact you gave the cooperative. The office can match the outstanding requests to the existing receipts."
 
 > `[if: flag.fiscal_reimbursement == 'ordered']` **Alexander Fontes:** "Treasury has set the money aside for the next payment run. The districts are still waiting for the depot reimbursement."
 
@@ -277,53 +277,53 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.vassel_accession_due && !flag.vassel_member]` **Celeste Aroun:** "The council has both members' consents. Vassel's accession still waits for its instrument."
 
-> `[if: flag.mognagna_title_resolution == 'heard']` **Amanda Troes:** "The crossing boundary was corrected. The registry has sent out the review dates. The proposed sale still has its own file."
+> `[if: flag.mognagna_title_resolution == 'heard']` **Handover clerk:** "The crossing boundary was corrected. The registry has sent out the review dates. The proposed sale still has its own file."
 
-> `[if: flag.mognagna_title_resolution == 'registered']` **Amanda Troes:** "The voluntary sale is on the register. The other two files have their old reference numbers."
+> `[if: flag.mognagna_title_resolution == 'registered']` **Handover clerk:** "The voluntary sale is on the register. The other two files have their old reference numbers."
 
-> `[if: flag.mognagna_title_resolution == 'held' || (flag.mognagna_title && !flag.mognagna_title_resolution)]` **Amanda Troes:** "The three land applications are in the district register. The current map still applies."
+> `[if: flag.mognagna_title_resolution == 'held' || (flag.mognagna_title && !flag.mognagna_title_resolution)]` **Handover clerk:** "The three land applications are in the district register. The current map still applies."
 
-> `[if: done.region-mognagna-route && !flag.mognagna_title]` **Amanda Troes:** "The boundary correction that came up at the water meeting still has its filing number. The district is working from the old map."
+> `[if: done.region-mognagna-route && !flag.mognagna_title]` **Handover clerk:** "The boundary correction that came up at the water meeting still has its filing number. The district is working from the old map."
 
-> `[if: flag.mognagna_title_report == 'review']` **Amanda Troes:** "Justice still owes the estimate for the next docket. I've left the request on the next team's list."
+> `[if: flag.mognagna_title_report == 'review']` **Handover clerk:** "Justice still owes the estimate for the next docket. I've left the request on the next team's list."
 
-> `[if: flag.mognagna_title_water == 'served']` **Amanda Troes:** "The water office logged the first collection under the confirmed address."
+> `[if: flag.mognagna_title_water == 'served']` **Handover clerk:** "The water office logged the first collection under the confirmed address."
 
-> `[if: flag.mognagna_title_water == 'referred' || flag.mognagna_title_water == 'waiting']` **Amanda Troes:** "The district received the parcel confirmation. The household is still waiting for its first collection date."
+> `[if: flag.mognagna_title_water == 'referred' || flag.mognagna_title_water == 'waiting']` **Handover clerk:** "The district received the parcel confirmation. The household is still waiting for its first collection date."
 
 > `[if: flag.celia_priority_decision == 3]` **Renata Salgado:** "The review found that an instruction from our office went straight to the appointments desk. The hospital now sends those calls to its clinical lead and keeps a record of what was requested."
 
-> `[if: flag.archive_military_registers_open]` **Amanda Troes:** "The registrar has the reading-room schedule for the two public registers. The acting Defense Minister has Voss's handover papers. Family replies still go through the registry."
+> `[if: flag.archive_military_registers_open]` **Handover clerk:** "The registrar has the reading-room schedule for the two public registers. The acting Defense Minister has Voss's handover papers. Family replies still go through the registry."
 
-> `[if: flag.marco_route_result == 'later_bus']` **Amanda Troes:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."
+> `[if: flag.marco_route_result == 'later_bus']` **Handover clerk:** "The district has the late bus's last service date. Marco asked for the contact who can renew it. I put that person's number in the file and sent him a copy."
 
-> `[if: flag.livia_handoff_release == 'president' && flag.public_record == 'handover']` **Amanda Troes:** "The signed replies are in the file. The incoming office still has to give the release its approval."
+> `[if: flag.livia_handoff_release == 'president' && flag.public_record == 'handover']` **Handover clerk:** "The signed replies are in the file. The incoming office still has to give the release its approval."
 
-> `[if: flag.livia_opp_agenda == 'replies']` **Caio Mertens:** "The Senate clerk has the OPP's question on the ministries' reply dates. The party will put it from its own bench."
+> `[if: flag.livia_opp_agenda == 'replies']` **Caio Mertens:** "The clerk has the OPP's question on the Senate agenda. It asks which ministries have answered by the dates in the published replies."
 
-> `[if: flag.livia_opp_agenda == 'estimates']` **Caio Mertens:** "Livia left the Treasury question for the estimates hearing. It's in the party's submission."
+> `[if: flag.livia_opp_agenda == 'estimates']` **Caio Mertens:** "The OPP's estimates submission asks the next Treasury which outstanding commitments it intends to fund. Livia left that question for the hearing."
 
 ⚙️ One line for every arc of the term (draft 1, 8.3; endings dossier review, section 5), each with a default so that no arc is silent when its flags were never written: a term cut short, a meeting skipped, a branch not taken. Plain record, no judgement, no figures; narration, so it reads the same whoever is still on the staff. The values are the ones the earlier chapters write; the words for the whole term (`record.*`) are computed by the engine whenever the term ends (src/game/record.ts). Order: security, the files, the benches, Tekoku and the Front, faith, labour and the port, the works, the economy, the debt, abroad, schools and the hub, the Ledger, the campaign, then the people: her family, Marco, Amanda, the rivals, and the course she kept. Safe for every `term_ending`, including the coup and the two resignations (their openings are written with their own scenes).
 
-`[if: flag.record.cartels == 'both']` The Red Tree and the Piranhas are in front of judges. The river posts have asked for fewer men next year.
+`[if: flag.record.cartels == 'both']` The Red Tree and the Piranhas are in front of judges. The case files have court dates now.
 
-`[if: flag.record.cartels == 'one']` One of the two organisations is finished. The other is still at work.
+`[if: flag.record.cartels == 'one']` There is one fewer organisation collecting its own charges. The district offices still send reports about the one that remains.
 
 `[if: flag.record.cartels == 'dominance']` Ibira is quiet. The order on its river is kept by people nobody elected, and the next president inherits their arrangement or the task of ending it.
 
-`[if: flag.record.cartels == 'won']` The war on the river is over, and the state won it. The boats run every day. The names of the dead from the landing posts are on a wall in Porto Jari, and Kesht's two folders go to the next office thinner than they were.
+`[if: flag.record.cartels == 'won']` The war on the river is over, and the state won it. The boats run every day. The names of the dead from the landing posts are on a wall in Porto Jari, and the river office has filed the notices for the crossings that reopened.
 
-`[if: flag.record.cartels == 'war']` The river is still fought over. Kesht's two folders go to the next office with a list of the dead clipped to the front.
+`[if: flag.record.cartels == 'war']` The river is still fought over. A list of the dead is clipped to the reports for the next office.
 
 `[if: flag.record.cartels == 'accommodated']` The arrangement on the river holds. It is written nowhere. The next president will have to be told of it.
 
-`[if: flag.record.cartels == 'active' || !flag.record.cartels]` The Red Tree and the Piranhas are where they were four years ago. Kesht's two folders go to the next office.
+`[if: flag.record.cartels == 'active' || !flag.record.cartels]` The Red Tree and the Piranhas are where they were when you took office. Their files are both in the handover.
 
 `[if: flag.files_outcome == 'opened']` The registers of the old regime are open on Thursdays. The reading room has a waiting list.
 
-`[if: flag.files_outcome == 'compact']` The army gave the families the burial rows at Sugar Bay. The officers' names stayed sealed. Both sides have kept it so far.
+`[if: flag.files_outcome == 'compact']` Families can collect the recorded fates and burial places. At Sugar Bay the clerk has the row and plot numbers. The officers' names stayed sealed.
 
-`[if: flag.files_outcome == 'curated']` One box of the files was published. The Families keep a list of what was not in it.
+`[if: flag.files_outcome == 'curated']` The ministry released a selection of the records. Some of the pages have black lines through them. The Families keep a list of what they still need to see.
 
 `[if: flag.files_outcome == 'sealed']` The files were sealed. The Families still stand outside the palace gate on Thursdays.
 
@@ -345,25 +345,25 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: !flag.pec_passed && flag.constitution.representation != 'output' && !flag.pec_second_lapsed]` The constitution is the one you swore to: twenty seats for each state, and one count for the presidency.
 
-`[if: flag.tekoku_external_jurisdiction]` Tekoku has left the federation. The federal offices there are closed.
+`[if: flag.tekoku_external_jurisdiction]` Tekoku has left the federation. New applications go to the offices named in the transfer notice. Kunasai still pays the pensions it already awarded.
 
-`[if: !flag.tekoku_external_jurisdiction && flag.constitution.finance == 'retention']` Tekoku keeps more of what it earns. Talk of leaving has quietened.
+`[if: !flag.tekoku_external_jurisdiction && flag.constitution.finance == 'retention']` Tekoku keeps more of what it raises. The change is in the revenue schedule. The authority for each service is in the separate notice.
 
 `[if: !flag.tekoku_external_jurisdiction && flag.constitution.finance != 'retention']` Tekoku is a state of the Republic and still says that what it earns should stay there. The question goes to the next office unanswered.
 
 `[if: flag.nf_pact]` The National Front's benches kept the paper they signed with you. Edvar Solano never put his name to it.
 
-`[if: flag.solano_restraint]` The Front's harder speakers stayed away from Tekoku in the last month.
+`[if: flag.solano_restraint]` The Front took its speakers from the capital off the bill in Atiaiaba.
 
 ⚙️ Which Front the term leaves behind (nationalism review round 2, B57): `nf_line` = powers / south, derived at 8.1 from `nf_course`. Unset before chapter 8: no line.
 
-`[if: flag.nf_line == 'powers']` It is a Front that talks about the powers: the embassies, the banks and the Fund.
+`[if: flag.nf_line == 'powers']` The National Front takes its case against the foreign banks and the Fund from one state meeting to the next.
 
-`[if: flag.nf_line == 'south']` It is a Front that talks about the South, and what the North pays for it.
+`[if: flag.nf_line == 'south']` Daur got what he wanted from the delegates, a Front that talks about the South and what the North pays for it.
 
 ⚙️ The churches (review round 2: author's decision D4; religion review, changes 2 and 3; B24, B66, B67, B68, B69). The arc is the old institution losing ground (the Communion) against the growing, more fervent one (the Tabernacle and its party). "The Front" alone is the National Front; this party is "Faith and Family". Added: one line each for the Communion's payoff, the donations register, the day of prayer, the tour with Elom Durres, the voluntary hour and a vigil that was cleared or met; the default line is silent whenever any church received something.
 
-`[if: flag.holy_visit == 'state']` There is a photograph of you receiving the Holy Father at the aircraft steps. The Faith and Family Front has not forgotten it.
+`[if: flag.holy_visit == 'state']` The invitation to the Holy Father went out in the name of the Republic. Faith and Family's leaders still refer to the date it was issued.
 
 `[if: flag.fff_endorses == 'solano']` Faith and Family's pastors read Solano's name from their pulpits.
 
@@ -431,13 +431,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.crisis_nf_mobilization && flag.nf_rally_response != 'answered' && flag.nf_rally_response != 'policed']` The National Front filled the square in Atiaiaba once, and the government let the day pass.
 
-`[if: flag.strait_crisis_resolved]` The ships in the Strait were turned back by a neighbour's telephone call, and nobody fired.
+`[if: flag.strait_crisis_resolved]` The port of Katanaí has the instructions from the settlement of the Strait dispute.
 
 `[if: flag.port_settlement == 'compact' || flag.port_settlement == 'strike_deal']` The port works under an agreement both sides signed.
 
-`[if: flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral' || flag.port_settlement == 'wage_floor']` The port's wages follow an agreed rule. It expires with the term unless it is renewed.
+`[if: flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral' || flag.port_settlement == 'wage_floor']` The port payroll office has posted the agreed rates and the date of the next review.
 
-`[if: flag.port_settlement == 'plain']` The port's concession was extended as it stood. The dockers' grievance is unanswered.
+`[if: flag.port_settlement == 'plain']` The port kept the existing agreement. The dockers' grievance went into the handover with it.
 
 `[if: flag.port_settlement == 'lapsed' || flag.port_settlement == 'held_out' || flag.strike_unresolved]` The port's dispute was never settled. It is the first file on the next Labour desk.
 
@@ -455,29 +455,29 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.occupation == 'left' || (flag.coronel_pact && !flag.occupation)]` Forty families are still camped on a corner of an estate in Mognagna. The Governor has the file.
 
-`[if: flag.water_keys == 'municipal']` In Mognagna the cisterns are opened each morning by well-keepers the municipalities trained.
+`[if: flag.water_keys == 'municipal']` The cistern plan assigns keys to the municipalities' well-keepers. The water office's notices give the sites people can use.
 
-`[if: flag.water_keys == 'state']` In Mognagna the state utility holds the keys to the cisterns.
+`[if: flag.water_keys == 'state']` The cistern plan assigns the keys to the state utility. Its dispatch office answers for the opening dates.
 
-`[if: flag.water_keys == 'estates']` In Mognagna the keys to the cisterns hang in the estates' houses.
+`[if: flag.water_keys == 'estates']` Under the signed plan the keys to the cisterns hang in the estates' houses. The district list gives the address for each site as it opens.
 
-`[if: flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating']` The mine in Ibira is working, and the yard beside it hires from the river towns.
+`[if: flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating']` At Tauá the site notice marks which part of the signed work is in use. The access papers still carry the boundaries for each landing.
 
 `[if: flag.project1_operating == 2 || flag.project2_operating == 2 || flag.project.2 == 'operating']` The hub in Atiaiaba has students in it.
 
 `[if: flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating']` Water reaches villages in Mognagna that used to wait for a truck.
 
-`[if: flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating']` Trains run from Tapira to the port on a published timetable.
+`[if: flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating']` Trains run from Tapira on the section listed in the freight notice. The yard has booking hours for the growers.
 
-`[if: flag.project1_operating == 5 || flag.project2_operating == 5 || flag.project.5 == 'operating']` The boats on the Ibira river keep a timetable.
+`[if: flag.project1_operating == 5 || flag.project2_operating == 5 || flag.project.5 == 'operating']` The Ibira river office publishes the stops the boats can use. The landings still waiting have their own list.
 
 `[if: flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project.6 == 'operating']` The first streets of Vila Tamarin are connected to the sewer.
 
-`[if: flag.record.economy_direction == 'state']` More of the economy is in public hands than four years ago, and those who have most pay more of the bill.
+`[if: flag.record.economy_direction == 'state']` Public ownership and the tax decisions are filed separately. The public-service estimates start from the shares the government kept or took on.
 
-`[if: flag.record.economy_direction == 'market']` More of the economy is in private hands than four years ago, and the state takes a smaller share of it.
+`[if: flag.record.economy_direction == 'market']` The outgoing Treasury puts the private operators' contracts beside the tax schedules. The next budget has to account for both.
 
-`[if: flag.record.economy_direction == 'mixed']` The economy was neither sold nor taken over.
+`[if: flag.record.economy_direction == 'mixed']` Some of the contracts leave the public offices in charge. On the others the estimates say what the private operators are meant to pay.
 
 `[if: flag.record.economy_direction == 'none' || !flag.record.economy_direction]` Who owns what, and who is taxed, is as you found it.
 
@@ -487,9 +487,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.economy_outcome == 'contraction']` The country produces less than it did.
 
-`[if: flag.record.education == 'rose']` More children finish school than four years ago, and more of them stay to study further.
+`[if: flag.record.education == 'rose']` The school returns show improvement over the numbers Education filed when you came to office.
 
-`[if: flag.record.education == 'fell']` The schools are worse than you found them. Fewer teachers, shorter years.
+`[if: flag.record.education == 'fell']` The school returns are worse than the ones Education filed at the start of the term. The districts have sent their plans for the next year.
 
 `[if: flag.record.debt == 'less']` The balance is less than you found.
 
@@ -497,19 +497,19 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.debt == 'same' || !flag.record.debt]` The balance is about what you found.
 
-`[if: flag.record.debt_holder == 'zharan']` Most of it is owed to Zharan's bank, with a terminal as its security.
+`[if: flag.record.debt_holder == 'zharan']` The next Treasury inherits the share refinanced by Zharan's bank. The terms for the terminal are attached.
 
-`[if: flag.record.debt_holder == 'federation']` Most of it is owed to the Federation's Treasury, with a clause about the river on the last page.
+`[if: flag.record.debt_holder == 'federation']` The next Treasury inherits the share refinanced by the Federation. The river cooperation clause has its own file.
 
 `[if: flag.record.debt_holder == 'savers']` A good part of it is owed to Kunasaians who bought the bonds.
 
-`[if: flag.record.debt_holder == 'repudiated' || flag.record.debt_holder == 'default']` Part of it is disputed in a court abroad.
+`[if: flag.record.debt_holder == 'repudiated' || flag.record.debt_holder == 'default']` Treasury has filed the notice about the disputed debt alongside the amounts lenders still claim.
 
 `[if: flag.record.debt_holder == 'fund' || !flag.record.debt_holder]` It is owed to the Fund, on the Fund's schedule.
 
 `[if: flag.treasury_kept == 'reserve']` Fontes left a reserve on the first page of the handover.
 
-`[if: flag.creditor_answer == 'default']` When the creditor came to collect, nobody received him. He took what his paper allowed.
+`[if: flag.creditor_answer == 'default']` The creditor's request went unanswered. Treasury has the terms the creditor can invoke.
 
 `[if: flag.record.abroad == 'limited' || !flag.record.abroad]` Abroad, Kunasai signed little and owes little.
 
@@ -525,17 +525,17 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.abroad.mondrath]` In the Strait there is a neighbour who is not a friend. That file is marked for the next president's first week.
 
-`[if: flag.strait_outcome == 'mediated']` The inspections at the narrows ended at a table with the neighbours beside it. Both navies sign the same register now.
+`[if: flag.strait_outcome == 'mediated']` The neighbours helped settle the inspection dispute. The port has the terms under which passage resumed.
 
-`[if: flag.strait_outcome == 'rerouted']` Mondrath's frigates inspected an empty channel until they went home. Katanaí's cargo still goes the long way, and costs more for it.
+`[if: flag.strait_outcome == 'rerouted']` Katanaí's operators sent cargo by other berths during the inspections. The port has filed what that cost per tonne.
 
-`[if: flag.strait_outcome == 'conceded']` Ships bound for Katanaí stop at the narrows when Mondrath asks them to. It was the price of a quiet Strait, and it is paid on every sailing.
+`[if: flag.strait_outcome == 'conceded']` The port has the terms accepted to end the dispute with Mondrath. The next office can see which charges went on the shipping accounts.
 
-`[if: flag.strait_outcome == 'standoff']` Two corvettes are still moored at Katanaí, and three frigates at the narrows. Nobody has fired. Nobody has gone home.
+`[if: flag.strait_outcome == 'standoff']` The file on passage through the Strait stays open. The last instructions for shipping are clipped to the front.
 
-`[if: flag.veldmoor_member]` The University of Atiaiaba has a seat on the council of the Royal Academy of Veldmoor.
+`[if: flag.veldmoor_member]` The Federal University of Tekoku has a seat on the council of the Royal Academy of Veldmoor.
 
-`[if: flag.veldmoor_terms == 'academy' && flag.veldmoor_condition && !flag.veldmoor_member]` Veldmoor's academy kept its rooms in Atiaiaba and refused the university a seat. Its letter names the promise that was not kept.
+`[if: flag.veldmoor_terms == 'academy' && flag.veldmoor_condition && !flag.veldmoor_member]` The joint programme has its own agreement. The council's reply on the university's seat is filed separately.
 
 `[if: flag.tarev_outcome == 'held']` Tarev reopened the river crossings when it chose to. The traders of Ibira remember the weeks on the wrong bank, and whose line they were waiting on.
 
@@ -543,7 +543,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.tarev_outcome == 'regional']` Tarev's crossings opened after the neighbours spoke together. Nobody in Tarev could say which of them had asked.
 
-`[if: flag.arenza_freeze == 'lapsed']` Arenza's new government let the charter lapse.
+`[if: flag.arenza_freeze == 'lapsed']` Arenza's new government left the charter off its legislature's agenda. Earlier customs papers stay in their own file.
 
 `[if: flag.hub_intake == 'full']` The hub's first class started on the day it was promised.
 
@@ -581,7 +581,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.veldmoor_terms == 'places']` Kunasaian researchers hold places at the Veldmoor Academy. Some have written that they mean to come home.
 
-`[if: flag.market_access_reply == 'legislate' || flag.market_access_reply == 'original']` The handset pilot with the Federation is before the Senate.
+`[if: flag.market_access_reply == 'legislate' || flag.market_access_reply == 'original']` The draft handset pilot went to the legislative offices. The tariff schedule has no commencement date for it.
 
 `[if: flag.market_access_reply == 'close']` The handset talks with the Federation were closed.
 
@@ -603,9 +603,15 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: !flag.hub_intake && !flag.strawberry_status && !flag.kaval_resigned && !flag.initiative.basic_education && flag.household_asked && flag.budget.education == 'cut' && !((flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private')]` The Education budget was cut and stayed cut. The housekeeper's niece takes two buses to a school that still has its last two years.
 
-`[if: flag.press_story == 'published']` The Ledger printed its document.
+`[if: flag.press_story == 'published']` The Ledger printed the document it obtained. The next office has the clipping with the government's correspondence.
 
 `[if: flag.press_pressured]` The Ledger held a story because its owner was asked to. He has not kept the request to himself.
+
+`[if: flag.forum_publication_undertaking]` The forum transcript carries your promise to publish when applications reached each office and when applicants should expect a decision.
+
+`[if: flag.lectern_answer == 'correct']` The station received your correction with the source for it. The campaign clerk put a copy beside the rival's broadcast.
+
+`[if: flag.lectern_answer == 'restated']` The station received the same paragraph you read in your address. The campaign file has the marked transcript.
 
 `[if: flag.lectern_answer == 'unanswered']` Your rival's answer to the last address went unanswered.
 
@@ -689,7 +695,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.corruption == 'mixed' || !flag.record.corruption]` Arrangements were made to pass what needed passing. They are on the record for anyone who looks.
 
-`[if: flag.record.corruption == 'scandal']` The government's arrangements were printed and argued over. Some of the names in them are before judges.
+`[if: flag.record.corruption == 'scandal']` The government's arrangements were printed and argued over. The handover has the published record of what was alleged and any official response.
 
 `[if: flag.record.corruption == 'captured']` More was arranged than was ever voted. The offices that should have stopped it did not, or could not.
 
@@ -745,7 +751,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ⚙️ An incoherent government (author's decision D9, review round 2): no coherence system and no new term at the ballot. One line only, when ownership and taxes were decided in opposite directions or the term ends on unpaid bills (`record.incoherent`, engine): the bill arrives in the next term.
 
-`[if: flag.record.incoherent]` Who owns and who pays were decided in opposite directions, and the difference was carried on paper. The books held for four years. The bill arrives in the next term.
+`[if: flag.record.incoherent]` The bill arrives in the next term. The Treasury has put the commitments beside the revenue available to meet them.
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda sets a last folder on the corner of your desk.
 
@@ -781,19 +787,19 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.nominee.cv_defense == 'other_name' && (!flag.cabinet.defense || flag.cabinet.defense == 'cv')]` The Vanguard's second name is on it, for Defense. The first was withdrawn at your request.
 
-`[if: flag.nominee.cv_defense == 'refused']` Defense is not on the Vanguard's page. Its name for that chair is on no list of yours.
+`[if: flag.nominee.cv_defense == 'refused' && flag.cabinet.defense != 'cv']` Defense is not on the Vanguard's page. The conference's nominee was never appointed.
 
 `[if: flag.nominee.cv_intelligence == 'accepted' && (!flag.cabinet.intelligence || flag.cabinet.intelligence == 'cv')]` Ada Urbel takes Intelligence. She leaves the letter about her own file with the registrar and asks for a receipt like any other applicant.
 
 `[if: flag.nominee.cv_intelligence == 'other_name' && (!flag.cabinet.intelligence || flag.cabinet.intelligence == 'cv')]` The Vanguard's second name is on it, for Intelligence. The first was withdrawn at your request.
 
-`[if: flag.nominee.cv_intelligence == 'refused']` Intelligence is not on the Vanguard's page. Its name for that chair is on no list of yours.
+`[if: flag.nominee.cv_intelligence == 'refused' && flag.cabinet.intelligence != 'cv']` Intelligence is not on the Vanguard's page. The conference's nominee was never appointed.
 
 `[if: flag.nominee.cp_planning == 'accepted' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` Lia Veras takes Planning and Development. She asks for the railway estimates with the loading times entered separately for small consignments.
 
 `[if: flag.nominee.cp_planning == 'other_name' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` Planning and Development is the Capital Party's, under the second name Lucas Belzens sent.
 
-`[if: flag.nominee.cp_planning == 'refused']` No chair on it was promised to the Capital Party. Lucas Belzens has asked for an hour on Thursday.
+`[if: flag.nominee.cp_planning == 'refused' && flag.cabinet.planning != 'cp']` Lucas asked for an hour on Thursday. The Planning nomination you declined is in his folder.
 
 `[if: flag.nominee.ca_audit == 'accepted' && flag.coalition_offer.ca == 'accepted']` Leonor Paes takes the new audit office. Her first bulletin gives each department a space to print its reply alongside her findings.
 
@@ -801,9 +807,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.nominee.ca_audit == 'refused']` There is no audit office on it, and the Alliance's name is on no list of yours.
 
-`[if: flag.nominee.nf_commission == 'accepted' && flag.curriculum_answer != 'withdrawn' && flag.syllabus_answer != 'withdrawn']` Tomás Veiga signs the history commission's first report. In the back, after the reading list, are the questions the Sugar Bay pupils sent in.
+`[if: flag.nominee.nf_commission == 'accepted' && flag.curriculum_answer != 'withdrawn' && flag.syllabus_answer != 'withdrawn' && flag.nf_pact_withdrawn != 'curriculum']` Tomás Veiga signs the history commission's first report. In the back, after the reading list, are the questions the Sugar Bay pupils sent in.
 
-`[if: flag.nominee.nf_commission == 'other_name' && flag.curriculum_answer != 'withdrawn' && flag.syllabus_answer != 'withdrawn']` Under it is the history commission's first report, signed by the chairman you asked for in place of the Front's first name.
+`[if: flag.nominee.nf_commission == 'other_name' && flag.curriculum_answer != 'withdrawn' && flag.syllabus_answer != 'withdrawn' && flag.nf_pact_withdrawn != 'curriculum']` The history commission's first report is signed by the chair appointed in place of the Front's first name.
 
 `[if: flag.nominee.nf_commission == 'refused']` The Front's name for the history commission chairs nothing.
 
@@ -823,7 +829,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.nominee.opp_health == 'other_name' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'pm']` Health stays with the OPP's second doctor.
 
-`[if: flag.nominee.opp_health == 'refused']` Owin Dara's deputy keeps Health. The OPP's doctor is on no list of yours.
+`[if: flag.nominee.opp_health == 'refused']` Owin Dara's deputy signs the Health handover. The file still has the OPP doctor's application and the date the department answered it.
 
 ⚙️ The list for the run, read back (author, 2 December 2026; `term-nomination`, beat `list`, and the late faces of `term-final-address`). One line per chair that Lara settled herself (`cabinet.<ministry>` = independent, by `cabinet.<ministry>.name`: the person met during the term, or a late face), one line for the sitting minister who is replaced or kept, one for Communications, and one per chair given to a party that asked for it (`cabinet.<ministry>` = a party id), and one per party by its outcome (`cabinet_deal.<party>` second; `cabinet_broken.<party>` when it got nothing; `cabinet_betrayed.<party>` after the announcement). The people are PLACEHOLDER slots and are named by where she met them. Words only: nothing here moves an index.
 
@@ -891,11 +897,19 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.cabinet.health == 'pm' && flag.dara_resigned]` Julio Porper takes Health for the Movement. His new office circulates its Sunday number to the district offices in all five states.
 
-`[if: flag.cabinet.justice == 'cv' && !flag.nominee.cv_justice]` Eva Amaro takes Justice, Interior and Labour for the Vanguard.
+`[if: flag.cabinet.justice == 'cv' && !flag.nominee.cv_justice]` Eva Amaro takes Justice, Interior and Labour for the Vanguard. The clients from her Friday sessions are sent the name of the lawyer who will handle their cases.
 
-`[if: flag.cabinet.defense == 'cv' && !flag.nominee.cv_defense]` Bruno Sera takes Defense for the Vanguard.
+`[if: flag.cabinet.defense == 'cv' && !flag.nominee.cv_defense]` Bruno Sera takes Defense for the Vanguard. The pension society has set a date to elect a new chair.
 
-`[if: flag.cabinet.planning == 'cp' && !flag.nominee.cp_planning]` Lia Veras leaves the freight exchange for Planning and Development.
+`[if: flag.cabinet.defense == 'cv' && flag.nominee.cv_defense == 'refused']` The Vanguard sends a new name for Defense. The appointment notice gives the date the new minister takes over.
+
+`[if: flag.cabinet.intelligence == 'cv' && !flag.nominee.cv_intelligence]` Ada Urbel takes Intelligence for the Vanguard. The registrar receives her letter asking for the service file kept in her name.
+
+`[if: flag.cabinet.intelligence == 'cv' && flag.nominee.cv_intelligence == 'refused']` The Vanguard sends a new name for Intelligence. The registrar holds the files for the incoming minister.
+
+`[if: flag.cabinet.planning == 'cp' && !flag.nominee.cp_planning]` Lia Veras leaves the freight exchange for Planning and Development. She asks which freight estimates are due for review before she signs the first order.
+
+`[if: flag.cabinet.planning == 'cp' && flag.nominee.cp_planning == 'refused']` The Capital Party puts another name forward for Planning and Development. Lucas sends the name with the appointment papers.
 
 `[if: flag.cabinet.communications == 'celebrity']` Nara Luzia signs for the Communications office in the looping hand she uses on record sleeves. Two members of the palace staff have brought copies for her to sign.
 
@@ -961,29 +975,37 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ## diary
 
-The chief of staff leaves the diary open. A staff member brings in the same jug of water as yesterday and asks whether you want the blinds drawn before the meeting.
+The chief of staff leaves the new diary open. A staff member brings in the same jug of water as yesterday and asks whether you want the blinds drawn before the meeting.
 
 → END
 
 ## requests
 
-You move the requests to the front, with the reply envelopes tucked behind them. The desk clerk initials the transfer sheet and turns it so that you can read the time.
+`[if: !flag.handover_seen]` You move the requests to the front, with the reply envelopes tucked behind them. The desk clerk initials both copies of the transfer sheet and turns yours so you can read the time.
+
+`[if: !flag.handover_seen && flag.term_ending == 'defeated']` The certified result is in the folder. The clerk has put the decisions still due before the transfer on a separate page for you to initial.
+
+`[if: !flag.handover_seen && flag.term_ending == 'handover']` The desk clerk has filed your notice beside the return. She asks you to check the transfer date on the copy she will send to the incoming office.
 
 ⚙️ The handover includes the successor (author addition D3): when Lucas Belzens or Edvar Solano won, he comes for the folder himself, not a clerk. Warm or correct by `bond.*`. One exchange, then the door. NEUTRAL SKELETON: nothing about either man's manner or private life is invented; personal detail: author and ChatGPT (what he looks at first in the office; what he does not ask). A president removed, resigned or overthrown before the count has no successor to hand to: the folder waits in the anteroom for the acting office. `archive_box` (the retirement's last choice) adds one line. Played once (`handover_seen`), though this beat can be returned to.
 
 `[if: !flag.handover_seen && flag.archive_box == 'records']` The grey box went to the archive at six, with your notes in it.
 
-`[if: !flag.handover_seen && flag.archive_box == 'copy']` The stamped copies of your notes will arrive in a week, in a brown envelope.
+`[if: !flag.handover_seen && flag.archive_box == 'copy']` The archivist has your originals. The brown envelope for your stamped copies has your own address on it.
 
 `[if: !flag.handover_seen && flag.election_winner == 'lucas']` On the day of the transfer Lucas Belzens comes up the stairs himself, without his secretary.
 
 > `[if: !flag.handover_seen && flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` **Lucas Belzens:** "I have read the first page. I will read the rest tonight. If there is one thing in here you would not have wanted to find on your first day, tell me which."
+
+`[if: !flag.handover_seen && flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` He waits for you to turn the page before taking his pen out.
 
 > `[if: !flag.handover_seen && flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "Madam President. Thank you for having it ready. My office will sign for it."
 
 `[if: !flag.handover_seen && flag.election_winner == 'solano']` On the day of the transfer Edvar Solano comes up the stairs himself, alone.
 
 > `[if: !flag.handover_seen && flag.election_winner == 'solano' && flag.bond.solano >= 2]` **Edvar Solano:** "Four years ago you stood where I am standing. Which page do I read first?"
+
+`[if: !flag.handover_seen && flag.election_winner == 'solano' && flag.bond.solano >= 2]` He takes the chair beside yours and looks at the page you show him.
 
 > `[if: !flag.handover_seen && flag.election_winner == 'solano' && !(flag.bond.solano >= 2)]` **Edvar Solano:** "Madam President. I will take it from here."
 
@@ -1011,11 +1033,12 @@ You move the requests to the front, with the reply envelopes tucked behind them.
 2. **"I'll take Amanda's call this afternoon."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_private_contact_available) && (flag.amanda_private_contact || flag.amanda_lunch == 'attended' || flag.amanda_lunch == 'missed') && flag.amanda_status != 'estranged']` `[flag: epilogue_personal = amanda]` `→ amanda`
 3. **"Ask about working at the constituency office."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover') && flag.candidate == 'pm' && opinion.pm >= 0]` `→ constituency`
 4. **"Leave the folder with the clerk."** `→ closing`
+   ↳ The clerk puts the office copy with the transfer receipts and clears a space on the desk.
 5. **"Look over the arrangements for moving abroad."** `[show if: (flag.term_ending == 'defeated' || flag.term_ending == 'handover' || flag.ending_free_to_travel) && flag.personal_balance >= 5]` `→ departure`
 
 ## departure
 
-The adviser sets the travel confirmation beside the private statement. Passage and the deposit on the small rental come to five thousand. Passage and the deposit on the longer lease near the waterfront come to twelve thousand.
+The adviser sets the two travel estimates beside your private statement. Passage and the deposit on the small rental come to five thousand. Passage and the deposit on the longer lease near the waterfront come to twelve thousand.
 
 `[if: flag.personal_sale_received]` The buyer's payment appears on the statement as a cleared receipt. The transfer from your neighbour in Ibicuí is for eight thousand.
 
@@ -1025,14 +1048,14 @@ The adviser sets the travel confirmation beside the private statement. Passage a
 
 1. **"Book passage and take the small rental."** `[show if: flag.personal_balance >= 5]` `[flag: personal_balance -= 5]` `[flag: epilogue_personal = abroad_rental]` `→ abroad`
 2. **"Book passage and take the longer lease."** `[show if: flag.personal_balance >= 12]` `[flag: personal_balance -= 12]` `[flag: epilogue_personal = abroad_lease]` `→ abroad`
-3. **"Ask Amanda whether she'd join me for the first week."** `[show if: flag.amanda_private_contact && !flag.amanda_travel_answer]` `→ invitation`
+3. **"Ask Amanda whether she'd join me for the first week."** `[show if: flag.amanda_private_contact && flag.amanda_status != 'estranged' && !flag.amanda_travel_answer]` `→ invitation`
 4. **"Stay in Kunasai."** `[show if: flag.amanda_travel_answer != 'agreed']` `→ requests`
 5. **"Stay in Kunasai and tell Amanda the trip is off."** `[show if: flag.amanda_travel_answer == 'agreed']` `[flag: amanda_travel_answer = cancelled]` `→ requests`
-   ↳ You call Amanda before either ticket is booked.
+   ↳ You call Amanda before either ticket is booked. She says she'll keep her week here.
 
 ## invitation
 
-> `[if: flag.amanda_lunch_again]` **Amanda Troes:** "I can come for the first week. I need to be back the following Monday. I can pay my own fare."
+> `[if: flag.amanda_lunch_again]` **Amanda Troes:** "I can come for the first week. I need to be back the following Monday. Send me the sailing you pick and I'll book my own fare."
 
 > `[if: !flag.amanda_lunch_again]` **Amanda Troes:** "I can call after you arrive. I have commitments here that week."
 
@@ -1041,11 +1064,11 @@ The adviser sets the travel confirmation beside the private statement. Passage a
 
 ## abroad
 
-`[if: flag.epilogue_personal == 'abroad_rental']` The agent gives you the key to a small flat. You write the new postal address on the card she leaves.
+`[if: flag.epilogue_personal == 'abroad_rental']` The agent gives you the key to a small flat. She shows you which letter box sticks. You write the new postal address on the back of her card.
 
 `[if: flag.epilogue_personal == 'abroad_lease']` The agent reads out the first month's terms and leaves the key beside the signed lease. From the front room you can see the ferry landing.
 
-`[if: flag.amanda_travel_answer == 'agreed']` Amanda sets down her bag. She has already checked the time of her return sailing.
+`[if: flag.amanda_travel_answer == 'agreed']` Amanda sets down her bag. She has already checked the time of her return sailing. She asks whether you want to go out for bread before the shops shut.
 
 → closing
 
@@ -1065,13 +1088,14 @@ He brings the pot over with a towel round the handle and waits for you to help y
 
 > `[if: flag.celia_clinic_commitment == 'promised']` **Celia Vento:** "The clinic gave me Monday morning. Can I tell them you'll be with me?"
 
-> `[if: flag.celia_clinic_commitment == 'declined']` **Celia Vento:** "Your sister checked her shift and said she can come on Monday. We've told the clinic."
+> `[if: flag.celia_clinic_commitment == 'declined']` **Celia Vento:** "Your sister checked her shift and said she can come on Monday. I gave the clinic her number in case they need to move it."
 
 1. **"I'll be there. Tell me what time it is."** `[show if: flag.celia_clinic_commitment == 'promised']` `[flag: celia_clinic_commitment = kept]` `→ END`
    ↳ On Monday you take a seat beside her. When the nurse calls her name, Celia turns to you and waits for you to get up.
 2. **"Ask my sister if she can go with you."** `[show if: flag.celia_clinic_commitment == 'promised']` `[flag: celia_clinic_commitment = released]` `→ END`
    ↳ She finds your sister's number in the book by the phone. The clinic still has Monday written down.
 3. **"Stay for lunch."** `[show if: flag.celia_clinic_commitment != 'promised']` `→ END`
+   ↳ Celia takes her plate back and reaches across you for the salt.
 
 ## family-without-her
 
@@ -1086,14 +1110,15 @@ He gives you a spoon and takes one himself. For a minute the two of you stand at
 He turns the heat off. There's a pencil by the shopping list. Before he sits down he writes the amount of water on the back of the recipe.
 
 1. **"Stay for lunch."** `→ END`
+   ↳ Your father leaves the pot on the stove so it will still be warm when your sister comes.
 
 ## amanda
 
-Amanda calls in the afternoon. You can hear her closing a window before she speaks.
+Amanda calls your own telephone in the afternoon. You can hear her closing a window before she speaks.
 
 > `[if: flag.amanda_lunch == 'missed']` **Amanda Troes:** "I waited for a bit at the café. If we try again, tell me yourself if you have to move it."
 
-> **Amanda Troes:** "Are you free on Thursday? I have the afternoon. We could have lunch somewhere neither of us has to reserve a room."
+> **Amanda Troes:** "Are you free on Thursday? I have the afternoon. There's a place near my mother's with three tables. If we go after one, the people from the shops will have gone back to work."
 
 1. **"Yes. Pick somewhere."** `[flag: amanda_epilogue_plan = thursday]` `→ closing`
    ↳ > **Amanda Troes:** "All right. I'll send you the address."
@@ -1121,7 +1146,7 @@ The person at reception has left your name off the list of people receiving visi
 > **Receptionist:** "I can leave the three appointments open to the district, or give the first one to a group already waiting for an answer."
 
 1. **"Offer the first appointment to the district petitioners."** `[show if: flag.mertens_petition_result == 'public_register' || flag.mertens_petition_result == 'district_contacts']` `[flag: constituency_first_work = petition]` `→ closing`
-   ↳ He calls the signatories using the address they gave the district. The other two appointments stay open.
+   ↳ He takes the signatories' contact from the district reply and offers them the first appointment. The other two times go on the notice at the counter.
 2. **"Keep all three appointments on the ordinary list."** `[flag: constituency_first_work = appointments]` `→ closing`
    ↳ He posts the times at the counter. The clerks will book them in the order people ask.
 
@@ -1130,12 +1155,12 @@ The person at reception has left your name off the list of people receiving visi
 > **Coordinator:** "I need someone to check the first page against what the offices have already published."
 
 1. **"Start with the operating notices and the streets still waiting."** `[show if: flag.project1_public || flag.project1_access_reply == 'public' || flag.sanitation_remaining_published]` `[flag: constituency_first_work = project_record]` `→ closing`
-   ↳ You agree to use the public copies. The coordinator puts the first working session in the diary.
+   ↳ The coordinator takes you to the board where people copy down the public notices. She asks you to start there and puts the first working session in the office diary.
 2. **"Start with the questions already lodged at this office."** `[flag: constituency_first_work = district_register]` `→ closing`
    ↳ The coordinator assigns you the district list and arranges a meeting with its clerk.
 
 ## closing
 
-`[if: flag.celia_clinic_commitment == 'promised']` On Monday, Celia sends a message after the appointment. She made other arrangements that morning.
+`[if: !flag.celia_died && flag.celia_clinic_commitment == 'promised']` On Monday, Celia sends a message after the appointment. She made other arrangements. She asks you to call her if you want to know when she's going back.
 
 → END

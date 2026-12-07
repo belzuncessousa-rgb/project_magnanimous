@@ -19,18 +19,18 @@ The meeting ends and the others go. Caio Mertens stays in his chair, turning his
 
 > `[flag: legitimacy_warned = true]` **Caio Mertens:** "I'd rather you heard this from me. The benches met on Tuesday without us. Yours and mine both. They talked about asking you to step aside before the campaign."
 
-> `[if: flag.budget_outcome == 'reduced']` **Caio Mertens:** "They start from the budget. They cut it once and found that nothing happened to them."
+> `[if: flag.budget_outcome == 'reduced']` **Caio Mertens:** "They start from the budget. They cut it once. Now they're asking the whips what they could take out of the next one."
 
-> `[if: flag.strike_unresolved]` **Caio Mertens:** "They count the port. A year, and nobody has signed anything."
+> `[if: flag.strike_unresolved]` **Caio Mertens:** "They keep coming back to the port. The strike file is still open. People want to know who can get both sides back to the table."
 
-> `[if: flag.crisis_impasse]` **Caio Mertens:** "They count the seats. The Senate has been voting on procedure since the spring."
+> `[if: flag.crisis_impasse]` **Caio Mertens:** "They asked me what came of the sittings on seats. Their districts still ask which schedule they'll be counted under."
 
-> `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "And they count the list Odel read you, which nobody paid."
+> `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel brought the list of things you promised the benches. The people who put their names to it have been asking him which promises are still in the estimates."
 
-> **Caio Mertens:** "They asked me to bring it to you as a delegation. I said not yet. I can say that once. If the numbers look the same next month, I'll be standing here with other people."
+> **Caio Mertens:** "They asked me to set a time for a delegation. I told them I'd speak to you first. If the benches still take the same view when they meet again, they'll come to put the request themselves."
 
 1. **"Thank you for telling me, Caio."**
-   ↳ > **Caio Mertens:** "Don't thank me. Give me something to tell them."
+   ↳ > **Caio Mertens:** "Give me something I can take back when they ask what you said."
 2. **"Is it my chair they want, or yours?"**
    ↳ > **Caio Mertens:** "They want a candidate who can win. I don't want your office. I've seen what it does to people."
 

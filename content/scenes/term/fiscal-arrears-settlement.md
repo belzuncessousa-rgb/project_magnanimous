@@ -13,11 +13,13 @@ portraits: [fontes]
 
 ## opening
 
-> **Alexander Fontes:** "These are payments we already owe. The signed commitments stay on the schedule. The missing payments are on this ledger."
+Fontes opens the arrears ledger beside the current payment schedule. Each overdue amount has the date it should have cleared.
+
+> **Alexander Fontes:** "The dates on the schedule are the bills coming due. The ledger carries the amounts Treasury already missed, with the late charges entered beside them."
 
 > **Alexander Fontes:** "I can put cleared cash toward the overdue balance after the current payments fall due. If you carry the balance into the handover, the next Treasury will still owe it. The final allocation leaves room for it either way."
 
 1. **"Use cleared cash to settle the overdue balance."** `[flag: arrears_settlement = pay]`
    ↳ Fontes enters the continuing instruction. The ledger will show each payment when it clears.
 2. **"Carry the balance forward and give the incoming office the ledger."** `[flag: arrears_settlement = carry]`
-   ↳ Fontes adds the unpaid balances to the handover schedule.
+   ↳ Fontes adds the overdue balances to the handover schedule, with the date Treasury last checked them.

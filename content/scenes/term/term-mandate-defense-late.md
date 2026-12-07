@@ -17,7 +17,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 `[if: (chapter == 6 || (chapter == 7 && turn <= 2)) && crisis.civilian_authority >= 4.5 && !flag.barracks_warned && !flag.authority_survived]` `→ barracks`
 
-> **Aldric Voss:** "The border posts and the Institute need different people. I can give you a schedule for either."
+> **Aldric Voss:** "I have the staffing returns from the border posts and the Institute's teaching estimate. The posts and the Institute would each need their own start date."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
@@ -30,11 +30,11 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 ⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.defense`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
 
 1. **"Fund the Ballistics Institute"** `[show if: !flag.initiative.ballistics_institute && !flag.mandate.ballistics_institute]` `[flag: mandate.ballistics_institute = true]` `[flag: mandate_left.defense -= 1]` `→ more`
-   ↳ > **Aldric Voss:** "I’ll bring you the host and the first cohort."
+   ↳ > **Aldric Voss:** "I'll ask the proposed host for a signed reply before it offers any teaching posts."
 2. **"Modernise the border staff"** `[show if: !flag.initiative.border_staff && !flag.mandate.border_staff]` `[flag: mandate.border_staff = true]` `[flag: mandate_left.defense -= 1]` `→ more`
-   ↳ > **Aldric Voss:** "I’ll ask the posts to confirm who can use the equipment."
+   ↳ > **Aldric Voss:** "I'll have the posts return the lists of staffed positions and confirm which deliveries they can receive."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.ballistics_institute || flag.mandate.border_staff)]` `→ END`
-   ↳ > **Aldric Voss:** "I’ll leave the existing work on its schedule."
+   ↳ > **Aldric Voss:** "I'll leave the existing orders with the depots and send back these estimates."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.ballistics_institute || flag.mandate.border_staff]` `→ END`
    ↳ > **Aldric Voss:** "I’ll start with what you have given me."
 
@@ -60,7 +60,7 @@ The minister does not sit down. General Ernesto Cazal is standing by the window,
 
 > `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Aldric Voss:** "They count the Guard you disbanded."
 
-> `[if: flag.archive_military_registers_open || flag.files_outcome == 'opened']` **Aldric Voss:** "They count the registers. Every officer has an uncle in them."
+> `[if: flag.archive_military_registers_open || flag.files_outcome == 'opened']` **Aldric Voss:** "They count the registers. The senior officers have been asking which entries the registry will release."
 
 > `[if: flag.command_assured]` **Aldric Voss:** "What you told the service chiefs last year still holds some of them. It will not hold all of them."
 

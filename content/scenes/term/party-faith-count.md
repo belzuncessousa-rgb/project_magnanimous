@@ -147,7 +147,7 @@ Archbishop Therecio and Pastor Suren Baal sit side by side. Therecio steadies Ba
 
 > `[if: flag.fff_baal_hostile]` **Suren Baal:** "On Wednesdays I tell my viewers exactly where we differ. This week I'll tell them I brought a paper in with the Archbishop."
 
-> `[if: flag.vigil_response == 'cleared']` **Archbishop Therecio:** "My priest stayed with the water van until the last of them left the Esplanade. He tells me he would do it again, for the same people."
+> `[if: flag.vigil_response == 'cleared' && flag.vigil_parish_van]` **Archbishop Therecio:** "My priest stayed with the water van until the last of them left the Esplanade. He tells me he would do it again, for the same people."
 
 > **Municipal secretary:** "The parish total is down from last year. The halls served more meals and filed returns from more sites. I have both figures on the left."
 

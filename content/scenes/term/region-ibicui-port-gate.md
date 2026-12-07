@@ -54,7 +54,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 3. **"Let the decree lapse. The port's old terms stand."** `[show if: flag.strike_outcome == 2]` `[flag: port_settlement = lapsed]` `[flag: ibicui_port_rota = existing]` `[unions opinion_rv -2]` `[cv opinion_rv -1]` `[marco loyalty -1]` `[business opinion_rv +1]` `[-1 WELF]` `→ charges`
    ↳ > **Dorival Sena:** "Then on the ninety-first day I have nothing to show them. You should know what that does to the man who told them to wait."
 4. **"Fold their demands into the compact talks. The delegates sit beside the Confederation."** `[show if: flag.initiative.labor_compact && !flag.labor_compact]` `[flag: port_settlement = compact]` `[flag: compact_partner = delegates]` `[flag: strike_unresolved = false]` `[flag: ibicui_port_rota = temporary]` `[unions opinion_rv +1]` `[cv opinion_rv +1]` `[+1 WELF]` `→ charges`
-   ↳ > **Renata Salgado:** "Then the port is in the compact's text, and the men outside have a chair. Registration will take longer. It will hold longer."
+   ↳ > **Renata Salgado:** "The port goes into the draft and the delegates get a place at the table. The temporary rota can go on the wall while we settle the registration."
 5. **"The port is open and it stays open. There is nothing more to sign."** `[show if: flag.strike_outcome == 3 || flag.strike_outcome == 4]` `[flag: port_settlement = held_out]` `[flag: ibicui_port_rota = existing]` `[business opinion +1]` `[unions opinion -1]` `[+1 FORCE]` `→ charges`
    ↳ > **Lucia Brandt:** "My members will be relieved. I would not call it settled."
 
@@ -66,12 +66,13 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 > **Delegate:** "Forty-one of ours are charged with obstructing a road. Marco Prestes is one of them. Nothing gets signed in good faith while that stands."
 
-> **Renata Salgado:** "I can ask the prosecutor to withdraw. It is lawful. It also tells every officer who made those arrests that the order was a mistake."
+> **Renata Salgado:** "I can ask the prosecutor to review the charges for withdrawal. The request goes into the case file with the decision the prosecutor makes."
 
 1. **"The charges stand. A court decides them, not this table."** `[flag: strike_amnesty = false]` `[marco loyalty -1]` `[+1 FORCE]`
    ↳ > **Delegate:** "Then we will see you at the hearings."
-2. **"Renata, ask the prosecutor to withdraw them."** `[flag: strike_amnesty = true]` `[flag: marco_released = true]` `[salgado loyalty -1]` `[unions opinion +1]` `[cv opinion +1]` `[marco loyalty +2]` `[-1 FORCE]`
+2. **"Minister, ask the prosecutor to withdraw them."** `[flag: strike_amnesty = true]` `[flag: marco_released = true]` `[salgado loyalty -1]` `[unions opinion +1]` `[cv opinion +1]` `[marco loyalty +2]` `[-1 FORCE]`
    ↳ > **Renata Salgado:** "I'll make the call today. I would like it recorded that you asked."
+   ↳ That evening the prosecutor files the withdrawal. Marco's name is on the list of releases sent to the families.
 
 → close
 
@@ -79,7 +80,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 ⚙️ The compact's middle (labour dossier, `term-compact-table`): both first texts on one table. The question is which wing of labour the government makes official. Sena wants the Confederation to sign alone. The delegate wants the port and the night buses in the text. Brandt wants small contractors exempt for a year. Then whether to register it now, with the port in it, or let the talks run to the pay register (6.2), or pause them.
 
-> **Renata Salgado:** "Two drafts. The Confederation's covers roster notice and a common pay record. The delegates' adds the port's Sunday shift and the night buses. The employers have signed neither."
+> **Renata Salgado:** "Both drafts give the workers a roster notice and a pay record they can check. The port delegates also want the Sunday shift and the night buses written in. The employers have both copies for review."
 
 > **Dorival Sena:** "The Confederation has signed for the workers of this state for forty years. One signature. It is faster and it holds."
 
@@ -110,9 +111,9 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 > **Renata Salgado:** "With these answers I can register a text this month. Or the talks run on until the payrolls are ready, and we register then."
 
 1. **"Let the talks run. Register when the payrolls are ready."** `[if: flag.compact_partner == 'delegates']` `[flag: port_settlement = compact]` `[flag: ibicui_port_rota = temporary]` `→ close`
-   ↳ > **Renata Salgado:** "Then Wednesday's session stands, and the one after it."
+   ↳ > **Renata Salgado:** "I'll keep the Wednesday session. We'll circulate the draft and leave the registration date blank."
 2. **"Register it now, with the port in the text."** `[flag: labor_compact = true]` `[flag: port_settlement = compact]` `[flag: ibicui_port_rota = pending]` `[cv opinion_rv +1]` `[cp opinion_rv -1]` `[business opinion_rv -1]` `[+1 WELF]` `→ close`
-   ↳ Renata sends the effective date and the contractors' list to the inspectorate. Both sides get the registered copy.
+   ↳ The Justice minister sends the inspectorate the effective date and the list of contractors covered. The port terms go to both parties in the registered copy.
 
 ## contract | The Port Contract
 

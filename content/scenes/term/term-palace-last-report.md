@@ -10,8 +10,8 @@ background: president-office
 
 ## opening
 
-`[if: flag.palace_incident_outcome == 'fatal']` `[flag: term_ending = fatal]` The staff have cleared the press room. On the table at the front is a statement in a sealed envelope.
+`[if: flag.palace_incident_outcome == 'fatal']` `[flag: term_ending = fatal]` In the press room an aide puts the statement beside the microphone and takes the family contact sheet back to the desk. There is a second envelope for the notice about who takes office.
 
-> `[if: flag.palace_incident_outcome != 'fatal']` **Official:** "The people whose meetings were cancelled have been told when they can come back. The incident is still under review."
+> `[if: flag.palace_incident_outcome != 'fatal']` **Official:** "The diary office has reached the people whose meetings were cancelled. The date we can give them is on this sheet. Questions about the incident still go to the review."
 
 → END

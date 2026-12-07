@@ -2,6 +2,31 @@
 
 These walkthroughs specify the intended eight-chapter story. Each row identifies the state that allows the next scene to play and the limit on what that scene can claim. The current engine walks are in [walks.test.ts](../../../tests/routes/walks.test.ts). Run them with `TRACE=1` to see the choices, changes and endings. Walks 1, 2, 3 and 5 verify the flat, large, growth and reduced ceilings respectively. Walk 2 requires the accountant's actual referral and the registrar's response. Walk 4 requires the effective equal-state rule and runoff. Walk 7 begins with ordinary political choices that lead to the Avros bargain and a separate resignation.
 
+## Playable English edition, 7 December 2026
+
+The final scene pass covers all eight chapters and the conditional encounters. The source inventory contains 236 Markdown scenes. The prototype budget and reform vote have been superseded in the full calendar. The closed Justice referrals scene now lives in the November cabinet. The other 233 entries include the approved opening scenes retained after review. The executable text is under [content/scenes](../../../content/scenes). Choices, eligibility, costs, effects and continuations are written alongside the prose.
+
+The seven walks below remain the acceptance routes. A second [whole-term check](../../../tests/routes/story-acceptance.test.ts) plays the following ten governments. These observations come from the calendar with the scripted choices in the test. They describe individual runs and do not estimate election odds. Run with `TRACE=1` to print the results. The test checks for a single terminal scene, completion, warnings, and coverage of the three first investments and four Senate outcomes.
+
+| Route | First ceiling | Visits | Observed ending | Distinguishing event |
+|---|---|---:|---|---|
+| Reduced | Reduced | 131 | Defeat, Solano | National district funding and a merit appointment. A runoff follows. |
+| Drift | Growth | 124 | Defeat, Solano | The inherited programme goes to a runoff. |
+| Works | Growth | 121 | Reelection | The railway remains unopened while the later water project operates. |
+| Reform | Flat | 125 | Reelection | The equal-state rule takes effect before a runoff. |
+| Cuts | Flat | 130 | Defeat, Solano | Service cuts precede a first-round defeat. |
+| Services | Growth | 125 | Reelection | The government funds basic education and clinics. |
+| Neglect | Growth | 125 | Reelection | The railway operates. A runoff follows. |
+| Patronage | Large | 123 | Handover to Lucas | An investigation reaches the committee after the Avros bargain. |
+| Retirement | Flat | 123 | Handover to Solano | Lara selects the mine, then declines nomination. |
+| Early | Growth | 108 | Coup | Government ends before nominations. |
+
+Nine of these walks traverse all 24 windows. The early route ends at the transfer. Separate [terminal fixtures](../../../tests/routes/chapters-7-8.test.ts) exercise removal, resignation, fatal succession and the Strait bulletin, including the boundary between private evidence and what may be broadcast. The [press checks](../../../tests/routes/ambient.test.ts) cover calendar eligibility, repetition and the edition mix. Social uses the headline and the opening excerpt of the same eligible article. The district returns, municipal voucher, vigil, rally, endorsement and Vila Tamarin coverage therefore use the same disclosure rules on both surfaces.
+
+Verification on 7 December 2026 passed all 91 suites with 1,627 tests passing and six opt-in diagnostics or generation tasks skipped. The production build passed with the existing bundle-size warning. The inventory matched all scene IDs and paths. No unfinished prose markers were found in player-facing lines.
+
+Further integration work belongs to the engine and presentation passes. The scene gates withhold ore orders when only the survey road was built. The engine's export reopening check still treats the road as project 1. Keep the same distinction there if reopening is changed. The OPP endorsement is public and does not add a bonus to the leadership draw. The hearing threshold still reads personal benefit separately from press exposure. Verify those tuning choices before release. Automated walks do not establish reading pace, portrait fit, balance for new players or platform readiness.
+
 ## 1. A government that keeps services open
 
 | Window | Walkthrough |

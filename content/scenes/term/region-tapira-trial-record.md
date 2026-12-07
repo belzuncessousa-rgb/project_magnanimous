@@ -12,11 +12,17 @@ background: president-office
 
 ## opening
 
-> `[if: flag.vote.tapira_trial_plot == 'passed']` **Engineer:** "The first plots are on the register. I have one reading from the inlet and a copy of the protocol for every participant."
+The cooperative engineer has brought the same canal map. The grower from the far end lays her water bill across a corner of it while the engineer opens the register.
 
-> `[if: flag.vote.tapira_trial_plot != 'passed']` **Engineer:** "The cooperative is still using the existing water schedule. The trial has no instruction to begin."
+> `[if: flag.vote.tapira_trial_plot == 'passed']` **Engineer:** "The Senate approved the marked plots. Here's the first reading, at the inlet, and the number of the plot it belongs to. I've left a space beside it for the reading from your end. Each grower has a copy of what we agreed to record."
+
+> `[if: flag.vote.tapira_trial_plot == 'passed']` **Grower:** "Put the date beside both when they come in. My water bill gives me a date to check them against."
+
+> `[if: flag.vote.tapira_trial_plot != 'passed']` **Engineer:** "The cooperative is using the existing water schedule. There's no authority to start the trial. The growers have their usual times for the plots on the map."
 
 1. **"Keep the first measurements with the register."** `[show if: flag.vote.tapira_trial_plot == 'passed']` `[flag: tapira_trial_recorded = true]` `[education RV +1 @ tapira]`
+   ↳ The engineer dates the inlet reading and files it with the plan. The grower takes a copy to pin beside the water schedule.
 2. **"Leave a dated copy with the cooperative."**
+   ↳ The engineer puts a dated copy of the current return in the cooperative's file.
 
 → END

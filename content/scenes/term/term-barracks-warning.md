@@ -18,17 +18,17 @@ background: president-office
 
 ## opening
 
-The minister meets you in the corridor of the Defense ministry, before the door of his own office, and does not open it yet.
+At the Defense ministry the minister waits for the clerks to finish crossing the corridor before opening the office door.
 
 > **Aldric Voss:** "I am telling you this because nobody else will. There are colonels who think a council could run the ministries until an election. They have stopped saying it quietly."
 
 > `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Aldric Voss:** "They count the Guard you disbanded. To them it was the first thing you took."
 
-> `[if: flag.budget.defense == 'cut']` **Aldric Voss:** "They count the budget. Two years of it."
+> `[if: flag.budget.defense == 'cut']` **Aldric Voss:** "The cut is on their list. They bring the current budget to every meeting now."
 
-> `[if: flag.archive_military_registers_open || flag.files_outcome == 'opened']` **Aldric Voss:** "And they count the registers. Every officer has an uncle in them."
+> `[if: flag.archive_military_registers_open || flag.files_outcome == 'opened']` **Aldric Voss:** "They ask who will be named next in the registers. Some of the entries are about men they served under."
 
-> `[if: flag.command_assured]` **Aldric Voss:** "What you told the service chiefs last year still holds some of them. It will not hold all of them."
+> `[if: flag.command_assured]` **Aldric Voss:** "Some of the chiefs have repeated what you told them about their commissions. They've asked whether you stand by it now."
 
 > **Aldric Voss:** "General Cazal is in my office. He asked to see you himself."
 
@@ -46,9 +46,9 @@ General Ernesto Cazal stands when you come in. He is in service dress, without d
    ↳ > **Ernesto Cazal:** "Then I will wait. I cannot promise that everyone will."
 2. **"You will have all three."** `[cost: 6 FC]` `[flag: barracks_warned = true]` `[flag: barracks_answer = conceded]` `[flag: files_guarantee = true]` `[+1 FORCE]` `[armed_forces opinion_rv +2]` `[cv opinion_rv -1]` `[media opinion_rv -1]` `[flag: voice += 1]` `→ end`
    ↳ > **Ernesto Cazal:** "Thank you. The transfer to the ministry this month will be understood. The rest in writing, please."
-   ↳ *It's only a letter. The reading room stays open. Nobody is tried who would have been tried anyway.*
+   ↳ *The minister leaves the budget transfer on top. A clerk brings a second sheet for the written guarantee.*
 3. **"General, you retire at the end of the month. I'll name your successor."** `[show if: opinion.opp >= 0 || opinion.pm >= 2 || approval >= 45]` `[flag: barracks_warned = true]` `[flag: cazal_retired = true]` `[-1 FORCE]` `[+1 STRUCT]` `[voss loyalty -2]` `[cazal loyalty -5]` `→ end`
-   ↳ > **Ernesto Cazal:** "You have the authority to sign that. I will see whether you have the rest."
+   ↳ > **Ernesto Cazal:** "You have the authority to sign that. My office will wait for your notice."
 4. **"Minister, this is yours to settle. I expect it settled."** `[show if: !flag.voss_resigned]` `[flag: barracks_warned = true]` `[flag: barracks_answer = delegated]` `→ end`
    ↳ > **Aldric Voss:** "I will do what my name is still good for."
 5. **"No. None of the three."** `[flag: barracks_warned = true]` `[flag: barracks_answer = refused]` `[flag: path_hold += 1]` `→ end`
@@ -62,6 +62,6 @@ The minister walks you to the stairs. Neither of you speaks until the sentry is 
 
 > `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "You heard a general, Madam President. That is not the same as answering him. The colonels will read the silence, and they will read it their way."
 
-> **Aldric Voss:** "Whatever you decide after today, decide it soon. They read the calendar too."
+> **Aldric Voss:** "If they ask my office for an answer tomorrow, it must give them what you've decided today."
 
 → END

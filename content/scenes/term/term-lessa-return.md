@@ -21,13 +21,13 @@ The clerk has left a place beside the witness rail for the sponsors' papers. Les
 
 > `[if: flag.reform_second_vote]` **Augusta Lessa:** "The sponsors have refiled the schedule by state output for Senate seats. Today's paper leaves the presidential count and the rest of the constitution alone."
 
-> `[if: !flag.reform_second_vote && flag.crisis_impasse]` **Caio Mertens:** "The Senate lost a season to this. The clerk has kept one constitutional sitting open. Either the government files something that can pass, or the question waits for the next president."
+> `[if: !flag.reform_second_vote && flag.crisis_impasse]` **Caio Mertens:** "The clerk kept a sitting open for this. If you want a vote, we need to give him the exact text. The deputies keep asking which schedule they're coming in to vote on."
 
-> `[if: !flag.reform_second_vote && !flag.crisis_impasse]` **Livia Harvan:** "The text you held in February is back on the table. The benches have had a season to count. The clerk needs to know whether it goes to the floor."
+> `[if: !flag.reform_second_vote && !flag.crisis_impasse]` **Livia Harvan:** "The clerk brought back the text you held in February. He needs a decision on whether to put it on the order paper."
 
-> `[if: flag.impasse_outcome == 7]` **Caio Mertens:** "The court still has the objections to the regulations. It has given no date."
+> `[if: flag.impasse_outcome == 7]` **Caio Mertens:** "The delegations threatened to challenge the regulations. The clerk has left their objections with the papers for this sitting."
 
-> `[if: flag.impasse_outcome == 5]` **Livia Harvan:** "The regional fund from the autumn is in the statute book. The first payments have gone out."
+> `[if: flag.impasse_outcome == 5]` **Livia Harvan:** "The proposed fund is in the papers. The governors still want to see who qualifies and when the first payments would be due."
 
 1. **"Keep the promise and ask our bench to support the motion."** `[show if: flag.reform_second_vote]` `[flag: lessa_floor_position = support]` `[vote: term_lessa_return]` `→ outcome`
 2. **"Open the government's text for a second reading."** `→ table`
@@ -43,7 +43,7 @@ The clerk has left a place beside the witness rail for the sponsors' papers. Les
 ⚙️ Compass (mechanics-pec review, round 2, T35): nothing filed at this table carries a mark while it is being filed, because a mark applied here moves the benches' alignment between the count Livia gives and the vote (the measured route of the count then fails, tests/routes/pec-package.test.ts). The marks are applied when the recorded vote is filed (`record`, below).
 ⚙️ Hub: a shorter working copy. The seat page, state finance and local powers can be reopened; the powers clauses stay as filed at 4.1. One vote per state appears only after the impasse and only beside the current seat schedule. Exits: call the vote, or leave the table.
 
-> **Caio Mertens:** "A shorter paper this time. Seats, money, local powers. Whatever you filed on the veto, the orders and immunity stays as it was."
+> **Caio Mertens:** "The pages we can reopen are seats, money and local powers. I've left the veto, the orders and immunity where you put them in the first text."
 
 1. **"Take up the seat schedule."** `→ seats`
 2. **"Take up state finance."** `→ finance`
@@ -73,7 +73,7 @@ Lucas Belzens is standing at the back of the gallery, away from his own senators
 
 ⚙️ The seat page again. Choosing a schedule other than the current one takes one vote per state off the paper: the count is only offered beside equal seats.
 
-> **Augusta Lessa:** "The same three pages as in February. I would still sign the second or the third."
+> **Augusta Lessa:** "Here are the three schedules from February. The second counts people. The third counts output. I'd still sign either."
 
 1. **"Keep the current distribution of Senate seats."** `[flag: pec_representation = equal]` `→ table`
 2. **"Weight the Senate by population."** `[flag: pec_representation = population]` `[flag: pec_electoral_proposed = false]` `→ table`
@@ -85,7 +85,7 @@ Lucas Belzens is standing at the back of the gallery, away from his own senators
 
 ⚙️ State finance, as at the drafting table, in one line from Livia (Fontes is not in the gallery).
 
-> **Livia Harvan:** "Fontes's figures have not changed. Retention costs the Treasury about 2.0 billion a turn. Protected equalization commits about 1.0 billion a turn."
+> **Livia Harvan:** "Fontes has kept the same figures. Retention leaves the federal Treasury with about 2.0 billion less each budget period. Protecting equalization commits about 1.0 billion over the same period."
 
 1. **"Retain more receipts where they are raised."** `[flag: pec_finance = retention]` `→ table`
 2. **"Protect equalization payments."** `[flag: pec_finance = equalization]` `→ table`
@@ -95,7 +95,7 @@ Lucas Belzens is standing at the back of the gallery, away from his own senators
 
 ⚙️ Local powers, as at the drafting table: who runs the eligible services. Livia speaks for the governors. State authority is what Tekoku asks for besides its money (it drains the National Front's meter, content/crises.json `nf_mobilization`).
 
-> **Livia Harvan:** "The governors' answer is the same as in February. All five would take the services."
+> **Livia Harvan:** "All five governors wrote back in February. They would take the eligible services. If we share them instead, the handover will have to name who pays and which office people apply to."
 
 1. **"Let states administer eligible services."** `[flag: pec_authority = state]` `→ table`
 2. **"Share eligible services between the state and the federal office."** `[flag: pec_authority = shared]` `→ table`
@@ -105,7 +105,7 @@ Lucas Belzens is standing at the back of the gallery, away from his own senators
 
 ⚙️ The Alliance's clause is how its strong objection to one vote per state is bought: with the selection rule in the text the Alliance can be brought to the count.
 
-> **Livia Harvan:** "Telves's selection rule. With it in the text, the Alliance has a reason to stay in the room for the rest."
+> **Livia Harvan:** "Telves's rule puts senior appointments through competitive selection. If we include it, the Alliance has asked to see the rest of the text before it decides how to vote."
 
 1. **"Include the selection rule for senior offices."** `[flag: pec_service = merit]` `→ table`
 2. **"Keep the current rule."** `[flag: pec_service = current]` `→ table`
@@ -168,13 +168,13 @@ Lucas Belzens is standing at the back of the gallery, away from his own senators
 
 > **Livia Harvan:** "Ibicuí would count for a fifth instead of more than a third. Tekoku and Tapira would each count as much as Ibicuí."
 
-> `[if: flag.record.states_leader == 'solano']` **Livia Harvan:** "Under this rule a candidate who is strong in three states wins without the cities. Today that reads like Solano."
+> `[if: flag.record.states_leader == 'solano']` **Livia Harvan:** "Under this rule a candidate can win in three states without carrying the largest cities. If the polling holds, Solano has the states."
 
-> `[if: flag.record.states_leader == 'lucas']` **Livia Harvan:** "Under this rule a candidate who is strong in three states wins without the rest. Today that reads like Lucas."
+> `[if: flag.record.states_leader == 'lucas']` **Livia Harvan:** "Under this rule three states decide the election. If the polling holds, Lucas has the states."
 
-> `[if: flag.record.states_leader == 'lara']` **Livia Harvan:** "Counted by states, today it would be you. By one state, and Solano is second in most of the others."
+> `[if: flag.record.states_leader == 'lara']` **Livia Harvan:** "Counted by states, you'd have enough today. These are estimates. A close state counts just as much as one you carry easily."
 
-> `[if: flag.record.states_leader == 'none']` **Livia Harvan:** "Counted by states, nobody has three today. The small states would decide it between them."
+> `[if: flag.record.states_leader == 'none']` **Livia Harvan:** "Counted by states, nobody has three today. A state that moves could put any of you through."
 
 → count-capital
 
@@ -210,7 +210,7 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed']` **Caio Mertens:** "The package carried on second reading. The clerk has it for registration."
 
-> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed]` **Livia Harvan:** "The next election counts states. The commission has been told."
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed]` **Livia Harvan:** "Once the package takes effect, the next election counts states. The commission has the text it will have to apply."
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec != 'passed']` **Caio Mertens:** "It fell short. The clerk has closed the sitting."
 
@@ -220,11 +220,11 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Senate clerk:** "Ibicuí thirty-five. Mognagna twenty-five. Tekoku eighteen. Tapira eleven. Ibira eleven."
 
-> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Livia Harvan:** "By bench: the Movement gains three seats and the Capital Party loses three. Faith and Family loses one, and the independents gain one. Every vote after tonight is counted in that Senate."
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Livia Harvan:** "By bench: the Movement gains three seats and the Capital Party loses three. Faith and Family loses one, and the independents gain one. Once the schedule takes effect, those are the benches the clerk will count."
 
 > `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Senate clerk:** "Ibicuí forty-eight. Tapira twenty. Tekoku nineteen. Mognagna nine. Ibira four."
 
-> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Livia Harvan:** "By bench: the Alliance gains three seats, the Capital Party two, Odel's party one, the independents one. The Movement loses three, Faith and Family two, the Vanguard two. Every vote after tonight is counted in that Senate."
+> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Livia Harvan:** "By bench: the Alliance gains three seats, the Capital Party two, Odel's party one, the independents one. The Movement loses three, Faith and Family two, the Vanguard two. Once the schedule takes effect, those are the benches the clerk will count."
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed]` **Livia Harvan:** "And the count: five states, one vote each, three to win. Ibicuí weighs a fifth where it weighed more than a third."
 
@@ -250,10 +250,12 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_finance == 'equalization']` **Livia Harvan:** "The governor can point to the equalization clause when Treasury issues the payments. A regulation would give the district offices the same instruction in writing."
 
-> `[if: !flag.pec_second_reading || flag.vote.term_pec != 'passed' || flag.pec_finance != 'equalization']` **Livia Harvan:** "The new schedule moves federal money with it unless the regulations say otherwise. Treasury can write safeguards for the states that lose seats."
+> `[if: !flag.pec_second_reading || flag.vote.term_pec != 'passed' || flag.pec_finance != 'equalization']` **Livia Harvan:** "Treasury can write a safeguard for each state losing seats. Without it, the next transfer estimate will follow the new schedule."
 
 1. **"Write transfer safeguards into the regulations."** `[cost: 1 IPI]` `[flag: transfer_safeguard = true]` `→ record`
+   ↳ The clerk asks Treasury to send the revised instructions to the governors before it prepares the next transfer sheet.
 2. **"Apply the schedule as written."** `[flag: transfer_safeguard = false]` `→ record`
+   ↳ The clerk marks the schedule for Treasury with no additional transfer regulation.
 
 ## record
 

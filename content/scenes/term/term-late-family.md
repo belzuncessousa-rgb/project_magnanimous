@@ -115,11 +115,11 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_ride_arrangement == 'family']` **Celia Vento:** "Your sister took me on her days off. Your father put the other trips on his calendar. On the last one I asked him to leave a little later, and we got there just as they called my name."
 
-> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'lower_blocks']` **Celia Vento:** "The order gives the lower blocks. Ivone asks me every week when our street will get its own order, because I told her what you said."
 
-> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && flag.project1_operating != 6 && flag.project2_operating != 6]` **Celia Vento:** "The site office put our street on the order. We still use the tank. I'll tell Ivone when the utility says we can switch over."
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && flag.project1_operating != 6 && flag.project2_operating != 6 && flag.project3_operating != 6 && flag.project4_operating != 6]` **Celia Vento:** "The site office put our street on the order. We still use the tank. I'll tell Ivone when the utility says we can switch over."
 
 > `[if: flag.mother_street_guaranteed && !flag.sanitation_first_service && flag.project1_awarded != 6 && flag.project2_awarded != 6]` **Celia Vento:** "Ivone went back to the utility about the promise. She came home with a date for them to empty the tank again."
 
@@ -156,9 +156,9 @@ When you arrive, three places are set at the kitchen table. Your father made lun
 > `[if: flag.celia_gift == 'church']` **Father:** "The woman who cooks at the Tabernacle brought her account book round. She wanted me to see what they'd spent your mother's sewing money on."
 
 
-> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Father:** "Ivone brought our connection card up herself. She wanted it kept in this kitchen. Here, the utility number is on the back."
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6)]` **Father:** "Ivone brought our connection card up herself. She wanted it kept in this kitchen. Here, the utility number is on the back."
 
-> `[if: flag.mother_street_guaranteed && !(flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6))]` **Father:** "Ivone still brings me the tank bill. She used to bring it to your mother because of what you promised the street."
+> `[if: flag.mother_street_guaranteed && !(flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6))]` **Father:** "Ivone still brings me the tank bill. She used to bring it to your mother because of what you promised the street."
 
 1. **"I can stay the afternoon."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `→ without-her-sister`
    ↳ Your father puts more water on. "Good. I cooked for four."

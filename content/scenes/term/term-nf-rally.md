@@ -18,17 +18,17 @@ portraits: [solano, daur, kesht, mertens]
 
 The car stops two streets from the cathedral square of Atiaiaba. You can hear the square from there.
 
-Darian Kesht has the window down a hand's width. He was a member of the National Front before he was your minister, and he knows most of the men on the platform by their first names.
+Kesht lowers the window a little to hear the loudspeakers. He recognises the voice reading the speakers' list.
 
 > **Darian Kesht:** "About twenty thousand. The banners say 'Tekoku keeps what Tekoku earns.' The older ones say 'Count the North.' Solano speaks last."
 
-> `[if: flag.constitution.finance != 'retention' && flag.constitution.authority != 'state' && flag.pec_passed]` **Darian Kesht:** "They have read the constitutional text. It moves no money and no office to Atiaiaba. Daur reads the article numbers aloud and the square answers him."
+> `[if: flag.constitution.finance != 'retention' && flag.constitution.authority != 'state' && flag.pec_passed]` **Darian Kesht:** "Daur is reading the articles aloud. He says the text gives Tekoku no larger share of its own taxes and no right to run those offices by itself."
 
 > `[if: !flag.pec_passed]` **Darian Kesht:** "Their complaint about the constitution is simple. A year of sittings, and nothing in force that Tekoku can spend or decide."
 
 > `[if: flag.constitution.representation == 'population' || flag.constitution.representation == 'output']` **Darian Kesht:** "And the new seat schedule. Tekoku had twenty senators and has fewer. They count that too."
 
-> `[if: flag.submission_degree >= 3]` **Darian Kesht:** "Solano's part is abroad. He has a list of what the government signed with the Federation and with Zharan. He reads it slowly."
+> `[if: flag.submission_degree >= 3]` **Darian Kesht:** "Solano's brought a list of the agreements with the Federation and with Zharan. His people say he'll read each name and ask what it cost."
 
 > `[if: flag.nf_channel == 'refused']` **Darian Kesht:** "He will also say that he asked to speak to you and was shown the door. That part is true, so it works."
 
@@ -36,11 +36,11 @@ Darian Kesht has the window down a hand's width. He was a member of the National
 
 > `[if: flag.nf_meeting_missed || (!flag.nf_channel && !done.party-nf-solano)]` **Darian Kesht:** "He will say that Daur's invitation was never answered. I delivered it myself."
 
-> `[if: !flag.nf_channel && !done.party-nf-solano && !flag.pec_passed && !flag.tekoku_fund]` **Darian Kesht:** "Nobody from the palace has stood in this state since the inauguration, Madam President. They did not need a grievance. They needed an empty square, and we left them one."
+> `[if: !flag.nf_channel && !done.party-nf-solano && !flag.pec_passed && !flag.tekoku_fund]` **Darian Kesht:** "We gave them no answer from the palace on Daur's invitation or the clauses he wanted. They needed an empty square, and we left them one."
 
-> `[if: flag.nf_channel == 'open' || flag.nf_channel == 'tekoku']` **Darian Kesht:** "He will not attack you by name. You kept a door open to him and he is careful with it. Daur is under no such obligation."
+> `[if: flag.nf_channel == 'open' || flag.nf_channel == 'tekoku']` **Darian Kesht:** "Solano's people say he'll stick to the offices and the money. You kept a door open to him. Daur has sent round his own speech."
 
-> `[if: flag.veldra_name_effective]` **Darian Kesht:** "Half the flags are the old Veldran ones. The new name on the registry gave them a holiday to march on."
+> `[if: flag.veldra_name_effective]` **Darian Kesht:** "There are old Veldran flags in the crowd. The organisers have put the name change on the notices they handed out."
 
 The telephone is Caio Mertens, from the Senate.
 
@@ -58,8 +58,9 @@ The telephone is Caio Mertens, from the Senate.
    ↳ > **Darian Kesht:** "Then we drive back. They will say you came as far as the corner."
 2. **"I'll go up there and answer them. With a fund for Tekoku in my hand."** `[cost: 6 FC]` `[flag: nf_rally_response = answered]` `[flag: tekoku_fund = true]` `[approval_rv +4 @ tekoku]` `[stability_rv +1 @ tekoku]` `[nf opinion +1]` `[flag: nf_course += 1]` `[nf capacity_rv -4]` `[-1 STRUCT]` `→ after`
    ↳ The platform makes room. Solano gives you the microphone himself and stands one step behind you while you speak.
+   ↳ > **Lara:** "The fund has an allocation. The state office can bring its requests for port access and services to it. I'll ask both offices to give you the same list of what the fund can pay for."
 3. **"I'll answer from the capital: this is a country of many origins."** `[flag: nf_rally_response = speech]` `[approval +2 @ ibicui, ibira]` `[approval -2 @ tekoku]` `[nf opinion -1]` `[flag: nf_course -= 1]` `[nf capacity_rv +4]` `[-1 IDEN]` `→ after`
-   ↳ > **Caio Mertens:** "It is a good speech for four states. In the fifth they will hear that you did not come."
+   ↳ > **Caio Mertens:** "I'll tell the station you're taking the address from the capital. The people in this square are still waiting to hear who will take their questions."
 4. **"The square is cleared by ten. Federal police."** `[flag: nf_rally_response = policed]` `[flag: rival.solano.charge = order]` `[stability -3 @ tekoku]` `[approval -3 @ tekoku]` `[approval +1 @ ibicui]` `[nf opinion -2]` `[kesht loyalty -1]` `[nf capacity_rv +4]` `[+1 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 1]` `→ after`
    ↳ > **Darian Kesht:** "I will pass the order on. I would like it noted that I did not recommend it."
 
@@ -71,6 +72,10 @@ The telephone is Caio Mertens, from the Senate.
 
 > `[if: flag.bond.solano >= 2 && flag.nf_rally_response == 'policed']` **Edvar Solano:** "I kept two men off that platform today. You sent the police anyway. I will not make that mistake twice."
 
-`[if: !(flag.bond.solano >= 2)]` From the car you hear Solano finish. The square says the last line with him.
+`[if: !(flag.bond.solano >= 2) && flag.nf_rally_response == 'answered']` As you give the microphone back, a man at the foot of the platform asks where the fund's notice will go up.
+
+`[if: !(flag.bond.solano >= 2) && flag.nf_rally_response == 'policed']` The radio turns to the news from the square. The announcer reads the order and the time printed on it.
+
+`[if: !(flag.bond.solano >= 2) && flag.nf_rally_response != 'answered' && flag.nf_rally_response != 'policed']` From the car you hear Solano finish. The square says the last line with him.
 
 → END

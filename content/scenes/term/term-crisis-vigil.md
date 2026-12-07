@@ -16,27 +16,27 @@ portraits: [muul, baal, salgado, kaval]
 
 ## opening
 
-From the window of the office you can see the Esplanade. The vigil began at seven, as it does every Wednesday outside some municipal office. Tonight it is here, and at eleven nobody has gone home.
+It is eleven. The hymn on the Esplanade has reached its last verse. A woman near the palace railing holds the page where a boy beside her can read it. When the microphone goes quiet, the people nearest the window go on singing.
 
-> **Renata Salgado:** "Forty thousand, the police say. Half came on foot from the halls in the periphery. The other half came on buses with Faith and Family's name on the invoice."
+> **Renata Salgado:** "The police estimate forty thousand. People walked in from the halls on the slopes. There are also buses with Faith and Family's name on the invoice."
 
 > `[if: flag.holy_visit == 'state']` **Renata Salgado:** "The first banner anyone photographed says the Republic received one church and forgot the other. They mean the Holy Father's visit."
 
 > `[if: flag.vote.church_donations == 'passed' || flag.vote.church_donations == 'watered']` **Renata Salgado:** "They are carrying the donations law, page by page. Baal reads from it between hymns."
 
-> `[if: !flag.initiative.basic_education]` **Helena Kaval:** "Look at who is down there. Those are the neighbourhoods where we opened no classroom this term. The Tabernacle opened a hall in each of them. I have the map."
+> `[if: !flag.initiative.basic_education]` **Helena Kaval:** "Some of the names on the banners are from districts where we opened no classroom this term. The Tabernacle has halls there. Some of those children go there to read after lunch."
 
-> `[if: flag.initiative.basic_education]` **Helena Kaval:** "It is smaller than they hoped. Where the new classrooms opened, the Wednesday halls are half empty. This is the half that is left."
+> `[if: flag.initiative.basic_education]` **Helena Kaval:** "A head in one of our new schools asked me what time the buses would be back. Some of her pupils are here with their parents. She wanted to know if she should keep their desks free in the morning."
 
-> `[if: flag.communion_kitchens || flag.holy_visit == 'state' || flag.holy_visit == 'pastoral']` At the edge of the crowd a Communion priest is handing out water from a parish van. He speaks to nobody on the platform and nobody on the platform speaks to him.
+`[if: flag.communion_kitchens || flag.holy_visit == 'state' || flag.holy_visit == 'pastoral']` `[flag: vigil_parish_van = true]` At the edge of the crowd a Communion priest fills plastic cups from a parish van. A woman gives him back the empty cups in a stack so he can use them again.
 
 ⚙️ A government that ignored everything (author's decision D6, review round 2): the vigil can fire on a president who never answered the Tabernacle at all (no service agreement, no Sunday visit, no tour). Then Muul says it at the gate in one line, so the crisis reads as the church acting on its own because nobody spoke to it. Names (religion review, change 3): "the Front" alone is the National Front; this party is "Faith and Family".
 
 > `[if: !flag.fff_negotiating_relationship && flag.tabernacle_visit_status != 2 && !flag.pulpit_tour && !flag.holy_visit]` **Renata Salgado:** "Their bench wrote to this office about the centres, and the Tabernacle invited you on a Sunday. Neither letter was answered. Muul has both copies with him."
 
-Pastor Suren Baal has the microphone on the sound truck. Pastor Kerner Muul is at the palace gate with two members of his bench, asking to be let in.
+Pastor Suren Baal tells the crowd to stay for another prayer. An aide brings word that Kerner Muul is at the palace gate with two members of his bench. You speak to him on the telephone.
 
-> **Kerner Muul:** "Madam President. I can take a message down to them. I can't take nothing."
+> **Kerner Muul:** "Madam President. The people at the front keep asking what they should tell the people at the back. I can take them an answer if you give me one."
 
 → decide
 
@@ -45,17 +45,18 @@ Pastor Suren Baal has the microphone on the sound truck. Pastor Kerner Muul is a
 ⚙️ Four answers. Meeting Muul without Baal splits Faith and Family: Muul gets something modest to carry out (the halls' registers stay as they are and the government will not tax them further), Baal calls it a betrayal. A concession is given to the whole crowd: a national day of prayer on the calendar, or the church kitchens freed of municipal fees. Letting it run costs nothing tonight and the vigil comes back. Clearing it ends it tonight.
 
 1. **"Let it run. The police keep the road open and nothing else."** `[flag: vigil_response = run]` `[fff opinion -1]` `[approval -1 @ tapira, mognagna]` `[+1 FORCE]` `→ END`
-   ↳ > **Renata Salgado:** "Then they will be here next Wednesday. I'll rotate the officers."
+   ↳ > **Renata Salgado:** "I'll tell the office to keep the road open and pass word to the people asking when the buses can leave."
 2. **"Bring Pastor Muul up. Without Pastor Baal."** `[cost: 1 IPI]` `[flag: vigil_response = muul]` `[flag: muul_bridge = true]` `[flag: fff_baal_hostile = true]` `[muul loyalty +2]` `[baal loyalty -3]` `→ muul`
 3. **"Give them something to take home."** `→ concession`
 4. **"Clear the Esplanade tonight."** `[flag: vigil_response = cleared]` `[fff opinion -4]` `[communion opinion -1]` `[approval -3 @ tapira, mognagna]` `[approval +1 @ ibicui]` `[salgado loyalty -1]` `[+2 FORCE]` `[+1 STRUCT]` `[flag: path_harden += 1]` `→ END`
-   ↳ > **Renata Salgado:** "I'll give the order in writing, with your name on it and mine. The priest with the water van has asked to stay until the last of them leaves."
+   ↳ > **Renata Salgado:** "I'll put the order in writing, with your name on it and mine. I'll ask the public office to tell families where to call if they cannot find someone."
+   ↳ `[if: flag.communion_kitchens || flag.holy_visit == 'state' || flag.holy_visit == 'pastoral']` > **Renata Salgado:** "The priest with the parish van has asked if he can stay until the last people leave. I'll have someone answer him."
 
 ## muul
 
-> **Kerner Muul:** "I will say that the halls keep their own books and that this government will not come for them again this term. I will say you received me. Pastor Baal will say I sold the vigil for a cup of coffee."
+Muul asks for a copy of the page with the government's current reporting terms.
 
-> **Kerner Muul:** "He may be right about the price. They will still go home tonight."
+> **Kerner Muul:** "I'll tell them you received the bench and the kitchens can keep filing the forms they use now. Pastor Baal will have his own account of the meeting. I can go back down and ask the people who came on the buses to go home."
 
 → END
 
@@ -63,8 +64,8 @@ Pastor Suren Baal has the microphone on the sound truck. Pastor Kerner Muul is a
 
 ⚙️ What is given, in the crowd's own terms. The holiday is a national day of prayer: Kaval objects in one line (the school calendar). The kitchens: the church meal halls are freed of municipal fees and inspections fees, which Fontes will count later as a small sum.
 
-1. **"A national day of prayer on the calendar."** `[flag: vigil_response = concession]` `[flag: faith_concession = holiday]` `[fff opinion_rv +2]` `[ca opinion_rv -2]` `[kaval loyalty -1]` `[+1 RELIG]` `→ END`
-   ↳ > **Helena Kaval:** "Then I lose a school day and they gain a pulpit. I'll change the calendar. I wanted you to hear me say it."
-2. **"The church kitchens pay no municipal fees."** `[cost: 4 FC]` `[flag: vigil_response = concession]` `[flag: faith_concession = kitchens]` `[fff opinion_rv +2]` `[communion opinion_rv +1]` `[ca opinion_rv -1]` `[+1 RELIG]` `→ END`
-   ↳ > **Kerner Muul:** "That I can carry down. The Archbishop's kitchens will thank you too, though not aloud."
+1. **"A national day of prayer on the calendar."** `[flag: vigil_response = concession]` `[flag: faith_concession = holiday]` `[flag: vigil_concession = holiday]` `[fff opinion_rv +2]` `[ca opinion_rv -2]` `[kaval loyalty -1]` `[+1 RELIG]` `→ END`
+   ↳ > **Helena Kaval:** "I'll have to tell the schools which day they'll lose. The heads will need the date before parents arrange for the children to stay home."
+2. **"The church kitchens pay no municipal fees."** `[cost: 4 FC]` `[flag: vigil_response = concession]` `[flag: faith_concession = kitchens]` `[flag: vigil_concession = kitchens]` `[fff opinion_rv +2]` `[communion opinion_rv +1]` `[ca opinion_rv -1]` `[+1 RELIG]` `→ END`
+   ↳ > **Kerner Muul:** "I can take that back to the cooks. The parishes can use it too. Tell the clerks which fee stops and from what date. They'll have people at their desks with the old bills."
 3. **"No. Not under a crowd."** `→ decide`

@@ -16,32 +16,34 @@ background: president-office
 
 ## opening
 
-Aroun has come without a folder. Voss is already in the room, standing.
+Aroun carries a single sheet from the embassy. The Defense minister has left the telephone free. Beside it is a list of relatives the port has been able to reach.
 
-> **Celeste Aroun:** "The embassy has confirmed it. The freighter Santa Rita, out of Katanaí, was stopped at the narrows on Tuesday and has not been released. Her crew are ashore, 'as guests of the harbour master'. There are nineteen of them."
+> **Celeste Aroun:** "The embassy has confirmed that Mondrath stopped the Santa Rita on Tuesday. It is still being held. There are nineteen crew ashore. One of their families rang the port this morning to ask where to send a letter."
 
-> **Celeste Aroun:** "The Chancellery asks for a harbour charge and a signed acceptance of the inspections. It quotes your statement that no Kunasaian ship stops for a foreign frigate. This one did."
+> **Celeste Aroun:** "The Chancellery asks for a harbour charge and a signed acceptance of the inspections. They've attached our statement telling Kunasaian ships to refuse. They'll give the embassy a release date when they have an answer."
 
-> **Aldric Voss:** "A third frigate joined the other two on Sunday. I can put an escort on the next convoy within the week. If a frigate does not move aside for it, a lieutenant decides what happens next, and he will be twenty-six."
+> **Aldric Voss:** "An escort would change the dispute. A master carrying a cargo would have to wait on a military decision from both countries. We could have another set of families asking the same question tomorrow."
 
-> `[if: flag.arenza_charter_in_force || flag.vassel_member]` **Celeste Aroun:** "Arenza's president telephoned before I could. Under the charter Arenza has standing to ask both of us to a table, and it is willing to use it."
+> `[if: (flag.arenza_charter_in_force || flag.vassel_member) && flag.arenza_government == 'leiva']` **Celeste Aroun:** "President Leiva's office telephoned. It is willing to use the charter council to bring us and Mondrath together. They can put the release of the crew first."
 
-> `[if: !flag.arenza_charter_in_force && !flag.vassel_member && (flag.arenza_terms == 'signed' || flag.mondrath_reply == 3)]` **Celeste Aroun:** "Vassel has offered a room and a date. It is a small country to stand behind. It is the one we have."
+> `[if: (flag.arenza_charter_in_force || flag.vassel_member) && flag.arenza_government != 'leiva']` **Celeste Aroun:** "Arenza's government has offered to use the charter council to bring us and Mondrath together. They can put the release of the crew first."
 
-> `[if: !flag.arenza_charter_in_force && !flag.vassel_member && flag.arenza_terms != 'signed' && flag.mondrath_reply != 3]` **Celeste Aroun:** "I looked for a neighbour who would sit between us. We never built that table, and nobody offers one in a week like this."
+> `[if: !flag.arenza_charter_in_force && !flag.vassel_member && (flag.arenza_terms == 'signed' || flag.mondrath_reply == 3)]` **Celeste Aroun:** "Vassel has offered a room and a date. We can ask it to carry a proposal for the crew's release while the governments arrange to meet."
 
-> **Celeste Aroun:** "I will say this once, as plainly as I can. If the navy escorts the next convoy, there is no fourth meeting like this one. Whatever comes after will not come through my ministry, and it will come before the election."
+> `[if: !flag.arenza_charter_in_force && !flag.vassel_member && flag.arenza_terms != 'signed' && flag.mondrath_reply != 3]` **Celeste Aroun:** "I asked whether a neighbour could bring the two governments together. The embassy has no offer it can take back to the families."
+
+> **Celeste Aroun:** "Madam President, ordering the escort could bring us to war before the election. I can keep asking for a reply through the embassy. I may have nothing to bring you next time."
 
 → decide
 
 ## decide
 
 1. **"Pay the harbour charge and bring the crew home."** `[flag: strait_second = conceded]` `[flag: strait_outcome = conceded]` `[flag: strait_crisis_resolved = true]` `[mondrath relation +1]` `[mondrath aggressiveness_rv -2]` `[approval -2 @ ibicui, tekoku]` `[nf opinion -2]` `[-1 IDEN]`
-   ↳ > **Celeste Aroun:** "They will be home by Sunday. The Front will print the receipt. I would rather explain a receipt than a funeral."
+   ↳ > **Celeste Aroun:** "The embassy can arrange the crew's return now. I'll give the port the confirmed time as soon as I have it, so someone can call the families."
 2. **"Ask the neighbours to sit between us."** `[show if: flag.arenza_charter_in_force || flag.vassel_member || flag.arenza_terms == 'signed' || flag.mondrath_reply == 3]` `[flag: strait_second = mediated]` `[flag: strait_outcome = mediated]` `[flag: strait_crisis_resolved = true]` `[mondrath relation +2]` `[mondrath aggressiveness_rv -2]` `[arenza relation +1]` `[vassel relation +1]` `[aroun loyalty +1]`
-   ↳ > **Celeste Aroun:** "The crew comes home as the first item, before anyone sits down. The inspections become a joint register that both navies sign. Nobody will call it a victory, which is why it will hold."
+   ↳ > **Celeste Aroun:** "The crew's release comes first. The neighbours will ask us both to sign the same inspection register. I'll give the families the release notice as soon as it reaches the embassy."
 3. **"The navy escorts the next convoy through the narrows."** `[flag: strait_second = held]` `[mondrath relation -4]` `[mondrath aggressiveness_rv +3]` `[armed_forces opinion +1]` `[nf opinion +1]` `[+2 FORCE]` `[+1 IDEN]` `[flag: path_harden += 1]`
-   ↳ > **Aldric Voss:** "The convoy sails on the twelfth. I will be at the naval staff that night, and I will telephone you myself."
-   ↳ > **Celeste Aroun:** "I will keep the channel to their chargé open for as long as he answers it."
+   ↳ > **Aldric Voss:** "I'll give the port the government's decision. I'll report back when the ministry has confirmation."
+   ↳ > **Celeste Aroun:** "I'll keep asking their chargé for a release date. The families should still have an answer from our office, even if what we have to say is that we're waiting."
 
 → END

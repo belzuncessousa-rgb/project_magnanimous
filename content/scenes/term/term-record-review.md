@@ -48,9 +48,9 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 > `[if: flag.initiative.transfers]` **Caio Mertens:** "The payments office can tell us which families received the transfers. I'd bring the waiting list as well. That's where the district reporters will start."
 
-> `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Marne can take us through what's open. Leave the signed orders on a separate page, with their inspection dates."
+> `[if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` **Livia Harvan:** "Marne can take us through what's open. Leave the signed orders on a separate page, with their inspection dates."
 
-> `[if: !flag.project1_operating && !flag.project2_operating && (flag.project1_awarded || flag.project2_awarded)]` **Livia Harvan:** "Marne has a site and a schedule. Nothing a voter can walk into yet."
+> `[if: !flag.project1_operating && !flag.project2_operating && !flag.project3_operating && !flag.project4_operating && (flag.project1_awarded || flag.project2_awarded || flag.project3_awarded || flag.project4_awarded)]` **Livia Harvan:** "Marne has a site and a schedule. Nothing a voter can walk into yet."
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "The constitutional package is law. The states that lost by it will campaign on that."
 
@@ -72,7 +72,7 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 > `[if: flag.crisis_avros]` **Caio Mertens:** "And Avros. Whatever we say about clean government, somebody will answer with his name."
 
-> `[if: !flag.initiative.public_health && !flag.initiative.basic_education && !flag.initiative.transfers && !flag.project1_operating && !flag.project2_operating && !flag.pec_passed && !flag.tax_reformed]` **Caio Mertens:** "It is a short list. We kept the lights on and paid what we could."
+> `[if: !flag.initiative.public_health && !flag.initiative.basic_education && !flag.initiative.transfers && !flag.project1_operating && !flag.project2_operating && !flag.project3_operating && !flag.project4_operating && !flag.pec_passed && !flag.tax_reformed]` **Caio Mertens:** "It is a short list. We kept the lights on and paid what we could."
 
 ⚙️ The nomination risk for a market president (endings dossier review, point 2; election rule R9): named here, one turn before the delegates answer. Mertens collects for the Movement and knows its delegates by name. The Capital Party's interest is the other half of the same fact. Gate: any `pm_market.*` and the Movement's opinion below a safe margin.
 
@@ -92,9 +92,9 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
    ↳ > **Livia Harvan:** "Then I'll prepare both diaries. Tell me before the conference does."
 2. **"The services. What stayed open."** `[show if: flag.initiative.public_health || flag.initiative.basic_education || flag.initiative.transfers]` `[flag: record_focus = services]` `[pm opinion +1]`
    ↳ > **Caio Mertens:** "The Movement will like that. It is what they joined for."
-3. **"What we built."** `[show if: flag.project1_operating || flag.project2_operating || flag.project1_awarded || flag.project2_awarded]` `[flag: record_focus = works]`
-   ↳ > `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Then Marne travels with you. He can take the reporters to an operating site."
-   ↳ > `[if: !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "Then we are asking people to vote for a site that is not open yet."
+3. **"What we built."** `[show if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating || flag.project1_awarded || flag.project2_awarded || flag.project3_awarded || flag.project4_awarded]` `[flag: record_focus = works]`
+   ↳ > `[if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` **Livia Harvan:** "Then Marne travels with you. He can take the reporters to an operating site."
+   ↳ > `[if: !flag.project1_operating && !flag.project2_operating && !flag.project3_operating && !flag.project4_operating]` **Livia Harvan:** "Then we are asking people to vote for a site that is not open yet."
 4. **"The reforms. The rules we changed."** `[show if: flag.pec_passed || flag.tax_reformed]` `[flag: record_focus = reforms]`
    ↳ > **Alexander Fontes:** "Then somebody has to explain them in one sentence."
 5. **"We say what we didn't finish, before they say it for us."** `[flag: record_focus = honest]` `[flag: path_hold += 1]`

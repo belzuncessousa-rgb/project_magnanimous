@@ -19,15 +19,15 @@ portraits: [voss, salgado, kesht]
 
 There are two reports on the table and neither is long.
 
-The first is from the upper Ibira. A federal police post at a river landing was overrun in the night. The district officer who wrote it was not there; he lists the names of the men who were.
+The first is from the upper Ibira. A federal police post at a river landing was overrun in the night. The district officer attached the names of the people on duty and the families he has been able to reach.
 
-The second is from Ibicuí. A bus was stopped on the ring road above Katanaí, emptied and burned. Nobody was hurt. The driver was told to say who had done it.
+The second is from Ibicuí. The passengers on a bus above Katanaí were made to get off before it was burned. They reached the depot on foot. The driver went back to check the names against the passenger list.
 
-> **Renata Salgado:** "Upriver it was the Red Tree. In the city it was the Blue Piranhas. They don't like each other. Last night they did the same thing on the same night."
+> **Renata Salgado:** "The first report names the Red Tree. The bus driver names the Piranhas. Justice has opened two files. The reports came in on the same night."
 
 > `[if: flag.informants == 1]` **Darian Kesht:** "In the spring we arrested three of their people in public. I told you then what it would cost us. This is part of the bill."
 
-> `[if: flag.cartel_strike]` **Aldric Voss:** "We moved on the landings and the terminal in November. We took what we could reach. What we could not reach has now answered."
+> `[if: flag.cartel_strike]` **Aldric Voss:** "The landings and the terminal were back on their schedules after November. This morning the district offices are asking whether to send passengers home."
 
 > `[if: flag.cartels_watch_loud && !flag.cartel_strike && flag.informants != 1]` **Renata Salgado:** "We said in your first month that we were watching them. They have decided to find out what that means."
 
@@ -37,9 +37,9 @@ The second is from Ibicuí. A bus was stopped on the ring road above Katanaí, e
 
 > `[if: flag.security_coop.federation == 'full']` **Darian Kesht:** "The Arennian officers at the joint post were not touched. Everyone on the river has noticed that as well."
 
-> `[if: flag.informants == 2 && flag.budget.intelligence != 'cut']` **Darian Kesht:** "My people inside heard about the bus two hours before. Not about the post. That is the limit of what I can see."
+> `[if: flag.informants == 2 && flag.budget.intelligence != 'cut']` **Darian Kesht:** "We had warning of trouble on the road. The report from the river was the first I heard of the attack there."
 
-> **Darian Kesht:** "One more thing, and I will say it once. People who burn a bus to be seen are looking for the next thing to be seen doing. I am moving two more officers to your detail today."
+> **Darian Kesht:** "The landing office and the bus depot are both asking what they can tell people waiting to travel this morning. I have their numbers if you want them called back."
 
 → decide
 
@@ -47,17 +47,17 @@ The second is from Ibicuí. A bus was stopped on the ring road above Katanaí, e
 
 ⚙️ Three answers. Police and courts: lawful and slow; Salgado's answer. The army: fast, costs money now, makes the army stronger in the country (armed-forces dossier C0) and Ibira afraid of both sides; Voss's answer. A truce: the war ends this week and the river belongs to them a little more (it moves toward the cartels' order, `cartel_dominance`); nobody in the room proposes it, Kesht says what it is. Compass: army +2 FORCE; truce -1 FORCE; police and courts +1 STRUCT.
 
-> **Aldric Voss:** "Give me the order and two battalions go upriver this week. It will be over sooner. It will not be clean."
+> **Aldric Voss:** "The army can go upriver under your order. The district offices will need a contact to answer for closures and complaints while it is there."
 
 > **Renata Salgado:** "Give me the prosecutors and the federal police and it stays inside the law. It will take the rest of your term."
 
-> **Darian Kesht:** "There is a third way and I am obliged to name it. Somebody can be sent to ask what they want. They will want the river."
+> **Darian Kesht:** "There's an offer of a truce. Anyone at the landings would still have to deal with whoever has been setting the terms there."
 
 1. **"Police and courts. It stays inside the law."** `[flag: cartel_war = true]` `[flag: cartel_war_response = police]` `[salgado loyalty +1]` `[voss loyalty -1]` `[cartels opinion -1]` `[federation relation +1]` `[tarev relation -1]` `[+1 STRUCT]` `[flag: path_hold += 1]`
    ↳ > **Renata Salgado:** "Then I need every case built to stand in court. I'll tell the families of the men at the post that it will be slow."
 2. **"Send the army upriver."** `[cost: 8 FC]` `[flag: cartel_war = true]` `[flag: cartel_war_response = army]` `[voss loyalty +2]` `[salgado loyalty -1]` `[armed_forces capacity_rv +3]` `[armed_forces opinion +1]` `[cartels opinion -2]` `[approval -2 @ ibira]` `[approval +2 @ tekoku, tapira]` `[federation relation +1]` `[tarev relation -1]` `[+2 FORCE]` `[flag: path_harden += 1]`
    ↳ > **Aldric Voss:** "The order goes out tonight. I will give you a report every week, and I will sign each one."
 3. **"Find out what they want. Quietly."** `[flag: cartel_war = truce]` `[flag: cartel_accommodation = 2]` `[kesht loyalty -2]` `[salgado loyalty -2]` `[cartels opinion +2]` `[flag: corruption += 1]` `[-1 FORCE]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
-   ↳ > **Darian Kesht:** "I will send someone who has never worked for me. The post will be rebuilt. It will be theirs to tolerate."
+   ↳ > **Darian Kesht:** "I'll bring you the terms. The families will still have to ask who's taking complaints at the landing."
 
 → END

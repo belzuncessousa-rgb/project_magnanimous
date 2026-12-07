@@ -19,7 +19,7 @@ The interviewer asks whether you can hear her through the earpiece. When you tel
 
 1. **"Tell her about the outstanding requests."** `[flag: interview_record = requests]`
    ↳ > **Lara Vento:** "Give the district office the reference on your receipt. The handover lists open requests by the office that has them, so the clerk can tell you where to ask for a reply."
-2. **"Give her the verified operating notice."** `[show if: flag.project1_operating || flag.project2_operating]` `[flag: interview_record = delivery]`
+2. **"Give her the verified operating notice."** `[show if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` `[flag: interview_record = delivery]`
    ↳ > **Lara Vento:** "Ask for the operating notice. It gives the first phase that people can use today and the office that runs it. The rest of the work has its own schedule."
 3. **"Keep the interview to the announced dates."** `[flag: interview_record = dates]`
    ↳ The interviewer looks down at the second question, then slides that page under the first.

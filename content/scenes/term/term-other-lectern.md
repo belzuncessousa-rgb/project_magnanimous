@@ -18,7 +18,7 @@ follows: term-final-address   # merged by meeting (revision, December 2026): the
 
 ## opening
 
-The campaign office has emptied. Somebody has left the radio on beside the coffee machine, and the aide turns it up without asking.
+The office is nearly empty. The announcer introduces the rival over the radio beside the coffee machine. The aide takes an unused sheet of campaign paper from the tray and turns up the volume.
 
 > `[if: flag.record.main_rival != 'pm']` **Campaign aide:** "He is answering you live. They gave him four minutes."
 
@@ -26,7 +26,7 @@ The campaign office has emptied. Somebody has left the radio on beside the coffe
 
 ⚙️ The Movement's candidate, when he is the main rival (`record.main_rival == 'pm'`: a Capital Party run, where Lucas Belzens is beside her and does not answer; author's decision, 1 December 2026). Pelan Avros while he leads the bench, otherwise the bench's new leader. One line: Avros takes the services she listed where conditions fell, else what the Movement got for its votes. Neither is a factual error, so no correction is offered. Engine (`finishRecordEncounter`): every rival who is not Lucas is counted alike, so an unanswered charge here still leaves the National Front a little better known; a pass for the revision if the Movement should gain instead.
 
-> `[if: flag.record.main_rival == 'pm' && !flag.avros_charged && flag.avros_outcome != 3 && flag.address.services && flag.record.social == 'deteriorated']` **Pelan Avros:** "She listed clinics tonight. The Movement's bench voted the money for every one of them. Ask in the queue outside whether it arrived."
+> `[if: flag.record.main_rival == 'pm' && !flag.avros_charged && flag.avros_outcome != 3 && flag.address.services && flag.record.social == 'deteriorated']` **Pelan Avros:** "She spoke about clinics tonight. Our bench voted money for the services she's asking us to judge her on. Go down to a clinic and ask the patients what reached the waiting room."
 
 > `[if: flag.record.main_rival == 'pm' && !flag.avros_charged && flag.avros_outcome != 3 && !(flag.address.services && flag.record.social == 'deteriorated')]` **Pelan Avros:** "The President spoke tonight for the Capital Party, about four years the Movement's votes carried. She did not say what the Movement got for them. I am still waiting to hear."
 
@@ -34,11 +34,15 @@ The campaign office has emptied. Somebody has left the radio on beside the coffe
 
 ⚙️ Lucas Belzens, when he is the main rival: one line, the first that applies.
 
-> `[if: flag.record.main_rival == 'lucas' && flag.address.economy && flag.record.economy_outcome != 'growth']` **Lucas Belzens:** "The President spoke about the economy for six minutes and did not say the word 'growth'. I will say it for her: there was none worth the name."
+> `[if: flag.record.main_rival == 'lucas' && flag.address.economy && flag.record.economy_outcome != 'growth']` **Lucas Belzens:** "The President gave us the output figures in words. Listen to what she says about where we finished. Then ask what four years of her budgets bought."
 
-> `[if: flag.record.main_rival == 'lucas' && !(flag.address.economy && flag.record.economy_outcome != 'growth') && flag.address.accountability && flag.record.corruption != 'clean']` **Lucas Belzens:** "The President says the institutions are deciding. She does not say what they are deciding about, or whose signature is on it."
+> `[if: flag.record.main_rival == 'lucas' && !(flag.address.economy && flag.record.economy_outcome != 'growth') && flag.address.accountability && flag.record.corruption != 'clean']` **Lucas Belzens:** "The President spoke about how the case is being handled. I'd ask whose name was on the orders the officials are looking at, and when the public gets to hear the answer."
 
-> `[if: flag.record.main_rival == 'lucas' && !(flag.address.economy && flag.record.economy_outcome != 'growth') && !(flag.address.accountability && flag.record.corruption != 'clean')]` `[flag: lectern_wrong = true]` **Lucas Belzens:** "The President describes a country that grew and paid its bills. I would like to live there. The accounts I have seen describe another."
+`[if: flag.record.main_rival == 'lucas' && !(flag.address.economy && flag.record.economy_outcome != 'growth') && !(flag.address.accountability && flag.record.corruption != 'clean')]` `[flag: lectern_wrong = true]`
+
+> `[if: flag.record.main_rival == 'lucas' && flag.lectern_wrong && flag.record.economy_outcome == 'growth']` **Lucas Belzens:** "The country is producing about what it did on her first day in office. Look up the figures for the year she took office and this year."
+
+> `[if: flag.record.main_rival == 'lucas' && flag.lectern_wrong && flag.record.economy_outcome != 'growth']` **Lucas Belzens:** "She broadcast that speech without giving us an account of what she did in office. Go back to the recording and try to find an account of it."
 
 ⚙️ Edvar Solano, when he is the main rival: one line, the first that applies.
 
@@ -46,16 +50,32 @@ The campaign office has emptied. Somebody has left the radio on beside the coffe
 
 > `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && flag.address.services && flag.record.social == 'deteriorated']` **Edvar Solano:** "She listed clinics. Ask the people who stood in the queue outside them whether they live better than four years ago."
 
-> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe')]` **Edvar Solano:** "She says the river is in hand. Whose hand? Ask in Ibira who collects the fees on it."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe')]` **Edvar Solano:** "She spoke about public safety. Ask in Ibira which fees carry an official receipt and which ones people pay just to get home."
 
-> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && !(flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe'))]` `[flag: lectern_wrong = true]` **Edvar Solano:** "The President describes a country that kept its own house and fed its own people. That is not the country I have travelled."
+`[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && !(flag.address.services && flag.record.social == 'deteriorated') && !(flag.address.safety && (flag.record.security == 'persistent' || flag.record.security == 'severe'))]` `[flag: lectern_wrong = true]`
 
-> **Campaign aide:** "The stations will take a reply until midnight. One paragraph."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && flag.address.services]` **Edvar Solano:** "She talked about the clinics without telling a single patient which office could answer for their hours."
+
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && flag.address.abroad]` **Edvar Solano:** "She left our country's position abroad out of tonight's address. The men in the embassies will have noticed."
+
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && !flag.address.abroad && flag.address.safety]` **Edvar Solano:** "She left public safety out of her address tonight. People who lock their doors at dusk will want to know why."
+
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && !flag.address.abroad && !flag.address.safety && flag.address.economy]` **Edvar Solano:** "She gave an address about the record and left out what the country produces. People in the North have a right to hear that return."
+
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && !flag.address.abroad && !flag.address.safety && !flag.address.economy]` **Edvar Solano:** "She left accountability out of the address. Four years of questions about decisions this government made, and we still haven't heard her answer them."
+
+> **Campaign aide:** "We have until midnight. They said one paragraph. The night editor can read it in the next bulletin."
 
 1. **"Send them the paragraph I already gave. Nothing new."** `[flag: lectern_answer = restated]`
-   ↳ > **Campaign aide:** "The same words, then. They will run them under his."
+   ↳ The aide opens the broadcast transcript and marks the paragraph to send. The announcer is already introducing the news.
 2. **"He has the fact wrong. Send the page that shows it."** `[show if: flag.lectern_wrong]` `[flag: lectern_answer = correct]`
-   ↳ > **Campaign aide:** "With the date and the office that published it. They will have to read it out."
+   ↳ `[if: flag.record.main_rival == 'lucas' && flag.record.economy_outcome == 'growth']` > **Lara Vento:** "Give the station the two periods in the national accounts. Total output rose between the start of the term and now. The difference is on that page."
+   ↳ `[if: flag.record.main_rival == 'lucas' && flag.record.economy_outcome != 'growth']` > **Lara Vento:** "Send the station our transcript. Mark the paragraphs about what happened during the term, before I discussed what comes next."
+   ↳ `[if: flag.record.main_rival != 'lucas' && flag.address.services]` > **Lara Vento:** "Send the paragraph about clinic hours. The district office was named there so people would know where to ask."
+   ↳ `[if: flag.record.main_rival != 'lucas' && !flag.address.services && flag.address.abroad]` > **Lara Vento:** "Send the part I read on Kunasai's dealings abroad. Give them the minute on their own recording so they can play it."
+   ↳ `[if: flag.record.main_rival != 'lucas' && !flag.address.services && !flag.address.abroad && flag.address.safety]` > **Lara Vento:** "Give them the minute on the recording when I spoke about safety. Ask the station to play that passage in full."
+   ↳ `[if: flag.record.main_rival != 'lucas' && !flag.address.services && !flag.address.abroad && !flag.address.safety && flag.address.economy]` > **Lara Vento:** "Send them the paragraph on output as I read it. Give the editor the national accounts for the years it covers."
+   ↳ `[if: flag.record.main_rival != 'lucas' && !flag.address.services && !flag.address.abroad && !flag.address.safety && !flag.address.economy]` > **Lara Vento:** "Send them the passage where I spoke about the government's conduct. Put the minute from the station's tape beside it."
 3. **"Let it stand. People heard us both."** `[flag: lectern_answer = unanswered]`
    ↳ The aide turns the radio down. The presenter has already moved on to the weather in the Strait.
 

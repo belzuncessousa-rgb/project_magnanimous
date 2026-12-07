@@ -12,7 +12,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ## opening
 
-> **Darian Kesht:** "I can put analysts on foreign operations or monitoring here. Each file needs its own instructions."
+> **Darian Kesht:** "I've brought two requests for staff, one for the foreign brief and one for the domestic files. Each needs its own written remit."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
@@ -25,11 +25,11 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 ⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.intelligence`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
 
 1. **"Staff the foreign shielding unit"** `[show if: !flag.initiative.foreign_shielding && !flag.mandate.foreign_shielding]` `[flag: mandate.foreign_shielding = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
-   ↳ > **Darian Kesht:** "I’ll begin with what our own offices can corroborate."
+   ↳ > **Darian Kesht:** "I'll put the assignment in the register and send the first written brief to your office."
 2. **"Staff the domestic monitoring unit"** `[show if: !flag.initiative.domestic_monitoring && !flag.mandate.domestic_monitoring]` `[flag: mandate.domestic_monitoring = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
-   ↳ > **Darian Kesht:** "I’ll give the team the limits of what it can ask for."
+   ↳ > **Darian Kesht:** "I'll have Justice read the remit before the team takes any files."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring)]` `→ END`
-   ↳ > **Darian Kesht:** "I’ll leave the existing work on its schedule."
+   ↳ > **Darian Kesht:** "The current briefs stay with the people already responsible for them."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring]` `→ END`
    ↳ > **Darian Kesht:** "I’ll open the file you named."
 
@@ -43,6 +43,6 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
 
-> **Darian Kesht:** "The total you signed leaves room for the other file."
+> **Darian Kesht:** "The other team is still on the requests sheet. There's room to staff it under the total you signed."
 
 → instructions

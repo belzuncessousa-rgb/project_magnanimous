@@ -8,4 +8,4 @@ priority: 0
 
 # A Burned Bus on the Ring Road
 
-A police post on the upper Ibira was overrun at night and a bus was burned on the Katanaí ring road the same week. Nobody on the bus was hurt; the driver was told to get everyone off first. Minister Salgado said the two organisations acted together for the first time.
+A bus burned on the ring road the same week a police post was overrun on the upper Ibira. Everyone on the bus got off safely. On the next run the driver stopped at the depot to ask if his passengers could wait inside.

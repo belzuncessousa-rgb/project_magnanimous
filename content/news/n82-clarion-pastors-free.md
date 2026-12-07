@@ -3,7 +3,7 @@ id: n82-clarion-pastors-free
 paper: clarion
 chapter: 8
 turn: 2
-when: "flag.fff_endorsement_declined && !(flag.fff_endorsement_announced)"
+when: "flag.fff_endorsement_declined && !flag.fff_endorsement_announced && flag.fff_endorses != 'solano'"
 priority: 1
 # ⚙️ 8.2 party-fff-endorsement declined: Solano in the hall (politics; the engine may give him the endorsement).
 ---

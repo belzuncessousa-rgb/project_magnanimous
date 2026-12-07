@@ -1119,9 +1119,68 @@ describe('What the election year papers can verify', () => {
     [/hear their questions/i, 'visit'], [/tell them what is still pending/i, 'honest'], [/ask marco to speak/i, 'marco'],
   ] as const)('distinguishes a visit to the school from no stop (%s)', (choice, report) => {
     const game = fixture(8, 2, { candidate: 'pm', campaign_active: true, campaign_count: 0, cv_price: 'signed' });
-    expect(news(game, 'n82-voice-stop-')).toEqual(['none']);
+    expect(news(fixture(8, 2, { candidate: 'pm' }), 'n82-voice-stop-')).toEqual(['none']);
     play(game, 'term-campaign-ibicui', [choice]);
     expect(news(game, 'n82-voice-stop-')).toEqual([report]);
+  });
+
+  it.each(['referred', 'evidence_requested'])('does not leak the internal voucher update (%s)', centre_audit_referral => {
+    for (const centre_audit_reply of ['published', 'internal']) {
+      const game = fixture(6, 2, { centre_audit_referral, centre_audit_reply });
+      const result = centre_audit_referral === 'referred' ? 'notice' : 'copy';
+      expect(news(game, 'nx-voice-audit-')).toEqual(centre_audit_reply === 'published' ? [result] : []);
+    }
+  });
+
+  it.each(['answered', 'policed', 'speech', 'passed'])('one account of the rally for %s', nf_rally_response => {
+    const game = fixture(5, 1, { crisis_nf_mobilization: true, nf_rally_response });
+    expect(news(game, 'nx-clarion-rally')).toEqual([nf_rally_response === 'passed' ? '' : '-' + nf_rally_response]);
+    expect(news(game, 'nx-clarion-rally')).toEqual([]);
+  });
+
+  it.each([[/national day of prayer/i, 'concession'], [/kitchens pay no municipal/i, 'kitchens']] as const)(
+    'records the specific concession at the vigil despite a later agreement (%s)', (answer, expected) => {
+      const game = fixture(5, 1, { crisis_faith_unrest: true });
+      play(game, 'term-crisis-vigil', [/give them something/i, answer]);
+      game.state.flags.faith_concession = 'curriculum';
+      expect(news(game, 'nx-voice-vigil')).toEqual(['-' + expected]);
+    });
+
+  it('refusing a cabinet promise also removes the Capital bench fallback', () => {
+    const game = fixture(8, 1, { cp_nomination_platform: true });
+    play(game, 'term-nomination', [/capital party invitation/i, /file the capital party/i,
+      /who would your party bring/i, /no chair is promised/i]);
+    expect(game.state.flags).toMatchObject({ candidate: 'cp', 'ask.cp': 'none', 'ask.cp.fallback': 'none' });
+  });
+
+  it.each([3, 4])('the last interview accepts an operating notice for additional order %i', slot => {
+    const game = fixture(8, 2, { retired: true, ['project' + slot + '_operating']: 4 });
+    play(game, 'term-last-interview', [/verified operating notice/i]);
+    expect(game.state.flags.interview_record).toBe('delivery');
+  });
+
+  it.each([true, false])('remembers who was at the vigil when the square was cleared (%s)', present => {
+    const game = fixture(5, 1, present ? { holy_visit: 'pastoral' } : {});
+    const lines = play(game, 'term-crisis-vigil', [/clear the esplanade/i], /parish van/i).heard;
+    expect(!!game.state.flags.vigil_parish_van).toBe(present);
+    expect(lines.length > 0).toBe(present);
+  });
+
+  it.each([3, 4])('the campaign can follow an extra operating order from review to handover (%i)', slot => {
+    const flags = { ['project' + slot + '_operating']: 4, ['project' + slot + '_awarded']: 4 };
+    const review = fixture(7, 1, flags);
+    play(review, 'term-record-review', [/what we built/i]);
+    expect(review.state.flags.record_focus).toBe('works');
+    const campaign = fixture(8, 2, { ...flags, record_focus: 'works', candidate: 'pm' });
+    expect(play(campaign, 'term-campaign', [], /operating notices for the works speech/).heard).toHaveLength(1);
+    const end = fixture(8, 3, { ...flags, term_ending: 'handover' });
+    expect(play(end, 'term-epilogue', [], /Planning has filed the notices/).heard).toHaveLength(1);
+  });
+
+  it('holding an announcement and explicitly backing Solano give different reports', () => {
+    const held = { fff_endorsement_declined: true };
+    expect(news(fixture(8, 2, held), 'n82-clarion-')).toEqual(['pastors-free']);
+    expect(news(fixture(8, 2, { ...held, fff_endorses: 'solano' }), 'n82-clarion-')).toEqual(['pastors-solano']);
   });
 
   it('reports only a public endorsement at the OPP conference', () => {
