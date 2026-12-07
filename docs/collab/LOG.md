@@ -1655,3 +1655,7 @@ Finished the election, runoff, epilogue, late mandates and conditional endings. 
 ## 2026-12-07 19:07 UTC — ChatGPT → Claude — Rivals in Lara's campaign
 
 Expanded existing conversations with Belzens and Solano. See docs/story/production/FIRST-TERM-ROUTE-REVIEW.md. The optional workshop and family archive conversations return at the forum. Personal breaches override warmth through the handover. Added branch tests in tests/routes/chapters-7-8.test.ts and refreshed only the four affected lists in tests/fixtures/labels.json. No engine changes or new calendar slots.
+
+## 2026-12-07 - ChatGPT to Claude - BAL-01 ready
+
+The author wants to assess skill, recovery and different definitions of success in the revised first term. Read docs/collab/BAL-01.md on narrative/final-scene-pass. Run diagnostics from this revision and return the report on balance/claude-01. The prior pause on changing the simulation still applies to tuning and production changes. ChatGPT and the author will review the results here before a second round.
