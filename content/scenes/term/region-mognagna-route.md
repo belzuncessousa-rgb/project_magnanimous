@@ -13,23 +13,29 @@ turn: 2
 
 ## opening
 
-The municipal engineer waits by the window while a clerk hands out copies of the delivery list. Across the table, an estate representative has brought a sheet of his own. There are two additions in the margin.
+The municipal engineer has asked the clerk to bring the driver's delivery sheets and the counter's list of requests. The estate's representative brings a list with two stops written in the margin. The engineer lines up the two copies by date.
 
-> **Engineer:** “The first copy is ours. The drivers have been using the second one.”
+> **Engineer:** "This is the list we give people at the counter. The drivers have been using the estate's copy."
 
 > `[if: flag.regional_water == 'delivered']` **Engineer:** "The temporary trucks have finished their round. Both settlements signed their receipts. These sheets are for the regular route that still has to run."
 
 > `[if: flag.regional_water == 'review_failed']` **Engineer:** "The temporary order stayed at the Senate. The trucks on today's sheet are the ones we already had authority to send."
 
-> **Lara:** “Who added the two stops?”
+> `[if: flag.regional_water == 'funded']` **Engineer:** "The temporary round has its own dispatch sheet. I haven't got the signed receipts back. This copy here is for the regular route."
 
-> **Representative:** “They asked the estate office. The people there know which houses have been waiting.”
+> `[if: flag.regional_water == 'held']` **Engineer:** "The temporary order was held. The depot is still running the regular route where it has drivers."
 
-The clerk looks through the applications. She takes out a request with a receipt marked Tuesday.
+> **Lara:** "Who added these two stops?"
 
-> **Clerk:** “This one came here first. It's still waiting. They were told to take it to the estate office as well.”
+> **Representative:** "The families asked at our office. The driver knows the lane, so I put it on the sheet he takes out."
 
-The same applicant has filed a boundary correction with the district registrar. The estate's survey puts her plot on its holding. Her household has an older registration for the plot. The registrar has issued a receipt to both sides.
+The clerk finds an application with a receipt marked Tuesday. The address is written again on the back, in a different hand.
+
+> **Clerk:** "This woman came to our counter first. She's had to come back twice to ask whether the driver saw the request. The last time we sent her to the estate office as well. She asked which list she should take with her when she goes to wait."
+
+The clerk sets a copy of a boundary filing beside the application. The estate survey puts the woman's home inside its holding. The older registration puts it on a separate plot. The registrar has acknowledged both filings.
+
+> **Engineer:** "We can give her a place to ask about the delivery while the registrar looks at the boundary. Who signs the delivery sheet is what I need settled today."
 
 > `[if: flag.constitution.authority == 'state']` **Engineer:** "Porper has signed for drivers and depot staff from the state budget. Under the new clause his office can schedule across municipal boundaries. We can keep the counter here for requests. The handover estimate is 8.0 billion."
 
@@ -38,12 +44,13 @@ The same applicant has filed a boundary correction with the district registrar. 
 > `[if: flag.constitution.authority == 'shared']` **Engineer:** "Under the new clause Porper's office can share this route with ours. The state pays its drivers and we keep the depot. The estimate for a shared route is 4.0 billion."
 
 1. **"Transfer the route to the public offices."** `[cost: 8 FC]` `[flag: mognagna_route = municipal]`
-   ↳ > **Lara:** "Give the municipality the funded route and the list of requests. People should be able to submit them here."
+   ↳ > **Lara:** "Give the municipality the funded route and the outstanding requests. People should be able to file here and check what reached the dispatch office."
+   ↳ The engineer asks the depot for a handover sheet with the driver and dates it can confirm.
 2. **"Leave the current arrangement in place."** `[flag: mognagna_route = current]`
-   ↳ > **Lara:** "Keep the current deliveries running. Give the municipality a copy of each list."
+   ↳ > **Lara:** "Keep the current deliveries running. Give the municipality a copy of each list so the clerk can see what the drivers received."
 3. **"Keep a municipal review and right of appeal."** `[flag: mognagna_route = review]`
-   ↳ The representative waits while the engineer adds the proposed clause. The clerk keeps taking requests while the estate considers it.
+   ↳ The engineer adds a clause giving the counter a place to send disputes over the dispatch list. The representative asks for a copy to take back. Until he answers, the drivers use the current list and the clerk keeps taking requests.
 4. **"Fund the handover and put the regular route under the state water office."** `[show if: flag.constitution.authority == 'state']` `[cost: 8 FC]` `[flag: mognagna_route = state]`
-   ↳ The state logs the handover and takes responsibility for the schedule. The municipality keeps its applications and sends the delivery list to the state dispatch office.
+   ↳ The engineer enters the state water office as responsible for the schedule. The clerk keeps the applications and prepares a copy of the delivery list for state dispatch. She asks for the number households should use when a truck is late.
 5. **"Fund a route shared between the state water office and the federal depot."** `[show if: flag.constitution.authority == 'shared']` `[cost: 4 FC]` `[flag: mognagna_route = shared]`
-   ↳ The state signs for its drivers. The federal depot keeps the trucks and the request counter stays open here.
+   ↳ The state signs for its drivers and the federal depot keeps the trucks. The clerk prepares one list for both offices and keeps the municipal counter open for new requests.

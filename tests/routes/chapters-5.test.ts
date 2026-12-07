@@ -38,7 +38,7 @@ function at(chapter: number, turn: number, fixture: Fixture = {}): Game {
 
 /** Play one scene to its end. `prefer` picks by label in order; otherwise the seeded generator picks. Returns the
  *  choices taken as `beat:n`. Screens are answered the way the harness answers them. */
-function play(game: Game, id: string, opts: { prefer?: RegExp[]; seed?: number } = {}): string[] {
+function play(game: Game, id: string, opts: { prefer?: RegExp[]; seed?: number; draw?: number } = {}): string[] {
   const prefer = [...(opts.prefer ?? [])];
   // a small well-mixed generator (mulberry32): the walk's own generator alternates in its low bits
   let k = ((opts.seed ?? 0) + 1) * 0x9e3779b9;
@@ -75,7 +75,7 @@ function play(game: Game, id: string, opts: { prefer?: RegExp[]; seed?: number }
         else resolveVote(game.state, bill!, {});
       } else if (item.arg === 'debt') {
         const preset = Number(game.state.flags.debt_policy);
-        applyDebtPolicy(game.state, preset === 1 || preset === 2 ? preset : 3, preset === 2 ? 40 : 10, 12);
+        applyDebtPolicy(game.state, preset === 1 || preset === 2 ? preset : 3, preset === 2 ? (opts.draw ?? 40) : 10, 12);
       } else if (item.arg === 'budget-final') {
         const choices = inheritedBudget(content);
         for (const m of content.ministries) { const t = game.state.flags['budget.' + m.id]; if (typeof t === 'string') choices[m.id] = { tier: t as 'low' }; }
@@ -1091,5 +1091,69 @@ describe('The neighbours\' letters (diplomacy-mondrath-note)', () => {
     const quiet = at(5, 3, { flags: { mondrath_reply: 1 } });
     expect(play(quiet, 'diplomacy-mondrath-note')).toEqual(['courtesy:1']);
     expect(quiet.state.flags.mondrath_note).toBe('unanswered');
+  });
+});
+
+describe('What reaches the papers at midterm', () => {
+  const stories = (game: Game, prefix: string) => game.collectEdition().papers.flatMap(p => p.items)
+    .filter(item => item.id.startsWith(prefix)).map(item => item.id.slice(prefix.length));
+
+  it.each([
+    ['backed', 'passed', 'passed'], ['senate', 'watered', 'amended'], ['backed', 'failed', 'kept'],
+    ['register', '', 'register'], ['withdrawn', '', 'withdrawn'], ['unanswered', '', 'unheard'],
+  ])('reports the donations outcome once for %s / %s', (position, vote, report) => {
+    const game = at(5, 3, { flags: { church_donations_position: position, 'vote.church_donations': vote } });
+    expect(stories(game, 'n53-voice-donations-')).toEqual([report]);
+  });
+
+  it.each([
+    [/correct the notices/i, 'corrected'], [/additional applications/i, 'staffed'], [/bring your table inside/i, 'front'],
+  ] as const)('reports the actual registry instruction for %s', (choice, report) => {
+    const game = at(5, 2, { flags: { nf_channel: 'open' } });
+    play(game, 'term-tekoku', { prefer: [choice] });
+    expect(stories(game, 'n52-clarion-queue-')).toEqual([report]);
+  });
+
+  it.each([
+    [/of course she can/i, true], [/no picture today/i, false], [/leave when Mertens/i, false],
+  ] as const)('only prints the market picture with permission (%s)', (choice, allowed) => {
+    const game = at(5, 3);
+    play(game, 'personal-celia-sunday', { prefer: [choice] });
+    expect(stories(game, 'n53-voice-market')).toHaveLength(allowed ? 1 : 0);
+  });
+
+  it('distinguishes a public tax pledge from the refusal Lucas takes to the forum', () => {
+    const yes = at(5, 3);
+    play(yes, 'party-capital-chairs', { prefer: [/no new taxes/i] });
+    expect(stories(yes, 'n53-ledger-pledge')).toHaveLength(1);
+    const no = at(5, 3);
+    play(no, 'party-capital-chairs', { prefer: [/tie the Treasury/i] });
+    expect(no.state.flags.lucas_tax_pledge_refused).toBe(true);
+    expect(stories(no, 'n53-ledger-pledge')).toHaveLength(0);
+  });
+
+  it.each([
+    [{ 'vote.term_lessa_return': 'passed' }, 'seats'],
+    [{ pec_second_reading: true, 'vote.term_pec': 'passed', pec_representation: 'population' }, 'seats'],
+    [{ pec_second_reading: true, 'vote.term_pec': 'passed', pec_representation: 'equal' }, 'package'],
+    [{ pec_second_reading: true, 'vote.term_pec': 'failed' }, 'failed'],
+  ] as const)('prints a second reading only after a recorded vote, including later sittings (%s)', (flags, result) => {
+    const game = at(6, 2, { flags: { ...flags } });
+    expect(stories(game, 'ledger-second-reading-')).toEqual([]);
+    game.state.flags.lessa_second_sitting_closed = 'voted';
+    expect(stories(game, 'ledger-second-reading-')).toEqual([result]);
+    expect(stories(game, 'ledger-second-reading-')).toEqual([]);
+  });
+
+  it('renews the inherited balance without attaching a new loan to a zero draw', () => {
+    const game = at(5, 1);
+    game.state.nation.debt = 1000;
+    play(game, 'term-debt-second', { prefer: [/roll the fund/i, /draw the new credit/i], draw: 0 });
+    expect(game.state.flags.debt_second).toBe('rollover');
+    expect(game.state.flags.fund_conditions).toBeFalsy();
+    expect(game.state.flags.fund_privatisation).toBeFalsy();
+    expect(game.state.flags.debt_borrowed).toBe(false);
+    expect(game.state.nation.debt).toBe(1000);
+    expect(stories(game, 'n51-ledger-debt-')).toEqual(['renewed']);
   });
 });

@@ -11,4 +11,4 @@ foreign: true
 
 # Creditors Watch Kunasai's Treasury Sitting
 
-The Fund's loan to Kunasai came up for renewal this month. The Fund, the Federation and Zharan each had an offer on the Treasury's desk. Diplomats say the choice tells more about Kunasai's direction than any speech of the last two years.
+The Fund's loan to Kunasai came up for renewal this month. Foreign lenders are watching how much of the next budget goes to debt service. Diplomats say the choice tells more about Kunasai's direction than any speech of the last two years.

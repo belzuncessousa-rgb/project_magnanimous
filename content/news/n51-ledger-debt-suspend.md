@@ -10,4 +10,4 @@ priority: 1
 
 # Kunasai Suspends Payments on Its Debt
 
-The Treasury will make no payment on the public debt this quarter. Minister Fontes said the country cannot pay and prefers to say so. Importers in Katanaí report that suppliers abroad now ask for cash before shipping.
+The Treasury has suspended payments on the public debt for the remainder of the term. Minister Fontes said the country cannot pay and prefers to say so. Importers in Katanaí report that suppliers abroad now ask for cash before shipping.

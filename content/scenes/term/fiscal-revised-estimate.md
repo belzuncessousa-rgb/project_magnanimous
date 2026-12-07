@@ -13,23 +13,23 @@ follows: term-midterm-allocation   # merged by meeting (revision, December 2026)
 
 ## opening
 
-Fontes holds the expenditure summary upright while an assistant takes the other copies around the table. He sets it flat when she reaches your chair.
+Fontes lifts the last sheet out of the green case. Livia shifts the allocation papers aside to make room for it.
 
-> **Alexander Fontes:** "The left column is what we expected. The right is what has cleared. I've put the existing commitments ahead of any work that's still under consideration."
+> **Alexander Fontes:** "The dates on the left are when we expect the receipts. The dates on the right are when the bills fall due. The contracts we've signed are entered first. The works still awaiting a decision are underneath."
 
-> `[if: flag.constitution.finance == 'retention']` **Alexander Fontes:** "The states now keep their larger share at collection. The federal estimate uses the receipts that will reach our account. The signed payments are still due on their dates."
+> `[if: flag.constitution.finance == 'retention']` **Alexander Fontes:** "I've used the new federal share. The states keep the rest at collection, so less reaches this account."
 
-> `[if: flag.constitution.finance == 'equalization']` **Alexander Fontes:** "The protected state payments are on their own schedule. We can review the remaining receipts for new starts when those commitments are covered."
+> `[if: flag.constitution.finance == 'equalization']` **Alexander Fontes:** "The protected payments to the states have their own dates in the right column. I've counted them before the proposed starts."
 
-> `[if: flag.budget_outcome == 'reduced']` **Alexander Fontes:** "The Senate gave us less room in the first ceiling. I want to see what remains after the signed payments before we give departments any more start dates."
+> `[if: flag.budget_outcome == 'reduced']` **Alexander Fontes:** "The lower ceiling the Senate passed still applies. Some of those proposed starts may have to wait even after the receipts come in."
 
-> `[if: flag.budget_outcome == 'growth' || flag.budget_outcome == 'large']` **Alexander Fontes:** "The Senate approved room for some of the new requests. I still want the dates of the actual receipts against each start."
+> `[if: flag.budget_outcome == 'growth' || flag.budget_outcome == 'large']` **Alexander Fontes:** "The Senate gave us room for some new work. We can give departments dates once we know which receipts will cover each start."
 
-> **Livia Harvan:** "Put any item that needs a vote on the last page. The responsible office can see which decision is still ahead of them."
+> **Livia Harvan:** "Mark anything that needs another signature or a Senate vote. Today we're giving Treasury an instruction for the forecast. The money stays where it is."
 
 1. **"Protect the schedule of existing obligations."** `[flag: fiscal_estimate_instruction = protect]`
-   ↳ > **Alexander Fontes:** "I'll ask the departments which proposed starts can wait and bring you any gap I can't cover."
+   ↳ > **Alexander Fontes:** "I'll confirm the dates on the signed work first and ask departments which proposed starts can wait."
 2. **"Find a lawful transfer for the pending capital priority."** `[show if: flag.great_project >= 1 && !flag.project1_awarded && FC > 0]` `[flag: fiscal_estimate_instruction = transfer_review]`
-   ↳ > **Livia Harvan:** "Bring me the source, the amount, and the authorization each office would need."
+   ↳ > **Livia Harvan:** "Check which lines are free, how much they could yield, and whose authority a transfer would need. Bring the figures back before anyone issues an order."
 3. **"Keep the available balance in reserve."** `[show if: FC > 0]` `[flag: fiscal_estimate_instruction = reserve]`
-   ↳ > **Alexander Fontes:** "I'll carry that balance into the final forecast before we agree another start date."
+   ↳ > **Alexander Fontes:** "I'll carry it forward in the forecast and leave it off the list of proposed starts."

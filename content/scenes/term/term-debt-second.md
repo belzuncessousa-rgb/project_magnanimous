@@ -19,21 +19,19 @@ turn: 1
 
 ## opening
 
-Alexander Fontes has brought one folder and a second, thinner one that he keeps under his hand.
+Fontes opens the debt register to the page he brought you before the first budget. Aroun reads down the column of payment dates while he sets out your copy.
 
-> **Alexander Fontes:** "The Fund's loan comes up for renewal this quarter. Before we open the green case I need to know how we carry the debt for the second half of the term. There are more ways than there were two years ago. I have costed all of them."
+> **Alexander Fontes:** "This balance goes back to the loans we inherited. We can keep paying on the old dates or review the terms now. I need your answer before we open the green case."
 
 > `[if: flag.clean_ledger_rate]` **Alexander Fontes:** "We have paid principal on time and nothing is overdue. The Fund noticed. That is why our rate is lower than the one you inherited."
 
-> `[if: flag.arrears > 0]` **Alexander Fontes:** "We have payments overdue. Every lender in this folder knows it, and every offer in it is worse for that."
+> `[if: flag.arrears > 0]` **Alexander Fontes:** "I've marked the overdue payments in red. Changing the schedule still leaves us with bills we should already have paid."
 
-> `[if: flag.fund_conditions]` **Alexander Fontes:** "The loan we drew in the first year came with conditions. You were told the list of state companies was due at this review. This is the list."
+> `[if: flag.fund_conditions]` **Alexander Fontes:** "The money we drew in the first year came with a spending ceiling and a list of companies for the Fund to review. I've clipped the list behind the terms."
 
-He moves the thin folder to your side of the desk.
+> `[if: flag.fund_conditions]` **Alexander Fontes:** "Until we settle that loan's conditions, the ceiling keeps every department below its expanded budget."
 
-> `[if: flag.fund_conditions]` **Alexander Fontes:** "While those conditions run, the green case cannot raise any department to an expanded total. I will say it again when we open it."
-
-> `[if: flag.fund_terms_eased]` **Alexander Fontes:** "You asked Royce for a longer schedule without conditions, and the board agreed. So the Fund has no list for us. It also has less to offer."
+> `[if: flag.fund_terms_eased]` **Alexander Fontes:** "You asked Royce for longer terms. The board agreed to offer a smaller line of credit with no sale list. I've kept their letter with the register."
 
 → ways
 
@@ -43,14 +41,14 @@ He moves the thin folder to your side of the desk.
 
 ⚙️ One gate and one line added by the projects writer (review round 2 B40; nothing else here was touched): the Federation's loan asks that no Zharani firm work in the ports, so it is not offered while Zharan holds the thirty-year lease at Katanaí (`zharan_port == 'lease'`, 4.3), and Aroun says why.
 
-> `[if: flag.zharan_port == 'lease' && (flag.export_agreement == 'concession' || (relation.federation >= 6 && !flag.zharan_in_ibira))]` **Celeste Aroun:** "The Federation has no offer on this table. Its one condition was no Zharani firm in our ports, and Zharan holds Katanaí's berth for thirty years. Pryce did not need to write that down."
+> `[if: flag.zharan_port == 'lease' && (flag.export_agreement == 'concession' || (relation.federation >= 6 && !flag.zharan_in_ibira))]` **Celeste Aroun:** "Pryce ruled out a loan while the thirty-year lease at Katanaí is in force. His government wants Zharani firms out of the ports."
 
-> **Alexander Fontes:** "Tell me which one I draft."
+> `[if: resource.FC > 0 && !flag.arrears]` **Alexander Fontes:** "If you want to pay down the principal, you can set an amount to come out each quarter. Leave it at zero and the balance stays available for the green case."
 
 1. **"Keep the schedule as it is."** `[flag: debt_second = hold]` `→ close`
-   ↳ > **Alexander Fontes:** "Then nothing changes. The next government inherits the same notice, with our interest paid on it."
+   ↳ > **Alexander Fontes:** "I'll keep the payment dates in the register."
 2. **"Pay principal from the balance."** `[show if: resource.FC > 0 && !flag.arrears]` `[flag: debt_second = paydown]` `[flag: debt_policy = 1]` `[open: debt]` `→ close`
-   ↳ > **Alexander Fontes:** "It comes out of what the green case could spend. I'll show you both figures."
+   ↳ > **Alexander Fontes:** "I'll use the amount you enter to revise the cash forecast."
 3. **"Roll the Fund's loan over."** `[show if: !flag.no_more_fund]` `→ fund`
 4. **"Hear Zharan's offer."** `[show if: done.p2-sadrah && relation.zharan >= 4]` `→ zharan`
 5. **"Hear the Federation's offer."** `[show if: (flag.export_agreement == 'concession' || (relation.federation >= 6 && !flag.zharan_in_ibira)) && flag.zharan_port != 'lease']` `→ federation`
@@ -60,85 +58,104 @@ He moves the thin folder to your side of the desk.
 
 ## fund
 
-⚙️ The Fund again. With conditions in force and no easing, renewing means accepting the sale list (`fund_privatisation`): unions and the Vanguard will hear of it, business will like it. With the terms eased (2.1) or bargained with Pryce (chapter 4) there is no list. Fresh credit is the same debt screen as at 2.3.
+⚙️ Renewing under standard conditions commits the government to the sale list (`fund_privatisation`). Royce's eased terms and the Pryce bargain waive the sale list. The Pryce bargain lowers the rate on the renewed share and leaves any existing spending ceiling in force. The debt screen adds fresh credit only on a positive draw.
 
-> `[if: flag.fund_conditions && !flag.pryce_bargain && !flag.fund_terms_eased]` **Alexander Fontes:** "They renew on one condition. We put two of the companies on that list up for sale before the end of the term. Which two is ours to choose, later. That we sell is not."
+> `[if: flag.fund_conditions && !flag.pryce_bargain && !flag.fund_terms_eased]` **Alexander Fontes:** "The board will renew if we put two companies from the list up for sale before the term ends. The choice of companies is ours."
 
 > `[if: (!flag.fund_conditions || flag.fund_terms_eased) && !flag.pryce_bargain]` **Alexander Fontes:** "They renew without a list. The rate stays where it is."
 
-> `[if: flag.pryce_bargain]` **Alexander Fontes:** "They renew without a list, and a little cheaper on the share they renew. The Federation's director spoke for us, as Ambassador Pryce said he would."
+> `[if: flag.pryce_bargain]` **Alexander Fontes:** "The Federation's director got us a lower rate on the share they're renewing. The board waived the sale list for this renewal. Any spending ceiling already in force stays in force."
 
-> `[if: !fiscal.lenders_closed]` **Alexander Fontes:** "They will also lend a little more, if you want cash for the second project. Every hundred we add takes more of our receipts in interest, and they stop at a limit of their own."
+> `[if: !fiscal.lenders_closed]` **Alexander Fontes:** "They've offered a fresh line as well. A draw would give us cash for the next project and add interest to the bill from this quarter. We can renew the old balance without taking the cash."
 
-> `[if: fiscal.lenders_closed]` **Alexander Fontes:** "They will not lend more. The interest already takes too much of what we collect for their board to add to it."
+> `[if: !fiscal.lenders_closed && !flag.fund_conditions && !flag.pryce_bargain && !flag.fund_terms_eased]` **Alexander Fontes:** "If we take new money, the board wants two state companies put up for sale before the term ends. It would also cap every department below its expanded budget."
+
+> `[if: fiscal.lenders_closed]` **Alexander Fontes:** "Renewal is all the board will sign. Interest already takes too much of what we collect for them to advance any more."
 
 1. **"Renew it, without new money."** `[flag: debt_second = rollover]` `[federation relation +1]` `→ close` `[if: flag.fund_conditions && !flag.pryce_bargain && !flag.fund_terms_eased]` `[unions opinion -1]` `[cv opinion -1]` `[business opinion +1]` `[-1 ECON]`
-   ↳ > **Alexander Fontes:** "I'll sign the renewal. Their mission comes back in the last year to see what we did with it."
-2. **"Renew it, and draw the new credit."** `[show if: !fiscal.lenders_closed]` `[flag: debt_second = rollover]` `[flag: debt_policy = 2]` `[open: debt]` `[federation relation +1]` `→ close` `[if: !flag.pryce_bargain && !flag.fund_terms_eased]` `[flag: fund_conditions = true]` `[unions opinion -1]` `[cv opinion -1]` `[business opinion +1]` `[-1 ECON]`
-   ↳ > **Alexander Fontes:** "Cash now, a larger balance after. Their conditions run until it is repaid."
+   ↳ > **Alexander Fontes:** "I'll send back the renewal on its own."
+2. **"Renew it, and draw the new credit."** `[show if: !fiscal.lenders_closed]` `[flag: debt_second = rollover]` `[flag: debt_policy = 2]` `[open: debt]` `[federation relation +1]` `→ credit`
 3. **"Not this one."** `→ ways`
+
+## credit
+
+`[if: !(flag.debt_borrowed_amount > 0)]` `[flag: debt_borrowed = false]` `[flag: debt_policy = 3]` `→ renewal-only`
+
+> `[if: !flag.pryce_bargain && !flag.fund_terms_eased]` `[flag: fund_conditions = true]` `[unions opinion -1]` `[cv opinion -1]` `[business opinion +1]` `[-1 ECON]` **Alexander Fontes:** "I'll enter the draw under the standard terms. The green case will use the Fund ceiling. I'll need two names for the sale list before the term ends."
+
+> `[if: flag.pryce_bargain || flag.fund_terms_eased]` **Alexander Fontes:** "I'll attach the credit schedule. The board has waived the list of companies."
+
+→ close
+
+## renewal-only
+
+> **Alexander Fontes:** "Zero on the new line. I'll renew the old balance and leave the credit form unsigned."
+
+→ close
 
 ## zharan
 
-⚙️ Zharan refinances a large share of the balance at half the Fund's rate (after the lease of 4.3 a little better, after a refusal clearly worse: CHAPTER_FIVE_TUNING.debt.zharanByPort; balance pass, B39 / M21). The collateral is the berth at Katanaí on a lease (engine: `zharan_port = lease` unless a berth was already granted at 4.3). The Federation answers with the one cut of its trade preference. Aroun says what it costs abroad; Fontes says what it saves. Sadrah is not in the room.
+⚙️ Zharan refinances four tenths of the balance. The rate depends on the decision about Katanaí at 4.3 (`CHAPTER_FIVE_TUNING.debt.zharanByPort`). An existing commercial berth or lease remains in force. In the other cases the agreement pledges a lease. The Federation answers with the one cut of its trade preference.
 
-> `[if: flag.zharan_port != 'lease' && flag.zharan_port != 'refused']` **Celeste Aroun:** "Nima Sadrah left the terms with me. Zharan takes over four tenths of what we owe the Fund, at half the rate. Their bank wants a lease on a berth at Katanaí as security."
+> `[if: flag.zharan_port != 'lease' && flag.zharan_port != 'refused']` **Celeste Aroun:** "Sadrah's bank will take over four tenths of the Fund balance at half the Fund rate."
 
-> `[if: flag.zharan_port == 'lease']` **Celeste Aroun:** "Nima Sadrah left the terms with me. Zharan takes over four tenths of what we owe the Fund, at two fifths of the rate. He said the lease is why it is not half. Their bank wants that lease named as security."
+> `[if: flag.zharan_port == 'lease']` **Celeste Aroun:** "Sadrah's bank will take over four tenths of the Fund balance at two fifths of the Fund rate. The agreement names their existing lease on Katanaí's eastern terminal as security."
 
-> `[if: flag.zharan_port == 'refused']` **Celeste Aroun:** "Nima Sadrah left the terms with me. Zharan takes over four tenths of what we owe the Fund, at two thirds of the rate. It was half before you refused him the port. Their bank wants a lease on a berth at Katanaí as security."
+> `[if: flag.zharan_port == 'refused']` **Celeste Aroun:** "Sadrah's bank will take over four tenths of the Fund balance. The rate they sent after you refused them the port is sixty-five percent of the Fund rate."
 
-> `[if: flag.zharan_port == 'berth' || flag.zharan_port == 'lease']` **Celeste Aroun:** "They already have the berth. This turns a courtesy into a mortgage."
+> `[if: flag.zharan_port == 'berth']` **Celeste Aroun:** "The bank asks us to keep their commercial berth. It stays under the port authority on the terms we agreed."
 
-> **Celeste Aroun:** "The Federation will read it the same morning. Pryce told me in advance what they would do: our exports lose their preference in Arennian ports."
+> `[if: flag.zharan_port != 'berth' && flag.zharan_port != 'lease']` **Celeste Aroun:** "The bank wants a lease on a berth at Katanaí as security. It is part of the agreement you'd be signing today."
 
-> **Alexander Fontes:** "It is the cheapest money in the folder. The Fund's conditions end with the Fund's share. I would want the lease terms read by someone who is not grateful."
+> **Celeste Aroun:** "Pryce has made clear what this means for our exporters. The Federation strips the preference in its ports when we borrow from Zharan."
+
+> **Alexander Fontes:** "We still owe the principal. The saving is on the interest, and the Fund's spending and sale conditions end. I'll put the freight figures beside the saving before we enter it in the forecast."
 
 1. **"Sign with Zharan."** `[flag: debt_second = zharan]` `[zharan relation +2]` `[federation relation -3]` `[nf opinion_rv -1]` `[fontes loyalty -1]` `[-1 IDEN]` `→ close`
-   ↳ > **Celeste Aroun:** "I'll tell Sadrah today and Pryce tomorrow. He will ask why he heard second."
+   ↳ > **Celeste Aroun:** "I'll send Sadrah the acceptance and have Trade alert the exporters before their next consignments leave."
 2. **"Not this one."** `→ ways`
 
 ## federation
 
 ⚙️ The Federation's bridge loan: three tenths of the balance at two thirds of the rate. It asks that no Zharani firm work in Ibira or the ports for the rest of the term (an open Zharani financing request is closed: `zharan_financing_closed`) and writes cooperation on the river into the loan (`security_coop.federation = limited` if nothing was agreed at 4.2). Zharan takes it badly.
 
-> **Celeste Aroun:** "Ambassador Pryce's offer is smaller and comes with a sentence I had to read twice. No Zharani company in Ibira or in our ports while the loan runs. And their officers on the river, under an agreement on cooperation."
+> **Celeste Aroun:** "Pryce's terms bar Zharani firms from Ibira and our ports while the loan runs. That closes any request for Zharani financing we still have open. Cooperation with the Federation on the river goes into the loan as well."
 
 > `[if: flag.export_agreement == 'concession']` **Celeste Aroun:** "They offer it because they already hold the first refusal on the ore. They are lending against their own contract."
 
-> **Alexander Fontes:** "Three tenths of the balance, at two thirds of what the Fund charges. The Fund's conditions go with the share it replaces."
+> **Alexander Fontes:** "They take over three tenths of the balance at two thirds of the Fund rate. The Fund's spending and sale conditions end. We still owe the rest of the balance to the Fund."
 
 1. **"Sign with the Federation."** `[flag: debt_second = federation]` `[flag: zharan_financing_closed = true]` `[federation relation +2]` `[zharan relation -3]` `[nf opinion_rv -1]` `[-1 IDEN]` `→ close` `[if: !flag.security_coop.federation]` `[flag: security_coop.federation = limited]`
-   ↳ > **Celeste Aroun:** "I'll tell Pryce. Sadrah will ask for a meeting and I'll have nothing to give him."
+   ↳ > **Celeste Aroun:** "I'll send Pryce our answer and send the restriction to the ports and the project office."
 2. **"Not this one."** `→ ways`
 
 ## bonds
 
 ⚙️ Domestic bonds, decided here and only here (`debt_bonds`). The state sells a part of the debt to Kunasaian savers. What they ask depends on how much they trust this government to stay and to put the country first (engine: bondRate, from her IDEN and national approval; `bond_offer` = better / worse than the Fund, written for this line). Fontes says which it is, in words. It crowds out a little private lending this year. The proceeds repay the Fund's conditional loan first, so `fund_conditions` ends. The National Front approves of owing Kunasaians.
 
-> **Alexander Fontes:** "We sell a part of the debt to our own savers. Pension funds, the cooperative banks, anyone with a counter. They ask no conditions. They ask a rate."
+> **Alexander Fontes:** "We can sell bonds here. The pension funds and cooperative banks buy them, and we use their money to pay down part of the Fund balance. Our debt stays on the books. We pay the bondholders for that share."
 
-> `[if: flag.bond_offer == 'better']` **Alexander Fontes:** "I sounded the banks. They would take it below what the Fund charges. They think this government will be here to pay, and they like being asked."
+> `[if: flag.bond_offer == 'better']` **Alexander Fontes:** "The banks would bid below the Fund's standard rate. They seem willing to trust our next budgets."
 
-> `[if: flag.bond_offer != 'better']` **Alexander Fontes:** "I sounded the banks. They would take it, at more than the Fund charges. They are not sure of us. It would be dearer money that we owe to ourselves."
+> `[if: flag.bond_offer != 'better']` **Alexander Fontes:** "The banks want at least the Fund's standard rate. They would buy the bonds, but they want to be paid for the risk."
 
-> **Alexander Fontes:** "It also takes some lending away from firms this year. A small cost, and a real one."
+> **Alexander Fontes:** "What the banks put into the auction is money they would otherwise have lent to firms. We would feel some of that this year."
 
 > `[if: flag.fund_conditions]` **Alexander Fontes:** "The proceeds would repay the Fund's loan of the first year before anything else. Their conditions end the day it is repaid."
 
 1. **"Issue the bonds."** `[flag: debt_second = bonds]` `[nf opinion +1]` `[business opinion -1]` `[+1 IDEN]` `→ close`
-   ↳ > **Alexander Fontes:** "I'll announce the auction for next month. The first buyers will want to be photographed."
+   ↳ > **Alexander Fontes:** "I'll publish the auction notice. The banks can bid on the same terms as the pension funds."
 2. **"Not this one."** `→ ways`
 
 ## repudiate
 
 ⚙️ Repudiating the overpriced share: only for a government with the evidence (the Corvel costing, the file sent to Salgado or the lawsuit) and clean hands (low corruption, nothing overdue). A part of the balance is written off. The Fund closes its door for good, the Federation cuts the trade preference, the economy takes one shock. The Capital Party gets an argument; the National Front loses one.
 
-> **Alexander Fontes:** "The sanitation loan President Luz signed was priced a third above the works it paid for. We have the costing. A government with clean books can say it will not pay for the overcharge."
+> **Alexander Fontes:** "I've put the prices in President Luz's sanitation contract beside the cost of the work. Annex nine is where most of the difference comes from. We can dispute the overcharge and stop paying that share. The rest stays on the schedule."
 
-> **Celeste Aroun:** "The Fund will never lend to us again while any of us is alive. The Federation will take away the port preference. Arenza and Veldmoor will say nothing and watch what happens to us."
+> **Celeste Aroun:** "The Fund will close its books to us. The Federation will withdraw the preference our exporters have at its ports."
 
-> **Alexander Fontes:** "The markets will punish us once, this year. I have costed that too. It is not small."
+> **Alexander Fontes:** "There is a saving on the debt. I've also allowed for a drop in output when buyers and lenders pull back. The two belong on the same page."
 
 1. **"We do not owe that part. Write it off."** `[flag: debt_second = repudiate]` `[federation relation -3]` `[fontes loyalty -1]` `[nf opinion +2]` `[cv opinion +1]` `[business opinion -2]` `[cp capacity_rv +4]` `[+1 IDEN]` `→ close`
    ↳ > **Alexander Fontes:** "I'll file the notice with the costing attached. I would like my objection minuted, and then I will defend it in public as if it were mine."
@@ -148,9 +165,11 @@ He moves the thin folder to your side of the desk.
 
 ⚙️ Suspending payments: the failure road of a government that is already behind. Interest stops for the rest of the term; the Fund closes; the Federation cuts the preference; the economy takes a larger shock and living conditions fall everywhere. The Capital Party campaigns on it.
 
-> **Alexander Fontes:** "If we announce that we cannot pay, we stop paying. That is the whole of the advantage. The Fund closes. The preference goes. Prices rise within the month, and Lucas Belzens will read the notice aloud in the Senate."
+> **Alexander Fontes:** "The overdue bills are still in the register. This would suspend payments for the rest of the term. We would carry the balance forward, and the Fund would close its books to us."
 
-> **Alexander Fontes:** "I will sign it if you tell me to. I will not tell you it is a plan."
+> **Celeste Aroun:** "Our exporters lose the Federation preference as well."
+
+> **Alexander Fontes:** "I've put the drop in output into the forecast. We will have less coming in by the time the next ministry bills arrive."
 
 1. **"Suspend payments."** `[flag: debt_second = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[cp capacity_rv +8]` `→ close`
    ↳ > **Alexander Fontes:** "Then I draft the notice tonight, and the letter to the banks before it."
@@ -160,6 +179,6 @@ He moves the thin folder to your side of the desk.
 
 ⚙️ One closing line, then the green case (`term-midterm-allocation`, required, next).
 
-> **Alexander Fontes:** "That settles how we owe. What we fund is in the green case. I'll bring it in."
+Fontes closes the register and draws the green case to his side of the desk.
 
 → END

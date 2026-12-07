@@ -25,24 +25,24 @@ turn: 3
 
 ## wing
 
-Vando Trembolo arrives with two members of his bench. He has asked for a fourth chair. An aide brings one in, but nobody sits in it.
+Vando Trembolo and two members of his bench take the three chairs opposite your desk. An aide brings in the extra chair Trembolo asked for. He pulls it up beside his own.
 
-> **Vando Trembolo:** "One of our colleagues said she would come if the party leadership agreed to let her discuss the proposal. She called from the stairs. She's gone back to their office."
+> **Vando Trembolo:** "One of our colleagues said she would come if the leadership put the proposal on its agenda. She called from the stairs. She's gone back to the party office to wait for an answer."
 
-He gives you a copy of the statements his group has sent to the leadership. The first concerns an agricultural measure. The second concerns who will speak for the bench at the next negotiation.
+Trembolo gives you the two letters his group sent to the leadership. One asks to be heard on the measures affecting growers. The other asks the party to agree who will speak for the bench when it next meets the government.
 
 > `[if: flag.tobacco_draft_action == 'seek_support']` **Vando Trembolo:** "When Sollis circulated her draft, our leadership agreed to discuss the advertising rules. We asked for the growers to be heard on the proposed levy. They told us to leave that out of the talks."
 
 > **Lara Vento:** "Are you asking me to decide the measure, or to speak to the party?"
 
-> **Vando Trembolo:** "The measure is yours to decide. We need to know what it says before we decide what we tell the party."
+> **Vando Trembolo:** "I want to know which text our growers will have to work under. Then I need to know if my group can come back to discuss it with the rest of the bench here."
 
-> `[if: (flag.fff_cp_offer || flag.fff_bill_position == 'submitted') && seats.fff > 0] [flag: fff_cp_offer = true]` **Vando Trembolo:** "They've offered to put our proposal before their conference. They want us to stand on their programme."
+> `[if: (flag.fff_cp_offer || flag.fff_bill_position == 'submitted') && seats.fff > 0] [flag: fff_cp_offer = true]` **Vando Trembolo:** "Faith and Family offered to put our proposal before their conference. They'd want us to stand on their programme if we went with them. The people who came with me want to see what this party can still do first."
 
 1. **"I'll discuss the measure with the full bench."** `[flag: cp_agriculture_response = full_bench]`
-   ↳ Trembolo asks for the text the leadership will see.
+   ↳ Trembolo asks for enough copies of the text for every member to read the same terms before the meeting.
 2. **"Bring me a proposal your group can actually support."** `[flag: cp_agriculture_response = signed_proposal]`
-   ↳ Trembolo agrees to return with signatures or a tally.
+   ↳ Trembolo turns over his copy of the letter and asks his colleagues who can speak to the members who stayed away. He says he'll bring you back the names of those willing to sign.
 3. **"The government's position stands."** `[flag: cp_agriculture_response = government_position]`
    ↳ > **Vando Trembolo:** "Then I'll tell them we have an answer. They can decide who they want speaking for them next week."
 
@@ -52,7 +52,7 @@ He gives you a copy of the statements his group has sent to the leadership. The 
 
 The door opens again. Lucas Belzens comes in alone and sits in the fourth chair.
 
-> **Lucas Belzens:** "The leadership agreed to discuss it, Vando. I came to say so myself, a little late. Madam President, since I am here, I have one matter of my own."
+> **Lucas Belzens:** "I've told the executive we should hear it, Vando. I'll ask them to put it on the agenda. Madam President, while I'm here, there's something I'd like to ask for myself."
 
 → ask
 
@@ -60,7 +60,7 @@ The door opens again. Lucas Belzens comes in alone and sits in the fourth chair.
 
 ⚙️ Face without the dispute: the two of them together, by appointment. Vando first, on what the farm states got this year. Then Lucas, on what the party will say about the economy, by the record. Information only until the ask.
 
-Vando Trembolo has brought three chairs' worth of senators and left two of them in the corridor. Lucas Belzens sits beside him. They did not arrive together.
+Trembolo tells the aide the other two senators will wait outside. When Lucas Belzens arrives, he takes the chair beside Trembolo and waits while he finishes with the farm figures.
 
 > `[if: flag.tapira_bailout == 'plain']` **Vando Trembolo:** "Tapira's growers had their season carried by the Treasury. I said in the Senate who decided it. I am saying it here as well."
 
@@ -74,19 +74,19 @@ Vando Trembolo has brought three chairs' worth of senators and left two of them 
 
 ⚙️ Added in review round 2 (B71, B17). Vando collects Tapira's price for ending the Senate impasse (`impasse_outcome == 8`, the 4.x crisis): one line, so that bargain has a person who comes back for it. And when the five-year rule on investment taxes was already given to the chambers (`business_pact`, 4.3), Lucas says he cannot charge her on taxes.
 
-> `[if: flag.impasse_outcome == 8]` **Vando Trembolo:** "When the Senate was stuck you asked me what Tapira wanted, and I told you. I have come to see whether it is in this year's case. My growers ask me every week."
+> `[if: flag.impasse_outcome == 8]` **Vando Trembolo:** "When the Senate was stuck you asked what Tapira wanted. We sent you our request for a hearing on the agriculture schedule and what the states keep. The growers ask me every week whether there's a date for it."
 
-> `[if: flag.business_pact]` **Lucas Belzens:** "You have already given the chambers five years without a new tax on investment, in writing. I cannot charge you with what you signed, and I will not pretend to."
+> `[if: flag.business_pact]` **Lucas Belzens:** "The chambers have your promise in writing on investment taxes. I won't tell them you're planning to tax their next investment. They'll still ask what will happen to the rest of their bills."
 
 > `[if: flag.tax_reformed == 2]` **Lucas Belzens:** "You lowered the rates and simplified the code. My party would have done the same and will say so. We will also say who pays for the smaller state, since you have not."
 
-> `[if: flag.tax_reformed == 1]` **Lucas Belzens:** "You raised the rates on the people who employ the rest. They are my voters, and they have stopped investing while they wait to see what you do next."
+> `[if: flag.tax_reformed == 1]` **Lucas Belzens:** "You raised the business rates. Two firms from my district put their orders on hold after the vote. They'll ask me what comes next when I speak to them."
 
 > `[if: flag.tax_reformed != 1 && flag.tax_reformed != 2]` **Lucas Belzens:** "Half a term, and the tax code is the one you inherited. My party will ask what the time was used for."
 
-> `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Lucas Belzens:** "And the debt. Every firm in Katanaí that borrows abroad is paying this year for what your Treasury announced in February. I will not need to exaggerate it."
+> `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Lucas Belzens:** "Since the Treasury's debt announcement, firms in Katanaí have told me their lenders abroad want higher rates. I'll ask the Treasury which of those costs it counted before it made the announcement."
 
-> `[if: flag.debt_second == 'zharan' || flag.debt_second == 'federation']` **Lucas Belzens:** "On the debt I will be fair. You found cheaper money. I will ask what was pledged for it, and I expect you have an answer."
+> `[if: flag.debt_second == 'zharan' || flag.debt_second == 'federation']` **Lucas Belzens:** "You found cheaper financing for the debt. I'll ask the Treasury to publish what the new lender asked for in return."
 
 → ask
 
@@ -94,20 +94,20 @@ Vando Trembolo has brought three chairs' worth of senators and left two of them 
 
 ⚙️ Lucas asks for one concrete thing, in person, and says plainly that he will use the answer. Two versions by the Treasury's state. Conceding: `rival.lucas.charge = none`, his voters hear he got it (`popularity.cp` down one for him as an opponent with less to say; the Capital Party's opinion of her up). Refusing: the charge is his (`taxes` or `arrears`), `popularity.cp` up. Putting it off: nothing is written here.
 
-> `[if: flag.arrears > 0]` **Lucas Belzens:** "The Treasury owes its suppliers and has not paid them. Publish the list: who is owed, how much, since when. If you publish it, I have nothing to reveal. If you do not, I will find it and read it out."
+> `[if: flag.arrears > 0]` **Lucas Belzens:** "Suppliers with overdue bills have been coming to my office. I'd like Treasury to publish who is owed, how much and since when. If it publishes the list, that's what I'll take to those firms. If it doesn't, I'll ask for the figures in public."
 
-> `[if: !(flag.arrears > 0)]` **Lucas Belzens:** "Tell the firms of this country that there will be no new taxes before the election. One sentence, in public. If you say it, I cannot campaign on their fear. If you do not, I will."
+> `[if: !(flag.arrears > 0)]` **Lucas Belzens:** "I'd like you to tell firms in public there will be no new taxes before the election. An assurance here stays between us. The people drawing up next year's orders need to be able to point to a statement."
 
 1. **"You'll have my answer in the campaign."** `→ last-word`
-   ↳ > **Lucas Belzens:** "Then I will ask again where more people are listening. Thank you for the chair."
+   ↳ > **Lucas Belzens:** "I'll ask again during the campaign, then. You can give me your answer where everyone can hear it."
 2. **"Publish the list. Every supplier, every date."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = none]` `[flag: arrears_published = true]` `[cp capacity_rv -4]` `[cp opinion +1]` `[business opinion +1]` `[fontes loyalty -1]` `[-1 STRUCT]` `→ last-word`
-   ↳ > **Lucas Belzens:** "Good. I will say you did it before I asked twice. I will also read the total."
+   ↳ > **Lucas Belzens:** "I'll tell the suppliers to look for the Treasury's list. Some of them will want to know how it decides who is paid first."
 3. **"The Treasury's books are not your campaign leaflet."** `[show if: flag.arrears > 0]` `[flag: rival.lucas.charge = arrears]` `[cp capacity_rv +4]` `→ last-word`
-   ↳ > **Lucas Belzens:** "Then you have told me what my first question at the forum is."
+   ↳ > **Lucas Belzens:** "Then I'll ask for the accounts at the forum. The firms that have spoken to me will be listening."
 4. **"No new taxes before the election. I'll say it this week."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = none]` `[flag: no_new_taxes_pledge = true]` `[cp capacity_rv -4]` `[cp opinion +1]` `[business opinion +2]` `[unions opinion -1]` `[-1 ECON]` `→ last-word`
-   ↳ > **Lucas Belzens:** "Then I lose a speech and my voters gain a year. I can live with that. Vando, you heard it."
-5. **"I won't tie the Treasury's hands for your campaign."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = taxes]` `[cp capacity_rv +4]` `→ last-word`
-   ↳ > **Lucas Belzens:** "Then I will tell them you were asked and declined. That is all I need to say."
+   ↳ > **Lucas Belzens:** "I'll give the firms the date. They'll want to see the exact wording when it comes out."
+5. **"I won't tie the Treasury's hands for your campaign."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = taxes]` `[flag: lucas_tax_pledge_refused = true]` `[cp capacity_rv +4]` `→ last-word`
+   ↳ > **Lucas Belzens:** "I'll tell the firms I asked for a public pledge and you didn't give me one. Then I'll ask again at the forum."
 
 ## last-word | Before He Goes
 
@@ -117,9 +117,9 @@ Vando Trembolo has brought three chairs' worth of senators and left two of them 
 
 Lucas Belzens stops at the door and lets Trembolo go ahead of him.
 
-> **Lucas Belzens:** "One more thing, and it is not a charge. A year from now your delegates will read your record aloud. If they close their door on it, my party has a chair. I will say that once and not again."
+> **Lucas Belzens:** "If your delegates turn you down at the convention, ring me before you decide what to do. I can get you a hearing at our conference. For now I'd like that to stay here."
 
 1. **"I have a party, Senator."** `→ END`
    ↳ > **Lucas Belzens:** "So have I. Good afternoon, Madam President."
 2. **"I'll remember who said it."** `[flag: bond.lucas += 1]` `[flag: lucas_chair_offered = true]` `→ END`
-   ↳ > **Lucas Belzens:** "That is all I asked."
+   ↳ > **Lucas Belzens:** "You know where to reach me."

@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 5.3 term-project-second, a power pays (federation / zharan / both): the partner's advance.
 ---
 
-# Foreign Money for the Second Project
+# Foreign Advance for Proposed Second Project
 
-The government's second Great Project will be built partly with money from abroad. The advance has reached the Treasury. Minister Fontes confirmed the amount. The Ledger asked for the conditions and was told they are standard.
+The Treasury has received an advance from abroad for the proposed second project. The money goes back if the government lets the deadline for an award pass.

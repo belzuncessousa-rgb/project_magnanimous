@@ -20,6 +20,12 @@ turn: 1
 
 It is past eight. The lamps are on in the office and somebody has sent up sandwiches nobody ordered. Caio Mertens has taken the chair by the window. Alexander Fontes has a single sheet in front of him, face down.
 
+`[if: flag.project2_advance_returned]` Fontes turns the sheet over. A receipt for the return of the advance is stapled to the top.
+
+> `[if: flag.project2_advance_returned && flag.project2_financing == 'private']` **Alexander Fontes:** "Brandt's members have their advance back. We missed the date for the order. Take the project off the list of works under way."
+
+> `[if: flag.project2_advance_returned && flag.project2_financing != 'private']` **Alexander Fontes:** "The deadline passed without a signed order. We've returned the foreign advance. Make sure the campaign office knows before it prints the map."
+
 > **Livia Harvan:** "Ten months to the count. Tonight we decide what we say we did. I'd like the party to hear it from us before it hears it from the Clarion."
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda Troes sits at the end of the table with the notebook she has kept since the first night.

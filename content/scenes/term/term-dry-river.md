@@ -18,13 +18,15 @@ turn: 2
 
 ## opening
 
-The boat ties up at the pier of Porto Jari at low water. You climb the last metre on a ladder.
+The boat ties up below the pier of Porto Jari at low water. Someone on the pier holds the ladder steady while you climb.
 
-Upriver, two gold dredges are working the far bank. The clinic boat is moored beside the pier with its engine cover off. The police post is a blue house with six men in it.
+Two dredges are working the far bank. The clinic boat is moored beside the pier with its engine cover off. At the top of the steps, a man waiting by the blue police post takes off his hat and comes down to meet you.
 
 > **Mayor Jatobá:** "Madam President. Aurelio Jatobá, mayor for eleven years. The last president to stand on this pier was Castelar. He promised us the river."
 
-> `[if: flag.cartel_dominance]` **Mayor Jatobá:** "You know the town. You were here in the winter and you left it as you found it. It is still as you found it."
+> `[if: flag.cartel_dominance && done.term-cartel-dominance]` **Mayor Jatobá:** "You saw this stretch of river when you came before. We have the same boats and the same staff at the post."
+
+> `[if: flag.cartel_dominance && !done.term-cartel-dominance]` **Mayor Jatobá:** "Some of the families upriver have left. People ask me whether the clinic will still call there. I'm keeping the stops on the list until I hear from the crew."
 
 > `[if: flag.cartel_war == true && flag.cartel_war_response == 'army']` **Mayor Jatobá:** "You will excuse the sandbags at the post. Since the war began the boats come when the army says they can."
 
@@ -32,9 +34,9 @@ Upriver, two gold dredges are working the far bank. The clinic boat is moored be
 
 > `[if: !flag.cartel_dominance && flag.cartel_war != true && (flag.cartel_line == 'ignore' || flag.cartels_softened)]` **Mayor Jatobá:** "It is quiet. I will not tell you why it is quiet, and you did not come here to ask."
 
-> `[if: flag.project.5 || flag.project.1]` **Mayor Jatobá:** "They say the capital has the Ibira on a list now. We have been on lists."
+> `[if: flag.project.5 || flag.project.1]` **Mayor Jatobá:** "I hear the capital has been looking at the Ibira again. If there is a plan that covers this landing, please send me a copy."
 
-> `[if: !flag.project.5 && !flag.project.1]` **Mayor Jatobá:** "Your government built somewhere else. I read the reasons. They were good reasons."
+> `[if: !flag.project.5 && !flag.project.1]` **Mayor Jatobá:** "The investment papers I saw were for somewhere else. I brought you the list of stops for our boat. Most of the places on it have no road to a clinic."
 
 → pier
 
@@ -54,14 +56,18 @@ Upriver, two gold dredges are working the far bank. The clinic boat is moored be
 
 > **Community health agent:** "The clinic boat comes twice a month when the engine runs. Last month it came once. I sent three women downriver in a fishing boat."
 
-> **Mayor Jatobá:** "And the post has six men. I do not ask you for both. I have learned to ask for one."
+The health agent shows you the list she checks when the boat comes in. Two dates have been crossed out.
+
+> **Community health agent:** "One woman came back the next morning. Her husband had taken the boat out to work without knowing she'd need it again. With a regular day I could tell her when to ask him to stay."
+
+> **Mayor Jatobá:** "The post has six officers. It covers the landings as well as the town. I know you have other places asking for staff. I'd take the boat or the post if you can give us one."
 
 1. **"Fund the clinic boat: a mechanic, fuel, every week."** `[cost: 4 FC]` `[flag: ibira_river_service = funded]` `[approval_rv +3 @ ibira]` `[health +4 @ ibira]` `[indigenous opinion +1]` `[+1 WELF]` `→ pier`
-   ↳ > **Community health agent:** "Every week. I will write the days on the pier so people believe it."
+   ↳ > **Community health agent:** "I'll speak to the crew about the mechanic and fuel. When they confirm a day each week, I'll put the dates here at the pier."
 2. **"Reinforce the police post."** `[cost: 3 FC]` `[flag: ibira_river_service = policing]` `[cartels capacity -1]` `[stability_rv +1 @ ibira]` `[indigenous opinion -1]` `[+1 FORCE]` `→ pier`
-   ↳ > **Mayor Jatobá:** "Twelve men, then. I will find them beds. Tell them who pays them, and tell them often."
+   ↳ > **Mayor Jatobá:** "I'll find beds once I know how many officers can come. We still have this notice for the clinic boat. I'll leave it where people can find it."
 3. **"It goes in the final allocation file, with my name on it."** `[flag: ibira_river_service = deferred]` `→ pier`
-   ↳ > **Mayor Jatobá:** "A file. Good. I will ask your Treasury for its number."
+   ↳ > **Mayor Jatobá:** "Give me the Treasury's reference when you have it. I'll use the present boat schedule until there's an allocation."
 4. **"I can't promise either today."** `[flag: ibira_river_service = none]` `→ pier`
    ↳ > **Mayor Jatobá:** "Then you are the first one who said so on the pier and not in a letter."
 
@@ -69,13 +75,15 @@ Upriver, two gold dredges are working the far bank. The clinic boat is moored be
 
 ⚙️ The settler camp (labour dossier `region-ibira-camp`). About ninety families from Tapira's estates, landless, camped on public land where the road meets the river. Bento Arruda speaks for them: he wants title. Iracema Tuyú says the camp's edge crosses the boundary the Council claims: she wants to be asked first. The federal land officer says what the law allows. Earlier decision answered for: the Tauá consultation, if there was one (`taua_consulted`). `ibira_camp` = titled / cleared / left. A camp left to itself is where the Red Tree hires (it weighs on `cartel_dominance`).
 
-> **Bento Arruda:** "Ninety families, Madam President. They cut cane in Tapira until the mills mechanised. This is public land and nobody is using it. Give them paper and they will plant."
+Bento Arruda, who speaks for the Landless Workers' Front, has spread a sketch of the camp over the end of a bench. Iracema Tuyú, the Ibira Peoples' Council's spokeswoman, lays the Council's filed boundary beside it.
 
-> **Iracema Tuyú:** "Some of it is public land. The upper edge is inside the line our Council filed with your registry nine years ago. Nobody answered the filing. They can stay below the creek. Ask us before you draw above it."
+> **Bento Arruda:** "Ninety families, Madam President. They cut cane in Tapira until the mills mechanised. We came here looking for ground the families could plant without being told to move on. I want the registry to tell us which plots it can title."
 
-> `[if: flag.taua_consulted]` **Iracema Tuyú:** "You asked us at Tauá before the machines moved. I am asking you to do the same here, for less."
+> **Iracema Tuyú:** "Part of it is public land. The upper edge crosses the line our Council filed nine years ago. We are willing to discuss the ground below the creek. Bring the survey to the Council so the communities can see where each plot ends."
 
-> **Land officer:** "I can title the plots below the creek after a consultation. That takes a season and a surveyor. Or the federal police can move the camp off the road. Or it stays as it is, and I file nothing."
+> `[if: flag.taua_consulted]` **Iracema Tuyú:** "At Tauá you asked to hear the councils before anyone settled the scope. I'm asking you to do that here too."
+
+> **Land officer:** "For titles below the creek I'd need a survey and the result of the consultation. Allow a season for that work. You can also ask the federal authorities to move the camp off the road, or leave it where it is for now."
 
 A woman from the camp has been listening with a child asleep against her shoulder. She asks the land officer to point out the creek. He shows her where his finger crosses the blue line.
 
@@ -87,10 +95,11 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 
 1. **"Title the plots below the creek, after the Council is consulted."** `[cost: 8 FC]` `[flag: ibira_camp = titled]` `[landless opinion +2]` `[indigenous opinion +1]` `[household +4 @ ibira]` `[+1 WELF]` `[-1 STRUCT]` `→ pier`
    ↳ > **Bento Arruda:** "A season is a long time in a tent. They will wait if there is a date on the paper."
+   ↳ > **Land officer:** "I'll register the survey request and arrange a meeting with the Council. I'll leave the parcel numbers blank until we've checked the line."
 2. **"Move the camp off the road."** `[flag: ibira_camp = cleared]` `[stability +1 @ ibira]` `[landless opinion -2]` `[cv opinion -1]` `[+1 FORCE]` `→ pier`
-   ↳ > **Bento Arruda:** "Then they go back to Tapira with nothing, and I tell them who decided."
+   ↳ > **Bento Arruda:** "I'll tell them who decided. Some have no place to go back to in Tapira. I'll need to tell them how much time they have to find somewhere else."
 3. **"Leave it as it is for now."** `[flag: ibira_camp = left]` `→ pier`
-   ↳ > **Land officer:** "Then I file nothing. Somebody else will offer them work before we do."
+   ↳ > **Land officer:** "I'll keep the list of households. I have no authority to issue a title against it today."
 
 ## border | Across the River
 
@@ -102,16 +111,16 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 
 > `[if: !(flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened)]` **Envoy of Tarev:** "Chairman Morav regrets the incidents on the river. Tarev has no laboratories on its bank. We have said so, and we are prepared to cooperate, in an appropriate form."
 
-> **Celeste Aroun:** "He means that their police will not look, and that they would like to be seen offering."
+> **Celeste Aroun:** "His government has offered to talk. I'd ask for written terms before either side announces a patrol."
 
-> `[if: flag.tarev_stance == 'federation']` **Envoy of Tarev:** "We have noted the Arennian officers on your bank. My government asked me to say that it noted them."
+> `[if: flag.tarev_stance == 'federation']` **Envoy of Tarev:** "We have noted your arrangements with the Federation. My government asked what part in the river discussions you expect it to have."
 
 > `[if: flag.tarev_stance == 'zharan']` **Envoy of Tarev:** "Our friends in Zharan have spoken to us on your behalf. We listened, as one listens to a creditor."
 
 > `[if: flag.tarev_stance == 'joint' || flag.tarev_stance == 'pressure' || flag.tarev_stance == 'none']` **Celeste Aroun:** "Our position on the border is already on paper. He came to see whether you would repeat it to his face."
 
 1. **"Propose a joint river patrol."** `[show if: !flag.tarev_stance]` `[cost: 1 EPI]` `[flag: tarev_stance = joint]` `[flag: tarev_stance_host = ibira]` `[tarev relation +1]` `[cartels capacity_rv -1]` `[-1 IDEN]` `→ pier`
-   ↳ > **Envoy of Tarev:** "The Chairman will be pleased to announce it. The patrols will need a timetable. We will send ours."
+   ↳ > **Envoy of Tarev:** "I'll send the Chairman your proposal. Our ministries can discuss what both sides would agree to before we announce anything."
 2. **"Our police will follow them across the river if they must."** `[show if: !flag.tarev_stance]` `[flag: tarev_stance = pressure]` `[flag: tarev_stance_host = ibira]` `[tarev relation -2]` `[tarev aggressiveness_rv +2]` `[cartels capacity_rv -1]` `[veldmoor relation -1]` `[nf opinion +1]` `[+1 FORCE]` `[+1 IDEN]` `→ pier`
    ↳ > **Envoy of Tarev:** "I will report the sentence exactly as you said it. I advise you to remember it exactly as well."
 3. **"The border stays as it is."** `[show if: !flag.tarev_stance]` `[flag: tarev_stance = none]` `[flag: tarev_stance_host = ibira]` `→ pier` `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened]` `[tarev relation +1]`

@@ -10,4 +10,4 @@ priority: 2
 
 # The Clause That Disappeared
 
-The Civic Alliance's clause on church donations was withdrawn before it reached the floor. Senator Roan Telves did not say why. Pastor Kerner Muul's bench voted with the government twice this week.
+The Civic Alliance's clause on church donations was withdrawn before it reached the floor. Senator Roan Telves did not say why. Pastor Kerner Muul declined to say how his bench would vote on the government's next bill.

@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 5.1 term-debt-second, debt_second = paydown: restraint; it debits the room for the mid-term allocation.
 ---
 
-# Treasury Pays Down Principal
+# Treasury Reviews Principal Payments
 
-The Treasury has used part of its balance to pay principal on the public debt. Minister Fontes said interest will weigh a little less on every budget from now on. Ministers who had plans for the balance were told on Monday.
+The Treasury has reviewed the amount it can put towards principal each quarter. Payments fall due at the close of the quarter. Departments will have to allow for them before committing the balance.

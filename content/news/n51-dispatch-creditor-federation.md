@@ -11,4 +11,4 @@ foreign: true
 
 # An Arennian Bank Takes the Fund's Place
 
-MOREYA — An Arennian bank will refinance Kunasai's loan from the Fund. Ambassador Lionel Pryce called it proof of confidence. Zharan's mission noted that its own offer had been lower. Kunasai's talks with Zharan on financing are closed.
+MOREYA — An Arennian bank will refinance three tenths of Kunasai's debt. Ambassador Lionel Pryce called it proof of confidence. Kunasai's talks with Zharan on financing are closed.

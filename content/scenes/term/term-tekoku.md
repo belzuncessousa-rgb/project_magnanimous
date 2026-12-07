@@ -20,11 +20,11 @@ turn: 2
 
 ## opening
 
-The federal registry of Atiaiaba is one hall with four counters. Two are open. The queue runs from the counters to the door and along the pavement outside.
+Atiaiaba's registry has four counters. Two are open. At the door, a man reads an address aloud from a notice while the people behind him try to get a look at it.
 
 A registry clerk has been sent to meet you. She has a ring of keys in one hand and a stack of printed notices in the other.
 
-> **Registry clerk:** "When a place opens, somebody has to call the person who is next. The notices have been sending people back to the old office."
+> **Registry clerk:** "That's the address of the old office. It closed when we moved the files here. People go there, find the door locked, then get back here after we've called their number."
 
 > `[if: flag.constitution.authority == 'state']` **Registry clerk:** "Since the new rule the office answers to the state government. The hours are signed in Atiaiaba now. The money for them still comes from you."
 
@@ -32,7 +32,7 @@ She stops beside an old man near the front of the queue. He holds a folder again
 
 > **Registry clerk:** "This gentleman has been here on four Tuesdays. Show the President the certificate, please."
 
-> **Man in the queue:** "It is my birth certificate. It is in Veldran, because that is what the parish wrote in when I was born. The old office wants a translation with a federal stamp. The federal stamp is at the old office."
+> **Man in the queue:** "It is my birth certificate. It is in Veldran, because that is what the parish wrote in when I was born. The notice says to get a translation stamped at the old office. I took the bus there this morning and there was nobody to see."
 
 > **Man in the queue:** "I want my pension card. I am not asking for anything else."
 
@@ -40,7 +40,7 @@ Outside the open door there is a folding table on the pavement. Three people sit
 
 `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` Henrick Daur gets up from the table and comes in. He shakes the clerk's hand first and calls the old man by his name.
 
-> `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` **Henrick Daur:** "Madam President. We said we could work together on Tekoku's services. This is a service. My volunteers have filled in ninety forms since the morning, and the clerk has nobody to stamp them."
+> `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` **Henrick Daur:** "Madam President. We said we could work together on Tekoku's services. This is a service. My volunteers have filled in ninety forms since the morning. The people who brought them still have to wait for a clerk to check them."
 
 > `[if: flag.nf_channel == 'refused']` **Registry clerk:** "That is Senator Daur at the table. He comes on Tuesdays. I have not asked him to leave, because the forms he sends in are filled in correctly."
 
@@ -48,21 +48,22 @@ Outside the open door there is a folding table on the pavement. Three people sit
 
 > `[if: flag.nf_channel == 'refused']` **Man in the queue:** "Somebody helped me with the form. I would rather not say who, with everyone listening."
 
-> `[if: !flag.nf_channel]` **Registry clerk:** "That is the National Front's table. Senator Daur sits at it on Tuesdays. They asked your office for a meeting once. I don't know what came of it."
+> `[if: !flag.nf_channel]` **Registry clerk:** "That's the National Front's table. Senator Daur sits there on Tuesdays. When someone asks them to approve a form, they send the person back to our queue."
 
 > `[if: !flag.nf_channel]` **Man in the queue:** "The young woman at the table did my form. She did not ask me how I vote. Nobody from the capital has asked me anything at all."
 
-> `[if: flag.crisis_nf_mobilization && flag.nf_rally_response == 'answered']` **Registry clerk:** "People in the queue talk about the day you came to the square. Then they ask me whether the fund you promised pays for a second window."
+> `[if: flag.crisis_nf_mobilization && flag.nf_rally_response == 'answered']` **Registry clerk:** "People in the queue talk about the day you came to the square. Then they ask me whether anything you discussed there can pay for longer hours."
 
 > `[if: flag.crisis_nf_mobilization && flag.nf_rally_response != 'answered']` **Registry clerk:** "Half of this queue was in the cathedral square this winter. They are polite to me. They say the capital only counts the North when it votes."
 
-> **Registry clerk:** "With staff I can open all four counters and put a translator at one of them. Without staff I can correct the notices, and this hall will look the same next Tuesday."
+> **Registry clerk:** "I'll replace the notices either way. With more staff, I can open the other counters and put a translator at one of them. With the same two open, this gentleman will still need an appointment."
 
 1. **"Keep the offices open for additional applications."** `[cost: 8 FC]` `[flag: tekoku_intake = true]` `[household +8 @ tekoku]`
-   ↳ > **Registry clerk:** "I’ll print the new hours as soon as I have the staff."
+   ↳ > **Registry clerk:** "I'll ask for two more clerks and a translator. I'll print the hours once they've confirmed when they can start."
    ↳ The old man puts the certificate back in the folder. He keeps his place in the queue.
 2. **"Use the current office and correct the notices."** `[flag: tekoku_intake = existing]`
-   ↳ > **Man in the queue:** "Then I'll come back on Tuesday."
+   ↳ The clerk takes the old notice from the door. She writes the correct address on the copy on her clipboard.
+   ↳ > **Man in the queue:** "Then I'll come back on Tuesday. I can tell my son which bus to put me on."
 3. **"Senator Daur, bring your table inside. Your volunteers fill in the forms and the clerk stamps them."** `[show if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` `[flag: tekoku_intake = front]` `[household +4 @ tekoku]` `[nf opinion +1]`
    ↳ > **Henrick Daur:** "Inside, under the Republic's arms. I'll have the card on the table turned round, so that it can be read from the queue."
-   ↳ > **Registry clerk:** "I can stamp what is correct. I'd like it written down that they are not my staff."
+   ↳ > **Registry clerk:** "I'll show them where to send people once the forms are filled in. My staff will still check the documents and sign the approvals."

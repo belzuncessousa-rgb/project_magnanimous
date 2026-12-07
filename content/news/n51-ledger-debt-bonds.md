@@ -10,4 +10,4 @@ priority: 1
 
 # Bonds for Kunasaian Savers
 
-The Treasury will borrow from Kunasaians. Bonds go on sale at the savings banks next month. Minister Fontes said a country that owes its own citizens answers to them first. The Capital Party asked what rate the savers were promised and who will pay it.
+The Treasury will borrow from Kunasaians. The bond issue will put part of the public debt in the hands of domestic savers. Minister Fontes said a country that owes its own citizens answers to them first. The Capital Party asked what rate the savers were promised and who will pay it.

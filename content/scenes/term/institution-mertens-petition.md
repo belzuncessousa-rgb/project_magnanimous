@@ -14,13 +14,17 @@ turn: 1
 
 ## opening
 
-> `[if: flag.mertens_petition_route == 'hearing']` **Caio Mertens:** "The committee chair heard the districts and the ministries. The minutes list which office takes each kind of request. The chair asked whether you'd send the ministries' reply to the public register."
+Mertens puts the district petition on your desk with the ministries' reply clipped behind it. The letter about the school repair is still with the original.
 
-> `[if: flag.mertens_petition_route == 'working_meeting']` **Caio Mertens:** "The delegations and the ministries agreed who answers each kind of request. The districts want that list before they call the people they're still sending from office to office."
+> `[if: flag.mertens_petition_route == 'hearing']` **Caio Mertens:** "The committee heard the districts and the ministries. Education told them which office can take the school repair request. The chair wants the ministries' reply in the public register so the other districts can look up their cases."
+
+> `[if: flag.mertens_petition_route == 'working_meeting']` **Caio Mertens:** "The delegations sat down with the ministries. Education gave them a person to send the school repair request to. There are contacts for the other requests on the next page. The districts would like their copies before they pass those names on to residents."
+
+He shows you where Education has entered its office on the reply. The repair estimate is still waiting for a decision.
 
 1. **"Send the ministries' reply to the public register."** `[show if: flag.mertens_petition_route == 'hearing']` `[flag: mertens_petition_result = public_register]`
-   ↳ The committee clerk publishes the responsible offices and sends the page to every district that signed.
+   ↳ The committee clerk publishes the reply with the petition's reference and sends the page to every district that signed.
 2. **"Put the named contacts in the districts' hands."** `[show if: flag.mertens_petition_route == 'working_meeting']` `[flag: mertens_petition_result = district_contacts]`
-   ↳ The ministries send each delegation the agreed contacts. The clerks can refer current requests straight to those offices.
+   ↳ The ministries send the signed contact list to each delegation. The district clerks can use it to forward the requests they already have.
 3. **"Keep the reply on file with the petition."** `[flag: mertens_petition_result = filed]`
    ↳ Mertens puts the original and the reply in the same folder for the Senate clerk.

@@ -93,6 +93,10 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 
 > `[if: flag.export_agreement]` **Lucia Brandt:** "The ore contract is the largest paper this country has signed in my lifetime. Nobody outside three offices has read it."
 
+> `[if: flag.private_coinvestment && flag.project2_advance_returned]` **Lucia Brandt:** "We got our money back. We had also booked six months of a surveyor's time. I had to find her another job."
+
+> `[if: flag.private_coinvestment && flag.project2_awarded]` **Lucia Brandt:** "I still have the letter I signed about the operator. The day you signed the works order, three of my members asked for copies."
+
 > **Lucia Brandt:** "The contracts office publishes concession terms a year after signature. That falls after the election. The Ledger has asked for them now. So, I am told, has Lucas Belzens."
 
 1. **"Leave it to the ordinary schedule."** `[flag: concession_terms = scheduled]` `→ close`

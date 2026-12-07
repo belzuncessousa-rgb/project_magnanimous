@@ -11,4 +11,4 @@ foreign: true
 
 # Zharan Becomes Kunasai's Main Creditor
 
-KATANAÍ — A Zharani state bank will repay Kunasai's loan from the Fund and hold the debt itself. Zharan's envoy, Nima Sadrah, called it a partnership of development. The Arennian embassy said it would study the text. The Fund's office in the capital will close two rooms.
+KATANAÍ — A Zharani state bank will refinance four tenths of Kunasai's debt. Zharan's envoy, Nima Sadrah, called it a partnership of development. The Arennian embassy said it would study the text. The Fund's office in the capital will close two rooms.

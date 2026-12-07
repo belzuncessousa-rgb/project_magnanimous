@@ -58,7 +58,7 @@ Livia sees the visitor out and leaves both sheets beside the green case. Fontes 
 
 > `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Alexander Fontes:** "After this morning's decision there is no Fund ceiling. There is also less to put in the case. The first figures on the economy come next quarter."
 
-> `[if: flag.debt_second == 'bonds']` **Alexander Fontes:** "The bond sale repays the Fund's loan of the first year, so their ceiling is gone from the case. What the interest line costs us changes from next quarter."
+> `[if: flag.debt_second == 'bonds']` **Alexander Fontes:** "The bond proceeds go against the Fund's share first. There's no Fund ceiling on this case. We'll see the new interest charge next quarter."
 
 ⚙️ Bench debts (Claude, skeleton). Shown when any whip deal or appeal bought the first ceiling (`bench_debt.any`; one flag per bench, `bench_debt.<party>` = appeal / deal / money / ministry). Must convey: the benches will ask for what they were promised before the final allocation, so keep room for it. Collection itself is a later scene (6.2). Tone: a warning given once, without numbers.
 

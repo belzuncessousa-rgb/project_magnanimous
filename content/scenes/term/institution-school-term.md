@@ -19,9 +19,9 @@ turn: 2
 
 `[if: flag.budget.education == 'cut']` `→ cut`
 
-The school is three rooms and a yard, an hour from the nearest paved road. It is the first morning of the term. Helena Kaval asked you to come here instead of reading her return in the capital.
+On the first morning of term, children cross the yard to find their rooms. Helena Kaval has asked you to come to the school, an hour from the nearest paved road, to look at the district's figures with her.
 
-> **Helena Kaval:** "I could have put two sheets on your desk, the attendance and the vacancies. This is the same two sheets. I wanted you to see them standing up."
+> **Helena Kaval:** "I brought the attendance and the vacancies. Come and see who's taking the class this morning."
 
 ⚙️ The speech of 1.3 answered (education specialist, 3 December): a president who told the physics class in Atiaiaba that her first duty was "to the children who never got as far as this room" (`education_floor_first`) is standing among those children here. One line from Kaval, by what the green cases did for them; the cut room has its own. Kaval disliked the sentence when it was said and does not soften it now.
 
@@ -47,21 +47,21 @@ A girl in the front row has brought last year's exercise book. She holds it out,
 
 `[if: flag.initiative.basic_education]` The girl brings her chair round to the teacher's side of the desk. Halfway through explaining, she rubs out a figure with her thumb. The teacher gives her an eraser and waits while she works it again.
 
-> `[if: !flag.initiative.basic_education]` **Woman at the blackboard:** "Save me that page. My boy's at the school up the road. He can have a look at it when he comes for his lunch."
+> `[if: !flag.initiative.basic_education]` **Woman at the blackboard:** "Save me that page. My eldest is at the school up the road. He can have a look at it when he comes for his lunch."
 
 `[if: !flag.initiative.basic_education]` The girl folds down the corner and puts the book on the woman's basket. There are two others there already.
 
-Kaval takes the attendance sheet to an empty desk at the back. The register for the oldest class lies open there. A whole column in it is blank.
+Kaval takes the district return to an empty desk at the back. Beside it is the oldest class's register from last term. The Friday column on its last page is blank.
 
 > **Lara Vento:** "Were they all away that day?"
 
 > **Helena Kaval:** "That's what I asked the district."
 
-`[flag: met.independent_education = true]` The district schools officer pulls up a pupil's chair. She introduces herself as Marta Leal. With the flat of her hand she holds down the page that keeps turning in the draught.
+`[flag: met.independent_education = true]` The district schools officer, Marta Leal, pulls up a pupil's chair. She holds the register open with the flat of her hand.
 
-> **Marta Leal:** "The teacher was away. He walked the class register down to my office on Friday because he found somebody had filled in the names for him. Those children got marked present for a lesson they never had."
+> **Marta Leal:** "On the last Friday of term the teacher was away. The head sent the class home. When the teacher came in to hand over the register, he found the whole class marked present."
 
-She shows you where he drew his ruler down the column and rubbed the marks out.
+She tips the page towards the window. You can see where the pencil ticks were rubbed out.
 
 > **Marta Leal:** "On the vacancy sheet, a date in ink means I've spoken to the teacher and she can be here that morning. In pencil means I'm still asking. If you're sending dates home, please copy the ink."
 
@@ -82,13 +82,17 @@ Kaval takes the pencil from behind her ear and underlines the heading on her own
 2. **"Find out which research placements have a supervisor."** `[show if: flag.initiative.higher_ed]` `[flag: school_term_followup = supervisors]`
    ↳ > **Helena Kaval:** "I'll ask the university to separate places it can offer from places still on the request."
 3. **"Report the confirmed dates through the schools."** `[flag: school_term_followup = dates]`
-   ↳ Kaval clips the attendance sheet to the district folder.
+   ↳ > **Marta Leal:** "I'll ring one of the mothers before she leaves work. I told her we might have a teacher by next week. She needs to tell the woman who looks after her son whether to keep his place."
+4. **"Marta, check the other registers. Give the families a way to correct them."** `[flag: school_term_followup = registers]`
+   ↳ > **Marta Leal:** "Can they bring the books to me on market day? Half the district comes in on the bus that morning."
+   ↳ > **Lara Vento:** "Where will they find you?"
+   ↳ > **Marta Leal:** "At the scales. My husband weighs the sacks. I'll take the other end of his table."
 
 → END
 
 ## cut | The Unsent Letter
 
-The school is three rooms and a yard, an hour from the nearest paved road. It is the first morning of the term. Helena Kaval asked you to come here instead of reading her return in the capital.
+On the first morning of term, children cross the yard to find their rooms. Helena Kaval has asked you to come to the school, an hour from the nearest paved road, to look at the district's figures with her.
 
 Two of the rooms have classes in them. The door of the third is locked. Its children are in the yard, in clean shirts, waiting to be told where to go.
 
@@ -98,7 +102,7 @@ A boy at the door has his little sister by the hand. When the caretaker puts the
 
 > **Boy:** "Can I go to my class now?"
 
-The caretaker looks into the other two rooms. A teacher makes space for the girl at the end of a bench. Her brother waits until she has put her bag down, then runs across the yard. There are still children by the door.
+The caretaker takes the key out and asks at the nearest classroom. A teacher makes space for the girl at the end of a bench. Her brother waits until she has put her bag down, then runs to his own room across the yard. There are still children by the locked door.
 
 Kaval helps the caretaker bring a desk out into the shade. He starts taking down the names of the children who need somebody to walk home with them. She waits until he has finished before she gets the envelope out of her bag.
 

@@ -13,11 +13,17 @@ turn: 1
 
 ## opening
 
-> **Celia Vento:** "You offered to pay for help. I want rides to the clinic for the next few weeks. Your sister can take me on her mornings off. The driver can cover all the dates if you want to book him."
+Celia has the clinic dates beside the pharmacy calendar. Your sister has put a tick by the mornings she has off work.
 
-> **Celia Vento:** "He gave us a price of two thousand. I told him you'd answer from home. He doesn't need anything from the palace."
+> **Celia Vento:** "You offered to pay for help. What I'd like is a ride to the clinic for the next few weeks. I asked a driver what he'd charge for all the mornings. Two thousand. Your sister can do the ones she's ticked, and your father says he'll do the rest if I ask him."
+
+She turns the calendar so you can see the dates.
+
+> **Celia Vento:** "I've sorted the appointments with the clinic. If we book him, I'll sort the times with him too."
 
 1. **"Pay for the rides from my own account."** `[show if: flag.personal_balance >= 2]` `[flag: personal_balance -= 2]` `[flag: celia_ride_arrangement = booked]`
-   ↳ Celia confirms the dates with the driver and gives him her number for changes.
+   ↳ Celia calls the driver from the kitchen. She reads out the dates one by one and waits for him to read them back.
+   ↳ > **Celia Vento:** "If a time changes, ring me on this number. I'll be the one waiting at the door."
 2. **"Use the days my sister can cover."** `[flag: celia_ride_arrangement = family]`
-   ↳ Celia keeps the dates her daughter confirmed. Your father says he will take the remaining mornings.
+   ↳ Celia leaves her daughter's ticks where they are and calls your father in to check the other mornings. He takes his own calendar off the wall.
+   ↳ > **Celia Vento:** "Write the time I need to leave. I'll have my coat on before you get the car out."

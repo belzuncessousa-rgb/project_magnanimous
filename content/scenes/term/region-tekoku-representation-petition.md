@@ -15,13 +15,19 @@ turn: 1
 
 ## opening
 
-`[if: flag.crisis_nf_mobilization]` The Tekoku assembly's clerk hands Amanda a petition on the state's revenue and its authority over its own offices. It was drafted the week after the rally in the cathedral square. Two assembly groups have signed it. One asks for a federal hearing. The other has filed a motion to suspend its participation in the joint appointments board if there is no answer.
+`[if: flag.crisis_nf_mobilization]` The Tekoku assembly's clerk brings a petition on state revenue and authority over its own offices. The date beneath the heading is the week after the rally in the cathedral square. Two assembly groups have signed.
 
-`[if: !flag.crisis_nf_mobilization]` The Tekoku assembly's clerk hands Amanda a petition on representation and joint appointments. Two assembly groups have signed it. One asks for another federal hearing. The other has filed a motion to suspend its participation in the joint appointments board if there is no answer.
+`[if: !flag.crisis_nf_mobilization]` The Tekoku assembly's clerk brings a petition on representation and joint appointments. Two assembly groups have signed. The clerk has marked the part on the board's appointments with a slip of paper.
 
-> **Clerk:** "The board normally fills vacancies at the registry and the passenger office. The current staff will keep the counters open. The next appointments will have to wait if the assembly stops sending its members."
+> **Clerk:** "One group asks for a hearing. The other has filed a motion to stop sending members to the joint appointments board if it gets no answer. The motion is still with the assembly."
+
+The clerk opens the list of vacancies. Two are at the registry and one at the passenger office.
+
+> **Clerk:** "The woman at the passenger office is covering both windows on Fridays. The board is meant to appoint her relief. The current staff can keep the counters open, but if the assembly withdraws its members, those appointments have to wait."
+
+> **Clerk:** "I can take back a hearing date if you give me one. That tells the assembly when it can put its case. The seats and appointments are still under the current rules."
 
 1. **"Give the assembly a date to put its case to the government."** `[flag: tekoku_representation_answer = hearing]`
-   ↳ Amanda enters the meeting on the shared calendar. The clerk wires the assembly the date before leaving.
+   ↳ The secretariat enters the hearing on the calendar. The clerk wires the assembly the date and asks it to bring the petition and the vacancy list.
 2. **"Keep the petition on file without setting a date."** `[flag: tekoku_representation_answer = deferred]`
-   ↳ The clerk asks Amanda to stamp a copy with the receipt date and takes it back to the assembly.
+   ↳ The clerk asks for a stamped copy to take back to the assembly. The receipt records the day the petition arrived. The space on the covering sheet for a hearing date stays blank.

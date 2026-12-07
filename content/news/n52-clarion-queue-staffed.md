@@ -8,6 +8,6 @@ priority: 2
 # ⚙️ 5.2 term-tekoku, the offices kept open (tekoku_intake = true): services, not identity.
 ---
 
-# THE COUNTERS STAY OPEN, FOR NOW
+# TWO MORE COUNTERS FOR ATIAIABA
 
-The federal registry in Atiaiaba has been given staff to clear the applications that piled up. THE WATCHMAN stood in the queue on Tuesday. It moved. He asks why it took a president's visit to move a queue.
+The registry has money to staff two more counters and put a translator at one of them. THE WATCHMAN will be back on Tuesday to see how many windows open.

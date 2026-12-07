@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 5.3 term-project-second, project2_financing = domestic.
 ---
 
-# Treasury Pays for the Second Project Alone
+# Treasury to Finance Second Project on Its Own
 
-The government has chosen its second Great Project and will pay for it from the Treasury, with no partner. Minister Marne has the plans on the wall. Minister Fontes said the country will own what it builds and owes nobody for it but itself.
+The government has selected a second project and will seek no outside financing. The Treasury must find the full cost in its own balance before the contract can be signed.

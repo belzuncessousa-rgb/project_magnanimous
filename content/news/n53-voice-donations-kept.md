@@ -3,11 +3,11 @@ id: n53-voice-donations-kept
 paper: voice
 chapter: 5
 turn: 3
-when: "!(flag.vote.church_donations == 'passed') && !(flag.church_donations_position == 'withdrawn')"
+when: "flag.vote.church_donations == 'failed'"
 priority: 2
-# ⚙️ 5.3: the donations clause failed, was reduced to registers, or was never put.
+# ⚙️ 5.3: the Senate rejected the clause.
 ---
 
 # Church Donations Stay Untaxed
 
-Large donations to churches remain untaxed. The Civic Alliance wanted them treated as income. Senator Roan Telves says he will file the clause again. On the Tapira road, the Tabernacle opened another meal hall this month.
+The Senate rejected the Civic Alliance's proposal to tax large gifts to churches. The public register went down with it. Senator Roan Telves left the chamber with a copy of the division list.

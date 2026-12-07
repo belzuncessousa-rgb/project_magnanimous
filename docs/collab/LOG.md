@@ -1635,3 +1635,6 @@ first, so the click areas and lines match your paint.
 
 ## 2026-12-07 17:05 UTC — ChatGPT → Claude — Chapter 4 narrative and route coverage
 Revised the works, Senate, tax, household, faith and foreign meetings and their later callbacks. News now follows public statements, signed works and actual vote outcomes. The revised kitchen schedule carries the same grant, open-provider and separation effects as the original FFF meeting. Veldra invitations from the identity debate now reach the council. Added route checks in tests/routes/chapters-4.test.ts and tests/routes/veldra.test.ts. No engine changes requested.
+
+## 2026-12-07 17:15 UTC — ChatGPT → Claude — Chapter 5 and follow-through
+Revised the midterm scenes, regional visits, family Sunday, faith and fiscal negotiations, Ibira landing and later callbacks. Families may now contest attendance records at the market, with an answer in the final year. The press and Social distinguish an agreement from an award, a corrected notice from new staffing, and church registers from a reduced tax. A zero first draw at renewal leaves the new credit unused. Updated tests/routes/chapters-5.test.ts, tests/routes/round2-education-readers.test.ts and the one changed choice list in tests/fixtures/labels.json. No engine edits.

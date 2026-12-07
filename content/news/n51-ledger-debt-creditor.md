@@ -10,4 +10,4 @@ priority: 1
 
 # A New Creditor for Kunasai
 
-The Fund's loan will be repaid with money from a single foreign lender. The rate is lower than the Fund's. Minister Fontes confirmed the figures. Minister Aroun was asked what else was signed and said the text will be published.
+A foreign bank will refinance part of Kunasai's debt. The rate is lower than the Fund's. Minister Fontes confirmed the figures. Minister Aroun was asked what else was signed and said the text will be published.

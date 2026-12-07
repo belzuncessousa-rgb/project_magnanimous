@@ -62,6 +62,14 @@ turn: 2
 
 > `[if: !flag.kaval_resigned && flag.school_term_followup == 'supervisors' && !flag.initiative.higher_ed]` **Helena Kaval:** "I have the supervisors' names. I've asked them to hold off writing to students until there's money for the places."
 
+`[if: flag.school_term_followup == 'registers']` A child's exercise book comes round the table with the district return. A strip of blue paper marks a page of long division. In the margin, the teacher has put a tick against every sum.
+
+> `[if: flag.school_term_followup == 'registers']` **Lara Vento:** "What was wrong with this one?"
+
+> `[if: flag.school_term_followup == 'registers' && !flag.kaval_resigned]` **Helena Kaval:** "The school had her down as absent for a fortnight. Her father took the book to Marta Leal at the market. She found the girl on the next line down."
+
+`[if: flag.school_term_followup == 'registers']` Marta has clipped a note to the cover. *They corrected the whole column. Please send the book back on Thursday's bus. She has a test on Friday.*
+
 > `[if: !flag.kaval_resigned && flag.school_term_followup == 'dates']` **Helena Kaval:** "The schools sent the dates home, as you asked. One head wrote back to say she still had a vacancy. She'd left her own number for the parents to ring."
 
 > `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Helena Kaval:** "I rang the caretaker after the allocation was signed. He wanted to know if he could tell the families when the room would open. I told him to wait until we had a teacher's name. The district can offer the post now."

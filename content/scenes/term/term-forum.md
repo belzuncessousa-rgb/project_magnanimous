@@ -81,7 +81,9 @@ The moderator has put a clock on the table between the lecterns. She asks each c
 
 > `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none' && !(flag.rival.lucas.charge == 'count' && flag.lucas_tempered == true)]` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
 
-> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes']` **Lucas Belzens:** "At the table you told my bench the Treasury could not give up its receipts. The states are still waiting for them. Why?"
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes' && flag.lucas_tax_pledge_refused]` **Lucas Belzens:** "I asked you for a promise of no new taxes before the election. You said you wouldn't tie the Treasury's hands. Which taxes did you want to keep open?"
+
+> `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes' && !flag.lucas_tax_pledge_refused]` **Lucas Belzens:** "At the table you told my bench the Treasury could not give up its receipts. The states are still waiting for them. Why?"
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'seats']` **Lucas Belzens:** "You told me you would not redraw the Senate for Ibicuí. Tell Ibicuí why its vote weighs what it weighs."
 

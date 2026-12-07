@@ -8,6 +8,6 @@ priority: 3
 # ⚙️ 5.2 / 6.1 Ibira visit, ibira_river_service = funded. The health agent of the scene answers.
 ---
 
-# A Clinic Boat Every Week
+# Weekly Clinic Boat Wins Funding
 
-The clinic boat that serves the upper Ibira will come every week instead of twice a month. It has a mechanic and fuel for the year. The community health agent at Porto Jari says she can now promise a pregnant woman a date.
+Porto Jari has won funding for fuel and a mechanic to run the clinic boat weekly. The health agent is waiting for a sailing date before she changes appointments.

@@ -16,32 +16,46 @@ turn: 1
 
 ## opening
 
-The community representative asks the official beside you to move the map closer. She points to a landing omitted from the concession plan.
+The title officer has set a table in the shelter above the landing. A woman from the river community moves one of the chairs so she can reach the map. She came to speak about the place her father's boat stops. It has no mark on the plan.
 
-> **Representative:** “The company has called this an unused stretch of river. That's where our boat stops.”
+> **Representative:** "The company has called this an unused stretch of river. That's where our boat stops."
 
-> **Lara:** “Did anyone from the company come here?”
+> **Lara:** "Did anyone from the company come here?"
 
-> **Representative:** “They spoke to the town hall. We found out when the surveyors arrived.”
+> **Representative:** "They spoke to the town hall. We found out when the surveyors arrived. Nobody had shown the plan to the people who use this landing."
 
 She asks for a pencil. At the edge of the surveyor's blue line she draws a short stroke up the bank, then another one further inland.
 
 > **Representative:** "First mark's where my father ties up this month. In the rains he takes the boat up to the second. Which one would you put on your map?"
 
-The official turns the plan over to check its date. It was drawn in the dry season.
+The officer turns the plan over to check its date. It was drawn in the dry season. Tuyú, who has brought the Council's copy, puts it on the table beside his.
 
 > **Lara:** "Where do people come down to meet him?"
 
-> **Representative:** "There's a path between those marks. If a fence goes across it, it doesn't matter where he ties up."
+> **Representative:** "There's a path between those marks. We take the children down it to catch the school boat. If a fence goes across it, it doesn't matter where my father ties up."
 
-She leaves the pencil on the plan. The surveyor waits for your instruction before he adds anything to his copy.
+She leaves the pencil on the plan. The surveyor copies both marks onto his sheet.
+
+> **Iracema Tuyú:** "Take the new drawing back to the people who use the path. The town hall can tell you where its land ends. The community needs its own chance to answer for access."
+
+> `[if: flag.project1_awarded == 1]` **Official:** "The first Tauá work order has its own boundary. This meeting is about access at this landing. Any change to the signed scope needs its own decision."
+
+> `[if: flag.great_project2 == 1 && flag.project1_awarded != 1]` **Official:** "Tauá's yard has a separate survey and title review. The landing and its path need a decision of their own."
+
+> `[if: flag.great_project2 == 5 && !flag.project2_awarded && !flag.project2_held]` **Official:** "The river network order is still to come. I can mark this landing and its path separately so the contract office knows which part is waiting for an answer."
+
+> `[if: flag.project2_awarded == 5]` **Official:** "The river network already has a signed order. I'll record what you decide about access here. Any change to the signed work goes back to the contract office."
+
+> `[if: flag.great_project2 == 5 && flag.project2_held && !flag.project2_awarded]` **Official:** "The river network order stayed unsigned. I'll put the landing and path on the map the contract office will use if the estimate comes back."
 
 1. **"Suspend this part until the territory and access are settled."** `[flag: ibira_landing = suspended]` `→ town`
    ↳ > **Representative:** "Bring it back here before anyone marks the ground again."
+   ↳ The officer writes the instruction to suspend this stretch on the survey copy.
 2. **"Offer a revised concession with access and environmental conditions."** `[flag: ibira_landing = revision]` `→ town`
-   ↳ > **Representative:** "We will review the map when it comes back. This is not our agreement yet."
+   ↳ > **Representative:** "Show us both places the boat ties up and the path between them. We'll take the revised plan to our meeting before we answer."
+   ↳ > **Official:** "I'll send the plan back for revision. The new draft will have to show how it keeps the path open and what checks the works will need on the riverbank."
 3. **"Proceed where the government has authority."** `[flag: ibira_landing = excluded]` `→ town`
-   ↳ > **Official:** "I will show which sections are clear and which remain contested."
+   ↳ > **Official:** "I'll mark the sections the title office has cleared and leave this landing and its path outside the proposed work. The community's request stays open."
 
 ## town
 
@@ -49,11 +63,11 @@ She leaves the pencil on the plan. The surveyor waits for your instruction befor
 
 > `[if: !flag.ibira_river_service || !flag.ibira_camp || !flag.tarev_border_heard]` **Mayor Jatobá:** "Madam President. Aurelio Jatobá, mayor of Porto Jari. The works are the capital's business. The town has business of its own, if you have the afternoon."
 
-> `[if: flag.cartel_dominance]` **Mayor Jatobá:** "You know how the town is kept. I will not pretend to you that the works changed it."
+> `[if: flag.cartel_dominance]` **Mayor Jatobá:** "People still have to ask the same men whether they can unload upriver. I've heard that all week from the boat crews."
 
-> `[if: flag.cartel_war == true && flag.cartel_war_response == 'army']` **Mayor Jatobá:** "The works have soldiers on the road now. The town has six policemen, as before."
+> `[if: flag.cartel_war == true && flag.cartel_war_response == 'army']` **Mayor Jatobá:** "Since the army came upriver, people ask me first whether the boats are running. The town still has six officers at the post."
 
-> `[if: flag.cartel_war == true && flag.cartel_war_response != 'army']` **Mayor Jatobá:** "The works have federal police on the road now, and a prosecutor who sleeps at the post. The town has six policemen, as before."
+> `[if: flag.cartel_war == true && flag.cartel_war_response != 'army']` **Mayor Jatobá:** "The federal offices have been sending people upriver since the fighting began. The town still has six officers at the post. The crews come here when they're told a sailing is off."
 
 1. **"What does the town need?"** `[show if: !flag.ibira_river_service]` `→ request`
 2. **"Who are the families camped by the road?"** `[show if: !flag.ibira_camp]` `→ camp`
@@ -64,16 +78,18 @@ She leaves the pencil on the plan. The surveyor waits for your instruction befor
 
 ⚙️ As in `term-dry-river`: the clinic boat or the police post, deferred or refused. `ibira_river_service`.
 
-> **Community health agent:** "The clinic boat comes twice a month when the engine runs. The company's doctor sees the company's men."
+The community health agent hands Jatobá two lists. One is the boat's timetable. The other is the list of patients who still need to be seen.
 
-> **Mayor Jatobá:** "And the post has six men. I do not ask you for both. I have learned to ask for one."
+> **Community health agent:** "The clinic boat comes twice a month when the engine runs. I had a woman wait here with her son last Thursday. When we got word it wasn't coming, she had to pay for another boat downriver."
+
+> **Mayor Jatobá:** "The post has six officers. They cover the landings as well as the town. I'll take the boat or the post if there's room for one."
 
 1. **"Fund the clinic boat: a mechanic, fuel, every week."** `[cost: 4 FC]` `[flag: ibira_river_service = funded]` `[approval_rv +3 @ ibira]` `[health +4 @ ibira]` `[indigenous opinion +1]` `[+1 WELF]` `→ town`
-   ↳ > **Community health agent:** "Every week. I will write the days on the pier so people believe it."
+   ↳ > **Community health agent:** "I'll speak to the crew about the mechanic and fuel. When they confirm a day each week, I'll put the dates up at the pier."
 2. **"Reinforce the police post."** `[cost: 3 FC]` `[flag: ibira_river_service = policing]` `[cartels capacity -1]` `[stability_rv +1 @ ibira]` `[indigenous opinion -1]` `[+1 FORCE]` `→ town`
-   ↳ > **Mayor Jatobá:** "Twelve men, then. Tell them who pays them, and tell them often."
+   ↳ > **Mayor Jatobá:** "I'll ask the post to find beds once they know how many officers can come. The clinic boat can keep using this notice."
 3. **"It goes in the final allocation file, with my name on it."** `[flag: ibira_river_service = deferred]` `→ town`
-   ↳ > **Mayor Jatobá:** "A file. Good. I will ask your Treasury for its number."
+   ↳ > **Mayor Jatobá:** "Give me the Treasury reference when you have it. The health agent can keep using the present schedule while it waits for an allocation."
 4. **"I can't promise either today."** `[flag: ibira_river_service = none]` `→ town`
    ↳ > **Mayor Jatobá:** "Then you said so on the pier and not in a letter."
 
@@ -81,11 +97,13 @@ She leaves the pencil on the plan. The surveyor waits for your instruction befor
 
 ⚙️ As in `term-dry-river` (labour dossier `region-ibira-camp`): the settler families beside the new road, the Council's boundary, the land officer. `ibira_camp` = titled / cleared / left.
 
-> **Bento Arruda:** "Ninety families, Madam President. They followed the new road here because a road means work. This is public land and nobody is using it. Give them paper and they will plant."
+Bento Arruda of the Landless Workers' Front shows you a sketch of the tents beside the road. Tuyú has the Council's filing with her.
 
-> **Iracema Tuyú:** "The upper edge of that camp is inside the line our Council filed nine years ago. They can stay below the creek. Ask us before you draw above it."
+> **Bento Arruda:** "Ninety families, Madam President. They came from Tapira looking for land they could plant. Two of the men haven't dared put a seed order in because they don't know if they'll be here to use it."
 
-> **Land officer:** "I can title the plots below the creek after a consultation. Or the federal police can move the camp off the road. Or it stays as it is, and I file nothing."
+> **Iracema Tuyú:** "The upper edge of the camp crosses the line our Council filed nine years ago. We are willing to discuss the public ground below the creek. Bring us the survey so the communities can see where the plots would end."
+
+> **Land officer:** "Titles below the creek would need the survey and consultation first. We can put that work on the schedule, ask for the camp to be moved off the road, or leave it where it is for now."
 
 A woman from the camp has been listening with a child asleep against her shoulder. She asks the land officer to point out the creek. He shows her where his finger crosses the blue line.
 
@@ -97,10 +115,11 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 
 1. **"Title the plots below the creek, after the Council is consulted."** `[cost: 8 FC]` `[flag: ibira_camp = titled]` `[landless opinion +2]` `[indigenous opinion +1]` `[household +4 @ ibira]` `[+1 WELF]` `[-1 STRUCT]` `→ town`
    ↳ > **Bento Arruda:** "They will wait if there is a date on the paper."
+   ↳ > **Land officer:** "I'll file the survey request and contact the Council before any titles go to the registry."
 2. **"Move the camp off the road."** `[flag: ibira_camp = cleared]` `[stability +1 @ ibira]` `[landless opinion -2]` `[cv opinion -1]` `[+1 FORCE]` `→ town`
-   ↳ > **Bento Arruda:** "Then they go back to Tapira with nothing, and I tell them who decided."
+   ↳ > **Bento Arruda:** "I'll tell them who decided. I have to tell those with nowhere to go how long they have to find somewhere."
 3. **"Leave it as it is for now."** `[flag: ibira_camp = left]` `→ town`
-   ↳ > **Land officer:** "Then I file nothing. Somebody else will offer them work before we do."
+   ↳ > **Land officer:** "I'll keep the list. There'll be no new parcel numbers to give the families today."
 
 ## border | Across the River
 
@@ -112,10 +131,10 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 
 > `[if: !(flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened)]` **Envoy of Tarev:** "Chairman Morav regrets the incidents on the river. Tarev has no laboratories on its bank. We are prepared to cooperate, in an appropriate form."
 
-> `[if: flag.tarev_stance]` **Celeste Aroun:** "Our position on the border is already on paper. He came to see whether you would repeat it to his face."
+> `[if: flag.tarev_stance]` **Celeste Aroun:** "Our position on the border is already on paper. The envoy has our copy. We can restate it here if he's asked for clarification."
 
 1. **"Propose a joint river patrol."** `[show if: !flag.tarev_stance]` `[cost: 1 EPI]` `[flag: tarev_stance = joint]` `[flag: tarev_stance_host = ibira]` `[tarev relation +1]` `[cartels capacity_rv -1]` `[-1 IDEN]` `→ town`
-   ↳ > **Envoy of Tarev:** "The Chairman will be pleased to announce it."
+   ↳ > **Envoy of Tarev:** "I'll take the proposal to the Chairman. Our offices can discuss the terms before either side announces a patrol."
 2. **"Our police will follow them across the river if they must."** `[show if: !flag.tarev_stance]` `[flag: tarev_stance = pressure]` `[flag: tarev_stance_host = ibira]` `[tarev relation -2]` `[tarev aggressiveness_rv +2]` `[cartels capacity_rv -1]` `[veldmoor relation -1]` `[nf opinion +1]` `[+1 FORCE]` `[+1 IDEN]` `→ town`
    ↳ > **Envoy of Tarev:** "I will report the sentence exactly as you said it."
 3. **"The border stays as it is."** `[show if: !flag.tarev_stance]` `[flag: tarev_stance = none]` `[flag: tarev_stance_host = ibira]` `→ town` `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened]` `[tarev relation +1]`

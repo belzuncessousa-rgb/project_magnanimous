@@ -10,4 +10,4 @@ priority: 2
 
 # THE FRONT'S TABLE, INSIDE THE REGISTRY
 
-The queue at the federal registry in Atiaiaba moved on Tuesday. The forms were filled in by the National Front's volunteers, at a table the President asked them to bring indoors, and stamped by the federal clerk. THE WATCHMAN asks which of the two the North should thank.
+The queue at the registry in Atiaiaba moved on Tuesday. The forms were filled in by the National Front's volunteers, at a table the President asked them to bring indoors, and checked and stamped by the registry clerk. THE WATCHMAN asks which of the two the North should thank.

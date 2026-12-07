@@ -92,6 +92,12 @@ Marne has moved the second project to the middle of the model table. A red pin s
 
 ## river | The Landing at Santa Fé
 
+> `[if: flag.ibira_landing == 'suspended']` **Tobias Marne:** "The survey crew is still off the disputed stretch. The contractor has sent the dredger on to Santa Fé."
+
+> `[if: flag.ibira_landing == 'revision']` **Tobias Marne:** "The contracts office has the request to redraw the path down to the water. Today's report comes from another landing, at Santa Fé."
+
+> `[if: flag.ibira_landing == 'excluded']` **Tobias Marne:** "We left the disputed stretch out, as you asked. Santa Fé is on the part we can work."
+
 > **Tobias Marne:** "The dredger has reached a landing the Blue Piranhas use. They have not threatened anyone. They have told the contractor what it costs to dredge there."
 
 > `[if: flag.cartel_line == 'pressure']` **Tobias Marne:** "We have been arresting their people for three years. They are being polite about a boat. I'd take that as a measure of how much they want the channel too."

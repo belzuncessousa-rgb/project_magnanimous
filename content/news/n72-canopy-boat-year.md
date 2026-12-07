@@ -8,6 +8,6 @@ priority: 3
 # ⚙️ ibira_river_service = funded, a year on.
 ---
 
-# A Year of the Weekly Clinic Boat
+# Clinic Boat Adds Trips on the Upper Ibira
 
-The clinic boat has reached Porto Jari every week for a year. The community health agent's register shows twice as many prenatal visits as the year before. Mayor Jatobá says it is the first federal promise the town has seen kept on a timetable.
+Porto Jari's clinic register now shows appointments on weeks when the boat used to stay tied up. The health agent keeps a second list for low water. Those patients get the first places on the next trip.

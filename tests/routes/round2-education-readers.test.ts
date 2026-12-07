@@ -149,6 +149,17 @@ describe('Education and technology (B21 to B27, T9, T18, N3)', () => {
 });
 
 describe('Continuity from the school and the Tapira hall', () => {
+  it('families can contest a register even without a new education programme', () => {
+    const game = gameAt(5, 2, { first_budget_signed: true });
+    const visit = play(game, 'institution-school-term', [/check the other registers/i]);
+    expect(said(visit, /market day/i)).toBe(true);
+    expect(game.state.flags.school_term_followup).toBe('registers');
+    expect(game.collectEdition().papers.flatMap(p => p.items.map(i => i.id))).toContain('n52-voice-school-registers');
+    const later = gameAt(7, 2, { ...game.state.flags });
+    expect(said(play(later, 'term-late-services'), /absent for a fortnight/i)).toBe(true);
+    expect(said(play(gameAt(7, 2, { first_budget_signed: true }), 'term-late-services'), /absent for a fortnight/i)).toBe(false);
+  });
+
   it('Kaval returns the staffing sheet only if Lara requested it', () => {
     const requested = gameAt(7, 2, { first_budget_signed: true, school_term_followup: 'staffing' });
     expect(said(play(requested, 'term-late-services'), /cost the empty posts/)).toBe(true);

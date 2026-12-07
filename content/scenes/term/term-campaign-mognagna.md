@@ -26,9 +26,17 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.fiscal_relief_delivered == 'food']` **Grower:** "The depot had the baskets. The cooperative sent me back with the same receipt for the seed application."
 
-> `[if: flag.regional_water == 'delivered']` **Resident:** "We signed for the temporary trucks. We need to know who owns the regular route once the next dry season starts."
+> `[if: flag.regional_water == 'delivered' && !flag.mognagna_route]` **Resident:** "We signed for the temporary trucks. We need to know who owns the regular route once the next dry season starts."
 
 > `[if: flag.regional_water == 'review_failed']` **Resident:** "Our stop was in the order that went to the Senate. We're still on the list of places the ordinary trucks miss."
+
+> `[if: flag.mognagna_route == 'municipal']` **Resident:** "The clerk at the town hall can show us the driver's list now. I found our stop under my father's name. He's been dead eleven years."
+
+> `[if: flag.mognagna_route == 'review']` **Resident:** "The estate missed us again. This time I took the list to the council. I've got a hearing on Friday."
+
+> `[if: flag.mognagna_route == 'current']` **Resident:** "The clerk showed me the copy you asked for. I could see where our name ought to go. I still had to go up to the estate to get it put on."
+
+> `[if: flag.mognagna_route == 'shared']` **Resident:** "The state driver knew the road. The federal depot had the old map. We sent my son on the first run to show them where to turn."
 
 > `[if: flag.mognagna_route == 'state']` **Resident:** "The municipality took our form. The state office is on the delivery sheet now. Which number do I call if the truck misses us?"
 

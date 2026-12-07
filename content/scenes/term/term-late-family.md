@@ -92,7 +92,7 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_gift == 'kitchen']` **Celia Vento:** "Marco's kitchen bought the big pot with what I gave them. They wrote my name on it."
 
-> `[if: flag.day_off]` **Celia Vento:** "I saw the photograph of your Saturday off. I cut it out."
+> `[if: flag.day_off == 'public']` **Celia Vento:** "I cut that picture out of the Voice. Your father recognised the fish stall before he recognised you."
 
 > `[if: flag.brother_permit == 'asked']` **Brother:** "The permit came through, the one you asked about. The clerk said my name twice before he stamped it."
 

@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 5.2 term-tapira, tapira_bailout = crews_first. Vando and the foreman answer.
 ---
 
-# Treasury Carries Tapira's Season, Cutters Paid First
+# Cutters First Under Tapira Debt Agreement
 
-The Treasury will carry the debts of Tapira's growers for one season, on one condition: the cutters owed for the last harvest are paid before anyone else. Senator Vando Trembolo thanked the government for the first part. The crew foreman outside the meeting had a list of names and has begun crossing them off.
+The Treasury will carry the growers' debts for a season on condition that crews receive back pay first. Outside the meeting, the foreman read the names on his list to the men waiting by the steps. Two came forward to correct the number of days beside their names.

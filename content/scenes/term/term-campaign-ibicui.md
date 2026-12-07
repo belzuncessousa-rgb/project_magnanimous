@@ -30,7 +30,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 
 > `[if: flag.marco_route_result == 'current_bus']` **Port worker:** "The notice saves me a walk to the stop. I still have to ask someone to drive me home."
 
-> `[if: flag.ibicui_port_rota == 'settled' && flag.ibicui_port_notice == 'payroll']` **Port worker:** "The Sunday rate was on the payslip when they said it would be. I brought the copy because they used to tell us a different date at the gate."
+> `[if: flag.ibicui_port_rota == 'settled' && flag.ibicui_port_notice == 'payroll']` **Port worker:** "I brought the notice from the gate. See that date beside Sunday? Now when a shift is missing from a slip, we've got something to show payroll."
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 

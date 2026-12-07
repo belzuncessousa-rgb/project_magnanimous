@@ -10,4 +10,4 @@ priority: 1
 
 # WHOSE PROJECT IS IT?
 
-The second great work of this government will be paid for from abroad. THE WATCHMAN asks the question he always asks. When the ribbon is cut, which flag is on the engineers' helmets?
+Foreign money is already in the Treasury for a project that still awaits a contract. THE WATCHMAN asks the question he always asks. When the ribbon is cut, which flag is on the engineers' helmets?

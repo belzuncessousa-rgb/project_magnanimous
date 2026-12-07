@@ -46,6 +46,10 @@ The chair at the chamber of commerce lets the people from the university put the
 
 > `[if: flag.side_broken.nf.road]` **Resident:** "The Front says you promised a border road for its votes. I drove here on the old one."
 
+> `[if: flag.tekoku_intake == 'existing']` **Resident:** "My father's pension notice finally gave the right address. He still took a chair with him on Tuesday. The queue goes round the corner."
+
+> `[if: flag.tekoku_intake == true]` **Resident:** "My father took his birth certificate to the new counter. The woman there read the Veldran straight off. He'd been carrying it up and down that street for a month."
+
 > `[if: flag.tekoku_intake == 'front']` **Resident:** "The Front's people filled in my father's form at the registry, at the table you let them bring inside. He got his pension card. He thanks them for it, and he says you were polite."
 
 ⚙️ `solano_restraint` is promised in the green room of the forum in this same turn (`term-forum`), so the line shows only when the forum came first and must not report the promise as already kept last week (nationalism specialist, 3 December): the bill for a rally still to come has changed.
