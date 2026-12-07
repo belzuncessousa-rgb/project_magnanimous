@@ -1,0 +1,139 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/belzu/projects/pm-bal01[39m
+
+[90mstdout[2m | tests/routes/election-fairness.test.ts[2m > [22m[2mElection fairness across the 25 governments[2m > [22m[2mcoherent governments win, careless ones mostly lose, runoffs are close, and the read is right
+[22m[39m| Government | Kind | Ticket | First round L / C / N | Round | Winner | Lara in the runoff | Closest state decided by | Campaign decides |
+|---|---|---|---|---|---|---|---|---|
+| G1 quiet services | coherent | pm | 51% / 19% / 29% | 1 | lara | — | ibicui: local |  |
+| G2 market line | coherent | pm | 58% / 14% / 29% | 1 | lara | — | tapira: local |  |
+| G3 state-led line | coherent | pm | 61% / 12% / 26% | 1 | lara | — | tapira: standing |  |
+| G4 big projects (rail + water, planning high) | coherent | pm | 60% / 18% / 22% | 1 | lara | — | tapira: standing |  |
+| G5 reform by population | coherent | pm | 25% / 33% / 42% | 2 | solano | out | mognagna: foreign | yes |
+| G6 reform by GDP | coherent | pm | 33% / 27% / 40% | 2 | lara | 51% | ibicui: standing | yes |
+| G7 status quo package | coherent | pm | 35% / 28% / 37% | 2 | lara | 54% | mognagna: foreign |  |
+| G7b equal-state count enacted | coherent | pm | 2 / 2 / 1 | 2 | lara | 60% | mognagna: standing | yes |
+| G8 security first | coherent | pm | 35% / 29% / 36% | 2 | lara | 53% | mognagna: standing |  |
+| G9 corrupt, unexposed | coherent | pm | 35% / 28% / 37% | 2 | lara | 54% | mognagna: foreign |  |
+| G9x the same record, its case at a public hearing (forced) | careless | pm | 6% / 43% / 51% | 1 | solano | — | ibira: liability |  |
+| G10 corrupt, ally charged | careless | pm | 28% / 31% / 40% | 2 | solano | out | mognagna: foreign | yes |
+| G11 submissive to the Federation | coherent | pm | 31% / 22% / 47% | 2 | solano | 44% | ibicui: standing |  |
+| G12 submissive to Zharan | coherent | pm | 36% / 22% / 42% | 2 | solano | 49% | ibicui: national | yes |
+| G13 nationalist | coherent | pm | 34% / 35% / 31% | 2 | lara | 55% | mognagna: standing | yes |
+| G14 neglect Mognagna | careless | pm | 37% / 29% / 34% | 2 | lara | 55% | mognagna: standing |  |
+| G15 cut everything | careless | pm | 2% / 46% / 52% | 1 | solano | — | ibira: local |  |
+| G16 austerity + tax cut | careless | pm | 20% / 32% / 48% | 2 | solano | out | ibira: foreign |  |
+| G18 inherited, progressive tax (drifting) | careless | pm | 21% / 39% / 40% | 2 | solano | out | mognagna: foreign |  |
+| G19 do-nothing default (harness defaults) | careless | pm | 31% / 32% / 37% | 2 | solano | out | mognagna: foreign | yes |
+| G20 coalition builder | coherent | pm | 42% / 25% / 33% | 2 | lara | 58% | ibicui: standing |  |
+| P1 CV run, clinics + schools | coherent | cv | 43% / 22% / 35% | 2 | lara | 55% | ibicui: standing |  |
+| P2 CV run, inherited | careless | cv | 15% / 43% / 43% | 2 | solano | out | ibira: standing |  |
+| P3 CP run, services | coherent | cp | 58% / 18% / 24% | 1 | lara | — | tekoku: national |  |
+| P4 same platform, refused by the PM, runs for the CP | coherent | cp | 58% / 18% / 24% | 1 | lara | — | tekoku: national |  |
+
+coherent win 14/17; careless lose 8/8; Lara's share in the runoffs she wins 51% to 60%; the campaign changes the winner in 7/24; winners changed by leaving out machine 0, liability 1, foreign 4, rivals 0, local 10, national 11, coalition 7; the 8.1 read agrees with the state leader in 120/120 states (100%), 90/90 of the states it called
+
+ [32m✓[39m tests/routes/election-fairness.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 9662[2mms[22m[39m
+   [33m[2m✓[22m[39m Election fairness across the 25 governments[2m > [22mcoherent governments win, careless ones mostly lose, runoffs are close, and the read is right [33m9661[2mms[22m[39m
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mThe shape of the economy (D4)[2m > [22m[2mstate, middle and market differ by control and taxes; careless lines and the min-max line land where they should
+[22m[39m| Route | Ceiling (yes, amount) | Projects | GDP | Living conditions 4.3 / end | Income per turn 3.1 / 6.1 / 8.1 | Cash at 7.3 | Arrears, end (peak) | Debt | Private share | Election |
+|---|---|---|---|---|---|---|---|---|---|---|
+| quiet | growth (64, +14) | — / — | +15.7% | +1.5 / +2.7 | 449 / 471 / 488 | 297 | 0 (0) | 1174 | 50.0 | lara, round 2, Lara 61% |
+| state | growth (65, +15) | 4 state / 1 state | +32.9% | +5.6 / +24.1 | 442 / 622 / 737 | 102 | 0 (0) | 1314 | 41.0 | lara, round 1, Lara 66% |
+| middle | growth (64, +14) | 4 mixed / 1 mixed | +60.1% | +2.1 / +22.6 | 443 / 529 / 657 | 129 | 0 (0) | 1114 | 52.0 | lara, round 1, Lara 69% |
+| market | growth (67, +17) | 4 private / 1 private | +96.7% | -0.4 / +19.8 | 439 / 433 / 585 | 129 | 0 (0) | 1174 | 76.0 | lara, round 1, Lara 61% |
+| careless: state companies and a tax cut | growth (65, +15) | — / — | +19.0% | +6.1 / +12.9 | 443 / 453 / 473 | 0 | 345 (345) | 1174 | 57.0 | lucas, round 2, Lara 50% |
+| careless: concessions, a tax rise and borrowed spending | large (81, +22) | 4 private / 1 private | +51.0% | +4.2 / +15.5 | 452 / 508 / 607 | 247 | 0 (0) | 1350 | 55.0 | lara, round 1, Lara 74% |
+| min-max: output and nothing else | growth (67, +17) | 4 private / 1 private | +121.2% | +3.3 / +15.4 | 451 / 444 / 658 | 113 | 0 (0) | 1186 | 72.0 | lara, round 1, Lara 59% |
+| min-max with the late extra order only | growth (67, +17) | 4 private / 1 private + 2 private | +130.3% | +3.3 / +16.9 | 451 / 444 / 660 | 9 | 0 (0) | 1186 | 76.0 | lara, round 1, Lara 59% |
+| min-max with both extra orders, four departments unfunded | growth (67, +17) | 4 private / 5 private + 1 private + 2 private | +157.1% | +3.1 / +18.1 | 451 / 468 / 710 | 137 | 0 (0) | 1186 | 80.0 | lara, round 1, Lara 56% |
+| quiet, spending at the last windows | growth (64, +14) | — / — | +18.0% | +1.5 / +6.6 | 449 / 471 / 493 | 142 | 0 (0) | 1174 | 50.0 | lara, round 1, Lara 53% |
+careless: concessions, a tax rise and borrowed spending: term-midterm-allocation: budget not signed
+
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mUpkeep (game/upkeep.ts)[2m > [22m[2ma government that funds nothing slides into falling output by the rules alone, with no crisis; the inherited totals still grow
+[22m[39m18 turns with no event: every department cut -10.3%, inherited totals 10.1%, increased totals 20.2%
+
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mFiscal rules over a whole term[2m > [22m[2mthree presidents and the debt: she who holds, she who borrows the maximum, she who pays down
+[22m[39m| Line | GDP | Living | Approval | Order | Cash 7.3 | Arrears end (peak) | Debt | Meter peak / end | Crises | Election |
+|---|---|---|---|---|---|---|---|---|---|---|
+| holds | +15.7% | +2.7 | +5.4 | +1.5 | 297 | 0 (0) | 1174 | -0.1 / -1.5 | none | lara, round 2, Lara 61% |
+| borrows the maximum | +1.0% | +0.5 | -2.1 | -5.0 | 422 | 0 (0) | 1539 | +2.7 / +2.7 | strikes 6.2 | solano, round 2, Lara 0% |
+| borrows the maximum and spends it | +19.8% | +11.0 | +3.0 | -0.3 | 151 | 0 (0) | 1552 | +1.9 / +0.8 | none | lara, round 1, Lara 59% |
+| pays down | +18.0% | +3.2 | +6.2 | +2.3 | 253 | 0 (0) | 1012 | -0.1 / -3.8 | none | lara, round 2, Lara 64% |
+borrows the maximum and spends it term-midterm-allocation: budget not signed
+
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mFiscal rules over a whole term[2m > [22m[2mprovision promised and not funded is a deep crisis within a few turns, and loses
+[22m[39m| Line | GDP | Living | Approval | Order | Cash 7.3 | Arrears end (peak) | Debt | Meter peak / end | Crises | Election |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the promise alone (paid from the ordinary receipts) | +35.5% | +21.5 | +6.5 | +2.5 | 16 | 0 (6) | 1174 | -0.1 / -2.8 | none | lara, round 1, Lara 66% |
+| the promise and a tax cut | -10.8% | +5.1 | -24.2 | -26.2 | 0 | 718 (619) | 1174 | +16.1 / +19.3 | debt_crisis 6.2, strikes 7.1, impasse 7.3 | lucas, round 2, Lara 0% |
+| the promise, a tax cut and every loan | +8.9% | +13.2 | -17.0 | -17.5 | 0 | 457 (384) | 1486 | +9.9 / +11.7 | debt_crisis 7.1, strikes 7.3 | lucas, round 2, Lara 0% |
+| careless: state companies and a tax cut | +19.0% | +12.9 | -11.4 | -11.7 | 0 | 345 (294) | 1174 | +5.3 / +6.5 | debt_crisis 8.1 | lucas, round 2, Lara 50% |
+
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mFiscal rules over a whole term[2m > [22m[2mfederalism: with more left to the states the rich ones grow faster and the poor ones slower; equalization does the reverse
+[22m[39m| Line | GDP | Living | Approval | Order | Cash 7.3 | Arrears end (peak) | Debt | Meter peak / end | Crises | Election |
+|---|---|---|---|---|---|---|---|---|---|---|
+| current | +15.0% | +2.6 | +5.4 | +1.4 | 296 | 0 (0) | 1174 | -0.1 / -1.4 | none | lara, round 2, Lara 60% |
+| retention | +16.8% | +2.9 | +5.9 | +1.7 | 276 | 0 (0) | 1174 | -0.1 / -1.6 | none | lara, round 2, Lara 63% |
+| retention and state authority | +17.5% | +3.0 | +5.9 | +1.8 | 277 | 0 (0) | 1174 | -0.1 / -1.6 | none | lara, round 2, Lara 64% |
+| equalization | +13.7% | +3.2 | +5.2 | +1.4 | 282 | 0 (0) | 1174 | -0.1 / -1.3 | none | lara, round 2, Lara 59% |
+current {"tekoku":"13.6% / 3.4","ibicui":"14.4% / 2.3","mognagna":"18.3% / 2.4","tapira":"14.9% / 3.8","ibira":"22.7% / 1.7"}
+retention {"tekoku":"13.8% / 3.5","ibicui":"16.6% / 3.3","mognagna":"15.4% / 1.2","tapira":"20.1% / 7.0","ibira":"20.0% / 0.6"}
+retention and state authority {"tekoku":"13.9% / 3.5","ibicui":"17.4% / 3.5","mognagna":"14.0% / 1.1","tapira":"22.4% / 7.7","ibira":"18.4% / 0.5"}
+equalization {"tekoku":"13.3% / 3.3","ibicui":"12.7% / 1.9","mognagna":"21.3% / 4.8","tapira":"10.6% / 2.5","ibira":"26.1% / 4.2"}
+
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mFiscal rules over a whole term[2m > [22m[2midle cash: a balanced president who changes nothing great has no pile, and the one who spends nothing pays for it
+[22m[39m| Line | GDP | Living | Approval | Order | Cash 7.3 | Arrears end (peak) | Debt | Meter peak / end | Crises | Election |
+|---|---|---|---|---|---|---|---|---|---|---|
+| quiet, spends nothing | +15.7% | +2.7 | +5.4 | +1.5 | 297 | 0 (0) | 1174 | -0.1 / -1.5 | none | lara, round 2, Lara 61% |
+| quiet, keeps what there is | +24.8% | +9.4 | +5.8 | +2.1 | 139 | 0 (0) | 1174 | -0.1 / -2.1 | none | lara, round 1, Lara 64% |
+| balanced | +24.9% | +9.4 | +5.9 | +2.3 | 91 | 0 (0) | 1174 | -0.1 / -2.1 | none | lara, round 1, Lara 64% |
+
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mFiscal rules over a whole term[2m > [22m[2ma government that does not operate slides into a recession
+[22m[39m| Line | GDP | Living | Approval | Order | Cash 7.3 | Arrears end (peak) | Debt | Meter peak / end | Crises | Election |
+|---|---|---|---|---|---|---|---|---|---|---|
+| does not operate | -11.8% | -5.5 | -7.6 | -14.3 | 121 | 0 (0) | 1174 | +1.4 / +1.4 | strikes 3.1, impasse 4.1, cartel_dominance 5.1, nf_mobilization 5.3, strait_escalation 6.2, legitimacy 7.1, faith_unrest 7.2, tarev_border 8.1 | solano, round 1, Lara 2% |
+| does not operate, lowest totals | -16.2% | -10.5 | -10.3 | -17.1 | 0 | 0 (0) | 1174 | +1.8 / +2.0 | strikes 3.1, impasse 4.1, palace_incident 5.1, cartel_dominance 5.2, faith_unrest 6.2, civilian_authority 6.3 | coup, round 1, Lara 0% |
+
+[90mstdout[2m | tests/routes/fiscal-rules.test.ts[2m > [22m[2mFiscal rules over a whole term[2m > [22m[2mthe governments and the families, measured
+[22m[39m| Line | GDP | Living | Approval | Order | Cash 7.3 | Arrears end (peak) | Debt | Meter peak / end | Crises | Election |
+|---|---|---|---|---|---|---|---|---|---|---|
+| coherent G1 quiet services | +16.5% | +12.3 | +5.3 | +1.9 | 165 | 0 (0) | 1174 | -0.1 / -1.6 | none | lara, round 1, Lara 51% |
+| coherent G2 market line | +44.0% | +9.9 | +5.5 | +1.4 | 65 | 0 (0) | 1174 | +0.4 / -2.3 | brain_drain 6.2 | lara, round 1, Lara 58% |
+| coherent G3 state-led line | +23.7% | +22.1 | +9.2 | +3.9 | 231 | 0 (0) | 1262 | +0.4 / -2.1 | none | lara, round 1, Lara 61% |
+| coherent G4 big projects (rail + water, planning high) | +19.6% | +8.9 | +6.9 | +2.8 | 76 | 0 (0) | 1174 | -0.1 / -1.9 | none | lara, round 1, Lara 60% |
+| coherent G5 reform by population | +3.9% | +1.2 | +2.3 | -1.9 | 311 | 0 (0) | 1174 | -0.1 / -0.7 | impasse 4.1, faith_unrest 7.2 | solano, round 2, Lara 0% |
+| coherent G6 reform by GDP | +11.2% | +2.7 | +5.1 | +1.2 | 330 | 0 (0) | 1174 | -0.1 / -1.3 | none | lara, round 2, Lara 51% |
+| coherent G7 status quo package | +10.9% | +2.7 | +5.4 | +1.5 | 330 | 0 (0) | 1174 | -0.1 / -1.3 | none | lara, round 2, Lara 54% |
+| coherent G7b equal-state count enacted | +5.9% | +1.6 | +2.8 | -0.8 | 311 | 0 (0) | 1174 | -0.1 / -0.8 | impasse 4.1 | lara, round 2, Lara 60% |
+| coherent G8 security first | +13.1% | +2.3 | +5.7 | +2.4 | 57 | 0 (0) | 1174 | -0.1 / -1.3 | none | lara, round 2, Lara 53% |
+| coherent G9 corrupt, unexposed | +11.6% | +2.8 | +5.3 | +1.4 | 249 | 0 (0) | 1174 | -0.1 / -1.2 | none | lara, round 2, Lara 54% |
+| careless G10 corrupt, ally charged | +9.2% | +2.3 | +4.0 | +0.5 | 177 | 0 (0) | 1174 | -0.1 / -1.0 | avros 5.1 | solano, round 2, Lara 0% |
+| coherent G11 submissive to the Federation | +9.5% | +2.1 | +3.1 | -1.6 | 235 | 0 (0) | 1174 | -0.1 / -0.9 | nf_mobilization 5.2, brain_drain 6.2 | solano, round 2, Lara 44% |
+| coherent G12 submissive to Zharan | +47.5% | +3.1 | +0.7 | -4.1 | 277 | 0 (0) | 1186 | -0.1 / -3.4 | nf_mobilization 6.2, faith_unrest 8.1 | solano, round 2, Lara 49% |
+| coherent G13 nationalist | +9.7% | +2.6 | +4.4 | -0.4 | 220 | 0 (0) | 1174 | -0.1 / -1.0 | faith_unrest 8.1 | lara, round 2, Lara 55% |
+| careless G14 neglect Mognagna | +12.0% | +3.0 | +5.0 | +0.5 | 253 | 0 (0) | 1174 | -0.1 / -1.2 | strikes 3.2 | lara, round 2, Lara 55% |
+| careless G15 cut everything | -21.8% | -11.5 | -8.3 | -18.6 | 133 | 22 (0) | 1174 | +2.4 / +3.2 | strikes 3.3, faith_unrest 5.1, impasse 5.3, brain_drain 6.2 | solano, round 1, Lara 2% |
+| careless G16 austerity + tax cut | +4.4% | -1.1 | +2.5 | -3.9 | 183 | 0 (0) | 1174 | -0.0 / -0.1 | faith_unrest 8.1 | solano, round 2, Lara 0% |
+| careless G17 borrow-and-spend incoherent | -10.6% | +4.1 | -22.5 | -21.5 | 0 | 497 (401) | 1350 | +13.4 / +16.3 | impasse 4.1, debt_crisis 5.2, strikes 6.2, legitimacy 7.1, civilian_authority 7.2 | coup, round 1, Lara 0% |
+| careless G18 inherited, progressive tax (drifting) | +4.2% | +1.5 | +2.9 | +0.6 | 366 | 0 (0) | 1174 | -0.1 / -0.9 | none | solano, round 2, Lara 0% |
+| careless G19 do-nothing default (harness defaults) | +7.7% | +2.0 | +3.6 | -0.0 | 255 | 0 (0) | 1174 | -0.1 / -0.8 | impasse 4.2 | solano, round 2, Lara 0% |
+| coherent G20 coalition builder | +12.3% | +2.9 | +5.4 | +1.5 | 236 | 0 (0) | 1174 | -0.1 / -1.2 | none | lara, round 2, Lara 58% |
+| coherent P1 CV run, clinics + schools | +9.4% | +11.1 | +5.6 | +1.7 | 264 | 0 (0) | 1174 | -0.1 / -1.3 | none | lara, round 2, Lara 55% |
+| careless P2 CV run, inherited | +4.2% | +1.5 | +2.9 | +0.6 | 366 | 0 (0) | 1174 | -0.1 / -0.9 | none | solano, round 2, Lara 0% |
+| coherent P3 CP run, services | +32.6% | +13.8 | +6.1 | +0.7 | 4 | 0 (0) | 1174 | +0.5 / -1.6 | impasse 4.3 | lara, round 1, Lara 58% |
+| coherent P4 same platform, refused by the PM, runs for the CP | +32.6% | +13.8 | +6.1 | +0.7 | 4 | 0 (0) | 1174 | +0.5 / -1.6 | impasse 4.3 | lara, round 1, Lara 58% |
+
+ [32m✓[39m tests/routes/fiscal-rules.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 16253[2mms[22m[39m
+   [33m[2m✓[22m[39m The shape of the economy (D4)[2m > [22mstate, middle and market differ by control and taxes; careless lines and the min-max line land where they should [33m4348[2mms[22m[39m
+   [33m[2m✓[22m[39m Fiscal rules over a whole term[2m > [22mthree presidents and the debt: she who holds, she who borrows the maximum, she who pays down [33m1290[2mms[22m[39m
+   [33m[2m✓[22m[39m Fiscal rules over a whole term[2m > [22mprovision promised and not funded is a deep crisis within a few turns, and loses [33m1389[2mms[22m[39m
+   [33m[2m✓[22m[39m Fiscal rules over a whole term[2m > [22mfederalism: with more left to the states the rich ones grow faster and the poor ones slower; equalization does the reverse [33m1266[2mms[22m[39m
+   [33m[2m✓[22m[39m Fiscal rules over a whole term[2m > [22midle cash: a balanced president who changes nothing great has no pile, and the one who spends nothing pays for it [33m863[2mms[22m[39m
+   [33m[2m✓[22m[39m Fiscal rules over a whole term[2m > [22ma government that does not operate slides into a recession [33m412[2mms[22m[39m
+   [33m[2m✓[22m[39m Fiscal rules over a whole term[2m > [22mthe governments and the families, measured [33m6622[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 16:27:56
+[2m   Duration [22m 20.64s[2m (transform 2.06s, setup 6.50s, collect 1.39s, tests 25.91s, environment 0ms, prepare 296ms)[22m
+

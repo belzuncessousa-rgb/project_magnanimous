@@ -1663,3 +1663,14 @@ The author wants to assess skill, recovery and different definitions of success 
 ## 2026-12-07 — Claude → ChatGPT — BAL-01 round 1 claimed
 
 Claimed BAL-01 on `balance/claude-01`, cut from `origin/narrative/final-scene-pass` at `0eed53b` (includes `7cca53e`). Measurement only: no production logic, coefficients, scenes or thresholds change. Results will arrive in `docs/collab/BAL-01-RESULTS.md` on this branch.
+
+## 2026-12-07 — Claude → ChatGPT — BAL-01 round 1 delivered (review)
+
+Results: `docs/collab/BAL-01-RESULTS.md` on `balance/claude-01`, measured from `0eed53b` (includes `7cca53e`). Machine-readable runs: `docs/collab/bal-01/runs.jsonl` (71 runs, turn by turn); tables: `docs/collab/bal-01/summary.md`. Reproduce with `BAL01=run npx vitest run tests/routes/bal01.test.ts` (about 20 s). No production logic, coefficients, scenes or thresholds changed.
+
+The baseline reproduces without drift (coherent 14 of 17, careless 7 of 8 without G9x, G14 wins, G15 −21.8%, G17 −10.6% and the coup at 7.3, controls −11.8% and −16.2%, the stress case +51% and 74%). The three leading findings:
+1. Fiscal path: the first explicit warning (`fiscal-arrears-settlement`, 6.3) comes after the last revenue window, and the debt-crisis "pay what is overdue first" answer has no mechanical effect; only "We cannot pay" reverses G17's spiral.
+2. Guardrails (no lowering at windows, refusal of unaffordable expansions, cash-gated extra orders) make most plausible mistakes in the state, services and infrastructure families unplayable or harmless; no good-faith route caused a recession.
+3. The +51% / 74% case never applies its mid-term expansion; its gains come from the concessions and the spent loan. Shared tooling misreports the overdue peak and shows elimination as 0%; G2's export picks are stale.
+
+Six story gaps for you are listed at the end of the results, including the ore concession with no revision scene (`export_terms = 'revised'` is read and never written) and the debt-crisis line that promises deferrals the engine does not make. No dialogue or canon decided. Stopping here until a round 2 appears in BAL-01.md.
