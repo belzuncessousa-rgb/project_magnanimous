@@ -47,9 +47,12 @@ export interface Route {
    *  `foreign` is the concession to the foreign partner, offered only when one is already on the works.
    *  Default: `mixed`, the partnership, for both rounds. */
   control?: { project1?: ControlPick; project2?: ControlPick };
-  budget?: { first?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; mid?: Record<string, 'cut' | 'low' | 'regular' | 'high'>; final?: Record<string, 'cut' | 'low' | 'regular' | 'high'> };
+  budget?: { first?: BudgetPlan; mid?: BudgetPlan; final?: BudgetPlan };
 }
 
+type Tiers = Record<string, 'cut' | 'low' | 'regular' | 'high'>;
+/** a plan for one window, or plans in order of preference (the first the desk accepts is signed) */
+export type BudgetPlan = Tiers | Tiers[];
 export type ControlPick = 'state' | 'mixed' | 'private' | 'foreign';
 // a form the Treasury cannot pay for is not replaced by a cheaper one: the route reserves the capital instead
 const OPERATOR: Record<ControlPick, RegExp[]> = {
@@ -200,11 +203,22 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
         // default for a route with no plan of its own: a reduced ceiling is met by cutting Planning, then Defense
         else if (state.flags.budget_outcome === 'reduced' && !route.budget?.first) cutToCeiling(state, choices);
         const plan = !final ? route.budget?.first : id === 'term-midterm-allocation' ? route.budget?.mid : route.budget?.final;
-        for (const [m, tier] of Object.entries(plan ?? {})) choices[m] = { tier };
-        // the refusal names its reason (BAL-02: a plan the desk refuses is a different plan, not a silent substitute)
-        const refused = plan ? allocationRefusal(state, content, choices, final) : null;
-        if (!commitMinistryTotals(state, content, choices, final)) {
-          warnings.push(`${id}: budget not signed${refused ? ` (${refused}: ${Object.entries(plan ?? {}).map(([m, t]) => `${m}=${t}`).join(', ')})` : ''}`);
+        // BAL-02: a route may name plans in order of preference, as a player tries a smaller plan when the desk refuses
+        // one; each refusal is reported with its reason, and the plan finally signed is named
+        const plans = Array.isArray(plan) ? plan : [plan];
+        let signed = false;
+        for (const [k, p] of plans.entries()) {
+          const tried = { ...choices };
+          for (const [m, tier] of Object.entries(p ?? {})) tried[m] = { tier };
+          const refused = p ? allocationRefusal(state, content, tried, final) : null;
+          if (commitMinistryTotals(state, content, tried, final)) {
+            signed = true;
+            if (k > 0) warnings.push(`${id}: signed preference ${k + 1} (${Object.entries(p ?? {}).map(([m, t]) => `${m}=${t}`).join(', ')})`);
+            break;
+          }
+          warnings.push(`${id}: budget not signed${refused ? ` (${refused}: ${Object.entries(p ?? {}).map(([m, t]) => `${m}=${t}`).join(', ')})` : ''}`);
+        }
+        if (!signed) {
           // the first green case cannot be left unsigned in the game: a refused plan falls back to the harness default
           if (!final) {
             const fallback = inheritedBudget(content);

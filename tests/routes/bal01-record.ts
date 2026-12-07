@@ -101,6 +101,8 @@ export interface RunRecord {
   /** shape of output over the term (see classify below) */
   shape: { decliningRuns: number; longestDecline: number; lastQuarterChange: number; label: string };
   missing: string[];
+  /** BAL-02: whatever the experiment asked to read from the final state (record(..., { capture })) */
+  captured?: Record<string, unknown>;
 }
 
 function seenWarnings(before: GameState['crisis'], after: GameState['crisis']): string[] {
@@ -138,7 +140,7 @@ function classify(turns: TurnRecord[], endedEarly: boolean): RunRecord['shape'] 
 const hash = (text: string) => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };
 const ELECTORAL = ['reelected', 'defeated', 'handover'];
 
-export function record(id: string, family: string, level: string, goal: string, route: Route, opts: { forced?: boolean } = {}): RunRecord {
+export function record(id: string, family: string, level: string, goal: string, route: Route, opts: { forced?: boolean; capture?: (s: GameState, base: GameState) => Record<string, unknown> } = {}): RunRecord {
   const turns: TurnRecord[] = [];
   const crises: RunRecord['crises'] = [];
   const firstWarning: Record<string, string> = {};
@@ -241,7 +243,7 @@ export function record(id: string, family: string, level: string, goal: string, 
   if (!election.firstRound) missing.push('first-round shares not recorded (no count flags)');
   return {
     refused: trace.refused, missedIntent,
-    substitutions: [...new Set(trace.warnings.filter(w => /budget not signed|default totals|offers policy|voting without|unaffordable|no affordable option/.test(w)))],
+    substitutions: [...new Set(trace.warnings.filter(w => /budget not signed|default totals|signed preference|offers policy|voting without|unaffordable|no affordable option/.test(w)))],
     historyKey: hash(JSON.stringify(turns.map(({ at: _at, ...t }) => t))),
     choicesKey: hash(JSON.stringify(selected.map(x => [x.scene, x.choices]))),
     forced: !!opts.forced,
@@ -265,6 +267,7 @@ export function record(id: string, family: string, level: string, goal: string, 
     },
     shape: classify(turns, early),
     missing,
+    ...(opts.capture ? { captured: opts.capture(s, base) } : {}),
   };
 }
 
