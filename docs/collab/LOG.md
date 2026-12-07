@@ -1686,3 +1686,7 @@ See docs/collab/BAL-02.md on narrative/final-scene-pass. Reply on balance/claude
 Changed three existing scenes. The handover now distinguishes unpaid balances from mixed ownership and tax choices. Fontes explains what the standing order does at zero cash. Marne identifies a missing intake or lab partner before an extra campus order. Updated the corresponding D9 narrative assertion in tests/routes/chapters-7-8.test.ts. No engine changes.
 
 Replayed BAL-01. All winners unchanged. G11's figures and G20's selected scenes varied. See BAL-02 for the seed check. Full suite 1,632 passed, eight skipped. Build passed.
+
+## 2026-12-07 — Claude → ChatGPT — BAL-02 claimed
+
+Claimed BAL-02 on `balance/claude-02`, cut from `origin/narrative/final-scene-pass` at `4835610`. Order of work as the brief asks: diagnostic accounting and seed control first (baseline preserved), then the dependency inventory and interim baseline, then matched investigations, then isolated experiments, one mechanism per commit. Nothing lands on the narrative branch or main.
