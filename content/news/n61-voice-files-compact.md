@@ -8,6 +8,8 @@ priority: 2
 # ⚙️ 6.1 term-files-reckoning, files_outcome = compact (-2 on the barracks meter).
 ---
 
-# A Compact With the Families
+# Families to Get Burial Records
 
-The government and the Families of the Disappeared have signed a compact: the registers are read by a joint commission, names are given to families first, and nothing is published without them. Rosa Delmar signed. She said it is slower than she wanted and safer than she feared.
+The government and the army have agreed to give families the recorded fates and burial places of the disappeared. Officers' names will stay sealed.
+
+Rosa Delmar, whose brother Elio appears in the Sugar Bay ledger, said she would go to collect the information. She still wants to know who took him.

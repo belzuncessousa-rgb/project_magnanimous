@@ -10,4 +10,6 @@ priority: 2
 
 # The Registers Stay Shut
 
-The government has confirmed that the registers of the old years remain closed. The Voice will go on printing the sergeant's ledger, a page a week. Rosa Delmar's brother is on page nine.
+The government has ordered an inquiry into how the Sugar Bay ledger reached the Voice. The military registers will stay closed.
+
+Rosa Delmar said the families would be at the palace gate on Thursday. The Voice will continue to publish the ledger.

@@ -5,6 +5,6 @@ when: "flag.crisis_strikes"
 priority: 2
 ---
 
-# COMMUNISTS SHUT THE PORT
+# WHO BACKED THE PORT STOPPAGE?
 
-The Vanguard's friends have closed the country's front door. THE WATCHMAN asks whether this government will open it, or whether it agrees with them.
+The walkout at Katanaí stopped cargo moving through the port. THE WATCHMAN wants the Vanguard to say whether it encouraged the stoppage. It asks the government what it will do to keep the gates open at the next dispute.

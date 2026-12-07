@@ -19,15 +19,15 @@ required: true
 
 ## opening
 
-Marco's community kitchen is a former garage near the top of Vila Tamarin. It opens at six every morning and serves about four hundred breakfasts. You arrive at seven. The queue goes down the street.
+Marco's community kitchen occupies a former garage near the top of Vila Tamarin. It opens at six. By the time you arrive at seven, the queue runs past the next house. At the counter a woman pours coffee while Marco splits a loaf into portions.
 
-Dorival Sena is there too. He is the president of the National Workers' Confederation, the largest union federation, in his sixties, a PM member and an old ally of yours. He looks tired.
+Marco brings you to a table by the side wall. Dorival Sena, the president of the National Workers' Confederation, is waiting there. He has his jacket folded over an empty chair. He moves it when Marco sits down.
 
-> **Dorival Sena:** "Madam President. I'll be honest. I'm losing control of the port union. The young ones don't listen to the confederation any more. They listen to people like Marco, and Marco doesn't tell them anything."
+> **Dorival Sena:** "Madam President, the port crews are meeting on their own after shifts. They used to send someone to the confederation first. Now I hear about their meetings from Marco, if he happens to be here when I call."
 
 > **Marco Prestes:** "I tell them to eat breakfast. It's what I do."
 
-> `[if: flag.marco_deadline && !flag.budget_deferred]` **Marco Prestes:** "In January you asked me for time until the budget. The budget passed in March. I told them what was in it, line by line."
+> `[if: flag.marco_deadline && !flag.budget_deferred]` **Marco Prestes:** "In January you asked me for time until the budget. When the Senate voted in March, we went through the paper here. People wanted to know when the decisions would reach this street."
 
 > `[if: flag.marco_deadline && flag.budget_deferred && !flag.budget_vote_returned]` **Marco Prestes:** "In January you asked me for time until the budget. In March I came down here with the paper to explain the vote. We read the whole thing over breakfast. There hadn't been one."
 
@@ -37,43 +37,41 @@ Dorival Sena is there too. He is the president of the National Workers' Confeder
 
 > `[if: flag.tamarin_names]` **Marco Prestes:** "You asked me for names. Joaquim is third in the queue, the tall one. He drives a crane. Severina is the one handing out the cups."
 
-> `[if: flag.initiative.labor_compact]` **Dorival Sena:** "The compact talks you funded have started. That is the one thing I can still show them."
+> `[if: flag.initiative.labor_compact]` **Dorival Sena:** "The labour compact has funding and the ministry has called the unions in. I can show the crews the invitation. They'll ask what it does for the next pay packet."
 
 > `[if: flag.project.6 == 'selected']` **Marco Prestes:** "They know the sanitation works are your priority. They would like to see a crew."
 
-> **Marco Prestes:** "The upper slopes have doubled since January. No pipe, no school, no clinic, the buses stop at dusk because of the Piranhas. They talk about stopping the port every night. One night they will."
+> **Marco Prestes:** "More families from the interior come up every week. Last night a couple who arrived with two children asked whether they could fill a kettle here. The bus doesn't run up the hill after dark. Some of the crews have started talking in the queue about staying outside the gate when the next shift starts."
 
-⚙️ Brandt is introduced when she first speaks (style guide 3). She does not belong in this kitchen and knows it; Sena asked her to come because her members own the cranes. She is direct, neither hostile nor warm.
+A woman in a grey coat steps away from the door to let the next person through. Sena brings her to the table. She is Lucia Brandt, president of the Katanaí Industrial Federation, which represents the port operators and many of the city's factories.
 
-A woman in a grey coat is standing beside the door, away from the queue. Sena introduces her. Lucia Brandt is the president of the Katanaí Industrial Federation, which speaks for the port operators and most of the factories of the city. She has not taken a coffee.
-
-> **Lucia Brandt:** "Madam President. Dorival asked me to come up and hear this. My members lose money every day the port is slow, and more if it stops. I have something to propose, when you want to hear it."
+> **Lucia Brandt:** "Dorival asked me to listen to what the crews are saying. My members would pay to keep the port working. I'd like to put an offer to you."
 
 → questions
 
 ## questions
 
 1. **"What would stop it?"** `[once]` `→ questions`
-   ↳ > **Dorival Sena:** "Something they can see. Housing, buses, a clinic. A wage agreement. Something before the cold weather."
+   ↳ > **Dorival Sena:** "Some of them need somewhere to sleep and a bus home from nights. The crew delegates want a wage agreement. A date for talks might get them to the table. Whether it keeps them on shift depends on what they hear there."
 2. **"Marco, will you join them?"** `[once]` `→ questions`
-   ↳ > **Marco Prestes:** "If they go out, I'll be with them. I told you in January."
+   ↳ > **Marco Prestes:** "If they go out, I'll be with them. The people I serve at six are the ones who'll be at the gate."
 3. **"Mrs. Brandt, what are you proposing?"** `[once]` `→ questions`
-   ↳ > **Lucia Brandt:** "The operators pay a wage floor at the port, out of their own accounts, and run a shift bus to the slopes. In exchange the concession for the port is extended five years on its present terms. The Treasury pays nothing."
-   ↳ > **Dorival Sena:** "A floor they grant and can take away. My people wanted an agreement with their signature on it."
-   ↳ > **Lucia Brandt:** "Your people wanted a wage. This is a wage."
+   ↳ > **Lucia Brandt:** "The operators pay a wage floor at the port and run a shift bus to the slopes. We pay for both. In exchange we'd get five more years on the existing terms of the concession."
+   ↳ > **Dorival Sena:** "If you set the rate yourselves, we have no agreement with the crews. They want their signatures on paper before they count on it."
+   ↳ > **Lucia Brandt:** "I can take a rate and a bus schedule to the operators now. An agreement with the crews takes another negotiation."
 4. **"Here's what I can do now."** `→ decide`
 
 ## decide
 
 1. **"Temporary housing, a bus service and a clinic on the slopes, starting this month."** `[cost: 20 FC]` `[health +4 @ ibicui]` `[household +4 @ ibicui]` `[unions opinion +2]` `[marco loyalty +1]` `[fontes loyalty -1]` `[cp opinion -1]` `[flag: strike_palliatives = housing]`
-   ↳ > **Dorival Sena:** "That buys time. Maybe a lot of it."
+   ↳ > **Dorival Sena:** "I'll give the shift delegates the start date when the offices have it. A room, a late bus and a clinic would help while we try to get a wage agreement."
 2. **"Free meals through community kitchens like this one, paid by the state."** `[cost: 10 FC]` `[marco loyalty +2]` `[unions opinion +1]` `[cp opinion -1]` `[flag: strike_palliatives = meals]`
-   ↳ > **Marco Prestes:** "That's a start. It's not a pipe."
-3. **"I'll ask Renata to open wage talks for the port immediately."** `[cost: 1 PT]` `[salgado loyalty +1]` `[unions opinion +1]` `[business opinion -1]` `[flag: port_talks = true]`
-   ↳ > **Dorival Sena:** "Talks help if they finish."
+   ↳ > **Marco Prestes:** "Tell me how many you can cover and for how long. I can work out what to order once I have that."
+3. **"I'll ask Justice to open wage talks for the port immediately."** `[cost: 1 PT]` `[salgado loyalty +1]` `[unions opinion +1]` `[business opinion -1]` `[flag: port_talks = true]`
+   ↳ > **Dorival Sena:** "I'll take an invitation to the shift delegates. They'll want to know who can sign for the operators and when we can have them in the room."
 4. **"Let the operators pay. The floor and the bus, for five more years of the concession."** `[unions opinion_rv -1]` `[business opinion_rv +2]` `[cp opinion_rv +1]` `[marco loyalty -1]` `[-1 ECON]` `[flag: port_settlement = wage_floor]` `[flag: port_concession_extension = true]`
-   ↳ > **Lucia Brandt:** "The first payment goes out with this month's wages. My lawyers will send the extension to Minister Marne."
-   ↳ > **Marco Prestes:** "A floor paid by the people who own the cranes. They'll take it. They won't thank anyone for it."
+   ↳ > **Lucia Brandt:** "I'll have the operators put the floor on this month's payroll and send the concession papers to Planning. The bus goes on the shift rota."
+   ↳ > **Marco Prestes:** "They'll take the pay. They'll still ask how long the bus will run and whom they can hold to it."
 5. **"The government can't buy every strike off. I'll do what's in the budget."** `[marco loyalty -1]` `[unions opinion -1]` `[fontes loyalty +1]` `[cp opinion +1]` `[business opinion +1]` `[-1 WELF]` `[flag: marco_stance = refused]` `[flag: path_harden += 1]`
    ↳ > **Marco Prestes:** "Then you'll see them on the news."
 

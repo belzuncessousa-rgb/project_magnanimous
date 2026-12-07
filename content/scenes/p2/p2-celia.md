@@ -20,7 +20,7 @@ required: false
 
 It is a Sunday in July. You visit Vila Tamarin without the press. Amanda comes with you.
 
-Your mother is sitting down when you arrive, which is unusual. Her ankles are swollen. A neighbour, Ivone, is in the kitchen making coffee.
+Your mother is at the kitchen table when you arrive. Her ankles are swollen and she's slipped her shoes off. Ivone, her neighbour, is making coffee at the stove. She reaches into the cupboard for two more cups when Amanda comes in behind you.
 
 > **Celia Vento:** "Don't look at me like that. I'm fine."
 
@@ -37,41 +37,49 @@ Your mother is sitting down when you arrive, which is unusual. Her ankles are sw
 2. **"Are you taking your insulin?"**
    ↳ > **Celia Vento:** "Mostly."
 3. **Sit beside her and say nothing for a while**
-   ↳ She takes your hand and pats it, as if you were the one who fainted.
+   ↳ She takes your hand and pats it. Ivone puts your coffee where you can reach it without moving.
 
 ## health
 
 Ivone takes the August appointment slip off the fridge and lays it by your cup. Your mother turns it round so you can read it.
 
+> **Celia Vento:** "Your father says he'll take me. I've told him to get there early. Last time he wanted to fit the market in first."
+
 1. **"I'll have a doctor come to the house this week."** `[celia loyalty -1]` `[flag: celia_doctor = true]`
    ↳ > **Celia Vento:** "A private doctor, sent by the President, to Vila Tamarin. Everyone will talk."
-   ↳ > "Let them."
+   ↳ > **Lara Vento:** "I'll ask the office to arrange it quietly."
 2. **"Then you'll go to the August appointment, like everyone else."** `[celia loyalty +1]`
    ↳ > **Celia Vento:** "Good. I don't want special treatment."
    ↳ Amanda writes the date down.
 3. **"Come and stay in the capital for a few weeks. Just until you're better."** `[celia loyalty -1]` `[flag: mother_asked_to_move = true]`
-   ↳ > **Celia Vento:** "No."
+   ↳ > **Celia Vento:** "No. Your father and I have made our plans here. And I've promised Ivone I'll help with the meal on Wednesday. You can ask me again after August if you like."
 
 ## pastor
 
-> **Celia Vento:** "One more thing. Pastor Ezequiel from the Tabernacle wants to take a photograph with me for the church newsletter. He's been very kind since I fainted. He came every day."
+Your mother takes a folded newsletter from beside the radio and lays it on the table. Two names in the meal rota are underlined.
 
-> **Amanda Troes:** "The Faith and Family Front will print it everywhere."
+> **Celia Vento:** "Pastor Ezequiel from the Tabernacle wants a photograph with me for the next one. He's been very kind since I fainted. He came every day. I told him I'd think about it."
 
-> `[if: flag.holy_visit == 'state']` **Celia Vento:** "He also asked whether it's true that the government will receive the Holy Father with a band and a carpet. I told him I don't read your post. He wasn't smiling when he asked."
+Amanda looks at the newsletter when Celia turns it her way.
 
-> `[if: flag.holy_visit == 'declined']` **Celia Vento:** "He says you told the Archbishop the Holy Father can wait. He was pleased about it and tried not to show me."
+> **Amanda Troes:** "Once it's in print, the Faith and Family Front can put it in their own material. Would you still want to do it if they did?"
 
-> `[if: flag.holy_visit == 'pastoral']` **Celia Vento:** "He says the old church is bringing its Holy Father next year and the government is staying out of it. He thinks that's fair. He said so twice."
+> **Celia Vento:** "People here know why I'd say yes. I don't suppose the party would put that under the picture."
+
+> `[if: flag.holy_visit == 'state']` **Celia Vento:** "He also asked whether it's true the government plans to receive the Holy Father with a band and a carpet if he comes. I told him I don't read your post."
+
+> `[if: flag.holy_visit == 'declined']` **Celia Vento:** "He says you told the Archbishop the Holy Father can wait. I said that was his way of putting it. Then I asked him if we were still doing soup on Wednesday."
+
+> `[if: flag.holy_visit == 'pastoral']` **Celia Vento:** "He says the Communion can invite the Holy Father as its own guest next year. He thinks that's fair. He said so twice."
 
 1. **"It's your church and your decision, Mum."** `[fff opinion +1]` `[celia loyalty +1]` `[flag: pastor_photo = true]`
    ↳ > **Celia Vento:** "Then I'll do it. He's a good man. He sings terribly."
 2. **"Please don't. They'll use it against me."** `[celia loyalty -2]` `[-1 RELIG]` `[flag: pastor_photo_refused = true]`
    ↳ > **Celia Vento:** "Everything is about you now, is it?"
-   ↳ She doesn't say anything else for a while.
+   ↳ She folds the newsletter along its old crease and sets it back beside the radio.
 3. **"Tell him the President will visit his church herself one day."** `[fff opinion +2]` `[+1 RELIG]` `[flag: promised_tabernacle_visit = true]` `[flag: voice += 1]`
    ↳ > **Celia Vento:** "He'll faint too."
-   ↳ *Pastor Muul's party has nine votes. A visit to a church costs nothing.*
+   ↳ She takes a pencil from the windowsill to note the message on the back of the newsletter.
 
 ## marco
 
@@ -89,21 +97,23 @@ Marco comes in at four, with bread from the kitchen.
 
 1. **"What are people saying about the government?"**
    ↳ `[if: flag.initiative.labor_compact]` > **Marco Prestes:** "They heard about the talks with the unions. They want to see what comes of them."
-   ↳ `[if: !flag.initiative.labor_compact]` > **Marco Prestes:** "That the budget had money for many things. Not much for them."
+   ↳ `[if: !flag.initiative.labor_compact]` > **Marco Prestes:** "The men at the kitchen ask me whether there'll be work for them this winter. I don't have a date or an office to send them to."
    ↳ `[if: flag.great_project == 6]` > **Marco Prestes:** "Ivone saw the engineers measuring at the plant. She asked me when that means she can stop paying for the tank. I told her to keep the money by."
-   ↳ `[if: !(flag.great_project == 6)]` > **Marco Prestes:** "The pipe is still where it was."
+   ↳ `[if: !(flag.great_project == 6)]` > **Marco Prestes:** "People still put money aside for the water tank every week. They ask me when they can stop."
    ↳ `[if: compass.ECON >= 4]` > **Marco Prestes:** "Some of the young ones say you talk about the state more than the Vanguard does. Ziara Keln has noticed. She asked me whether you're trying to take her voters."
 2. **"How long do I have?"**
    ↳ > **Marco Prestes:** "Until the cold weather, maybe. People put up with more in summer."
 
 ## leaving
 
-It is getting dark.
+Amanda checks what time the car will be ready. Your mother opens the oven to look at the meal she put by earlier.
+
+> **Celia Vento:** "There's enough for you and Amanda if you stay. You can set the table if you like."
 
 > `[if: flag.mother_opening_visit == 'missed']` **Celia Vento:** "I left an afternoon free before the budget. Next time, tell me if you can't come."
 
 1. **Stay for dinner** `[celia loyalty +2]` `[flag: stayed_for_dinner = true]`
-   ↳ You stay until nine. Your father comes in at seven and tells the story of the neighbour's roof. Your mother corrects him twice.
+   ↳ You stay until nine. Your father comes in at seven and tells the story of the neighbour's roof. Your mother corrects him twice, and asks why he took so long to bring the ladder back.
 2. **Leave before dinner. There's work in the morning.** `[celia loyalty -1]`
    ↳ > **Celia Vento:** "Go. Presidents have work."
 

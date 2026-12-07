@@ -14,40 +14,42 @@ background: port-gates
 
 ## opening
 
-At five in the morning, the dock workers of Katanaí do not go in. By nine, bus drivers in the peripheries have joined them, and crowds from the upper slopes block the two roads into the port. Ships wait at anchor across the gulf. By the afternoon the strike has spread to St. Veldra's transport depots.
+The first report from Katanaí arrives shortly after five. The dock crews have stayed outside the gates. By nine, bus drivers on the slopes have stopped work too and more people are coming down to the port. On television you can see ships waiting in the gulf. By afternoon the transport depots in St. Veldra are also reporting stoppages.
 
-No union called it. The National Workers' Confederation has asked people to go back to work. Almost nobody has.
+The National Workers' Confederation did not call the strike. It broadcasts an appeal to go back to work. When the television station returns to the main gate, Marco is still sitting on a crate while people around him read a list of demands.
 
-Marco Prestes is at the main gate, sitting on a crate in front of the crowd. He is not speaking. Television crews film him anyway.
+The chief of staff has gathered the vice president, the Justice and Defense ministers and Dorival Sena in the Blue Room. She lowers the television volume when Sena begins.
 
-Livia has gathered Salgado, Mertens, Voss and Dorival Sena in the Blue Room.
-
-> **Dorival Sena:** "They want three things: housing and a sewer on the slopes, bus services at night, and a wage increase at the port. They don't trust the confederation to negotiate for them. They might trust you."
+> **Dorival Sena:** "The list is housing and a sewer on the slopes, night buses, and higher pay at the port. The shift delegates want to hear the government's offer themselves. They turned down my request to speak for them."
 
 > `[if: flag.marco_stance == 'refused']` **Dorival Sena:** "In the kitchen you told them the government can't buy every strike off. They repeat it at the gate. Word for word."
 
-> `[if: flag.port_talks]` **Dorival Sena:** "The talks Renata opened in May met four times and settled nothing. That is the other thing they repeat."
+> `[if: flag.strike_palliatives == 'housing']` **Dorival Sena:** "People remember the money for temporary housing, the bus and the clinic in May. The delegates want to know what's going to last, and the housing list is still there."
 
-> `[if: flag.port_settlement == 'wage_floor']` **Dorival Sena:** "The operators have paid their floor since May. The men took it. They say a floor somebody grants is a floor somebody can take back, and they want their names on an agreement."
+> `[if: flag.strike_palliatives == 'meals']` **Dorival Sena:** "The money for the kitchens helped with meals in May. Some of the people at the gate ate there. They're asking what they can count on past a temporary order."
 
-> **Renata Salgado:** "The port handles a third of our trade. Every day it's closed costs the Treasury, and the shipping companies will start sending ships to Vassel."
+> `[if: flag.port_talks]` **Dorival Sena:** "We held four meetings after the ministry opened wage talks in May. The crews left those meetings waiting for a signed agreement. That's what they remember at the gate."
 
-> **Aldric Voss:** "If you want the port reopened by force, the army can do it in a day. I'd advise against it. I'd do it if ordered."
+> `[if: flag.port_settlement == 'wage_floor']` **Dorival Sena:** "The operators put their floor on the payroll in May. The crews took it. They want a wage agreement with their signatures on it, so they know who to go to if the rate changes or the bus stops."
+
+> **Renata Salgado:** "The port handles a third of our trade. Every day it's closed the Treasury loses receipts, and the carriers can move sailings to Vassel."
+
+> **Aldric Voss:** "The police are asking for instructions. If you want to reopen the gates by force, I'd advise against bringing soldiers into the dispute. There's a real chance of people getting hurt."
 
 → questions
 
 ## questions
 
-1. **"Renata, can we meet their demands?"** `[once]` `→ questions`
-   ↳ > **Renata Salgado:** "The Senate can vote money for the housing works, the buses and a temporary wage supplement. Caio has a count. I would let him give you that himself."
+1. **"Can we meet their demands?"** `[once]` `→ questions`
+   ↳ > **Renata Salgado:** "The Senate can vote money for the housing works, the buses and a temporary wage supplement. The vice president has a count."
    ↳ > `[if: flag.constitution.emergency == 'restricted']` **Renata Salgado:** "Under the new constitution the spending has to go through the Senate. I can't give you a temporary order for it."
    ↳ > `[if: flag.constitution.emergency != 'restricted']` **Renata Salgado:** "If Treasury has the money, you can also cover part of it by temporary order."
 
 2. **"Caio, would the Senate pass it?"** `[once]` `→ questions`
    ↳ > **Caio Mertens:** "Narrowly, with the Vanguard and some help. The Capital Party will vote against anything that looks like rewarding a strike."
 3. **"Is Marco leading this?"** `[once]` `→ questions`
-   ↳ > **Dorival Sena:** "No one is leading it. That's the problem. But they listen to him. If he says it's a fair deal, they'll go back."
-   ↳ `[if: compass.WELF >= 6]` > **Dorival Sena:** "And one more thing. You've spent the year telling them they come first. They believed you. That's partly why they think they can stop the port and you'll understand."
+   ↳ > **Dorival Sena:** "They brought people from each shift. Marco reads things out when they ask him to. If he thinks an offer is fair, the crews will at least stay to hear it."
+   ↳ `[if: compass.WELF >= 6]` > **Dorival Sena:** "They've heard what you've said about people on wages. A few of the crew delegates have told me they expect you to hear them out yourself."
 4. **"Here is what we'll do."** `→ decide`
 
 ## decide
@@ -62,7 +64,11 @@ Livia has gathered Salgado, Mertens, Voss and Dorival Sena in the Blue Room.
 
 ## gates | At the Gates
 
-You go to the port gates with Amanda and four guards. The crowd parts to let you through and closes behind you. Marco stands up from his crate.
+You go to the port gates with your security detail. A crew delegate makes room by the gate. Marco looks up from the crate when he hears your name.
+
+`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda waits beside you with her notebook open.
+
+`[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` An aide from your office waits beside you to take down any names the delegates give you.
 
 > **Marco Prestes:** "Madam President. You came."
 
@@ -81,7 +87,11 @@ A driver has brought the timetable from the bus stop outside the gate. He holds 
 
 ## gates-heard
 
-A man beside the gate repeats the answer for the people at the back. Amanda gives the driver the office number and asks for a copy of the timetable. He lets her take this one.
+A man beside the gate repeats the answer for the people at the back.
+
+`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda gives the driver the office number and asks for a copy of the timetable. He lets her take this one.
+
+`[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` The aide gives the driver the office number. He hands over the timetable and asks for a copy back once there is a new one.
 
 → decide
 
@@ -115,9 +125,9 @@ That evening Marco calls you on the private line, from a public phone near the p
 
 ## force | The Port Reopens
 
-Federal police clear the roads into the port at dawn, with army trucks behind them. There are scuffles at the main gate. Forty-one people are arrested.
+The port sends word in the morning that traffic is moving through the gates again. Federal police report scuffles and forty-one arrests.
 
-One of them is Marco Prestes, sixty-nine years old, arrested for the fourth time in his life. The charge is obstructing a public road. He was sitting on a crate.
+Marco Prestes is on the arrest list. Beside his name the officer has written “obstruction of a public road”. The television still shows the empty crate by the gate.
 
 ⚙️ The release is the amnesty (Claude, review round 2 B48): Salgado releases all forty-one, so "Release him today" writes `strike_amnesty` as well as `marco_released`. The port table's `charges` section then has nothing left to ask, and Marco's kitchen (6.3) does not open on a lock-up he never sat in.
 
@@ -126,11 +136,11 @@ One of them is Marco Prestes, sixty-nine years old, arrested for the fourth time
 1. **"Yes. Release him today."** `[marco loyalty +1]` `[salgado loyalty -1]` `[flag: marco_released = true]` `[flag: strike_amnesty = true]` `→ end`
    ↳ > **Renata Salgado:** "Then I'll release all forty-one. I won't release one man because he knows the President."
 2. **"No. The law applies to him like everyone else."** `[marco loyalty -3]` `[salgado loyalty +1]` `[flag: marco_charged = true]` `→ end`
-   ↳ Amanda writes it down without being asked.
+   ↳ The Justice minister puts the instruction with the arrest report.
 
 ## unresolved
 
-The strike continues for weeks. The port works at half capacity. The Confederation and the government open talks without the strikers.
+The port authority posts a rota covering half its usual work. The Confederation agrees to talk again with the government. The shift delegates have yet to send anyone.
 
 1. **Keep trying** `[flag: strike_unresolved = true]` `→ end`
 

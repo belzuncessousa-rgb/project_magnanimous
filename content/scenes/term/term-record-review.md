@@ -229,39 +229,32 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ## telves | The Alliance's Clause
 
-⚙️ Nominee (author, 2 December 2026; the author and ChatGPT decide who it is). The audit office Lara offers has a slot behind it if she asks: `nominee_ca_audit` (PLACEHOLDER). Telves told her at 3.3 that the Alliance asks for no office, and says so again before he answers. `asked.nominee_ca_audit`; `nominee.ca_audit` = accepted (the offer stands and the Alliance's name heads it) / other_name (the office is filled by open competition: Telves is held to his own clause and approves, so it costs nothing) / refused (after asking, she declined to offer it). Readers: the campaign aide at 8.2, the epilogue.
-⚙️ Roan Telves leads the Civic Alliance. He wants the thing he named at 3.3 (`party-ca-terms`): offices filled by competition, and no immunity for anyone. He reads the record like an auditor. Where Lara gave him the merit clause he says so; where she enacted immunity for herself he will not stand with her at all (hidden option, his refusal as a line).
+> `[if: flag.constitution.service == 'merit']` **Roan Telves:** "I've read the first lists published under the selection rule. An applicant can now see where she placed. I'd like the next notice to tell her where she can appeal."
 
-> `[if: flag.constitution.service == 'merit']` **Roan Telves:** "The first competitive lists are published. I have read them, and they were fairly drawn."
+> `[if: flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both']` **Roan Telves:** "Under the constitution you put through, Justice would have to wait until you leave office to investigate you. You can give me your record, Madam President. I won't campaign beside you."
 
-> `[if: flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both']` **Roan Telves:** "You wrote your own protection into the constitution, Madam President. I cannot stand on a platform beside that."
+> `[if: flag.ca_terms == 'education' && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Roan Telves:** "You made us the education commitment. I read the department's total in the last green case. It meets the increase we asked for. What the ministry does about the teaching posts is a separate question."
 
-⚙️ The Alliance's other price (representation review, round 2, B74): at 3.3 Lara may have promised the education commitment instead of the clause (`ca_terms = education`). Telves checks it against the Education total signed at the final allocation (`budget.education`).
+> `[if: flag.ca_terms == 'education' && flag.budget.education != 'regular' && flag.budget.education != 'high']` **Roan Telves:** "You made us the education commitment. I read the department's total in the last green case. It falls short of the increase we agreed. That is what I'll have to report to my bench."
 
-> `[if: flag.ca_terms == 'education' && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Roan Telves:** "You promised the Alliance the education commitment in place of our clause. I have read the last green case. It is there."
+> `[if: flag.ca_terms != 'education' && flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "I still want to see senior appointments advertised before any names go forward. Will the selection rule be in your next programme?"
 
-> `[if: flag.ca_terms == 'education' && flag.budget.education != 'regular' && flag.budget.education != 'high']` **Roan Telves:** "You promised the Alliance the education commitment in place of our clause. I have read the last green case. It is not there."
-
-> `[if: flag.ca_terms != 'education' && flag.constitution.service != 'merit' && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "We asked for one clause and did not get it. I am calling to ask whether it is in the next programme."
-
-⚙️ The Alliance's coalition price (see the note in `keln`): Education first, Justice, Interior and Labour as its fallback. Slots `nominee_ca_education`, `nominee_ca_justice` (PLACEHOLDERS). Telves said at 3.3 that the Alliance asks for no office; a coalition is another matter, and he says so. Written when he agrees to stand with her (`ask.ca`, `ask.ca.fallback`). The audit office stays the small favour it was.
-
-> `[if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "I told you in your first year that the Alliance asked for no office. A coalition is another matter. If we stand on your platform we sit in your cabinet: Education, or failing that Justice, Interior and Labour."
+> `[if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` **Roan Telves:** "When we spoke about the constitution, we asked for no office. If we campaign together, we'll want a seat in the next cabinet. Education, or failing that Justice, Interior and Labour."
 
 1. **"Stand with us, and the audit office is yours to design."** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = accepted]` `[ca opinion_rv +1]` `→ calls`
-   ↳ > **Roan Telves:** "In writing, and published. Then yes."
+   ↳ > **Roan Telves:** "Yes. Send me the terms for the audit office in writing. I'd like the public to see what we're agreeing to when we announce it."
 2. **"I wanted you to hear the list from me. That's all."** `[flag: coalition_offer.ca = declined]` `[if: flag.asked.nominee_ca_audit]` `[flag: nominee.ca_audit = refused]` `→ calls`
-   ↳ > **Roan Telves:** "Thank you for telling me yourself. Good night."
+   ↳ > **Roan Telves:** "I appreciate the call. Good night, Madam President."
 3. **"If there were an audit office, who would you put at the head of it?"** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[once]` `[flag: asked.nominee_ca_audit = true]` `→ telves`
-   ↳ > **Roan Telves:** "Leonor Paes, the Justice registrar. When an office sends back half the papers she asked for, she thanks them for what came and puts the other half on tomorrow's list. I once watched a permanent secretary try to get his name off that list. He had to send the papers."
+   ↳ > **Roan Telves:** "Leonor Paes, the Justice registrar. A permanent secretary once asked her to clear a request because his department had sent half the papers. She read him the names of the ones she was still waiting for. He sent them the next morning."
    ↳ `[if: done.institution-registrar]` You remember the carbon copy she carried into Salgado's office to settle a single digit.
-   ↳ > **Roan Telves:** "She'd take it if she could publish the outstanding requests alongside the findings. Even when the signatures she's waiting for belong to us."
-   ↳ > **Livia Harvan:** "We sign the district payments. The day she asks for our accounts, our name goes on that page. It'll still be there when the newspapers go to print, even if we send the papers next morning."
+   ↳ > **Roan Telves:** "She'd want the right to publish a list of outstanding requests with her findings. That includes any requests to my party."
+   ↳ > **Livia Harvan:** "We sign the district payments. If she asks for our accounts, she can put us on the list as soon as a deadline passes. We should settle how much time departments get to answer."
 4. **"Stand with us. The audit office is filled by open competition, your name or anyone's."** `[show if: flag.asked.nominee_ca_audit && flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[flag: coalition_offer.ca = accepted]` `[flag: ask.ca = education]` `[flag: ask.ca.fallback = justice]` `[flag: nominee.ca_audit = other_name]` `[ca opinion_rv +1]` `→ calls`
-   ↳ > **Roan Telves:** "You are holding me to my own clause. Then our name sits the competition like anyone, and I will not read the list until it is published. Yes."
+   ↳ > **Roan Telves:** "Yes. I'll tell Paes where to send her application when the notice goes up. I'll read the results when they're published."
 5. **"Who would the Alliance send to the cabinet?"** `[show if: flag.constitution.immunity != 'president' && flag.constitution.immunity != 'both']` `[once]` `[flag: asked.nominee_ca_education = true]` `[flag: asked.nominee_ca_justice = true]` `→ telves`
-   ↳ > **Roan Telves:** "Maria Curite for Education. You've heard her argue for filling posts by examination. Ask her about the exam her own department set last year. For Justice, Vera Domar. She ran the legal clinic that got its marks released to the unsuccessful candidates."
-   ↳ > **Livia Harvan:** "Curite would ask a teacher in the sertão to sit the same paper as one from Atiaiaba. Will the ministry pay the fare? Domar would publish appointment appeals, including any against us. I'd ask how she'd protect the applicants' names."
+   ↳ > **Roan Telves:** "Maria Curite for Education. Her department used numbered papers last year so the examiners couldn't see the applicants' names. For Justice, Vera Domar. Her legal clinic got a group of unsuccessful candidates access to their marks. They'd been asking the appointments board for months."
+   ↳ > **Livia Harvan:** "I'd ask Curite whether the ministry would pay the fare for a teacher who has to travel to sit the exam. And I'd ask Domar which details of an appointment appeal she'd make public. The people filing one may already work for the office they're appealing against."
 
 ## ledger | The Ledger's Call
 

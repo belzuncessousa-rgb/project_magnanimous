@@ -317,13 +317,15 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.files_outcome == 'opened']` The registers of the old regime are open on Thursdays. The reading room has a waiting list.
 
-`[if: flag.files_outcome == 'compact']` The compact with the army gave the families a place and no names. Both sides have kept it so far.
+`[if: flag.files_outcome == 'compact']` The army gave the families the burial rows at Sugar Bay. The officers' names stayed sealed. Both sides have kept it so far.
 
 `[if: flag.files_outcome == 'curated']` One box of the files was published. The Families keep a list of what was not in it.
 
 `[if: flag.files_outcome == 'sealed']` The files were sealed. The Families still stand outside the palace gate on Thursdays.
 
-`[if: !flag.files_outcome || flag.files_outcome == 'waiting']` The Families' petition was received in the first year and is still in the pending tray. It goes to the next office with its original date.
+`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && !flag.archive_military_registers_open]` The Families' petition was received in the first year. It goes to the next office with the space for a final answer still blank.
+
+`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && flag.archive_military_registers_open]` The Families' petition was received in the first year. The two registers are still on view. A list of the records the families still want to see is clipped to the petition.
 
 `[if: flag.families_visit == true]` Rosa Delmar read one name aloud while you stood beside her.
 

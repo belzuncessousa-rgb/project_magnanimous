@@ -29,7 +29,7 @@ Muul takes a chair beside the window. Joana sits at the other end of the table w
 
 > `[if: flag.holy_visit == 'state']` **Kerner Muul:** "The Republic will receive the Holy Father as its guest. My people read that in the newspaper. They ask whether the Republic receives only one church."
 
-> `[if: flag.communion_kitchens == 'offered']` **Kerner Muul:** "The parishes are being entered in the municipal registers, to be paid by the plate. This hall feeds more people than most parishes. We ask for the same register."
+> `[if: flag.communion_kitchens == 'offered']` **Kerner Muul:** "You told the Archbishop his parishes could apply to the municipality for payment by the plate. This hall feeds more people than most parishes. We ask for the same register. I brought our figures."
 
 > `[if: flag.communion_kitchens == 'state']` **Kerner Muul:** "I am told you said to the Archbishop that feeding people is the state's work. This room has not seen the state at lunchtime. I would like to hear the sentence myself."
 
@@ -46,7 +46,7 @@ Muul takes a chair beside the window. Joana sits at the other end of the table w
 ## centre-hub
 
 1. **"Review the centre's grant application."** `[once]` `-> application`
-2. **"Review the records Renata can share."** `[show if: flag.centre_audit_substantiated]` `[once]` `-> records`
+2. **"Review the records Justice can share."** `[show if: flag.centre_audit_substantiated]` `[once]` `-> records`
 3. **"Consider the Communion's service proposal."** `[show if: flag.communion_service_proposal_ready]` `[once]` `-> service`
 4. **"Discuss the FFF's legislative proposal."** `[show if: seats.fff > 0 && (!flag.communion_service_proposal_ready || flag.communion_service_decision == 1 || flag.communion_service_decision == 2)]` `[once]` `-> fff`
 5. **"Finish the meeting."** `-> finish`
@@ -62,16 +62,16 @@ Muul takes a chair beside the window. Joana sits at the other end of the table w
 
 ## records
 
-Renata joins the table with the documents the audit office can release. The same kitchen-supply invoice appears on two paid municipal vouchers. The bank confirms both transfers. The auditor still needs the signed dispatch sheet to establish who released the second payment.
+The Justice minister joins the table with the documents the audit office can release. The same kitchen-supply invoice appears on two paid municipal vouchers. The bank confirms both transfers. The auditor still needs the signed dispatch sheet to establish who released the second payment.
 
 > **Renata Salgado:** "The council can review the duplicate payment. Keep the new service application with the grants office. It has its own record and its own decision."
 
 1. **"Refer the documented question to the proper authority."** `[flag: centre_audit_referral = referred]` `-> centre-hub`
-   ↳ Renata sends the records the authority may lawfully receive and lists any material withheld under the rules.
+   ↳ The minister sends the records the authority may lawfully receive and lists any material withheld under the rules.
 2. **"Ask for the missing records before referring it."** `[flag: centre_audit_referral = evidence_requested]` `-> centre-hub`
-   ↳ Renata requests the listed records and gives Lara the next review date.
+   ↳ The minister requests the listed records and gives Lara the next review date.
 3. **"Do not make a referral now."** `[flag: centre_audit_referral = none]` `-> centre-hub`
-   ↳ Renata records that no referral was authorized.
+   ↳ The minister records that no referral was authorized.
 
 ## service
 

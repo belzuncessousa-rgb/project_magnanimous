@@ -15,19 +15,21 @@ required: true
 
 ## opening
 
-Livia has called the security cabinet for the first week of November. She stands by the door with the agenda: the families' petition, the complaint offices, one item from Intelligence, and then the river, which she has kept for last.
+Livia has called the security cabinet for November. She waits by the door until the others have taken their seats. At the top of her agenda is a petition from the Families of the Disappeared. The complaint offices and the river are further down the page.
 
 Darian Kesht sits at the far end of the table with a closed folder and says nothing yet.
 
-The photographs Salgado has laid on the table were taken during the annual gathering of families seeking information about relatives who disappeared under the military government. In one photograph, Rosa Delmar stands beside a young man holding a portrait of his grandfather.
+The Justice minister sets out photographs from the families' annual gathering. They have come to ask about relatives who disappeared under the military government. In one photograph Rosa Delmar stands beside a young man holding a portrait of his grandfather. Livia waits while the photographs go round the table.
 
-General Voss examines the pictures without touching them.
+> **Livia Harvan:** "Before we discuss what the government can do, I'd like Justice to tell us what the families have asked for."
 
-> **Salgado:** The families have submitted another petition. There are records that could establish what happened to some of these people. Before we can decide what to release, I want a legal assessment of their status.
+> **Renata Salgado:** "They've renewed the petition asking us to open the archives. Some of the records could establish what happened to the people in these photographs. I want a legal assessment of which records can be searched and who has the authority to release them."
 
-> **Voss:** And the officer corps will want to know whether the assessment is intended to reopen prosecutions.
+The Defense minister looks at the photograph nearest the edge of the table.
 
-> **Salgado:** Then we should be precise about its purpose.
+> **Aldric Voss:** "The officer corps will ask whether you intend to reopen prosecutions. They'll ask me before they've seen what you're proposing."
+
+> **Renata Salgado:** "Then we should be precise about its purpose."
 
 → questions
 
@@ -40,49 +42,47 @@ General Voss examines the pictures without touching them.
 
 ## scope
 
-> **Salgado:** Classification, custody, applicable protections and the rights of the families. The law does not treat every document in the same way.
+> **Renata Salgado:** "Which offices hold the records, what the Amnesty Act protects, and what a family can ask for. A register of people brought into a barracks and an officer's service file may be held under different rules."
 
-She moves a blank sheet beside the photographs.
+The Justice minister moves a blank sheet beside the photographs.
 
-> **Salgado:** We would submit recommendations. No document would be released simply because the study had begun.
+> **Renata Salgado:** "The study can tell us what the law allows. Any search and any release would each need their own authority."
 
-> **Lara:** Who would give the families an answer while that was going on?
+> **Lara Vento:** "Who would give the families an answer while that was going on?"
 
-Salgado looks at the petition beside the photographs.
-
-> **Salgado:** The office that received the request. I'll ask them what they've sent so far.
+> **Renata Salgado:** "The registry. I'll ask them what they've already sent and who's supposed to write next."
 
 → questions
 
 ## concern
 
-> **Voss:** Some officers believe that opening the records would mean the government has already decided to disregard the transition agreements. Many of the people serving today were children when those agreements were signed.
+> **Aldric Voss:** "The officers ask whether the government still intends to keep the transition agreements. Some of the service chiefs were in uniform when those were signed. When I tell them the rules still stand, they ask whether they've been asked for a view on changing them."
 
-> **Salgado:** The study can address those agreements. We cannot ask the families to accept an interpretation we have never examined.
+> **Renata Salgado:** "The study can address those agreements. Some families have gone to the same office for years. We ought to be able to tell them what the law requires that office to do."
 
-Voss glances at the file but leaves it closed.
+The Defense minister looks up from the photograph.
 
 1. **"Ask the General why he wants to speak to the officers himself."** `[show if: flag.files_promise_voss]`
-   ↳ > **Voss:** "You gave me a date in the courtyard. If the government's position has changed, I would like the officers to hear it from me."
-   ↳ > **Salgado:** "The study can address the transition agreements. Beginning it does not itself change the rules on release."
+   ↳ > **Aldric Voss:** "You told me in the courtyard that nothing would open this year. I told the chiefs exactly that. When we get to January, they'll ask again. I'd like to give them the government's answer myself."
+   ↳ > **Renata Salgado:** "A study can begin under the rules we have now. Whatever it recommends, a release would take a separate decision."
 2. **"Keep the assessment separate from any decision to release records."**
-   ↳ > **Salgado:** "That is the distinction I want in the terms of reference. A study alone does not release a document."
+   ↳ > **Renata Salgado:** "I'll write that into the terms if we commission the study. The people who hold the records will still have to follow their current rules."
 
 → questions
 ## families
 
-> **Salgado:** "Mrs. Delmar asked for information about her brother. Her petition is here with the other requests."
+> **Renata Salgado:** "Mrs. Delmar asked for information about her brother. Her petition is here with the other requests."
 
-> "What have we told her so far?"
+> **Lara Vento:** "What have we told her so far?"
 
 1. **"I met her at the palace. What answer has she received?"** `[show if: flag.files_petition == 1]`
-   ↳ > **Salgado:** "She appreciated being heard. The office still owes her a written account of what the registry can establish. I'll check what they can send."
-2. **"What did Rosa hear from the office after you met with her?"** `[show if: flag.files_petition == 2]`
-   ↳ > **Salgado:** "We've sent an acknowledgment. I'll check what the registry can establish before we promise anything further."
+   ↳ > **Renata Salgado:** "She wrote back to say she was glad you'd seen her. She still wants an answer about her brother. I'll check what the registry can put in writing."
+2. **"What did Rosa hear after Justice met with her?"** `[show if: flag.files_petition == 2]`
+   ↳ > **Renata Salgado:** "Justice sent an acknowledgment after the meeting. She has the reference number. The office hasn't told her which records can be searched."
 3. **"She could not see me that day. Has the office answered her yet?"** `[show if: flag.files_petition == 3]`
-   ↳ > **Salgado:** "She wasn't able to see you that day. The petition is still here. I'll ask the office for an answer we can give her."
+   ↳ > **Renata Salgado:** "The office took the petition that day. She wrote afterwards asking for another appointment. I'll have the registry confirm what it holds in her name."
 4. **"Has anyone answered the petition?"** `[show if: !flag.files_petition]`
-   ↳ > **Salgado:** "Not yet. The request is with us. I'll ask the registry what it can establish before we reply."
+   ↳ > **Renata Salgado:** "The request was filed before we took office. The registry has it. I'll ask for a copy of its correspondence so we know exactly what the families have been told."
 
 → questions
 ## decision
@@ -93,31 +93,31 @@ Voss glances at the file but leaves it closed.
 
 ## study
 
-> **Salgado:** I will prepare the terms of reference and identify the necessary specialists.
+The Justice minister writes down the instruction.
 
-Voss leans back.
+> **Renata Salgado:** "I'll draw up the terms and ask for specialists from outside the offices that hold the records. I'll have the registry tell the families what the study will cover."
 
-> **Voss:** I would ask that the military be informed before any change to the handling of its records.
+> **Aldric Voss:** "I would ask that the military be informed before any change to the handling of its records."
 
-> **Salgado:** We can consult the institutions responsible for the archives. The conclusions must remain independent.
+> **Renata Salgado:** "The specialists can speak to Defense about what it holds. They'll submit their findings independently."
 
 → referrals
 
 ## statement
 
-Salgado takes a note.
+The Justice minister turns to a fresh page.
 
-> **Salgado:** I can prepare a statement. It will not settle the legal questions, but the families deserve an accurate account of what we intend to do.
+> **Renata Salgado:** "I'll prepare a statement that recognises the families' right to seek answers. It can go to the papers. The registry will still need to write to Rosa Delmar about her petition."
 
 → referrals
 
 ## shelve
 
-Salgado looks at the photographs for a moment.
+The Justice minister puts the photographs back beside the petition.
 
-> **Salgado:** I will respond to the petition. I cannot promise the families that the question will disappear.
+> **Renata Salgado:** "I'll ask the registry to reply under the existing rules. The families should have the name of the office holding their request."
 
-Voss gives a small nod.
+The Defense minister gives a small nod.
 
 → referrals
 
@@ -125,18 +125,18 @@ Voss gives a small nod.
 
 ⚙️ Second item (formerly the separate scene `institution-justice-referrals`). Salgado brings the form a district office uses when it sends Justice a complaint. With the anti-corruption department staffed, she wants the same answer given whoever the complaint names; without it, a clerk can only say which office has the file. Three instructions, none of them urgent; keeping the current ones is a complete answer.
 
-> **Livia Harvan:** "Second item. Renata."
+> **Livia Harvan:** "Second item. The district complaint offices."
 
-Salgado puts a printed form beside the petition. It is the one a district office uses when it sends Justice a complaint.
+The Justice minister puts a printed form beside the petition. It is the one a district office uses when it sends Justice a complaint.
 
 > `[if: flag.initiative.anticorruption]` **Renata Salgado:** "The new staff can examine material under the current rules. I want the clerk to give the same answer whether the complaint names a minister or someone in a district office."
 
 > `[if: !flag.initiative.anticorruption]` **Renata Salgado:** "Complaints still come through these offices. A clerk here can confirm which office received a file and which office can decide what follows."
 
 1. **"Keep the current instructions."** `[flag: justice_referral_action = current]`
-   ↳ Salgado takes the form back.
+   ↳ The minister takes the form back.
 2. **"Ask the registry to give every complainant a receipt with a contact office."** `[flag: justice_referral_action = receipt]`
-   ↳ Salgado marks the existing form where the contact information goes.
+   ↳ The minister marks the existing form where the contact information goes.
 3. **"Show me which files the current offices can review this month."** `[flag: justice_referral_action = capacity]`
    ↳ > **Renata Salgado:** "I'll ask for the numbers and any deadlines the receiving offices have already set."
 
@@ -158,7 +158,7 @@ Salgado puts a printed form beside the petition. It is the one a district office
 
 ## close
 
-Salgado leaves the photographs on the table beside the petition.
+The clerk gathers the photographs and waits for the petition.
 
 > `[if: flag.files_study]` **Renata Salgado:** "The registry can acknowledge the petition today. The study will examine the law. It cannot promise that the records are there."
 
@@ -172,7 +172,7 @@ Salgado leaves the photographs on the table beside the petition.
 
 > `[if: compass.FORCE <= -3 || flag.jaguars_defunded]` **Voss:** "One more thing. General Cazal, the Chief of Army Staff, has asked to be kept informed of this cabinet's decisions in writing. I told him I would pass it on."
 
-Salgado gives the clerk the petition and asks her to keep the receipt with it, so the families have a reference for the next reply.
+The Justice minister gives the clerk the petition and asks her to keep the receipt with it, so the families have a reference for the next reply.
 
 > **Livia Harvan:** "That leaves the river. Darian has brought a map."
 

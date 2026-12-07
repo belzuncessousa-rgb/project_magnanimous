@@ -221,35 +221,35 @@ Pastor Suren Baal leads the Faith and Family Front. Pastor Kerner Muul leads its
 
 ## room-ca | The Civic Alliance
 
-⚙️ Roan Telves (party and bench leader) and Maria Curite (first speaking part; she sat silent at 3.3). Red line: one clause protecting senators and the President together. The hardest bench: swallowed only with the selection rule, temporary orders ended and the veto on separable lines in the text, and the audit posts by competition outside it. Side-demand: the audit office posts filled by competition (collides with a ministry promised to the OPP). Telves is cold and sure; Curite is exact. Reads `ca_terms` (3.3).
+`[if: done.party-ca-terms]` Roan Telves and Maria Curite were in your office in November. Curite opens the notebook she brought then to a page she's marked with a folded corner.
 
-`[if: done.party-ca-terms]` Roan Telves and Maria Curite were in your office in November. Curite has the same notebook.
+`[if: !done.party-ca-terms]` Roan Telves, the Civic Alliance leader, takes a seat beside his colleague Maria Curite. She won the Laurel Award for her research. She puts an open notebook between them as Telves takes out his copy of the proposals.
 
-`[if: !done.party-ca-terms]` Roan Telves leads the Civic Alliance and its eight senators. Maria Curite sits for the Alliance and holds the Laurel Award. She opens a notebook.
+> **Caio Mertens:** "Senator Telves, which provisions should we look at first?"
 
-> **Caio Mertens:** "Senator Telves. The text, the line, and the price of the line."
+> **Roan Telves:** "Open competition for senior appointments. End the President's temporary orders or at least require the Senate to review them. On seats, we'd support counting what each state contributes to the economy."
 
-> **Roan Telves:** "The text. Senior offices filled by competitive selection. The President's temporary orders ended, or at least sent to the Senate. We would also vote a Senate by contribution."
+> `[if: flag.ca_terms == 'merit']` **Roan Telves:** "You told us the selection rule would be in the government's text. We left the wording with your office. I'll look for it when you file."
 
-> `[if: flag.ca_terms == 'merit']` **Roan Telves:** "You told us the selection rule would be in the government's text. We will read the filed copy for it."
+> `[if: flag.ca_terms == 'education']` **Roan Telves:** "You gave us the education commitment. We'll check for an increased or expanded Education total when the final case closes. On the constitution, my bench will read the provisions you file."
 
-> `[if: flag.ca_terms == 'education']` **Roan Telves:** "You gave us the education commitment in place of the clause. We are watching the allocation. The clause is still what we would vote for."
+> `[if: flag.ca_terms == 'none']` **Roan Telves:** "You made us no promise in November. We're here to hear what the government is prepared to file."
 
-> `[if: flag.ca_terms == 'none']` **Roan Telves:** "You made us no promise in November. We came because the Vice President asked."
+Telves turns his copy so Mertens can see the provision he has underlined.
 
-> **Roan Telves:** "The line. One clause that protects sitting senators and the President together from investigation. We do not sign that."
+> **Roan Telves:** "Protecting both the President and sitting senators from investigation would be very hard for us to accept."
 
-> **Caio Mertens:** "With anything beside it?"
+> **Caio Mertens:** "What else would you need in the draft if that stayed in?"
 
-> **Roan Telves:** "I have said no to that question before. Senator Curite has persuaded me to give a more exact answer."
+Curite looks up from the notebook. Telves gives her the copy Mertens has been reading.
 
-> **Maria Curite:** "We counted what we could defend in public. The selection rule in the text. The temporary orders ended. The veto on separable lines. And the audit office filled by competition, starting this year. With all four I could stand in a lecture hall and explain the vote. With three of them I could not."
+> **Maria Curite:** "I'd want the selection rule, an end to temporary orders, and a veto that can return one line while the rest of the bill goes through. I'd also want open competition for the audit office this year. I could take that package to the bench and explain what we would get for accepting immunity."
 
-> `[if: flag.ca_terms != 'merit']` **Maria Curite:** "Without the selection rule, a Senate by contribution would have to stand in its place."
+> `[if: flag.ca_terms != 'merit']` **Maria Curite:** "If the selection rule is out, we'd need something else in the draft. I'd look at giving the states seats in proportion to what they produce."
 
-> **Roan Telves:** "The audit office has forty-one senior posts. Nine were filled by examination. That is the request. It is not an office for us."
+> **Roan Telves:** "The audit office has forty-one senior posts. Nine were filled by examination. We want the next appointments advertised and the results published."
 
-> `[if: flag.side.opp.ministry]` **Maria Curite:** "We are told a ministry was promised in this room today. A government that promises ministries is not filling offices by examination. We have nothing else to ask."
+> `[if: flag.side.opp.ministry]` **Maria Curite:** "We are told a ministry was promised in this room today. My bench will ask how a promise to advertise the audit posts would stand alongside it. I'll leave the figures with you."
 
 > `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
 
@@ -259,7 +259,8 @@ Pastor Suren Baal leads the Faith and Family Front. Pastor Kerner Muul leads its
 
 1. **"That is all I can say today."** `→ corridor`
 2. **"The audit posts go to competition this year."** `[show if: flag.sides_taken < 3 && !flag.side.opp.ministry]` `[once]` `[cost: 1 IPI]` `[if: flag.bench_debt.ca]` `[ca opinion_rv +3]` `[if: !flag.bench_debt.ca]` `[ca opinion_rv +6]` `[if: true]` `[flag: side.ca.audit = true]` `[flag: sides_taken += 1]` `→ room-ca-ask`
-   ↳ > **Maria Curite:** "I will write down the date you said it. We will ask for the first list of results."
+   ↳ Curite dates the entry in her notebook.
+   ↳ > **Maria Curite:** "I'll ask the office when applicants can expect to see the first list of results."
 
 ## room-cv | The Communist Vanguard
 

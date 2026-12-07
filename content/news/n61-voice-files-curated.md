@@ -8,6 +8,8 @@ priority: 2
 # ⚙️ 6.1 term-files-reckoning, the curated release (files_outcome = curated): exists only here, and the Voice can check it.
 ---
 
-# A Release With Pages Missing
+# Ministry to Issue a Selection of Records
 
-The government has released part of the registers of the old years. The Voice has compared the release with the sergeant's ledger it printed last month. Eleven pages of the ledger have no counterpart. Rosa Delmar asked who chose.
+The government will release a selection of military records. The Families of the Disappeared have asked for a list of the documents in the first box.
+
+The Voice will compare the material with the duty ledger from Sugar Bay when the registry receives it.

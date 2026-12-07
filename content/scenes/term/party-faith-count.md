@@ -101,7 +101,9 @@ Archbishop Therecio is pouring the coffee himself. A place has been laid for the
 
 > `[if: flag.holy_visit == 'state']` **Archbishop Therecio:** "The Holy Father asks after you in his letters. He remembers the guard of honour, and the heat."
 
-> `[if: flag.communion_kitchens == 'offered' || flag.communion_service_operating]` **Archbishop Therecio:** "The stamp on my kitchens' doors is the municipality's. I did not expect to be glad of a stamp."
+> `[if: flag.communion_kitchens == 'offered' && !flag.communion_service_operating]` **Archbishop Therecio:** "My vicar took the kitchen figures to the municipal office, as you suggested. He still takes them in every month. The collection at Mass pays for the food."
+
+> `[if: flag.communion_service_operating]` **Archbishop Therecio:** "The stamp on my kitchens' doors is the municipality's. I did not expect to be glad of a stamp."
 
 > **Kerner Muul:** "Pastor Baal sends his regrets. He says he will not sit at the bottom of a table in a city where his halls feed more people than the cathedral does. I came because the books have to come."
 

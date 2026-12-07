@@ -21,43 +21,49 @@ turn: 1
 
 ## opening
 
-The small cabinet room again. The same four chairs as two years ago, when the families' petition was on this table.
+The chief of staff has called the security cabinet back to the room where it heard the families' petition. She leaves a copy of today's papers at each place and waits until the door is closed.
 
-`[if: !flag.archive_military_registers_open]` This time it is a newspaper. The Katanaí Voice has printed six pages of a duty ledger kept by a sergeant at the Sugar Bay barracks during the military government. Names, dates, and the unit that signed for each prisoner.
+`[if: !flag.archive_military_registers_open]` On top is the Katanaí Voice. It has printed six pages of a duty ledger kept by a sergeant at the Sugar Bay barracks during the military government. Alongside each name are a date and the unit that signed for the prisoner.
 
 > `[if: !flag.archive_military_registers_open]` **Renata Salgado:** "Forty-one names. One of them is Elio Delmar. He is Rosa Delmar's brother."
 
 > `[if: !flag.archive_military_registers_open]` **Aldric Voss:** "The officers' clubs are calling it a plot. The Clarion calls it a forgery. I have seen ledgers like it. It is probably real, and I will not say that outside this room."
 
-`[if: flag.archive_military_registers_open]` The reading room has been open for a month. The registers you ordered released are on its tables, and the families have been coming every day.
+`[if: flag.archive_military_registers_open]` The registrar has sent the cabinet the reading room's report. The two registers you ordered released are still on its tables. The Justice minister opens the report at a letter of complaint from Defense.
 
-> `[if: flag.archive_military_registers_open]` **Renata Salgado:** "A colonel named in the second register gave an interview on Sunday. General Cazal spoke at the academy graduation on Tuesday. He said honour is not for sale."
+> `[if: flag.archive_military_registers_open]` **Renata Salgado:** "A colonel named in the second register gave an interview after the reading room opened. General Cazal spoke at the academy graduation. He said honour is not for sale."
 
-> `[if: flag.archive_military_registers_open]` **Aldric Voss:** "The service chiefs do not come to this ministry any more. Under General Voss they came every week."
+> `[if: flag.archive_military_registers_open]` **Aldric Voss:** "The service chiefs used to come to Defense every week. Since General Voss left, they've been sending their adjutants. I asked them to put their objections in writing. This is what they've sent."
 
 > `[if: flag.files_promise_voss && !flag.voss_resigned]` **Aldric Voss:** "You gave me your word for the first year. When the chiefs asked about the second, I had to tell them exactly where your promise ended."
 
-> `[if: flag.files_petition == 1]` **Renata Salgado:** "You received Rosa Delmar yourself, in the anteroom. She has not forgotten that. She called my office this morning and asked for you by name."
+> `[if: flag.files_petition == 1]` **Renata Salgado:** "You received Rosa Delmar yourself in the anteroom. When she called Justice this morning she asked for you by name."
 
-> `[if: flag.files_petition == 3]` **Renata Salgado:** "Two years ago we asked the families to be patient. Rosa Delmar says they have been."
+> `[if: flag.files_petition == 2]` **Renata Salgado:** "When you sent the Justice Minister to meet the families, you promised to write to them. Rosa Delmar asked this morning if you would put her brother's name in your own hand."
 
-> `[if: flag.files_study]` **Renata Salgado:** "The legal study we commissioned is finished. It says the cleared registers can be opened without touching the Amnesty Act."
+> `[if: flag.files_petition == 3]` **Renata Salgado:** "In your first year we asked the families to be patient. Rosa Delmar says they have been."
+
+> `[if: flag.files_study && !flag.archive_military_registers_open]` **Renata Salgado:** "The legal study says that the cleared registers can be opened under the Amnesty Act as it stands. An individual file would still go through the registry."
+
+> `[if: flag.files_study && flag.archive_military_registers_open]` **Renata Salgado:** "The authority for inspection covers the two registers on the tables. Requests for individual files still go through the registry."
 
 > `[if: flag.files_statement]` **Renata Salgado:** "We gave them a statement and no study. The statement is being quoted back to us."
 
 > `[if: flag.files_shelved && !flag.voss_resigned]` **Aldric Voss:** "We decided in this room to leave the arrangements as they were. I would prefer to leave them."
 
-> `[if: !flag.files_study && !flag.files_statement && !flag.files_shelved]` **Renata Salgado:** "This cabinet never took a position on the files. We are taking one today because a newspaper made us."
+> `[if: !flag.files_study && !flag.files_statement && !flag.files_shelved && !flag.archive_military_registers_open]` **Renata Salgado:** "This cabinet has yet to take a position on the petition. The registry has its number and the addresses to write to. We still owe it an instruction."
 
 ⚙️ The registry's three small decisions of chapter 5 come back here, one line each, from the person who lived with it (armed-forces dossier, review round 2): the family meeting Lara asked the registry about (`archive_reply == 'meeting'`, `term-archives`), the replies made traceable (`archive_search_reply == 'traceable'`, `institution-archive-reply`), and the military registers left under their rules (`archive_military_release_held`).
 
-> `[if: flag.archive_reply == 'meeting']` **Renata Salgado:** "The registry held the family meeting you asked about. Thirty families came. Every one of them asked what is in the boxes nobody has opened."
+> `[if: flag.archive_reply == 'meeting']` **Renata Salgado:** "The registry held the meeting you asked about. The families brought a list of names, with spellings and dates where they knew them. The registrar has put it with their requests."
 
-> `[if: flag.archive_search_reply == 'traceable']` **Renata Salgado:** "Each reply the registry sent carries an office and a reference number, as you instructed. The families have been comparing the numbers. They know which shelves have never answered."
+> `[if: flag.archive_search_reply == 'traceable']` **Renata Salgado:** "Each reply carries an office and a reference number, as you instructed. The families have been comparing the letters. They can tell us which offices still owe them a reply."
 
-> `[if: flag.archive_military_release_held && !flag.archive_military_registers_open && !flag.voss_resigned]` **Aldric Voss:** "In the spring you left the military registers under their current rules. I told the service chiefs it was a decision. A newspaper has now reopened it for us."
+> `[if: flag.archive_military_release_held && !flag.archive_military_registers_open]` **Aldric Voss:** "Defense told the service chiefs that the registers would stay under the existing rules. They've asked if that decision still stands after what the Voice printed."
 
-> **Darian Kesht:** "My service has had copies of that ledger for a long time. There are others. I can tell you what is in them before anyone prints it."
+> `[if: !flag.archive_military_registers_open]` **Darian Kesht:** "My service has had copies of that ledger for a long time. There are others. I can tell you what is in them before anyone prints it."
+
+> `[if: flag.archive_military_registers_open]` **Darian Kesht:** "The clubs have circulated the colonel's interview. There are copies outside the reading room this morning. The families have asked the staff to keep the entrance clear."
 
 → questions
 
@@ -65,14 +71,18 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 
 ⚙️ Information only. Each person says what they want and what they will not do.
 
-1. **"Renata, what does the law let us do?"** `[once]` `→ questions`
-   ↳ > **Renata Salgado:** "Open the registers that were cleared. Names of the dead, dates, places of burial where they are known. Prosecutions are barred by the Amnesty Act. The families' right to know is not."
-2. **"General, what will the barracks do?"** `[once]` `→ questions`
-   ↳ > **Aldric Voss:** "Nothing this week. They will watch whether the government treats them as an institution or as a list of suspects. General Cazal commands them. I only speak for them."
+1. **"What does the law let us do?"** `[once]` `→ questions`
+   ↳ `[if: !flag.archive_military_registers_open]` > **Renata Salgado:** "The government can open the cleared registers. They give names, dates and places of burial where those were recorded. The Amnesty Act still bars prosecutions."
+   ↳ `[if: flag.archive_military_registers_open]` > **Renata Salgado:** "The two registers can stay open under the existing order. The board hasn't cleared the service files. We can ask the registrar to tell families which office can answer a request for one."
+2. **"What will the barracks do?"** `[once]` `→ questions`
+   ↳ `[if: !flag.archive_military_registers_open]` > **Aldric Voss:** "The service chiefs are waiting to hear what you intend to confirm. General Cazal hasn't told Defense what he plans to do. I can take him the decision when we've made it."
+   ↳ `[if: flag.archive_military_registers_open]` > **Aldric Voss:** "General Cazal has spoken through the academy. If he's called here, he can tell you in person whether his objections are to the inspection order or to what the paper printed from the registers."
 3. **"Darian, what are you offering?"** `[once]` `→ questions`
-   ↳ > **Darian Kesht:** "Order. A release that my people prepare. The families get most of what they are looking for. Certain pages are not in the box."
-4. **"Livia, what does the Senate make of it?"** `[once]` `→ questions`
-   ↳ > **Livia Harvan:** "The Vanguard wants the registers open. The Front wants the leak found. Everyone else wants to know which way you lean before they speak."
+   ↳ `[if: !flag.archive_military_registers_open]` > **Darian Kesht:** "My service can prepare a box of copies. We can include the entries that tell the families where people were held. I would leave out the pages that show which officers signed them in."
+   ↳ `[if: flag.archive_military_registers_open]` > **Darian Kesht:** "I can tell you which clubs sent people to the reading room. The registrar says the staff have kept the queues moving so far."
+4. **"What does the Senate make of it?"** `[once]` `→ questions`
+   ↳ `[if: !flag.archive_military_registers_open]` > **Livia Harvan:** "The Vanguard wants the registers open. The Front wants the leak found. The other benches have asked for the government's position before they decide what to say."
+   ↳ `[if: flag.archive_military_registers_open]` > **Livia Harvan:** "The Vanguard asked us to keep the room open. The Front wants Defense heard in the Senate. If you invite Cazal here, I'd tell the benches what he's been asked to discuss."
 5. **"I've heard enough to decide."** `→ decision`
 
 ## decision | The Files
@@ -84,29 +94,35 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 3. **"The reading room stays open. General Cazal can come and tell me what he objects to."** `[show if: flag.archive_military_registers_open]` `[flag: files_outcome = opened]` `[approval_rv +2 @ ibicui, tekoku, mognagna]` `[approval_rv -2 @ tapira]` `[flag: barracks_answer = summoned]` `[-1 FORCE]` `[salgado loyalty +1]` `[cv opinion +1]` `→ opened`
 4. **"Truth without trials. The fates and the graves are opened; the officers' names stay sealed."** `[show if: !flag.voss_resigned && (loyalty.voss >= 1 || capacity.armed_forces >= 70)]` `[cost: 1 PT]` `[flag: files_outcome = compact]` `[approval_rv +2 @ mognagna]` `[salgado loyalty -2]` `[voss loyalty +1]` `[cv opinion -1]` `[approval +1 @ mognagna]` `→ compact`
 5. **"Darian, prepare the release."** `[show if: flag.informants == 2 && loyalty.kesht >= 2 && !flag.voss_resigned]` `[flag: files_outcome = curated]` `[flag: curated_release = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[kesht loyalty +1]` `[salgado loyalty -1]` `→ curated`
-6. **"The registers are sealed. Find out who gave the ledger to the Voice."** `[flag: files_outcome = sealed]` `[+1 FORCE]` `[voss loyalty +2]` `[salgado loyalty -2]` `[cv opinion -2]` `[media opinion -1]` `[approval_rv -2 @ mognagna]` `[flag: path_harden += 1]` `→ sealed`
+6. **"The registers are sealed. Find out who gave the ledger to the Voice."** `[show if: !flag.archive_military_registers_open]` `[flag: files_outcome = sealed]` `[+1 FORCE]` `[voss loyalty +2]` `[salgado loyalty -2]` `[cv opinion -2]` `[media opinion -1]` `[approval_rv -2 @ mognagna]` `[flag: path_harden += 1]` `→ sealed`
 
 ## waiting
 
-> **Renata Salgado:** "Then the Voice prints the next six pages on Sunday and we have still said nothing."
+> `[if: !flag.archive_military_registers_open]` **Renata Salgado:** "The registry can answer individual letters. When it gets a question about the ledger, it will still have only the existing rules to cite."
 
-> **Aldric Voss:** "The officers will read silence as doubt. So will the families."
+> `[if: !flag.archive_military_registers_open]` **Aldric Voss:** "I'll tell the chiefs the cabinet made no change. They'll ask what we make of the pages in the paper."
+
+> `[if: flag.archive_military_registers_open]` **Renata Salgado:** "The reading room will keep its hours and both registers will stay on the tables. The registrar will still have to answer families who ask about the other files."
+
+> `[if: flag.archive_military_registers_open]` **Aldric Voss:** "I'll tell the chiefs that the inspection order stands. I'll keep their letter on file."
 
 → rosa
 
 ## opened
 
-> **Renata Salgado:** "I'll sign the order today. The reading room can take the families from Monday."
+> `[if: !flag.archive_military_registers_open]` **Renata Salgado:** "I'll send the order for the two registers and the government's confirmation of the ledger. The registrar can give the families the date when the room is ready."
 
-> `[if: !flag.voss_resigned]` **Aldric Voss:** "Then you will need another minister to explain it to the service chiefs. I will stay until the registers are on the tables. Not after."
+> `[if: !flag.archive_military_registers_open && !flag.voss_resigned]` **Aldric Voss:** "I'll stay until the registers are on the tables. You'll need another minister to speak to the chiefs after that."
 
-> `[if: flag.barracks_answer == 'summoned']` **Livia Harvan:** "I'll send the invitation to General Cazal's office. He will choose the day himself, and he will not come alone."
+> `[if: flag.archive_military_registers_open]` **Renata Salgado:** "I'll tell the registrar to keep the two volumes available. The existing order is enough."
+
+> `[if: flag.archive_military_registers_open && flag.barracks_answer == 'summoned']` **Livia Harvan:** "I'll send General Cazal an invitation with the current inspection order. I'll ask him to bring the objections he wants answered."
 
 → rosa
 
 ## compact
 
-> **Aldric Voss:** "I can take that to General Cazal. The dead are named. The living are left alone. He will want it in writing."
+> **Aldric Voss:** "I can take that to General Cazal. The families can learn what happened and where people were buried. The officers' names stay sealed. He'll want those terms in writing."
 
 > **Renata Salgado:** "A family will learn where a man is buried and never who put him there. I will carry it out. I want it recorded that I asked for more."
 
@@ -120,7 +136,7 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 
 > **Darian Kesht:** "You will see the inventory that goes with the box."
 
-*It's the same truth with fewer pages. The families get their answers this year, not in ten.*
+The Justice minister leaves the inventory request with the clerk. Kesht keeps his folder closed.
 
 → rosa
 
@@ -128,7 +144,7 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 
 > **Aldric Voss:** "Thank you. I'll tell the service chiefs today."
 
-> **Renata Salgado:** "The Voice will print the rest anyway. Then we will be the government that looked for the sergeant."
+> **Renata Salgado:** "I'll give the registry the instruction. The families will have the same reference numbers when they write again, and the offices still owe them a reply."
 
 → rosa
 
@@ -136,9 +152,11 @@ The small cabinet room again. The same four chairs as two years ago, when the fa
 
 ⚙️ Rosa Delmar, short. She is told by telephone what was decided, in Livia's office next door, and gives one answer. No speech. `term-families-close` (7.2) is where she and Lara meet again.
 
-Livia takes the call to the families in the next room and leaves the door open.
+The chief of staff calls Rosa Delmar from the next room. She leaves the door open and puts the call on speaker.
 
-> `[if: flag.files_outcome == 'opened']` **Rosa Delmar:** "Monday. I'll be there when the doors open. I'll bring my mother's glasses. She always said she would read it herself."
+> `[if: flag.files_outcome == 'opened' && !flag.archive_military_registers_open]` **Rosa Delmar:** "I'll be there when the doors open. I'll bring my mother's glasses. She always said she would read it herself."
+
+> `[if: flag.files_outcome == 'opened' && flag.archive_military_registers_open]` **Rosa Delmar:** "I'll go back, then. I found the date in the second register. I want to see what it gives for the place."
 
 > `[if: flag.files_outcome == 'compact']` **Rosa Delmar:** "So I will know where he is. And I am not to ask who took him there. Tell the President I'll come for the first part."
 
@@ -146,7 +164,9 @@ Livia takes the call to the families in the next room and leaves the door open.
 
 > `[if: flag.files_outcome == 'sealed']` **Rosa Delmar:** "Then we will stand outside on Thursdays, as we did before she was elected. She knows where to find us."
 
-> `[if: flag.files_outcome == 'waiting']` **Rosa Delmar:** "No answer is an answer we know. I'll tell the others."
+> `[if: flag.files_outcome == 'waiting' && !flag.archive_military_registers_open]` **Rosa Delmar:** "No answer is an answer we know. I'll tell the others."
+
+> `[if: flag.files_outcome == 'waiting' && flag.archive_military_registers_open]` **Rosa Delmar:** "We'll keep going to the room. Can the registrar tell us where to ask for the files that are still closed? Some of us have got as far as a date."
 
 `[if: flag.anticorruption_formed && !flag.salgado_resigned && (flag.lara_benefit > 0 || flag.corruption >= 3 || flag.accountant_review == 'receipt' || flag.celia_priority_decision == 1)]` `→ own-file`
 
@@ -172,7 +192,9 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 > `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision == 1]` **Renata Salgado:** "A hospital place that was moved forward for your mother, on a request from this building."
 
-> `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision != 1]` **Renata Salgado:** "Favours paid for votes, and papers that were filed without the page that explained them."
+> `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision != 1 && flag.accountant_review == 'receipt']` **Renata Salgado:** "An accountant brought us two payment references. We gave her a receipt. The department wants to know who decided that was as far as we would go."
+
+> `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision != 1 && flag.accountant_review != 'receipt']` **Renata Salgado:** "Favours paid for votes, and papers that were filed without the page that explained them."
 
 > **Renata Salgado:** "I am telling you before the investigators ask for the records. I think I owe you that. I don't owe you more."
 

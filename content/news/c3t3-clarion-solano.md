@@ -9,4 +9,6 @@ priority: 1
 
 # SHE WOULD NOT EVEN RECEIVE US
 
-The National Front invited the President to its house in Atiaiaba, with Edvar Solano present. The invitation went through a minister of her own cabinet. She came to this city for a factory and left without crossing the square. THE WATCHMAN notes what Senator Solano said afterwards: "Then the North will tell her in public what it would have told her in private."
+The National Front says President Vento never took up its invitation to sit down with Edvar Solano in Atiaiaba.
+
+The party says it sent the invitation through a member of her cabinet. Solano told THE WATCHMAN he would make his case in public if the palace would give him no date.

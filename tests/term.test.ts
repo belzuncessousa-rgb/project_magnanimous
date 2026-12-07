@@ -384,6 +384,31 @@ describe('first term', () => {
     expect(items.some(item => item.id === 'c3t3-voice-encore')).toBe(attended);
   });
 
+  it.each([
+    ['state', true, 'n43-voice-state-visit'],
+    ['pastoral', false, 'n43-voice-pastoral-visit'],
+    ['declined', false, undefined],
+    [undefined, false, undefined],
+  ] as const)('reports the invitation and the later visit separately (%s)', (visit, invited, arrival) => {
+    const game = Game.newGame(content);
+    if (visit) game.state.flags.holy_visit = visit;
+    const edition = (chapter: number, turn: number) => {
+      Object.assign(game.state, { chapter, turn });
+      return game.collectEdition().papers.flatMap(p => p.items.map(i => i.id));
+    };
+    expect(edition(3, 1).includes('c3t1-voice-holy-invitation')).toBe(invited);
+    expect(edition(4, 3).filter(id => /^n43-voice-(state|pastoral)-visit$/.test(id))).toEqual(arrival ? [arrival] : []);
+  });
+
+  it.each([true, false])('distinguishes a public answer to the Clarion from a refusal in the room (%s)', publicReply => {
+    const game = Game.newGame(content);
+    Object.assign(game.state, { chapter: 3, turn: 3 });
+    game.state.completedScenes.push('party-nf-solano');
+    Object.assign(game.state.flags, { nf_channel: 'refused', nf_public_rebuttal: publicReply });
+    const ids = game.collectEdition().papers.flatMap(p => p.items.map(i => i.id));
+    expect(ids.filter(id => id.includes('clarion-solano'))).toEqual([publicReply ? 'n33-clarion-solano-rebuttal' : 'n33-clarion-solano-refused']);
+  });
+
   it('keeps an awarded first railway out of the second selection', () => {
     const game = Game.newGame(content);
     game.state.flags.great_project = 4;
@@ -1090,6 +1115,26 @@ describe('first term', () => {
     game.startTurn();
     expect(state.actors.cp!.seats).toBe(original - moved);
     expect(destination.seats).toBe(seats + moved);
+  });
+
+  it.each([
+    [/direct the registrar to open/i, /include the offices/i, 'traceable', true],
+    [/direct the registrar to open/i, /leave the correspondence/i, 'private', true],
+    [/leave the registers under/i, /include the offices/i, 'traceable', false],
+    [/leave the registers under/i, /leave the correspondence/i, 'private', false],
+  ] as const)('keeps family correspondence independent of register access (%s, %s)', (access, reply, mode, opens) => {
+    const game = Game.newGame(content);
+    Object.assign(game.state.flags, { files_study: true, archive_search_requested: true });
+    let reviewed = false;
+    scene(game, 'institution-archive-reply', label => {
+      if (!reviewed && /read the legal study/i.test(label)) return true;
+      if (access.test(label)) { reviewed = true; return true; }
+      if (!reviewed) return false;
+      return reply.test(label);
+    });
+    expect(game.state.flags.archive_search_reply).toBe(mode);
+    expect(!!game.state.flags.archive_military_release_ordered).toBe(opens);
+    expect(!!game.state.flags.archive_military_release_held).toBe(!opens);
   });
 
   it.each([

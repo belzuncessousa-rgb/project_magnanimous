@@ -16,13 +16,13 @@ turn: 3
 
 ## opening
 
-Pastor Ezequiel has confirmed the service time in a note to your office. The hall is the upper floor of a furniture warehouse in Vila Tamarin. A volunteer near the entrance is carrying a tray of cups. She moves aside to let you through. Pastor Ezequiel meets you at the end of the aisle.
+On the third Sunday in December you climb the stairs to the Tabernacle hall above a furniture warehouse in Vila Tamarin. A volunteer pauses on the landing with a tray of cups and holds the door open for you. Through it you can see two people adding folding chairs at the back. Pastor Ezequiel comes over to meet you.
 
 > **Pastor Ezequiel:** "I'm glad you could come. We haven't put anything on the programme. You can sit wherever you'd like."
 
 > `[if: !flag.celia_died]` **Celia Vento:** "Here. I kept the chair. Ivone wanted it and I told her to find another."
 
-> `[if: flag.holy_visit == 'state']` **Pastor Ezequiel:** "Some of them have read that the Republic will receive the Holy Father. They will be glad to see that it also climbs these stairs."
+> `[if: flag.holy_visit == 'state']` **Pastor Ezequiel:** "Some of them have read about the Republic's invitation to the Holy Father. They wondered if you'd ever come here. I told them I'd leave a chair out."
 
 People continue talking while the last chairs are moved into place.
 
@@ -32,25 +32,31 @@ People continue talking while the last chairs are moved into place.
 
 ## service
 
-The service begins when the volunteer returns from the hall and closes the door. Afterward, Ezequiel thanks you for coming. He asks whether you would like to stay for tea in the hall. Then, more quietly, he asks whether you would say a few words to them first.
+The volunteer closes the door when the service begins. A man near the front puts his glasses on to read the passage for the day. The people beside him share a hymnal.
+
+After the last hymn, Ezequiel asks whether you'd like a cup of tea. While the volunteer brings the cups out, he lowers his voice.
+
+> **Pastor Ezequiel:** "Would you like to say a few words before we move the chairs? We have time if you'd like it."
 
 1. **"I'll stay for tea."** `[flag: tabernacle_visit_status = 2]` `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_reach -= 1]` `[celia loyalty +1]` `-> end`
-   ↳ The volunteer pours a cup and asks whether you take sugar. Ezequiel introduces you to two people who helped organize the service. They speak about the community meals and the price of cooking gas.
+   ↳ The volunteer asks how much sugar you take. Ezequiel introduces you to two people who helped organise the service. One of them runs the meal rota. She asks the other whether he has found anyone to bring a gas cylinder upstairs before Wednesday.
 2. **"Thank you for having me. I should get back to the office."** `[flag: tabernacle_visit_status = 2]` `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_reach -= 1]` `-> end`
    ↳ > **Pastor Ezequiel:** "Of course. You can come back another Sunday if you like."
 3. **"I'll say a few words from the front."** `[flag: tabernacle_visit_status = 2]` `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_reach -= 1]` `[flag: tabernacle_spoke = true]` `[fff opinion +2]` `[communion opinion -1]` `[celia loyalty +1]` `[+1 RELIG]`
-   ↳ You thank them for their prayers for your mother. Somebody photographs you beside the lectern. Ezequiel says the amen for you.
-   ↳ `[if: !flag.celia_died]` > **Celia Vento:** "At the back, you said. I told the Pastor ten minutes."
+   ↳ You thank the congregation for making room and for the care they've shown your family. Someone lifts a phone as you step away from the lectern. Ezequiel takes your place and closes with a short prayer.
+   ↳ `[if: !flag.celia_died]` > **Celia Vento:** "I saved you a chair at the back. Ivone's making another pot if you'll still have tea."
 
 ## reschedule
 
-> **Pastor Ezequiel:** "Of course. I'll check which Sunday is convenient."
+> **Pastor Ezequiel:** "Of course. I'll check the service calendar and send your office another date."
 
 -> end
 
 ## withdraw
 
-> **Pastor Ezequiel:** "I'll let her know. You can explain it yourself when you speak."
+> `[if: !flag.celia_died]` **Pastor Ezequiel:** "I'll let her know. She'll want to hear from you when you have a chance."
+
+> `[if: flag.celia_died]` **Pastor Ezequiel:** "I'll tell the volunteers they can put the extra chair away."
 
 ## end
 

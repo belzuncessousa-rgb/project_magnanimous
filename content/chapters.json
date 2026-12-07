@@ -158,6 +158,9 @@
             "term-mandate-intelligence",
             "term-mandate-planning",
             "term-mandate-chief_of_staff"
+          ],
+          "news": [
+            "c3t1-voice-holy-invitation"
           ]
         },
         {
@@ -203,6 +206,7 @@
             "c3t3-clarion-year",
             "c3t3-clarion-solano",
             "n33-clarion-solano-refused",
+            "n33-clarion-solano-rebuttal",
             "n33-clarion-solano-met",
             "c3t3-voice-encore",
             "c3t3-voice-year",
@@ -290,6 +294,8 @@
             "n43-voice-port-high",
             "n43-voice-port-low",
             "n43-voice-port-mid",
+            "n43-voice-state-visit",
+            "n43-voice-pastoral-visit",
             "n42-ledger-pryce-concede",
             "n42-ledger-pryce-bargain",
             "c3t2-dispatch-fund",
@@ -410,10 +416,12 @@
             "n61-clarion-barracks-high",
             "n61-clarion-north-asks",
             "n61-voice-files-opened",
+            "n61-voice-files-defended",
             "n61-voice-files-compact",
             "n61-voice-files-curated",
             "n61-voice-files-sealed",
             "n61-voice-files-waiting",
+            "n61-voice-files-silence",
             "n61-dispatch-partner-engineers",
             "n61-dispatch-payment-notice",
             "n61-dispatch-arenza-campaign",

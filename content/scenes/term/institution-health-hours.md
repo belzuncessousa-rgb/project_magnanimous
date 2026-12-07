@@ -17,13 +17,13 @@ Dara waits at the reception desk while a clerk writes a clinic address on the ba
 
 > `[if: flag.initiative.public_health]` **Owin Dara:** "The ministry can ask for additional sessions now. This is the rota patients can use today. I'll put any new session on it once the district confirms the staff."
 
-> `[if: !flag.initiative.public_health]` **Owin Dara:** "This is the current rota. Anyone who misses the morning bus has to wait for another day."
+> `[if: !flag.initiative.public_health]` **Owin Dara:** "This is the current rota. Some villages only have one bus that gets here in time for an appointment."
 
-`[flag: met.independent_health = true]` A woman at the second desk has a bus timetable tucked under the glass. Dara introduces her as Inês Vidal, the district health officer. She draws a line through a morning slot after the clerk tells her the patient's village.
+`[flag: met.independent_health = true]` A woman at the second desk has a bus timetable tucked under the glass. Dara introduces her as Inês Vidal, the district health officer. She checks the timetable after the clerk tells her the patient's village.
 
 > **Inês Vidal:** "You can have the one at eleven. The nine o'clock bus doesn't run on market days. I found that out the same way you did."
 
-The man turns his ticket over again. This time he writes the hour down himself.
+Vidal marks the eleven o'clock slot. The man turns his ticket over again. This time he writes the hour down himself.
 
 > `[if: flag.budget.health == 'cut']` **Inês Vidal:** "The reduced total cost this district two sessions, Madam President. I have listed who was on them, and where each of them can be seen instead."
 

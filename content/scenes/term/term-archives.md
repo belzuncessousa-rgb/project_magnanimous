@@ -27,6 +27,8 @@ turn: 1
 
 ## rosa
 
+Rosa Delmar has come back to the palace. The Justice minister sets a short letter and a registry receipt in front of her. Rosa opens the bag on her lap and takes out a folded slip.
+
 Rosa takes the receipt first and holds it beside the copy she brought from home.
 
 > **Rosa Delmar:** "Same number. I thought they might have given it another one when they sent it upstairs."
@@ -35,17 +37,15 @@ Rosa takes the receipt first and holds it beside the copy she brought from home.
 
 ## reported
 
-⚙️ Salgado received the families at 1.2 and has seen Rosa again this week. She reports, and does not soften it.
+The Justice minister brings the registry's copy of a letter. A receipt is pinned to the top.
 
-> **Renata Salgado:** "I gave Rosa Delmar the registry's receipt myself. She checked the number against her own copy before she said anything. Then she asked whether you had read the petition or only heard about it from me."
+> **Renata Salgado:** "Justice received the families that January. This week the registry sent Rosa Delmar a receipt. She came in to check the number against her own copy. Then she asked when she might hear from you directly."
 
 → registry
 
 ## letter
 
-⚙️ Nobody received the families at 1.2. Rosa has written, two years later, on the back of the registry's receipt.
-
-Renata Salgado puts a registry receipt on the desk, face down. There is handwriting on the back.
+The Justice minister puts a registry receipt on the desk, face down. There is handwriting on the back.
 
 > **Renata Salgado:** "Rosa Delmar returned the receipt with this on it. 'The office has now answered. The President has not. We are still waiting to be seen.' She sent a copy to the Voice."
 
@@ -53,23 +53,23 @@ Renata Salgado puts a registry receipt on the desk, face down. There is handwrit
 
 ## notice
 
-⚙️ No petition was heard at 1.2 (the anteroom was not opened). The registry has answered the families through its ordinary procedure, and Salgado tells the President that it happened.
+The Justice minister unfolds a copy of the notice the registry sent the Families of the Disappeared.
 
-> **Renata Salgado:** "The registry has sent the Families of the Disappeared a receipt for a petition that is older than this government. Nobody here ever heard it. Their spokeswoman is Rosa Delmar. She will ask why."
+> **Renata Salgado:** "This petition was filed before we took office. It includes Rosa Delmar's request for information about her brother. The registry has now written to say who holds the request and which number to use when she asks for it."
 
 → registry
 
 ## registry
 
-> `[if: flag.files_study]` **Renata Salgado:** "The registry is still working through the records. The person who holds the next file is named in the notice."
+> `[if: flag.files_study]` **Renata Salgado:** "The study has identified the offices the registry can ask to search. The notice says where the petition is held. The custodians still need a request before they look for the records."
 
-> `[if: flag.files_statement]` **Renata Salgado:** "The registry cites the statement the government issued. It recognises their right to ask. It commits the registry to nothing."
+> `[if: flag.files_statement]` **Renata Salgado:** "The registry cites the government's statement about the families' right to seek answers. It's given them a number for their petition. The statement left the rules for searching and releasing records as they were."
 
-> `[if: !flag.files_study && !flag.files_statement]` **Renata Salgado:** "The registry has acknowledged the petition through its existing procedure. The government hasn’t commissioned a study."
+> `[if: !flag.files_study && !flag.files_statement]` **Renata Salgado:** "The registry has acknowledged the petition through its existing procedure. There is no separate study. The letter gives the name of the office where they can ask about the request."
 
 1. **"The answer is yours. You decide whom to tell."** `[show if: flag.files_petition == 1]` `[flag: archive_reply = private]`
    ↳ > **Rosa Delmar:** "I’ll take it home first. I want to read it with people who know the names."
 2. **"The answer belongs to the families. Leave it with them."** `[show if: flag.files_petition != 1]` `[flag: archive_reply = private]`
-   ↳ > **Renata Salgado:** "Then I'll tell the registry there is nothing more from this office."
+   ↳ > **Renata Salgado:** "The registry can keep writing to the families in their own names. I'll return the copy it sent us."
 3. **"Ask the registry about a family meeting."** `[flag: archive_reply = meeting]`
-   ↳ > **Renata Salgado:** "I’ll ask what they can discuss before anyone sets a date."
+   ↳ > **Renata Salgado:** "I’ll ask what they can discuss before anyone sets a date. The families can decide whom they want to bring."

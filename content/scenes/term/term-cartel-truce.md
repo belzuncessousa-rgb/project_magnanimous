@@ -22,11 +22,7 @@ follows: p2-files   # merged by meeting (revision, December 2026): the security 
 
 ## opening
 
-Livia closes the door again. Nobody has left the room.
-
-> **Livia Harvan:** "Last item. The river."
-
-Kesht opens the folder he has kept closed all morning and unrolls a map of Ibira across the table. The rivers are drawn in two colours.
+Kesht unrolls the map of Ibira across the space the clerk cleared for him. The rivers are drawn in two colours.
 
 > **Darian Kesht:** "Since last autumn the Red Tree has had the rivers and the Blue Piranhas have had the cities. That arrangement is ending. The Piranhas raised what they charge on containers at Katanaí. The Tree answered by moving its stores upriver."
 
@@ -77,8 +73,9 @@ Kesht opens the folder he has kept closed all morning and unrolls a map of Ibira
 ⚙️ The decision. The third answer is offered only to a government whose line so far was soft or absent (`cartel_accommodation >= 1`, or `cartel_line` ignore or soften): Kesht would not carry that message for anyone else. The first answer is the patient one and commits nothing new.
 
 1. **"Keep building the cases. No operation yet."** `[if: flag.cartel_line != 'soften']` `[flag: cartel_line = quiet]` `[if: flag.cartel_line == 'soften']` `[flag: cartel_cases_late = true]` `[if: flag.cartel_line == 'soften']` `[flag: cartel_line = ignore]` `[if: flag.cartel_accommodation]` `[flag: cartel_retracted = true]` `[flag: cartel_accommodation = 0]`
-   ↳ > **Renata Salgado:** "Then I need the people on those four cases left where they are through next year."
    ↳ `[if: flag.cartel_retracted]` > **Darian Kesht:** "I'll see that the river hears there is no understanding. It will not thank us."
+   ↳ `[if: flag.cartel_cases_late]` > **Renata Salgado:** "I'll have my staff go back through the files. We have months of statements and records still to collect before I can give you a date for any of them."
+   ↳ `[if: !flag.cartel_cases_late]` > **Renata Salgado:** "I'll keep the people working on these files where they are. I'll tell you when I have enough to bring a case before a judge."
 2. **"Move now, in Ibira and in Katanaí."** `[cost: 10 FC]` `[cartels capacity_rv -4]` `[cartels suspicion +20]` `[approval +2 @ tekoku, tapira]` `[stability -2 @ ibira]` `[voss loyalty +1]` `[+2 FORCE]` `[flag: cartel_strike = true]` `[flag: cartels_provoked = true]` `[flag: cartel_line = pressure]` `[flag: path_harden += 1]` `[if: flag.cartel_accommodation]` `[flag: cartel_retracted = true]` `[flag: cartel_accommodation = 0]`
    ↳ > **Aldric Voss:** "Two weeks to move the boats. The police take the port the same morning."
    ↳ > **Darian Kesht:** "They will answer, Madam President. I'd have the roads to the Residence looked at before they do."

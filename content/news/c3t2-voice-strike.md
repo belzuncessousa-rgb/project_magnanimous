@@ -7,4 +7,4 @@ priority: 0
 
 # The Port Stops
 
-The port of Katanaí stopped this week. No union called the strike; the workers of the slopes did. Their demands are housing, night buses and a wage increase. Marco Prestes sat at the main gate on a crate. He told the Voice he was 'not leading anything'.
+Dock crews stopped work at the port of Katanaí, and bus drivers from the slopes joined them. Workers at the gates called for housing, night buses and higher pay. No union called the stoppage. Marco Prestes was at the main gate and told the Voice he was “not leading anything”.

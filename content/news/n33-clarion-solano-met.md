@@ -10,4 +10,6 @@ priority: 1
 
 # THE PRESIDENT CROSSED THE SQUARE
 
-She came to the Front's house in Atiaiaba and stayed an hour. Edvar Solano says they agreed on less than he wanted and more than he expected. THE WATCHMAN will believe it when Tekoku's ports see it. Senator Daur kept the minutes.
+The President met Edvar Solano in Atiaiaba. He says the National Front and the palace will keep in touch after the visit.
+
+The Front released no agreement. THE WATCHMAN has one question for its next meeting with the palace. When will somebody come and look at the berths Tekoku has asked to have repaired?

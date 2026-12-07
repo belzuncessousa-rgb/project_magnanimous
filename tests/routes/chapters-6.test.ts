@@ -565,6 +565,59 @@ describe('6.1: the files come due', () => {
     expect(run.f.archive_military_release_due).toBeUndefined();
   });
 
+  it('offers no leak investigation after publication and keeps the reading room open during silence', () => {
+    const early = { archive_military_registers_open: true, voss_resigned: true };
+    const options = labels(gameAt(6, 1, early), 'term-files-reckoning', 'decision');
+    expect(options).toHaveLength(2);
+    expect(options.join(' ')).not.toMatch(/sealed|find out who|prepare the release/i);
+    const waiting = outcome(/say nothing/i, early);
+    expect(waiting.f.archive_military_registers_open).toBe(true);
+    expect(waiting.played.lines.join(' ')).not.toMatch(/next six pages|who gave the ledger/i);
+  });
+
+  it.each([
+    [false, /say nothing/i, 'waiting'],
+    [false, /registers are sealed/i, 'sealed'],
+    [false, /open the cleared registers now/i, 'opened'],
+    [true, /say nothing/i, 'silence'],
+    [true, /general cazal can come/i, 'defended'],
+  ] as const)('reports the actual archive decision (early access %s, choice %s)', (early, choice, report) => {
+    const { game } = outcome(choice, { archive_military_registers_open: early, voss_resigned: early });
+    const reports = game.collectEdition().papers.flatMap(p => p.items).map(i => i.id).filter(id => id.startsWith('n61-voice-files-'));
+    expect(reports).toEqual(['n61-voice-files-' + report]);
+  });
+
+  it('identifies the accountant receipt without inventing a payment or favours for votes', () => {
+    const run = outcome(/say nothing/i, { anticorruption_formed: true, accountant_review: 'receipt' });
+    expect(run.played.beats).toContain('own-file');
+    expect(run.played.lines.join(' ')).toMatch(/two payment references/i);
+    expect(run.played.lines.join(' ')).not.toMatch(/favours paid for votes/i);
+  });
+
+  it.each([
+    ['regular', false, true],
+    ['high', false, true],
+    ['low', true, false],
+    ['cut', false, false],
+  ] as const)('checks the education promise against the allocation (%s), independent of school initiatives', (tier, basic, kept) => {
+    const game = gameAt(7, 1, { ca_terms: 'education', 'budget.education': tier, 'initiative.basic_education': basic });
+    const review = play(game, 'term-record-review', [/call roan telves/i, /the audit office is yours/i]);
+    const answer = review.lines.filter(line => line.startsWith('Roan Telves:')).join(' ');
+    expect(answer).toMatch(kept ? /meets the increase/i : /falls short of the increase/i);
+  });
+
+  it.each([
+    ['receipt', /receipt with the name/i],
+    ['capacity', /clerk used that list/i],
+    ['current', /existing form/i],
+  ] as const)('carries the cabinet instruction to the accountant (%s)', (action, cue) => {
+    const game = gameAt(4, 3, { justice_referral_action: action, salgado_resigned: true });
+    const report = play(game, 'institution-accountant', [/acknowledge receipt/i]);
+    expect(report.speakers).toContain('Acting Justice Minister');
+    expect(report.lines.join(' ')).toMatch(cue);
+    expect(game.state.flags.accountant_review).toBe('receipt');
+  });
+
   it('Salgado stays behind only when her department has a file on the presidency, and can resign only there', () => {
     const none = outcome(/say nothing/i, {});
     expect(none.played.beats).not.toContain('own-file');

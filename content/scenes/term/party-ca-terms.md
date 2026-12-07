@@ -12,50 +12,50 @@ chapter: 3
 turn: 3
 ---
 
-⚙️ The Civic Alliance's price for its votes on the constitutional package, one season before the drafting table. Roan Telves offers the Alliance's bench on its own terms: competence before patronage. Three answers: the merit clause, education funding, or nothing. Writes `ca_terms` (merit / education / none). Readers: `term-pec-draft` (the selection rule is on the table only after `merit`), the second reading (the Alliance's objection to one vote per state is bought through the clause, in the bill's clause table), one epilogue line (`constitution.service`). Plays once; not skippable while the Alliance holds seats. Maria Curite attends and does not speak.
-
 ## opening
 
-⚙️ Telves arrives with a short paper and one colleague. Courteous, cold, sure he is right. He does not ask for money or offices and says so.
+Livia shows in Roan Telves and Maria Curite. Telves leads the Civic Alliance and its Senate bench. He has brought one folded page and waits for Livia to show him where to sit before he takes it out. Curite, the Alliance senator who won the Laurel Award for her research, sets a notebook in front of her.
 
-Livia shows in Roan Telves, who leads the Civic Alliance, and Maria Curite, who sits beside him and opens a notebook.
+> **Livia Harvan:** "Senator Telves asked for a word before the government puts its constitutional draft together. He has a clause he'd like you to see."
 
-> **Roan Telves:** "Madam President. The Alliance has eight votes in the Senate. A constitutional text needs sixty. I have come to say what ours cost before anyone else quotes you a figure."
+> **Roan Telves:** "We have eight senators. I expect you'll be speaking to all eight before the vote. I thought you should see what we've been asking for."
 
-> **Roan Telves:** "We do not ask for an office, and we do not ask for money for our districts. We ask how the Republic chooses the people who run it."
+He unfolds the page and slides it across the desk. The first paragraph covers senior government appointments.
 
-> `[if: flag.port_appointed == 'opp']` **Roan Telves:** "I have the file on the port appointment with me. A party nominated a man and the man was appointed. That is the practice we would like to end."
+> `[if: flag.port_appointed == 'opp']` **Roan Telves:** "At the port, the OPP sent you its nominee and he was appointed. If someone else wanted the job, where would they have applied? Under our clause there would have been a public notice before any name went forward."
 
 → terms
 
 ## terms
 
-⚙️ The price, stated once. The clause: senior offices filled by competitive selection, written into the constitutional text. The alternative he will accept: the education commitment funded. Livia says what each costs with the other benches.
+> **Roan Telves:** "We want senior public offices filled by open competition, with the results published. I am asking you to put the rule in the government's draft. The Alliance can consider it alongside the rest of the text when you file it."
 
-> **Roan Telves:** "One clause. Senior public offices are filled by competitive selection, with the list published. Put it in the government's text and the Alliance votes for the text."
+Livia reads to the end of the paragraph.
 
-> **Livia Harvan:** "Odel fills offices for a living. He will count that clause against the whole package."
+> **Livia Harvan:** "We'd need to speak to Odel. The current appointment rules are part of how he secures his bench's support."
 
-> **Roan Telves:** "If the clause is too much for your coalition, there is a second way to show us you are serious. Fund the education commitment in full and keep it funded to the end of the term."
+> **Roan Telves:** "Minister Kaval showed us the teaching vacancies in Mognagna and Ibira. I spoke to a head teacher who's covering two classes herself. She asked whether she can advertise the second post before the next term."
+
+> **Roan Telves:** "If you leave our clause out, I would ask for a commitment on Education instead. Give it the increased total or the expanded total at the final allocation. You can choose what the ministry does with it. When the case closes, we'll check the department's total. My bench will still have to decide how to vote on the text."
 
 1. **"The selection rule goes in the government's text."** `[flag: ca_terms = merit]` `→ donations`
-   ↳ > **Roan Telves:** "Then you will find it on the drafting table, in our wording. We will read the filed text before we vote."
+   ↳ > **Roan Telves:** "I'll send the wording to Livia for the drafting table. We'll read the filed text before we vote."
 2. **"Not the clause. The education commitment, funded to the end of the term."** `[cost: 1 IPI]` `[flag: ca_terms = education]` `[ca opinion_rv +2]` `→ donations`
-   ↳ > **Roan Telves:** "We will look at the final allocation, not at this conversation."
+   ↳ Curite writes down the words 'final allocation'.
+   ↳ > **Roan Telves:** "I'll ask to see the Education page when the final case closes."
 3. **"Keep your paper, Senator. The government makes no promise today."** `[flag: ca_terms = none]` `[ca opinion -1]` `→ donations`
-   ↳ > **Roan Telves:** "Then we will vote on each clause as we read it. You have been told what we read for."
-
-⚙️ `ca_terms = education`: the Education total must be at least increased at the final allocation. Reader: Telves's call at the record review (`term-record-review`, 7.1), which checks it against the Education total of the final allocation.
+   ↳ Telves folds the page along its crease.
+   ↳ > **Roan Telves:** "Very well. We'll read what you file and take it to the bench."
 
 ## donations
 
-⚙️ Before leaving, Telves gives notice of a second clause the Alliance will file at a later sitting: disclosure of large donations to churches. He tells Lara now so she does not hear it from the Faith and Family Front. No choice here. The scene that follows it up is `party-fff-donations` (5.3), still to build.
+Telves waits while Curite finishes her note.
 
-> **Roan Telves:** "One more thing, so that you hear it from us. At a later sitting the Alliance will file a clause on large donations to churches: the sums and the donors, published. It is not in today's price."
+> **Roan Telves:** "At a later sitting the Alliance will file a clause on large donations to churches. We'll propose a public register and ask the Treasury to treat gifts above a set amount as income. I wanted to give you notice before our bench files it. It will have its own sitting."
 
 > **Livia Harvan:** "The Faith and Family Front will come to this office the same afternoon."
 
-> **Roan Telves:** "I expect so. Good day, Madam President."
+> **Roan Telves:** "I'll send their bench a copy as well. Good day, Madam President."
 
 Curite closes her notebook and follows him out.
 

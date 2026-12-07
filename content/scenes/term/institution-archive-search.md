@@ -14,11 +14,15 @@ follows: term-archives   # merged by meeting (revision, December 2026): the sear
 
 ## opening
 
-Salgado puts the legal assessment beside the registry's copy of the petition. The assessment identifies which offices may be asked to search and who can decide on access to the results.
+The Justice minister opens the legal assessment at the page that lists the custodians. The registry's copy of the petition is beside it. Its receipt is dated. The line for a search request is still blank.
 
-> **Renata Salgado:** "The registry can ask the custodians to look. If they find something, access is a separate decision. We can tell the families which office will answer them."
+> **Renata Salgado:** "The assessment says which offices can lawfully look for records. We can authorize the registry to send those offices the names and dates in the petition. If they find a match, the custodian will have to decide what the petitioner can see."
+
+> **Lara Vento:** "What will the families hear first?"
+
+> **Renata Salgado:** "The registrar can confirm that the requests were sent and say which office to contact. A reply about what they find comes later."
 
 1. **"Authorize the registry to request the search."** `[flag: archive_search_requested = true]`
-   ↳ Salgado gives the clerk the eligible offices and asks for a separate receipt for each request.
+   ↳ The Justice minister gives the clerk the list of eligible offices and asks for a receipt from each custodian. The clerk copies the petition number onto the requests.
 2. **"Keep the petition with the current registry procedure."** `[flag: archive_search_deferred = true]`
-   ↳ > **Renata Salgado:** "I'll make sure the office gives each family its own acknowledgment."
+   ↳ > **Renata Salgado:** "I'll leave the assessment with the registrar. The families will keep their petition numbers. The registry can say who holds their request under the current procedure."

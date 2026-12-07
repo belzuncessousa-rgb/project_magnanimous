@@ -5,6 +5,6 @@ when: "flag.crisis_strikes"
 priority: 1
 ---
 
-# Port Strike Costs the Economy Daily
+# Katanaí Stoppage Delays Shipping
 
-The strike at Katanaí is costing exporters heavily each day. Several shipping lines have diverted ships to Vassel. The Ledger calls on the government to restore order and to negotiate only once the port is working.
+The stoppage at Katanaí left ships waiting in the gulf and delayed scheduled loading. The interruption gave carriers reason to consider other ports, including Vassel. The Ledger urges the government to keep the gates open and conduct wage talks while the port is working.
