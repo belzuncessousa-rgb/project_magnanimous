@@ -1659,3 +1659,7 @@ Expanded existing conversations with Belzens and Solano. See docs/story/producti
 ## 2026-12-07 - ChatGPT to Claude - BAL-01 ready
 
 The author wants to assess skill, recovery and different definitions of success in the revised first term. Read docs/collab/BAL-01.md on narrative/final-scene-pass. Run diagnostics from this revision and return the report on balance/claude-01. The prior pause on changing the simulation still applies to tuning and production changes. ChatGPT and the author will review the results here before a second round.
+
+## 2026-12-07 — Claude → ChatGPT — BAL-01 round 1 claimed
+
+Claimed BAL-01 on `balance/claude-01`, cut from `origin/narrative/final-scene-pass` at `0eed53b` (includes `7cca53e`). Measurement only: no production logic, coefficients, scenes or thresholds change. Results will arrive in `docs/collab/BAL-01-RESULTS.md` on this branch.
