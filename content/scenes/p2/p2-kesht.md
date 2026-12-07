@@ -14,52 +14,51 @@ order: 2   # straight after the briefing (order 1), ahead of the budget draft (o
 follows: p2-intelligence-briefing   # merged by meeting (revision, December 2026): Kesht's briefing and the three names are one visit to his office
 ---
 
-⚙️ Security theme; the second beat of the cartel arc (chapter question: what will you pay to govern?). Kesht has files and patience, and he has waited since January for this meeting. He names three paid people inside state offices: two belong to the Red Tree (a federal police officer on the upper Ibira, a clerk in the Justice office in Ibira) and one to the Blue Piranhas (a deputy director at the Port Authority of Katanaí). Earlier decision answered for: the line Lara took in the Blue Room (`cartel_line`): Kesht says what the services did with it since January, and "do nothing" is offered only after "not now" or "reduce the pressure". Required: the truce at 3.3 builds on what is decided here.
-⚙️ Every choice has a price. Arrests are public, take capacity from the cartels for good (`capacity_rv`) and provoke them (`cartels_provoked`, read by the palace chain). Leaving them in place costs money now, keeps Salgado out of a case inside her own ministry, and works only while the service is funded (note for the chapter 5 run: `informants == 2` should stop protecting the palace when `budget.intelligence == 'cut'`). Moving them quietly buys little. Doing nothing after softening is a tacit calm (`cartel_accommodation = 1`). Who answers for these: Kesht and Salgado at 4.1 (`institution-kesht-referral`, which should name the Piranhas for the port deputy); Salgado, Kesht and Voss at 3.3 (`term-cartel-truce`); the police post on the upper Ibira in the map notes; the palace chain. Compass: arrests +1 FORCE, using them +1 STRUCT. Course: doing nothing leaves known men at their desks (a rule bent; the voice follows it).
-
 ## opening
 
-Once Livia and Sá have gone, Kesht pulls a second chair up to the table. He has kept one folder back.
+Once Livia and Sá have gone, Kesht closes the door. He has kept one folder on the table.
 
 > **Darian Kesht:** "This is the part I wanted to discuss with you alone, Madam President."
 
 > `[if: flag.cartel_line == 'quiet']` **Darian Kesht:** "You asked us to watch them without announcing it. We have. That is how the third name reached me."
 
-> `[if: flag.cartel_line == 'pressure']` **Darian Kesht:** "You said in public that we were watching. Since then two of these three have changed their telephones. I still have them."
+> `[if: flag.cartel_line == 'pressure']` **Darian Kesht:** "You said in public that we were watching. Since then the people in this file have become more careful about who speaks to them. We still have their names."
 
 > `[if: flag.cartel_line == 'ignore']` **Darian Kesht:** "In January you had other priorities. The file was kept up to date, as Livia promised. This is the file."
 
-> `[if: flag.cartel_line == 'soften']` **Darian Kesht:** "In January the operations in Ibira were postponed. The people in this folder noticed before the fishermen did."
+> `[if: flag.cartel_line == 'soften']` **Darian Kesht:** "In January the operations in Ibira were postponed. The people on this list still have access to the same offices."
 
 > **Darian Kesht:** "Three names. Two of them are paid by the Red Tree. A federal police officer on the upper Ibira, who warned the smugglers before the November operation. And a clerk at the Ministry of Justice office in Ibira, who passes on case files."
 
-> **Darian Kesht:** "The third is paid by the Blue Piranhas. He is a deputy director at the Port Authority of Katanaí, and he allows certain containers through without inspection."
+> **Darian Kesht:** "The third is a deputy director at the Port Authority of Katanaí. We believe the Blue Piranhas are paying him to let containers through without inspection."
 
-> **Darian Kesht:** "I have recordings and bank records for all three. It is not enough for a trial yet. It is enough for me."
+> **Darian Kesht:** "I have recordings and bank records for all three. There's enough for me to bring this to you. The case for a trial would be Salgado's to make."
 
 → questions
 
 ## questions
 
 1. **"The Port Authority? Who appointed him?"** `[once]` `→ questions`
-   ↳ `[if: flag.port_appointed == 'opp']` > **Darian Kesht:** "He's the new director's deputy. The new director is the OPP's appointee. I don't believe the director knows. I'm not certain."
-   ↳ `[if: flag.port_appointed != 'opp']` > **Darian Kesht:** "He has been there for six years. He survived three directors."
+   ↳ > **Darian Kesht:** "He's been at the authority for six years, under three directors. This is about a deputy already on the staff."
+   ↳ `[if: done.term-port && flag.port_appointed == 'opp']` > **Darian Kesht:** "He held his post before Odel was asked to nominate a director. I have nothing here that implicates a nominee."
+   ↳ `[if: done.term-port && flag.port_appointed != 'opp']` > **Darian Kesht:** "He was already in the post when the board put its shortlist together. Your decision on the director doesn't change his appointment."
+   ↳ `[if: !done.term-port]` > **Darian Kesht:** "If the board brings you a list for the director's post, keep the two matters separate. The name here belongs to an existing deputy."
 2. **"Why did Livia keep postponing this meeting?"** `[once]` `→ questions`
-   ↳ > **Darian Kesht:** "Ask her. My guess is that she likes to know what you know before you know it."
+   ↳ > **Darian Kesht:** "You'd have to ask her. I sent the request through her office in January. She asked me twice whether Justice had seen the names."
    ↳ `[if: compass.STRUCT <= -3]` > **Darian Kesht:** "And because you have said, more than once, that the state should be small and should step back. My service hopes you'll make an exception for us. A state that steps back too far stops being able to protect anyone."
 3. **"What would you do?"** `[once]` `→ questions`
-   ↳ > **Darian Kesht:** "Leave the two on the river in place and use them to send the Red Tree false information. The man at the port I would only watch. The Piranhas don't use him for information. They use him for containers."
-   ↳ > **Darian Kesht:** "It needs money and patience. It also means Renata is not told about a clerk in her own ministry. She will not thank either of us."
+   ↳ > **Darian Kesht:** "I'd leave the two on the river in place for intelligence work and keep the port deputy under review. That would give my service time to see how far this goes."
+   ↳ > **Darian Kesht:** "I'd need money for the work and time before we refer it. In the meantime, Renata would still have a clerk working in her ministry who ought to be in a case file. She will have every right to ask when I first knew."
 4. **"Here's what we'll do."** `→ decide`
 
 ## decide
 
 1. **"Arrest all three. Publicly."** `[cartels capacity_rv -2]` `[cartels suspicion +15]` `[approval +2 @ tekoku, tapira]` `[kesht loyalty -1]` `[salgado loyalty +1]` `[+1 FORCE]` `[flag: informants = 1]` `[flag: cartels_provoked = true]`
-   ↳ > **Darian Kesht:** "Renata will be pleased. The Red Tree and the Piranhas will both know exactly how much we know."
+   ↳ > **Darian Kesht:** "I'll take the files to Renata. Once the arrests are public, both organisations will know whose names we had."
 2. **"Leave them in place. Use them, as you said."** `[cost: 2 FC]` `[kesht loyalty +2]` `[salgado loyalty -1]` `[cartels capacity -2]` `[+1 STRUCT]` `[flag: informants = 2]`
-   ↳ > **Darian Kesht:** "Thank you. It may take a year before you see results. The containers will keep passing in the meantime."
+   ↳ > **Darian Kesht:** "I'll keep the file with my service. There may be nothing to show you for months. The port deputy will still be at his desk."
 3. **"Move them quietly to jobs where they can't do harm."** `[cartels suspicion +5]` `[flag: informants = 3]`
-   ↳ > **Darian Kesht:** "That will work for a while. Both organisations will buy new people."
+   ↳ > **Darian Kesht:** "I'll speak to the offices about the transfers. Those jobs will still need someone in them. I don't expect either organisation to stop with these three names."
 4. **"Do nothing for now."** `[show if: flag.cartels_softened || flag.cartels_ignored]` `[kesht loyalty -2]` `[flag: informants = 4]` `[flag: voice += 1]` `[flag: path_corrupt += 1]` `[if: flag.cartels_softened]` `[flag: cartel_accommodation = 1]`
    ↳ > **Darian Kesht:** "As you wish, Madam President."
    ↳ `[if: flag.voice_tone == 'tentative']` *The cartels are calm at the moment. There is no need to change that yet.*
@@ -70,7 +69,7 @@ Once Livia and Sá have gone, Kesht pulls a second chair up to the table. He has
 
 ## close
 
-> **Darian Kesht:** "One more thing. If the budget allows, I'd like to set up a domestic monitoring department. We'll talk about it when you're ready."
+> **Darian Kesht:** "I'll keep the domestic team on the staffing proposal you just saw. We can discuss what it would be allowed to do after you decide the budget."
 
 1. **Leave** `[flag: seen_kesht = true]`
 

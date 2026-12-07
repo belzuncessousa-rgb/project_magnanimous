@@ -16,44 +16,50 @@ required: false
 
 ## opening
 
-It is March. The rains have started in most of the country, later than usual.
+The Fund's review mission has spent a week at the Treasury. Alexander Fontes brings its head, Anselm Royce, to see you before the delegation leaves. Royce is an Arennian economist in his fifties. He greets you in Kunasaian and waits while his assistant puts a copy of the report in front of you.
 
-The Fund's review mission has spent a week at the Treasury. Its head, Anselm Royce, asks to see you before he leaves. He is an Arennian economist in his fifties, tall and courteous, who has led missions to a dozen countries. He comes to the palace with Fontes and two assistants who take notes throughout.
+> **Alexander Fontes:** "Mr Royce, could you start with what the mission found in the accounts?"
 
-> **Anselm Royce:** "Thank you for receiving us, Madam President. I'll be brief. Your Treasury has been very open with us, and we appreciate it."
+> **Anselm Royce:** "Of course. We checked the list of unpaid bills against the figures the Fund already had. Your staff helped us establish which bills the ministries expect to settle this year."
 
-> **Anselm Royce:** "Our view is this. Kunasai can pay what it owes, but the interest takes a large part of your revenue, and that limits what your government can do. The Fund would like to see a plan: either to start reducing the debt, or, if you need more time, a new agreement with conditions."
+Royce opens the report at a table of interest payments and moves it within reach.
 
-> **Alexander Fontes:** "The conditions usually mean spending limits and some privatisations, Madam President."
+> **Anselm Royce:** "On these figures Kunasai can meet its debt payments. The interest already takes a large share of your receipts. If those receipts fall, you still have the same payment dates. My board wants to know whether you plan to reduce the balance, keep paying on the present schedule, or ask for further financing."
+
+> `[if: flag.no_more_fund]` **Alexander Fontes:** "You asked me in January to prepare the figures without any new borrowing. That's the basis of the schedule I gave the mission."
+
+> **Anselm Royce:** "If you request a new loan, the board will want to discuss what the government would commit to in exchange. We've left you our preliminary terms."
 
 → questions
 
 ## questions
 
 1. **"What conditions, exactly?"** `[once]` `→ questions`
-   ↳ > **Anselm Royce:** "A ceiling on public spending, a review of the pension system, and the sale of some state companies. They are standard. Every country says its situation is different. Sometimes it is."
+   ↳ > **Anselm Royce:** "We would start with a ceiling on new spending and a list of state companies that could be sold. Your Treasury can bring us figures for a different proposal. The board decides which terms to approve."
 2. **"And if we simply continue as we are?"** `[once]` `→ questions`
-   ↳ > **Anselm Royce:** "Then nothing happens this year. Next year the interest is the same, and our board will ask the same question with less patience."
+   ↳ > **Anselm Royce:** "You'll keep the existing agreement and the payments that come with it. At the next review we'll ask how much of your budget they're taking."
+   ↳ > **Alexander Fontes:** "We'd still put the interest on the first page, before any new requests from the ministries."
 3. **"Who decides at the Fund?"** `[once]` `→ questions`
-   ↳ > **Anselm Royce:** "The board. The largest shareholders have the most votes. You know who they are."
-   ↳ *The Arennian Federation holds the largest share of the Fund's votes.*
+   ↳ > **Anselm Royce:** "The mission makes a recommendation. The board decides, and its members' votes are weighted by their shares."
+   ↳ > **Alexander Fontes:** "The Arennian Federation holds the largest share."
 4. **"Thank you. I'll give you our position."** `→ answer`
 
 ## answer
 
 1. **"We'll present a credible plan. Kunasai pays its debts."** `[federation relation +1]` `[fontes loyalty +1]` `[flag: fund_tone = 1]`
-   ↳ > **Anselm Royce:** "That is what our board hopes to hear. I'll report it."
+   ↳ > **Anselm Royce:** "I'll report that. If you send the plan when it's ready, I can attach the Treasury's figures to my report."
 2. **"We'll decide what is good for Kunasai first. The Fund will be informed."** `[federation relation -1]` `[+1 IDEN]` `[flag: fund_tone = 2]`
-   ↳ > **Anselm Royce:** "Of course. I'll report that too."
-   ↳ Fontes keeps writing and does not look up.
+   ↳ > **Anselm Royce:** "Of course. I'll tell the board to expect your answer after you've settled the government's priorities."
+   ↳ Fontes writes it down while Royce closes the report.
 3. **"We need easier terms. A longer schedule, without new conditions."** `[cost: 1 EPI]` `[flag: fund_tone = 3]` `[flag: fund_terms_eased = true]`
-   ↳ > **Anselm Royce:** "I can recommend a longer schedule. I can't promise the board will agree. I'll try."
+   ↳ Royce sets his pen across the open page.
+   ↳ > **Anselm Royce:** "I can recommend a longer repayment schedule without new conditions. I may be able to make a case for it if the loan is smaller. I have to take that to the board before I can give you an answer."
 
 ## close
 
 After they leave, Fontes stays behind.
 
-> **Alexander Fontes:** "When you see the ministry requests, remember what Royce can sign for and what he has to take back to his board. We can put an offer in the margin. We can only enter money in the accounts when we draw it."
+> **Alexander Fontes:** "I'll bring you the schedule we already owe on and any offer the board makes. Treasury enters the money when we draw it. Until then I'll keep the loan off the allocation pages."
 
 1. **"Then we'll choose."** `[flag: seen_fund_mission = true]`
 

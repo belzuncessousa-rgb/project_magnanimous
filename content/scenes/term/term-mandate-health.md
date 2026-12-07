@@ -15,11 +15,13 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Owin Dara:** "The clinic sent me the names of two nurses who can take mornings. The payment office sent addresses for families it has already interviewed. I can put either list to work."
+Dara sets a clinic rota beside a list from the district payments office. The nurse in charge has pencilled in the names of two people who could cover mornings. The payments office has addresses for households it has already interviewed.
+
+> `[if: flag.sugar_bay_bus]` **Owin Dara:** "The mother you met at Sugar Bay needed a morning appointment to catch her bus home. An extra nurse would give the desk more mornings to offer. These are the hours she could work."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Owin Dara:** "Opening either programme takes 5.0 from Treasury now. The rota or the payments after that come out of Health."
+> **Owin Dara:** "Each programme takes a one-time 5.0 from Treasury to get started. The Health total you signed covers the shifts or the payments that follow. The clinic can put those hours on the door once the shifts are confirmed."
 
 `[if: !flag.who_pays_asked.health]` `→ who-pays`
 
@@ -29,33 +31,36 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ⚙️ Who pays (Claude, skeleton; author's direction D4, second budget follow-up). One choice for this service, separate from how much is funded and from which programmes run: free at the point of use and paid by taxes (as inherited); a charge and contracted providers; or users, insurers and private providers. Offered once, at the first sitting, and once more in the late mandate. Must convey: under user payment the same department total costs the Treasury less (engine: TUNING.control.service.costShare, 0.8 and 0.6 of the total), people lose something at once and the poorer states lose most (service.col), the programmes reach fewer people there (service.effect), and more of the economy is private. No figures: the saving shows on the green case. Compass: a charge -1 ECON; user payment -2 ECON and -1 WELF; keeping it free moves nothing. Tone: the minister lays out three ways and what each costs whom; no recommendation.
 
-> **Owin Dara:** "One more thing before the instructions. Who pays at the clinic door?"
+Dara pulls out the appointment slip the clinic uses. It gives the time of the visit and the desk where patients should check in.
 
-> **Owin Dara:** "Today nobody pays at the door. The Treasury pays for all of it."
+> **Owin Dara:** "Who pays when a patient comes in? As it stands, the clerk gives her a number. The Treasury pays for the visit out of taxes."
 
-> **Owin Dara:** "A small charge at the door, and private clinics under contract where they cost us less. The Treasury pays less for the same total. Mognagna and Ibira will feel the charge first."
+> **Owin Dara:** "We could ask the clerk to take a small charge and buy some appointments from private clinics under contract. The same Health total would cost the Treasury less. In Mognagna and Ibira, plenty of patients already have to put the bus fare aside. Some will wait longer to come in if they need money at the desk as well."
 
-> **Owin Dara:** "Or patients and their insurers pay, and private providers run the clinics. The Treasury pays much less for the same total. The capital will manage. The poorer states will go without."
+> **Owin Dara:** "With private providers running the clinics, patients or their insurers pay. The Treasury saves more. I can staff a session on paper and still see fewer patients if they can't afford to use it. That will show up first in the poorer districts."
 
 1. **"Keep it free. The Treasury pays."** `[flag: control.health = state]` `[flag: who_pays_asked.health = true]` `→ instructions`
-   ↳ > **Owin Dara:** "Then nothing changes at the door."
+   ↳ > **Owin Dara:** "I'll tell the clinic desks to keep the same admissions instructions. People can take a number when they arrive. We can talk now about which sessions the clinics can add."
 2. **"A charge at the door, and contracted clinics."** `[flag: control.health = mixed]` `[flag: who_pays_asked.health = true]` `[-1 ECON]` `→ instructions`
-   ↳ > **Owin Dara:** "I’ll write the charge and the exemptions. The contracts go out this month."
+   ↳ > **Owin Dara:** "I'll put the charge and any exemptions on the notice where people can see them before they set out. The contracts go out this month. I'll have the district desks confirm which clinics they can book."
 3. **"Patients and insurers pay. Private providers run the clinics."** `[flag: control.health = private]` `[flag: who_pays_asked.health = true]` `[-2 ECON]` `[-1 WELF]` `→ instructions`
-   ↳ > **Owin Dara:** "I’ll tell the districts. They will ask who pays for those who cannot."
+   ↳ > **Owin Dara:** "I'll ask for each clinic's fee and the insurance it accepts. A referral slip needs both before we start sending people across town with it."
 
 ## instructions
 
 ⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.health`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
 
 1. **"Staff additional clinics"** `[show if: !flag.initiative.public_health && !flag.mandate.public_health]` `[flag: mandate.public_health = true]` `[flag: mandate_left.health -= 1]` `→ more`
-   ↳ > **Owin Dara:** "I’ll ask the offices which sessions they can actually cover."
+   ↳ Dara draws the rota towards him.
+   ↳ > **Owin Dara:** "I'll ask the district to confirm those mornings with the nurses. The admissions desk can give people appointment times once it has the signed rota."
 2. **"Expand household transfers"** `[show if: !flag.initiative.transfers && !flag.mandate.transfers]` `[flag: mandate.transfers = true]` `[flag: mandate_left.health -= 1]` `→ more`
-   ↳ > **Owin Dara:** "The district offices can confirm who receives the payments as they go out."
+   ↳ > **Owin Dara:** "I'll have the district offices check the names against the existing list. As each payment goes out, the office can tell people how much was sent and where to ask if it hasn't come."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.public_health || flag.mandate.transfers)]` `→ END`
-   ↳ > **Owin Dara:** "I’ll leave the existing work on its schedule."
+   ↳ Dara leaves the pencilled mornings on his copy of the rota.
+   ↳ > **Owin Dara:** "I'll tell the clinic to keep the hours it can staff now. The payment desks can keep their existing lists. They'll need to tell the families they've interviewed that there is no new payment date to give them."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.public_health || flag.mandate.transfers]` `→ END`
-   ↳ > **Owin Dara:** "I’ll start there."
+   ↳ `[if: flag.mandate.public_health]` > **Owin Dara:** "I'll confirm the extra mornings. The payment office can give families their existing dates and keep the new applications on file."
+   ↳ `[if: flag.mandate.transfers]` > **Owin Dara:** "I'll send the instruction to the payment office. I'll tell the clinic desk to keep booking the sessions it already has on the rota."
 
 ## more
 
@@ -67,6 +72,6 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
 
-> **Owin Dara:** "The total you signed covers the other one as well."
+> **Owin Dara:** "There is room in Health to keep the other programme running as well. It still takes a separate 5.0 to start. I have both lists here if you want to decide now."
 
 → instructions

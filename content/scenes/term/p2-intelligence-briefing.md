@@ -11,21 +11,25 @@ required: true
 background: intelligence-office
 ---
 
-⚙️ Before the first budget simulation. Always available with the ministry briefings, including when Kesht has no case to discuss. This meeting records attendance only. Lara chooses the actual mandate after the Senate vote, debt decision and signature of her department totals.
-
 ## opening
 
-Kesht sets two files on the desk. Both fit under one hand. Livia has brought the current staffing list, with the vacancies clipped to the back.
+Kesht sets two thin files on the desk. Livia has brought the service's staffing list, with the vacancies clipped to the back.
 
-> **Darian Kesht:** “At the present level we can give one of these teams enough people to finish its work. I wanted you to know what each one would be able to do before you see the money.”
+> **Livia Harvan:** "Before you look at the budget, Darian wanted you to see what the service can staff."
 
-> **Livia Harvan:** “If we add staff, you can give one team more reach or keep two smaller teams working. They'll need to know which work comes first.”
+> **Darian Kesht:** "At the present total I can give one of these teams enough staff to do the work I've set out. With more people I can give one team a wider remit or keep two teams working. Either way, I'll need to know which work comes first."
 
-`[flag: met.independent_intelligence = true]` Kesht introduces Nuno Sá, the analyst who wrote the summaries. Sá retrieves a loose sheet from under the staffing list. “That belongs with both files, Minister. There's only the one copy.”
+`[flag: met.independent_intelligence = true]` Kesht introduces Nuno Sá, the analyst who wrote the summaries. Sá pulls a loose sheet from under the staffing list and lays it between the two files.
 
-> **Nuno Sá:** “Each file has one page on top, Madam President. The left column is what that team can do with the staff it has. The right column is what it cannot.”
+> **Nuno Sá:** "There's one copy of this sheet for both files, Minister. It shows which posts the teams have in common."
 
-The last name on both team lists is the same translator. Kesht asks which team she works for. “Whichever gets to her office first,” Sá says. Livia circles the name on her staffing list.
+Kesht runs his finger down the list. The last name on both teams is the same translator, listed as full time on each.
+
+> **Darian Kesht:** "Which team does she actually work for?"
+
+> **Nuno Sá:** "Whichever gets to her office first."
+
+Livia circles the name on her copy.
 
 → briefing
 
@@ -38,17 +42,17 @@ The last name on both team lists is the same translator. Kesht asks which team s
 
 ## foreign
 
-Kesht opens the file nearest him. The page lists offices, with a time beside each one.
+Kesht opens the file nearest him and shows you the page Sá put on top.
 
-> **Darian Kesht:** “They can compare what different offices see before an outside operation gets very far. Sometimes we'll have enough to tell a partner where the pressure came from. Sometimes we'll only be able to warn the office it reached.”
+> **Darian Kesht:** "When a ministry receives a report of pressure from abroad, the foreign team can check it against what other offices know. If the team can establish where it came from, we can advise the ministry how to respond. Sometimes all we'll have is enough to tell them to be careful."
 
 → briefing
 
 ## domestic
 
-> **Darian Kesht:** “They can examine activity here, including people with a reason to know where you'll be. You can set limits on which records they can obtain and who sees what they find.”
+> **Darian Kesht:** "The domestic team would look at threats here, including threats to the people who work at the palace. Before it starts, I'd ask you to decide what it can examine and which offices it can report to."
 
-> **Livia Harvan:** “If the question is whether someone committed an offence, Salgado will still need something her office can use.”
+> **Livia Harvan:** "If there's a suspected offence, Justice still has to decide whether it can bring a case. Its work would be separate from the team's report."
 
 Kesht closes the file and leaves it on the desk.
 
@@ -56,14 +60,12 @@ Kesht closes the file and leaves it on the desk.
 
 ## reduction
 
-> **Darian Kesht:** “We'd protect the standing work we have to do. The regional offices would wait longer for someone who can assess a lead. I'll tell them which calls we can still take.”
+> **Darian Kesht:** "I'd cover the work we are already required to do first. The regional offices would wait longer for an analyst to read what they send us. I'd have to tell them which requests we could still take."
 
 → briefing
 
 ## close
 
-Livia keeps the staffing list. Kesht takes the two files with him.
-
-At the door, Sá asks Livia for the translator's name again. She shows him the circle on her list. He copies it onto both files.
+Livia keeps the staffing list for the budget meeting. At the door, Sá asks to see which entry she circled. She shows him the translator's name, and he makes the correction on both summaries. Kesht leaves the files on the table and waits while they go.
 
 → END

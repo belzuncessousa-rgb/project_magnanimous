@@ -999,7 +999,11 @@ You move the requests to the front, with the reply envelopes tucked behind them.
 
 The adviser sets the travel confirmation beside the private statement. Passage and the deposit on the small rental come to five thousand. Passage and the deposit on the longer lease near the waterfront come to twelve thousand.
 
-`[if: flag.personal_sale_received]` The buyer's payment appears on the statement as a cleared receipt.
+`[if: flag.personal_sale_received]` The buyer's payment appears on the statement as a cleared receipt. The transfer from your neighbour in Ibicuí is for eight thousand.
+
+`[if: flag.personal_declaration == 'filed' && !flag.personal_sale_authorized]` Inside the statement is the photograph you kept when you turned down the offer for the flat. A bus is just coming round the corner below the kitchen window.
+
+`[if: flag.personal_declaration == 'review' && !flag.personal_sale_received]` The statement is folded inside the envelope the registrar used for your private page. The flat in Ibicuí is still yours.
 
 1. **"Book passage and take the small rental."** `[show if: flag.personal_balance >= 5]` `[flag: personal_balance -= 5]` `[flag: epilogue_personal = abroad_rental]` `→ abroad`
 2. **"Book passage and take the longer lease."** `[show if: flag.personal_balance >= 12]` `[flag: personal_balance -= 12]` `[flag: epilogue_personal = abroad_lease]` `→ abroad`

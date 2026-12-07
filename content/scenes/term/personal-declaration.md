@@ -12,22 +12,24 @@ background: president-office
 
 ## opening
 
-The financial officer has left the government forms in one folder and put your name on the other.
+The government forms are stacked at the end of the desk. The financial officer who prepares declarations for the registrar sets a separate folder in front of you. Your name is on the cover. Inside are the public summary and a page from your bank.
 
-> **Financial officer:** "This is your own declaration. The rules say which pages go in the public register and which the registrar keeps. The statement shows six thousand in your personal account, including your first salary payment."
+> **Financial officer:** "There are six thousand in your personal account, including your first salary payment. The public register gets the summary of your holdings. The registrar keeps the bank statement and account details on the private page."
 
 1. **"File the declaration and authorize the public copy."** `[flag: personal_declaration = filed]` `→ holdings`
-   ↳ The officer clips the receipt to your copy.
+   ↳ You sign the authorization for the summary. The officer files it for the public register and clips the receipt to your copy. The bank statement goes in the registrar's envelope.
 2. **"Ask the registrar to review the private page first."** `[flag: personal_declaration = review]` `→ END`
-   ↳ The officer takes that page out of the public folder.
+   ↳ The officer puts the bank page in an envelope for the registrar to review. She leaves the summary with you for signature after it comes back.
 
 ## holdings
 
 ⚙️ The one private asset (D1 of review round 2: Lara never had a firm, so the partnership buyback is gone). Her flat in Ibicuí, empty since she moved into the Residence; a neighbour has offered for it. The amount and the flags (`personal_sale_authorized`, then `personal_sale_received` from the engine) are unchanged: this is the clean money of the exile ending. The flat itself is a minimal invention for the author to confirm.
 
-> **Financial officer:** "There is an offer of eight thousand for your flat in Ibicuí, which has stood empty since you moved into the Residence. The registrar cleared the sale and will record the proceeds only when they arrive. You can keep the flat instead."
+The officer unfolds a letter from a neighbour who has offered to buy your flat in Ibicuí. A photograph from the valuation shows the view from the kitchen. You recognise the corner where the buses turn towards the port. The flat has been empty since you moved into the Residence.
+
+> **Financial officer:** "The neighbour has offered eight thousand. The registrar has cleared the sale. If you accept, the buyer has arranged the transfer for the next statement. Until the payment arrives, the balance stays at six thousand. If you keep the flat, it remains on the declaration as it is."
 
 1. **"Accept the sale and report the proceeds when paid."** `[flag: personal_sale_authorized = true]` `→ END`
-   ↳ The officer sends the signed acceptance. The buyer has confirmed the payment for the next statement.
+   ↳ You sign the acceptance. The officer puts the buyer's letter with the declaration and marks the payment as pending. The registrar will record the eight thousand when the transfer clears.
 2. **"Keep the flat."** `→ END`
-   ↳ The officer files the existing holding with the declaration.
+   ↳ The officer returns the offer to its envelope. She leaves the flat on the declaration and hands you the photograph.

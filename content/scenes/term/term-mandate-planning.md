@@ -15,11 +15,13 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Tobias Marne:** "Here are the two piles on my desk. In one, the towns have sent drawings for small works they can start themselves. In the other, I've got engineers waiting to prepare the first site that gets a federal contract."
+Marne sets two folders on the desk beside the signed totals. A culvert drawing sticks out of the thinner one. He slides it back inside before he opens the other.
+
+> **Tobias Marne:** "The towns have sent prices and drawings for repairs they could manage locally. The other folder is staff for the Great Project. I'd put engineers on the surveys and inspections early, so those are ready when the contract office needs them."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Tobias Marne:** "I need 5.0 to put either team together. Their wages after that are in my estimate."
+> **Tobias Marne:** "It costs 5.0 from the Treasury to set up each team. The running costs are in the department total you signed."
 
 → instructions
 
@@ -30,13 +32,15 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 ⚙️ Pace lever (Claude, skeleton; budget dossier 7b-8). This programme replaces the inert "Staff the Great Project office": an awarded Great Project opens one turn sooner while it runs. It no longer comes with an expanded Planning total. Must convey: faster works, and that the award itself is still a separate decision. Tone: Marne, practical.
 
 1. **"Put the Great Project works on a faster schedule"** `[show if: !flag.initiative.great_project_works && !flag.mandate.great_project_works]` `[flag: mandate.great_project_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
-   ↳ > **Tobias Marne:** "The works office will keep the site a turn ahead. The award still needs its own authority."
+   ↳ > **Tobias Marne:** "I'll have the works office get the surveys and inspections ready sooner. Once there's a signed work order, that preparation can bring the opening date forward."
 2. **"Back the municipal works programme"** `[show if: !flag.initiative.municipal_works && !flag.mandate.municipal_works]` `[flag: mandate.municipal_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
-   ↳ > **Tobias Marne:** "I’ll begin with the municipalities that have supplied a costed request."
+   ↳ Marne pulls the culvert drawing back out of the folder.
+   ↳ > **Tobias Marne:** "I'll start with the towns that sent figures. We'll check what their crews can take on before we approve the requests."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.great_project_works || flag.mandate.municipal_works)]` `→ END`
-   ↳ > **Tobias Marne:** "I’ll leave the existing work on its schedule."
+   ↳ > **Tobias Marne:** "I'll tell the towns their requests are still with Planning. The engineers can keep the survey dates they already have."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.great_project_works || flag.mandate.municipal_works]` `→ END`
-   ↳ > **Tobias Marne:** "I’ll start with that order."
+   ↳ `[if: flag.mandate.great_project_works]` > **Tobias Marne:** "I'll call the engineers in first and keep the towns' requests here for the next review."
+   ↳ `[if: flag.mandate.municipal_works]` > **Tobias Marne:** "I'll write to the towns first. The federal survey team can stay on its present schedule."
 
 ## more
 
@@ -48,6 +52,6 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
 
-> **Tobias Marne:** "The total you signed covers a second instruction."
+> **Tobias Marne:** "The department can run the other team as well on the total you signed. We can settle that while I've got both folders here."
 
 → instructions

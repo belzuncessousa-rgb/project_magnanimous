@@ -16,27 +16,49 @@ turn: 3
 
 ## opening
 
-> `[if: flag.budget_outcome == 'reduced']` **Alexander Fontes:** "We have less room than the inherited schedule. The payments already due go on the first page."
+Fontes brings a green case to your office. He sets it at the edge of the desk and opens a separate folder. The first page is the debt schedule, with the next instalment marked in red.
 
-> `[if: flag.budget_outcome == 'flat']` **Alexander Fontes:** "There’s no additional room. Anything new needs an amount we can move from another line."
+> `[if: flag.budget_deferred && !flag.budget_vote_returned]` **Alexander Fontes:** "The Senate still has to vote on the new ceiling. The existing debt payments are due in the meantime. I have the ministry totals under standing authority in the green case."
 
-> `[if: flag.budget_outcome == 'growth']` **Alexander Fontes:** "There’s room for some of the requests. The ministries need to know which ones can wait."
+> `[if: flag.budget_outcome == 'reduced' && (!flag.budget_deferred || flag.budget_vote_returned)]` **Alexander Fontes:** "The Senate left us less room than the inherited budget. I've set aside the payments already due before pricing the ministry requests."
 
-> `[if: flag.budget_outcome == 'large']` **Alexander Fontes:** "They gave us more room than the first estimate. I still need to put the obligations in date order."
+> `[if: flag.budget_outcome == 'flat' && (!flag.budget_deferred || flag.budget_vote_returned)]` **Alexander Fontes:** "The ceiling is unchanged. The payments are still due, so anything new needs a saving on another line."
 
-Fontes sets the green case aside. On the debt schedule he has marked the next payment in red. There is a separate space for anything you decide to pay off early.
+> `[if: flag.budget_outcome == 'growth' && (!flag.budget_deferred || flag.budget_vote_returned)]` **Alexander Fontes:** "The new ceiling leaves room for some of the requests after we set aside the payments. The ministries will need to know which ones can go ahead."
+
+> `[if: flag.budget_outcome == 'large' && (!flag.budget_deferred || flag.budget_vote_returned)]` **Alexander Fontes:** "The Senate gave us more room than the first estimate. We have a choice about how much of it to spend and how much to use to reduce the balance."
+
+Fontes turns to a clean schedule with a blank column for payments against principal.
 
 > `[if: flag.no_more_fund]` **Alexander Fontes:** "You asked me in January to leave further borrowing out. The dates here assume we do."
 
-> `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed && flag.fund_terms_eased]` **Alexander Fontes:** "The board agreed to the longer schedule Royce recommended. Half the original offer and no new conditions. You can still leave the money with them."
+> `[if: !flag.no_more_fund && fiscal.lenders_closed]` **Alexander Fontes:** "Lenders have closed their books to us for now. The interest already takes too much of our receipts for them to add to the balance."
 
-> `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed && !flag.fund_terms_eased]` **Alexander Fontes:** "Before you choose a sum, read what comes with it. The Fund wants a ceiling on new spending and a list of state companies for sale at the mid-term review."
+> `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed && flag.fund_terms_eased]` **Alexander Fontes:** "The board agreed to the longer schedule Royce recommended, with no new conditions. It cut the offer's ceiling to half the usual amount."
 
-> **Alexander Fontes:** "I'll leave the allocations in the green case on your desk for you to sign. The ministers will come for their instructions afterward."
+> `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed && !flag.fund_terms_eased]` **Alexander Fontes:** "The board has made its usual offer. If we draw, the standard conditions are a ceiling on new spending and a list of state companies for possible sale at the mid-term review."
 
-1. **"Keep the existing schedule."** `[flag: debt_policy = 3]`
-   ↳ > **Alexander Fontes:** "I’ll leave the dates as they are."
-2. **"Direct some of the balance to principal."** `[flag: debt_policy = 1]` `[open: debt]`
-3. **"Draw on the Fund offer."** `[show if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed]` `[flag: debt_policy = 2]` `[open: debt]` `[if: !flag.fund_terms_eased]` `[flag: fund_conditions = true]`
-   ↳ `[if: flag.fund_terms_eased]` > **Alexander Fontes:** "I'll attach the longer schedule to your copy and send the signed amount to Royce."
-   ↳ `[if: !flag.fund_terms_eased]` > **Alexander Fontes:** "I'll enter the draw under the standard conditions. I'll need the sale list when we meet for the mid-term review."
+> `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed]` **Alexander Fontes:** "There's a separate limit on what lenders will advance against our receipts. The amount you can draw is the lower of that limit and the Fund's offer. A draw adds cash now and interest to later budgets."
+
+> **Alexander Fontes:** "We can keep paying on the existing dates or set aside a regular amount to bring down the principal. Once you've made the debt decision, the department totals are a separate signature in the green case."
+
+1. **"Keep the existing schedule."** `[flag: debt_policy = 3]` `→ END`
+   ↳ > **Alexander Fontes:** "I'll keep the dates and leave the extra principal column blank."
+2. **"Direct some of the balance to principal."** `[flag: debt_policy = 1]` `[open: debt]` `→ END`
+3. **"Draw on the Fund offer."** `[show if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed]` `[flag: debt_policy = 2]` `[open: debt]` `→ draw`
+
+## draw
+
+`[if: !(flag.debt_borrowed_amount > 0)]` `[flag: debt_borrowed = false]` `[flag: debt_policy = 3]` `→ no-draw`
+
+> `[if: flag.fund_terms_eased]` **Alexander Fontes:** "I'll send Royce a copy of the amount we drew. The longer schedule is attached to your copy."
+
+> `[if: !flag.fund_terms_eased]` `[flag: fund_conditions = true]` **Alexander Fontes:** "I'll enter the draw under the standard conditions. I'll bring you the list of possible sales at the mid-term review."
+
+→ END
+
+## no-draw
+
+> **Alexander Fontes:** "I'll let Royce know we're leaving the offer undrawn. Our payment dates stay as they are."
+
+→ END

@@ -79,6 +79,18 @@ describe('Voluntary departure at the epilogue', () => {
     if (!canTravel) expect(heardIn(steps)).toMatch(/falls short of the passage/i);
   });
 
+  it.each([
+    [{ personal_declaration: 'filed', personal_sale_received: true, personal_balance: 14 }, /transfer from your neighbour/i],
+    [{ personal_declaration: 'filed' }, /photograph you kept/i],
+    [{ personal_declaration: 'review' }, /registrar used for your private page/i],
+  ] as const)('the departure statement recalls the choice about the flat (%s)', (flags, detail) => {
+    const { steps } = trace('The flat in Ibicui', {
+      setup: epilogue(flags),
+      picks: { 'term-epilogue': [/outstanding requests/i, /moving abroad/i, /small rental/i] },
+    });
+    expect(heardIn(steps)).toMatch(detail);
+  });
+
   it('salary only: the small rental is affordable, the lease is not', () => {
     const { game, steps } = trace('D3 balance 6 → small rental', {
       setup: epilogue({}),

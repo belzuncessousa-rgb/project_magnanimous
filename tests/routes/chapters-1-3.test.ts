@@ -400,6 +400,19 @@ describe('2.1 and 2.3 The Fund', () => {
     debt: { policy: 2, amount: 400 }, hear: /standard conditions|longer schedule/i,
   }, 2.3);
 
+  it('accepts a zero draw without committing to Fund conditions or blocking a later project', () => {
+    const run = at({
+      picks: { 'term-debt': [/draw on the fund offer/i] },
+      debt: { policy: 2, amount: 0 }, hear: /offer undrawn/i,
+    }, 2.3);
+    expect(heardIn(run, 'term-debt')).toMatch(/offer undrawn/i);
+    expect(flagsOf(run.game).fund_conditions).toBeUndefined();
+    expect(flagsOf(run.game).debt_borrowed).toBe(false);
+    expect(flagsOf(run.game).debt_policy).toBe(3);
+    expect(run.game.state.printedNews).toContain('c2t1-ledger-debt-hold');
+    expect(run.game.state.printedNews).not.toContain('c2t1-clarion-fund');
+  });
+
   it('a loan carries the conditions of the Fund unless easier terms were asked, and then it is half the size', () => {
     const plain = fund(/credible plan/i);
     const eased = fund(/we need easier terms/i);

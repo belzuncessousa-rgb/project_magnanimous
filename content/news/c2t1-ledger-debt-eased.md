@@ -9,4 +9,4 @@ priority: 1
 
 # Fund Board Agrees to Longer Schedule
 
-Treasury has drawn on the revised agreement. The Fund offered half the original amount and allowed longer for repayment. Its board attached no new conditions. The Ledger has asked Treasury to publish the dates on which the payments fall due.
+Treasury has drawn on a longer repayment schedule approved by the Fund. The board halved the usual offer ceiling and attached no new conditions. It still applies its lending limit to the amount Treasury can draw. The Ledger has asked Treasury to publish the repayment dates.

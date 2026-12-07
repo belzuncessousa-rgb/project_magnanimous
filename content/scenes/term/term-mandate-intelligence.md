@@ -15,26 +15,24 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## opening
 
-> **Darian Kesht:** "If a ministry brings me a report about a foreign service, I need someone who can check the source. The domestic desk handles a different question. Before it takes a case, the staff need to know what they have authority to examine."
+Kesht brings back the two staffing sheets Sá checked at the briefing. He lays them beside the signed allocation and points to the vacancies each team can fill.
 
-⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
+> **Darian Kesht:** "The foreign team can check reports the ministries send us about foreign services. The domestic team would take cases here. Its staff need written instructions on what they're allowed to examine and who can read their reports."
 
-> **Darian Kesht:** "Each desk costs 5.0 to open. Its staff are in the total you've already signed."
+> **Darian Kesht:** "It costs the Treasury 5.0 once to open each desk. Its continuing staff costs are in the total you've signed."
 
 → instructions
 
 ## instructions
 
-⚙️ One sitting with the minister. Each programme chosen uses one place the signed department total pays for (`mandate_left.intelligence`, set by the engine: a reduced or inherited total pays for none, except one at Intelligence; an increased total for one; an expanded total for all). The scene comes back here while a place is left. Tone: a minister taking instructions, practical.
-
 1. **"Staff the foreign shielding unit"** `[show if: !flag.initiative.foreign_shielding && !flag.mandate.foreign_shielding]` `[flag: mandate.foreign_shielding = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
-   ↳ > **Darian Kesht:** "I’ll begin with what our own offices can corroborate."
+   ↳ > **Darian Kesht:** "I'll tell the ministries who will answer when they send something in. I can give them one name for the return call."
 2. **"Staff the domestic monitoring unit"** `[show if: !flag.initiative.domestic_monitoring && !flag.mandate.domestic_monitoring]` `[flag: mandate.domestic_monitoring = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
-   ↳ > **Darian Kesht:** "I’ll give the team the limits of what it can ask for."
+   ↳ > **Darian Kesht:** "I'll send you the written remit. The team will have the same copy, so there is a record of what it was asked to do."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring)]` `→ END`
-   ↳ > **Darian Kesht:** "I’ll leave the existing work on its schedule."
+   ↳ > **Darian Kesht:** "I'll tell the regional offices to keep sending their requests where they do now. The analyst vacancies stay on the list."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring]` `→ END`
-   ↳ > **Darian Kesht:** "I’ll open the file you named."
+   ↳ Kesht takes the staffing sheet for the desk you've named. He puts the other one back in the folder.
 
 ## more
 
@@ -44,8 +42,6 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 ## again
 
-⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
-
-> **Darian Kesht:** "The total you signed leaves room for the other file."
+> **Darian Kesht:** "The staffing total covers a second desk. If you'd like me to open it, I can take its instructions now."
 
 → instructions
