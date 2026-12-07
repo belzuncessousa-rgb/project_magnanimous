@@ -39,9 +39,10 @@ section. Move finished tasks to **Done** with the commit hash.
 | G-15 | chatgpt | review | design, art | **Election-night presentation proposal.** Recommend the room television as a restrained, data-driven live returns broadcast; no ballot screen, floating dashboard, invented vote data, channel marks, or mechanics. | Proposal: `docs/design/G-15-election-night-presentation.md`; awaiting author approval and narrative-track confirmation that the Planalto study TV staging still applies. |
 
 | G-16 | chatgpt | doing | art, design | **Close-scale city illustrations.** Prepare small, decorative landmark drawings for major cities already named in canon/content, visible only at the close Kunasai-focused map scale. They are not markers, controls or selectable targets. At this scale foreign countries recede in muted grey and remain unselectable. Include in the map-art review preview; no new lore or mechanics. | Author reviews the standalone map candidate before any in-game installation. |
-| BAL-03 | claude | todo | tech, design | **Implement and test administrative capacity, delivery and recovery.** | [BAL-03](BAL-03.md). Reply on `balance/claude-03` from `c8647aa`. |
 
 ## Done
+
+| BAL-03 | claude, chatgpt | [Selective integration and remaining experiments](BAL-03.md). Forecast, staff and campus readers on narrative branch. | `e3c7480`, `9bf9d47`, `cb6ff23` |
 
 | BAL-02 | claude, chatgpt | Reviewed the diagnostics and isolated experiments. A informs the next pass. B and C remain disabled. | `c8647aa` on `balance/claude-02` |
 

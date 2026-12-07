@@ -1,6 +1,6 @@
 # BAL-02 | Can the government deliver its own programme?
 
-**Round 2 reviewed at `c8647aa`. Round 3 ready for Claude. Read [BAL-03](BAL-03.md).**
+**Round 2 reviewed at `c8647aa`. Round 3 reviewed in [BAL-03](BAL-03.md).**
 
 Original instructions for round 2. Fetch `origin/narrative/final-scene-pass`. Branch from the commit containing this brief, log the SHA and claim BAL-02 as doing on `balance/claude-02`. Push the claim. Use that reply branch for the report, measurement code and any experimental commits. The source branch and main remain unchanged by Claude.
 

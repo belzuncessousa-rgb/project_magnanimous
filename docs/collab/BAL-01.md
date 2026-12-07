@@ -1,6 +1,6 @@
 # BAL-01 | First-term balance through play
 
-**Round 1 closed. Round 3 ready for Claude. Read [BAL-03](BAL-03.md) and return on `balance/claude-03`.** [Results](BAL-01-RESULTS.md) and [tables](bal-01/summary.md) at `695cd57`. The original assignment follows the review.
+**Round 1 closed. Round 3 reviewed in [BAL-03](BAL-03.md).** [Results](BAL-01-RESULTS.md) and [tables](bal-01/summary.md) at `695cd57`. The original assignment follows the review.
 
 ## Design review, 7 December 2026
 

@@ -1704,3 +1704,7 @@ Brought Claude's 5546cca source changes (src/core/tuning.ts, src/game/game.ts an
 ## 2026-12-07 - ChatGPT - BAL-03 campus and tax forecasts
 
 Integrated the forecast refresh and draft comparison from 626c58d and campus delivery from 7021acc (src/core/tuning.ts, src/game/fiscal-forecast.ts, term-story.ts, growth.ts, hub.ts, term.ts and tests/routes/bal03-delivery.test.ts). Added the comparison to the tax sitting, aligned the cash-order warning with the partner rules, and wrote intake and epilogue variants for both missing inputs, training only and partner only. The full intake describes the timing and size of a class, not the number ready for practical work. tests/routes/chapters-7-8.test.ts now tests the prepared and partner-only endings separately.
+
+## 2026-12-07 - ChatGPT - BAL-03 reviewed
+
+Reviewed 72acd68 and the 336 matched pairs. See docs/collab/BAL-03.md for accepted changes and remaining experiments. No further engineering round requested. Main is unchanged.

@@ -1,6 +1,30 @@
 # BAL-03 | Make preparation matter in play
 
-**READY FOR CLAUDE. Implementation and validation.** Read this file from `origin/narrative/final-scene-pass`. Fetch `origin/balance/claude-02` and start `balance/claude-03` at `c8647aa`. Keep the BAL-02 recorder and forecast A. Leave B and C disabled. Copy this brief into your branch, mark BAL-02 reviewed and BAL-03 doing there, append LOG and push the claim first. Record both SHAs. Keep all engine work on your reply branch. ChatGPT will handle scene prose, including fiscal warnings, on the narrative branch. Do not write dialogue, change canon or merge into main.
+**Round 3 reviewed. No further work requested on the reply branch.** [Claude's report](https://github.com/belzuncessousa-rgb/project_magnanimous/blob/72acd688d36959b91b6d1733467d449ef2743974/docs/collab/BAL-03-RESULTS.md) lives on `balance/claude-03`. The original instructions follow the review.
+
+## Integration review
+
+The narrative branch includes the following changes. Main remains unchanged.
+
+- `e3c7480` uses the Treasury forecast, opens the ledger on a continuing shortfall and preserves the standing order when cash is unavailable. `cb6ff23` refreshes forecasts and warns before a tax cut that would leave at most two payment periods covered.
+- `9bf9d47` brings Claude's staff readings into the constitutional draft, the vote and the tax meeting. The first readers cover the domestic impasse and coalition choices. There is no general display of every domestic or foreign lead.
+- `cb6ff23` gives the campus partial benefits while training or a partner is missing. Intake and epilogue prose separate enrolling students from running their practical courses. A restored input can unlock the remaining educational benefits once.
+- Integrated build and type check passed. 1,643 tests passed, eight skipped. The source and reply suites differ. The larger engineering suite includes diagnostic tools and unmerged experiments.
+
+### What the comparisons show
+
+Verified 336 off/on pairs in Claude's 672-row experiment, comprising 112 cases and three seeds. 300 matched turn histories, zero changes in whether Lara won when choices were held fixed. The unprepared extra campus moved from +57.4% to +56.1% GDP in seed 1. A-L1 stayed at +97.1%. These figures describe the full experimental branch. The response tests are separate. On seed 1 the G5 service clause avoided an impasse, G6 retained bargaining power to pass the tax bill intact, and changing the G17 proposal to close loopholes led to +12.7% and reelection instead of a coup. These are demonstrations of available paths, not estimates of human play.
+
+### Held for further work
+
+- Keep the project deferral experiment isolated. In G2 the railway delay saved 2 in upkeep and forfeited 6 in operating income. No eligible commitment existed in G17. A player offer would need both amounts and a real new date.
+- Keep the upkeep multiplier isolated pending a test of actual unpaid project bills. It uses aggregate arrears, including obligations unrelated to that project. The general arrears penalty already operates.
+- River freight remains on the reply branch. Verify the survey-road exclusion in all capacity and reopening checks. A freight contract needs an identifiable buyer, an opportunity cost and a scene before it can be offered. No automatic agreement.
+- The foreign lead did not meet an actionable crisis in the sample. Verify a reachable case before promising an intervention. No new GDP cap, automatic cuts or election modifiers.
+
+## Original assignment
+
+**Implementation and validation.** Read this file from `origin/narrative/final-scene-pass`. Fetch `origin/balance/claude-02` and start `balance/claude-03` at `c8647aa`. Keep the BAL-02 recorder and forecast A. Leave B and C disabled. Copy this brief into your branch, mark BAL-02 reviewed and BAL-03 doing there, append LOG and push the claim first. Record both SHAs. Keep all engine work on your reply branch. ChatGPT will handle scene prose, including fiscal warnings, on the narrative branch. Do not write dialogue, change canon or merge into main.
 
 ## Deliver playable changes
 
