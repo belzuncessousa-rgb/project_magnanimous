@@ -447,6 +447,15 @@ export const TUNING = {
     interstateRelevance: { ECON: 0.33, WELF: 0, IDEN: 1, FORCE: 0.67, STRUCT: 0.67, RELIG: 0.33 },
   },
 
+  /** BAL-03: staff time to intervene (src/game/staff.ts). Data for the scenes and the player; no outcome of its own. */
+  staff: {
+    enabled: true,
+    /** the coalition office reads votes dated this turn and this many turns ahead */
+    coalitionLookahead: 1,
+    /** a live meter gives Intelligence a lead at this share of its first public warning level */
+    leadShare: 0.5,
+  },
+
   crisis: {
     /** fraction of threshold at which signal pop-ups/news are queued (unless a crisis defines its own) */
     signalFraction: 0.6,

@@ -14,6 +14,7 @@ import { electionRead } from './election';
 import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue } from './term-story';
 import { withActingMinisters } from './acting';
 import { cabinetAfterChoice, closeCabinetList } from './cabinet';
+import { staffTurn } from './staff';
 import type { Scene } from '../scene/types';
 
 export interface Edition {
@@ -234,6 +235,8 @@ export class Game {
     if (this.fullTerm) {
       advanceTermRecords(this.state);
       prepareStoryTurn(this.state);
+      // what the Chief of Staff's office and Intelligence can see before the rest of the government (staff.ts, BAL-03)
+      staffTurn(this.state, this.content);
     }
     if (td) this.state.dateLabel = td.date;
     else if (!this.state.dateLabel) this.state.dateLabel = `Chapter ${this.state.chapter} · Turn ${this.state.turn}`;
