@@ -8,7 +8,7 @@ import { governments } from './election-governments';
 import { submissionParts } from '../../src/game/election';
 import { graft, scandal } from '../../src/game/integrity';
 import { projectForm } from '../../src/core/control';
-import type { ShapeRoutes } from './bal01-routes';
+import { families, stressCases, type ShapeRoutes } from './bal01-routes';
 
 const gov = (name: string) => governments().find(g => g.name.startsWith(name + ' '))!.route;
 /** the listed scenes take these preferences instead of the base's; budgets and deals merge one level down */
@@ -230,6 +230,19 @@ export function experiments(shape: ShapeRoutes): Experiment[] {
       'no Fund draw': { ...vary(g17, { 'term-debt': [/keep the existing schedule/i] }), debt: undefined },
       'neither': { ...vary(g17, { 'p3-tax-reform': [/here's what we'll propose/i, /no reform this year/i], 'term-debt': [/keep the existing schedule/i] }), debt: undefined },
     }, seeds: [1] });
+  // -- the cases the brief names, with what each gives and takes by state (no 2x2: the distribution behind the labels)
+  const fam = families(shape), stress = stressCases(shape);
+  const g12r = gov('G12');
+  out.push({ id: 'named', goal: 'Cases named in the brief', question: 'Who gains and who pays in A-L1, its neighbours, G7b, G12/T2, S0 and G14?',
+    arms: {
+      'A-L1 (market, pays down at 7.1)': fam.A!.levels.L1!,
+      'A-L1, services kept free': vary(fam.A!.levels.L1!, { 'term-mandate-health': [/keep it free/i, /staff additional clinics/i], 'term-mandate-education': [/keep it free/i, /expand basic education/i] }),
+      'A-L1, middle taxes (loopholes, not lower and simpler)': vary(fam.A!.levels.L1!, { 'p3-tax-reform': [/here's what we'll propose/i, /close the loopholes/i] }),
+      'middle line': middle,
+      G7b: gov('G7b'), G12: g12r, T2: vary(g12r, { 'term-export-dispatch': [/accept one shared departure/i] }),
+      S0: Object.values(stress)[0]!, G14: gov('G14'),
+    }, seeds: [1] });
+
   // the Fund's one-instalment deferral (fiscal-payment-date 6.1, fiscal-bank-reply 6.2): does the promised move happen?
   out.push({ id: 'deferral', goal: 'Keep financing viable', question: 'Is the signed one-instalment deferral carried out, and what does it change?',
     arms: {

@@ -40,6 +40,8 @@ export interface TurnRecord {
   warningsPublished: string[];
   /** crisis meters at or above half of their threshold, as a fraction of it */
   hotMeters: Record<string, number>;
+  /** BAL-02 experiment A: the shortfall forecast written for the next turn (turns of cash left; 99 none) and the net */
+  shortfallIn?: number; netTurn?: number;
 }
 
 export interface RunRecord {
@@ -189,6 +191,7 @@ export function record(id: string, family: string, level: string, goal: string, 
         arrears: r1(Number(a.flags.arrears ?? 0)), arrearsRatio: r2(arrearsRatio(a)), meter: r1(debtBurden(a) * 100), meterExcess: r1(debtExcess(a)), rate: r2(interestRate(a) * 100),
         income: r1(stateIncome(a)), graft: r2(graft(a)), scandal: r2(scandal(a)),
         crisesFired: result.firedCrises, warningsPublished: published, hotMeters: hot,
+        ...(typeof a.flags.fiscal_shortfall_in === 'number' ? { shortfallIn: a.flags.fiscal_shortfall_in, netTurn: Number(a.flags.fiscal_net_turn) } : {}),
       });
       return result;
     };

@@ -72,6 +72,7 @@ const KEYS: Record<string, string[]> = {
   administration: ['GDP %', 'living', 'approval', 'order', 'cash'],
   financing: ['GDP %', 'living', 'approval', 'order', 'overdue', 'debt'],
   'financing-prevention': ['GDP %', 'living', 'approval', 'order', 'overdue', 'debt'],
+  named: ['GDP %', 'living', 'tapira.col', 'ibicui.col', 'tekoku.col', 'ibira.col', 'mognagna.col', 'mognagna.health', 'mognagna.household', 'submission F', 'submission Z'],
   deferral: ['GDP %', 'living', 'approval', 'cash', 'overdue', 'debt'],
 };
 
