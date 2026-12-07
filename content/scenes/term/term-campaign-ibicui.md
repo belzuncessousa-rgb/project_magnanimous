@@ -38,11 +38,13 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 
 > `[if: flag.bp_status == 'stronger' || flag.bp_status == 'accommodated']` **Shopkeeper:** "The same men still come on Fridays."
 
-> `[if: flag.compact_enforced == 'both' || flag.compact_enforced == 'employers_first']` **Port worker:** "The contractor with the two payrolls paid his fine. I brought the slip. It is the first time I have seen one of those."
+> `[if: flag.compact_enforced == 'both' || flag.compact_enforced == 'employers_first']` **Port worker:** "The contractor with the two payrolls paid his fine. I've brought the slip. There are men on my crew still trying to match the hours on their pay to the hours at the gate."
 
 > `[if: flag.compact_enforced == 'waived']` **Port worker:** "The contractor with the two payrolls paid nothing. We read about it in the Voice. We had a signed paper and it made no difference."
 
-> `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` **Port worker:** "The floor went up. My daughter's first payslip is higher than my first ten were."
+> `[if: flag.minimum_wage == 'indexed']` **Port worker:** "My daughter starts on Monday. She asked what she'd be earning by Christmas. I showed her what the notice says about output. She wants to know when they'll post the figure that goes on her slip."
+
+> `[if: flag.minimum_wage == 'raised']` **Port worker:** "The floor went up. My daughter showed me her first payslip. Now when we split the rent she can cover her own half."
 
 ⚙️ Engineered crisis 1 (state-economy specialist, 3 December): the port back in public hands, or given back, as the gate saw it. One line, only when the port authority was under an order (`orders.port`).
 
@@ -50,7 +52,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 
 > `[if: flag.orders.port && flag.orders_status == 'struck']` **Port worker:** "The operator's sign went back up at gate four after the vote. Marco stood and watched them hang it. We had the authority's rota for ninety days."
 
-> `[if: flag.cv_price == 'warned']` **Resident:** "Marco is speaking tonight at the other hall. For the Vanguard's candidate. Half the kitchen went to hear him."
+> `[if: flag.cv_price == 'warned']` **Resident:** "Marco's due at the other hall tonight, speaking for the Vanguard's candidate. Two of us took his shift at the kitchen so he could be there."
 
 ⚙️ The Movement's side on a Capital Party run (Claude, review round 2 T25; author's answer 11: the Popular Movement fields Pelan Avros, or its bench's new leader). Dorival Sena says whom the Confederation backs: the Movement's candidate, unless a port deal was signed (`port_settlement` = strike_deal / compact / indexed / sectoral) and Marco still trusts her (`marco_bond == 'held'`), in which case it prints no name. Marco, where he has not broken with her, says the same thing as a neighbour. They want her to hear it from them and not from a poster. No vote moves here.
 
@@ -70,26 +72,31 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 
 ⚙️ The stop reads the state's record (election rule R8; `record.col.ibicui` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
-> `[if: flag.record.col.ibicui == 'fell']` **Resident:** "Things got harder here in these four years. People kept count."
+> `[if: flag.record.col.ibicui == 'fell']` **Resident:** "I used to pay the tank driver on the day. He lets me pay at the end of the week now. If the shift runs short I have to ask him again."
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.ibicui`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.ibicui`, for the epilogue). The player learns which from the room's reply. No figures.
 
 1. **"Talk about the work people can already use."** `[show if: flag.project.6 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ ibicui]`
-   ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
+   ↳ > **Lara:** "The utility has put the connections on this notice into use. Check the address before you cancel the tank. Leave your name with the chair if your street is still waiting for an order."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: campaign.honest.ibicui = true]` `[if: flag.record.col.ibicui == 'fell']` `[approval +3 @ ibicui]`
    ↳ `[if: !flag.sanitation_first_service]` > **Lara:** "We haven't signed an order for the first street here. Planning owes you that decision. Keep the tank booking."
    ↳ `[if: flag.sanitation_first_service && flag.project.6 != 'operating']` > **Lara:** "We've signed for the first streets. The utility still has to test those connections. Until you get its card with your address on it, keep the tank booking."
    ↳ `[if: flag.sanitation_first_service && flag.project.6 == 'operating']` > **Lara:** "The people holding connection cards can stop paying for the tank. The next streets still need an order from Planning. I haven't signed that one."
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ ibicui]`
-   ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
+   ↳ > **Resident:** "Can we start with the woman who wrote her street on the sheet twice? She has one address for her mother and another for where she lives."
 
 4. **"Tell them who can renew the later bus."** `[show if: flag.marco_route_result == 'later_bus']` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]`
    ↳ > **Lara:** "The district can renew the agreement. I'll give the kitchen the contact who has the signed timetable and the date it expires."
 5. **"Put the streets still waiting on the public handover list."** `[show if: flag.sanitation_first_service && (flag.project.6 == 'operating')]` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: sanitation_remaining_published = true]`
    ↳ > **Lara:** "Planning will publish which streets still need an order and who has their estimates."
 6. **"Ask Marco to speak before you."** `[show if: flag.cv_price == 'signed' && flag.marco_bond != 'broken']` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: marco_on_stage = true]`
-   ↳ > **Marco Prestes:** "She signed what we asked. That is why I am on this platform."
+   ↳ `[if: flag.marco_platform_signed]` > **Marco Prestes:** "I brought the sheet you signed. Here are the wages we asked you to put in it, and here are the titles. Some of the people who asked are in this room. I'd like them to hear your answer."
+   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage == 'indexed']` > **Marco Prestes:** "People at the port want to see when the floor goes up and how the office works it out. I'll leave the microphone with you. The woman in front brought her daughter's slip."
+   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage == 'raised']` > **Marco Prestes:** "Some of the people here have seen the new rate on their slip. They'd like to know where to go when the contractor still pays at the old one."
+   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage != 'indexed' && flag.minimum_wage != 'raised']` > **Marco Prestes:** "I said I'd put the questions to you in front of everyone. There's the wage floor and there's the land. I'll give the microphone back so they can hear your answer."
 7. **"Promise what is coming next."** `[show if: flag.record.col.ibicui == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]`
-   ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
+   ↳ > **Lara:** "If I'm returned, I'll put the streets still waiting for a connection in the first works estimate. The utility can give the committee a copy of the proposed list."
+   ↳ > **Resident:** "Put the house numbers next to the streets. There are people on my lane who still share a tank."
 8. **"Promise what is coming next."** `[show if: flag.record.col.ibicui != 'rose']` `[flag: campaign_count += 1]` `[approval -3 @ ibicui]` `[flag: campaign.boast.ibicui = true]`
-   ↳ > **Resident:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"
+   ↳ > **Lara:** "If I'm returned, I'll put the streets still waiting for a connection in the first works estimate. The utility can give the committee a copy of the proposed list."
+   ↳ > **Resident:** "My husband has to wait in for the tank again on Wednesday. Can you tell him which week it stops?"

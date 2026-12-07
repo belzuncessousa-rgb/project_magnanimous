@@ -13,23 +13,23 @@ turn: 1
 
 ## opening
 
-The governor arrives with a municipal clerk. The clerk asks if she can have the chair nearest the door. She has been told to answer calls from the port office during the meeting.
+The governor arrives with the municipal clerk who keeps the passenger desk's instructions up to date. She asks for the chair nearest the door. The port office may ring while you're meeting.
 
 The governor puts a list between you. At the top are pension payments, passenger traffic and citizenship.
 
-> **Governor:** “These are from the offices that have to open on Monday.”
+> **Governor:** "These are the questions from the offices that have to open on Monday."
 
-> **Lara:** “What are they telling people now?”
+> **Lara:** "What are they telling people now?"
 
-> **Clerk:** “It depends which office they called. The pension office took a woman’s application yesterday. Her son rang us from the port and asked whether he needed another document to go home.”
+> **Clerk:** "The pension office took a woman's application yesterday. Her son rang us from the port. He's already bought his ticket and wants to know which document to show at the gate."
 
 The governor slides the proposed papers across the table. The clerk keeps one hand on the phone.
 
-> `[if: flag.tekoku_assembly_return == 'federal']` **Governor:** "The assembly approved this settlement. Our civil registry would take new applications. Federal payments and current travel papers stay in force. The regional office will do the work from its existing allocation. The Senate still has to agree."
+> `[if: flag.tekoku_assembly_return == 'federal']` **Governor:** "The assembly approved this settlement within Kunasai. Once it takes effect, the Tekoku registry would use its existing allocation to take the new applications. Federal pension payments and current passenger papers stay in force. We need Senate assent and registration before we send out those instructions."
 
-> `[if: flag.tekoku_assembly_return == 'independent']` **Governor:** "The assembly approved the independence agreement. Our registry can issue new passenger documents. Kunasai keeps paying pensions already awarded, and tickets bought before the change stay valid."
+> `[if: flag.tekoku_assembly_return == 'independent']` **Governor:** "The assembly approved the agreement for an independent Tekoku. From the transfer date our registry would issue new passenger documents. Kunasai keeps paying pensions it already awarded, and tickets bought before the change stay valid. The Senate still has to assent."
 
-> `[if: flag.tekoku_assembly_return == 'union']` **Governor:** "The assembly approved the agreement with Mondrath. Its government lodged its consent and showed us the staffed passenger desks. Tickets already bought stay valid. Kunasai will keep paying the pensions it already awarded."
+> `[if: flag.tekoku_assembly_return == 'union']` **Governor:** "The assembly approved the union agreement. Mondrath has lodged its consent and assigned staff for the passenger desks. The agreement still needs the Senate's assent before it can be signed. From the transfer date the Mondrath desk would take new applications and honour tickets already bought. Kunasai would keep paying pensions it already awarded."
 
 > `[if: flag.tekoku_assembly_return == 'contested']` **Clerk:** "The assembly instructed its desk to use its own forms after the rejection. The federal desk is still sending out its instructions. We can post the hours and tell people which papers each desk is accepting."
 
@@ -51,10 +51,10 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 
 ## federal-signature
 
-> **Governor:** "The Senate assented to the assembly's text. We can register it for the next service period."
+> **Governor:** "The Senate assented to the assembly's text. You can register it for the next service period. The existing instructions stay on the counters until then."
 
 1. **"Register the federal settlement."** `[flag: tekoku_status_notice = federal_signed]` `→ END`
-   ↳ > **Clerk:** "I'll give the pension office the registry number. That woman can finish her application where she started it."
+   ↳ > **Clerk:** "I'll give the pension office the registry number and the start date. That woman can finish her application where she started it."
    ↳ She writes the number on her copy before the governor can take it away.
 2. **"Leave the current instructions in place."** `[flag: tekoku_status_notice = held]` `→ interim`
 
@@ -66,12 +66,12 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 
 ## separation-signature
 
-> **Governor:** "The Senate assented to the agreement. The port asks whether to put up the notice now."
+> **Governor:** "The Senate assented to the agreement. The port wants to know whether you'll sign the dated notice. The desk can tell people the transfer date as soon as it's issued."
 
-> **Clerk:** "The transfer clause keeps the sitting Senate's credentials through the end of this session. The electoral commission closes the federal presidential roll here when the transfer takes effect."
+> **Clerk:** "The transfer clause keeps the sitting senators' credentials through the end of this session. The electoral commission closes the federal presidential roll here when the transfer takes effect."
 
 1. **"Sign and issue the dated transfer notice."** `[flag: tekoku_status_notice = separation_signed]` `→ END`
-   ↳ Lara tells the clerk to leave today's instructions up until the new service period. The transfer date goes on both copies.
+   ↳ You sign both copies and ask the clerk to leave the current instructions up until the new service period. The dated transfer notice goes beside them.
    ↳ The clerk rings the passenger desk and asks the woman there to read the date back. You hear her repeat it. There is a pause while somebody at the other end asks a question.
    ↳ > **Clerk:** "Yes, he can come home on that ticket. Give him my number in case anybody at the gate wants to check."
    ↳ The governor waits for her to finish. Then he asks for a copy for the electoral commission. His own name is on the federal roll in Atiaiaba.
@@ -79,7 +79,7 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 
 ## refused
 
-> **Governor:** "The Senate did not assent to this text."
+> **Governor:** "The Senate did not assent to this text. I'll take the return to the assembly. The offices will still need the current instructions."
 
 1. **"Send the vote and the interim instructions."** `[flag: tekoku_status_notice = refused]` `→ interim`
 

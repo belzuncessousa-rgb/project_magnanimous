@@ -9,6 +9,6 @@ foreign: true
 # ⚙️ The term's foreign record leans to Zharan (the lease, its bank, security cooperation).
 ---
 
-# Zharan Has the Most to Lose in Kunasai's Vote
+# Zharan Seeks Meetings With the Campaigns
 
-KATANAÍ — Zharan holds more of Kunasai's paper and port than it did four years ago, and two of the three candidates have promised to read those contracts again. Zharan's envoy, Nima Sadrah, has taken a house in Katanaí until November. The Arennian embassy says it is following events.
+KATANAÍ — Zharan's mission has asked the campaigns which commitments they would review on taking office. One aide returned the questionnaire with a note asking the embassy to supply its own list first.

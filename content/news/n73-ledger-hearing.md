@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 7.3 term-case, hearing_requested: the hearing is 8.1.
 ---
 
-# Senate Committee Asks for the Government's Records
+# Senate Committee Requests Government Records
 
-A Senate committee has asked the government for its records on the contracts named in the Avros case. Chief of Staff Livia Harvan confirmed that the request arrived. A hearing is expected in September, one month before the election.
+The Senate committee has sent a request for records to the presidency. The secretariat confirmed receipt. The committee will review the material before deciding whom to call.

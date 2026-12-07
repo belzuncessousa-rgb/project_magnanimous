@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ Default: Solano against Lara and Lucas.
 ---
 
-# THREE NAMES, ONE NORTH
+# THE NORTH COUNTS
 
-Three names will be on the ballot in October. Only one of them speaks for Tekoku. THE WATCHMAN does not tell his readers how to vote. He prints the three names and lets the North count.
+THE WATCHMAN has sent every campaign the same question. Which office will answer a letter posted in Atiaiaba, in the language it was written in? We will print the replies as they arrive.

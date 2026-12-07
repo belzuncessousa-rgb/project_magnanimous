@@ -18,7 +18,7 @@ turn: 2
 
 ## opening
 
-The inspectorate's office in Katanaí looks onto the container yard. Lucia Brandt is already there, standing, with her coat on.
+From the inspectorate's window you can see a column of trucks waiting to enter the container yard. Lucia Brandt is standing beside the window with her coat on.
 
 > **Lucia Brandt:** "Madam President. I was told this would take half an hour."
 
@@ -30,9 +30,9 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 
 > `[if: flag.emergency_orders == 'signed' && flag.orders.port && flag.port_concession_extension]` **Lucia Brandt:** "And the operators paid your wage floor for five more years of their concession. They are still paying the floor. The five years went with the order."
 
-> `[if: flag.minimum_wage == 'raised']` **Lucia Brandt:** "Before the agenda. The wage decree. My members read it in the newspaper. They will pay it, and they will remember how they learned of it."
+> `[if: flag.minimum_wage == 'raised']` **Lucia Brandt:** "The wage decree went straight into my members' pay calculations. A few of them learned what rate to budget from a newspaper at breakfast."
 
-> `[if: flag.minimum_wage == 'indexed']` **Lucia Brandt:** "Before the agenda. A wage that rises when output rises is something I can explain to my members."
+> `[if: flag.minimum_wage == 'indexed']` **Lucia Brandt:** "My members can work with a floor tied to output. They want the date the new rate goes into the payroll."
 
 ⚙️ Katanaí is the port that pays Mondrath's fees, and Brandt's members are the ones who pay them (foreign-regional dossier, review round 2). One line by what was done about the Strait: the first reply (`mondrath_reply`), the review date (`strait_port_terms == 'hold_charge_agreed'`), Vassel's calls (`vassel_port_instruction`) and how the announcement was answered (`strait_outcome`).
 
@@ -58,20 +58,24 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 
 ⚙️ Both sides broke the text once: a contractor kept two payrolls, and a section walked out over it without the notice the compact requires. The inspector holds both files. Renata Salgado's ministry enforces the compact (the acting minister if she has resigned). Dorival Sena speaks for the confederation and wants the contractor named. The middle answer is the default and moves nothing.
 
-> **Inspector:** "Two files, Madam President. A contractor on the north quay kept one payroll for us and another for his men. When the section found out, it stopped work the same afternoon. The compact gives seven days' notice. They gave none."
+> `[if: flag.port_settlement == 'compact' && flag.labor_compact]` **Inspector:** "The port is in the compact. On the north quay a contractor kept one payroll for this office and another for his crew. They stopped work that afternoon, before the seven days' notice the port agreed to give."
 
-> **Dorival Sena:** "They gave none because he had been robbing them for a year. I would like his name on the door of this office."
+> `[if: flag.port_settlement == 'compact' && !flag.labor_compact]` **Inspector:** "The port is still on the interim terms from the table. A contractor on the north quay sent us a different payroll from the one he paid his crew on. They found out and stopped work that afternoon. Both complaints are here."
 
-> **Lucia Brandt:** "He is one of mine and I will not defend him. But if a walkout without notice costs nothing, then I have signed a paper that binds only employers."
+> `[if: flag.port_settlement != 'compact' && flag.labor_compact]` **Inspector:** "This firm is on the Ibicuí public contractors' list. It sent us a pay register with hours missing from the slips it gave the crew. They brought us both copies after stopping work. There's a separate complaint about the notice they gave."
 
-> `[if: !flag.salgado_resigned]` **Renata Salgado:** "The text allows a fine for each. It also allows me to do nothing, which I would rather not sign."
+> **Dorival Sena:** "Read the hours on both copies. The crew asked him for an answer before they stopped. I want his name on the notice when it goes out."
 
-> `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The text allows a fine for each, Madam President. The ministry will apply whichever you instruct."
+> **Lucia Brandt:** "He's a member of my federation. The pay records speak for themselves. I also want an answer on the stoppage. Other employers are reading the same notice rules."
+
+> `[if: !flag.salgado_resigned]` **Renata Salgado:** "We can issue both notices or fine the employer and put the stoppage through as a dispute. Give the inspector an instruction she can sign."
+
+> `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The inspector can put a penalty on the employer's notice and enter the stoppage as a dispute. If you want a penalty for the crew as well, it needs its own notice."
 
 1. **"Fine the contractor. Discipline the section under the text."** `[flag: compact_enforced = employers_first]` `→ after-compact`
    ↳ > **Inspector:** "Both notices go out today, his first."
 2. **"Fine the contractor. Register the stoppage as a dispute, with no penalty."** `[flag: compact_enforced = both]` `[unions opinion +1]` `[cv opinion +1]` `[business opinion -1]` `→ after-compact`
-   ↳ > **Dorival Sena:** "Then the paper means what we said it meant."
+   ↳ > **Dorival Sena:** "Give the crew a copy of the dispute entry. They'll want to take it back to the shift."
 3. **"Settle it with the contractor quietly. No notices."** `[flag: compact_enforced = waived]` `[business opinion +1]` `[unions opinion -2]` `[flag: path_corrupt += 1]` `→ after-compact`
    ↳ > **Dorival Sena:** "The Voice will have it by Friday."
 
@@ -91,11 +95,11 @@ The inspectorate's office in Katanaí looks onto the container yard. Lucia Brand
 
 > `[if: flag.control.port_authority == 'private' || flag.port_concession_extension]` **Lucia Brandt:** "The port runs to a timetable now. The men who load it will tell you what the timetable costs them."
 
-> `[if: flag.export_agreement]` **Lucia Brandt:** "The ore contract is the largest paper this country has signed in my lifetime. Nobody outside three offices has read it."
+> `[if: flag.export_agreement]` **Lucia Brandt:** "The ore agreement is on the contracts list. The carriers would like to see which shipments and companies it covers."
 
-> `[if: flag.private_coinvestment && flag.project2_advance_returned]` **Lucia Brandt:** "We got our money back. We had also booked six months of a surveyor's time. I had to find her another job."
+> `[if: flag.private_coinvestment && flag.project2_advance_returned]` **Lucia Brandt:** "Treasury returned our advance when the order went unsigned. We'd booked six months of a surveyor's time. I had to find her another job."
 
-> `[if: flag.private_coinvestment && flag.project2_awarded]` **Lucia Brandt:** "I still have the letter I signed about the operator. The day you signed the works order, three of my members asked for copies."
+> `[if: flag.private_coinvestment && flag.project2_awarded]` **Lucia Brandt:** "I still have the letter for our advance. The signed order names the operator on a separate page. Three of my members asked for a copy the day that order went through."
 
 > **Lucia Brandt:** "The contracts office publishes concession terms a year after signature. That falls after the election. The Ledger has asked for them now. So, I am told, has Lucas Belzens."
 

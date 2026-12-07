@@ -3,11 +3,11 @@ id: n82-ledger-ten-days
 paper: ledger
 chapter: 8
 turn: 2
-when: "!(flag.forum_answer) && !(flag.retired)"
+when: "!(flag.forum_answer || flag.forum_authority || flag.forum_publication_undertaking || done.term-forum) && !(flag.retired && flag.final_address)"
 priority: 1
 # ⚙️ Default: the count is by states (term-election explains it).
 ---
 
-# Three Candidates, Ten Days
+# Ten Days to the Vote
 
-Ten days before the vote, the three candidates are within reach of one another in at least two states. The count is by states. Livia Harvan, who counts for the government, was seen leaving the palace with a map.
+The commission has sent polling places their instructions for posting the count. A copy must be legible from the street. Returning officers have asked who is to pay for the lamps.

@@ -10,4 +10,4 @@ priority: 1
 
 # The Treasury's Last Full Year
 
-The government begins its last year with the debt about where it found it. Minister Fontes said the next Treasury will inherit a schedule and no surprises. The Ledger will check the second half of the sentence in December.
+The opening statement lists no overdue bills. The Ledger will be following the payments that fall due this year and the commitments already on the next administration's books.

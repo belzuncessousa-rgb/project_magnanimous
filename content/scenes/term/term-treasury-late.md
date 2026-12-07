@@ -18,11 +18,11 @@ turn: 1
 
 ## opening
 
-Fontes asks for twenty minutes and brings two folders. He puts the thinner one on top.
+Fontes sets the Treasury balance beside the debt register. He keeps a finger in the register while he takes his seat.
 
 `[if: !(flag.debt_creditor || flag.fund_privatisation || flag.debt_bonds || flag.debt_repudiated || flag.debt_default)]` `→ kept`
 
-> **Alexander Fontes:** "Last year we decided whom we would owe. This is the month they send someone."
+> **Alexander Fontes:** "I've put the correspondence about last year's debt decision with the schedule. We can deal with it before we decide what to leave in the Treasury."
 
 → creditor
 
@@ -44,12 +44,16 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 
 ⚙️ After a repudiation or a suspension: the Fund's lawyers have filed abroad and an Arennian bank has frozen a Kunasaian account. Celeste Aroun reads the neighbours' reaction; she has spent a year explaining the decision in other capitals and is tired of it. Settling costs money and restores some standing; holding the line is the nationalist answer and Solano's people will applaud it, which is not the same as agreeing with her.
 
-> **Celeste Aroun:** "The Fund's lawyers filed in Saint Alder on Monday. An Arennian bank has frozen the embassy's account there. Arenza has asked, politely, whether its own paper is safe with us."
+> **Celeste Aroun:** "The Fund's lawyers filed in Saint Alder on Monday. An Arennian bank has frozen the embassy's account there. Arenza has asked whether we intend to honour our own agreements with them."
 
-> **Alexander Fontes:** "They will accept part of it and call the rest a dispute. It costs 10.0 now. Or we go on as we are and see who tires."
+> `[if: flag.debt_default]` **Alexander Fontes:** "Payments are suspended. The balance is still in the register, and this filing is a claim on it."
+
+> `[if: !flag.debt_default && flag.debt_repudiated]` **Alexander Fontes:** "We have kept the rest of the sanitation loan on the schedule. Their lawyers want the disputed share as well."
+
+> **Alexander Fontes:** "They'll take 10.0 as a partial settlement. The rest stays in dispute."
 
 1. **"Offer a partial settlement."** `[cost: 10 FC]` `[flag: creditor_answer = settled]` `[federation relation +1]` `→ kept`
-   ↳ > **Celeste Aroun:** "Then I can give Arenza an answer."
+   ↳ > **Celeste Aroun:** "I'll send the offer and ask the bank to review the freeze. Arenza can have a copy of what we send."
 2. **"We hold the line. The account can stay frozen."** `[flag: creditor_answer = held]` `[nf opinion +1]` `[+1 IDEN]` `→ kept`
    ↳ > **Alexander Fontes:** "The Clarion will print that sentence. So will every lender."
 
@@ -57,31 +61,31 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 
 ⚙️ Zharan holds the debt: the terminal it financed is open and Nima Sadrah asks for a customs fast lane for Zharani cargo. The Katanaí dockworkers want the new berths hired locally first. A grant is one more thing given; a refusal slows the Zharani works. Deferred: the dossier's one degree of submission and the slipped turn are not built (the election's foreign term is not edited here); the relation carries it.
 
-> **Celeste Aroun:** "Nima Sadrah sends congratulations on the terminal and one request. A separate customs lane for Zharani cargo. He calls it a courtesy between partners."
+> **Celeste Aroun:** "Sadrah has written about the Katanaí arrangement. He wants a separate customs lane for Zharani cargo. He calls it a courtesy between partners."
 
-> **Alexander Fontes:** "The dockers' section sent its own letter the same day. The new berths are hiring. They want Katanaí hired first, in writing."
+> **Alexander Fontes:** "The dockers sent a letter of their own. They want local hiring written into the port terms before anyone promises faster clearance."
 
 1. **"Local hiring first. The lane can wait."** `[flag: creditor_answer = refused]` `[zharan relation -1]` `[unions opinion +1]` `→ kept`
-   ↳ > **Celeste Aroun:** "He will say he understands. Then the next shipment of equipment will be late."
+   ↳ > **Celeste Aroun:** "I'll ask the port office for written hiring terms before I answer him about the lane."
 2. **"Give him the lane."** `[flag: creditor_answer = granted]` `[zharan relation +1]` `[unions opinion -1]` `→ kept`
-   ↳ > **Alexander Fontes:** "Other creditors will ask for the same."
+   ↳ > **Alexander Fontes:** "I'll tell Customs to put the lane in its instructions. The dockers will see what went through first."
 
 ## federation
 
 ⚙️ The Federation holds the debt: Lionel Pryce comes for the security clause of the bridge loan, Arennian advisers on the river in Ibira. It is the same question as the security cooperation at 4.2; `security_coop.federation` (full / limited) is written here only if it was never written.
 
-> **Celeste Aroun:** "Ambassador Pryce reminds us of the clause on the last page of the bridge loan. Arennian advisers with the river police in Ibira. He would like them there before our election, and before his."
+> **Celeste Aroun:** "Pryce is pointing to the cooperation clause on the share the Federation financed. He's asking for Arennian advisers with the river police in Ibira before the election."
 
 1. **"Trainers, in a classroom, under our command."** `[flag: creditor_answer = refused]` `[federation relation -1]` `[if: !flag.security_coop.federation]` `[flag: security_coop.federation = limited]` `→ kept`
-   ↳ > **Celeste Aroun:** "He will take it."
+   ↳ > **Celeste Aroun:** "I'll send him the offer of classroom instruction under our command. He asked to place the advisers with the units."
 2. **"Let them come."** `[flag: creditor_answer = granted]` `[federation relation +1]` `[cartels capacity -2]` `[if: !flag.security_coop.federation]` `[flag: security_coop.federation = full]` `→ kept`
-   ↳ > **Celeste Aroun:** "Then Solano has his photograph: foreign uniforms on our river."
+   ↳ > **Celeste Aroun:** "I'll tell Exterior to confirm the posting. Once the advisers arrive, Solano can point to them from the bank."
 
 ## fund
 
 ⚙️ The Fund's rollover came with a sale list. The mission's new head has come to hear which company goes. The three inherited assets are the ones the engine already sells (content/assets.json; same tokens and the same compass mark as the sales at 4.3 and 5.1). A company sold earlier is off the list. Refusing is possible and is paid for: `fund_surcharge` makes the Fund's money dearer from this turn (src/core/turn.ts `interestRate`, `TUNING.debt.fundSurcharge` a turn on the balance, for as long as the balance is serviced).
 
-> **Alexander Fontes:** "The Fund's new head of mission is in the anteroom with the list we accepted. One company this year. He does not mind which."
+> **Alexander Fontes:** "The Fund's head of mission is in the anteroom. He has the sale list we agreed to and wants one name for this year's sale. He's left the choice to us."
 
 > `[if: flag.port_authority_sold && flag.utility_sold && flag.bank_sold]` **Alexander Fontes:** "I will tell him the list is already sold. He will ask what else we own."
 
@@ -94,11 +98,11 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 2. **"The Katanaí port authority."** `[show if: !flag.port_authority_sold]` `[gain: 40 FC]` `[flag: control.port_authority = private]` `[flag: port_authority_sold = true]` `[flag: creditor_answer = sold]` `[unions opinion -1]` `[-2 ECON]` `→ kept`
    ↳ > **Alexander Fontes:** "40.0 once. The dockers will hear it from the radio before I am back at my desk."
 3. **"The national power utility."** `[show if: !flag.utility_sold]` `[gain: 65 FC]` `[flag: control.power_utility = private]` `[flag: utility_sold = true]` `[flag: creditor_answer = sold]` `[-2 ECON]` `→ kept`
-   ↳ > **Alexander Fontes:** "65.0 once. The first new tariff reaches the poorer states in the spring."
+   ↳ > **Alexander Fontes:** "65.0 once. When the new owner sets the tariff, the poorer districts will want to see it before their first bills go out."
 4. **"The development bank."** `[show if: !flag.bank_sold]` `[gain: 50 FC]` `[flag: control.development_bank = private]` `[flag: bank_sold = true]` `[flag: creditor_answer = sold]` `[-2 ECON]` `→ kept`
    ↳ > **Alexander Fontes:** "50.0 once. The cooperatives borrow somewhere else from now on."
-5. **"Not this year. And ask him to wait. I want Renata Salgado here, with the statute book."** `[show if: flag.control.port_authority == 'private' && flag.control.development_bank == 'private' && flag.arrears > 0 && flag.cv_price == 'signed' && flag.constitution.emergency != 'review' && flag.constitution.emergency != 'restricted']` `[flag: creditor_answer = refused]` `[flag: fund_surcharge = true]` `[flag: orders_room = open]` `[federation relation -1]` `→ kept`
-   ↳ > **Alexander Fontes:** "The statute book. I will ask him to wait, and I will not tell him for what. He will raise his rate on us whatever it is."
+5. **"Not this year. And ask him to wait. I want the Justice minister here, with the statute book."** `[show if: flag.control.port_authority == 'private' && flag.control.development_bank == 'private' && flag.arrears > 0 && flag.cv_price == 'signed' && flag.constitution.emergency != 'review' && flag.constitution.emergency != 'restricted']` `[flag: creditor_answer = refused]` `[flag: fund_surcharge = true]` `[flag: orders_room = open]` `[federation relation -1]` `→ kept`
+   ↳ > **Alexander Fontes:** "I'll send for Justice. The Fund will put the surcharge on our next notice."
 
 ## savers
 
@@ -116,7 +120,7 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 
 `[if: resource.FC < 120]` `→ close`
 
-> **Alexander Fontes:** "The other folder. After everything due this year, the Treasury is holding more than it needs. That does not happen often."
+> **Alexander Fontes:** "Here is the cash still available. We can leave it for the handover or decide what to draw on it this year."
 
 > **Owin Dara:** "Sixty would put a clinic team and a winter roof into every district that asked for one. I have the list by district."
 
@@ -125,11 +129,11 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 1. **"Leave a reserve for the next government."** `[flag: treasury_kept = reserve]` `[flag: legacy.reserve = true]` `→ close`
    ↳ > **Alexander Fontes:** "I will write the amount on the first page of the handover."
 2. **"Pay down what we owe."** `[cost: 60 FC]` `[flag: treasury_kept = paydown]` `[if: flag.record.debt_holder == 'fund']` `[flag: fund_conditions = false]` `→ close`
-   ↳ > `[if: flag.record.debt_holder == 'fund']` **Alexander Fontes:** "60.0 to the Fund. Its conditions end with the instalment they were tied to."
+   ↳ > `[if: flag.record.debt_holder == 'fund']` **Alexander Fontes:** "60.0 against the Fund principal. I'll attach confirmation of any spending terms cleared by the payment."
    ↳ > `[if: flag.record.debt_holder == 'zharan']` **Alexander Fontes:** "60.0 to Zharan's bank."
    ↳ > `[if: flag.record.debt_holder == 'federation']` **Alexander Fontes:** "60.0 to the Federation's Treasury."
-   ↳ > `[if: flag.record.debt_holder == 'savers']` **Alexander Fontes:** "60.0 back to our own savers. They will lend it to us again, more cheaply."
-   ↳ > `[if: flag.record.debt_holder == 'repudiated' || flag.record.debt_holder == 'default']` **Alexander Fontes:** "60.0 to the creditors who are still speaking to us."
+   ↳ > `[if: flag.record.debt_holder == 'savers']` **Alexander Fontes:** "60.0 toward the debt held by our savers. I'll enter the lower balance beside their coupon dates."
+   ↳ > `[if: flag.record.debt_holder == 'repudiated' || flag.record.debt_holder == 'default']` **Alexander Fontes:** "60.0 against the balance still on our books. I'll make sure the handover schedule shows the payment separately from the dispute."
 3. **"A housing and clinics push before winter."** `[cost: 60 FC]` `[flag: treasury_kept = push]` `[health +4 @ ibicui, mognagna, ibira]` `[household +4 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
    ↳ > **Owin Dara:** "The teams can be on the road in three weeks. I will send you the first district's name when they arrive."
 4. **"The whole list, every district that asked."** `[show if: resource.FC >= 250]` `[cost: 120 FC]` `[flag: treasury_kept = push]` `[health +8 @ ibicui, mognagna, ibira]` `[household +8 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
@@ -139,7 +143,7 @@ Fontes asks for twenty minutes and brings two folders. He puts the thinner one o
 
 ⚙️ Fontes leaves. No decision.
 
-Fontes closes both folders and squares them against the edge of the desk before he stands.
+Fontes closes the register and slips the Treasury statement into his case.
 
 1. **Thank him**
 

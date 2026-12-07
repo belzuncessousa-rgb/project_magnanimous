@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ A clean ledger or principal paid down: restraint, recorded (term-treasury-late).
 ---
 
-# A Lighter Debt for Whoever Comes Next
+# No Overdue Bills on the Opening Statement
 
-The government begins its last year with less debt than it inherited and nothing overdue. Minister Fontes called it the dullest achievement of the term. The Ledger disagrees only with the adjective.
+The Treasury begins the election year with no payments overdue. The Ledger has asked for the principal schedule alongside the interest bill, so readers can see what will fall due before the handover.

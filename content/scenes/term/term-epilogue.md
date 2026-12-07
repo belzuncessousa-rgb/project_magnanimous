@@ -27,6 +27,10 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.term_ending == 'handover']` **Livia Harvan:** "The signed handover notice is on the first page. The transfer date is printed underneath."
 
+`[if: flag.term_ending == 'handover' && flag.handover_notice == 'public']` The date has been up outside the palace since you cleared your desk. This morning the clerk went out with a strip of paper bearing the name.
+
+`[if: flag.term_ending == 'handover' && flag.handover_notice == 'certification']` The clerk waited for the seal on the return. The name and the date went up together.
+
 > `[if: flag.term_ending == 'removed']` **Renata Salgado:** "The removal took effect at the time on the notice. The acting office has its copy."
 
 ⚙️ Two resignations, two openings (endings review round 2, B29): `resignation_reason` = hearing (Salgado, with the committee's exhibits) / delegation (Mertens, who brought the senators up the stairs; there are no exhibits). An unset reason reads as the hearing's.
@@ -365,9 +369,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.fff_endorsement_announced]` Faith and Family endorsed you on written terms. The meal-centre appropriation it was promised is the first item it will ask the next Senate for.
 
-`[if: flag.curriculum_answer == 'kept']` A church or a party wrote an hour of the school timetable, and a minister left over it.
+`[if: flag.curriculum_answer == 'kept' && flag.faith_concession == 'curriculum']` The family hour is on the school timetable. A head teacher has written to ask how to mark the register when a parent takes a child home.
 
-`[if: flag.curriculum_answer == 'withdrawn']` The hour that had been promised from the school timetable was withdrawn. The people it was promised to have not forgotten.
+`[if: flag.curriculum_answer == 'withdrawn' && flag.faith_concession == 'withdrawn']` The family hour came off the timetable. The head sent the ordinary school hours home in every child's bag.
 
 `[if: flag.curriculum_answer == 'voluntary']` The family hour became a voluntary hour after class, in a room the school lends. Faith and Family counts it as a promise half kept.
 
@@ -439,7 +443,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: !flag.port_settlement && !flag.strike_unresolved]` The port loaded its ships and nobody signed anything new.
 
-`[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` There is a national wage floor.
+`[if: flag.minimum_wage == 'raised']` There is a higher national wage floor.
+
+`[if: flag.minimum_wage == 'indexed']` The national wage floor is tied to output. The first increase depends on the figures.
 
 `[if: flag.compact_enforced == 'waived']` The one time the labour compact was tested, the contractor paid nothing.
 
@@ -549,6 +555,10 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.strawberry_status == 'retained']` Strawberry stayed, and hires from Tekoku's university.
 
+`[if: flag.late_service_public]` A head teacher puts the district return on the gate. Each time somebody comes to mend something she lets the children cross it off.
+
+`[if: flag.late_service_followup]` In the handover box the district replies are filed by the date each office promised to write back. The first folder is marked Monday.
+
 `[if: flag.kaval_resigned]` Helena Kaval left the cabinet before the end.
 
 `[if: flag.initiative.basic_education]` There are teachers in classrooms that had none, and most of them have asked to stay.
@@ -563,7 +573,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.grad_student == 'asked_stay' && !(flag.strawberry_status == 'leaving' || flag.strawberry_status == 'relocated')]` The physics student you asked to stay is still in Atiaiaba.
 
-`[if: flag.syllabus_answer == 'kept']` A party chose the chapters of the history syllabus, and a minister left over it.
+`[if: flag.syllabus_answer == 'kept' || (flag.curriculum_answer == 'kept' && flag.nf_pact == 'curriculum')]` The history teachers have had to set the exam again. The chapters the National Front struck out are still in the children's books.
+
+`[if: flag.syllabus_answer == 'withdrawn' || flag.history_list_withdrawn || (flag.curriculum_answer == 'withdrawn' && flag.faith_concession != 'withdrawn')]` At Sugar Bay the history teachers give the exam they set in the spring. The questions on the disputed chapters are on the back.
 
 `[if: flag.veldmoor_terms == 'academy']` Two rooms at the university in Atiaiaba have the Veldmoor Academy's name on the door, and its rules on the wall.
 
@@ -603,6 +615,10 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.celia_died]` Your mother did not see the end of the term.
 
+`[if: flag.sister_application == 'receipt']` Your sister sends you a photograph of the interview notice. Beside the number in print is the one she copied down at lunch.
+
+`[if: flag.sister_application == 'independent']` Your sister rang the office on Monday. They had her application. She tells you this herself, a fortnight later, when you remember to ask.
+
 `[if: !flag.celia_died && flag.late_family_visit == true]` In Vila Tamarin your mother has kept a place at the Saturday table.
 
 `[if: !flag.celia_died && flag.late_family_visit != true]` In Vila Tamarin your mother still waits for a Sunday visit.
@@ -621,11 +637,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.household_asked && !(done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60) && !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && output@ibicui < 1100 && flag.state_provision < 1.5]` At the housekeeper's house things are as they were on the first morning. Her mother says you kept the roof on.
 
-`[if: flag.cv_price == 'signed' || flag.marco_on_stage]` Marco Prestes stood on a platform and said you had signed what the kitchen asked.
+`[if: flag.marco_on_stage]` Marco Prestes stood on a platform with you and reminded you what the kitchen had asked for.
+
+`[if: flag.marco_platform_signed && !flag.marco_on_stage && flag.marco_bond != 'broken']` Marco Prestes kept the sheet with your signature in the kitchen.
 
 `[if: flag.cv_price == 'warned' || flag.marco_bond == 'broken']` Marco Prestes spoke for another candidate.
 
-`[if: flag.cv_price != 'signed' && flag.cv_price != 'warned' && flag.marco_bond != 'broken' && !flag.marco_on_stage]` Marco Prestes voted and did not say for whom.
+`[if: !flag.marco_platform_signed && flag.cv_price != 'warned' && flag.marco_bond != 'broken' && !flag.marco_on_stage]` Marco Prestes voted and did not say for whom.
 
 `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held')]` The Workers' Confederation printed the Movement's candidate on its posters.
 
@@ -695,7 +713,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected']` **Ziara Keln:** "For forty years my party was told it could have this country only by taking it. You did it with a ballot box, Madam President. Now we find out what a second term is for."
 
-`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_price == 'signed' && flag.marco_bond != 'broken']` In the kitchen in Vila Tamarin, Marco Prestes has pinned the return beside the sheet you signed.
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.marco_platform_signed && flag.marco_bond != 'broken']` In the kitchen in Vila Tamarin, Marco Prestes has pinned the return beside the sheet you signed.
 
 ⚙️ Engineered crisis 1, the variant of the Vanguard's ending (docs/story/arcs/_ENGINEERED-CRISES.md; author, 2 December 2026: "a very rewarding ... end and arc for the player, if it managed to do that"). Only when the orders of 7.1 were signed again at 7.3 (`orders_status == 'renewed'`) and she then won on the Vanguard's ticket. What it must convey: this president reached the Vanguard's ending by a road the Vanguard never planned, through the Fund's own sale list, and the vote was taken with the orders still in force, so the country ratified what the Senate was never asked. It should feel like a discovery. The two lines replace nothing: the block's other lines still play.
 

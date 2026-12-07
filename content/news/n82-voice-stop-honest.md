@@ -8,6 +8,6 @@ priority: 2
 # ⚙️ 8.2 term-campaign-ibicui, the honest line (campaign.honest.ibicui): the stop reads the state's record.
 ---
 
-# She Came Back to Vila Tamarin and Did Not Boast
+# The Streets Still Waiting
 
-The President held her meeting in Vila Tamarin on Tuesday. She said what was done and what was not, street by street. Marco Prestes said afterwards that people here can check a claim by looking out of the window, and that she seemed to know it.
+At Vila Tamarin the President went through the work outstanding on the slopes. A woman at the door turned the attendance sheet over and began a second list. This time she asked for street names first.

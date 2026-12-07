@@ -14,19 +14,21 @@ turn: 1
 
 ## opening
 
-Her deputy brings the current diary and the list of decisions that need Lara's attention. The deputy has marked which staff member is acting on each item.
+The acting Chief of Staff sets the palace diary on your desk. The deputy has kept Livia's appointments in place. Beside each open decision there is now a name and a telephone number.
 
-> **Deputy:** "I can keep the appointments moving. These decisions still need your authority, so I've left them at the top."
+`[if: flag.livia_ballot_status == 'elected']` The certified result from the OPP clerk is clipped to Livia's departure notice. Her name is on both sheets.
+
+> **Acting Chief of Staff:** "I'll keep the appointments moving. The decisions that still need your signature are on the first page."
 
 > **Lara Vento:** "Is anything due today?"
 
-The acting deputy turns the diary towards you and points to the first scheduled meeting.
+The deputy turns the diary towards you. The press office has asked when it can give out the ministries' replies.
 
-> **Deputy:** "The signed replies to the open requests are coming in. You can let me release the cleared replies when the last one arrives, or keep the release on your own desk."
+> **Acting Chief of Staff:** "The signed replies are coming in. I can give the cleared ones to the press office once the last ministry has answered. Anything we're still disputing stays in the diary for a decision. If you'd prefer to clear the release yourself, I'll put it in your folder."
 
 1. **"Release the signed replies once the ministries have sent them."** `[flag: livia_handoff_confirmed = true]` `[flag: livia_handoff_release = deputy]`
-   ↳ The deputy takes the list of replies. Anything still disputed stays with Lara for decision.
+   ↳ The deputy puts the press office's number on the list of signed replies. Two questions with no agreed answer stay on your page of the diary.
 2. **"Keep the diary moving. Bring the release to me for approval."** `[flag: livia_handoff_confirmed = true]` `[flag: livia_handoff_release = president]`
-   ↳ The deputy puts the cleared replies in a folder for Lara to review.
+   ↳ The deputy puts the cleared replies in your folder and gives the press office a time to ring back.
 
 -> END

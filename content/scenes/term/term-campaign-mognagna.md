@@ -14,9 +14,9 @@ turn: 2
 
 ## opening
 
-At the cooperative, the chair asks people to put the water delivery notices on the table so they can see which villages received them.
+At the cooperative, the chair borrows a table from the storeroom. People bring their delivery notices up in pairs. They hold them side by side to check which villages are on both.
 
-> **Resident:** "The office sent us a notice. Will it answer the families who are still waiting?"
+> **Resident:** "I can see the names that made the list. Where does my neighbour go to ask why hers didn't?"
 
 > `[if: flag.mognagna_repair_result == 'operating']` **Resident:** "Both repaired taps are open. My sister's village is past the second one. She still needs the truck."
 
@@ -28,7 +28,7 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.regional_water == 'delivered' && !flag.mognagna_route]` **Resident:** "We signed for the temporary trucks. We need to know who owns the regular route once the next dry season starts."
 
-> `[if: flag.regional_water == 'review_failed']` **Resident:** "Our stop was in the order that went to the Senate. We're still on the list of places the ordinary trucks miss."
+> `[if: flag.regional_water == 'review_failed']` **Resident:** "Our stop was in the order that went to the Senate. The ordinary truck still turns back at the fork. We can hear it from our house."
 
 > `[if: flag.mognagna_route == 'municipal']` **Resident:** "The clerk at the town hall can show us the driver's list now. I found our stop under my father's name. He's been dead eleven years."
 
@@ -52,11 +52,17 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 ⚙️ The cisterns' keys at the stop (Claude, review round 2 B45, T24): whoever was given the keys of the water system at the second site (`water_keys`, 6.1 or the works of 6.3) speaks. The well-keeper for the municipalities, a resident for the state utility, the estate's agent for the estates. One line.
 
-> `[if: flag.water_keys == 'municipal']` **Well-keeper:** "I hold the key to the cistern at the crossing. I was trained for it in the spring. I open it at six and I write down who came."
+> `[if: flag.water_keys == 'municipal' && flag.project.3 == 'operating']` **Well-keeper:** "I hold the key to the cistern at the crossing. I was trained for it in the spring. I open it at six and I write down who came."
 
-> `[if: flag.water_keys == 'state']` **Resident:** "The state utility holds the cistern keys. When it is locked we telephone the number on the door. Sometimes somebody comes."
+> `[if: flag.water_keys == 'municipal' && flag.project.3 != 'operating']` **Well-keeper:** "The town put my name down for the key at the crossing. People have started asking me when they can fill a can there. What can I tell them?"
 
-> `[if: flag.water_keys == 'estates']` **Estate's agent:** "The estate keeps the cisterns in order, Madam President, as it kept the trucks. Anyone may draw water. They need only ask at the house."
+> `[if: flag.water_keys == 'state' && flag.project.3 == 'operating']` **Resident:** "The state utility holds the cistern keys. When it is locked we telephone the number on the door. Sometimes somebody comes."
+
+> `[if: flag.water_keys == 'state' && flag.project.3 != 'operating']` **Resident:** "The utility's meant to take the cistern keys. Can you give us somebody there who will tell us when there's water in the tank?"
+
+> `[if: flag.water_keys == 'estates' && flag.project.3 == 'operating']` **Estate's agent:** "The estate keeps the cisterns in order, Madam President, as it kept the trucks. Anyone may draw water. They need only ask at the house."
+
+> `[if: flag.water_keys == 'estates' && flag.project.3 != 'operating']` **Estate's agent:** "Almeida will take the keys when the cisterns are ready. Until then, the people who want a truck can still ask at the house."
 
 ⚙️ The voluntary hour at the stop (Claude, review round 2 B24): Kaval's compromise at 6.2 or 7.2 (`curriculum_answer == 'voluntary'`) is seen where it is used.
 
@@ -74,9 +80,9 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.files_next_term]` **Resident:** "Rosa Delmar has your letter about the next term pinned up in the cooperative, beside the last president's."
 
-> `[if: flag.occupation == 'settled']` **Settler:** "Forty titles. Bento read our names out himself. My father's name was the ninth."
+> `[if: flag.occupation == 'settled']` **Settler:** "Forty titles. Bento read our names out himself. My father's name was the ninth. He asked me to read the survey to him again when we got home."
 
-> `[if: flag.occupation == 'evicted']` **Settler:** "They cleared the corner on a Thursday. The beans were a week from ready. The foreman's cattle ate them."
+> `[if: flag.occupation == 'evicted']` **Settler:** "They cleared the corner before we could pick the beans. My father left his hoe by the fence. He asked if we could go back for it."
 
 > `[if: flag.initiative.basic_education && flag.school_visit_teacher]` **Teacher:** "You came on my first day. Remember the girl who wanted to finish her old exercise book? She does the change at her mother's stall now. Her mother came in on Friday to ask what on earth I'd taught her. Apparently she'd been giving everybody too much."
 
@@ -98,25 +104,27 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 ⚙️ The stop reads the state's record (election rule R8; `record.col.mognagna` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
-> `[if: flag.record.col.mognagna == 'fell']` **Resident:** "People here remember the dry season, and the one after it."
+> `[if: flag.record.col.mognagna == 'fell']` **Resident:** "I share the cart with my sister now. If she's in town for water I can't be there with the vegetables. We work it out every morning."
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.mognagna`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.mognagna`, for the epilogue). The player learns which from the room's reply. No figures.
 
 1. **"Talk about the work people can already use."** `[show if: flag.project.3 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ mognagna]`
-   ↳ > **Lara:** "The opening notice gives the first area in service. I’ll leave a copy here so you can check whether your address is covered."
+   ↳ > **Lara:** "The water works are serving the places on this notice. Take a look at the stops before you change where you collect. If you still need a truck, the counter can look up the dispatch sheet separately."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ mognagna]` `[flag: campaign.honest.mognagna = true]` `[if: flag.record.col.mognagna == 'fell']` `[approval +3 @ mognagna]`
-   ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
+   ↳ > **Lara:** "Let's give the water counter the requests still off the list. A claim about the land goes to the registrar. Bring the filing receipt if you have it. The registrar can tell you what's happened to that claim."
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ mognagna]`
-   ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
+   ↳ > **Resident:** "Leave the two notices here a minute. My neighbour kept her receipt. I'll ask her to show you what the clerk wrote on it."
 4. **"Give them the state dispatch contact."** `[show if: flag.mognagna_route == 'state']` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]`
    ↳ > **Lara:** "Use the municipal counter to file. Use the state number on this sheet to check a missed delivery. I can leave a copy at the cooperative."
 5. **"Leave a copy of the registrar's public review procedure."** `[show if: flag.mognagna_title_report == 'published']` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]`
    ↳ > **Lara:** "You can take this to the district office. It has the filing address and explains how the office answers a request for review."
 6. **"Give the districts the next relief contact."** `[show if: flag.fiscal_relief_delivered]` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]` `[flag: fiscal_relief_contact = true]`
-   ↳ > **Lara:** "The depot signed for what it received. The district office on this sheet takes the outstanding requests and can answer against those receipts."
+   ↳ > **Lara:** "Take the depot receipt to the district office on this sheet. Its clerk can check which deliveries were recorded and where you can ask about seed for the next planting."
 9. **"Thank the parish kitchens, and say who kept them open."** `[show if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` `[flag: campaign_count += 1]` `[approval +4.5 @ mognagna]` `[flag: communion_stood = true]`
    ↳ > **Parish vicar:** "I will not say a name on Sunday. I will say who was at the kitchen door when it was cold. They can count."
 7. **"Promise what is coming next."** `[show if: flag.record.col.mognagna == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]`
-   ↳ > **Resident:** "Some of what you promised last time arrived. We will hold you to the rest."
+   ↳ > **Lara:** "If I'm returned, I'll put the villages the trucks still miss into the first water estimate. I'll ask the district to print the proposed stops at the cooperative."
+   ↳ > **Resident:** "Put that one up where the driver can see it too."
 8. **"Promise what is coming next."** `[show if: flag.record.col.mognagna != 'rose']` `[flag: campaign_count += 1]` `[approval -3 @ mognagna]` `[flag: campaign.boast.mognagna = true]`
-   ↳ > **Resident:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"
+   ↳ > **Lara:** "If I'm returned, I'll put the villages the trucks still miss into the first water estimate. I'll ask the district to print the proposed stops at the cooperative."
+   ↳ > **Resident:** "My neighbour asked about this week's list. Is there anything here she can use before then?"

@@ -22,25 +22,29 @@ turn: 3
 
 ## opening
 
-Livia has cleared an hour. Caio Mertens is already seated, with the chamber's order paper folded in his hand.
+The chief of staff has cleared an hour. Caio Mertens is already seated, with the chamber's order paper folded in his hand.
 
-> **Livia Harvan:** "The ninety days end on Friday. The orders go to the chamber, or they come back to this desk. Caio has the count. Lucas Belzens asked for ten minutes and I gave them to him. Ziara Keln is in the next room."
+> **Livia Harvan:** "The ninety days end on Friday. Caio has counted the votes for the orders that are in force. Lucas asked for ten minutes and I gave them to him. Ziara Keln is waiting outside."
 
-> **Caio Mertens:** "I have been round the benches twice. The orders do not pass. The Vanguard votes for them and so does a part of our own bench. Nobody else does. I can tell you the number, and it would not comfort you."
+> **Caio Mertens:** "I've counted twice. The Vanguard and part of our bench will vote to continue public administration. It falls short both ways I count it."
 
-> **Renata Salgado:** "The statute does not forbid a second order on the same matter. It does not provide for one either. No president has signed one. If you do, it will be argued in a court for years, and it will stand while it is argued."
+> **Renata Salgado:** "The statute gives an order ninety days and leaves renewal to the Senate. A second presidential order on the same undertaking has never been tried. It could remain in force while a court decides whether you had the authority."
 
-Lucas Belzens has remained standing. He waits for Salgado to finish.
+Lucas Belzens has remained standing. He waits for the Justice minister to finish.
 
-> **Lucas Belzens:** "Madam President. My bench did not buy the port and did not sell it. It asks one thing. What was sold under your signature should not be taken under your signature. Send the orders to the chamber. If they fall there, they fall by a vote."
+> **Lucas Belzens:** "Madam President. The buyers signed sale contracts with the Republic. You put their undertakings under public administration for ninety days. My bench asks you to send the orders to the chamber. If they fall there, they fall by a vote."
 
 > `[if: flag.bond.lucas >= 2]` **Lucas Belzens:** "I have sat across a table from you often enough to say this plainly. I think you will sign them again. I came so that you would have heard the other answer in this room first."
 
-Livia opens the door to the next room, and Ziara Keln comes in without sitting down.
+The chief of staff opens the door to the next room. Ziara Keln comes in without sitting down.
 
-> **Ziara Keln:** "My people are still at the gates. The ships are loading and the counters are open. They will stay as long as the order does, and they will go home the day it falls. I have nothing to ask you today. I would like to hear which it is."
+> `[if: flag.orders.port]` **Ziara Keln:** "The ships are loading under a public rota. The dock delegates asked me whose rota they'll work on Saturday."
 
-> **Livia Harvan:** "Ibicuí will be for you either way now. The farm states will not. I can count the rest only after you answer."
+> `[if: flag.orders.bank]` **Ziara Keln:** "The cooperatives are filing with the public administrator. If the board takes over on Friday, tell them who gets the applications already on the counter."
+
+> `[if: flag.orders.utility]` **Ziara Keln:** "The households that had the higher tariff suspended want to know which rate will be on their next bill."
+
+> **Livia Harvan:** "The Senate wants to know who had the authority to sign. The district offices want to know who answers for the service on Monday."
 
 → answer
 
@@ -53,13 +57,13 @@ Livia opens the door to the next room, and Ziara Keln comes in without sitting d
 
 ⚙️ Reactions, one line each. Salgado drafts it and says once that she would not have. Lucas leaves with the sentence his campaign will use. Keln has nothing to bargain for. Mertens will carry it to a chamber that was not asked. No decision.
 
-> **Renata Salgado:** "I will draft the second order tonight. I will draft it properly. I would not have signed it."
+> **Renata Salgado:** "I'll draft the renewals for the undertakings already under order. I want my advice about the Senate entered in the file beside them."
 
 > **Lucas Belzens:** "Then the Senate was not asked, and I will say so in every state until the count. Good afternoon, Madam President."
 
 > **Ziara Keln:** "My conference meets before yours. It has read four years of your decrees. It will read these with some attention."
 
-> **Caio Mertens:** "I will tell the chamber it has been spared a vote. It will not thank either of us."
+> **Caio Mertens:** "I'll take the signed copies to the chamber. The benches will see whose authority the renewals rest on."
 
 1. **Close the file**
 
@@ -69,13 +73,15 @@ Livia opens the door to the next room, and Ziara Keln comes in without sitting d
 
 ⚙️ Reactions, one line each. The orders fall by a vote; the buyers return; the companies' accounts were already spent on the suppliers. Keln leaves first. No decision.
 
-> **Caio Mertens:** "They fall on Friday, then. The buyers will have their boards back within the month. What the accounts paid to the suppliers stays paid."
+On Friday the clerk reads out the Senate's tally. The orders have fallen.
 
-> **Ziara Keln:** "My people will be off the gates by the evening shift. My conference has read your decrees. It will now read how they ended."
+> **Caio Mertens:** "The buyers get their boards back. Treasury will carry forward the payments already made to suppliers from those accounts."
+
+> **Ziara Keln:** "I'll tell my conference how the vote went. The people who work there will want the handover notices before the evening shift."
 
 > **Lucas Belzens:** "Thank you. I will say in the chamber that you sent them, and I will not say more than that."
 
-> **Livia Harvan:** "Ibicuí will hear it from the radio. I would be in Katanaí before the weekend if I were you."
+> **Livia Harvan:** "Send the notices to every office named in the orders before the radio reads out the tally."
 
 1. **Close the file**
 

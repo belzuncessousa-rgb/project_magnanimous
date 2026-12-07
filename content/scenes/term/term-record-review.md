@@ -18,15 +18,15 @@ turn: 1
 
 ## opening
 
-It is past eight. The lamps are on in the office and somebody has sent up sandwiches nobody ordered. Caio Mertens has taken the chair by the window. Alexander Fontes has a single sheet in front of him, face down.
+It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair by the window while Fontes sets the Treasury sheet face down in front of him.
 
 `[if: flag.project2_advance_returned]` Fontes turns the sheet over. A receipt for the return of the advance is stapled to the top.
 
-> `[if: flag.project2_advance_returned && flag.project2_financing == 'private']` **Alexander Fontes:** "Brandt's members have their advance back. We missed the date for the order. Take the project off the list of works under way."
+> `[if: flag.project2_advance_returned && flag.project2_financing == 'private']` **Alexander Fontes:** "Brandt's members have their advance back. The deadline passed without a work order. Keep the site off the list of works under way."
 
 > `[if: flag.project2_advance_returned && flag.project2_financing != 'private']` **Alexander Fontes:** "The deadline passed without a signed order. We've returned the foreign advance. Make sure the campaign office knows before it prints the map."
 
-> **Livia Harvan:** "Ten months to the count. Tonight we decide what we say we did. I'd like the party to hear it from us before it hears it from the Clarion."
+> **Livia Harvan:** "The party will ask for a record before it chooses a candidate. Let's give them the work we can show them before the Clarion gives them its list."
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda Troes sits at the end of the table with the notebook she has kept since the first night.
 
@@ -42,25 +42,25 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 ⚙️ One line per thing the state of the game supports, and only then. Each is said by the person who would have to defend it in public. A government that did little hears a short list, and Mertens says so. Read: `initiative.*`, `project1_operating` / `project2_operating`, `pec_passed`, `tax_reformed`, `arrears`, `crisis_avros`, `record.cartels`, `record.social`, `record.abroad` (engine, src/game/record.ts).
 
-> `[if: flag.initiative.public_health]` **Livia Harvan:** "Dara's clinics kept their longer hours. That is a thing a person can check on her own street."
+> `[if: flag.initiative.public_health]` **Livia Harvan:** "The clinics that got longer hours have kept them. Health can give us the list of districts. Put the addresses and the hours on the same page."
 
-> `[if: flag.initiative.basic_education]` **Livia Harvan:** "Kaval filled the teaching posts in the interior. The teachers are still there."
+> `[if: flag.initiative.basic_education]` **Livia Harvan:** "Education can give us the posts the programme filled in the interior. Put the vacancies on that sheet too."
 
-> `[if: flag.initiative.transfers]` **Caio Mertens:** "The transfers reached the families every month. The Archbishop counts plates. He says the count went down."
+> `[if: flag.initiative.transfers]` **Caio Mertens:** "The payments office can tell us which families received the transfers. I'd bring the waiting list as well. That's where the district reporters will start."
 
-> `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Marne has works that are open. People use them."
+> `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Marne can take us through what's open. Leave the signed orders on a separate page, with their inspection dates."
 
 > `[if: !flag.project1_operating && !flag.project2_operating && (flag.project1_awarded || flag.project2_awarded)]` **Livia Harvan:** "Marne has a site and a schedule. Nothing a voter can walk into yet."
 
 > `[if: flag.pec_passed]` **Livia Harvan:** "The constitutional package is law. The states that lost by it will campaign on that."
 
-> `[if: flag.tax_reformed]` **Alexander Fontes:** "The tax law is in force and collecting. I can defend what it raised."
+> `[if: flag.tax_reformed]` **Alexander Fontes:** "The tax law is in force. I'll put the old returns beside the ones collected under the new rates."
 
 ⚙️ A big state's money (state-economy specialist, 3 December). Where the state owns and provides, far more passes through the Treasury every turn and no more is left to spend (`public_turnover`, whole billions a turn, written at every turn start from `publicTurnover` in src/core/control.ts; the measured state line stands near 120 here, the middle road under 20, the market and quiet lines at 0). The ledger's slip shows the larger sum; this is the one place where somebody says in plain words why it is not money. Livia asks as the campaign would; Fontes answers as the Treasury.
 
 > `[if: flag.public_turnover >= 50]` **Livia Harvan:** "One thing the Clarion will ask. The Treasury takes in far more than it did when we came. People will want to know where it went."
 
-> `[if: flag.public_turnover >= 50]` **Alexander Fontes:** "It went out again in the same month. The fares of a public company come in, and its wages and its repairs go out. The takings of everything the state runs come in, and the payroll of everything the state runs goes out. A state through which more money passes has more people on its payroll. It does not have more to spend. What is left at the end of the month is what I have always shown you, and it is no larger."
+> `[if: flag.public_turnover >= 50]` **Alexander Fontes:** "Take a public ferry. The fares come into the Treasury. The crew's wages and the repair bills go out of it. A state through which more money passes has more people on its payroll. It does not have more to spend. The balance is what's left when the bills are paid."
 
 > `[if: flag.arrears > 0]` **Alexander Fontes:** "And this sheet. Suppliers we have not paid. Lucas Belzens has the same sheet, because the suppliers sent it to him."
 
@@ -93,7 +93,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 2. **"The services. What stayed open."** `[show if: flag.initiative.public_health || flag.initiative.basic_education || flag.initiative.transfers]` `[flag: record_focus = services]` `[pm opinion +1]`
    ↳ > **Caio Mertens:** "The Movement will like that. It is what they joined for."
 3. **"What we built."** `[show if: flag.project1_operating || flag.project2_operating || flag.project1_awarded || flag.project2_awarded]` `[flag: record_focus = works]`
-   ↳ > `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Then Marne travels with you."
+   ↳ > `[if: flag.project1_operating || flag.project2_operating]` **Livia Harvan:** "Then Marne travels with you. He can take the reporters to an operating site."
    ↳ > `[if: !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "Then we are asking people to vote for a site that is not open yet."
 4. **"The reforms. The rules we changed."** `[show if: flag.pec_passed || flag.tax_reformed]` `[flag: record_focus = reforms]`
    ↳ > **Alexander Fontes:** "Then somebody has to explain them in one sentence."
@@ -109,7 +109,9 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > **Caio Mertens:** "Then the benches. I have been round them all."
 
-> `[if: flag.bench_debts == 'honoured']` **Caio Mertens:** "Odel Harvan's people were paid what they were promised. They remember it."
+> `[if: flag.bench_debts == 'honoured' && !flag.bench_debts_quiet]` **Caio Mertens:** "Treasury put the settlement on the public schedule. The benches have the same copy we do."
+
+> `[if: flag.bench_debts == 'honoured' && flag.bench_debts_quiet]` **Caio Mertens:** "The district offices got the money. The Ledger is asking why the public schedule still shows no settlement. I'm getting calls from the benches about what they should say."
 
 ⚙️ Nominees who come back here (author, 2 December 2026), one line each from Mertens' notes, by office and not by name (the slots are PLACEHOLDERS): `nominee_opp_works` at the regional works secretariat (`nominee.opp_works`), `nominee_opp_health` at Health (`nominee.opp_health`), `nominee_nf_commission` in the chair of the Front's history commission (`nominee.nf_commission`).
 
@@ -123,9 +125,9 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.nominee.opp_health == 'other_name']` **Caio Mertens:** "Health went to the OPP's second doctor when Owin Dara left. Odel counts the chair as his, a little less loudly."
 
-> `[if: flag.bench_debts == 'renegotiated']` **Caio Mertens:** "Odel Harvan's people took less than they were promised and signed for it. They will not campaign against us. They will not campaign for us either."
+> `[if: flag.bench_debts == 'renegotiated']` **Caio Mertens:** "The whole list went into the handover. The benches are still waiting. They'll ask to see the first budget from whoever takes office."
 
-> `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel Harvan's people were promised things in the budget that never arrived. They will not take a promise from this office again."
+> `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "The benches that were on the list still have their copies. They want to see the terms of any new agreement up front."
 
 ⚙️ Side-demands of 4.1 (`party-benches-rooms`), settled at 6.2: one line for each promise kept (`side_kept.<party>.<id>`) and one for each kind of promise broken (`side_broken.<party>`). These stand in for a general read-out: Mertens names only what was promised and what became of it.
 
@@ -149,7 +151,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > `[if: flag.side_broken.cv || flag.side_broken.fff]` **Caio Mertens:** "The line in Social Programmes you promised in February never appeared. They tell their own people who promised it."
 
-> `[if: flag.side_broken.ca]` **Caio Mertens:** "The audit posts were filled the old way. Telves has the list and reads from it."
+> `[if: flag.side_broken.ca]` **Caio Mertens:** "Telves is still asking for an open competition for the audit posts. He sent me a copy of the paragraph he wanted in the announcement."
 
 > `[if: flag.side_broken.pm]` **Caio Mertens:** "Our own bench was promised its districts first and saw nothing. It has not forgotten who was in the room."
 
@@ -197,7 +199,7 @@ It is past eight. The lamps are on in the office and somebody has sent up sandwi
 
 > **Ziara Keln:** "One thing more, for the count. If my speakers stand on your platforms, my conference will want a chair in the next cabinet: Justice, with Interior and Labour. It would take Defense in its place."
 
-> **Alexander Fontes:** "The Treasury pays part of it, in every ministry's wage bill. The employers pay the rest, and Lucia Brandt will be in this office within the week."
+> **Alexander Fontes:** "Treasury has to allow for it on public payrolls. Private employers have to allow for it on theirs. Brandt will ask whether they should enter the full increase now or wait for the output figures."
 
 1. **"Raise it now."** `[flag: minimum_wage = raised]` `[flag: coalition_offer.cv = accepted]` `[flag: ask.cv = justice]` `[flag: ask.cv.fallback = defense]` `[cv opinion_rv +2]` `[business opinion_rv -2]` `[unions opinion_rv +1]` `[household +4 @ all]` `[+1 WELF]` `[if: !flag.cv_price]` `[flag: cv_price = signed]` `→ calls`
    ↳ > **Ziara Keln:** "Then my conference will hear your name with some patience."
@@ -276,11 +278,11 @@ The telephone on Livia's side of the table rings. She listens for a long time an
 
 > `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "It concerns Pelan Avros's cousin's company. And a payment to you."
 
-> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It concerns Pelan Avros's cousin's company. They have a record of the bills paid for your mother's care."
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It names Pelan Avros's cousin's company. The company paid for your mother's care. The money went straight to the provider. The reporter read me the entry."
 
 > `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "It concerns a director at Corvel. And a payment to you."
 
-> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It concerns a director at Corvel. They have a record of the bills paid for your mother's care."
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It names a director at Corvel and a payment from the consortium to your mother's care provider. The reporter read me the entry."
 
 > `[if: flag.record_focus == 'honest']` **Caio Mertens:** "An hour ago we said we would tell people what we had not finished. Here is a chance, and sooner than I wanted."
 

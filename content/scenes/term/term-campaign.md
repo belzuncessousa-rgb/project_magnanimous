@@ -16,21 +16,29 @@ turn: 2
 
 ## opening
 
-> **Campaign aide:** "The stations will take a statement when you are ready. The commission keeps the ballot as filed. Your name stays on it."
+On the table there are five state schedules and the final list of names from the electoral commission. A campaign aide lays the broadcast times beside them.
+
+> **Campaign aide:** "The stations have kept time for a statement if you want it. The commission has already filed the ballot with your name on it."
 
 ⚙️ Added in the skeleton pass: the aide opens with the claim chosen at the record review (`record_focus`, 7.1) and with who is standing with her (`coalition_offer.*`, `cv_price`, `fff_endorses`). One line each, read from a clipboard.
 
-> `[if: flag.record_focus == 'services']` **Campaign aide:** "The first banner is the clinics and the schools. It is what you chose in February, and it is on every platform."
+> `[if: flag.record_focus == 'services']` **Campaign aide:** "We've put the service record first, as you asked. The district offices can tell us which of the figures people will recognize from their own town."
 
-> `[if: flag.record_focus == 'works']` **Campaign aide:** "The first banner is the works. Minister Marne has asked to travel with you."
+> `[if: flag.record_focus == 'works' && (flag.project1_operating || flag.project2_operating)]` **Campaign aide:** "Marne has given us the operating notices for the works speech. The sites that still need inspection are listed with the signed orders."
 
-> `[if: flag.record_focus == 'reforms']` **Campaign aide:** "The first banner is the new rules. We have one sentence for each, as you asked."
+> `[if: flag.record_focus == 'works' && !flag.project1_operating && !flag.project2_operating]` **Campaign aide:** "Marne can give us the dates on the signed orders. The works speech can say where the crews are and what the sites still need before opening."
 
-> `[if: flag.record_focus == 'honest']` **Campaign aide:** "The first page says what was not finished. The volunteers were nervous about it."
+> `[if: flag.record_focus == 'reforms']` **Campaign aide:** "The first page gives the rules you changed and the dates they took effect. The staff put the proposals that stayed in the Senate on the briefing sheet."
 
-> `[if: flag.coalition_offer.cv == 'accepted' && flag.candidate != 'cv']` **Campaign aide:** "The Vanguard's speakers will share two platforms with us."
+> `[if: flag.record_focus == 'honest']` **Campaign aide:** "You asked us to lead with the unfinished work. The volunteers asked who to send people to when the questions begin. We've put the offices on the page."
 
-> `[if: flag.coalition_offer.ca == 'accepted']` **Campaign aide:** "Roan Telves has sent a letter of support."
+> `[if: flag.late_service_public]` **Campaign aide:** "Health's published service record gives the district names and a contact number beside the cases still open. The local desks have that page."
+
+> `[if: flag.late_service_followup]` **Campaign aide:** "Health sent the unresolved cases back to the offices holding them and asked each office for a date it can reply. The campaign brief can say exactly that."
+
+> `[if: flag.coalition_offer.cv == 'accepted' && flag.candidate != 'cv']` **Campaign aide:** "The Vanguard has our dates. We've left space beside ours on the speaking lists we sent them."
+
+> `[if: flag.coalition_offer.ca == 'accepted']` **Campaign aide:** "Roan Telves has confirmed the Alliance agreement. His office has the programme we're speaking from."
 
 > `[if: flag.fff_endorses == 'solano']` **Campaign aide:** "Faith and Family's pastors are reading Solano's name from the pulpit in Tapira and Mognagna."
 
@@ -70,19 +78,21 @@ turn: 2
 
 > `[if: flag.record.closest.ibira]` **Campaign aide:** "Ibira is one of them."
 
-> `[if: flag.record.first_round_risk]` **Campaign aide:** "The canvass has you third. The danger is this round, not the next one."
+> `[if: flag.record.first_round_risk]` **Campaign aide:** "The canvass has you third. We have to get through the first round before we can ask anyone for their second vote."
 
 ⚙️ The second round, read before it happens (election review round 2, T28): `record.runoff_read` (safe / close / at_risk) and `record.runoff_rival` (lucas / pm / solano) come from the same count the commission will make. One line, only when a second round is in sight and it is not safe. No figures. Tone: the same clipboard.
 
-> `[if: flag.record.runoff_read == 'at_risk' && flag.record.runoff_rival == 'solano']` **Campaign aide:** "If it goes to a second count, the others' voters go to Solano. On today's canvass that count is not ours."
+> `[if: flag.record.runoff_read == 'at_risk' && flag.record.runoff_rival == 'solano']` **Campaign aide:** "If we face Solano in a runoff, our canvass puts him ahead. His people expect to pick up more of the voters whose candidate is out."
 
-> `[if: flag.record.runoff_read == 'at_risk' && flag.record.runoff_rival == 'lucas']` **Campaign aide:** "If it goes to a second count, Solano's voters go to Lucas Belzens. On today's canvass that count is not ours."
+> `[if: flag.record.runoff_read == 'at_risk' && flag.record.runoff_rival == 'lucas']` **Campaign aide:** "If we face Lucas Belzens in a runoff, he leads on our canvass. We would have to bring some of Solano's voters across."
 
-> `[if: flag.record.runoff_read == 'at_risk' && flag.record.runoff_rival == 'pm']` **Campaign aide:** "If it goes to a second count, Solano's voters go to the Movement's name. On today's canvass that count is not ours."
+> `[if: flag.record.runoff_read == 'at_risk' && flag.record.runoff_rival == 'pm']` **Campaign aide:** "If we face the Movement in a runoff, their candidate is ahead on our canvass. We would need more of the people who are voting for Solano first."
 
-> `[if: flag.record.runoff_read == 'close']` **Campaign aide:** "If it goes to a second count, the others' voters go to one name. That count would be close."
+> `[if: flag.record.runoff_read == 'close']` **Campaign aide:** "Our canvass puts a runoff close. A vote for somebody else today could go either way at that count."
 
 ⚙️ No withdrawal (author's decision D3, review round 2): she decided whether to run before she filed. The two answers left are to campaign or to stop appearing; her name stays on the ballot in both.
 
 1. **"Continue with the public appearances."** `[flag: campaign_active = true]`
+   ↳ The aide takes the state schedules to the door and asks the driver to wait for the first address.
 2. **"End the appearances. Keep my name on the ballot."** `[flag: campaign_stopped = true]`
+   ↳ The aide turns over the broadcast schedule and calls the stations to cancel the appearances.

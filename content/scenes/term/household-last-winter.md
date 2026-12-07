@@ -19,31 +19,31 @@ follows: personal-amanda-office   # the household voice: the same afternoon. Whe
 
 ## opening
 
-The housekeeper comes in by the garden door with the market bag over her arm. It is Saturday, and the kitchen staff are off until the evening.
+On Saturday Irene comes in by the garden door with the market bag over her arm. She sets it down carefully and holds the egg carton level while she lifts it out.
 
 > **Irene Mourão:** "Don't get up, Madam President. I'm only putting these away."
 
 1. **"What did you find at the market?"** `→ bag`
 2. **Let her get on with it.**
-   ↳ She puts the bag on the table and starts with the eggs.
+   ↳ Irene counts the eggs into a bowl and takes the empty carton back to the door for next week.
 
 → END
 
 ## bag | Prices
 
-She takes things out one at a time and says what she paid for each without being asked.
+She unfolds the receipt and runs a finger down it while she empties the bag.
 
-> `[if: ((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised'))]` **Irene Mourão:** "Beans went up again. And flour. The man at the stall says the harvest goes to the port first now and what's left comes to us. I don't know if that's true. I know what I paid."
+> `[if: ((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised'))]` **Irene Mourão:** "Beans went up again. And flour. The man at the stall says the harvest goes to the port first now. He had one sack of beans open, where he usually has two. I asked him to weigh out what I'd bought last week and counted the change twice."
 
-> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && (flag.debt_default || flag.debt_downgrade)]` **Irene Mourão:** "Everything from outside costs more since the trouble with the banks. Oil, soap, the tinned things. The shop on our road has stopped giving credit to anyone."
+> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && (flag.debt_default || flag.debt_downgrade)]` **Irene Mourão:** "Oil and soap went up after the trouble with the debt. The shop on our road has stopped giving credit. My mother used to settle up there when her pension came in. Now she takes her purse every time."
 
-> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && !(flag.debt_default || flag.debt_downgrade) && flag.initiative.transfers && output@ibicui < 950]` **Irene Mourão:** "About what it was. My mother buys the month's rice on the first, when the assistance comes, so the end of the month doesn't catch her. Half the street does it. The stall orders extra for that day."
+> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && !(flag.debt_default || flag.debt_downgrade) && flag.initiative.transfers && output@ibicui < 950]` **Irene Mourão:** "About the same as last week. My mother buys the month's rice on the first, when the assistance comes. We used to buy it by the cup when the tin ran low. Now the stallholder puts her bag aside on the morning he opens the sack."
 
-> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && !(flag.debt_default || flag.debt_downgrade) && output@ibicui >= 950]` **Irene Mourão:** "More, all of it. Everybody has money, so everybody pays. My brother at the port laughs at the prices. My mother's pension didn't go up with his wages."
+> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && !(flag.debt_default || flag.debt_downgrade) && output@ibicui >= 950]` **Irene Mourão:** "My brother at the port says, 'Everybody has money, so everybody pays.' He still buys the better cut of meat on Fridays. My mother's pension didn't go up with his wages. When she wants meat she has to ask him to bring some."
 
-> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && !(flag.debt_default || flag.debt_downgrade) && !flag.initiative.transfers && output@ibicui < 950]` **Irene Mourão:** "About what it was, and a little more. It's always a little more."
+> `[if: !((flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released') || (flag.export_agreement == 'concession' && flag.export_terms != 'revised')) && !(flag.debt_default || flag.debt_downgrade) && !flag.initiative.transfers && output@ibicui < 950]` **Irene Mourão:** "About what it was. It's always a little more at the bottom of the receipt. I buy the same things and cross out one line if I haven't enough."
 
-> `[if: flag.utility_sold]` **Irene Mourão:** "The light bill is what frightens people now. It comes from the new company, and it comes with a date."
+> `[if: flag.utility_sold]` **Irene Mourão:** "My mother circles the date on the light bill now. She learnt to do it when the new company's bills started. She asks me to look at it even before she's opened the envelope."
 
 1. **"What do they say about me, at the market?"** `→ street`
 2. **"Thank you. I'll leave you to it."** `→ END`
@@ -52,25 +52,25 @@ She takes things out one at a time and says what she paid for each without being
 
 She closes the cupboard before she answers.
 
-> `[if: (flag.budget.health == 'cut' || flag.budget.education == 'cut')]` **Irene Mourão:** "I don't say where I work any more, Madam President. Not at the market. It's easier. My mother defends you, and then she comes home and asks me why they took it away."
+> `[if: (flag.budget.health == 'cut' || flag.budget.education == 'cut')]` **Irene Mourão:** "I don't say where I work any more, Madam President. At the egg stall they used to ask what I was making for supper here. They started asking what to tell people who'd been sent home. I never had an answer they could use."
 
-> `[if: flag.budget.health == 'cut' && flag.celia_died]` **Irene Mourão:** "She lit a candle for your mother herself, Madam President. She says the two of them waited in the same queue, in two different towns. She doesn't say it against you."
+> `[if: flag.budget.health == 'cut' && flag.celia_died]` **Irene Mourão:** "My mother lit a candle for your mother herself. She says the two of them waited in the same queue, in two different towns. She wanted you to know she was thinking of her."
 
-> `[if: flag.budget.health == 'cut' && !flag.celia_died]` **Irene Mourão:** "She asks after your mother. She says the two of them wait in the same queue, in two different towns, and that yours must tell you the same things she tells me."
+> `[if: flag.budget.health == 'cut' && !flag.celia_died]` **Irene Mourão:** "She asks after your mother. She says the two of them wait in the same queue, in two different towns. She wants to know how early people have to get there on your mother's hill."
 
 > `[if: !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && (flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private')]` **Irene Mourão:** "My mother sent you this. Guava jam, from her own tree. She said to say it's for the doctor at the clinic, and that you'd know what she meant."
 
 > `[if: !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && (flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private')]` **Irene Mourão:** "They say your name the way they say a neighbour's. The woman at the egg stall asked me if you were sleeping enough."
 
-> `[if: !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && flag.state_provision >= 1.5]` **Irene Mourão:** "They say you did some of it. The clinic, a little. The school, a little. Then somebody says what it costs now, and they start again. But they say your name kindly."
+> `[if: !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && flag.state_provision >= 1.5]` **Irene Mourão:** "They say you did some of it. Yesterday at the egg stall one woman had a number to ring for her daughter. The woman next to her took it down and asked whether anyone had answered yet."
 
 > `[if: !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && flag.state_provision < 1.5 && output@ibicui >= 950]` **Irene Mourão:** "My brother says you're the best thing that happened to the port. He says it loudly. My mother says the port isn't the country, and then they don't speak until supper."
 
 > `[if: !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && !(flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private') && flag.state_provision < 1.5 && output@ibicui < 950]` **Irene Mourão:** "They say you're honest. They're still waiting, Madam President. They haven't stopped liking you."
 
-> `[if: flag.orders.port && flag.control.port_authority == 'state']` **Irene Mourão:** "My brother rang from Katanaí the night of your order. The contractor's man is gone from the gate, and the port's own clerk reads the rota. He wanted me to tell you before the newspapers did."
+> `[if: flag.orders.port && flag.control.port_authority == 'state']` **Irene Mourão:** "My brother rang from Katanaí. He says the port's own clerk reads the rota at the gate now. My brother knows him from before. He asked me to tell you he can go straight to the clerk when the hours are wrong."
 
-> `[if: (done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60)]` **Irene Mourão:** "And they ask me if it's safe here, in this house. I tell them it's the safest house in the country. I'd like that to be true."
+> `[if: (done.term-palace-incident || flag.cartel_war == true || flag.cartel_dominance || stability@mognagna < 60)]` **Irene Mourão:** "My mother asks if it's safe in this house. I tell her it's the safest house in the country. She still waits up for me if I have the late bus."
 
 1. **"Thank your mother for me."** `[show if: !(flag.budget.health == 'cut' || flag.budget.education == 'cut') && (flag.state_provision >= 3.5 && (flag.budget.health == 'regular' || flag.budget.health == 'high') && flag.control.health != 'mixed' && flag.control.health != 'private' && (flag.budget.education == 'regular' || flag.budget.education == 'high') && flag.control.education != 'mixed' && flag.control.education != 'private')]`
    ↳ She puts the jar on the shelf above the stove, where you will see it.

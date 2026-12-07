@@ -14,15 +14,15 @@ turn: 2
 
 ## opening
 
-Livia brings a copy of the agenda circulated to OPP delegates. She removes her old palace covering sheet before she hands it over.
+Livia waits for the acting Chief of Staff to finish with your diary. She has come with the agenda circulated to the OPP delegates. Her name is on its cover as the party's leader. Inside she has marked the meeting where the delegates will settle their first question to the Senate.
 
-> `[if: flag.livia_handoff_release == 'deputy' || flag.public_record == 'released']` **Livia Harvan:** "Our Senate spokesman can ask about the published reply dates or save his question for the first estimates hearing of the new term."
+> `[if: flag.livia_handoff_release == 'deputy' || flag.public_record == 'released']` **Livia Harvan:** "Our spokesman has the reply dates the palace made public. Two districts still want to know who will answer their request. He can ask on those dates or keep the question for the first estimates hearing of the new term."
 
-> `[if: flag.livia_handoff_release != 'deputy' && flag.public_record != 'released']` **Livia Harvan:** "The ministries' replies are still with the palace. Our Senate spokesman is keeping a question for the first estimates hearing of the new term."
+> `[if: flag.livia_handoff_release != 'deputy' && flag.public_record != 'released']` **Livia Harvan:** "The replies are still with your office. Our spokesman will use the first estimates hearing of the new term to ask what the ministries expect to carry forward."
 
 1. **"Ask him to follow the published reply dates."** `[show if: flag.livia_handoff_release == 'deputy' || flag.public_record == 'released']` `[flag: livia_opp_agenda = replies]`
-   ↳ Livia sends the spokesman the publicly released dates. The Senate clerk gives the question a place on the agenda.
+   ↳ Livia sends the spokesman the dates from the published replies. He files the question under the OPP's name and the Senate clerk gives it a place on the agenda.
 2. **"Save the question for the estimates hearing."** `[flag: livia_opp_agenda = estimates]`
-   ↳ Livia marks the item for the estimates hearing. The spokesman will ask the next Treasury which pending commitments it intends to carry.
+   ↳ Livia asks the spokesman to put the question in the party's submission for the estimates hearing. He'll ask the next Treasury which pending commitments it intends to fund.
 3. **"Leave my office out of the party's agenda."**
-   ↳ Livia takes her copy. The delegates will set the question without a request from Lara.
+   ↳ Livia puts the agenda back in her folder. She says she'll take the question to the delegates as they have it.

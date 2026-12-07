@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 8.1 term-nomination, candidate = cv.
 ---
 
-# President Vento Will Run for the Vanguard
+# Vento Files for the Communist Vanguard
 
-President Vento will seek a second term as the candidate of the Communist Vanguard. Ziara Keln announced it in Katanaí. The Popular Movement's delegates did not send her name. St. Veldra's markets opened lower.
+Ziara Keln has filed the Vanguard ticket with President Vento at its head. In the Popular Movement offices a clerk took down the photograph from the last election. She left the hooks in the wall.

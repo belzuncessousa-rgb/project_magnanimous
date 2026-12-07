@@ -8,6 +8,6 @@ priority: 2
 # ⚙️ 8.2 term-campaign-ibicui, an unsupported boast (campaign.boast.ibicui) can backfire.
 ---
 
-# A Boast in Vila Tamarin
+# Another Promise on the Slopes
 
-The President told a meeting in Vila Tamarin that the slopes had been transformed. A woman near the front asked which slope. Marco Prestes said afterwards that people here can check a claim by looking out of the window.
+President Vento promised more work to come at Vila Tamarin. A woman in the school corridor asked what made this promise different from the one she heard four years ago. The people behind her stopped folding their chairs.

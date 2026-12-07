@@ -11,4 +11,4 @@ foreign: true
 
 # Kunasai Ratifies the Trade Charter With Arenza
 
-NEW VELDRANIA — Kunasai has ratified a trade charter with Arenza, the first between the two countries. Vassel has asked to join. Diplomats note that neither great power was a party, and that both sent observers to the signing.
+Kunasai has registered its instrument of ratification for the trade charter with Arenza. The two governments set the charter's effective date through the exchange of instruments. Admission of another country requires a separate decision.

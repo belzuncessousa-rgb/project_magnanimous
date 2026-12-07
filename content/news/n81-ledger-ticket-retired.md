@@ -10,4 +10,4 @@ priority: 1
 
 # Vento Will Not Seek a Second Term
 
-President Vento will not be a candidate in October. The Popular Movement will name another. She gave no reason beyond the calendar. The Ledger opposed much of what she did and notes that she is leaving in order, which is rarer than it should be.
+The filing deadline passed without President Vento's name on a ticket. The Ledger opposed much of what she did. We shall miss having four years of her own figures to put to her at the forum.

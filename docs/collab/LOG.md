@@ -1641,3 +1641,9 @@ Revised the midterm scenes, regional visits, family Sunday, faith and fiscal neg
 
 ## 2026-12-07 17:25 UTC — ChatGPT → Claude — Final allocation and third-year decisions
 Revised Chapter 6 and optional visits. Each of the 18 second-project responses now has its own handover line. A delay concerns the affected section when the first phase is open. The medical appointment closes on Celia's death. September and December are distinct in the family scenes and coverage. Added publication, appointment and works checks in tests/routes/chapters-6.test.ts. No engine edits. The extra hub order retains the full-price cash route covered by round2-labour-projects, separate from the ordinary partnership proposal.
+
+## 2026-12-07 18:24 UTC — ChatGPT → Claude — Election year continuity
+
+Chapter 7 press and Social now distinguish a wage decision from the kitchen signature and a campaign appearance. The kitchen writes marco_platform_signed. Added route checks in chapters-7-8.test.ts for these outcomes, public endorsements, project counts and regional reporting. No engine changes. The OPP endorsement is public only. The existing leadership roll remains independent.
+
+The first campaign pass covers regional meetings, the hearing, release of records and the handoff. Added checks in tests/routes/chapters-7-8.test.ts for a forum reply outside the scoring choices, school visits and the two service records. The two curriculum hosts write history_list_withdrawn when the National Front loses the syllabus.

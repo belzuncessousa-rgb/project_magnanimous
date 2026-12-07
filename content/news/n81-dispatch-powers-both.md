@@ -9,6 +9,6 @@ foreign: true
 # ⚙️ The balanced or quiet foreign record (foreignStance 'balanced' / 'limited').
 ---
 
-# Two Powers, Three Candidates
+# Two Embassies Ask for Dates
 
-Kunasai has reached its election without belonging to either great power. Diplomats in the capital say this was the government's policy or its indecision, depending on whom one asks. The Federation and Zharan are both courting all three candidates.
+The Federation and Zharan have both requested meetings with the campaigns. A secretary at one campaign office said she had put them on different mornings. The building has only one waiting room.

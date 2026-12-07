@@ -98,7 +98,7 @@ Marco takes a folded bus timetable from beside the ledger. On the back the volun
 
 1. **"Leave the sheet with me. I'll read it properly."**
    ↳ > **Marco Prestes:** "That's all I promised them. Keln will ask you herself before the conventions."
-2. **"Give me your pen. I'll sign it here."** `[flag: cv_price = signed]` `[+1 WELF]` `[cv opinion_rv +3]` `[marco loyalty +2]` `[pm opinion_rv -1]` `[cp opinion_rv -1]` `[business opinion_rv -1]`
+2. **"Give me your pen. I'll sign it here."** `[flag: cv_price = signed]` `[flag: marco_platform_signed = true]` `[+1 WELF]` `[cv opinion_rv +3]` `[marco loyalty +2]` `[pm opinion_rv -1]` `[cp opinion_rv -1]` `[business opinion_rv -1]`
    ↳ > **Marco Prestes:** "On the counter, then. I'll take a copy to Keln so she can put what you signed in front of the convention."
 3. **"I'll keep my own programme, Marco. I won't put my name under theirs."** `[flag: cv_price = declined]`
    ↳ > **Marco Prestes:** "I'll take it back to Keln. When people ask at breakfast, I'll tell them you read it and left it unsigned."

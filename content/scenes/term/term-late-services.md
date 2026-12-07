@@ -17,21 +17,23 @@ turn: 2
 
 ## opening
 
-> `[if: flag.initiative.transfers]` **Owin Dara:** "The first approved payment appears here. When someone says they’re still waiting, I want to know which office has their request."
+The Health minister opens the district returns to the pages the clerks have sent back with corrections. A folded appointment slip marks one of them.
 
-> `[if: flag.initiative.public_health]` **Owin Dara:** "The longer clinic hours ran to the end of the year in every district that got them. This is the list of districts that did not, and why."
+> `[if: flag.initiative.transfers]` **Owin Dara:** "The approved payment is on the left. The district enters the date it paid in the next column. Where there's a blank, I want a number a household can call to find out where the request is."
 
-> `[if: !flag.initiative.transfers && !flag.initiative.public_health]` **Owin Dara:** "We ran what we inherited. The clinics opened on the days they always opened. This is the count of people who came on the other days."
+> `[if: flag.initiative.public_health]` **Owin Dara:** "Here are the longer clinic hours the districts actually staffed. The other column is for hours they wanted to offer. The desk can tell you what happened in each of those districts."
 
-> `[if: flag.control.health == 'private' || flag.control.health == 'mixed']` **Owin Dara:** "Since the charge came in, fewer people come in the last week of the month."
+> `[if: !flag.initiative.transfers && !flag.initiative.public_health]` **Owin Dara:** "These are the services already in place. On the left are the days the clinics took patients. On the right are the people who turned up when the desk was closed. A receptionist kept a tally on the back of the notice."
+
+> `[if: flag.control.health == 'private' || flag.control.health == 'mixed']` **Owin Dara:** "Since the charge came in, the desks have been quieter in the last week of the month. One of the receptionists says the first thing people ask her now is whether she can hold a place until payday."
 
 `[if: flag.sugar_bay_bus]` Among the returns from Sugar Bay General is a page from the children's appointment book. You recognise the town the woman with the little boy came from. The receptionist has marked its patients with a small pencilled three.
 
-> `[if: flag.sugar_bay_bus]` **Owin Dara:** "That's when their bus leaves. She puts those names up for morning appointments when a place comes free. I asked her how she found out the times. She said the mothers had been telling her for years."
+> `[if: flag.sugar_bay_bus]` **Owin Dara:** "That's when their bus leaves. When a morning appointment opens up, she checks those names first. She told me she'd known the time for years. The mothers had been telling her at the desk."
 
 ⚙️ The lean state at the counter (Claude, review round 2 T20): after the lower-and-simpler tax law Lara cut procurement and payroll (`lean_state`, `institution-tax-notice` at 4.3). Dara, or the acting minister, names where the hours went: the district offices of Mognagna and Ibira. One line; it is the price of that choice said by the person who runs the counters.
 
-> `[if: flag.lean_state == true]` **Owin Dara:** "The payroll cut of two years ago is in this table too. The district offices in Mognagna and Ibira open three days a week now. The requests did not fall by two days."
+> `[if: flag.lean_state == true]` **Owin Dara:** "The district offices in Mognagna and Ibira open three days a week since the payroll cut. One clerk says he spends the first morning answering the envelopes people pushed under the door while he was out."
 
 `[if: flag.tobacco_reports]` At the back are the quarterly returns you asked for at Sugar Bay. The two hospitals in Ibicuí have begun marking repeat admissions. A patient who goes home and comes back three times appears on the old graph as three separate cases. On the new sheet you can follow the same person through the year.
 
@@ -48,15 +50,15 @@ turn: 2
 
 ⚙️ Education's report: one line by what was funded. Then, in order of precedence, Kaval's letter or the curriculum question. If Kaval has already resigned the acting minister reports and neither section plays.
 
-> `[if: !flag.kaval_resigned && flag.initiative.basic_education]` **Helena Kaval:** "The first-year teachers in the Ibira districts have finished a full year. Most of them asked to stay. That has not happened before."
+> `[if: !flag.kaval_resigned && flag.initiative.basic_education]` **Helena Kaval:** "The new teachers in the Ibira districts finished their first year. Most of them asked to stay. One head gave me her list for next term with the same names on it. She's left their desks as they were."
 
-> `[if: !flag.kaval_resigned && flag.initiative.higher_ed]` **Helena Kaval:** "The university placements are filled. Tekoku has a waiting list for the first time in ten years."
+> `[if: !flag.kaval_resigned && flag.initiative.higher_ed]` **Helena Kaval:** "Tekoku filled its university placements and has a waiting list. The department has put the names of the supervisors beside the students they've taken. I asked it to keep the other students on the page so we can see whom it still owes an answer."
 
-> `[if: !flag.kaval_resigned && !flag.initiative.basic_education && !flag.initiative.higher_ed]` **Helena Kaval:** "I have nothing new to report, because nothing new was funded. The posts that were empty when you took office are empty."
+> `[if: !flag.kaval_resigned && !flag.initiative.basic_education && !flag.initiative.higher_ed]` **Helena Kaval:** "These are the posts the districts could fill on the ordinary budget. The head at one school sent back the same vacancy notice as last term. She changed the date at the top."
 
 > `[if: flag.kaval_resigned]` **Acting Education Minister:** "The ministry's return is in the folder, Madam President. The vacancies are listed by district."
 
-> `[if: !flag.kaval_resigned && flag.school_term_followup == 'staffing']` **Helena Kaval:** "You asked the districts to cost the empty posts. Here, beside each salary, is the date somebody signed on. Where that space is blank, the school is still looking."
+> `[if: !flag.kaval_resigned && flag.school_term_followup == 'staffing']` **Helena Kaval:** "You asked the districts to cost the empty posts. Here's what each post would cost. Where somebody has signed on, their name and start date are beside it. This school has costed both posts down to the bus fare. Both lines are blank."
 
 > `[if: !flag.kaval_resigned && flag.school_term_followup == 'supervisors' && flag.initiative.higher_ed]` **Helena Kaval:** "I brought the names you asked for. Each student has the name of the supervisor who'll meet them on their first day."
 
@@ -72,11 +74,11 @@ turn: 2
 
 > `[if: !flag.kaval_resigned && flag.school_term_followup == 'dates']` **Helena Kaval:** "The schools sent the dates home, as you asked. One head wrote back to say she still had a vacancy. She'd left her own number for the parents to ring."
 
-> `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Helena Kaval:** "I rang the caretaker after the allocation was signed. He wanted to know if he could tell the families when the room would open. I told him to wait until we had a teacher's name. The district can offer the post now."
+> `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Helena Kaval:** "As soon as the allocation was signed, the district put the post out. I rang the caretaker. He's kept the desks in the locked room. I told him we'd give him the teacher's name before he put anything up for the parents."
 
 > `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Lara Vento:** "And your letter?"
 
-> `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Helena Kaval:** "I took it home. You kept your word about the allocation."
+> `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high')]` **Helena Kaval:** "It stayed in my bag. The allocation gives us what you promised. Now I have to find someone for that room."
 
 `[if: !flag.kaval_resigned && flag.kaval_letter == 'held' && !(flag.education_restore_promise && (flag.budget.education == 'regular' || flag.budget.education == 'high'))]` `→ letter`
 
@@ -90,9 +92,9 @@ turn: 2
 
 ⚙️ The letter she did not send at 5.2. The budget was not restored at the final allocation, so she sends it now. No choice changes it; Lara chooses only how she takes it. Helena Kaval is the one further authored departure of the term.
 
-> `[if: flag.education_restore_promise]` **Helena Kaval:** "Last year I showed you a letter and put it back in my bag. You said the next allocation would restore a minimum. I have read the final allocation. I am sending the letter today."
+> `[if: flag.education_restore_promise]` **Helena Kaval:** "Last year I put my letter back in my bag. You said the next allocation would restore a minimum. I checked the signed figures this morning. The district still can't offer the post. I'm handing you the letter today."
 
-> `[if: !flag.education_restore_promise]` **Helena Kaval:** "When I showed you this at the school, you told me to keep the budget as it was. I stayed for the final allocation. I've read it now. My letter is signed."
+> `[if: !flag.education_restore_promise]` **Helena Kaval:** "At the school you told me to keep the budget where it was. I stayed until the final allocation came through. I've put a note beside each vacancy for whoever comes after me. My letter is signed."
 
 1. **"I'm sorry it came to this. Thank you for the four years."** `[flag: kaval_resigned = true]` `[flag: kaval_exit = thanked]` `→ record`
    ↳ > **Helena Kaval:** "I would rather have had the teachers."
@@ -103,20 +105,20 @@ turn: 2
 
 ⚙️ Kaval's red line: churches or parties writing the curriculum. Somebody was promised an hour of it. She asks Lara to withdraw it or accept her resignation. A real decision about church and state, so it carries its compass mark; it is the last one of the term on that axis and closes a bargain made at 6.2 or 6.3, it does not open a new one.
 
-> `[if: flag.faith_concession == 'curriculum']` **Helena Kaval:** "The family hour. Pastor Baal's people have sent me a syllabus for it, on Tabernacle paper. I will not sign a timetable a church has written."
+> `[if: flag.faith_concession == 'curriculum']` **Helena Kaval:** "Pastor Baal's people have sent the material for the family hour. They've put it on the timetable between two ordinary classes. The head wants to know if she has to mark the children absent if their parents ask to take them home."
 
-> `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` **Helena Kaval:** "The history syllabus. Senator Daur's office has sent me the chapters it wants removed. I will not sign a timetable a party has written."
+> `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` **Helena Kaval:** "Senator Daur's office has sent a list of chapters to remove from the history syllabus. The teachers are asking what to do with the exams they've set from the whole book."
 
 > `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'accepted']` **Helena Kaval:** "The commission's chairman signed the list of chapters before it reached my ministry. I am told you were asked about him by name."
 
-> **Helena Kaval:** "Withdraw it, or accept my resignation. I would prefer the first."
+> **Helena Kaval:** "I want to give the head an answer she can use. If you mean to keep this in the school day, you'll need another minister to sign it."
 
 1. **"A voluntary hour, outside class time. The schools lend the room and nothing else."** `[show if: flag.faith_concession == 'curriculum']` `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `[fff opinion -1]`
-   ↳ > **Helena Kaval:** "I can accept that. I will stay."
-2. **"You're right. I withdraw it. I'll tell them myself."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +2]` `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` `[-1 IDEN]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion_rv -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion_rv -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]`
-   ↳ > **Helena Kaval:** "Thank you. They will say you broke your word."
+   ↳ > **Helena Kaval:** "After classes end. No teacher has to take attendance. I'll send the head that instruction, and I'll stay."
+2. **"You're right. I withdraw it. I'll tell them myself."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +2]` `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum']` `[-1 IDEN]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion_rv -2]` `[flag: history_list_withdrawn = true]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion_rv -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]`
+   ↳ > **Helena Kaval:** "I'll tell the schools they can keep the timetable they issued. You'll want to make your calls before they hear it from a head."
 3. **"It stays as agreed."** `[flag: curriculum_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion +1]` `[if: flag.faith_concession != 'curriculum']` `[+1 IDEN]` `[if: flag.faith_concession == 'curriculum']` `[+1 RELIG]` `[fff opinion +1]`
-   ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the hour is worth a ministry."
+   ↳ > **Helena Kaval:** "I'll give the clerk my letter before I leave. The heads have the ministry's number. Make sure somebody is there to answer it in the morning."
 
 → syllabus-gate
 
@@ -130,12 +132,12 @@ turn: 2
 
 ⚙️ The National Front's history syllabus is put to Kaval even when the timetable question was already answered (Claude, review round 2 B26): the deal with Daur at 6.3 (`nf_pact == 'curriculum'`, `party-nf-terms`) can come after her answer on the family hour, and a voluntary hour does not cover it. Her red line is the classroom: a room after four o'clock is one thing, the chapters of a history book are another. Two answers, the same prices as in the curriculum section; `syllabus_answer` = withdrawn / kept. Daur and the Front answer for a withdrawal through `nf_channel`.
 
-> **Helena Kaval:** "There is a second paper. Senator Daur's office has sent me the chapters of the history syllabus it wants removed. A room after four o'clock is one thing. This is the classroom. Withdraw it, or accept my resignation."
+> **Helena Kaval:** "There's also Senator Daur's list. It gives the chapters his office wants out of the history syllabus. That changes what the teachers cover in class and what the pupils can be asked on the exam. I want the whole book to stay. If you sign his list, I'll leave."
 
 1. **"Withdraw the syllabus. I'll tell Senator Daur myself."** `[flag: syllabus_answer = withdrawn]` `[kaval loyalty +2]` `[-1 IDEN]` `[nf opinion_rv -2]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]`
-   ↳ > **Helena Kaval:** "Thank you. He will say you broke your word. The children will read the whole book."
+   ↳ > **Helena Kaval:** "I'll write to the heads before they order the new books. They can use the ones they've already got and teach every chapter."
 2. **"The syllabus stays as agreed with the Front."** `[flag: syllabus_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[nf opinion +1]` `[+1 IDEN]`
-   ↳ > **Helena Kaval:** "Then you will have my letter in the morning. I hope the chapters are worth a ministry."
+   ↳ > **Helena Kaval:** "I'll leave the draft with my letter. The secretary has the heads' questions about the chapters. Whoever signs this will have to answer them."
 
 → record
 
@@ -148,8 +150,8 @@ turn: 2
 > `[if: flag.first_budget_signed && !done.party-faith-count]` **Owin Dara:** "One more thing for your diary. Sugar Bay closes its count of the dry season this week, and both churches bring their books. Nobody expects you there. If you came, they would notice."
 
 1. **"Publish the record, with the gaps in it."** `[flag: late_service_public = true]`
-   ↳ > **Owin Dara:** "Then people can find their own district on it."
+   ↳ > **Owin Dara:** "I'll keep the district names on every page and put the office number beside the items still open."
 2. **"Check the unresolved cases first."** `[flag: late_service_followup = true]`
-   ↳ > **Owin Dara:** "I'll ask each office what it still owes, and to whom."
+   ↳ > **Owin Dara:** "I'll send each office its open cases. I want the contact who can answer for each one and the date they'll write back."
 
 → END

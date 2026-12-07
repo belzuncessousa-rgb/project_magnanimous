@@ -13,30 +13,35 @@ turn: 3
 
 ## opening
 
-The cabinet papers are stacked at the end of the table. Livia has put a card from the OPP conference beside them. It gives the date of the leadership ballot.
+Livia sets the cabinet papers in front of you. She has marked the two decisions due before the weekend. From her own folder she takes a card from the OPP conference, with the proposed date of the leadership ballot.
 
-> **Livia Harvan:** "The conference has opened the contest for party leader. A group of state delegates asked me to stand. I've decided to put my name forward."
+> **Livia Harvan:** "The state delegates who asked me to stand sent me their signatures this morning. I checked them against the conference roll and filed my name. I want to lead the party."
 
-She straightens the corner of the card, then looks up.
+She turns the card over. The deadlines for nominations and objections are on the back.
 
-> **Livia Harvan:** "They'll make the decision. I wanted you to hear it from me before it appears in the papers."
+> **Livia Harvan:** "The conference clerk still has to confirm the ballot. If it goes ahead, the delegates will vote. I wanted you to hear that I'm standing from me."
 
-> **Livia Harvan:** "If they elect me, I'll leave the Chief of Staff role after the result. I won't try to hold both offices."
+> **Livia Harvan:** "If they elect me, I'll hand in my notice as Chief of Staff when the clerk certifies the result. I've put the cabinet's next appointments in order for whoever takes the diary."
 
 → leadership-position
 ## leadership-position
 
 1. **"You have my public support."** `[flag: livia_opp_endorsement = true]` `→ END`
-   ↳ > **Lara Vento:** "I support Livia's candidacy for OPP leader. The delegates will make the decision."
+   ↳ > **Lara Vento:** "You can quote me. I support Livia Harvan for OPP leader. The delegates have the vote."
+   ↳ Livia writes the sentence down on a sheet from her conference folder.
 2. **"I'll keep out of the party's ballot."** `[flag: livia_opp_endorsement = false]` `→ END`
-   ↳ Livia closes the folder.
-   ↳ > **Livia Harvan:** "That's your decision. I'll make my case to the delegates."
+   ↳ > **Livia Harvan:** "Then if they ask, I'll tell them I came here to tell you I was standing. I've got two state delegations to see this evening."
+   ↳ She returns the card to her own folder and leaves the cabinet papers open in front of you.
 3. **"What would you change as leader?"** `[once]` `-> programme`
 
 ## programme
 
-Livia opens the folder she brought from the conference office.
+Livia opens her conference folder to a page from the last party programme. She has put the names of the responsible committee chairs against several promises.
 
-> **Livia Harvan:** "I want the party to publish its schedule and tell delegates when a proposal will be heard. I also want the leadership to check which commitments from the last election were actually kept."
+> **Livia Harvan:** "I want every state delegate to know when to get a proposal in and who can put it on the agenda. Two delegations travelled for the last conference and found their motion had been moved to a morning they couldn't stay for. The leadership never had to answer for it."
+
+She puts a finger on the programme.
+
+> **Livia Harvan:** "And at the next conference I want these chairs to tell us what they did with what we voted for. I'll have to give my own account too. I can start with the promises I took into the cabinet."
 
 → leadership-position

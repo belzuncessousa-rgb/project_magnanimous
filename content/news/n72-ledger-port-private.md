@@ -10,4 +10,4 @@ priority: 1
 
 # The Port Under Private Management
 
-The Katanaí port authority has completed its first full season in private hands. Ships turn around faster and the fees are higher. Lucia Brandt says exporters will pay for speed. Dorival Sena says his members are the speed.
+The Katanaí port authority is in private hands. Exporters want to know how the new fees compare with the time their ships spend waiting. Dockworkers have asked for the same figures by shift.

@@ -14,13 +14,13 @@ follows: diplomacy-arenza-delegation   # merged by meeting (revision, December 2
 
 ## opening
 
-Aroun puts the commission's appointment list beside Vassel's letter. The Vasseli delegate brings a copy of the port authority's timetable with the evenings circled.
+The Vasseli delegate opens the port authority's timetable across her knees and puts it on your desk. She has circled two evenings in pencil.
 
-> **Vasseli delegate:** "Our port can consider additional calls on Tuesday and Thursday evenings. The operator wants a separate agreement on who would pay for a missed sailing and who could change the schedule."
+> **Vasseli delegate:** "Our port has room for extra calls on Tuesday and Thursday evenings. A shipping company can hold the slots for us. Before it puts a crew on the roster, it wants to know who pays if a sailing is missed and who can change the schedule."
 
-> **Celeste Aroun:** "The Arenzan commission covers trade and customs between our two countries. I can ask Vassel to negotiate the port service directly with us."
+> **Celeste Aroun:** "Our commission with Arenza handles trade and customs between the two of us. We can discuss the additional sailings with Vassel under a separate service agreement."
 
 1. **"Ask for a separate service agreement covering those calls."** `[flag: vassel_port_instruction = separate_agreement]`
-   ↳ The delegate asks the Vasseli port authority which operators can commit to both days.
+   ↳ The delegate folds the timetable and puts it back in her case. She'll ask which operators can keep both evenings free while the terms are discussed.
 2. **"Share the timetable and keep the agreements as they stand."** `[flag: vassel_port_instruction = timetable_only]`
    ↳ Aroun clips the existing timetable to the reply. The operators keep running the departures already confirmed.

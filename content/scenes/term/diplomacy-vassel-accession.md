@@ -19,14 +19,16 @@ turn: 3
 
 `[if: !(flag.arenza_charter_in_force && flag.strait_port_terms == 'capacity_requested')]` `→ veldmoor`
 
-> **Vasseli delegate:** "Our operator has reserved the Tuesday and Thursday calls. Our assembly will take up accession if the text says a member has to approve changes to calls at its ports."
+The Vasseli delegate slides over the proposed timetable. She has marked the two new calls in pencil.
 
-> **Celeste Aroun:** "Arenza has signed its consent on those terms. Under the charter you can give Kunasai's consent. Vassel will still have to deposit its own instrument before the calls move to the joint timetable."
+> **Vasseli delegate:** "Our operator has held the Tuesday and Thursday slots. My assembly will take up accession if the text says we can keep deciding what calls our ports accept."
+
+> **Celeste Aroun:** "Arenza has signed its consent with that provision. You can give ours today. Then Vassel's assembly has to ratify, and its government has to deposit the instrument. The sailings keep to the present timetable until that is done."
 
 1. **"Give Kunasai's consent with the port safeguard."** `[flag: vassel_accession_decision = consent]`
    ↳ Aroun files both members' consents with the council. Vassel's delegate sends the text to her assembly for ratification.
 2. **"Ask for a separate service agreement on those calls."** `[flag: vassel_accession_decision = bilateral]` `[flag: vassel_port_instruction = separate_agreement]`
-   ↳ The delegate takes the accession page out of her copy and sends the port proposal home on its own.
+   ↳ The delegate asks for a copy of the proposed port terms to take back separately. Her assembly can consider them on their own.
 3. **"Leave Vassel's application open."** `[flag: vassel_accession_decision = held]`
    ↳ The council keeps the candidate timetable in the file. The existing departures stay on the board.
 
@@ -36,30 +38,30 @@ turn: 3
 
 `[if: flag.veldmoor_terms != 'academy']` `→ END`
 
-Aroun has one more letter, on the Royal Academy of Veldmoor's paper. Helena Kaval has come up for it.
+Aroun opens a letter on the Royal Academy of Veldmoor's paper. The Education minister has come up to hear its decision.
 
-> **Celeste Aroun:** "The Academy's council met last month. It had the joint programme in Atiaiaba on its agenda, and one line about this government."
+> **Celeste Aroun:** "The council considered Atiaiaba's application for a seat last month. The joint programme has its own agreement."
 
 `[if: !flag.veldmoor_condition || (flag.veldmoor_condition == 'files' && (flag.files_outcome == 'opened' || flag.files_outcome == 'compact')) || (flag.veldmoor_condition == 'cartels' && !flag.cartel_dominance && (flag.case_lists == 'both' || flag.case_lists == 'tree' || flag.case_lists == 'piranhas' || flag.case_lists == 'ended')) || (flag.veldmoor_condition == 'taua' && (flag.taua_second_scope == 'hearing' || flag.taua_consulted))]` `[flag: veldmoor_member = true]`
 
 `[if: flag.veldmoor_member]` `[veldmoor relation +1]`
 
-`[if: flag.veldmoor_member]` The letter admits the University of Atiaiaba to the Academy's council, with a seat and a vote.
+`[if: flag.veldmoor_member]` The letter admits the Federal University of Tekoku to the Academy's council, with a seat and a vote.
 
-> `[if: flag.veldmoor_member && flag.veldmoor_condition == 'files']` **Celeste Aroun:** "The council notes that the families' registers were opened. It says an academy can work where that is done."
+> `[if: flag.veldmoor_member && flag.veldmoor_condition == 'files']` **Celeste Aroun:** "The council cites the decision to give families the records of what happened to their relatives. They've accepted that as an answer to the question they put to us."
 
-> `[if: flag.veldmoor_member && flag.veldmoor_condition == 'cartels']` **Celeste Aroun:** "The council notes that the river cases went to the courts. It withdraws its doubt about the arrangement, in those words."
+> `[if: flag.veldmoor_member && flag.veldmoor_condition == 'cartels']` **Celeste Aroun:** "The council reviewed how we dealt with the arrangement on the river. It says its objection has been answered."
 
-> `[if: flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "The council notes that the Tauá works were put to the people on the land. Its field stations will open in the spring."
+> `[if: flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "The council is satisfied that the people on the land at Tauá have a say in the works. That's the question it put to us."
 
-> `[if: flag.veldmoor_member]` **Helena Kaval:** "A seat on that council is what our researchers have applied for and been refused for thirty years. I'll tell the rector tonight."
+> `[if: flag.veldmoor_member]` **Helena Kaval:** "Our researchers have applied for that seat for thirty years. I'll tell the rector tonight and ask who can go to the next meeting."
 
-> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'files']` **Celeste Aroun:** "The council declines the seat. You told its envoy that the families' petition would be looked at again. It records that the registers are still closed."
+> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'files']` **Celeste Aroun:** "The council declines the seat. It says our decision still leaves the families without the records they asked for."
 
-> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'cartels']` **Celeste Aroun:** "The council declines the seat. You told its envoy that the arrangement on the river would be looked at again. It records that the arrangement is still there."
+> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'cartels']` **Celeste Aroun:** "The council declines the seat. It says we haven't answered its concern about the arrangement on the river."
 
-> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "The council declines the seat. You told its envoy that the works in the Tauá Hills would be looked at again. It records that they went on as before."
+> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "The council declines the seat. It says the file still gives it no assurance that the people at Tauá will be heard on the works."
 
-> `[if: !flag.veldmoor_member]` **Helena Kaval:** "The programme stays. The rooms stay. We remain guests in our own laboratory, and they have written down why."
+> `[if: !flag.veldmoor_member]` **Helena Kaval:** "The researchers can carry on with the programme. I'll tell the rector what the council decided. Our people still won't have a vote when it meets."
 
 → END

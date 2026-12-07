@@ -20,21 +20,21 @@ chapter: 7
 
 ## opening
 
-Fontes has not left. The Fund's head of mission is still in the anteroom with his list. Renata Salgado comes in with a bound volume of the statutes, and a clerk brings a second lamp.
+Fontes has not left. The Fund's head of mission is still in the anteroom with his list. The Justice minister brings in the statute book and opens it where a clerk has left a strip of paper.
 
 > `[if: flag.strike_outcome == 2]` **Renata Salgado:** "You asked for the statute on temporary orders. It is the one we used at the port. An order of the President can place an undertaking under public administration when a public service is at risk. It holds for ninety days. After that the Senate has to take it up."
 
 > `[if: flag.strike_outcome != 2]` **Renata Salgado:** "You asked for the statute on temporary orders. No order of yours has rested on it until now. An order of the President can place an undertaking under public administration when a public service is at risk. It holds for ninety days. After that the Senate has to take it up."
 
-> **Alexander Fontes:** "The service at risk is the Treasury. We sold two companies and we still cannot pay the suppliers. I would like someone to tell me what we are about to do before I am asked to sign a receipt for it."
+> **Alexander Fontes:** "We sold the port authority and the development bank, and we still have unpaid suppliers. If you put a company under public administration, I need to know which balance we're taking onto our books."
 
 Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks at Fontes, then at the volume on the desk, and sits where she can see the door.
 
 > **Ziara Keln:** "Madam President. I was told the president who sold the port wished to see me tonight. I came to hear the reason from you."
 
-> **Ziara Keln:** "If it is what the book on your desk suggests, my people can be at the gates and at the counters by morning. They will keep the doors open and touch no ledger. They would be doing it for the clauses you put your name to."
+> **Ziara Keln:** "If you put an undertaking under public administration, the people who work there will want to know who to report to in the morning. I can tell them as soon as I see which orders you've signed."
 
-> **Aldric Voss:** "The barracks will read an order like this the morning it is printed. I will tell them it is lawful. I cannot tell them what to think of who is standing at the port gate."
+> **Aldric Voss:** "The General Staff will ask what you've signed and how long it runs. I'll take them the order and the statute together."
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda Troes has opened the notebook and has not written anything yet.
 
@@ -44,29 +44,30 @@ Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks 
 
 ⚙️ Hub. One order per company that was sold; each is taken once and returns here. The last two answers close it: the signature, shown once at least one order is drafted, or sending everyone home, shown only while nothing is drafted. Figures may be said aloud: they are the companies' operating accounts, which come to the Treasury with the companies (12.0, 20.0, 18.0).
 
-> `[if: !flag.orders_count]` **Renata Salgado:** "I can draft one order for each undertaking. Tell me which."
+> `[if: !flag.orders_count]` **Renata Salgado:** "Each undertaking needs its own order. It gives us authority to run the service for ninety days. The buyer's sale contract stays in the file."
 
 1. **"The Katanaí port authority. Public administration, from tonight."** `[show if: flag.control.port_authority == 'private' && !flag.orders.port]` `[flag: control.port_authority = state]` `[flag: orders.port = true]` `[flag: orders_count += 1]` `[gain: 12 FC]` `[+2 ECON]` `[unions opinion +2]` `[business opinion -2]` `[approval +3 @ ibicui]` `[marco loyalty +1]` `→ orders`
-   ↳ > **Renata Salgado:** "The operators keep their contracts to work the berths. They lose the authority: the rota, the charges and the gate."
+   ↳ > **Renata Salgado:** "The berth operators keep their working contracts. The public authority takes back the rota, the charges and the gate."
    ↳ > `[if: flag.port_concession_extension]` **Renata Salgado:** "The operators hold five more years of their concession. You gave it to them for the wage floor. The order sets that paper aside. They will say the government broke its own bargain, and on the paper they will be right."
-   ↳ > **Alexander Fontes:** "Its operating account comes with it. 12.0. I took 40.0 for that company two years ago and I have not been asked to give it back."
+   ↳ > **Alexander Fontes:** "The port's operating account holds 12.0. I'll enter it separately from the 40.0 we received on the original sale."
 2. **"The development bank. The same order."** `[show if: flag.control.development_bank == 'private' && !flag.orders.bank]` `[flag: control.development_bank = state]` `[flag: orders.bank = true]` `[flag: orders_count += 1]` `[gain: 20 FC]` `[+2 ECON]` `[business opinion -2]` `[approval +2 @ mognagna, ibira]` `→ orders`
-   ↳ > **Alexander Fontes:** "20.0 in its account, and a loan book. The buyers will be in a court abroad by Friday."
-   ↳ > **Ziara Keln:** "The cooperatives in the interior were refused by that bank all last year. They will know by the weekend who answers the counter now."
+   ↳ > **Alexander Fontes:** "The bank's operating account is 20.0. The public administrator takes over the loan book. Its borrowers can keep paying at the same counters."
+   ↳ > **Ziara Keln:** "Can we put the administrator's name on the counter notice? The cooperatives should know where to take the applications still waiting for an answer."
 3. **"The power utility as well."** `[show if: flag.control.power_utility == 'private' && !flag.orders.utility]` `[flag: control.power_utility = state]` `[flag: orders.utility = true]` `[flag: orders_count += 1]` `[gain: 18 FC]` `[+2 ECON]` `[business opinion -2]` `[household +4 @ mognagna, ibira]` `→ orders`
-   ↳ > **Renata Salgado:** "Then the tariff notice of the spring is suspended with it. I will write that in."
-4. **"That is the order. Renata, have it printed tonight."** `[show if: flag.orders_count >= 1]` `[flag: emergency_orders = signed]` `[flag: arrears_settlement = pay]` `[+1 STRUCT]` `[cv opinion +3]` `[cp opinion -3]` `[opp opinion -1]` `[business opinion -2]` `[armed_forces opinion -2]` `[federation relation -2]` `[fontes loyalty -2]` `[cp capacity_rv +4]` `[flag: path_harden += 2]` `→ signed`
+   ↳ > **Renata Salgado:** "I'll attach the tariff notice and mark its suspension. The company needs the same instruction at every billing office."
+   ↳ > **Alexander Fontes:** "18.0 from the utility's operating account. I'll keep it on its own line."
+4. **"That is the order. Have it printed tonight."** `[show if: flag.orders_count >= 1]` `[flag: emergency_orders = signed]` `[flag: arrears_settlement = pay]` `[+1 STRUCT]` `[cv opinion +3]` `[cp opinion -3]` `[opp opinion -1]` `[business opinion -2]` `[armed_forces opinion -2]` `[federation relation -2]` `[fontes loyalty -2]` `[cp capacity_rv +4]` `[flag: path_harden += 2]` `→ signed`
 5. **"No. I wanted to hear it said aloud. Thank you all for coming."** `[show if: !flag.orders_count]` `[flag: emergency_orders = withdrawn]` `[cv opinion -1]` `→ withdrawn`
 
 ## signed | Printed Tonight
 
 ⚙️ The reactions, one line each from the person who will live with it. Fontes will pay the suppliers from the companies' accounts and says what he thinks once. Voss reports, he does not threaten. Keln says the thing the author asked for: her party did not expect this road. Marco telephones only if the port was taken. No decision.
 
-> **Alexander Fontes:** "The suppliers will be paid from those accounts this month. I will sign the receipt, because the money is real. I negotiated both sales. I would like that written down as well."
+> **Alexander Fontes:** "I'll put the operating money toward the overdue supplier bills. The Treasury receipt will show which accounts it came from. Put my name on the minute. I negotiated the sales."
 
-> **Aldric Voss:** "I will take it to the General Staff myself, before they read it in the Clarion. Some of them will ask whose men are at the gates. I will say the police are there too. I would like that to be true by morning."
+> **Aldric Voss:** "I'll take the signed papers to the General Staff before the morning edition. They can read exactly what is under public administration."
 
-> **Ziara Keln:** "For forty years my conference has prepared for a president it would have to push. It has no page for one who sold the port first and then did this. I will have to write one."
+> **Ziara Keln:** "When you sold the port, my conference asked when we would stop taking your calls. I said I'd bring back an answer when there was one. I'll take them the orders in the morning."
 
 > **Renata Salgado:** "Ninety days from tonight. On the ninetieth it goes to the chamber or it comes back to this desk. I will remind you in good time."
 

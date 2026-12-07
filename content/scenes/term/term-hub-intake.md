@@ -18,11 +18,15 @@ turn: 1
 
 ## opening
 
-The east wing of the old monastery in Atiaiaba has new windows and no furniture yet. The placement officer has pinned the list of applicants along one wall of the cloister because it did not fit on a table.
+In the cloister of the old monastery in Atiaiaba, the placement officer has pinned up the first intake's application lists. People are checking their numbers and passing the notice of office hours down the line.
 
-> `[if: !flag.kaval_resigned]` **Helena Kaval:** "Four applicants for every place. I have read the first hundred files myself. Some of them taught themselves from borrowed books."
+> `[if: flag.project.2 == 'awarded']` **Tobias Marne:** "The hub has its signed work order. The local office hasn't confirmed it open. We're meeting about where the first students can start."
 
-> `[if: flag.kaval_resigned]` **Acting Education Minister:** "Four applicants for every place, Madam President. Minister Kaval read the first hundred files before she left. Her notes are in the margins."
+> `[if: flag.project.2 == 'operating']` **Tobias Marne:** "The first part of the hub is open. Today we have to tell the applicants how many students it can take and where their first classes will be."
+
+> `[if: !flag.kaval_resigned]` **Helena Kaval:** "The placement office counts four applicants for every place. Come down the list with me. People have come in to find out whether they should give notice at work or keep their shifts for now."
+
+> `[if: flag.kaval_resigned]` **Acting Education Minister:** "The placement office counts four applicants for every place, Madam President. I asked it to have someone here today to tell the applicants when they will get an answer."
 
 > `[if: flag.hub_partner == 'strawberry']` **Martin Works:** "Thirty of those names already work for me in the evenings. I would rather they studied here than left for Saint Alder."
 
@@ -32,30 +36,36 @@ The east wing of the old monastery in Atiaiaba has new windows and no furniture 
 
 > `[if: flag.grad_student == 'come_back']` **Physics graduate:** "My grandmother rang me in Moreya and read me the whole letter. Even the bit about office hours. She's waiting by the phone to hear about today."
 
-> `[if: flag.tech_partner == 'federation']` **Tobias Marne:** "The snag. Half the laboratory is in crates at Katanaí. Arennian crates. Customs wants a fee and a form the supplier did not send."
+> `[if: flag.tech_partner == 'federation']` **Tobias Marne:** "Some of the equipment on the Arennian supply papers is still at Katanaí. Customs is holding the latest consignment for a fee and a missing form."
 
-> `[if: flag.tech_partner == 'zharan']` **Tobias Marne:** "The snag. Half the laboratory is in crates at Katanaí. Zharani crates, with manuals nobody here can read yet. Customs wants a fee and a certificate."
+> `[if: flag.tech_partner == 'zharan']` **Tobias Marne:** "The latest consignment under the Zharani supply agreement is at Katanaí. Customs has asked for a fee and a certificate. The manuals are with the crates."
 
-> `[if: flag.tech_partner != 'federation' && flag.tech_partner != 'zharan']` **Tobias Marne:** "The snag. Half the laboratory is in crates at Katanaí. Customs wants a fee, and the Treasury has not been asked for it."
+> `[if: flag.tech_partner != 'federation' && flag.tech_partner != 'zharan']` **Tobias Marne:** "Customs is holding the latest equipment consignment at Katanaí until we pay the clearance fee. I've brought their notice for Treasury."
 
 ⚙️ Two earlier answers about the hub come back as things in the building (Claude, review round 2 B42, B46): the share of Tauá's ore reserved for it or sold whole (`hub_ore_share`, the second site at 6.1) and who supplied the machines (`hub_supplier`, the works of 6.3). Marne says them as stock on a floor; no judgement.
 
-> `[if: flag.hub_ore_share == 'reserved']` **Tobias Marne:** "The share of Tauá's ore you reserved is in the store room, in drums. The materials class will start on something dug in this country."
+> `[if: flag.hub_ore_share == 'reserved' && flag.project.1 != 'awarded']` **Tobias Marne:** "The share of Tauá's ore you reserved is in the store room, in drums. The materials class can draw samples from those."
 
-> `[if: flag.hub_ore_share == 'export']` **Tobias Marne:** "The materials class has its first samples. We bought them back from the consortium that bought the ore from us. The students have noticed."
+> `[if: flag.hub_ore_share == 'reserved' && flag.project.1 == 'awarded']` **Tobias Marne:** "The labs have a reserved share of Tauá's ore once the mine can ship it. The placement office has planned the first classes around the material it can get now."
 
-> `[if: flag.hub_supplier == 'federation']` **Tobias Marne:** "The machines from the Federation's approved supplier are the half that arrived. They came with an inspector, who has asked for a desk."
+> `[if: flag.hub_ore_share == 'export' && flag.project.1 != 'awarded']` **Tobias Marne:** "The materials class has its first samples. We bought them back from the consortium that bought the ore from us."
 
-> `[if: flag.hub_supplier == 'tarev']` **Tobias Marne:** "The machines the broker in Tarev found are on the floor already. They came with no papers. Customs has not asked about those, and I have not raised it."
+> `[if: flag.hub_ore_share == 'export' && flag.project.1 == 'awarded']` **Tobias Marne:** "The labs will buy their samples on the market. The mine's export order stays separate from the university's supplies."
 
-> **Tobias Marne:** "8.0 clears it this week and the full class starts in the rooms we built. Without it we start smaller, in rooms the university lends us."
+> `[if: flag.hub_supplier == 'federation']` **Tobias Marne:** "The machines we bought from the Federation's approved supplier arrived under the earlier order. Those are already here. Customs is asking about a different consignment today."
+
+> `[if: flag.hub_supplier == 'tarev']` **Tobias Marne:** "The machines from the broker in Tarev are already here. Our purchasing file shows which papers are still missing. Today's fee is on a different consignment."
+
+Marne shows you the customs notice. The placement officer moves her list to the edge of the table to give him room.
+
+> **Tobias Marne:** "The clearance costs 8.0. Pay it and we can plan for the full class on the date we gave them. Otherwise the university can lend us rooms for a smaller intake."
 
 1. **"Start smaller, in the borrowed rooms."** `[flag: hub_intake = reduced]`
-   ↳ > **Placement officer:** "Then I will write to sixty of them tonight, and to the others in the spring."
+   ↳ > **Placement officer:** "I'll write to the people we can take now and give them the borrowed rooms' addresses. The other applicants need to know when to check in again."
 2. **"Pay the fee. The full class starts on the day we said."** `[cost: 8 FC]` `[flag: hub_intake = full]` `[approval +2 @ tekoku]`
-   ↳ > `[if: !flag.kaval_resigned]` **Helena Kaval:** "Then I will stand in that doorway on the first morning and count them in."
-   ↳ > `[if: flag.kaval_resigned]` **Acting Education Minister:** "The ministry will be at the door on the first morning."
+   ↳ > `[if: !flag.kaval_resigned]` **Helena Kaval:** "I'll have the placement office confirm the full list and the first morning's rooms. We owe the applicants the same answer in their letters and on this wall."
+   ↳ > `[if: flag.kaval_resigned]` **Acting Education Minister:** "I'll have the placement office send each student their room and the time to report on the first morning."
 3. **"Ask the researchers who came back from Veldmoor to teach the first term."** `[show if: flag.veldmoor_exchange == 'accepted']` `[flag: hub_intake = returnees]` `[veldmoor relation +1]`
-   ↳ > **Placement officer:** "Six of them are already in the city. Two have asked whether there is a blackboard."
+   ↳ > **Placement officer:** "Six are in the city. Two have already asked whether there's a blackboard. I'll ask which of them can teach a full term and put those classes on the first timetable."
 
 → END

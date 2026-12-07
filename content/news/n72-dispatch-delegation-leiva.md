@@ -9,6 +9,6 @@ foreign: true
 # ⚙️ arenza_government = leiva (from 7.2): diplomacy-arenza-delegation; the charter is refused or bargained.
 ---
 
-# A Different Delegation From Arenza
+# Leiva Changes the Delegation
 
-NEW VELDRANIA — President Inés Leiva of Arenza has replaced her country's delegation to the talks with Kunasai. The new head of delegation told reporters she had been asked to read every page before agreeing to any of them. Minister Aroun received her for twenty minutes.
+NEW VELDRANIA — The new government of Arenza has named its representatives for relations with Kunasai. President Inés Leiva has asked for a review of the instructions her predecessor left them.

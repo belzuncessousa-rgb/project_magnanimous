@@ -11,4 +11,4 @@ foreign: true
 
 # Arguedas Re-elected in Arenza
 
-Tomás Arguedas has been certified as President of Arenza for a second term, by a narrow margin over Inés Leiva. He said the region's countries should 'finish what they started with each other'. Minister Aroun sent Kunasai's congratulations the same evening.
+Tomás Arguedas has been certified as President of Arenza for a second term, by a narrow margin over Inés Leiva. In his acceptance speech he asked neighbouring governments to complete the work their delegations began last year.

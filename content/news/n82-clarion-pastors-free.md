@@ -10,4 +10,4 @@ priority: 1
 
 # THE PASTORS ARE FREE TO CHOOSE
 
-The President asked for nothing from the Faith and Family Front and was given nothing. Pastor Baal's broadcast named no candidate on Sunday. Edvar Solano was in the third row.
+Faith and Family has issued no endorsement of President Vento. Two pastors in Tapira have already given their congregations different advice. Both asked us to point out that they spoke for themselves.

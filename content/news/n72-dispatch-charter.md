@@ -9,6 +9,6 @@ foreign: true
 # ⚙️ arenza_terms = signed under Arguedas: diplomacy-arenza-charter (7.2).
 ---
 
-# Arenza and Kunasai Take Up a Trade Charter
+# Arenza Approves Trade Charter Text
 
-NEW VELDRANIA — Delegations of Arenza and Kunasai have begun work on a trade charter that would follow from the commission signed in December. Vassel has asked to observe. The Arennian embassy said it 'supports all efforts at regional cooperation', as it said three years ago.
+NEW VELDRANIA — Arenza's legislature has approved a charter that would let the two countries agree on a single customs form where hauliers now fill out two. Each country would keep its own tariffs.

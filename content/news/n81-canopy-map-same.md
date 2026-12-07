@@ -8,6 +8,6 @@ priority: 3
 # ⚙️ Living conditions in the poor states flat or lower.
 ---
 
-# The Map of Need Has Not Changed
+# The Districts Behind the State Figures
 
-The Review compared its own surveys from the first and last year of the term. The map of where children are underweight, where water is carried and where school ends at eleven looks the same. A different government will inherit the same map.
+Mognagna and Ibira have yet to clear both of the Review's benchmarks together. We are printing the district tables alongside the map this year. Readers can look up their own district before a candidate tells them how the state has done.

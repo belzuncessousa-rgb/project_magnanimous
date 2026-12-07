@@ -857,7 +857,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
 
   it('the last page says what each arc became when its flags are written', () => {
     const game = fixture(8, 3, { ...FACES[1], term_ending: 'defeated', election_winner: 'solano', candidate: 'pm', rt_status: 'dismantled', bp_status: 'dismantled',
-      hub_intake: 'full', families_visit: true, minimum_wage: 'raised', lara_course_locked: 'hold', treasury_kept: 'reserve', project2_operating: 2 });
+      hub_intake: 'full', families_visit: true, marco_on_stage: true, minimum_wage: 'raised', lara_course_locked: 'hold', treasury_kept: 'reserve', project2_operating: 2 });
     const heard = play(game, 'term-epilogue', [], /./).heard.join('\n');
     for (const line of [/are in front of judges/, /registers of the old regime are open/, /Rosa Delmar read one name/, /was paid\. Nothing is owed/,
       /National Front's benches kept the paper/, /port works under an agreement both sides signed/, /national wage floor/, /Trains run from Tapira/, /hub in Atiaiaba has students/,
@@ -998,7 +998,7 @@ describe('review round 2: endings, faith and the two squares', () => {
 
   it('D5: a win on the Vanguard ticket has its own ending and leaves a seed; nobody else hears it', () => {
     const acted = { 'control.project1': 'state', tax_reformed: 1, labor_compact: true, cv_price: 'signed', minimum_wage: 'raised' };
-    const won = fixture(8, 3, { ...acted, candidate: 'cv', cv_terms: 'ministries', term_ending: 'reelected', election_winner: 'lara' });
+    const won = fixture(8, 3, { ...acted, marco_platform_signed: true, candidate: 'cv', cv_terms: 'ministries', term_ending: 'reelected', election_winner: 'lara' });
     const heard = all(won, 'term-epilogue');
     for (const line of [/stood on the Communist Vanguard's ticket and was elected/, /already in public hands/, /had already signed their paper/, /two names, for Justice and for Defense/,
       /You did it with a ballot box/, /Marco Prestes has pinned the return/, /it moved by a vote/]) expect(heard).toMatch(line);
@@ -1084,5 +1084,83 @@ describe('review round 2: endings, faith and the two squares', () => {
     const policed = fixture(5, 2, {});
     play(policed, 'term-nf-rally', [/square is cleared by ten/i]);
     expect(policed.state.flags['rival.solano.charge']).toBe('order');
+  });
+});
+
+describe('What the election year papers can verify', () => {
+  const news = (game: Game, prefix: string) => game.collectEdition().papers.flatMap(p => p.items)
+    .filter(item => item.id.startsWith(prefix)).map(item => item.id.slice(prefix.length));
+
+  it.each([true, false])('the district service record has a public or private trail (%s)', publish => {
+    const flags: Flags = publish ? { late_service_public: true } : { late_service_followup: true };
+    expect(news(fixture(7, 2, flags), 'n72-voice-services')).toHaveLength(publish ? 1 : 0);
+    const last = play(fixture(8, 3, { ...flags, term_ending: 'handover' }), 'term-epilogue', [], /./).heard.join(' ');
+    expect(last.includes('district return on the gate')).toBe(publish);
+    expect(last.includes('district replies are filed')).toBe(!publish);
+  });
+
+  it.each(['kept', 'withdrawn'])('an after-school room does not settle the history exam (%s)', syllabus_answer => {
+    const game = fixture(8, 3, { term_ending: 'handover', curriculum_answer: 'voluntary', syllabus_answer });
+    const last = play(game, 'term-epilogue', [], /./).heard.join(' ');
+    expect(last).toContain('voluntary hour after class');
+    expect(last.includes('set the exam again')).toBe(syllabus_answer === 'kept');
+    expect(last.includes('questions on the disputed chapters')).toBe(syllabus_answer === 'withdrawn');
+  });
+
+  it.each(['pm', 'cp'])('covers an authority answer without awarding campaign points (%s)', candidate => {
+    const game = fixture(8, 2, { candidate, campaign_active: true });
+    play(game, 'term-forum', [/shake his hand/i, /explain which offices/i]);
+    expect(game.state.flags.forum_authority).toBe('stated');
+    expect(game.state.flags.forum_answer).toBeUndefined();
+    expect(news(game, 'n82-ledger-')).toEqual([candidate === 'cp' ? 'forum-cp' : 'forum']);
+  });
+
+  it.each([
+    [/hear their questions/i, 'visit'], [/tell them what is still pending/i, 'honest'], [/ask marco to speak/i, 'marco'],
+  ] as const)('distinguishes a visit to the school from no stop (%s)', (choice, report) => {
+    const game = fixture(8, 2, { candidate: 'pm', campaign_active: true, campaign_count: 0, cv_price: 'signed' });
+    expect(news(game, 'n82-voice-stop-')).toEqual(['none']);
+    play(game, 'term-campaign-ibicui', [choice]);
+    expect(news(game, 'n82-voice-stop-')).toEqual([report]);
+  });
+
+  it('reports only a public endorsement at the OPP conference', () => {
+    for (const livia_opp_endorsement of [true, false, undefined]) {
+      expect(news(fixture(7, 3, livia_opp_endorsement === undefined ? {} : { livia_opp_endorsement }), 'n73-ledger-livia')).toHaveLength(livia_opp_endorsement ? 1 : 0);
+    }
+  });
+
+  it.each(['raised', 'indexed', 'refused'])('prints the wage decision independently of the kitchen (%s)', minimum_wage => {
+    for (const cv_price of ['signed', 'declined', 'warned']) {
+      expect(news(fixture(7, 3, { cv_price, minimum_wage }), 'n73-voice-vanguard')).toEqual(['-' + minimum_wage]);
+    }
+  });
+
+  it('a wage deal by phone gives Marco neither a kitchen signature nor a campaign appearance', () => {
+    const game = fixture(8, 3, { term_ending: 'defeated', cv_price: 'signed', minimum_wage: 'indexed' });
+    const last = play(game, 'term-epilogue', [], /./).heard.join(' ');
+    expect(last).toContain('national wage floor is tied to output');
+    expect(last).toContain('Marco Prestes voted');
+    expect(last).not.toMatch(/Marco Prestes stood|sheet with your signature/);
+  });
+
+  it.each(Array.from({ length: 16 }, (_, n) => n))('counts all operating orders, including extra projects, mask %i', mask => {
+    const game = fixture(7, 3);
+    const slots = [1, 2, 3, 4].filter(slot => mask & (1 << (slot - 1)));
+    for (const slot of slots) game.state.flags['project' + slot + '_operating'] = slot;
+    expect(news(game, 'n73-ledger-built-')).toEqual([['none', 'one', 'two', 'three', 'four'][slots.length]]);
+  });
+
+  it.each(['full', 'returnees', 'reduced', ''])('reports the actual class arrangement at the hub (%s)', intake => {
+    const game = fixture(7, 1, { project2_awarded: 2, project2_operating: 2, great_project2: 2, hub_intake: intake });
+    expect(news(game, 'n71-canopy-hub')).toEqual([intake ? '-' + intake : '']);
+  });
+
+  it.each([
+    ['waiting', true, 'answered'], ['waiting', false, 'waiting'], ['curated', false, 'selection'],
+    ['opened', false, 'answered'], ['compact', false, 'answered'], ['sealed', false, 'waiting'],
+  ] as const)('follows the records families actually have (%s, open %s)', (outcome, open, report) => {
+    const game = fixture(7, 2, { files_outcome: outcome, archive_military_registers_open: open });
+    expect(news(game, 'n72-voice-families-')).toEqual([report]);
   });
 });

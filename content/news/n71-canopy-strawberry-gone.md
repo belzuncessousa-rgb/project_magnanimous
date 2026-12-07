@@ -10,4 +10,4 @@ priority: 3
 
 # Strawberry's Design Office Has Left
 
-Strawberry's design office has moved abroad with about two hundred engineers. The assembly plant in Atiaiaba remains. Minister Kaval told the Review that most of those who left were her students. Martin Works said he had told the government first.
+Strawberry's design office has moved abroad with about two hundred engineers. The assembly plant in Atiaiaba remains. At the university placement office the firm's name is still on the list for factory tours.

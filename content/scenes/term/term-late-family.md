@@ -18,14 +18,14 @@ turn: 2
 
 `[if: flag.celia_died]` `→ without-her`
 
-When you arrive, two places are set at the kitchen table and a third plate is still on the counter. Your father is asking whether the person who brought you would like something to eat.
+Your father is standing in the doorway asking the driver whether he'd like a plate. Your brother leans past him to set down a basket of bread. Celia sends him back to the counter for a knife.
 
-Your sister takes the third plate and sets it down.
+Your sister takes the extra plate off the pile and sets it beside her own.
 
 > **Sister:** "Before everyone asks you about the government, can you pass me the bread?"
 
 1. **"How has everyone been?"** `[flag: late_family_visit = true]` `→ plates`
-   ↳ She tells you about an interview she went to and asks whether you have time to hear how it went.
+   ↳ Your sister went for an interview. They asked her to add up a column while two people watched. She asks if you have time to hear what she did when they got a different answer.
 2. **"I can stay a little longer today."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `[celia loyalty +1]` `→ plates`
    ↳ Your father goes to put more water on. "Good. I made enough for somebody to come back for a second plate."
 3. **"I have to be back at the palace after lunch."** `[flag: late_family_visit = true]` `→ plates`
@@ -33,23 +33,24 @@ Your sister takes the third plate and sets it down.
 
 ## plates
 
-> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.p3-celia-ill]` **Sister:** "For the record, this is the first time you have sat at this table since the week you were sworn in."
+> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.p3-celia-ill]` **Sister:** "Is this the first time you have sat at this table without somebody waiting to take you back? Dad's offering the driver lunch. He wants to keep you ten minutes longer."
 
 > `[if: flag.mother_visits_promised && !flag.celia_visits && !done.personal-celia-sunday]` **Celia Vento:** "You said once a month, on the telephone, that first year. I wrote the Sundays on the calendar. I stopped after the summer."
 
-> `[if: flag.celia_call_status == 2]` **Celia Vento:** "Could you hear me properly last time? Your father put the telephone on the table for both of us. I could hear him better than I could hear you."
+> `[if: flag.celia_call_status == 2]` **Celia Vento:** "When you rang after the offices reopened, I told your father I'd let him know the next time you were going to call. He wanted to put it on the calendar. I told him we could wait till we had a date."
 
-> `[if: !flag.celia_call_status && flag.celia_ward_call_status == 2]` **Celia Vento:** "I was glad you rang the ward that day. Your father came back with two clean shirts and nothing for me to read."
+> `[if: !flag.celia_call_status && flag.celia_ward_call_status == 2]` **Celia Vento:** "I was glad you rang the ward that day. Your father had gone home for a shirt. He came back with two clean shirts and nothing for me to read."
 
-> `[if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` **Celia Vento:** "I kept the telephone beside me that afternoon. I would have liked to hear your voice."
+> `[if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` **Celia Vento:** "I kept the afternoon free after you said you'd ring. I wanted to hear your voice."
 
 `[if: !flag.celia_call_status && !flag.celia_ward_call_status]` Celia asks whether anyone has brought back her baking dish. Your brother says he washed it and forgot to put it in the car. She tells him to leave it by his keys when he gets home.
 
 1. **"I'm sorry I missed you. Tell me what you wanted to say."** `[show if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` `[celia loyalty +1]` `→ follow-up`
-   ↳ > **Celia Vento:** "I wanted to ask when you last took a day off. Your father says you wouldn't tell me even if you had."
+   ↳ > **Celia Vento:** "I wanted to ask when you last took a day off. Your father said I could wait till I saw you. Well, here you are."
 2. **"Can we leave the call for another day?"** `[show if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` `→ follow-up`
    ↳ Celia nods and carries the empty bread basket to the counter.
 3. **"Help me with the plates, Mum."** `[show if: flag.celia_call_status != 1 && flag.celia_call_status != 3 && (flag.celia_call_status || flag.celia_ward_call_status != 3)]` `→ follow-up`
+   ↳ Celia stacks the little plates and hands you the one with the loose slice of bread on it to carry separately.
 
 ## follow-up
 
@@ -69,7 +70,7 @@ Celia asks your father to check the dates on the back of her clinic card.
 2. **"Keep the offer open while you check with the clinic."** `→ after-lunch`
    ↳ Celia takes back the card. "We'll decide when we know the dates."
 3. **"Let's leave the accommodation as it is, then."** `[flag: celia_move_offer_status = 4]` `→ after-lunch`
-   ↳ Her father puts the card back in his wallet. "That's all right. We know which clinic to call."
+   ↳ Your father gives the card back to Celia. "That's all right. We can do those mornings from here."
 
 ## residence-dates
 
@@ -80,7 +81,7 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 > **Father:** "I'll come too. I'll bring the things we need for both weeks."
 
 1. **"Book the room for both of you. I'll be there on Monday."** `[cost: 1 PT]` `[flag: celia_move_offer_status = 3]` `→ after-lunch`
-   ↳ On Monday you move a palace appointment and meet your parents at the residence. Your father leaves the clinic card by the car keys.
+   ↳ You ring the steward from the kitchen and book the room. Celia asks your father to write Monday on the calendar. She'll bring the card when they come.
 2. **"Keep the invitation open. Leave the room free for now."** `→ after-lunch`
    ↳ The steward releases the room while Celia and your father keep their clinic arrangements from home.
 
@@ -90,25 +91,29 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.celia_gift == 'church']` **Celia Vento:** "I gave my sewing money to the woman who cooks on Wednesdays. She made the pastor wash up while she counted it with me."
 
-> `[if: flag.celia_gift == 'kitchen']` **Celia Vento:** "Marco's kitchen bought the big pot with what I gave them. They wrote my name on it."
+> `[if: flag.celia_gift == 'kitchen']` **Celia Vento:** "Marco's kitchen bought the big pot with what I gave them. I went down to see it. The old one is the size of the lid on this one."
 
 > `[if: flag.day_off == 'public']` **Celia Vento:** "I cut that picture out of the Voice. Your father recognised the fish stall before he recognised you."
 
 > `[if: flag.brother_permit == 'asked']` **Brother:** "The permit came through, the one you asked about. The clerk said my name twice before he stamped it."
 
+> `[if: flag.family_helped_who == 'brother']` **Brother:** "I've got the dealer's receipt for the van. I'll give it to you before you go. Dad says I ought to keep the copy."
+
+> `[if: flag.family_helped_who == 'sister']` **Sister:** "I've got the receipt for the course in my bag. Next term they let me do the books for one of the stalls as practice."
+
 > `[if: flag.celia_public_ward || flag.celia_private_care_intent]` **Celia Vento:** "I still have the number from the ward. If there's anything I want to ask them, I can ring myself."
 
 > `[if: flag.celia_priority_decision == 1]` **Celia Vento:** "They told me someone else had to wait a week. Next time I'd like you to call me before you call the appointments office."
 
-> `[if: flag.celia_priority_decision == 2 || flag.celia_priority_decision == 3]` **Celia Vento:** "I went on the day they first gave me. The clinic sends any changes straight to me now."
+> `[if: flag.celia_priority_decision == 2 || flag.celia_priority_decision == 3]` **Celia Vento:** "I went on the day they first gave me. I checked they had my number when I handed the card in. If it changes again, I'll take the call."
 
 > `[if: flag.celia_preference_requested && !flag.celia_specialist_priority_status]` **Celia Vento:** "The clinic kept my original date. They sent me the confirmation at home."
 
 > `[if: flag.celia_neighbours]` **Celia Vento:** "Ivone had the loaf waiting when your father got back. Marco offered to keep bringing one on Fridays. I told him I'd call him when we need it."
 
-> `[if: flag.celia_ride_arrangement == 'booked']` **Celia Vento:** "The driver took me on the dates we booked. When the clinic moved one, he called me and we sorted it out."
+> `[if: flag.celia_ride_arrangement == 'booked']` **Celia Vento:** "The driver took me on the dates we booked. The clinic rang me about changing one. I rang him before your father had time to move anything on the calendar."
 
-> `[if: flag.celia_ride_arrangement == 'family']` **Celia Vento:** "Your sister took me on her days off. Your father put the other trips on his calendar."
+> `[if: flag.celia_ride_arrangement == 'family']` **Celia Vento:** "Your sister took me on her days off. Your father put the other trips on his calendar. On the last one I asked him to leave a little later, and we got there just as they called my name."
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
 
@@ -116,35 +121,35 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && flag.project1_operating != 6 && flag.project2_operating != 6]` **Celia Vento:** "The site office put our street on the order. We still use the tank. I'll tell Ivone when the utility says we can switch over."
 
-> `[if: flag.mother_street_guaranteed && !flag.sanitation_first_service && flag.project1_awarded != 6 && flag.project2_awarded != 6]` **Celia Vento:** "Ivone went back to the utility about the promise. She came home with a date for the next tank delivery."
+> `[if: flag.mother_street_guaranteed && !flag.sanitation_first_service && flag.project1_awarded != 6 && flag.project2_awarded != 6]` **Celia Vento:** "Ivone went back to the utility about the promise. She came home with a date for them to empty the tank again."
 
-Your sister waits until your father has taken the plates into the kitchen. She takes a folded notice out of her bag.
+Your sister waits until your father has taken the plates to the sink. She takes a folded notice out of her bag.
 
 > **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
 
 1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ clinic`
-   ↳ She opens the confirmation on her phone. "Here it is. They gave me two numbers. Which one do you think they mean?"
+   ↳ She opens the confirmation on her phone. You show her where the application number is next to the received stamp. She writes it on the notice.
 2. **"I'd leave the application with them."** `[flag: sister_application = independent]` `→ clinic`
-   ↳ She folds the notice and puts it away. "All right. I'll try the office once more in the morning."
+   ↳ She folds the notice and puts it away. "All right. I'll call the office when it opens. I've got the application number here."
 
 ## clinic
 
 > **Celia Vento:** "Your father can come with me until the end of the term. After that he needs the mornings for himself. Would you come to the first appointment with me? I can ask them to send you the date when they set it."
 
 1. **"Send me the date. I'll come with you."** `[flag: celia_clinic_commitment = promised]` `→ END`
-   ↳ Celia writes down the number she should give the clinic.
+   ↳ Celia writes down your own number. She'll ask the clinic to ring you once she has agreed to a date.
 2. **"Ask someone who can keep the morning free."** `[flag: celia_clinic_commitment = declined]` `→ END`
-   ↳ Your sister offers to check her shifts. Celia says the clinic can hold the appointment until they have spoken.
+   ↳ Your sister offers to check her shifts. Celia takes back the card and says she'll ask for a morning that works for them both.
 
 ## without-her | The Table Without Her
 
 ⚙️ Celia died earlier in the term (`celia_died`). Her husband hosts. Nobody explains her absence; her chair is where it was. The sister's question and the absence line are kept; every line that needed Celia is gone, and the clinic promise is not asked. Short. Tone: a family doing the ordinary thing on purpose.
 
-When you arrive, three places are set at the kitchen table. Your father has cooked from her handwriting, and says so before anyone can remark on the salt. Her chair is at the end, pushed in.
+When you arrive, three places are set at the kitchen table. Your father made lunch from a recipe in Celia's handwriting. He keeps the page on the shelf with the salt so he can look at it while he cooks.
 
 > **Father:** "Sit where you like, except her chair."
 
-> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.personal-celia-farewell]` **Sister:** "She asked after you every Sunday. I am telling you once and then I am going to pass the bread."
+> `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.personal-celia-farewell]` **Sister:** "When I came for lunch she'd ask if I'd heard from you. Usually she'd ask while I was cutting the bread."
 
 > `[if: flag.communion_kitchens == 'offered']` **Father:** "The parish said the mass for her. The priest mentioned the kitchen."
 
@@ -162,11 +167,11 @@ When you arrive, three places are set at the kitchen table. Your father has cook
 
 ## without-her-sister
 
-Your sister waits until your father has taken the plates into the kitchen. She takes a folded notice out of her bag.
+Your sister waits until your father has taken the plates to the sink. She takes a folded notice out of her bag.
 
 > **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
 
 1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ END`
-   ↳ She opens the confirmation on her phone. "Here it is. They gave me two numbers. Which one do you think they mean?"
+   ↳ She opens the confirmation on her phone. You show her where the application number is next to the received stamp. She writes it on the notice.
 2. **"I'd leave the application with them."** `[flag: sister_application = independent]` `→ END`
-   ↳ She folds the notice and puts it away. "All right. I'll try the office once more in the morning."
+   ↳ She folds the notice and puts it away. "All right. I'll call the office when it opens. I've got the application number here."

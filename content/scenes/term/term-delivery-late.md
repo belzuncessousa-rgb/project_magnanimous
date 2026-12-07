@@ -16,6 +16,8 @@ turn: 3
 
 ## opening
 
+Marne brings the handover copy with the operating notices behind the orders that authorized the work. He clears enough of the desk to open the appraisal folder beside it.
+
 > `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope == 'road']` **Tobias Marne:** "At Tauá the local office has signed for the survey road and landing in use. The page for the yard is still a proposal."
 
 > `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope != 'road']` **Tobias Marne:** "The Tauá yard is in use. I've attached its operating boundary and the record of requests that would need a separate clearance."
@@ -34,9 +36,9 @@ turn: 3
 
 > `[if: flag.project1_held && !flag.project1_awarded]` **Tobias Marne:** "The first order stayed unsigned. The appraisal is here, with the work still to do before it can come back for a decision."
 
-> `[if: flag.project2_operating]` **Tobias Marne:** "The first phase is open. The office that runs it has signed the notice."
+> `[if: flag.project2_operating]` **Tobias Marne:** "The second project's first phase is open. The office that runs it has signed the notice."
 
-> `[if: flag.project2_awarded && !flag.project2_operating]` **Tobias Marne:** "We have a signed order and a work schedule. The next office can give an opening date when the operator clears the first phase."
+> `[if: flag.project2_awarded && !flag.project2_operating]` **Tobias Marne:** "The second project has a signed order and an operator on the paperwork. The opening date stays blank until the first phase clears inspection."
 
 ⚙️ Two lines added in the revision pass (Claude, review round 2 B46 and the extra order of each round): the weeks lost when the second works were stopped at 6.3 (`project_delayed_r2`), and a work order signed beside a round's own (`project3_awarded`, `project4_awarded`).
 
@@ -98,11 +100,14 @@ turn: 3
 
 > `[if: !flag.project1_awarded && !flag.project2_awarded]` **Tobias Marne:** "The next minister will open the same folder I opened. I would like to leave a note in it saying which reason I would not accept again."
 
-> `[if: flag.legacy.reserve && (flag.project1_awarded || flag.project2_awarded)]` **Tobias Marne:** "Fontes left a reserve on the first page. What we still owe the contractors is covered from it. The next Treasury does not inherit the bill."
+> `[if: flag.legacy.reserve && (flag.project1_awarded || flag.project2_awarded)]` **Tobias Marne:** "Fontes left a reserve on the first page. If it covers the payments due before handover, the next Treasury does not inherit the bill. I've put the amount owed beside the balance."
 
 1. **"Attach the outstanding payments."** `[show if: flag.project2_awarded || (flag.project1_awarded && !flag.project1_operating)]` `[flag: project_handover = finance]`
+   ↳ Marne clips in the unpaid invoices and the schedule of instalments still due.
 2. **"Attach the next service decision."** `[show if: flag.project2_awarded || flag.project1_operating]` `[flag: project_handover = operations]`
+   ↳ Marne puts the operator's outstanding instructions at the front of the file, together with the name of the office that can issue them.
 3. **"Send the appraisal for the next investment review."** `[show if: !flag.project2_awarded && (flag.great_project2 || flag.great_project)]` `[flag: project_handover = appraisal]`
+   ↳ Marne puts the appraisal in the next review's folder with the papers still needed for a decision.
 4. **"Write the note. File the list of what was not built, and why."** `[show if: !flag.project1_awarded && !flag.project2_awarded]` `[flag: project_handover = unbuilt]`
    ↳ > **Tobias Marne:** "Thank you. I will keep it to one page."
 

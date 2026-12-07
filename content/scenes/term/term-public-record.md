@@ -16,15 +16,15 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 ## opening
 
-> **Livia Harvan:** "People will ask which promises had an operating result and which papers still need an answer."
+> **Livia Harvan:** "The press office asked for the government's record. I've put the verified notices together and left the unanswered requests with the names of the offices holding them."
 
 > `[if: flag.project1_access_reply == 'public']` **Livia Harvan:** "The district offices have posted the exact area served by the first order, with the contact for people outside it."
 
-> `[if: flag.fiscal_accounts_instruction == 'public_reply' && (flag.project1_operating || flag.project2_operating)]` **Livia Harvan:** "The reply gives the verified opening and the office responsible for the schedules. The other requests are still listed by their actual status."
+> `[if: flag.fiscal_accounts_instruction == 'public_reply' && (flag.project1_operating || flag.project2_operating)]` **Livia Harvan:** "The reply we prepared gives the opening dates we verified and the office responsible for each schedule. An order still awaiting inspection is listed as such."
 
-> `[if: flag.fiscal_accounts_instruction == 'public_reply' && !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "The reply lists the requests and their offices. It gives no opening date for a service that hasn't passed inspection."
+> `[if: flag.fiscal_accounts_instruction == 'public_reply' && !flag.project1_operating && !flag.project2_operating]` **Livia Harvan:** "The reply we prepared lists the requests and their offices. It gives no opening date for a service that hasn't passed inspection."
 
-`[if: flag.livia_ballot_status == 'elected']` The OPP clerk has filed Livia's certified election. Her notice leaving the Chief of Staff took effect this morning. The acting chief has the current diary.
+`[if: flag.livia_ballot_status == 'elected']` The OPP clerk has filed Livia's election as party leader. Her departure notice has taken effect. The acting chief has the current diary.
 
 `[if: flag.livia_ballot_status == 'deferred']` The OPP conference postponed its leadership ballot. Livia remains Chief of Staff while the clerk waits for a new date.
 
@@ -42,7 +42,7 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 > `[if: flag.tobacco_signature == 'levy_returned' && flag.tobacco_rules_effective]` **Livia Harvan:** "Health has the advertising notice. Treasury is still collecting at the old rate."
 
-> `[if: flag.registrar_followup == 'copies']` **Livia Harvan:** "The accountant has the reference for the certified copy you requested. The register gives the date of the request."
+> `[if: flag.registrar_followup == 'copies']` **Livia Harvan:** "The accountant has the reference and the date of our request for the certified copy. That is the entry the registrar can confirm."
 
 > `[if: flag.registrar_followup == 'file']` **Livia Harvan:** "The registrar's reply is on file. I've left the second reference on the list of outstanding records."
 
@@ -52,15 +52,17 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 > `[if: flag.mertens_petition_result == 'district_contacts']` **Livia Harvan:** "I put the districts' contacts with the case list. The named offices can receive those requests when the next diary opens."
 
-> `[if: flag.livia_handoff_release == 'deputy']` **Livia Harvan:** "The cleared replies went out under your instruction. Today you can release the wider record or file it for the next administration."
+> `[if: flag.livia_handoff_release == 'deputy']` **Livia Harvan:** "The signed replies went out as you directed. The wider record is here for a separate decision."
 
-> `[if: flag.livia_handoff_release == 'president']` **Livia Harvan:** "The cleared replies are here for your approval. We can send them with the dated results if you set aside time to read them."
+> `[if: flag.livia_handoff_release == 'president']` **Livia Harvan:** "The ministries signed these replies. The whole packet stays here until you've read them and approved the release."
 
 ⚙️ Added in the skeleton pass: three things that are public whatever the canvass says. The committee's schedule (endings dossier: it continues whatever the election brings), Strawberry's departure when the brain-drain meter stood over its threshold and its scene never came (`strawberry_status = 'leaving'`, engine at 8.1; draft 2 B), and the families' petition when it was never answered (`files_outcome = 'waiting'`, engine at 8.1).
 
-> `[if: flag.hearing_requested && !flag.hearing_closed]` **Livia Harvan:** "The committee's hearing is in this week's diary. Its schedule does not wait for the election, and neither does its report."
+> `[if: flag.hearing_requested && !flag.hearing_closed && !flag.hearing_answered]` **Livia Harvan:** "The committee's hearing is in the diary. The election leaves its dates in place."
 
-> `[if: flag.strawberry_status == 'leaving']` **Livia Harvan:** "Strawberry told its staff this morning that the engineering floor is moving abroad. Nobody told us first."
+> `[if: flag.hearing_requested && !flag.hearing_closed && flag.hearing_answered]` **Livia Harvan:** "The hearing is on the committee's register. The Senate still has to issue its decision, and the election leaves that date in place."
+
+> `[if: flag.strawberry_status == 'leaving']` **Livia Harvan:** "Strawberry has told its staff it plans to move the engineering work abroad. I've put the announcement with Works' papers."
 
 > `[if: flag.files_outcome == 'waiting']` **Livia Harvan:** "The Families' petition is in its fourth year in the pending tray. Rosa Delmar has asked the press office what she should tell her members. I had no answer for her."
 
@@ -147,8 +149,8 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 > `[if: flag.candidate == 'cp' && flag.record.first_round_risk]` **Livia Harvan:** "If the Movement and Solano both hold their states, we may not reach the second round. That is the danger. Not the runoff."
 
 1. **"Release the verified results."** `[show if: flag.livia_handoff_release != 'president']` `[flag: public_record = released]`
-   ↳ > **Livia Harvan:** "I’ll ask each office to send its dated page."
+   ↳ > **Livia Harvan:** "I'll send the verified pages to the press office for release. The open items stay on the list with their current dates."
 2. **"Prepare the record for the next administration."** `[flag: public_record = handover]`
-   ↳ > **Livia Harvan:** "The outstanding items will have their own list."
+   ↳ > **Livia Harvan:** "I'll put the record in the handover file. The next office can see which replies still need its approval."
 3. **"Read the replies and approve the public release."** `[show if: flag.livia_handoff_release == 'president']` `[cost: 1 PT]` `[flag: public_record = released]`
-   ↳ The acting chief takes the approved replies and gives the press office the dated record.
+   ↳ The chief of staff takes the approved replies and gives the press office the dated record for release.
