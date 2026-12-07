@@ -72,3 +72,32 @@ describe('BAL-02 experiment B: "we cut until it is paid" cuts', () => {
     expect(on.historyKey).toBe(off.historyKey);
   }, 120000);
 });
+
+// C. a window may lower a signed total while bills are overdue (src/game/term.ts allocationRefusal, TUNING.budget.lowerWhenOverdue)
+function withLower<T>(on: boolean, run: () => T): T {
+  const was = TUNING.budget.lowerWhenOverdue;
+  (TUNING.budget as { lowerWhenOverdue: boolean }).lowerWhenOverdue = on;
+  try { return run(); } finally { (TUNING.budget as { lowerWhenOverdue: boolean }).lowerWhenOverdue = was; }
+}
+const ALL_LOW = Object.fromEntries(['planning', 'health', 'education', 'justice', 'chief_of_staff', 'defense', 'intelligence'].map(m => [m, 'low' as const]));
+/** G17 opens the final allocation at 6.2, with 192 overdue, and asks for every department at its low total */
+const g17Cut = () => ({ ...gov('G17'), seed: 1, first: [...(gov('G17').first ?? []), 'term-final-allocation'],
+  picks: { ...gov('G17').picks, 'term-final-allocation': [/open the final allocation/i] }, budget: { ...gov('G17').budget, final: ALL_LOW } });
+
+describe('BAL-02 experiment C: what to postpone, chosen at the window', () => {
+  it('off, the 6.2 window refuses the cut; on, it signs it and the spiral slows', () => {
+    const off = withLower(false, () => record('G17-cut-off', 'exp', 'C off', '', g17Cut()));
+    const on = withLower(true, () => record('G17-cut-on', 'exp', 'C on', '', g17Cut()));
+    if (process.env.TRACE) for (const r of [off, on]) console.log(r.level, r.end.gdpPct, r.end.arrears, r.election.outcome, r.end.earlyCause ?? '', r.substitutions.join('; '), r.turns.map(t => `${t.at}:${t.arrears}`).join(' '));
+    expect(off.substitutions.join()).toMatch(/term-final-allocation: budget not signed \(lowered/);
+    expect(on.substitutions.join()).not.toMatch(/term-final-allocation: budget not signed/);
+    const at = (r: typeof on, when: string) => r.turns.find(t => t.at === when)!.arrears;
+    expect(at(on, '7.2')).toBeLessThan(at(off, '7.2'));
+  }, 120000);
+
+  it('a government with nothing overdue still cannot lower a signed total', () => {
+    const m = { ...gov('G1'), seed: 1, first: [...(gov('G1').first ?? []), 'term-final-allocation'], picks: { ...gov('G1').picks, 'term-final-allocation': [/open the final allocation/i] }, budget: { ...gov('G1').budget, final: ALL_LOW } };
+    const on = withLower(true, () => record('G1-cut-on', 'exp', 'C on', '', m));
+    expect(on.substitutions.join()).toMatch(/budget not signed \(lowered/);
+  }, 120000);
+});

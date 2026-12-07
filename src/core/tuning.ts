@@ -306,6 +306,9 @@ export const TUNING = {
     chiefOfStaffCutIPI: 1,
     /** one-time cost (bn) of starting a ministry programme, charged when the instruction is given (R4; tune 3.0 to 6.0) */
     programmeStartCost: 5,
+    /** BAL-02 experiment C: while anything is overdue, a window may lower a signed department total (the player chooses
+     *  what to postpone; src/game/term.ts allocationRefusal). Off by default: an experiment on the reply branch. */
+    lowerWhenOverdue: false,
   },
 
   /**

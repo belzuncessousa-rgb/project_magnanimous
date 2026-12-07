@@ -123,7 +123,8 @@ export function allocationRefusal(state: GameState, content: ContentBundle, choi
     const tier = choices[ministry.id]?.tier;
     if (!tier || !ministry.tiers[tier]) return 'tier';
     const old = state.flags['budget.' + ministry.id];
-    if (final && typeof old === 'string' && (ministry.tiers[tier]?.fc ?? 0) < (ministry.tiers[old as BudgetChoice['tier']]?.fc ?? 0)) return 'lowered';
+    if (final && typeof old === 'string' && (ministry.tiers[tier]?.fc ?? 0) < (ministry.tiers[old as BudgetChoice['tier']]?.fc ?? 0)
+        && !(TUNING.budget.lowerWhenOverdue && arrears(state) > 0)) return 'lowered';
   }
   // the Fund's conditions: no department is raised to an expanded total at a window while its loan runs (fund.ts)
   if (final && fundConditionsBlock(state, choices)) return 'fund';
