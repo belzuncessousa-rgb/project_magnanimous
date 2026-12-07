@@ -24,6 +24,10 @@ export interface Route {
    *  the same named outcomes (Celia's health, the Veldra council, the OPP leadership, ...). Default: the new game's
    *  random seed, as in play; ROUTE_SEED in the environment fixes it for every route that sets none. */
   seed?: number;
+  /** BAL-03: a player who reads what the game now tells her. Called at the start of every turn with the live state;
+   *  what it returns replaces the picks of the named scenes and the deals of the named bills, from that turn on. `note` is logged with
+   *  the turn in the trace (`adapted`). Return nothing to change nothing. */
+  adapt?: (state: Game['state']) => { picks?: Record<string, RegExp[]>; deals?: Record<string, Record<string, string>>; note: string } | undefined;
   /** last chapter.turn to play, e.g. 3.3; default plays to the end of the term */
   until?: number;
   /** prose lines (speaker: text) to record when shown, for checking conditional lines */
@@ -81,6 +85,8 @@ export interface Trace {
   seed: number;
   /** requested options the scene showed but refused (locked or unaffordable), so another option was taken (BAL-02) */
   refused: { at: string; scene: string; wanted: string; taken: string }[];
+  /** BAL-03: the turns at which the route's `adapt` changed its plan, and why */
+  adapted: { at: string; note: string }[];
 }
 
 /** The default answer to a reduced ceiling, for a route with no plan of its own: Planning is cut first, then Defense,
@@ -249,9 +255,17 @@ export function runRoute(route: Route): Trace {
   const warnings: string[] = [];
   const refused: Trace['refused'] = [];
   const seenAvailable = new Set<string>();
+  const live: Route = { ...route, deals: { ...(route.deals ?? {}) } };
+  const adapted: Trace['adapted'] = [];
   for (let turn = 0; turn < 30 && !game.state.ended; turn++) {
     const at = `${game.state.chapter}.${game.state.turn}`;
     if (route.until !== undefined && Number(at) > route.until) break;
+    const change = route.adapt?.(game.state);
+    if (change) {
+      for (const [scene, prefs] of Object.entries(change.picks ?? {})) picks[scene] = [...prefs];
+      for (const [bill, deals] of Object.entries(change.deals ?? {})) live.deals![bill] = { ...deals };
+      adapted.push({ at, note: change.note });
+    }
     for (let i = 0; i < 80 && !game.state.ended; i++) {
       const available = game.availableScenes().filter(scene => !game.isLocked(scene));
       for (const scene of available) seenAvailable.add(scene.id);
@@ -270,7 +284,7 @@ export function runRoute(route: Route): Trace {
       for (let current: string | undefined = next.id; current && !game.state.ended; current = follow()) {
         const before = snapshot(game);
         const heard: string[] = [];
-        const choices = playScene(game, current, route, picks, warnings, heard, refused);
+        const choices = playScene(game, current, live, picks, warnings, heard, refused);
         steps.push({ at, scene: current, choices, changes: diff(before, snapshot(game), route), heard, ...(held.length ? { after: held[0] } : {}) });
         held.push(current);
       }
@@ -282,7 +296,7 @@ export function runRoute(route: Route): Trace {
     if (changes.length) steps.push({ at, scene: '(end of turn)', choices: [], changes, heard: [] });
   }
   const played = game.state.completedScenes;
-  return { game, steps, warnings, played, missed: [...seenAvailable].filter(id => !played.includes(id)), seed: game.state.seed, refused };
+  return { game, steps, warnings, played, missed: [...seenAvailable].filter(id => !played.includes(id)), seed: game.state.seed, refused, adapted };
 }
 
 /** Markdown table of a trace, for the writing exchange. */
