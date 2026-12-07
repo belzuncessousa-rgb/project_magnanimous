@@ -308,6 +308,33 @@ First executed difference from the first arm:
 - no Fund draw: 2.3 term-debt: "Keep the existing schedule." (first arm: "Draw on the Fund offer.")
 - neither: 2.3 term-debt: "Keep the existing schedule." (first arm: "Draw on the Fund offer.")
 
+## named: Who gains and who pays in A-L1, its neighbours, G7b, G12/T2, S0 and G14?
+
+Goal: Cases named in the brief.
+
+| Arm | Seed | GDP % | living | tapira.col | ibicui.col | tekoku.col | ibira.col | mognagna.col | mognagna.health | mognagna.household | submission F | submission Z | Vote | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-L1 (market, pays down at 7.1) | 1 | +97.1 | +19.8 | +35.9 | +32 | +11.6 | +11.4 | +5.1 | -6 | -23.9 | +1 | +0 | won round 1 61% |  |
+| A-L1, services kept free | 1 | +102.8 | +27.6 | +36 | +32 | +16 | +32 | +24.3 | +33.3 | +2.1 | +1 | +0 | won round 1 69% |  |
+| A-L1, middle taxes (loopholes, not lower and simpler) | 1 | +71.5 | +17.4 | +27.9 | +28.7 | +8.7 | +11.2 | +5.5 | -2 | -22 | +1 | +0 | won round 1 62% |  |
+| middle line | 1 | +60.1 | +22.6 | +25.6 | +27.8 | +12.7 | +24.6 | +20.2 | +18.7 | +10.1 | +1 | +0 | won round 1 69% |  |
+| G7b | 1 | +5.9 | +1.6 | +1.6 | +1.5 | +2.1 | +1.1 | +1.7 | +1.8 | +4 | +1 | -1 | won runoff 40%/60% |  |
+| G12 | 1 | +47.5 | +3.1 | +26.3 | +5.7 | -2.8 | -4.3 | -3.2 | +1.8 | -14.3 | +2 | +6 | lost runoff 36%/49% |  |
+| T2 | 1 | +40.8 | +7.1 | +23.5 | +9.3 | +3 | +1.5 | +2.2 | +1.8 | +2.5 | +2 | +5 | won runoff 50%/59% |  |
+| S0 | 1 | +51 | +15.5 | +29.9 | +15.5 | +13 | +15.2 | +11 | +14.8 | +4 | -1 | +0 | won round 1 74% | term-midterm-allocation: budget not signed (fund: planning=high, health=high, justice=regular, defense=high, intelligence=regular, chief_of_staff=regular, education=high) |
+| G14 | 1 | +12 | +3 | +6.3 | +5.1 | +2.7 | +1.1 | -0.2 | -2.2 | +0 | +0 | +1 | won runoff 37%/55% |  |
+
+First executed difference from the first arm:
+
+- A-L1, services kept free: 2.3 term-mandate-education: "Keep it free. The Treasury pays." / "Not this year. Thank the Prime Minister for the offer." / "Expand basic education" (first arm: "Families pay. Private schools take the places." / "Not this year. Thank the Prime Minister for the offer." / "Expand ba)
+- A-L1, middle taxes (loopholes, not lower and simpler): 4.2 p3-tax-reform: "Here's what we'll propose." / "A modest reform: close the loopholes." / Go through the count / The reform passes / Read Fontes's note on what changes / End the (first arm: "Here's what we'll propose." / "Lower and simpler taxes, especially for companies." / Go through the count / The reform )
+- middle line: 1.1 p1-inauguration: Now, the nation must come first / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaians…" / "People across the country are cou (first arm: Now, the nation must come first / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaian)
+- G7b: 1.1 p1-inauguration: You are still in this for them / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaians…" / "This office belongs to the people  (first arm: Now, the nation must come first / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaian)
+- G12: 1.1 p1-inauguration: You are still in this for them / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaians…" / "This office belongs to the people  (first arm: Now, the nation must come first / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaian)
+- T2: 1.1 p1-inauguration: You are still in this for them / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaians…" / "This office belongs to the people  (first arm: Now, the nation must come first / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaian)
+- S0: 2.1 p2-fund-mission: "Thank you. I'll give you our position." / "We'll decide what is good for Kunasai first. The Fund will be informed." / "Then we'll choose." (first arm: "Thank you. I'll give you our position." / "We'll present a credible plan. Kunasai pays its debts." / "Then we'll choose)
+- G14: 1.1 p1-inauguration: You are still in this for them / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaians…" / "This office belongs to the people  (first arm: Now, the nation must come first / Such are the ways of democracy / Nod for them to open the doors / "My fellow Kunasaian)
+
 ## deferral: Is the signed one-instalment deferral carried out, and what does it change?
 
 Goal: Keep financing viable.
