@@ -190,6 +190,12 @@ export const TUNING = {
     /** output lost per turn, % per unit of ratio (suppliers stop delivering, staff walk out), and the most it can take */
     growth: -1.5,
     growthCap: 1.5,
+    /** BAL-02 experiment B: "We pay what is overdue first, and we cut until it is paid" (term-crisis-debt, answer
+     *  `austerity`). While that answer stands and anything is overdue, every department is paid and runs this many
+     *  tiers lower (never below `low`; src/game/politics.ts budgetTurn). 0 = off (the default: an experiment on the
+     *  reply branch, measured by turning it on; with it on, G17 reaches the vote and the careless state-company line
+     *  with a tax cut wins, which tests/routes/election-fairness and fiscal-rules reject). */
+    austerityStep: 0,
   },
 
   /** Upkeep (src/game/upkeep.ts): what the country already has wears down where its department's total does not pay

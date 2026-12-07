@@ -42,3 +42,33 @@ describe('BAL-02 experiment A: the shortfall forecast', () => {
     expect(rows.filter(r => r.forecast !== undefined).every(r => r.forecast! >= 4 || r.forecast === NO_SHORTFALL)).toBe(true);
   }, 60000);
 });
+
+// B. the austerity answer cuts (src/game/politics.ts austerityTiers, TUNING.arrears.austerityStep)
+import { TUNING } from '../../src/core/tuning';
+import { record } from './bal01-record';
+
+function withStep<T>(step: number, run: () => T): T {
+  const was = TUNING.arrears.austerityStep;
+  (TUNING.arrears as { austerityStep: number }).austerityStep = step;
+  try { return run(); } finally { (TUNING.arrears as { austerityStep: number }).austerityStep = was; }
+}
+
+describe('BAL-02 experiment B: "we cut until it is paid" cuts', () => {
+  it('G17 answers the debt crisis with austerity: the departments run a tier lower while bills are overdue', () => {
+    const off = withStep(0, () => record('G17-off', 'exp', 'B off', '', { ...gov('G17'), seed: 1 }));
+    const on = withStep(1, () => record('G17-on', 'exp', 'B on', '', { ...gov('G17'), seed: 1 }));
+    if (process.env.TRACE) for (const r of [off, on]) console.log(r.level, r.end.gdpPct, r.end.arrears, r.end.arrearsPeak, r.election.outcome, r.end.earlyCause ?? '', r.turns.map(t => `${t.at}:${t.arrears}`).join(' '));
+    // the same play until the crisis answer at 5.3; afterwards the cut slows the spiral
+    expect(on.turns.find(t => t.at === '5.2')!.arrears).toBe(off.turns.find(t => t.at === '5.2')!.arrears);
+    // at the same date the overdue balance is smaller (the term also runs longer, so the peaks are not comparable)
+    const at = (r: typeof on, when: string) => r.turns.find(t => t.at === when)!.arrears;
+    expect(at(on, '7.2')).toBeLessThan(at(off, '7.2'));
+    expect(on.end.endingAt).not.toBe(off.end.endingAt);
+  }, 120000);
+
+  it('a government that never chose austerity is untouched', () => {
+    const off = withStep(0, () => record('R3-off', 'exp', 'B off', '', { ...gov('G17'), seed: 1, picks: { ...gov('G17').picks, 'term-crisis-debt': [/we cannot pay/i] } }));
+    const on = withStep(1, () => record('R3-on', 'exp', 'B on', '', { ...gov('G17'), seed: 1, picks: { ...gov('G17').picks, 'term-crisis-debt': [/we cannot pay/i] } }));
+    expect(on.historyKey).toBe(off.historyKey);
+  }, 120000);
+});

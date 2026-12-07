@@ -1,6 +1,6 @@
 // Budget (content/ministries.json) and Congress votes (content/bills.json). Pure, no DOM.
 import { paidShare } from '../core/fiscal';
-import { chargeObligation, settleArrears } from '../core/arrears';
+import { arrears, chargeObligation, settleArrears } from '../core/arrears';
 import { serviceCostShare, serviceEffectShare } from '../core/control';
 import { applyEffects, canAfford, pay, regionIds, type CondEffect, type ResourceAmounts } from '../core/effects';
 import { test } from '../core/query';
@@ -86,12 +86,39 @@ export function applyBudget(state: GameState, ministries: Ministry[], choices: R
   }
 }
 
+const TIER_ORDER: Tier[] = ['cut', 'low', 'regular', 'high'];
+
+/** BAL-02 experiment B: the austerity answer to the debt crisis cuts while anything is overdue (TUNING.arrears.austerityStep). */
+export function austerityActive(state: GameState): boolean {
+  return TUNING.arrears.austerityStep > 0 && state.flags.debt_crisis_response === 'austerity' && arrears(state) > 0;
+}
+
+/** The tiers a department is paid and run at this turn: the signed ones, or under austerity each one step(s) lower, never
+ *  below `low` and only to a tier the department has. The signed tiers are kept: the cut ends when the balance is paid. */
+export function austerityTiers(state: GameState, ministries: Ministry[], choices: Record<string, BudgetChoice | undefined>): Record<string, BudgetChoice | undefined> {
+  if (!austerityActive(state)) return choices;
+  const out: Record<string, BudgetChoice | undefined> = {};
+  for (const m of ministries) {
+    const c = choices[m.id];
+    if (!c) continue;
+    let i = TIER_ORDER.indexOf(c.tier);
+    for (let k = 0; k < TUNING.arrears.austerityStep && i > 1; k++) { i--; while (i > 1 && !m.tiers[TIER_ORDER[i]!]) i--; }
+    out[m.id] = { ...c, tier: m.tiers[TIER_ORDER[i]!] ? TIER_ORDER[i]! : c.tier };
+  }
+  return out;
+}
+
 /** Turn update: deduct FC per turn and apply recurring tier + initiative effects. */
 export function budgetTurn(state: GameState, ministries: Ministry[], inherited = false): void {
-  const choices = currentBudget(state, ministries);
+  const signed = currentBudget(state, ministries);
   // full term: the inherited department totals are in force (and paid) from the first turn, before Lara signs any
   if (inherited && !state.flags.first_budget_signed) {
-    for (const m of ministries) choices[m.id] ??= { tier: m.tiers.low ? 'low' : 'cut' };
+    for (const m of ministries) signed[m.id] ??= { tier: m.tiers.low ? 'low' : 'cut' };
+  }
+  const choices = austerityTiers(state, ministries, signed);
+  if (choices !== signed) {
+    state.flags.austerity_turns = Number(state.flags.austerity_turns ?? 0) + 1;
+    state.flags.austerity_saved = Math.round((Number(state.flags.austerity_saved ?? 0) + budgetCostPerTurn(ministries, signed, state) - budgetCostPerTurn(ministries, choices, state)) * 10) / 10;
   }
   chargeObligation(state, budgetCostPerTurn(ministries, choices, state), 'departments');
   settleArrears(state);
