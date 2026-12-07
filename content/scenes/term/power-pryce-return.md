@@ -28,9 +28,9 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > `[if: !flag.pryce_tone]` **Lionel Pryce:** "Madam President. Last year your Exterior ministry received me very correctly. I am glad to be received by you."
 
-> `[if: flag.contractor == 2]` **Lionel Pryce:** "Halvard Minerals speaks well of your Planning ministry. That is noticed at home."
+> `[if: flag.great_project == 1 && flag.contractor == 2]` **Lionel Pryce:** "Halvard Minerals speaks well of your Planning ministry. That is noticed at home."
 
-> `[if: flag.contractor == 3 || flag.zharan_in_ibira]` **Lionel Pryce:** "There is a Zharani partner in the Tauá Hills. That is noticed at home as well."
+> `[if: flag.zharan_in_ibira || (flag.great_project == 1 && flag.contractor == 3)]` **Lionel Pryce:** "There is a Zharani partner in the Tauá Hills. That is noticed at home as well."
 
 > `[if: flag.zharan_financing]` **Lionel Pryce:** "My office saw that you asked Mr. Sadrah for a memorandum. Our firms would like to know whether they can still tender."
 
@@ -56,7 +56,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > **Celeste Aroun:** "It is taken from whoever would have bid second. Zharan will read it as a door closed."
 
-> `[if: flag.contractor == 3 || flag.zharan_in_ibira]` **Celeste Aroun:** "And the partner already digging there is Zharani. They would be mining ore for an Arennian buyer."
+> `[if: flag.zharan_in_ibira || (flag.great_project == 1 && flag.contractor == 3)]` **Celeste Aroun:** "Planning chose a Zharani partner for the mine. They would be mining ore for an Arennian buyer."
 
 1. **"Arennian firms may bid, like anyone."**
    ↳ > **Lionel Pryce:** "Like anyone. I will find a warmer way to say that at home."

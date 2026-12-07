@@ -14,57 +14,54 @@ turn: 2
 
 ## opening
 
-An evening shift comes in together and stands by the back wall. One woman has brought the timetable she uses to get home from the port.
+The woman running the meeting waits while a few people in work clothes come in from the car park. She offers to find them chairs. They tell her they're fine standing.
 
-> **Resident:** "Everyone who spoke last time talked about the route. I want to know which connection we can actually use."
+She takes the microphone to the end of the first row, where a woman has been waiting with a page of notes folded in her lap.
 
-> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'tapira']` **Producer:** "The new yard has the same charges posted by both gates. Is it your office or the state that takes a complaint if the operator ignores them?"
+> **Resident:** "We send people to these meetings every election. Then we all ring different offices to find out what's happening. Can we leave here with somebody to call?"
 
-> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'engineers']` **Producer:** "We can use the old yard again. The trucks from our village still have to take the long road to get there."
+> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'tapira']` **Cooperative secretary:** "The new yard has the same charges posted at both gates. Who do I call if the bill comes back different? Our truck gets back for a second load some days now. I'd like to be able to tell the farms what it will cost them."
 
-> `[if: flag.great_project == 4 && flag.project1_held && flag.project2_awarded != 4]` **Producer:** "Planning gave us two maps. The lorries are still leaving from the same place."
+> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'engineers']` **Cooperative secretary:** "Our truck delivered grain to the old yard this morning. Getting a load onto the new line works fine once he's there. I still pay for the long trip from the farms."
 
-⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
+> `[if: flag.great_project == 4 && flag.project1_held && flag.project2_awarded != 4]` **Cooperative secretary:** "We got two maps from Planning. Our truck still runs to the old yard on the same schedule. If there was ever a date to start work, nobody sent it to us."
 
-⚙️ The seat schedule comes back (mechanics-pec review, round 2, B53): one line that answers the governor's question from the sitting that passed the text (`constitution.seats_applied`, `transfer_safeguard`; equalization protects the payments as well).
+> `[if: flag.constitution.seats_applied == 'population' && (flag.transfer_safeguard || flag.constitution.finance == 'equalization')]` **Producer:** "We have nine fewer senators. The road money still came through. Governor Trembolo explained that when he spoke to the mayors. Will they know what they're getting next year?"
 
-> `[if: flag.constitution.seats_applied == 'population' && (flag.transfer_safeguard || flag.constitution.finance == 'equalization')]` **Producer:** "Tapira lost nine senators and kept its road money. Governor Trembolo says you wrote that into the regulations yourself."
+> `[if: flag.constitution.seats_applied == 'population' && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Producer:** "We have nine fewer senators, and the road money went down. Two of our mayors went to the capital to ask where it had gone. They came back with a number to ring."
 
-> `[if: flag.constitution.seats_applied == 'population' && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Producer:** "Tapira lost nine senators, and the road money went after them. Governor Trembolo asked you who decides it now. We found out."
+> `[if: flag.side_kept.cp.farms]` **Producer:** "They've graded the road out to our turning. Senator Trembolo told us his bench asked for it. The truck can get up to our gate in the rain now."
 
-⚙️ The road to the farm districts promised to the Capital Party bench (`side.cp.farms`, `party-benches-rooms`, 4.1), kept or broken at 6.2.
+> `[if: flag.side_broken.cp.farms]` **Producer:** "Senator Trembolo told us his bench secured a road to the farm districts. When it rains, our milk truck still has to come around by the other village."
 
-> `[if: flag.side_kept.cp.farms]` **Producer:** "The road to the farm districts is graded as far as our turning. Senator Trembolo says he asked for it. I came to see who signed it."
+> `[if: flag.fff_endorses == 'solano']` **Resident:** "Our pastor asked us to vote for Solano on Wednesday. My sister and I said we'd hear you first."
 
-> `[if: flag.side_broken.cp.farms]` **Producer:** "Senator Trembolo says a road was promised to us for his bench's votes. We are still on the long road."
+> `[if: flag.fff_endorsement_announced]` **Resident:** "Our pastor asked us to vote for you on Wednesday. He read the part about meal centres twice. Where would the first one be?"
 
-> `[if: flag.fff_endorses == 'solano']` **Resident:** "The pastor read Solano's name on Wednesday. Some of us are here anyway. We would like to know why he did."
+> `[if: flag.arenza_freeze == 'bargained']` **Producer:** "I took three head to market on Monday and brought two home. The buyers can get cattle from Arenza now. What did our farms get out of the agreement?"
 
-> `[if: flag.fff_endorsement_announced]` **Resident:** "The pastor read your name on Wednesday, and the part about the meal centres. People asked which street."
+> `[if: flag.tapira_bailout == 'crews_first']` **Cane cutter:** "In the drought you paid the crews before the growers. I kept the slip. I brought it to the shop and paid off what I owed for groceries."
 
-> `[if: flag.arenza_freeze == 'bargained']` **Producer:** "You let Arenzan cattle in to get your charter. My herd is worth less this month than last. I came to say it to your face."
+> `[if: flag.tapira_bailout == 'plain']` **Cane cutter:** "The farm got money to start up again after the drought. Our back pay was not in it. We've started work again and I'm still asking about those weeks."
 
-⚙️ The drought's crews at the stop (Claude, review round 2 B49, T24): one cutter answers for `tapira_bailout` (5.2).
+> `[if: flag.tapira_bailout == 'refused']` **Cane cutter:** "The bank took the farm I cut for in the drought. I've found two days' work this week. The other people on my crew have been coming into town to look."
 
-> `[if: flag.tapira_bailout == 'crews_first']` **Cane cutter:** "In the drought you paid the crews before the growers. I kept the slip. I have never been first on a list before."
+> `[if: flag.record.col.tapira == 'fell']` **Resident:** "My son moved in with us when his rent went up. There are four of us living on two wages now. I'd like you to tell us what you think has changed here."
 
-> `[if: flag.tapira_bailout == 'plain']` **Cane cutter:** "In the drought the Treasury paid the growers' season. Our back pay was not in it. I came to ask if it is in anything."
-
-> `[if: flag.tapira_bailout == 'refused']` **Cane cutter:** "In the drought the farm I cut for went to the bank. The bank does not hire cutters."
-
-⚙️ The stop reads the state's record (election rule R8; `record.col.tapira` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
-
-> `[if: flag.record.col.tapira == 'fell']` **Producer:** "Things got harder here in these four years. People kept count."
-
-⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.tapira`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.tapira`, for the epilogue). The player learns which from the room's reply. No figures.
+The woman running the meeting brings the microphone back to your table. Someone in the front row asks her to turn up the volume.
 
 1. **"Talk about the work people can already use."** `[show if: flag.project.4 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ tapira]`
-   ↳ > **Lara:** "The opening notice lists the stops in service and the office that handles access complaints. I'll leave a copy with the hall."
+   ↳ > **Lara:** "Freight is running on the first section. The opening notice says where you can take a load and which office handles a complaint about access. I'll leave a copy here so you have the number."
+   ↳ A woman near the door asks if she can take a picture of the notice for her brother. The chair offers to put it up by the entrance.
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ tapira]` `[flag: campaign.honest.tapira = true]` `[if: flag.record.col.tapira == 'fell']` `[approval +3 @ tapira]`
-   ↳ > **Lara:** "The last notice gives the office that owes you an answer. I can give you that office’s name. I can’t give you a date it hasn’t signed."
+   ↳ > **Lara:** "Let me say what I can give you this evening. We can go through the open requests and put a department beside each one. Some of you have been given dates. I'll tell you which ones the department has confirmed."
+   ↳ The woman who spoke first opens her notes again. She has written two telephone numbers beside the same question.
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ tapira]`
-   ↳ > **Resident:** "Then let me give you the names of the people who have been calling."
+   ↳ > **Lara:** "Let's take the questions in order. Who would like to go first?"
+   ↳ The woman at the end of the row hands her neighbour the microphone. He stands up and waits as people by the door finish coming in.
 4. **"Promise what is coming next."** `[show if: flag.record.col.tapira == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ tapira]`
-   ↳ > **Producer:** "Some of what you promised last time arrived. We will hold you to the rest."
+   ↳ > **Lara:** "If I'm returned, I'll put Tapira's freight connections in the first budget. The towns will be able to see which works we're proposing and when each one can start."
+   ↳ > **Producer:** "We've seen some of the work reach us. When you draw up that list, ask the towns what they'd put first."
 5. **"Promise what is coming next."** `[show if: flag.record.col.tapira != 'rose']` `[flag: campaign_count += 1]` `[approval -3 @ tapira]` `[flag: campaign.boast.tapira = true]`
-   ↳ > **Producer:** "We heard a promise four years ago. Nothing here got better. Why would this one be different?"
+   ↳ > **Lara:** "If I'm returned, I'll put Tapira's freight connections in the first budget. The towns will be able to see which works we're proposing and when each one can start."
+   ↳ > **Producer:** "You have a budget now. Is there a single job on it that we can tell our drivers to expect?"

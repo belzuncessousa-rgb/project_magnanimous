@@ -649,17 +649,21 @@ describe('3.1 First results, said by the people who live with them', () => {
       deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' } }, hear: /./,
       budget: { first: { health: 'regular', education: 'high' } },
       picks: {
+        'term-results': [/bring the office/i],
         'p1-education-briefing': [/stay if you can/i],
         'term-mandate-health': [/charge at the door/i, /additional clinics/i],
         'term-mandate-education': [/keep it free/i, /expand basic education/i, /research and higher education/i],
       },
-    }, 3.1);
+    }, 5.1);
     const heard = trace.steps.find(s => s.scene === 'term-results')!.heard.join('\n');
     expect(heard).toMatch(/Nurse from a Sugar Bay clinic: .*morning rota/);
     expect(heard).toMatch(/Nurse from a Sugar Bay clinic: .*charge at the door/);
     expect(heard).toMatch(/Teacher posted to Ibira: /);
     expect(heard).toMatch(/The student from Mognagna: You asked our class to stay/);
     expect(heard).not.toMatch(/Owin Dara: |Helena Kaval: /);
+    const reply = heardIn(trace, 'term-midterm-allocation');
+    expect(reply).toMatch(/Nurse from a Sugar Bay clinic: .*after noon/);
+    expect(reply).not.toMatch(/District administrator:|Mother from the dry interior:/);
   });
 });
 

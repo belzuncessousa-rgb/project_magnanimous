@@ -16,6 +16,24 @@ follows: term-debt-second   # merged by meeting (revision, December 2026): the T
 ⚙️ The Treasury sitting of the mid-term, part two: what we fund (merged plan 5.1; part one is `term-debt-second`, played just before with the same minister, so Fontes opens on what was decided there). Required: keeping the balance is the refusal route (`midterm_budget_reserved`, read at 6.2 and by the forecast). Earlier decisions answered for: the Senate's ceiling of 2.2, the benches that sold it (`bench_debt.*`, collected at 6.2 in `party-coalition-calendar`), the Fund's conditions (`fund_conditions`: no department is raised to an expanded total while they run; engine src/game/fund.ts, the same rule at the final allocation), the way to owe chosen a moment ago (`debt_second`).
 ⚙️ Mid-term allocation (Claude 2026-11-30, author: money should bind). Same rule as the final allocation: a department can be raised only if every remaining turn can pay for it; nothing signed can be lowered. Placeholder prose for ChatGPT.
 
+## district-return
+
+`[if: flag.results_review != 'followup' || !flag.results_health_witness]` `→ opening`
+
+Livia brings in last year's visitor and lays two sheets side by side on the desk.
+
+> **Livia Harvan:** "Here's the original request. The reply came through the district office last week. I asked you back so the President could hear how you read it."
+
+> `[if: flag.results_health_witness == 'nurse']` **Nurse from a Sugar Bay clinic:** "I asked for cover after noon. We can still staff two places in the morning. The ministry has priced one more nursing post for afternoons. Until it can pay for the post, we're still giving out numbers for tomorrow when the morning fills up."
+
+> `[if: flag.results_health_witness == 'administrator']` **District administrator:** "The ministry checked our staffing return and sent back the hours we can cover. We can give the villages the same timetable now. The extra clinic session we asked for is on a separate line. It needs another paid shift."
+
+> `[if: flag.results_health_witness == 'mother']` **Mother from the dry interior:** "I asked about those two streets beyond mine. The payment office says it'll check the addresses at the school on Friday. I took copies of the appointment notice back to the shop for people who haven't had a letter."
+
+Livia sees the visitor out and leaves both sheets beside the green case. Fontes opens his copy of the allocation.
+
+→ opening
+
 ## opening
 
 > **Alexander Fontes:** "The balance has grown since the first allocation. You can add to a department now if every remaining turn can pay for it. The second project award comes in the autumn and will need its share."

@@ -10,4 +10,4 @@ priority: 3
 
 # Where the Pipe Runs, Fewer Children in Hospital
 
-Since the sewer line reached the lower streets of the Katanaí periphery, admissions of children with diarrhoea from those streets have fallen by a third, according to figures the Review obtained from Katanaí General. On the streets above the line the number has not moved.
+Admissions of children with diarrhoea have fallen by a third on the streets served by the new sewer line, according to figures the Review obtained from Katanaí General. Admissions from the streets still awaiting connection have held steady.

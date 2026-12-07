@@ -24,7 +24,7 @@ Tobias opens the river plan beside a sheet of sailing times. The times have been
 
 > `[if: flag.ibira_landing == 'excluded']` **Tobias Marne:** "I've taken the disputed stretch off the order. It covers the landings we have authority to build."
 
-1. **"Sign the work order for agreed landings."** `[show if: flag.ibira_landing != 'suspended' && flag.ibira_landing != 'revision']` `→ operator`
+1. **"Prepare the order for agreed landings."** `[show if: flag.ibira_landing != 'suspended' && flag.ibira_landing != 'revision']` `→ operator`
 2. **"Return the estimate for revision."** `[flag: project2_held = true]` `→ END`
    ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."
 3. **"Reserve the capital."** `[flag: project2_held = true]` `→ END`
@@ -50,8 +50,10 @@ Tobias opens the river plan beside a sheet of sailing times. The times have been
    ↳ > **Tobias Marne:** "I’ll send the order to the site. The partner signs the operating agreement this week."
 3. **"A concession to a private operator."** `[gain: 6 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[-2 ECON]`
    ↳ > **Alexander Fontes:** "The payment arrives at signature. After that the Treasury has no line for it, in either column."
-4. **"A concession to the foreign partner already on the works."** `[show if: flag.zharan_financing_project == 5]` `[gain: 8 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
+4. **"A concession to the foreign partner from Zharan."** `[show if: flag.project2_financing == 'zharan' || flag.project2_financing == 'both']` `[gain: 8 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
    ↳ > **Alexander Fontes:** "They pay 8.0 at signature. Their bank and their operator come with it."
+7. **"A concession to the Arennian partner."** `[show if: flag.project2_financing == 'federation' || flag.project2_financing == 'both']` `[gain: 8 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[federation relation +1]` `[zharan relation -1]`
+   ↳ Fontes records 8.0. Marne gives the operator the list of agreed landings and asks for sailing times.
 5. **"Not today. Reserve the capital."** `[flag: project2_held = true]`
    ↳ > **Tobias Marne:** "I’ll tell the site there is no order to begin."
 

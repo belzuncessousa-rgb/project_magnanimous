@@ -298,6 +298,73 @@ describe('first term', () => {
     expect(game.state.nation.debt).toBe(debt + 12);
   });
 
+  it.each([
+    [1, 1, /sign the full yard/i, { taua_forced: true }],
+    [1, 1, /sign the survey road/i, { taua_consulted: true }],
+    [2, 1, /sign the work order/i, {}],
+    [1, 4, /equipment loan/i, { project_financing_followup: 'early_equipment' }],
+    [2, 4, /equipment loan/i, { project_financing_followup: 'smaller_quote', zharan_financing_project: 4 }],
+    [1, 6, /upper lane/i, { tamarin_first_phase_estimate: true }],
+    [2, 6, /lower blocks/i, {}],
+  ] as const)('reserving capital at the operator decision leaves round %i project %i unsigned (%s)', (slot, project, scope, flags) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    Object.assign(state.flags, flags);
+    const debt = state.nation.debt;
+    const approval = state.regions.ibira!.approval;
+    const capital = state.resources.FC;
+    scene(game, `term-award-${slot}-${project}`, label => scope.test(label) || /not today/i.test(label));
+    expect(state.flags[`project${slot}_held`]).toBe(true);
+    expect(state.flags[`project${slot}_awarded`]).toBeUndefined();
+    for (const key of ['taua_award_scope', 'ibira_consent_breach', 'sanitation_first_service',
+      'rail_award_alignment', 'rail_equipment_loan_signed', 'rail_equipment_loan_drawn']) {
+      expect(state.flags[key], key).toBeUndefined();
+    }
+    expect(state.nation.debt).toBe(debt);
+    expect(state.regions.ibira!.approval).toBe(approval);
+    expect(state.resources.FC).toBe(capital);
+  });
+
+  it.each([
+    [1, /sign the survey road/i, { taua_consulted: true }, 'c3t3-voice-road'],
+    [1, /cleared yard/i, {}, 'c3t3-voice-cleared-yard'],
+    [4, /existing yard/i, {}, 'c3t3-dispatch-existing-yard'],
+    [6, /lower blocks/i, {}, 'c3t3-voice-lower-blocks'],
+    [1, /sign the full yard/i, { taua_forced: true }, 'c3t3-voice-yard'],
+    [4, /tapira's alignment/i, { rail_route: 3 }, 'c3t3-dispatch-rail-order'],
+    [6, /upper lane/i, { tamarin_first_phase_estimate: true }, 'c3t3-voice-first-service'],
+  ] as const)('reports the selected site for project %i only after signature', (project, scope, flags, article) => {
+    for (const sign of [false, true]) {
+      const game = Game.newGame(content);
+      game.state.chapter = 3;
+      game.state.turn = 3;
+      game.state.resources.FC = 100;
+      Object.assign(game.state.flags, { great_project: project }, flags);
+      const operator = sign ? /a state company runs it/i : /not today/i;
+      scene(game, `term-award-1-${project}`, label => scope.test(label) || operator.test(label));
+      const stories = game.collectEdition().papers.flatMap(paper => paper.items.map(item => item.id));
+      expect(stories.includes(article)).toBe(sign);
+    }
+  });
+
+  it.each([
+    ['federation', /Arennian partner/i, 1],
+    ['zharan', /partner from Zharan/i, -1],
+    ['both', /Arennian partner/i, 1],
+    ['both', /partner from Zharan/i, -1],
+    ['domestic', /partner from Zharan/i, 0],
+  ] as const)('uses the current project partner for a concession (%s, %s)', (financing, preferred, change) => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    Object.assign(state.flags, { great_project2: 3, project2_financing: financing, zharan_financing_project: 3 });
+    state.resources.FC = 100;
+    const before = state.countries.federation!.base.relation;
+    scene(game, 'term-award-2-3', label => /sign the work order/i.test(label) || preferred.test(label));
+    expect(state.flags.project2_awarded).toBe(3);
+    expect(Boolean(state.flags['concession_foreign.project2'])).toBe(change !== 0);
+    expect(state.countries.federation!.base.relation).toBe(before + change);
+  });
+
   it('keeps an awarded first railway out of the second selection', () => {
     const game = Game.newGame(content);
     game.state.flags.great_project = 4;

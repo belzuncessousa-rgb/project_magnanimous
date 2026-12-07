@@ -917,7 +917,14 @@ describe('6.3: Daur, the second works, Arenza, Strawberry', () => {
     expect(community.state.flags.periphery_post).toBe('community');
     // Marco answers for the post at the kitchen
     community.state.completedScenes.push('p3-marco');
-    expect(play(community, 'personal-marco-kitchen').lines.join('\n')).toMatch(/our own people on the night shift/);
+    const building = play(community, 'personal-marco-kitchen').lines.join('\n');
+    expect(building).toMatch(/night watch.*works yard/i);
+    expect(building).not.toMatch(/first streets have their connections/i);
+    const operating = gameAt(6, 3, { 'project.6': 'operating', periphery_security: true, periphery_post: 'community' });
+    operating.state.completedScenes.push('p3-marco');
+    const connected = play(operating, 'personal-marco-kitchen').lines.join('\n');
+    expect(connected).toMatch(/our own people on the night shift/);
+    expect(connected).toMatch(/first streets have their connections/i);
     const toll = gameAt(6, 3, { project2_awarded: 5 });
     play(toll, 'term-project-works-second', [/contractor pays what is asked/i]);
     expect(toll.state.flags.cartel_toll).toBe(true);

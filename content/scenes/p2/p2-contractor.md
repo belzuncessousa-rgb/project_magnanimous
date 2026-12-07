@@ -16,9 +16,9 @@ when: "flag.great_project > 0"
 
 ## opening
 
-Marne and Fontes meet you at the Ministry of Planning. Marne has a folder for each option. Fontes has a single page with numbers.
+Marne and Fontes meet you in the model room at the Ministry of Planning. The side table has been cleared of model buildings. In their place are the latest proposals and one sheet from the Treasury comparing the prices.
 
-> **Tobias Marne:** "Madam President, before we can start the work we need to decide who does it. There are always three ways: a Kunasaian company chosen directly, an open tender, or a foreign partner. I'll explain the options for our project."
+> **Tobias Marne:** "I'd like your direction on hiring the people who will build the project. The site office is still working out what can go into the first order. We'll come back to you for that signature and for the decision on who runs it once it opens."
 
 1. **Hear the options** `[show if: flag.great_project == 1]` `→ mine`
 2. **Hear the options** `[show if: flag.great_project == 4]` `→ rail`
@@ -26,62 +26,84 @@ Marne and Fontes meet you at the Ministry of Planning. Marne has a folder for ea
 
 ## mine | The Mine
 
-> **Tobias Marne:** "For the Tauá Hills, the first step is a road and a river port, then the mine. Three options."
+Marne opens the Tauá folder at a map of the river. Someone has pencilled the width of the existing road at the point where it meets the landing.
 
-> **Tobias Marne:** "One: a national consortium of mining firms from Tapira. I know them; they'd start quickly. They have little experience with rare earths. Two: a state company in partnership with an Arennian firm, Halvard Minerals, which has the technology. Three: a state company with a Zharani state firm, which would also finance the road and the port."
+> **Tobias Marne:** "The first work is the road and the landing. The firms from Tapira know that kind of job and can get a crew there quickly once we sign. They'd need specialist help when we get to the rare earths."
 
-> **Alexander Fontes:** "The Zharani offer is the cheapest for us now. The Arennian is the most expensive and the most respected by the markets. The national consortium is in the middle, and the hardest to supervise."
+> **Tobias Marne:** "Halvard Minerals, the Arennian firm, would work with a state company and bring its own processing technology. The Zharani firm would also work with a state company. Its offer includes money for the road and the port, which would let us move faster once those works are cleared."
+
+Fontes points to the amounts due before construction.
+
+> **Alexander Fontes:** "Halvard is the one lenders know best. It takes longer to settle and we'd have to commit another 10.0 now to prepare the agreement. The Zharani offer brings in 10.0 now towards the preparatory work. They'll want a long agreement to buy the ore. The Tapira firms put us between the two on price, and with the direct appointment we'd need our own check on what each firm charges."
 
 1. **"The national consortium."** `[flag: contractor = 1]` `[opp opinion +2]` `[marne loyalty +2]` `[+1 IDEN]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: project_progress += 1]`
-   ↳ > **Tobias Marne:** "They'll be on site within a month."
-   ↳ > **Alexander Fontes:** "I'll want monthly accounts from them."
+   ↳ > **Tobias Marne:** "I'll ask them to hold a crew. They say they can be on site within a month of a signed order."
+   ↳ > **Alexander Fontes:** "Ask for separate accounts from each firm. I'll want to see them every month."
 2. **"The state company with Halvard Minerals."** `[cost: 10 FC]` `[flag: contractor = 2]` `[federation relation +2]` `[zharan relation -1]` `[-1 IDEN]` `[flag: clean_extraction = true]`
-   ↳ > **Tobias Marne:** "It will be slower to negotiate. Ambassador Pryce will be pleased."
+   ↳ Fontes marks the 10.0 on his sheet.
+   ↳ > **Tobias Marne:** "I'll tell Halvard to start drafting its part of the agreement. I want its proposal to say who will test the waste water and where the results go. Ambassador Pryce will want to hear we're talking."
 3. **"The state company with the Zharani partner."** `[gain: 10 FC]` `[flag: contractor = 3]` `[zharan relation +2]` `[federation relation -2]` `[-1 IDEN]` `[flag: zharan_in_ibira = true]`
-   ↳ > **Tobias Marne:** "They'll build the road fast. They'll also want a long contract for the ore."
+   ↳ > **Tobias Marne:** "I'll ask the Zharani firm to send its road schedule to our engineers. We'll need it when we know which land the order can cover."
+   ↳ > **Alexander Fontes:** "I'll put the advance on the Treasury sheet and ask for the terms on the ore separately."
 
 → close
 
 ## rail | The Railway
 
-> **Tobias Marne:** "For the railway, the first section would be Tapira to the capital. Three options."
+Marne puts a ruler across the railway map where the proposed line leaves Tapira.
 
-> **Tobias Marne:** "One: direct contracts with the four Kunasaian firms that build railways, section by section. Two: an open international tender; Zharani state firms would probably win on price. Three: a mixed model: open tender, but with a requirement for Kunasaian partners and workers."
+> **Tobias Marne:** "Four Kunasaian firms can do this kind of work. We could go to them directly, one section at a time. An international tender would take longer. The Zharani state firms would be hard to beat on price. We could also run a tender that requires local partners and workers. We'd need some time to write those terms."
 
-> **Alexander Fontes:** "Direct contracts are fastest and the least transparent. The open tender is cheapest. The mixed model is slower to set up and the most defensible."
+> **Alexander Fontes:** "Direct contracts get us to a start sooner. We'd have fewer bids to show whether we're getting a fair price. The open tender lets us release 10.0 from what we set aside against the direct prices. With local requirements, I'd keep the current estimate until we see who bids."
 
 1. **"Direct contracts with the Kunasaian firms."** `[flag: contractor = 1]` `[opp opinion +2]` `[marne loyalty +2]` `[+1 IDEN]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: project_progress += 1]`
-   ↳ > **Tobias Marne:** "The first section can start in June."
+   ↳ > **Tobias Marne:** "I'll get schedules from all four. Their crews can be ready as soon as we have a signed order and a cleared site."
 2. **"An open international tender."** `[gain: 10 FC]` `[flag: contractor = 3]` `[zharan relation +1]` `[unions opinion -1]` `[marne loyalty -1]` `[-1 ECON]`
-   ↳ > **Tobias Marne:** "Then the Zharani will win it. I'd prepare the unions for that."
+   ↳ Marne taps the part of the schedule reserved for bids.
+   ↳ > **Tobias Marne:** "We'll have to allow for the tender before we can name a start date. I'll tell the unions which bidders we expect to see."
+   ↳ > **Alexander Fontes:** "I'll release the 10.0 in the meantime."
 3. **"The mixed model."** `[flag: contractor = 2]` `[unions opinion +1]` `[fontes loyalty +1]`
-   ↳ > **Tobias Marne:** "It will take three more months to write the rules. But nobody will be able to say we gave it away."
+   ↳ > **Tobias Marne:** "Give us three months to write the requirements. I'll ask the unions and the local firms what they would need to take on a section with a partner."
 
 → close
 
 ## sewer | The Sanitation Works
 
-> **Alexander Fontes:** "For the sanitation works, the question is Corvel. Their contract is still valid. Three options."
+Fontes sets the Corvel binder between you and Marne. A tab marks annex nine, where the prices for the unfinished work are listed.
 
-> **Alexander Fontes:** "One: renegotiate the prices in annex nine. It will take months and Corvel will resist, but the works would then cost what they should. Two: pay their prices and restart immediately. Three: cancel the contract and tender the rest; Corvel will go to court, and the works may stop for a year or more."
+> **Alexander Fontes:** "Corvel still holds the contract. We can negotiate the prices for the work that remains, pay what's listed here, or seek to end the agreement and put the rest out to tender."
 
-> **Tobias Marne:** "Corvel's people have already called me twice. They'd prefer option two, naturally."
+> `[if: flag.corvel_to_salgado]` **Alexander Fontes:** "Justice took a copy when you sent the binder over. They're checking how the prices were set and what grounds the government has to end the contract. They haven't advised us to send a termination notice yet."
+
+> `[if: flag.corvel_held]` **Alexander Fontes:** "We kept the binder at Treasury until the budget passed. I brought it back out for this meeting. Corvel is still quoting the prices it gave us then."
+
+> `[if: flag.corvel_costed]` **Alexander Fontes:** "Here's the comparison you asked for. Corvel's price for laying some of the remaining pipe is well above what other public works have paid. We can take those invoices to the negotiations."
+
+> **Alexander Fontes:** "Renegotiation could take months. Staying on the existing prices takes another 10.0 from us now. If we move to end the contract, Corvel says it will go to court. We could lose a year waiting to bring in another firm."
+
+> **Tobias Marne:** "Corvel called twice to ask whether to keep a crew free. They say two weeks to bring it back once they have a signed order. Before I give them a date, the engineers have to check what the crew can use and which streets the order can cover."
 
 1. **"Renegotiate. Every price in annex nine."** `[flag: contractor = 2]` `[fontes loyalty +2]` `[mertens loyalty -1]` `[flag: path_hold += 1]`
-   ↳ > **Alexander Fontes:** "Good. I'll lead it myself. Expect them to complain to the newspapers."
+   ↳ Fontes takes the price schedule out of the binder.
+   ↳ > **Alexander Fontes:** "I'll take this to Corvel myself. I'll ask them to separate what they still have to supply from what we already paid them to put on site."
 2. **"Pay their prices. People have waited eight years."** `[cost: 10 FC]` `[flag: contractor = 1]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: project_progress += 1]` `[approval +2 @ ibicui]` `[flag: voice += 1]`
-   ↳ > **Tobias Marne:** "The crews can be back on the hill in two weeks."
-   ↳ `[if: flag.voice_tone == 'tentative']` *The people on the hill don't care about annex nine. They care about the pipe.*
-   ↳ `[if: flag.voice_tone == 'fluent']` *Annex nine can be argued for a year. The crews can start in two weeks.*
+   ↳ > **Tobias Marne:** "I'll tell Corvel to hold the crew. They can give us a schedule once they see the survey."
+   ↳ > **Alexander Fontes:** "I'll book the extra 10.0 against the existing prices. Any new claim still needs a review."
+   ↳ `[if: flag.voice_tone == 'tentative']` *People on the hill have heard enough about the contract.*
+   ↳ `[if: flag.voice_tone == 'fluent']` *Argue about the prices and the schedule slips again.*
    ↳ `[if: flag.voice_tone == 'bored']` *Their price, then.*
    ↳ `[if: flag.voice_tone == 'hold']` *Eight years of waiting, and you paid annex nine as written.*
-   ↳ `[if: flag.voice_tone == 'harden']` *The pipe goes in now. The prices are a detail.*
+   ↳ `[if: flag.voice_tone == 'harden']` *Pay what they ask. Get the crew back up the hill.*
 3. **"Cancel the contract and tender the rest."** `[flag: contractor = 3]` `[salgado loyalty +1]` `[approval -2 @ ibicui]` `[flag: corvel_lawsuit = true]`
-   ↳ > **Alexander Fontes:** "Corvel will sue on the same day. Renata's lawyers will be busy."
+   ↳ Fontes closes the binder with the tab still showing.
+   ↳ > **Alexander Fontes:** "I'll ask Renata to prepare the notice. We need her advice on what can continue if Corvel files in court."
+   ↳ > **Tobias Marne:** "I'll start the tender papers. The site office can still tell us what condition the old work is in."
 
 → close
 
 ## close
+
+Marne makes a note on the cover of the file and sets it aside for the works office. Fontes takes the price sheet with him.
 
 1. **Thank them** `[flag: seen_contractor = true]`
 

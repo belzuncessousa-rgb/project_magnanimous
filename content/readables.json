@@ -648,8 +648,16 @@
     "location": "vila-tamarin",
     "kind": "reaction",
     "title": "The pipe reaches the street",
-    "when": "flag.project.6 == 'operating'",
+    "when": "flag.project.6 == 'operating' && flag.sanitation_first_service == 'upper_lane'",
     "text": "The main sewer line of the sanitation works reached Celia Vento's street in Vila Tamarin this month. The neighbours held a small party. Somebody took down the sign that said 'Works will resume soon'."
+  },
+  {
+    "id": "r9-tamarin-lower-blocks",
+    "location": "vila-tamarin",
+    "kind": "reaction",
+    "title": "Connection cards in the lower blocks",
+    "when": "flag.project.6 == 'operating' && flag.sanitation_first_service == 'lower_blocks'",
+    "text": "The utility has handed out connection cards in the lower blocks. At the district office, a woman checks her mother's house number on the list before she goes to cancel the tank booking. The upper lane is still waiting for an order."
   },
   {
     "id": "n9-veldmoor",

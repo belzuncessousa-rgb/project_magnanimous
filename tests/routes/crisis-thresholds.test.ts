@@ -81,9 +81,10 @@ describe('Crisis thresholds on whole terms', () => {
     expect(Number(police.trace.game.state.flags.cartel_war_won_turn ?? 99)).toBeGreaterThanOrEqual(TURN_8_1);
   }, 240_000);
 
-  it('the Senate delegation is reached by a hostile term (random walk, seed 215)', () => {
-    // After the optional cabinet consultation, eight of seeds 200–239 reach the delegation.
-    const walk = randomWalk(215, 8);
+  it('the Senate delegation is reached by a hostile term (random walk, seed 202)', () => {
+    // After matching concessions to actual partners, 8 of 40 seeds reach the delegation:
+    // 202, 208, 219, 228, 231, 235, 236 and 238.
+    const walk = randomWalk(202, 8);
     expect(walk.game.state.flags.crisis_legitimacy).toBe(true);
     expect(walk.played.has('term-senate-delegation')).toBe(true);
   }, 120_000);

@@ -2341,7 +2341,8 @@
   "\"A state company runs it.\"",
   "\"A partnership with a private operator.\"",
   "\"A concession to a private operator.\"",
-  "\"A concession to the foreign partner already on the works.\"",
+  "\"A concession to the foreign partner from Zharan.\"",
+  "\"A concession to the Arennian partner.\"",
   "\"Not today. Reserve the capital.\""
  ],
  "term-award-1-4/opening/0": [
@@ -2380,7 +2381,8 @@
   "\"A state company runs it.\"",
   "\"A partnership with a private operator.\"",
   "\"A concession to a private operator.\"",
-  "\"A concession to the foreign partner already on the works.\"",
+  "\"A concession to the foreign partner from Zharan.\"",
+  "\"A concession to the Arennian partner.\"",
   "\"Not today. Reserve the capital.\""
  ],
  "term-award-2-2/opening/0": [
@@ -2392,7 +2394,8 @@
   "\"A state company runs it.\"",
   "\"A partnership with a private operator.\"",
   "\"A concession to a private operator.\"",
-  "\"A concession to the foreign partner already on the works.\"",
+  "\"A concession to the foreign partner from Zharan.\"",
+  "\"A concession to the Arennian partner.\"",
   "\"Not today. Reserve the capital.\""
  ],
  "term-award-2-3/opening/0": [
@@ -2404,7 +2407,8 @@
   "\"A state company runs it.\"",
   "\"A partnership with a private operator.\"",
   "\"A concession to a private operator.\"",
-  "\"A concession to the foreign partner already on the works.\"",
+  "\"A concession to the foreign partner from Zharan.\"",
+  "\"A concession to the Arennian partner.\"",
   "\"Not today. Reserve the capital.\""
  ],
  "term-award-2-4/opening/0": [
@@ -2418,8 +2422,9 @@
   "\"A state company runs it.\"",
   "\"A partnership with a private operator.\"",
   "\"A concession to a private operator.\"",
-  "\"A concession to the foreign partner already on the works.\"",
+  "\"A concession to the foreign partner from Zharan.\"",
   "\"A state company runs it, with the equipment loan.\"",
+  "\"A concession to the Arennian partner.\"",
   "\"Not today. Reserve the capital.\""
  ],
  "term-award-2-5/opening/0": [
@@ -2431,7 +2436,8 @@
   "\"A state company runs it.\"",
   "\"A partnership with a private operator.\"",
   "\"A concession to a private operator.\"",
-  "\"A concession to the foreign partner already on the works.\"",
+  "\"A concession to the foreign partner from Zharan.\"",
+  "\"A concession to the Arennian partner.\"",
   "\"Not today. Reserve the capital.\""
  ],
  "term-award-2-6/opening/0": [
@@ -2444,7 +2450,8 @@
   "\"A state company runs it.\"",
   "\"A partnership with a private operator.\"",
   "\"A concession to a private operator.\"",
-  "\"A concession to the foreign partner already on the works.\"",
+  "\"A concession to the foreign partner from Zharan.\"",
+  "\"A concession to the Arennian partner.\"",
   "\"Not today. Reserve the capital.\""
  ],
  "term-barracks-warning/cazal/0": [

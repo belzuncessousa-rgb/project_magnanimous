@@ -13,19 +13,28 @@ when: "flag.great_project >= 1 && (done.p2-pryce || done.p2-sadrah) && !flag.pro
 
 ## opening
 
-Fontes puts the domestic estimate under a paperweight. Beside it lies the record of the discussions with the foreign delegations.
+Fontes opens the domestic estimate at the page that shows how much Treasury would pay before work starts. Aroun has brought her notes from the meetings with the delegations.
 
-> **Alexander Fontes:** "I need a lender's name, the work they will finance, the full repayment schedule and every right they want in exchange. Marne can only give contractors dates against funded orders."
+> **Alexander Fontes:** "I can bring this estimate to the award review. If you'd like to compare it with borrowing abroad, I need to see the builder's bill and the bank's bill. I'd also like to know what they'll ask you to sign besides the loan."
 
-> `[if: flag.zharan_financing]` **Celeste Aroun:** "Sadrah promised a memorandum. I'll ask which orders their bank would actually finance and whether its supplier requirement can be priced separately."
+> `[if: flag.zharan_financing]` **Celeste Aroun:** "Sadrah's memorandum puts the proposal in writing. I can ask his bank to price the orders it would cover and tell us which suppliers it would require."
+
+> `[if: flag.zharan_financing_studied && !flag.zharan_financing]` **Celeste Aroun:** "You told Sadrah we'd look at his proposal. I have my notes from that meeting. If you want the bank to put a price on it, I'll write to him."
+
+Marne leaves a copy of the estimate with Aroun.
+
+> **Tobias Marne:** "Once we have offers in writing, I can tell you which ones actually cover the work. I'll wait for a signed order before I give the site a start date."
 
 1. **"Ask for a complete offer."** `[show if: done.p2-pryce || (done.p2-sadrah && (flag.zharan_financing || flag.zharan_financing_studied))]` `→ lenders`
 2. **"Work from the domestic estimate."** `[flag: project_financing_instruction = domestic]` `→ END`
-   ↳ > **Alexander Fontes:** "I'll ask Marne for the work we can support from existing authority. If the first section is too expensive, he'll bring back a smaller one."
+   ↳ > **Alexander Fontes:** "I'll put the domestic figures in the award folder. When you see the order, we'll go over what it covers and whether we have the money for it."
 3. **"Hold the financing decision and this round's award."** `[flag: project_financing_instruction = reserve]` `[flag: project1_held = true]` `→ END`
-   ↳ > **Tobias Marne:** "I'll keep the estimate open for the next investment review."
+   ↳ Marne takes his copy back.
+   ↳ > **Tobias Marne:** "I'll keep the figures for the next investment review. The site can leave the dates open."
 
 ## lenders
+
+Aroun turns to a clean page in her notes.
 
 1. **"Ask Pryce for the Federation's terms."** `[show if: done.p2-pryce && !flag.pryce_financing_project && flag.great_project == 1]` `[flag: pryce_financing_project = 1]` `→ lenders`
    ↳ > **Celeste Aroun:** "I'll ask their office to name the lender and return a full schedule for this project."
@@ -53,3 +62,4 @@ Fontes puts the domestic estimate under a paperweight. Beside it lies the record
    ↳ > **Celeste Aroun:** "I'll ask their office to name the lender and return a full schedule for this project."
 13. **"Return to the financing schedule."** `→ opening`
 14. **"Let Treasury follow up on the requests."** `[show if: flag.pryce_financing_project || flag.zharan_financing_project]` `[flag: project_financing_instruction = request]`
+   ↳ Fontes takes the estimate with him. Aroun keeps the page with the requests so she can send them to the embassies.

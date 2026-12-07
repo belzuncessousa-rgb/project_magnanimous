@@ -11,36 +11,50 @@ turn: 1
 scheduled: true
 ---
 
-⚙️ First foreign contact (DECISIONS: Federation ambassador — debt, minerals, polite threat). The Federation is arrogant and somewhat imperial. Celeste Aroun sits in. Earlier decisions answered for: the tone taken with the Fund's mission at 2.1 (`fund_tone`), the builder of the works (`contractor`) and, for the mine, the partner. Who answers for the tone given here (`pryce_tone`): Pryce himself when the Federation collects (`power-pryce-return`, planned, 4.2 to 4.3: the trade-preference cut falls on a hostile tone even when that scene is skipped); Edvar Solano, who reads this meeting back to Lara in Atiaiaba (`party-nf-solano`, 3.2 to 3.3). Compass: the Federation as an important partner -1 IDEN, "on its own terms" +1 IDEN; "we'll talk to everyone" moves nothing.
-
 ## opening
 
-Lionel Pryce has been the Arennian Federation's ambassador in New Veldrania for five years. He is in his sixties, silver-haired and relaxed, and he speaks very good Kunasaian. He arrives with a gift: a book of photographs of the Federation's national parks. Celeste Aroun, your Exterior minister, sits beside you.
+Celeste Aroun joins you to receive Lionel Pryce, the Arennian Federation's ambassador. He has been posted in New Veldrania for five years and speaks fluent Kunasaian. The ambassador is silver-haired and carries a large book in both hands. He hands it to you after the introductions. Inside are photographs of the Federation's national parks.
 
 > **Lionel Pryce:** "Madam President, thank you for your time. President Ashby sends his warm regards. He followed your election closely. We all did."
 
-> **Lionel Pryce:** "I'll be frank, as friends should be. Three things concern my government."
+Pryce takes the chair Aroun has set out for him.
 
-> **Lionel Pryce:** "First, the debt. The Fund's board will look at your plan carefully. The Federation has a voice on that board, and we'd like to use it in your favour."
+> **Lionel Pryce:** "Minister Aroun said I could have half an hour. I'd like to start with the debt review."
 
-> **Lionel Pryce:** "Second, Ibira. There are minerals there that matter to the whole world. We'd hate to see them go to the wrong partners."
+> `[if: flag.fund_tone == 1]` **Lionel Pryce:** "Mr. Royce reported that you intend to present a plan for repayment. Our director would welcome a chance to read it before the vote."
 
-> **Lionel Pryce:** "And third, Zharan. Their envoys are very generous. Generosity from Zharan tends to come with ports attached."
+> `[if: flag.fund_tone == 2]` **Lionel Pryce:** "Mr. Royce told us you would settle your priorities first and inform the Fund. I hope you'll leave time for the board to discuss your plan while it can still be changed."
+
+> `[if: flag.fund_tone == 3]` **Lionel Pryce:** "I understand you asked Mr. Royce for a longer schedule without new conditions. The schedule is something we could discuss with the director. The conditions will take more work."
+
+> **Lionel Pryce:** "The Federation has a voice on the board. We'd like to use it in your favour."
+
+> **Celeste Aroun:** "We'll want to hear what that means for the schedule, Ambassador. You also mentioned Ibira when you asked to see the president."
+
+> **Lionel Pryce:** "There are buyers in the Federation who have been watching those deposits for years. We'd hate to see them go to the wrong partners."
+
+> `[if: flag.great_project == 1 && flag.contractor == 1]` **Lionel Pryce:** "I understand you've chosen the firms from Tapira. They may still need help processing the ore. We have companies that would take their call."
+
+> `[if: flag.great_project == 1 && flag.contractor == 2]` **Lionel Pryce:** "Choosing Halvard Minerals has gone down well at home. Their engineers will want to make sure you have buyers by the time you start loading ore."
+
+> `[if: flag.great_project == 1 && flag.contractor == 3]` **Lionel Pryce:** "I understand the Zharani partner has offered to build the road as well as the port. Our buyers will want to know which ships can load there once it's built."
+
+> **Lionel Pryce:** "If the Zharani envoy offers you credit, I'd read the part that names the ports and the companies entitled to use them."
 
 → questions
 
 ## questions
 
 1. **"What does 'in our favour' mean, at the Fund?"** `[once]` `→ questions`
-   ↳ > **Lionel Pryce:** "Longer schedules. Fewer conditions. These things are possible between friends."
+   ↳ > **Lionel Pryce:** "Our director can argue for longer schedules and fewer conditions. He still has to persuade the other directors."
 2. **"Who are the 'wrong partners' in Ibira?"** `[once]` `→ questions`
-   ↳ > **Lionel Pryce:** "I think you know. Arennian companies have the technology to mine cleanly and the markets to sell to. We'd like to be considered first."
-   ↳ `[if: flag.great_project == 1]` > **Lionel Pryce:** "Now that you've chosen the Tauá Hills, I'd say it's urgent."
+   ↳ > **Lionel Pryce:** "My government is concerned about what happens when the same lender builds the port and buys the ore. Arennian firms can do the technical work and have customers ready. We'd like those firms to have the first chance at the business that's still open."
+   ↳ `[if: flag.great_project == 1]` > **Lionel Pryce:** "Now that you've chosen the Tauá Hills, I'd like to know what will be open to bids."
 3. **"And if Kunasai chooses its partners freely?"** `[once]` `→ questions`
    ↳ > **Lionel Pryce:** "Then of course we respect that. Our Congress is reviewing trade preferences for the whole region this year. I'm sure Kunasai will be treated fairly."
    ↳ > **Celeste Aroun:** "Your Congress reviews them every year, Ambassador."
    ↳ > **Lionel Pryce:** "Indeed it does."
-   ↳ `[if: compass.IDEN >= 4]` > **Lionel Pryce:** "I should say that my government reads your speeches. Sovereignty, our soil, no foreign hand. It's a theme. Themes are noticed in our capital."
+   ↳ `[if: compass.IDEN >= 4]` > **Lionel Pryce:** "My government pays close attention when a president speaks about who should have a say in this part of the world."
 4. **"Thank you, Ambassador. Here is our position."** `→ answer`
 
 ## answer
@@ -55,10 +69,11 @@ Lionel Pryce has been the Arennian Federation's ambassador in New Veldrania for 
 
 ## close
 
-He leaves the book of photographs on the table. After he goes, Aroun picks it up and looks at the inscription inside.
+Pryce shakes your hand and thanks Aroun for making the appointment. Once he leaves, she picks up the book and opens it to the inscription.
 
 > **Celeste Aroun:** "'To a great friend of the Federation.' It was written before he met you."
 
 1. **Put the book on the shelf** `[flag: seen_pryce = true]`
+   ↳ The frontispiece shows a footbridge over a wide river. The ambassador has signed his name below the inscription.
 
 → END

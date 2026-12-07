@@ -14,37 +14,51 @@ turn: 1
 
 ## opening
 
-> **Tobias Marne:** "The contract has the same boundary as the council's signed map. The third landing stays outside the work order."
+Marne sets a copy of the councils' map beside the draft order. The yard is shaded on both copies. Someone in the contract office has added the parcel number in the margin.
 
-1. **"Sign the work order for the cleared yard."** `[flag: taua_award_scope = yard]` `→ operator`
+> **Tobias Marne:** "This is the yard the two councils agreed to and the title office cleared. The third landing and its road are both outside the line. That hearing can still go ahead on its own."
+
+Fontes turns the draft to the signature page.
+
+> **Alexander Fontes:** "If you're satisfied with the boundary, we can fill in the operator. Then the order will be ready for your signature."
+
+1. **"Prepare the order for the cleared yard."** `[flag: project2_draft = yard]` `→ operator`
+   ↳ Marne leaves the signed map open beside the draft and slides the Treasury figures towards you.
 2. **"Return the estimate for revision."** `[flag: project2_held = true]` `→ END`
-   ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."
+   ↳ > **Alexander Fontes:** "I'll send the figures back to Planning. The funds stay in reserve while they revise the estimate."
 3. **"Reserve the capital."** `[flag: project2_held = true]` `→ END`
-   ↳ > **Tobias Marne:** "I’ll tell the site there is no order to begin."
+   ↳ > **Tobias Marne:** "I'll tell the site the order is on hold. I'll keep the map with the draft."
 
 ## operator | Who Runs It
 
-⚙️ Who runs it (Claude, skeleton; author's direction D4, second budget follow-up). The operating form of the finished project, chosen once, at signature; who builds it was settled earlier and is a separate fact. Must convey the trade in money and in plain words: a state company costs the whole price now and pays the Treasury every turn once it operates; a concession costs nothing, pays once, less than a state company would earn by the end of the term, and the country produces more, sooner; a partnership sits between on each. No figure for output. The foreign concession appears only when a foreign partner is already on the works; it pays more and ties the project to that partner. Compass: state company +2 ECON, concession -2 ECON, partnership none. Tone: Fontes reading three lines of a page, Marne adding one sentence; neither recommends. Figures: TUNING.control.project.
+> **Alexander Fontes:** "The operator takes over when construction is finished. Let me go through what each arrangement would cost us and what we'd get back."
 
-> **Alexander Fontes:** "Before you sign, the order needs the name of whoever runs the mine when it opens. There are three ways to write it."
+> **Alexander Fontes:** "A state company. We pay the 65.0 now. The Treasury gets regular payments once the mine is operating."
 
-> **Alexander Fontes:** "A state company. We pay the 65.0 now. Once it operates, it pays the Treasury every turn."
+> **Alexander Fontes:** "In a partnership, we share the cost. We pay 39.0, a private operator pays the rest, and we split the income once the mine opens."
 
-> **Alexander Fontes:** "A partnership. We pay 39.0, a private operator pays the rest, and we share the income every turn."
+> **Alexander Fontes:** "A concession requires no payment from us. The operator pays us 12.0 at signature and keeps the income from production. A state company would be worth more to the Treasury over the rest of the term."
 
-> **Alexander Fontes:** "A concession. We pay nothing. The operator pays us 12.0 at signature and keeps the income. That is less than a state company would earn by the end of the term."
+> **Tobias Marne:** "Under a concession, the company makes the decisions about production. I'd expect it to increase output more quickly than we could on our own."
 
-> **Tobias Marne:** "A private operator will get more out of it, and sooner. It will also be theirs to run."
+> `[if: flag.zharan_financing_project == 1]` **Alexander Fontes:** "The Zharani offer for the concession is 15.5. Their own operator would take over once the mine is open."
 
 1. **"A state company runs it."** `[cost: 65 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = state]` `[+2 ECON]`
-   ↳ > **Tobias Marne:** "I’ll send the order to the site. The first inspection is still ahead of us."
+   ↳ Fontes fills in the line for a state company. Marne checks it against the Treasury sheet.
 2. **"A partnership with a private operator."** `[cost: 39 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = mixed]`
-   ↳ > **Tobias Marne:** "I’ll send the order to the site. The partner signs the operating agreement this week."
+   ↳ > **Tobias Marne:** "I'll arrange for the partner to sign its operating agreement this week."
 3. **"A concession to a private operator."** `[gain: 12 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[-2 ECON]`
-   ↳ > **Alexander Fontes:** "The payment arrives at signature. After that the Treasury has no line for it, in either column."
-4. **"A concession to the foreign partner already on the works."** `[show if: flag.zharan_financing_project == 1]` `[gain: 15.5 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
-   ↳ > **Alexander Fontes:** "They pay 15.5 at signature. Their bank and their operator come with it."
-5. **"Not today. Reserve the capital."** `[flag: project2_held = true]`
-   ↳ > **Tobias Marne:** "I’ll tell the site there is no order to begin."
+   ↳ Fontes enters the one-time payment on the Treasury copy and returns the order to Marne.
+4. **"A concession to the foreign partner from Zharan."** `[show if: flag.project2_financing == 'zharan' || flag.project2_financing == 'both']` `[gain: 15.5 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
+   ↳ Fontes records the foreign partner's offer on the Treasury copy.
+7. **"A concession to the Arennian partner."** `[show if: flag.project2_financing == 'federation' || flag.project2_financing == 'both']` `[gain: 15.5 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[federation relation +1]` `[zharan relation -1]`
+   ↳ Fontes enters 15.5 beside the Arennian operator's name. Marne sets aside a copy of the yard plan for the operator.
+5. **"Not today. Reserve the capital."** `[flag: project2_held = true]` `→ END`
+   ↳ Marne puts the cap back on his pen.
+   ↳ > **Tobias Marne:** "I'll tell the site we're leaving the order unsigned."
+
+`[if: flag.project2_draft == 'yard']` `[flag: taua_award_scope = yard]`
+
+You sign the completed order. Marne puts a copy of the councils' map with the papers for the site office.
 
 → END

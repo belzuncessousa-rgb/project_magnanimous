@@ -86,6 +86,10 @@ Livia has not brought folders. She has asked each ministry to send one person fr
 
 ⚙️ How the office follows up: informational, no compass. `results_review` = followup / keep.
 
+`[if: flag.initiative.public_health]` `[flag: results_health_witness = nurse]`
+`[if: !flag.initiative.public_health && (flag.budget.health == 'cut' || !flag.initiative.transfers)]` `[flag: results_health_witness = administrator]`
+`[if: !flag.initiative.public_health && flag.budget.health != 'cut' && flag.initiative.transfers]` `[flag: results_health_witness = mother]`
+
 1. **"Bring the office’s answer back with the original request."** `[flag: results_review = followup]` `→ after`
    ↳ > **Livia Harvan:** "I’ll keep both together so we can see what was actually agreed. And I’ll ask the same people back next year."
 2. **"Keep the existing instructions."** `[flag: results_review = keep]` `→ after`

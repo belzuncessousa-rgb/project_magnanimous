@@ -24,7 +24,7 @@ turn: 1
 
 > **Tobias Marne:** "The first works would reach only part of the area. The current relief deliveries have to continue."
 
-1. **"Sign the work order."** `→ operator`
+1. **"Prepare the work order."** `→ operator`
 2. **"Return the estimate for revision."** `[flag: project2_held = true]` `→ END`
    ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."
 3. **"Reserve the capital."** `[flag: project2_held = true]` `→ END`
@@ -50,8 +50,10 @@ turn: 1
    ↳ > **Tobias Marne:** "I’ll send the order to the site. The partner signs the operating agreement this week."
 3. **"A concession to a private operator."** `[gain: 3 FC]` `[flag: project2_awarded = 3]` `[flag: control.project2 = private]` `[-2 ECON]`
    ↳ > **Alexander Fontes:** "The payment arrives at signature. After that the Treasury has no line for it, in either column."
-4. **"A concession to the foreign partner already on the works."** `[show if: flag.zharan_financing_project == 3]` `[gain: 4 FC]` `[flag: project2_awarded = 3]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
+4. **"A concession to the foreign partner from Zharan."** `[show if: flag.project2_financing == 'zharan' || flag.project2_financing == 'both']` `[gain: 4 FC]` `[flag: project2_awarded = 3]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
    ↳ > **Alexander Fontes:** "They pay 4.0 at signature. Their bank and their operator come with it."
+7. **"A concession to the Arennian partner."** `[show if: flag.project2_financing == 'federation' || flag.project2_financing == 'both']` `[gain: 4 FC]` `[flag: project2_awarded = 3]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[federation relation +1]` `[zharan relation -1]`
+   ↳ Fontes records the payment of 4.0. Marne adds the operator's name to the water system handover papers.
 5. **"Not today. Reserve the capital."** `[flag: project2_held = true]`
    ↳ > **Tobias Marne:** "I’ll tell the site there is no order to begin."
 

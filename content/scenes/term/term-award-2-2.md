@@ -24,7 +24,7 @@ turn: 1
 
 > `[if: flag.hub_partner == 'veldmoor']` **Tobias Marne:** "Veldmoor's academy is named as the partner, as you decided on the campus. Their crest goes on the order beside ours."
 
-1. **"Sign the work order."** `→ operator`
+1. **"Prepare the work order."** `→ operator`
 2. **"Return the estimate for revision."** `[flag: project2_held = true]` `→ END`
    ↳ > **Alexander Fontes:** "I’ll leave the money uncommitted. The office can bring back a complete estimate."
 3. **"Reserve the capital."** `[flag: project2_held = true]` `→ END`
@@ -50,8 +50,10 @@ turn: 1
    ↳ > **Tobias Marne:** "I’ll send the order to the site. The partner signs the operating agreement this week."
 3. **"A concession to a private operator."** `[gain: 4.5 FC]` `[flag: project2_awarded = 2]` `[flag: control.project2 = private]` `[-2 ECON]`
    ↳ > **Alexander Fontes:** "The payment arrives at signature. After that the Treasury has no line for it, in either column."
-4. **"A concession to the foreign partner already on the works."** `[show if: flag.zharan_financing_project == 2]` `[gain: 6 FC]` `[flag: project2_awarded = 2]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
+4. **"A concession to the foreign partner from Zharan."** `[show if: flag.project2_financing == 'zharan' || flag.project2_financing == 'both']` `[gain: 6 FC]` `[flag: project2_awarded = 2]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
    ↳ > **Alexander Fontes:** "They pay 6.0 at signature. Their bank and their operator come with it."
+7. **"A concession to the Arennian partner."** `[show if: flag.project2_financing == 'federation' || flag.project2_financing == 'both']` `[gain: 6 FC]` `[flag: project2_awarded = 2]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[federation relation +1]` `[zharan relation -1]`
+   ↳ > **Alexander Fontes:** "Their payment is 6.0 at signature. I'll give the campus office the operator's details before they confirm the intake."
 5. **"Not today. Reserve the capital."** `[flag: project2_held = true]`
    ↳ > **Tobias Marne:** "I’ll tell the site there is no order to begin."
 

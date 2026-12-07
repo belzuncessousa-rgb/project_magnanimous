@@ -16,13 +16,17 @@ scheduled: true
 
 ## arrival
 
-The treatment plant stands near the waterfront outside Katanaí. From the entrance, you can see the unfinished structure and several rows of equipment that have been covered to protect them from the weather.
+The treatment plant stands near the waterfront outside Katanaí. The concrete tanks are in place. Along the wall of the pump house, lengths of pipe lie under a tarpaulin weighted down with bricks.
 
-Marne introduces the engineer responsible for inspecting the existing work. Fontes has brought a copy of the latest financial assessment.
+Marne meets you at the gate with Fontes. A woman in work boots leads you over to a folding table in the shade. Marne introduces her as the engineer in charge of checking what the old crews built. She spreads out the site plan and takes a tape measure out of her pocket to hold one corner down.
 
-> **Tobias Marne:** "We've completed a preliminary inspection. Some of the infrastructure is in good condition. Other parts will need work before they can be used."
+> **Tobias Marne:** "I'd like to get a crew back here as soon as we can. First I want you to see what we'd be asking them to finish."
 
-The engineer explains which sections of the plant were completed and which remained unfinished when the construction stopped.
+> **Inspecting Engineer:** "We checked the concrete before we came out to look at the streets. The tanks we tested held. There's still a gap between the pump house and the main line. You can see the end of the pipe from here."
+
+She points to a capped pipe beside the fence. Fontes sets the Treasury's estimate down next to the plan.
+
+> **Alexander Fontes:** "The old figures assumed we'd be picking up the work where the crews left off. Let's go through what we know now."
 
 → status
 
@@ -35,31 +39,43 @@ The engineer explains which sections of the plant were completed and which remai
 
 ## existing
 
-> **Tobias Marne:** "Corvel has prepared a proposal for resuming the work under the existing terms. The inspection has identified some materials that deteriorated while the site was unused."
+> **Tobias Marne:** "Corvel sent us a proposal to bring its crews back under the existing terms. They've also sent a bill for replacing equipment that spent years in storage."
 
-> **Alexander Fontes:** "The company has submitted an additional claim concerning those materials. We need to establish which costs the contract makes the government responsible for."
+> **Alexander Fontes:** "A claim, at this point. The contract says who was supposed to look after the equipment. I'll check that against the inspection before I tell you which costs we owe."
+
+The engineer sets the delivery inventory beside the claim.
+
+> **Inspecting Engineer:** "I can show you which of these items were already on site when work stopped."
 
 → questions
 
 ## renegotiation
 
-> **Alexander Fontes:** "We've made some progress discussing the outstanding prices. There are still disagreements over several of the larger items at the treatment plant."
+> **Alexander Fontes:** "Corvel has come down on some of the prices in annex nine. They're still quoting the original rate for several of the big items at the plant. I asked them to show me what that rate includes."
 
-> **Tobias Marne:** "The engineers can continue examining the condition of the site while those discussions proceed."
+> **Tobias Marne:** "In the meantime, can we give them a list of what we actually need?"
+
+> **Inspecting Engineer:** "For the plant, yes. Give me the results of the street survey before you ask them for a price on the connections."
 
 → questions
 
 ## termination
 
-> **Alexander Fontes:** "Justice has been examining the legal grounds and the possible consequences of terminating the agreement. We must be prepared for a dispute with Corvel."
+> **Alexander Fontes:** "Justice is reviewing the grounds for ending the agreement. Corvel has already warned us it will contest termination. Before anyone new takes the site, we need to know what the lawyers can clear."
 
-> **Tobias Marne:** "We can prepare the specifications for the remaining work. We will need to confirm what can proceed while the contractual situation is unresolved."
+Marne looks over at the pump house.
+
+> **Tobias Marne:** "We can get the tender documents ready. I'd like them to say which equipment a new crew can use and which they'll be expected to bring."
+
+> **Inspecting Engineer:** "I'll keep a copy of the inspection record for Justice. Some of that equipment is still in Corvel's inventory."
 
 → questions
 
 ## pending
 
-> **Alexander Fontes:** "We have not settled how the remaining work will be contracted. The inspection and revised estimate will be important to that decision."
+> **Alexander Fontes:** "The existing contract is still in force. We haven't decided how to handle the rest of the work. A revised estimate would give us something to compare with Corvel's prices."
+
+> **Tobias Marne:** "Let's have the engineer finish the survey, then. We'll need that whichever way we go."
 
 → questions
 
@@ -73,65 +89,99 @@ The engineer explains which sections of the plant were completed and which remai
 
 ## assessment
 
-The engineer opens a set of photographs.
+The engineer lays two photographs on the plan. One shows the inside of the pump house. The other shows the bolts that hold a motor to its base. There is rust on the threads.
 
-> **Tobias Marne:** "Some of the equipment needs to be repaired or replaced. We also have to verify the condition of several sections that were built before the work stopped."
+> **Inspecting Engineer:** "We found water in that motor housing. The workshop can open it and tell us if it can be repaired. On the hill, we still have to test the buried sections before we count them as usable."
 
-> **Alexander Fontes:** "We should agree on a defensible estimate before approving any additional claims."
+> **Tobias Marne:** "How much of the pipe would you have to dig up for that?"
+
+> **Inspecting Engineer:** "We can reach most of it through the inspection covers. There's one stretch where the drawings disagree with what's in the street. We'll start there."
+
+Fontes looks down the list of equipment.
+
+> **Alexander Fontes:** "Put the repair and replacement prices on separate lines. I'd like to see the workshop's findings before we price a new motor."
 
 → questions
 
 ## partial
 
-> **Tobias Marne:** "Possibly. Some sections can be commissioned separately if they are connected to functioning treatment and distribution systems. Others depend on work elsewhere."
+The engineer turns the plan so the streets face you and runs a finger down the line that leads back to the plant.
 
-He points to the plan.
+> **Inspecting Engineer:** "We could open a section at a time. Every house in the first group would need a continuous line to the plant, and the plant has to be able to treat what comes down it. On some streets we'd need to finish the next block first."
 
-> **Tobias Marne:** "I would like the engineers to identify which improvements are genuinely usable before we announce dates."
+> **Tobias Marne:** "Show us which groups of houses could be served on their own. We can take that to the work order."
+
+> **Inspecting Engineer:** "I'll include the tests we'd have to pass before each group could start using the connection."
 
 → questions
 
 ## residents
 
-> **Tobias Marne:** "There are municipal officials responsible for communicating with residents. The information hasn't always been consistent."
+Marne waves over a woman waiting by the gate. She lives in the lower blocks and has been collecting questions for her neighbourhood association. She opens a small notebook where several addresses are written beside telephone numbers.
+
+> **Resident:** "The district office told us to watch the noticeboard. The date on it came and went. We kept the lane clear so the truck could get in. Can somebody tell us which streets still need an inspection?"
+
+The engineer looks at the top address in the notebook.
+
+> **Inspecting Engineer:** "That's one of the streets we still have to survey. I can tell the district where we're going next. A date for connecting the houses will take longer."
 
 1. **"Publish an updated schedule once the milestones are verified."**
-   ↳ > **Tobias Marne:** "We'll prepare one."
+   ↳ > **Tobias Marne:** "I'll have the district office replace the old notice once the engineers have verified the milestones. We'll say what each date is for."
+   ↳ > **Resident:** "Could you put a copy by the bus stop? More people go past there than past the office."
+   ↳ Marne writes down the suggestion.
 2. **"Arrange regular briefings with the neighbourhood associations."**
-   ↳ He nods.
-   ↳ > **Tobias Marne:** "I'll coordinate that with the municipalities."
+   ↳ > **Tobias Marne:** "I'll ask the municipalities to arrange them. I'll send someone who can explain the survey street by street."
+   ↳ > **Resident:** "After six, if they can manage it. I can get most of my neighbours there after work."
 3. **"Understood."**
+   ↳ The woman tears a page out of the notebook and gives it to the engineer.
+   ↳ > **Resident:** "Here's my number. Call me before you come up. The cover by number twelve is under somebody's doorstep now."
 
 → questions
 
 ## family
 
-Marne asks the engineer to locate Vila Tamarin on the plan.
+Marne asks the engineer to find the upper lane in Vila Tamarin. She follows the bend in the hill with the end of her pencil.
 
-> **Tobias Marne:** "That street is in the area affected by the unfinished connections. We still need to establish the condition of the nearby infrastructure and the sequence of work."
+> **Inspecting Engineer:** "Your mother's lane is on the survey. The houses are still using the tanks. We need to check the line below them before we can say how much work it would take to connect them."
 
 1. **"I made a commitment that the street would be connected."** `[show if: flag.mother_street_guaranteed]`
-   ↳ > **Tobias Marne:** "Then we should establish a reliable schedule and explain it to the residents."
+   ↳ > **Tobias Marne:** "I'll make sure you have an answer to give them after the survey. We'll be able to tell them what has to be done before we can give them a date."
+   ↳ > **Inspecting Engineer:** "I'm due back up there. I'll ask the district office to come with me so they hear the same thing the residents do."
 2. **"Make sure it is assessed alongside the other streets."**
-   ↳ > **Tobias Marne:** "Of course."
+   ↳ The engineer looks over the list of sites to check.
+   ↳ > **Inspecting Engineer:** "It's on the same sheet as the next two streets down. We'll check the line under all three while we're there."
 3. **"Bring me an estimate for putting Tamarin's upper lane into the first order."** `[flag: tamarin_first_phase_estimate = true]`
-   ↳ > **Tobias Marne:** "We'll compare it with the lower blocks. The same crew can do either in the first phase."
+   ↳ > **Tobias Marne:** "I'll have both estimates ready when you see the work order. There's one street crew. If the upper lane goes first, the lower blocks will need a later order."
+   ↳ The engineer pulls a fresh sheet from under the plan.
+   ↳ > **Inspecting Engineer:** "I'll price the lane separately and show you how many houses each order would connect."
 
 → questions
 
 ## decision
 
+Marne moves the tape measure aside and folds the plan back at the edge of the table.
+
+> **Tobias Marne:** "We can finish the survey under the current plan. How would you like us to follow up?"
+
 1. **"Commission an independent audit of the outstanding work and costs."** `[flag: site_audit = true]`
-   ↳ > **Alexander Fontes:** "I'll arrange the appropriate financial review with the relevant authorities."
+   ↳ Fontes takes back the Treasury copy of the estimate.
+   ↳ > **Alexander Fontes:** "I'll arrange for a team outside the project to check the inspection against the invoices. I'd like them to start with the items we've already paid for."
+   ↳ > **Inspecting Engineer:** "I'll leave the original site books here for them. The clerk has the keys."
 2. **"Prepare an accelerated schedule and identify the additional funding it requires."** `[flag: site_acceleration_requested = true]`
-   ↳ > **Tobias Marne:** "We'll prepare a comparison of what could be achieved and when."
-   ↳ > **Alexander Fontes:** "And what it would cost. We should review the figures before committing the money."
+   ↳ > **Tobias Marne:** "I'll see where more crews could save us time. I'd start by asking what can be done on the hill while the plant is being finished."
+   ↳ > **Inspecting Engineer:** "I'll mark the tests that have to happen in sequence. Extra crews won't shorten those."
+   ↳ > **Alexander Fontes:** "Give me the extra cost on a separate page. I'll show you where the money could come from before we ask you to approve it."
 3. **"Arrange regular progress reports and opportunities for oversight visits."** `[flag: site_visits = true]`
-   ↳ > **Tobias Marne:** "I'll coordinate the schedule with your office."
+   ↳ > **Tobias Marne:** "I'll set up a regular report and give your office the dates of the inspections. You can choose which ones you want to attend."
+   ↳ > **Inspecting Engineer:** "Come up on a survey day if you can. We can stop where the old line ends and show you the houses that are still waiting."
 4. **"Continue with the existing plan and notify me of significant changes."**
-   ↳ > **Tobias Marne:** "Very well."
+   ↳ Marne puts the survey sheet on top of the estimate.
+   ↳ > **Tobias Marne:** "We'll keep the team on the survey. If they find anything that changes the scope or the cost of the order, I'll call your office."
+   ↳ > **Alexander Fontes:** "I'll flag any change in what we owe under the contract."
 
 ## close
+
+The engineer stays at the table to put the photographs back in order. At the gate, a site clerk signs for a delivery of sample bottles and carries the box inside.
 
 1. **Leave the site.** `[flag: seen_site_visit = true]`
 
