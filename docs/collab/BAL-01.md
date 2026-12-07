@@ -1,6 +1,25 @@
 # BAL-01 | First-term balance through play
 
-**Round 1 ready for Claude. Measurement only.** The author and ChatGPT will review the evidence in the existing narrative chat. Claude owns simulation tooling, tests and engineering findings. ChatGPT owns narrative interpretation, scene edits and design proposals. The author decides trade-offs.
+**Round 1 closed after review. No further run requested.** [Results](BAL-01-RESULTS.md) and [tables](bal-01/summary.md) at `695cd57`. The original assignment follows the review.
+
+## Design review, 7 December 2026
+
+The 25 baseline governments separate coherent plans from abandonment and severe errors. The separate 25 matched profiles returned 24 reelections, including four of the five reckless variants. These are scripted outcomes. No estimate of player win rates follows. Among levels 1 through 4, none of the sampled profiles had two consecutive turns of falling output.
+
+An independent rerun reproduced all 71 turn histories, outcomes and elections. G20 alone differed in the selected scenes. Two Livia encounters were absent and the public-record choice differed. Check scheduling before treating that route as fully deterministic.
+
+The 71 records contain 58 distinct recorded turn histories when comparing the complete `turns` arrays. In services C-L1 and C-L2 have identical `selected` lists, as do infrastructure D-L4 and D-L5. State-led B-L3 and B-L4 have identical turn histories. A-L3 sells at 5.1, before the reported warning at 6.3, so this tests foresight rather than recovery from a warning. L1 and L2 often differ only late. These comparisons cannot establish the maximum value of skill.
+
+### Priorities for the next decision
+
+1. Make a fiscal mistake understandable and reversible at a price. Show a shortfall forecast before the last actionable window and offer a real choice of what to postpone. Prioritising arrears already spends available cash. It cannot create savings at zero cash. The debt scene also promises a cut that has no implementation. Measure an early fix, a costly late fix and no action separately.
+2. Repair the comparison before adjusting coefficients. Require distinct executed decisions and reachable warnings for recovery pairs, report refused and substituted actions, fix peak arrears and ballot labels, and replace stale export picks. Separate the G9x forced hearing. Add active, plausible mistakes to well-funded plans. Avoid making every strong approach lose by quota.
+3. Preserve multiple definitions of success. G17, R3 and R5 distinguish collapse, economic recovery with electoral defeat, and prevention with reelection. Check why Mognagna gains 7.3 approval while living conditions fall 0.2 before introducing penalties. Surface the local result. Treat a funded expansion as potentially sound even when a fixture calls it careless.
+4. Reconcile narrative promises with actual choices. Check the ore concession separately from the railway release, show the effect of skilled workers leaving, and review the forced bond auction. Keep scene decisions with the author and ChatGPT. No tuning or production edits approved here.
+
+## Original assignment
+
+**Measurement only.** The author and ChatGPT will review the evidence in the existing narrative chat. Claude owns simulation tooling, tests and engineering findings. ChatGPT owns narrative interpretation, scene edits and design proposals. The author decides trade-offs.
 
 ## Communication
 
