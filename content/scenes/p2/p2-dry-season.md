@@ -32,22 +32,34 @@ Governor Julio Porper meets you at the town hall. A woman has brought a jar of s
 ## questions
 
 1. **"What do the towns need most?"** `[once]` `→ questions`
-   ↳ > **Julio Porper:** "Water, food baskets until the next harvest, and seed for planting."
+   ↳ Porper sets the delivery sheet beside the woman's jar. Some of the stops have a second date written in pencil.
+   ↳ > **Julio Porper:** "Water has to go first. The towns at the end of the route are already stretching one delivery to the next. We could get food baskets on the same run."
+   ↳ > **Owin Dara:** "The baskets can keep people fed now. Seed is for families who can plant when the rain comes. The cooperatives can tell us what they'll need."
 2. **"Are the transfers reaching these families?"** `[once]` `→ questions`
-   ↳ `[if: flag.initiative.transfers]` > **Owin Dara:** "Yes. Without them it would already be much worse."
-   ↳ `[if: !flag.initiative.transfers]` > **Owin Dara:** "Not since April. That's part of the problem."
+   ↳ `[if: flag.initiative.transfers]` > **Owin Dara:** "The expanded payments are reaching families on the lists. They can still buy something at the shop when the crops fail. The clinic is sending people to the town hall to check who else qualifies."
+   ↳ `[if: !flag.initiative.transfers]` > **Owin Dara:** "The old payments continue for families already enrolled. We had no expansion in the budget. More people are turning up at the counter because they've lost a crop or a job, and some of them are outside the programme."
+   ↳ > **Woman with the beans:** "The shop will sell me flour on credit. I can pay when my husband gets a day's work. For water we still have to wait for the truck."
 3. **"Why do they leave for Katanaí?"** `[once]` `→ questions`
-   ↳ > **Julio Porper:** "Because there's work there, or people think there is. They end up on the hills above the city."
+   ↳ > **Julio Porper:** "This time of year people used to get paid picking beans or taking produce to the coast. A ticket to Katanaí is a chance at a week's wages. The bus station is full of people who've been given an address on the slopes."
+   ↳ > **Woman with the beans:** "My sister says we can stay with her if it comes to that. She asked me to bring the children before the bus fares go up."
 4. **"Here is what we'll do."** `→ decide`
 
 ## decide
 
+Dara sets out the two federal estimates on the table.
+
+> **Owin Dara:** "20.0 for water, food and seed through the civilian depots. With 10.0 the army can move water and food sooner. Seed would still need a separate order."
+
+> **Julio Porper:** "If the state has to cover the first round, I'll ask the districts what they can send on their own. I can't give all forty towns a date from the state budget."
+
 1. **"An emergency programme: water, food and seed for the forty towns."** `[cost: 20 FC]` `[approval +5 @ mognagna]` `[health +4 @ mognagna]` `[household +4 @ mognagna]` `[dara loyalty +2]` `[porper loyalty +2]` `[flag: famine_relief = 1]`
    ↳ Porper asks the woman for the name of her village. She gives him two names. "It's one place. We call it by the chapel. The truck drivers know it by the mill." He puts both on the list and gives her the number at the town hall where she can ask about delivery.
+   ↳ > **Owin Dara:** "I'll send the funded order to the depots. The town hall can give you a date once it has the dispatch sheet."
 2. **"The army can deliver water and food. It's cheaper and faster."** `[cost: 10 FC]` `[approval +3 @ mognagna]` `[voss loyalty +1]` `[+1 FORCE]` `[flag: famine_relief = 2]`
    ↳ > **Woman with the beans:** "Food and water. So I'd better keep these." She screws the lid down. Porper finds her a pencil so she can give him the name of the mill where the truck should turn.
+   ↳ > **Owin Dara:** "I'll pass that to the army dispatch desk. The town hall will need someone at the turn to meet the trucks and sign for what comes."
 3. **"The state government must use its own funds first. We'll help if it gets worse."** `[porper loyalty -2]` `[dara loyalty -1]` `[approval -3 @ mognagna]` `[-1 WELF]` `[flag: famine_relief = 3]` `[flag: famine_pressure = true]`
-   ↳ > **Julio Porper:** "The state has no funds, Madam President. But I'll tell them you said so."
+   ↳ > **Julio Porper:** "The state can't cover forty towns. I'll tell the districts what you decided and see which runs they can afford."
    ↳ `[if: flag.promised_no_hunger]` > **Julio Porper:** "You went on the radio in Sugar Bay and said nobody in Mognagna would go hungry. They heard you out here. I'll announce the state's decision myself. I'd like you to stay while I do it."
    ↳ The woman is still holding the jar. "Can I tell my husband there's a date?" Porper shakes his head. She thanks him for telling her.
 

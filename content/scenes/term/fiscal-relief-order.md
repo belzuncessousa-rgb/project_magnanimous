@@ -16,21 +16,31 @@ follows: fiscal-accounts   # merged by meeting (revision, December 2026): the di
 
 ⚙️ The districts' second request after the dry season (revision, December 2026: it was two stops, a review at 4.2 that only asked for a recommendation and this order at 4.3; the review is gone and its three lines open this scene). Earlier decision answered for: how the drought was met at 3.2 (`famine_relief`). One decision: `fiscal_relief_order` = food / food_and_seed / held.
 
-Porper's office has sent the districts' second estimates. Dara has laid the water deliveries, food support and seed requests in three piles.
+When the accounts reach Mognagna, Dara invites a cooperative representative to the table. It's the woman who brought the jar of beans when you visited in July of the previous year. She opens a notebook to the page where her neighbours have signed for what they received.
 
-> `[if: flag.famine_relief == 1]` **Owin Dara:** "The first federal programme is already authorized. The additional districts are in this estimate."
+> `[if: flag.famine_relief == 1]` **Woman from the cooperative:** "The depot wrote 'mill' on our receipt and I signed for the chapel. Your governor put both names on the list, so the driver knew where to go. The first baskets meant we could keep our beans to plant."
 
-> `[if: flag.famine_relief == 2]` **Owin Dara:** "We funded military transport on the first routes. The districts ask whether the next routes need those vehicles too. They will keep signing for the deliveries themselves."
+> `[if: flag.famine_relief == 1]` **Owin Dara:** "The estimate today comes from districts that have households beyond the first programme's stops. The depots have compared the applications with the original receipts."
 
-> `[if: flag.famine_relief == 3]` **Owin Dara:** "Porper has listed the deliveries the state is paying for. The next request is for federal money."
+> `[if: flag.famine_relief == 2]` **Woman from the cooperative:** "I met the soldiers at the turn by the mill. They brought water and baskets. We had to set our own beans aside for planting. The cooperative is asking for seed on this run."
 
-> **Owin Dara:** "Two districts have checked their household lists against the existing deliveries. The depots have room for another food run. The planting cooperatives can also take seed if we order it before the next loading date."
+> `[if: flag.famine_relief == 2]` **Owin Dara:** "The civilian depots have trucks for these roads now. The people who met the soldiers can still sign for the supplies."
 
-> **Owin Dara:** "The estimate separates the food baskets and the seed. Both can use the civilian depot trucks. The water schedule stays under its own authority."
+> `[if: flag.famine_relief == 3]` **Woman from the cooperative:** "The state truck stopped in the first village. We used some of our beans for supper while we waited. I've brought the names of the families in our cooperative who still need baskets."
+
+> `[if: flag.famine_relief == 3]` **Owin Dara:** "Porper has confirmed the dates the state is paying for. This request is for federal money to reach households those deliveries leave out."
+
+Dara compares the last page of the notebook with a loading list from the depot.
+
+> **Owin Dara:** "The depots can carry another run of food baskets for 6.0. It's 10.0 if we send seed too. We can use the same trucks and the cooperative can take the seed when the baskets arrive. The water deliveries have their own schedule."
 
 1. **"Fund the additional food run."** `[cost: 6 FC]` `[flag: fiscal_relief_order = food]`
-   ↳ Dara signs for the baskets. The cooperatives keep their seed applications on file.
+   ↳ Dara signs the food order and gives the woman the depot's contact.
+   ↳ > **Owin Dara:** "They'll send the pickup date for the baskets. The seed application stays open."
+   ↳ The woman writes the contact number beside the list of households.
 2. **"Fund the food run and the seed order."** `[cost: 10 FC]` `[flag: fiscal_relief_order = food_and_seed]`
-   ↳ Dara signs both orders. The depots send collection dates to the districts and the cooperatives.
+   ↳ Dara signs both orders and asks the depots to give the cooperative a collection date for the next run.
+   ↳ > **Woman from the cooperative:** "I'll ask who has room to keep the seed dry if the rain takes its time again. The families can collect their baskets when the truck comes."
 3. **"Keep the existing deliveries and return these requests to the budget list."** `[flag: fiscal_relief_order = held]`
-   ↳ The districts receive their existing dates and the reference numbers for the two additional requests.
+   ↳ Dara leaves the estimate unsigned. He gives the woman the existing delivery dates and the numbers for the two pending requests.
+   ↳ > **Woman from the cooperative:** "I'll put up the dates we have. I know which houses to tell in person."

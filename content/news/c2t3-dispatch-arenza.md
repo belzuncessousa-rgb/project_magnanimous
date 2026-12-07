@@ -10,4 +10,6 @@ foreign: true
 
 # Kunasai and Arenza Agree to Talk Trade
 
-ST. VELDRA — President Tomás Arguedas of Arenza ended a two-day visit with an agreement to set up a joint commission on trade and customs. Officials in Vassel welcomed it. The Arennian embassy said it 'supports all efforts at regional cooperation'.
+ST. VELDRA — Kunasai and Arenza will send officials to discuss freight paperwork and delays at customs.
+
+President Tomás Arguedas proposed regular talks during a two-day visit. Officials in Vassel welcomed the talks. The Arennian embassy said it supports regional cooperation.

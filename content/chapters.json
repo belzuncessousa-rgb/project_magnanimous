@@ -204,6 +204,7 @@
             "c3t3-clarion-solano",
             "n33-clarion-solano-refused",
             "n33-clarion-solano-met",
+            "c3t3-voice-encore",
             "c3t3-voice-year",
             "c3t3-dispatch-year",
             "c3t3-canopy-year"
@@ -340,6 +341,7 @@
           "turn": 2,
           "date": "27 April · Year 3",
           "news": [
+            "n52-canopy-handsets",
             "n52-ledger-tapira-crews",
             "n52-ledger-tapira-plain",
             "n52-ledger-tapira-refused",

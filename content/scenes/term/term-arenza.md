@@ -12,44 +12,51 @@ chapter: 6
 turn: 3
 ---
 
-⚙️ The price of equals (foreign-regional dossier, CHANGE 4; merged plan 6.3: made reachable, with a cold face when `np_seed == 0`). President Tomás Arguedas of Arenza proposed a joint trade and customs commission at the state dinner of 3.2. Two faces. Warm (`np_seed >= 1`: Lara took the proposal up): Arguedas has come back with the text, and it has a price, a quota for Arenzan cattle that Tapira's growers will not thank her for; Aroun carries their letter. Cold (`np_seed == 0`: she let it pass, or never went to the dinner): the commission is going ahead with Vassel and without Kunasai; Aroun reports it, and Arguedas, by telephone, reopens the door once, for the customs article only. This is the first real bargaining between neighbours who are also rivals. Tone: businesslike. Art: placeholder background.
-⚙️ Earlier decisions answered for: the dinner (`np_seed`, `arenza_visit_missed`, `arenza_scope`), and Tapira's place in the term (the growers' letter is addressed to the president who did or did not give them the railway: `project.4`).
-⚙️ Decision: `arenza_terms` = signed / narrow / revision / held, and `arenza_cattle_quota` with the full signature. Who answers for it: Tapira's growers and the Capital Party at once (small), the Arenzan delegation and the customs house at 7.1 and 7.2, the charter at 7.2 (full terms only), the export order (shared departures), the Tarev crossings if they close (only a president with the regional table can ask the neighbours to speak), the regional line of the final address. No compass mark: a treaty with a neighbour of equal size leans on no axis by itself. Leaving the draft unsigned is a complete answer.
-
 ## opening
 
 `[if: !(flag.np_seed >= 1)]` `→ cold`
 
-> **Tomás Arguedas:** "Our commission can put the first agreed procedure into use. If you want obligations beyond that, my government has to see the text."
+Arguedas has brought two copies of the draft. Aroun opens the first to a sample livestock certificate stamped by both customs offices.
 
-> **Tomás Arguedas:** "There is one thing my government needs in return. A quota for Arenzan cattle at your southern customs posts. Without it I cannot take the rest to my Congress."
+> **Celeste Aroun:** "Under the customs article, an inspector on either side can use this form. A driver can hand over the same certificate at both posts."
 
-> **Celeste Aroun:** "I have a letter from Tapira's cattle growers. They have heard about the quota. It is a short letter."
+> `[if: flag.np_seed == 2]` **Tomás Arguedas:** "At lunch you wanted to announce a bloc. My Congress would have asked how many decisions we could take without your consent. Under this draft either country can raise a complaint. It takes both to change a procedure."
 
-> `[if: flag.project.4]` **Celeste Aroun:** "They remind you that they waited for the railway and were promised markets, not competitors."
+> `[if: flag.arenza_scope == 'trade']` **Tomás Arguedas:** "You asked us to begin with trade. The customs article is ready to sign on its own. Anything broader would have to come back separately."
+
+> `[if: flag.arenza_scope != 'trade']` **Tomás Arguedas:** "For the full commission, we can set meeting dates and give each office the same right to bring disputes. My government wants a quota for Arenzan cattle at your southern posts in return. If we want a charter later, we'll each have to take it to our legislature."
+
+> `[if: flag.arenza_scope != 'trade']` **Celeste Aroun:** "Tapira's cattle growers have written about the quota. They want to know how many head could come in during their selling season."
+
+> `[if: flag.project.4 && flag.arenza_scope != 'trade']` **Celeste Aroun:** "They bring up the railway too. They say they asked for help reaching more buyers here when we first discussed the project."
 
 1. **"Leave the draft unsigned."** `[flag: arenza_terms = held]`
-   ↳ > **Tomás Arguedas:** "Then our commission begins with Vassel. There will be a chair for Kunasai. I cannot say for how long."
+   ↳ Arguedas takes back his copy and closes it.
+   ↳ > **Tomás Arguedas:** "I'll tell Vassel we're ready to begin with them. We can still talk through the embassies."
 2. **"Sign the shared operating arrangements."** `[show if: flag.arenza_scope != 'trade']` `[flag: arenza_terms = signed]` `[flag: arenza_cattle_quota = true]` `[arenza relation +3]` `[approval_rv -1 @ tapira]` `[cp opinion_rv -1]`
-   ↳ > **Tomás Arguedas:** "I’ll send the start notice to both offices."
+   ↳ The two of you sign. Arguedas asks Aroun to confirm that the opening notice lists which posts will accept shipments under the quota.
+   ↳ > **Tomás Arguedas:** "I'll have our office send the same notice from our side."
 3. **"Sign the customs article only. No quota, no charter."** `[flag: arenza_terms = narrow]` `[arenza relation +1]`
-   ↳ > **Tomás Arguedas:** "One article. Our customs officers will share a shed and nothing else. It is a beginning; I will call it that at home."
+   ↳ Arguedas lays the customs article on top. The rest stays in the folder.
+   ↳ > **Tomás Arguedas:** "I'll send this page to our border posts. They can tell the drivers when to start using the form."
 4. **"Ask for narrower terms."** `[flag: arenza_terms = revision]`
-   ↳ > **Tomás Arguedas:** "Mark the provision you can keep. I’ll carry that wording home."
+   ↳ > **Tomás Arguedas:** "Show me which parts you could use. I'll take the marked copy home and see what my government can agree to."
 
 → END
 
 ## cold | Without Kunasai
 
-Celeste Aroun brings the news herself. The Arenzan embassy sent it as a courtesy, a day before the newspapers.
+Celeste Aroun brings a copy of the notice from the Arenzan embassy. It goes to the newspapers tomorrow.
 
-> **Celeste Aroun:** "Arenza and Vassel sign their customs commission next month. We were invited at the dinner two years ago and never answered. They have stopped waiting."
+> `[if: flag.arenza_visit_missed]` **Celeste Aroun:** "When I hosted Arguedas, he left a proposal for our two governments. I kept it open with the embassy. Arenza and Vassel are signing their commission next month."
 
-> **Celeste Aroun:** "President Arguedas telephoned me this morning. He says the offer did not expire. He can still add a third signature to the customs article. Not to the rest; the rest was drafted without us."
+> `[if: !flag.arenza_visit_missed]` **Celeste Aroun:** "We kept to the embassies, as you told Arguedas in St. Veldra. He went ahead with Vassel. They're signing their commission next month."
+
+> **Celeste Aroun:** "He called this morning. We can still put a third signature on the customs article and use the same forms. The two of them have already agreed the rest of the terms."
 
 1. **"Leave it. Kunasai was not at the table and will not pretend it was."** `[flag: arenza_terms = held]`
-   ↳ > **Celeste Aroun:** "I'll thank him for the call. Our lorries will queue at a border where theirs no longer do."
+   ↳ > **Celeste Aroun:** "I'll thank him for the call. Our drivers will still need the separate forms at the border."
 2. **"Sign the customs article. Late is better than absent."** `[flag: arenza_terms = narrow]` `[arenza relation +1]` `[aroun loyalty +1]`
-   ↳ > **Celeste Aroun:** "I'll tell him today. He will be gracious about it, which is its own kind of bill."
+   ↳ > **Celeste Aroun:** "I'll send him the signed page. I'll ask his office when the drivers here can start using the new form."
 
 → END

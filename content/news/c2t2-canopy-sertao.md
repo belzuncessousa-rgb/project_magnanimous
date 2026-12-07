@@ -7,6 +7,6 @@ when: "(flag.famine_relief == 1 || flag.famine_relief == 2) && flag.crisis.last_
 priority: 3
 ---
 
-# Emergency Supplies Reach the Sertão
+# Emergency Food and Water Ordered for the Sertão
 
-Water, food and seed are reaching about forty towns in the interior of Mognagna under the government's emergency programme. Nutritionists say the next three months will decide whether child malnutrition rises this year.
+The federal government has approved emergency food and water for drought-hit towns in the interior of Mognagna. Town halls are checking the addresses along the routes before they give households delivery dates. Clinics say they are seeing more underweight children and will keep weighing them over the next three months.

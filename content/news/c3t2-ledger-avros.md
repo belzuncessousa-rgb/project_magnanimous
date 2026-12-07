@@ -5,6 +5,6 @@ when: "flag.crisis_avros"
 priority: 0
 ---
 
-# Anti-Corruption Department Targets PM Bench Leader
+# Anti-Corruption Department Seeks Vote on Avros's Immunity
 
-The government's own Anti-Corruption Department has asked Congress to lift the immunity of Pelan Avros, leader of the PM deputies. The investigation also names two OPP deputies and a director of the Corvel consortium. The Ledger notes that the department was created by this government.
+The Anti-Corruption Department has asked the Senate to lift the immunity of Pelan Avros, leader of the Popular Movement bench. The request concerns public contracts in Mognagna.

@@ -9,6 +9,6 @@ foreign: true
 # ⚙️ 5.3 diplomacy-mondrath-note, mondrath_note = assure.
 ---
 
-# Kunasai Assures Mondrath on the Strait
+# Kunasai Replies to Mondrath
 
-NEW VELDRANIA — Kunasai has assured Mondrath in writing that it seeks no change in the Strait without the Archduchy's consent. The Chancellery of Archduke Casimir III replied within a week, which diplomats here call fast. Vassel was sent a copy.
+NEW VELDRANIA — Kunasai has replied in writing to a letter from the Chancellery of Archduke Casimir III. The exchange follows Mondrath's note to governments that use the Strait. The reply's terms have not been made public.

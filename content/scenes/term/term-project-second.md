@@ -13,7 +13,7 @@ turn: 3
 ---
 
 ⚙️ The second Great Project (great-projects dossier B; merged plan 5.3, draft 2 section D): the chapter's main decision, in the same model room as the first selection, a year and a half later. Chapter question: what will you build or sell for the long run? Order of the scene: the pitches (one short beat per project still open, with its price from Fontes), then the priority, then who pays for it. Tobias Marne wants to build and has a favourite he does not name. Alexander Fontes guards the balance and says what each choice does to it. Helena Kaval comes in for the hub. Lucia Brandt of the Katanaí Industrial Federation is not in the room; her letter is, and Fontes reads it.
-⚙️ Earlier decisions answered for: the first project (it is off the table, and Marne says in one line how it stands: `project1_awarded`, `project1_operating`, `project1_held`), the mid-term balance kept or spent (`midterm_budget_reserved`), the way to owe chosen at 5.1 (`debt_second`), the research partnership with Strawberry and the foreign technology (`strawberry_research`, `strawberry_trade_review`, `tech_partner`, `veldmoor_exchange`: whether the hub can be offered at all; Marne explains when it cannot. The inquiry into the dumping claim counts since the balance pass of 2 December, education review B23: it kept Strawberry at the table), the tone taken with both powers (`pryce_bargain`, `zharan_port`: whether both still offer money).
+⚙️ Earlier decisions answered for: the first project (it is off the table, and Marne says in one line how it stands: `project1_awarded`, `project1_operating`, `project1_held`), the mid-term balance kept or spent (`midterm_budget_reserved`), the way to owe chosen at 5.1 (`debt_second`), the research partnership with Strawberry and the foreign technology (`strawberry_research`, `strawberry_trade_review`, `tech_partner`, `veldmoor_exchange`: whether the hub can be offered at all; Marne explains when it cannot. The inquiry reduces brain drain but cannot supply a partner on its own (_STATUS, December revision)), the tone taken with both powers (`pryce_bargain`, `zharan_port`: whether both still offer money).
 ⚙️ Flags. `great_project2` = 1 to 6, or 0 (the approved options and wording; read by the 6.1 site visit and award scenes). `hub_partner` = strawberry / university / veldmoor when the hub is chosen and Lara names who runs it here; left unset it is asked on the site at 6.1 (`term-project-site-second`). `project2_financing` = domestic / private / federation / zharan / both, with `private_coinvestment` and `project2_advance` (the partner's money arrives now and is returned at 7.1 if no work order was signed: src/game/chapter-five.ts). Prices quoted are the award prices in force (TUNING.control.project.price; a test compares them): the dossier's round-two repricing (river 72, water 48) waits for the joint tuning pass. A second order in the same round is not chosen here: it is offered at the works meeting of 6.3 while the Treasury still holds its whole price (`term-project-works-second`, `project4_awarded`); a project already ordered as the extra of round one (`project3_awarded`) is off this table. Review round 2: the Veldmoor partnership needs an accepted offer (B25), and both powers together are refused only when a relation has cooled (B38). Who answers later: the site visit and the award at 6.1, the works at 6.3, Lucia Brandt at 7.2 (`term-katanai-terms`), the creditor's visit at 7.1, the delivery at 7.3. Compass: private co-investment -1 ECON; one power's money -1 IDEN; the domestic option and both powers together are unmarked.
 
 ## opening
@@ -40,7 +40,11 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.debt_second != 'repudiate' && flag.debt_second != 'suspend' && fiscal.lenders_closed]` **Alexander Fontes:** "The interest already takes more of our receipts than any lender will accept. Nobody abroad adds to our balance this year. Whatever you choose, assume it is paid from here."
 
-> `[if: !(flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')) && flag.project1_awarded != 2 && flag.project3_awarded != 2]` **Tobias Marne:** "There is no model for the technology hub. It needs graduates and a partner to place them with, and we have not built either. I would rather say so than show you an empty building."
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && !flag.initiative.higher_ed && !(flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Tobias Marne:** "There is no model for the technology hub. We would need a higher education programme to train its students and a partner to help staff the labs or take placements."
+
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && !(flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Tobias Marne:** "The higher education programme can train students for a hub. We still need a partner for the labs or placements before I can put the hub on this table."
+
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && !flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Tobias Marne:** "There is already someone we can approach about working with the hub. The higher education programme it would draw students from still needs funding, so the appraisal is on hold."
 
 ⚙️ The appraisals: one pair of lines for each project still on the table, read out before the list (revision, December 2026: they were six questions inside the list, which then showed eleven options at once; nothing was decided by asking). The price quoted is the award price in force for a state company.
 
@@ -48,9 +52,9 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` **Alexander Fontes:** "65.0 as a state company. It is the one model on this table that pays the Treasury back."
 
-> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Helena Kaval:** "A campus wing in Atiaiaba, laboratories, and placements for every graduate. Today Veldra and Moreya take our best the month they finish. This is the only thing on the table that gives them a reason to stay."
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Helena Kaval:** "A campus wing in Atiaiaba would give us room to teach materials science in the same labs where the university does its research. We can use the higher education programme to build up the intake. I want graduates to be able to do lab work and find an industry placement while they're still here. Too many of them leave to get that experience."
 
-> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Alexander Fontes:** "50.0 as a state company. It earns little. Minister Kaval will tell you that is not the point."
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Alexander Fontes:** "50.0 as a state company. The estimate gives us little direct revenue. Most of the return would come from the work those graduates go on to do."
 
 > `[if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` **Tobias Marne:** "Cisterns in the sertão and a desalination plant on the Mognagna coast. It reaches part of the dry area. The trucks keep running for the rest. Whoever holds the keys to the cisterns holds the villages."
 
@@ -76,7 +80,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 1. **"Develop the rare earths in Ibira."** `[show if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` `[flag: great_project2 = 1]` `→ finance`
    ↳ > **Tobias Marne:** "The survey can tell us where the work could begin. It can’t tell us what the communities will agree to."
 2. **"Open a technology and university hub."** `[show if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` `[flag: great_project2 = 2]` `→ hub-partner`
-   ↳ > **Tobias Marne:** "The host can take the first intake if the industry placements are confirmed."
+   ↳ > **Tobias Marne:** "Then I'll keep the Atiaiaba estimate out. Let's hear who could run the labs before we take it to Treasury."
 3. **"Expand the Mognagna water system."** `[show if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` `[flag: great_project2 = 3]` `→ finance`
    ↳ > **Tobias Marne:** "The first works would reach only part of the area. The current relief deliveries have to continue."
 4. **"Develop the national railway."** `[show if: flag.project1_awarded != 4 && flag.project3_awarded != 4]` `[flag: great_project2 = 4]` `→ finance`
@@ -90,17 +94,22 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 ## hub-partner | Who Runs the Hub
 
-⚙️ Asked only when the hub is the priority. Kaval lays out three hosts: Strawberry's own laboratories (fast; ties the company to the state), the public university with placements (slower; hers), a science partnership with Veldmoor (foreign credibility; the Veldran question in Tekoku, and friction with the Federation and with Strawberry). The first option leaves it for the site visit at 6.1, which asks the same question when `hub_partner` is unset. The hub's price follows the partner at the award.
+Kaval turns the campus appraisal to a plan of the proposed laboratories.
 
-> **Helena Kaval:** "Before you send it to the Treasury: somebody has to run the laboratories. I can give you three names, or you can see the campus first."
+> **Helena Kaval:** "The university can run them and arrange placements with firms. It would set the courses and recruit the laboratory staff. That will take time. You can choose a host now or ask us to show you the campus first."
+
+> `[if: flag.strawberry_research || flag.strawberry_protected]` **Helena Kaval:** "Strawberry could bring in engineers sooner. If the company runs the laboratories, we'll need an agreement on how much time it sets aside for students and how much it keeps for its own work."
+
+> `[if: flag.veldmoor_exchange == 'accepted' || flag.veldmoor_terms == 'academy' || flag.veldmoor_terms == 'places']` **Helena Kaval:** "Through Veldmoor's academy we could bring in visiting staff and share access to equipment. The university would share decisions about research and teaching with the academy."
 
 1. **"I'll decide that on the campus."** `→ finance`
-2. **"Strawberry runs the laboratories."** `[show if: flag.strawberry_research || flag.strawberry_protected]` `[flag: hub_partner = strawberry]` `[works loyalty +2]` `[kaval loyalty -1]` `→ finance`
-   ↳ > **Helena Kaval:** "Martin Works will have it open in a year. It will be his in everything but the deed."
+   ↳ Kaval leaves the line for the laboratory host blank.
+2. **"Strawberry runs the laboratories."** `[show if: flag.strawberry_research || flag.strawberry_protected]` `[flag: hub_partner = strawberry]` `[-1 ECON]` `[works loyalty +2]` `[kaval loyalty -1]` `→ finance`
+   ↳ > **Helena Kaval:** "I'll ask Martin Works what staff he can provide. He'll need to put the university's access to the labs in writing."
 3. **"The public university runs it, with industry placements."** `[flag: hub_partner = university]` `[kaval loyalty +2]` `→ finance`
-   ↳ > **Helena Kaval:** "Slower, and ours. I'll take the rector the news myself."
-4. **"A science partnership with Veldmoor."** `[show if: flag.veldmoor_exchange == 'accepted' || flag.veldmoor_terms == 'academy' || flag.veldmoor_terms == 'places']` `[flag: hub_partner = veldmoor]` `[veldmoor relation +1]` `[federation relation -1]` `[works loyalty -1]` `→ finance`
-   ↳ > **Helena Kaval:** "Their professors, our students, in Atiaiaba. The Front will either cheer the Veldran flag on the door or call it a foreign campus. I can't tell you which."
+   ↳ > **Helena Kaval:** "I'll ask the rector what it would take to staff the first intake and which firms can take students."
+4. **"A science partnership with Veldmoor."** `[show if: flag.veldmoor_exchange == 'accepted' || flag.veldmoor_terms == 'academy' || flag.veldmoor_terms == 'places']` `[flag: hub_partner = veldmoor]` `[-1 IDEN]` `[veldmoor relation +1]` `[federation relation -1]` `[works loyalty -1]` `→ finance`
+   ↳ > **Helena Kaval:** "I'll ask the academy and the rector to draw up a teaching and research plan for Atiaiaba. The agreement will have to say who decides what gets taught."
 
 ## finance | Who Pays
 

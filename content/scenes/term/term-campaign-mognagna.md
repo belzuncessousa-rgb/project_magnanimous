@@ -36,6 +36,10 @@ At the cooperative, the chair asks people to put the water delivery notices on t
 
 > `[if: flag.mognagna_title_water == 'waiting']` **Resident:** "The district took the papers for our plot. We still need a date on the delivery list."
 
+> `[if: flag.mognagna_festival_grant == 'event']` **Festival treasurer:** "That grant covered the sound hire and the musicians' travel for one festival. This year we're passing the hat for the speakers before we print the programme."
+
+> `[if: flag.mognagna_festival_grant == 'school']` **Local musician:** "I've got a copy of the grant letter for the stage and the music school. Our younger players keep asking when they can sign up for lessons. Where would we get a date?"
+
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
 ⚙️ The cisterns' keys at the stop (Claude, review round 2 B45, T24): whoever was given the keys of the water system at the second site (`water_keys`, 6.1 or the works of 6.3) speaks. The well-keeper for the municipalities, a resident for the state utility, the estate's agent for the estates. One line.

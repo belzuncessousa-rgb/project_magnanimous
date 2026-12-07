@@ -9,6 +9,8 @@ foreign: true
 # ⚙️ 6.3 term-arenza held or sent back for revision, or its cold face (np_seed = 0).
 ---
 
-# Arguedas Goes Home Without a Signature
+# Arenza Customs Talks End Without a Signature
 
-President Tomás Arguedas of Arenza left Kunasai without the agreement he came for. He faces an election in January. His opponent, Inés Leiva, met him at the airport with reporters.
+Kunasai and Arenza ended their latest round of customs talks without signing an agreement. Drivers will keep using the existing forms for now.
+
+President Tomás Arguedas faces an election in January. His opponent, Inés Leiva, asked the government to say when it expects talks to resume.

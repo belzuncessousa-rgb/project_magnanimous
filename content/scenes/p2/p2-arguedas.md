@@ -11,71 +11,77 @@ turn: 2
 scheduled: true
 ---
 
-⚙️ First foreign contact with Arenza (DECISIONS: courtesy visit that tests Lara; seed of the Northern Partnership, which requires Arenza). Arenza is a proud mid-size democracy and Kunasai's historical rival. Partnership of equals only. Tomás Arguedas wants a regional table before either great power has signed Kunasai; Celeste Aroun, who was ambassador there, wants Lara not to lead it too loudly. Two parts: the state dinner in the capital, where protocol seats Lucas Belzens beside the President (author addition D3), then the lunch in St. Veldra with the offer.
-⚙️ Earlier decision answered for: how Lara has spoken of the country so far (`compass.IDEN`: Arguedas says his advisers noticed). Decision, `np_seed` = 1 commission as equals / 2 a bloc announced now (also `arenza_lead_claimed`: Arguedas trusts a neighbour that leads a little less) / 3 trade only (also `arenza_scope = trade`: only the customs article is offered later) / 0 bilateral with everyone (the offer stays open and comes back colder). Who answers for it: Arguedas's letter at 3.3; the commission's terms at 6.3 (`term-arenza`, with a cold face after 0); the Arenzan delegation and the charter in chapter 7. Compass: the commission -1 IDEN, bilateral +1 IDEN. Skip route (src/game/course.ts `chapterThreeSkips`): Aroun hosts the visit alone, which writes `np_seed = 0` and `arenza_visit_missed`, and Arguedas's note at 3.3 says so.
-
 ## dinner | The State Dinner
 
-⚙️ D3, slot 3.2 (Lucas Belzens). The first evening, the state dinner at the palace. Protocol seats the leader of the largest opposition party at the President's left. He leads the Capital Party and wants to be the next president; tonight he wants nothing in particular, which is the point of the beat: the first time the two of them talk about anything that is not a vote. They are from the same city, opposite ends of it. The conversation is optional (she can give the evening to the guest on her right); she can be curious, formal or sharp. Tone: courteous, slightly dry, two people measuring each other without an audience. Personal detail: author and ChatGPT (where he grew up, his family, what he reads; nothing here is canon beyond "the same city, opposite ends of it"). Writes `lucas_dinner` = curious / formal / sharp / unset (not spoken to) and `bond.lucas` +1 on curiosity. Who answers for it: Lucas at the bench round of 4.1 (`p2-reform-push`), his call at 4.2 (`p3-celia-ill`), the green room and the election-night call of chapter 8. No compass and no ballot effect.
+Tomás Arguedas, the President of Arenza, is in Kunasai for two days in July. At the state dinner on the first evening, he takes the seat to your right. He moves his glass aside when a member of staff leans in to serve you.
 
-Tomás Arguedas, President of Arenza, makes a two-day visit in July. The first evening is the state dinner in the capital.
-
-The protocol office seats the leader of the largest opposition party at your left. That is Lucas Belzens, who leads the Capital Party. He sits in the Senate for Ibicuí and chooses his sentences with care. You have faced him across a chamber. You have never sat beside him for two hours.
+The protocol office has seated the leader of the largest opposition party to your left. Lucas Belzens leads the Capital Party and sits in the Senate for Ibicuí. You have faced him across the chamber. When he sits, he checks the place card beside yours and looks up at you.
 
 > **Lucas Belzens:** "Madam President. The protocol office has a sense of humour. I'm told we are from the same city."
 
-> "Opposite ends of it."
+> **Lara Vento:** "Opposite ends of it."
 
 > **Lucas Belzens:** "So I'm told as well."
 
 1. **Give the evening to President Arguedas, on your right** `→ opening`
-   ↳ You speak with Arguedas about his journey and his capital. Belzens talks to the ambassador's wife. He is good at it.
+   ↳ You ask Arguedas about his journey. He tells you he took the train to the airport at home because traffic had stopped on the motorway. Belzens turns to the ambassador's wife and asks whether she's made the trip to St. Veldra yet.
 2. **"Which end? I'd like to know what it looked like from there."** `[flag: lucas_dinner = curious]` `[flag: bond.lucas += 1]` `→ opening`
    ↳ > **Lucas Belzens:** "Quieter than yours, I expect. I'll tell you, if you'll tell me about yours afterwards."
-   ↳ He describes his end of the city through the main course. Then he asks about Vila Tamarin, and listens to the answer.
+   ↳ He tells you about the street where he grew up, a few blocks up from the old fish market in Katanaí. On Sundays he went down with his father to buy lunch.
+   ↳ > **Lucas Belzens:** "There was a clock over the doors. It stopped at twenty past eleven and my father insisted on checking it every week. Do you remember it?"
+   ↳ > **Lara Vento:** "My mother used to tell my brother and me to wait under that clock if we lost her. One morning we waited there while she stood under the other clock, over by the bus stop. We could see her from where we were."
+   ↳ Lucas puts his fork down for a moment.
+   ↳ > **Lucas Belzens:** "I forgot there were two. Did she see you?"
+   ↳ > **Lara Vento:** "Eventually. We stayed exactly where she'd told us to. We thought we'd be in trouble if we moved."
 3. **"Senator. I hope the fish is better than the last budget debate."** `[flag: lucas_dinner = formal]` `→ opening`
    ↳ > **Lucas Belzens:** "The fish has the advantage of being finished by ten."
-   ↳ You talk about the weather in St. Veldra and the Arenzan wine. Neither of you says anything the other could quote.
+   ↳ He asks which part of Arenza the wine is from. You both turn the bottle a little before he finds the name on the back.
 4. **"Your party has never asked for much on behalf of my end."** `[flag: lucas_dinner = sharp]` `→ opening`
    ↳ > **Lucas Belzens:** "We ask how things are paid for. I know how that sounds from your side of the table. I'd rather hear it here than read it."
-   ↳ He does not raise his voice, and he does not change the subject for you.
+   ↳ He sets his glass down and waits while the waiter refills it. When the waiter moves on, he is still turned towards you.
 
 ## opening
 
-The second day Arguedas asks to spend in St. Veldra, to meet business leaders, and he invites you to lunch there.
+Arguedas spends the next morning meeting business leaders in St. Veldra. At lunch he puts a page from their meeting beside his plate. Several entries list shipments that waited at customs while the two countries asked for different certificates.
 
-He is in his early sixties, a former history teacher, elected four years ago. Arenza lies beyond Kunasai's eastern neighbours. A century ago the two countries fought a border war; since then they have competed for trade and, mainly, at football. Celeste Aroun, who was ambassador in Arenza, sits with you.
+Arguedas is in his early sixties. He taught history before he ran for office and was elected president four years ago. Celeste Aroun, who served as your country's ambassador in Arenza, has brought her own copy of the list.
 
-> **Tomás Arguedas:** "Thank you for lunch, Madam President. I'll tell you why I came. Our two countries spend a great deal of energy watching each other, and the Federation and Zharan spend very little energy watching either of us. They don't need to."
+> **Celeste Aroun:** "The truck at the top has already cleared both inspections. It's still waiting for the second office to accept the first office's stamp."
 
-> **Tomás Arguedas:** "I'd like to propose something modest. A joint commission on trade and customs between Kunasai and Arenza. If it works, we can talk about something larger. If it doesn't, we've lost nothing but some meetings."
+> **Tomás Arguedas:** "I would like our trade and customs officials to meet regularly. They can sort out problems like this and bring us changes we can both approve. We'd each appoint our own people. Anything beyond that would take a separate agreement."
 
 → questions
 
 ## questions
 
 1. **"What would 'something larger' look like?"** `[once]` `→ questions`
-   ↳ > **Tomás Arguedas:** "A regional bloc. Common tariffs, common positions at the Fund, perhaps one day free movement. Vassel would join quickly. The others would need persuading."
+   ↳ > **Tomás Arguedas:** "In time we might have a table that Vassel and the other neighbours could join. If enough of us agreed on trade, we could take common positions to the Fund. We'd each need to take a charter home and get it approved."
+   ↳ > **Celeste Aroun:** "And for today, we can agree to have the officials sit down."
 2. **"Why now?"** `[once]` `→ questions`
-   ↳ > **Tomás Arguedas:** "Because you're new and so am I, more or less. And because if Kunasai signs a large agreement with the Federation or with Zharan first, there will be nothing left to discuss."
+   ↳ > **Tomás Arguedas:** "I asked our two customs offices to start work on the list when I took office. We got replies on individual shipments and more complaints the following month. Your election gave me a chance to ask the question again."
+   ↳ He turns the sheet over to show you the date on the back.
+   ↳ > **Tomás Arguedas:** "If either of us signs away the right to set those terms in a larger agreement, our officials will have less to work with. I'd like them to meet while both of us can still decide what goes in."
 3. **"Arenza has always seen us as a threat."** `[once]` `→ questions`
-   ↳ > **Tomás Arguedas:** "You're three times our size. Of course we have. That's why I'm proposing equals. We would never accept anything else."
-   ↳ `[if: compass.IDEN <= -4]` > **Tomás Arguedas:** "Although I'll admit you make it easier. You are the first Kunasaian president I've met who didn't mention the war, or your size, in the first five minutes. My advisers noticed. They're not sure what to make of it."
+   ↳ > **Tomás Arguedas:** "People still argue about the border war where I come from. They'd ask me who gets to set the rules now. I want to be able to tell them that both governments have to agree before a rule changes."
+   ↳ `[if: compass.IDEN <= -4]` > **Tomás Arguedas:** "My advisers have been listening to how you talk about the neighbours. They thought I might get a hearing on that point here."
 4. **"Here's my answer."** `→ answer`
 
 ## answer
 
 1. **"Yes to the commission, as equals. Let's see where it leads."** `[arenza relation +2]` `[aroun loyalty +1]` `[flag: np_seed = 1]` `[-1 IDEN]`
-   ↳ > **Tomás Arguedas:** "Good. I'll send our trade minister next month."
+   ↳ > **Tomás Arguedas:** "Good. I'll have our trade minister set aside a day next month. We can host the first meeting in Arenza and hold the next one here."
 2. **"Why stop at a commission? Let's announce a regional bloc now."** `[arenza relation +1]` `[flag: np_seed = 2]` `[flag: arenza_lead_claimed = true]` `[federation relation -1]` `[zharan relation -1]`
-   ↳ > **Tomás Arguedas:** "That's generous, and too fast. If Kunasai announces it, my people will think Kunasai is in charge. Let's start with the commission and let it grow."
-   ↳ > **Celeste Aroun:** "He's right, Madam President. If we lead, Arenza can't follow."
+   ↳ Arguedas takes his hand off the page.
+   ↳ > **Tomás Arguedas:** "I'd have to defend an announcement in my Congress on Monday. They'd ask who wrote the terms and when they were invited to read them. I can agree to a commission today."
+   ↳ > **Celeste Aroun:** "Then the release can say both governments have asked their officials to begin work."
 3. **"Trade, yes. Anything political, not yet."** `[arenza relation +1]` `[flag: np_seed = 3]` `[flag: arenza_scope = trade]`
-   ↳ > **Tomás Arguedas:** "Trade first. It's how these things usually start."
+   ↳ > **Tomás Arguedas:** "Very well. I'll ask our officials to start with customs. We can keep the draft to the procedures at the border."
 4. **"We prefer to keep our relations bilateral, with everyone."** `[arenza relation -1]` `[+1 IDEN]` `[flag: np_seed = 0]`
-   ↳ > **Tomás Arguedas:** "I understand. The offer won't expire, but it may become less interesting."
+   ↳ > **Tomás Arguedas:** "We'll keep using the embassies for these cases. I have similar talks with Vassel next month. I'll let your minister know how they go."
 
 ## close
+
+Aroun gathers the papers before the staff clear the table. Arguedas asks her for a copy of the note her office sends out.
 
 1. **See him to his car**
 

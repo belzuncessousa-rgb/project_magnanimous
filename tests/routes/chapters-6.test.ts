@@ -631,6 +631,27 @@ describe('6.1: the second site, the payment date, the crossings', () => {
     }
   });
 
+  it('keeps the appointed campus host, with a separate ore question only for committed works', () => {
+    for (const partner of ['university', 'strawberry', 'veldmoor']) {
+      const held = gameAt(6, 1, { hub_partner: partner, great_project2: 2, great_project: 1, project1_held: true, 'project.1': 'held' });
+      expect(play(held, 'term-project-site-second').choices).toEqual([]);
+      expect(held.state.flags.hub_partner).toBe(partner);
+      expect(held.state.flags.hub_ore_share).toBeUndefined();
+      const signed = gameAt(6, 1, { hub_partner: partner, great_project2: 2, project1_awarded: 1 });
+      expect(play(signed, 'term-project-site-second', [/reserve a share/i]).choices).toHaveLength(1);
+      expect(signed.state.flags.hub_partner).toBe(partner);
+      expect(signed.state.flags.hub_ore_share).toBe('reserved');
+    }
+  });
+
+  it('asks about Corvel even when the first job had its own railway contractor', () => {
+    const game = gameAt(6, 1, { great_project: 4, contractor: 1, great_project2: 6 });
+    play(game, 'term-project-site-second', [/renegotiate annex nine/i]);
+    expect(game.state.flags.contractor).toBe(2);
+    const repeated = gameAt(6, 1, { great_project: 6, contractor: 1, great_project2: 6, project1_held: true });
+    expect(play(repeated, 'term-project-site-second').choices).toEqual([]);
+  });
+
   it('the payment date reads the second debt decision and offers none of it again', () => {
     const base: Flags = { seen_term_debt: true };
     const done = (flags: Flags) => { const game = gameAt(6, 1, { ...base, ...flags }); game.state.completedScenes.push('term-debt'); return game; };

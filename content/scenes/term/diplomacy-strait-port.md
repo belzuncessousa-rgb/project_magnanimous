@@ -13,15 +13,20 @@ when: "done.p2-mondrath && flag.mondrath_reply == 3 && !flag.term_ending"
 
 ## opening
 
-The port authority lends you a room overlooking the passenger hall. A ferry attendant brings the current notices in from the hall and spreads them across the end of the table.
+The port authority has set aside a room overlooking the passenger hall. A ferry attendant brings in a spare timetable and a copy of the current pilotage schedule. He leaves both at the end of the table. Below the window, people are forming a line at a ticket counter.
 
-> **Celeste Aroun:** "Mondrath has answered our invitation. Their delegation can discuss the announced fifteen percent pilotage increase and when it should be reviewed. Vassel's office has our invitation. I'm waiting for them to confirm which sailings they could take."
+> **Celeste Aroun:** "Vassel accepted our invitation to discuss the Strait. We're still arranging a date they can make. The Chancellery sent a delegate for a preliminary meeting here. Today we can put our concerns about the rate on the record."
 
-> **Mondrathi delegate:** "I can take a proposal on charges and review dates back to the Chancellery. I'd like to leave sovereignty outside the text."
+The Mondrathi delegate takes out a folder and asks to see the port's copy of the schedule. The attendant points to the September entry.
+
+> **Mondrathi delegate:** "That's the rate our pilots have been charging since September. I can take a proposal on charges and review dates back to the Chancellery. My instructions cover pilotage."
+
+> **Celeste Aroun:** "And the operators need to know how long they can price crossings at that rate. The port authority can also ask them what calls they could make through Vassel if we need more options."
 
 1. **"Ask them to hold the existing charge pending a joint review."** `[flag: strait_port_terms = hold_charge_proposed]`
-   ↳ > **Mondrathi delegate:** "I'll take that wording home. The port should use the current notice until the Chancellery answers."
+   ↳ > **Celeste Aroun:** "Hold the rate on this schedule, and set a date to review it together. That's what I'd like you to take back."
+   ↳ > **Mondrathi delegate:** "I'll send the proposal. Until there's an answer, the schedule on your notice is still the one to use."
 2. **"Ask the port authority to verify alternative capacity."** `[flag: strait_port_terms = capacity_requested]`
-   ↳ > **Celeste Aroun:** "I'll ask the operators for departures they can commit to. Until then the attendant keeps today's timetable."
+   ↳ > **Celeste Aroun:** "I'll ask for sailings and berths that the operators can actually commit to. We can look at a new timetable once we have those answers."
 3. **"Leave the current arrangements in force."** `[flag: strait_port_terms = current]`
-   ↳ The attendant gathers the notices and returns to the passenger hall.
+   ↳ Aroun thanks the delegate for coming. The attendant gathers the copies and goes back to the passenger hall.

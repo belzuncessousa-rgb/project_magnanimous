@@ -9,4 +9,4 @@ priority: 3
 
 # Child Malnutrition Rising in Interior Towns
 
-Clinics in the interior of Mognagna report a rise in underweight children since March. The state government says it lacks the funds for an emergency programme. The federal government has not announced one.
+Clinics in the interior of Mognagna report seeing more underweight children since the rains failed. The state government says it can keep some deliveries running with the money it has. Town halls have no additional federal deliveries to announce.

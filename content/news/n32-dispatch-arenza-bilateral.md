@@ -11,4 +11,6 @@ foreign: true
 
 # Arguedas Leaves Without a Commission
 
-NEW VELDRANIA — President Tomás Arguedas of Arenza ended a two-day visit with a state dinner and no joint statement. Arenzan officials said their President proposed a regional commission on trade and that Kunasai prefers to deal with each neighbour separately. The proposal, they said, stays on the table.
+NEW VELDRANIA — Kunasai will continue to handle customs disputes with Arenza through its embassy after President Vento declined a joint commission.
+
+Arenzan officials said President Tomás Arguedas made the proposal in St. Veldra on the second day of his visit. His office is due to discuss customs with Vassel next month.

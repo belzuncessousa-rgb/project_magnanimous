@@ -365,6 +365,25 @@ describe('first term', () => {
     expect(state.countries.federation!.base.relation).toBe(before + change);
   });
 
+  it.each([
+    [false, /send a message/i, undefined, 0, false],
+    [false, /i'll go|no money this year/i, undefined, 0, true],
+    [false, /i'll go|smaller grant/i, 'event', 4, true],
+    [true, /i'll go|smaller grant/i, 'event', 4, true],
+    [true, /i'll go|stage and the school/i, 'school', 10, true],
+  ] as const)('keeps festival attendance and grant size separate (%s, %s)', (fund, picks, grant, price, attended) => {
+    const game = Game.newGame(content);
+    game.state.chapter = 3;
+    game.state.turn = 3;
+    game.state.resources.FC = 10;
+    game.state.flags.culture_fund = fund;
+    scene(game, 'p2-festival', picks);
+    expect(game.state.resources.FC).toBe(10 - price);
+    expect(game.state.flags.mognagna_festival_grant).toBe(grant);
+    const items = game.collectEdition().papers.flatMap(paper => paper.items);
+    expect(items.some(item => item.id === 'c3t3-voice-encore')).toBe(attended);
+  });
+
   it('keeps an awarded first railway out of the second selection', () => {
     const game = Game.newGame(content);
     game.state.flags.great_project = 4;

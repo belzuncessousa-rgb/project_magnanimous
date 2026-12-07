@@ -11,51 +11,61 @@ turn: 3
 scheduled: true
 ---
 
-⚙️ Strawberry, the national electronics company, asks for protection against foreign phones (education-technology dossier; first appearance of the competition thread). Martin Works, its chief executive and a Capital Party donor, wants a tariff and engineers; Helena Kaval, who was rector of the university across the city, wants the engineers to have a reason to stay. Tone: a factory visit, direct, no pleading. The National Front's office is in the same city (`party-nf-solano`), and Senator Daur quotes this answer if Lara goes there afterwards.
-⚙️ Earlier decisions answered for: what Lara told the graduate class in January (`grad_student`: Kaval says where that class is now), Veldmoor's twenty places (`veldmoor_exchange`), the Zharani memorandum (`zharan_financing`: Works names whose phones the bank's country sells) and the first budget (`initiative.higher_ed`, `initiative.ballistics_institute`: without one of them there are no engineers to offer, and the partnership is not on the table).
-⚙️ Decision, four answers. Investigate the dumping claim first (`strawberry_trade_review`): a deferral, the cautious answer; it is settled later in the market-access scene or when the company threatens to move. The tariff (`strawberry_protected`): protects the factory and costs both powers' goodwill. It still raises the national trade tax by one point (`tax trade +1%`), which the education-technology dossier asks to remove: it is the answer the calibrated routes take by default, and without that revenue the state-led line of `tests/routes/economy-shape.test.ts` cannot sign its mid-term allocation, so the removal waits for the joint tuning pass. The research partnership (`strawberry_research`): slower, opens the technology hub at 5.3. The open market (`strawberry_open`). Who answers for it: Works when the company weighs moving its design office abroad (`diplomacy-strawberry-terms`, the brain-drain crisis, chapter 6); Kaval and Marne at the second project selection (`term-project-second`, 5.3: the hub and its partner); the Federation's envoy on market access; the Front's rally in Atiaiaba, whose meter reads the open market. Compass: the tariff +1 IDEN and +1 ECON; the open market -1 ECON; the review and the partnership move nothing.
-
 ## opening
 
-Martin Works, chief executive of Strawberry, invites you to the company's main factory in Atiaiaba. Kunasai's largest electronics company employs eleven thousand people here. Works is in his fifties, a former engineer, and a Capital Party donor. Helena Kaval comes with you.
+Martin Works meets you and Helena Kaval at Strawberry's main factory in Atiaiaba. Works is in his fifties. He worked as an engineer before running Kunasai's largest electronics company and has donated to the Capital Party. He puts on a blue coat over his suit and fetches two more for you and Kaval.
 
-> **Martin Works:** "Thank you for coming, Madam President. I'll be direct. Arennian and Zharani phones are sold here below their cost, to take the market. If that continues, in three years we'll be assembling their phones instead of making ours."
+At the end of the line a young engineer has taken a handset out of its tray and connected it to a test bench. Works waits while she checks a reading.
 
-> **Martin Works:** "I'm asking for two things. A higher import tax on foreign phones for five years. And more engineering graduates, which Minister Kaval can explain better than I can."
+> **Graduate engineer:** "We keep a few back from every run. If we get the same fault twice, I send the readings to the design office. They've got a bench like this upstairs. They can tell us whether to change the board or look at the line."
 
-> `[if: flag.grad_student == 'asked_stay']` **Helena Kaval:** "In January you asked a class of mine to stay if they could. Six of them are on this floor. They would like to know for how long."
+Works leads you over to a table. He takes a second phone out of its box and sets it beside a Strawberry handset.
 
-> `[if: flag.grad_student == 'come_back']` **Helena Kaval:** "In January you told a class of mine to learn everything abroad and come back. This is one of the few places they could come back to."
+> **Martin Works:** "The shop across the road sells this one for less than it costs me to make ours. I think some Arennian and Zharani suppliers are selling below their own costs to get the market. I have our figures and the prices at the shops. Customs would need to look at their figures."
 
-> `[if: flag.veldmoor_exchange == 'accepted']` **Helena Kaval:** "Veldmoor's Academy has chosen its twenty from our researchers. Mr Works had offered work to four of them."
+> **Martin Works:** "I'm asking for a higher import tax on finished phones for five years. I'd also like more engineering graduates to be able to work here. We can train them on the line once they're here."
 
-> `[if: flag.zharan_financing]` **Martin Works:** "I read about the memorandum with the Zharani bank. Their state sells the phones I am talking about. I would like to know which paper counts for more."
+> `[if: flag.grad_student == 'asked_stay' && flag.initiative.higher_ed]` **Helena Kaval:** "You asked a class of mine to stay. The student from Mognagna took the grant and turned down the lab in Moreya. She asked me if Strawberry takes applications from researchers on her programme."
+
+> `[if: flag.grad_student == 'asked_stay' && !flag.initiative.higher_ed]` **Helena Kaval:** "You asked a class of mine to stay. The student from Mognagna wanted to know which labs here pay enough to live on. I had very few names to give her."
+
+> `[if: flag.grad_student == 'come_back']` **Helena Kaval:** "You told that class to learn what they could abroad and come back. They ask what work they can apply for here. This is one of the places I can give them."
+
+> `[if: flag.veldmoor_exchange == 'accepted']` **Helena Kaval:** "Veldmoor's Academy has chosen its twenty researchers. Mr Works had offered work to four of them. I'd like them to have somewhere to bring what they learn."
+
+> `[if: flag.zharan_financing]` **Martin Works:** "I read about the memorandum with the Zharani bank. Some of the handsets on my list come from their country. Will that affect whether your officials can look at the invoices?"
 
 → questions
 
 ## questions
 
 1. **"How many jobs depend on Strawberry?"** `[once]` `→ questions`
-   ↳ > **Martin Works:** "Eleven thousand here, and about thirty thousand at suppliers across Tekoku and Ibicuí."
+   ↳ > **Martin Works:** "Eleven thousand here. Our suppliers in Tekoku and Ibicuí employ about thirty thousand between them. Some, like the company that moulds our cases, rely on us for most of their orders."
 2. **"Helena, what do you think?"** `[once]` `→ questions`
-   ↳ > **Helena Kaval:** "A tariff protects the factory. Graduates and research make it competitive. Without the second, the first only buys time."
+   ↳ > **Helena Kaval:** "A tariff can give the factory time, and shops may pass the higher price on to customers. A university agreement could give his engineers access to a lab and give our graduates paid work. The partners would have to agree on who supplies the equipment and who can use the results."
+   ↳ > **Martin Works:** "I can give them time on the test benches. We'd have to work out what hours we can spare during a production run."
 3. **"What would the Federation and Zharan say?"** `[once]` `→ questions`
-   ↳ > **Martin Works:** "They'd complain. They protect their own companies; they just call it something else."
+   ↳ > **Martin Works:** "Both would ask why we're putting up their prices. Last time an importer lost a contract here, its embassy rang in the morning. I'd expect both embassies to ring this time."
 4. **"Here's my answer."** `→ decide`
 
 ## decide
 
 1. **"A five-year import tax on foreign phones."** `[tax trade +1%]` `[approval_rv +3 @ tekoku]` `[federation relation -1]` `[zharan relation -1]` `[works loyalty +3]` `[+1 IDEN]` `[+1 ECON]` `[flag: strawberry_protected = true]`
-   ↳ > **Martin Works:** "Thank you. We'll use the time well."
-   ↳ > **Helena Kaval:** "Then use it to hire, Mr Works. Five years of tariff should buy the country some engineers in return."
+   ↳ > **Martin Works:** "Thank you. I can plan the next run with those five years in mind."
+   ↳ > **Helena Kaval:** "When you know which posts you're opening, send me the list. We can discuss training separately with the university."
 2. **"No tariff. A research partnership with the universities instead."** `[show if: flag.initiative.higher_ed || flag.initiative.ballistics_institute]` `[works loyalty +1]` `[kaval loyalty +2]` `[approval_rv +1 @ tekoku]` `[flag: strawberry_research = true]`
-   ↳ > **Martin Works:** "It's slower. It may also be better. I'll send my people to Minister Kaval."
+   ↳ Works sets the imported handset back in its box.
+   ↳ > **Martin Works:** "I'll send my design people to Minister Kaval. We can bring a list of the tests we'd like to run and the time we'd need from the laboratory."
 3. **"The market stays open. Strawberry will have to compete."** `[-1 ECON]` `[federation relation +1]` `[zharan relation +1]` `[works loyalty -3]` `[approval -2 @ tekoku]` `[flag: strawberry_open = true]`
-   ↳ > **Martin Works:** "Then the Arennian and Zharani brands will have this market in three years, and I'll start planning for a smaller company."
-4. **"First I want the dumping claim investigated. Then I'll answer."** `[flag: strawberry_trade_review = true]`
-   ↳ > **Martin Works:** "An investigation takes a year. I'll give your people every invoice we have. I can't promise the market waits."
+   ↳ Works turns the Strawberry handset over and looks at the model number.
+   ↳ > **Martin Works:** "I'll take this back to the board. We'll have to go through the next run and decide which models we can still make at those prices."
+4. **"I want the dumping claim investigated. Bring me the findings."** `[flag: strawberry_trade_review = true]`
+   ↳ > **Martin Works:** "I'll send Customs our invoices. I still have to set next year's production in the meantime."
+   ↳ > **Helena Kaval:** "I'll ask them to compare the import prices and the suppliers' costs on the shipments they can verify."
 
 ## close
+
+The graduate engineer takes the tested handset out of the bench clamp. Works steps aside to let her take the tray back to the line.
 
 1. **Leave the factory**
 
