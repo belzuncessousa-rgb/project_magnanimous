@@ -15,6 +15,7 @@ import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue
 import { withActingMinisters } from './acting';
 import { cabinetAfterChoice, closeCabinetList } from './cabinet';
 import { staffTurn } from './staff';
+import { deferralTurn } from './deferral';
 import type { Scene } from '../scene/types';
 
 export interface Edition {
@@ -233,6 +234,8 @@ export class Game {
   startTurn(): void {
     const td = this.turnDef();
     if (this.fullTerm) {
+      // a deferred opening is carried out before the projects open (deferral.ts, BAL-03)
+      deferralTurn(this.state);
       advanceTermRecords(this.state);
       prepareStoryTurn(this.state);
       // what the Chief of Staff's office and Intelligence can see before the rest of the government (staff.ts, BAL-03)

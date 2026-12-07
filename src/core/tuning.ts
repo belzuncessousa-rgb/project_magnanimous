@@ -447,6 +447,13 @@ export const TUNING = {
     interstateRelevance: { ECON: 0.33, WELF: 0, IDEN: 1, FORCE: 0.67, STRUCT: 0.67, RELIG: 0.33 },
   },
 
+  /** BAL-03: the scoped deferral of an awarded project's opening (src/game/deferral.ts) */
+  deferral: {
+    enabled: true,
+    /** the options are published while the cash forecast is this many turns or fewer, or anything is overdue */
+    showWithin: 3,
+  },
+
   /** BAL-03: staff time to intervene (src/game/staff.ts). Data for the scenes and the player; no outcome of its own. */
   staff: {
     enabled: true,

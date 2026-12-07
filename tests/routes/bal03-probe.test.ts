@@ -65,3 +65,15 @@ describe.runIf(process.env.BAL03 === 'intel')('probe intel', () => {
     writeFileSync(process.env.OUT!, out.join('\n'));
   }, 900000);
 });
+describe.runIf(process.env.BAL03 === 'defer')('probe deferral', () => {
+  it('defer', () => {
+    const out: string[] = [];
+    for (const g of governments()) {
+      const seen: string[] = [];
+      runRoute({ ...g.route, seed: 1, setup: gm => { const start = gm.startTurn.bind(gm); gm.startTurn = () => { start(); const f = gm.state.flags;
+        if (f.fiscal_deferral_options !== undefined) seen.push(`${gm.state.chapter}.${gm.state.turn}:${f.fiscal_deferral_options}${f.fiscal_deferral_options ? `[slot ${f['fiscal_deferral.0.slot']} p${f['fiscal_deferral.0.project']} saves ${f['fiscal_deferral.0.saves']}]` : ''}`); }; } });
+      if (seen.length) out.push(`${g.name.split(' ')[0]} | ${seen.join(' ')}`);
+    }
+    writeFileSync(process.env.OUT!, out.join('\n') || 'none');
+  }, 600000);
+});
