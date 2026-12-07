@@ -33,8 +33,8 @@ Fontes comes in before the morning papers. He has one sheet, already creased.
 
 > **Alexander Fontes:** "Nobody will lend to us this year at any rate I would sign. I need to know what we tell them."
 
-1. **"We pay what is overdue first, and we cut until it is paid."** `[flag: debt_crisis_response = austerity]` `[flag: arrears_settlement = pay]` `[unions opinion_rv -2]` `[pm opinion_rv -1]` `[business opinion_rv +1]` `[fontes loyalty +1]` `[-1 WELF]`
-   ↳ > **Alexander Fontes:** "I'll use the cleared cash for overdue bills after the signed payments fall due. The ministers will have to defer anything they were about to start."
+1. **"We pay what is overdue first out of whatever the current bills leave us."** `[flag: debt_crisis_response = austerity]` `[flag: arrears_settlement = pay]` `[unions opinion_rv -2]` `[pm opinion_rv -1]` `[business opinion_rv +1]` `[fontes loyalty +1]` `[-1 WELF]`
+   ↳ > **Alexander Fontes:** "I'll put that in writing. The orders we've signed still fall due on the same dates. If they take everything again next month, the people on this list will still be waiting."
 2. **"Ask the Fund for a rescue, on its terms."** `[show if: !flag.no_more_fund && !flag.debt_default && !flag.debt_repudiated]` `[flag: debt_crisis_response = rescue]` `[flag: fund_conditions = true]` `[flag: fund_privatisation = true]` `[flag: arrears_settlement = pay]` `[federation relation +1]` `[unions opinion_rv -2]` `[cv opinion_rv -2]` `[nf opinion_rv -1]` `[-1 ECON]` `[-1 IDEN]`
    ↳ > **Alexander Fontes:** "The rescue adds one loan to the balance. It covers the overdue bills, with a little cash left over. The board wants the spending cap and the sale list in force. I'll have Treasury enter both conditions."
 3. **"We cannot pay. Say so."** `[show if: !flag.debt_default]` `[flag: debt_crisis_response = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[cp capacity_rv +8]`

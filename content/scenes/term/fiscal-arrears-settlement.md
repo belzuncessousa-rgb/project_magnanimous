@@ -4,12 +4,12 @@ title: "The Unpaid Balance"
 kind: briefing
 location: capital
 required: true
-when: "flag.arrears > 0 && turnIndex > flag.arrears_last_turn"
+when: "flag.arrears > 0 && !flag.arrears_settlement"
 background: president-office
 portraits: [fontes]
 ---
 
-⚙️ Timing (budget dossier R8): this plays the turn after the first shortfall, whenever that is, and is required, so the player hears about overdue payments when they start and not at 6.1. The prose below was written for chapter 6 and still holds earlier.
+⚙️ The first unpaid balance needs an instruction even if new bills fall overdue every turn. A debt-crisis instruction already on file takes precedence. The calendar excludes completed scenes.
 
 ## opening
 

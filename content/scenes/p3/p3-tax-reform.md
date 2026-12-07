@@ -24,6 +24,8 @@ It is September of your second year. Fontes has asked you to come to the Treasur
 
 > **Alexander Fontes:** "I have the rate changes on the left and the room each bill would give us in the mid-term budget on the right. That's the spending limit. The cash available to pay the bills depends on what we collect and what we already owe."
 
+> `[if: flag.fiscal_net_turn < 0 && flag.fiscal_shortfall_in <= 7 && !(flag.arrears > 0)]` **Alexander Fontes:** "Look at the payment dates on the back. Even at today's rates we're spending the reserve. If we cut receipts, I need to know which payments we can do without before you send the bill upstairs."
+
 > **Alexander Fontes:** "The higher-income proposal raises taxes on high incomes, large estates and inheritances. Treasury puts the effective domestic increase at two percentage points. The bill would add 8.0 per period to the mid-term spending ceiling."
 
 > **Alexander Fontes:** "The simpler code cuts the domestic rate by two points and the trade rate by one. It would take 4.0 per period off the ceiling. The estimate assumes lower receipts at the outset."

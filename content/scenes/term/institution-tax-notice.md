@@ -32,6 +32,8 @@ A clerk at the revenue office is helping a man check the date at the top of his 
 
 > `[if: flag.tax_reformed == 1 && flag.vote.tax_reform != 'passed']` **Alexander Fontes:** "I estimate 12.0 more each turn under the amendment. The case shows 4.0 a turn of new room."
 
+> `[if: flag.tax_reformed == 2 && flag.fiscal_net_turn < 0 && flag.fiscal_shortfall_in <= 1 && !(flag.arrears > 0)]` **Alexander Fontes:** "I marked the first payment we could miss in pencil. At this morning's figures we've got at most one full round of bills covered. A sale buys us time. Cutting the payroll changes what comes due every month."
+
 > `[if: flag.tax_reformed == 2 && flag.vote.tax_reform == 'passed']` **Alexander Fontes:** "We estimate 28.0 a turn less. Unpaid bills go on the overdue list. The case loses 4.0 a turn of room."
 
 > `[if: flag.tax_reformed == 2 && flag.vote.tax_reform != 'passed']` **Alexander Fontes:** "We estimate 12.0 a turn less. Unpaid bills go on the overdue list. The case loses 2.0 a turn of room."

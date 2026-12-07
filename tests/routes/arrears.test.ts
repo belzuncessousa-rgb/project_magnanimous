@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { content, runRoute, type Route } from './harness';
 import { ceilings, investmentRoute, ledger } from './builders';
+import { governments } from './election-governments';
 import { Game } from '../../src/game/game';
 import { availableFC, chargeObligation, settleArrears } from '../../src/core/arrears';
 import { budgetCostPerTurn } from '../../src/game/politics';
@@ -10,6 +11,16 @@ import { TUNING } from '../../src/core/tuning';
 const large = { health: 'regular', education: 'regular', planning: 'regular', justice: 'regular' } as const;
 
 describe('Arrears ledger', () => {
+  it('warns G17 before a missed payment and opens the ledger even as bills keep arriving', () => {
+    const route = governments().find(g => g.name.startsWith('G17 '))!.route;
+    const { steps, played } = runRoute({ ...route, until: 5.3, hear: /payment dates on the back|one full round of bills|standing order on the account/i });
+    const warnings = steps.filter(s => s.heard.length).map(s => s.at + ' ' + s.scene);
+    expect(warnings).toContain('4.2 p3-tax-reform');
+    expect(warnings).toContain('4.3 institution-tax-notice');
+    expect(played.filter(id => id === 'fiscal-arrears-settlement')).toHaveLength(1);
+    expect(steps.find(s => s.scene === 'fiscal-arrears-settlement')?.at).toBe('5.2');
+  }, 30000);
+
   it.each([
     [/use cleared cash/i, 'pay', 0],
     [/carry the balance forward/i, 'carry', 12],

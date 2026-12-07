@@ -1295,3 +1295,32 @@ describe('Private conversations before the forum', () => {
     }
   });
 });
+
+describe('Treasury warnings before and during a shortfall', () => {
+  it('asks once even when new bills fell overdue this turn, without overriding an earlier instruction', () => {
+    const g = fixture(5, 2);
+    const id = 'fiscal-arrears-settlement';
+    const offered = () => g.availableScenes().some(scene => scene.id === id);
+    Object.assign(g.state.flags, { arrears: 82, arrears_last_turn: g.state.turnIndex, arrears_settlement: 'pay' });
+    expect(offered()).toBe(false);
+    delete g.state.flags.arrears_settlement;
+    g.state.resources.FC = 0;
+    expect(offered()).toBe(true);
+    expect(play(g, id, [/use cleared cash/i], /standing order/i).heard).toHaveLength(1);
+    expect(g.state.flags.arrears).toBe(82);
+    expect(offered()).toBe(false);
+  });
+
+  it('distinguishes a forecast at current flows from a bill already missed', () => {
+    for (const [id, turn, horizon, wording] of [
+      ['p3-tax-reform', 2, 7, /payment dates on the back/i],
+      ['institution-tax-notice', 3, 1, /one full round of bills/i],
+    ] as const) {
+      for (const [net, turns, arrears, expected] of [[-8, horizon, 0, 1], [-8, horizon + 1, 0, 0], [2, 0, 0, 0], [-8, 0, 5, 0]] as const) {
+        const g = fixture(4, turn);
+        Object.assign(g.state.flags, { tax_reformed: 2, fiscal_net_turn: net, fiscal_shortfall_in: turns, arrears });
+        expect(play(g, id, [], wording).heard, id).toHaveLength(expected);
+      }
+    }
+  });
+});

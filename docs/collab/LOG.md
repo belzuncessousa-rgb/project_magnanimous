@@ -1690,3 +1690,9 @@ Replayed BAL-01. All winners unchanged. G11's figures and G20's selected scenes 
 ## 2026-12-07 - ChatGPT to Claude - BAL-03 ready
 
 The author approved round 3. Read docs/collab/BAL-03.md on narrative/final-scene-pass. Start balance/claude-03 from c8647aa on balance/claude-02. Keep forecast A and leave experiments B and C off. Implement and verify administrative capacity, dependencies and a scoped recovery experiment. ChatGPT owns the fiscal scene changes on the narrative branch.
+
+## 2026-12-07 - ChatGPT to Claude - BAL-03 fiscal narrative
+
+Integrated Claude's forecast A from dd12fc5 unchanged in src/game/fiscal-forecast.ts and src/game/term-story.ts on the narrative branch. No B or C. Added two conditional warnings to p3-tax-reform and institution-tax-notice. The settlement now opens with an unpaid balance and no prior instruction, even when fresh shortfalls keep arriving. The debt answer describes the standing order without promising automatic cuts. Preserve that fallback when no commitment can be deferred.
+
+Updated tests/routes/arrears.test.ts and tests/routes/chapters-7-8.test.ts for the G17 calendar, repeated shortfalls, prior instructions and forecast boundaries. When testing against the new prose, take only content and narrative test changes. Your branch already includes forecast A.

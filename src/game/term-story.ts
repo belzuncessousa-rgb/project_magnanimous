@@ -5,6 +5,7 @@ import { exportTurn } from './exports';
 import { growthTurn } from './growth';
 import { absentTurn, upkeepTurn } from './upkeep';
 import { chargeProjectUpkeep } from './term';
+import { writeShortfallForecast } from './fiscal-forecast';
 import { compassResponse, electionRead } from './election';
 import { scheduledDebtPrincipal } from '../core/turn';
 import { publicTurnover, stateProvision } from '../core/control';
@@ -41,6 +42,8 @@ export function prepareStoryTurn(state: GameState): void {
   // what passes through the Treasury because the state owns and provides (core/control.ts publicTurnover), in whole
   // billions a turn: read by Fontes at the record review (7.1), who says why it is not money to spend
   if (state.chapter >= 3 && !flags.term_ending) flags.public_turnover = Math.round(publicTurnover(state));
+  // the cash forecast at the flows already committed (fiscal-forecast.ts, BAL-02 experiment A): data for the scenes
+  writeShortfallForecast(state);
   // the cartel arc: an open war, the cartels' order, the toll (security.ts)
   securityTurn(state);
   // graft drifts toward where it rests; a scandal above what is still in sight fades (integrity.ts)
