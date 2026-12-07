@@ -77,3 +77,36 @@ describe('BAL-03 area 2b: a project runs on the paid share of the upkeep the Tre
     expect(close(1 - mx!)).toBe(close((1 - st!) / 2));
   });
 });
+
+describe('BAL-03 area 2c: river freight is not ore', async () => {
+  const { exportTurn, exportProducers } = await import('../../src/game/exports');
+  const fresh = (flags: Record<string, unknown>) => { const s = Game.newGame(content).state; Object.assign(s.flags, flags); return s; };
+  const ibira = (s: ReturnType<typeof fresh>) => s.regions.ibira!.output;
+
+  it('a river network with no buyer ships nothing; a signed freight agreement ships at the standard rate', () => {
+    const none = fresh({ project2_awarded: 5, project2_operating: 5, 'control.project2': 'mixed' });
+    const before = ibira(none); exportTurn(none);
+    expect(ibira(none)).toBe(before);
+    const signed = fresh({ project2_awarded: 5, project2_operating: 5, 'control.project2': 'mixed', river_freight_agreement: 'standard' });
+    const b2 = ibira(signed); exportTurn(signed);
+    expect(close(ibira(signed) / b2 - 1)).toBe(0.03);
+    expect(signed.flags.river_freight_shipping).toBe(true);
+    // no mine, no ore sale, no concession appear
+    expect([signed.flags.ore_offtake, signed.flags.export_agreement, signed.flags.project1_operating]).toEqual([undefined, undefined, undefined]);
+  });
+
+  it('with ore already shipping from Ibira the freight is the same producer: counted once', () => {
+    const ore = { project1_awarded: 1, project1_operating: 1, 'control.project1': 'mixed', export_agreement: 'standard', export_order: 'signed', export_operating: true };
+    const a = fresh(ore), b = fresh({ ...ore, project2_awarded: 5, project2_operating: 5, 'control.project2': 'mixed', river_freight_agreement: 'standard' });
+    exportTurn(a); exportTurn(b);
+    expect(ibira(b)).toBe(ibira(a));
+    expect(b.flags.river_freight_shared).toBe(true);
+  });
+
+  it('a survey road is not an operating mine: no export capacity in Ibira', () => {
+    const road = fresh({ project1_awarded: 1, project1_operating: 1, taua_award_scope: 'road' });
+    expect(exportProducers(road)).toEqual([]);
+    const mine = fresh({ project1_awarded: 1, project1_operating: 1 });
+    expect(exportProducers(mine)).toEqual(['ibira']);
+  });
+});

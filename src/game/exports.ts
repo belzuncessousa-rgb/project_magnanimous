@@ -50,11 +50,18 @@ export function oreTravelsByRail(state: GameState): boolean {
   return state.flags.ore_on_rail === 'rail' && open(1) && open(4);
 }
 
+/** A mine whose first award was the survey road and landing only: open, but no ore leaves it (term-export-order's own
+ *  gate). BAL-03: kept apart from an operating mine in the engine as well. */
+function surveyRoadOnly(state: GameState, slot: number, id: number): boolean {
+  return id === 1 && slot === 1 && state.flags.taua_award_scope === 'road';
+}
+
 /** Regions with export capacity from operating projects. */
 export function exportProducers(state: GameState): string[] {
   const out = new Set<string>();
   for (const round of PROJECT_SLOTS) {
     const id = Number(state.flags['project' + round + '_operating']);
+    if (surveyRoadOnly(state, round, id)) continue;
     const region = EXPORT_TUNING.capacity[id];
     if (region && state.regions[region]) out.add(region);
   }
@@ -72,6 +79,22 @@ function grow(state: GameState, regionId: string, rate: number, extra = 0): numb
   r.output *= 1 + rate * yielded;
   r.base.output *= 1 + rate * yielded;
   return added;
+}
+
+/**
+ * BAL-03 area 2c: river freight, the engine hook for a future agreement (no scene writes it yet; ChatGPT's choice).
+ * The river network (project 5) declares Ibira's export capacity, but every buyer path runs through the ore desk
+ * (export_agreement, export_order) or the railway order (Tapira). The hook:
+ *   river_freight_agreement = 'standard'   written by a scene that signs a freight buyer for the river landings
+ * With the river network operating, Ibira then ships river freight at the standard rate times the network's own
+ * operating form, and the port with it. It is not ore: it creates no mine, no ore sale and no concession, and it
+ * needs a signed buyer (without the flag nothing ships). Where ore already ships from Ibira, the producer is the
+ * same state and the capacity is not counted twice: river_freight_shared is written and nothing more is added.
+ * river_freight_shipping is true on a turn the freight shipped.
+ */
+export function riverFreightSlot(state: GameState): number | undefined {
+  if (state.flags.river_freight_agreement !== 'standard') return undefined;
+  return PROJECT_SLOTS.find(slot => Number(state.flags['project' + slot + '_operating']) === 5);
 }
 
 /** Called at the start of every term turn. */
@@ -92,6 +115,19 @@ export function exportTurn(state: GameState): void {
   if (concession) f.export_concession_turns = Number(f.export_concession_turns ?? 0) + 1;
   const resentment = concession ? Math.max(-EXPORT_TUNING.concessionStabilityCap, EXPORT_TUNING.concessionStability * Number(f.export_concession_turns)) : 0;
   for (const region of Object.keys(state.regions)) hold(state, 'export_concession', region, 'stability', resentment);
+  delete f.river_freight_shipping;
+  const river = riverFreightSlot(state);
+  if (river !== undefined) {
+    if (producers.includes('ibira')) f.river_freight_shared = true;
+    else {
+      delete f.river_freight_shared;
+      const form = projectFactor(state, river, 'exportYield');
+      grow(state, 'ibira', EXPORT_TUNING.producerRate * form);
+      if (!producers.length) grow(state, EXPORT_TUNING.port, EXPORT_TUNING.portRate * form);
+      f.river_freight_shipping = true;
+      if (!producers.length) { f.export_turns = Number(f.export_turns ?? 0) + 1; return; }
+    }
+  }
   if (!producers.length) return;
   const k = concession ? EXPORT_TUNING.concessionMultiplier : 1;
   // who runs the project decides how much of its capacity is sold (TUNING.control.project.exportYield)
