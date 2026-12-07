@@ -765,9 +765,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.country == 'balance' || !flag.record.country]` The country you leave kept its balance: no side took everything, and none was shut out.
 
-⚙️ An incoherent government (author's decision D9, review round 2): no coherence system and no new term at the ballot. One line only, when ownership and taxes were decided in opposite directions or the term ends on unpaid bills (`record.incoherent`, engine): the bill arrives in the next term.
+⚙️ D9. The ownership and tax mix alone cannot establish a funding gap. Describe the settlement actually handed on.
 
-`[if: flag.record.incoherent]` The bill arrives in the next term. The Treasury has put the commitments beside the revenue available to meet them.
+`[if: flag.arrears > 0]` The bill arrives in the next term. Treasury has listed the unpaid balances in the order they fell due.
+
+`[if: flag.record.incoherent && !(flag.arrears > 0) && flag.tax_reformed == 1]` The handover lists the private operators alongside the new rates on high incomes and estates. The last column, for overdue bills, is blank.
+
+`[if: flag.record.incoherent && !(flag.arrears > 0) && flag.tax_reformed == 2]` The next cabinet inherits public enterprises and a lower tax schedule. Treasury has no overdue bills to pass on.
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda sets a last folder on the corner of your desk.
 

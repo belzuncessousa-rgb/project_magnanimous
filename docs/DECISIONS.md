@@ -261,3 +261,9 @@ she was told.
   debt repayment) and the net per period at the end. Lines that are zero are left out.
 - Election presentation: still open, for ChatGPT and the author to discuss. Other open UI questions are deferred to
   the author's planning chat.
+
+## 2026-12-07 - Government plans and the value of decisions
+
+- The author wants competence to show through combinations, sequencing and the ability to sustain a plan. Evaluate political, diplomatic and public policy outcomes alongside economic and regional results, across all investments.
+- Exceptional growth, even roughly doubling output during one term, is acceptable for a government focused on it. Consider costs in other spheres and what that government gave up. The examples of land use, schools and local stability illustrate interactions to investigate.
+- Trace existing formulas and actual play before adding consequences. Determine separately whether the simulation works, whether the effect matters and whether the story makes it intelligible.

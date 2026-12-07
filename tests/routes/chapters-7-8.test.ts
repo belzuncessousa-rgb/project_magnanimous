@@ -1013,16 +1013,21 @@ describe('review round 2: endings, faith and the two squares', () => {
     }
   });
 
-  it('T30 and D9: the last page names the kind of country, and tells an incoherent government when the bill arrives', () => {
+  it('T30 and D9: the last page names the kind of country, and distinguishes mixed ownership and taxes from actual arrears', () => {
     const country = (flags: Flags) => { const game = fixture(8, 3, { term_ending: 'handover', election_winner: 'lucas', ...flags }); const heard = all(game, 'term-epilogue'); return { heard, flags: game.state.flags }; };
     const median = country({});
     expect(median.heard).toMatch(/kept its balance/);
     expect(median.flags['legacy.course']).toBe('balance');
     expect(median.heard).not.toMatch(/bill arrives in the next term/);
     expect(country({ 'control.port_authority': 'private', tax_reformed: 2, export_agreement: 'concession' }).heard).toMatch(/decided by those who own and invest/);
-    // who owns and who pays decided in opposite directions: one line, no system
-    for (const flags of [{ 'control.project1': 'state', tax_reformed: 2 }, { 'control.port_authority': 'private', tax_reformed: 1 }, { arrears: 120 }] as Flags[])
-      expect(country(flags).heard, JSON.stringify(flags)).toMatch(/The bill arrives in the next term/);
+    const publicCut = country({ 'control.project1': 'state', tax_reformed: 2 });
+    const privateRise = country({ 'control.port_authority': 'private', tax_reformed: 1 });
+    expect(publicCut.heard).toMatch(/public enterprises and a lower tax schedule/);
+    expect(privateRise.heard).toMatch(/new rates on high incomes and estates/);
+    for (const route of [publicCut, privateRise]) expect(route.heard).not.toMatch(/The bill arrives in the next term/);
+    const unpaid = country({ 'control.port_authority': 'private', tax_reformed: 1, arrears: 120 });
+    expect(unpaid.heard).toMatch(/The bill arrives in the next term/);
+    expect(unpaid.heard).not.toMatch(/for overdue bills, is blank/);
     expect(country({ 'control.project1': 'state', tax_reformed: 1 }).heard).not.toMatch(/bill arrives in the next term/);
     // the course is Amanda's line on the first page, not the narrator's verdict
     expect(country({ lara_course_locked: 'corrupt' }).heard).toMatch(/in Amanda's hand: "The rules moved where she leaned on them/);

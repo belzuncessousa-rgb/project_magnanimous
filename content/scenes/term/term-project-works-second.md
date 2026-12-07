@@ -137,6 +137,10 @@ Marne sets the incident report aside. He leaves the other estimates on the table
 
 > **Tobias Marne:** "We estimated one work order at a time. Putting another site into the schedule now costs twice the price we first showed you. The Treasury pays in full at signature, whoever operates it afterward."
 
+> `[if: !flag.project.2 && resource.FC >= 100 && !flag.initiative.higher_ed]` **Tobias Marne:** "One thing about the campus. I can order the buildings today. Education still has no funded programme to bring in the first class."
+
+> `[if: !flag.project.2 && resource.FC >= 100 && flag.initiative.higher_ed && !(flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Tobias Marne:** "Education can fill the first class. The space for the laboratory partner on the campus order is still blank."
+
 1. **"Keep the rest in the Treasury."** `→ END`
    ↳ > **Tobias Marne:** "I'll tell Treasury to leave the balance where it is and keep these estimates on file."
 2. **"Order the Tauá mine as well, on the cleared yard."** `[show if: !flag.project.1 && resource.FC >= 130]` `[cost: 130 FC]` `[flag: project4_awarded = 1]` `[flag: taua_extra_scope = cleared_yard]` `→ extra-operator`
