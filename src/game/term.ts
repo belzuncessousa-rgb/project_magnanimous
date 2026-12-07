@@ -12,6 +12,7 @@ import type { Choice, Scene } from '../scene/types';
 import { budgetCostPerTurn, currentBudget, type BudgetChoice } from './politics';
 import { FUND_REFUSAL_TEXT, fundConditionsBlock } from './fund';
 import { hold, holdOpinion } from './standing';
+import { HUB, hubDelivery, writeHubFlags } from './hub';
 
 export function budgetSettlement(yes: number): 'reduced' | 'flat' | 'growth' | 'large' {
   // graded stances (politics.ts VOTE.yesShare) count part of every bench, so the names sit apart from a bare majority.
@@ -605,6 +606,7 @@ export function advanceTermRecords(state: GameState): void {
     if (id === 6) flags.luz_works_resumed = true;
     openProject(state, round, id, region);
   }
+  hubPayoffTurn(state);
 }
 
 /** What every Great Project gives its state the day it opens: what was built, and the day's welcome. */
@@ -621,12 +623,33 @@ export const PROJECT_OPENING = {
 export function openProject(state: GameState, round: number, id: number, region: string): void {
   applyEffect(state, { type: 'region', regions: [region], index: 'infrastructure', delta: PROJECT_OPENING.infrastructure });
   applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: PROJECT_OPENING.approval });
+  // the hub's teaching payoffs reach only the share its inputs support today; the rest waits (hub.ts, BAL-03)
+  const share = id === HUB ? hubDelivery(state) : 1;
+  if (id === HUB) state.flags.hub_payoff_delivered = share;
   for (const e of PROJECT_PAYOFFS[id] ?? []) {
     // a concession charges its users: what reaches households and their health is smaller (TUNING.control.project.payoff)
-    const delta = e.delta * (e.charged ? projectFactor(state, round, 'payoff') : 1);
+    const delta = e.delta * (e.charged ? projectFactor(state, round, 'payoff') : 1) * share;
     if (e.index === 'technology') applyEffect(state, { type: 'nation', stat: 'technology', delta });
     else applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta, rv: e.index === 'stability' });
   }
+}
+
+/** BAL-03: at every turn start, the hub's teaching payoffs still owed are delivered as far as its inputs now allow
+ *  (never taken back, never more than the whole). */
+export function hubPayoffTurn(state: GameState): void {
+  const f = state.flags;
+  const slot = PROJECT_SLOTS.find(s => Number(f['project' + s + '_operating']) === HUB);
+  if (slot === undefined) return;
+  writeHubFlags(state);
+  const delivered = Number(f.hub_payoff_delivered ?? 1);
+  const now = Math.min(1, hubDelivery(state));
+  if (now <= delivered) return;
+  for (const e of PROJECT_PAYOFFS[HUB] ?? []) {
+    const delta = e.delta * (now - delivered);
+    if (e.index === 'technology') applyEffect(state, { type: 'nation', stat: 'technology', delta });
+    else applyEffect(state, { type: 'region', regions: [e.region], index: e.index, delta });
+  }
+  f.hub_payoff_delivered = now;
 }
 
 /** Upkeep per turn of each operating Great Project (FC), charged through the arrears ledger (PROVISIONAL). */

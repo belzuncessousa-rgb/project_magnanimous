@@ -24,6 +24,12 @@ In the cloister of the old monastery in Atiaiaba, the placement officer has pinn
 
 > `[if: flag.project.2 == 'operating']` **Tobias Marne:** "The first part of the hub is open. Today we have to tell the applicants how many students it can take and where their first classes will be."
 
+`[if: flag.hub_missing == 'both']` A woman near the front has circled two empty spaces on the timetable. She can enrol for lectures. Nobody can tell her where to take the preparatory course or who will supervise her first laboratory shift.
+
+`[if: flag.hub_missing == 'training']` The laboratory supervisor is taking names for the practical course. Halfway down the line he runs out of applicants who have done the preparatory work. He leaves the other places open.
+
+`[if: flag.hub_missing == 'partner']` The first students have brought their course certificates. The placement officer copies the numbers into a ledger. She has left a column for the laboratory supervisor to sign when the university finds one.
+
 > `[if: !flag.kaval_resigned]` **Helena Kaval:** "The placement office counts four applicants for every place. Come down the list with me. People have come in to find out whether they should give notice at work or keep their shifts for now."
 
 > `[if: flag.kaval_resigned]` **Acting Education Minister:** "The placement office counts four applicants for every place, Madam President. I asked it to have someone here today to tell the applicants when they will get an answer."

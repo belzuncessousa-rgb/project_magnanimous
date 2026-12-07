@@ -30,6 +30,8 @@ It is September of your second year. Fontes has asked you to come to the Treasur
 
 > **Alexander Fontes:** "The simpler code cuts the domestic rate by two points and the trade rate by one. It would take 4.0 per period off the ceiling. The estimate assumes lower receipts at the outset."
 
+> `[if: flag.fiscal_forecast_turn && flag.fiscal_shortfall_if_reform.d2 <= 2 && flag.fiscal_shortfall_in > 2 && !(flag.arrears > 0)]` **Alexander Fontes:** "I ran the lower rates against the orders we've already signed. If the whole cut passes, we can cover two more rounds of payments at most. That's before any new work."
+
 > **Alexander Fontes:** "Closing the loopholes puts one point on the effective domestic rate. That adds 3.0 per period to the ceiling."
 
 Livia turns the cover sheet over to show what the narrower vote would allow.

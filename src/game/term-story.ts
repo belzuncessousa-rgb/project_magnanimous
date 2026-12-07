@@ -251,6 +251,8 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  // what a scene spent shows in the forecast the same turn (fiscal-forecast.ts, BAL-03)
+  writeShortfallForecast(state);
   finishCourseEncounter(state, id);
   finishChapterFourEncounter(state, id);
   finishChapterFive(state, id);

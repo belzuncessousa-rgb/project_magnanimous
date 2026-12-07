@@ -467,7 +467,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating']` At Tauá the site notice marks which part of the signed work is in use. The access papers still carry the boundaries for each landing.
 
-`[if: flag.project1_operating == 2 || flag.project2_operating == 2 || flag.project.2 == 'operating']` The hub in Atiaiaba has students in it.
+`[if: (flag.project1_operating == 2 || flag.project2_operating == 2 || flag.project.2 == 'operating') && (!flag.hub_missing || flag.hub_missing == 'none')]` The hub in Atiaiaba has students in it.
+
+`[if: flag.hub_missing == 'both']` The hub in Atiaiaba has students in its lecture rooms. The university still needs a preparatory course and a partner to run the laboratories.
+
+`[if: flag.hub_missing == 'training']` The laboratories in Atiaiaba have staff. A shortage of trained students leaves places empty each term.
+
+`[if: flag.hub_missing == 'partner']` Students in Atiaiaba finish their coursework and go elsewhere for laboratory placements.
 
 `[if: flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating']` Water reaches villages in Mognagna that used to wait for a truck.
 

@@ -1700,3 +1700,7 @@ Updated tests/routes/arrears.test.ts and tests/routes/chapters-7-8.test.ts for t
 ## 2026-12-07 - ChatGPT - BAL-03 staff in the chamber
 
 Brought Claude's 5546cca source changes (src/core/tuning.ts, src/game/game.ts and src/game/staff.ts) onto the narrative branch. The constitutional draft now delivers the impasse lead privately and explains the local-service option. The vote and tax scenes surface the coalition count before bargaining. tests/routes/chapters-4.test.ts covers visibility and the same legal choices with or without the lead. These are the first readers, not a UI for every lead. Suite 1,637 passing and build passed.
+
+## 2026-12-07 - ChatGPT - BAL-03 campus and tax forecasts
+
+Integrated the forecast refresh and draft comparison from 626c58d and campus delivery from 7021acc (src/core/tuning.ts, src/game/fiscal-forecast.ts, term-story.ts, growth.ts, hub.ts, term.ts and tests/routes/bal03-delivery.test.ts). Added the comparison to the tax sitting, aligned the cash-order warning with the partner rules, and wrote intake and epilogue variants for both missing inputs, training only and partner only. The full intake describes the timing and size of a class, not the number ready for practical work. tests/routes/chapters-7-8.test.ts now tests the prepared and partner-only endings separately.

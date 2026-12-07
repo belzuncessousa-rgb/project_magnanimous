@@ -857,7 +857,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
 
   it('the last page says what each arc became when its flags are written', () => {
     const game = fixture(8, 3, { ...FACES[1], term_ending: 'defeated', election_winner: 'solano', candidate: 'pm', rt_status: 'dismantled', bp_status: 'dismantled',
-      hub_intake: 'full', families_visit: true, marco_on_stage: true, minimum_wage: 'raised', lara_course_locked: 'hold', treasury_kept: 'reserve', project2_operating: 2 });
+      hub_intake: 'full', 'initiative.higher_ed': true, 'budget.education': 'regular', families_visit: true, marco_on_stage: true, minimum_wage: 'raised', lara_course_locked: 'hold', treasury_kept: 'reserve', project2_operating: 2 });
     const heard = play(game, 'term-epilogue', [], /./).heard.join('\n');
     for (const line of [/are in front of judges/, /registers of the old regime are open/, /Rosa Delmar read one name/, /was paid\. Nothing is owed/,
       /National Front's benches kept the paper/, /port works under an agreement both sides signed/, /national wage floor/, /Trains run from Tapira/, /hub in Atiaiaba has students/,
@@ -1321,6 +1321,26 @@ describe('Treasury warnings before and during a shortfall', () => {
         Object.assign(g.state.flags, { tax_reformed: 2, fiscal_net_turn: net, fiscal_shortfall_in: turns, arrears });
         expect(play(g, id, [], wording).heard, id).toHaveLength(expected);
       }
+    }
+  });
+});
+
+describe('Atiaiaba practical placements', () => {
+  it('a full first class still lacks trained applicants if the government only secured a partner', () => {
+    const g = fixture(8, 3, { ...FACES[1], term_ending: 'defeated', election_winner: 'solano', candidate: 'pm',
+      hub_intake: 'full', project2_operating: 2, 'initiative.higher_ed': false });
+    const text = play(g, 'term-epilogue', [], /./).heard.join(' ');
+    expect(text).toMatch(/shortage of trained students/i);
+    expect(text).toMatch(/first class started on the day/i);
+    expect(text).not.toMatch(/still needs a preparatory course and a partner/i);
+  });
+
+  it('attributes missing places to the current constraint and lets a prepared campus proceed', () => {
+    const notes = /two empty spaces|leaves the other places open|column for the laboratory supervisor/i;
+    for (const hub_missing of ['both', 'training', 'partner', 'none']) {
+      const g = fixture(7, 1, { 'project.2': 'operating', hub_missing });
+      const { heard } = play(g, 'term-hub-intake', [/start smaller/i], notes);
+      expect(heard, hub_missing).toHaveLength(hub_missing === 'none' ? 0 : 1);
     }
   });
 });

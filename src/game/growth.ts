@@ -24,6 +24,7 @@ import { arrearsGrowth, debtGrowth, federalGrowth } from '../core/fiscal';
 import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
 import { hold } from './standing';
+import { HUB, hubDelivery } from './hub';
 
 export const GROWTH_TUNING = {
   trend: 0.6,
@@ -121,7 +122,8 @@ export function growthTurn(state: GameState): void {
   for (const round of PROJECT_SLOTS) {
     const pid = Number(f['project' + round + '_operating']);
     const site = SITES[pid], p = G.projects[pid];
-    const form = projectFactor(state, round, 'growth');
+    // the hub's own terms follow what it can teach and research with today's inputs (hub.ts, BAL-03)
+    const form = projectFactor(state, round, 'growth') * (pid === HUB ? hubDelivery(state) : 1);
     if (site && p) { localBonus[site] = (localBonus[site] ?? 0) + p.local * form; spillover += p.spillover * form; }
   }
   for (const [id, r] of Object.entries(state.regions)) {
