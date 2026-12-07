@@ -447,6 +447,13 @@ export const TUNING = {
     interstateRelevance: { ECON: 0.33, WELF: 0, IDEN: 1, FORCE: 0.67, STRUCT: 0.67, RELIG: 0.33 },
   },
 
+  /** BAL-03: delivery depends on sustained inputs (src/game/hub.ts; growth.ts) */
+  projectInputs: {
+    enabled: true,
+    /** the technology hub's teaching and research: what it delivers with no input, and what each input adds */
+    hub: { base: 0.25, training: 0.375, partner: 0.375 },
+  },
+
   /** BAL-03: the scoped deferral of an awarded project's opening (src/game/deferral.ts) */
   deferral: {
     enabled: true,
