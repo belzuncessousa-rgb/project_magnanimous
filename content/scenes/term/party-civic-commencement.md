@@ -12,8 +12,14 @@ turn: 1
 
 ## opening
 
-`[flag: civic_right_in_force = true]` The clerk posts the commencement notice with the start date and the matters the act covers.
+`[flag: civic_right_in_force = true]` Livia puts a call from the Katanaí council on speaker. The clerk is outside the chamber. She says the hearing on the next bus timetable is about to start.
 
-> **Clerk:** "Here is the date of your hearing. The council will enter your submission before it decides the item."
+Over the phone you hear the market delegate ask for the page with the passenger counts.
+
+> **Market delegate:** "My receipt says west gate. Could I check that they got the figures for the six-ten?"
+
+> **Clerk:** "Here they are, with the dates you counted. The councillors have the same page in their packets."
+
+> **Market delegate:** "All right. I'll stay in case they have a question."
 
 -> END

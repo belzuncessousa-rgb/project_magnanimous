@@ -660,6 +660,14 @@
     "text": "The utility has handed out connection cards in the lower blocks. At the district office, a woman checks her mother's house number on the list before she goes to cancel the tank booking. The upper lane is still waiting for an order."
   },
   {
+    "id": "civic-market-stop-submission",
+    "location": "katanai",
+    "kind": "reaction",
+    "title": "Passenger counts reach the council",
+    "when": "flag.civic_right_in_force",
+    "text": "On Tuesday morning the municipal clerk stamped a receipt for the passenger counts from the market's west gate stop. She entered the figures in the public record and put a copy in the councillors' packet for the vote on the six-ten. The woman who brought the counts took the receipt back to her stall. She is still waiting to hear what the council decides."
+  },
+  {
     "id": "n9-veldmoor",
     "chapter": 3,
     "turn": 3,

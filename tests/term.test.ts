@@ -637,6 +637,27 @@ describe('first term', () => {
     state.turnIndex++;
     game.startTurn();
     expect(state.flags.tobacco_rules_effective).toBe(party === 'pm' ? true : undefined);
+    const notices = game.collectEdition().papers.flatMap(paper => paper.items.map(item => item.id))
+      .filter(id => id.startsWith('tobacco-levy-'));
+    const expected = signature === 'levy_returned' ? 'tobacco-levy-returned' : 'tobacco-levy-effective';
+    expect(notices).toEqual(party === 'pm' ? [expected] : []);
+  });
+
+  it('gives shops a second notice period when Sollis brings the longer transition', () => {
+    const game = Game.newGame(content);
+    const { state } = game;
+    for (const actor of Object.values(state.actors)) {
+      if (actor.kind === 'party') actor.seats = actor.id === 'pm' ? 100 : 0;
+    }
+    scene(game, 'institution-tobacco-bill', /cost a longer transition/i);
+    scene(game, 'institution-tobacco-vote', /submit the text/i);
+    expect(state.flags['vote.tobacco_public_health']).toBe('passed');
+    state.turnIndex++;
+    game.startTurn();
+    expect(state.flags.tobacco_rules_effective).toBeUndefined();
+    state.turnIndex++;
+    game.startTurn();
+    expect(state.flags.tobacco_rules_effective).toBe(true);
   });
 
   it.each([

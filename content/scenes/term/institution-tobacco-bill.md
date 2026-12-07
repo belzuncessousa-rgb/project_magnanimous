@@ -13,15 +13,20 @@ turn: 1
 
 ## opening
 
-Senator Ana Sollis has put her bill on the table beside a letter from a shopkeeper. She leaves the letter open at a paragraph about stock already ordered.
+Senator Ana Sollis lays the draft beside a letter from a shopkeeper. The woman has written the date of her next delivery in the margin.
 
-> **Ana Sollis:** "She wants to know when she'd have to take the signs down. She's asking about the cartons she's already paid for, too."
+> **Ana Sollis:** "She wants to know when she'd have to take her sign down. She's already paid for the cartons in that delivery, and she's asking which tax notice to use."
 
-> **Owin Dara:** "This draft restricts tobacco advertising and raises the tobacco tax. The health offices can explain why we want the changes. The shops will need the dates from the final text."
+> **Owin Dara:** "For now she should use the current Treasury notice. The draft restricts advertising and raises the levy. If it passes, she'll need the final notices to see when to take the sign down and how to account for the stock she still has."
+
+Sollis turns to the commencement clauses near the end of the draft.
+
+> **Ana Sollis:** "I can ask the benches about the draft as it stands. If you want to give the shops longer, I'd ask Treasury to work out what moving the start would mean for receipts."
 
 1. **"Ask the benches what support this draft has."** `[flag: tobacco_draft_action = seek_support]` `[flag: cp_agriculture_dispute = true]`
-   ↳ > **Ana Sollis:** "I'll give them this version. If anyone asks for a change, I'll bring it back before a text goes to the clerk."
+   ↳ > **Ana Sollis:** "I'll circulate this version and bring you their answers before anything goes to the clerk."
 2. **"Cost a longer transition before we seek support."** `[flag: tobacco_draft_action = cost_transition]`
-   ↳ Dara marks the two commencement clauses. He asks the Treasury to give him the estimated receipts for each date.
+   ↳ Dara marks both commencement clauses on his copy and makes a note for Treasury. Sollis puts the draft back in its folder.
 3. **"Leave the bill here."** `[flag: tobacco_draft_action = hold]`
-   ↳ > **Ana Sollis:** "I'll tell her the current rules still apply."
+   ↳ Sollis folds the letter.
+   ↳ > **Ana Sollis:** "I'll write back to say the current rules still apply."

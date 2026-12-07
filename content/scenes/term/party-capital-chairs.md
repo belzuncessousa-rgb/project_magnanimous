@@ -31,7 +31,7 @@ Vando Trembolo arrives with two members of his bench. He has asked for a fourth 
 
 He gives you a copy of the statements his group has sent to the leadership. The first concerns an agricultural measure. The second concerns who will speak for the bench at the next negotiation.
 
-> `[if: flag.tobacco_draft_action == 'seek_support']` **Vando Trembolo:** "Our leadership would discuss advertising. We asked them to address the growers before the new tax comes in. They instructed us to leave that out of the talks."
+> `[if: flag.tobacco_draft_action == 'seek_support']` **Vando Trembolo:** "When Sollis circulated her draft, our leadership agreed to discuss the advertising rules. We asked for the growers to be heard on the proposed levy. They told us to leave that out of the talks."
 
 > **Lara Vento:** "Are you asking me to decide the measure, or to speak to the party?"
 
