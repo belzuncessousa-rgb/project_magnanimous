@@ -17,6 +17,10 @@ follows: term-pec-draft   # merged by meeting (revision, December 2026): the dra
 
 ## opening
 
+> `[if: flag.coalition.watch.term_pec.reach == 'fail' && flag.coalition.watch.tax_reform]` **Livia Harvan:** "The coalition office counted twice this morning. Even giving every bench what it asked for, we came up short on the amendment. Some of those same people are coming back for the tax vote. If we spend every favour today, Caio goes into that meeting empty-handed."
+
+> `[if: flag.coalition.watch.term_pec.reach && flag.coalition.watch.term_pec.reach != 'fail' && (flag.coalition.watch.tax_reform.d1 == 'short' || flag.coalition.watch.tax_reform.d1 == 'fail')]` **Livia Harvan:** "The coalition office sent the tax count over with this one. If you want the higher rates through intact, we'll need something left to bargain with after today."
+
 From the government seats you can see the clerk matching the names on the attendance roll to the members on the floor. Augusta Lessa waits at the end of a bench until he finishes. She has the sponsors' copy folded back at the signature page.
 
 > **Augusta Lessa:** "If our motion comes up, Madam President, I'd like the sponsors to get the count today. Three of them have people waiting at their district offices."

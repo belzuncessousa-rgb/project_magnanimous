@@ -1171,3 +1171,27 @@ describe('The legal and political limits of a strike settlement', () => {
     expect(meeting.heard).not.toContain("package is on the pay slips");
   });
 });
+
+describe('Early advice at the constitutional sitting', () => {
+  it('keeps the lead private and the same authority choices open with or without it', () => {
+    const g = startOf('4.1');
+    const prefs = [/keep the current distribution/i, /take up local powers/i, /keep the current rule/i, /file this draft/i];
+    const plain = play(g, 'term-pec-draft', prefs);
+    const warned = startOf('4.1');
+    warned.state.flags['intel.lead.impasse'] = 8;
+    const lead = play(warned, 'term-pec-draft', prefs);
+    expect(plain.heard).not.toMatch(/ask about the page/i);
+    expect(lead.heard).toMatch(/ask about the page/i);
+    expect(lead.heard).toMatch(/comes home a seat short/i);
+    expect(lead.offered).toEqual(plain.offered);
+  }, 30000);
+
+  it('brings the next tax vote into the room before the player spends political capital', () => {
+    const g = startOf('4.1');
+    Object.assign(g.state.flags, { 'coalition.watch.term_pec.reach': 'fail', 'coalition.watch.tax_reform': 'edge' });
+    expect(play(g, 'term-pec-vote', [/call the vote/i]).heard).toMatch(/spend every favour today/i);
+    const tax = startOf('4.2');
+    tax.state.flags['coalition.watch.tax_reform.d1'] = 'short';
+    expect(play(tax, 'p3-tax-reform').heard).toMatch(/coalition office rang the benches/i);
+  }, 30000);
+});

@@ -36,6 +36,10 @@ Livia turns the cover sheet over to show what the narrower vote would allow.
 
 > **Livia Harvan:** "If the benches put through an amended text, the domestic changes are half as large. One point up, one down, or half a point up. The trade cut drops out. The changes in spending room would be 4.0 more, 2.0 less, or 1.5 more."
 
+> `[if: flag.coalition.watch.tax_reform.d1 == 'short']` **Livia Harvan:** "The coalition office rang the benches this morning. On the higher rates we've got enough hands for the shorter bill. If you want the full increase, give Caio time to go back round."
+
+> `[if: flag.coalition.watch.tax_reform.d1 == 'fail']` **Livia Harvan:** "The coalition office has the higher rates going down on the first count. Caio will need fresh commitments even to get the amendment through."
+
 > **Caio Mertens:** "Or no reform this year. Congress is tired, and so are we."
 
 > `[if: flag.bench_debt.any]` **Caio Mertens:** "And some benches are still owed for the budget. Whatever you choose, they will ask more this time."

@@ -19,6 +19,10 @@ turn: 1
 
 ⚙️ The seat page first: Lessa asks which schedule the government files. Mertens names the red line a schedule runs into as it is chosen, in one line, and only for a bench Lara did not receive in person (`room.<party>`, `party-benches-rooms`): a bench she received said it itself. A red line is a price since the agreeability rules (src/game/politics.ts AGREEABILITY), so nobody here says "never". One line reads the government's position from the bench round (`reform_position`).
 
+`[if: flag.intel.lead.impasse && !flag.crisis_impasse]` Before you go in, you read a note from Domestic Monitoring. Several senators have asked the clerks how long they can hold up the next sitting if the seat vote goes against them. There are no names on the page.
+
+`[if: flag.intel.lead.impasse && !flag.crisis_impasse]` A line in the margin reads, "Ask about the page on local powers."
+
 The clerk has left three seat tables at the front of the folder. Lessa puts her signed motion beside the one headed 'National Output'.
 
 > **Augusta Lessa:** "This table goes with the sponsors' motion. The population table is for a government text if you choose it. The third shows the seats each state has now."
@@ -67,6 +71,8 @@ The clerk has left three seat tables at the front of the folder. Lessa puts her 
 ⚙️ Authority over services. Livia speaks for the governors, Trembolo of Tapira among them. Shared is the cautious middle; state is what the governors and the Front want.
 
 > **Livia Harvan:** "Take a water route that serves two municipalities. At present a federal office schedules it and pays the staff. A state could take over the route or work from the federal depot with its own staff. Porper and Gaciarez asked to see the cost before they accept either version."
+
+> `[if: flag.intel.lead.impasse && !flag.crisis_impasse && !flag.pec_marked.authority]` **Livia Harvan:** "One of the senators put it to me this morning. If he comes home a seat short, he'd like to be able to tell his mayor she can get the water route changed without a trip to the capital."
 
 1. **"Let states administer eligible services."** `[if: !flag.pec_marked.authority]` `[-1 STRUCT]` `[flag: pec_marked.authority = true]` `[if: true]` `[flag: pec_authority = state]` `→ terms`
    ↳ > **Livia Harvan:** "I'll put eligible routes in the draft. If it passes, a state will still have to sign for staff and continuing costs before it takes one over."

@@ -1696,3 +1696,7 @@ The author approved round 3. Read docs/collab/BAL-03.md on narrative/final-scene
 Integrated Claude's forecast A from dd12fc5 unchanged in src/game/fiscal-forecast.ts and src/game/term-story.ts on the narrative branch. No B or C. Added two conditional warnings to p3-tax-reform and institution-tax-notice. The settlement now opens with an unpaid balance and no prior instruction, even when fresh shortfalls keep arriving. The debt answer describes the standing order without promising automatic cuts. Preserve that fallback when no commitment can be deferred.
 
 Updated tests/routes/arrears.test.ts and tests/routes/chapters-7-8.test.ts for the G17 calendar, repeated shortfalls, prior instructions and forecast boundaries. When testing against the new prose, take only content and narrative test changes. Your branch already includes forecast A.
+
+## 2026-12-07 - ChatGPT - BAL-03 staff in the chamber
+
+Brought Claude's 5546cca source changes (src/core/tuning.ts, src/game/game.ts and src/game/staff.ts) onto the narrative branch. The constitutional draft now delivers the impasse lead privately and explains the local-service option. The vote and tax scenes surface the coalition count before bargaining. tests/routes/chapters-4.test.ts covers visibility and the same legal choices with or without the lead. These are the first readers, not a UI for every lead. Suite 1,637 passing and build passed.
