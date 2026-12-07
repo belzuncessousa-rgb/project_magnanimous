@@ -25,34 +25,35 @@ From the government seats you can see the clerk matching the names on the attend
 
 > `[if: flag.side.cp.farms]` **Vando Trembolo:** "The growers keep asking which page the road is on. I've told them it goes through Planning. May I send them there when we're done here?"
 
-> `[if: flag.side.cp.farms]` **Livia Harvan:** "Send them to my office first. I'll give them the name of the person handling it."
+> `[if: flag.side.cp.farms]` **Livia Harvan:** "Send them to my office. The road is a separate undertaking. I can tell them who has it in Planning."
 
 > `[if: flag.ca_clause_dropped && flag.pec_service != 'merit' && flag.pec_ready]` **Civic Alliance senator:** "I've been through our copy twice. The rule for appointments has gone. Could I have the filed copy to take back to our bench?"
 
 > `[if: flag.ca_clause_dropped && flag.pec_service != 'merit' && flag.pec_ready]` **Senate clerk:** "Yes, Senator. The wording on your desk is the wording the chamber will hear."
 
-> `[if: flag.pec_ready]` **Livia Harvan:** "The clerk has the government's text. The Senate votes on that package as a whole."
+> `[if: flag.pec_ready]` **Livia Harvan:** "The clerk has the government's text. The Senate votes once on the whole package. If you want to change a clause, we'll have to go back to the draft before they call the division."
 
-> `[if: !flag.pec_ready]` **Livia Harvan:** "The government has no text on the order paper."
+> `[if: !flag.pec_ready]` **Livia Harvan:** "The government has no text on the order paper. The sponsors' motion can still be heard on its own."
 
-> `[if: flag.pec_ready && flag.bench_debt.any]` **Livia Harvan:** "Some benches are already owed. They will ask more for a second favour, and the Senate allows favours on two benches only for a constitutional text."
+> `[if: flag.pec_ready && flag.bench_debt.any]` **Livia Harvan:** "Some benches are still owed from the budget. They'll ask more if we go to them again. Caio has room to make deals with two benches on this vote."
 
-> `[if: flag.pec_ready && flag.sides_taken]` **Livia Harvan:** "What you promised in the Vice President's office is counted. A bench that was promised something and still stands against the text wants more of its clauses in it. The sheet says which."
+> `[if: flag.pec_ready && flag.sides_taken]` **Livia Harvan:** "I've counted what you promised the benches in the Vice President's office. Where they're still against, I've marked the clauses they say are keeping them there."
 
-> `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "The sponsors kept the change to the Senate seat count. The transfers and presidential clauses stayed with the government papers."
+> `[if: flag.pec_representation == 'independent']` **Augusta Lessa:** "Our motion is the output table I filed. You can leave the transfers and presidential powers in the government's folder."
 
 1. **"Call the vote."** `[show if: flag.pec_ready]` `[vote: term_pec]` `→ result`
 2. **"Hold the package for the next sitting."** `[show if: flag.pec_ready && !flag.pec_deferred]` `[flag: pec_deferred = true]` `→ held`
 3. **"Hear Lessa's motion if the government sets its draft aside."** `[show if: flag.pec_representation == 'independent' || flag.lessa_met || done.p1-lessa-visit]` `[flag: pec_withdrawn = true]` `→ lessa`
 4. **"Let the current rules stand."** `[flag: pec_withdrawn = true]` `[approval_rv -2 @ ibicui]` `→ END`
+   ↳ Livia goes down to the clerk's desk to say the government is leaving the question off today's vote.
 
 ## held
 
 ⚙️ Deferral: the text stays on the clerk's table and returns at the second reading (`term-lessa-return`, 5.2). Lessa is not satisfied but has a date. Short, cool. `pec_deferred` is read by the impasse meter and by the second reading's gate.
 
-> **Livia Harvan:** "The clerk will keep the text on the table. It comes back at the next constitutional sitting, and the benches will have had a season to count."
+> **Livia Harvan:** "The clerk will hold the government's text for the next constitutional sitting. The sponsors' motion stays filed separately."
 
-> **Augusta Lessa:** "A date is not a vote. I will tell the sponsors it is a date."
+> **Augusta Lessa:** "I'll give the sponsors the date. They're going to ask me whether they should bring their own motion again."
 
 → END
 
@@ -68,7 +69,7 @@ From the government seats you can see the clerk matching the names on the attend
 
 → result
 
-## result | The Schedule in Force
+## result | The Senate's Decision
 
 ⚙️ Commencement, folded into the sitting that passed the text (review round 2: pacing fold of chapter 5; mechanics-pec and representation reviews, B52, T7, T19). These are the blocks of the former scene `term-constitution-commencement` (5.1), which told the player a turn or more after the rules had changed. Plays only when the package or Lessa's motion carried; after "Back to the draft" or a failed vote the scene ends. The text takes effect at the start of next turn (src/game/term.ts), so everything is said as "from next month" and reads the draft flags (`pec_*`). Must convey: the seats by state, and, aloud, what the schedule does to each bench, because every later vote is counted in that Senate (M29). Then one governor on the telephone by branch, and the one decision (`transfer_safeguard`, read by the per-chapter drift) or, when equal seats were confirmed, whether Lessa gets a reply (`lessa_unanswered`, read at the Ibicuí campaign stop). The same blocks close the second reading (`term-lessa-return`, 5.2): keep the two in step.
 
@@ -88,17 +89,17 @@ The Senate clerk brings the seat schedule up from its flat drawer before the cha
 
 > `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Senate clerk:** "Ibicuí thirty-five. Mognagna twenty-five. Tekoku eighteen. Tapira eleven. Ibira eleven."
 
-> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Livia Harvan:** "By bench, from next month: the Movement gains three seats and the Capital Party loses three. Faith and Family loses one, and the independents gain one. Every vote after tonight is counted in that Senate."
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Livia Harvan:** "By bench, from next month, the Movement gains three seats and the Capital Party loses three. Faith and Family loses one, and the independents gain one. I'll have our floor leader use that count from the first."
 
 > `[if: flag.vote.term_lessa == 'passed' || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Senate clerk:** "Ibicuí forty-eight. Tapira twenty. Tekoku nineteen. Mognagna nine. Ibira four."
 
-> `[if: flag.vote.term_lessa == 'passed' || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Livia Harvan:** "By bench, from next month: the Alliance gains three seats, the Capital Party two, Odel's party one, the independents one. The Movement loses three, Faith and Family two, the Vanguard two. Every vote after tonight is counted in that Senate."
+> `[if: flag.vote.term_lessa == 'passed' || (flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Livia Harvan:** "By bench, from next month, the Alliance gains three seats, the Capital Party two, Odel's party one and the independents one. The Movement loses three, Faith and Family two, and the Vanguard two. I'll send our floor leader the schedule tonight."
 
 > `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'equal']` **Senate clerk:** "The schedule is the one you know. Twenty seats for each state, confirmed by the vote."
 
-> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'independent']` **Livia Harvan:** "The package is in force without a seat clause. The sponsors will say the question was never answered."
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'independent']` **Livia Harvan:** "The package leaves the seats as they are. Lessa still has her sponsors' motion."
 
-> `[if: flag.vote.term_pec == 'passed' && flag.pec_authority == 'state']` **Livia Harvan:** "The authority clause comes with it. The first route is signed over to a state office next month."
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_authority == 'state']` **Livia Harvan:** "Next month the states can start taking over eligible services. The first water route still needs a state office to sign for the staff and costs."
 
 `[if: flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` `→ population`
 
@@ -132,13 +133,13 @@ The Senate clerk brings the seat schedule up from its flat drawer before the cha
 
 ⚙️ The one decision: write transfer safeguards into the regulations (costs influence; the losing states keep their federal money) or apply the schedule as written (their Conditions of Living slip a little every chapter unless equalization is in the constitution). The governors hear the answer again at the campaign stops of 8.1 and 8.2.
 
-> `[if: flag.pec_finance == 'equalization' && flag.vote.term_pec == 'passed']` **Livia Harvan:** "The equalization clause already protects the payments. A safeguard in the regulations would say it twice."
+> `[if: flag.pec_finance == 'equalization' && flag.vote.term_pec == 'passed']` **Livia Harvan:** "The equalization clause protects the payments once it takes effect. We can also spell that out in the regulations Treasury sends the governors."
 
 1. **"Write transfer safeguards into the regulations."** `[cost: 1 IPI]` `[flag: transfer_safeguard = true]` `→ END`
    ↳ > **Livia Harvan:** "I'll have Treasury draft it. The states that gained seats will ask why the old shares are frozen."
 2. **"Apply the schedule as written."** `[flag: transfer_safeguard = false]` `→ END`
    ↳ > `[if: flag.pec_finance == 'equalization' && flag.vote.term_pec == 'passed']` **Livia Harvan:** "I'll send the governor the equalization clause. Treasury can cite it directly when it issues the payments."
-   ↳ > `[if: flag.pec_finance != 'equalization' || flag.vote.term_pec != 'passed']` **Livia Harvan:** "Then the money follows the seats. It will take a year to show."
+   ↳ > `[if: flag.pec_finance != 'equalization' || flag.vote.term_pec != 'passed']` **Livia Harvan:** "I'll tell the governor to plan on the new seat schedule affecting future transfers. The next figures will show how much they can expect."
 
 ## confirmed
 

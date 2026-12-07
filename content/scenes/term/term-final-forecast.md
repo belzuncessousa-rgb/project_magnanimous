@@ -18,7 +18,13 @@ turn: 1
 
 ⚙️ What comes due (Claude, skeleton; chapter 6). Two lines so the forecast names the chapter's bills before they arrive, each only when true: the benches' list (`bench_debt.any`, collected at 6.2 in `party-coalition-calendar`, before the final case) and the payment date (`fiscal-payment-date`, this turn). Tone: Fontes dislikes surprises and is removing two.
 
-> `[if: flag.bench_debt.any]` **Alexander Fontes:** "Two things are not in these columns yet. The benches that voted the ceiling will read you their list before the final case. Keep something aside for it."
+`[if: flag.defense_report_action == 'equipment']` Davi Rios has clipped a copy of the corrected delivery register to the Defense return. The workshop bills are in a separate pile, each with a blank line for the date the work is accepted.
+
+`[if: flag.defense_report_action == 'institute']` Rios has attached the Institute's reply. The proposed host has signed its page. Beside each teaching post there are two columns, one for the name proposed and one for a signed acceptance.
+
+`[if: flag.defense_report_action == 'current']` A single slip in Davi Rios's handwriting lists the dates the depots have corrected since you saw the register. The original orders are still in force.
+
+> `[if: flag.bench_debt.any]` **Alexander Fontes:** "The benches that voted for the ceiling have a list of promises to show you before the final allocation. I haven't priced them in. Keep something aside."
 
 > `[if: done.term-debt && !flag.debt_default]` **Alexander Fontes:** "And the payment notice is on my desk. I'll bring it this week."
 

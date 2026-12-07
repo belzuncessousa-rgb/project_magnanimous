@@ -3,10 +3,10 @@ id: c2t2-ledger-reform-sub
 paper: ledger
 chapter: 2
 turn: 2
-when: "flag.reform_stance == 4"
+when: "flag.reform_stance_public && flag.reform_stance == 4"
 priority: 1
 ---
 
-# A Substitute for the Lessa Motion
+# Vento Asks About State Powers
 
-Instead of changing the Senate, the government will propose giving more powers and a fixed share of revenue to the states. Senator Lessa called it 'a way of paying the states not to ask for fairness'. The governors welcomed it.
+President Vento suggested discussing the powers of the states before redrawing the Senate. Senator Lessa has yet to receive a government proposal.

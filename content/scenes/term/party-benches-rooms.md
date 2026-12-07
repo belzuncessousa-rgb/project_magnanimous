@@ -23,11 +23,11 @@ turn: 1
 
 Lessa and the two Capital Party senators have left. Mertens stays in his chair and Livia closes the door.
 
-> **Caio Mertens:** "One more thing before you draft. The benches would rather say it themselves than have it carried by Livia or by me. Each has sent its leader and the senator who leads it on the floor. They are along the corridor."
+> **Caio Mertens:** "The benches are waiting outside. We can hear from the people who'll have to take the draft back to their senators. I'll bring them in as you ask for them."
 
-> **Caio Mertens:** "A bench that says it will not sign a clause usually has a price for signing it anyway. It tells that price to a president. Each of them will also ask for something that is not in the text."
+> **Caio Mertens:** "Ask them which objections they could live with and what they'd need in return. Some will want a clause changed. Some have brought requests for the next budget or the next cabinet."
 
-> **Livia Harvan:** "You can say yes to two or three of those requests. They overlap, and the benches talk to each other."
+> **Livia Harvan:** "I can keep three undertakings on the list. Some of them are asking for the same money or a different order on the same works list. I'll tell you what we've already given away."
 
 > `[if: flag.bench_debt.any]` **Livia Harvan:** "Some of them are already owed from the budget. Those will ask for more."
 
@@ -53,7 +53,7 @@ Lessa and the two Capital Party senators have left. Mertens stays in his chair a
 
 ⚙️ Odel Harvan (party leader) and Mantel Harvan (bench leader, first speaking part). Red lines: any change to the Senate seats, any change to the presidential count. Swallowed with senators' immunity in the text and one promise outside it. Side-demands: a ministry in the next cabinet (the existing "ministry, later", collected at 6.2) or the district works list in the party's order. Dry, exact; Odel writes dates down.
 
-Odel Harvan leads the Order and Progress Party, the Vice President's party and the second bench of your government. He is an old man and carries a desk diary. Mantel Harvan leads the party's twenty senators on the floor. He sits a little behind Odel and has a list of names.
+Odel Harvan leads the Order and Progress Party, the Vice President's party and your coalition partner. He has brought his desk diary. Mantel Harvan, who leads the party's twenty senators on the floor, moves his chair close enough to set their list between them.
 
 > `[if: flag.lessa_odel_message == 'full']` **Odel Harvan:** "Livia rang me after Lessa came to you. I appreciated hearing what you said before somebody asked me to vote on it."
 
@@ -65,27 +65,29 @@ Odel Harvan leads the Order and Progress Party, the Vice President's party and t
 
 > **Odel Harvan:** "Very little. My party likes the constitution it has. If you are writing a new one, protect sitting senators from investigations the Senate has not authorized. And leave the offices alone. No examinations for posts a government is entitled to fill."
 
-> **Odel Harvan:** "What I cannot take home is a change to the Senate seats, or to the way the President is counted. We have a fifth of the vote in every state. Any new arithmetic costs us somewhere."
+> **Odel Harvan:** "I'd have a hard time taking back a new Senate schedule or a new presidential count. Under the current Senate rule every state sends twenty. I have senators in the smaller states who want to keep it that way."
 
 > **Caio Mertens:** "And if the President needs one of those changes?"
 
 > **Odel Harvan:** "Then I would need two things to explain it. The protection for senators in the text. And something for the party outside the text, with a date."
 
-> **Mantel Harvan:** "Even then I can bring fifteen of the twenty. The other five sit for districts where the present schedule is the reason they were elected. If the veto on separable lines or the selection rule is in the same text, one promise will not bring them."
+Mantel runs his finger down the names before Odel closes the diary.
+
+> **Mantel Harvan:** "I'd count fifteen of the twenty if we got that. The other five already know what their districts stand to lose. Add the line-item veto or the selection rule and some of the fifteen will ask what else we got."
 
 > `[if: flag.reform_position == 1]` **Mantel Harvan:** "An hour ago the government supported the motion by output. My senators heard it before I did. They will want more than my word."
 
-> `[if: flag.bench_debt.opp]` **Odel Harvan:** "You already owe my party for the budget. It is in the diary. A second promise to a creditor is worth less than a first. For a seat change I would want both of my requests, or more of the text."
+> `[if: flag.bench_debt.opp]` **Odel Harvan:** "You already owe my party for the budget. I have that date here. If you ask us to change the seats as well, I'll have to show the bench what we've secured this time."
 
 > `[if: flag.nominee.opp_port == 'accepted']` **Odel Harvan:** "You took my name for the port in your first year. I mention it because it means my names are good."
 
 > `[if: flag.nominee.opp_port == 'refused']` **Odel Harvan:** "In your first year you asked for my name for the port and gave the post to someone else. I will write today's answer down more carefully."
 
-> **Odel Harvan:** "Outside the text I have two requests. A ministry for the party in your next cabinet. Or the district works list read in our order, our districts first."
+> **Odel Harvan:** "There are two things you could do for us outside the text. I'd like a ministry for the party in your next cabinet. I'd also like our districts at the top of Planning's works list. We have councils waiting to hear when they can send in their estimates."
 
-> `[if: flag.side.ca.audit]` **Mantel Harvan:** "We hear the Alliance was promised examinations for the audit posts. A ministry promised to us in the same week would be sat like an examination. We will ask for the works list only."
+> `[if: flag.side.ca.audit]` **Mantel Harvan:** "We hear the Alliance was promised examinations for the audit posts. I can hardly ask you to make a party appointment in the same round of talks."
 
-> `[if: flag.side.pm.districts]` **Mantel Harvan:** "Your own bench already has the works list. That leaves the ministry."
+> `[if: flag.side.pm.districts]` **Mantel Harvan:** "Your own bench already has first place on the works list. The order we brought would put different councils at the top."
 
 > `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
 
@@ -107,11 +109,11 @@ Odel Harvan leads the Order and Progress Party, the Vice President's party and t
 
 `[if: !flag.seen.p2-reform-push.round.3]` Lucas Belzens leads the Capital Party and sits for Ibicuí. Vando Trembolo leads its bench and sits for Tapira. They come in together and sit apart.
 
-> **Caio Mertens:** "Senators. Briefly: the text, the line, and the price of the line."
+> **Caio Mertens:** "Senators, I want to know what you can take from here to the rest of your bench."
 
-> **Vando Trembolo:** "The text. The states keep more of what they raise. The states run their own services. And a veto that can return one line of a bill and sign the rest."
+> **Vando Trembolo:** "Put retention and state control of services in the draft. We'd also take a veto that lets you send back a line without holding up the rest of the bill."
 
-> **Lucas Belzens:** "The line is mine. One vote for each state when the country elects a president. Ibicuí is more than a third of the voters. I do not sign that."
+> **Lucas Belzens:** "Before we count, there's an idea going round about giving each state one vote for president. I'd have to tell Ibicuí why more than a third of the voters would get a fifth of the count."
 
 > **Caio Mertens:** "Nobody has filed it."
 
@@ -119,9 +121,9 @@ Odel Harvan leads the Order and Progress Party, the Vice President's party and t
 
 > **Caio Mertens:** "And if it were filed beside what Senator Trembolo listed?"
 
-> **Lucas Belzens:** "With retention and at least one more of ours in the text, and with something Tapira can see, I would let the bench vote it. I would say at home that I lost one clause and won the others. Most of the bench would follow. Some of Ibicuí's senators would not."
+> **Lucas Belzens:** "If we had retention and one of those other provisions, I could ask the bench to hear it. We'd also want something concrete for Tapira. Some of our Ibicuí senators would still vote against."
 
-> **Vando Trembolo:** "The something is a road. The federal line to the farm districts has been on Planning's map for eleven years."
+> **Vando Trembolo:** "A road. The connection to the farm districts has been on Planning's map for eleven years. The dairy trucks go the long way round whenever the lower road floods. The mayors would like to have a date to tell them."
 
 > `[if: flag.rival.lucas.charge == 'none']` **Vando Trembolo:** "You said retention goes in the government's text. Then the larger part is already on the table."
 
@@ -129,7 +131,7 @@ Odel Harvan leads the Order and Progress Party, the Vice President's party and t
 
 > `[if: flag.bench_debt.cp]` **Vando Trembolo:** "My bench is still owed for the budget. A road from a government that owes us buys less than a road from one that does not."
 
-> `[if: flag.side.nf.road]` **Vando Trembolo:** "I am told the road money went to Tekoku's border this morning. Planning builds one federal road at a time. I have nothing else to ask for that you could give."
+> `[if: flag.side.nf.road]` **Vando Trembolo:** "I am told the road money went to Tekoku this morning. If Planning has only one place in the programme, I'll tell the mayors we've got to wait for the next one."
 
 > `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
 
@@ -155,15 +157,15 @@ Odel Harvan leads the Order and Progress Party, the Vice President's party and t
 
 > **Henrick Daur:** "Three things. Tekoku keeps more of what it raises. The states run their own services. And the President's temporary orders stay as they are."
 
-> **Henrick Daur:** "The line you know. No schedule that puts Tekoku behind Mognagna. By population that is eighteen seats against twenty-five."
+> **Henrick Daur:** "By population Tekoku would have eighteen seats and Mognagna twenty-five. I'd have to explain that at every stop from here to the border."
 
-> `[if: flag.nf_channel != 'refused']` **Edvar Solano:** "I would have to say in Tekoku that I voted for it. I can say many things in Tekoku. That one I would need to be given."
+> `[if: flag.nf_channel != 'refused']` **Edvar Solano:** "The first question I'd get is what Tekoku can do with fewer senators than it can do today. I'd need an answer before I put my name to it."
 
 > **Caio Mertens:** "What would you need?"
 
-> **Henrick Daur:** "Retention and the services in the text, and nothing against us beside them. And two things outside it. The bench does not trust this government, and one of them would not be enough."
+> **Henrick Daur:** "I'd need retention and the state services in the text. Then I'd have to show my senators what the government has agreed to do outside it."
 
-> **Henrick Daur:** "The border road. And say in public, before the vote, that no state of the Republic is ranked behind another. That costs you a morning, and it will be heard in Mognagna as well. With both I can bring nine of the twelve."
+> **Henrick Daur:** "Put the border road on Planning's list. Before the vote, say in public that no state of the Republic ranks behind another. Mognagna will hear that too. If I can show my bench both things and the clauses we asked for, I can try for nine of the twelve."
 
 > `[if: flag.nf_channel == 'open']` **Edvar Solano:** "You said we want the same thing on sovereignty. I have repeated it. This would be the first time it cost you anything."
 
@@ -183,9 +185,10 @@ Odel Harvan leads the Order and Progress Party, the Vice President's party and t
 
 1. **"That is all I can say today."** `→ corridor`
 2. **"The border road goes into Planning's programme."** `[show if: flag.sides_taken < 3 && !flag.side.cp.farms]` `[once]` `[cost: 3 FC]` `[if: flag.bench_debt.nf]` `[nf opinion_rv +3]` `[if: !flag.bench_debt.nf && flag.side.nf.statement]` `[nf opinion_rv +4]` `[if: !flag.bench_debt.nf && !flag.side.nf.statement]` `[nf opinion_rv +6]` `[if: true]` `[flag: side.nf.road = true]` `[flag: sides_taken += 1]` `→ room-nf-ask`
-   ↳ > **Henrick Daur:** "I will tell the North it has a date. Send me the date."
+   ↳ > **Henrick Daur:** "I'll tell the border districts the road is in the programme. Send their offices a date when Planning has one."
 3. **"I'll say it in public before the vote."** `[show if: flag.sides_taken < 3]` `[once]` `[cost: 1 PT]` `[if: flag.bench_debt.nf]` `[nf opinion_rv +3]` `[if: !flag.bench_debt.nf && flag.side.nf.road]` `[nf opinion_rv +4]` `[if: !flag.bench_debt.nf && !flag.side.nf.road]` `[nf opinion_rv +6]` `[if: true]` `[flag: side.nf.statement = true]` `[flag: sides_taken += 1]` `[approval +1 @ tekoku]` `[approval -1 @ mognagna]` `→ room-nf-ask`
-   ↳ > **Henrick Daur:** "The Clarion will print it. I will see that it prints all of it."
+   ↳ Before the vote, the palace issues the statement. No state of the Republic ranks behind another.
+   ↳ > **Henrick Daur:** "I'll send the Clarion the whole statement."
 
 ## room-fff | Faith and Family
 
@@ -193,17 +196,17 @@ Odel Harvan leads the Order and Progress Party, the Vice President's party and t
 
 Pastor Suren Baal leads the Faith and Family Front. Pastor Kerner Muul leads its nine senators. Baal shakes your hand and Mertens's before he sits.
 
-> **Caio Mertens:** "Pastor Baal, Pastor Muul. The text, and then whatever else you came for."
+> **Caio Mertens:** "Pastor Baal, Pastor Muul. Which part of the constitution brought you here?"
 
-> **Suren Baal:** "We want the states to run their own services. A school or a clinic answers better to a governor than to a ministry. That is all we ask of the text."
+> **Suren Baal:** "We'd put services in the hands of the states. When a clinic shuts for the afternoon, our people can reach the governor's office. They can spend a week asking the ministry who has the schedule."
 
-> **Kerner Muul:** "There is no clause we refuse outright. A Senate by output would take seats from Mognagna and Tapira, where our people are, and we would vote against it. We dislike it. We could still be talked to about it."
+> **Kerner Muul:** "We have congregations in both Mognagna and Tapira. A Senate by output takes seats from Mognagna. A Senate by population takes them from Tapira. With either schedule, my bench will ask what the rest of the text gives those states."
 
 > `[if: opinion.fff <= -3]` **Suren Baal:** "Your government has not been kind to us so far. We came anyway, because we were asked."
 
 > **Caio Mertens:** "And outside the text?"
 
-> **Kerner Muul:** "The family centres. One line in Social Programmes, so that they stop living on collections."
+> **Kerner Muul:** "A line in Social Programmes for the family centres. One of our centres tells the women who cook that there will be work next week, then waits for Sunday's collection to see what it can pay them."
 
 > `[if: flag.bench_debt.fff]` **Kerner Muul:** "You already owe us for the budget. We have not forgotten it, and we are not adding interest today."
 
@@ -268,7 +271,7 @@ Curite looks up from the notebook. Telves gives her the copy Mertens has been re
 
 Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold no ministry. Professor Amber Babau teaches at the university and writes the party's programme. Keln sits; Babau stays standing until Mertens points at a chair.
 
-> **Caio Mertens:** "Senator Keln. Professor. The text first."
+> **Caio Mertens:** "Senator Keln. Professor. Which clauses would give you something to take back to your party?"
 
 > **Ziara Keln:** "The equalization payments protected, and the palace's temporary orders put under the Senate. We voted for you and got no ministry, so we read your texts closely."
 
@@ -276,11 +279,11 @@ Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold
 
 > **Caio Mertens:** "And if the rest of the text were yours?"
 
-> **Ziara Keln:** "Equalization in the text and the temporary orders ended. And one thing our people can live in or sit on. Then four of the six would vote it, and I would let them."
+> **Ziara Keln:** "I would need equalization in the text and an end to temporary orders. With something to show outside the text, I might get four of our six to vote for it."
 
-> **Ziara Keln:** "A housing line in Social Programmes. Or a seat for the Vanguard on the wage council. Professor Babau would take it."
+> **Ziara Keln:** "We'd like a housing line in Social Programmes. People bring us waiting lists with no dates on them. We would also take a seat on the wage council. Professor Babau would serve."
 
-> `[if: flag.great_project == 6]` **Ziara Keln:** "You chose the housing and sanitation works as your great project. A housing line would be the same policy with our name beside it."
+> `[if: flag.great_project == 6]` **Ziara Keln:** "You chose the housing and sanitation works. This would be a separate line in Social Programmes for people waiting for housing. They ask us about that at every meeting."
 
 > `[if: flag.reform_position == 1]` **Amber Babau:** "This morning the government supported the motion by output. We are here to be told that was a mistake, or to be offered something. We would prefer the first."
 
@@ -296,7 +299,7 @@ Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold
 
 1. **"That is all I can say today."** `→ corridor`
 2. **"The housing line goes into Social Programmes."** `[show if: flag.sides_taken < 3 && !flag.side.fff.centres]` `[once]` `[cost: 2 FC]` `[if: flag.bench_debt.cv]` `[cv opinion_rv +3]` `[if: !flag.bench_debt.cv && flag.side.cv.council]` `[cv opinion_rv +4]` `[if: !flag.bench_debt.cv && !flag.side.cv.council]` `[cv opinion_rv +6]` `[if: true]` `[flag: side.cv.housing = true]` `[flag: sides_taken += 1]` `→ room-cv-ask`
-   ↳ > **Ziara Keln:** "I will tell the conference it has a line and not yet a house."
+   ↳ > **Ziara Keln:** "I'll tell the conference which budget to look at. We'll ask Social Programmes how it intends to take applications."
 3. **"Professor Babau sits on the wage council."** `[show if: flag.sides_taken < 3]` `[once]` `[cost: 1 IPI]` `[if: flag.bench_debt.cv]` `[cv opinion_rv +3]` `[if: !flag.bench_debt.cv && flag.side.cv.housing]` `[cv opinion_rv +4]` `[if: !flag.bench_debt.cv && !flag.side.cv.housing]` `[cv opinion_rv +6]` `[if: true]` `[flag: side.cv.council = true]` `[flag: sides_taken += 1]` `[business opinion -1]` `→ room-cv-ask`
    ↳ > **Amber Babau:** "I will read the minutes of the last ten years before the first meeting."
 
@@ -306,19 +309,19 @@ Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold
 
 Pelan Avros leads the Popular Movement's twenty-four senators. He comes in without a paper.
 
-> **Caio Mertens:** "Pelan. You should be the easy room."
+> **Caio Mertens:** "Pelan. How many of your people can we ask to support a change?"
 
-> **Pelan Avros:** "There is no clause we refuse, Madam President. You lead the party. But our senators from Mognagna and Ibira lose their seats under a schedule by output, and they will vote against it whatever I tell them. By population most of them gain."
+> **Pelan Avros:** "It's your party, Madam President. I'll take them the text you file. If you go by output, both Mognagna and Ibira lose seats, and I'll have trouble in both delegations. By population Mognagna gains seats. I'll still have to sit down with Ibira."
 
 > **Pelan Avros:** "In the text we want the equalization payments protected. We do not want the states keeping their receipts."
 
 > `[if: flag.avros_outcome == 2]` **Pelan Avros:** "The government took no position when the Senate voted on my immunity. I am still here. I notice who asks me into rooms."
 
-> **Pelan Avros:** "Outside the text, the district works list. Our districts first. The bench has voted every budget and nobody has asked it what it wanted."
+> **Pelan Avros:** "I want our districts first on the works list. They keep sending me the same estimates because they don't know what happened to the first copies. I'd like to go back with the order they're going in."
 
 > `[if: flag.bench_debt.pm]` **Pelan Avros:** "And we are owed from the budget. A bench of the President's own party should not have to say so."
 
-> `[if: flag.side.opp.works]` **Pelan Avros:** "Odel has the works list. Then your own bench came for nothing. I will tell them it was arithmetic."
+> `[if: flag.side.opp.works]` **Pelan Avros:** "Odel has the works list. Then our councils go after his. I'll take that order back to the bench."
 
 > `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
 
@@ -334,7 +337,7 @@ Pelan Avros leads the Popular Movement's twenty-four senators. He comes in witho
 
 ⚙️ Mertens closes. One sentence on what the promises are (a list that comes due at 6.2). Then a short summary for each bench Lara neither received here nor asked about in the bench round (`seen.p2-reform-push.round.<n>`: 1 Mertens on the OPP and the Front, 2 Livia on Faith and Family and the Vanguard, 3 the Capital Party in person, 4 Lessa on the Alliance), so nothing is told twice.
 
-> `[if: flag.sides_taken]` **Caio Mertens:** "I have what you promised on one sheet. Each of them comes back with it before the last allocation. Kept, it is remembered. Broken, that bench will think worse of this office than it did before you promised."
+> `[if: flag.sides_taken]` **Caio Mertens:** "I've written down what you offered. Before the last allocation they'll come back to ask which undertakings are ready and which are still waiting on a date."
 
 > `[if: !flag.room.opp && !flag.seen.p2-reform-push.round.1]` **Caio Mertens:** "Odel, in one line: no change to the seats or to the presidential count, unless senators are protected in the text and the party gets something outside it."
 
@@ -346,7 +349,7 @@ Pelan Avros leads the Popular Movement's twenty-four senators. He comes in witho
 
 > `[if: !flag.room.cv && !flag.seen.p2-reform-push.round.2]` **Caio Mertens:** "The Vanguard: equalization. No Senate by output unless equalization is in and they get something of their own."
 
-> `[if: !flag.room.fff && !flag.seen.p2-reform-push.round.2]` **Caio Mertens:** "Faith and Family: the states running their services. They have no line they will not cross."
+> `[if: !flag.room.fff && !flag.seen.p2-reform-push.round.2]` **Caio Mertens:** "Faith and Family: the states running their services. They'll weigh the other provisions against what the seat schedule does to Mognagna and Tapira."
 
 > **Caio Mertens:** "The clerk is waiting for a draft."
 

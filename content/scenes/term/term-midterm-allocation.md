@@ -36,7 +36,13 @@ Livia sees the visitor out and leaves both sheets beside the green case. Fontes 
 
 ## opening
 
-> **Alexander Fontes:** "The balance has grown since the first allocation. You can add to a department now if every remaining turn can pay for it. The second project award comes in the autumn and will need its share."
+`[if: flag.tax_notice_action == 1]` The first sheet in the green case is the notice from the revenue office. Three districts have stamped their copies. The filing dates match, right down to the last afternoon for corrections.
+
+`[if: flag.tax_notice_action == 2]` Fontes has included the estimate for extra help at the filing counters. The clerk has priced two late afternoons a week at the busiest offices. The space for an approval is empty.
+
+> `[if: flag.tax_notice_action == 3]` **Alexander Fontes:** "You asked for the first receipts under the new law. The left column is what the same offices collected last year. The right is what cleared this time. I've kept the unpaid assessments out of both."
+
+> **Alexander Fontes:** "Before we increase a department's allocation, we need to be able to pay it for the rest of the term. If you want another major project this year, we'll also need cash for the award."
 
 ⚙️ R5 skeleton line (Claude, for the writer). Must convey: the Senate ceiling of the first budget still applies at this review, with 5.0 a turn more than it allowed then; what was borrowed and what the tax law changed are counted in it. Tone: Fontes, exact, no drama.
 

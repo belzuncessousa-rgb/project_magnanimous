@@ -12,19 +12,27 @@ turn: 2
 scheduled: true
 ---
 
-⚙️ Chapter 3 opens with the Treasury's tax reform discussion (GDD Treasury standing theme: start of chapter 3, through Congress). Fontes explains, Mertens counts. `tax_direction` 1 progressive / 2 lower and simpler / 3 modest / 0 none. If a direction is chosen, `[vote: tax_reform]`; the tax change only applies if it passes (watered = half). Rates (author's direction D4; budget dossier R9, economy-market T2): progressive +2 points, lower and simpler -2 points and -1 on trade, loopholes +1 point. The lower-and-simpler reform also starts an investment response that builds turn by turn (src/game/growth.ts `reform`), so its revenue falls first and recovers with the larger economy; the progressive reform raises revenue at once and costs business confidence and some growth.
+⚙️ September of Year 2. Fontes explains the tax proposals, Mertens counts the benches and Livia tracks the schedule. `tax_direction` 1 progressive / 2 lower and simpler / 3 modest / 0 none. The tax change applies through the result after the vote. Rates (author's direction D4; budget dossier R9, economy-market T2): progressive +2 points, lower and simpler -2 points domestically and -1 on trade, loopholes +1 point. Amended bills apply half the domestic amount; the amended tax cut leaves trade rates as they were. The mid-term spending changes are +8.0 / -4.0 / +3.0, halved on amendment.
 
 ⚙️ Chapter question: which rules will you change, and for whom? The tax law is the one rule of the chapter that every household and every firm meets. Fontes guards the Treasury and wants revenue he can count; Mertens counts benches and is tired; Livia keeps the calendar. Required: it is the turn's one fixed decision. Earlier decisions answered for: the budget votes she bought (`bench_debt.any`: Mertens says the benches that are owed will ask more), the Fund's conditions (`fund_conditions`: Fontes says which direction the Fund will read as compliance). Who answers later: the revenue clerk and Fontes after the reform (`institution-tax-notice`, 4.3: the gap, or the order book with Lucia Brandt), the mid-term green case (5.1), Lucas at the forum when she refused retention and raised taxes, the states at the ballot through their own output. Compass: higher taxes on high incomes and estates +2 ECON, +1 WELF; lower and simpler -2 ECON, -1 WELF; the loopholes and no reform move nothing.
 
 ## opening
 
-It is September. The first year's accounts are almost closed. Fontes asks for a meeting at the Treasury with Mertens and Livia.
+It is September of your second year. Fontes has asked you to come to the Treasury. Livia sets out three drafts and keeps the Senate calendar in front of her. Mertens takes the chair next to Fontes and looks through the first page of the whip count.
 
-> **Alexander Fontes:** "Madam President, I said in January that we'd discuss taxes this autumn. Here is the situation. Revenue this year is slightly below the forecast. The economy grew a little, not much. Interest on the debt is still about a ninth of what we collect."
+> **Livia Harvan:** "We have time to bring one draft to the Senate. I'd like to go through what it changes before Caio speaks to the benches."
 
-> **Alexander Fontes:** "A tax reform has to go through Congress. Caio will tell you how hard that is. There are three directions it could take."
+> **Alexander Fontes:** "I have the rate changes on the left and the room each bill would give us in the mid-term budget on the right. That's the spending limit. The cash available to pay the bills depends on what we collect and what we already owe."
 
-> **Alexander Fontes:** "One: raise taxes on high incomes, large estates and inheritances. More revenue, and the burden falls on those who can pay. The Capital Party and business will fight it. Two: lower and simplify taxes, especially for companies. Less revenue at first, more investment later, if it works. Your own party will dislike it. Three: a modest change: close the loopholes everyone knows about, small adjustments. Less revenue gained, less resistance."
+> **Alexander Fontes:** "The higher-income proposal raises taxes on high incomes, large estates and inheritances. Treasury puts the effective domestic increase at two percentage points. The bill would add 8.0 per period to the mid-term spending ceiling."
+
+> **Alexander Fontes:** "The simpler code cuts the domestic rate by two points and the trade rate by one. It would take 4.0 per period off the ceiling. The estimate assumes lower receipts at the outset."
+
+> **Alexander Fontes:** "Closing the loopholes puts one point on the effective domestic rate. That adds 3.0 per period to the ceiling."
+
+Livia turns the cover sheet over to show what the narrower vote would allow.
+
+> **Livia Harvan:** "If the benches put through an amended text, the domestic changes are half as large. One point up, one down, or half a point up. The trade cut drops out. The changes in spending room would be 4.0 more, 2.0 less, or 1.5 more."
 
 > **Caio Mertens:** "Or no reform this year. Congress is tired, and so are we."
 
@@ -37,12 +45,13 @@ It is September. The first year's accounts are almost closed. Fontes asks for a 
 ## questions
 
 1. **"How much would each one bring in?"** `[once]` `→ questions`
-   ↳ > **Alexander Fontes:** "The first, a lot, once collection works, which takes a year. The second loses money for two or three years. The third brings in a little, quickly."
+   ↳ Fontes opens the forecast to the page with the filing periods.
+   ↳ > **Alexander Fontes:** "The higher rates raise the most on this estimate. The loophole bill collects some of what current returns leave out. With the cut, the first loss is easier to estimate than the later investment. I'll compare the forecasts with actual receipts once we have a law to collect under."
 2. **"Who votes for what, Caio?"** `[once]` `→ questions`
-   ↳ > **Caio Mertens:** "The first: your party and the Communist Vanguard, and nobody else willingly. The second: the Capital Party and the Faith and Family Front; your party against. The third could get a majority with some work. The OPP votes for whatever is paid for."
+   ↳ > **Caio Mertens:** "The Movement and the Vanguard give me a start on higher taxes. The Capital Party and the Faith and Family Front are more likely to take the cut. On the loopholes I could talk to the Civic Alliance. My bench will ask what else is in the agreement."
    ↳ `[if: compass.ECON <= -3]` > **Caio Mertens:** "I should add: some in the Capital Party now call you 'the best president we never voted for'. Your own bench has heard it. They don't find it funny."
 3. **"What does the Fund think?"** `[once]` `→ questions`
-   ↳ > **Alexander Fontes:** "The Fund likes the second direction and the third. It would accept the first if the money goes to the debt."
+   ↳ > **Alexander Fontes:** "They've asked for a simpler code and a clear debt schedule. If we raise rates, they'll want to see what we intend to do with the receipts. I'll give them the text after the Senate settles it."
 4. **"Here's what we'll propose."** `→ decide`
 
 ## decide
@@ -54,7 +63,9 @@ It is September. The first year's accounts are almost closed. Fontes asks for a 
 
 ## vote
 
-> **Caio Mertens:** "Then I'll take it to Congress. Let's see the count."
+Mertens takes the chosen draft and leaves Fontes the other two.
+
+> **Caio Mertens:** "I'll put this text to the benches. We'll know when the votes come back whether we have it whole or with amendments."
 
 1. **Go through the count** `[vote: tax_reform]` `→ result`
 
@@ -63,27 +74,29 @@ It is September. The first year's accounts are almost closed. Fontes asks for a 
 1. **The reform passes** `[show if: flag.vote.tax_reform == 'passed']` `→ applied`
 2. **It passes with amendments** `[show if: flag.vote.tax_reform == 'watered']` `→ applied-half`
 3. **It fails** `[show if: flag.vote.tax_reform != 'passed' && flag.vote.tax_reform != 'watered']` `[fontes loyalty -1]` `[flag: tax_failed = true]` `→ close`
-   ↳ > **Caio Mertens:** "It failed. We can try again next year with a different version."
+   ↳ > **Caio Mertens:** "It failed. The clerk will file the count. Treasury can keep using the current rates."
 
 ## applied
 
 1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +2%]` `[approval_rv -2 @ tekoku, ibicui]` `[approval_rv +2 @ mognagna, ibira]` `[flag: tax_reformed = 1]` `→ close`
-   ↳ > **Alexander Fontes:** "It will take a year to collect properly. After that, we'll have room we haven't had since the loan."
+   ↳ > **Alexander Fontes:** "The two-point domestic increase goes into the filing schedule. I'll put the extra 8.0 of spending room into the mid-term case. We'll check receipts as the returns come in."
 2. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 2]` `[tax domestic -2%]` `[tax trade -1%]` `[federation relation +1]` `[flag: tax_reformed = 2]` `→ close`
-   ↳ > **Alexander Fontes:** "Revenue will fall before it rises. I'll need you to hold the budget steady."
+   ↳ > **Alexander Fontes:** "The full domestic and trade cuts go into the schedule. The ceiling comes down by 4.0. I'll bring you the payments due against the revised cash forecast."
 3. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 3]` `[tax domestic +1%]` `[flag: tax_reformed = 3]` `→ close`
-   ↳ > **Alexander Fontes:** "Modest, as promised. It helps."
+   ↳ > **Alexander Fontes:** "The domestic change is one point. I'll have revenue offices put the new rules for the deductions on the form. The ceiling goes up by 3.0."
 
 ## applied-half
 
 1. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 1]` `[tax domestic +1%]` `[flag: tax_reformed = 1]` `→ close`
-   ↳ > **Alexander Fontes:** "Half of what we asked for. Still more than we had."
+   ↳ > **Alexander Fontes:** "One point on the domestic rate. Treasury can put 4.0 of additional room in the mid-term case."
 2. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 2]` `[tax domestic -1%]` `[flag: tax_reformed = 2]` `→ close`
-   ↳ > **Alexander Fontes:** "A smaller cut. Easier for the budget, less useful for business."
+   ↳ > **Alexander Fontes:** "The domestic cut is one point. Customs keeps the current trade rate. The mid-term case loses 2.0 of room."
 3. **Read Fontes's note on what changes** `[show if: flag.tax_direction == 3]` `[tax domestic +0.5%]` `[flag: tax_reformed = 3]` `→ close`
-   ↳ > **Alexander Fontes:** "Even more modest. It's something."
+   ↳ > **Alexander Fontes:** "Half a point on the domestic rate. The narrower list of deductions goes on the form, and the ceiling gains 1.5."
 
 ## close
+
+`[if: flag.tax_direction == 0]` Fontes puts the proposals back in their covers. Livia leaves the tax bill off the Senate calendar.
 
 1. **End the meeting** `[flag: seen_tax_reform = true]`
 

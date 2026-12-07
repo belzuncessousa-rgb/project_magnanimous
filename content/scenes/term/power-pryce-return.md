@@ -18,7 +18,7 @@ required: false
 
 ## opening
 
-Ambassador Pryce asked for the appointment three weeks ago and confirmed it twice. He arrives without a gift this time. Celeste Aroun sits beside you with a single sheet of paper.
+Ambassador Pryce asked for the appointment three weeks ago and confirmed it twice. He arrives with a leather folder. Celeste Aroun sits beside you with a copy of the trade notice from Moreya.
 
 > `[if: flag.pryce_tone == 1]` **Lionel Pryce:** "Madam President. When we last met you called the Federation an important partner. I repeated it in Moreya, and it has been repeated back to me since, as a question."
 
@@ -26,13 +26,15 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > `[if: flag.pryce_tone == 3]` **Lionel Pryce:** "Madam President. When we last met you proposed an auction. I told you we were good at those. I have come to bid."
 
-> `[if: !flag.pryce_tone]` **Lionel Pryce:** "Madam President. Last year your Exterior ministry received me very correctly. I am glad to be received by you."
+> `[if: !flag.pryce_tone]` **Lionel Pryce:** "Madam President. My office has been in touch with Minister Aroun's staff since last year. I'm glad we have time to speak today."
 
-> `[if: flag.great_project == 1 && flag.contractor == 2]` **Lionel Pryce:** "Halvard Minerals speaks well of your Planning ministry. That is noticed at home."
+> `[if: flag.great_project == 1 && flag.contractor == 2]` **Lionel Pryce:** "Halvard Minerals speaks well of your Planning ministry. The people at home who follow Ibira asked me whether there would be business for our buyers as well."
 
-> `[if: flag.zharan_in_ibira || (flag.great_project == 1 && flag.contractor == 3)]` **Lionel Pryce:** "There is a Zharani partner in the Tauá Hills. That is noticed at home as well."
+> `[if: flag.zharan_in_ibira || (flag.great_project == 1 && flag.contractor == 3)]` **Lionel Pryce:** "Planning chose a Zharani partner for Tauá. In Moreya that has brought questions about who would be able to buy the ore."
 
 > `[if: flag.zharan_financing]` **Lionel Pryce:** "My office saw that you asked Mr. Sadrah for a memorandum. Our firms would like to know whether they can still tender."
+
+> `[if: flag.fund_tone == 2]` **Lionel Pryce:** "Mr. Royce reported what you told him about setting your own priorities before consulting the Fund. The committee that reviews these preferences has asked how much it should read into that."
 
 > **Lionel Pryce:** "Our Congress reviews trade preferences for the region every year. This year Kunasai is on the list for a closer look. I would like to go back with something to show."
 
@@ -52,16 +54,16 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 ⚙️ The ore's first refusal: Arennian buyers may match any offer for the next Ibira ore contract before it is signed elsewhere. It is the Federation's old wish (3.1). Granting it writes `export_agreement = concession`: the offtake of 5.1 then only confirms departures, on concession terms (faster output, a cost in living conditions while the terms hold). Aroun says what Zharan will read into it.
 
-> **Lionel Pryce:** "The Tauá Hills. We ask for one thing: when the next ore contract is offered, Arennian buyers may match the best price before it is signed with anyone else. A first refusal. Nothing is taken from you."
+> **Lionel Pryce:** "When you offer the next Tauá ore contract, give Arennian buyers the right to match the best bid before you sign with anyone else. It's a right of first refusal. You'd still be able to look at bids from every country."
 
-> **Celeste Aroun:** "It is taken from whoever would have bid second. Zharan will read it as a door closed."
+> **Celeste Aroun:** "Another firm could submit the best bid and still lose it at the end. Tell the other buyers about that right before they decide whether to tender."
 
-> `[if: flag.zharan_in_ibira || (flag.great_project == 1 && flag.contractor == 3)]` **Celeste Aroun:** "Planning chose a Zharani partner for the mine. They would be mining ore for an Arennian buyer."
+> `[if: flag.zharan_in_ibira || (flag.great_project == 1 && flag.contractor == 3)]` **Celeste Aroun:** "The Zharani partner will ask what this means for its own plans to buy ore if the mine goes ahead."
 
 1. **"Arennian firms may bid, like anyone."**
    ↳ > **Lionel Pryce:** "Like anyone. I will find a warmer way to say that at home."
 2. **"First refusal on the next ore contract. Put it in writing."** `[flag: export_agreement = concession]` `[federation relation +2]` `[zharan relation -1]` `[-1 IDEN]` `[-1 ECON]`
-   ↳ > **Lionel Pryce:** "Thank you. That is the sentence my Congress wanted to read."
+   ↳ > **Lionel Pryce:** "Thank you. I'll take the written right back to Congress. Our buyers can settle a price when the ore contract is offered."
 3. **"Ibira's ore is promised to nobody."** `[federation relation -1]` `[nf opinion +1]` `[+1 IDEN]`
    ↳ > **Lionel Pryce:** "Then it is promised to whoever arrives first with a port. I think we both know who that is."
 
@@ -75,17 +77,17 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > `[if: flag.informants == 1]` **Lionel Pryce:** "You arrested three officials in your first months. Our people were impressed, and then asked who had been paying them."
 
-> **Lionel Pryce:** "We can help. Intelligence, patrol boats, people who follow money. We know where the laboratories are, on the Tarev side. In return: a joint post on the upper Ibira, and the men you arrest can be tried in our courts."
+> **Lionel Pryce:** "We can offer intelligence, patrol boats and investigators who follow the money. We have evidence concerning the cartels' operations in Tarev. We ask for a joint post on the upper Ibira and an extradition arrangement for cases that go to our courts."
 
-> **Celeste Aroun:** "A post with their flag beside ours, and our prisoners on their aircraft. Darian's service would learn a great deal. So would theirs."
+> **Celeste Aroun:** "Under the full offer they'd have a permanent presence at the post. Our intelligence service would have access to theirs, and we'd be agreeing to send people abroad to face trial."
 
 1. **"Send the proposal to Justice and Intelligence. No answer today."**
    ↳ > **Lionel Pryce:** "Of course. The boats will keep."
 2. **"Intelligence only. No Arennian post on Kunasaian soil."** `[flag: security_coop.federation = limited]` `[cartels capacity_rv -1]` `[if: !flag.tarev_stance]` `[flag: tarev_stance = federation]`
-   ↳ > **Lionel Pryce:** "Less than we offered. More than you had this morning."
+   ↳ > **Lionel Pryce:** "I'll have our office prepare the terms for exchanging intelligence. We can leave the post and extradition out of those papers."
 3. **"Agreed. The joint post, and extradition."** `[flag: security_coop.federation = full]` `[cartels capacity_rv -4]` `[cartels opinion -2]` `[federation relation +1]` `[zharan relation -1]` `[tarev relation -1]` `[nf opinion -1]` `[-1 IDEN]` `[+1 FORCE]` `[if: !flag.tarev_stance]` `[flag: tarev_stance = federation]`
-   ↳ > **Lionel Pryce:** "Our people can be on the river by the new year."
-   ↳ > **Celeste Aroun:** "The Red Tree will know within the week. Tell Kesht before they do."
+   ↳ > **Lionel Pryce:** "I'll send the agreed terms to our ministries so they can arrange the post and the extradition process."
+   ↳ > **Celeste Aroun:** "I'll notify Intelligence and Justice before we release the terms. There will be a response from the people who make their money on the river."
 4. **"Kunasai polices its own river."** `[federation relation -1]` `[+1 IDEN]`
    ↳ > **Lionel Pryce:** "I hope it does, Madam President."
 
@@ -95,14 +97,14 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 ⚙️ The technology package (education dossier, the Federation half of the buy-abroad decision): handset licences, a school tablet programme, mining chemistry, tied to opening the phone market and to keeping Zharani equipment out of public networks. Only for a president who did not grow knowledge at home. `tech_partner = federation` is written once; Sadrah's package and Veldmoor's agreement are hidden afterwards. Read by the hub's partner (6.1), Strawberry's terms, the Tapira trial.
 
-> **Lionel Pryce:** "Arennian firms would license handset designs to your factories, equip your schools with tablets, and bring the chemistry your mine will need. Two conditions: the phone market opens to our makers, and public networks buy no Zharani equipment."
+> **Lionel Pryce:** "Our firms offer licences for handset designs, a school tablet programme and access to their mining research. They want the phone market opened to Arennian makers and an agreement to keep Zharani equipment out of public networks."
 
-> **Celeste Aroun:** "Helena has no laboratory that could do any of it this decade. That is why it is being offered."
+> **Celeste Aroun:** "Our schools and manufacturers could use those terms. The restrictions on what public offices can buy would come into force with the agreement. Deliveries and installation would still have to be scheduled."
 
 1. **"Leave the papers with Minister Kaval."**
    ↳ > **Lionel Pryce:** "With pleasure. She was my next visit."
 2. **"We'll sign the package."** `[flag: tech_partner = federation]` `[federation relation +2]` `[zharan relation -1]` `[nation technology +1]` `[household +2 @ all]` `[-1 IDEN]`
-   ↳ > **Lionel Pryce:** "Then your children will learn on our screens. I mean that kindly."
+   ↳ > **Lionel Pryce:** "I'll send the licences and have our suppliers contact your Education ministry about dates for the tablets."
 3. **"Kunasai will learn to build its own."** `[kaval loyalty +1]` `[+1 IDEN]`
    ↳ > **Celeste Aroun:** "Then Helena will need a budget that says so."
 
@@ -116,7 +118,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > `[if: flag.fund_conditions]` **Lionel Pryce:** "And the conditions attached to last year's drawing can be read strictly or generously. That too is a matter of who is reading."
 
-> **Celeste Aroun:** "He means it. It is the one thing on his list that is ours to gain."
+> **Celeste Aroun:** "His director can vote for a longer schedule. We'd still need the rest of the board to agree. Fontes can tell us what we'd gain if they do."
 
 1. **"Understood."**
 
@@ -128,12 +130,14 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > **Celeste Aroun:** "Before you answer. If the review goes against us the preferences end. About a quarter of what we sell them enters under those terms. Customs would lose about 4.0 a turn, and the exporters more than that."
 
-> **Celeste Aroun:** "And Mr. Sadrah has asked for the port office in Katanaí in December. Whatever is said here, he will have read it."
+> `[if: !done.power-sadrah-port]` **Celeste Aroun:** "And Mr. Sadrah has asked to meet at the port office in Katanaí. His delegation will ask for our position after this meeting."
+
+> `[if: done.power-sadrah-port]` **Celeste Aroun:** "We have already heard Mr. Sadrah on Katanaí. His delegation will ask where we stand once you've answered the ambassador."
 
 > `[if: flag.export_agreement == 'concession' || flag.security_coop.federation == 'full' || flag.tech_partner == 'federation']` **Lionel Pryce:** "You have already given me something to show. I do not forget that."
 
 1. **"A trade. Your Congress renews the preferences and your director votes with us at the Fund. Kunasai keeps its other doors open."** `[cost: 1 EPI]` `[flag: pryce_bargain = true]` `[flag: pryce_position = bargain]` `[federation relation +1]` `[aroun loyalty +1]`
-   ↳ > **Lionel Pryce:** "A trade. I can carry that. It will not be called a friendship at home, but it will pass the review."
+   ↳ > **Lionel Pryce:** "A trade. I can carry that to the committee. I'll also put it to our director before the Fund votes."
 2. **"Tell your Congress that Kunasai is a partner of the Federation. It will see it in what we sign."** `[flag: pryce_position = concede]` `[federation relation +2]` `[zharan relation -1]` `[nf opinion -1]` `[-1 IDEN]`
    ↳ > **Lionel Pryce:** "Then the review will be short. Thank you, Madam President."
 3. **"Kunasai's trade policy is not on the agenda of your Congress."** `[flag: pryce_refused = true]` `[flag: pryce_position = refuse]` `[federation relation -2]` `[nf opinion +1]` `[+1 IDEN]`
@@ -145,9 +149,11 @@ He shakes your hand at the door, and Aroun's.
 
 > `[if: flag.pryce_refused]` **Celeste Aroun:** "The preferences will go. I'll warn the exporters' federation tonight, and Alexander in the morning."
 
-> `[if: !flag.pryce_refused]` **Celeste Aroun:** "The preferences hold for another year. He will be back before the next review."
+> `[if: !flag.pryce_refused]` **Celeste Aroun:** "Our exporters can continue using the existing terms. I'll ask for the committee's decision in writing when it reports."
 
-> **Celeste Aroun:** "Zharan's envoy is next. He never asks for an appointment three weeks ahead. He waits to be told the Federation has left."
+> `[if: !done.power-sadrah-port]` **Celeste Aroun:** "Zharan's envoy is next. His office is waiting for me to confirm the time."
+
+> `[if: done.power-sadrah-port]` **Celeste Aroun:** "I'll brief Zharan's envoy on what we can put on the record. He's already asked for a call when the ambassador leaves."
 
 1. **Go back to your desk**
 

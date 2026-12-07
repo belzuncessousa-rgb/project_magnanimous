@@ -18,7 +18,7 @@ required: false
 
 ## opening
 
-Amanda calls shortly before the morning appointments begin.
+Amanda calls on a September morning, just before your first appointment. She asks whether you have a pen for the ward number.
 
 > `[flag: celia_ill = true]` **Amanda Troes:** "Your father called the residence. Your mother is at Katanaí General. She's conscious, and he's with her. He asked me to let you know."
 
@@ -28,48 +28,55 @@ Amanda calls shortly before the morning appointments begin.
 
 ## telephone
 
-Your father answers from a chair beside the bed. He asks you to wait while Celia puts her glasses down and takes the telephone.
+Your father answers on the ward. He asks you to wait while Celia takes off her glasses. You hear the receiver knock against something hard as he passes it to her.
 
 > **Celia Vento:** "I can hear you. Your father keeps holding the phone too far away. They want me to stay until they've read the results."
 
 1. **"Would you like me to come?"** `→ ward`
    ↳ She tells you when visiting hours begin. "Bring him something to read if you do. He finished the paper before breakfast."
 2. **"I'll call again tomorrow."** `[flag: celia_ward_call_status = 1]` `→ next-day`
-   ↳ She asks whether you will call before or after lunch. You agree on after lunch.
+   ↳ > **Celia Vento:** "After lunch? Your father goes downstairs for his coffee then. I'll keep the phone here."
+   ↳ You agree to call after lunch.
 3. **"Ask Dad to tell me when the doctors have read them."** `→ END`
    ↳ She passes him the telephone so he can hear the request himself.
+   ↳ > **Your father:** "I'll call when I've spoken to the doctor. Your mother says I have to let her finish asking her questions first."
 
 ## message
 
 Amanda writes down the ward number.
 
-> **Amanda Troes:** "I'll ask him to ring me directly. I'll give him the number for your office too."
+> **Amanda Troes:** "I'll give him my direct number. If he gets an answer while you're in a meeting, he can leave word with me."
 
 → END
 
 ## ward
 
-`[flag: seen_celia_ill = true]` At the hospital, you find your father sitting beside Celia's bed. He stands when you enter and gives up his chair.
+`[flag: seen_celia_ill = true]` At the hospital, you find your father sitting beside Celia's bed with the newspaper folded to the sports page. He stands when you enter and gives up his chair.
 
 Celia is watching the television mounted on the opposite wall.
 
 > **Celia Vento:** "I told him there was no need to call you. He doesn't listen."
 
-> `[if: flag.mother_asked_to_move]` **Celia Vento:** "And before you start: you asked me in July to move in with you. The answer is still no."
+> `[if: flag.mother_asked_to_move]` **Celia Vento:** "And before you start, you asked me in July to move in with you. The answer is still no. I meant it last year and I mean it now."
 
 1. **"How are you feeling?"** `→ conversation`
+   ↳ She reaches for the remote and turns down the television.
 2. **Take her hand.** `→ conversation`
+   ↳ She clears a place on the blanket for your hand and keeps hers there.
 3. **Ask your father what the doctors have said.** `→ conversation`
+   ↳ > **Your father:** "The nurse said to wait for the doctor. Your mother asked me to write down what they tell us this time."
 
 ## conversation
 
 > **Celia Vento:** "Better than yesterday. They keep telling me I need to rest, and then somebody comes in to ask me another question."
 
-A doctor comes to the bed and introduces herself. She explains that Celia is stable, and the medical team wants to complete several assessments before she goes home.
+A doctor comes to the bed and introduces herself. She asks Celia whether she can speak in front of you and your father. Celia nods and asks her to move closer so she can hear.
+
+> **Doctor:** "You're stable. The team wants to finish the assessments before we decide when you can go home. I'll come round myself when we have the results."
 
 > `[if: flag.budget.health == 'cut']` **Doctor:** "It will take longer than it used to. This ward lost two nurses when the totals were reduced."
 
-> `[if: flag.initiative.public_health]` **Doctor:** "We can do them here now. The ward has had its second team since the new rota."
+> `[if: flag.budget.health != 'cut' && flag.initiative.public_health]` **Doctor:** "We can do the assessments here. There are enough staff on the new rota to keep the second team on the ward."
 
 1. **"What will she need when she leaves?"** `→ care`
 2. **"Could she receive treatment closer to our residence?"** `→ transfer`
@@ -77,13 +84,17 @@ A doctor comes to the bed and introduces herself. She explains that Celia is sta
 
 ## care
 
-> **Doctor:** "We expect her to need follow-up appointments. I'll explain the options to your parents once we have the results."
+> **Doctor:** "I expect you'll need follow-up appointments. When we have the results, we can sit down and see what the ward can arrange and what can be done closer to home."
+
+> **Celia Vento:** "Give me the days as soon as you have them. Your father will tell you he's free every morning. He isn't."
 
 → preference
 
 ## transfer
 
-> **Doctor:** "I can discuss the options with your mother. Before we arrange anything, we would need to know which service could take over her care."
+> **Doctor:** "We can discuss that with your mother. If she wants a transfer, the team would first need to find a service that can take over her care."
+
+> **Celia Vento:** "I'd like to hear what this team says first. I know how to get back here from home."
 
 → preference
 
@@ -95,11 +106,13 @@ Your father looks down at a bag containing several books, a cardigan and a flask
 
 1. **"If there's additional care you want, I can offer to pay for it."** `[flag: celia_private_care_intent = true]` `→ time`
    ↳ > **Celia Vento:** "Let me hear what the doctor says first."
+   ↳ > **Lara Vento:** "Of course. If you decide you want help, it can come out of my own account."
 2. **"Please ask the team to arrange follow-up through this hospital."** `[flag: celia_public_ward = true]` `→ time`
-   ↳ The doctor makes a note for the team. She says she will speak to Celia once the assessments are complete.
+   ↳ The doctor makes a note to bring Celia the hospital's follow-up options after the assessments. Celia asks her to write down the times as well as the dates.
 3. **"Would you both consider a temporary stay at the residence?"** `[flag: celia_move_offer_status = 2]` `→ residence`
 4. **"I want to ask Dara about getting her seen sooner."** `→ dara`
 5. **"I'll leave the arrangements with you, Mum."** `[celia loyalty +1]` `→ time`
+   ↳ > **Celia Vento:** "Let us hear what they say. If I need a lift or somebody at the house, I'll ask."
 6. **"Would you like me to ask Marco to bring something to the house?"** `[flag: celia_neighbour_request = true]` `→ time`
    ↳ > **Celia Vento:** "Ask him to bring bread for your father on Friday. He can leave it with Ivone if we're still here."
 
@@ -109,19 +122,22 @@ Celia looks at your father.
 
 > **Celia Vento:** "We will talk about it. I don't want him travelling all the way back here every time he needs something from the house."
 
+> **Your father:** "We'll have a look at the appointment dates when they give them to us. Then we can tell you."
+
 → time
 
 ## dara
 
-Dara speaks with you in the corridor.
+Dara meets you in the corridor away from the beds. A nurse is taking the appointment book back to the desk. He lets her pass before he speaks.
 
-> **Owin Dara:** "I can ask whether a specialist is available. If you want me to change the order in which people are seen, someone else could have to wait."
+> **Owin Dara:** "I can ask if the right specialist has a place. If you ask for her to be moved up the list, the clinic will have to check whether another patient would have to wait. I want you to have that answer before a date changes."
 
 1. **"Ask through the usual clinical process."** `[flag: celia_specialist_requested = true]` `→ time`
-   ↳ Dara says he will ask the ward to identify the appropriate specialty.
+   ↳ > **Owin Dara:** "I'll ask the ward to make the referral. The clinic can write to your mother with whatever date the ordinary list gives her."
 2. **"Find out if she can be seen sooner, even if someone has to wait."** `[flag: celia_preference_requested = true]` `→ time`
    ↳ > **Owin Dara:** "I'll take the request to the clinical lead. I don't have an appointment to offer you."
 3. **"Leave her care with her team."** `→ time`
+   ↳ > **Owin Dara:** "I'll leave it with the ward. They can tell her if they need a specialist after the assessments."
 
 ## time
 
@@ -131,12 +147,13 @@ Amanda comes in from the corridor with her telephone held against her coat.
 
 > **Amanda Troes:** "Senator Belzens is on the line. He says it is not about the Senate. He asked me to say that first."
 
-> **Lucas Belzens:** "Madam President. I heard this morning. My family has a physician who has looked after us for many years. She will see your mother today if you want her to. There are no conditions, and I will not mention it again."
+> **Lucas Belzens:** "Madam President. I heard this morning. My family has a physician who has looked after us for many years. She's free to come to the hospital today, if your mother would like to see her. The offer is between us."
 
 1. **"That is kind. Her doctors here have her. But thank you for calling."** `[flag: lucas_favour = declined]` `[flag: bond.lucas += 1]`
    ↳ > **Lucas Belzens:** "Of course. The offer stays open. Good day, Madam President."
 2. **"Thank you, Lucas. I'd be glad if she came."** `[flag: lucas_favour = accepted]` `[flag: bond.lucas += 1]` `[celia loyalty +1]`
-   ↳ > **Lucas Belzens:** "She will be there within the hour. I hope your mother is home soon."
+   ↳ > **Lucas Belzens:** "I'll give her the ward number so she can speak to the team first. I hope your mother is home soon."
+   ↳ When you tell Celia about the offer, she asks what the physician will need from the ward and says she'll speak to her when she comes.
 3. **"My mother is not a matter between our parties, Senator."** `[flag: lucas_favour = refused]`
    ↳ > **Lucas Belzens:** "No. She is not. I am sorry to have disturbed you."
 
@@ -144,7 +161,7 @@ Amanda comes in from the corridor with her telephone held against her coat.
 
 ## hours
 
-Amanda waits until the doctor and your father have stepped away.
+Amanda checks when the next appointment in your diary begins. She waits until your father goes to get a cup of tea before asking how you want to use the afternoon.
 
 > **Amanda Troes:** "We can rearrange some of your appointments. Let me know how much time you want to set aside."
 
@@ -155,7 +172,7 @@ Amanda waits until the doctor and your father have stepped away.
 
 Later, your father goes home to collect some clothes. Celia asks you to change the television channel. A repeat of an old comedy is playing.
 
-For a while, the two of you watch it together.
+She asks you to leave it there. She remembers the episode and tells you which door the man is about to knock on. For a while, the two of you watch it together.
 
 → pastor
 
@@ -163,9 +180,9 @@ For a while, the two of you watch it together.
 
 ⚙️ The Tabernacle's invitation, spoken at the bedside (religion dossier review). Pastor Ezequiel leads the hall in Vila Tamarin where Celia goes on Wednesdays; he is gentle and he is also building a congregation. If Lara promised a visit in July he asks whether she will still come; otherwise he invites her for the first time. Celia watches the answer. The visit plays at 4.3.
 
-A man in a grey jacket waits at the door of the ward until Celia waves him in. He has brought a small plant and does not know where to put it.
+A man in a grey jacket waits at the door of the ward until Celia waves him in. He is holding a little plant in a paper pot. He looks at the table beside the bed, where your father's flask takes up most of the space.
 
-> **Celia Vento:** "This is Pastor Ezequiel. He has come every day. Put it on the window, Pastor."
+> **Celia Vento:** "This is Pastor Ezequiel. He brought me the names of the people who asked after me. Put it on the windowsill, Pastor."
 
 > `[if: flag.promised_tabernacle_visit]` **Pastor Ezequiel:** "Madam President. In July you told your mother you would come to our hall one day. We have a service on the third Sunday of December. I wanted to ask whether you will still come."
 
@@ -193,10 +210,10 @@ Celia raises a hand as you prepare to leave.
 
 ## next-day
 
-The next day, Amanda sets the ward number on your desk before she goes to lunch.
+The next day, Amanda sets the ward number beside your telephone. She has written *after lunch* on the card.
 
 1. **Make the call after lunch.** `[cost: 1 PT]` `[flag: celia_ward_call_status = 2]` `[celia loyalty +1]` `→ END`
    ↳ Amanda checks whether the ward can take the call before transferring it. Celia answers after a moment.
    ↳ > **Celia Vento:** "You called. They haven't finished the tests yet. Your father has gone home to get a clean shirt."
 2. **Go to your next meeting.** `[flag: celia_ward_call_status = 3]` `→ END`
-   ↳ The afternoon meetings run through the agreed time. When you return, the card with the ward number is still beside the telephone.
+   ↳ You go to the meeting. The time you agreed on has passed when you return. The card is still beside the telephone.

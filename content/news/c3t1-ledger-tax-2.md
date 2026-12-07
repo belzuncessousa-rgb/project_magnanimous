@@ -1,12 +1,12 @@
 ---
 id: c3t1-ledger-tax-2
 paper: ledger
-chapter: 3
-turn: 1
-when: "flag.tax_direction == 2 && !flag.tax_failed"
+chapter: 4
+turn: 2
+when: "flag.tax_reformed == 2 && flag.vote.tax_reform == 'passed'"
 priority: 1
 ---
 
-# A Lower, Simpler Tax Code
+# Senate Cuts Company and Trade Taxes
 
-In a surprise for a PM government, Congress has approved lower and simpler taxes on companies. The Ledger welcomes the reform. The Treasury will need to manage two or three years of lower revenue.
+The government's tax cuts passed in full. The domestic rate falls by two percentage points and the trade rate by one.

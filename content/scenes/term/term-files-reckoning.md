@@ -188,7 +188,13 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 > `[if: flag.files_outcome == 'waiting']` **Renata Salgado:** "This morning you asked one file to wait. This one won't."
 
-> `[if: flag.lara_benefit > 0]` **Renata Salgado:** "A payment you received from a company that holds federal contracts. It belongs to a senator's cousin."
+> `[if: flag.lara_benefit > 0 && flag.lara_offer_from != 'corvel' && flag.lara_offer != 'care']` **Renata Salgado:** "A payment you received from a company that holds federal contracts. It belongs to a senator's cousin."
+
+> `[if: flag.lara_benefit > 0 && flag.lara_offer_from == 'corvel' && flag.lara_offer != 'care']` **Renata Salgado:** "A payment to you from the Corvel Consortium. The department wants the letter from the director and your reply."
+
+> `[if: flag.lara_benefit > 0 && flag.lara_offer_from != 'corvel' && flag.lara_offer == 'care']` **Renata Salgado:** "The company owned by Senator Avros's cousin paid for your mother's care. The department wants the letter authorizing that payment."
+
+> `[if: flag.lara_benefit > 0 && flag.lara_offer_from == 'corvel' && flag.lara_offer == 'care']` **Renata Salgado:** "A director of the Corvel Consortium offered to pay for your mother's care. The department wants the letter and the bills the company paid."
 
 > `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision == 1]` **Renata Salgado:** "A hospital place that was moved forward for your mother, on a request from this building."
 

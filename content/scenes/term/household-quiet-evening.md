@@ -20,7 +20,7 @@ follows: p3-year-end   # the household voice: the same evening at the residence,
 
 ## opening
 
-The house is quiet after Amanda leaves. In the kitchen the housekeeper is locking the pantry for the holiday. She has her coat on, and a bag of oranges on the table that she is taking to her mother.
+After Amanda leaves, you find Irene Mourão locking the pantry for the holiday. Her coat is on, and a paper bag of oranges sits on the kitchen table. She puts the pantry key back on its hook and tells you the oranges are for her mother.
 
 > **Irene Mourão:** "I've left supper under the cloth, Madam President. The cook is back on the second."
 
@@ -28,13 +28,13 @@ The house is quiet after Amanda leaves. In the kitchen the housekeeper is lockin
 
 1. **"Sit a minute before your bus."** `→ news`
 2. **"Happy new year. Go home to your mother."**
-   ↳ She thanks you, and checks the stove twice on her way out.
+   ↳ She thanks you and goes back for the paper bag before heading out to the bus.
 
 → END
 
 ## news | Before the Bus
 
-She sits on the edge of the chair with the bag on her knees.
+She sits on the edge of the chair and keeps the oranges on her knees. One has worked its way through the paper, and she folds the corner under it.
 
 1. **"How is your mother?"** `[once]` `→ mother`
 2. **"Did the girl get her teacher?"** `[show if: flag.household_asked]` `[once]` `→ girl`
@@ -45,13 +45,13 @@ She sits on the edge of the chair with the bag on her knees.
 
 ## mother
 
-> `[if: flag.budget.health == 'high' && flag.control.health != 'mixed' && flag.control.health != 'private']` **Irene Mourão:** "There is a doctor at the clinic every day now. They opened a second room and they don't run out of numbers. She was seen the same morning and she came home with the medicine in her hand. She didn't have to buy it."
+> `[if: flag.budget.health == 'high' && flag.control.health != 'mixed' && flag.control.health != 'private']` **Irene Mourão:** "There is a doctor at the clinic every day now. They opened a second room. She was seen the same morning and came home with the medicine in her hand. It was included in the visit."
 
 > `[if: flag.budget.health == 'regular' && flag.control.health != 'mixed' && flag.control.health != 'private']` **Irene Mourão:** "They opened a second room at the clinic. She still goes early, out of habit, but she got her number at seven and was home for lunch. She says the nurse has time to look at her now."
 
 > `[if: flag.budget.health != 'cut' && flag.budget.health != 'regular' && flag.budget.health != 'high' && flag.control.health != 'mixed' && flag.control.health != 'private']` **Irene Mourão:** "The same. She leaves before it's light to get a number at the clinic. Some days the numbers run out."
 
-> `[if: flag.budget.health != 'cut' && flag.control.health == 'mixed']` **Irene Mourão:** "There is a charge at the clinic door now. The queue is shorter. My mother says it's shorter because half the street stopped going."
+> `[if: flag.budget.health != 'cut' && flag.control.health == 'mixed']` **Irene Mourão:** "There is a charge at the clinic door now. The queue is shorter. My mother says some of the people who used to stand with her have stopped going."
 
 > `[if: flag.budget.health != 'cut' && flag.control.health == 'private']` **Irene Mourão:** "The clinic takes a card now, from the insurer. She has no card. My brother pays for the visit when the port has paid him."
 
@@ -65,13 +65,13 @@ She sits on the edge of the chair with the bag on her knees.
 
 > `[if: flag.budget.education == 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl has a mathematics teacher, and a second one for the afternoons. They gave her the books. She wants to be an engineer this month. Last month it was a judge."
 
-> `[if: flag.budget.education == 'regular' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl has a mathematics teacher again. He came in March and he has stayed. She complains about the homework, so I know it's real."
+> `[if: flag.budget.education == 'regular' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl has a mathematics teacher again. He came in March and he has stayed. She called me on Sunday to ask if I remembered how to divide fractions. I had to get the girl to show me."
 
 > `[if: flag.budget.education != 'cut' && flag.budget.education != 'regular' && flag.budget.education != 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl still has no mathematics teacher. They share one with the school across the road. She teaches the younger ones what she remembers."
 
 > `[if: flag.budget.education != 'cut' && flag.control.education == 'mixed']` **Irene Mourão:** "The school asks a fee for the later years now. My sister is putting money by for it. Her girl has two years before it comes, and she counts them."
 
-> `[if: flag.budget.education != 'cut' && flag.control.education == 'private']` **Irene Mourão:** "My sister pays the school every month now. She took a second job for it, cleaning offices at night. Her girl knows what it costs and studies as if somebody were watching."
+> `[if: flag.budget.education != 'cut' && flag.control.education == 'private']` **Irene Mourão:** "My sister pays the school every month now. She took a second job cleaning offices at night. Her girl brings her books over to our house on those evenings."
 
 > `[if: flag.budget.education == 'cut']` **Irene Mourão:** "They put two classes in one room at my sister's girl's school. Sixty children. She sits at the front so she can hear."
 
@@ -114,7 +114,7 @@ She sits on the edge of the chair with the bag on her knees.
 
 > `[if: col@mognagna > 37 && col@mognagna < 46]` **Irene Mourão:** "It's much the same in the south. My cousin buys her water from the truck. She asks me what things cost in the capital, and then she doesn't come."
 
-> `[if: col@mognagna <= 37]` **Irene Mourão:** "It's harder in the south than it was. The health post asks for money now and the water truck costs more. My cousin has sent her two older ones to her sister in Katanaí."
+> `[if: col@mognagna <= 37]` **Irene Mourão:** "It's harder in the south than it was. The fare to the health post went up, and the water truck costs more. My cousin has sent her two older ones to her sister in Katanaí."
 
 
 → news

@@ -11,4 +11,4 @@ foreign: true
 
 # Veldmoor Sends an Envoy to Tekoku's University
 
-ATIAIABA — An envoy of the Royal Academy of Veldmoor spent the week at the Federal University of Tekoku. Veldmoor is considering a joint research academy. The envoy told reporters that her Academy reads a government's record before it signs with it, and that she had been reading.
+ATIAIABA — An envoy of the Royal Academy of Veldmoor spent the week at the Federal University of Tekoku. Asked whether the university would have a joint academy by next term, she referred reporters to the two governments. On one point she was willing to speak for the Academy. Researchers must be free to publish what they find.

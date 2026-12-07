@@ -21,9 +21,9 @@ background: president-office
 
 > `[if: !flag.salgado_resigned]` **Renata Salgado:** "The department made the request on its own authority. I need to tell you before we talk to the bench. If the government trades the vote to protect Avros, I'll resign."
 
-> `[if: (flag.lara_offer == 'accepted' || flag.lara_offer == 'care') && !flag.salgado_resigned]` **Renata Salgado:** "There's a transfer out of the cousin's account from last December. The investigators haven't identified the recipient. If the Senate lifts immunity, they'll ask for the rest of the accounts."
+> `[if: flag.lara_offer_from != 'corvel' && (flag.lara_offer == 'accepted' || flag.lara_offer == 'care') && !flag.salgado_resigned]` **Renata Salgado:** "There's a transfer out of the cousin's account from last December. The investigators haven't identified the recipient. If the Senate lifts immunity, they'll ask for the rest of the accounts."
 
-> `[if: (flag.lara_offer == 'accepted' || flag.lara_offer == 'care') && flag.salgado_resigned]` **Acting Justice Minister:** "The file records a transfer from the cousin's account last December. The department doesn't have the recipient's name. If immunity is lifted, it will seek the full accounts."
+> `[if: flag.lara_offer_from != 'corvel' && (flag.lara_offer == 'accepted' || flag.lara_offer == 'care') && flag.salgado_resigned]` **Acting Justice Minister:** "The file records a transfer from the cousin's account last December. The department doesn't have the recipient's name. If immunity is lifted, it will seek the full accounts."
 
 > **Lara Vento:** "Let's ask the chief of staff to join us for the Senate count."
 

@@ -8,6 +8,6 @@ priority: 2
 # ⚙️ 4.2 p3-tax-reform, lower and simpler (tax_direction = 2), seen from Tekoku: the grievance is where the money goes, not the rate.
 ---
 
-# LOWER TAXES, AND STILL NOTHING STAYS HERE
+# WHAT STAYS IN TEKOKU?
 
-The President proposes lower and simpler taxes. THE WATCHMAN will take the lower. He notes that every coin still travels to the capital first and comes back smaller.
+The President took a tax cut to the Senate. THE WATCHMAN would like to see the next page of her calculations. How much of what Tekoku pays will Tekoku get to spend?

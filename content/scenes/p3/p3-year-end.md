@@ -18,9 +18,9 @@ required: false
 
 ## opening
 
-Most of the offices have emptied by the time Mertens comes to see you. He has brought a list of matters that will need attention when the next legislative session begins.
+Most of the offices have emptied for the December break by the time Mertens comes to see you. He keeps his coat on and lays a sheet of Senate business on the desk.
 
-> **Mertens:** I thought I would leave this with you before I go. Livia has the longer version. Hers includes dates.
+> **Caio Mertens:** "I thought I would leave this with you before I go. Livia has the longer version. Hers includes dates."
 
 > `[if: flag.bench_debt.any]` **Caio Mertens:** "There is a second list, of what the benches were promised this year. I keep that one. They will collect before the final allocation."
 
@@ -30,31 +30,33 @@ Most of the offices have emptied by the time Mertens comes to see you. He has br
 
 ## plans
 
-> **Mertens:** Visiting my family. If anyone from the party calls, I have promised my wife that I will be unavailable.
+> **Caio Mertens:** "Visiting my family. If anyone from the party calls, I have promised my wife that I will be unavailable."
 
 He considers this for a moment.
 
-> **Mertens:** I imagine that promise will last until lunch.
+> **Caio Mertens:** "I imagine that promise will last until lunch."
 
 1. **"I'll tell our office to hold the Senate papers until you're back."** `[flag: mertens_break_protected = true]` `→ residence`
 2. **"Before you go, can we decide what the Senate can take up next?"** `→ senate-return`
 
 ## senate-return
 
-> **Caio Mertens:** "Three district delegations sent the same petition. Their residents write to ministries and get sent back to the district. I can ask the Senate clerk to call an open committee session when we return, or get the delegations and ministries around one table first."
+Mertens takes out a petition with three district stamps. To one copy someone has clipped a letter from a town whose school repair application was returned by both offices.
+
+> **Caio Mertens:** "All three delegations have the same problem. A ministry tells the residents to ask the district, and the district sends them back. I can ask the committee chair for a public hearing, or sit the ministries and delegations down first and make each office give them a name to call."
 
 1. **"Ask for a public committee session."** `[flag: mertens_petition_route = hearing]` `→ residence`
    ↳ Mertens marks the petition for the committee clerk. The signatories will get the invitation if the chair agrees.
 2. **"Bring the delegations and ministries together first."** `[flag: mertens_petition_route = working_meeting]` `→ residence`
    ↳ Mertens makes a note of which delegations can speak for the signatories. He will need the ministries to agree to the meeting.
 3. **"Leave the petition with the ordinary clerk."** `→ residence`
-   ↳ Mertens leaves the petition on the list of matters awaiting an agenda.
+   ↳ Mertens keeps the petition with the clerk's post. The delegation's copy still has an empty space for a hearing date.
 
 ## residence
 
 Amanda is in the sitting room of the residence, with several folders on the table. One contains the government's public announcements. Another is a collection of requests and letters that have not yet been answered.
 
-> **Amanda:** I thought we could put some of these in order before the offices open again. Or I could leave them for tomorrow.
+> **Amanda Troes:** "I thought we could put some of these in order before the offices open again. Or I could leave them for tomorrow."
 
 1. **"Let's review the commitments we have made."** `→ commitments`
 2. **"Show me the outstanding correspondence."** `→ letters`
@@ -64,15 +66,21 @@ Amanda is in the sitting room of the residence, with several folders on the tabl
 
 Amanda puts the public notices next to the letters.
 
-> `[if: flag.project1_operating]` **Amanda Troes:** "The first section is open. The second page is still an estimate. I asked them to use a different heading for it."
+> `[if: flag.project1_operating]` **Amanda Troes:** "This is the operating notice. It gives the part people can use and the office taking questions. I put the old estimate behind it in case we need to check what else was proposed."
 
-> `[if: flag.project1_awarded && !flag.project1_operating]` **Amanda Troes:** "The contractor has signed. The people who wrote to us still want to know when they can use it."
+> `[if: flag.project1_awarded && !flag.project1_operating]` **Amanda Troes:** "The work order is signed. I've kept it with the letters from people who want to know when they can use the project. We still need that date from the office."
 
-> `[if: !flag.project1_awarded]` **Amanda Troes:** "Planning has left a space for the authorization. The letters we already have can go in the file with it."
+> `[if: !flag.project1_awarded]` **Amanda Troes:** "Planning's papers are with the letters we received. There's still no signed order for this project."
 
-> `[if: flag.pec_passed]` **Amanda Troes:** "I've marked the date on the Senate return. The offices will have to issue their own notices."
+> `[if: flag.pec_passed && flag.constitution.commenced_chapter]` **Amanda Troes:** "Here's the Senate return on the constitutional package, and here's the date it took effect. The district offices have been asking which instructions to put on their own notices."
 
-> `[if: !flag.pec_passed]` **Amanda Troes:** "I've put the papers in the order the Senate received them. The offices still use the existing rules."
+> `[if: flag.pec_passed && !flag.constitution.commenced_chapter]` **Amanda Troes:** "The Senate passed the package. I've marked the date on its return. The offices still need the commencement notice before they can give out new instructions."
+
+> `[if: !flag.pec_passed && flag.vote.term_lessa == 'passed' && flag.constitution.seats_applied == 'output']` **Amanda Troes:** "Lessa's motion passed on its own. The Senate is counting seats under the new schedule by state output. The other rules still stand."
+
+> `[if: !flag.pec_passed && flag.vote.term_lessa == 'passed' && flag.constitution.seats_applied != 'output']` **Amanda Troes:** "Lessa's motion passed on its own. I've marked the vote. The clerk will use the new seat schedule once it takes effect."
+
+> `[if: !flag.pec_passed && flag.vote.term_lessa != 'passed']` **Amanda Troes:** "I've put the Senate papers in order. The existing rules still apply. I can tell the offices to keep using the instructions they have."
 
 1. **"Keep the announcements with the latest replies."** `[flag: midpoint_record = checked]` `→ letters`
 2. **"That's enough for tonight."** `→ firm-letter`
@@ -83,7 +91,7 @@ Amanda reads through her notes until she finds the correspondence.
 
 > `[if: flag.budget.health == 'cut']` **Amanda Troes:** "The clinic sent its new hours. Someone has been leaving the old timetable at the bus stop."
 
-> `[if: flag.initiative.public_health]` **Amanda Troes:** "The clinic has sent a new rota. They want us to tell the people who applied first."
+> `[if: flag.initiative.public_health && flag.budget.health != 'cut']` **Amanda Troes:** "The clinic has sent a new rota. The people who wrote to us about appointments need to hear which sessions have actually opened."
 
 > `[if: flag.budget.health != 'cut' && !flag.initiative.public_health]` **Amanda Troes:** "The clinic is keeping the same hours. A woman wrote to ask if that means she should stay on the waiting list."
 
@@ -106,23 +114,25 @@ Amanda takes one more envelope from the back of the folder. It is sealed, and it
 
 > `[if: (flag.avros_charged || flag.avros_outcome == 3) && flag.contractor == 1]` **Amanda Troes:** "From a director at the Corvel Consortium. A courier brought it. He would not leave it downstairs."
 
-`[if: !flag.avros_charged && flag.avros_outcome != 3]` Inside is one sheet with no letterhead. The company of Pelan Avros's cousin, which has work on the public sites, has set aside what the note calls the President's share of the margin: 10.0 for the first year. It can be paid to you now, or toward whatever care your mother needs.
+`[if: !flag.avros_charged && flag.avros_outcome != 3]` Inside is one sheet with no letterhead. It gives the name of Pelan Avros's cousin's company and calls the offer your share of what it earned on public contracts. The amount is ten thousand, payable to you if you accept.
 
-`[if: (flag.avros_charged || flag.avros_outcome == 3) && flag.contractor == 1]` Inside is one sheet with no letterhead. The consortium that holds the works has set aside what the note calls the President's share of the margin: 10.0 for the first year. It can be paid to you now, or toward whatever care your mother needs. The director who signs it is named in the file Renata's department built on Pelan Avros.
+`[if: (flag.avros_charged || flag.avros_outcome == 3) && flag.contractor == 1]` Inside is one sheet with no letterhead. The director named in the Justice file on Pelan Avros has signed it. He offers ten thousand, payable to you from the consortium's earnings on public works.
+
+`[if: done.p3-celia-ill && !flag.celia_died]` The last line gives a separate way to accept. The company can pay for Celia's care directly.
 
 `[if: (!flag.avros_charged && flag.avros_outcome != 3) && flag.avros_envelope]` The last sealed envelope with his name near it was the one Renata Salgado put on your desk in your first week.
 
 > **Amanda Troes:** "I have put the date on it. I put the date on everything."
 
 1. **"Decline it. Write him two lines."** `[flag: lara_offer = declined]`
-   ↳ Amanda writes the two lines while you watch and puts the sheet back in the folder.
+   ↳ Amanda writes that you have declined. She keeps the original in the folder with her delivery note.
 2. **"Decline it, and send the letter to Justice."** `[flag: lara_offer = reported]` `[salgado loyalty +1]` `[flag: path_hold += 1]` `[if: !flag.avros_charged && flag.avros_outcome != 3]` `[avros loyalty -2]`
    ↳ > **Amanda Troes:** "I'll take it over myself in the morning. They will want to know who delivered it."
 3. **"Tell him I accept. It is paid where he says."** `[flag: lara_offer = accepted]` `[flag: lara_benefit += 2]` `[flag: personal_balance += 10]` `[flag: voice += 1]`
    ↳ Amanda writes it down. She does not look up while she writes.
    ↳ *Nobody has called it anything. It is a share of a margin, from a company that paves roads.*
 4. **"Let it pay for my mother's care. Nothing comes to me."** `[show if: done.p3-celia-ill && !flag.celia_died]` `[flag: lara_offer = care]` `[flag: lara_benefit += 1]` `[flag: celia_private_care_paid = true]` `[flag: voice += 1]`
-   ↳ > **Amanda Troes:** "I'll send the hospital's account to the address on the sheet. I'll write that down as well."
+   ↳ > **Amanda Troes:** "I'll tell their office to pay the provider directly. I'll keep the reply with the letter."
 
 ## reading | The Notebook
 
@@ -173,9 +183,9 @@ Amanda rubs the crease out of an envelope with her thumb. Outside, the guard bri
 > **Amanda Troes:** "Do you want me to stay a little longer?"
 
 1. **"Yes. Tell me about your day."** `[flag: amanda_private_contact = true]`
-   ↳ Amanda sets the envelope down. She tells you who stopped her on the way home, and what they talked about after they had finished talking about you.
+   ↳ Amanda sets the envelope down. The tailor rang while she was on her way here. He'd found an old cinema ticket in the jacket she left with him to mend and wanted to know which film it was for. She tells you the title and asks if you remember seeing it.
 2. **"Go home. I'll see you in the morning."**
-   ↳ She gathers her things slowly enough that you could change your mind.
+   ↳ She puts the notebook in her bag and takes her coat from the back of the chair.
 
 → family-call
 

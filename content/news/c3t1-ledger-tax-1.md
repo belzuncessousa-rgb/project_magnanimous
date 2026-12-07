@@ -1,12 +1,12 @@
 ---
 id: c3t1-ledger-tax-1
 paper: ledger
-chapter: 3
-turn: 1
-when: "flag.tax_direction == 1 && !flag.tax_failed"
+chapter: 4
+turn: 2
+when: "flag.tax_reformed == 1 && flag.vote.tax_reform == 'passed'"
 priority: 1
 ---
 
-# Taxes Rise on High Incomes and Estates
+# Higher Rates on Large Incomes and Estates
 
-Congress has approved the government's tax reform, which raises rates on high incomes, large estates and inheritances. Business associations in St. Veldra warned of reduced investment. The Treasury expects the additional revenue to arrive from next year.
+The Senate approved the government's full increase on high incomes, estates and inheritances. The domestic rate rises by two percentage points.

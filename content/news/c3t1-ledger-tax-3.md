@@ -1,12 +1,12 @@
 ---
 id: c3t1-ledger-tax-3
 paper: ledger
-chapter: 3
-turn: 1
-when: "flag.tax_direction == 3 && !flag.tax_failed"
+chapter: 4
+turn: 2
+when: "flag.tax_reformed == 3 && flag.vote.tax_reform == 'passed'"
 priority: 1
 ---
 
-# Modest Tax Reform Approved
+# Senate Closes Tax Loopholes
 
-Congress approved the government's modest tax reform, which closes several well-known loopholes. Nobody is very pleased and nobody is very angry.
+The Senate approved the Treasury's full list of changes to tax exemptions. The effective domestic rate rises by one percentage point.

@@ -21,15 +21,15 @@ required: false
 `[if: flag.files_shelved]` `[flag: veldmoor_objection = files]`
 `[if: flag.cartel_toll || flag.cartel_accommodation == 2 || flag.cartel_line == 'soften']` `[flag: veldmoor_objection = cartels]`
 
-The Federal University of Tekoku has lent its council room. The envoy of the Veldmoor Academy has laid three bound copies of one document on the table, one for each of you. Helena Kaval has already read hers. Celeste Aroun has brought the cover letter from the Veldran court.
+The Federal University of Tekoku has lent its council room. The Academy's envoy has put a copy of the proposed programme at each seat. Helena Kaval opens hers to a page she has marked with a university library slip. Celeste Aroun sets the envoy's letter from Veldmoor's court beside it.
 
 > `[if: flag.veldmoor_exchange == 'accepted']` **Helena Kaval:** "Our twenty have been in Veldmoor for a year. One of them wrote to me last month. She said the libraries stay open all night and nobody asks her why she is there."
 
-> `[if: flag.veldmoor_exchange == 'declined']` **Academy Envoy:** "Last year Kunasai declined twenty places. We understood the reason. The Academy has asked me to come with a different offer, in your own university."
+> `[if: flag.veldmoor_exchange == 'declined']` **Academy Envoy:** "Last year Kunasai declined twenty places. The Academy is prepared to offer places again, and this time it has asked me to discuss a programme in your own university."
 
-> **Academy Envoy:** "The Academy proposes a joint programme here in Atiaiaba: materials science and public health, forty researchers, half of them ours. Its work is published in full. Its field stations follow our environmental rules. Those two conditions are the offer."
+> **Academy Envoy:** "We can offer visiting places for Kunasaian researchers. Separately, we can establish a joint programme here in Atiaiaba, in materials science and public health. Our plan is for forty researchers, half from the Academy. We'd require publication of the full results and our environmental rules at the field stations."
 
-> **Celeste Aroun:** "It is the only offer this year that asks for nothing at the port."
+> **Celeste Aroun:** "The terms cover the university and field stations. There are no port rights in the draft."
 
 → record
 
@@ -39,13 +39,13 @@ The Federal University of Tekoku has lent its council room. The envoy of the Vel
 
 ⚙️ The objection. One line, the one the engine picked. The envoy states it as a fact she has to report, without heat. If two or more apply, she says the joint programme is withdrawn.
 
-> `[if: flag.veldmoor_objection == 'cartels']` **Academy Envoy:** "The Academy's council reads the reports from your river. It understands that an arrangement exists with the people who control it. Our researchers would work under that arrangement. The council is troubled by it."
+> `[if: flag.veldmoor_objection == 'cartels']` **Academy Envoy:** "The Academy's council read the reports from your river. It asks whether an arrangement exists with the people who control access. Its researchers would need to work on public terms that the university can put in writing."
 
-> `[if: flag.veldmoor_objection == 'files']` **Academy Envoy:** "The Academy's council read that the families' petition on the old files was left without an answer. An academy publishes what it finds. The council asks whether that will be welcome here."
+> `[if: flag.veldmoor_objection == 'files']` **Academy Envoy:** "The Academy's council read that the records sought in the families' petition are still closed. We would need a written commitment that the university can publish the results of the work it does with us."
 
-> `[if: flag.veldmoor_objection == 'taua']` **Academy Envoy:** "The Academy's council read that the works in the Tauá Hills went ahead over the objections on the land. Our field stations could not operate that way. The council is troubled by it."
+> `[if: flag.veldmoor_objection == 'taua']` **Academy Envoy:** "The Academy's council asked whether the works in the Tauá Hills went ahead over the councils' objections. It has your instruction to keep to the schedule. It wants to know how you'd handle permission for the field stations."
 
-> `[if: (flag.files_shelved && flag.taua_forced) || (flag.files_shelved && (flag.cartel_toll || flag.cartel_accommodation == 2 || flag.cartel_line == 'soften')) || (flag.taua_forced && (flag.cartel_toll || flag.cartel_accommodation == 2 || flag.cartel_line == 'soften'))]` `[flag: veldmoor_withdrawn = true]` **Academy Envoy:** "It is not the only matter in the council's minutes. For this year it withdraws the joint programme. The places for your researchers remain open."
+> `[if: (flag.files_shelved && flag.taua_forced) || (flag.files_shelved && (flag.cartel_toll || flag.cartel_accommodation == 2 || flag.cartel_line == 'soften')) || (flag.taua_forced && (flag.cartel_toll || flag.cartel_accommodation == 2 || flag.cartel_line == 'soften'))]` `[flag: veldmoor_withdrawn = true]` **Academy Envoy:** "The council listed several concerns in its minutes. For this year it withdraws the joint programme. The visiting places for your researchers remain open."
 
 → decide
 
@@ -54,15 +54,15 @@ The Federal University of Tekoku has lent its council room. The envoy of the Vel
 ⚙️ The first answer takes the places and commits to nothing else. The academy and "answer the objection" are hidden when the council withdrew the programme.
 
 1. **"We accept the places for our researchers."** `[flag: veldmoor_terms = places]` `[veldmoor relation +1]` `[kaval loyalty +1]`
-   ↳ > **Helena Kaval:** "I'll have the list ready by the end of term. This time I know who to send."
+   ↳ > **Helena Kaval:** "I'll ask the universities for names and check who can travel before the term ends."
 2. **"We accept the academy, with your publishing and environmental rules."** `[show if: !flag.veldmoor_withdrawn]` `[flag: veldmoor_terms = academy]` `[veldmoor relation +2]` `[education +1 @ tekoku]` `[approval_rv +2 @ tekoku]` `[kaval loyalty +2]` `[-1 IDEN]` `[if: !flag.tech_partner]` `[flag: tech_partner = veldmoor]`
-   ↳ > **Academy Envoy:** "Then the first researchers arrive with the dry season. The Academy does not announce things. You may."
-   ↳ > **Helena Kaval:** "Tekoku has waited thirty years for a laboratory nobody in the capital could close."
+   ↳ > **Academy Envoy:** "I'll take the agreement back to the Academy. We'll work with the university on which researchers can come in the dry season."
+   ↳ > **Helena Kaval:** "I'll have the rector start with the rooms we can staff. Then we can give the researchers somewhere to work when they arrive."
 3. **"The council's doubt is fair. I will have that decision looked at again."** `[show if: flag.veldmoor_objection && !flag.veldmoor_withdrawn]` `[flag: veldmoor_terms = academy]` `[flag: veldmoor_condition = cartels]` `[if: flag.veldmoor_objection == 'files']` `[flag: veldmoor_condition = files]` `[if: flag.veldmoor_objection == 'taua']` `[flag: veldmoor_condition = taua]` `[if: true]` `[veldmoor relation +1]` `[education +1 @ tekoku]` `[kaval loyalty +1]` `[flag: path_hold += 1]` `[if: !flag.tech_partner]` `[flag: tech_partner = veldmoor]`
-   ↳ > **Academy Envoy:** "The Academy will sign on your word, Madam President. It will also read the next report."
-   ↳ > **Celeste Aroun:** "They will. They read everything."
+   ↳ > **Academy Envoy:** "The Academy will sign on your word, Madam President. I'll attach the matter you've agreed to review. We'll ask for the findings when the review is complete."
+   ↳ > **Celeste Aroun:** "I'll put the review and the joint programme on separate pages, so your council can see exactly what we've agreed."
 4. **"Kunasai's universities will set their own rules. Thank the Academy for us."** `[flag: veldmoor_terms = declined]` `[veldmoor relation -1]` `[kaval loyalty -1]` `[nf opinion +1]` `[+1 IDEN]`
-   ↳ > **Academy Envoy:** "I will report it as you said it. The offer does not expire. It simply will not be repeated."
+   ↳ > **Academy Envoy:** "I will report it as you said it. I'll take the agreement back unsigned."
 
 ## close
 

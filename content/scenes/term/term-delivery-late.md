@@ -16,11 +16,23 @@ turn: 3
 
 ## opening
 
-> `[if: flag.project1_operating]` **Tobias Marne:** "The first project is open and people use it. Its operator signs for it every month. That page I am not worried about."
+> `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope == 'road']` **Tobias Marne:** "At Tauá the local office has signed for the survey road and landing in use. The page for the yard is still a proposal."
 
-> `[if: flag.project1_awarded && !flag.project1_operating]` **Tobias Marne:** "The first project has a contractor, a site and a date that has moved twice. It will open under somebody else."
+> `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope != 'road']` **Tobias Marne:** "The Tauá yard is in use. I've attached its operating boundary and the record of requests that would need a separate clearance."
 
-> `[if: flag.project1_held && !flag.project1_awarded]` **Tobias Marne:** "The first project was selected and held. The papers are complete. The ground is as we found it."
+> `[if: flag.project1_awarded == 4 && flag.project1_operating]` **Tobias Marne:** "The first railway junction is taking freight. I've attached the operator's loading terms and the schedule for the parts of the line still awaiting service."
+
+> `[if: flag.project1_awarded == 6 && flag.project1_operating && flag.sanitation_first_service == 'upper_lane']` **Tobias Marne:** "The upper lane's first sewer connections are in use. The utility has signed for those addresses. The other streets will need a separate order."
+
+> `[if: flag.project1_awarded == 6 && flag.project1_operating && flag.sanitation_first_service != 'upper_lane']` **Tobias Marne:** "The utility is serving the addresses in the first lower-blocks order. The remaining connection requests are listed on the next page."
+
+> `[if: flag.project1_operating && !(flag.project1_awarded == 1 || flag.project1_awarded == 4 || flag.project1_awarded == 6)]` **Tobias Marne:** "The local office has signed for the first phase in use. I've attached the operating notice."
+
+> `[if: flag.project1_awarded && !flag.project1_operating]` **Tobias Marne:** "The first project has a signed order and a work schedule. The handover lists the work still due before the local office can issue an opening notice."
+
+> `[if: flag.project1_awarded && flag.project1_schedule_revised]` **Tobias Marne:** "I've kept the revised first-project schedule with the original order, so the next office can see which dates were changed."
+
+> `[if: flag.project1_held && !flag.project1_awarded]` **Tobias Marne:** "The first order stayed unsigned. The appraisal is here, with the work still to do before it can come back for a decision."
 
 > `[if: flag.project2_operating]` **Tobias Marne:** "The first phase is open. The office that runs it has signed the notice."
 

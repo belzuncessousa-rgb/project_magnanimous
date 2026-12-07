@@ -10,4 +10,4 @@ priority: 2
 
 # A Trade With the Federation
 
-The President offered Ambassador Pryce an exchange: the Arennian Congress renews Kunasai's trade preferences and the Federation's director votes with Kunasai at the Fund; Kunasai keeps its other doors open. Mr Pryce said he would carry it home. Minister Aroun called it the best paper available that afternoon.
+The President offered Ambassador Pryce an exchange: the Arennian Congress renews Kunasai's trade preferences and the Federation's director votes with Kunasai at the Fund; Kunasai keeps its other doors open. Mr Pryce said he would carry it home. The existing terms still apply to shipments leaving Katanaí this week.

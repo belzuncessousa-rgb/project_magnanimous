@@ -14,19 +14,25 @@ background: president-office
 
 ## opening
 
-The engineer puts a marked map beside the cooperative's proposed trial. A grower draws a line with her finger from the intake to the last plot.
+The cooperative's engineer sets a map beside the proposed trial. A grower follows the canal with her finger to the plot at the far end. She has brought her irrigation bill and puts it on the corner of the map to hold it flat.
 
 > **Grower:** "Who measures what we actually get at this end?"
 
-> **Engineer:** "The university will measure the water, and farm workers can file their own report. These are the only plots covered by the draft."
+> **Engineer:** "The university would take the readings at both ends. The people who work the plots can file their own account with the cooperative. The draft covers only the plots marked here."
 
-> `[if: flag.tech_partner == 'federation' || flag.tech_partner == 'zharan']` **Engineer:** "The seed is licensed from the partner's laboratory. The licence says the readings are shared with them. The cooperative should hear that from us."
+> `[if: flag.tech_partner == 'federation' || flag.tech_partner == 'zharan']` **Engineer:** "The seed is licensed from the partner's laboratory for the trial. Its licence gives that laboratory a copy of the readings. The agreement on who measures and reports them is here in the protocol."
 
-> `[if: flag.tech_partner == 'veldmoor' || flag.veldmoor_exchange == 'accepted']` **Engineer:** "Two of the researchers who went to Veldmoor wrote this protocol. They sent it with a note: publish every reading, including the bad ones."
+> `[if: flag.veldmoor_exchange == 'accepted']` **Engineer:** "Two of the researchers who went to Veldmoor wrote this protocol with us. Their note asks that we publish every reading, including the bad ones."
 
-> `[if: flag.initiative.higher_ed && !flag.tech_partner]` **Engineer:** "The seed line is the university's own. It took the research budget of the first year to get it this far."
+> `[if: flag.tech_partner == 'veldmoor' && flag.veldmoor_exchange != 'accepted']` **Engineer:** "The university worked through the Academy programme on the protocol. The draft calls for publication of all the readings."
+
+> `[if: flag.initiative.higher_ed && flag.tech_partner != 'federation' && flag.tech_partner != 'zharan']` **Engineer:** "The seed line comes from our university. Its first-year research budget paid for the work so far."
+
+> **Grower:** "Then the new rules would start here, if the Senate approves it. I'll leave the rest of our water schedule where it is."
 
 1. **"Submit the limited trial to the Senate."** `[vote: tapira_trial_plot]`
+   ↳ The map and the reporting terms go in the record with the text put to the Senate.
 2. **"Keep the proposal at the cooperative for now."** `[flag: tapira_trial_held = true]`
+   ↳ The grower takes her bill off the map. The engineer files the proposal with the cooperative's current schedule.
 
 → END

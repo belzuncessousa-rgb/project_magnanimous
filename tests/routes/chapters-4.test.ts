@@ -253,14 +253,24 @@ describe('4.1 The equipment register: the first officers\' warning', () => {
 });
 
 describe('4.1 The works and the list', () => {
+  const signedWorks = (picks: typeof mine) => {
+    const game = startOf('4.1', { control: { project1: 'private' }, picks: { ...picks,
+      'term-award-1-1': [/cleared yard|full yard|survey road/i],
+      'term-award-1-4': [/existing yard/i],
+      'term-award-1-6': [/lower blocks/i],
+    } });
+    expect(available(game, 'p3-project-incident')).toBe(true);
+    return game;
+  };
+
   it('under an explicit calm the mine pays a toll, and stopping it ends the calm', () => {
-    const toll = startOf('4.1', { picks: mine });
+    const toll = signedWorks(mine);
     flagsOf(toll).cartel_accommodation = 2;
     const r = play(toll, 'p3-project-incident', [/leave it\. the road/i]);
     expect(r.heard).toMatch(/pays a fee at the second bridge/);
     expect(flagsOf(toll).cartel_toll).toBe(true);
     expect(flagsOf(toll).cartel_accommodation).toBe(2);
-    const stop = startOf('4.1', { picks: mine });
+    const stop = signedWorks(mine);
     flagsOf(stop).cartel_accommodation = 2;
     const force = stop.state.compass.FORCE;
     play(stop, 'p3-project-incident', [/stop the payments/i]);
@@ -271,7 +281,7 @@ describe('4.1 The works and the list', () => {
   });
 
   it('without that calm the machines burn, and the contractor\'s arrangement is the toll', () => {
-    const game = startOf('4.1', { picks: mine });
+    const game = signedWorks(mine);
     flagsOf(game).cartel_accommodation = 0; flagsOf(game).contractor = 1;
     const r = play(game, 'p3-project-incident', [/come to an arrangement locally/i]);
     expect(r.heard).toMatch(/burned two of the road crew's machines/);
@@ -280,7 +290,7 @@ describe('4.1 The works and the list', () => {
 
   it('the sewer line asks who keeps the night: a police post, the neighbourhood\'s office, or nobody', () => {
     for (const [label, post, force] of [[/police escort/i, 'police', 1], [/give the association its office/i, 'community', -1]] as const) {
-      const game = startOf('4.1', { picks: sewer });
+      const game = signedWorks(sewer);
       const before = { force: game.state.compass.FORCE, fc: game.state.resources.FC };
       const r = play(game, 'p3-project-incident', [/the government pays for the houses now/i, label]);
       expect(r.heard).toMatch(/Marco Prestes signed the letter/);
@@ -293,9 +303,66 @@ describe('4.1 The works and the list', () => {
       flagsOf(game).periphery_security = false;
       expect(crisisPressure(game.state, strikes())).toBeCloseTo(withPost + 1, 5);
     }
-    const none = startOf('4.1', { picks: sewer });
+    const none = signedWorks(sewer);
     play(none, 'p3-project-incident');
     expect(flagsOf(none).periphery_security).toBeUndefined();
+  });
+
+  it.each([
+    [4, /compensate the families/i, 'compensation', 'n41-voice-bridge'],
+    [6, /the government pays/i, 'advance', 'n41-voice-trench'],
+    [6, /keep it quiet/i, 'hushed', undefined],
+    [1, /pause the road/i, undefined, 'n41-canopy-road'],
+    [1, /federal police on the road/i, undefined, 'n41-canopy-yard'],
+  ] as const)('covers the signed works and respects a withheld report (%s, %s)', (id, reply, action, item) => {
+    const game = signedWorks(id === 1 ? mine : id === 4 ? rail : sewer);
+    Object.assign(game.state.flags, { cartel_accommodation: 0, ibira_consent_breach: id === 1 });
+    game.state.resources.FC = 50;
+    expect(game.state.flags.project1_awarded).toBe(id);
+    play(game, 'p3-project-incident', [reply]);
+    expect(game.state.flags.works_incident_response).toBe(action);
+    const ids = game.collectEdition().papers.flatMap(p => p.items.map(i => i.id));
+    expect(ids.filter(id => /^n41-(voice-(bridge|trench)|canopy-(road|yard))$/.test(id))).toEqual(item ? [item] : []);
+  });
+
+  it.each([
+    [1, 'passed', 'c3t1-ledger-tax-1'], [1, 'watered', 'n42-ledger-tax-amended-1'],
+    [2, 'passed', 'c3t1-ledger-tax-2'], [2, 'watered', 'n42-ledger-tax-amended-2'],
+    [3, 'passed', 'c3t1-ledger-tax-3'], [3, 'watered', 'n42-ledger-tax-amended-3'],
+    [2, 'failed', 'n42-ledger-tax-failed'], [0, 'none', 'c3t1-ledger-tax-none'],
+  ] as const)('prints one Ledger account of tax direction %s and result %s', (direction, result, report) => {
+    const game = Game.newGame(content);
+    Object.assign(game.state, { chapter: 4, turn: 2 });
+    Object.assign(game.state.flags, { tax_direction: direction, 'vote.tax_reform': result,
+      tax_reformed: ['passed', 'watered'].includes(result) ? direction : undefined, tax_failed: result === 'failed' });
+    const ids = game.collectEdition().papers.flatMap(p => p.items.map(i => i.id));
+    expect(ids.filter(id => id.includes('ledger-tax-'))).toEqual([report]);
+  });
+
+  it.each([1, 2, 3, 4])('publishes a January position only with permission (%s)', stance => {
+    for (const permission of [false, true]) {
+      const game = Game.newGame(content);
+      Object.assign(game.state, { chapter: 2, turn: 2 });
+      Object.assign(game.state.flags, { reform_stance: stance, reform_stance_public: permission });
+      const reports = game.collectEdition().papers.flatMap(p => p.items).filter(i => i.id.startsWith('c2t2-ledger-reform-'));
+      expect(reports).toHaveLength(permission ? 1 : 0);
+    }
+  });
+
+  it.each([
+    ['avros', 'accepted'], ['avros', 'care'], ['corvel', 'accepted'], ['corvel', 'care'],
+  ] as const)('keeps the payer and recipient straight at Justice and in the press (%s, %s)', (source, purpose) => {
+    const game = Game.newGame(content);
+    Object.assign(game.state.flags, { anticorruption_formed: true, lara_benefit: purpose === 'care' ? 1 : 2, lara_offer_from: source, lara_offer: purpose });
+    Object.assign(game.state, { chapter: 6, turn: 1 });
+    const file = play(game, 'term-files-reckoning', [/heard enough/i, /say nothing/i, /give the department/i]);
+    Object.assign(game.state, { chapter: 7, turn: 1 });
+    const press = play(game, 'term-record-review', [/no comment/i]);
+    for (const response of [file, press]) {
+      expect(response.heard).toMatch(source === 'corvel' ? /Corvel/i : /cousin/i);
+      expect(response.heard).toMatch(purpose === 'care' ? /mother's care/i : /payment (to you|you received)/i);
+      if (purpose === 'care') expect(response.heard).not.toMatch(/payment (to you|you received)/i);
+    }
   });
 
   it('Kesht names the Piranhas; the port director and the file on Avros appear only on their routes', () => {
@@ -729,6 +796,20 @@ describe('4.2 The room at the community centre', () => {
     play(separate, 'party-fff-centre', [/discuss the fff's legislative proposal/i, /keep the grant and the bill separate/i, /finish the meeting/i]);
     expect(flagsOf(separate).fff_deal).toBeUndefined();
     expect(separate.state.compass.RELIG).toBe(relig - 1);
+  });
+
+  it.each([
+    [/costed grant/i, 'grant', 1],
+    [/any eligible provider/i, 'open_rules', 0],
+    [/keep the grant/i, undefined, -1],
+  ] as const)('keeps the same bargain when the kitchen schedule comes back (%s)', (pick, deal, shift) => {
+    const game = startOf('4.2');
+    Object.assign(flagsOf(game), { communion_service_decision: 3, communion_service_revised_ready: true });
+    const before = game.state.compass.RELIG;
+    play(game, 'party-fff-service-reply', [/approve the revised/i, pick]);
+    expect(flagsOf(game).fff_deal).toBe(deal);
+    expect(Boolean(flagsOf(game).muul_bridge_possible)).toBe(deal === 'open_rules');
+    expect(game.state.compass.RELIG).toBe(before + shift);
   });
 
   it('paying the parishes\' kitchens first is a religious choice the Front resents', () => {

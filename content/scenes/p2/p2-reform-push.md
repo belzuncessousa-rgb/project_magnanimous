@@ -18,11 +18,11 @@ order: 11
 
 ## opening
 
-Senator Lessa's motion was filed last week. It has signatures from Ibicuí's senators, the Civic Alliance and about half of the Capital Party.
+Senator Lessa filed her motion last week. It would give each state a share of Senate seats based on what it produces. The Civic Alliance and about half of the Capital Party signed it, along with senators from Ibicuí.
 
-Mertens has asked to see you about it, with Livia. Two senators of the Capital Party are waiting in the next room, and Lessa is with them.
+Mertens has asked to see you before the drafting begins. Lessa takes the chair nearest the door and puts the filed motion on her lap. Livia tells Mertens the Capital Party's two senators are waiting in the next room.
 
-> **Caio Mertens:** "The Senate can take up Lessa's motion on its own, or hear a government package instead. Before you draft anything, hear what each bench wants in a text and what it will not sign."
+> **Caio Mertens:** "Lessa's motion is on the Senate's list. The government can take a position on it and still put forward a package of its own. Before you draft that, we should see what each bench would need to vote for it."
 
 → round
 
@@ -40,15 +40,15 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 
 ⚙️ Mertens for the Order and Progress Party: no seat change and no change to the presidential count, as party rule, not as a price; on everything else it has a price (a concession now or an office later). Then for the National Front: it asks for retention, state authority and emergency decrees left alone; its red line in his words. Dry, amused.
 
-> **Caio Mertens:** "My party first. Odel is against a change to the Senate seats and against a change to the presidential count. He calls that the party and not a price. I have never seen him offered enough to find out."
+> **Caio Mertens:** "My party first. Odel wants to keep the Senate seats and the presidential count as they are. He told his bench that before he sent me in. It would take a great deal for him to go back with a different answer."
 
 > **Caio Mertens:** "On everything else Odel has a price. A real concession now, or an office later. He prefers later. He likes to be owed."
 
 > `[if: flag.bench_debt.opp]` **Caio Mertens:** "He is already owed, since the budget. He mentioned it to me twice this week, kindly."
 
-> **Caio Mertens:** "The National Front. Daur asks for three things: Tekoku keeps more of its receipts, the states run their own services, and nobody touches emergency decrees. He will not say why he likes decrees."
+> **Caio Mertens:** "The National Front wants Tekoku to keep more of what it collects, the states to run their own services, and the President's emergency orders left alone. Daur asked me to put the last one in the minutes before he left."
 
-> **Caio Mertens:** "And he gave me one sentence to carry to you. 'The Front will not sign a text that puts Tekoku behind Mognagna.' A schedule by population does that: eighteen seats against twenty-five."
+> **Caio Mertens:** "He gave me a sentence to carry to you. 'The Front will not sign a text that puts Tekoku behind Mognagna.' By population, Tekoku would have eighteen seats to Mognagna's twenty-five. If you put that on the first page, he'll want a great deal from the rest of it."
 
 1. **"And a schedule by output?"**
    ↳ > **Caio Mertens:** "Tekoku goes from twenty to nineteen and Mognagna falls to nine. The Front can live with that. It will not thank you for it."
@@ -60,14 +60,14 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 
 ⚙️ Livia for the governors: Porper (Mognagna) and Gaciarez (Ibira) want equalization protected; Governor Trembolo of Tapira wants retention; all five want authority over services. Then the Faith and Family Front (state authority, against a Senate by output) and the Communist Vanguard (equalization; it will not sign a Senate by output). Practical, a little tired.
 
-> **Livia Harvan:** "The governors want the same clause for different reasons. All five would take authority over services. Porper in Mognagna and Gaciarez in Ibira want the equalization payments protected in the text. Governor Trembolo of Tapira wants the opposite: the states keep more of what they raise."
+> **Livia Harvan:** "All five governors want more say over their services. Porper in Mognagna and Gaciarez in Ibira also want federal transfers protected. Those payments help poorer states meet the cost of services. Governor Trembolo of Tapira wants his state to keep more of the revenue it already collects."
 
-> **Livia Harvan:** "The Faith and Family Front wants the states to run their own services. Its voters are in Mognagna and Tapira, so it dislikes a Senate by output and is cool on one by population. It has no line it won't cross."
+> **Livia Harvan:** "Faith and Family would give the states control of services. A Senate by output would cost Mognagna seats. Population would cost Tapira seats. They have voters in both, so their bench will look at what the rest of the package gives those states."
 
-> **Livia Harvan:** "The Vanguard does. Keln will sign equalization gladly. A Senate weighted by output is the clause she refuses. She would have to be given a great deal to explain it."
+> **Livia Harvan:** "Keln wants the transfers protected. She'll have a hard time defending a Senate by output to her bench when Mognagna and Ibira lose so many seats. She would need something substantial to take back with it."
 
 1. **"And our own bench?"**
-   ↳ > **Livia Harvan:** "By output, our Mognagna and Ibira senators lose. By population, Mognagna gains five and only Ibira loses. If you must change the seats, population is the schedule our party can vote for."
+   ↳ > **Livia Harvan:** "By output, our delegations from Mognagna and Ibira both lose seats. By population, Mognagna gains five and Ibira still loses nine. Of the two changes, population gives our bench more to defend."
 2. **"Understood."**
 
 → round
@@ -76,9 +76,9 @@ Mertens has asked to see you about it, with Livia. Two senators of the Capital P
 
 ⚙️ The Capital Party in person: Lucas Belzens (party leader, Ibicuí) and Vando Trembolo (bench leader, Tapira). Their split is the party's stance on each text. GDP suits both. Population divides them: Lucas for, Vando against. One vote per state reverses them: Vando for, Lucas will not sign. Retention is what Vando asks for in exchange. Lucas is courteous and exact; Vando is blunt. Politics only: their private lives are not written here (personal detail: author and ChatGPT). Vando answers for the budget vote when his bench was bought (`bench_debt.cp`); Lucas recalls the dinner at 3.2 when they spoke there (`bond.lucas`).
 
-Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for Ibicuí. Vando Trembolo leads its bench and sits for Tapira. Lessa comes in behind them and takes the chair nearest the door.
+Livia brings in Lucas Belzens and Vando Trembolo. Belzens leads the Capital Party and sits for Ibicuí. Trembolo leads its Senate bench and sits for Tapira. He unfolds a copy of the table and puts a finger on his state's row.
 
-> `[if: flag.bond.lucas >= 1]` **Lucas Belzens:** "We spoke at the dinner for President Arguedas. I will be as plain here as I was there."
+> `[if: flag.bond.lucas >= 1]` **Lucas Belzens:** "We spoke at the dinner for President Arguedas about where we grew up. I brought the seat table for the whole state today."
 
 > **Lucas Belzens:** "Madam President. A Senate by output suits my whole party. Ibicuí goes from twenty seats to forty-eight, and Tapira keeps its twenty."
 
@@ -88,7 +88,7 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 
 > **Vando Trembolo:** "There is a third idea in the corridors. One vote for each state when the country elects a president. Tapira would count as much as Ibicuí. I could explain that at home."
 
-> **Lucas Belzens:** "I could not. Ibicuí is more than a third of the voters and would become a fifth of the count. I will not sign that, in any package."
+> **Lucas Belzens:** "Ibicuí has more than a third of the voters. That would give us a fifth of the presidential count. I will not sign that as it stands."
 
 > **Vando Trembolo:** "What I want is simple. The states keep more of what they raise. Put that in your text and I can bring the farms to almost anything else in it."
 
@@ -104,7 +104,7 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
    ↳ > **Lucas Belzens:** "Then you have heard my answer before you asked. I will repeat it wherever I am invited to speak."
    ↳ > **Vando Trembolo:** "Mine was different."
 
-⚙️ `rival.lucas.charge` is the charge Lucas makes in person at the forum. Reader still to build: `term-forum` (8.2). `popularity.cp` is read by the election (src/game/election.ts).
+Livia sees the two senators out. Trembolo takes his table with him.
 
 → round
 
@@ -112,7 +112,7 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 
 ⚙️ Lessa as sponsor, a Capital Party senator who answers to neither Lucas nor Vando comfortably. She recalls what Lara told her at 1.2 (`reform_stance`). She also speaks for the Civic Alliance: for a Senate by output, for its selection rule, against immunity for everyone. Precise, patient, keeping count.
 
-> **Augusta Lessa:** "My motion is short. Senate seats by each state's share of national output. Nothing else is in it."
+> **Augusta Lessa:** "My motion gives each state a share of the Senate equal to its share of national output. It leaves the presidential count and the powers of the states as they are."
 
 > `[if: flag.reform_stance_public && flag.reform_stance == 1]` **Augusta Lessa:** "In January you told me you were open to changing the seats. The first page gives you the gain or loss in each delegation."
 
@@ -130,7 +130,7 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 
 `[if: !flag.reform_stance_public && flag.reform_stance == 4]` Lessa gives you a separate envelope marked *For the President*. Inside is the draft on state powers you asked for in January. It carries no signatures.
 
-> **Augusta Lessa:** "The Civic Alliance signs with me. It wants seats by contribution and its rule on how senior offices are filled. It will not sign a text that protects senators and the President together from investigation."
+> **Augusta Lessa:** "The Alliance signed this motion. For a package, they'd also want their rule for senior appointments. If you protect both senators and the President from investigation, Telves will want more in exchange."
 
 1. **"Do you answer for your party's bench?"**
    ↳ > **Augusta Lessa:** "No. Senator Belzens leads the party and Senator Trembolo leads the bench. I have the signatures."
@@ -143,20 +143,20 @@ Livia shows in two senators. Lucas Belzens leads the Capital Party and sits for 
 ⚙️ The government's position on Lessa's motion at 4.1, written to `reform_position`. Each option carries one line that reads the 1.2 reply (`reform_stance`): consistent with it, or a reversal that Lessa notices. `reform_position` is read by the drafting table.
 
 1. **"The government supports the motion. The states that pay should be heard."** `[flag: reform_position = 1]` `[approval +3 @ ibicui]` `[approval -4 @ mognagna, ibira]` `[opp opinion -2]` `[mertens loyalty -1]` `[lessa loyalty +2]` `[cv opinion -1]` `[-1 STRUCT]`
-   ↳ > **Caio Mertens:** "Then I'll count for it, even though my party will vote against. That's my job."
+   ↳ > **Caio Mertens:** "I'll count the votes for her motion. I expect Odel to lead my bench against it."
    ↳ `[if: flag.reform_stance == 3 && !flag.reform_stance_public]` Lessa looks up from the motion. She turns it over and writes down the date.
    ↳ `[if: flag.reform_stance == 3 && flag.reform_stance_public]` > **Augusta Lessa:** "In January this was not a priority. I will not ask what changed."
 2. **"The government opposes it. The poor regions need their senators."** `[flag: reform_position = 3]` `[approval +3 @ mognagna, ibira]` `[approval -4 @ ibicui]` `[opp opinion +1]` `[lessa loyalty -2]` `[+1 WELF]`
-   ↳ > **Caio Mertens:** "Then it will fail. Lessa will make it a campaign."
+   ↳ > **Caio Mertens:** "It will be hard for her to carry it without the government. She can still ask the clerk to put it to a vote."
    ↳ `[if: flag.reform_stance == 1 && !flag.reform_stance_public]` `[lessa loyalty -1]` Lessa takes the copy she had set aside for you and puts it back in her case.
    ↳ `[if: flag.reform_stance == 1 && flag.reform_stance_public]` `[lessa loyalty -1]` > **Augusta Lessa:** "In January you were open. I wrote the word down."
 3. **"We'll propose an alternative: more powers and revenue for the states, and leave the Senate as it is."** `[flag: reform_position = 4]` `[flag: decentralisation_seed = true]` `[livia loyalty +1]` `[lessa loyalty -1]` `[approval +1 @ all]`
-   ↳ > **Caio Mertens:** "A substitute bill. It's an old manoeuvre, but a good one. The OPP can live with it. Lessa will call it a trick."
-   ↳ > **Livia Harvan:** "The governors will like it. All five of them, for different reasons."
+   ↳ > **Caio Mertens:** "I'll tell the clerk you're preparing a government text with the same seats and more powers for the states. Odel can look at its other clauses once we have them."
+   ↳ > **Livia Harvan:** "We should have the draft ready before the governors ask which powers and which receipts."
    ↳ `[if: flag.reform_stance == 4 && !flag.reform_stance_public]` She has the draft on state powers ready when Mertens asks for it.
    ↳ `[if: flag.reform_stance == 4 && flag.reform_stance_public]` > **Augusta Lessa:** "You said as much in January. I cannot say I was not told."
 4. **"The government takes no position. Each senator votes as they see fit."** `[flag: reform_position = 2]` `[flag: reform_bench_freed = true]` `[pm opinion +1]` `[lessa loyalty +1]`
-   ↳ > **Caio Mertens:** "A free vote. It looks democratic and it lets your senators go home safe. It probably means the motion fails narrowly."
+   ↳ > **Caio Mertens:** "I'll count it as a free vote. Some of our senators have been waiting to hear that. The government can still bring its own draft."
 
 ## lessa
 
@@ -172,9 +172,9 @@ Lessa stands.
 > **Augusta Lessa:** "I'll be quick. I hear you've decided. I'd like to hear it from you."
 
 1. **Tell her**
-   ↳ `[if: flag.reform_position == 1]` > **Augusta Lessa:** "Thank you. I'll need your senators, not only your words. Your bench is the whole vote."
-   ↳ `[if: flag.reform_position == 3]` > **Augusta Lessa:** "Then I'll lose on the floor, and I'll lose loudly. Ibicuí will remember which of its daughters voted against it."
-   ↳ `[if: flag.reform_position == 4]` > **Augusta Lessa:** "A substitute. You'll give the states money so they stop asking for seats. It's clever. I'll vote against it, and I'll tell everyone why."
+   ↳ `[if: flag.reform_position == 1]` > **Augusta Lessa:** "Thank you. I'll ask your floor leader how many of your senators I can count."
+   ↳ `[if: flag.reform_position == 3]` > **Augusta Lessa:** "I'll ask for the motion to be heard anyway. I owe the sponsors a count they can take back to Ibicuí."
+   ↳ `[if: flag.reform_position == 4]` > **Augusta Lessa:** "I'll read your substitute. A governor may get more say over the schools and still come here with twenty senators. That's the question I'm asking the Senate to vote on."
    ↳ `[if: flag.reform_position == 2]` > **Augusta Lessa:** "A free vote. Very well. It's more than any government has given me."
 
 → close

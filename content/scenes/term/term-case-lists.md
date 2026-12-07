@@ -23,11 +23,17 @@ Kesht has two folders on the table and does not open either. They are the same g
 
 > `[if: !flag.salgado_resigned]` **Renata Salgado:** "And what a judge will accept. I will say when the two are different."
 
-> `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The ministry will say what a court can accept, Madam President. Minister Salgado's notes on these files end in the spring."
+> `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The ministry will say what a court can accept, Madam President. I have the notes Minister Salgado left with the registry."
 
 `[flag: met.independent_justice = true]` At the end of the table, federal prosecutor Rosa Vilar turns two files face down so you can see the labels on their backs. Both carry the same witness number.
 
 > **Rosa Vilar:** "These looked like two accounts until we checked them. It's one person telling the same story twice. I've left both on the list so whoever takes them next knows why I haven't signed."
+
+> `[if: flag.kesht_review_action == 'review']` **Rosa Vilar:** "Justice gave the papers on those three men a registry number. That's how I found the first copy. You can follow the whole referral from the number in the corner."
+
+> `[if: flag.kesht_review_action == 'outstanding']` **Rosa Vilar:** "Your office kept a list of the missing papers on those three men. I've brought it up to date. Two offices sent us copies of the same page."
+
+> `[if: flag.kesht_review_action == 'close']` **Rosa Vilar:** "Your office closed its review of the three names. Justice kept the papers it had received. They're here if you want to see what we had at the time."
 
 ⚙️ One line on how the term's line turned out, from the person who carried it.
 

@@ -268,9 +268,13 @@ The telephone on Livia's side of the table rings. She listens for a long time an
 
 > **Livia Harvan:** "The Ledger. They have a document. It did not come from us and I do not know who gave it to them. They print on Thursday and they are asking whether the President wishes to comment."
 
-> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel']` **Livia Harvan:** "It concerns Pelan Avros's cousin's company. And a payment to you."
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "It concerns Pelan Avros's cousin's company. And a payment to you."
 
-> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel']` **Livia Harvan:** "It concerns a director at Corvel. And a payment to you."
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It concerns Pelan Avros's cousin's company. They have a record of the bills paid for your mother's care."
+
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "It concerns a director at Corvel. And a payment to you."
+
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It concerns a director at Corvel. They have a record of the bills paid for your mother's care."
 
 > `[if: flag.record_focus == 'honest']` **Caio Mertens:** "An hour ago we said we would tell people what we had not finished. Here is a chance, and sooner than I wanted."
 

@@ -19,11 +19,11 @@ required: false
 
 ## opening
 
-The same room as last year, above the container terminals. Nima Sadrah stands when you come in. A delegate of the port workers is by the window with his cap in his hand; the port office asked him to attend. Celeste Aroun takes the chair beside yours.
+Nima Sadrah stands when you enter the same room above the container terminals. A delegate from the port workers' hiring hall waits by the window, cap in hand. The port office has asked him to hear the offer and put questions for the workers. Celeste Aroun draws a chair up for him.
 
 > **Nima Sadrah:** "Madam President. Thank you for coming to Katanaí again. Premier Kasrai remembers that you came the first time."
 
-> `[if: flag.zharan_financing]` **Nima Sadrah:** "You asked the bank to draw up terms last year. The board has kept the correspondence. Today I'd like to discuss the port itself."
+> `[if: flag.zharan_financing]` **Nima Sadrah:** "You asked for a memorandum last year. The bank has kept the correspondence. Today I'd like to discuss what our lines would need at Katanaí."
 
 > `[if: flag.zharan_financing_studied && !flag.zharan_financing]` **Nima Sadrah:** "Last year you said you would study our offer. We have not hurried you. We do not hurry anyone."
 
@@ -33,7 +33,7 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 > `[if: flag.pryce_position == 'bargain']` **Nima Sadrah:** "I am told you made a trade with the Ambassador. We admire a good trade."
 
-> `[if: flag.export_agreement == 'concession']` **Nima Sadrah:** "And the ore of the Tauá Hills has a first buyer in the south. We read that with regret, and without surprise."
+> `[if: flag.export_agreement == 'concession']` **Nima Sadrah:** "I understand buyers from the south will have first refusal on the Tauá ore. Our own buyers will want to know how they'll be heard when that contract is offered."
 
 > **Nima Sadrah:** "I have one request and some things to offer. The request is a place at this port."
 
@@ -52,16 +52,18 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 ⚙️ The Zharan half of the two security offers (cartels dossier; foreign-regional dossier, the Zharan option of the Tarev question). Tarev's government lives on Zharani credit; the laboratories that supply the Red Tree are on its bank of the river. Zharan can lean on Chairman Morav. Arenza will read it as Zharan arranging the neighbourhood (Arguedas's warning at 3.2). `tarev_stance` is written once by the first host taken; when the Federation's hub already wrote it, the lean on Tarev is still offered as cooperation (`security_coop.zharan`) but the stance stays.
 
-> **Nima Sadrah:** "The laboratories that feed your river are on the Tarev side. Chairman Morav owes my country a great deal. If Zharan asks him to close them, some will close."
+> **Nima Sadrah:** "Chairman Morav's government relies on credit from Zharan. We can ask him to act against the cartel activity on his side of the river. He usually takes our calls."
 
-> **Celeste Aroun:** "And Tarev will know who asked us to ask. So will Arenza. President Arguedas warned us about exactly this."
+> `[if: done.p2-arguedas]` **Celeste Aroun:** "President Arguedas warned us about letting Zharan speak to our neighbours for us. Arenza will ask whose terms Morav is acting on."
 
-> `[if: flag.security_coop.federation]` **Nima Sadrah:** "I know the Federation's people are already on that river. We do not object. We would only like not to be the last to hear what they find."
+> `[if: !done.p2-arguedas]` **Celeste Aroun:** "Arenza will ask whose terms Morav is acting on. Tarev will know we asked Zharan to make the approach."
+
+> `[if: flag.security_coop.federation]` **Nima Sadrah:** "We know you have terms for cooperating with the Federation. Our office would ask what you expect to share with us if we make the approach."
 
 1. **"Not today. Tarev is a conversation for the Exterior ministry."**
    ↳ > **Nima Sadrah:** "Of course. Minister Aroun knows where to find me."
 2. **"Ask Chairman Morav. Kunasai will remember who did."** `[flag: security_coop.zharan = full]` `[cartels capacity_rv -3]` `[zharan relation +1]` `[federation relation -1]` `[arenza relation -1]` `[-1 IDEN]` `[if: !flag.tarev_stance]` `[flag: tarev_stance = zharan]`
-   ↳ > **Nima Sadrah:** "It will be done quietly. That is the only way it can be done."
+   ↳ > **Nima Sadrah:** "I'll ask our ministry to make the approach and tell Minister Aroun when we hear back."
 3. **"Limited terms, with you and with the Federation both. Each of you sees what the other is given."** `[show if: flag.security_coop.federation && flag.initiative.foreign_shielding]` `[flag: security_coop.zharan = limited]` `[flag: security_coop.federation = limited]` `[cartels capacity_rv -1]` `[aroun loyalty +1]` `[if: !flag.tarev_stance]` `[flag: tarev_stance = zharan]`
    ↳ > **Celeste Aroun:** "Darian's service can hold both of them at arm's length. It is why you funded it."
    ↳ > **Nima Sadrah:** "An unusual arrangement. We will try it."
@@ -74,14 +76,14 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 ⚙️ The technology package, Zharan's version (education dossier): cheap handsets and network equipment, school tablets, with the maintenance done from a Zharani depot at the port. Cheaper than the Federation's and tied to the port, not to the market. Only for a president who did not grow knowledge at home and has no partner yet.
 
-> **Nima Sadrah:** "Our makers can equip your schools and your networks for about 6.0. They ask no change in your market. They ask that the maintenance is done from a depot of ours, here at the port."
+> **Nima Sadrah:** "For 6.0 our makers can supply tablets for the schools and equipment for the public networks. They'd keep maintenance staff here at the port in a depot of their own. The package leaves your market rules as they are."
 
-> **Celeste Aroun:** "A depot is a building with their people in it. It would be the first."
+> **Celeste Aroun:** "The depot would house their maintenance staff. This page gives them a place to service the equipment. Any rights to operate a berth or a terminal are for you to decide separately."
 
 1. **"Send the specification to Minister Kaval."**
    ↳ > **Nima Sadrah:** "With pleasure."
 2. **"We'll take the package, and the depot."** `[cost: 6 FC]` `[flag: tech_partner = zharan]` `[zharan relation +2]` `[federation relation -1]` `[nation technology +1]` `[household +2 @ all]` `[-1 IDEN]`
-   ↳ > **Nima Sadrah:** "The first shipment can be here before the school year."
+   ↳ > **Nima Sadrah:** "I'll have the suppliers work out the first shipment with your ministries. They'll give the schools a date once they've checked what can be delivered and installed."
 3. **"Kunasai will learn to build its own."** `[kaval loyalty +1]` `[+1 IDEN]`
    ↳ > **Nima Sadrah:** "An admirable ambition. We had it once. It took forty years."
 
@@ -91,11 +93,11 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 ⚙️ Information only: the seed of the second debt decision (5.1). Zharan's bank would take over part of what Kunasai owes the Fund at about half the charge. The price of that depends on the answer about the port, and he says so.
 
-> **Nima Sadrah:** "My bank would take over part of what you owe the Fund, at about half the Fund's charge. The Fund's conditions would leave with the Fund."
+> **Nima Sadrah:** "Our bank would consider taking over part of what you owe the Fund, at about half the Fund's charge. The debt we take on would be on our bank's terms."
 
-> **Celeste Aroun:** "And the bank's own conditions would arrive. Alexander will want them in writing before February."
+> **Celeste Aroun:** "Treasury will need the rate, the amount the bank would take over, and its conditions in writing before the February decision."
 
-> **Nima Sadrah:** "He will have them. What they say depends a little on today."
+> **Nima Sadrah:** "I'll ask the bank to send them. Its offer will depend on what we settle about the port today."
 
 1. **"I understand."**
 
@@ -105,19 +107,19 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 ⚙️ ONE answer. Aroun gives the warning first: what thirty years means and how the Federation reads a lease. The delegate says one sentence for the people who work the cranes. The open berth is the friend-of-all move and costs a point of standing abroad (1 EPI). The lease pays at signature and is the largest concession of the term. Refusing costs Zharan's good will and slows nothing that is not Zharani.
 
-> **Nima Sadrah:** "The eastern terminal is half used. Zharan's lines would lease it for thirty years, rebuild it, and pay 25.0 at signature. Or, if that is too much to ask of a friend, one berth with priority for our ships."
+> **Nima Sadrah:** "Our lines would lease the eastern terminal for thirty years, rebuild it and pay 25.0 at signature. The lease would let them operate the terminal. We could also use a single berth under the port authority, with priority for our ships if you agree."
 
-> **Celeste Aroun:** "Thirty years. The apprentices down there could be training their replacements while that lease is still running. At other ports their navy has used a leased terminal to refuel. The Federation will read it that way the same afternoon."
+> **Celeste Aroun:** "Thirty years. The apprentices down there could be training their replacements while that lease is still running. With a single berth, the port authority would still set the access terms. The Federation will read a lease as a longer commitment to Zharan."
 
 > **Delegate:** "Ask him who hires the crane drivers on a leased terminal, Madam President. Ask him in front of me."
 
-> **Nima Sadrah:** "We bring our supervisors and hire your workers. It is in every contract we sign."
+> **Nima Sadrah:** "Under the lease we'd bring our supervisors and hire locally for the crews. I can put that obligation in the contract."
 
 1. **"One berth, on commercial terms, open to every line that pays."** `[cost: 1 EPI]` `[flag: zharan_port = berth]` `[zharan relation +1]` `[aroun loyalty +1]`
    ↳ > **Nima Sadrah:** "I'll tell our ships' agents to book through the port office. They'd hoped for priority. I'll make sure they understand the queue applies to them too."
 2. **"Thirty years, the eastern terminal. Put the hiring clause on the first page."** `[gain: 25 FC]` `[flag: zharan_port = lease]` `[zharan relation +3]` `[federation relation -2]` `[unions opinion_rv -1]` `[nf opinion_rv -1]` `[-1 IDEN]` `[-1 ECON]`
    ↳ > **Nima Sadrah:** "On the first page. Premier Kasrai will want to thank you himself."
-   ↳ Aroun has the hiring clause brought forward before you sign. The delegate asks for a copy for the hiring hall. He folds it once and takes the stairs down to the quay.
+   ↳ Aroun has the hiring clause moved to the first page before you sign. The delegate asks for a copy for the hiring hall. He folds it once and takes the stairs down to the quay.
 3. **"Katanaí is not for lease, and there is no berth to spare this year."** `[flag: zharan_port = refused]` `[zharan relation -2]` `[nf opinion +1]` `[+1 IDEN]`
    ↳ > **Nima Sadrah:** "This year. I will write it down as this year."
 
@@ -125,7 +127,7 @@ The same room as last year, above the container terminals. Nima Sadrah stands wh
 
 Sadrah walks you to the stairs. Below, a ship is being turned by two tugs.
 
-> **Celeste Aroun:** "He will tell the Ambassador's people what you said before we reach the airport. They will tell us what he said. It is how the two of them keep in touch."
+> **Celeste Aroun:** "The port authority will need our answer in writing. I'll send its copy before the embassy starts briefing the shipping agents."
 
 1. **Go down to the car**
 

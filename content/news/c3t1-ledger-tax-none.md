@@ -1,12 +1,12 @@
 ---
 id: c3t1-ledger-tax-none
 paper: ledger
-chapter: 3
-turn: 1
-when: "flag.tax_direction == 0 || flag.tax_failed"
+chapter: 4
+turn: 2
+when: "flag.tax_direction == 0 && !flag.tax_failed"
 priority: 1
 ---
 
-# No Change to Taxes This Year
+# Treasury Leaves Rates Alone
 
-There will be no tax reform this year. The Treasury's revenue remains below forecast, and interest on the debt is unchanged.
+The government will keep the current tax schedules this year. The Treasury considered three proposals and sent none of them to the Senate.

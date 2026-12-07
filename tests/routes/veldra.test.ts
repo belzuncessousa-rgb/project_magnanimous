@@ -36,6 +36,21 @@ describe('St. Veldra: the council decides the name', () => {
     expect(steps.filter(s => s.scene === 'term-public-record').flatMap(s => s.heard).join()).toMatch(/uses Estuário/);
   });
 
+  it('takes the debate to the council even when the invitation came through the identity debate alone', () => {
+    const { game } = trace('V6 invitation without a civic pilot', 0.55, {
+      setup: game => {
+        Object.assign(game.state, { chapter: 4, turn: 3 });
+        game.state.compass.IDEN = -4;
+      },
+      first: ['party-veldra-envelopes'],
+      picks: { 'party-veldra-envelopes': [/support changing the name/i, /keep this between us/i] },
+      until: 5.1,
+    });
+    expect(game.state.flags.veldra_public_debate).toBe(true);
+    expect(game.state.flags.veldra_council_result).toBe('held');
+    expect(game.state.printedNews.filter(id => id.startsWith('n51-voice-veldra'))).toEqual(['n51-voice-veldra-held']);
+  });
+
   it('published opposition, motion rejected', () => {
     const { game, steps } = trace('V2 oppose → failed (roll 0.45 − 0.1)', 0.45, {
       setup: fromChapter(4),

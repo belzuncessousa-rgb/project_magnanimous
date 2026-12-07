@@ -8,6 +8,6 @@ priority: 2
 # ⚙️ 4.1: no retention for Tekoku, whatever happened to the package. Feeds the nf_mobilization meter (first fires from 5.1).
 ---
 
-# NOTHING FOR THE NORTH IN HER PACKAGE
+# TEKOKU STILL WAITS
 
-Two weeks of drafting in the capital, and not one clause that lets Tekoku keep what Tekoku earns. THE WATCHMAN read the text twice. Senator Daur read it once and went home to Atiaiaba.
+The sitting ended without a change to the share of revenue Tekoku can keep. THE WATCHMAN invites the capital to explain that result at the next meeting of our town councils.

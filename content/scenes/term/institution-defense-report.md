@@ -17,28 +17,30 @@ turn: 1
 
 ## opening
 
-Voss brings the equipment register he mentioned in the courtyard. A pencilled note beside one of the boats gives the workshop that has it.
+The Defense minister brings the notebook he used in the courtyard. He opens it beside a sheet the workshops sent to the ministry.
 
-> `[if: flag.initiative.border_staff]` **Aldric Voss:** "The posts have been asked which crews can use the new equipment. I'll ask the quartermaster to confirm what's arrived before we issue another patrol schedule."
+> `[if: flag.initiative.border_staff]` **Aldric Voss:** "The posts have sent their staffing requests. I asked the quartermaster for the depot receipts so we can tell them which purchases are already here."
 
-> `[if: !flag.initiative.border_staff]` **Aldric Voss:** "The posts are using what they have. Each workshop has sent a list of the repairs it can finish this month."
+> `[if: !flag.initiative.border_staff]` **Aldric Voss:** "The workshops have sent the repair dates they can still meet. I'd like the posts to have those before they make plans around the old dates."
 
 > `[if: flag.initiative.ballistics_institute]` **Aldric Voss:** "The Institute has a separate list. Its first students need a host and instructors before it can send an opening date."
 
-`[flag: met.independent_defense = true]` Quartermaster Davi Rios puts the equipment register down in front of Voss. The spine has split along a strip of green cloth. Rios holds it open at the right month while Voss reads.
+`[flag: met.independent_defense = true]` Quartermaster Davi Rios keeps the ministry's equipment register and checks it against depot receipts. He brings it over with one hand under the spine, where the green cloth has split, and holds it open at the right month for the minister.
 
-> `[if: flag.jaguars_defunded || flag.budget.defense == 'cut']` **Davi Rios:** "The reduced total is already in the register, Madam President. Each item that went unrepaired is marked, with the post that is doing without it."
+> `[if: flag.budget.defense == 'cut']` **Davi Rios:** "The reduced Defense total is in the register. Next to each repair we had to postpone, I've written the workshop and the office that's waiting for it."
 
-> `[if: !(flag.jaguars_defunded || flag.budget.defense == 'cut')]` **Davi Rios:** "Every entry is matched to a depot receipt, Madam President. The three that are not are marked, with the reason."
+> `[if: flag.budget.defense != 'cut']` **Davi Rios:** "I've matched the deliveries to the depot receipts. There are three entries I'm still checking. They're marked in pencil until the depots answer."
 
-Voss catches a pencilled entry at the bottom of the page. Rios shows him the depot's copy. The delivery date had been moved after both men signed. Voss amends his own book.
+> `[if: flag.jaguars_defunded]` **Davi Rios:** "The Guard transfer is on its own sheet. It shows which old orders were cancelled and which offices received the equipment already on hand."
+
+The minister points to a pencilled entry at the bottom of the page. Rios shows him the depot's copy. The delivery date was moved after the two men signed. The minister takes a pencil and amends his own book.
 
 1. **"Give me the confirmed deliveries and the repairs still outstanding."** `[flag: defense_report_action = equipment]`
-   ↳ Voss marks the depot receipts the quartermaster can reconcile against the register.
+   ↳ Rios marks the receipts he can reconcile. The minister asks him to leave the workshop estimates with a separate list of the repairs that have yet to be accepted.
 2. **"Ask the Institute to confirm a host and instructors."** `[show if: flag.initiative.ballistics_institute]` `[flag: defense_report_action = institute]`
-   ↳ Voss sends that page back to the Institute's office for a written answer.
+   ↳ The minister gives Rios the Institute's page. He asks for the host's confirmation and a list showing which instructors have accepted.
 3. **"Keep the current orders and report any confirmed change."** `[flag: defense_report_action = current]`
-   ↳ Voss closes the register at the workshop list.
+   ↳ Rios leaves the workshop orders as they stand and makes a note to send the ministry each date the depots correct.
 
 ## officers | Off the Register
 
@@ -46,28 +48,28 @@ Voss catches a pencilled entry at the bottom of the page. Rios shows him the dep
 
 ⚙️ The first officers' warning. Must convey: nobody has threatened anyone; officers are asking who still speaks for them; Voss tells her before anyone else does. One line per cause, each an earlier decision. Tone: formal, uneasy. The first answer only hears him.
 
-Voss does not get up. He closes the register and keeps his hand on it.
+The Defense minister waits until the quartermaster has left. He closes the register and keeps his hand on it.
 
-> **Aldric Voss:** "One more thing, and it is not in the register. Officers are asking who still speaks for them. Nobody has said anything improper. I would rather you heard the question from me."
+> **Aldric Voss:** "Officers have been asking who still speaks for them. So far they've brought that question to my office. I wanted you to hear it here."
 
-> `[if: flag.jaguars_defunded]` **Aldric Voss:** "The Guard was disbanded on your order. Its officers went to the line regiments. They took the story with them."
+> `[if: flag.jaguars_defunded]` **Aldric Voss:** "The Guard was disbanded on your order. Its officers have gone back to the army. When the service chiefs ask about it, they want to know who will hear them before the government changes another institution."
 
-> `[if: flag.budget.defense == 'cut']` **Aldric Voss:** "The Defense total was cut in the first budget. The men who counted the boats count that too."
+> `[if: flag.budget.defense == 'cut']` **Aldric Voss:** "The Defense total was cut in the first budget. The service chiefs have asked when they can bring the deferred repairs back to Treasury."
 
-> `[if: flag.files_petition == 1]` **Aldric Voss:** "You received the families of the files yourself. Officers of that generation read it as a sign of what comes next."
+> `[if: flag.files_petition == 1]` **Aldric Voss:** "You received the families yourself. Some officers who remember the transition want to know what that means for the agreements they signed."
 
-> **Aldric Voss:** "I tell them the Minister speaks for them, and the President decides. Some of them wanted more than that."
+> **Aldric Voss:** "I tell them they can bring their concerns to the ministry and I'll put them before you. The decisions are yours. Some have asked to speak to you themselves."
 
-1. **"Thank you, Aldric. Keep me informed."** `[flag: command_warning = heard]`
+1. **"Thank you. Keep me informed."** `[flag: command_warning = heard]`
    ↳ > **Aldric Voss:** "I will. I wanted it said in this room first."
 2. **"Tell the chiefs their line is restored at the next allocation."** `[flag: command_assured = true]` `[flag: command_warning = assured]` `[armed_forces opinion +2]` `[voss loyalty +1]` `[+1 FORCE]`
-   ↳ > **Aldric Voss:** "I'll tell them tonight. In February they will open the green case to see if it is true."
+   ↳ > **Aldric Voss:** "I'll tell the chiefs what you've promised. They'll look for the total on the next signed allocation."
 3. **"Invite the chiefs to lunch. I'll listen to them myself."** `[cost: 1 PT]` `[flag: command_assured = true]` `[flag: command_warning = met]` `[armed_forces opinion +1]`
-   ↳ > **Aldric Voss:** "They will come. They will be polite and say little. That you asked is what they will remember."
-   ↳ At the lunch one of them does speak. General Ernesto Cazal, Chief of Army Staff, in service dress, without decorations.
+   ↳ > **Aldric Voss:** "I'll ask them to come. I can give them the topics we've just discussed so they know what you're willing to hear."
+   ↳ At lunch, General Ernesto Cazal comes in service dress, without decorations. The Chief of Army Staff waits for the others to take their seats before he addresses you.
    ↳ > **Ernesto Cazal:** "Madam President. The army asks for very little. It asks to be told things before it reads them. Thank you for the lunch."
 4. **"The budget stands. Officers do not ask the Republic who speaks for them."** `[flag: command_warning = refused]` `[flag: path_hold += 1]` `[-1 FORCE]`
-   ↳ > **Aldric Voss:** "I will give them that answer in my own words. Yours would be repeated."
+   ↳ > **Aldric Voss:** "I'll tell them the budget stands and remind them where they're to send their requests."
 
 → guard
 
@@ -87,16 +89,18 @@ Voss does not get up. He closes the register and keeps his hand on it.
 
 `[if: !flag.jaguars_defunded && flag.jaguars_trimmed]` The Guard Captain is in plain service dress. The armour and the halberds went into store on your order in the first week; the officers are the same.
 
-> `[if: !flag.jaguars_defunded]` **Guard Captain:** "The same car has passed the Residence gate on four evenings. Different plates each time. I would like six more people on the detail."
+> `[if: !flag.jaguars_defunded]` **Guard Captain:** "The same car is mentioned in more than one report. I've sent the reports to Defense. I'd like approval to increase the staffing on the Residence detail."
 
-> `[if: flag.jaguars_trimmed && !flag.jaguars_defunded]` **Guard Captain:** "They are the same officers who stood at your inauguration, without the armour and the halberds. They prefer it. A halberd is slow."
+> `[if: flag.jaguars_trimmed && !flag.jaguars_defunded]` **Guard Captain:** "My staff are the same officers you saw at the inauguration. We changed their dress for ceremonial duties. The Residence is still our responsibility."
 
-> `[if: flag.jaguars_defunded]` **Federal Police Chief:** "The same car has passed the Residence gate on four evenings. Different plates each time. Since the Guard was disbanded the detail is mine. I would like six more people on it."
+> `[if: flag.jaguars_defunded]` **Federal Police Chief:** "The same car is mentioned in more than one report. The federal police have the Residence detail now. I've sent the reports to Defense and would like approval to increase the staffing."
+
+> **Aldric Voss:** "The additional staff would cost 4.0 for the year."
 
 1. **"Keep the current arrangement. Tell Kesht's office what you saw."**
-   ↳ The officer salutes and leaves the note with Voss.
+   ↳ The officer leaves the staffing request with Defense and takes the reports to Kesht's office.
 2. **"Reinforce the detail."** `[cost: 4 FC]` `[flag: protection_reinforced = true]`
-   ↳ > **Aldric Voss:** "Six people, from Monday. About 4.0 for the year."
+   ↳ > **Aldric Voss:** "I'll send the approved request and the budget figure to the office responsible for the detail."
 
 ## close
 

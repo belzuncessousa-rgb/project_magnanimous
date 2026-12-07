@@ -11,50 +11,46 @@ chapter: 4
 turn: 1
 ---
 
-⚙️ The list of 2.1 a year later (cartels and corruption dossiers). Kesht has files and patience; Salgado has a department and a conscience, and learns here what was kept from her. Earlier decision answered for: what Lara did with the three names (`informants` 1 arrested, 2 left in place and used, 3 moved quietly), by the two people who had to live with it. The list had two Red Tree names (a federal police officer on the upper Ibira, a clerk at Justice in Ibira) and one contact of the Blue Piranhas (a deputy director at the Port Authority of Katanaí); Kesht names the Piranhas here, because the port man is a different organisation and a different problem. If Salgado has resigned (the Avros crisis, outcome 3) the acting minister sits in her chair.
-⚙️ Decisions: what goes to Justice (`kesht_review_action` = review / outstanding / close; read by the security cabinet's reckoning at 6.1 and the case lists at 7.2). Two side items, each only on its route. The port deputy under the OPP's director (`port_appointed == 'opp'` and the arrests): Mertens has asked for a quiet transfer of the director; `port_director_moved` / `port_director_kept` are read by the Ledger's question (7.1) and by the port table. Kesht's private file on Avros's calls (`initiative.domestic_monitoring`): taking it writes `kesht_avros_file` and one count of corruption; it lets her discipline the bench after the Avros crisis (`term-bench-after-avros`) and is an exhibit if a case opens. Compass: taking a file gathered on her own bench leader +1 STRUCT; refusing it and closing that line of work -1 STRUCT; the referral choices move nothing.
+⚙️ The March list returns in February of Year 2. Earlier decision answered for: what Lara did with the three names (`informants` 1 arrested, 2 left in place and used, 3 moved quietly). The port deputy was already on the staff and is a different person from the director appointed at 2.1. If Salgado has resigned, the acting minister sits in her chair.
+⚙️ Decisions: what goes to Justice (`kesht_review_action` = review / outstanding / close), whether to move the OPP director when the deputy was arrested (`port_director_moved` / `port_director_kept`), and what to do about the private note on Avros if domestic monitoring is funded and his case has not broken (`kesht_avros_file`). Compass: taking the private note +1 STRUCT; refusing it and closing that line of work -1 STRUCT; the referral choices move nothing.
 
 ## opening
 
-Kesht places an envelope beside the Justice folder. Nobody moves it. The cover sheet is turned toward you.
+The Justice minister has brought a folder for the referral. Kesht leaves a sealed records envelope beside it and turns the cover sheet towards you. The heading gives the month in which he sent you the three names.
 
-> **Darian Kesht:** "That envelope is still being held under the custodian's rules. Justice can keep the cover sheet and ask for the copies the office can lawfully send."
+> **Darian Kesht:** "This is the March list. The records custodian still has the originals. Justice can take the cover sheet today. The custodian has to clear any copies."
 
-> **Darian Kesht:** "Two of the three names were the Red Tree's, on the river. The third was never theirs. The deputy at the Port Authority of Katanaí is paid by the Blue Piranhas, for containers, not for information. It is a separate file and I have kept it separate."
+> **Darian Kesht:** "The two Ibira names are in the Red Tree file. The third man is the deputy at the Port Authority of Katanaí. We have records suggesting he was paid by the Blue Piranhas. His case has a separate cover sheet."
 
-> `[if: flag.informants == 1 && !flag.salgado_resigned]` **Renata Salgado:** "Justice can record what followed the arrests. Any further action goes through the receiving office."
+> `[if: flag.informants == 1]` **Renata Salgado:** "Justice can enter the arrests and what each office received afterwards. The office holding the evidence decides whether there is a case to pursue."
 
-> `[if: flag.informants == 1 && flag.salgado_resigned]` **Acting Justice Minister:** "Justice can record what followed the arrests. Any further action goes through the receiving office."
+> `[if: flag.informants == 2]` **Darian Kesht:** "The assignment is still running. I can send Justice a list of the records we examined and the copies the custodian clears."
 
-> `[if: flag.informants == 2]` **Darian Kesht:** "The assignment is still running. I can send Justice an account of the records we've been allowed to examine."
+> `[if: flag.informants == 2]` **Renata Salgado:** "One of these names is a clerk in Justice. This is the first time I've seen his name on the list. I want the date the ministry was first advised."
 
-> `[if: flag.informants == 2 && !flag.salgado_resigned]` **Renata Salgado:** "One of those records is a clerk in my own ministry. I learned his name this morning, from this cover sheet."
-
-> `[if: flag.informants == 3 && !flag.salgado_resigned]` **Renata Salgado:** "The transfer changed who can touch the files now. It didn't establish what happened before then."
-
-> `[if: flag.informants == 3 && flag.salgado_resigned]` **Acting Justice Minister:** "The transfer changed who can touch the files now. It didn't establish what happened before then."
+> `[if: flag.informants == 3]` **Renata Salgado:** "I have the transfer dates. I'd like a record of what their offices had received up to that point."
 
 1. **"Ask Justice to review the material it can receive."** `[flag: kesht_review_action = review]`
-   ↳ `[if: !flag.salgado_resigned]` > **Renata Salgado:** "I'll obtain a registry number. The receiving office will decide if the papers warrant a case."
-   ↳ `[if: flag.salgado_resigned]` > **Acting Justice Minister:** "I'll obtain a registry number. The receiving office will decide if the papers warrant a case."
+   ↳ > **Renata Salgado:** "I'll get a registry number for what we can receive. The office can use it to record which papers arrive before deciding whether they warrant a case."
 2. **"Record what's missing and keep the request open."** `[flag: kesht_review_action = outstanding]`
-   ↳ Kesht marks the outstanding request on the cover sheet.
+   ↳ Kesht opens the request list. He puts the copies still awaiting clearance on it with the offices that owe a reply.
 3. **"Close the executive review."** `[flag: kesht_review_action = close]`
-   ↳ `[if: !flag.salgado_resigned]` > **Renata Salgado:** "I'll record your decision. Any office that already holds evidence will still have its own file."
-   ↳ `[if: flag.salgado_resigned]` > **Acting Justice Minister:** "I'll record your decision. Any office that already holds evidence will still have its own file."
+   ↳ > **Renata Salgado:** "I'll record that your office has closed its review. Any office that already holds evidence keeps its own file."
 
 ## port-director
 
 `[if: !(flag.port_appointed == 'opp' && flag.informants == 1)]` `→ avros-file`
 
-⚙️ The Piranhas' man was arrested and he was the deputy of the director the OPP nominated (the port appointment of 2.1). He has implicated nobody. Mertens, who collects for the coalition, has asked that the director be moved quietly before anyone asks. Keeping him is defending an appointment on the record; moving him is admitting the question. Read by the Ledger's call (7.1) and the port table.
+⚙️ The Piranhas suspect already held the deputy post when the director's appointment came up. Mertens has asked for a transfer of the director. The referral has produced no evidence against the director.
 
-> **Darian Kesht:** "The arrested deputy served under the director Odel's party nominated. He has named nobody. The Vice-President asked me to tell you he would like the director moved to another post before a newspaper asks."
+> **Darian Kesht:** "The deputy was already at the port when I first brought you his name. He's named nobody since the arrest. The Vice President asked whether you'd move the director Odel's party put forward before a newspaper asks about the appointment."
+
+> `[if: flag.nominee.opp_port == 'accepted']` **Renata Salgado:** "The referral carries the deputy's name. There's nothing in it against Director Neri."
 
 1. **"The director stays. Nothing has been shown against him."** `[flag: port_director_kept = true]` `[opp opinion +1]`
-   ↳ > **Darian Kesht:** "Then the question stays with him. I'll note that you were told."
+   ↳ > **Darian Kesht:** "I'll tell the Vice President you've left the appointment in place. The deputy's referral stays on its own file."
 2. **"Move him, quietly, to a post without containers."** `[flag: port_director_moved = true]` `[opp opinion -1]` `[mertens loyalty +1]`
-   ↳ > **Darian Kesht:** "The Vice-President will be relieved. Odel will ask what he is owed for it."
+   ↳ > **Darian Kesht:** "I'll give the Vice President the instruction. The board can take up the transfer on its own papers. Odel will ask him what he's getting in return."
 
 ## avros-file
 
@@ -62,15 +58,17 @@ Kesht places an envelope beside the Justice folder. Nobody moves it. The cover s
 
 ⚙️ Only when the domestic monitoring programme was funded and the Avros case has not yet broken. Kesht stays behind and offers what his service heard on the calls of Lara's own bench leader. He offers it as protection. It is the hardening road: a president who keeps files on her allies.
 
-Kesht waits until the Justice folder has left the room.
+The Justice minister takes the referral papers and leaves. Kesht waits until the door closes before he draws a folded page from his own folder.
 
-> **Darian Kesht:** "The monitoring you funded hears things it was not pointed at. Senator Avros speaks to contractors on an open line. I have kept a private note of it. It is not evidence and it is not Justice's. It is yours if you want it."
+> **Darian Kesht:** "I kept a private note of calls between Senator Avros and contractors. It came from the programme you funded. I haven't put the note to Justice. I thought you'd want to know what your bench leader has been saying. I'll give you the copy if you ask for it."
 
 1. **"Leave it in your safe. I don't want to know what is in it."**
-   ↳ > **Darian Kesht:** "Then it stays where it is. It does not stop existing."
+   ↳ Kesht folds the page back into his folder.
+   ↳ > **Darian Kesht:** "I'll keep it under the service's rules."
 2. **"Give it to me."** `[flag: kesht_avros_file = true]` `[flag: corruption += 1]` `[flag: path_harden += 1]` `[kesht loyalty +1]` `[+1 STRUCT]`
-   ↳ > **Darian Kesht:** "One copy. If a case is ever opened, this page is an exhibit, and so is the fact that you have it."
+   ↳ Kesht hands you the folded page.
+   ↳ > **Darian Kesht:** "If Justice opens a case, it may ask for the note and who received it. I'll have to tell them I gave it to you."
 3. **"Destroy the note, and stop listening to senators."** `[flag: kesht_avros_file = false]` `[flag: path_hold += 1]` `[kesht loyalty -1]` `[-1 STRUCT]`
-   ↳ > **Darian Kesht:** "I'll write the order for you to sign. I will want it in writing."
+   ↳ > **Darian Kesht:** "I'll put the instruction in writing for you to sign. The custodian will have to say what the service is required to keep."
 
 → END

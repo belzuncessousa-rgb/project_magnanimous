@@ -10,4 +10,4 @@ priority: 2
 
 # Kunasai Reassures the Federation
 
-Ambassador Lionel Pryce left the palace with what he came for: something to show the Arennian Congress before it votes on trade preferences. Exporters in Katanaí and Tapira are relieved. Minister Aroun said only that Kunasai remains free to sign with others.
+Ambassador Lionel Pryce left the palace with what he came for: something to show the Arennian Congress before it votes on trade preferences. Exporters in Katanaí and Tapira are relieved. Congress has yet to vote on renewal.

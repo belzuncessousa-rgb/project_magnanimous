@@ -10,4 +10,4 @@ priority: 1
 
 # ONE BERTH TODAY
 
-Zharan's envoy asked for a terminal and was given one berth, on commercial terms. THE WATCHMAN does not applaud. He has seen how one berth becomes two.
+Zharan's envoy asked for a terminal. His ships can book one berth on the same terms as every other line. THE WATCHMAN does not applaud. He has seen how one berth becomes two.

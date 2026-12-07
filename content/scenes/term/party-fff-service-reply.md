@@ -13,25 +13,33 @@ turn: 1
 
 ## opening
 
-The Communion representative has brought a new schedule and a signed municipal allocation. The revised agreement covers one kitchen until the delivery checks are complete. The funding covers six weeks with one paid coordinator. The kitchen will serve anyone who comes, and the coordinator must send the municipality a weekly delivery register.
+The Archbishop's vicar has brought the schedule you sent back. The council has signed for six weeks and one paid coordinator at the market kitchen. He shows you the register the coordinator would return each week.
 
-> **Representative:** "We can start at the market kitchen this month. The second kitchen remains with the municipality."
+> **Representative:** "We can serve anyone who comes to the market kitchen once the council issues the notice. The second kitchen stays on the municipality's schedule while it checks the deliveries."
 
 1. **"Approve the revised agreement under the council's authorization."** `[flag: communion_service_decision = 1]` `[flag: communion_service_scope = market_kitchen]` `-> legislative`
    ↳ The municipality issues the start notice for the market kitchen.
 2. **"Leave meal delivery with the municipality."** `[flag: communion_service_decision = 2]` `-> legislative`
-   ↳ The representative takes the schedule away.
+   ↳ The vicar takes the proposed schedule back. Both kitchens stay under the municipality's current instructions.
 3. **"Keep this under review."** `-> close`
+   ↳ The schedule stays in the file. The council can keep both kitchens on their current rota while it waits.
 
 ## legislative
 
-At the end of the next cabinet meeting, Muul brings the FFF proposal. It calls for two units in the next services appropriation for municipal meal centres. Applicants would need to admit anyone and file a monthly register of meals served.
+Once the vicar has gone, Muul takes his seat with the FFF's proposal. He leaves the revised Communion schedule with the municipal papers.
 
-1. **"Put the costed grant in the legislative agreement."** `[show if: seats.fff > 0]` `[flag: fff_bill_position = submitted]` `[flag: fff_negotiating_relationship = true]` `-> close`
-   ↳ Muul takes the text to his bench. He says he can report its decision after the senators have read the bill.
-2. **"Bring back a programme any eligible provider can use."** `[show if: seats.fff > 0]` `[flag: fff_bill_position = revise]` `[flag: fff_negotiating_relationship = true]` `-> close`
-   ↳ Muul asks whether the municipalities can administer it and which appropriation would pay for it.
-3. **"Keep the grant and the bill separate."** `[flag: fff_bill_position = separate]` `-> close`
+> `[if: flag.communion_service_decision == 1]` **Kerner Muul:** "The market kitchen has its notice now. Our centres still have their own application. I'd like to know what I can tell them when I take this to the bench."
+
+> `[if: flag.communion_service_decision == 2]` **Kerner Muul:** "The kitchens will stay with the municipality. The centres have a separate request I'd still like my bench to hear."
+
+> **Kerner Muul:** "We propose two units in the next services appropriation for meal centres. The centres would admit anyone and file the meal register once a month."
+
+1. **"Put the costed grant in the legislative agreement."** `[show if: seats.fff > 0]` `[flag: fff_bill_position = submitted]` `[flag: fff_negotiating_relationship = true]` `[flag: fff_deal = grant]` `[+1 RELIG]` `-> close`
+   ↳ Muul takes the grant proposal. He'll ask his senators to read it alongside the rest of the bill.
+2. **"Bring back a programme any eligible provider can use."** `[show if: seats.fff > 0]` `[flag: fff_bill_position = revise]` `[flag: fff_negotiating_relationship = true]` `[flag: fff_deal = open_rules]` `[flag: muul_bridge_possible = true]` `-> close`
+   ↳ Muul makes a note to ask the municipalities what they would need to administer a grant under the same rules for every applicant.
+3. **"Keep the grant and the bill separate."** `[flag: fff_bill_position = separate]` `[fff opinion -1]` `[-1 RELIG]` `-> close`
+   ↳ Muul takes the legislative paper back. He says he'll contact the municipal grants office about the centres separately.
 
 ## close
 

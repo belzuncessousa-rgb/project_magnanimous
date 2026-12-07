@@ -1,7 +1,7 @@
 ---
 id: c3t2-voice-celia
 paper: voice
-chapter: 3
+chapter: 4
 turn: 2
 when: "flag.celia_ill"
 priority: 2
@@ -9,4 +9,4 @@ priority: 2
 
 # The President's Mother in Hospital
 
-Celia Vento, mother of the President, was admitted to Katanaí General. The Voice wishes her well.
+Celia Vento, the President's mother, has been admitted to Katanaí General. The Voice sends its good wishes to her and her family.
