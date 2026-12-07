@@ -452,6 +452,8 @@ export const TUNING = {
     enabled: true,
     /** the technology hub's teaching and research: what it delivers with no input, and what each input adds */
     hub: { base: 0.25, training: 0.375, partner: 0.375 },
+    /** a Great Project runs on the paid share of the upkeep the Treasury carries while bills are overdue (growth.ts) */
+    paidUpkeep: true,
   },
 
   /** BAL-03: the scoped deferral of an awarded project's opening (src/game/deferral.ts) */

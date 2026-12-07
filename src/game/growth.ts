@@ -20,7 +20,7 @@
 // ordinary households evenly, so household income (an input of living conditions) falls in proportion.
 import { PROJECT_SLOTS, growthAmplifier, projectFactor } from '../core/control';
 import { applyEffect } from '../core/effects';
-import { arrearsGrowth, debtGrowth, federalGrowth } from '../core/fiscal';
+import { arrearsGrowth, debtGrowth, federalGrowth, paidShare } from '../core/fiscal';
 import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
 import { hold } from './standing';
@@ -64,6 +64,15 @@ export const GROWTH_TUNING = {
 } as const;
 
 const SITES: Record<number, string> = { 1: 'ibira', 2: 'tekoku', 3: 'mognagna', 4: 'tapira', 5: 'ibira', 6: 'ibicui' };
+
+/** BAL-03 area 2b: while bills are overdue, a Great Project runs on the share of its upkeep that is paid, as a
+ *  programme delivers only its paid share (politics.ts delivered). The Treasury carries the upkeep in proportion to
+ *  the operating form (TUNING.control.project.upkeepShare: a state company all of it, a partnership half, a
+ *  concession none), so the shortfall reaches the project in that proportion. 1 when nothing is overdue. */
+export function projectRunShare(state: GameState, slot: number): number {
+  if (!TUNING.projectInputs.enabled || !TUNING.projectInputs.paidUpkeep) return 1;
+  return 1 - projectFactor(state, slot, 'upkeepShare') * (1 - paidShare(state));
+}
 
 /** Total output, for the fiscal cost index and reports. */
 export function nationalOutput(state: GameState): number {
@@ -123,7 +132,7 @@ export function growthTurn(state: GameState): void {
     const pid = Number(f['project' + round + '_operating']);
     const site = SITES[pid], p = G.projects[pid];
     // the hub's own terms follow what it can teach and research with today's inputs (hub.ts, BAL-03)
-    const form = projectFactor(state, round, 'growth') * (pid === HUB ? hubDelivery(state) : 1);
+    const form = projectFactor(state, round, 'growth') * (pid === HUB ? hubDelivery(state) : 1) * projectRunShare(state, round);
     if (site && p) { localBonus[site] = (localBonus[site] ?? 0) + p.local * form; spillover += p.spillover * form; }
   }
   for (const [id, r] of Object.entries(state.regions)) {

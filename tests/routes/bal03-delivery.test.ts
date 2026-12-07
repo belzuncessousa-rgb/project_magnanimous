@@ -61,3 +61,19 @@ describe('BAL-03 area 2: the technology hub needs training and a partner', () =>
     } finally { T.enabled = true; }
   });
 });
+
+describe('BAL-03 area 2b: a project runs on the paid share of the upkeep the Treasury carries', async () => {
+  const { projectRunShare } = await import('../../src/game/growth');
+  it('state company all of it, partnership half, concession none; nothing overdue, nothing changes', () => {
+    const game = Game.newGame(content);
+    const s = game.state;
+    Object.assign(s.flags, { project1_awarded: 1, project1_operating: 1, project2_awarded: 6, project2_operating: 6, project3_awarded: 4, project3_operating: 4,
+      'control.project1': 'state', 'control.project2': 'mixed', 'control.project3': 'private' });
+    expect([1, 2, 3].map(slot => projectRunShare(s, slot))).toEqual([1, 1, 1]);
+    s.flags.arrears = 10_000;                     // far beyond a turn's receipts: the felt ratio is at its cap
+    const [st, mx, pr] = [1, 2, 3].map(slot => projectRunShare(s, slot));
+    expect(pr).toBe(1);
+    expect(st).toBeLessThan(mx!);
+    expect(close(1 - mx!)).toBe(close((1 - st!) / 2));
+  });
+});
