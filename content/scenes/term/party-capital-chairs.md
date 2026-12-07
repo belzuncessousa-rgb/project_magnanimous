@@ -13,7 +13,7 @@ turn: 3
 
 ⚙️ The Capital Party at mid-term (representation and economy-market dossiers; draft 2 section D: regated to `seats.cp >= 2`, two faces, Lucas Belzens in the room in both, first writer of his standing after the table at 4.1). Vando Trembolo leads the bench and speaks for the farm states; Lucas Belzens leads the party and speaks for the city and its firms. They do not want the same things, and both came. Chapter question: what will you build or sell for the long run? The Capital Party's answer is the one Lara did not choose, and here it is said to her face a year before the campaign.
 ⚙️ Two faces. (1) The rural wing (the approved scene): open when the tobacco bill or the agricultural measure divided the bench (`cp_agriculture_dispute`, `tobacco_draft_action == 'seek_support'`). Vando brought three chairs and asked for a fourth; Lucas takes it. `cp_agriculture_response` = full_bench / signed_proposal / government_position decides whether the wing stays in the party (engine, chapter 6: src/game/term-story.ts). (2) The party's line: on every other route. Vando counts what Tapira got (`tapira_bailout`, `planting_order`), Lucas says what his party will run on, read from the record (`tax_reformed`, `arrears`, `debt_second`, her economic direction). Then, in both faces, Lucas asks for one thing himself.
-⚙️ Lucas's ask writes `rival.lucas.charge` (the charge he repeats in person at the forum, 8.2: none / taxes / arrears) and moves `popularity.cp`. With payments overdue he asks her to publish the list of unpaid suppliers; otherwise he asks for a pledge of no new taxes before the election. Conceding takes the charge from him and gives his voters something; refusing hands it to him; putting it off leaves what the table at 4.1 wrote. Compass: the tax pledge -1 ECON; publishing the list -1 STRUCT. Lucas is a future playable president: he is correct, quick and not unfriendly, and nothing here says anything about his life (personal detail: author and ChatGPT).
+⚙️ Lucas's ask writes `rival.lucas.charge` (the charge he repeats in person at the forum, 8.2: none / taxes / arrears) and moves `popularity.cp`. With payments overdue he asks her to publish the list of unpaid suppliers; otherwise he asks for a pledge of no new taxes before the election. Conceding takes the charge from him and gives his voters something; refusing hands it to him; putting it off leaves what the table at 4.1 wrote. Compass: the tax pledge -1 ECON; publishing the list -1 STRUCT. The wheel opens an optional question. Only following it up brings the workshop back at the forum.
 
 ## opening
 
@@ -92,11 +92,23 @@ Trembolo tells the aide the other two senators will wait outside. When Lucas Bel
 
 ## ask | One Thing from Lucas
 
+> `[if: flag.lucas_workshop && flag.arrears > 0]` **Vando Trembolo:** "Do we get the list of overdue bills?"
+
+> `[if: flag.lucas_workshop && !(flag.arrears > 0)]` **Vando Trembolo:** "Can we tell them you'll give the tax pledge?"
+
 ⚙️ Lucas asks for one concrete thing, in person, and says plainly that he will use the answer. Two versions by the Treasury's state. Conceding: `rival.lucas.charge = none`, his voters hear he got it (`popularity.cp` down one for him as an opponent with less to say; the Capital Party's opinion of her up). Refusing: the charge is his (`taxes` or `arrears`), `popularity.cp` up. Putting it off: nothing is written here.
 
-> `[if: flag.arrears > 0]` **Lucas Belzens:** "Suppliers with overdue bills have been coming to my office. I'd like Treasury to publish who is owed, how much and since when. If it publishes the list, that's what I'll take to those firms. If it doesn't, I'll ask for the figures in public."
+`[if: !flag.lucas_workshop]` A small brass wheel rolls off the order Lucas has brought. Trembolo stops it with his thumb.
 
-> `[if: !(flag.arrears > 0)]` **Lucas Belzens:** "I'd like you to tell firms in public there will be no new taxes before the election. An assurance here stays between us. The people drawing up next year's orders need to be able to point to a statement."
+> `[if: !flag.lucas_workshop && flag.lucas_dinner == 'curious']` **Lucas Belzens:** "From the fish market, under the clock that says twenty past eleven. They used to import these."
+
+> `[if: !flag.lucas_workshop && flag.lucas_dinner == 'sharp']` **Lucas Belzens:** "I went back to the fish market after that dinner. The women who took me round had quite a list for my party. This was the only thing small enough to bring."
+
+> `[if: !flag.lucas_workshop && flag.lucas_dinner != 'curious' && flag.lucas_dinner != 'sharp']` **Lucas Belzens:** "It's for an ice machine at the fish market. We used to wait six weeks for one of these. A shop in Katanaí made this one on Friday."
+
+> `[if: !flag.lucas_workshop && flag.arrears > 0]` **Lucas Belzens:** "Suppliers with overdue bills have been coming to my office. I'd like Treasury to publish who is owed, how much and since when. If it publishes the list, that's what I'll take to those firms. If it doesn't, I'll ask for the figures in public."
+
+> `[if: !flag.lucas_workshop && !(flag.arrears > 0)]` **Lucas Belzens:** "I'd like you to tell firms in public there will be no new taxes before the election. An assurance here stays between us. The people drawing up next year's orders need to be able to point to a statement."
 
 1. **"You'll have my answer in the campaign."** `→ last-word`
    ↳ > **Lucas Belzens:** "I'll ask again during the campaign, then. You can give me your answer where everyone can hear it."
@@ -108,16 +120,48 @@ Trembolo tells the aide the other two senators will wait outside. When Lucas Bel
    ↳ > **Lucas Belzens:** "I'll give the firms the date. They'll want to see the exact wording when it comes out."
 5. **"I won't tie the Treasury's hands for your campaign."** `[show if: !(flag.arrears > 0)]` `[flag: rival.lucas.charge = taxes]` `[flag: lucas_tax_pledge_refused = true]` `[cp capacity_rv +4]` `→ last-word`
    ↳ > **Lucas Belzens:** "I'll tell the firms I asked for a public pledge and you didn't give me one. Then I'll ask again at the forum."
+6. **"What are they ordering, Lucas?"** `[show if: !flag.lucas_workshop]` `[once]` `→ workshop`
+
+## workshop | The Second Order
+
+> **Lucas Belzens:** "Three hundred wheels for a firm in Arenza. The first order was for thirty. There are two sisters running that shop, and until last year they did repairs out of the back of a van."
+
+Trembolo turns the wheel over. There are two sets of initials stamped on the underside.
+
+> **Lucas Belzens:** "My daughter sent me a photograph of one of their ice machines. She designs the cooling units that go inside them. My wife had to enlarge the photograph so I could read the plate."
+
+> **Lara Vento:** "She lives there?"
+
+> **Lucas Belzens:** "Six years now. When she went away I told her we'd be making our own machines by the time she finished her training. We were two years late. I've still got the first catalogue in my desk."
+
+He unfolds the order and shows you the calculation in the margin.
+
+> **Lucas Belzens:** "At that volume they'll need twelve more people. I've asked the bank to take the order itself as security for the loan. If they'll do it once, I can take the same terms round every workshop in the city."
+
+1. **"Is there a job for your daughter among the twelve?"** `[flag: lucas_workshop = daughter]` `→ ask`
+   ↳ He runs his finger down the figures again.
+   ↳ > **Lucas Belzens:** "Eleven on the floor. One in dispatch. I did send her the announcement."
+   ↳ > **Vando Trembolo:** "What did she say?"
+   ↳ > **Lucas Belzens:** "She asked me to send a picture of the dog."
+2. **"I'd have the public bank take those orders. Your friends can compete with it."** `[flag: lucas_workshop = public]` `→ ask`
+   ↳ > **Lucas Belzens:** "If your bank gets there first, I'll send the sisters round myself. Will you let me see how many second orders come back for a third?"
+3. **"Even your own daughter won't live in the country you're selling us."** `[flag: lucas_workshop = insult]` `[flag: lucas_breach = true]` `→ ask`
+   ↳ Lucas holds out his hand for the wheel. Trembolo gives it back.
+   ↳ > **Lucas Belzens:** "She rang me from Arenza because she knew how pleased I'd be."
+   ↳ He puts the order away with the wheel.
+   ↳ > **Lucas Belzens:** "Vando, would you stay for the President's answer? I'd like you to take it down."
 
 ## last-word | Before He Goes
 
-⚙️ Lucas's ask for the ticket has an earlier beat (economy-market and representation reviews, round 2: T11, B18). Only for a president whose course his party can read as its own (the lower-and-simpler reform, the investment rule, or a Capital Party that already thinks well of her); everyone else leaves by the door. He does not offer the ticket: he says where a chair stands if her own party ever closes its door, which is what happens at 8.1 to a market president. Her answer moves `bond.lucas`, which the nomination, the forum and the epilogue read; it moves no vote. NEUTRAL SKELETON: politics only, nothing about Lucas's private life (author's decision D10; personal detail: author and ChatGPT).
+⚙️ Lucas's ask for the ticket has an earlier beat (economy-market and representation reviews, round 2: T11, B18). Only for a president whose course his party can read as its own (the lower-and-simpler reform, the investment rule, or a Capital Party that already thinks well of her); everyone else leaves by the door. He does not offer the ticket: he says where a chair stands if her own party ever closes its door, which is what happens at 8.1 to a market president. Her answer moves `bond.lucas`, which the nomination, the forum and the epilogue read; it moves no vote. The workshop conversation can close the private channel without changing the offer.
 
 `[if: !(flag.tax_reformed == 2 || flag.business_pact || opinion.cp >= 2)]` `→ END`
 
-Lucas Belzens stops at the door and lets Trembolo go ahead of him.
+`[if: !flag.lucas_breach]` Lucas Belzens stops at the door and lets Trembolo go ahead of him.
 
-> **Lucas Belzens:** "If your delegates turn you down at the convention, ring me before you decide what to do. I can get you a hearing at our conference. For now I'd like that to stay here."
+`[if: flag.lucas_breach]` At the door Lucas asks Trembolo to wait. He makes the offer with his bench leader beside him.
+
+> **Lucas Belzens:** "If your delegates turn you down at the convention, ring me before you decide what to do. I can get you a hearing at our conference. For now I'd like that to stay in this room."
 
 1. **"I have a party, Senator."** `→ END`
    ↳ > **Lucas Belzens:** "So have I. Good afternoon, Madam President."

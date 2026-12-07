@@ -111,3 +111,11 @@ The ballot formula and exact default aggregation, crisis and nomination threshol
 The prose pass checked 24 numbered windows, 163 named calendar references, 52 individual scene files, eight anthologies, 715 explicit standalone beat transitions and 76 local manuscript links. The first budget remains available without the Fund meeting. Its working draft assigns neither a debt policy nor a Justice mandate. The green case establishes department totals before the separate ministry choices. First results can reach an ordinary service, a documented wait, an actual cut or a cleared milestone report. The single Senate approval is recorded against the filed text. The runoff uses actual qualifiers and offers, then returns to the certified count.
 
 The archive reply has two entrances. A confirmed private contact lets Rosa receive and answer the registry's actual decision. If she has not accepted contact, a published notice can be reviewed without her family or file contents. If neither entrance is available, the story continues without the encounter. A registry acknowledgment can follow a petition without a commissioned study.
+
+## Rivals in Lara's campaign
+
+Keep both men legible as opponents in this game. Neither needs a separate appointment, a teaser or knowledge of a future campaign. The scene details below are writing choices for this pass.
+
+- Lucas can secure an order and count the jobs correctly while missing what happened to the people who founded the shop. Only asking about the order in the Capital Party meeting opens this thread at the forum. His daughter designs cooling equipment in Arenza. He keeps finding her jobs at home. Whether she ever wants to return stays open.
+- Solano's party opposes disclosure. His own reason to consult the records belongs to his family. Only attending and promising discretion earns the memory of his uncle. Neither his name nor his fate is established.
+- Political disagreement leaves the personal channel intact. An insult or exploiting a confidence overrides earlier warmth. An apology can reopen a conversation without adding affection. The forum truce requires trust. The ticket, electoral count and transfer still follow the campaign rules.

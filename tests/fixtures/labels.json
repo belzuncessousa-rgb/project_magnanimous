@@ -1666,7 +1666,8 @@
   "\"Publish the list. Every supplier, every date.\"",
   "\"The Treasury's books are not your campaign leaflet.\"",
   "\"No new taxes before the election. I'll say it this week.\"",
-  "\"I won't tie the Treasury's hands for your campaign.\""
+  "\"I won't tie the Treasury's hands for your campaign.\"",
+  "\"What are they ordering, Lucas?\""
  ],
  "party-capital-chairs/last-word/0": [
   "\"I have a party, Senator.\"",
@@ -1676,6 +1677,11 @@
   "\"I'll discuss the measure with the full bench.\"",
   "\"Bring me a proposal your group can actually support.\"",
   "\"The government's position stands.\""
+ ],
+ "party-capital-chairs/workshop/0": [
+  "\"Is there a job for your daughter among the twelve?\"",
+  "\"I'd have the public bank take those orders. Your friends can compete with it.\"",
+  "\"Even your own daughter won't live in the country you're selling us.\""
  ],
  "party-centre-audit-reply/opening/0": [
   "\"Publish the procedural update without naming the supplier.\"",
@@ -2850,10 +2856,20 @@
  "term-first-allocation/opening/0": [
   "\"Open the green case.\""
  ],
+ "term-forum/corridor/0": [
+  "\"What will you tell them next time?\"",
+  "\"Twelve jobs is worth defending. I'd use the figures.\"",
+  "\"I'll ask on air how many of those owners are still there.\"",
+  "\"What I said about your daughter was cruel. I'm sorry.\""
+ ],
  "term-forum/green-room/0": [
   "Shake his hand and wait for the light",
   "\"Tekoku stays out of tonight. For both of us.\"",
-  "\"I intend to beat you on your own ground.\""
+  "\"I intend to beat you on your own ground.\"",
+  "\"Perhaps your sister should have talked you out of running.\"",
+  "\"Shall I tell them whose name you were looking for?\"",
+  "\"I had no right to ask you to make it public. I'm sorry.\"",
+  "\"I liked you better giving a concession speech.\""
  ],
  "term-forum/opening/0": [
   "\"Publish how long each approval takes.\"",

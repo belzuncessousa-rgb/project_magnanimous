@@ -78,6 +78,8 @@ Mertens has asked to see you before the drafting begins. Lessa takes the chair n
 
 Livia brings in Lucas Belzens and Vando Trembolo. Belzens leads the Capital Party and sits for Ibicuí. Trembolo leads its Senate bench and sits for Tapira. He unfolds a copy of the table and puts a finger on his state's row.
 
+> `[if: flag.lucas_dinner == 'sharp']` **Lucas Belzens:** "After dinner I checked the minutes on the fish market. We let them cut the loading hall from the bill. You were right about my party."
+
 > `[if: flag.bond.lucas >= 1]` **Lucas Belzens:** "We spoke at the dinner for President Arguedas about where we grew up. I brought the seat table for the whole state today."
 
 > **Lucas Belzens:** "Madam President. A Senate by output suits my whole party. Ibicuí goes from twenty seats to forty-eight, and Tapira keeps its twenty."

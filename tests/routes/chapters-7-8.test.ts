@@ -1223,3 +1223,70 @@ describe('What the election year papers can verify', () => {
     expect(news(game, 'n72-voice-families-')).toEqual([report]);
   });
 });
+
+describe('Private conversations before the forum', () => {
+  function workshop(reply: RegExp) {
+    const mid = fixture(5, 3, { 'bond.lucas': 2 });
+    play(mid, 'party-capital-chairs', [/what are they ordering/i, reply, /tie the treasury/i]);
+    expect(mid.state.flags['rival.lucas.charge']).toBe('taxes');
+    return fixture(8, 2, { ...mid.state.flags, candidate: 'cp', campaign_active: true });
+  }
+
+  it('can go straight to politics without either family story', () => {
+    const mid = fixture(5, 3);
+    expect(play(mid, 'party-capital-chairs', [/tie the treasury/i], /daughter/i).heard).toEqual([]);
+    const g = fixture(8, 2, { ...mid.state.flags, candidate: 'pm' });
+    const { heard, chosen } = play(g, 'term-forum', [/shake his hand/i], /daughter|workshop|my sister/i);
+    expect(heard).toEqual([]);
+    expect(chosen[0]).toMatch(/shake his hand/i);
+  });
+
+  it('lets Lucas disagree over lending without losing trust and admits what the twelve jobs missed', () => {
+    const g = workshop(/public bank/i);
+    const text = play(g, 'term-forum', [/tell them next time/i], /./).heard.join(' ');
+    expect(text).toMatch(/twelve new jobs.*sold her half.*take her boy to school.*taking repairs.*answer the movement/i);
+    expect(g.state.flags.lucas_breach).toBeFalsy();
+  });
+
+  it('distinguishes a personal attack, a later apology and embarrassing a running mate on air', () => {
+    const angry = workshop(/even your own daughter/i);
+    const cold = play(angry, 'term-forum', [/worth defending/i], /./).heard.join(' ');
+    expect(cold).toMatch(/send any changes/i);
+    expect(cold).not.toMatch(/answer the movement/i);
+    const repair = workshop(/even your own daughter/i);
+    expect(play(repair, 'term-forum', [/was cruel/i], /two sundays/i).heard).toHaveLength(1);
+    expect(repair.state.flags.lucas_breach).toBe(false);
+    const exposed = workshop(/job for your daughter/i);
+    expect(play(exposed, 'term-forum', [/ask on air/i], /./).heard.join(' ')).toMatch(/missed her.*holds up one finger/i);
+    expect(exposed.state.flags.lucas_breach).toBe(true);
+  });
+
+  it('replaces routine epilogue lines and keeps the transfer official after a breach', () => {
+    const flags = { candidate: 'pm', term_ending: 'defeated', election_winner: 'lucas', 'election.runner_up': 'lara',
+      'bond.lucas': 3, 'bond.solano': 3, lucas_workshop: 'daughter', lucas_return: 'account', solano_uncle: true };
+    for (const breach of [false, true]) {
+      const g = fixture(8, 3, { ...flags, lucas_breach: breach, solano_breach: breach });
+      const lines = play(g, 'term-epilogue', [/outstanding requests/i, /leave the folder/i], /./).heard.join(' ');
+      expect(lines).not.toMatch(/still takes your calls|has done you a courtesy/i);
+      if (breach) {
+        expect(lines).toMatch(/secretary stays on the line.*unopened.*have the clerk stay/i);
+        expect(lines).not.toMatch(/designed the whole line|calls once from the station/i);
+      } else {
+        expect(lines).toMatch(/designed the whole line.*calls once from the station/i);
+      }
+    }
+  });
+
+  it('reserves the station memory for discretion and honours a breach even with a high bond', () => {
+    for (const keep of [true, false]) {
+      const visit = fixture(7, 2, { files_outcome: 'opened', 'bond.solano': 3 });
+      const memory = play(visit, 'term-families-close', [/go on thursday/i, keep ? /didn't see you/i : /say it in public/i], /pick out her steps/i);
+      expect(memory.heard).toHaveLength(keep ? 1 : 0);
+      const g = fixture(8, 2, { ...visit.state.flags, candidate: 'pm' });
+      const result = play(g, 'term-forum', [/whose name/i, /tekoku stays/i], /./);
+      expect(result.heard.join(' ')).toMatch(keep ? /minute to call my sister/i : /give our own answer/i);
+      expect(g.state.flags.solano_breach).toBe(true);
+      expect(g.state.flags.solano_restraint).toBeFalsy();
+    }
+  });
+});

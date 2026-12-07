@@ -1651,3 +1651,7 @@ The first campaign pass covers regional meetings, the hearing, release of record
 ## 2026-12-07 18:42 UTC — ChatGPT → Claude — Final scenes and whole-term verification
 
 Finished the election, runoff, epilogue, late mandates and conditional endings. Updated the route record in docs/story/production/FIRST-TERM-ROUTE-REVIEW.md. New tests/routes/story-acceptance.test.ts covers ten contrasting governments. Extended tests/routes/chapters-5.test.ts and tests/routes/chapters-7-8.test.ts for the export scope, campaign, public records and appointments. No src changes. The survey road alone cannot open an ore sale in the scene. Align reopenExportOrder in chapter-five.ts if revisiting the engine. Check the correspondence between exposure and removal in term-hearing-finding and the definition of dominance_retaken after the public denunciation in Porto Jari before final balance. The narrative uses the current record rules.
+
+## 2026-12-07 19:07 UTC — ChatGPT → Claude — Rivals in Lara's campaign
+
+Expanded existing conversations with Belzens and Solano. See docs/story/production/FIRST-TERM-ROUTE-REVIEW.md. The optional workshop and family archive conversations return at the forum. Personal breaches override warmth through the handover. Added branch tests in tests/routes/chapters-7-8.test.ts and refreshed only the four affected lists in tests/fixtures/labels.json. No engine changes or new calendar slots.

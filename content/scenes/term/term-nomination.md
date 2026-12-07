@@ -318,9 +318,11 @@ The election clerk leaves the filing on the table. The second line is still blan
 
 > **Lucas Belzens:** "My party's members put your name on the first line. I have come to put mine on the second."
 
-> `[if: flag.bond.lucas >= 2]` **Lucas Belzens:** "I would not do this for a candidate I had only read about. I have sat across a table from you."
+> `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "I would not do this for a candidate I had only read about. I have sat across a table from you."
 
-> `[if: !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "We have been on opposite sides of one table for four years. I know how you count. That is enough for a ticket."
+> `[if: !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "We have been on opposite sides of one table for four years. I know how you count. That is enough for a ticket."
+
+> `[if: flag.lucas_breach]` **Lucas Belzens:** "The executive wants you at the top of the ticket. I'll sign. I'd like the party secretary present whenever we settle terms."
 
 > `[if: flag.lucas_chair_offered]` **Lucas Belzens:** "I told you once that my party had a chair. I did not expect to be the one holding it out."
 

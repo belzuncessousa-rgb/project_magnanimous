@@ -11,23 +11,56 @@ portraits: [belzens, solano, avros]
 background: president-office
 ---
 
-⚙️ The forum at 8.2, with the green room before it (draft 2 D "8.2" and D3; nationalism dossier N5 `party-nf-endorsement`). Two beats for the two future presidents. Edvar Solano: the two candidates of the last runoff, alone again before the cameras, as they were four years ago; what he says about his party's benches (`nf_pact`: Daur signed a paper with her, he did not) and, if the two have come to respect each other (`bond.solano >= 2`), one act of restraint: he keeps his harder speakers off Tekoku's platforms (`solano_restraint`, read at the Tekoku stop and in the epilogue; no ballot effect). Lucas Belzens: the charge he made across the table at 4.1, now in person and in public (`rival.lucas.charge`), with one sentence first when they have come to know each other (`bond.lucas >= 2`). NEUTRAL SKELETON: nothing about either man's private life or manner is invented. Personal detail: author and ChatGPT (what the two of them remember of that other night; what Solano does with his hands while he waits). Earlier decisions answered for: every warm or cold choice of D3 (`bond.*`), the bench round (4.1), the Front's terms (6.3), the reading room (7.2). Later: the election-night call (8.3) and one epilogue line each.
+⚙️ The forum at 8.2, with the green room before it (draft 2 D "8.2" and D3; nationalism dossier N5 `party-nf-endorsement`). Two beats for the two future presidents. Edvar Solano: the two candidates of the last runoff, alone again before the cameras, as they were four years ago; what he says about his party's benches (`nf_pact`: Daur signed a paper with her, he did not) and, if the two have come to respect each other (`bond.solano >= 2`), one act of restraint: he keeps his harder speakers off Tekoku's platforms (`solano_restraint`, read at the Tekoku stop and in the epilogue; no ballot effect). Lucas Belzens: the charge he made across the table at 4.1, now in person and in public (`rival.lucas.charge`), with one sentence first when they have come to know each other (`bond.lucas >= 2`). A personal breach supersedes warmth until addressed. Keep family details off air. Earlier decisions answered for: every warm or cold choice of D3 (`bond.*`), the bench round (4.1), the Front's terms (6.3), the reading room (7.2). Later: the election-night call (8.3) and one epilogue line each.
+
+## corridor | Before the Broadcast
+
+`[if: !flag.lucas_workshop]` `→ green-room`
+
+Lucas Belzens catches you outside the studio. In his trade circular the two sisters from Katanaí are holding an export award.
+
+> **Lucas Belzens:** "Third order. Twelve new jobs, exactly as we worked it out. In June I was still telling audiences what a good living those two made. The younger one sold her half in March."
+
+> **Lara Vento:** "Why?"
+
+> **Lucas Belzens:** "Six o'clock deliveries. Nobody to take her boy to school. She's back doing repairs out of the van."
+
+> `[if: flag.lucas_workshop == 'daughter']` **Lucas Belzens:** "There is a job for my daughter here now. I rang on Sunday to tell her. She asked if I missed her. I said of course I did. She said she'd been trying to get me to say that for six years."
+
+1. **"What will you tell them next time?"** `[flag: lucas_return = account]` `→ green-room`
+   ↳ > **Lucas Belzens:** "I asked her that. She wants me to tell them she's taking repairs again. I promised to give out the number."
+   ↳ He turns the circular over. He has written it across the back in large figures.
+2. **"Twelve jobs is worth defending. I'd use the figures."** `[flag: lucas_return = defend]` `→ green-room`
+   ↳ > **Lucas Belzens:** "So would I. I can give you the pay for each one. I couldn't tell you what she used to take home."
+3. **"I'll ask on air how many of those owners are still there."** `[flag: lucas_return = attack]` `[flag: lucas_breach = true]` `→ green-room`
+   ↳ > **Lucas Belzens:** "She gave me permission to read out her business number. You'll have to ring her for the rest."
+   ↳ He writes the number on the circular and hands it to you.
+4. **"What I said about your daughter was cruel. I'm sorry."** `[show if: flag.lucas_workshop == 'insult']` `[flag: lucas_return = apology]` `[flag: lucas_breach = false]` `→ green-room`
+   ↳ > **Lucas Belzens:** "It was. Thank you for saying so."
+   ↳ He folds the paper twice before he speaks again.
+   ↳ > **Lucas Belzens:** "My wife made me promise to get through a whole Sunday call without mentioning a vacancy. I've managed two Sundays now."
 
 ## green-room | The Green Room
 
-`[if: flag.candidate != 'cp']` A floor manager shows you to the waiting room while Lucas Belzens is still in make-up. Edvar Solano is by the window. He pushes his folded notes into his pocket when you come in.
+`[if: flag.candidate != 'cp']` The floor manager shows you to the waiting room. Edvar Solano is by the window. He pushes his folded notes into his pocket when you come in.
 
 ⚙️ The Capital Party ticket (author's decision, 1 December 2026): Lucas Belzens is her running mate and has no lectern tonight; the third lectern is the Popular Movement's. One line from Lucas at the door, coloured by `bond.lucas`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
 `[if: flag.candidate == 'cp']` The Movement's candidate is still in make-up. Lucas Belzens walks you to the waiting room, where Edvar Solano has his notes out by the window. The floor manager shows Lucas the door to the audience seats.
 
-> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Answer the Movement as you answered me across the table. I will be in the front row."
+> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Answer the Movement as you answered me across the table. I will be in the front row."
 
-> `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "I will be in the front row. The ticket's answers are the ones we filed."
+> `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "I will be in the front row. The ticket's answers are the ones we filed."
+
+> `[if: flag.candidate == 'cp' && flag.lucas_breach]` **Lucas Belzens:** "I'm here for the ticket. Send any changes through the party office."
 
 > **Edvar Solano:** "Madam President. The last time we waited in a room like this was the night of the runoff."
 
-> `[if: flag.solano_reading_room == 'kept']` **Edvar Solano:** "I have not forgotten the reading room. I will not mention it out there. I wanted you to know I had not forgotten."
+> `[if: flag.solano_uncle]` **Edvar Solano:** "My sister asked if you kept it to yourself. I told her you had."
+
+> `[if: flag.solano_reading_room == 'pressed']` **Edvar Solano:** "You wanted a public statement the last time we met. I've given the producer my party's position. That's all anybody gets tonight."
+
+> `[if: flag.solano_ten_minutes == 'cold' && !flag.solano_reading_room]` **Edvar Solano:** "You thought I'd have left politics by now. My sister has a seat in the audience. I promised her I'd ask whether you've changed your mind."
 
 > `[if: flag.nf_pact]` **Edvar Solano:** "Daur's benches signed a paper with you. They will stand where it says. I did not sign it, and I will say so tonight. Once."
 
@@ -35,13 +68,34 @@ background: president-office
 
 1. **Shake his hand and wait for the light** `[flag: forum_green = handshake]` `→ opening`
    ↳ He shakes it. Neither of you sits down.
-2. **"Tekoku stays out of tonight. For both of us."** `[show if: !flag.tekoku_external_jurisdiction]` `[flag: forum_green = truce]` `[if: flag.bond.solano >= 2]` `[flag: solano_restraint = true]` `→ opening`
-   ↳ > `[if: flag.bond.solano >= 2]` **Edvar Solano:** "I'll leave the dispute out of my opening. Some of my speakers go further than I do. They will find they are not needed in Atiaiaba this month."
-   ↳ > `[if: !(flag.bond.solano >= 2)]` **Edvar Solano:** "Tekoku is why I am standing, Madam President. Ask me for something else."
+2. **"Tekoku stays out of tonight. For both of us."** `[show if: !flag.tekoku_external_jurisdiction]` `[flag: forum_green = truce]` `[if: flag.bond.solano >= 2 && !flag.solano_breach]` `[flag: solano_restraint = true]` `→ opening`
+   ↳ > `[if: flag.bond.solano >= 2 && !flag.solano_breach]` **Edvar Solano:** "I'll leave the dispute out of my opening. Some of my speakers go further than I do. They will find they are not needed in Atiaiaba this month."
+   ↳ > `[if: !(flag.bond.solano >= 2) && !flag.solano_breach]` **Edvar Solano:** "Tekoku is why I am standing, Madam President. Ask me for something else."
+   ↳ > `[if: flag.solano_breach]` **Edvar Solano:** "I asked you once to leave a private matter alone. You told me to take it to the papers. We'll each give our own answer tonight."
 3. **"I intend to beat you on your own ground."** `[flag: forum_green = challenge]` `→ opening`
    ↳ > **Edvar Solano:** "Then the moderator had better give us both the same time."
+4. **"Perhaps your sister should have talked you out of running."** `[show if: flag.solano_ten_minutes == 'cold' && !flag.solano_reading_room]` `[flag: forum_green = insult]` `[flag: solano_breach = true]` `→ opening`
+   ↳ > **Edvar Solano:** "She's come a long way for this. When you see her out there, have the decency to leave her out of it."
+   ↳ He asks the floor manager to let you go on ahead.
+5. **"Shall I tell them whose name you were looking for?"** `[show if: flag.solano_uncle]` `[flag: forum_green = threat]` `[flag: solano_breach = true]` `→ opening`
+   ↳ > **Edvar Solano:** "You don't know his name. I told you how we used to meet my mother."
+   ↳ He walks over to the floor manager.
+   ↳ > **Edvar Solano:** "I need a minute to call my sister. You can take it out of my opening."
+6. **"I had no right to ask you to make it public. I'm sorry."** `[show if: flag.solano_reading_room == 'pressed']` `[flag: forum_green = apology]` `[flag: solano_breach = false]` `→ opening`
+   ↳ > **Edvar Solano:** "Thank you. I'd still prefer you didn't ask me about it again."
+   ↳ He holds the door for you when the floor manager calls.
+
+7. **"I liked you better giving a concession speech."** `[flag: forum_green = taunt]` `[flag: solano_breach = true]` `→ opening`
+   ↳ > **Edvar Solano:** "My sister kept a recording. She says it's the only speech I've ever given where I thanked everybody by name."
+   ↳ He asks the floor manager to introduce you separately.
 
 ## opening
+
+`[if: flag.lucas_return == 'attack']` During introductions you ask how many of the original owners are still at the workshop in Belzens's speech. You hold up two fingers, then fold one down.
+
+> `[if: flag.lucas_return == 'attack' && flag.candidate != 'cp']` **Lucas Belzens:** "One. I know what all twelve employees earn. I can't tell you whether either owner is better off."
+
+`[if: flag.lucas_return == 'attack' && flag.candidate == 'cp']` The camera finds your running mate in the front row. Lucas holds up one finger. The Movement's candidate asks the moderator to keep the camera there.
 
 The moderator sets the clock where all three lecterns can see it. A woman in the last row is still taking off her coat when the moderator explains the lights. The first light comes on before the woman finds her seat.
 
@@ -81,7 +135,7 @@ The moderator sets the clock where all three lecterns can see it. A woman in the
 
 > `[if: flag.candidate != 'cp' && flag.project_handover == 'unbuilt']` **Lucas Belzens:** "Four years of appraisals, and not one site open. Name the work you would have opened first, and say why it is still a drawing."
 
-> `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none' && !(flag.rival.lucas.charge == 'count' && flag.lucas_tempered == true)]` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
+> `[if: flag.candidate != 'cp' && flag.bond.lucas >= 2 && flag.rival.lucas.charge && flag.rival.lucas.charge != 'none' && !(flag.rival.lucas.charge == 'count' && flag.lucas_tempered == true) && !flag.lucas_breach]` **Lucas Belzens:** "I am going to ask you in public what I asked you in private. You would think less of me if I did not."
 
 > `[if: flag.candidate != 'cp' && flag.rival.lucas.charge == 'taxes' && flag.lucas_tax_pledge_refused]` **Lucas Belzens:** "I asked you for a promise of no new taxes before the election. You said you wouldn't tie the Treasury's hands. The rates and the share the capital keeps are still the same. What did you need that freedom for?"
 

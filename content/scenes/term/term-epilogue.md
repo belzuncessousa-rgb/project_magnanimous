@@ -49,13 +49,17 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ⚙️ The election-night call for a president who was not on the ballot (D3): she telephones the winner herself. Tone by `bond.lucas` / `bond.solano`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
-> `[if: flag.term_ending == 'handover' && flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Thank you for calling yourself, Lara. I'll come for the folder in person."
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'lucas' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Thank you for calling yourself, Lara. I'll come for the folder in person."
 
-> `[if: flag.term_ending == 'handover' && flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "Thank you, Madam President. I will come for the handover myself, on the date your office names."
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "Thank you, Madam President. I will come for the handover myself, on the date your office names."
 
-> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && flag.bond.solano >= 2]` **Edvar Solano:** "Thank you for calling yourself, Lara. I'll come for the folder in person."
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'lucas' && flag.lucas_breach]` **Lucas Belzens:** "Thank you. Send the list to the party office. I'd like both our secretaries there for the transfer."
 
-> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && !(flag.bond.solano >= 2)]` **Edvar Solano:** "Thank you, Madam President. I will come for the handover myself, on the date your office names."
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && flag.bond.solano >= 2 && !flag.solano_breach]` **Edvar Solano:** "Thank you for calling yourself, Lara. I'll come for the folder in person."
+
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && !(flag.bond.solano >= 2) && !flag.solano_breach]` **Edvar Solano:** "Thank you, Madam President. I will come for the handover myself, on the date your office names."
+
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && flag.solano_breach]` **Edvar Solano:** "Thank you, Madam President. We'll meet at the transfer. I have nothing to discuss in private."
 
 ⚙️ Why the country voted as it did (election dossier 7.2 item 6): two or three lines, one per decisive state. `election.decisive.<region>` marks up to three states that weighed most in the certified count; `election.leader.<region>` and `election.reason.<region>` say who carried each and the largest term in Lara's margin there. Only for an election Lara contested. No figures. Tone: the first paragraph of the morning paper. A writer may split the lines by reason (growth, scandal, the foreign papers, the campaign) later; the skeleton separates only "the record there" from the rest.
 
@@ -665,17 +669,25 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: !flag.amanda_status || flag.amanda_status == 'stayed']` Amanda Troes stayed to the last day.
 
-`[if: flag.candidate != 'cp' && flag.bond.lucas >= 2]` Lucas Belzens opposes you in public and still takes your calls.
+`[if: flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && flag.bond.lucas >= 2 && !flag.lucas_breach]` Lucas Belzens opposes you in public and still takes your calls.
 
-`[if: flag.candidate != 'cp' && !(flag.bond.lucas >= 2)]` Lucas Belzens speaks of you correctly and briefly.
+`[if: flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` Lucas Belzens speaks of you correctly and briefly.
+
+`[if: flag.candidate != 'cp' && flag.lucas_breach]` Lucas Belzens has a standing instruction for his office. When you call, a secretary stays on the line.
 
 ⚙️ On a Capital Party run Lucas Belzens was her running mate (author's decision, 1 December 2026), and the Movement ran its own candidate against her. One line for him by the result and `bond.lucas`, one for the Movement. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
 `[if: flag.running_mate == 'lucas' && flag.term_ending == 'reelected']` Lucas Belzens will take the oath as Vice President on the same morning as you. The clerks already call him Vice President-elect Belzens.
 
-`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && flag.bond.lucas >= 2]` Lucas Belzens stood second on your ticket and has said he would do it again.
+`[if: flag.running_mate == 'lucas' && flag.term_ending == 'reelected' && flag.lucas_breach]` His first request is for a secretary to sit in on your weekly breakfast.
 
-`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && !(flag.bond.lucas >= 2)]` Lucas Belzens stood second on your ticket. He has gone back to his party.
+`[if: (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology') && !flag.lucas_breach && flag.lucas_return]` Lucas Belzens sends you a photograph from Arenza. His daughter is showing him round the plant. On the back he has written, "She designed the whole line."
+
+`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && flag.bond.lucas >= 2 && !flag.lucas_breach]` Lucas Belzens stood second on your ticket and has said he would do it again.
+
+`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` Lucas Belzens stood second on your ticket. He has gone back to his party.
+
+`[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && flag.lucas_breach]` Lucas Belzens stood second on your ticket. His office sends you the minutes of your last meeting together for signature.
 
 `[if: flag.candidate == 'cp' && !flag.withdrawn && flag.election_winner != 'pm']` The Popular Movement ran its own name against you. Its bench sits where it sat, and has not said how it will vote.
 
@@ -687,9 +699,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.opp_ticket == 'stayed']` Caio Mertens served as Vice President to the last day. The OPP sat the campaign out, as Odel said it would.
 
-`[if: flag.bond.solano >= 2]` Edvar Solano attacks you in public. In private he has done you a courtesy.
+`[if: flag.bond.solano >= 2 && !flag.solano_breach && !flag.solano_uncle]` Edvar Solano attacks you in public. In private he has done you a courtesy.
 
-`[if: !(flag.bond.solano >= 2)]` Edvar Solano speaks of you as he did four years ago.
+`[if: !(flag.bond.solano >= 2) && !flag.solano_breach && !flag.solano_uncle]` Edvar Solano speaks of you as he did four years ago.
+
+`[if: flag.solano_uncle && !flag.solano_breach]` Edvar Solano calls once from the station. "My sister's here. She'd like to thank you herself."
+
+`[if: flag.solano_breach]` Edvar Solano returns your first private letter unopened. His office asks you to use the official address.
 
 `[if: flag.record.corruption == 'clean']` No arrangement of this government has been found that it would not sign in public.
 
@@ -995,19 +1011,23 @@ The chief of staff leaves the new diary open. A staff member brings in the same 
 
 `[if: !flag.handover_seen && flag.election_winner == 'lucas']` On the day of the transfer Lucas Belzens comes up the stairs himself, without his secretary.
 
-> `[if: !flag.handover_seen && flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` **Lucas Belzens:** "I have read the first page. I will read the rest tonight. If there is one thing in here you would not have wanted to find on your first day, tell me which."
+> `[if: !flag.handover_seen && flag.election_winner == 'lucas' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "I have read the first page. I will read the rest tonight. If there is one thing in here you would not have wanted to find on your first day, tell me which."
 
-`[if: !flag.handover_seen && flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` He waits for you to turn the page before taking his pen out.
+`[if: !flag.handover_seen && flag.election_winner == 'lucas' && flag.bond.lucas >= 2 && !flag.lucas_breach]` He waits for you to turn the page before taking his pen out.
 
-> `[if: !flag.handover_seen && flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "Madam President. Thank you for having it ready. My office will sign for it."
+> `[if: !flag.handover_seen && flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "Madam President. Thank you for having it ready. My office will sign for it."
+
+> `[if: !flag.handover_seen && flag.election_winner == 'lucas' && flag.lucas_breach]` **Lucas Belzens:** "Have the clerk stay, please. I'd like a record of what we say about each item."
 
 `[if: !flag.handover_seen && flag.election_winner == 'solano']` On the day of the transfer Edvar Solano comes up the stairs himself, alone.
 
-> `[if: !flag.handover_seen && flag.election_winner == 'solano' && flag.bond.solano >= 2]` **Edvar Solano:** "Four years ago you stood where I am standing. Which page do I read first?"
+> `[if: !flag.handover_seen && flag.election_winner == 'solano' && flag.bond.solano >= 2 && !flag.solano_breach]` **Edvar Solano:** "Four years ago you stood where I am standing. Which page do I read first?"
 
-`[if: !flag.handover_seen && flag.election_winner == 'solano' && flag.bond.solano >= 2]` He takes the chair beside yours and looks at the page you show him.
+`[if: !flag.handover_seen && flag.election_winner == 'solano' && flag.bond.solano >= 2 && !flag.solano_breach]` He takes the chair beside yours and looks at the page you show him.
 
-> `[if: !flag.handover_seen && flag.election_winner == 'solano' && !(flag.bond.solano >= 2)]` **Edvar Solano:** "Madam President. I will take it from here."
+> `[if: !flag.handover_seen && flag.election_winner == 'solano' && !(flag.bond.solano >= 2) && !flag.solano_breach]` **Edvar Solano:** "Madam President. I will take it from here."
+
+> `[if: !flag.handover_seen && flag.election_winner == 'solano' && flag.solano_breach]` **Edvar Solano:** "The folder, please. My secretary will come in with me."
 
 `[if: !flag.handover_seen && (flag.election_winner == 'lucas' || flag.election_winner == 'solano')]` You hand him the folder.
 

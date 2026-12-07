@@ -34,7 +34,7 @@ Lucas Belzens has remained standing. He waits for the Justice minister to finish
 
 > **Lucas Belzens:** "Madam President. The buyers signed sale contracts with the Republic. You put their undertakings under public administration for ninety days. My bench asks you to send the orders to the chamber. If they fall there, they fall by a vote."
 
-> `[if: flag.bond.lucas >= 2]` **Lucas Belzens:** "I have sat across a table from you often enough to say this plainly. I think you will sign them again. I came so that you would have heard the other answer in this room first."
+> `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "I have sat across a table from you often enough to say this plainly. I think you will sign them again. I came so that you would have heard the other answer in this room first."
 
 The chief of staff opens the door to the next room. Ziara Keln comes in without sitting down.
 

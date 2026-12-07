@@ -28,9 +28,11 @@ when: "flag.candidate && !flag.withdrawn"
 
 `[if: flag.candidate == 'cp']` Lucas Belzens has come to wait for the return with you. He has brought his own copy of the state lists.
 
-> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Whatever the commission reads out, I do not regret the second line."
+> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Whatever the commission reads out, I do not regret the second line."
 
-> `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "My people have sent their last estimates. I told the party office I'd wait here with you for the return. They'll come to us for a statement once we have it."
+> `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "My people have sent their last estimates. I told the party office I'd wait here with you for the return. They'll come to us for a statement once we have it."
+
+> `[if: flag.candidate == 'cp' && flag.lucas_breach]` **Lucas Belzens:** "Our people have two statements ready. I'll read mine downstairs."
 
 ⚙️ The commission counts while the scene is open (`[open: election-count]`: the engine resolves the first round and the return screen opens with one row per state). What follows depends on the return: a second round is announced, or the election is decided tonight and the call comes.
 
@@ -144,9 +146,11 @@ when: "flag.candidate && !flag.withdrawn"
 
 `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas']` The switchboard puts Lucas Belzens through as a clerk sets down the certified return.
 
-> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Congratulations, Lara. You earned it. My people brought me another projection just now. I put it down and asked for your number."
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Congratulations, Lara. You earned it. My people brought me another projection just now. I put it down and asked for your number."
 
-> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "Madam President. My party recognises the result. The return is clear. Congratulations."
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "Madam President. My party recognises the result. The return is clear. Congratulations."
+
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas' && flag.lucas_breach]` **Lucas Belzens:** "You won. Congratulations. My office will release the figures. Please take my home number off your list."
 
 > `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas']` **Lara Vento:** "Thank you for calling."
 
@@ -154,9 +158,11 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: flag.election_winner == 'lucas']` **Lara Vento:** "The commission has certified it. Congratulations. My office will have the handover ready."
 
-> `[if: flag.election_winner == 'lucas' && flag.bond.lucas >= 2]` **Lucas Belzens:** "Thank you for calling yourself. I'll come for the folder in person, if you'll have me. Put a mark by anything that needs an answer in my first week. I'd like to hear it from you."
+> `[if: flag.election_winner == 'lucas' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Thank you for calling yourself. I'll come for the folder in person, if you'll have me. Put a mark by anything that needs an answer in my first week. I'd like to hear it from you."
 
-> `[if: flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2)]` **Lucas Belzens:** "Thank you, Madam President. My office will write to yours for the handover date and the list of decisions that fall due first."
+> `[if: flag.election_winner == 'lucas' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "Thank you, Madam President. My office will write to yours for the handover date and the list of decisions that fall due first."
+
+> `[if: flag.election_winner == 'lucas' && flag.lucas_breach]` **Lucas Belzens:** "Thank you. Send the list to the party office. I'd like both our secretaries there for the transfer."
 
 ⚙️ The call on a Capital Party run (author's decision, 1 December 2026): the other end of the line can be the Movement's candidate (`pm`), Pelan Avros while he leads the bench, otherwise the bench's new leader. Plain and short; there is no bond counter for him.
 
@@ -178,9 +184,11 @@ when: "flag.candidate && !flag.withdrawn"
 
 `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano']` The switchboard says Edvar Solano is on the line. A voice at his end is asking whether to open the doors. Solano asks them to wait.
 
-> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano' && flag.bond.solano >= 2]` **Edvar Solano:** "Lara. You earned it. They're waiting for me in the hall. I wanted to tell you myself before I go out and tell them."
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano' && flag.bond.solano >= 2 && !flag.solano_breach]` **Edvar Solano:** "Lara. You earned it. They're waiting for me in the hall. I wanted to tell you myself before I go out and tell them."
 
-> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano' && !(flag.bond.solano >= 2)]` **Edvar Solano:** "Madam President. My party recognises the result. I'll say that to the people waiting outside. Good evening."
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano' && !(flag.bond.solano >= 2) && !flag.solano_breach]` **Edvar Solano:** "Madam President. My party recognises the result. I'll say that to the people waiting outside. Good evening."
+
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano' && flag.solano_breach]` **Edvar Solano:** "You've won, Madam President. I'll tell my people myself. Please leave this conversation out of your speech."
 
 > `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'solano']` **Lara Vento:** "Thank you for calling."
 
@@ -188,8 +196,10 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: flag.election_winner == 'solano']` **Lara Vento:** "The commission has certified it. Congratulations. My office will have the handover ready."
 
-> `[if: flag.election_winner == 'solano' && flag.bond.solano >= 2]` **Edvar Solano:** "Thank you, Lara. I'll come for the folder myself. Let me know when the hall is empty. We can talk before anyone has to stand for a photograph."
+> `[if: flag.election_winner == 'solano' && flag.bond.solano >= 2 && !flag.solano_breach]` **Edvar Solano:** "Thank you, Lara. I'll come for the folder myself. Let me know when the hall is empty. We can talk before anyone has to stand for a photograph."
 
-> `[if: flag.election_winner == 'solano' && !(flag.bond.solano >= 2)]` **Edvar Solano:** "Thank you, Madam President. My office will write to yours. We'll keep to the published transfer date."
+> `[if: flag.election_winner == 'solano' && !(flag.bond.solano >= 2) && !flag.solano_breach]` **Edvar Solano:** "Thank you, Madam President. My office will write to yours. We'll keep to the published transfer date."
+
+> `[if: flag.election_winner == 'solano' && flag.solano_breach]` **Edvar Solano:** "Thank you, Madam President. We'll meet at the transfer. I have nothing to discuss in private."
 
 → END

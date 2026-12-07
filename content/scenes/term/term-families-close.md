@@ -131,15 +131,20 @@ Rosa says her brother's name. She pronounces it slowly enough for you to hear ea
 
 ⚙️ Solano asks for discretion. The name stays private whichever answer Lara gives.
 
-1. **"Then I didn't see you. I hope you find it."** `[flag: bond.solano += 1]` `[flag: solano_reading_room = kept]`
+1. **"Then I didn't see you. I hope you find it."** `[flag: bond.solano += 1]` `[flag: solano_reading_room = kept]` `[flag: solano_uncle = true]`
    ↳ > **Edvar Solano:** "Thank you."
+   ↳ You have gone a few steps when he calls you back.
+   ↳ > **Edvar Solano:** "My mother's brother. He used to take my sister and me to the station to meet her after work. She'd be a whole carriage away and he'd tell us to shut our eyes and pick out her steps."
+   ↳ > **Edvar Solano:** "After they took him, my sister and I kept going to meet the train. We were old enough by then."
+   ↳ He takes his glasses off.
+   ↳ > **Edvar Solano:** "My sister rings me every year on the day they took him. This year I told her I'd come and look."
    ↳ `[if: flag.files_outcome == 'opened']` He opens the register again at his finger.
    ↳ `[if: flag.files_outcome == 'compact']` He opens his list and checks the numbers at the end of the row.
 2. **Nod, and leave him to it** `[flag: solano_reading_room = passed]`
    ↳ `[if: flag.files_outcome == 'opened']` When you look back from the door, he is tracing a line in the register.
    ↳ `[if: flag.files_outcome == 'compact']` He waits by the path while you pass, then walks back between the rows.
-3. **"Say it in public. Then it would be worth something."** `[flag: solano_reading_room = pressed]`
-   ↳ > **Edvar Solano:** "It would be worth a headline."
+3. **"Say it in public. Then it would be worth something."** `[flag: solano_reading_room = pressed]` `[flag: solano_breach = true]`
+   ↳ > **Edvar Solano:** "It would be worth a headline. You can tell your people I was here if you like. If they ring my sister, I'll know who sent them."
    ↳ `[if: flag.files_outcome == 'opened']` He keeps his place in the register and waits for you to leave.
    ↳ `[if: flag.files_outcome == 'compact']` He folds the list again and waits by the row.
 

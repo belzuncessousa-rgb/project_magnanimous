@@ -39,7 +39,9 @@ He pours two glasses of water and sits across from you. There is no desk between
    ↳ > **Lara Vento:** "They were. I could hear them from the stairs. Someone had to ask them to clear the way so we could get down."
 3. **"I expected you to leave politics. Most people would have."** `[flag: solano_ten_minutes = cold]`
    ↳ > **Edvar Solano:** "Most people did not get forty-four in a hundred."
-   ↳ He looks at the door until it opens.
+   ↳ He takes a folded sheet out of his pocket and flattens it on his knee.
+   ↳ > **Edvar Solano:** "My sister said much the same thing. She'd spent the whole of Sunday driving our mother round to vote and back. She was entitled to ask."
+   ↳ He puts the sheet away when he hears Daur on the stairs.
 
 ## record | The Record
 
