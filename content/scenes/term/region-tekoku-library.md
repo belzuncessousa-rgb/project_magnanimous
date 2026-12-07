@@ -13,17 +13,21 @@ turn: 2
 
 ## opening
 
-The library director has cleared the long table for two proposals. An organizer has brought a calendar for a Veldran heritage festival. Beside it, a curator has placed a list of objects that a regional museum could preserve and lend to schools. A university student, home between terms, reads the names in the list while the curator checks the spellings with her.
+In the room above the library, the director has cleared the long table. An organiser has put down a programme for a Veldran heritage festival. Beside it, a curator has a list of objects the library could preserve and lend to schools. A university student, home between terms, checks the spellings of the owners' names with her.
 
-> **Festival organizer:** “We can do the event with the groups who already meet here. The grant would pay for the hall, travel and the stage. People can bring their own material.”
+> **Festival organizer:** "The groups already meet here. The grant would pay for a hall, travel and a stage. There's a choir whose older members can do the songs in Veldran but can't get from their village after dark. I'd like to give them a time and a bus."
 
-> **Curator:** “The collection is a different expense. If we open a room, someone has to keep it staffed after the announcement.”
+The curator turns the list so you can see the entry the student was checking. It is a box of handwritten readers a teacher kept from the old Veldran classes.
 
-The director shows the festival programme with its confirmed bookings. The curator sets a separate staffing ledger under the collection list, with the loan terms and the schools that have asked to visit.
+> **Curator:** "Her family will lend them if we write down who can take them out and when they'll come back. Two schoolteachers asked whether they could bring classes in to read them. We'd need someone here on the days they can come."
+
+> `[if: flag.crisis_nf_mobilization]` **Library director:** "Since the rally, some parents have asked whether the festival would be a party event. We'd take bookings here. The school visits would go through the library as they always have."
+
+The director lays the hall's provisional booking beside the festival budget. The curator opens a separate ledger for the collection's staff, loan terms and school requests.
 
 1. **"Fund the festival grant."** `[cost: 7 FC]` `[flag: tekoku_heritage = festival]`
-   ↳ The organizer returns with a schedule and the groups that agree to take part.
+   ↳ The organiser gives the director a copy of the grant record and takes the programme back to confirm the hall and the groups that can travel.
 2. **"Fund the museum and school programme."** `[cost: 12 FC]` `[flag: tekoku_heritage = museum]`
-   ↳ The curator returns with the operating cost, named staff and the schools that have confirmed visits.
+   ↳ The curator writes the staffing and loan arrangements on the museum's file. She'll confirm when people can visit once the names on the staffing sheet and the schools' dates are settled.
 3. **"Leave the proposals with the library."** `[flag: tekoku_heritage = held]`
-   ↳ The director gives each organizer a receipt and records that no allocation was made.
+   ↳ The director receipts both proposals and files them. She will tell the groups to keep their regular library meetings while they wait for an allocation.

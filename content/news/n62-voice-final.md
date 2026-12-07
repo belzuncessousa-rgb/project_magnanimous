@@ -10,4 +10,4 @@ priority: 2
 
 # What the Last Budget Leaves the Slopes
 
-The government has signed the last allocation of its term. The Voice read it for the upper slopes of Katanaí and found the lines that were already there. Marco Prestes says people will judge what they can see from their door.
+The last budget review is over. At the clinic above Katanaí, the first question from the waiting room was whether the hours on the door would change. The nurse said she would put up a fresh notice when she had the rota.

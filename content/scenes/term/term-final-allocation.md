@@ -14,28 +14,36 @@ turn: 2
 
 ## opening
 
-> **Alexander Fontes:** "You can add to a department within the balance. The instructions you already signed stay in force."
+Fontes sets the green case between you with the ministry totals open to the signature page. Each department's current budget is printed beside the space where an increase would go.
 
-⚙️ Final case, three skeleton lines (Claude). (1) The mid-term reserve is read here: the balance kept at 5.1 is in this case. (2) The Senate ceiling still applies, 5.0 a turn above the first budget, as at the mid-term review. (3) Before the reserve option: keeping everything in reserve starts nothing new, and ministers keep the instructions and the room they already have. Tone: Fontes closing the books, exact.
+> **Alexander Fontes:** "These are the totals you've already signed. We can add to them if there's enough cash for every remaining turn. The existing instructions stay in force."
 
-> `[if: flag.midterm_budget_reserved]` **Alexander Fontes:** "You kept the mid-term balance. It is all here."
+⚙️ The final case reads the cash still available and applies both 5.0-per-turn allowances above the Senate ceiling (`senateAuthority`). Keeping the balance leaves all signed departmental instructions in force.
 
-> **Alexander Fontes:** "The Senate's ceiling still stands. This case may go 5.0 a turn above it, no more."
+> `[if: flag.midterm_budget_reserved]` **Alexander Fontes:** "You kept the mid-term balance in reserve. The first page shows what's still free after the orders we've signed since."
 
-> **Alexander Fontes:** "If you keep it all in reserve, the ministers keep their current instructions and nothing new starts."
+> **Alexander Fontes:** "Each review allows 5.0 a turn above the ceiling the Senate approved. This page counts both and shows what the Treasury can actually cover."
+
+> `[if: flag.fund_conditions]` **Alexander Fontes:** "The Fund's terms still bar any rise to an expanded total. The departments already there can keep their budgets."
 
 ⚙️ The benches' list on the first page (budget dossier review 1; draft 2 D, 6.2). `party-coalition-calendar` plays before this case; what Lara answered there is read back by Fontes in money terms. Honoured: paid, and the case opens on a smaller balance. Renegotiated: part is owed to the next budget. Broken: nothing was paid and Fontes says who will remember. Also one line when principal payments are set aside (the debit from `fiscal-payment-date`).
 
-> `[if: flag.bench_debts == 'honoured']` **Alexander Fontes:** "The benches' list is on the first page. It is paid. What you see below it is what is left."
+> `[if: flag.bench_debts == 'honoured' && flag.bench_debts_quiet]` **Alexander Fontes:** "The district transfers have gone out. They're in the total. Anyone looking for a settlement on the coalition page will find it blank."
 
-> `[if: flag.bench_debts == 'renegotiated']` **Alexander Fontes:** "The benches' list is on the first page, with half of it struck through and a date in the next term beside the rest."
+> `[if: flag.bench_debts == 'honoured' && !flag.bench_debts_quiet]` **Alexander Fontes:** "The benches' list is on the first page. It is paid as agreed. The balance already reflects what Treasury spent."
 
-> `[if: flag.bench_debts == 'broken']` **Alexander Fontes:** "There is no benches' list in this case. The Treasury is richer by that much. Caio Mertens will tell you what it costs elsewhere."
+> `[if: flag.bench_debts == 'renegotiated']` **Alexander Fontes:** "Mertens has carried the benches' list over to the first budget of the next term. Nothing on it comes out of this balance."
 
-> `[if: flag.fiscal_payment_instruction == 'principal_review']` **Alexander Fontes:** "The principal payments you ordered are set aside before anything else. The room for the departments is smaller by that amount."
+> `[if: flag.bench_debts == 'broken']` **Alexander Fontes:** "The money the benches asked for is still in the balance. Mertens has kept their demands on his list."
 
-> `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "This allocation keeps the interest on the payment sheet. The instalment we moved is in the next administration's schedule."
+> `[if: flag.fiscal_payment_instruction == 'principal_review']` **Alexander Fontes:** "The case uses the principal instruction you left with Treasury. You can see its effect on what the departments can add."
+
+> `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The interest is still on this payment sheet. The one principal instalment we deferred is on the next administration's schedule."
+
+> **Alexander Fontes:** "If you keep the balance in reserve, nothing new starts. Each department carries on at its signed total."
+
+> `[if: flag.education_restore_promise && !flag.kaval_resigned && flag.budget.education != 'regular' && flag.budget.education != 'high']` **Alexander Fontes:** "You promised Minister Kaval a minimum for Education at this review. The district is waiting for that figure before it offers the teacher's post. If you keep the reserve, I'll have to send her the same total she has now."
 
 1. **"Open the final allocation."** `[open: budget-final]`
 2. **"Keep the balance in reserve."** `[flag: second_budget_reserved = true]`
-   ↳ > **Alexander Fontes:** "I’ll leave the balance uncommitted."
+   ↳ > **Alexander Fontes:** "I'll send the departments the totals they can work to and keep the balance available."

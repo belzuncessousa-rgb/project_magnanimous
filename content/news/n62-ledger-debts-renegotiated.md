@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 6.2 party-coalition-calendar, bench_debts = renegotiated.
 ---
 
-# Half Now, the Rest After October
+# Budget Promises Carried into the Next Term
 
-The benches that carried the government's first budget have agreed to take part of what they were promised now and the rest after the election. Vice President Mertens looked tired. Odel Harvan wrote the new dates into his desk diary in ink.
+The government has asked the benches that supported its first budget to wait until the next administration's first allocation. The list remains open. Whoever takes office will have to find room for it.

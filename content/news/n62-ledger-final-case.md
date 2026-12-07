@@ -10,4 +10,4 @@ priority: 1
 
 # The Last Allocation of the Term
 
-Minister Fontes closed the green case for the last time this term. What the ministries hold now is what they will have on election day. No bench came to the Vice President's office to collect, because none was owed.
+The Treasury has closed its final review of ministry allocations. District offices are asking for the dates of the payments still due before the election.

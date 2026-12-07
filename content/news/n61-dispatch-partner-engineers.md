@@ -9,6 +9,6 @@ foreign: true
 # ⚙️ 5.3 project2_financing by a power (or both): the partner is now on the works; each power watches the other.
 ---
 
-# Foreign Engineers Arrive for Kunasai's Second Project
+# Foreign Advances Under Review
 
-NEW VELDRANIA — The first engineers sent by the foreign partner in Kunasai's second Great Project have arrived. Their embassy described the work as 'a model for the region'. The other great power's mission asked the Ministry of Planning for the terms. Arenza's press printed both statements side by side.
+NEW VELDRANIA — Kunasai's project agreements require the Treasury to return foreign advances if no work order is signed by the deadline. The financing papers leave the choice of operator to a separate decision.

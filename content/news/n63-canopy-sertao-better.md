@@ -8,6 +8,6 @@ priority: 3
 # ⚙️ Living conditions in Mognagna rose: the dry season of 3.2, three years on.
 ---
 
-# Fewer Underweight Children in the Sertão
+# Evening Trade in the Sertão
 
-The share of underweight children in the interior of Mognagna has fallen for the second year, according to the health posts' own registers. Nurses name three things: water that arrives, transfers that arrive, and a school meal. The Review found all three in the towns it visited.
+Several grocers in the Mognagna interior have begun staying open an hour later on market days. At one stall we visited, the last customers were women who used to leave for home as soon as they had sold their produce.

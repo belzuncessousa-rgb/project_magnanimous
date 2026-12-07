@@ -8,6 +8,8 @@ priority: 2
 # ⚙️ 6.3 personal-celia-farewell, funeral = public. Handle with care; no rival is described (their presence is the scene's).
 ---
 
-# Katanaí, in the Rain
+# September in Vila Tamarin
 
-Celia Vento was buried on Thursday from the church above Vila Tamarin. The street was closed for an hour and the neighbours stood in the rain. The President walked behind the coffin with her father. Nobody made a speech.
+In the photograph from September, Celia Vento's neighbours are standing in the rain outside the church. Her husband is at the door, shaking hands. The family opened the service to the press.
+
+We are printing the photograph again at the request of readers in Vila Tamarin.

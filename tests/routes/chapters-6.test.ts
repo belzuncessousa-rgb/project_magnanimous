@@ -1251,3 +1251,86 @@ describe('Ministers who can leave', () => {
     expect(actingOffices(optedOut, state)).toEqual([]);
   });
 });
+
+describe('The second works at handover', () => {
+  it.each([
+    [1, /stop the lorries/i, 'mine_hold', /weight slips/i],
+    [1, /federal police on the road/i, 'mine_escort', /escort on every run/i],
+    [1, /settle it locally/i, 'mine_toll', /local handling charge/i],
+    [2, /wait for the licence/i, 'hub_wait', /shared the old equipment/i],
+    [2, /approved supplier/i, 'hub_approved', /approved supplier/i],
+    [2, /broker in Tarev/i, 'hub_broker', /customs receipt/i],
+    [3, /Justice ministry/i, 'water_hearing', /photographs to court/i],
+    [3, /reroute around/i, 'water_detour', /walked the whole detour/i],
+    [3, /let the bend stand/i, 'water_estate', /estate's tanks/i],
+    [4, /close the section/i, 'rail_close', /haulage bills/i],
+    [4, /pay the family/i, 'rail_guards', /guard rota/i],
+    [4, /operator carries it/i, 'rail_operator', /different sentence/i],
+    [5, /other landings first/i, 'river_wait', /in pencil on the route/i],
+    [5, /alongside the dredger/i, 'river_escort', /patrol hours/i],
+    [5, /contractor pays/i, 'river_toll', /landing charge/i],
+    [6, /lock the yard/i, 'pipes_lock', /kept their numbers/i],
+    [6, /police post/i, 'pipes_police', /walks home past it/i],
+    [6, /residents' committee/i, 'pipes_residents', /thumbprints/i],
+  ] as const)('carries project %i decision %s to Marne', (project, pick, response, line) => {
+    const game = gameAt(6, 3, { project2_awarded: project, 'control.project2': 'mixed' });
+    play(game, 'term-project-works-second', [pick, /keep the rest/i]);
+    expect(game.state.flags.works_second_response).toBe(response);
+    const handover = gameAt(7, 3, { ...game.state.flags, project2_operating: project });
+    const text = play(handover, 'term-delivery-late').lines.join(' ');
+    expect(text).toMatch(line);
+    expect(text.includes('lost weeks')).toBe(Boolean(game.state.flags.project_delayed_r2));
+  });
+});
+
+describe('Chapter six publication boundaries', () => {
+  const reports = (game: Game, prefix: string) => game.collectEdition().papers.flatMap(p => p.items)
+    .filter(i => i.id.startsWith(prefix)).map(i => i.id.slice(prefix.length));
+  it.each([
+    [/ministries to publish/i, 'referrals'], [/still waiting/i, 'waiting'], [/off the record/i, ''],
+  ] as const)('honours the district interview terms for %s', (pick, result) => {
+    const game = gameAt(6, 1, { regional_visits: 3 });
+    play(game, 'personal-regional-interview', [pick]);
+    expect(reports(game, 'voice-regional-interview-')).toEqual(result ? [result] : []);
+    expect(reports(game, 'voice-regional-interview-')).toEqual([]);
+  });
+  it.each([
+    ['honoured', true, 'districts'], ['honoured', false, 'debts-honoured'],
+    ['renegotiated', false, 'debts-renegotiated'], ['broken', false, 'debts-broken'],
+  ] as const)('prints the public record of a %s agreement (quiet %s)', (outcome, quiet, report) => {
+    const game = gameAt(6, 2, { bench_debts: outcome, bench_debts_quiet: quiet });
+    expect(reports(game, 'n62-ledger-')).toEqual([report]);
+  });
+  it.each([true, false])('releases only a public procedural notice (%s)', publicNotice => {
+    const game = gameAt(6, 1, { avros_notice_status: 'stayed', avros_notice_public: publicNotice });
+    expect(reports(game, 'n61-ledger-avros-')).toEqual(publicNotice ? ['notice'] : []);
+  });
+  it.each([
+    [/family hour/i, 'family-hour'], [/day of prayer/i, 'prayer-day'], [/door stays open/i, ''],
+  ] as const)('only reports the terms of a tour Lara accepts (%s)', (pick, item) => {
+    const game = gameAt(6, 2, { fff_negotiating_relationship: true });
+    play(game, 'party-fff-baal', [pick]);
+    const items = reports(game, 'n62-voice-').filter(id => ['family-hour', 'prayer-day'].includes(id));
+    expect(items).toEqual(item ? [item] : []);
+  });
+
+  it.each([
+    [/family and neighbours/i, 'private'], [/let them in/i, 'public'],
+  ] as const)('remembers the September funeral in December (%s)', (pick, access) => {
+    const game = gameAt(6, 3, { celia_died: true });
+    const farewell = play(game, 'personal-celia-farewell', [pick]);
+    expect(farewell.lines.join(' ')).toMatch(/in September/);
+    const stories = game.collectEdition().papers.flatMap(p => p.items).filter(item => item.id.startsWith('n63-voice-funeral-'));
+    expect(stories.map(item => item.id)).toEqual(['n63-voice-funeral-' + access]);
+    expect(JSON.stringify(stories)).toContain('September');
+    expect(JSON.stringify(stories)).not.toContain('buried this week');
+  });
+
+  it('withdraws the outstanding specialist appointment when Celia dies', () => {
+    for (const died of [false, true]) {
+      const game = gameAt(6, 2, { celia_specialist_requested: true, celia_died: died });
+      game.state.completedScenes.push('p3-celia-ill');
+      expect(game.isAvailable(game.scene('personal-specialist-appointment')!)).toBe(!died);
+    }
+  });
+});

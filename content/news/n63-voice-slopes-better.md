@@ -10,4 +10,4 @@ priority: 2
 
 # A Third Christmas on the Slopes
 
-The Voice went back up the hill above Katanaí for the third December. More houses have water. The night bus runs to the second stop. Marco Prestes, closing the kitchen, said people say thank you less than you would expect and notice more than you would think.
+At the kitchen above Katanaí, the women who used to borrow a table for the December supper now have two of their own. Both are booked for a wedding the following morning. The bride has promised to help with the washing up.

@@ -40,11 +40,49 @@ turn: 3
 
 ⚙️ Two lines added in the revision pass (Claude, review round 2 B46 and the extra order of each round): the weeks lost when the second works were stopped at 6.3 (`project_delayed_r2`), and a work order signed beside a round's own (`project3_awarded`, `project4_awarded`).
 
-> `[if: flag.project_delayed_r2 && flag.project2_awarded]` **Tobias Marne:** "The second works lost weeks to the stop you ordered in the winter. I am not complaining. It is why the date on this page is later than the one I gave you."
+> `[if: flag.project_delayed_r2 && flag.project2_awarded]` **Tobias Marne:** "The crew lost weeks to the stop you ordered. The foreman put both dates here so the next office can see where the time went."
 
-> `[if: (flag.project3_awarded && flag.project3_operating) || (flag.project4_awarded && flag.project4_operating)]` **Tobias Marne:** "The extra order is open as well. The Treasury paid for all of it, and it shows in what the ministries did not get."
+> `[if: flag.works_second_response == 'mine_hold']` **Tobias Marne:** "The foreman kept the weight slips from the days the lorries stood in the yard. There's a buyer's letter here for each day they missed."
 
-> `[if: (flag.project3_awarded && !flag.project3_operating) || (flag.project4_awarded && !flag.project4_operating)]` **Tobias Marne:** "The extra order is paid for and half built. The next office opens it."
+> `[if: flag.works_second_response == 'mine_escort']` **Tobias Marne:** "The drivers signed for the escort on every run. The last sheet has a question in the margin. Who pays for the next month?"
+
+> `[if: flag.works_second_response == 'mine_toll']` **Tobias Marne:** "The operator has added a local handling charge to every load out of the yard. I asked for a receipt. All I got was the weight of the ore."
+
+> `[if: flag.works_second_response == 'hub_wait']` **Tobias Marne:** "The laboratory still has the timetable for the weeks they shared the old equipment. The first class had the benches from six in the morning."
+
+> `[if: flag.works_second_response == 'hub_approved']` **Tobias Marne:** "The serial numbers on the machines match the approved supplier's list. Customs sent us the release with the extra charge on it."
+
+> `[if: flag.works_second_response == 'hub_broker']` **Tobias Marne:** "The equipment came through Tarev. The university can give you the number on each machine. It still can't give you a customs receipt."
+
+> `[if: flag.works_second_response == 'water_hearing']` **Tobias Marne:** "The engineer took both sets of photographs to court. The dates on the backs are the days the crew had to put the stakes back."
+
+> `[if: flag.works_second_response == 'water_detour']` **Tobias Marne:** "Four extra kilometres of trench. The town engineer walked the whole detour with the contractor before she'd sign for the distance."
+
+> `[if: flag.works_second_response == 'water_estate']` **Tobias Marne:** "The estate's tanks come first on the drawing now. The town wants a meter on the pipe before it turns towards the cattle."
+
+> `[if: flag.works_second_response == 'rail_close']` **Tobias Marne:** "The growers sent us their haulage bills for the month they had to use the road. The freight office has put them in with the crossing report."
+
+> `[if: flag.works_second_response == 'rail_guards']` **Tobias Marne:** "The family signed for the payment. The stationmaster has attached the guard rota. One of the new men is the driver's brother."
+
+> `[if: flag.works_second_response == 'rail_operator']` **Tobias Marne:** "The operator's lawyers sent back the page where we gave them responsibility for the crossing. They've underlined a different sentence."
+
+> `[if: flag.works_second_response == 'river_wait']` **Tobias Marne:** "Santa Fé is still in pencil on the route map. The school there wants its stop back on the printed timetable."
+
+> `[if: flag.works_second_response == 'river_escort']` **Tobias Marne:** "The dredger's log has the patrol hours in the margin. The contractor wants to know whether the next crew can count on them."
+
+> `[if: flag.works_second_response == 'river_toll']` **Tobias Marne:** "The contractor says the landing charge came out of his margin. His estimate for next year has a line for it now."
+
+> `[if: flag.works_second_response == 'pipes_lock']` **Tobias Marne:** "The crew moved down the hill when the yard was locked. The women from the upper lanes have brought the first list back. They kept their numbers."
+
+> `[if: flag.works_second_response == 'pipes_police']` **Tobias Marne:** "The post has a book for every lorry that takes pipe up the hill. The residents have asked why the officers also write down who walks home past it."
+
+> `[if: flag.works_second_response == 'pipes_residents']` **Tobias Marne:** "The committee sent in its night rota with the pay sheet. Two of the signatures are thumbprints. The foreman has countersigned them both."
+
+> `[if: (flag.project3_awarded && flag.project3_operating) || (flag.project4_awarded && flag.project4_operating)]` **Tobias Marne:** "I've clipped the opening notice for the extra work to its own order. The Treasury covered the whole price."
+
+> `[if: (flag.project3_awarded && !flag.project3_operating) || (flag.project4_awarded && !flag.project4_operating)]` **Tobias Marne:** "The extra order is paid for and half built. The site office still owes us an opening date."
+
+> `[if: flag.project4_awarded == 1 && flag.taua_extra_scope == 'cleared_yard']` **Tobias Marne:** "The extra order at Tauá ends at the cleared yard. I put the survey map on top so the next team knows exactly where to stop."
 
 > `[if: flag.great_project2 && !flag.project2_awarded]` **Tobias Marne:** "The appraisal is here. It still needs an award decision before the site can order any work."
 

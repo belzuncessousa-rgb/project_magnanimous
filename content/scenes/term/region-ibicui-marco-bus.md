@@ -12,15 +12,17 @@ portraits: [marco]
 
 ## opening
 
-The district bus planner puts the operator's closing sheet next to the port's current rota. Marco marks the stop the kitchen volunteer uses.
+The district bus planner has brought back the sheet with the route number. The operator's departure sheet and the port rota are clipped behind it. The kitchen volunteer points to the stop by the gate, then moves her finger down to the time her shift ends.
 
-> **Bus planner:** "The last bus leaves twelve minutes before the late shift clocks out. We can move it twenty minutes later on working nights through the end of the term. People who use the current run would have a longer wait."
+> **Bus planner:** "On the working nights they've listed, the last bus goes twelve minutes before she clocks out. For two million the operator can move the departure twenty minutes later through the end of the term. That gives her eight minutes to get to the stop."
 
-> `[if: flag.ibicui_port_rota == 'settled']` **Marco Prestes:** "The new Sunday rota tells us who will need that connection. The operator can put the same days in the notice at the gate."
+> **Kitchen volunteer:** "I can make it in eight. The people who take it now will be waiting twenty minutes longer. My neighbour catches it after the shops shut. She'll want the date before it changes."
 
-> `[if: flag.ibicui_port_rota != 'settled']` **Marco Prestes:** "If the port changes the hours again, tell the district to check the new sheet before it prints another timetable."
+> `[if: flag.ibicui_port_rota == 'settled']` **Marco Prestes:** "The signed rota gives us the Sunday hours too. Put the days you've checked beside the departure time so people can see which nights it covers."
+
+> `[if: flag.ibicui_port_rota != 'settled']` **Marco Prestes:** "This is the rota they've posted. Give me a number for the planner on the notice. If the shifts change again, we can call before people start counting on a new time."
 
 1. **"Pay for the later departure through the end of the term."** `[cost: 2 FC]` `[flag: marco_route_result = later_bus]`
-   ↳ The planner and the operator sign the change. Marco takes two copies of the effective date, one for the kitchen and one for the gate.
+   ↳ The planner and the operator sign the change. The operator writes the first and last evenings of the later run on two copies. Marco takes one for the gate. The volunteer takes the other to put up at the kitchen.
 2. **"Keep the current bus and post the actual departure at the gate."** `[flag: marco_route_result = current_bus]`
-   ↳ The planner updates the notice. The kitchen volunteer tells Marco which evenings she will still need a lift.
+   ↳ The planner writes the operator's actual departure time on a notice for the gate. The volunteer circles her late shifts on her own copy and asks Marco whether anyone on those nights can give her a lift.

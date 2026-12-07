@@ -8,6 +8,6 @@ priority: 2
 # ⚙️ 6.3 personal-celia-farewell, a private funeral (or no choice recorded).
 ---
 
-# A Private Funeral
+# A Note from Vila Tamarin
 
-Celia Vento was buried this week in Katanaí. The family asked for privacy and the Voice has respected it. On her street in Vila Tamarin the shutters were closed until evening.
+The Vento family has asked the Voice to thank the neighbours who kept the house open to visitors in September. At the family's request, reporters stayed below the hill during Celia Vento's funeral.

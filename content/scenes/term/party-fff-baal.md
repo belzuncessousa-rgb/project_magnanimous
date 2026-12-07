@@ -24,7 +24,7 @@ The studio is colder than the street. Three cameras stand under covers. Pastor S
 
 > `[if: flag.holy_visit == 'state']` **Suren Baal:** "You received the old church's Holy Father with the flag behind you. My people watched that too. I am not complaining. I am explaining why I telephoned."
 
-> `[if: flag.fff_negotiating_relationship]` **Suren Baal:** "Our centres and your ministries have learned to sign the same paper. Pastor Muul tells me it was not painless."
+> `[if: flag.fff_negotiating_relationship]` **Suren Baal:** "Pastor Muul has done the talking between our centres and your ministries. I asked him to come today because this offer is mine."
 
 > **Suren Baal:** "This is Elom Durres. In ten years he will be standing where I stand. I would like him to have stood beside a president first."
 
@@ -36,17 +36,17 @@ The studio is colder than the street. Three cameras stand under covers. Pastor S
 
 > **Suren Baal:** "A tour. Eleven churches in Tapira and Mognagna, between now and the campaign, with you in the pulpit for ten minutes and Elom beside you. I do not ask you to preach. I ask you to be seen."
 
-> **Suren Baal:** "In exchange, one hour a week of family formation in the basic schools. Our text, your teachers. If your minister of Education cannot bear that, a national day of prayer in the calendar, which costs you a signature."
+> **Suren Baal:** "In exchange, one hour a week of family formation in the basic schools. Our text, your teachers. Or give us a national day of prayer. Every town would see it on the public calendar."
 
-> **Kerner Muul:** "The bench would have asked for less, and in an office. But the Pastor leads the church, and I only count its senators."
+> **Kerner Muul:** "I'd have brought the calendar proposal to your office. I can speak to our bench about a date. I would leave the lesson plans with Minister Kaval."
 
 1. **"Leave the offer with me, Pastor. I'll answer in writing."** `→ END`
    ↳ > **Suren Baal:** "Of course. I'll send a note to remind you. I send very good notes."
 2. **"The tour, and the family hour."** `[flag: pulpit_tour = true]` `[flag: faith_concession = curriculum]` `[+2 RELIG]` `[approval_rv +2 @ tapira]` `[approval_rv +1 @ mognagna]` `[fff opinion_rv +3]` `[kaval loyalty -3]` `[approval_rv -1 @ ibicui]` `→ END`
-   ↳ > **Suren Baal:** "Then we begin in Tapira on the first Sunday of the month. Elom, write to the schools office."
-   ↳ > **Kerner Muul:** "Minister Kaval will hear of it by tonight. She will not telephone me. She will telephone you."
+   ↳ > **Suren Baal:** "We'll start with Tapira. Elom, put the first Sunday down for the tour and bring me a copy of the text for the schools office."
+   ↳ > **Kerner Muul:** "Kaval still has to find the teachers and make room in the timetable. Tell her before we send her a book to teach from."
 3. **"The tour, but not the schools. A day of prayer instead."** `[flag: pulpit_tour = true]` `[flag: faith_concession = holiday]` `[+1 RELIG]` `[approval_rv +1 @ tapira]` `[fff opinion_rv +2]` `[communion opinion_rv -1]` `→ END`
-   ↳ > **Suren Baal:** "A day in the calendar. The children will thank you for the holiday and I will thank you for the reason."
+   ↳ > **Suren Baal:** "Give me the date once it's entered. I'll announce the tour and tell the churches what the day is for."
 4. **"Not the pulpit. My door stays open to Pastor Muul."** `[flag: muul_bridge_possible = true]` `[fff opinion -1]` `[muul loyalty +1]` `→ END`
    ↳ > **Kerner Muul:** "I'll come on a Tuesday. I always do."
    ↳ Baal's hands come back to his sides. He is still smiling.

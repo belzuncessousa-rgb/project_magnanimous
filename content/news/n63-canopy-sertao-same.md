@@ -8,6 +8,6 @@ priority: 3
 # ⚙️ Living conditions in Mognagna flat.
 ---
 
-# The Sertão's Children, Three Years On
+# The Last Bus from Market
 
-The share of underweight children in the interior of Mognagna is about where it was three years ago, according to the health posts' own registers. Good rains helped one year. The nurses say rain is not a programme.
+In the interior of Mognagna, families still have to choose between waiting for cheaper produce at the end of market day and catching the last bus. The driver told the Review he can wait ten minutes before he loses the light.

@@ -10,4 +10,4 @@ priority: 2
 
 # A Third Christmas on the Slopes
 
-The Voice went back up the hill above Katanaí for the third December. The answers were the ones we printed two years ago. Marco Prestes, closing the kitchen, said the President still comes by and that it is not the same as the pipe coming by.
+The kitchen above Katanaí has brought out the long tables for December. A volunteer showed the Voice the list of families who would need a meal taken up the hill. She was still looking for someone to cover the last two streets.

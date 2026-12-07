@@ -42,6 +42,10 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 > `[if: flag.tobacco_signature == 'levy_returned' && flag.tobacco_rules_effective]` **Livia Harvan:** "Health has the advertising notice. Treasury is still collecting at the old rate."
 
+> `[if: flag.registrar_followup == 'copies']` **Livia Harvan:** "The accountant has the reference for the certified copy you requested. The register gives the date of the request."
+
+> `[if: flag.registrar_followup == 'file']` **Livia Harvan:** "The registrar's reply is on file. I've left the second reference on the list of outstanding records."
+
 > `[if: flag.avros_notice_public]` **Livia Harvan:** "The press office has the registrar's statement about the stayed notice. Any further disclosure goes through the referral office."
 
 > `[if: flag.mertens_petition_result == 'public_register']` **Livia Harvan:** "I can give the press the reference for the Senate reply. The offices have their own list of the cases still open."

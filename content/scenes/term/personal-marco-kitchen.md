@@ -17,9 +17,11 @@ portraits: [marco]
 
 ## opening
 
-At the kitchen a volunteer is drawing a line under the last delivery in the ledger. Marco wipes his hands on his apron and comes round to your side of the counter.
+At the kitchen a volunteer draws a line under the last delivery in the ledger. Marco wipes his hands on his apron.
 
 `[if: flag.marco_arrested && !flag.strike_amnesty]` `→ arrested`
+
+Marco comes round to your side of the counter.
 
 ⚙️ The cool opening also answers a president who left the port to its operators (Claude, review round 2 T17): the operators' wage floor of 3.1 that the men never signed (`port_settlement == 'wage_floor'`) or the port authority sold (`control.port_authority == 'private'`). He is polite and short, as after a refusal.
 
@@ -29,11 +31,11 @@ At the kitchen a volunteer is drawing a line under the last delivery in the ledg
 
 > `[if: !done.p3-marco]` **Marco Prestes:** "There's still coffee in the pot. Let me find you a cup."
 
-> `[if: flag.strike_followup_due > turnIndex]` **Marco Prestes:** "I was at gate four until this week. The volunteers kept the kitchen open without me. Tonight I came back to close it myself."
+> `[if: flag.strike_followup_due > turnIndex]` **Marco Prestes:** "I was at gate four until this week. The volunteers kept the kitchen open. Today I told the woman who locks up she could go home before it got dark."
 
-> `[if: flag.celia_neighbours && !flag.celia_died]` **Marco Prestes:** "I left Friday's bread with Ivone. Your mother asked me to come by myself next time."
+> `[if: flag.celia_neighbours && !flag.celia_died]` **Marco Prestes:** "I left Friday's bread with Ivone. Your mother said next time I should put my head round the door. She has a bread knife she wants me to sharpen."
 
-> `[if: flag.celia_died]` **Marco Prestes:** "I still take the Friday bread up to your father. He pretends it's too much and eats all of it."
+> `[if: flag.celia_died]` **Marco Prestes:** "I asked your father if he wanted a loaf on Fridays. He said half would do. He asks me in for a slice when I bring it."
 
 → menu
 
@@ -41,28 +43,29 @@ At the kitchen a volunteer is drawing a line under the last delivery in the ledg
 
 ⚙️ Only after an arrest with no amnesty. Marco does not come round the counter; a volunteer pours the coffee. One question, his, and three answers. Tone: no scene is made; he has been in a cell on her signature and is still serving soup in her mother's street.
 
-Marco does not come round the counter this time. A volunteer pours your coffee and sets it down without looking at you.
+Marco stays behind the counter and checks the weight beside the last delivery. The volunteer pours you a coffee. She takes the ledger with her when she goes to check the shelves.
 
-> `[if: !(flag.strike_followup_due > turnIndex)]` **Marco Prestes:** "I spent nine days in the Katanaí lock-up with your name at the bottom of the order. I've wanted to ask you one thing since. Would you sign it again?"
+> `[if: !(flag.strike_followup_due > turnIndex)]` **Marco Prestes:** "I spent nine days in the Katanaí lock-up. I saw your name at the bottom of the order. I've wanted to ask you since then. Would you sign it again?"
 
-> `[if: flag.strike_followup_due > turnIndex]` **Marco Prestes:** "I came out of the Katanaí lock-up this week, on bail, with your name at the bottom of the order. I've had one thing to ask you since they shut the door. Would you sign it again?"
+> `[if: flag.strike_followup_due > turnIndex]` **Marco Prestes:** "I came out of the Katanaí lock-up this week. I read your name on the order while I was waiting to go. Would you sign it again?"
 
 1. **Say nothing. Drink the coffee.** `[flag: marco_bond = strained]` `→ menu`
-   ↳ He waits a little, then goes back to the ledger.
+   ↳ He waits while you drink, then asks the volunteer how many loaves are left.
 2. **"I was wrong about the charge, Marco."** `[flag: marco_bond = strained]` `[marco loyalty +1]` `[flag: path_hold += 1]` `→ menu`
-   ↳ > **Marco Prestes:** "That's something. It doesn't give the days back. But it's something."
+   ↳ > **Marco Prestes:** "I wanted to hear you say it. If the men ask what we talked about, I'll tell them that much."
 3. **"Yes. The port was shut and people were going hungry. I'd sign it again."** `[flag: marco_bond = broken]` `[marco loyalty -2]` `[flag: path_harden += 1]` `→ menu`
-   ↳ > **Marco Prestes:** "Then we know where we are. You were always clear. I'll give you that."
+   ↳ > **Marco Prestes:** "I heard you."
+   ↳ He takes the basket off the counter and sets it on the empty shelf behind him.
 
 ## menu
 
-> `[if: flag.project.6 == 'awarded' && flag.periphery_security && flag.periphery_post == 'community']` **Marco Prestes:** "The new night watch is taking names at the works yard. The woman who does Tuesdays eats here. People keep asking her when they can empty their tanks for the last time. She says they gave her the key to the gate and that's all they gave her."
+> `[if: flag.project.6 == 'awarded' && flag.periphery_security && flag.periphery_post == 'community']` **Marco Prestes:** "The night watch keeps the key to the works yard. The woman who has it on Tuesdays eats here. People ask her when they can cancel the tank emptying. She sends them to the utility with their address."
 
-> `[if: flag.project.6 == 'operating' && flag.periphery_security && flag.periphery_post == 'community']` **Marco Prestes:** "The post at the bottom of the hill has our own people on the night shift. The first streets have their connections now. The woman who watched the works yard on Tuesdays got one."
+> `[if: flag.project.6 == 'operating' && flag.periphery_security && flag.periphery_post == 'community']` **Marco Prestes:** "The post at the bottom of the hill has our own people on the night shift. The first streets have their connections now. The woman on Tuesdays keeps the utility's number by her chair for the streets that are still waiting."
 
 > `[if: flag.project.6 == 'awarded' && flag.periphery_security && flag.periphery_post != 'community']` **Marco Prestes:** "The police post has the works yard on its rounds now. My volunteers walk past with the empty pots at closing time. They carry their papers even for that."
 
-> `[if: flag.project.6 == 'operating' && flag.periphery_security && flag.periphery_post != 'community']` **Marco Prestes:** "The police post at the bottom of the hill kept the pipe crews safe. It also asks my volunteers for their papers every night."
+> `[if: flag.project.6 == 'operating' && flag.periphery_security && flag.periphery_post != 'community']` **Marco Prestes:** "The crews have finished on the first streets. The police post is still there. The officer knows my volunteers by name now. They still take their papers with them when they carry the pots home."
 
 1. **"What are people asking for now?"** `→ requests`
 2. **"Is there anything I can do before you close?"** `[cost: 1 PT]` `[marco loyalty +1]` `[flag: marco_kitchen_help = true]` `→ platform`
@@ -72,12 +75,12 @@ Marco does not come round the counter this time. A volunteer pours your coffee a
 
 ## requests
 
-Marco takes a folded bus timetable from beside the ledger. Someone has written the time of the late shift on the back.
+Marco takes a folded bus timetable from beside the ledger. On the back the volunteer has copied the time her shift ends at the port.
 
-> **Marco Prestes:** "They ask me where the last bus stops. I can tell them where it stopped yesterday."
+> **Marco Prestes:** "She missed the last bus again. The timetable's an old one. She's trying to find out when it actually leaves the stop by the gate."
 
 1. **"Send me the route number so the district office can check it."** `[flag: marco_route_enquiry = true]` `→ platform`
-   ↳ Marco copies the number onto a clean sheet and writes down the stop the volunteer uses.
+   ↳ Marco copies the route number and the stop onto a clean sheet. The volunteer adds her shift hours and the kitchen telephone in case the district needs to check them.
 2. **"Leave it with the kitchen for now."** `→ platform`
    ↳ He folds the timetable along the old crease and slides it back under the ledger.
 
@@ -91,15 +94,15 @@ Marco takes a folded bus timetable from beside the ledger. Someone has written t
 
 `[if: flag.cv_price || flag.marco_bond == 'broken']` `→ END`
 
-> **Marco Prestes:** "One thing before you go. Ziara Keln's people gave me a sheet. The Vanguard's clauses for the next term: a wage floor at the port and on the farms, and titles for the families on the occupied land. I told the slopes I'd put it in front of you. So I'm putting it in front of you."
+> **Marco Prestes:** "One thing before you go. Ziara Keln's people gave me a sheet. The Vanguard wants a wage floor at the port and on the farms, and titles for the families on the occupied land. I told the people who come in here I'd put it in front of you."
 
 1. **"Leave the sheet with me. I'll read it properly."**
    ↳ > **Marco Prestes:** "That's all I promised them. Keln will ask you herself before the conventions."
 2. **"Give me your pen. I'll sign it here."** `[flag: cv_price = signed]` `[+1 WELF]` `[cv opinion_rv +3]` `[marco loyalty +2]` `[pm opinion_rv -1]` `[cp opinion_rv -1]` `[business opinion_rv -1]`
-   ↳ > **Marco Prestes:** "On the counter, then. I'll tell them where you signed it. They'll like that better than a palace."
+   ↳ > **Marco Prestes:** "On the counter, then. I'll take a copy to Keln so she can put what you signed in front of the convention."
 3. **"I'll keep my own programme, Marco. I won't put my name under theirs."** `[flag: cv_price = declined]`
-   ↳ > **Marco Prestes:** "I thought you'd say that. I'll vote for you. I won't stand on the platform."
+   ↳ > **Marco Prestes:** "I'll take it back to Keln. When people ask at breakfast, I'll tell them you read it and left it unsigned."
 4. **"Don't campaign against me on that sheet, Marco."** `[show if: flag.marco_bond != 'held']` `[flag: cv_price = warned]` `[marco loyalty -2]` `[flag: path_harden += 1]` `[cv opinion -1]`
-   ↳ > **Marco Prestes:** "I'll campaign for whoever signs it. That was always the arrangement."
+   ↳ > **Marco Prestes:** "I told them I'd take the sheet round. I have other people to ask."
 
 → END

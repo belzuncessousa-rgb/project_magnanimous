@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 6.3 party-nf-terms declined (nf_channel = declined).
 ---
 
-# SHE READ THE LIST AND HANDED IT BACK
+# THE FRONT HAS NO AGREEMENT
 
-Senator Daur took the Front's terms to the palace. The President read them and gave the paper back. THE WATCHMAN prints the list on page two so that the North may see what was refused.
+Senator Daur has no agreement with the government to take back to the Front. THE WATCHMAN would like the senator to tell the North which of its demands he plans to put to the next president.

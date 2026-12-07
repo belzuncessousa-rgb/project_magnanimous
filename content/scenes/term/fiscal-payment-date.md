@@ -12,25 +12,25 @@ when: "done.term-debt && !flag.debt_default"
 follows: term-final-forecast   # merged by meeting (revision, December 2026): Fontes brings the creditor's date with the final forecast
 ---
 
-⚙️ The payment date (great-powers-debt dossier; merged plan 6.1, draft 2 C and D). What was borrowed comes due, in Fontes's hands. The scene reads the second debt decision of 5.1 and offers none of it again: the domestic bonds (`debt_bonds`) are a line Fontes reads, never an option here; a new main creditor (`debt_creditor` = zharan / federation) sends the notice in place of the Fund; after a repudiation the Fund's column is empty (`debt_repudiated`); after a default this scene does not play. A principal payment set here comes out of what the final green case can add: the engine debits the allocation room from 6.2 (`allocationRoom`, the paydown debit), and Fontes says so before the option. Tone: Fontes guarding the Treasury, exact, a little pleased when the ledger is clean. Who answers later: the Fund's reply or the ratings review at 6.2 (`fiscal-bank-reply`), the final allocation, the creditor's visit at 7.1.
+⚙️ The 6.1 payment date reads the way the debt was carried at 5.1. The debt register records the foreign share refinanced, the bonds sold, or the share of the sanitation loan repudiated. Default skips this meeting. A principal payment scheduled here can reduce the final allocation room (`allocationRoom`). The Fund's reply or ratings review follows at 6.2. The creditor's visit is at 7.1.
 
 ## opening
 
-Fontes brings the next interest notice to your office. Behind it is the last confirmation from the Fund.
+Fontes lifts the payment calendar and sets the ledger beside it, open to the next due date.
 
-> `[if: flag.debt_creditor == 'zharan']` **Alexander Fontes:** "This notice no longer comes from the Fund. Envoy Sadrah's bank holds most of what we owe. It writes shorter letters."
+> `[if: flag.debt_creditor == 'zharan']` **Alexander Fontes:** "Here's the charge from Sadrah's bank on the four tenths they took over. The Fund's remaining share is on the line below it."
 
-> `[if: flag.debt_creditor == 'federation']` **Alexander Fontes:** "This notice comes from the Federation's Treasury. They bought the Fund's paper when we refinanced. The dates are theirs now."
+> `[if: flag.debt_creditor == 'federation']` **Alexander Fontes:** "The Federation's Treasury sent its notice for the three tenths it took over. The lower rate applies to that line. The Fund's remaining share is below it."
 
-> `[if: flag.debt_repudiated]` **Alexander Fontes:** "The Fund's column is empty since we declared the old loans void. Nobody has sent a notice for them. Nobody lends us anything either."
+> `[if: flag.debt_repudiated]` **Alexander Fontes:** "I've crossed out the share of the sanitation loan we disowned. The rest is still due. The Fund has closed its books to us for new credit."
 
-> `[if: flag.debt_bonds]` **Alexander Fontes:** "The bonds we sold at home fall due to our own savers. Their coupon is on a separate page, and it is paid before anything else."
+> `[if: flag.debt_bonds]` **Alexander Fontes:** "The bonds we sold at home have their own interest line. The coupon is due to the savers who bought them."
 
-> **Alexander Fontes:** "The Treasury ledger shows the balance and the interest coming due. We can also see what an instruction to reduce principal would leave for the next turn."
+> **Alexander Fontes:** "I've marked the interest due this turn. If you want to set a regular payment toward principal, I can show you what that leaves us."
 
-> `[if: flag.debt_borrowed_amount > 0]` **Alexander Fontes:** "The balance on this notice includes what we drew. I've kept the project estimates in a separate file."
+> `[if: flag.debt_borrowed_amount > 0]` **Alexander Fontes:** "The money we drew is already in the balance. Project estimates are on the capital page until we sign the work."
 
-> **Alexander Fontes:** "One warning before you choose. Whatever you send to principal from now on comes out of what the final case can add to the departments next month."
+> **Alexander Fontes:** "Part of any principal you set aside comes out of what the final case can add to the departments. The amount can be zero."
 
 1. **"Keep the current payment instructions in place."** `[flag: fiscal_payment_instruction = current]`
    ↳ > **Alexander Fontes:** "I'll keep the existing dates in the Treasury instructions and bring the next confirmed balance."
@@ -38,4 +38,4 @@ Fontes brings the next interest notice to your office. Behind it is the last con
 3. **"Ask the Fund which revised dates it could consider."** `[show if: !flag.debt_repudiated && flag.debt_creditor != 'zharan' && flag.debt_creditor != 'federation']` `[flag: fiscal_payment_instruction = revised_terms_requested]`
    ↳ > **Alexander Fontes:** "I'll ask what schedule they'd consider in writing. The notice on this table still sets the due date."
 4. **"Prepare a funding correction for the Senate."** `[show if: done.p2-dry-season]` `[flag: fiscal_payment_instruction = senate_estimate]`
-   ↳ > **Alexander Fontes:** "I'll cost the correction and show which orders would have to move if the Senate approves it."
+   ↳ > **Alexander Fontes:** "I'll verify the water depot receipts and show what it would take to reimburse the districts. The Senate can consider that separately from the debt schedule."

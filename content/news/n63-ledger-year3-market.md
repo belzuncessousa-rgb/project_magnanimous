@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ The market line at the end of Year 3 (tax_reformed = 2 / lean_state): growth first, paid in services and the poor regions.
 ---
 
-# The Third Year: Lower Taxes, and What They Bought
+# A Year of Lower Rates
 
-Three years in, the government that was elected to spend has taxed less. St. Veldra is hiring and the port is busy. Lucia Brandt says her members got more from this President than from the last two. The Ledger notes that the health posts of the interior did not.
+Companies closing their books this December are using the lower rates approved by the Senate. The Ledger asked employers how much of the saving went into new orders. The firms that replied included last year's bills with this year's figures.

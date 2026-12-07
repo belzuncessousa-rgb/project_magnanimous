@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 6.1 term-files-reckoning, files_outcome = opened: the barracks meter (+1.5 with a refusal); Cazal's request is the warning scene.
 ---
 
-# THE ARMY'S NAMES ON A READING-ROOM TABLE
+# WHO GETS TO READ THE ARMY'S RECORDS?
 
-The registers of the old years are open, and any stranger may now read a soldier's name off a table in Sugar Bay. THE WATCHMAN has spoken to officers who served this Republic for thirty years and learned from a newspaper that they are suspects. General Cazal has asked to see the President.
+Two registers in Sugar Bay will be available for public consultation under the government's order. The service files are still closed. THE WATCHMAN asks how many men will find their names in print before anyone asks them a question.

@@ -33,6 +33,12 @@ turn: 3
 
 > `[if: flag.avros_outcome == 3]` **Livia Harvan:** "After Salgado resigned, the clerk attached her written objection to the bench's change of instructions. The committee is asking for the instructions and the correspondence about Avros leaving his post."
 
+> `[if: flag.works_second_response == 'mine_toll' || flag.works_second_response == 'river_toll']` **Livia Harvan:** "They want the operator's accounts for the landing charges, including the name of whoever collected them."
+
+> `[if: flag.works_second_response == 'hub_broker']` **Livia Harvan:** "The university gave them the serial numbers. They're asking Customs for the entry papers on the equipment from Tarev."
+
+> `[if: flag.works_second_response == 'water_estate']` **Livia Harvan:** "They've asked the engineer for the first survey of the pipeline. The plan in the ministry already has the bend in it."
+
 > `[if: flag.avros_notice_status == 'authorized']` **Livia Harvan:** "The Senate's order on the Avros correspondence is held with the referral. This committee is asking for copies the government already holds."
 
 > `[if: flag.avros_notice_status == 'refused' || flag.avros_notice_status == 'stayed']` **Livia Harvan:** "The notice for the senator's own correspondence is still in the referral file. This request covers copies already held by government offices."

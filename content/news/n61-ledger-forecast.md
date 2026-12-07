@@ -10,4 +10,4 @@ priority: 1
 
 # The Final Forecast
 
-Minister Fontes presented the Treasury's last forecast of the term. It lists what the government still owes and to whom: the lenders in one column, the benches of the coalition in another. He said the second column will be collected first.
+The Treasury presented its last forecast of the term. It separates payments on signed commitments from estimates for work that still needs an order. No second project contract was signed at this sitting.

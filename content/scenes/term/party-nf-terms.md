@@ -24,11 +24,11 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
 
 > **Caio Mertens:** "Senator Solano sends his regrets. He is in Tekoku, being photographed not being here."
 
-> **Henrick Daur:** "Edvar speaks to the squares. I speak to governments. Twelve senators, Madam President, for every vote you have left, and a campaign in which our speakers talk about Zharan and the Federation and not about you. One clause from this page buys it. You may choose which."
+> **Henrick Daur:** "Edvar can talk about Zharan in the squares. I've brought you three things your own ministers could do here. Give me one clause and I can take an agreement to our twelve senators. I'll ask the speakers who travel with us to give you some room as well."
 
 > `[if: flag.bench_debts == 'honoured' && flag.bench_debt.nf]` **Henrick Daur:** "You paid what you owed my bench in September. That is why I came in person."
 
-> `[if: flag.bench_debts == 'broken' && flag.bench_debt.nf]` **Henrick Daur:** "You owed my bench a road and did not pay. So this time the clause is delivered before the votes are."
+> `[if: flag.bench_debts == 'broken' && flag.bench_debt.nf]` **Henrick Daur:** "You closed the last list with our road on it. This time my bench wants the clause in writing before it takes a position."
 
 > `[if: flag.nf_channel == 'tekoku']` **Henrick Daur:** "In Atiaiaba you spoke about Tekoku as if it mattered to you. The first clause is the test of that."
 
@@ -36,21 +36,29 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
 
 ## list | The List
 
-> **Henrick Daur:** "One. The Tekoku port enlarged, and a second channel surveyed so that our trade does not depend on the Strait. Two. The Defense budget, and the Guard that was disbanded, restored. Three. A national history syllabus, written by a commission my party names."
+> **Henrick Daur:** "First, put money into the Tekoku port and survey a second channel. I want to know what it would take to run trade without depending on the Strait."
+
+> `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Henrick Daur:** "Second, put back the money for the Guard and authorize Defense to restore it."
+
+> `[if: flag.curriculum_answer != 'withdrawn']` **Henrick Daur:** "Third, give a commission named by my party the national history syllabus. Education can sign it when the commission has written it."
 
 > `[if: flag.curriculum_answer == 'kept']` **Henrick Daur:** "On the third: your schools already give an hour to a pastor. A chapter for the nation is a smaller thing."
 
-> **Caio Mertens:** "The first costs money. The second costs money and an argument with the Vanguard. The third costs nothing today, and Helena Kaval."
+> `[if: flag.faith_concession == 'curriculum' && !flag.curriculum_answer && !flag.kaval_resigned]` **Caio Mertens:** "Baal has already asked her to put his text in the basic schools. If you take this too, Kaval will have a pastor asking for part of her timetable and a party asking for the history course. She still has to answer for what gets taught."
+
+> `[if: flag.curriculum_answer == 'voluntary']` **Caio Mertens:** "Kaval offered Baal a room after class time. Giving Daur the syllabus would put his commission in the classroom itself."
+
+> `[if: !flag.curriculum_answer && !flag.kaval_resigned && flag.faith_concession != 'curriculum']` **Caio Mertens:** "Once the commission chooses the chapters, Kaval will have to send its book to every school. I'd speak to her before you put that on paper."
 
 1. **"Leave the page with Caio. You'll have my answer before the conventions."** `→ END`
    ↳ > **Henrick Daur:** "The page is offered once, Madam President. After the conventions my benches answer to Edvar and not to me."
    ↳ > **Caio Mertens:** "He means it. There is no second sitting for this list."
 2. **"The port, and the survey of the second channel."** `[cost: 12 FC]` `[flag: nf_pact = tekoku]` `[flag: nf_course += 1]` `[+1 IDEN]` `[nf opinion_rv +2]` `[approval_rv +3 @ tekoku]` `[cp opinion_rv -1]` `→ pact`
-   ↳ > **Caio Mertens:** "12.0 from the Treasury, outside the case Fontes just closed. He will telephone you. Let him."
+   ↳ > **Caio Mertens:** "12.0 from the Treasury, outside the case Fontes just closed. The port can price the works. The survey will tell us whether the channel is usable."
 3. **"Defense, and the Guard restored."** `[show if: flag.jaguars_defunded && !flag.jaguars_restored]` `[cost: 6 FC]` `[flag: nf_pact = defense]` `[flag: jaguars_restored = true]` `[+1 FORCE]` `[nf opinion_rv +2]` `[armed_forces opinion_rv +2]` `[approval_rv +2 @ tekoku]` `[cv opinion_rv -1]` `→ pact`
    ↳ > **Henrick Daur:** "6.0 and a decree. The halberds were in a museum store. I had somebody check."
 4. **"The syllabus. Your commission, my minister's signature."** `[show if: flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = accepted]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion_rv +2]` `[approval_rv +2 @ tekoku]` `[approval_rv -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
-   ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. She should not learn it from his press office."
+   ↳ > **Caio Mertens:** "Tell Education before Daur publishes the clause. The minister will be the one asked to sign what his commission writes."
 5. **"No clause. The Front votes as it likes, and so do I."** `[flag: nf_channel = declined]` `[nf opinion -1]` `[if: flag.asked.nominee_nf_commission]` `[flag: nominee.nf_commission = refused]` `→ END`
    ↳ > **Henrick Daur:** "Then Edvar was right not to come. I will tell him you were courteous."
 6. **"Who would chair that commission, Senator?"** `[show if: flag.curriculum_answer != 'withdrawn']` `[once]` `[flag: asked.nominee_nf_commission = true]` `→ list`
@@ -58,8 +66,8 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
    ↳ > **Henrick Daur:** "The chair decides which chapters the commission writes first, and signs the syllabus before your minister does."
    ↳ > **Caio Mertens:** "I had that book too. Mine ended the year before the disappearances. Veiga put out three more editions and never added a chapter. I'd ask him where he intends to stop this time."
 7. **"The syllabus, and your commission. Under another chair."** `[show if: flag.asked.nominee_nf_commission && flag.curriculum_answer != 'withdrawn']` `[flag: nf_pact = curriculum]` `[flag: nominee.nf_commission = other_name]` `[flag: nf_course -= 1]` `[+1 IDEN]` `[nf opinion_rv +1]` `[approval_rv +2 @ tekoku]` `[approval_rv -1 @ ibira, mognagna]` `[amanda loyalty -1]` `→ pact`
-   ↳ > **Henrick Daur:** "Edvar will be told that you struck out the name and signed the clause. He will decide which of the two he minds."
-   ↳ > **Caio Mertens:** "Then tell Helena yourself, and soon. The chair is not the part she will mind."
+   ↳ > **Henrick Daur:** "I'll tell Edvar the party keeps the commission and owes you another name for its chair."
+   ↳ > **Caio Mertens:** "Education will still have to sign the commission's syllabus. I'll take that to the minister today."
 
 ## pact
 
@@ -68,9 +76,9 @@ Daur initials the clause, turns the page for you to do the same, and folds it in
 ⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
 ⚙️ The National Front's coalition price: Education first, Defense as its fallback (it already holds Intelligence through Darian Kesht). Slots `nominee_nf_education`, `nominee_nf_defense` (PLACEHOLDERS). Written here, with the pact (`ask.nf`, `ask.nf.fallback`). Education collides with the Alliance and Faith and Family; Defense collides with the Vanguard. If the Front gets neither chair at 8.1 the pact is withdrawn (`nf_pact = false`, the old value kept in `nf_pact_withdrawn`).
 
-> `[flag: ask.nf = education]` `[flag: ask.nf.fallback = defense]` **Henrick Daur:** "A paper for the run has one more line. We hold Intelligence already. In the next cabinet my party asks Education, and if Education is spoken for, Defense."
+> `[flag: ask.nf = education]` `[flag: ask.nf.fallback = defense]` **Henrick Daur:** "There is another line for the election. In the next cabinet my party asks Education, and if Education is spoken for, Defense."
 
-> **Henrick Daur:** "Twelve votes, from Monday. We will not be friends. We will be punctual."
+> **Henrick Daur:** "I'll put the agreement to our twelve on Monday. Next time you have a bill, send me the text before you count us in."
 
 1. **"Twelve votes, then."** `→ END`
 2. **"Who would the Front send to the cabinet?"** `[once]` `[flag: asked.nominee_nf_education = true]` `[flag: asked.nominee_nf_defense = true]` `→ pact`

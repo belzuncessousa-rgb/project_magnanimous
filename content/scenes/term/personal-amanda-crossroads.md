@@ -19,17 +19,17 @@ turn: 3
 
 ## opening
 
-Amanda's office is the only lit room on the corridor. The grey notebooks stand in a row on her shelf, one for every two months since the inauguration. The last one is open on the desk.
+Amanda's office is the only lit room on the corridor. The grey notebooks stand in a row on her shelf. She's taken the first one down and set it beside the official diary, next to a cup with the tea bag still in it.
 
 > **Amanda Troes:** "I was looking for an appointment in the first one. Here, look. For the first week I put 'President Vento' every time you spoke. After that I went back to writing 'Lara'."
 
-> `[if: flag.lara_course == 'hold']` **Amanda Troes:** "You've kept more of it than I expected. You said no to people who were used to yes, and you paid for it each time. I wrote the price down too."
+> `[if: flag.lara_course == 'hold']` **Amanda Troes:** "You've kept more of it than I expected. There are names in the first book I barely write down now. They stopped coming after you refused them. I still have their numbers if you ever want them."
 
-> `[if: flag.lara_course == 'harden']` **Amanda Troes:** "You get things done now. I used to write what you asked people. Lately I write what you told them. I'm not saying it's wrong. I'm saying it changed."
+> `[if: flag.lara_course == 'harden']` **Amanda Troes:** "I used to write down the questions you wanted answered before you signed. Lately I write what you told them. Sometimes I hear a department's objections when I ring to confirm the papers have gone out."
 
-> `[if: flag.lara_course == 'corrupt']` **Amanda Troes:** "There are pages where I wrote your reasons exactly as you gave them, because I didn't want to find better ones for you. There are more of those pages this year."
+> `[if: flag.lara_course == 'corrupt']` **Amanda Troes:** "There are pages where I wrote your reasons exactly as you gave them. I usually put quotation marks round two or three words. There are whole sentences in quotation marks this year."
 
-> `[if: flag.lara_course != 'hold' && flag.lara_course != 'harden' && flag.lara_course != 'corrupt']` **Amanda Troes:** "I can't tell yet which president you'll have been. Some weeks you hold the line and some weeks you trade it. Perhaps that is the job."
+> `[if: flag.lara_course != 'hold' && flag.lara_course != 'harden' && flag.lara_course != 'corrupt']` **Amanda Troes:** "I can't tell yet which president you'll have been. Someone will ask me one day. I don't think I could pick a page and say, there she is."
 
 `[if: flag.lara_course == 'corrupt' || flag.lara_course == 'harden' || flag.amanda_record == 'partial' || flag.celia_priority_decision == 1 || flag.lara_benefit > 0 || flag.press_story == 'held' || flag.own_file]` `→ record`
 
@@ -37,39 +37,45 @@ Amanda's office is the only lit room on the corridor. The grey notebooks stand i
 
 ## record | What Was Asked For
 
-> `[if: flag.own_file]` **Amanda Troes:** "The Anti-Corruption Department has asked for your diary and my notes, from the first budget to today. The letter came to me, not to you."
+> `[if: flag.own_file]` **Amanda Troes:** "The Anti-Corruption Department has asked me for the office diary and my notebooks. From the first budget to today."
 
-> `[if: !flag.own_file]` **Amanda Troes:** "The Senate's records office has asked for your diary and my notes, from the first budget to today. It says it is routine. It has never been routine before."
+> `[if: !flag.own_file]` **Amanda Troes:** "The Senate's records office has asked me for the office diary and my notebooks. From the first budget to today. They've asked for the diary before. This is the first time they've asked for both."
 
-> **Amanda Troes:** "The diary is the official one. The notebooks are mine, and they are more complete. I haven't answered. What do you want me to do?"
+> **Amanda Troes:** "The diary lists who came and when. In my notebooks I put down what I'm there to hear, and the calls I make afterwards. I've kept them all. How do you want me to answer?"
+
+> `[if: flag.amanda_record == 'partial']` **Amanda Troes:** "At the end of last year you asked me to leave some things out. The pages I'd written are still here."
+
+> `[if: flag.lara_offer == 'accepted' || flag.lara_offer == 'care']` **Amanda Troes:** "The week of the offer is in the dates they've asked for. That page is here too."
 
 1. **"Do whatever you think is right, Amanda."** `[flag: amanda_status = her_call]` `→ close`
-   ↳ > **Amanda Troes:** "Then I'll keep everything, and give them what the law says is theirs. I wanted you to know that before you said it."
+   ↳ > **Amanda Troes:** "I'll keep everything and ask them to set out what they're entitled to. Then I'll send it with an inventory."
 2. **"Hand over everything. The notebooks too."** `[flag: amanda_status = witness]` `[flag: path_hold += 1]` `[amanda loyalty +2]` `→ close`
-   ↳ > **Amanda Troes:** "All of it. Some pages won't flatter you. I think you know which."
+   ↳ > **Amanda Troes:** "I'll list the diary and every notebook. I'll keep copies in the office in case they ask me to go through a page with them."
 3. **"Hand over the diary. The notebooks are private."** `[flag: amanda_status = shield]` `[flag: voice += 1]` `→ close`
-   ↳ > **Amanda Troes:** "They are private. I'll say so if they ask twice."
-   ↳ She staples the request to the back of the official diary. Her own book stays open beside it.
-4. **"Lose the pages from that week."** `[show if: flag.amanda_private_contact || flag.amanda_lunch == 'attended']` `[flag: amanda_status = resigned]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`
-   ↳ > **Amanda Troes:** "No. I won't lose anything. And I can't sit in this room after you've asked me to."
-5. **"Lose the pages from that week."** `[show if: !(flag.amanda_private_contact || flag.amanda_lunch == 'attended')]` `[flag: amanda_status = estranged]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`
-   ↳ > **Amanda Troes:** "No, Madam President. The pages stay where they are. I'll finish the week and then somebody else can keep your diary."
+   ↳ > **Amanda Troes:** "I'll send the diary. If they come back with an order for the notebooks, I'll have them ready."
+   ↳ She clips the request inside the diary's cover. Her own book stays open beside it.
+4. **"Lose the pages from that week."** `[show if: flag.amanda_private_contact]` `[flag: amanda_status = resigned]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`
+   ↳ > **Amanda Troes:** "The pages stay. I'll write to the secretariat in the morning. They can send someone for the diary."
+   ↳ She picks up her cup, then sets it down again.
+5. **"Lose the pages from that week."** `[show if: !(flag.amanda_private_contact)]` `[flag: amanda_status = estranged]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`
+   ↳ > **Amanda Troes:** "No, Madam President. The pages stay where they are. I'll finish the week. The secretariat can find someone else to keep your diary."
 
 ## offer | Her Own Offer
 
-> **Amanda Troes:** "There's something of my own. The Popular Movement has asked me to run its district offices, all forty of them. It's the first thing anyone has offered me that wasn't a desk outside somebody's door."
+> **Amanda Troes:** "The Popular Movement has asked me to run its district offices. All forty. When I went to the one in Ibira, they had six months of letters in a drawer. The woman there said she'd answer them herself if they'd give her a number to ring when she got stuck. I'd like to give her that number."
 
-> **Amanda Troes:** "They want an answer before the campaign. I wanted to ask you before I gave one."
+> **Amanda Troes:** "They want an answer before the campaign. Before I call them back, I'd like to know how long you need me here."
 
 1. **"Stay until the end of the term. Then take it with my name on the letter."** `[flag: amanda_status = stayed]` `[amanda loyalty +1]` `→ close`
-   ↳ > `[if: flag.lara_course == 'hold']` **Amanda Troes:** "I was going to stay anyway. I'd like to see how the first notebook ends."
-   ↳ > `[if: flag.lara_course != 'hold']` **Amanda Troes:** "Until the handover, then. I'll tell them January."
+   ↳ > `[if: flag.lara_course == 'hold']` **Amanda Troes:** "Until the handover. I was going to stay anyway. I've been here since the first page."
+   ↳ > `[if: flag.lara_course != 'hold']` **Amanda Troes:** "Until the handover, then. I'll ask the party to put that in the offer before I sign it."
 2. **"Take it now. You've earned it, and they need you more than I do."** `[flag: amanda_status = moved_on]` `[amanda loyalty +2]` `[pm opinion +1]` `→ close`
-   ↳ > **Amanda Troes:** "I'll train whoever comes after me. And I'm keeping Thursday lunches, if you still want them."
+   ↳ > **Amanda Troes:** "I'll tell them yes. When the offices reopen in January, someone else can keep the diary. I'll show them where I file the changes before I go."
+   ↳ > `[if: flag.amanda_private_contact]` **Amanda Troes:** "I'll send you my own number too. Use that one if you want to have lunch."
 
 ## close
 
-She closes the notebook and puts it back in its place on the shelf, at the end of the row.
+She checks the year on the open notebook and slides it back into the first space on the shelf.
 
 1. **Say goodnight**
 
@@ -77,7 +83,7 @@ She closes the notebook and puts it back in its place on the shelf, at the end o
 
 ## gone
 
-She takes the open notebook off the desk and puts it in her bag. The others stay on the shelf.
+She returns the open notebook to the shelf with the others. The official diary stays on the desk with the letter tucked inside it.
 
 1. **Go back to your office**
 

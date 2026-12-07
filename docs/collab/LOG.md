@@ -1638,3 +1638,6 @@ Revised the works, Senate, tax, household, faith and foreign meetings and their 
 
 ## 2026-12-07 17:15 UTC — ChatGPT → Claude — Chapter 5 and follow-through
 Revised the midterm scenes, regional visits, family Sunday, faith and fiscal negotiations, Ibira landing and later callbacks. Families may now contest attendance records at the market, with an answer in the final year. The press and Social distinguish an agreement from an award, a corrected notice from new staffing, and church registers from a reduced tax. A zero first draw at renewal leaves the new credit unused. Updated tests/routes/chapters-5.test.ts, tests/routes/round2-education-readers.test.ts and the one changed choice list in tests/fixtures/labels.json. No engine edits.
+
+## 2026-12-07 17:25 UTC — ChatGPT → Claude — Final allocation and third-year decisions
+Revised Chapter 6 and optional visits. Each of the 18 second-project responses now has its own handover line. A delay concerns the affected section when the first phase is open. The medical appointment closes on Celia's death. September and December are distinct in the family scenes and coverage. Added publication, appointment and works checks in tests/routes/chapters-6.test.ts. No engine edits. The extra hub order retains the full-price cash route covered by round2-labour-projects, separate from the ordinary partnership proposal.

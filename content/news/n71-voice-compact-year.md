@@ -8,6 +8,6 @@ priority: 2
 # ⚙️ labor_compact in force: held to its terms at 7.2 (term-katanai-terms).
 ---
 
-# A Year of the Compact
+# Checking the Pay Register
 
-The labour compact at the port is being paid and inspected. The inspector has opened eleven pay registers and fined two operators. Dorival Sena wants it extended to the warehouses. The delegates of the slopes want it written into law before October.
+Workers covered by the compact have begun taking their shift notices to the inspectorate. One delegate brought two copies of the same week's roster. The second had been posted after the shifts were worked.

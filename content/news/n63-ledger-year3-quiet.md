@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ No tax direction taken (or loopholes): the quiet line.
 ---
 
-# The Third Year
+# The Third Year in Receipts
 
-Three years in, the tax law is close to what the government inherited. The economy grows slowly and nobody is surprised by it. Lucia Brandt says her members can plan around a government that changes little. She did not say it as praise.
+As the third year closes, the Treasury is comparing what taxpayers were assessed with what the district offices actually collected. The difference will matter to the next government as soon as its first bills fall due.

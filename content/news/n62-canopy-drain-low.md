@@ -8,6 +8,6 @@ priority: 3
 # ⚙️ Low end of the brain_drain meter: research funded, a hub, or Strawberry protected.
 ---
 
-# More Engineering Graduates Are Staying
+# Where the Graduates Went
 
-Fewer of last year's engineering graduates from the Federal University of Tekoku left the country than in any year of the past ten, according to the university's survey. Asked why they stayed, most named a job. The rector hopes it lasts.
+The engineering faculty in Tekoku is asking last year's graduates where they found their first job. The university has begun printing the names of employers willing to take another student alongside the course list.

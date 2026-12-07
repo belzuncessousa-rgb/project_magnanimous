@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ Default: Solano doing politics a year before the election.
 ---
 
-# THE LAST BUDGET, AND THE NORTH'S SHARE
+# THE LAST REVIEW, AND THE NORTH'S SHARE
 
-The last allocation of the term is signed. THE WATCHMAN looked for Tekoku in it and found the usual lines in the usual places. Edvar Solano says the next budget will be written by somebody else.
+The Treasury has closed its final budget review. THE WATCHMAN has asked the governor's office to mark the lines that pay for services in Tekoku and put the page in the window for all to see.

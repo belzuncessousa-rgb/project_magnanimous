@@ -259,7 +259,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.fiscal_relief_contact]` **Amanda Troes:** "The districts have the contact you gave the cooperative. The office can match the outstanding requests to the existing receipts."
 
-> `[if: flag.fiscal_reimbursement == 'ordered']` **Alexander Fontes:** "Treasury released the depot payment. The districts' receipts are still due."
+> `[if: flag.fiscal_reimbursement == 'ordered']` **Alexander Fontes:** "Treasury has set the money aside for the next payment run. The districts are still waiting for the depot reimbursement."
 
 > `[if: flag.fiscal_reimbursement == 'authorized']` **Alexander Fontes:** "The reimbursement authority is on file. The districts are still carrying the balance."
 

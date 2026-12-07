@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 6.1 term-award-2-x, control.project2 = private: Fontes names the trade.
 ---
 
-# Second Project Goes to a Concession
+# Operating Concession Signed for Second Project
 
-The government signed the work order for its second Great Project and gave its operation to a private concession. The operator's payment is in the Treasury. Minister Marne says it will open sooner this way. Minister Fontes says the country sold the later years to pay for this one.
+The government signed a work order and granted a private concession to run the second project. The Treasury received a payment at signature. The operator will keep the income when the project opens.

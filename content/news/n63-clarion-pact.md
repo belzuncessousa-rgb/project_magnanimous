@@ -8,6 +8,6 @@ priority: 1
 # ⚙️ 6.3 party-nf-terms, nf_pact signed: Solano kept his face off it.
 ---
 
-# DAUR'S LIST, AND ONE LINE SIGNED
+# DAUR BRINGS BACK ONE CLAUSE
 
-Senator Daur took a typed list to the palace and came back with one item agreed. The Front's twelve senators will vote with the government for the rest of the term. THE WATCHMAN notes that Edvar Solano was not in the room, and that this was arranged.
+Senator Daur has reached an agreement with President Vento on one item from the Front's list. He says he can bring the bench with him. THE WATCHMAN will print the names when the senators vote.
