@@ -47,16 +47,34 @@ export interface RunRecord {
   family: string;
   level: string;
   goal: string;
+  /** the world seed the run was played with, and the named story outcomes it drew (flags roll.*) */
+  seed: number;
+  rolls: Record<string, number>;
   /** scene → the preferences the route asked for (regex sources) */
   requested: Record<string, string[]>;
-  /** requested preferences that never matched an option the scene offered */
+  /** requested preferences that never matched an option the scene offered (alternatives included: noisy) */
   unavailable: { scene: string; pref: string }[];
+  /** BAL-02: requested options the scene showed locked or unaffordable, and what was taken instead */
+  refused: { at: string; scene: string; wanted: string; taken: string }[];
+  /** BAL-02: played scenes where none of the route's requests was taken (the whole intent missed: a stale pick) */
+  missedIntent: { scene: string; wanted: string[]; taken: string[] }[];
   /** every scene played and the labels taken, in order */
   selected: { at: string; scene: string; choices: string[] }[];
   harnessWarnings: string[];
+  /** BAL-02: a plan the game refused or replaced (budget refused and its reason, default totals signed instead, a debt
+   *  screen that offered another policy, deals voted without): the run measured a different plan from the one named */
+  substitutions: string[];
+  /** BAL-02: hashes of the turn-end history and of the executed choices, to find runs that are the same play */
+  historyKey: string; choicesKey: string;
+  /** BAL-02: a state written into the game by the route's setup rather than reached through play */
+  forced: boolean;
   turns: TurnRecord[];
   crises: { id: string; at: string; firstWarning?: string }[];
   election: {
+    /** BAL-02: Lara's actual place on the ballot */
+    ballot: 'standing' | 'not standing' | 'withdrawn' | 'no ballot';
+    /** BAL-02: what the count did to her: won in round 1 or 2, lost in round 1 or 2, eliminated in round 1, or none */
+    outcome: 'won round 1' | 'won runoff' | 'lost round 1' | 'lost runoff' | 'eliminated in round 1' | 'not on the ballot' | 'term ended before the vote';
     nominated?: string; candidate?: string; withdrawn: boolean;
     /** first-round shares when Lara was on the ballot; `no ballot` when the term ended before the vote */
     firstRound?: Record<string, number> | 'no ballot';
@@ -76,6 +94,9 @@ export interface RunRecord {
     /** how far each state has travelled on each axis in answer to her (flags response.<region>.<axis>) */
     regionalResponse: Record<string, string | number | boolean>;
     endingAt: string;
+    /** BAL-02: how the term ended: at the count, or early and why (coup, resignation and its reason, removal, death) */
+    endingKind: 'election' | 'early';
+    earlyCause?: string;
   };
   /** shape of output over the term (see classify below) */
   shape: { decliningRuns: number; longestDecline: number; lastQuarterChange: number; label: string };
@@ -114,7 +135,10 @@ function classify(turns: TurnRecord[], endedEarly: boolean): RunRecord['shape'] 
   return { decliningRuns: runs, longestDecline: longest, lastQuarterChange, label };
 }
 
-export function record(id: string, family: string, level: string, goal: string, route: Route): RunRecord {
+const hash = (text: string) => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };
+const ELECTORAL = ['reelected', 'defeated', 'handover'];
+
+export function record(id: string, family: string, level: string, goal: string, route: Route, opts: { forced?: boolean } = {}): RunRecord {
   const turns: TurnRecord[] = [];
   const crises: RunRecord['crises'] = [];
   const firstWarning: Record<string, string> = {};
@@ -179,6 +203,12 @@ export function record(id: string, family: string, level: string, goal: string, 
     const taken = trace.steps.filter(st => st.scene === scene).flatMap(st => st.choices);
     for (const source of new Set(prefs.map(re => re.source))) if (!taken.some(label => new RegExp(source, 'i').test(label))) unavailable.push({ scene, pref: source });
   }
+  const missedIntent: RunRecord['missedIntent'] = [];
+  for (const [scene, prefs] of Object.entries(route.picks ?? {})) {
+    if (!played.has(scene) || !prefs.length) continue;
+    const taken = trace.steps.filter(st => st.scene === scene).flatMap(st => st.choices);
+    if (!prefs.some(re => taken.some(label => new RegExp(re.source, 'i').test(label)))) missedIntent.push({ scene, wanted: [...new Set(prefs.map(re => re.source))], taken });
+  }
   // election
   const share = (t: Record<string, number> | undefined) => {
     if (!t) return undefined;
@@ -186,7 +216,13 @@ export function record(id: string, family: string, level: string, goal: string, 
     return Object.fromEntries(Object.entries(t).map(([k, v]) => [k, r2(v / sum)]));
   };
   const first = share(counts['term-election']), second = share(counts['term-runoff']);
+  const early = !!f.term_ending && !ELECTORAL.includes(String(f.term_ending));
+  const ballot: RunRecord['election']['ballot'] = early || !f.election_winner ? 'no ballot' : f.withdrawn ? 'withdrawn' : f.candidate ? 'standing' : 'not standing';
+  const won = f.term_ending === 'reelected';
+  const outcome: RunRecord['election']['outcome'] = ballot === 'no ballot' ? 'term ended before the vote' : ballot !== 'standing' ? 'not on the ballot'
+    : f.runoff ? (f.runoff_lara ? (won ? 'won runoff' : 'lost runoff') : 'eliminated in round 1') : (won ? 'won round 1' : 'lost round 1');
   const election: RunRecord['election'] = {
+    ballot, outcome,
     nominated: typeof f.nomination === 'string' ? f.nomination : undefined,
     candidate: typeof f.candidate === 'string' ? f.candidate : undefined,
     withdrawn: !!f.withdrawn,
@@ -198,26 +234,36 @@ export function record(id: string, family: string, level: string, goal: string, 
     ending: typeof f.term_ending === 'string' ? f.term_ending : undefined,
   };
   const pick = (re: RegExp) => Object.fromEntries(Object.entries(f).filter(([k]) => re.test(k)).map(([k, v]) => [k, v as string | number | boolean]));
-  const arrearsPeak = Math.max(0, ...turns.map(t => t.arrears));
+  // the final balance counts: a scene after the last turn end can still add to it (BAL-02)
+  const arrearsPeak = Math.max(0, r1(Number(f.arrears ?? 0)), ...turns.map(t => t.arrears));
   const missing: string[] = [];
   if (!Object.keys(pick(/^record\./)).length) missing.push('record.* words not written (term ended before chapter 7 or record never prepared)');
   if (!election.firstRound) missing.push('first-round shares not recorded (no count flags)');
   return {
-    id, family, level, goal, requested, unavailable, selected, harnessWarnings: [...new Set(trace.warnings)], turns, crises,
+    refused: trace.refused, missedIntent,
+    substitutions: [...new Set(trace.warnings.filter(w => /budget not signed|default totals|offers policy|voting without|unaffordable|no affordable option/.test(w)))],
+    historyKey: hash(JSON.stringify(turns.map(({ at: _at, ...t }) => t))),
+    choicesKey: hash(JSON.stringify(selected.map(x => [x.scene, x.choices]))),
+    forced: !!opts.forced,
+    id, family, level, goal, seed: trace.seed,
+    rolls: Object.fromEntries(Object.entries(f).filter(([k]) => k.startsWith('roll.')).map(([k, v]) => [k.slice(5), r2(Number(v))])),
+    requested, unavailable, selected, harnessWarnings: [...new Set(trace.warnings)], turns, crises,
     election,
     end: {
       gdpPct: r1(100 * (totalOutput(s) / totalOutput(base) - 1)), col: r1(weighted(s, 'col') - weighted(base, 'col')),
       approval: r1(weighted(s, 'approval') - weighted(base, 'approval')), order: r1(weighted(s, 'stability') - weighted(base, 'stability')),
       states: Object.fromEntries(REGIONS.map(id => [id, { col: r1(s.regions[id]!.col - base.regions[id]!.col), outputPct: r1(100 * (s.regions[id]!.output / base.regions[id]!.output - 1)), approval: r1(s.regions[id]!.approval - base.regions[id]!.approval) }])),
       cash: r1(s.resources.FC), debt: r1(s.nation.debt ?? 0), arrears: r1(Number(f.arrears ?? 0)), arrearsPeak,
-      arrearsPeakAt: turns.find(t => t.arrears === arrearsPeak && arrearsPeak > 0)?.at,
+      arrearsPeakAt: arrearsPeak > 0 ? (turns.find(t => t.arrears === arrearsPeak)?.at ?? `${s.chapter}.${s.turn} (final)`) : undefined,
       meterPeak: Math.max(...turns.map(t => t.meter)), meterExcessPeak: Math.max(...turns.map(t => t.meterExcess)),
       record: pick(/^record\./), legacy: pick(/^legacy\./), submission: submissionParts(s),
       regionalResponse: pick(/^response\./),
       compassMoved: Object.fromEntries(Object.entries(s.compass as Record<string, number>).map(([k, v]) => [k, r2(v - (compass0[k] ?? 0))])),
       endingAt: `${s.chapter}.${s.turn}`,
+      endingKind: early ? 'early' : 'election',
+      earlyCause: early ? String(f.term_ending) + (f.resignation_reason ? ` (${f.resignation_reason})` : '') : undefined,
     },
-    shape: classify(turns, !!f.term_ending && !['reelected', 'defeated', 'handover'].includes(String(f.term_ending))),
+    shape: classify(turns, early),
     missing,
   };
 }
@@ -225,8 +271,8 @@ export function record(id: string, family: string, level: string, goal: string, 
 /** One line per run for the report. */
 export function summaryRow(r: RunRecord): string {
   const e = r.election;
-  const vote = e.firstRound === 'no ballot' ? 'no ballot'
-    : e.firstRound ? `R1 ${e.firstRound.lara === undefined ? 'not on ballot' : Math.round(100 * e.firstRound.lara) + '%'}${!e.runoff ? '' : e.laraInRunoff === 'eliminated' ? ', eliminated' : `, runoff ${Math.round(100 * (e.runoffShare ?? 0))}%`}` : 'n/a';
+  const vote = e.ballot === 'no ballot' ? `no ballot (${r.end.earlyCause ?? 'term ended'})` : e.ballot !== 'standing' ? e.ballot
+    : e.firstRound && e.firstRound !== 'no ballot' ? `R1 ${e.firstRound.lara === undefined ? '?' : Math.round(100 * e.firstRound.lara) + '%'}${!e.runoff ? '' : e.laraInRunoff === 'eliminated' ? ', eliminated' : `, runoff ${Math.round(100 * (e.runoffShare ?? 0))}%`}` : e.outcome;
   const crises = r.crises.map(c => `${c.id} ${c.at}${c.firstWarning && c.firstWarning !== c.at ? ` (w ${c.firstWarning})` : ' (no prior warning)'}`).join(', ') || 'none';
   return `| ${r.id} | ${r.level} | ${r.end.gdpPct >= 0 ? '+' : ''}${r.end.gdpPct}% | ${r.end.col >= 0 ? '+' : ''}${r.end.col} | ${r.end.approval >= 0 ? '+' : ''}${r.end.approval} | ${r.end.order >= 0 ? '+' : ''}${r.end.order} | ${r.end.cash} | ${r.end.arrears} (${r.end.arrearsPeak}${r.end.arrearsPeakAt ? ' @' + r.end.arrearsPeakAt : ''}) | ${r.end.debt} | ${r.shape.label} | ${crises} | ${vote} | ${e.ending ?? '—'} @${r.end.endingAt} |`;
 }

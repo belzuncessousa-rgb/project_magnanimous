@@ -59,11 +59,15 @@ export function measureLine(name: string, route: Route): FiscalLine {
   const s = game.state, f = s.flags;
   const totals = (['lara', 'lucas', 'solano'] as const).map(c => Number(f['election.total.' + c] ?? 0));
   const share = totals[0]! / (totals.reduce((a, b) => a + b, 0) || 1);
+  // Lara's actual place on the ballot: the second round deletes an eliminated candidate's total, and a term that ends
+  // before the count has none (BAL-02: these used to print as "Lara 0%")
+  const ballot = !f.election_winner ? 'no ballot' : !f.candidate || f.withdrawn ? 'not standing'
+    : f.runoff && !f.runoff_lara ? 'eliminated in round 1' : `Lara ${(100 * share).toFixed(0)}%`;
   return {
     name, rows, gdp: 100 * (output(s) / gdp0 - 1), col: weighted(s, 'col') - col0, approval: weighted(s, 'approval') - approval0, stability: weighted(s, 'stability') - stability0,
-    cash, arrears: Number(f.arrears ?? 0), arrearsPeak: Math.max(0, ...rows.map(r => r.arrears)), debt: s.nation.debt ?? 0,
+    cash, arrears: Number(f.arrears ?? 0), arrearsPeak: Math.max(0, Number(f.arrears ?? 0), ...rows.map(r => r.arrears)), debt: s.nation.debt ?? 0,
     excessPeak: Math.max(...rows.map(r => r.excess)), excess: debtExcess(s), crises,
-    election: `${f.election_winner ?? f.term_ending ?? 'none'}, round ${f.runoff ? 2 : 1}, Lara ${(100 * share).toFixed(0)}%`, won: f.term_ending === 'reelected',
+    election: `${f.election_winner ?? f.term_ending ?? 'none'}, round ${f.runoff ? 2 : 1}, ${ballot}`, won: f.term_ending === 'reelected',
     states: Object.fromEntries(Object.values(s.regions).map(r => [r.id, 100 * (r.output / out0[r.id]! - 1)])),
     statesCol: Object.fromEntries(Object.values(s.regions).map(r => [r.id, r.col - colState0[r.id]!])),
     state: s, warnings: warnings.filter(w => /budget|deal|unaffordable/.test(w)),

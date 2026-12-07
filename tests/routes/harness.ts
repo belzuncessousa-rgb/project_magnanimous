@@ -4,7 +4,7 @@ import { Game } from '../../src/game/game';
 import { applyDebtPolicy } from '../../src/game/debt';
 import { canAfford } from '../../src/core/effects';
 import { admittedDeals, canReturnToDraft, dealsCost, resolveVote, returnToDraft, whipOptions } from '../../src/game/politics';
-import { commitMinistryTotals, countElection, inheritedBudget, ministryCeiling, termTurnsLeft } from '../../src/game/term';
+import { allocationRefusal, commitMinistryTotals, countElection, inheritedBudget, ministryCeiling, termTurnsLeft } from '../../src/game/term';
 import { budgetCostPerTurn, type BudgetChoice } from '../../src/game/politics';
 
 export const content = loadContent();
@@ -20,6 +20,10 @@ export interface Route {
   watch?: (string | RegExp)[];
   /** state changes applied before the first turn, for fixtures the calendar cannot reach on its own */
   setup?: (game: Game) => void;
+  /** the world seed (src/core/rng.ts) written before `setup` and before any story roll, so that a paired replay draws
+   *  the same named outcomes (Celia's health, the Veldra council, the OPP leadership, ...). Default: the new game's
+   *  random seed, as in play; ROUTE_SEED in the environment fixes it for every route that sets none. */
+  seed?: number;
   /** last chapter.turn to play, e.g. 3.3; default plays to the end of the term */
   until?: number;
   /** prose lines (speaker: text) to record when shown, for checking conditional lines */
@@ -70,6 +74,10 @@ export interface Trace {
   /** scenes that were available at some point but never played */
   missed: string[];
   played: string[];
+  /** the world seed the run was played with */
+  seed: number;
+  /** requested options the scene showed but refused (locked or unaffordable), so another option was taken (BAL-02) */
+  refused: { at: string; scene: string; wanted: string; taken: string }[];
 }
 
 /** The default answer to a reduced ceiling, for a route with no plan of its own: Planning is cut first, then Defense,
@@ -104,7 +112,7 @@ function diff(before: Record<string, unknown>, after: Record<string, unknown>, r
   return out;
 }
 
-function playScene(game: Game, id: string, route: Route, picks: Record<string, RegExp[]>, warnings: string[], heard: string[] = []): string[] {
+function playScene(game: Game, id: string, route: Route, picks: Record<string, RegExp[]>, warnings: string[], heard: string[] = [], refused: Trace['refused'] = []): string[] {
   const runner = game.startScene(id);
   const taken: string[] = [];
   const repeats = new Map<string, number>();
@@ -132,11 +140,19 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
         chosen = options.find(option => prefs[i]!.test(option.choice.label));
         if (chosen) prefs.splice(i, 1);
       }
+      if (!chosen) {
+        const closed = item.options.filter(option => !option.affordable || option.locked);
+        for (const pref of prefs) {
+          const hit = closed.find(option => pref.test(option.choice.label));
+          if (hit) refused.push({ at: `${game.state.chapter}.${game.state.turn}`, scene: id, wanted: hit.choice.label.replace(/\s+/g, ' ').slice(0, 90), taken: '' });
+        }
+      }
       const fresh = options.filter(option => (repeats.get(option.choice.label) ?? 0) < 2);
       const pool = fresh.length ? fresh : options;
       chosen ??= pool.find(option => EXIT.test(option.choice.label)) ?? pool[0]!;
       repeats.set(chosen.choice.label, (repeats.get(chosen.choice.label) ?? 0) + 1);
       taken.push(chosen.choice.label.replace(/\s+/g, ' ').slice(0, 90));
+      for (const r of refused) if (r.scene === id && !r.taken) r.taken = taken[taken.length - 1]!;
       runner.choose(chosen.index);
     }
     if (item.type === 'ui') {
@@ -185,8 +201,10 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
         else if (state.flags.budget_outcome === 'reduced' && !route.budget?.first) cutToCeiling(state, choices);
         const plan = !final ? route.budget?.first : id === 'term-midterm-allocation' ? route.budget?.mid : route.budget?.final;
         for (const [m, tier] of Object.entries(plan ?? {})) choices[m] = { tier };
+        // the refusal names its reason (BAL-02: a plan the desk refuses is a different plan, not a silent substitute)
+        const refused = plan ? allocationRefusal(state, content, choices, final) : null;
         if (!commitMinistryTotals(state, content, choices, final)) {
-          warnings.push(`${id}: budget not signed`);
+          warnings.push(`${id}: budget not signed${refused ? ` (${refused}: ${Object.entries(plan ?? {}).map(([m, t]) => `${m}=${t}`).join(', ')})` : ''}`);
           // the first green case cannot be left unsigned in the game: a refused plan falls back to the harness default
           if (!final) {
             const fallback = inheritedBudget(content);
@@ -202,6 +220,8 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
 
 export function runRoute(route: Route): Trace {
   const game = Game.newGame(content);
+  const fixed = route.seed ?? (process.env.ROUTE_SEED ? Number(process.env.ROUTE_SEED) : undefined);
+  if (fixed !== undefined) game.state.seed = fixed >>> 0;
   route.setup?.(game);
   const picks: Record<string, RegExp[]> = Object.fromEntries(Object.entries(route.picks ?? {}).map(([k, v]) => [k, [...v]]));
   // the operating form is asked after the route's own picks in every award scene
@@ -213,6 +233,7 @@ export function runRoute(route: Route): Trace {
   if (route.strike && !picks['p3-marco']) picks['p3-marco'] = [/here's what i can do now/i, route.strike === 'avert' ? /temporary housing/i : /what's in the budget/i];
   const steps: Step[] = [];
   const warnings: string[] = [];
+  const refused: Trace['refused'] = [];
   const seenAvailable = new Set<string>();
   for (let turn = 0; turn < 30 && !game.state.ended; turn++) {
     const at = `${game.state.chapter}.${game.state.turn}`;
@@ -235,7 +256,7 @@ export function runRoute(route: Route): Trace {
       for (let current: string | undefined = next.id; current && !game.state.ended; current = follow()) {
         const before = snapshot(game);
         const heard: string[] = [];
-        const choices = playScene(game, current, route, picks, warnings, heard);
+        const choices = playScene(game, current, route, picks, warnings, heard, refused);
         steps.push({ at, scene: current, choices, changes: diff(before, snapshot(game), route), heard, ...(held.length ? { after: held[0] } : {}) });
         held.push(current);
       }
@@ -247,7 +268,7 @@ export function runRoute(route: Route): Trace {
     if (changes.length) steps.push({ at, scene: '(end of turn)', choices: [], changes, heard: [] });
   }
   const played = game.state.completedScenes;
-  return { game, steps, warnings, played, missed: [...seenAvailable].filter(id => !played.includes(id)) };
+  return { game, steps, warnings, played, missed: [...seenAvailable].filter(id => !played.includes(id)), seed: game.state.seed, refused };
 }
 
 /** Markdown table of a trace, for the writing exchange. */

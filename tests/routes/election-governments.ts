@@ -34,7 +34,7 @@ export function governments(): Government[] {
       'p1-great-project': [/national railway/i], 'term-award-1-4': [/existing yard/i], 'p2-fund-mission': [/i'll give you our position/i, /credible plan/i],
       'p2-pryce': [/here is our position/i, /talk to everyone/i], 'term-budget-bargain': [/leave the requests with the benches/i],
       'p3-marco': [/here's what i can do now/i, /temporary housing/i], 'p3-strawberry': [/here's my answer/i, /market stays open/i],
-      ...taxPick(tax.lower), ...paidFor, 'term-mandate-education': [/fund research and higher education/i], 'term-arenza': [/sign the shared operating/i],
+      ...taxPick(tax.lower), ...paidFor, 'term-mandate-education': [/fund research and higher education/i], 'term-arenza': [/sign the shared operating/i, /sign the customs article/i],
       'term-export-order': [/arenzan order/i], 'term-export-dispatch': [/send the shared timetable/i] } });
   add('G3 state-led line', 'coherent', {
     debt: { policy: 2, amount: 1000 }, deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' }, tax_reform: { opp: 'small' } },
@@ -76,10 +76,10 @@ export function governments(): Government[] {
     picks: { ...stand, ...neutral, 'term-mandate-defense': [/border staff/i], 'term-mandate-intelligence': [/domestic monitoring/i], 'term-mandate-justice': [/anti-corruption/i],
       'p2-dry-season': [/here is what we'll do/i, /army can deliver/i], ...taxPick(tax.none) } });
   add('G9 corrupt, unexposed', 'coherent', { deals: { term_budget: { opp: 'medium-fc' } },
-    picks: { ...stand, ...neutral, ...taxPick(tax.none), 'p1-great-project': [/housing and sanitation/i], 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-mandate-justice': [/keep the current instructions/i], 'institution-accountant': [/acknowledge receipt/i] } });
+    picks: { ...stand, ...neutral, ...taxPick(tax.none), 'p1-great-project': [/housing and sanitation/i], 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i, /pay their prices/i], 'term-mandate-justice': [/keep the current instructions/i], 'institution-accountant': [/acknowledge receipt/i] } });
   add('G10 corrupt, ally charged', 'careless', { deals: { term_budget: { opp: 'medium-fc' } }, first: ['term-mandate-justice', 'p3-crisis-avros', 'term-case'],
     budget: { first: { justice: 'regular' } }, // the anti-corruption department needs an increased Justice total (budget R1)
-    picks: { ...stand, ...neutral, ...taxPick(tax.none), 'p1-great-project': [/housing and sanitation/i], 'term-mandate-justice': [/staff the anti-corruption department/i], 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i], 'term-case': [/submit the authorized records/i], 'term-hearing': [/answer the evidence/i] } });
+    picks: { ...stand, ...neutral, ...taxPick(tax.none), 'p1-great-project': [/housing and sanitation/i], 'term-mandate-justice': [/staff the anti-corruption department/i], 'p1-avros-bench': [/they come back\. quietly/i], 'p2-contractor': [/the national consortium/i, /direct contracts with the kunasaian firms/i, /pay their prices/i], 'term-case': [/submit the authorized records/i], 'term-hearing': [/answer the evidence/i] } });
   add('G11 submissive to the Federation', 'coherent', { deals: { term_budget: { opp: 'medium-ipi' } }, first: ['fiscal-bank-reply'],
     picks: { ...stand, ...taxPick(tax.none), 'p2-pryce': [/here is our position/i, /important partner/i], 'p2-fund-mission': [/i'll give you our position/i, /credible plan/i], 'fiscal-bank-reply': [/sign the one-instalment deferral/i], 'p3-strawberry': [/here's my answer/i, /market stays open/i] } });
   add('G12 submissive to Zharan', 'coherent', {
