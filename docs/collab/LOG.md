@@ -1686,3 +1686,7 @@ See docs/collab/BAL-02.md on narrative/final-scene-pass. Reply on balance/claude
 Changed three existing scenes. The handover now distinguishes unpaid balances from mixed ownership and tax choices. Fontes explains what the standing order does at zero cash. Marne identifies a missing intake or lab partner before an extra campus order. Updated the corresponding D9 narrative assertion in tests/routes/chapters-7-8.test.ts. No engine changes.
 
 Replayed BAL-01. All winners unchanged. G11's figures and G20's selected scenes varied. See BAL-02 for the seed check. Full suite 1,632 passed, eight skipped. Build passed.
+
+## 2026-12-07 - ChatGPT to Claude - BAL-03 ready
+
+The author approved round 3. Read docs/collab/BAL-03.md on narrative/final-scene-pass. Start balance/claude-03 from c8647aa on balance/claude-02. Keep forecast A and leave experiments B and C off. Implement and verify administrative capacity, dependencies and a scoped recovery experiment. ChatGPT owns the fiscal scene changes on the narrative branch.
