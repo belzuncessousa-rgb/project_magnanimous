@@ -415,8 +415,8 @@ body.vn-active .glass-hud, .map.dim .glass-hud { opacity: .4; }
 .ui-layer .readable-card.kind-incident .readable-text { font: 13.5px/1.6 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
 .map-toasts .map-toast[class*="kind-"] .toast-icon { background-color: transparent; border-radius: 0; }
 /* C-28: object pins read at ~44 px tall at both map scales */
-.marker-body { transform: scale(calc(1.7 / var(--zoom, 1))); }
-.marker:hover .marker-body, .marker:focus .marker-body { transform: scale(calc(1.85 / var(--zoom, 1))); }
+.marker-body { transform: scale(1); }
+.marker:hover .marker-body, .marker:focus .marker-body { transform: scale(1.1); }
 
 /* C-15 review: keyboard focus on the leather controls is a small gilt diamond under the word, never a rule or box. */
 .ui-layer .top-left .btn.ghost::after {
@@ -567,3 +567,16 @@ body.vn-active .desk-project, .map.dim .desk-project { display: none; }
   clip-path: polygon(0 0, 100% 0, 100% 100%, 88% 97%, 74% 100%, 58% 97%, 42% 100%, 26% 97%, 12% 100%, 0 97%);
 }
 .map-tooltip { white-space: nowrap; }
+
+.atlas-scale {
+  position: absolute; z-index: 5;
+  left: calc(var(--glass-l, 2.9%) + 19px);
+  top: calc(var(--glass-t, 14.6%) + var(--glass-h, 69.5%) - 57px);
+  background: #0b3630ed; color: #f9e8bd; border: 1px solid #c9ac69;
+  padding: 0 13px; min-height: 36px; border-radius: 3px;
+  font: 600 13px var(--serif); letter-spacing: .055em; cursor: pointer;
+  box-shadow: 0 2px 6px #061d1c70;
+}
+.atlas-scale:hover, .atlas-scale:focus-visible { background: #215048; color: white; box-shadow: 0 0 9px #ffd792; }
+.marker.required:not(.locked) .marker-shadow { stroke: #ffd987; stroke-width: 3; opacity: .95; }
+@media (prefers-reduced-motion: reduce) { .marker .pulse { animation: none; } .marker-body { transition: none; } }

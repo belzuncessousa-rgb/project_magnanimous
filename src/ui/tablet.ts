@@ -2,7 +2,7 @@ import type { Actor } from '../core/types';
 import type { Popup } from '../content/schema';
 import type { Edition } from '../game/game';
 import { clear, h, initials, inlineMd } from './dom';
-import { loadPortrait } from './portraits';
+import { avatarPortraitStems, loadPortrait } from './portraits';
 
 export type TabletApp = 'home' | 'news' | 'social' | 'codex' | 'reports';
 
@@ -207,11 +207,12 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
 
     // ---------------------------------------------------------------- Codex: a two-pane reference library
     const portraitImage = (person: Actor, cls: string) => {
-      const avatar = h('span', { class: cls, 'aria-hidden': 'true' }, initials(person.name));
+      const fallback = h('span', {}, initials(person.name));
+      const avatar = h('span', { class: cls, 'aria-hidden': 'true' }, fallback);
       if (person.portrait) {
         const image = h('img', { alt: '', loading: 'lazy' });
         avatar.append(image);
-        loadPortrait(image, options.portraitStems?.(person) ?? [`${person.portrait}-standing`, `${person.portrait}-seated`, person.portrait]);
+        loadPortrait(image, options.portraitStems?.(person) ?? avatarPortraitStems(person.portrait), () => fallback.remove());
       }
       return avatar;
     };

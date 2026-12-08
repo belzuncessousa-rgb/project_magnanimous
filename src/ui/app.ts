@@ -19,8 +19,8 @@ import { showTablet, type TabletApp, type TabletOptions, type TabletPage } from 
 import { tokenFor } from './tokens';
 import { VNView } from './vn';
 import { sound } from './audio';
-import { labelOf, laraPortraitStems, stepLook, type LaraLook } from './lara';
-import { loadPortrait } from './portraits';
+import { laraAppearance } from './lara-appearance';
+import { laraPortraitStems } from './lara-catalog';
 import { resolveDialogueStage } from './dialogue-stage';
 
 export class App {
@@ -74,6 +74,12 @@ export class App {
     this.vn = new VNView(() => this.game!.state, { transitions: this.settings.transitions, playerId: player?.id ?? 'lara' }, {
       onUi: (action, arg) => this.openScreen(action, arg),
       onHighlight: (ids) => this.setHighlight(ids),
+      onSpeaker: (id) => {
+        const state = this.game!.state;
+        if (state.actors[id]?.kind !== 'character') return;
+        const speakers = state.codexSpeakers ??= [];
+        if (!speakers.includes(id)) speakers.push(id);
+      },
       showCosts: () => this.tutorialDone(),
     });
     // a content set without a tutorial never hides costs
@@ -249,34 +255,10 @@ export class App {
 
   /** Three one-at-a-time selectors over Lara's pre-rendered portrait catalog (C-08). Cosmetic only. */
   private openAppearance() {
-    let look: LaraLook = { ...this.settings.laraLook };
-    const frame = h('div', { class: 'look-portrait' });
-    const caption = h('p', { class: 'look-note', 'aria-live': 'polite' });
-    const values: Record<keyof LaraLook, HTMLElement> = {
-      outfit: h('output', { class: 'look-value' }), hair: h('output', { class: 'look-value' }), demeanor: h('output', { class: 'look-value' }),
-    };
-    const render = () => {
-      for (const k of Object.keys(values) as (keyof LaraLook)[]) values[k].textContent = labelOf(k, look[k]);
-      const img = h('img', { alt: `Lara Vento: ${labelOf('outfit', look.outfit)}, ${labelOf('hair', look.hair)}, ${labelOf('demeanor', look.demeanor)}` });
-      clear(frame); frame.append(img);
-      caption.textContent = '';
-      loadPortrait(img, laraPortraitStems(look), (i) => {
-        if (i > 0) {
-          console.info('[lara] portrait not in the catalog yet:', laraPortraitStems(look)[0]);
-          caption.textContent = 'This combination has not been painted yet; the current portrait is shown.';
-        }
-      });
+    const body = laraAppearance(this.settings.laraLook, (look) => {
       this.settings.laraLook = look;
       saveSettings(this.settings);
-    };
-    const row = (field: keyof LaraLook, label: string) => h('div', { class: 'look-row' },
-      h('span', { class: 'look-label' }, label),
-      h('button', { class: 'look-step', 'aria-label': `Previous ${label.toLowerCase()}`, onclick: () => { look = stepLook(look, field, -1); render(); } }, '‹'),
-      values[field],
-      h('button', { class: 'look-step', 'aria-label': `Next ${label.toLowerCase()}`, onclick: () => { look = stepLook(look, field, 1); render(); } }, '›'));
-    const body = h('div', { class: 'look' }, frame,
-      h('div', { class: 'look-controls' }, row('outfit', 'Outfit'), row('hair', 'Hair'), row('demeanor', 'Bearing'), caption));
-    render();
+    });
     this.modal('Lara’s appearance', body);
   }
 
@@ -351,7 +333,10 @@ export class App {
   private tabletOptions(edition: Edition, initial: TabletApp | TabletPage = 'home', footer?: string, closeLabel?: string): TabletOptions {
     const initialPage: TabletPage = typeof initial === 'string' ? { app: initial } : initial;
     const g = this.game!;
-    const ids = new Set(['lara', ...g.state.completedScenes.flatMap((id) => g.scene(id)?.meta.portraits ?? [])]);
+    const ids = new Set(['lara', ...(g.state.codexSpeakers ?? [])]);
+    for (const id of g.state.completedScenes) {
+      for (const person of g.scene(id)?.meta.portraits ?? []) ids.add(person);
+    }
     const people = Object.values(g.state.actors).filter((actor) => actor.kind === 'character' && ids.has(actor.id));
     const seenReports = new Set([...g.state.shownPopups, ...g.state.activePopups]);
     return {

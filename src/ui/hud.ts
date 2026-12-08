@@ -21,37 +21,59 @@ const UI_ID: Record<string, string> = { PT: 'hud-pt', FC: 'hud-fc', IPI: 'hud-ip
 export class Hud {
   readonly el: HTMLElement;
   private date = h('div', { class: 'hud-date', 'data-ui': 'hud-date' });
-  /** FC hover/focus slip: a small paper note with the main income (green) and outflows (red) per period and the net. */
-  private fcSlip = h('aside', { class: 'fc-slip', role: 'tooltip', id: 'fc-slip', hidden: true });
+  private fcSlip = h('aside', { class: 'fc-slip', id: 'fc-slip', tabindex: 0, 'aria-label': 'Financial Capital per period', hidden: true });
   private chapter = h('div', { class: 'hud-chapter' });
   private vals: Record<string, HTMLElement> = {};
 
   constructor() {
     const row = h('div', { class: 'hud-row' });
+    this.el = h('section', { class: 'hud paper ledger', hidden: true, 'data-ui': 'hud', role: 'group', 'aria-label': 'Current turn ledger' },
+      h('div', { class: 'ledger-header' },
+        h('div', { class: 'ledger-letterhead' },
+          h('img', { src: 'identity/kunasai-arms.svg', alt: '', draggable: 'false' }),
+          h('span', {}, h('small', {}, 'OFFICE OF THE PRESIDENCY'), h('strong', {}, 'Turn ledger'))),
+        h('div', { class: 'hud-top' }, this.chapter, this.date)),
+      row, this.fcSlip);
     for (const k of ['PT', 'FC', 'IPI', 'EPI', 'APP']) {
       const v = h('span', { class: 'hud-val' });
       this.vals[k] = v;
-      const box = h('div', { class: `hud-res res-${k}`, 'data-ui': UI_ID[k], tabindex: 0 }, h('span', { class: 'hud-key' }, k === 'APP' ? 'Approval' : k), v);
-      if (TIPS[k]) box.setAttribute('data-tip', TIPS[k]!);
-      else {
-        box.setAttribute('aria-describedby', 'fc-slip');
-        const show = () => {
-          const r = box.getBoundingClientRect();
-          this.fcSlip.style.left = `${Math.round(r.left)}px`; this.fcSlip.style.top = `${Math.round(r.bottom + 8)}px`;
-          this.fcSlip.hidden = false;
-        };
-        const hide = () => { this.fcSlip.hidden = true; };
-        box.addEventListener('mouseenter', show); box.addEventListener('mouseleave', hide);
-        box.addEventListener('focus', show); box.addEventListener('blur', hide);
+      const key = h('span', { class: 'hud-key' }, k === 'APP' ? 'Approval' : k);
+      const attrs = { class: `hud-res res-${k}`, 'data-ui': UI_ID[k] };
+      if (k !== 'FC') {
+        row.append(h('div', { ...attrs, tabindex: 0, 'data-tip': TIPS[k]! }, key, v));
+        continue;
       }
-      row.append(box);
+      const treasury = h('button', {
+        ...attrs, type: 'button', title: 'Financial Capital', 'aria-controls': 'fc-slip', 'aria-expanded': 'false',
+      }, key, v);
+      let pinned = false;
+      const setOpen = (open: boolean) => {
+        treasury.setAttribute('aria-expanded', String(open));
+        this.fcSlip.hidden = !open;
+      };
+      treasury.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') setOpen(true); });
+      this.el.addEventListener('pointerleave', () => { if (!pinned) setOpen(false); });
+      treasury.addEventListener('click', () => {
+        pinned = !pinned;
+        setOpen(pinned);
+      });
+      document.addEventListener('pointerdown', (ev) => {
+        if (ev.target instanceof Node && !treasury.contains(ev.target) && !this.fcSlip.contains(ev.target)) {
+          pinned = false;
+          setOpen(false);
+        }
+      });
+      for (const target of [treasury, this.fcSlip]) {
+        target.addEventListener('keydown', (ev) => {
+          if (ev.key !== 'Escape' || this.fcSlip.hidden) return;
+          ev.stopPropagation();
+          pinned = false;
+          setOpen(false);
+          treasury.focus();
+        });
+      }
+      row.append(treasury);
     }
-    this.el = h('section', { class: 'hud paper ledger', hidden: true, 'data-ui': 'hud', role: 'group', 'aria-label': 'Current turn ledger' },
-      h('div', { class: 'ledger-letterhead' },
-        h('img', { src: 'identity/kunasai-arms.svg', alt: '', draggable: 'false' }),
-        h('span', {}, h('small', {}, 'OFFICE OF THE PRESIDENCY'), h('strong', {}, 'Turn ledger'))),
-      h('div', { class: 'hud-top' }, this.chapter, this.date),
-      row, this.fcSlip);
   }
 
   private ministries: Ministry[] = [];

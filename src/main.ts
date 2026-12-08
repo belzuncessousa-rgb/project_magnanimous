@@ -1,4 +1,6 @@
 import './styles/index.css';
+import './desk-polish.css';
+import './lara-polish.css';
 import { loadContent, loadDevCorpus } from './content/loader';
 import { App } from './ui/app';
 import type { Geometry } from './ui/map';

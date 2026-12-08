@@ -4,3 +4,7 @@ dist
 .DS_Store
 .claude/worktrees/
 /snapshots/
+
+/playwright-report/
+/test-results/
+/artifacts/ui-review/

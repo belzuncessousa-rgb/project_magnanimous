@@ -1,6 +1,6 @@
 # Lara Vento: portrait customization catalog
 
-**Status:** approved production direction; portrait catalog is not yet complete. Existing portraits are visual references until every listed combination passes the review gates below. The user has authorized committing the finished catalog to `main`; the gates are production QA, not a second approval hold. This is a cosmetic presentation feature and does not add narrative canon or mechanics.
+**Status** — All 168 portraits are in the playthrough build. The original standing and seated masters are preserved. Appearance preferences are cosmetic and independent of campaign saves.
 
 ## Character and art anchors
 
@@ -105,5 +105,6 @@ Resolve the portrait deterministically from those three IDs. Each selector's pre
 
 ## Current coverage
 
-The seven latest mood portraits establish the intended Kunasai-patriotic outfit, shoulder-waves hair, and paired pose/expression direction. Earlier outfit and hairstyle studies establish the other option designs. These are references, not the 168 final combination files. The combination catalog and UI resolver remain unfinished until the complete set and review sheet are present.
+[Review the complete sheet](../screenshots/lara-catalog.jpg). Each group of four rows follows the outfit order in src/ui/lara.ts. Within each group the rows are natural waves, low bun, layered bob and half-up waves. The columns follow the seven expressions listed above.
 
+The selector and tablet Codex use the same PNG lookup. The player remains off camera during dialogue. The standing master is preserved as a fallback. The playthrough art has minor variations in tailoring, hands and flag-pin detail between poses. A final continuity review of the insignia is still needed.

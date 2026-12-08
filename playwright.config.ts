@@ -7,7 +7,8 @@ export default defineConfig({
   fullyParallel: false,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: process.env.PW_URL ?? 'http://127.0.0.1:4173',
+    launchOptions: process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {},
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -15,7 +16,7 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1000 } } },
     { name: 'phone', use: { ...devices['iPhone 13'], browserName: 'chromium' } },
   ],
-  webServer: {
+  webServer: process.env.PW_URL ? undefined : {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: !process.env.CI,

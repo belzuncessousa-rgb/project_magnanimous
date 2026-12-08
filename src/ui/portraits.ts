@@ -6,12 +6,20 @@ export const portraitWeb = (stem: string) => `portraits/web/${stem}.webp`;
 /** URL of the PNG master for a portrait file stem. */
 export const portraitMaster = (stem: string) => `portraits/${stem}.png`;
 
+export const avatarPortraitStems = (id: string) => [`${id}-standing`, `${id}-seated`, id];
+
 /**
  * Load the first source that works for `stems` (in order), preferring each stem's WebP over its PNG.
  * `onLoad` receives the index of the stem that loaded.
  */
 export function loadPortrait(img: HTMLImageElement, stems: string[], onLoad?: (stemIndex: number) => void) {
-  const sources = stems.flatMap((stem, i) => [[portraitWeb(stem), i], [portraitMaster(stem), i]] as const);
+  const sources = stems.flatMap((stem, i) => stem.startsWith('lara/combinations/')
+    ? [[portraitMaster(stem), i] as const]
+    : [[portraitWeb(stem), i] as const, [portraitMaster(stem), i] as const]);
+  if (!sources.length) {
+    img.remove();
+    return;
+  }
   let at = 0;
   img.addEventListener('error', () => {
     at++;

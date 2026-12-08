@@ -1,6 +1,20 @@
 import type { SceneMeta } from '../scene/types';
 
 export type DialoguePose = 'seated' | 'standing';
+interface StagePortraitSource { stem: string; pose?: DialoguePose }
+
+// Register dedicated inward-facing art here when a mirrored detail would be incorrect.
+const rightSlotPortraits: Record<string, `${string}-${DialoguePose}-right`> = {};
+
+export function stagePortraitSources(id: string, pose: DialoguePose, right: boolean): StagePortraitSource[] {
+  const poses: DialoguePose[] = [pose, pose === 'seated' ? 'standing' : 'seated'];
+  const sources = poses.flatMap((variant) => {
+    const stem = `${id}-${variant}`;
+    const corrected = right ? rightSlotPortraits[stem] : undefined;
+    return corrected ? [{ stem: corrected, pose: variant }, { stem, pose: variant }] : [{ stem, pose: variant }];
+  });
+  return [...sources, { stem: id }];
+}
 interface RoomPreset { label: string; pose: DialoguePose; slots: 1 | 2 }
 const rooms: Record<string, RoomPreset> = {
   'blue-room': { label: 'The Blue Room', pose: 'seated', slots: 2 },

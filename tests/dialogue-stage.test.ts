@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dialoguePortraitPose, resolveDialogueStage } from '../src/ui/dialogue-stage';
+import { dialoguePortraitPose, resolveDialogueStage, stagePortraitSources } from '../src/ui/dialogue-stage';
 
 describe('dialogue staging', () => {
   it('reserves cabinet seats and leaves overflow to the transcript', () => {
@@ -32,6 +32,14 @@ describe('dialogue staging', () => {
     expect(dialoguePortraitPose('p1-great-project', 'opening', 'livia', 'seated')).toBe('standing');
     expect(dialoguePortraitPose('p1-great-project', 'opening', 'fontes', 'seated')).toBe('seated');
     expect(dialoguePortraitPose('p1-great-project', 'counsel', 'livia', 'seated')).toBe('seated');
+  });
+
+  it('uses the other full portrait pose before the legacy crop', () => {
+    expect(stagePortraitSources('muul', 'seated', true)).toEqual([
+      { stem: 'muul-seated', pose: 'seated' },
+      { stem: 'muul-standing', pose: 'standing' },
+      { stem: 'muul' },
+    ]);
   });
 
 });

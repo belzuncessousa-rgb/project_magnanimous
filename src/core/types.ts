@@ -165,6 +165,8 @@ export interface GameState {
     baseOutputs?: Record<string, number>;
   };
   completedScenes: string[];
+  /** Registered speakers encountered in dialogue, absent in saves created before Codex tracking. */
+  codexSpeakers?: string[];
   newsQueue: QueuedNews[];
   printedNews: string[];
   popupQueue: string[];

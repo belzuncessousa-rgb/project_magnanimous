@@ -28,22 +28,18 @@ export const LARA_DEMEANOR = [
 ] as const;
 
 export interface LaraLook { outfit: string; hair: string; demeanor: string }
-export const DEFAULT_LARA_LOOK: LaraLook = { outfit: 'official-dark', hair: 'shoulder-waves', demeanor: 'neutral' };
+export const DEFAULT_LARA_LOOK: Readonly<LaraLook> = { outfit: 'official-dark', hair: 'shoulder-waves', demeanor: 'neutral' };
 
-/** Portrait stems for loadPortrait(): the selected combination, then Lara's existing masters. */
-export function laraPortraitStems(look: LaraLook): string[] {
-  return [`lara/combinations/${look.outfit}/${look.hair}/${look.demeanor}`, 'lara-standing', 'lara-seated', 'lara'];
-}
+const lookOptions = { outfit: LARA_OUTFITS, hair: LARA_HAIR, demeanor: LARA_DEMEANOR };
 
-/** Step one selector by ±1 (wrapping); the other two fields are left untouched. */
-export function stepLook(look: LaraLook, field: keyof LaraLook, dir: 1 | -1): LaraLook {
-  const list = field === 'outfit' ? LARA_OUTFITS : field === 'hair' ? LARA_HAIR : LARA_DEMEANOR;
-  const i = Math.max(0, list.findIndex(([id]) => id === look[field]));
-  const next = list[(i + dir + list.length) % list.length]![0];
-  return { ...look, [field]: next };
+/** Older settings and invalid values fall back independently for each selector. */
+export function normalizeLaraLook(value: unknown): LaraLook {
+  const saved = typeof value === 'object' && value !== null ? value as Partial<LaraLook> : {};
+  const read = (field: keyof LaraLook) =>
+    lookOptions[field].find(([id]) => id === saved[field])?.[0] ?? DEFAULT_LARA_LOOK[field];
+  return { outfit: read('outfit'), hair: read('hair'), demeanor: read('demeanor') };
 }
 
 export function labelOf(field: keyof LaraLook, id: string): string {
-  const list = field === 'outfit' ? LARA_OUTFITS : field === 'hair' ? LARA_HAIR : LARA_DEMEANOR;
-  return list.find(([x]) => x === id)?.[1] ?? id;
+  return lookOptions[field].find(([x]) => x === id)?.[1] ?? id;
 }

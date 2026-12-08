@@ -132,7 +132,10 @@ export class MapView {
   private toastLayer: HTMLElement;
   private tooltip: HTMLElement;
   private toasts: MapToast[] = [];
-  private markerPos: Pt[] = [];
+  private markerAnchors: Pt[] = [];
+  private markerUnit = 0;
+  private scaleButton = h('button', { class: 'atlas-scale', type: 'button',
+    onclick: () => this.setView(this.view === 'political' ? 'terrain' : 'political') });
   private dismissed = new Set<string>();
   private toastEls = new Map<string, HTMLElement>();
   /** screen-pixel offset of each pin from its anchor, from the last full declutter */
@@ -193,7 +196,7 @@ export class MapView {
       h('span', { class: 'desk-project-tab', 'aria-hidden': 'true' }), h('span', { class: 'desk-project-clip', 'aria-hidden': 'true' }), this.deskProjectLabel);
     // Planning-display furniture on the glass: thin corner brackets (decorative, fixed to the glass, not the map).
     const glassHud = h('div', { class: 'glass-hud', 'aria-hidden': 'true' }, h('i', {}), h('i', {}), h('i', {}), h('i', {}));
-    this.el.append(this.svg, this.deskCase, this.deskProject, glassHud, this.toastLayer, this.markerSvg, this.tooltip, this.tablet);
+    this.el.append(this.svg, this.deskCase, this.deskProject, glassHud, this.toastLayer, this.markerSvg, this.scaleButton, this.tooltip, this.tablet);
     this.layoutGlass();
     new ResizeObserver(() => this.resizeFrame()).observe(this.el);
     this.applyViewBox();
@@ -245,6 +248,11 @@ export class MapView {
       oy = (ch - art.h * scale) / 2;
     }
     const g = art.glass;
+    // A compact ledger needs 138 px above the glass. Keep the frame and the bottom rail aligned.
+    if (cw <= 600 && ch > cw && oy + g.y0 * sy < 138) {
+      sy = (ch - 138) / (art.h - g.y0);
+      oy = ch - art.h * sy;
+    }
     const margin = 6;
     const left = Math.max(margin, ox + g.x0 * sx);
     const top = Math.max(margin, oy + g.y0 * sy);
@@ -296,6 +304,7 @@ export class MapView {
       h: this.base.h / oldZoom,
     };
     this.applyViewBox();
+    this.solveToasts();
   }
 
   private build() {
@@ -587,14 +596,11 @@ export class MapView {
     if (key === this.markerKey) return; // unchanged: keep the drawn markers (no re-render on every refresh)
     this.markerKey = key;
     clear(this.markerLayer);
-    // fan markers sharing an anchor out, then relax so none overlap
-    const placed = fanOut(markers.map((m) => m.at), 60, 34);
-    this.markerPos = placed;
-    markers.forEach((m, mi) => {
-      const [x, y] = placed[mi]!;
+    this.markerAnchors = markers.map(m => m.at);
+    this.markerUnit = 0;
+    markers.forEach((m) => {
       const g = s('g', {
         class: `marker kind-${m.kind}${m.required ? ' required' : ''}${m.locked ? ' locked' : ''}`,
-        transform: `translate(${x},${y})`,
         tabindex: 0,
         role: 'button',
         'aria-label': m.title,
@@ -602,14 +608,12 @@ export class MapView {
         'data-scene': m.id,
       },
         s('g', { class: 'marker-body' },
-          // invisible hit target, beacon where the tip lands, then ChatGPT's sculpted object pin (72×88, tip = anchor)
-          s('circle', { class: 'marker-hit', cx: 0, cy: 8, r: 24 }),
-          // Author 2026-11-30: scene markers read as game tokens standing on the map (bigger, on a cast base with a
-          // ground shadow), clearly apart from the flat paper notes.
-          s('ellipse', { class: 'marker-shadow', cx: 3, cy: 35, rx: 19, ry: 5.5 }),
-          s('circle', { class: 'pulse', cx: 0, cy: 34, r: 13 }),
-          s('ellipse', { class: 'marker-base', cx: 0, cy: 33, rx: 15, ry: 4.6 }),
-          s('image', { class: 'marker-art', href: `map/markers/${m.token ?? (m.kind === 'crisis' ? 'crisis' : 'palace')}.svg`, x: -26, y: 33 - 63.6, width: 52, height: 63.6 })),
+          // The centre of the painted plinth is the geographic anchor.
+          s('rect', { class: 'marker-hit', x: -26, y: -46, width: 52, height: 52 }),
+          s('ellipse', { class: 'marker-shadow', cx: 2, cy: 2, rx: 22, ry: 6 }),
+          s('ellipse', { class: 'pulse', cx: 0, cy: 0, rx: 24, ry: 7 }),
+          s('image', { class: 'marker-art', href: 'map/markers/' + (m.token ?? (m.kind === 'crisis' ? 'crisis' : 'palace')) + '.png',
+            x: -26, y: -46, width: 52, height: 52 })),
       );
       const open = (x?: number, y?: number) => {
         if (m.locked || this.dragged || this.targeting) return;
@@ -625,8 +629,28 @@ export class MapView {
       g.addEventListener('mouseleave', () => this.hideTip());
       this.markerLayer.append(g);
     });
+    this.placePieces();
     this.declutterLabels();
-    this.layoutToasts();
+    this.solveToasts();
+  }
+
+  private placePieces() {
+    const unit = (window.innerWidth <= 600 ? 0.86 : 1) / (this.screenScale() || 1);
+    if (Math.abs(unit - this.markerUnit) < 0.001) return;
+    this.markerUnit = unit;
+    const positions = fanOut(this.markerAnchors, 57 * unit, 0);
+    Array.from(this.markerLayer.children).forEach((piece, i) => {
+      const [x, y] = positions[i]!;
+      piece.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + unit + ')');
+    });
+  }
+
+  private pieceRects(): Rect[] {
+    const host = this.el.getBoundingClientRect();
+    return Array.from(this.el.querySelectorAll('.marker-art, .offmap-token'), el => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - host.left - 3, y: r.top - host.top - 3, w: r.width + 6, h: r.height + 6 };
+    });
   }
 
   setToasts(list: MapToast[]) {
@@ -706,12 +730,10 @@ export class MapView {
   private solveToasts() {
     const els = this.toasts.map((t) => this.toastEls.get(t.id)).filter((el): el is HTMLElement => !!el);
     if (!els.length) return;
-    const obstacles: Rect[] = this.markerPos.map((p) => {
-      const c = this.toScreen(p);
-      const zoom = this.base.w / this.vb.w;
-      const r = 27 * this.screenScale() / zoom;
-      return { x: c.x - r, y: c.y - r, w: 2 * r, h: 2 * r };
-    });
+    const obstacles = this.pieceRects();
+    const control = this.scaleButton.getBoundingClientRect();
+    const host = this.el.getBoundingClientRect();
+    obstacles.push({ x: control.left - host.left, y: control.top - host.top, w: control.width, h: control.height });
     const anchors = this.toasts.map((t) => this.toScreen(t.at));
     const pins = els.map((el, i) => ({ at: [anchors[i]!.x, anchors[i]!.y] as Pt, w: el.offsetWidth || 160, h: el.offsetHeight || 24 }));
     const pos = stackPins(pins, [...obstacles, ...this.labelRects()], 3, this.glassRect());
@@ -736,10 +758,7 @@ export class MapView {
     const rank = (t: SVGTextElement) => t.classList.contains('label-national') ? 0 : t.classList.contains('label-region') ? 1
       : t.classList.contains('label-country') ? 2 : t.classList.contains('label-point') ? 3 : 4;
     const placed: Rect[] = [];
-    for (const el of this.markerSvg.querySelectorAll<SVGGElement>('.marker .ring')) {
-      const r = el.getBoundingClientRect();
-      if (r.width > 0) placed.push({ x: r.left - host.left, y: r.top - host.top, w: r.width, h: r.height });
-    }
+    placed.push(...this.pieceRects());
     const overlaps = (a: Rect) => placed.some((b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h);
     for (const t of texts.sort((a, b) => rank(a) - rank(b))) {
       const r = t.getBoundingClientRect();
@@ -884,11 +903,27 @@ export class MapView {
     }
     const zoom = b.w / this.vb.w;
     this.el.style.setProperty('--zoom', String(zoom));
-    const nextScale: MapScale = zoom >= KUNASAI_ZOOM ? 'kunasai' : 'continent';
+    const nextScale: MapScale = zoom >= KUNASAI_ZOOM - 1e-8 ? 'kunasai' : 'continent';
     const nextView = nextScale === 'kunasai' ? 'terrain' : 'political';
     if (nextView !== this.view) this.view = nextView;
     this.el.classList.toggle('view-political', this.view === 'political');
     this.el.classList.toggle('view-terrain', this.view === 'terrain');
+    // On portrait screens the eastern plate otherwise lies beyond the SVG viewport.
+    const compact = this.el.clientWidth <= 600;
+    for (const plate of this.svg.querySelectorAll<SVGGElement>('.offmap-token')) {
+      const id = plate.dataset.id!;
+      const [ax, ay] = OFFMAP[id]!.at;
+      const x = compact ? b.x + b.w - 155 : ax;
+      const y = compact ? (id === 'zharan' ? b.y + 70 : b.y + b.h - 76) : ay;
+      plate.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+    }
+    this.placePieces();
+    const scaleLabel = this.view === 'political' ? 'Zoom in to Kunasai' : 'Zoom out to Arvain';
+    if (this.scaleButton.title !== scaleLabel) {
+      this.scaleButton.title = scaleLabel;
+      this.scaleButton.setAttribute('aria-label', scaleLabel);
+      this.scaleButton.textContent = this.view === 'political' ? '+  Kunasai' : '−  Arvain';
+    }
     this.svg.setAttribute('aria-label', this.view === 'political' ? 'Continental map of Arvain' : 'Kunasai regional map');
     if (nextScale !== this.scale) {
       this.scale = nextScale;
@@ -960,4 +995,3 @@ export class MapView {
     });
   }
 }
-

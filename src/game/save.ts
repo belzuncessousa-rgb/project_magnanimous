@@ -1,6 +1,7 @@
 // Save/load via localStorage. Every access is wrapped: storage can be missing, full or blocked.
 import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
+import { DEFAULT_LARA_LOOK, normalizeLaraLook, type LaraLook } from '../ui/lara';
 
 export const SAVE_KEY = 'magnanimous.save.v1';
 export const SETTINGS_KEY = 'magnanimous.settings.v1';
@@ -21,13 +22,13 @@ export interface Settings {
   sfxVolume: number;
   muted: boolean;
   /** Lara's cosmetic appearance (src/ui/lara.ts); never affects the story. */
-  laraLook: { outfit: string; hair: string; demeanor: string };
+  laraLook: LaraLook;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   textSize: 'medium', transitions: true, mapView: 'political',
   masterVolume: 0.8, musicVolume: 0.6, sfxVolume: 0.7, muted: false,
-  laraLook: { outfit: 'official-dark', hair: 'shoulder-waves', demeanor: 'neutral' },
+  laraLook: { ...DEFAULT_LARA_LOOK },
 };
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -86,9 +87,10 @@ export function deleteSave(s?: StorageLike): void {
 export function loadSettings(s?: StorageLike): Settings {
   try {
     const raw = storage(s)?.getItem(SETTINGS_KEY);
-    return raw ? { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) } : { ...DEFAULT_SETTINGS };
+    const saved = raw ? JSON.parse(raw) as Partial<Settings> | null : null;
+    return { ...DEFAULT_SETTINGS, ...saved, laraLook: normalizeLaraLook(saved?.laraLook) };
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return { ...DEFAULT_SETTINGS, laraLook: { ...DEFAULT_LARA_LOOK } };
   }
 }
 

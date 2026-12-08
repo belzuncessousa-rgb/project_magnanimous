@@ -1,0 +1,178 @@
+/* Presidential stationery. The two rows keep the ledger clear of the glass at the PC target sizes. */
+.ui-layer .hud.ledger {
+  z-index: 1;
+  top: 12px;
+  right: 18px;
+  min-width: 0;
+  width: clamp(380px, 28vw, 436px);
+  padding: 9px 14px 8px;
+  overflow: visible;
+  background-image: linear-gradient(115deg, #f5ecd9, #e8dcc1 85%, #e3d3b3);
+}
+
+.ui-layer .hud.ledger::before { inset: 4px; }
+.ui-layer .hud.ledger::after { width: 19px; height: 19px; }
+
+.ledger-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ab956b80;
+}
+
+.ledger-header .ledger-letterhead { margin: 0; padding: 0; border: 0; line-height: 1.15; }
+.ledger-header .ledger-letterhead strong { font-size: 15px; }
+.ledger-header .ledger-letterhead small { color: #495f50; font-size: 8px; letter-spacing: .12em; }
+.ui-layer .hud.ledger .hud-top {
+  display: grid;
+  justify-items: end;
+  justify-content: end;
+  gap: 2px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  text-align: end;
+}
+
+.ui-layer .hud.ledger .hud-chapter { max-width: none; color: #41574b; line-height: 1.2; }
+.ui-layer .hud.ledger .hud-date { font-size: 13px; line-height: 1.15; white-space: normal; }
+.ui-layer .hud.ledger .hud-row {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr 1fr 1.45fr;
+  gap: 0;
+  align-items: stretch;
+  margin-top: 5px;
+}
+
+.ui-layer .hud.ledger .hud-res {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 3px 1px;
+  border: 0;
+  border-inline-end: 1px solid #ab956b55;
+  background: none;
+  border-radius: 0;
+  color: inherit;
+  line-height: 1.1;
+}
+
+.ui-layer .hud.ledger .hud-res.res-APP { grid-column: auto; justify-self: stretch; width: auto; border: 0; }
+.ui-layer .hud.ledger .hud-key { font-size: 9px; font-weight: 650; color: #41574b; }
+.ui-layer .hud.ledger .hud-val { font-size: 24px; white-space: nowrap; }
+.ui-layer .hud.ledger .res-FC { cursor: pointer; }
+.ui-layer .hud.ledger .res-FC .hud-key { text-decoration: underline dotted; text-underline-offset: 3px; }
+.ui-layer .hud.ledger .hud-res:hover { background: #ab956b19; }
+.ui-layer .hud.ledger .hud-res:focus-visible,
+.ui-layer .hud.ledger .hud-res[aria-expanded='true'] {
+  outline: none;
+  background: #ab956b2e;
+  box-shadow: inset 0 -2px #806038;
+}
+
+.ui-layer .hud.ledger .fc-slip {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  min-width: 0;
+  width: min(340px, calc(100vw - 24px));
+  max-height: 56dvh;
+  padding: 12px 14px 15px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  transform: none;
+  clip-path: none;
+  border-bottom: 2px solid #aa8d54;
+  border-radius: 0 0 5px 5px;
+}
+
+.ui-layer .hud.ledger .fc-slip:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #ac8d50, 0 8px 20px #1118; }
+.ui-layer .fc-line > span:last-child { flex: 0 0 auto; }
+
+/* Preserve the pressed lettering and padlock on the rail while lifting its darkest tones. */
+:root[data-brail] .ui-layer .end-turn.is-blocked { background-image: linear-gradient(#c7b996, #a3926e); }
+:root[data-brail] .ui-layer .end-turn.is-blocked:hover { background-image: linear-gradient(#e4d3aa, #b6a07b); }
+:root[data-brail] .ui-layer .end-turn:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: #d3b877;
+  text-underline-offset: 5px;
+}
+
+@media (max-width: 600px) {
+  .ui-layer .top-left { left: 12px; }
+  .ui-layer .top-left .btn.ghost { min-height: 44px; }
+  .ui-layer .hud.ledger {
+    top: calc(var(--rail-cy, 26px) + 22px);
+    right: 8px;
+    left: 8px;
+    width: auto;
+    padding: 5px 9px 5px;
+  }
+  .ledger-header { gap: 6px; padding-bottom: 3px; }
+  .ledger-header .ledger-letterhead { gap: 5px; }
+  .ledger-header .ledger-letterhead img { width: 21px; height: 24px; }
+  .ledger-header .ledger-letterhead small { font-size: 7px; letter-spacing: .07em; }
+  .ledger-header .ledger-letterhead strong { font-size: 12px; }
+  .ui-layer .hud.ledger .hud-chapter { font-size: 9px; }
+  .ui-layer .hud.ledger .hud-date { font-size: 11px; }
+  .ui-layer .hud.ledger .hud-row { margin-top: 2px; }
+  .ui-layer .hud.ledger .hud-res { gap: 2px; min-height: 28px; padding-block: 1px; }
+  .ui-layer .hud.ledger .hud-val { font-size: clamp(18px, 5vw, 23px); }
+  .ui-layer .hud.ledger .fc-slip { right: 0; width: min(340px, 100%); }
+  .ui-layer .sidebar.paper { top: calc(var(--rail-cy, 26px) + 95px); left: 8px; bottom: 13%; overflow-y: auto; }
+  .ui-layer .end-turn { min-height: 44px; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  /* The narrow bottom rail holds the resting devices below the glass. */
+  .map .map-tablet, .map.view-political .map-tablet {
+    top: auto;
+    right: auto;
+    bottom: 3.5%;
+    left: 3%;
+    width: min(20vw, 110px);
+    transform: rotate(-4deg);
+  }
+
+  .map .desk-case, .map .desk-project {
+    top: auto;
+    right: auto;
+    bottom: 3.5%;
+    width: min(18vw, 100px);
+  }
+  .map .desk-case { left: 44%; }
+  .map .desk-project { left: 24%; }
+  .map .desk-case-label { inset: auto 10% 29%; font-size: 6px; letter-spacing: 0; }
+  .map .desk-project-label {
+    display: -webkit-box;
+    padding: 1px 2px;
+    font-size: 7px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  :root[data-brail] .ui-layer .end-turn,
+  :root[data-brail] .ui-layer .end-turn.is-blocked { min-height: 44px; gap: 5px; font-size: 12px; letter-spacing: .12em; }
+  .ui-layer .bottom-right > [role='group']:not(:empty) {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    display: flex;
+    gap: 4px;
+    width: max-content;
+  }
+  .ui-layer .term-folder { min-height: 36px; padding: 5px 9px; font-size: 12px; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .ui-layer .hud.ledger { top: 48px; }
+  .ui-layer .top-left { top: 24px; }
+  .map { background-color: #102b22; }
+  .map .atlas-scale { min-height: 42px; left: calc(var(--glass-l) + 9px); }
+}

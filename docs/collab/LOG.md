@@ -1737,3 +1737,13 @@ Added the campus evening option and The Second Verse, connected the school and t
 ## 2026-12-07 - ChatGPT - FIN-01 and FIN-02 integrated
 
 Merged Claude's education and campus work at 9b996c8. Took over remaining engine work after the reported usage limit. Updated src/core/effects.ts and turn.ts for bounded immediate and legacy targets, src/game/exports.ts and chapter-five.ts for the buyer, blocked freight, shared capacity, four slots and independent rail and ore terms. Added the unfunded expansion alternative at the school and required an actual premium shipment for the ore review. Updated the label fixture, diagnostic routes, fairness denominator and tests under tests/routes. The full run passed 1,667 tests with 10 skipped. Build passed with the existing chunk warning. Rechecked the diagnostic changes separately. Windows Chrome opened and resumed the production build. Ran both optional FIN-01 studies and the 62-route sample under seeds 1, 4 and 5. See FIN-01-RESULTS.md, fin-01/controls.md and the separate distribution checklist in docs/story/production/RELEASE-VALIDATION.md. No further engine response is required. Main and the store have not been changed.
+
+## 2026-12-07 — ChatGPT — Playthrough art and interface
+
+Integrated visual-ui-qa into art/playthrough on d5a8978. The old monolithic CSS had already been retired. Retained the modular styles and rebuilt the browser checks against the current desk and tablet. The author asked ChatGPT to take the code pass alongside the art this time.
+
+- C-08. All 168 complete PNG portraits are installed. See docs/screenshots/lara-catalog.jpg. Menu → Lara’s appearance sets the portrait used in the tablet Codex. Dialogue keeps Lara off camera. Check the fine detail of the patriotic pin and minor garment/hand variations at final art review.
+- G-04 and C-28. Twelve painted miniatures stand on the map. Positioning and note clearance use the painted footprint. The glass has a two-way atlas control, including on touch screens. The ledger and FC slip work with a keyboard or touch.
+- All 87 records in content/characters.json now have at least one portrait. Run npx vite-node tools/audit-portraits.ts for staging, speaker and discovery coverage. Twelve seated requests still use the standing pose. Unregistered dialogue roles are a separate list.
+- Windows playthrough launches from Jogar Magnanimous.cmd. The build is local at 127.0.0.1 port 4267. Use the same browser and origin to continue. Run npm run build after changing the source.
+- Full suite during integration passed 1,672 with ten skipped. After completing the wardrobe, 18 focused checks and four Chrome flows passed. Production smoke reached the inauguration on 320×568 and 1440×900. The existing Vite bundle size warning remains.

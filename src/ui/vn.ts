@@ -5,8 +5,8 @@ import type { ChoiceOption, SceneRunner } from '../scene/runner';
 import type { Prose } from '../scene/types';
 import { clear, h, initials, inlineMd, wait } from './dom';
 import { costText } from './format';
-import { dialoguePortraitPose, resolveDialogueStage, type DialoguePose } from './dialogue-stage';
-import { loadPortrait } from './portraits';
+import { dialoguePortraitPose, resolveDialogueStage, stagePortraitSources, type DialoguePose } from './dialogue-stage';
+import { avatarPortraitStems, loadPortrait } from './portraits';
 import { attachScrollBall } from './scroll-ball';
 import { SEATED_SCALE } from './portrait-scale';
 import { sound } from './audio';
@@ -16,6 +16,7 @@ export interface VNHooks {
   onUi?: (action: string, arg: string) => Promise<void>;
   /** tutorial highlights for the block on screen ([] clears) */
   onHighlight?: (ids: string[]) => void;
+  onSpeaker?: (id: string) => void;
   /** costs are hidden until the tutorial is done, then shown as a tooltip */
   showCosts?: () => boolean;
 }
@@ -25,14 +26,6 @@ export interface VNOptions {
   /** Player character id (usually off-screen). */
   playerId: string;
 }
-
-// Preserve jacket pins on these masters. Other right-slot portraits mirror inward.
-/**
- * Right-slot figures are always mirrored to face the centre (author, 2026-11-28). An entry here can point a pose at a
- * dedicated right-facing master (e.g. `'mertens-seated': 'mertens-seated-right'`) when a mirrored detail looks wrong;
- * it is never used to leave a figure facing outward.
- */
-const rightSlotPortraits: Record<string, `${string}-${DialoguePose}-right`> = {};
 
 interface Who {
   id?: string;
@@ -144,14 +137,18 @@ export class VNView {
       h('figcaption', {}, who.name));
     if (who.portrait) {
       const img = h('img', { alt: '' });
-      const stem = who.portrait + '-' + pose;
-      const rightSlotPortrait = slot === this.right ? rightSlotPortraits[stem] : undefined;
-      const source = rightSlotPortrait ?? stem;
-      if (slot === this.right && !rightSlotPortrait) img.classList.add('mirror-inward');
+      const right = slot === this.right;
+      const sources = stagePortraitSources(who.portrait, pose, right);
       fig.querySelector('.silhouette')!.append(img);
-      const scale = SEATED_SCALE[source] ?? SEATED_SCALE[stem];
-      if (pose === 'seated' && scale) img.style.setProperty('--fig-scale', String(scale));
-      loadPortrait(img, [source, who.portrait], (i) => fig.classList.add(i === 0 ? 'has-master' : 'has-img'));
+      loadPortrait(img, sources.map(source => source.stem), (i) => {
+        const source = sources[i]!;
+        if (fig.parentElement !== slot) return;
+        slot.dataset.pose = source.pose ?? pose;
+        img.classList.toggle('mirror-inward', right && !source.stem.endsWith('-right'));
+        const scale = SEATED_SCALE[source.stem] ?? SEATED_SCALE[source.stem.replace(/-right$/, '')];
+        if (source.pose === 'seated' && scale) img.style.setProperty('--fig-scale', String(scale));
+        fig.classList.add(source.pose ? 'has-master' : 'has-img');
+      });
     }
     slot.append(fig);
   }
@@ -188,12 +185,13 @@ export class VNView {
   }
 
   private speakerIcon(w: Who, fixed: boolean): HTMLElement {
-    const icon = h('span', { class: fixed ? 'vn-speaker-icon compact-only' : 'vn-speaker-icon', 'aria-hidden': 'true' }, initials(w.name));
+    const fallback = h('span', {}, initials(w.name));
+    const icon = h('span', { class: fixed ? 'vn-speaker-icon compact-only' : 'vn-speaker-icon', 'aria-hidden': 'true' }, fallback);
     if (w.portrait) {
       const img = h('img', { alt: '' });
       img.loading = 'lazy';
       icon.append(img);
-      loadPortrait(img, [`${w.portrait}-standing`, `${w.portrait}-seated`, w.portrait]);
+      loadPortrait(img, avatarPortraitStems(w.portrait), () => fallback.remove());
     }
     return icon;
   }
@@ -201,6 +199,7 @@ export class VNView {
   private block(p: Prose): HTMLElement {
     if (p.role === 'speech') {
       const w = this.who(p.speaker);
+      if (w.id && w.id !== this.opts.playerId) this.hooks.onSpeaker?.(w.id);
       const fixed = this.cast.some(c => (c.id ?? c.name) === (w.id ?? w.name));
       const key = w.id ?? w.name;
       return h('div', { class: `blk speech${w.id === this.opts.playerId ? ' speech-player' : ''}`, 'data-speaker': key, style: `--speaker-color: ${speakerColor(key)}` },

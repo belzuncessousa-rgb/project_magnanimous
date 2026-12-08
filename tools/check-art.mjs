@@ -116,7 +116,7 @@ export function checkArt(root = ROOT) {
     ...['kunasai-arms', 'kunasai-flag', 'kunasai-mark', 'presidential-standard'].map((n) => `public/identity/${n}.svg`)];
   const tokenSrc = readFileSync(p('src/ui/tokens.ts'), 'utf8').match(/TOKENS = \[([^\]]*)\]/)?.[1] ?? '';
   for (const t of tokenSrc.matchAll(/'([a-z-]+)'/g)) direct.push(`public/map/tokens/${t[1]}.png`);
-  for (const t of tokenSrc.matchAll(/'([a-z-]+)'/g)) direct.push(`public/map/markers/${t[1]}.svg`);
+  for (const t of tokenSrc.matchAll(/'([a-z-]+)'/g)) direct.push(`public/map/markers/${t[1]}.png`);
   for (const k of ['reaction', 'note', 'report', 'incident']) direct.push(`public/map/pins/${k}.svg`);
   for (const k of ['news', 'social', 'codex', 'reports']) direct.push(`public/tablet/apps/${k}.svg`);
   for (const k of ['desk-case-closed', 'desk-case-open', 'paper-texture', 'project-folder-closed', 'project-folder-open']) direct.push(`public/documents/${k}.webp`);

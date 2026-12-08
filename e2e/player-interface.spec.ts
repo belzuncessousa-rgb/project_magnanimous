@@ -1,69 +1,55 @@
 import { mkdirSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 const screenshots = 'artifacts/ui-review';
 mkdirSync(screenshots, { recursive: true });
 
-async function startGame(page: Page) {
+test('desk, regional atlas, meeting invitation and tablet', async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const capture = async (name: string) => {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: screenshots + '/' + info.project.name + '-' + name + '.png', animations: 'disabled' });
+  };
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await expect(page.locator('.ui-layer')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
-}
-
-test('desktop map, desk, controls, zoom, and tablet work as one screen', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'desktop-only visual check');
-  await startGame(page);
-  await expect(page.locator('.atlas-art')).toBeAttached();
-  await expect(page.locator('.map')).toHaveClass(/view-political/);
-  const artwork = await page.request.get('/map/arvain-terrain-art.png');
-  const desk = await page.request.get('/map/strategy-table-background.png');
-  expect(artwork.ok()).toBeTruthy();
-  expect(desk.ok()).toBeTruthy();
-
-  const tablet = page.getByRole('button', { name: 'Pick up the presidential tablet' });
-  await expect(tablet).toBeVisible();
-  const deviceBox = await tablet.boundingBox();
-  expect(deviceBox?.width ?? 0).toBeGreaterThan(240);
-  await page.screenshot({ path: `${screenshots}/desktop-continent.png` });
-
-  await page.getByRole('button', { name: '☰ Menu' }).click();
-  await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
-  await page.screenshot({ path: `${screenshots}/desktop-menu.png` });
-  await page.getByRole('dialog', { name: 'Menu' }).getByRole('button', { name: 'Close' }).click();
-  await page.getByRole('button', { name: 'Actions' }).click();
-  await expect(page.locator('.sidebar')).toHaveClass(/open/);
-  await page.getByRole('button', { name: 'Actions' }).click();
-
-  await page.getByRole('button', { name: 'Zoom out' }).click();
-  await expect(page.locator('.map')).toHaveClass(/table-revealed/);
-  await page.screenshot({ path: `${screenshots}/desktop-table.png` });
-  await tablet.click();
-  await expect(page.getByRole('dialog', { name: 'Kunasai tablet' })).toBeVisible();
-  await page.screenshot({ path: `${screenshots}/desktop-tablet-home.png` });
-  await page.getByRole('button', { name: 'News' }).click();
-  await expect(page.getByRole('heading', { name: 'Today in the press' })).toBeVisible();
-  await page.getByRole('button', { name: 'Back to home screen' }).click();
-  await page.getByRole('button', { name: 'Social' }).click();
-  await expect(page.getByRole('heading', { name: 'Latest posts' })).toBeVisible();
-});
-
-test('phone layout keeps controls visible and the tablet usable', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'phone-only visual check');
-  await startGame(page);
-  for (const name of ['Menu', 'Actions', 'End turn', 'Pick up the presidential tablet']) {
-    await expect(page.getByRole('button', { name: new RegExp(name, 'i') })).toBeVisible();
+  const button = (name: string) => page.getByRole('button', { name });
+  await expect(button('End turn')).toBeDisabled();
+  const tablet = button('Open the tablet where you left it');
+  await expect(tablet).toBeInViewport({ ratio: .95 });
+  const piece = button('Inauguration Address');
+  await expect(piece).toBeVisible();
+  await expect(piece.locator('image')).toHaveAttribute('href', /markers\/palace\.png/);
+  await page.mouse.move(1, 1);
+  for (const selector of ['.offmap-token[data-id="zharan"]', '.offmap-token[data-id="federation"]']) {
+    await expect(page.locator(selector)).toBeInViewport({ ratio: .95 });
   }
-  const tablet = page.getByRole('button', { name: 'Pick up the presidential tablet' });
-  const deviceBox = await tablet.boundingBox();
-  expect(deviceBox?.width ?? 0).toBeGreaterThan(120);
-  await page.screenshot({ path: `${screenshots}/phone-playing.png` });
-
+  await capture('continent');
+  await button('Menu').click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu).toBeVisible();
+  await menu.getByRole('button', { name: 'Close' }).click();
+  await button('Actions').click();
+  await expect(page.locator('.sidebar')).toHaveClass(/open/);
+  await button('Actions').click();
+  await button('Zoom in to Kunasai').click();
+  await expect(page.locator('.map')).toHaveClass(/view-terrain/);
+  await page.waitForTimeout(260); // Map notes settle after the zoom transition.
+  await capture('kunasai');
+  await button('Zoom out to Arvain').click();
+  await expect(page.locator('.map')).toHaveClass(/view-political/);
+  await piece.click();
+  await expect(button('Go to the meeting')).toBeVisible();
+  await capture('invitation');
+  await button('Not now').click();
   await tablet.click();
-  await expect(page.getByRole('dialog', { name: 'Kunasai tablet' })).toBeVisible();
-  await page.getByRole('button', { name: 'News' }).click();
-  await expect(page.getByRole('heading', { name: 'Today in the press' })).toBeVisible();
-  await page.screenshot({ path: `${screenshots}/phone-tablet-news.png` });
-  await expect(page.locator('.newspaper .np-screen')).toBeInViewport();
+  const dialog = page.getByRole('dialog', { name: 'Kunasai tablet' });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'News' }).click();
+  await expect(dialog.locator('.np-app-news')).toBeInViewport();
+  await dialog.getByRole('button', { name: 'Back to home screen' }).click();
+  await dialog.getByRole('button', { name: 'Social' }).click();
+  await expect(dialog.locator('.np-social')).toBeInViewport();
+  await capture('social');
+  expect(errors).toEqual([]);
 });
-
