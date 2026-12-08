@@ -1,0 +1,883 @@
+{
+  "features": [
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "M-K",
+        "between": [
+          "Mondrath",
+          "Kunasai"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            245.47,
+            553.27
+          ],
+          [
+            268.0,
+            553.27
+          ],
+          [
+            289.04,
+            536.59
+          ],
+          [
+            307.07,
+            513.84
+          ],
+          [
+            328.1,
+            491.09
+          ],
+          [
+            352.14,
+            472.13
+          ],
+          [
+            369.41,
+            447.11
+          ],
+          [
+            380.68,
+            424.36
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "V-T",
+        "between": [
+          "Veldmoor",
+          "Tarev"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            592.51,
+            265.12
+          ],
+          [
+            589.51,
+            279.53
+          ],
+          [
+            591.76,
+            293.93
+          ],
+          [
+            604.53,
+            302.27
+          ],
+          [
+            622.56,
+            306.07
+          ],
+          [
+            639.84,
+            300.0
+          ],
+          [
+            654.11,
+            288.63
+          ],
+          [
+            668.38,
+            279.53
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "K-T",
+        "between": [
+          "Kunasai",
+          "Tarev"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            455.8,
+            435.73
+          ],
+          [
+            461.81,
+            449.38
+          ],
+          [
+            474.58,
+            458.48
+          ],
+          [
+            491.85,
+            467.58
+          ],
+          [
+            500.87,
+            479.72
+          ],
+          [
+            502.37,
+            495.64
+          ],
+          [
+            495.61,
+            510.05
+          ],
+          [
+            500.12,
+            524.45
+          ],
+          [
+            512.14,
+            540.38
+          ],
+          [
+            520.4,
+            558.58
+          ],
+          [
+            521.15,
+            576.02
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "T-east",
+        "between": [
+          "Tarev",
+          "Eastern country"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            673.64,
+            386.45
+          ],
+          [
+            653.36,
+            391.75
+          ],
+          [
+            633.08,
+            397.82
+          ],
+          [
+            609.79,
+            404.64
+          ],
+          [
+            588.0,
+            411.47
+          ],
+          [
+            569.23,
+            419.81
+          ],
+          [
+            554.2,
+            432.7
+          ],
+          [
+            545.19,
+            450.9
+          ],
+          [
+            538.43,
+            472.13
+          ],
+          [
+            529.41,
+            493.36
+          ],
+          [
+            521.15,
+            515.36
+          ],
+          [
+            521.15,
+            576.02
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "K-V",
+        "between": [
+          "Kunasai",
+          "Vassel"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            156.83,
+            678.39
+          ],
+          [
+            173.36,
+            689.0
+          ],
+          [
+            189.13,
+            705.69
+          ],
+          [
+            202.65,
+            726.16
+          ],
+          [
+            214.67,
+            745.88
+          ],
+          [
+            207.91,
+            768.63
+          ],
+          [
+            192.89,
+            799.72
+          ],
+          [
+            170.35,
+            814.88
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "west-desert-frontier",
+        "between": [
+          "western and southern countries"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            -35.47,
+            830.05
+          ],
+          [
+            -7.68,
+            824.74
+          ],
+          [
+            18.62,
+            824.74
+          ],
+          [
+            42.65,
+            830.81
+          ],
+          [
+            68.19,
+            834.6
+          ],
+          [
+            93.73,
+            831.56
+          ],
+          [
+            117.02,
+            824.74
+          ],
+          [
+            132.79,
+            822.46
+          ],
+          [
+            166.6,
+            828.53
+          ],
+          [
+            204.15,
+            833.08
+          ],
+          [
+            241.71,
+            836.11
+          ],
+          [
+            279.27,
+            839.15
+          ],
+          [
+            320.59,
+            842.94
+          ],
+          [
+            359.65,
+            846.73
+          ],
+          [
+            403.22,
+            849.0
+          ],
+          [
+            433.26,
+            845.21
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "K-C",
+        "between": [
+          "Kunasai",
+          "Cabral"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            132.79,
+            822.46
+          ],
+          [
+            131.29,
+            845.21
+          ],
+          [
+            132.79,
+            867.96
+          ],
+          [
+            150.07,
+            886.16
+          ],
+          [
+            177.86,
+            896.02
+          ],
+          [
+            200.4,
+            899.05
+          ],
+          [
+            215.42,
+            898.29
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "C-T",
+        "between": [
+          "Cabral",
+          "Torreval"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            215.42,
+            898.29
+          ],
+          [
+            213.92,
+            917.25
+          ],
+          [
+            217.68,
+            934.69
+          ],
+          [
+            230.45,
+            943.03
+          ],
+          [
+            249.23,
+            942.27
+          ],
+          [
+            270.26,
+            952.13
+          ],
+          [
+            294.3,
+            964.27
+          ],
+          [
+            320.59,
+            973.36
+          ],
+          [
+            350.63,
+            977.16
+          ],
+          [
+            384.44,
+            977.16
+          ],
+          [
+            433.26,
+            974.12
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "K-O",
+        "between": [
+          "Kunasai",
+          "Orvane"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            521.15,
+            576.02
+          ],
+          [
+            516.64,
+            597.25
+          ],
+          [
+            514.39,
+            617.73
+          ],
+          [
+            518.15,
+            636.68
+          ],
+          [
+            529.41,
+            655.64
+          ],
+          [
+            539.18,
+            673.84
+          ],
+          [
+            535.42,
+            695.07
+          ],
+          [
+            523.4,
+            717.06
+          ],
+          [
+            508.38,
+            741.33
+          ],
+          [
+            500.12,
+            763.32
+          ],
+          [
+            500.87,
+            784.55
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "O-A",
+        "between": [
+          "Orvane",
+          "Arenza"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            500.87,
+            784.55
+          ],
+          [
+            528.66,
+            777.73
+          ],
+          [
+            554.95,
+            770.9
+          ],
+          [
+            581.24,
+            767.11
+          ],
+          [
+            606.78,
+            767.87
+          ],
+          [
+            631.57,
+            770.9
+          ],
+          [
+            656.36,
+            770.9
+          ],
+          [
+            677.39,
+            769.38
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "A-S",
+        "between": [
+          "Arenza",
+          "Selvara"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            677.39,
+            769.38
+          ],
+          [
+            655.61,
+            775.45
+          ],
+          [
+            634.58,
+            786.07
+          ],
+          [
+            612.79,
+            799.72
+          ],
+          [
+            591.76,
+            813.36
+          ],
+          [
+            570.73,
+            827.77
+          ],
+          [
+            548.19,
+            843.7
+          ],
+          [
+            527.16,
+            855.07
+          ],
+          [
+            500.87,
+            860.38
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "S-T",
+        "between": [
+          "Selvara",
+          "Torreval"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            500.87,
+            860.38
+          ],
+          [
+            488.85,
+            880.85
+          ],
+          [
+            473.83,
+            900.57
+          ],
+          [
+            461.06,
+            921.8
+          ],
+          [
+            453.54,
+            943.79
+          ],
+          [
+            455.8,
+            974.12
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "K-south",
+        "between": [
+          "Kunasai",
+          "southern countries"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            455.8,
+            784.55
+          ],
+          [
+            458.8,
+            805.78
+          ],
+          [
+            458.05,
+            827.01
+          ],
+          [
+            455.8,
+            848.25
+          ],
+          [
+            455.8,
+            869.48
+          ],
+          [
+            453.54,
+            889.95
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "international",
+        "trace": "T-south",
+        "between": [
+          "Torreval",
+          "southern continent"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            268.0,
+            1139.43
+          ],
+          [
+            283.78,
+            1131.09
+          ],
+          [
+            301.81,
+            1125.78
+          ],
+          [
+            320.59,
+            1121.23
+          ],
+          [
+            343.12,
+            1118.2
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "internal",
+        "trace": "Tekoku-Ibicui",
+        "between": [
+          "Tekoku",
+          "Ibicui"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            305.56,
+            503.98
+          ],
+          [
+            324.34,
+            500.19
+          ],
+          [
+            343.12,
+            503.98
+          ],
+          [
+            361.9,
+            510.81
+          ],
+          [
+            380.68,
+            514.6
+          ],
+          [
+            403.22,
+            515.36
+          ],
+          [
+            425.75,
+            521.42
+          ],
+          [
+            448.29,
+            530.52
+          ],
+          [
+            467.07,
+            534.31
+          ],
+          [
+            485.85,
+            531.28
+          ],
+          [
+            500.87,
+            530.52
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "internal",
+        "trace": "Ibicui-south",
+        "between": [
+          "Ibicui",
+          "Mognagna/Tapira"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            354.39,
+            629.86
+          ],
+          [
+            380.68,
+            630.62
+          ],
+          [
+            406.97,
+            629.86
+          ],
+          [
+            433.26,
+            627.58
+          ],
+          [
+            459.55,
+            626.07
+          ],
+          [
+            485.85,
+            626.07
+          ],
+          [
+            515.89,
+            629.1
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "properties": {
+        "kind": "internal",
+        "trace": "Mognagna-Tapira-Ibira",
+        "between": [
+          "Mognagna/Tapira",
+          "Ibira"
+        ]
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            320.59,
+            780.76
+          ],
+          [
+            346.88,
+            783.79
+          ],
+          [
+            373.17,
+            782.27
+          ],
+          [
+            399.46,
+            779.24
+          ],
+          [
+            425.75,
+            776.97
+          ],
+          [
+            455.8,
+            773.18
+          ]
+        ],
+        "type": "LineString"
+      }
+    }
+  ],
+  "viewBox": {
+    "x": -55,
+    "y": 140,
+    "w": 800,
+    "h": 1120
+  },
+  "type": "FeatureCollection"
+}
+
