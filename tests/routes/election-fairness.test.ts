@@ -135,7 +135,7 @@ describe('Election fairness across the 25 governments', () => {
       { agree: 0, decided: 0, decidedRight: 0, states: 0 });
     if (process.env.TRACE) {
       console.log(table(rows));
-      console.log(`\ncoherent win ${coherentWins}/${coherent.length}; careless lose ${carelessLosses}/${careless.length}; Lara's share in the runoffs she wins ${pct(Math.min(...runoffWins))} to ${pct(Math.max(...runoffWins))};`
+      console.log(`\ncoherent win ${coherentWins}/${coherent.length}; careless lose ${carelessLosses}/${careless.length + endedEarly.length}; Lara's share in the runoffs she wins ${pct(Math.min(...runoffWins))} to ${pct(Math.max(...runoffWins))};`
         + ` the campaign changes the winner in ${campaign}/${played.length}; winners changed by leaving out ${[...CAPPED, ...WHOLE].map(key => `${key} ${flips[key]}`).join(', ')};`
         + ` the 8.1 read agrees with the state leader in ${read.agree}/${read.states} states (${pct(read.agree / read.states)}), ${read.decidedRight}/${read.decided} of the states it called`);
     }

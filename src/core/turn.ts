@@ -109,7 +109,8 @@ export function updateRegion(state: GameState, r: Region): void {
   // Education (FIN-01): the value closes a share of the gap to its target; one-off effects already moved both
   if (T.education.enabled) {
     if (!Number.isFinite(r.base.education)) r.base.education = r.education;
-    r.education = clamp(r.education + (clamp(r.base.education, 0, 100) - r.education) * T.education.convergence, 0, 100);
+    r.base.education = clamp(r.base.education, 0, 100);
+    r.education = clamp(r.education + (r.base.education - r.education) * T.education.convergence, 0, 100);
   }
   r.output = Math.max(0, r.output + (rv.output - r.output) * T.drift.outputFraction);
   r.prevOutputPerCapita = prevOpc;

@@ -2,6 +2,8 @@
 
 The campaign acceptance work runs against the TypeScript game and its content. The production command builds a browser bundle. No Steam release or store changes were requested. Keep the following evidence separate from the story tests.
 
+On 7 December 2026 an isolated Chrome profile on Windows loaded the production bundle from localhost, started a campaign, reloaded, and continued the same saved game at 1.1. The menu was visible and there were no uncaught script errors in the check. Native hosts, later UI, audio, cloud saves and store delivery remain outside that test.
+
 ## Two author runs
 
 Use the release candidate with the new artwork and interface. Keep checkpoints separately before replacing a save. The current browser version uses one local save key, `magnanimous.save.v1`. The portrait and sound settings are separate.

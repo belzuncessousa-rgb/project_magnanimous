@@ -103,7 +103,10 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
           // a stock has no rest value of its own: built or lost, it stays (with or without `rv`)
           const before = r[e.index] ?? TUNING.region.colInputStart;
           r[e.index] = clampRegion(e.index, before + e.delta);
-          if (e.index === 'education') r.base.education += e.delta;
+          if (e.index === 'education') {
+            const target = Number.isFinite(r.base.education) ? r.base.education : before;
+            r.base.education = clampRegion('education', target + e.delta);
+          }
           // living conditions follow their formula at once (the turn's end recomputes the whole of it)
           const weight = COL_WEIGHT[e.index];
           if (weight) r.col = clampRegion('col', r.col + (r[e.index] - before) * weight);

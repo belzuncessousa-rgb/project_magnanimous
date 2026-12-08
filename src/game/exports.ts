@@ -44,10 +44,18 @@ export const EXPORT_TUNING = {
   oreOnRail: 1.15,
 } as const;
 
+function activeSlot(state: GameState, id: number) {
+  return PROJECT_SLOTS.find(slot => Number(state.flags['project' + slot + '_operating']) === id
+    && !(id === 1 && slot === 1 && state.flags.taua_award_scope === 'road'));
+}
+
+export function riverFreightSlot(state: GameState) {
+  return state.flags.river_freight_agreement === 'standard' ? activeSlot(state, 5) : undefined;
+}
+
 /** The ore of an operating mine travels on an operating railway: off the river, and faster. */
 export function oreTravelsByRail(state: GameState): boolean {
-  const open = (id: number) => PROJECT_SLOTS.some(slot => Number(state.flags['project' + slot + '_operating']) === id);
-  return state.flags.ore_on_rail === 'rail' && open(1) && open(4);
+  return state.flags.ore_on_rail === 'rail' && !!activeSlot(state, 1) && !!activeSlot(state, 4);
 }
 
 /** Regions with export capacity from operating projects. */
@@ -56,18 +64,18 @@ export function exportProducers(state: GameState): string[] {
   for (const round of PROJECT_SLOTS) {
     const id = Number(state.flags['project' + round + '_operating']);
     const region = EXPORT_TUNING.capacity[id];
-    if (region && state.regions[region]) out.add(region);
+    if (region && activeSlot(state, id) && state.regions[region]) out.add(region);
   }
   return [...out];
 }
 
 /** `extra` is the part of `rate` that only a concession's terms give (0 on standard terms). Returns the output
  *  that extra part added, in bn. */
-function grow(state: GameState, regionId: string, rate: number, extra = 0): number {
+function grow(state: GameState, regionId: string, rate: number, extra = 0, ore = false): number {
   const r = state.regions[regionId];
   if (!r || state.flags['export_disrupted.' + regionId]) return 0;
   // the cartels' toll on the upper river takes a share of the yield (security.ts); the project itself never fails
-  const yielded = regionId === 'ibira' && oreTravelsByRail(state) ? EXPORT_TUNING.oreOnRail : exportYieldFactor(state, regionId);
+  const yielded = ore && oreTravelsByRail(state) ? EXPORT_TUNING.oreOnRail : exportYieldFactor(state, regionId);
   const added = r.output * extra * yielded;
   r.output *= 1 + rate * yielded;
   r.base.output *= 1 + rate * yielded;
@@ -79,28 +87,53 @@ export function exportTurn(state: GameState): void {
   const f = state.flags;
   if (f.export_order === 'signed' && f.export_dispatch_due === undefined) f.export_dispatch_due = state.turnIndex + 1;
   if (f.export_dispatch_due !== undefined && state.turnIndex >= Number(f.export_dispatch_due)) f.export_operating = true;
-  // The railway order scenes (term-export-order / term-export-dispatch) map onto the generic contract:
-  // reserved slots = concession, shared departures = standard; the dispatch is the first operating shipment;
-  // releasing the reserved slots after the cooperatives' evidence = revised terms. A rail order ships from Tapira only.
-  const railOrder = f.rail_export_order === 'reserved' ? 'concession' : f.rail_export_order === 'shared' ? 'standard' : undefined;
-  const agreement = f.export_agreement ?? railOrder;
-  const operating = f.export_operating || (railOrder && f.rail_export_dispatched && !f.rail_export_suspended);
-  const producers = operating && (agreement === 'standard' || agreement === 'concession') ? exportProducers(state).filter(region => f.export_agreement || region === 'tapira') : [];
-  const revised = f.export_terms === 'revised' || f.rail_export_review === 'released';
-  const concession = producers.length > 0 && agreement === 'concession' && !revised;
+  delete f.river_freight_shared;
+  delete f.river_freight_shipping;
+  delete f.ore_shipping;
+  delete f.rail_shipping;
+  const mine = activeSlot(state, 1), railway = activeSlot(state, 4), river = riverFreightSlot(state);
+  const port = EXPORT_TUNING.port;
+  const clear = (region: string) => state.regions[region] && !f['export_disrupted.' + region] && !f['export_disrupted.' + port];
+  const shipments: { region: string; form: number; premium: boolean; ore: boolean }[] = [];
+  const generic = f.export_operating && (f.export_agreement === 'standard' || f.export_agreement === 'concession');
+  // A pre-existing generic order can cover rail. A named ore order never books a train on its own.
+  const legacyRail = generic && !f.ore_offtake && !f.rail_export_order;
+  const rail = (f.rail_export_order === 'reserved' || f.rail_export_order === 'shared') && f.rail_export_dispatched && !f.rail_export_suspended;
+  if (railway && clear('tapira') && (rail || legacyRail)) {
+    const premium = rail ? f.rail_export_order === 'reserved' && f.rail_export_review !== 'released'
+      : f.export_agreement === 'concession' && f.export_terms !== 'revised';
+    shipments.push({ region: 'tapira', form: projectFactor(state, railway, 'exportYield'), premium, ore: false });
+    f.rail_shipping = true;
+  }
+  if (mine && clear('ibira') && generic && f.ore_offtake !== 'declined') {
+    shipments.push({ region: 'ibira', form: projectFactor(state, mine, 'exportYield'),
+      premium: f.export_agreement === 'concession' && f.export_terms !== 'revised', ore: true });
+    f.ore_shipping = true;
+    if (f.export_agreement === 'concession' && f.export_terms !== 'revised') f.ore_concession_shipped = true;
+  }
+  if (river && clear('ibira')) {
+    if (f.ore_shipping) f.river_freight_shared = true;
+    else {
+      shipments.push({ region: 'ibira', form: projectFactor(state, river, 'exportYield'), premium: false, ore: false });
+      f.river_freight_shipping = true;
+    }
+  }
+  const concession = shipments.some(s => s.premium);
   // the standing cost of the concession's terms, deeper each turn they are retained; nothing once they are revised
   if (concession) f.export_concession_turns = Number(f.export_concession_turns ?? 0) + 1;
   const resentment = concession ? Math.max(-EXPORT_TUNING.concessionStabilityCap, EXPORT_TUNING.concessionStability * Number(f.export_concession_turns)) : 0;
   for (const region of Object.keys(state.regions)) hold(state, 'export_concession', region, 'stability', resentment);
-  if (!producers.length) return;
-  const k = concession ? EXPORT_TUNING.concessionMultiplier : 1;
-  // who runs the project decides how much of its capacity is sold (TUNING.control.project.exportYield)
-  const form = (region: string) => Math.max(...PROJECT_SLOTS.filter(round => EXPORT_TUNING.capacity[Number(f['project' + round + '_operating'])] === region).map(round => projectFactor(state, round, 'exportYield')));
+  if (!shipments.length) return;
   const national = Object.values(state.regions).reduce((sum, r) => sum + r.output, 0);
-  let extra = 0;
-  for (const region of producers) extra += grow(state, region, EXPORT_TUNING.producerRate * k * form(region), EXPORT_TUNING.producerRate * (k - 1) * form(region));
-  const portForm = producers.reduce((sum, region) => sum + form(region), 0) / producers.length;
-  if (!producers.some(region => f['export_disrupted.' + region])) extra += grow(state, EXPORT_TUNING.port, EXPORT_TUNING.portRate * k * portForm, EXPORT_TUNING.portRate * (k - 1) * portForm);
+  let extra = 0, portForm = 0, portPremium = 0;
+  for (const s of shipments) {
+    const bonus = s.premium ? (EXPORT_TUNING.concessionMultiplier - 1) * s.form : 0;
+    extra += grow(state, s.region, EXPORT_TUNING.producerRate * (s.form + bonus), EXPORT_TUNING.producerRate * bonus, s.ore);
+    portForm += s.form + bonus;
+    portPremium += bonus;
+  }
+  // One port, even for mixed schedules. Only the premium portion is extractive.
+  extra += grow(state, port, EXPORT_TUNING.portRate * portForm / shipments.length, EXPORT_TUNING.portRate * portPremium / shipments.length);
   if (concession) {
     // the buyer's share of the growth leaves with the buyer: household income pays for it, in every state
     if (extra > 0 && national > 0) applyEffect(state, { type: 'region', regions: 'all', index: 'household', delta: -EXPORT_TUNING.extractiveHousehold * 100 * extra / national });

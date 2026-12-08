@@ -186,16 +186,15 @@ export function families(shape: ShapeRoutes): Record<string, Family> {
         // diversifies (the Arenza customs article) and keeps the port on commercial terms
         L1: withPicks(base, { 'term-arenza': [/sign the customs article/i], 'power-sadrah-port': [/and the port/i, /one berth, on commercial terms/i] }),
         L2: base,
-        // no scene revises the ore terms (`export_terms` is read in household-last-winter and written nowhere): the
-        // closest available response is to refuse the next dependency offered (the port) and the Zharani credit
-        L3: withPicks(mistake, { 'power-sadrah-port': [/and the port/i, /katana. is not for lease/i], 'term-debt-second': [/keep the schedule as it is/i] }),
+        // FIN-02: change only the ore terms after the first real shipment. Leave the separate port and rail deals alone.
+        L3: withPicks(mistake, { 'term-ore-review': [/sign the amendment/i] }),
         L4: mistake,
         // compounded: the port lease, the Zharani memorandum and the Zharani credit
         L5: withPicks(mistake, { 'p2-sadrah': [/hear the conditions/i, /here is our answer/i, /prepare a memorandum/i], 'power-sadrah-port': [/and the port/i, /thirty years/i],
           'term-debt-second': [/hear zharan's offer/i] }),
         'L3-uncorrected': mistake,
       },
-      pair: { error: 'L3-uncorrected', corrected: 'L3', differs: 'refuses the port lease and the Zharani credit after the ore concession (no ore remedy exists)' },
+      pair: { error: 'L3-uncorrected', corrected: 'L3', differs: 'gives up ore priority after the first shipment in exchange for a smaller order' },
       notes: [],
     };
   }

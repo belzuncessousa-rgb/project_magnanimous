@@ -1,6 +1,8 @@
 # FIN-01 | Final engine integration for Lara's campaign
 
-**Ready for Claude.** Work from `origin/narrative/final-scene-pass` at the commit containing this file, on `finish/claude-01`. Claim and push first. This source incorporates the selected BAL-03 mechanics, enhanced reader scenes and revised arrears gate. Do not start from the experimental balance branch. Publish each finished area while working. ChatGPT is writing and testing the scene decisions. You own engine, instrumentation and tests only. No dialogue, canon edits, release or main merge.
+**Completed.** See [the integrated results](FIN-01-RESULTS.md). The original assignment follows.
+
+Work from `origin/narrative/final-scene-pass` at the commit containing this file, on `finish/claude-01`. Claim and push first. This source incorporates the selected BAL-03 mechanics, enhanced reader scenes and revised arrears gate. Do not start from the experimental balance branch. Publish each finished area while working. ChatGPT is writing and testing the scene decisions. You own engine, instrumentation and tests only. No dialogue, canon edits, release or main merge.
 
 ## Author direction
 

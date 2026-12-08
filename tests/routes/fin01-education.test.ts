@@ -17,6 +17,20 @@ const E = TUNING.education;
 const edu = (s: GameState) => Object.fromEntries(Object.values(s.regions).map(r => [r.id, r.education]));
 
 describe('FIN-01: education has a target and converges to it', () => {
+  it('bounds immediate changes at both ends and repairs a missing legacy target before a shock', () => {
+    const s = fresh(), r = s.regions.mognagna!;
+    r.education = 99;
+    Reflect.deleteProperty(r.base, 'education');
+    const change = (delta: number) => applyEffect(s, { type: 'region', regions: ['mognagna'], index: 'education', delta });
+    change(4);
+    expect([r.education, r.base.education]).toEqual([100, 100]);
+    change(-105);
+    expect([r.education, r.base.education]).toEqual([0, 0]);
+    change(2);
+    turns(s, 1);
+    expect([r.education, r.base.education]).toEqual([2, 2]);
+  });
+
   it('opens at rest: every state stands on its target, and turns with nothing done move nothing', () => {
     const s = fresh();
     for (const r of Object.values(s.regions)) expect(r.base.education).toBe(r.education);

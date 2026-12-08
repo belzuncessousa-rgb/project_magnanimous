@@ -4,7 +4,7 @@ title: "The Return Freight"
 kind: briefing
 location: capital
 required: false
-when: "flag.ore_offtake == 'concession' && flag.export_order == 'signed' && flag.export_operating && flag.export_concession_turns >= 1 && !flag.export_terms"
+when: "flag.ore_offtake == 'concession' && flag.export_order == 'signed' && flag.export_operating && flag.ore_concession_shipped && !flag.export_terms"
 background: president-office
 portraits: [aroun, marne]
 ---

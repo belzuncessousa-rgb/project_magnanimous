@@ -88,6 +88,8 @@ Kaval takes the pencil from behind her ear and underlines the heading on her own
    ↳ > **Marta Leal:** "Can they bring the books to me on market day? Half the district comes in on the bus that morning."
    ↳ > **Lara Vento:** "Where will they find you?"
    ↳ > **Marta Leal:** "At the scales. My husband weighs the sacks. I'll take the other end of his table."
+5. **"Marta, price the vacancies anyway. Start with the hill schools."** `[show if: !flag.initiative.basic_education]` `[flag: school_term_followup = staffing]`
+   ↳ > **Marta Leal:** "I'll send you the bus fare as well. We pay it every morning that those two schools stay shut. I'll find out how many of our own trainees are sitting their finals."
 
 → END
 

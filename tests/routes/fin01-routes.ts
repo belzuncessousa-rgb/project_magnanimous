@@ -8,6 +8,7 @@ import { runRoute, type Route } from './harness';
 import { families, type ShapeRoutes } from './bal01-routes';
 import { governments } from './election-governments';
 import { investmentRoute } from './builders';
+import { nationalAvg } from '../../src/core/query';
 import { ignoreEverything } from './crisis-log';
 
 export const STATES = ['tekoku', 'ibicui', 'mognagna', 'tapira', 'ibira'] as const;
@@ -28,7 +29,7 @@ export interface Observed {
   family: string;
   seed: number;
   turns: TurnView[];
-  end: { gdpPct: number; winner: string; ending: string; educationRecord: string };
+  end: { gdpPct: number; winner: string; ending: string; educationRecord: string; oreTerms?: string; household: number; approval: number };
 }
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -64,7 +65,8 @@ export function observe(id: string, family: string, route: Route, seed: number):
     g.startTurn = () => { start(); if (!g.state.ended) turns.push(view(g.state)); };
   } });
   const s = trace.game.state, f = s.flags;
-  return { id, family, seed, turns, end: { gdpPct: r1((output(s) / out0 - 1) * 100), winner: String(f.election_winner ?? '—'), ending: String(f.term_ending ?? '—'), educationRecord: String(f['record.education'] ?? '—') } };
+  return { id, family, seed, turns, end: { oreTerms: f.export_terms ? String(f.export_terms) : undefined,
+    household: r1(nationalAvg(s, 'household')), approval: r1(nationalAvg(s, 'approval')), gdpPct: r1((output(s) / out0 - 1) * 100), winner: String(f.election_winner ?? '—'), ending: String(f.term_ending ?? '—'), educationRecord: String(f['record.education'] ?? '—') } };
 }
 
 /** The sample: the 25 governments, the BAL-01 families, the calibrated lines, the two non-operating controls. */
