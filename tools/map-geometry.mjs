@@ -1,146 +1,122 @@
-// Source of truth for map geometry. Coordinates are in "sketch space"
-// (traced from reference/map-sketch.jpg). The game view uses VIEWBOX below.
-// Run: node tools/map-geometry.mjs  -> writes public/map/regions.json + reference/map-layout.svg
-import { writeFileSync } from 'node:fs';
-
-// Full Arvane frame: northern Veldmoor peninsula through Torreval's southern canal.
-// The land itself is tall; the map view fits it rather than cutting off its north or south.
+// Survey grid is 500 × 693, aligned with the December v2 painting. The ocean-facing
+// contour is digitised in reference/arvain-coast.json, clockwise to the canal.
+// Each inland route is authored once. Neighbours traverse it in opposite directions.
+import { readFileSync, writeFileSync } from 'node:fs';
+const coast = JSON.parse(readFileSync(new URL('../reference/arvain-coast.json', import.meta.url)));
 export const VIEWBOX = { x: -55, y: 140, w: 800, h: 1120 };
-
-const P = {
-  // Tekoku
-  T0: [402, 442], T2: [425, 420], T3: [452, 392], T4: [497, 393], T5: [502, 425],
-  T6: [490, 472], T7: [472, 520], T8: [432, 506], T9: [405, 494], T1: [383, 472],
-  // Ibicui
-  I1: [462, 562], I2: [447, 603], I3: [372, 605], I4: [300, 578], I5: [294, 548],
-  I6: [283, 520], I7: [318, 492], I8: [350, 477],
-  // Mognagna
-  M1: [367, 662], M2: [370, 726], M3: [330, 742], M4: [300, 706], M5: [255, 668],
-  M6: [210, 642], M7: [242, 606],
-  // Tapira
-  P1: [472, 665], P2: [443, 735], P3: [405, 740],
-  // Ibira
-  R1: [522, 790], R2: [592, 852], R3: [600, 892], R4: [585, 935], R5: [512, 950],
-  R6: [452, 966], R7: [400, 1015], R8: [330, 986], R9: [285, 960], R10: [255, 905],
-  R11: [225, 877], R12: [198, 886], R13: [194, 936], R14: [175, 936], R15: [178, 868],
-  R16: [122, 842], R17: [92, 822], R18: [150, 792], R19: [230, 772], R20: [285, 742],
-  // Veldmoor peninsula (C)
-  C1: [540, 350], C2: [585, 305], C3: [592, 250], C4: [612, 178], C5: [592, 168],
-  C6: [556, 240], C7: [515, 292], C8: [472, 372],
-  // Tarev (B right)
-  B1: [572, 430], B2: [580, 560], E0: [565, 642], D1: [540, 668],
-  // Arenza (E)
-  E1: [632, 620], E2: [662, 700], E3: [690, 840],
-  // Selvara (F)
-  F2: [650, 860], F3: [688, 905], F4: [672, 1000], F5: [560, 1012], F6: [528, 1000],
-  F7: [508, 1230],
-  // Torreval (H)
-  G1: [190, 1022], H1: [320, 1230], H2: [245, 1110],
-  // Cabral (G)
-  G2: [110, 1012], G3: [70, 962], G4: [85, 880],
-  // Mondrath (B left)
-  L1: [240, 522], L2: [150, 540], L3: [78, 546], L4: [80, 512], L5: [130, 452],
-  L6: [172, 425], L7: [280, 405], L8: [355, 418],
-  // Vassel (A)
-  V1: [60, 800], V2: [25, 740], V3: [22, 690], V4: [30, 620], V5: [42, 580],
-  V6: [70, 592], V7: [78, 655], V8: [140, 648],
+const world = ([x,y]) => [+(x*1.6-55).toFixed(2), +(140+y*1120/693).toFixed(2)];
+const shores = {
+  A:[398,98], B:[439,99], C:[444,157], D:[419,245], E:[486,414], F:[352,538],
+  G:[125,521], H:[20,421], I:[72,342], J:[193.43,301.69], K:[188,256], L:[271,177], M:[320,186],
 };
-
-export const REGIONS = [
-  { id: 'tekoku', name: 'Tekoku', kind: 'region', pts: 'T0 T2 T3 T4 T5 T6 T7 T8 T9 T1' },
-  { id: 'ibicui', name: 'Ibicuí', kind: 'region', pts: 'T1 T9 T8 T7 I1 I2 I3 I4 I5 I6 I7 I8' },
-  { id: 'mognagna', name: 'Mognagna', kind: 'region', pts: 'I4 I3 M1 M2 M3 M4 M5 M6 M7' },
-  { id: 'tapira', name: 'Tapira', kind: 'region', pts: 'I3 I2 P1 P2 P3 M2 M1' },
-  { id: 'ibira', name: 'Ibira', kind: 'region', pts: 'M4 M3 M2 P3 P2 R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20' },
-  { id: 'veldmoor', name: 'Veldmoor', kind: 'country', pts: 'T3 C8 C7 C6 C5 C4 C3 C2 C1 T4' },
-  { id: 'tarev', name: 'Tarev', kind: 'country', pts: 'T4 C1 C2 B1 B2 E0 D1 P1 I2 I1 T7 T6 T5' },
-  { id: 'orvane', name: 'Orvane', kind: 'country', pts: 'P1 D1 R1 P2' },
-  { id: 'arenza', name: 'Arenza', kind: 'country', pts: 'D1 E0 E1 E2 E3 F2 R2 R1' },
-  { id: 'selvara', name: 'Selvara', kind: 'country', pts: 'R2 F2 F3 F4 F5 F6 R4 R3' },
-  { id: 'torreval', name: 'Torreval', kind: 'country', pts: 'G1 R10 R9 R8 R7 R6 R5 R4 F6 F7 H1 H2' },
-  { id: 'cabral', name: 'Cabral', kind: 'country', pts: 'R17 R16 R15 R14 R13 R12 R11 R10 G1 G2 G3 G4' },
-  { id: 'mondrath', name: 'Mondrath', kind: 'country', pts: 'T0 T1 I8 I7 I6 L1 L2 L3 L4 L5 L6 L7 L8' },
-  { id: 'vassel', name: 'Vassel', kind: 'country', pts: 'M6 M5 M4 R20 R19 R18 R17 V1 V2 V3 V4 V5 V6 V7 V8' },
-];
-
-// Named places scenes can use as `location:` (map anchors for event tokens).
-export const POINTS = {
-  capital: { name: 'New Veldrania', region: null, at: [372, 608], kind: 'capital' }, // federal district at the Ibicuí–Mognagna–Tapira junction
-  katanai: { name: 'Katanaí', region: 'ibicui', at: [306, 540], kind: 'city' },
-  'st-veldra': { name: 'St. Veldra', region: 'ibicui', at: [412, 535], kind: 'city' },
-  'vila-tamarin': { name: 'Vila Tamarin', region: 'ibicui', at: [320, 566], kind: 'place' },
-  atiaiaba: { name: 'Atiaiaba', region: 'tekoku', at: [436, 432], kind: 'city' },
-  'sugar-bay': { name: 'Sugar Bay', region: 'mognagna', at: [252, 625], kind: 'city' },
-  'mognagna-sertao': { name: 'The sertão', region: 'mognagna', at: [318, 680], kind: 'place' },
-  'tapira-mines': { name: 'Tapira highlands', region: 'tapira', at: [420, 680], kind: 'place' },
-  'upper-ibira': { name: 'Upper Ibira river', region: 'ibira', at: [420, 860], kind: 'place' },
-  'taua-hills': { name: 'Tauá Hills', region: 'ibira', at: [520, 880], kind: 'place' },
-  strait: { name: 'Mondrath Strait', at: [58, 563], kind: 'sea' },
+const index = Object.fromEntries(Object.entries(shores).map(([id,[x,y]]) => {
+  const distances = coast.map(([u,v]) => Math.hypot(x-u,y-v));
+  return [id, distances.indexOf(Math.min(...distances))];
+}));
+const nodes = {
+  N:[232,224], O:[327,222], P:[343,298], Q:[327,394], R:[316,432], S:[317,504],
+  T:[167,468], U:[87,424], V:[101,401], W:[254,301], X:[238,397],
+  Y:[333,240], Z:[329,325],
 };
-
-// ---- Organic borders: every edge (pair of control points) gets a deterministic fractal polyline,
-// so two neighbours always share the exact same wiggly border. Coast edges are rougher.
-const edgeCount = new Map();
-const ekey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
-for (const r of REGIONS) {
-  const ks = r.pts.split(' ');
-  ks.forEach((k, i) => { const key = ekey(k, ks[(i + 1) % ks.length]); edgeCount.set(key, (edgeCount.get(key) || 0) + 1); });
+const routes = new Map();
+const key = (a,b) => [a,b].sort().join('');
+function route(a,b,points) {
+  routes.set(key(a,b), {from:a, line:points.map(world), between:[]});
 }
-function rng(seedStr) {
-  let h = 2166136261; for (const c of seedStr) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
-  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-function fractal(a, b, rough, rand, depth) {
-  if (depth === 0) return [a, b];
-  const [x1, y1] = a, [x2, y2] = b; const dx = x2 - x1, dy = y2 - y1; const len = Math.hypot(dx, dy);
-  if (len < 6) return [a, b];
-  const off = (rand() - 0.5) * 2 * rough * len;
-  const m = [(x1 + x2) / 2 - (dy / len) * off, (y1 + y2) / 2 + (dx / len) * off];
-  const L = fractal(a, m, rough * 0.92, rand, depth - 1), R = fractal(m, b, rough * 0.92, rand, depth - 1);
-  return L.concat(R.slice(1));
-}
-function smooth(pts) { // one Chaikin pass, endpoints fixed
-  const out = [pts[0]];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
-    out.push([ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25], [ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75]);
-  }
-  out.push(pts[pts.length - 1]); return out;
-}
-const edgeCache = new Map();
-function edgePath(a, b) {
-  const key = ekey(a, b); const forward = a < b;
-  if (!edgeCache.has(key)) {
-    const [p, q] = forward ? [P[a], P[b]] : [P[b], P[a]];
-    const coast = edgeCount.get(key) === 1;
-    const line = smooth(fractal(p, q, coast ? 0.16 : 0.11, rng(key), 5)).map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
-    edgeCache.set(key, { line, coast });
-  }
-  const { line } = edgeCache.get(key);
-  return forward ? line : [...line].reverse();
-}
-const regions = REGIONS.map(r => {
-  const ks = r.pts.split(' ');
-  for (const k of ks) if (!P[k]) throw new Error(k);
-  const polygon = [];
-  ks.forEach((k, i) => { const seg = edgePath(k, ks[(i + 1) % ks.length]); polygon.push(...seg.slice(0, -1)); });
-  return { id: r.id, name: r.name, kind: r.kind, control: ks.map(k => P[k]), polygon };
+const ends = Object.keys(shores);
+ends.forEach((a,i) => {
+  const b = ends[(i+1)%ends.length];
+  nodes[a] = coast[index[a]];
+  const ring = index[b] > index[a] ? coast : coast.concat(coast);
+  route(a,b,ring.slice(index[a],index[b]+ring.length-coast.length+1));
 });
-// Borders as separate lines (for rendering): internal Kunasai borders, international borders, coastlines.
-const kunasai = new Set(REGIONS.filter(r => r.kind === 'region').map(r => r.id));
-const owners = new Map();
-for (const r of REGIONS) { const ks = r.pts.split(' '); ks.forEach((k, i) => { const key = ekey(k, ks[(i + 1) % ks.length]); (owners.get(key) || owners.set(key, []).get(key)).push(r.id); }); }
-export const BORDERS = [...owners.entries()].map(([key, ids]) => {
-  const [a, b] = key.split('|');
-  const type = ids.length === 1 ? 'coast' : (ids.every(id => kunasai.has(id)) ? 'internal' : 'international');
-  return { type, between: ids, line: edgePath(a, b) };
-});
-
-const centroid = poly => { let x = 0, y = 0; for (const [a, b] of poly) { x += a; y += b; } return [Math.round(x / poly.length), Math.round(y / poly.length)]; };
-for (const r of regions) r.center = centroid(r.polygon);
-
-for (const r of regions) delete r.control;
-writeFileSync(new URL('../public/map/regions.json', import.meta.url), JSON.stringify({ viewBox: VIEWBOX, regions, borders: BORDERS, points: POINTS }));
+// Follow the narrows, hill crests and river bends of the review overlay. Rounded
+// corners preserve the exact junctions and avoid artificial straight partitions.
+function draw(ab, ...via) {
+  const [a,b] = ab;
+  let pts = [nodes[a], ...via, nodes[b]];
+  for (let i=0;i<2;i++) pts = [pts[0], ...pts.slice(1).flatMap(([x,y],j) => {
+    const [u,v]=pts[j];
+    return [[.75*u+.25*x,.75*v+.25*y],[.25*u+.75*x,.25*v+.75*y]];
+  }), pts.at(-1)];
+  route(a,b,pts);
+}
+nodes.a=[417,102]; draw('Ba',[428,104]); draw('aA',[406,98]);
+draw('KN',[202,258],[214,247],[223,232]);
+draw('NL',[243,213],[257,204],[265,190]);
+draw('MO',[323,194],[335,202],[338,211]);
+draw('OC',[351,214],[365,201],[372,179],[393,169],[412,165]);
+draw('OY',[324,232]);
+draw('NY',[246,222],[265,228],[284,230],[302,236],[314,241]);
+draw('YP',[327,255],[335,269],[343,275],[347,288]);
+draw('PD',[359,289],[371,274],[380,255],[401,250]);
+draw('PZ',[343,307],[334,314]);
+draw('JW',[206,299],[218,303],[234,300]);
+draw('WZ',[267,301],[284,307],[303,306],[321,317]);
+draw('ZQ',[338,334],[345,347],[336,363],[331,381]);
+draw('WX',[248,311],[248,324],[258,333],[250,345],[258,357],[254,378],[248,391]);
+draw('IV',[85,353],[87,365],[100,378],[105,390]);
+draw('VX',[124,404],[151,402],[175,397],[192,401],[211,396],[226,395]);
+draw('XQ',[253,400],[273,399],[292,395],[310,396]);
+draw('QR',[324,404],[322,415],[317,422]);
+draw('RE',[337,440],[355,437],[379,430],[403,420],[428,415],[455,419],[473,413]);
+draw('RS',[331,448],[327,462],[316,479],[314,493]);
+draw('SF',[327,506],[343,513],[345,526]);
+draw('ST',[291,509],[267,513],[245,506],[228,496],[207,493],[184,488],[170,481]);
+draw('GT',[139,508],[155,499],[161,485]);
+draw('TU',[141,468],[114,457],[99,446],[92,433]);
+draw('UV',[93,418],[99,411]);
+draw('UH',[77,429],[55,423],[40,421]);
+export const REGIONS = [];
+function ringPoints(ring,id) {
+  const polygon=[];
+  [...ring].forEach((a,i) => {
+    const b=ring[(i+1)%ring.length], edge=routes.get(key(a,b));
+    if(!edge) throw Error('Missing route '+a+b);
+    if (id) edge.between.push(id);
+    polygon.push(...(edge.from===a ? edge.line : [...edge.line].reverse()).slice(0,-1));
+  });
+  return polygon;
+}
+const domestic = new Set(['tekoku', 'ibicui', 'mognagna', 'tapira', 'ibira']);
+function region(id,name,ring,center) {
+  const polygon=ringPoints(ring,id);
+  REGIONS.push({id,name,kind:domestic.has(id)?'region':'country',polygon,center:world(center)});
+}
+region('tekoku','Tekoku','NLMOY',[284,211]);
+region('ibicui','Ibicuí','JKNYPZW',[276,265]);
+region('mognagna','Mognagna','IJWXV',[184,360]);
+region('tapira','Tapira','WZQX',[292,360]);
+region('ibira','Ibira','VXQRSTU',[217,448]);
+region('veldmoor','Veldmoor','ABa',[431,78]);
+region('tarev','Tarev','MAaBCO',[390,152]);
+region('orvane','Orvane','OCDPY',[380,229]);
+region('arenza','Arenza','PDERQZ',[403,351]);
+region('selvara','Selvara','REFS',[401,475]);
+region('torreval','Torreval','SFGT',[239,550]);
+region('cabral','Cabral','TGHU',[105,477]);
+region('mondrath','Mondrath','KLN',[162,215]);
+region('vassel','Vassel','HIVU',[59,386]);
+export const BORDERS=[...routes.values()].map(({between,line})=>({
+  between,line,type:between.length===1?'coast':between.every(id=>domestic.has(id))?'internal':'international',
+}));
+const places = {
+ capital:['New Veldrania',null,254,301,'capital'], katanai:['Katanaí','ibicui',206,272,'city'],
+ 'st-veldra':['St. Veldra','ibicui',300,283,'city'], 'vila-tamarin':['Vila Tamarin','ibicui',226,288,'place'],
+ atiaiaba:['Atiaiaba','tekoku',310,198,'city'], 'sugar-bay':['Sugar Bay','mognagna',154,332,'city'],
+ 'mognagna-sertao':['The sertão','mognagna',158,381,'place'], 'tapira-mines':['Tapira highlands','tapira',321,359,'place'],
+ 'upper-ibira':['Upper Ibira river','ibira',293,454,'place'], 'taua-hills':['Tauá Hills','ibira',254,472,'place'],
+ strait:['Mondrath Strait',null,103,295,'sea'],
+};
+export const POINTS=Object.fromEntries(Object.entries(places).map(([id,[name,region,x,y,kind]])=>[id,{name,region,at:world([x,y]),kind}]));
+const regions=REGIONS;
+const mainland = ringPoints('ABCDEFGHIJKLM');
+const kunasai = ringPoints('IJKNLMOYPZQRSTUV');
+for (const [key,edge] of routes) {
+  if (edge.between.length !== (ends.includes(edge.from) && ends.includes(key.replace(edge.from,'')) ? 1 : 2))
+    throw new Error('Incorrect frontier ownership: '+key);
+}
+writeFileSync(new URL('../public/map/regions.json', import.meta.url), JSON.stringify({ viewBox: VIEWBOX, mainland, kunasai, regions, borders: BORDERS, points: POINTS }));
 
 // Political layout reference: one country fill for Kunasai; only international borders.
 const politicalFill = {
