@@ -66,6 +66,12 @@ Marne shows you the customs notice. The placement officer moves her list to the 
 
 > **Tobias Marne:** "The clearance costs 8.0. Pay it and we can plan for the full class on the date we gave them. Otherwise the university can lend us rooms for a smaller intake."
 
+`[if: flag.school_term_followup == 'supervisors' && flag.initiative.higher_ed && flag.budget.education != 'cut' && flag.project.2 == 'operating' && flag.hub_missing == 'none']` The placement officer turns the sheet over. On the back are the names of the supervisors you asked for at the school in Mognagna. Each has put an evening beside their name.
+
+> `[if: flag.school_term_followup == 'supervisors' && flag.initiative.higher_ed && flag.budget.education != 'cut' && flag.project.2 == 'operating' && flag.hub_missing == 'none' && education@tekoku >= 80]` **Placement officer:** "We've got enough final-year students to pair them with the first years. We could take a small class into the labs at night with the equipment we have. We'd have to pay the technicians. And people on the evening shift couldn't come."
+
+> `[if: flag.school_term_followup == 'supervisors' && flag.initiative.higher_ed && flag.budget.education != 'cut' && flag.project.2 == 'operating' && flag.hub_missing == 'none' && education@tekoku < 80]` **Placement officer:** "They offered to run a night class. There are only three final-year students ready to take a bench alongside them. We'd need twice that to open the room."
+
 1. **"Start smaller, in the borrowed rooms."** `[flag: hub_intake = reduced]`
    ↳ > **Placement officer:** "I'll write to the people we can take now and give them the borrowed rooms' addresses. The other applicants need to know when to check in again."
 2. **"Pay the fee. The full class starts on the day we said."** `[cost: 8 FC]` `[flag: hub_intake = full]` `[approval +2 @ tekoku]`
@@ -73,5 +79,9 @@ Marne shows you the customs notice. The placement officer moves her list to the 
    ↳ > `[if: flag.kaval_resigned]` **Acting Education Minister:** "I'll have the placement office send each student their room and the time to report on the first morning."
 3. **"Ask the researchers who came back from Veldmoor to teach the first term."** `[show if: flag.veldmoor_exchange == 'accepted']` `[flag: hub_intake = returnees]` `[veldmoor relation +1]`
    ↳ > **Placement officer:** "Six are in the city. Two have already asked whether there's a blackboard. I'll ask which of them can teach a full term and put those classes on the first timetable."
+4. **"Pay the technicians. Give the smaller class the evening lab."** `[show if: flag.school_term_followup == 'supervisors' && flag.initiative.higher_ed && flag.budget.education != 'cut' && flag.project.2 == 'operating' && flag.hub_missing == 'none' && education@tekoku >= 80]` `[cost: 3 FC]` `[flag: hub_intake = reduced]` `[flag: hub_evening = true]` `[nation technology +1]`
+   ↳ The placement officer writes the hours beside the first six names. A man in a work shirt takes a pencil from behind his ear and crosses his name off the list.
+   ↳ > **Placement officer:** "Leave your number with me. If I get you a day place, where can I ring you?"
+   ↳ > **Applicant:** "The gate. Ask them to put it over the loudspeaker. I can hear that from anywhere on the floor."
 
 → END

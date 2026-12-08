@@ -375,6 +375,14 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ⚙️ Which Front the term leaves behind (nationalism review round 2, B57): `nf_line` = powers / south, derived at 8.1 from `nf_course`. Unset before chapter 8: no line.
 
+`[if: flag.songbook == 'editors']` The producer read the grandmother's name out at the end of the broadcast. She had to read it again the following week. The family rang in to correct the pronunciation.
+
+`[if: flag.songbook == 'printed']` The children sing the printed verse when the red light comes on. By the last verse the grandmother is singing louder than any of them.
+
+`[if: flag.songbook == 'exchange']` The station keeps a map beside the microphone. Each week the children put a pin in the town that sang them in.
+
+`[if: flag.songbook == 'rule']` The station returned the first recording to the family. The boy plays it for visitors and makes them listen for the woman behind him.
+
 `[if: flag.nf_line == 'powers']` The National Front takes its case against the foreign banks and the Fund from one state meeting to the next.
 
 `[if: flag.nf_line == 'south']` Daur got what he wanted from the delegates, a Front that talks about the South and what the North pays for it.
@@ -583,7 +591,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.hub_intake == 'full']` The hub's first class started on the day it was promised.
 
-`[if: flag.hub_intake == 'reduced']` The hub's first class is small and meets in borrowed rooms.
+`[if: flag.hub_intake == 'reduced' && !flag.hub_evening]` The hub's first class is small and meets in borrowed rooms.
+
+`[if: flag.hub_evening]` By the end of term the evening class had repaired three of the university's old instruments. The man on the factory floor heard his name over the loudspeaker in the last week of term. A day place had come open.
 
 `[if: flag.hub_intake == 'returnees']` The hub's first class meets in borrowed rooms. The researchers who came home from Veldmoor took turns teaching it. Their names are on the timetable beside the door.
 

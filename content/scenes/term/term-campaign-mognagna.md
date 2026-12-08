@@ -46,7 +46,9 @@ At the cooperative, the chair borrows a table from the storeroom. People bring t
 
 > `[if: flag.mognagna_festival_grant == 'event']` **Festival treasurer:** "That grant covered the sound hire and the musicians' travel for one festival. This year we're passing the hat for the speakers before we print the programme."
 
-> `[if: flag.mognagna_festival_grant == 'school']` **Local musician:** "I've got a copy of the grant letter for the stage and the music school. Our younger players keep asking when they can sign up for lessons. Where would we get a date?"
+> `[if: flag.mognagna_festival_grant == 'school' && flag.songbook]` **Local musician:** "We had to borrow chairs for the first class. By the third Saturday the children were bringing their own."
+
+> `[if: flag.mognagna_festival_grant == 'school' && !flag.songbook]` **Local musician:** "I've got a copy of the grant letter for the stage and the music school. Our younger players keep asking when they can sign up for lessons. Where would we get a date?"
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 

@@ -4,7 +4,7 @@ These walkthroughs specify the intended eight-chapter story. Each row identifies
 
 ## Playable English edition, 7 December 2026
 
-The final scene pass covers all eight chapters and the conditional encounters. The source inventory contains 237 Markdown scenes. The prototype budget and reform vote have been superseded in the full calendar. The closed Justice referrals scene now lives in the November cabinet. The other 234 entries include the approved opening scenes retained after review. The executable text is under [content/scenes](../../../content/scenes). Choices, eligibility, costs, effects and continuations are written alongside the prose.
+The final scene pass covers all eight chapters and the conditional encounters. The source inventory contains 238 Markdown scenes. The prototype budget and reform vote have been superseded in the full calendar. The closed Justice referrals scene now lives in the November cabinet. The other 235 entries include the approved opening scenes retained after review. The executable text is under [content/scenes](../../../content/scenes). Choices, eligibility, costs, effects and continuations are written alongside the prose.
 
 ### Delivery and recovery
 
@@ -15,6 +15,8 @@ The final scene pass covers all eight chapters and the conditional encounters. T
 - Capitalising the development bank buys a real industrial order. At the record review, freight needs Mognagna infrastructure of 42 and stability of 60. Where both hold, the order pays wages. Campaign testimony distinguishes an inaccessible road, expensive coverage, and conditions that have improved since the missed instalment.
 - Ore and the market boat have separate contracts. Only a signed, operating ore concession with time under its terms opens The Return Freight. Surrendering priority lowers the future rate. It leaves the separate rail review alone. A road survey has no buyer. The new oil booking, missed bus and funded connection are story decisions. The river shipping check is part of FIN-01.
 - A private warning can precede the diplomatic answer on the Strait. The inspector checks the small contractors' temporary exemption against the later pay slips.
+
+A second full calendar starts with the railway, higher education, the cultural fund and a research partnership. It funds the music school at 3.3, asks for supervisors at 5.2, awards the campus in 6.1, pays for the evening practical class at 7.1 and runs the regional broadcast at 7.2. The laboratory requires the earlier survey, a staffed and operating hub and current Tekoku education of 80. It spends 3 and raises technology by one. The evening timetable excludes some workers. The regional exchange needs cultural power of 45. An active syllabus agreement can instead make a single official text binding. Both the exchange and the rule move the identity axis in the same direction, but they change who speaks for the Front differently. Neither changes anyone's ancestry or assumes Lara's personal convictions.
 
 Device and distribution work is tracked in [Release validation](RELEASE-VALIDATION.md).
 

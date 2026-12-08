@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { Game } from '../../src/game/game';
 import { exportTurn } from '../../src/game/exports';
 import { content, runRoute } from './harness';
+import { investmentRoute } from './builders';
 import { governments } from './election-governments';
 
 function at(chapter: number, turn: number, flags: Record<string, string | boolean | number>) {
@@ -137,5 +138,58 @@ it('reaches the new decisions through the calendar without injected capacity', (
   expect(f.hill_schools).toBe('local');
   expect(f.sugar_bay_saturday).toBe('moved');
   expect(f.river_freight_agreement).toBe('standard');
+  expect(result.played).toContain('term-epilogue');
+});
+
+it('culture enables the regional broadcast while a live curriculum pact enables the binding rule', () => {
+  for (const power of [44.99, 45]) {
+    const g = at(7, 2, { mognagna_festival_grant: 'school' });
+    g.state.nation.culturalPower = power;
+    expect(g.isAvailable(g.scene('institution-songbook')!)).toBe(true);
+    const result = read(g, 'institution-songbook', /both voices/);
+    expect(result.options.includes('both voices')).toBe(power >= 45);
+    expect(result.options).not.toContain('Only the official');
+    expect(g.state.flags.songbook).toBe(power >= 45 ? 'exchange' : 'editors');
+    expect(read(at(8, 2, g.state.flags), 'term-campaign-mognagna').text).toContain('borrow chairs');
+  }
+  const other = at(7, 2, { nf_pact: 'curriculum' });
+  read(other, 'institution-songbook', /Only the official/);
+  expect(other.state.flags.songbook).toBe('rule');
+  expect(other.state.flags.nf_course).toBe(-1);
+  const left = at(7, 2, { nf_pact: 'curriculum', tekoku_external_jurisdiction: true });
+  expect(left.isAvailable(left.scene('institution-songbook')!)).toBe(false);
+});
+
+it('an evening laboratory needs supervisors, an operating campus and actual local preparation', () => {
+  const prepared = { 'initiative.higher_ed': true, 'budget.education': 'regular', school_term_followup: 'supervisors', 'project.2': 'operating', hub_missing: 'none' };
+  for (const level of [79.99, 80]) {
+    const g = at(7, 1, prepared);
+    g.state.regions.tekoku!.education = level;
+    const before = g.state.nation.technology ?? 0;
+    const result = read(g, 'term-hub-intake', /evening lab/);
+    expect(result.options.includes('evening lab')).toBe(level >= 80);
+    expect(g.state.nation.technology).toBe(before + (level >= 80 ? 1 : 0));
+  }
+  for (const flags of [{ hub_missing: 'training' }, { 'project.2': 'awarded' }, { school_term_followup: 'dates' }]) {
+    const g = at(7, 1, { ...prepared, ...flags });
+    g.state.regions.tekoku!.education = 90;
+    expect(read(g, 'term-hub-intake').options).not.toContain('evening lab');
+  }
+});
+
+it('can run an evening laboratory and a regional broadcast from a fresh inauguration', () => {
+  const result = runRoute(investmentRoute('rail', 'sign', 'hub', 'sign', {
+    first: ['term-mandate-education', 'p3-strawberry', 'p2-festival', 'institution-school-term', 'term-hub-intake', 'institution-songbook'],
+    deals: { term_budget: { opp: 'medium-ipi', cv: 'favours' } },
+    budget: { first: { education: 'regular', chief_of_staff: 'regular' } },
+    picks: { 'term-mandate-education': [/fund research and higher education/i], 'p3-strawberry': [/research partnership with the universities/i],
+      'term-mandate-chief_of_staff': [/cultural fund/i], 'p2-festival': [/fund the stage/i],
+      'institution-school-term': [/have a supervisor/i], 'term-hub-intake': [/evening lab/i], 'institution-songbook': [/both voices/i] },
+  }));
+  const f = result.game.state.flags;
+  if (process.env.TRACE) console.log('CAMPUS', JSON.stringify(result.steps.filter(s => /mandate-chief|festival|hub-intake|songbook|school-term|award-2|project-second/.test(s.scene)).map(s => [s.at, s.scene, s.choices])), f.hub_missing, result.game.state.regions.tekoku!.education, result.game.state.nation.culturalPower);
+  expect(result.warnings).toEqual([]);
+  expect(f.hub_evening).toBe(true);
+  expect(f.songbook).toBe('exchange');
   expect(result.played).toContain('term-epilogue');
 });

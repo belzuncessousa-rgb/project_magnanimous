@@ -308,6 +308,12 @@
   "\"Report the confirmed dates through the schools.\"",
   "\"Marta, check the other registers. Give the families a way to correct them.\""
  ],
+ "institution-songbook/opening/0": [
+  "\"Let the producer choose. The ministry can send the schools both texts.\"",
+  "\"Use the printed verse for the opening. The rest of the hour is theirs.\"",
+  "\"Put both voices on the air. Let a different state open for Kunasai every week.\"",
+  "\"Only the official text on school broadcasts. Send the rule to every station.\""
+ ],
  "institution-tax-notice/gap/0": [
   "\"Cut procurement and payroll. A smaller state for the rest of the term.\"",
   "\"Leave the state as it is. We carry the gap.\""
@@ -2893,7 +2899,8 @@
  "term-hub-intake/opening/0": [
   "\"Start smaller, in the borrowed rooms.\"",
   "\"Pay the fee. The full class starts on the day we said.\"",
-  "\"Ask the researchers who came back from Veldmoor to teach the first term.\""
+  "\"Ask the researchers who came back from Veldmoor to teach the first term.\"",
+  "\"Pay the technicians. Give the smaller class the evening lab.\""
  ],
  "term-katanai-terms/close/0": [
   "Go back to the car"
