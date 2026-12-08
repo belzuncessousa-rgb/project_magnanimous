@@ -6,5 +6,6 @@ export default defineConfig({
   base: './',
   build: { outDir: 'dist', assetsInlineLimit: 0 },
   server: { watch: { ignored: ['**/.claude/**'] } },
-  test: { exclude: [...configDefaults.exclude, '**/.claude/**'], setupFiles: ['tests/setup-labels.ts'] },
+  test: { exclude: [...configDefaults.exclude, '**/.claude/**', '**/e2e/**'], setupFiles: ['tests/setup-labels.ts'] },
 });
+
