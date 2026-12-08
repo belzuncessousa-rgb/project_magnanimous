@@ -1,8 +1,8 @@
 # Project Magnanimous map review
 
-## Playable review · 7 December 2026
+## Playthrough build · 8 December 2026
 
-The original handoff ended at `e929252`. Its three commits supplied art, rough paths and feedback. The playable version now uses the v2 painting on both scales. Open a new game and use the envelope to clear the glass. Select Kunasai to reveal its five regions, then use + for local settlement detail. Drag to pan and select Arvain to return. The envelope restores the meeting pieces and letters.
+The original handoff ended at `e929252`. Its three commits supplied art, rough paths and feedback. The playthrough uses the revised painting in `public/map/arvain-terrain-art.png` at every scale. The western drylands in Vassel and Mognagna have open grassland, scattered scrub and low granite outcrops. The desert ribbon and rainforest remain distinct. Open a new game and use the envelope to clear the glass. Select Kunasai to reveal its five regions, then use + for local settlement detail. Drag to pan and select Arvain to return. The envelope restores the meeting pieces and letters.
 
 [Arvain](atlas-continent.jpg) · [Kunasai](atlas-regions.jpg) · [Local detail](atlas-local.jpg) · [Phone](atlas-phone.jpg)
 
@@ -14,7 +14,7 @@ Torreval reaches the canal. The forest beyond it continues to the screen edge, i
 
 The coastline follows the painting down to the canal. Shared routes in `tools/map-geometry.mjs` close the hand-drawn gaps and generate the same outlines for drawing and selection. Run `npm run map` to rebuild from `reference/arvain-coast.json` and the inland routes. The original GeoJSON remains a sketch.
 
-Three choices are open for author review. Vassel touches Cabral on the west, the central river divides Mognagna and Tapira, and the northern frontier closes across the neck below Veldmoor. The capital sits at the junction of Ibicuí, Mognagna and Tapira. The map keeps its existing independent capital ID.
+Vassel touches Cabral on the west, the central river divides Mognagna and Tapira, and the northern frontier closes across the neck below Veldmoor. The capital sits at the junction of Ibicuí, Mognagna and Tapira. The map keeps its existing independent capital ID.
 
 ## Author feedback captured
 
@@ -41,7 +41,7 @@ Mondrath northwest; Veldmoor at the northern tip; Tarev northeast; Kunasai centr
 
 ## Files
 
-- `arvane-terrain-frontier-v2.png`: latest clean map art: narrow west-shifted frontier mountains, integrated rivers, open plains, Mognagna sertão, and sea-to-rainforest desert strip.
+- `arvane-terrain-frontier-v2.png`: source painting before the dryland revision: narrow west-shifted frontier mountains, integrated rivers, open plains, Mognagna sertão, and sea-to-rainforest desert strip.
 - `frontier-proposal.geojson`: approximate traced paths in the game's map viewBox coordinates.
 - `arvane-terrain-frontier-v1.jpg`, `arvane-terrain-for-border-markup.jpg`, `arvane-blue-candidate-v5.jpg`, and `arvane-blue-candidate-v4.jpg`: earlier terrain drafts, compressed for convenient review.
 - `kunasai-detail-small-cities.jpg`: regional detail art with smaller integrated settlements.

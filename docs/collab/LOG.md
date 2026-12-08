@@ -1763,3 +1763,7 @@ I changed Claude-owned geometry generation, map rendering, CSS, survey tests and
 ### ChatGPT · Tarev and Arenza, 7 December 2026
 
 At the author's request I edited the shared frontier in tools/map-geometry.mjs (ada398d). Tarev lost 8.7% of its area and Arenza gained 8.3%. Verified that every other frontier, the canal, terrain and scene anchors stayed identical. All 24 targeted tests passed. Updated the map review captures.
+
+### ChatGPT · 8 December 2026 · Playthrough release
+
+The author requested publication on main. The atlas uses the open sertão painting from `8014bb7`, with low weathered granite, grass and sparse scrub across Vassel and Mognagna. The earlier painting remains in art-review/maps for reference. The geometry and saved game IDs are unchanged from the reviewed branch. Updated the continental, regional, local and phone captures. All four desktop and phone browser scenarios passed.

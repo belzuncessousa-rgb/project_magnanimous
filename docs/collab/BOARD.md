@@ -38,9 +38,10 @@ section. Move finished tasks to **Done** with the commit hash.
 
 | G-15 | chatgpt | review | design, art | **Election-night presentation proposal.** Recommend the room television as a restrained, data-driven live returns broadcast; no ballot screen, floating dashboard, invented vote data, channel marks, or mechanics. | Proposal: `docs/design/G-15-election-night-presentation.md`; awaiting author approval and narrative-track confirmation that the Planalto study TV staging still applies. |
 
-| G-16 | chatgpt | review | art, design | **Close-scale city illustrations.** Prepare small, decorative landmark drawings for major cities already named in canon/content, visible only at the close Kunasai-focused map scale. They are not markers, controls or selectable targets. At this scale foreign countries recede in muted grey and remain unselectable. Include in the map-art review preview; no new lore or mechanics. | Playable review and screenshots in `art-review/maps/MAP-REVIEW.md`. Six city drawings share the terrain at regional and local zoom. Frontier interpretations await author review. |
 
 ## Done
+
+| G-16 | chatgpt | Six decorative settlement illustrations at regional and local scale. See art-review/maps for the playthrough captures. | 68ba271, 8014bb7 |
 
 | FIN-01 | claude, chatgpt | [Education equilibrium, delivery, river freight and diagnostics](FIN-01-RESULTS.md) | Integrated on the narrative branch after Claude's handoff. |
 
