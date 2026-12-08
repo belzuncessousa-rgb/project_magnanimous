@@ -23,6 +23,8 @@ export interface Geometry {
   viewBox: { x: number; y: number; w: number; h: number };
   regions: GeoShape[];
   mainland: Pt[];
+  terrain: Pt[];
+  canal: Pt[];
   kunasai: Pt[];
   borders?: BorderLine[];
   points: Record<string, { name: string; at: Pt; region?: string | null; kind?: string }>;
@@ -30,7 +32,7 @@ export interface Geometry {
 
 /** Countries that are not drawn on the map get an edge chip (DECISIONS: Federation south, Zharan east). */
 export const OFFMAP: Record<string, { at: Pt; name: string; note: string }> = {
-  federation: { at: [740, 1082], name: 'Arennian Federation', note: 'South, beyond the canal' },
+  federation: { at: [740, 1105], name: 'Arennian Federation', note: 'South, beyond the canal' },
   zharan: { at: [900, 540], name: 'Zharan', note: 'Across the eastern ocean' },
 };
 
@@ -38,11 +40,6 @@ export type MapScale = 'continent' | 'kunasai';
 
 const linePath = (pts: Pt[]) => 'M' + pts.map(([x, y]) => `${x},${y}`).join('L');
 const KUNASAI_ZOOM = 1.62;
-/** strategy-table-background.png: size and the inner edge of its painted glass display, in image pixels. */
-const DESK_ART = { file: 'strategy-table-background.png', w: 1672, h: 941, rail: 86, railX: 165, brail: { y0: 842, y1: 941, xEnd: 1520 }, glass: { x0: 48, y0: 137, x1: 1123, y1: 791, r: 26 } } as const;
-/** Ultrawide desk (G-10, ChatGPT): used from 2.1:1 up, stretched to fill (≤ ~4 %) so no rail or glass is cropped. */
-const DESK_ART_WIDE = { file: 'strategy-table-background-ultrawide.png', w: 1881, h: 836, rail: 76, railX: 150, brail: { y0: 752, y1: 835, xEnd: 1745 }, glass: { x0: 39, y0: 105, x1: 1004, y1: 705, r: 24 } } as const;
-const WIDE_FROM = 2.1;
 /** public/map/sea-tile.png (1024×1024 px, painted by ChatGPT) in map units at the atlas painting's scale (1065 px ↔ 800 units). */
 const SEA_TILE = { w: 769, h: 769 } as const;
 // Deep blue v2 water, continuous beyond the digitised shoreline.
@@ -213,80 +210,42 @@ export class MapView {
     // Reserve space in the projected image for the mobile toolbar and overseas links.
     const compact = window.innerWidth <= 750;
     const fitW = art.w + 44;
-    const fitH = compact ? 1040 * glassHeight / Math.max(180, glassHeight - 126) : 1100;
+    const fitH = compact ? 1090 * glassHeight / Math.max(180, glassHeight - 126) : 1142;
     const width = aspect >= fitW / fitH ? fitH * aspect : fitW;
     const height = width / aspect;
     return {
       x: art.x + art.w / 2 - width / 2,
-      y: art.y + 520 - height / 2 + (compact ? 20 * height / glassHeight : 0),
+      y: art.y + 548 - height / 2 + (compact ? 20 * height / glassHeight : 0),
       w: width,
       h: height,
     };
   }
 
-  /**
-   * Place the map viewport exactly over the glass painted in the desk artwork. The desk image is drawn with
-   * background-size: cover, so the glass moves with the window's aspect ratio; mirror that maths here.
-   */
+  /** Measure the routed opening and the tablet bay on the same continuous walnut surface. */
   private layoutGlass() {
     const cw = this.el.clientWidth || window.innerWidth;
     const ch = this.el.clientHeight || window.innerHeight;
-    const art = cw / ch >= WIDE_FROM ? DESK_ART_WIDE : DESK_ART;
-    if (this.el.dataset.desk !== art.file) {
-      this.el.dataset.desk = art.file;
-      const href = new URL(`${import.meta.env.BASE_URL}map/${art.file}`, document.baseURI).href;
-      this.el.style.setProperty('--strategy-table-background', `url("${href}")`);
-    }
-    let sx: number, sy: number, ox: number, oy: number;
-    if (art === DESK_ART_WIDE) {
-      // stretch to fill: keeps both rails and the whole glass frame
-      sx = cw / art.w; sy = ch / art.h; ox = 0; oy = 0;
-    } else {
-      const scale = Math.max(cw / art.w, ch / art.h);
-      sx = sy = scale;
-      // Narrower than the art (16:10, 4:3, portrait): keep the painted left frame and crop only bare wood on the right.
-      ox = cw < art.w * scale ? 0 : (cw - art.w * scale) / 2;
-      oy = (ch - art.h * scale) / 2;
-    }
-    const g = art.glass;
-    // A compact ledger needs 138 px above the glass. Keep the frame and the bottom rail aligned.
-    if (cw <= 600 && ch > cw && oy + g.y0 * sy < 138) {
-      sy = (ch - 138) / (art.h - g.y0);
-      oy = ch - art.h * sy;
-    }
-    const margin = 6;
-    const left = Math.max(margin, ox + g.x0 * sx);
-    const top = Math.max(margin, oy + g.y0 * sy);
-    const right = Math.min(cw - margin, ox + g.x1 * sx);
-    const bottom = Math.min(ch - margin, oy + g.y1 * sy);
+    const compact = cw <= 750;
+    const margin = compact ? 14 : Math.max(24, Math.round(cw * .026));
+    const top = compact ? 148 : Math.max(125, Math.round(ch * .135));
+    const bottom = ch - (compact ? 73 : Math.max(68, Math.round(ch * .105)));
+    const bay = cw <= 900 ? margin : Math.max(236, Math.min(cw * .28, 450));
+    const width = cw - margin - bay;
     const st = this.el.style;
-    st.backgroundSize = `${art.w * sx}px ${art.h * sy}px`;
-    st.backgroundPosition = `${ox}px ${oy}px`;
-    st.setProperty('--glass-l', `${left}px`);
-    st.setProperty('--glass-t', `${top}px`);
-    st.setProperty('--glass-w', `${Math.max(0, right - left)}px`);
-    st.setProperty('--glass-h', `${Math.max(0, bottom - top)}px`);
-    st.setProperty('--glass-r', `${Math.max(6, g.r * Math.min(sx, sy))}px`);
-    // The bare wood to the right of the glass frame: the resting tablet is centred in it and sized to fit.
-    const woodLeft = Math.min(cw, ox + (g.x1 + 30) * sx);
-    const woodW = Math.max(0, cw - woodLeft);
-    st.setProperty('--wood-cx', `${woodLeft + woodW / 2}px`);
-    st.setProperty('--tablet-w', `${Math.round(Math.min(310, Math.max(150, woodW * 0.78)))}px`);
-    this.el.classList.toggle('desk-narrow', woodW < 190);
-    // Top leather rail (art y 0–86 px, straight from x ≈ 150): Menu and Actions are tooled into it (C-15).
-    const railTop = Math.max(0, oy);
-    const railBottom = oy + art.rail * sy;
+    st.setProperty('--glass-l', margin + 'px');
+    st.setProperty('--glass-t', top + 'px');
+    st.setProperty('--glass-w', width + 'px');
+    st.setProperty('--glass-h', Math.max(1, bottom - top) + 'px');
+    st.setProperty('--glass-r', compact ? '13px' : '21px');
+    st.setProperty('--wood-cx', (cw - bay / 2 + 4) + 'px');
+    st.setProperty('--tablet-w', Math.round(Math.min(310, bay * .75)) + 'px');
+    this.el.classList.toggle('desk-narrow', cw <= 900);
     const rootStyle = document.documentElement.style;
-    rootStyle.setProperty('--rail-x', `${Math.max(12, ox + art.railX * sx)}px`);
-    rootStyle.setProperty('--rail-cy', `${railBottom - railTop >= 30 ? (railTop + railBottom) / 2 : 26}px`);
-    // Bottom leather rail (author 2026-11-28): End Turn is tooled into its right end like Menu and Actions on the top rail.
-    const bTop = oy + art.brail.y0 * sy;
-    const bBottom = Math.min(ch, oy + art.brail.y1 * sy);
-    const bEnd = Math.min(cw - 16, ox + art.brail.xEnd * sx);
-    const onRail = bBottom - bTop >= 30;
-    document.documentElement.toggleAttribute('data-brail', onRail);
-    rootStyle.setProperty('--brail-cy', `${(bTop + bBottom) / 2}px`);
-    rootStyle.setProperty('--brail-right', `${Math.max(16, cw - bEnd)}px`);
+    rootStyle.setProperty('--rail-x', compact ? '14px' : (margin + 9) + 'px');
+    rootStyle.setProperty('--rail-cy', compact ? '24px' : (top * .48) + 'px');
+    document.documentElement.toggleAttribute('data-brail', true);
+    rootStyle.setProperty('--brail-cy', ((bottom + ch) / 2) + 'px');
+    rootStyle.setProperty('--brail-right', margin + 'px');
     requestAnimationFrame(() => this.fitTabletPreview());
   }
 
@@ -311,10 +270,13 @@ export class MapView {
   private build() {
     const { x, y, w, hgt } = { ...this.base, hgt: this.base.h };
     const shapes = this.geo.regions;
+    const coastLine = this.geo.terrain;
     const defs = s(
       'defs',
       {},
-      s('clipPath', { id: 'survey-land' }, s('path', { d: pathOf(this.geo.mainland) })),
+      s('clipPath', { id: 'survey-land' }, s('path', { d: pathOf(coastLine) })),
+      s('pattern', { id: 'canopy', patternUnits: 'userSpaceOnUse', width: 186, height: 88 },
+        s('image', { href: this.atlasArtHref, x: -259, y: -734, width: 800, height: 1120, preserveAspectRatio: 'none' })),
       // Mirrored 2x2 tiling: every tile edge meets its own mirror image, so no seam can show.
       s('pattern', { id: 'sea-tile', patternUnits: 'userSpaceOnUse', x: this.geo.viewBox.x, y: this.geo.viewBox.y, width: SEA_TILE.w * 2, height: SEA_TILE.h * 2 },
         ...([[1, 1, 0, 0], [-1, 1, 2, 0], [1, -1, 0, 2], [-1, -1, 2, 2]] as const).map(([sx, sy, tx, ty]) =>
@@ -340,6 +302,8 @@ export class MapView {
       width: this.geo.viewBox.w, height: this.geo.viewBox.h,
       preserveAspectRatio: 'none', 'aria-hidden': 'true', 'clip-path': 'url(#survey-land)',
     });
+    const southernForest = s('rect', { x: -150, y: 1259, width: 930, height: 1041,
+      fill: 'url(#canopy)', 'clip-path': 'url(#survey-land)', 'aria-hidden': 'true' });
     const borders = this.geo.borders ?? [];
     const lines = (type: BorderLine['type'], cls: string, stroke: string) =>
       s('g', { class: cls, 'aria-hidden': 'true' }, ...borders.filter(b => b.type === type)
@@ -347,9 +311,12 @@ export class MapView {
     const terrainBorders = lines('internal', 'terrain-borders', 'border-internal');
     const politicalBorderUnderlay = lines('international', 'political-border-underlay', 'border-halo');
     const politicalBorders = lines('international', 'political-borders', 'international-border');
-    const coast = s('path', { class: 'atlas-coast', d: pathOf(this.geo.mainland) });
+    const coast = s('path', { class: 'atlas-coast', d: pathOf(coastLine) });
+    const canal = s('g', { class: 'canal', 'aria-hidden': 'true' },
+      s('path', { d: linePath(this.geo.canal), stroke: '#063049', 'stroke-width': 7 }),
+      s('path', { d: linePath(this.geo.canal), stroke: '#83dae6', 'stroke-width': 3 }));
     const foreign = s('path', { class: 'foreign-shade', 'fill-rule': 'evenodd',
-      d: pathOf(this.geo.mainland) + pathOf(this.geo.kunasai) });
+      d: pathOf(coastLine) + pathOf(this.geo.kunasai) });
     const towns = s('g', { class: 'towns', 'aria-hidden': 'true' });
     for (const g of shapes) {
       const p = s('path', {
@@ -407,7 +374,7 @@ export class MapView {
         // C-25: printed-on-the-atlas names — size follows territory, elongated countries get a gentle tilt.
         const { area, angle } = shapeStats(g.polygon);
         const size = Math.max(21, Math.min(30, 13 + Math.sqrt(area) / 12));
-        const tilt = Math.max(-18, Math.min(18, angle));
+        const tilt = g.id === 'orvane' ? -72 : Math.max(-18, Math.min(18, angle));
         labels.append(s('text', {
           class: 'label label-country', x: g.center[0], y: g.center[1] + 4, style: `font-size: max(${size.toFixed(1)}px, calc(var(--country-min, 10px) * var(--map-unit)))`,
           transform: Math.abs(tilt) > 6 ? `rotate(${tilt.toFixed(1)} ${g.center[0]} ${g.center[1]})` : '',
@@ -416,7 +383,7 @@ export class MapView {
       else labels.append(s('text', { class: 'label label-region', x: g.center[0], y: g.center[1] + 5 }, g.name.toUpperCase()));
     }
     labels.append(s('text', { class: 'label label-national', x: 329, y: 710 }, 'KUNASAI'));
-    labels.append(s('text', { class: 'label label-canal', x: 302, y: 1177 }, 'CONTINENTAL CANAL'));
+    labels.append(s('text', { class: 'label label-canal', x: 259, y: 1183 }, 'CONTINENTAL CANAL'));
     for (const [id, p] of Object.entries(this.geo.points)) {
       if (p.kind === 'capital' || p.kind === 'city' || id === 'vila-tamarin') towns.append(settlement(id, p.at));
       if (id === 'capital') {
@@ -431,7 +398,7 @@ export class MapView {
       }
     }
     const planningGrid = s('rect', { class: 'planning-grid', x: -3000, y: -3000, width: 7000, height: 7000, fill: 'url(#planning-grid)', 'aria-hidden': 'true' });
-    this.svg.append(defs, sea, atlasArt, foreign, planningGrid, coast, terrainBorders, politicalBorderUnderlay, politicalBorders, towns, this.hotLayer, offmap, labels);
+    this.svg.append(defs, sea, southernForest, atlasArt, foreign, planningGrid, coast, canal, terrainBorders, politicalBorderUnderlay, politicalBorders, towns, this.hotLayer, offmap, labels);
     this.svg.addEventListener('click', (ev) => {
       if (this.dragged) return;
       const t = ev.target as Element;
@@ -829,11 +796,16 @@ export class MapView {
     // On portrait screens the eastern plate otherwise lies beyond the SVG viewport.
     const compact = window.innerWidth <= 750;
     const unit = b.w / Math.max(1, this.svg.clientWidth);
+    // Move the caption across the canal when the toolbar occupies the western sea.
+    const caption = this.svg.querySelector<SVGTextElement>('.label-canal')!;
+    const east = !compact && this.svg.clientWidth < 885;
+    caption.setAttribute('x', east ? '393' : '259');
+    caption.style.textAnchor = east ? 'start' : 'end';
     for (const plate of this.svg.querySelectorAll<SVGGElement>('.offmap-token')) {
       const id = plate.dataset.id!;
       const [ax, ay] = OFFMAP[id]!.at;
       const x = Math.min(compact ? Infinity : ax, b.x + b.w - (compact ? 69 : 100) * unit);
-      const y = compact ? (id === 'zharan' ? b.y + 21 * unit : b.y + b.h - 79 * unit) : ay;
+      const y = compact ? (id === 'zharan' ? b.y + 21 * unit : b.y + b.h - 79 * unit) : east && id === 'federation' ? 1050 : ay;
       plate.setAttribute('transform', 'translate(' + x + ',' + y + ')');
     }
     this.placePieces();

@@ -48,3 +48,17 @@ test('labels, towns and the strait are on the correct side of their boundaries',
     if (p.region) expect(inside(p.at, map.regions.find(r => r.id === p.region)!.polygon), p.name).toBe(true);
   }
 });
+
+test('Ibira covers about two fifths of Kunasai and Orvane closes the eastern belt', () => {
+  const ibira = domestic.find(r => r.id === 'ibira')!;
+  expect(area(ibira.polygon) / area(map.kunasai)).toBeCloseTo(.40, 2);
+  const neighbours = (id: string) => new Set(edges.filter(e => e.between.includes(id)).flatMap(e => e.between));
+  for (const id of ['tarev', 'tapira', 'arenza', 'selvara']) expect(neighbours('orvane').has(id)).toBe(true);
+  for (const r of domestic) expect(neighbours('arenza').has(r.id)).toBe(false);
+});
+
+test('Torreval reaches both canal mouths and the painted land continues beyond them', () => {
+  const south = map.regions.find(r => r.id === 'torreval')!;
+  for (const p of map.canal) expect(south.polygon).toContainEqual(p);
+  expect(Math.max(...map.terrain.map(p => p[1]))).toBeGreaterThan(Math.max(...map.canal.map(p => p[1])));
+});

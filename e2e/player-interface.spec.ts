@@ -26,6 +26,8 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   }
   await expect(page.locator('.label-canal')).toBeInViewport({ ratio: .95 });
   await expect(page.locator('.terrain-borders')).toBeHidden();
+  await expect(page.locator('.canal')).toBeInViewport({ ratio: .98 });
+  await expect(page.locator('.hot-country[data-id=torreval]')).toBeInViewport({ ratio: .98 });
   await capture('continent');
   const mail = button('Show map messages');
   await mail.click();
