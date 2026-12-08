@@ -267,3 +267,7 @@ she was told.
 - The author wants competence to show through combinations, sequencing and the ability to sustain a plan. Evaluate political, diplomatic and public policy outcomes alongside economic and regional results, across all investments.
 - Exceptional growth, even roughly doubling output during one term, is acceptable for a government focused on it. Consider costs in other spheres and what that government gave up. The examples of land use, schools and local stability illustrate interactions to investigate.
 - Trace existing formulas and actual play before adding consequences. Determine separately whether the simulation works, whether the effect matters and whether the story makes it intelligible.
+
+## 2026-12-07 - Final gameplay pass
+
+Use the existing regional education percentage, with immediate gains where justified and continuing effects on the equilibrium for sustained policies. Structural decisions can change the formulas themselves. The author wants links of this kind across government, including both revenue and output growth after tax changes. Finish the playable campaign before handing it to art and UI.

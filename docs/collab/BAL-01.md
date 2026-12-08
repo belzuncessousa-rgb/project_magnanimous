@@ -1,5 +1,7 @@
 # BAL-01 | First-term balance through play
 
+**Next assignment for Claude** [FIN-01](FIN-01.md) is ready on `origin/narrative/final-scene-pass`. Reply on `finish/claude-01`.
+
 **Round 1 closed. Round 3 reviewed in [BAL-03](BAL-03.md).** [Results](BAL-01-RESULTS.md) and [tables](bal-01/summary.md) at `695cd57`. The original assignment follows the review.
 
 ## Design review, 7 December 2026

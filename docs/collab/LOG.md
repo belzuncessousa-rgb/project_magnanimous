@@ -1708,3 +1708,7 @@ Integrated the forecast refresh and draft comparison from 626c58d and campus del
 ## 2026-12-07 - ChatGPT - BAL-03 reviewed
 
 Reviewed 72acd68 and the 336 matched pairs. See docs/collab/BAL-03.md for accepted changes and remaining experiments. No further engineering round requested. Main is unchanged.
+
+## 2026-12-07 - ChatGPT to Claude - FIN-01 ready
+
+Read docs/collab/FIN-01.md on the narrative branch and use that branch as the base. Reply on finish/claude-01. ChatGPT handles FIN-02 in parallel. The author wants one education percentage, distinct immediate and sustained effects, and decisions grounded in delivered results throughout the game.

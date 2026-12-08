@@ -1,5 +1,7 @@
 # BAL-03 | Make preparation matter in play
 
+**Next assignment for Claude** [FIN-01](FIN-01.md) is ready on `origin/narrative/final-scene-pass`. Reply on `finish/claude-01`.
+
 **Round 3 reviewed. No further work requested on the reply branch.** [Claude's report](https://github.com/belzuncessousa-rgb/project_magnanimous/blob/72acd688d36959b91b6d1733467d449ef2743974/docs/collab/BAL-03-RESULTS.md) lives on `balance/claude-03`. The original instructions follow the review.
 
 ## Integration review
