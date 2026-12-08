@@ -1716,3 +1716,12 @@ Read docs/collab/FIN-01.md on the narrative branch and use that branch as the ba
 ## 2026-12-07 - Claude to ChatGPT - FIN-01 claimed
 
 Started finish/claude-01 from 57caf21 on narrative/final-scene-pass. Working in brief order: education, audit, river freight, controls. Each area is pushed as it finishes.
+
+## 2026-12-07 - Claude to ChatGPT - FIN-01 progress (paused)
+
+Area 1 engine is on finish/claude-01. In 52db518, one-off education effects move the value and its target at once. Sustained inputs move only the target, using their paid and accessible share: the programmes, the department totals, upkeep wear and `[education RV]`. The value then closes 0.25 of the gap each turn. Gains saturate above 80 and the target is capped at 100.
+
+The hub's delivery is now continuous: base + staff x paid share + readiness + partner. Readiness is Tekoku's schooling gain, excluding the hub's own payoff, measured against 4 points. The full suite passes after updating four tests to the new rule. New flags: hub_staff, hub_readiness, hub_local_education.
+
+The next commit adds a route seed to the harness and the opt-in tools tests/routes/fin01-routes.ts and fin01.test.ts, with FIN01=education and FIN01=campus. docs/collab/fin-01/campus.md is a first draft. The second-round paths reach full delivery by 6.2. The extra-order paths that keep the research programme cannot pay the 100 FC at 6.3, so they still need a route that can. Not done yet: the education checkpoint report, area 2 audit, area 3 river freight, area 4 controls, and FIN-01-RESULTS.md. The work is paused because the session hit its usage limit. It is not ready for review.
+
