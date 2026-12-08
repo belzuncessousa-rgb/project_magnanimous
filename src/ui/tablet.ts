@@ -1,5 +1,6 @@
 import type { Actor } from '../core/types';
 import type { Popup } from '../content/schema';
+import { accounts, photos, photoPath, type Account, type Post } from '../game/social';
 import type { Edition } from '../game/game';
 import { clear, h, initials, inlineMd } from './dom';
 import { avatarPortraitStems, loadPortrait } from './portraits';
@@ -10,6 +11,8 @@ export type TabletApp = 'home' | 'news' | 'social' | 'codex' | 'reports';
 export interface TabletPage {
   app: TabletApp;
   newsIndex?: number;
+  storyId?: string;
+  socialSlot?: string;
   reportId?: string;
   personId?: string;
   query?: string;
@@ -23,6 +26,7 @@ export interface TabletReport {
 
 export interface TabletOptions {
   edition: Edition;
+  social?: { slot: string; dateLabel: string; posts: Post[] }[];
   people: Actor[];
   reports: TabletReport[];
   onOpenReport(id: string): Popup | undefined;
@@ -86,7 +90,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         onclick: () => openApp(app.id),
       }, h('span', { class: `np-app-icon np-icon-${app.id}`, 'aria-hidden': 'true' }, h('img', { src: `tablet/apps/${app.id}.svg`, alt: '', draggable: 'false' })),
       h('span', { class: 'np-app-name' }, app.name));
-      const count = app.id === 'reports' ? unreadReports() : app.id === 'news' ? newsCount : 0;
+      const count = app.id === 'reports' ? unreadReports() : app.id === 'news' ? newsCount : app.id === 'social' ? options.social?.[0]?.posts.length ?? 0 : 0;
       if (count > 0) button.append(h('span', { class: 'np-app-count', 'data-count': app.id }, String(count)));
       appNav.append(button);
       navButtons.set(app.id, button);
@@ -142,12 +146,15 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
     };
 
     // ---------------------------------------------------------------- News: a newspaper reader
-    const renderNews = (index: number) => {
+    const renderNews = (index: number, story?: string) => {
       clear(screen);
       where.newsIndex = index;
+      where.storyId = story;
       const paper = options.edition.papers[index];
       const page = h('section', { class: 'np-page np-app-news' });
-      page.append(renderAppBar('news'));
+      const bar = renderAppBar('news');
+      if (options.social?.length) bar.append(h('button', { class: 'np-social-link', onclick: () => openApp('social') }, 'Social ↗'));
+      page.append(bar);
       if (!options.edition.papers.length) {
         page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '▤'), h('h2', {}, 'No edition on file'),
           h('p', {}, 'Today’s newspaper is prepared when the sitting closes. Previously published articles will appear here.')));
@@ -158,7 +165,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         }, h('span', { class: 'np-outlet-name' }, item.paper.name), h('small', {}, `${item.items.length} ${item.items.length === 1 ? 'story' : 'stories'}`))));
         page.append(tabs);
         if (paper) {
-          const [lead, ...rest] = paper.items;
+          const [lead, ...rest] = story ? [...paper.items.filter(i => i.id === story), ...paper.items.filter(i => i.id !== story)] : paper.items;
           page.append(h('article', { class: `np-sheet paper paper-${paper.paper.id}` },
             h('header', { class: 'np-masthead' }, h('div', { class: 'np-name' }, paper.paper.name),
               h('div', { class: 'np-dateline' }, paper.paper.tagline ? h('span', {}, paper.paper.tagline) : '', h('span', {}, options.edition.dateLabel))),
@@ -180,28 +187,75 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
       mark.append(image);
       return mark;
     };
-    const renderSocial = () => {
+    const socialAvatar = (author: Account) => {
+      const [name, , portrait] = accounts[author];
+      const avatar = h('span', { class: 'np-source-mark', 'aria-hidden': 'true' }, initials(name));
+      const img = h('img', { alt: '', draggable: 'false' });
+      const ready = () => avatar.replaceChildren(img);
+      if (portrait) loadPortrait(img, avatarPortraitStems(portrait), ready);
+      else {
+        img.className = 'np-local-face';
+        img.addEventListener('load', ready, { once: true });
+        img.src = 'tablet/social/' + author + '.webp';
+      }
+      return avatar;
+    };
+    const personalPost = ({ author, body, photo, reply }: Post) => {
+      const [name, handle] = accounts[author];
+      return h('article', { class: 'np-personal by-' + author }, socialAvatar(author),
+        h('div', { class: 'np-post-content' },
+          h('div', { class: 'np-post-source' }, h('span', { class: 'np-account-name' }, name),
+            h('span', { class: 'np-handle' }, '@' + handle)),
+          h('p', { class: 'np-caption' }, body),
+          photo && h('img', { class: 'np-photo', src: photoPath(photo), alt: photos[photo], loading: 'lazy' }),
+          reply && h('div', { class: 'np-reply' }, socialAvatar(reply[0]),
+            h('span', {}, h('strong', {}, '@' + accounts[reply[0]][1] + ' '), reply[1]))));
+    };
+    const renderSocial = (slot?: string) => {
       clear(screen);
-      const posts = options.edition.papers.flatMap(({ paper, items }, paperIndex) => items.map((item) => ({ paper, item, paperIndex })));
+      const issues = options.social ?? [];
+      const issue = issues.find(entry => entry.slot === slot) ?? issues[0];
+      where.socialSlot = issue?.slot;
+      const showPress = !issue || (issue === issues[0] && issue.dateLabel === options.edition.dateLabel);
+      const posts = (showPress ? options.edition.papers : []).flatMap(({ paper, items }, paperIndex) => items.map((item) => ({ paper, item, paperIndex })));
       const page = h('section', { class: 'np-page np-social' });
-      page.append(renderAppBar('social'));
-      if (!posts.length) page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '◉'), h('h2', {}, 'The feed is quiet'),
+      const bar = renderAppBar('social');
+      if (issue && issues.length > 1) {
+        bar.querySelector('.np-appbar-date')?.remove();
+        const dates = h('select', { class: 'np-social-date', 'aria-label': 'Browse personal posts by date' },
+          ...issues.map((entry, i) => h('option', { value: entry.slot }, (i === 0 ? 'Latest · ' : '') + entry.dateLabel)));
+        dates.value = issue.slot;
+        dates.onchange = () => {
+          where = { app: 'social' };
+          renderSocial(dates.value);
+          screen.scrollTop = 0;
+          screen.querySelector<HTMLSelectElement>('.np-social-date')?.focus();
+          notify();
+        };
+        bar.append(dates);
+      }
+      page.append(bar);
+      const personal = (issue?.posts ?? []).map(personalPost);
+      if (!posts.length && !personal.length) page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '◉'), h('h2', {}, 'The feed is quiet'),
         h('p', {}, 'Press posts appear here alongside the newspaper edition.')));
-      else page.append(h('div', { class: 'np-posts' }, ...posts.map(({ paper, item, paperIndex }) => {
-        const plainText = item.text.replace(/\s+/g, ' ').trim();
-        // C-42: a post is short — headline as the post text, a two-line excerpt, the paper link at its end.
-        const excerpt = plainText.length > 150 ? `${plainText.slice(0, 147).replace(/\s+\S*$/, '')}…` : plainText;
+      const press = posts.map(({ paper, item, paperIndex }) => {
         return h('article', { class: `np-post src-${paper.id}` },
           sourceMark(paper),
           h('div', { class: 'np-post-content' },
             h('div', { class: 'np-post-source' }, h('span', { class: 'np-account-name' }, paper.name),
               h('span', { class: 'np-source-dot', 'aria-hidden': 'true' }, '·'), h('span', { class: 'np-source-label' }, options.edition.dateLabel)),
-            h('h2', { html: inlineMd(item.headline) }),
-            h('p', { class: excerpt ? '' : 'np-post-link-only' }, excerpt ? h('span', { html: `${inlineMd(excerpt)} ` }) : '',
-              h('button', { class: 'np-post-open', onclick: () => { openApp('news'); renderNews(paperIndex); notify(); } }, 'Read in the paper')),
+            h('h2', { html: inlineMd(item.post ?? item.headline) }),
+            h('p', { class: 'np-post-link-only' },
+              h('button', { class: 'np-post-open', onclick: () => { openApp('news'); renderNews(paperIndex, item.id); screen.scrollTop = 0; notify(); } }, 'Read in the paper')),
           ),
         );
-      })));
+      });
+      const feed = h('div', { class: 'np-posts' });
+      for (let i = 0; i < Math.max(personal.length, press.length); i++) {
+        if (personal[i]) feed.append(personal[i]!);
+        if (press[i]) feed.append(press[i]!);
+      }
+      if (feed.childElementCount) page.append(feed);
       screen.append(page);
     };
 
@@ -312,7 +366,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
     overlay.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') { event.preventDefault(); closeTablet(); return; }
       if (event.key !== 'Tab') return;
-      const items = [...overlay.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled)')];
+      const items = [...overlay.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled)')];
       const first = items[0];
       const last = items.at(-1);
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
@@ -321,7 +375,8 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
     if (!options.previewOnly) root.append(overlay);
     const start = options.initialPage ?? { app: options.initialApp ?? 'home' };
     openApp(start.app);
-    if (start.app === 'news' && start.newsIndex) renderNews(start.newsIndex);
+    if (start.app === 'news' && (start.newsIndex || start.storyId)) renderNews(start.newsIndex ?? 0, start.storyId);
+    if (start.app === 'social' && start.socialSlot) renderSocial(start.socialSlot);
     if (start.app === 'reports' && start.reportId && reports.some((r) => r.popup.id === start.reportId)) openReport(start.reportId);
     if (start.app === 'codex' && (start.query || start.personId)) {
       where.query = start.query;

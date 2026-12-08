@@ -15,6 +15,7 @@ import { showDossier } from './dossier';
 import { showTermBudget } from './term-budget';
 import { countElection, termTurnsLeft } from '../game/term';
 import { showProjectFiles } from './project-files';
+import { socialIssues } from '../game/social';
 import { showTablet, type TabletApp, type TabletOptions, type TabletPage } from './tablet';
 import { tokenFor } from './tokens';
 import { VNView } from './vn';
@@ -41,7 +42,6 @@ export class App {
   private termDocuments = h('div', { role: 'group', 'aria-label': 'Executive documents' });
   private titleScreen: HTMLElement | null = null;
   private targeting: FreeAction | null = null;
-  private latestEdition: Edition | null = null;
   private lastTabletPage: TabletPage = { app: 'home' };
   private busy = false;
   /** the scene on screen, for tools that drive the app (tools/app-walk) */
@@ -167,6 +167,7 @@ export class App {
       const w = validateContent(this.content, this.game.state, locs);
       if (w.length) console.warn('[content] cross-reference warnings:', w);
     }
+    this.lastTabletPage = { app: 'home' };
     this.closeTitle();
     saveGame(this.game.state);
     this.refresh();
@@ -181,6 +182,7 @@ export class App {
       this.flash('That save is from an older version and cannot be loaded.');
       return;
     }
+    this.lastTabletPage = { app: 'home' };
     this.closeTitle();
     this.refresh();
     if (this.game.state.ended) void this.showEnd();
@@ -321,13 +323,13 @@ export class App {
     this.hideInfo();
     this.hideCard();
     this.sidebar.classList.remove('open');
-    void showTablet(this.root, this.tabletOptions(this.latestEdition ?? this.publishedEdition(), this.lastTabletPage));
+    void showTablet(this.root, this.tabletOptions(this.publishedEdition(), this.lastTabletPage));
   }
 
   /** Rebuild the resting tablet's face from the real device at its current app/page (no overlay shown). */
   private refreshTabletFace() {
     if (!this.game) return;
-    void showTablet(this.root, { ...this.tabletOptions(this.latestEdition ?? this.publishedEdition(), this.lastTabletPage), previewOnly: true });
+    void showTablet(this.root, { ...this.tabletOptions(this.publishedEdition(), this.lastTabletPage), previewOnly: true });
   }
 
   private tabletOptions(edition: Edition, initial: TabletApp | TabletPage = 'home', footer?: string, closeLabel?: string): TabletOptions {
@@ -341,6 +343,7 @@ export class App {
     const seenReports = new Set([...g.state.shownPopups, ...g.state.activePopups]);
     return {
       edition,
+      social: g.fullTerm ? socialIssues(g.state) : undefined,
       people,
       reports: this.content.popups
         .filter((popup) => popup.kind === 'report' && seenReports.has(popup.id))
@@ -369,13 +372,25 @@ export class App {
 
   private publishedEdition(): Edition {
     const g = this.game!;
-    const printed = this.content.news.filter((item) => g.state.printedNews.includes(item.id));
+    // Older saves only recorded a cumulative history. Recover the most recent dated group.
+    const byId = new Map(this.content.news.map(item => [item.id, item]));
+    const history = (g.state.lastIssue?.ids ?? g.state.printedNews).flatMap(id => byId.get(id) ?? []);
+    if (!g.state.lastIssue && history.length) {
+      const last = history.slice().reverse().find(item => item.chapter !== undefined && item.turn !== undefined);
+      if (last) {
+        const turn = this.content.chapters.find(c => c.id === last.chapter)?.turns.find(t => t.turn === last.turn);
+        const start = history.findIndex(item => item.chapter === last.chapter && item.turn === last.turn);
+        g.state.lastIssue = { slot: String(last.chapter) + '.' + last.turn, dateLabel: turn?.date ?? g.state.dateLabel,
+          ids: history.slice(start).map(item => item.id) };
+      }
+    }
+    const printed = history.filter(item => !g.state.lastIssue || g.state.lastIssue.ids.includes(item.id));
     const papers = this.content.papers
       .map((paper) => ({ paper, items: printed.filter((item) => item.paper === paper.id).sort((a, b) => a.priority - b.priority) }))
       .filter((entry) => entry.items.length > 0);
     const unknown = printed.filter((item) => !this.content.papers.some((paper) => paper.id === item.paper));
     if (unknown.length) papers.push({ paper: { id: 'wire', name: 'Wire Services', slant: '', tagline: '' }, items: unknown });
-    return { dateLabel: g.state.dateLabel, papers };
+    return { dateLabel: g.state.lastIssue?.dateLabel ?? g.state.dateLabel, papers };
   }
 
   // ---------------------------------------------------------------- rest state
@@ -811,7 +826,6 @@ export class App {
     const res = g.endTurn();
     sound.play('end-turn');
     if (res.firedCrises.length) sound.play('crisis-alert');
-    if (res.edition.papers.length) this.latestEdition = res.edition;
     this.layer.classList.add('hidden-ui');
     if (res.edition.papers.length) {
       await showTablet(this.root, this.tabletOptions(

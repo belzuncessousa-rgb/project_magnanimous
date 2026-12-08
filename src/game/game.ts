@@ -311,6 +311,12 @@ export class Game {
     }
     s.newsQueue = [];
     for (const it of chosen) if (!s.printedNews.includes(it.id)) s.printedNews.push(it.id);
+    const issue = { slot: String(s.chapter) + '.' + s.turn, dateLabel: s.dateLabel, ids: chosen.map(it => it.id) };
+    if (chosen.length) s.lastIssue = issue;
+    // The calendar includes weeks with no papers. Social still publishes on those dates.
+    if (this.fullTerm && !s.socialIssues?.some(entry => entry.slot === issue.slot)) {
+      (s.socialIssues ??= []).push({ ...issue, ids: [...issue.ids], recruited: s.flags['cabinet.communications'] === 'celebrity' });
+    }
     const papers = this.content.papers
       .map((paper) => ({ paper, items: chosen.filter((i) => i.paper === paper.id).sort((a, b) => a.priority - b.priority) }))
       .filter((p) => p.items.length > 0);

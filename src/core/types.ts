@@ -169,6 +169,9 @@ export interface GameState {
   codexSpeakers?: string[];
   newsQueue: QueuedNews[];
   printedNews: string[];
+  /** Last published issue, separate from the cumulative list used to prevent reprints. */
+  socialIssues?: { slot: string; dateLabel: string; ids: string[]; recruited: boolean }[];
+  lastIssue?: { slot: string; dateLabel: string; ids: string[] };
   popupQueue: string[];
   shownPopups: string[];
   /** pop-ups on the map this turn */

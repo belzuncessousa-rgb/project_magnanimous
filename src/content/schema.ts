@@ -25,6 +25,7 @@ export interface NewsItem {
   id: string;
   paper: string;
   headline: string;
+  post?: string;
   text: string;
   when?: string;
   chapter?: number;
@@ -579,6 +580,13 @@ export function buildContent(files: RawFile[]): ContentBundle {
   if (!chapters.length || chapters.every((c) => !c.turns.length)) chapters = deriveChapters(scenes);
 
   const news = choose('news', (p) => p.startsWith('news/') && p.endsWith('.md')).flatMap((f) => parseNewsFile(f.path, String(f.data)));
+  const social = jsonOf('news', 'social.json');
+  if (isObj(social)) {
+    for (const item of news) {
+      const post = social[item.id];
+      if (typeof post === 'string' && post.trim()) item.post = post;
+    }
+  }
   const popups = [...normalizePopups(jsonOf('readables', 'readables.json'), 'readables'), ...normalizePopups(jsonOf('popups', 'popups.json'))];
   const ministries = normalizeMinistries(jsonOf('ministries', 'ministries.json'), (m) => warnings.push(m));
   const bills = normalizeBills(jsonOf('bills', 'bills.json'), (m) => warnings.push(m));
