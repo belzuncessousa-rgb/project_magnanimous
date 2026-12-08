@@ -13,6 +13,10 @@ turn: 3
 
 ## opening
 
+`[if: flag.intel.lead.strait_escalation && !flag.strait_outcome]` A folded page from Foreign Intelligence comes with the note. Two shipping agents in Mondrath have started quoting a second price for the passage, good for forty-eight hours only.
+
+> `[if: flag.intel.lead.strait_escalation && !flag.strait_outcome]` **Celeste Aroun:** "The agents think the charge will go up. Our consul asked them separately. They both asked what we meant to say about Tekoku. I'd answer before the quotes expire."
+
 Celeste Aroun brings three letters to your office. She sets the greetings from Arenza and Veldmoor to one side. The third bears the seal of Archduke Casimir III. Aroun has clipped a copy of the original pilotage notice to it.
 
 > **Celeste Aroun:** "The Chancellery has written to the governments that use the Strait. The copy for you starts with the letter about pilotage."

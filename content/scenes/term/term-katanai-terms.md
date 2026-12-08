@@ -64,6 +64,10 @@ From the inspectorate's window you can see a column of trucks waiting to enter t
 
 > `[if: flag.port_settlement != 'compact' && flag.labor_compact]` **Inspector:** "This firm is on the Ibicuí public contractors' list. It sent us a pay register with hours missing from the slips it gave the crew. They brought us both copies after stopping work. There's a separate complaint about the notice they gave."
 
+`[if: flag.compact_exemption]` The inspector has clipped an old exemption to the complaint. The contractor's first year on the smaller firms' register is underlined twice.
+
+> `[if: flag.compact_exemption]` **Inspector:** "His solicitor sent me that. The year you gave the small firms ran out in March. I've left the earlier slips out of the count. These are all from April."
+
 > **Dorival Sena:** "Read the hours on both copies. The crew asked him for an answer before they stopped. I want his name on the notice when it goes out."
 
 > **Lucia Brandt:** "He's a member of my federation. The pay records speak for themselves. I also want an answer on the stoppage. Other employers are reading the same notice rules."

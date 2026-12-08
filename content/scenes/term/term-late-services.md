@@ -44,6 +44,29 @@ The Health minister opens the district returns to the pages the clerks have sent
 
 `[if: flag.sugar_bay_hours_response == 'report']` In the Sugar Bay return, Inês Vidal has crossed out “patients seen” and written “appointments offered”. Underneath she has entered the smaller number who actually made it to the desk.
 
+`[if: flag.sugar_bay_hours_response == 'cost']` `→ saturday`
+
+→ schools
+
+## saturday | A Saturday at Sugar Bay
+
+Vidal has put a second sheet under the estimate. Down the left are the names of people who lost a day's pay the last time they came. A dozen have the same employer.
+
+> **Owin Dara:** "The packing house closes at noon on Saturday. It's a ten-minute walk. We could get through that whole sheet in one afternoon."
+
+> `[if: flag.initiative.public_health && flag.budget.health != 'cut']` **Owin Dara:** "I can move a team from Thursday. The people who come in on the Thursday bus would have to wait another week. Keeping both days costs two."
+
+> `[if: !flag.initiative.public_health || flag.budget.health == 'cut']` **Owin Dara:** "Every team on that rota is already covering two desks. An extra shift costs two."
+
+> `[if: flag.control.health == 'mixed' || flag.control.health == 'private']` **Owin Dara:** "That includes the patients' fees. Otherwise half the names on that page will wait for payday."
+
+1. **"Keep the weekday list. Give them the first cancellations."** `[flag: sugar_bay_saturday = waiting]`
+   ↳ Vidal has left a space for a telephone number beside each name. Three people have given the number of the packing house.
+2. **"Pay for Saturday. Leave the weekday appointments alone."** `[cost: 2 FC]` `[flag: sugar_bay_saturday = extra]` `[health +1 @ mognagna]`
+   ↳ > **Owin Dara:** "I'll ask the forewoman to put the times up by the clock. Give the first place to whoever has to open up again on Monday."
+3. **"Move the Thursday team for one week."** `[show if: flag.initiative.public_health && flag.budget.health != 'cut']` `[flag: sugar_bay_saturday = moved]` `[unions opinion +1]` `[approval -1 @ mognagna]`
+   ↳ > **Owin Dara:** "I'll have the desk ring the Thursday patients before they buy their tickets."
+
 → schools
 
 ## schools
@@ -86,7 +109,7 @@ The Health minister opens the district returns to the pages the clerks have sent
 
 `[if: !flag.kaval_resigned && flag.nf_pact == 'curriculum' && flag.curriculum_answer && flag.curriculum_answer != 'kept' && !flag.syllabus_answer]` `→ syllabus`
 
-→ record
+→ appointments
 
 ## letter | Kaval's Letter
 
@@ -96,9 +119,9 @@ The Health minister opens the district returns to the pages the clerks have sent
 
 > `[if: !flag.education_restore_promise]` **Helena Kaval:** "At the school you told me to keep the budget where it was. I stayed until the final allocation came through. I've put a note beside each vacancy for whoever comes after me. My letter is signed."
 
-1. **"I'm sorry it came to this. Thank you for the four years."** `[flag: kaval_resigned = true]` `[flag: kaval_exit = thanked]` `→ record`
+1. **"I'm sorry it came to this. Thank you for the four years."** `[flag: kaval_resigned = true]` `[flag: kaval_exit = thanked]` `→ appointments`
    ↳ > **Helena Kaval:** "I would rather have had the teachers."
-2. **Take the letter without a word** `[flag: kaval_resigned = true]` `[flag: kaval_exit = silent]` `→ record`
+2. **Take the letter without a word** `[flag: kaval_resigned = true]` `[flag: kaval_exit = silent]` `→ appointments`
    ↳ She puts it on the desk, squares it, and goes.
 
 ## curriculum | The Timetable
@@ -126,7 +149,7 @@ The Health minister opens the district returns to the pages the clerks have sent
 
 `[if: !flag.kaval_resigned && flag.nf_pact == 'curriculum' && flag.curriculum_answer && flag.curriculum_answer != 'kept' && !flag.syllabus_answer]` `→ syllabus`
 
-→ record
+→ appointments
 
 ## syllabus | The History Syllabus
 
@@ -138,6 +161,33 @@ The Health minister opens the district returns to the pages the clerks have sent
    ↳ > **Helena Kaval:** "I'll write to the heads before they order the new books. They can use the ones they've already got and teach every chapter."
 2. **"The syllabus stays as agreed with the Front."** `[flag: syllabus_answer = kept]` `[flag: kaval_resigned = true]` `[flag: kaval_exit = curriculum]` `[media opinion -1]` `[ca opinion -1]` `[nf opinion +1]` `[+1 IDEN]`
    ↳ > **Helena Kaval:** "I'll leave the draft with my letter. The secretary has the heads' questions about the chapters. Whoever signs this will have to answer them."
+
+→ appointments
+
+## appointments
+
+`[if: flag.school_term_followup == 'staffing']` `→ hills`
+
+→ record
+
+## hills | The Hill Schools
+
+A photograph slips out of the staffing return. Two schoolhouses, taken from the ridge between them. On the back Marta Leal has drawn the footpath. Twenty minutes each way.
+
+> **Marta Leal, by telephone:** "The woman we sent up last winter came down on the third Sunday. She'd spent two Sundays waiting for somebody to go past so she'd have someone to talk to."
+
+> `[if: education@mognagna >= 40]` **Marta Leal, by telephone:** "We have two local passes this year. They've applied together. I can offer them both posts if you'll let the district appoint ahead of the national list."
+
+> `[if: education@mognagna < 40]` **Marta Leal, by telephone:** "One local pass this year. Her sister has to sit the arithmetic paper again in June. The one who passed won't go up alone."
+
+> **Marta Leal, by telephone:** "Two relief teachers will go for a term if we pay for lodgings. Or I can keep the morning bus going down to the valley. It leaves the ridge at five."
+
+1. **"Keep the bus until the regular appointments come through."** `[flag: hill_schools = bus]`
+   ↳ > **Marta Leal, by telephone:** "I'll ask the driver to sound his horn at the bend. In the dark he can go right past a child."
+2. **"Pay for the rooms. Send the relief teachers together."** `[cost: 2 FC]` `[flag: hill_schools = relief]` `[education +1 @ mognagna]`
+   ↳ > **Marta Leal, by telephone:** "Through the end of term. I'll put that in the letter home. Last time we had parents giving up places in the valley."
+3. **"Give the two local applicants the posts. I'll answer for the exception."** `[show if: education@mognagna >= 40]` `[flag: hill_schools = local]` `[education +1 @ mognagna]` `[approval_rv +1 @ mognagna]` `[ca opinion -1]`
+   ↳ > **Marta Leal, by telephone:** "The first woman on the national list has been waiting eighteen months. I'll give her the decision in writing so she can appeal."
 
 → record
 

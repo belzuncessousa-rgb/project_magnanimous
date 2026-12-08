@@ -137,6 +137,7 @@ const FIXTURES: Record<string, { slot: [number, number]; cases: Fixture[] }> = {
     { flags: { project1_operating: 4, rail_equipment_loan_drawn: true, arenza_terms: 'signed' } },
     { flags: { project1_operating: 1, project2_operating: 4, arenza_terms: 'narrow', export_agreement: 'concession' } },
     { flags: { project1_operating: 1, cartel_toll: true } },
+    { flags: { project1_operating: 5 } },
     { flags: { project1_operating: 3, project2_operating: 4, rail_export_order: 'declined' }, done: ['p2-sadrah'] },
   ] },
   'term-archives': { slot: [5, 1], cases: [

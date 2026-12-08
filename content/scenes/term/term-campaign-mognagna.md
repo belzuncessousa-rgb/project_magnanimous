@@ -84,6 +84,20 @@ At the cooperative, the chair borrows a table from the storeroom. People bring t
 
 > `[if: flag.occupation == 'evicted']` **Settler:** "They cleared the corner before we could pick the beans. My father left his hoe by the fence. He asked if we could go back for it."
 
+`[if: flag.credit_workshop == 'orders']` A woman in the second row points to the school badge on her daughter's shirt. She did the embroidery. The girl has folded the collar over it.
+
+> `[if: flag.credit_workshop == 'freight' && infrastructure@mognagna < 42]` **Machinist:** "I could make another dozen shirts in the time I spend driving them to the depot. Can we get the road on your list?"
+
+> `[if: flag.credit_workshop == 'insurance' && stability@mognagna < 60]` **Machinist:** "The bank sent us a man to look at the accounts. He got here at four. He'd been told to be out of town by five."
+
+> `[if: (flag.credit_workshop == 'freight' && infrastructure@mognagna >= 42) || (flag.credit_workshop == 'insurance' && stability@mognagna >= 60)]` **Machinist:** "The haulier's given us a better quote for next term. Will you tell the bank? They're still working off the first one."
+
+`[if: flag.hill_schools == 'local']` The two teachers from the ridge have come down together. One has brought the notice of appeal against her appointment. She asks if she can have a copy of the photograph on file. She wants the panel to see the distance between the schools.
+
+> `[if: flag.hill_schools == 'relief']` **Father:** "She had a whole term up the hill. She could come home for lunch. Do I keep her place on the bus for next term?"
+
+> `[if: flag.hill_schools == 'bus']` **Father:** "He sounds the horn twice at the bend. My boy sleeps in his school shirt now. Saves him five minutes."
+
 > `[if: flag.initiative.basic_education && flag.school_visit_teacher]` **Teacher:** "You came on my first day. Remember the girl who wanted to finish her old exercise book? She does the change at her mother's stall now. Her mother came in on Friday to ask what on earth I'd taught her. Apparently she'd been giving everybody too much."
 
 > `[if: flag.initiative.basic_education && !flag.school_visit_teacher]` **Teacher:** "I took the district posting when it came up. Thirty-one children used to walk to the next town. These days I know who's away by the sound they make coming in."

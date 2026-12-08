@@ -18,6 +18,16 @@ The chair waits for the boat from the far bank. Its passengers leave their bags 
 
 > **Resident:** "This is the path we take to the landing. Who did your office ask before it drew that line across it?"
 
+> `[if: flag.river_bus == 'missed']` **Market trader:** "The bus pulls out while we're still coming round the bend. I can see my sister on it. I give her the eggs the night before now."
+
+> `[if: flag.river_bus == 'connected']` **Market trader:** "The driver puts a board in the window for us. When the water's low he comes down to the steps to see how far off we are."
+
+> `[if: flag.river_freight_agreement == 'declined']` **Press owner:** "We sold the oil here. I got half the price the soap works offered. My daughter says to tell you she still gets to the market on time."
+
+> `[if: flag.river_freight_shipping]` **Press owner:** "The first payment came through in six names. Took the bank all morning to work out how to cash it."
+
+> `[if: flag.river_freight_shared && !flag.river_freight_shipping]` **Press owner:** "There's a queue of drums by the scales. Every time we get to the front somebody wheels another load of ore across."
+
 > `[if: flag.taua_award_scope == 'yard' && (flag.project.1 == 'operating')]` **Resident:** "We can use the cleared yard. People at the third landing still need their own hearing. Where do they go to check that it's on the list?"
 
 ⚙️ Tuyú's consent at the stop (Claude, review round 2 B44, T24): the full yard signed over two councils (`ibira_consent_breach`, `term-award-1-1`) is said to her face by Iracema Tuyú.

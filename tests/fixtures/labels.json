@@ -2764,6 +2764,11 @@
   "\"Accept one shared departure and restore the morning bookings.\"",
   "\"Send the shared timetable to both desks.\""
  ],
+ "term-export-order/freight/0": [
+  "\"Leave the first hour to the market boat.\"",
+  "\"Book the oil through to the port. Move the market boat.\"",
+  "\"Take the order and pay for a connecting bus.\""
+ ],
  "term-export-order/ore-rail/0": [
   "\"The ore goes by rail. Find the cooperatives another hour.\"",
   "\"The ore keeps to the river. The railway carries what it carries now.\""
@@ -2964,6 +2969,11 @@
   "\"You're right. I withdraw it. I'll tell them myself.\"",
   "\"It stays as agreed.\""
  ],
+ "term-late-services/hills/0": [
+  "\"Keep the bus until the regular appointments come through.\"",
+  "\"Pay for the rooms. Send the relief teachers together.\"",
+  "\"Give the two local applicants the posts. I'll answer for the exception.\""
+ ],
  "term-late-services/letter/0": [
   "\"I'm sorry it came to this. Thank you for the four years.\"",
   "Take the letter without a word"
@@ -2971,6 +2981,11 @@
  "term-late-services/record/0": [
   "\"Publish the record, with the gaps in it.\"",
   "\"Check the unresolved cases first.\""
+ ],
+ "term-late-services/saturday/0": [
+  "\"Keep the weekday list. Give them the first cancellations.\"",
+  "\"Pay for Saturday. Leave the weekday appointments alone.\"",
+  "\"Move the Thursday team for one week.\""
  ],
  "term-late-services/syllabus/0": [
   "\"Withdraw the syllabus. I'll tell Senator Daur myself.\"",
@@ -3292,6 +3307,10 @@
  ],
  "term-orders-ninety/struck/0": [
   "Close the file"
+ ],
+ "term-ore-review/opening/0": [
+  "\"Keep the order at full volume.\"",
+  "\"Sign the amendment. Put the grocers back on the schedule.\""
  ],
  "term-other-lectern/opening/0": [
   "\"Send them the paragraph I already gave. Nothing new.\"",

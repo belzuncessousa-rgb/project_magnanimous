@@ -4,7 +4,19 @@ These walkthroughs specify the intended eight-chapter story. Each row identifies
 
 ## Playable English edition, 7 December 2026
 
-The final scene pass covers all eight chapters and the conditional encounters. The source inventory contains 236 Markdown scenes. The prototype budget and reform vote have been superseded in the full calendar. The closed Justice referrals scene now lives in the November cabinet. The other 233 entries include the approved opening scenes retained after review. The executable text is under [content/scenes](../../../content/scenes). Choices, eligibility, costs, effects and continuations are written alongside the prose.
+The final scene pass covers all eight chapters and the conditional encounters. The source inventory contains 237 Markdown scenes. The prototype budget and reform vote have been superseded in the full calendar. The closed Justice referrals scene now lives in the November cabinet. The other 234 entries include the approved opening scenes retained after review. The executable text is under [content/scenes](../../../content/scenes). Choices, eligibility, costs, effects and continuations are written alongside the prose.
+
+### Delivery and recovery
+
+[Calendar and boundary tests](../../../tests/routes/fin-delivery.test.ts) include an unmodified start with G1's service budget. At 3.2 request a Saturday estimate, at 5.2 ask for the cost of staffing the hill schools, at 5.3 choose the river network and at 6.1 approve only agreed landings. At 6.2 the freight negotiation can open. At 7.2 both the clinic and the schools can act. The campaign reaches the epilogue. No starting cash, flags or percentages are injected in this walk.
+
+- The invitation to appoint locally requires the survey and current Mognagna education of at least 40. A higher equilibrium alone does not qualify. Relief costs 2, and the bus can run with no spare treasury funds. Both actions that supply teachers give one immediate education point. Appointments also change local approval at rest and risk an appeal.
+- The clinic offers an extra shift for 2. An existing funded public team can move instead, delaying other patients. An estimate alone delivers nothing.
+- Capitalising the development bank buys a real industrial order. At the record review, freight needs Mognagna infrastructure of 42 and stability of 60. Where both hold, the order pays wages. Campaign testimony distinguishes an inaccessible road, expensive coverage, and conditions that have improved since the missed instalment.
+- Ore and the market boat have separate contracts. Only a signed, operating ore concession with time under its terms opens The Return Freight. Surrendering priority lowers the future rate. It leaves the separate rail review alone. A road survey has no buyer. The new oil booking, missed bus and funded connection are story decisions. The river shipping check is part of FIN-01.
+- A private warning can precede the diplomatic answer on the Strait. The inspector checks the small contractors' temporary exemption against the later pay slips.
+
+Device and distribution work is tracked in [Release validation](RELEASE-VALIDATION.md).
 
 The seven walks below remain the acceptance routes. A second [whole-term check](../../../tests/routes/story-acceptance.test.ts) plays the following ten governments. These observations come from the calendar with the scripted choices in the test. They describe individual runs and do not estimate election odds. Run with `TRACE=1` to print the results. The test checks for a single terminal scene, completion, warnings, and coverage of the three first investments and four Senate outcomes.
 

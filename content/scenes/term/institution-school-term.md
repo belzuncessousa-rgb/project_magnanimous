@@ -79,6 +79,7 @@ Kaval takes the pencil from behind her ear and underlines the heading on her own
 
 1. **"Ask the districts for a costed staffing schedule."** `[show if: flag.initiative.basic_education]` `[flag: school_term_followup = staffing]`
    ↳ Kaval marks two columns for the district offices to fill in, one for vacancies and one for appointments already confirmed.
+   ↳ > **Marta Leal:** "May I put in a third? People here who are finishing their training. If we can get two through their finals, I can put a pair in the hill schools. Nobody lasts a winter up there alone."
 2. **"Find out which research placements have a supervisor."** `[show if: flag.initiative.higher_ed]` `[flag: school_term_followup = supervisors]`
    ↳ > **Helena Kaval:** "I'll ask the university to separate places it can offer from places still on the request."
 3. **"Report the confirmed dates through the schools."** `[flag: school_term_followup = dates]`

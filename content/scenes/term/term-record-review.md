@@ -26,6 +26,14 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 > `[if: flag.project2_advance_returned && flag.project2_financing != 'private']` **Alexander Fontes:** "The deadline passed without a signed order. We've returned the foreign advance. Make sure the campaign office knows before it prints the map."
 
+`[if: flag.public_credit]` A photograph from the development bank shows a row of sewing machines in a former cinema in Mognagna. The floor still slopes towards the screen. Someone has put blocks of wood under the front legs of every table.
+
+> `[if: flag.public_credit && infrastructure@mognagna >= 42 && stability@mognagna >= 60]` `[flag: credit_workshop = orders]` `[household +2 @ mognagna]` **Alexander Fontes:** "The uniforms came in on time. They got a second order and paid the first instalment out of it. The bank can lend that money again."
+
+> `[if: flag.public_credit && infrastructure@mognagna < 42]` `[flag: credit_workshop = freight]` **Alexander Fontes:** "A van can get as far as the cinema. A lorry can't. By the time they got the uniforms to the depot in van loads, they'd spent the first instalment on freight."
+
+> `[if: flag.public_credit && infrastructure@mognagna >= 42 && stability@mognagna < 60]` `[flag: credit_workshop = insurance]` **Alexander Fontes:** "The haulier can get a lorry right up to the doors now. His insurer has stopped covering the night run. The workshop paid for storage with the money it owed the bank."
+
 > **Livia Harvan:** "The party will ask for a record before it chooses a candidate. Let's give them the work we can show them before the Clarion gives them its list."
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda Troes sits at the end of the table with the notebook she has kept since the first night.

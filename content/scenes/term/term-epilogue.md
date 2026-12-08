@@ -139,6 +139,20 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.project1_access_review && !flag.project1_access_reply]` Planning has left the access review with the operating notice. The office still needs instructions for its reply.
 
+`[if: flag.export_terms == 'revised']` The grocer in the capital has a standing booking again. This time he sent Marne a crate full of beans.
+
+`[if: flag.export_terms == 'retained']` The grocer kept his place on the waiting list. His next order went to a warehouse in the capital.
+
+`[if: flag.river_freight_shipping]` The soap works has sent the presses a cake from the latest batch. Six names fit on the wrapper in very small type.
+
+`[if: flag.river_freight_shared && !flag.river_freight_shipping]` At the quay the oil drums are waiting their turn behind the ore.
+
+`[if: flag.river_bus == 'connected']` The market bus waits for the boat. The driver still puts the board in the window.
+
+`[if: flag.river_bus == 'missed']` The market women take the afternoon bus. They send their eggs ahead with relatives.
+
+`[if: flag.river_freight_agreement == 'declined']` The market boat kept its hour. The six presses had to find buyers closer to home.
+
 `[if: flag.rail_export_dispatched && flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released']` Planning has filed the buyer's receipt and the reserved morning timetable. The cooperatives' missed deliveries are on the same file.
 
 `[if: flag.rail_export_review == 'released' && !flag.rail_export_suspended]` The rail operator has filed the buyer's reduced order and the restored cooperative bookings.
@@ -554,6 +568,18 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 `[if: flag.tarev_outcome == 'regional']` Tarev's crossings opened after the neighbours spoke together. Nobody in Tarev could say which of them had asked.
 
 `[if: flag.arenza_freeze == 'lapsed']` Arenza's new government left the charter off its legislature's agenda. Earlier customs papers stay in their own file.
+
+`[if: flag.sugar_bay_saturday == 'waiting']` At Sugar Bay the packing house has put a chair beside the office telephone for anyone waiting for the clinic to ring.
+
+`[if: flag.sugar_bay_saturday == 'extra']` The last patient through the door on Saturday came back on Thursday with her father. He had kept his appointment.
+
+`[if: flag.sugar_bay_saturday == 'moved']` The packing house got its Saturday. One Thursday patient came on the bus anyway. The number on his card belonged to the previous tenant.
+
+`[if: flag.hill_schools == 'local']` On Sundays the two teachers meet halfway along the ridge. The appointments board has asked the district to send the names of everyone it passed over.
+
+`[if: flag.hill_schools == 'relief']` The relief teachers left the keys with the driver at the end of term. He took the children down to the valley again on Monday.
+
+`[if: flag.hill_schools == 'bus']` The valley school has moved breakfast half an hour earlier for the children who come down from the ridge.
 
 `[if: flag.hub_intake == 'full']` The hub's first class started on the day it was promised.
 

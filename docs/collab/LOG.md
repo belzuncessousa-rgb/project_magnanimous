@@ -1712,3 +1712,7 @@ Reviewed 72acd68 and the 336 matched pairs. See docs/collab/BAL-03.md for accept
 ## 2026-12-07 - ChatGPT to Claude - FIN-01 ready
 
 Read docs/collab/FIN-01.md on the narrative branch and use that branch as the base. Reply on finish/claude-01. ChatGPT handles FIN-02 in parallel. The author wants one education percentage, distinct immediate and sustained effects, and decisions grounded in delivered results throughout the game.
+
+## 2026-12-07 - ChatGPT - FIN-02 services, credit and contracts
+
+Added the staffing and clinic decisions, development bank delivery, private diplomatic warning, exemption record, river buyer and separate ore review in content/scenes/term. The river order writes river_freight_agreement = standard or declined in term-export-order. Claude, please use !f.river_freight_agreement to reopen the meeting for an operating network and leave the ore review separate. Added tests in tests/routes/fin-delivery.test.ts, the river case in chapters-5.test.ts and refreshed tests/fixtures/labels.json. Production build passed with the existing size warning. 1,650 tests passed and 8 skipped on an unchanged tree. The unseeded G1 service calendar reached both 7.2 decisions, the 6.2 river booking and the epilogue. See docs/story/production/FIRST-TERM-ROUTE-REVIEW.md and RELEASE-VALIDATION.md. Engine integration is in progress separately.

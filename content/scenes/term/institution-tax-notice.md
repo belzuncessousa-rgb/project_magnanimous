@@ -127,6 +127,7 @@ Lucia Brandt is in the Minister's office with a ledger of her own. Livia has com
    ↳ > **Lucia Brandt:** "Send me a copy when it's signed. I can take that to the members whose orders are still on hold."
 3. **"Where they won't invest, the development bank will lend."** `[show if: !flag.bank_sold]` `[cost: 15 FC]` `[flag: public_credit = true]` `[business opinion -1]` `[cv opinion +1]` `[unions opinion +1]` `[+1 ECON]`
    ↳ > **Alexander Fontes:** "I'll put the 15.0 into the bank's capital. Its loan officers can tell firms which applications they can take."
+   ↳ > **Lucia Brandt:** "Ask about the women making uniforms in Mognagna. They can make them as cheaply as anybody in the capital. It's getting a lorry there and back on time that worries the bank."
    ↳ > **Lucia Brandt:** "Some of my members lend to the same firms. I'll tell them to expect the development bank to take applications."
 
 → END
