@@ -145,7 +145,9 @@ describe('Department totals build or wear the inputs; growth follows from output
   });
 
   it('an expanded total builds, an increased one builds less, the inherited one wears a little, a cut one wears fast', () => {
-    const gain = (tier: string) => { const s = signed({ planning: tier, health: tier, education: tier }); const b = structuredClone(s.regions.ibicui!); upkeepTurn(s); const r = s.regions.ibicui!; return { infrastructure: r.infrastructure - b.infrastructure, education: r.education - b.education, health: r.health - b.health }; };
+    const gain = (tier: string) => { const s = signed({ planning: tier, health: tier, education: tier }); const b = structuredClone(s.regions.ibicui!); upkeepTurn(s); const r = s.regions.ibicui!; // schooling is a sustained input (FIN-01): the target moves now, the value follows at the turn's end
+      expect(r.education).toBe(b.education);
+      return { infrastructure: r.infrastructure - b.infrastructure, education: r.base.education - b.base.education, health: r.health - b.health }; };
     const B = TUNING.upkeep.build, U = TUNING.upkeep.stock;
     expect(gain('high').infrastructure).toBeCloseTo(B.planning!.high!);
     expect(gain('regular').infrastructure).toBeCloseTo(B.planning!.regular!);

@@ -384,10 +384,11 @@ describe('Expanded Health and Education totals (R2)', () => {
     // no growth term of their own: what they do for output arrives through schooling and health
     expect(nationalGrowth(state).rate).toBeCloseTo(base);
     state.flags.first_budget_signed = true;
-    const before = { health: state.regions.mognagna!.health, education: state.regions.mognagna!.education };
+    const before = { health: state.regions.mognagna!.health, education: state.regions.mognagna!.base.education };
     upkeepTurn(state);
     expect(state.regions.mognagna!.health - before.health).toBeCloseTo(TUNING.upkeep.build.health!.high!);
-    expect(state.regions.mognagna!.education - before.education).toBeCloseTo(TUNING.upkeep.build.education!.high!);
+    // schooling is a sustained input (FIN-01): the target moves by the build, the value follows at the turn's end
+    expect(state.regions.mognagna!.base.education - before.education).toBeCloseTo(TUNING.upkeep.build.education!.high!);
   });
 
   it('an expanded Health total starts both programmes in one sitting', () => {

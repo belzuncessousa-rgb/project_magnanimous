@@ -68,6 +68,12 @@ function delivered(state: GameState, effects: CondEffect[]): CondEffect[] {
   });
 }
 
+/** What a total or a programme does every turn to schooling is a sustained input: it moves the education target, and
+ *  the value follows (FIN-01, TUNING.education). The start effects (`once`) stay one-off. */
+function sustained(effects: CondEffect[]): CondEffect[] {
+  return effects.map((item): CondEffect => item.effect.type === 'region' && item.effect.index === 'education' ? { ...item, effect: { ...item.effect, rv: true } } : item);
+}
+
 /** Commit the budget screen: flags `budget.<m>` and `initiative.<id>`, one-off effects for newly funded initiatives. */
 export function applyBudget(state: GameState, ministries: Ministry[], choices: Record<string, BudgetChoice>): void {
   for (const m of ministries) {
@@ -98,11 +104,11 @@ export function budgetTurn(state: GameState, ministries: Ministry[], inherited =
   for (const m of ministries) {
     const c = choices[m.id];
     if (!c) continue;
-    applyEffects(state, m.tiers[c.tier]?.effects ?? []);
+    applyEffects(state, sustained(m.tiers[c.tier]?.effects ?? []));
     const active = state.flags.first_budget_signed
       ? m.initiatives.filter(i => state.flags[`initiative.${i.id}`]).map(i => i.id)
       : fundedInitiatives(m, c);
-    for (const id of active) applyEffects(state, delivered(state, serviceEffects(state, m.id, m.initiatives.find((i) => i.id === id)?.perTurn ?? [])));
+    for (const id of active) applyEffects(state, sustained(delivered(state, serviceEffects(state, m.id, m.initiatives.find((i) => i.id === id)?.perTurn ?? []))));
   }
 }
 

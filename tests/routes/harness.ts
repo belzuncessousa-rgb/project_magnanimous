@@ -20,6 +20,10 @@ export interface Route {
   watch?: (string | RegExp)[];
   /** state changes applied before the first turn, for fixtures the calendar cannot reach on its own */
   setup?: (game: Game) => void;
+  /** the world seed (src/core/rng.ts), written before `setup` and before any story roll after inauguration day, so that
+   *  a paired replay draws the same named outcomes. Default: the new game's random seed, as in play; ROUTE_SEED in the
+   *  environment fixes it for every route that sets none (FIN-01, from BAL-02). */
+  seed?: number;
   /** last chapter.turn to play, e.g. 3.3; default plays to the end of the term */
   until?: number;
   /** prose lines (speaker: text) to record when shown, for checking conditional lines */
@@ -202,6 +206,8 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
 
 export function runRoute(route: Route): Trace {
   const game = Game.newGame(content);
+  const fixed = route.seed ?? (process.env.ROUTE_SEED ? Number(process.env.ROUTE_SEED) : undefined);
+  if (fixed !== undefined) game.state.seed = fixed >>> 0;
   route.setup?.(game);
   const picks: Record<string, RegExp[]> = Object.fromEntries(Object.entries(route.picks ?? {}).map(([k, v]) => [k, [...v]]));
   // the operating form is asked after the route's own picks in every award scene

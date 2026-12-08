@@ -106,7 +106,11 @@ export function updateRegion(state: GameState, r: Region): void {
   const prevOpc = outputPerCapita(r);
   r.approval = clamp(driftToward(r.approval, clamp(rv.approval, 0, 100), T.drift.approval), 0, 100);
   r.stability = clamp(driftToward(r.stability, clamp(rv.stability, 0, 100), T.drift.stability), 0, 100);
-  // Education: decision/event only (no drift, no rest value).
+  // Education (FIN-01): the value closes a share of the gap to its target; one-off effects already moved both
+  if (T.education.enabled) {
+    if (!Number.isFinite(r.base.education)) r.base.education = r.education;
+    r.education = clamp(r.education + (clamp(r.base.education, 0, 100) - r.education) * T.education.convergence, 0, 100);
+  }
   r.output = Math.max(0, r.output + (rv.output - r.output) * T.drift.outputFraction);
   r.prevOutputPerCapita = prevOpc;
   // CoL: no drift, follows its formula

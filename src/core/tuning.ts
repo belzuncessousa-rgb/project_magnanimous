@@ -11,7 +11,7 @@ export const TUNING = {
   drift: {
     approval: 1,
     stability: 0.6,
-    /** Education is decision/event only (GDD): it never drifts. */
+    /** Education has no drift rate of its own: it closes TUNING.education.convergence of the gap to its target. */
     education: 0,
     aggressiveness: 0.6,
     loyalty: 0.6,
@@ -438,11 +438,35 @@ export const TUNING = {
     interstateRelevance: { ECON: 0.33, WELF: 0, IDEN: 1, FORCE: 0.67, STRUCT: 0.67, RELIG: 0.33 },
   },
 
+  /** FIN-01 area 1: education as a stock with a target (core/effects.ts, core/turn.ts updateRegion). The percentage the
+   *  player sees is `region.education`; `region.base.education` is where it is heading. Three kinds of input:
+   *    one-off      a scene, a programme's start, a project's opening (`[education +n]`): the value and its target
+   *                 move together, at once, and it lasts;
+   *    sustained    what runs every turn: the programmes (initiatives' effects_per_turn), what a department total builds
+   *                 above its upkeep, the wear of an unpaid upkeep, and a scene's `[education RV +n]`: the target moves,
+   *                 by the paid and accessible share (politics.ts delivered, serviceEffects; upkeep.ts), and the value
+   *                 follows by `convergence` of the gap each turn;
+   *    structural   the rate itself: who pays for schooling (access share), the total signed (build per turn), the
+   *                 bills (paid share). No new rate is invented here.
+   *  A programme that stops being paid stops building: its past turns stay in the target, minus wear. A programme
+   *  funded again resumes from there (its start effects are not repeated: politics.ts applyBudget). The target is
+   *  bounded: a sustained gain above `saturationFrom` is scaled by (100 − target) / (100 − saturationFrom), and the
+   *  target stays in 0..100. Off: every education effect moves the value and its target together (the c8647aa rule). */
+  education: {
+    enabled: true,
+    /** share of the gap between the value and its target closed at each turn end */
+    convergence: 0.25,
+    /** a sustained gain starts to saturate above this level of the target */
+    saturationFrom: 80,
+  },
+
   /** BAL-03: delivery depends on sustained inputs (src/game/hub.ts; growth.ts) */
   projectInputs: {
     enabled: true,
-    /** the technology hub's teaching and research: what it delivers with no input, and what each input adds */
-    hub: { base: 0.25, training: 0.375, partner: 0.375 },
+    /** the technology hub's teaching and research (FIN-01: base + staff × paid share + local education's readiness +
+     *  partner, 1 with all of them). `prepared`: points of education in the hub's state above inauguration day, not
+     *  counting the hub's own opening payoff, at which the intake is fully prepared (readiness 1, continuous below). */
+    hub: { base: 0.25, training: 0.25, education: 0.125, partner: 0.375, prepared: 4 },
   },
 
   /** BAL-03: staff time to intervene (src/game/staff.ts). Data for the scenes and the player; no outcome of its own. */

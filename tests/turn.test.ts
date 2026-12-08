@@ -57,7 +57,9 @@ describe('initial state is at rest', () => {
 describe('formula fixes (audit)', () => {
   it('education does not drift back after an investment', () => {
     const s = testState();
+    // a one-off investment moves the value and its target together (FIN-01: core/effects.ts)
     s.regions.ibicui!.education += 5;
+    s.regions.ibicui!.base.education += 5;
     const e = s.regions.ibicui!.education;
     for (let i = 0; i < 5; i++) simulateTurn(s);
     expect(s.regions.ibicui!.education).toBe(e);

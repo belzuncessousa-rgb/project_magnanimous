@@ -66,7 +66,8 @@ export function upkeepTurn(state: GameState): void {
     // the poorer states: core/control.ts serviceEffectShare); wear is the same everywhere
     for (const region of domesticRegions(state)) {
       const delta = built * serviceEffectShare(state, ministry, region) - wear;
-      if (delta) applyEffect(state, { type: 'region', regions: [region.id], index: rule.index, delta });
+      // schooling is built and worn as a sustained input: its target moves and the value follows (FIN-01)
+      if (delta) applyEffect(state, { type: 'region', regions: [region.id], index: rule.index, delta, rv: rule.index === 'education' });
     }
   }
   // services not delivered (TUNING.absent): the unpaid share of the three service departments' upkeep holds order
