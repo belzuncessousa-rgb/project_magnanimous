@@ -114,3 +114,7 @@ At the close Kunasai-focused scale, major cities already established in game can
 ## River treatment approval (author, 2026-12-02)
 
 The author approved the revised blue strategic map's river treatment: preserve the broad position and direction of the purple guide courses, but render them as naturally winding, valley-following waterways with varied width and subdued blue/cyan tones that integrate with the relief. The purple markup itself is never part of the art. Approval applies to the river treatment only; city illustrations and corrected borders remain in the map-art review candidate before installation.
+
+## Social timeline · 8 December 2026
+
+Keep the tablet’s dark green, single-column feed. Personal accounts use circular painted portraits for every speaker, including replies, readable handles and short Inter captions. A slim vertical line connects a reply to its parent. Occasional wide, rounded pictures of familiar places and personal snapshots sit under the caption. Only a publication post links to an article.

@@ -37,6 +37,10 @@ test('social restores just the campaign issue and Nara’s radio post for a hire
   await expect(dialog.locator('.by-nara')).toContainText('sandwich');
   await expect(dialog.locator('.by-solano')).toContainText('one question each');
   await expect(dialog.locator('.np-post')).toHaveCount(1);
+  const lastPhoto = dialog.locator('.by-iara .np-photo');
+  await lastPhoto.scrollIntoViewIfNeeded();
+  await expect.poll(() => lastPhoto.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(lastPhoto).toHaveAttribute('src', /street\.webp$/);
   await expect(dialog.locator('.np-social')).not.toContainText('took office');
   const dates = dialog.getByRole('combobox', { name: 'Browse personal posts by date' });
   await dates.selectOption('opening');

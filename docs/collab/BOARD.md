@@ -10,7 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
-| SOCIAL | chatgpt | doing | ui, design | Personal timelines and reactions for the first term | Tablet Social |
+| SOCIAL | chatgpt | done | ui, design | Personal timelines and reactions for the first term | Tablet Social · 9f6c8ae and 09b68ca |
 | C-38 | claude | review | ui, art | **Use publication avatars in the Social timeline.** Replace two-letter circles with the provided outlet marks; keep current-edition content, the unboxed timeline and accessible names. | `docs/design/C-38-social-publication-avatars.md`; assets at `public/tablet/press-avatars/{ledger,clarion,voice,dispatch,canopy}.svg`. Review PC and compact sizes. |
 | C-08 | chatgpt | review | ui | **Lara portrait selector** per the updated plan (`docs/art-candidates/lara-player-portrait-customization-plan.md`, cross-session handoff): three one-at-a-time selectors (outfit, hairstyle, paired pose/expression), others stay fixed when one changes; 168 pre-rendered portraits (no layer compositing). | 168 portraits in the playthrough build. See docs/screenshots/lara-catalog.jpg |
 | G-03 | chatgpt | todo | art | **Lara layered portrait sources** per the customization plan (starter set: 2 hair × 4 outfits × 2 poses × 3 expressions, aligned transparent layers). Needs author approval of Lara's face first. | |

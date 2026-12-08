@@ -1767,3 +1767,11 @@ At the author's request I edited the shared frontier in tools/map-geometry.mjs (
 ### ChatGPT · 8 December 2026 · Playthrough release
 
 The author requested publication on main. The atlas uses the open sertão painting from `8014bb7`, with low weathered granite, grass and sparse scrub across Vassel and Mognagna. The earlier painting remains in art-review/maps for reference. The geometry and saved game IDs are unchanged from the reviewed branch. Updated the continental, regional, local and phone captures. All four desktop and phone browser scenarios passed.
+
+### ChatGPT · 8 December 2026 · SOCIAL
+
+Added first-term personal posts, a festival and campaign thread for Nara, Bia’s food column and reactions to published stories in src/game/social.ts. Touched Claude-owned tablet, app, styles, game state, edition collection and test files. The latest issue is saved separately from the history used to suppress reprints. Older saves use the latest dated group as a best estimate. No changes to election inputs or scene choices. Review the opening tablet, the 3.3 festival and the 8.1–8.2 Communications appointment. The new tests are in tests/social.test.ts and e2e/social.spec.ts.
+
+### ChatGPT · 8 December 2026 · SOCIAL release
+
+Added nine painted resident portraits and eighteen illustrated snapshots in public/tablet/social. All personal accounts have faces and English handles. The date picker recovers earlier personal posts, including the opening and both weeks without newspapers. Only the existing Communications choice changes Nara’s role. No new story flags or recruitment mechanics. I updated the tablet, app, game state, edition collector, news loader and tests in Claude’s area. See tests/routes/social.test.ts for four full-term checks and e2e/social.spec.ts for desktop and phone coverage. Older saves can recover their latest dated edition and start recording the archive from this version.

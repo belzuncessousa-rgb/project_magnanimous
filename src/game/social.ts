@@ -25,6 +25,15 @@ export const accounts = {
 } as const;
 
 export const snapshots = {
+  recipes: 'A well-used recipe book open on a floury kitchen counter',
+  thermos: 'A cream and green thermos and two cups on a classroom desk at night',
+  slippers: 'White slippers and black heels at the edge of the stage',
+  supper: 'Tables set for Christmas dinner overlooking the hillside',
+  stitches: 'A line of yellow stitches inside a navy school skirt',
+  prints: 'Photographs drying on a line in a makeshift darkroom',
+  waistcoat: 'A small black waistcoat with bright red satin lining',
+  ledger: 'A worn notebook and pencil on a sack of beans',
+  street: 'Two figures side by side on a bench in the evening sun',
   rolls: 'Cheese rolls in a paper bag beside a cup of coffee at Dina’s cart',
   wedding: 'A yellow wedding bouquet beside a red accordion',
   nightbus: 'Hillside lights reflected in the wet road through Lino’s windscreen',
@@ -137,7 +146,7 @@ export const life: Record<string, Post[]> = {
     post('nara', 'Thank you to the school choir who sent me their recording. The altos have changed my harmony. We’re doing it their way on Friday.'),
     post('joana', 'Taking a piano stool upriver. The man who paid the fare wants it under cover and said nothing at all about his brother.'),
     post('davi', 'The market scale says I’ve lost three kilos. Same sack of beans as yesterday. I’ve brought the scale home to have a word with it.'),
-    post('iara', 'developed my first picture in the bathroom. nobody warned me how long you have to stand there in the dark with your brother knocking.', undefined, ['teo', 'ten minutes is a very long time to be the brother in this story']),
+    post('iara', 'developed my first picture in the bathroom. nobody warned me how long you have to stand there in the dark with your brother knocking.', 'prints', ['teo', 'ten minutes is a very long time to be the brother in this story']),
     post('rui', 'If the match goes quiet when you turn the volume up, bring the set in this week. Once the match starts I’ll be listening too.'),
   ],
   '3.2': [
@@ -164,7 +173,7 @@ export const life: Record<string, Post[]> = {
   '4.1': [
     post('nara', 'Wearing an old friend tonight. Thank you to Lino, his wife and, by the smell of it, a very fine lavender soap.'),
     post('bia', 'you can stop sending me the clip of me saying i’d never do a cookbook. the publisher’s already seen it.'),
-    post('teo', 'night classes started again. the woman who sits next to me brought a thermos and two cups without asking. we’ve never spoken.'),
+    post('teo', 'night classes started again. the woman who sits next to me brought a thermos and two cups without asking. we’ve never spoken.', 'thermos'),
     post('rui', 'I’ve taken on an apprentice. She’s eleven, here on Saturdays and has already corrected the spelling on my sign.'),
     post('joana', 'New seat cushions. The first passenger to notice was a dog who refused to get off at his stop.'),
     post('davi', 'Dad’s stopped coming to market. Says I get a better price on my own. Rings me after every sale to check.'),
@@ -231,7 +240,7 @@ export const life: Record<string, Post[]> = {
   ],
   '6.2': [
     post('nara', 'Yes, Dora from the bakery. She’s had her first royalty cheque and the mixer’s paid for.'),
-    post('bia', 'someone brought a copy of my book to the signing with every single page stained. best review i’ve had.'),
+    post('bia', 'someone brought a copy of my book to the signing with every single page stained. best review i’ve had.', 'recipes'),
     post('teo', 'last lecture tonight. the woman with the thermos is called Vera. every thursday for a year and i only found out at the roll call for certificates.', undefined, ['bia', 'vera with the green thermos? ask her what she puts in that coffee. she won’t tell me.']),
     post('lena', 'we’ve got a recital date. my job is to sit where he can see me and absolutely under no circumstances sing along.'),
     post('rui', 'A man brought his kitchen radio in wrapped in a towel. His wife rang to ask if I could have it back by four. She meant the towel.'),
@@ -252,7 +261,7 @@ export const life: Record<string, Post[]> = {
   '7.1': [
     post('nara', 'Election year again. If you hear my voice coming out of a van at seven in the morning, do let me know who’s driving.'),
     post('bia', 'back where we started. dina remembers my order. she also remembers i owe her for a coffee.'),
-    post('malu', 'First school uniforms of the year. Little girl came back for yellow thread again. She’s nearly as tall as me now.'),
+    post('malu', 'First school uniforms of the year. Little girl came back for yellow thread again. She’s nearly as tall as me now.', 'stitches'),
     post('teo', 'first student following me round the ward today. he brought two pens. by lunchtime we were sharing one.'),
     post('joana', 'He’s got his own boat now. Passed me going the other way this morning and gave me the most formal wave I’ve ever seen.'),
     post('lena', 'he finished the piece, stood up, looked straight at me and bowed. i kept my mouth shut. the woman behind me did enough crying for both of us.', undefined, ['nara', 'You can sing at mine. Bring him.']),
@@ -262,14 +271,14 @@ export const life: Record<string, Post[]> = {
     post('bia', 'two brothers have opened lunch counters across the street from each other. each says his mother gave him the family recipe. i have cleared my afternoon.'),
     post('lino', 'Election posters are going up. Friendly reminder that the little blue sign underneath tells people where the bus stops.'),
     post('nara', 'New record’s out. Dora has bought six copies and says the bass is too loud. She’s been working with us long enough to be right.'),
-    post('davi', 'Found my name in Dad’s feed book again. After the last height mark he’d started writing down what I got for the beans.'),
+    post('davi', 'Found my name in Dad’s feed book again. After the last height mark he’d started writing down what I got for the beans.', 'ledger'),
     post('rui', 'My granddaughter has changed the shop sign again. It says Vieira & Granddaughter. Her mother has asked what happened to the intervening generation.'),
     post('teo', 'the student’s started bringing me coffee. i told him he didn’t have to. he said he knows.'),
     post('malu', 'A woman came in with a photograph of a dress I made her twenty years ago. She wants the same one again, this time with pockets.'),
     post('solano', 'Take the microphone down off the stage tonight. I want to hear the questions at the back without somebody up front explaining what the man meant.'),
   ],
   '7.3': [
-    post('nara', 'Four years ago I could finish a set in a pair of heels. Tonight I did the last three songs in the slippers from the hotel. Standing ovation.'),
+    post('nara', 'Four years ago I could finish a set in a pair of heels. Tonight I did the last three songs in the slippers from the hotel. Standing ovation.', 'slippers'),
     post('bia', 'the brothers have agreed to a blind tasting. their mother’s coming. she says she’s been waiting for someone to invite her to lunch for years.'),
     post('joana', 'There’s a new baby on the morning run. The whole boat whispers for the first twenty minutes. Even the fish sellers.'),
     post('lino', 'My youngest passed her driving test. I’ve been invited to sit in the back and enjoy the view.'),
@@ -293,10 +302,10 @@ export const life: Record<string, Post[]> = {
     post('lino', 'My youngest drove me to work this morning. I sat in the back like she asked. First time in my life I’ve been dropped off at the depot.'),
     post('nara', 'The last night at home sold out. We’ve found room for a row of stools at the side. You’ll see very little of me and quite a lot of the accordion player.'),
     post('teo', 'sister’s having a baby. she’s asked if i can be there. i said of course. she said as my brother, teo.', undefined, ['nara', 'Now I’m going to need the date again, aren’t I?']),
-    post('malu', 'We settled on red lining. He opens his waistcoat at the end of every song like a magician.'),
+    post('malu', 'We settled on red lining. He opens his waistcoat at the end of every song like a magician.', 'waistcoat'),
     post('davi', 'Good market today. Let Dad write the price in the book. He’s left a blank page after mine for my daughter.', undefined, ['bia', 'will you ask her what she’d grow? i’m taking requests for the next edition.']),
     post('rui', 'She wants to study sound. I’ve put the first radio she fixed in the window with a card saying who did it. That one’s staying here.'),
-    post('iara', 'i thought the pictures were about the street. laid them out on the floor and noticed the same two people getting a little closer on the bench each month.'),
+    post('iara', 'i thought the pictures were about the street. laid them out on the floor and noticed the same two people getting a little closer on the bench each month.', 'street'),
   ],
 };
 
@@ -454,8 +463,8 @@ export const everyday: Record<string, Post> = {
   'n62-canopy-drain-high': post('rui', 'Third young engineer in this week selling tools before going overseas. I’ve got a drawer full of good pliers and nobody to pass them on to.', undefined, ['teo', 'our night school has a workshop. i’ll ask when i go in.']),
   'n62-canopy-drain-low': post('rui', 'The university rang to ask where my nephew was working. Put him on the phone. He was upstairs fixing my fan.'),
   'n62-voice-final-cut': post('teo', 'printed the opening days for the health posts again. the old sheet’s worn right through where people fold it down to pocket size'),
-  'n63-voice-slopes-better': post('lena', 'both tables are ours now. the bride’s asked how early she can come and put the flowers out. told her she can start at the end where we’ve finished eating.'),
-  'n63-voice-slopes-same': post('lena', 'still need two people who can carry supper up the last set of steps. the trays come back down much lighter, i promise.'),
+  'n63-voice-slopes-better': post('lena', 'both tables are ours now. the bride’s asked how early she can come and put the flowers out. told her she can start at the end where we’ve finished eating.', 'supper'),
+  'n63-voice-slopes-same': post('lena', 'still need two people who can carry supper up the last set of steps. the trays come back down much lighter, i promise.', 'supper'),
   'n63-canopy-sertao-better': post('bia', 'found a grocer in the interior still selling fresh cheese when the evening coach came in. went back at nine for more and he was still there.'),
   'n63-canopy-sertao-same': post('bia', 'the driver waited for the price to come down and half the bus got off to buy tomatoes. he got a bag too.'),
   'n71-canopy-hub-full': post('rui', 'They’ve got enough equipment for the whole class. My niece rang and asked if she could have her soldering iron back. Apparently it was a loan.'),
