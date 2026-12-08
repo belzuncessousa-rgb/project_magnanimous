@@ -1,12 +1,12 @@
 # Project Magnanimous map review
 
-Status: art and frontier proposal for review only. No game map or production code was changed in this branch. `arvane-terrain-frontier-v2.png` is the latest near-final terrain candidate. `arvane-frontier-overlay-review.png` and `frontier-proposal.geojson` are approximate traces from the author's markup, not approved borders.
+Status: art and frontier proposal for review only. No game map or production code was changed in this branch. `arvane-terrain-frontier-v2.png` is the latest near-final terrain candidate. `arvane-frontier-overlay-review.jpg` and `frontier-proposal.geojson` are approximate traces from the author's markup, not approved borders.
 
 ## Author feedback captured
 
 - Keep the continent's established overall silhouette and portrait framing. The continental view should show Arvain through the canal/southern neck, with water beyond the drawn land.
 - Keep one underlying world art for continent and Kunasai views. The continent view shows national borders with Kunasai as one country; the Kunasai view reveals its internal regions and should support deeper zoom detail.
-- Plains in central Magnana/Mognagna and Tapira are open and mostly level. Remove scattered bush-like clumps from plains. Keep rainforest to the south and extending to the strait.
+- Plains in central Mognagna and Tapira are open and mostly level. Remove scattered bush-like clumps from plains. Keep rainforest to the south and extending to the strait.
 - Concentrate the eastern mountain chain into a narrow, organic frontier range and shift it west toward the Kunasai/eastern-country boundary. Add only small hills between Mondrath and Kunasai.
 - The yellow marked region is Mognagna's sertão: semi-arid dry grassland and scrub, not a full desert. The orange marked area is a narrow true-desert strip that should connect the western sea to the rainforest, separating those biomes and creating a plausible frontier.
 - Blue hand-drawn marks indicate rivers and should be rendered as natural waterways integrated into the terrain. Red marks indicate rough international frontiers; black marks indicate rough internal Kunasai divisions. Do not invent straight-line/Voronoi divisions. Treat all hand-drawn routes as approximate until the author approves the overlay.
