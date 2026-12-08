@@ -6,6 +6,12 @@ The original handoff ended at `e929252`. Its three commits supplied art, rough p
 
 [Arvain](atlas-continent.jpg) · [Kunasai](atlas-regions.jpg) · [Local detail](atlas-local.jpg) · [Phone](atlas-phone.jpg)
 
+## Second playable pass
+
+Ibira now occupies 40.2% of Kunasai by polygon area. Its northern border runs along the dry strip, with the rainforest filling the broad south. Orvane (D on the original sketch) runs from the eastern river down the far slope of the mountains. Tarev, Orvane and Selvara separate Kunasai from Arenza. Arenza remains the largest foreign country. The former smoothing pass has been replaced by irregular reaches between shared river, ridge and coastal junctions.
+
+Torreval reaches the canal. The forest beyond it continues to the screen edge, including on tall phones, as scenery. The display sits in a recess in the wood, with the navigation and end-turn controls above and below the opening. The envelope hides and restores letters and meetings.
+
 The coastline follows the painting down to the canal. Shared routes in `tools/map-geometry.mjs` close the hand-drawn gaps and generate the same outlines for drawing and selection. Run `npm run map` to rebuild from `reference/arvain-coast.json` and the inland routes. The original GeoJSON remains a sketch.
 
 Three choices are open for author review. Vassel touches Cabral on the west, the central river divides Mognagna and Tapira, and the northern frontier closes across the neck below Veldmoor. The capital sits at the junction of Ibicuí, Mognagna and Tapira. The map keeps its existing independent capital ID.
@@ -16,7 +22,7 @@ Three choices are open for author review. Vassel touches Cabral on the west, the
 - Keep one underlying world art for continent and Kunasai views. The continent view shows national borders with Kunasai as one country; the Kunasai view reveals its internal regions and should support deeper zoom detail.
 - Plains in central Mognagna and Tapira are open and mostly level. Remove scattered bush-like clumps from plains. Keep rainforest to the south and extending to the strait.
 - Concentrate the eastern mountain chain into a narrow, organic frontier range and shift it west toward the Kunasai/eastern-country boundary. Add only small hills between Mondrath and Kunasai.
-- The eastern range should help mark the borders between Kunasai and Tarev, Orvane, Arenza, and Selvara; rainforest can continue east through Selvara.
+- The eastern range should help mark the borders between Kunasai and Tarev, Orvane and Selvara, with Arenza beyond them; rainforest can continue east through Selvara.
 - The yellow marked region is Mognagna's sertão: semi-arid dry grassland and scrub, not a full desert. The orange marked area is a narrow true-desert strip that should connect the western sea to the rainforest, separating those biomes and creating a plausible frontier.
 - Blue hand-drawn marks indicate rivers and should be rendered as natural waterways integrated into the terrain. Red marks indicate rough international frontiers; black marks indicate rough internal Kunasai divisions. Do not invent straight-line/Voronoi divisions. Treat all hand-drawn routes as approximate until the author approves the overlay.
 - Country borders must form closed divisions that meet another border or the sea, with no unassigned land. Arenza should be the largest foreign country; Tarev should be smaller than Arenza; Vassel should be compressed against the western coast. Veldmoor should fill the northern strip. The author suggested expanding Ibira and/or Mognagna into Vassel.

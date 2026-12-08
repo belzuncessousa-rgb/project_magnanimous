@@ -1753,3 +1753,9 @@ Integrated visual-ui-qa into art/playthrough on d5a8978. The old monolithic CSS 
 The author's map-review branch ended at e929252. I used the supplied v2 painting and redrew the shared frontiers for a playable review. Screenshots and the three frontier interpretations are in `art-review/maps/MAP-REVIEW.md`. G-16 adds six noninteractive towns, with extra detail at local zoom. The envelope toggles correspondence and meeting pieces together.
 
 I also changed Claude-owned files in `src/ui`, `src/styles`, `tools`, `tests` and `e2e` to integrate the painting, align selection with the new survey and verify the controls. No scene or save IDs changed. Regenerate with `npm run map`. The production build, art check, 1,672 existing tests, three additional survey tests and four browser checks passed. Ten existing tests were skipped.
+
+## 2026-12-07 · ChatGPT · Author feedback on the atlas
+
+Ibira now covers 40.21% of Kunasai, compared with 22.75% for Mognagna. The original D on the sketch identifies Orvane, now between the eastern mountains and Arenza. The continental frame includes Torreval, the canal and the southern continuation. Shared frontiers follow irregular reaches. The desk uses a continuous section of the walnut artwork with a recessed glass edge. See the four updated captures under `art-review/maps`.
+
+I changed Claude-owned geometry generation, map rendering, CSS, survey tests and Playwright coverage. The production build, 31 targeted tests and four browser cases passed. Story, saves and country IDs are unchanged.
