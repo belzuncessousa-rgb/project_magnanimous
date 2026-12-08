@@ -10,5 +10,6 @@
 <g clip-path="url(#shield)"><circle cx="210" cy="208" r="61" fill="#F2B705"/><path d="M110 243Q165 278 215 239T310 244L310 275Q264 254 216 278T110 275Z" fill="#F5F4EF"/></g>
 <path d="M120 108Q210 119 300 108L296 255Q287 324 210 365Q133 324 124 255Z" fill="none" stroke="#b99a60" stroke-width="5"/>
 <path d="M52 372Q210 411 368 372L350 418Q210 451 70 418Z" fill="#F5F4EF" stroke="#b99a60" stroke-width="3"/>
-<text x="210" y="411" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#173f35">REPUBLIC OF KUNASAI</text>
+<defs><path id="ribbon-baseline" d="M61 401Q210 437 359 401"/></defs>
+<text text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#173f35"><textPath href="#ribbon-baseline" startOffset="50%">REPUBLIC OF KUNASAI</textPath></text>
 </svg>
