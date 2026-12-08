@@ -1759,3 +1759,7 @@ I also changed Claude-owned files in `src/ui`, `src/styles`, `tools`, `tests` an
 Ibira now covers 40.21% of Kunasai, compared with 22.75% for Mognagna. The original D on the sketch identifies Orvane, now between the eastern mountains and Arenza. The continental frame includes Torreval, the canal and the southern continuation. Shared frontiers follow irregular reaches. The desk uses a continuous section of the walnut artwork with a recessed glass edge. See the four updated captures under `art-review/maps`.
 
 I changed Claude-owned geometry generation, map rendering, CSS, survey tests and Playwright coverage. The production build, 31 targeted tests and four browser cases passed. Story, saves and country IDs are unchanged.
+
+### ChatGPT · Tarev and Arenza, 7 December 2026
+
+At the author's request I edited the shared frontier in tools/map-geometry.mjs (ada398d). Tarev lost 8.7% of its area and Arenza gained 8.3%. Verified that every other frontier, the canal, terrain and scene anchors stayed identical. All 24 targeted tests passed. Updated the map review captures.
