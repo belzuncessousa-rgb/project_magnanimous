@@ -2,7 +2,7 @@ import type { Expr } from './expr';
 import { isAllRegions, normId, resolveActor, resolveCountry, resolveRegion } from './ids';
 import { domesticRegions, test, type ResolveExtra } from './query';
 import { AXES, TUNING, clamp, type Axis } from './tuning';
-import type { FlagValue, GameState, RegionIndex, ResourceId } from './types';
+import type { FlagValue, GameState, Region, RegionIndex, ResourceId } from './types';
 
 export type ResourceAmounts = Partial<Record<ResourceId, number>>;
 
@@ -51,6 +51,23 @@ function sub(name: string, ctx: ApplyContext): string {
   return name;
 }
 
+/** The education target after a sustained input of `delta` points: gains saturate above TUNING.education
+ *  .saturationFrom (none left at 100), losses do not; the target stays in 0..100. A state from before the target
+ *  existed (no base) starts from its value. */
+export function educationTarget(r: Region, delta: number): number {
+  const E = TUNING.education;
+  const target = Number.isFinite(r.base.education) ? r.base.education : r.education;
+  let gain = delta;
+  if (delta > 0 && target + delta > E.saturationFrom) {
+    // the part above the threshold is scaled by the room left at its midpoint
+    const below = Math.max(0, E.saturationFrom - target);
+    const above = delta - below;
+    const mid = Math.max(target, E.saturationFrom) + above / 2;
+    gain = below + above * Math.max(0, (100 - mid) / (100 - E.saturationFrom));
+  }
+  return clamp(target + gain, 0, 100);
+}
+
 export function regionIds(state: GameState, regions: string[] | 'all', ctx: ApplyContext = {}): string[] {
   if (regions === 'all') return domesticRegions(state).map(region => region.id);
   const out: string[] = [];
@@ -79,7 +96,10 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
     case 'region': {
       for (const id of regionIds(state, e.regions, ctx)) {
         const r = state.regions[id]!;
-        if (STOCKS.includes(e.index)) {
+        if (e.index === 'education' && e.rv && TUNING.education.enabled) {
+          // a sustained input (FIN-01): it moves where schooling is heading; the value follows at the turn's end
+          r.base.education = educationTarget(r, e.delta);
+        } else if (STOCKS.includes(e.index)) {
           // a stock has no rest value of its own: built or lost, it stays (with or without `rv`)
           const before = r[e.index] ?? TUNING.region.colInputStart;
           r[e.index] = clampRegion(e.index, before + e.delta);
