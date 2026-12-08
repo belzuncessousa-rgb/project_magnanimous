@@ -19,25 +19,25 @@ turn: 2
 
 ## opening
 
-A letter from Rosa Delmar came with the morning post. It is addressed to you by hand. She gives a time on Thursday and writes the address beneath it.
+The envelope in the morning post has your name on it in Rosa Delmar's handwriting. Inside, a single sheet begins, "Madam President, could you meet me on Thursday?"
 
-> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "Rosa Delmar wrote to you. One page. She asks whether you will come on Thursday, and she says she will understand what it means if you send somebody."
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "Rosa's put a time here. Listen to this bit. 'I'd like you to come yourself. If you send someone in your place, I'll understand.'"
 
-> `[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` **Secretariat clerk:** "A letter from Rosa Delmar, of the Families. One page. She asks whether you will come on Thursday."
+> `[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` **Secretariat clerk:** "It's from Rosa Delmar, with the Families. She's written the time just above the address."
 
-`[if: flag.files_outcome == 'opened']` The address is the archive. Rosa has reserved a place beside hers in the reading room.
+`[if: flag.files_outcome == 'opened']` "I'll be at the archive. I've reserved the seat beside me in the reading room."
 
-`[if: flag.files_outcome == 'compact']` The address is the municipal cemetery at Sugar Bay. Rosa asks you to meet her at the rows identified under the agreement.
+`[if: flag.files_outcome == 'compact']` "Meet me at the municipal cemetery in Sugar Bay, please. I'll be in the rows they identified under the agreement."
 
-`[if: flag.files_outcome == 'curated']` Rosa gives her address in Mognagna. She writes that she has copied the pages the ministry released and has a question about an entry in them.
+`[if: flag.files_outcome == 'curated']` "I've made copies of the pages the ministry gave us. There's an entry I'd like to ask you about. This is my home address in Mognagna."
 
-`[if: flag.files_outcome == 'sealed']` Rosa asks you to meet her at the palace gate, where the families still stand on Thursdays.
+`[if: flag.files_outcome == 'sealed']` "You know where we stand on Thursdays. I'll meet you at the palace gate."
 
-`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && !flag.archive_military_registers_open]` Rosa asks you to come to the palace gate. She has a receipt for the petition and wants to ask who can tell her what happened to her brother.
+`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && !flag.archive_military_registers_open]` "I'll bring my receipt to the palace gate. Perhaps you can tell me who to ask now about what happened to my brother."
 
-`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && flag.archive_military_registers_open]` Rosa gives the archive's address. She has marked an entry in one of the public registers and asks who can answer about the files that are still closed.
+`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && flag.archive_military_registers_open]` "I'll be at the archive. I've marked a place in one of the public registers. I'd like to know who can tell me about the files we still can't see."
 
-> `[if: flag.files_guarantee && flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "There is a second paragraph. The families have heard that a letter from this office promises General Cazal no officer will be named. She asks whether it exists."
+> `[if: flag.files_guarantee && flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "There's a bit more at the bottom. 'We've heard you wrote to General Cazal promising him no officer would be named. Is there such a letter?'"
 
 > `[if: flag.files_guarantee && (flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on')]` **Secretariat clerk:** "She also asks about a letter to General Cazal. The families have heard that it promises no officer will be named."
 
@@ -51,7 +51,7 @@ A letter from Rosa Delmar came with the morning post. It is addressed to you by 
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda takes the letter herself. She is back before the evening diary.
 
-> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "She read it standing up. She said to thank you for the paper."
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "She read it standing up. She asked me to thank you for putting it in writing."
 
 `[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` A driver takes the letter. He brings back a signed receipt and nothing else.
 
@@ -63,13 +63,13 @@ A letter from Rosa Delmar came with the morning post. It is addressed to you by 
 
 `[if: !flag.archive_military_registers_open]` Your letter promises to open the files in the next term. A short reply comes back from Rosa.
 
-> `[if: !flag.archive_military_registers_open]` **Rosa Delmar:** "That is what the last one said. He wrote it down too. I kept it."
+> `[if: !flag.archive_military_registers_open]` **Rosa Delmar:** "The last president made me the same promise. I still have his letter."
 
 `[if: flag.archive_military_registers_open]` Your letter promises to open the remaining files in the next term. Rosa replies on the back of a copy of the registry notice.
 
 > `[if: flag.archive_military_registers_open]` **Rosa Delmar:** "I'll keep your letter. I'm asking the registrar again about the files we still can't see. I'd like to know what they can tell us now."
 
-`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda files a copy of your letter under the date. She does not say what she thinks of it.
+`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda writes the date on your copy of the letter and puts it in the file.
 
 → END
 
@@ -87,9 +87,9 @@ A letter from Rosa Delmar came with the morning post. It is addressed to you by 
 
 `[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && flag.archive_military_registers_open]` At the archive counter, Rosa has laid her copy of a register page beside the receipt for her petition. She moves the receipt towards you.
 
-> `[if: flag.files_outcome == 'opened']` **Rosa Delmar:** "Page two hundred and eleven. They spelled his name wrong. It is him. It was in a box in this city."
+> `[if: flag.files_outcome == 'opened']` **Rosa Delmar:** "Here, page two hundred and eleven. They've spelt his name wrong, but that's him. All this time it was in a box here in the city."
 
-> `[if: flag.files_outcome == 'compact']` **Rosa Delmar:** "They gave us a row and a number. No names of who put him there. That was the price, they said. I am here, so I suppose I paid it."
+> `[if: flag.files_outcome == 'compact']` **Rosa Delmar:** "They gave me a row and a plot number. I asked who'd put him there. They said that was the deal. We could have the list as long as we didn't get the officers' names."
 
 > `[if: flag.files_outcome == 'curated']` **Rosa Delmar:** "Forty pages. I counted the ones with black lines. His name is in it once, in a list of people who were 'processed'. I would like to know by whom."
 
@@ -113,7 +113,7 @@ Rosa says her brother's name. She pronounces it slowly enough for you to hear ea
 
 ⚙️ See the note at the top. He is here as a private person. The exchange is one question and one answer; then he goes.
 
-`[if: flag.files_outcome == 'opened']` At the far table, alone, with one grey box and no secretary, sits Edvar Solano. He has seen you. He closes the register on his finger to keep the place.
+`[if: flag.files_outcome == 'opened']` Edvar Solano is sitting alone at the far table with a grey box in front of him. When he sees you, he closes the register on his finger to keep his place.
 
 `[if: flag.files_outcome == 'compact']` Two rows away, Edvar Solano is standing by himself with a folded copy of the burial list. When he sees you, he steps back onto the path.
 
@@ -127,7 +127,7 @@ Rosa says her brother's name. She pronounces it slowly enough for you to hear ea
 
 > `[if: flag.solano_ten_minutes == 'cold']` **Edvar Solano:** "You once asked why I stayed in politics. If anyone asks, I'm here on my own."
 
-> **Edvar Solano:** "I came to read one name. I would be grateful if neither of us had seen the other."
+> **Edvar Solano:** "There's a name I wanted to look up. Could we keep this between us?"
 
 ⚙️ Solano asks for discretion. The name stays private whichever answer Lara gives.
 

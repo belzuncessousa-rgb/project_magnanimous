@@ -90,7 +90,7 @@ The last model is older and dusty. A small plate reads *Great Sanitation Works â
 
 > **Tobias Marne:** "The problems: the builder, Corvel, still holds the contract at very high prices. And it was President Luz's project, so people will associate it with your party and with what went wrong."
 
-> **Tobias Marne:** "This one is not about output. It adds little to what the country produces. Its value is in how people live: a million and a half of them stop living beside open sewage, and fewer children arrive at Owin's clinics. They would feel it sooner than either of the others."
+> **Tobias Marne:** "It would barely change the figures for national output. But once we close those open drains, Owin should start seeing fewer children in his clinics. You'd see that well before we could get the mine or the railway running."
 
 *You find Vila Tamarin on the model. The blue line stops three streets above your mother's house.*
 
@@ -109,7 +109,7 @@ The last model is older and dusty. A small plate reads *Great Sanitation Works â
 
 ## close
 
-> **Tobias Marne:** "There are three more studies behind these, for a second round in a few years: water for the dry interior of Mognagna, a river network for Ibira, and a university and technology hub in Tekoku. The hub is about knowledge more than output. None of them is ready for a decision."
+> **Tobias Marne:** "There are three more studies behind these, for a second round in a few years: water for the dry interior of Mognagna, a river network for Ibira, and a university and technology hub in Tekoku. The idea in Tekoku is to get our researchers working with local companies. None of them is ready for a decision."
 
 > **Tobias Marne:** "I'll send the full files to Livia. Whatever you decide, my ministry will build it."
 

@@ -7,6 +7,8 @@ when: "flag.great_project == 6"
 priority: 1
 ---
 
-# Finishing Luz's Folly
+# Government to finish the sanitation works
 
-The President has chosen to complete the Great Sanitation Works begun by Tercilio Luz, financed by the Fund and abandoned with half its pipes in the ground. It is the cheapest option because half of the work is done. The Corvel Consortium's contract remains in force. The Ledger will follow how the government handles the contract.
+Vento will resume the sanitation works begun under Tercilio Luz with a loan from the Fund. About half the pipes were in the ground when work stopped. Treasury estimates it will cost less to finish the job than to start either of the other projects under consideration.
+
+The original contract with the Corvel consortium is still in force.

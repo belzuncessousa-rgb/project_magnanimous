@@ -16,7 +16,7 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 ## opening
 
-> **Livia Harvan:** "The press office asked for the government's record. I've put the verified notices together and left the unanswered requests with the names of the offices holding them."
+> **Livia Harvan:** "The press office wants an account of what we’ve done. I’ve checked what we can publish. Anything we still owe someone an answer on is here, with the name of the office handling it."
 
 > `[if: flag.project1_access_reply == 'public']` **Livia Harvan:** "The district offices have posted the exact area served by the first order, with the contact for people outside it."
 
@@ -58,7 +58,7 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 ⚙️ Added in the skeleton pass: three things that are public whatever the canvass says. The committee's schedule (endings dossier: it continues whatever the election brings), Strawberry's departure when the brain-drain meter stood over its threshold and its scene never came (`strawberry_status = 'leaving'`, engine at 8.1; draft 2 B), and the families' petition when it was never answered (`files_outcome = 'waiting'`, engine at 8.1).
 
-> `[if: flag.hearing_requested && !flag.hearing_closed && !flag.hearing_answered]` **Livia Harvan:** "The committee's hearing is in the diary. The election leaves its dates in place."
+> `[if: flag.hearing_requested && !flag.hearing_closed && !flag.hearing_answered]` **Livia Harvan:** "The committee’s going ahead with the hearing on the dates we agreed, whoever wins."
 
 > `[if: flag.hearing_requested && !flag.hearing_closed && flag.hearing_answered]` **Livia Harvan:** "The hearing is on the committee's register. The Senate still has to issue its decision, and the election leaves that date in place."
 
@@ -68,7 +68,7 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 ⚙️ Livia's read of the five states (election dossier 7.2 item 1). `record.read.<region>` (ahead / close / behind), `record.main_rival.<region>` and `record.first_round_risk` are written by the engine (src/game/election.ts electionRead), the same function she read from at the second reading, so the two never disagree. One line per state, in words, no figures. Only when Lara is standing. It must tell the player where a visit can count before the campaign turn, and name the real danger when it exists: finishing third in the first round. Tone: a staff canvass read aloud, flat.
 
-> `[if: flag.candidate]` **Livia Harvan:** "The party's canvass came in this morning. State by state."
+> `[if: flag.candidate]` **Livia Harvan:** "We got the canvass figures this morning. Let’s go through them by state."
 
 > `[if: flag.candidate && flag.record.read.ibicui == 'ahead']` **Livia Harvan:** "Ibicuí is with you."
 
@@ -140,13 +140,13 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 > `[if: flag.candidate && flag.record.read.ibira == 'behind' && flag.record.main_rival.ibira == 'pm']` **Livia Harvan:** "Ibira is the Movement's."
 
-> `[if: flag.candidate && flag.candidate != 'cp' && flag.record.first_round_risk]` **Livia Harvan:** "If Lucas and Solano both hold their states, we may not reach the second round. That is the danger. Not the runoff."
+> `[if: flag.candidate && flag.candidate != 'cp' && flag.record.first_round_risk]` **Livia Harvan:** "If Lucas and Solano both hold their states, we may not reach the second round. We need to get through the first round before we start worrying about the runoff."
 
 ⚙️ On a Capital Party run (author's decision, 1 December 2026) the read was rewritten when she filed: Lucas Belzens is on her ticket and the third candidate is the Movement's (`record.main_rival.<region> = pm`). Livia says once whose canvass this now is.
 
 > `[if: flag.candidate == 'cp']` **Livia Harvan:** "That is the Capital Party's canvass, with Lucas's people counting for us. The Movement's own candidate is in every one of those states."
 
-> `[if: flag.candidate == 'cp' && flag.record.first_round_risk]` **Livia Harvan:** "If the Movement and Solano both hold their states, we may not reach the second round. That is the danger. Not the runoff."
+> `[if: flag.candidate == 'cp' && flag.record.first_round_risk]` **Livia Harvan:** "If the Movement and Solano both hold their states, we may not reach the second round. We need to get through the first round before we start worrying about the runoff."
 
 1. **"Release the verified results."** `[show if: flag.livia_handoff_release != 'president']` `[flag: public_record = released]`
    ↳ > **Livia Harvan:** "I'll send the verified pages to the press office for release. The open items stay on the list with their current dates."

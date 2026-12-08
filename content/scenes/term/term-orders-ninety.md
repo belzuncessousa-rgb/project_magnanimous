@@ -26,7 +26,7 @@ The chief of staff has cleared an hour. Caio Mertens is already seated, with the
 
 > **Livia Harvan:** "The ninety days end on Friday. Caio has counted the votes for the orders that are in force. Lucas asked for ten minutes and I gave them to him. Ziara Keln is waiting outside."
 
-> **Caio Mertens:** "I've counted twice. The Vanguard and part of our bench will vote to continue public administration. It falls short both ways I count it."
+> **Caio Mertens:** "The Vanguard’s with us, and so are some of our own people. Even if I count everybody who hasn’t given me a straight answer yet, we’re short."
 
 > **Renata Salgado:** "The statute gives an order ninety days and leaves renewal to the Senate. A second presidential order on the same undertaking has never been tried. It could remain in force while a court decides whether you had the authority."
 
@@ -34,7 +34,7 @@ Lucas Belzens has remained standing. He waits for the Justice minister to finish
 
 > **Lucas Belzens:** "Madam President. The buyers signed sale contracts with the Republic. You put their undertakings under public administration for ninety days. My bench asks you to send the orders to the chamber. If they fall there, they fall by a vote."
 
-> `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "I have sat across a table from you often enough to say this plainly. I think you will sign them again. I came so that you would have heard the other answer in this room first."
+> `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Lara, I’ve known you long enough to guess you’ve got another set of orders ready to sign. I wanted a chance to talk you out of it."
 
 The chief of staff opens the door to the next room. Ziara Keln comes in without sitting down.
 
@@ -44,7 +44,7 @@ The chief of staff opens the door to the next room. Ziara Keln comes in without 
 
 > `[if: flag.orders.utility]` **Ziara Keln:** "The households that had the higher tariff suspended want to know which rate will be on their next bill."
 
-> **Livia Harvan:** "The Senate wants to know who had the authority to sign. The district offices want to know who answers for the service on Monday."
+> **Livia Harvan:** "Whatever you decide about the Senate, I’ll need to tell the districts who’s in charge on Monday."
 
 → answer
 

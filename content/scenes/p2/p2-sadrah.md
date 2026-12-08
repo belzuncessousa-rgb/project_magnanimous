@@ -68,7 +68,7 @@ A crane lifts a container clear of a truck. Sadrah waits while the port administ
 2. **"What interest rate?"** `[once]` `→ questions`
    ↳ > **Nima Sadrah:** "The illustration I sent Minister Fontes worked out at about half what the Fund charges you today. A firm rate would depend on the work and the repayment schedule."
 3. **"What if we can't repay?"** `[once]` `→ questions`
-   ↳ > **Nima Sadrah:** "Then we talk. We are patient. Our agreements are long."
+   ↳ > **Nima Sadrah:** "Then we talk. On a loan that runs for twenty years, I'd expect us to sit down together more than once."
    ↳ > **Celeste Aroun:** "In other countries, 'we talk' has meant a longer concession."
 4. **"Here is our answer."** `→ answer`
 

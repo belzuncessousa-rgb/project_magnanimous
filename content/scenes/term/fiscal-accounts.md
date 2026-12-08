@@ -38,11 +38,11 @@ Livia has placed cabinet papers at each seat. Yours includes a letter from a reg
 
 > `[if: flag.project1_awarded == 1 && flag.cartel_toll]` **Tobias Marne:** "The contractor's account for the road still has a charge against every delivery. The district wants to know whose receipt it should ask for."
 
-> `[if: !flag.project1_awarded && flag.great_project]` **Tobias Marne:** "The regional office can give people the scope under review. Before they give out a construction date, they need a funded order."
+> `[if: !flag.project1_awarded && flag.great_project]` **Tobias Marne:** "They can show people the plans we're looking at. I don't want them promising a start date until we've signed an order and found the money."
 
 > `[if: !flag.project1_awarded && !flag.great_project]` **Tobias Marne:** "We have no federal project to announce. I can give them the date of the next investment review. That's as far as I can go."
 
-1. **"Prepare a public reply with dates we can substantiate."** `[flag: fiscal_accounts_instruction = public_reply]`
+1. **"Prepare a public reply. Include the dates we can confirm."** `[flag: fiscal_accounts_instruction = public_reply]`
    ↳ > **Livia Harvan:** "I'll clear the draft against the departments' records before the office issues it."
 2. **"Give me a timetable for the orders already authorized."** `[flag: fiscal_accounts_instruction = timetable]`
    ↳ > **Livia Harvan:** "I'll ask each office for dates it's willing to confirm. The remaining proposals can come to the budget review."

@@ -22,7 +22,7 @@ The boat ties up below the pier of Porto Jari at low water. Someone on the pier 
 
 Two dredges are working the far bank. The clinic boat is moored beside the pier with its engine cover off. At the top of the steps, a man waiting by the blue police post takes off his hat and comes down to meet you.
 
-> **Mayor Jatobá:** "Madam President. Aurelio Jatobá, mayor for eleven years. The last president to stand on this pier was Castelar. He promised us the river."
+> **Mayor Jatobá:** "Madam President, I'm Aurelio Jatobá. I've been mayor here eleven years. Castelar was the last president to come down to this pier. You should have heard the plans he had for our river."
 
 > `[if: flag.cartel_dominance && done.term-cartel-dominance]` **Mayor Jatobá:** "You saw this stretch of river when you came before. We have the same boats and the same staff at the post."
 
@@ -32,7 +32,7 @@ Two dredges are working the far bank. The clinic boat is moored beside the pier 
 
 > `[if: flag.cartel_war == true && flag.cartel_war_response != 'army']` **Mayor Jatobá:** "You will excuse the sandbags at the post. Since the war began the boats come when the federal police have searched them, and there are nine policemen for the whole river."
 
-> `[if: !flag.cartel_dominance && flag.cartel_war != true && (flag.cartel_line == 'ignore' || flag.cartels_softened)]` **Mayor Jatobá:** "It is quiet. I will not tell you why it is quiet, and you did not come here to ask."
+> `[if: !flag.cartel_dominance && flag.cartel_war != true && (flag.cartel_line == 'ignore' || flag.cartels_softened)]` **Mayor Jatobá:** "It's quiet here now. I take it you'd prefer to leave it at that, Madam President."
 
 > `[if: flag.project.5 || flag.project.1]` **Mayor Jatobá:** "I hear the capital has been looking at the Ibira again. If there is a plan that covers this landing, please send me a copy."
 
@@ -81,7 +81,7 @@ Bento Arruda, who speaks for the Landless Workers' Front, has spread a sketch of
 
 > **Iracema Tuyú:** "Part of it is public land. The upper edge crosses the line our Council filed nine years ago. We are willing to discuss the ground below the creek. Bring the survey to the Council so the communities can see where each plot ends."
 
-> `[if: flag.taua_consulted]` **Iracema Tuyú:** "At Tauá you asked to hear the councils before anyone settled the scope. I'm asking you to do that here too."
+> `[if: flag.taua_consulted]` **Iracema Tuyú:** "At Tauá you gave the councils a chance to speak before you decided where the work would go. Could we do that here too?"
 
 > **Land officer:** "For titles below the creek I'd need a survey and the result of the consultation. Allow a season for that work. You can also ask the federal authorities to move the camp off the road, or leave it where it is for now."
 
@@ -122,8 +122,8 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 1. **"Propose a joint river patrol."** `[show if: !flag.tarev_stance]` `[cost: 1 EPI]` `[flag: tarev_stance = joint]` `[flag: tarev_stance_host = ibira]` `[tarev relation +1]` `[cartels capacity_rv -1]` `[-1 IDEN]` `→ pier`
    ↳ > **Envoy of Tarev:** "I'll send the Chairman your proposal. Our ministries can discuss what both sides would agree to before we announce anything."
 2. **"Our police will follow them across the river if they must."** `[show if: !flag.tarev_stance]` `[flag: tarev_stance = pressure]` `[flag: tarev_stance_host = ibira]` `[tarev relation -2]` `[tarev aggressiveness_rv +2]` `[cartels capacity_rv -1]` `[veldmoor relation -1]` `[nf opinion +1]` `[+1 FORCE]` `[+1 IDEN]` `→ pier`
-   ↳ > **Envoy of Tarev:** "I will report the sentence exactly as you said it. I advise you to remember it exactly as well."
+   ↳ > **Envoy of Tarev:** "I'll report your words to the Chairman exactly as you said them. I'm afraid he's likely to quote them back to you."
 3. **"The border stays as it is."** `[show if: !flag.tarev_stance]` `[flag: tarev_stance = none]` `[flag: tarev_stance_host = ibira]` `→ pier` `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened]` `[tarev relation +1]`
    ↳ > **Envoy of Tarev:** "Then we understand each other, Madam President."
 4. **"I have nothing to add to what is on paper."** `[show if: flag.tarev_stance]` `→ pier`
-   ↳ > **Celeste Aroun:** "That will do. He has his sentence to take home."
+   ↳ > **Celeste Aroun:** "That should do it. He can tell the Chairman he's heard it from you himself."

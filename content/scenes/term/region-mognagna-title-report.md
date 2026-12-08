@@ -21,7 +21,7 @@ At the district office, the justice officer spreads a photograph on the table. T
 
 > **Justice officer:** "Forty families, Madam President. They went in three weeks ago. The foreman calls every morning. He wants them out before they can bring in the beans. He keeps asking whether the families will have a right to come back for the crop if we move them."
 
-> **Bento Arruda:** "The corner was fallow for eleven years. We asked at the register. I still can't give the families a date when anyone will hear them."
+> **Bento Arruda:** "I checked at the registry. Nobody had planted that corner for eleven years. I've been asking for a hearing and I still can't give the families a date."
 
 > `[if: flag.coronel_pact]` **Bento Arruda:** "You left his estate out of the docket in exchange for the trucks. I've stood with people from those tents waiting for water from Almeida. After the truck leaves they still have to ask him if they can stay."
 
@@ -58,7 +58,7 @@ The registrar places the three earlier files beside the old map. She keeps the h
 
 > `[if: flag.mognagna_title_resolution == 'registered']` **Registrar:** "The third plot is in the buyer's name. Both sides signed and we verified the payment. The files for the crossing and the rent receipts still need hearings."
 
-> `[if: flag.mognagna_title_resolution == 'held']` **Registrar:** "All three filings have receipts. The old register still governs the holdings. I can tell the applicants how to renew their filings under the ordinary procedure."
+> `[if: flag.mognagna_title_resolution == 'held']` **Registrar:** "All three families have receipts. Nothing's changed in the register yet. I can show them how to renew their claims."
 
 1. **"Publish the permitted findings and the review procedure."** `[show if: flag.mognagna_title_resolution != 'held']` `[flag: mognagna_title_report = published]` `→ service`
    ↳ The registrar posts the procedure and a summary at the district office. The file with the households' details stays at the registry.

@@ -17,9 +17,9 @@ portraits: [kesht]
 
 `[if: flag.palace_incident_outcome != 'fatal']` The official brings a new report. The first is still in your desk. On the new schedule someone has written *please call back* beside a visitor's name.
 
-> `[if: flag.palace_incident_outcome == 'guard']` **Official:** "The review puts the Guard's intervention on the record. The rest of the inquiry is still open."
+> `[if: flag.palace_incident_outcome == 'guard']` **Official:** "We can confirm that the Guard intervened. We’re still waiting for the rest of the findings."
 
-> `[if: flag.palace_incident_outcome == 'guard' && flag.jaguars_restored]` **Official:** "The Guard office has added the date its service resumed to the staffing record. That's the date the review can cite."
+> `[if: flag.palace_incident_outcome == 'guard' && flag.jaguars_restored]` **Official:** "The Guard has confirmed the day they came back on duty. We can give the inquiry that date."
 
 > `[if: flag.palace_incident_outcome == 'safeguard']` **Official:** "The review has enough to confirm that you are safe. The inquiry is still open. The diary office wants to know what it can tell the people whose meetings were cancelled."
 

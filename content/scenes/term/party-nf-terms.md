@@ -22,7 +22,7 @@ turn: 3
 
 Henrick Daur puts one typed page on your desk, squares it with two fingers, and sits down without being asked.
 
-> **Caio Mertens:** "Senator Solano sends his regrets. He is in Tekoku, being photographed not being here."
+> **Caio Mertens:** "Senator Solano sends his regrets. He has a photographer following him around Tekoku today. He wanted to be quite sure people knew where he was."
 
 > **Henrick Daur:** "Edvar can talk about Zharan in the squares. I've brought you three things your own ministers could do here. Give me one clause and I can take an agreement to our twelve senators. I'll ask the speakers who travel with us to give you some room as well."
 
@@ -42,7 +42,7 @@ Henrick Daur puts one typed page on your desk, squares it with two fingers, and 
 
 > `[if: flag.curriculum_answer != 'withdrawn']` **Henrick Daur:** "Third, give a commission named by my party the national history syllabus. Education can sign it when the commission has written it."
 
-> `[if: flag.curriculum_answer == 'kept']` **Henrick Daur:** "On the third: your schools already give an hour to a pastor. A chapter for the nation is a smaller thing."
+> `[if: flag.curriculum_answer == 'kept']` **Henrick Daur:** "You've already found an hour a week for a pastor. Surely you can let us have a say in what children learn about their own country."
 
 > `[if: flag.faith_concession == 'curriculum' && !flag.curriculum_answer && !flag.kaval_resigned]` **Caio Mertens:** "Baal has already asked her to put his text in the basic schools. If you take this too, Kaval will have a pastor asking for part of her timetable and a party asking for the history course. She still has to answer for what gets taught."
 

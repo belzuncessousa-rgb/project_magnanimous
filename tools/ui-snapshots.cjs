@@ -17,7 +17,7 @@ async function fresh(b, vp, q = '') {
 const sp = async (p, n) => { for (let i = 0; i < n; i++) { await p.keyboard.press('Space'); await p.waitForTimeout(25); } };
 async function toMap(p) {
   if (SAVE) { await p.click('button:text-is("Continue")'); await p.waitForTimeout(400); return; }
-  await p.click('button:text-is("New game")'); await p.waitForTimeout(300);
+  await p.click('button:text-is("New game")'); await p.click('.begin-term'); await p.waitForTimeout(300);
   for (let k = 0; k < 8; k++) { const c = await p.$('.choice, .vn-choice'); if (c) await c.evaluate(el => el.click()); await sp(p, 30); }
   await p.waitForTimeout(300);
 }
@@ -25,8 +25,8 @@ const openApp = async (p, id) => { await toMap(p); await p.evaluate(() => window
   const a = await p.$(`.np-app-icon-button[data-app="${id}"]`); if (a) { await a.evaluate(el => el.click()); await p.waitForTimeout(250); } };
 const states = {
   title: async () => {},
-  vn: async (p) => { await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: KILL }); await p.click('button:text-is("New game")'); await p.waitForTimeout(300); await sp(p, 6); },
-  vn2: async (p) => { await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: KILL }); await p.click('button:text-is("New game")'); await p.waitForTimeout(300); await sp(p, 25); },
+  vn: async (p) => { await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: KILL }); await p.click('button:text-is("New game")'); await p.click('.begin-term'); await p.waitForTimeout(300); await sp(p, 6); },
+  vn2: async (p) => { await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'networkidle' }); await p.addStyleTag({ content: KILL }); await p.click('button:text-is("New game")'); await p.click('.begin-term'); await p.waitForTimeout(300); await sp(p, 25); },
   map: toMap,
   menu: async (p) => { await toMap(p); await p.evaluate(() => window.__app.openMenu()); },
   actions: async (p) => { await toMap(p); await p.evaluate(() => window.__app.toggleSidebar()); },

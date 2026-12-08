@@ -70,7 +70,7 @@ Marne moves the ruler along the road and stops at the scales.
 
 > **Arturo Trembolo:** "I'll send you the parcel numbers. When you price the line into the old yard, could you include what people here pay to get their grain there?"
 
-> **Tobias Marne:** "Yes. We ought to see both bills."
+> **Tobias Marne:** "Yes. Could your office get me a month's worth of haulage invoices? I'd like to compare them with the estimate I've been using."
 
 → questions
 

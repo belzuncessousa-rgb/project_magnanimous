@@ -43,6 +43,7 @@ export interface Popup {
   id: string;
   kind: 'reaction' | 'note' | 'report' | 'incident' | 'popup';
   from?: string;
+  afterScene?: string;
   /** flags set when the player opens it */
   flags?: Record<string, boolean | number | string>;
   title?: string;
@@ -428,6 +429,7 @@ export function normalizePopups(raw: unknown, key = 'popups'): Popup[] {
     id: s(p, 'id') ?? 'popup',
     kind: (READABLE_KINDS.includes(s(p, 'kind') ?? '') ? s(p, 'kind') : 'popup') as Popup['kind'],
     from: s(p, 'from'),
+    afterScene: s(p, 'afterScene'),
     flags: isObj(pick(p, 'flags')) ? (pick(p, 'flags') as Record<string, boolean>) : undefined,
     title: s(p, 'title'),
     text: s(p, 'text', 'body') ?? '',

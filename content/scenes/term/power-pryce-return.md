@@ -65,7 +65,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 2. **"First refusal on the next ore contract. Put it in writing."** `[flag: export_agreement = concession]` `[federation relation +2]` `[zharan relation -1]` `[-1 IDEN]` `[-1 ECON]`
    ↳ > **Lionel Pryce:** "Thank you. I'll take the written right back to Congress. Our buyers can settle a price when the ore contract is offered."
 3. **"Ibira's ore is promised to nobody."** `[federation relation -1]` `[nf opinion +1]` `[+1 IDEN]`
-   ↳ > **Lionel Pryce:** "Then it is promised to whoever arrives first with a port. I think we both know who that is."
+   ↳ > **Lionel Pryce:** "If Zharan builds you a terminal, Madam President, how many other buyers do you expect to see at the auction?"
 
 → asks
 
@@ -73,7 +73,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 ⚙️ Security cooperation against the cartels (cartels dossier, the Federation half of the two offers). The Federation offers intelligence, boats and financial investigators in exchange for a joint post on the upper Ibira and extradition. It also knows where the laboratories across the river are, in Tarev. Pryce reads back her line on the cartels. `security_coop.federation` = full / limited; either one also writes `tarev_stance = federation` if no stance exists yet. Read by the war meter of chapter 5 (full cooperation weakens the cartels and raises the risk of open war), the case lists (7.2: foreign evidence), and the dominance scene.
 
-> `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartel_accommodation]` **Lionel Pryce:** "The river has been quiet under your government. In Moreya quiet is not the word they use for it."
+> `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartel_accommodation]` **Lionel Pryce:** "You've had very little trouble on the river lately. People in Moreya have been asking me how you managed that."
 
 > `[if: flag.informants == 1]` **Lionel Pryce:** "You arrested three officials in your first months. Our people were impressed, and then asked who had been paying them."
 
@@ -116,7 +116,7 @@ Ambassador Pryce asked for the appointment three weeks ago and confirmed it twic
 
 > **Lionel Pryce:** "The Fund's board looks at Kunasai again in February. The Federation's director does not decide alone, but he is listened to. A longer schedule and a lower charge are possible between friends."
 
-> `[if: flag.fund_conditions]` **Lionel Pryce:** "And the conditions attached to last year's drawing can be read strictly or generously. That too is a matter of who is reading."
+> `[if: flag.fund_conditions]` **Lionel Pryce:** "There's also some room for interpretation in the conditions on last year's loan. I could speak to our director about that."
 
 > **Celeste Aroun:** "His director can vote for a longer schedule. We'd still need the rest of the board to agree. Fontes can tell us what we'd gain if they do."
 

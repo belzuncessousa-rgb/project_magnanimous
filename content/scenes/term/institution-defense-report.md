@@ -67,7 +67,7 @@ The Defense minister waits until the quartermaster has left. He closes the regis
 3. **"Invite the chiefs to lunch. I'll listen to them myself."** `[cost: 1 PT]` `[flag: command_assured = true]` `[flag: command_warning = met]` `[armed_forces opinion +1]`
    ↳ > **Aldric Voss:** "I'll ask them to come. I can give them the topics we've just discussed so they know what you're willing to hear."
    ↳ At lunch, General Ernesto Cazal comes in service dress, without decorations. The Chief of Army Staff waits for the others to take their seats before he addresses you.
-   ↳ > **Ernesto Cazal:** "Madam President. The army asks for very little. It asks to be told things before it reads them. Thank you for the lunch."
+   ↳ > **Ernesto Cazal:** "Thank you for inviting us, Madam President. The last time a decision like this was taken, some of my officers first heard about it in the papers. I'd appreciate a call."
 4. **"The budget stands. Officers do not ask the Republic who speaks for them."** `[flag: command_warning = refused]` `[flag: path_hold += 1]` `[-1 FORCE]`
    ↳ > **Aldric Voss:** "I'll tell them the budget stands and remind them where they're to send their requests."
 
@@ -104,6 +104,6 @@ The Defense minister waits until the quartermaster has left. He closes the regis
 
 ## close
 
-> `[if: capacity.armed_forces >= 75]` **Aldric Voss:** "General Cazal is enjoying the newspapers this year. He is in them often. I mention it because he does."
+> `[if: capacity.armed_forces >= 75]` **Aldric Voss:** "Have you seen how often General Cazal makes the papers these days? He keeps bringing in the cuttings."
 
 → END

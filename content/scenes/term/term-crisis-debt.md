@@ -17,11 +17,11 @@ portraits: [fontes]
 
 Fontes comes in before the morning papers. He has one sheet, already creased.
 
-> **Alexander Fontes:** "The agencies marked us down at midnight. Two grades. The letter says the interest takes too much of what we collect, and they do not believe it will take less."
+> **Alexander Fontes:** "At midnight the agencies dropped us two grades. Here, they've underlined the share of our revenue that goes on interest. They don't see it coming down."
 
 > `[if: fiscal.arrears_ratio > 0]` **Alexander Fontes:** "They gave extra weight to the overdue bills. Their letter has the suppliers' ledger beside the debt schedule."
 
-> `[if: flag.debt_borrowed_amount > 0]` **Alexander Fontes:** "They also counted what we drew. The loans were inside the limit when we signed them. The receipts did not follow."
+> `[if: flag.debt_borrowed_amount > 0]` **Alexander Fontes:** "They've counted what we borrowed as well. We were within the limit when we signed, but we never got the revenue we were expecting."
 
 > `[if: flag.debt_creditor == 'zharan' && flag.zharan_port == 'berth']` **Alexander Fontes:** "Sadrah's bank asked for the commercial berth terms again. Those are the papers we kept in force when they took over their share of the debt."
 
@@ -38,8 +38,8 @@ Fontes comes in before the morning papers. He has one sheet, already creased.
 2. **"Ask the Fund for a rescue, on its terms."** `[show if: !flag.no_more_fund && !flag.debt_default && !flag.debt_repudiated]` `[flag: debt_crisis_response = rescue]` `[flag: fund_conditions = true]` `[flag: fund_privatisation = true]` `[flag: arrears_settlement = pay]` `[federation relation +1]` `[unions opinion_rv -2]` `[cv opinion_rv -2]` `[nf opinion_rv -1]` `[-1 ECON]` `[-1 IDEN]`
    ↳ > **Alexander Fontes:** "The rescue adds one loan to the balance. It covers the overdue bills, with a little cash left over. The board wants the spending cap and the sale list in force. I'll have Treasury enter both conditions."
 3. **"We cannot pay. Say so."** `[show if: !flag.debt_default]` `[flag: debt_crisis_response = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[cp capacity_rv +8]`
-   ↳ > **Alexander Fontes:** "Then I draft the notice tonight. I will sign it. I will not tell you it is a plan."
+   ↳ > **Alexander Fontes:** "I'll draft the notice tonight and sign it myself. I'm afraid I still don't know how we're going to pay those bills."
 4. **"Change nothing. They will come back."** `[flag: debt_crisis_response = none]` `[fontes loyalty -1]`
-   ↳ > **Alexander Fontes:** "I'll tell the banks the schedule stands. They will ask what it stands on."
+   ↳ > **Alexander Fontes:** "I'll tell the banks we're keeping to the schedule. What do I say when they ask where we'll get the money?"
 
 → END

@@ -286,13 +286,13 @@ describe('1.3 Avros, Tamarin, the appraisals', () => {
   });
 
   it('the appraisals say what each project is for', () => {
-    const rail = at({ picks: { 'p1-great-project': [/national railway/i] }, hear: /ore we could sell|grain goes the rest|about output|knowledge more than output/i }, 1.3);
+    const rail = at({ picks: { 'p1-great-project': [/national railway/i] }, hear: /ore we could sell|grain goes the rest|figures for national output.*fewer children|three more studies behind these/i }, 1.3);
     const heard = heardIn(rail, 'p1-planning-briefing');
     expect(heard).toMatch(/ore we could sell/i);
     expect(heard).toMatch(/a lorry back on the farm by lunchtime/i);
-    expect(heard).toMatch(/not about output/i);
+    expect(heard).toMatch(/barely change the figures for national output/i);
     expect(heard).toMatch(/three more studies behind these/i);
-    expect(heardIn(at({ picks: { 'p1-great-project': [/housing and sanitation/i] }, hear: /output figures/i }, 1.3), 'p1-great-project')).toMatch(/will not show in the output figures/i);
+    expect(heardIn(at({ picks: { 'p1-great-project': [/housing and sanitation/i] }, hear: /saving on water.*hardly register in our output figures/i }, 1.3), 'p1-great-project')).toMatch(/saving on water/i);
   });
 
   it('Avros: shielding him is a rule bent, and only one thought follows the scene', () => {
@@ -905,7 +905,7 @@ describe('3.2 to 3.3 The man who nearly won', () => {
     expect(heard).toMatch(/kunasai chooses its own partners/i);
     expect(heard).not.toMatch(/considered seriously/i);
     // Daur speaks for the other half of the Front, and Solano lets it stand
-    expect(heard).toMatch(/Henrick Daur: That is abroad\. I'll say the part at home/i);
+    expect(heard).toMatch(/Henrick Daur: .*port.*our carriers.*Treasury/i);
   });
 
   it('common ground on Tekoku only: a channel, a charge, and no compass', () => {
@@ -1063,7 +1063,7 @@ describe('3.3 The river', () => {
 
   it('each minister answers for an earlier decision', () => {
     const watched = heardIn(river(quiet, /leave them in place/i, /keep building the cases/i), 'term-cartel-truce');
-    expect(watched).toMatch(/Renata Salgado: .*watched for ten months/i);
+    expect(watched).toMatch(/Renata Salgado: .*ten months gathering evidence quietly/i);
     expect(watched).toMatch(/Darian Kesht: .*two men we left in place/i);
     expect(watched).toMatch(/Aldric Voss: .*older than the lieutenants/i);
     const arrested = heardIn(river(/make it public that we are/i, /arrest all three/i, /keep building the cases/i), 'term-cartel-truce');
@@ -1072,7 +1072,7 @@ describe('3.3 The river', () => {
     // the warning before the palace chain, a turn or more ahead of it
     expect(arrested).toMatch(/Darian Kesht: One more observation\. Since the arrests, men who are not ours/i);
     const calm = heardIn(river(soften, /do nothing for now/i, /keep building the cases/i), 'term-cartel-truce');
-    expect(calm).toMatch(/Renata Salgado: In January the operations in Ibira were postponed/i);
+    expect(calm).toMatch(/Renata Salgado: We put off the operations in Ibira in January/i);
     expect(calm).toMatch(/Darian Kesht: .*believes there is an understanding/i);
   });
 
@@ -1086,7 +1086,7 @@ describe('3.3 The river', () => {
     expect(flagsOf(retracted.game).cartel_accommodation).toBe(0);
     expect(flagsOf(retracted.game).cartel_cases_late).toBe(true);
     expect(flagsOf(retracted.game).cartel_retracted).toBe(true);
-    expect(heardIn(retracted, 'term-cartel-truce')).toMatch(/there is no understanding/i);
+    expect(heardIn(retracted, 'term-cartel-truce')).toMatch(/Darian Kesht: .*people on the river.*no agreement with us/i);
   });
 
   it('move now: the FORCE decision of the chapter, paid in money and in what the cartels will answer', () => {
@@ -1276,8 +1276,8 @@ describe('3.2 and 3.3: the answers the random walk does not draw also reach an e
 
 describe('3.3 Loose ends', () => {
   it('the Alliance says it will file the donations clause, so Lara hears it from the Alliance first', () => {
-    const terms = at({ hear: /Roan Telves: /, picks: { 'party-ca-terms': [/keep your paper, senator/i] } }, 3.3);
-    expect(heardIn(terms, 'party-ca-terms')).toMatch(/at a later sitting the alliance will file/i);
+    const terms = at({ hear: /Roan Telves: .*donations to churches.*sitting of its own/i, picks: { 'party-ca-terms': [/keep your paper, senator/i] } }, 3.3);
+    expect(heardIn(terms, 'party-ca-terms')).toMatch(/bringing a proposal to the Senate on large donations to churches/i);
     expect(flagsOf(terms.game).ca_terms).toBe('none');
   });
 

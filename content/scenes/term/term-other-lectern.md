@@ -18,7 +18,7 @@ follows: term-final-address   # merged by meeting (revision, December 2026): the
 
 ## opening
 
-The office is nearly empty. The announcer introduces the rival over the radio beside the coffee machine. The aide takes an unused sheet of campaign paper from the tray and turns up the volume.
+The office is nearly empty. On the radio beside the coffee machine, the announcer introduces the next speaker. The aide takes an unused sheet of campaign paper from the tray and turns up the volume.
 
 > `[if: flag.record.main_rival != 'pm']` **Campaign aide:** "He is answering you live. They gave him four minutes."
 
@@ -34,7 +34,7 @@ The office is nearly empty. The announcer introduces the rival over the radio be
 
 ⚙️ Lucas Belzens, when he is the main rival: one line, the first that applies.
 
-> `[if: flag.record.main_rival == 'lucas' && flag.address.economy && flag.record.economy_outcome != 'growth']` **Lucas Belzens:** "The President gave us the output figures in words. Listen to what she says about where we finished. Then ask what four years of her budgets bought."
+> `[if: flag.record.main_rival == 'lucas' && flag.address.economy && flag.record.economy_outcome != 'growth']` **Lucas Belzens:** "You’ve heard the President’s account of how much we produce today. Now think about what we spent over those four years. Are you satisfied with what we got for it?"
 
 > `[if: flag.record.main_rival == 'lucas' && !(flag.address.economy && flag.record.economy_outcome != 'growth') && flag.address.accountability && flag.record.corruption != 'clean']` **Lucas Belzens:** "The President spoke about how the case is being handled. I'd ask whose name was on the orders the officials are looking at, and when the public gets to hear the answer."
 
@@ -42,11 +42,11 @@ The office is nearly empty. The announcer introduces the rival over the radio be
 
 > `[if: flag.record.main_rival == 'lucas' && flag.lectern_wrong && flag.record.economy_outcome == 'growth']` **Lucas Belzens:** "The country is producing about what it did on her first day in office. Look up the figures for the year she took office and this year."
 
-> `[if: flag.record.main_rival == 'lucas' && flag.lectern_wrong && flag.record.economy_outcome != 'growth']` **Lucas Belzens:** "She broadcast that speech without giving us an account of what she did in office. Go back to the recording and try to find an account of it."
+> `[if: flag.record.main_rival == 'lucas' && flag.lectern_wrong && flag.record.economy_outcome != 'growth']` **Lucas Belzens:** "I kept waiting for the President to tell us what she’d done with her four years in office. Perhaps she’d like another few minutes on the air."
 
 ⚙️ Edvar Solano, when he is the main rival: one line, the first that applies.
 
-> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')]` **Edvar Solano:** "The President calls them partners. Read the papers she signed and tell me which of them a partner would have asked for."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')]` **Edvar Solano:** "When the President calls these people our partners, I wonder how many of you have seen the terms they made her sign."
 
 > `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && !(flag.address.abroad && (flag.record.abroad == 'dependent' || flag.record.abroad == 'federation' || flag.record.abroad == 'zharan')) && flag.address.services && flag.record.social == 'deteriorated']` **Edvar Solano:** "She listed clinics. Ask the people who stood in the queue outside them whether they live better than four years ago."
 
@@ -60,7 +60,7 @@ The office is nearly empty. The announcer introduces the rival over the radio be
 
 > `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && !flag.address.abroad && flag.address.safety]` **Edvar Solano:** "She left public safety out of her address tonight. People who lock their doors at dusk will want to know why."
 
-> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && !flag.address.abroad && !flag.address.safety && flag.address.economy]` **Edvar Solano:** "She gave an address about the record and left out what the country produces. People in the North have a right to hear that return."
+> `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && !flag.address.abroad && !flag.address.safety && flag.address.economy]` **Edvar Solano:** "I’d like her to come north and tell us how much this country produces today. She left that out of her speech."
 
 > `[if: flag.record.main_rival != 'lucas' && flag.record.main_rival != 'pm' && flag.lectern_wrong && !flag.address.services && !flag.address.abroad && !flag.address.safety && !flag.address.economy]` **Edvar Solano:** "She left accountability out of the address. Four years of questions about decisions this government made, and we still haven't heard her answer them."
 

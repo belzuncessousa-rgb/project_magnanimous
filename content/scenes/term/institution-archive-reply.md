@@ -15,9 +15,9 @@ turn: 2
 
 `[if: !flag.archive_military_release_ordered && !flag.archive_military_release_held]` The Justice minister brings the registrar's cover sheet. The number at the top is the same one the families have on their petition. Beneath it are the offices that received requests to look for records.
 
-> `[if: !flag.archive_military_release_ordered && !flag.archive_military_release_held]` **Renata Salgado:** "The registry has accepted the request and sent it to the custodians. This is the search receipt. The registrar can write to each family about which offices are looking for their records. We'll need a report from those offices to tell them what turned up."
+> `[if: !flag.archive_military_release_ordered && !flag.archive_military_release_held]` **Renata Salgado:** "Here's the receipt. The registrar has sent out the names and dates. It'll be a while before we can tell the families whether anyone found a match."
 
-> `[if: flag.archive_military_release_ordered || flag.archive_military_release_held]` **Renata Salgado:** "Now, about the letters. Do you want each family to have the list of offices we asked to look?"
+> `[if: flag.archive_military_release_ordered || flag.archive_military_release_held]` **Renata Salgado:** "In the meantime, shall we tell each family who's looking for them?"
 
 1. **"Ask the registry to include the offices and reference number in each reply."** `[flag: archive_search_reply = traceable]` `→ END`
    ↳ > **Renata Salgado:** "I'll ask the registrar to put the office and reference number in the next status letter. Then people can tell us exactly which request they're asking about."

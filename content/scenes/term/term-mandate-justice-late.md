@@ -12,11 +12,11 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ## opening
 
-> **Renata Salgado:** "The new posts can take referrals, examine public contracts or bring the employers and workers to the table. The people signing for each piece of work need their own authority."
+> **Renata Salgado:** "Where do you want the new staff? I can use them on the backlog of cases, put them to work reviewing public contracts or send them to negotiate with the employers and unions."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Renata Salgado:** "Each of them takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+> **Renata Salgado:** "Each team costs 5.0 billion to set up. Their salaries come out of my budget."
 
 → instructions
 
@@ -45,6 +45,6 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
 
-> **Renata Salgado:** "There is still room in the total for a second assignment. I can put it under a separate instruction."
+> **Renata Salgado:** "I can still afford another team. Do you want me to take on anything else?"
 
 → instructions

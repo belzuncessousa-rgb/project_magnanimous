@@ -25,17 +25,17 @@ Nima Sadrah stands when you enter the same room above the container terminals. A
 
 > `[if: flag.zharan_financing]` **Nima Sadrah:** "You asked for a memorandum last year. The bank has kept the correspondence. Today I'd like to discuss what our lines would need at Katanaí."
 
-> `[if: flag.zharan_financing_studied && !flag.zharan_financing]` **Nima Sadrah:** "Last year you said you would study our offer. We have not hurried you. We do not hurry anyone."
+> `[if: flag.zharan_financing_studied && !flag.zharan_financing]` **Nima Sadrah:** "Last year you asked for time to study our offer. I hope you've had a chance to look at it."
 
 > `[if: flag.pryce_position == 'concede']` **Nima Sadrah:** "I am told Kunasai is a partner of the Federation. Partners of the Federation also need ports."
 
-> `[if: flag.pryce_position == 'refuse']` **Nima Sadrah:** "I am told the Ambassador went home with nothing. Zharan never asks its friends to refuse anyone. It notices when they do."
+> `[if: flag.pryce_position == 'refuse']` **Nima Sadrah:** "I am told the Ambassador went home with nothing. I hadn't expected you to turn him down. The Premier was very interested to hear about it."
 
 > `[if: flag.pryce_position == 'bargain']` **Nima Sadrah:** "I am told you made a trade with the Ambassador. We admire a good trade."
 
 > `[if: flag.export_agreement == 'concession']` **Nima Sadrah:** "I understand buyers from the south will have first refusal on the Tauá ore. Our own buyers will want to know how they'll be heard when that contract is offered."
 
-> **Nima Sadrah:** "I have one request and some things to offer. The request is a place at this port."
+> **Nima Sadrah:** "What I'd like to take home with me is an agreement on a place for our ships here. I can offer you a few things in return."
 
 → asks
 
@@ -121,7 +121,7 @@ Nima Sadrah stands when you enter the same room above the container terminals. A
    ↳ > **Nima Sadrah:** "On the first page. Premier Kasrai will want to thank you himself."
    ↳ Aroun has the hiring clause moved to the first page before you sign. The delegate asks for a copy for the hiring hall. He folds it once and takes the stairs down to the quay.
 3. **"Katanaí is not for lease, and there is no berth to spare this year."** `[flag: zharan_port = refused]` `[zharan relation -2]` `[nf opinion +1]` `[+1 IDEN]`
-   ↳ > **Nima Sadrah:** "This year. I will write it down as this year."
+   ↳ > **Nima Sadrah:** "I'll tell the Premier we should ask you again next year."
 
 ## close
 

@@ -7,6 +7,8 @@ when: "flag.great_project == 1"
 priority: 1
 ---
 
-# A Country That Digs: Vento Bets the Term on Ibira
+# Vento chooses the Tauá mine
 
-The President has chosen the rare earths of the Tauá Hills as her government's first great project — the boldest of the three options and, in the Ledger's view, the only one with a chance of paying for itself within a generation. The difficulty is not the ore but everything above it: forest, Indigenous land, and a river nobody in New Veldrania governs. Investors have expressed interest.
+The government will put its first major investment into the rare earth deposits in the Tauá Hills. Several investors have already expressed interest. The Ledger believes export income could cover the cost of the works within a generation.
+
+Two rivers and eleven villages lie inside the proposed concession. The Ibira Peoples’ Council has asked to be consulted before survey crews go in.

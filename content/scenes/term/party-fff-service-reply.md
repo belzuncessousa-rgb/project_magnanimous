@@ -28,7 +28,7 @@ The Archbishop's vicar has brought the schedule you sent back. The council has s
 
 Once the vicar has gone, Muul takes his seat with the FFF's proposal. He leaves the revised Communion schedule with the municipal papers.
 
-> `[if: flag.communion_service_decision == 1]` **Kerner Muul:** "The market kitchen has its notice now. Our centres still have their own application. I'd like to know what I can tell them when I take this to the bench."
+> `[if: flag.communion_service_decision == 1]` **Kerner Muul:** "The market kitchen's got its notice. Joana's going to ask me how much longer our centres have to wait. Have you had a chance to look at our application?"
 
 > `[if: flag.communion_service_decision == 2]` **Kerner Muul:** "The kitchens will stay with the municipality. The centres have a separate request I'd still like my bench to hear."
 

@@ -34,7 +34,7 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 
 > **Caio Mertens:** "The benches asked me to put the promises in one place before Fontes closes the budget. I've written the date of the vote beside each one."
 
-> `[if: flag.bench_debt.opp == 'ministry']` **Odel Harvan:** "The promise to my party was a ministry, later. I wrote the date down. It is later."
+> `[if: flag.bench_debt.opp == 'ministry']` **Odel Harvan:** "When I asked you about a ministry for my party, you said we'd settle it later. How much longer do you need, Lara?"
 
 ⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
 ⚙️ The OPP's "ministry, later" is now a real ministry from its list: Justice, Interior and Labour, with Intelligence as its fallback. Slots `nominee_opp_justice`, `nominee_opp_intelligence` (PLACEHOLDERS). The existing answers are unchanged: paying the list in full gives the secretariat for regional works now, which is the smaller way to be even (`opp_ministry_honoured`, `nominee_opp_works`) and leaves no claim on the cabinet. The new answer pays the rest of the list at the ordinary price and promises the chair for the next cabinet (`bench_debts = honoured`, `ask.opp`, `ask.opp.fallback`); if the OPP gets neither chair at 8.1 the list counts as broken (`bench_debts = broken`, src/game/cabinet.ts). Justice collides with the Vanguard, the Alliance, Faith and Family and the Capital Party; Intelligence with the Vanguard.
@@ -47,7 +47,7 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 
 > `[if: flag.bench_debt.opp && flag.bench_debt.opp != 'ministry' && flag.bench_debt_bill.opp == 'term_pec']` **Odel Harvan:** "My party voted your constitutional text for a concession you named in February. I have the sentence here, with the date."
 
-> `[if: flag.bench_debt.opp && flag.nominee.opp_port == 'accepted' && !flag.port_director_moved]` **Odel Harvan:** "You appointed my candidate to the port in your first year. I mention it so that you remember my names are good."
+> `[if: flag.bench_debt.opp && flag.nominee.opp_port == 'accepted' && !flag.port_director_moved]` **Odel Harvan:** "You appointed my candidate to the port in your first year. I'd be happy to put you in touch with the man I have in mind this time."
 
 > `[if: flag.bench_debt.opp && flag.nominee.opp_port == 'accepted' && flag.port_director_moved]` **Odel Harvan:** "You appointed my candidate to the port in your first year, and then you moved him to another desk. Both dates are in this diary."
 
@@ -57,9 +57,9 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 
 > `[if: flag.bench_debt.cp && flag.bench_debt_bill.cp != 'term_pec']` **Caio Mertens:** "Vando Trembolo sends a note. The Capital Party lent you its votes for a line to the farm districts. He has not seen the line."
 
-> `[if: flag.bench_debt.cp && flag.bench_debt_bill.cp == 'term_pec' && flag.constitution.finance == 'retention']` **Caio Mertens:** "Vando Trembolo sends a note. The farms voted your constitution for retention, and for what you said beside it. Retention he has. The rest he is still waiting for."
+> `[if: flag.bench_debt.cp && flag.bench_debt_bill.cp == 'term_pec' && flag.constitution.finance == 'retention']` **Caio Mertens:** "Vando Trembolo sends a note. He says the farm districts got the right to keep more of their revenue. He's asking what became of the rest of the deal."
 
-> `[if: flag.bench_debt.cp && flag.bench_debt_bill.cp == 'term_pec' && flag.constitution.finance != 'retention']` **Caio Mertens:** "Vando Trembolo sends a note. The farms voted your constitution without retention in it, on your word about the farm districts. He has kept the word."
+> `[if: flag.bench_debt.cp && flag.bench_debt_bill.cp == 'term_pec' && flag.constitution.finance != 'retention']` **Caio Mertens:** "Vando Trembolo sends a note. He says he persuaded the farm districts to accept a constitution without retention because of what you promised them. They'd like a date."
 
 > `[if: flag.bench_debt.nf]` **Caio Mertens:** "Daur, for the Front: the border road in Tekoku you agreed to look at kindly."
 
@@ -73,11 +73,11 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 
 > `[if: flag.bench_debt.fff]` **Caio Mertens:** "Pastor Muul asks where the family centres stand in the services appropriation. He wants the figure before he answers the halls."
 
-> `[if: flag.bench_debt.pm]` **Caio Mertens:** "And your own bench, which never asks, has asked."
+> `[if: flag.bench_debt.pm]` **Caio Mertens:** "I've heard from our own bench as well. They'd like an answer before the budget closes."
 
 ⚙️ Side-demands (`party-benches-rooms`, 4.1; src/game/benches.ts). Each promise made in the benches' rooms is on this list as that bench's debt, and the lines above already name it (the road, the centres, the housing line, the audit posts, the works list, the ministry). One line says where they came from. The answer to the list settles each of them: honoured writes `side_kept.<party>` and the demand's own effect; broken writes `side_broken.<party>`, a second cost on top of this room's, and that bench is paid before it votes from then on.
 
-> `[if: flag.sides_taken]` **Caio Mertens:** "Some of these were said in this office in February, with the leaders in the room. They remember the chairs they sat in."
+> `[if: flag.sides_taken]` **Caio Mertens:** "I've checked the dates against my diary. Some of these go all the way back to those meetings we had here in February."
 
 > `[if: flag.side.opp.works]` **Odel Harvan:** "And the works list in my party's order. Mantel sent it to Planning the same night. I have the copy."
 
@@ -155,7 +155,7 @@ Mertens has asked for ten minutes and brought Owin Dara with him. The Health min
 
 > `[if: flag.budget.health != 'cut' && flag.constitution.seats_applied != 'output' && flag.constitution.seats_applied != 'population']` **Owin Dara:** "Mognagna's party asked me to stand for the Senate. I'd have to leave the ministry before the lists close."
 
-> **Caio Mertens:** "A chair like that is worth something. The OPP has a doctor it would like to see in it. I'm saying so because I'm paid to."
+> **Caio Mertens:** "Owin, I hope you'll forgive me for bringing this up while you're still here. If you do decide to stand, my party has a doctor we'd like Lara to meet."
 
 1. **"I'd like to keep you until the election, Owin."** `[flag: cabinet_departure = kept]` `[dara loyalty -1]`
    ↳ > **Owin Dara:** "Then I'll stay. I'd ask you to say a word in Mognagna when the lists reopen."

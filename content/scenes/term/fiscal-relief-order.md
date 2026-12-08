@@ -20,7 +20,7 @@ When the accounts reach Mognagna, Dara invites a cooperative representative to t
 
 > `[if: flag.famine_relief == 1]` **Woman from the cooperative:** "The depot wrote 'mill' on our receipt and I signed for the chapel. Your governor put both names on the list, so the driver knew where to go. The first baskets meant we could keep our beans to plant."
 
-> `[if: flag.famine_relief == 1]` **Owin Dara:** "The estimate today comes from districts that have households beyond the first programme's stops. The depots have compared the applications with the original receipts."
+> `[if: flag.famine_relief == 1]` **Owin Dara:** "Some families live too far from those stops to collect a basket. Their districts have sent us an estimate for reaching them. The depots have compared the applications with the original receipts."
 
 > `[if: flag.famine_relief == 2]` **Woman from the cooperative:** "I met the soldiers at the turn by the mill. They brought water and baskets. We had to set our own beans aside for planting. The cooperative is asking for seed on this run."
 
@@ -32,7 +32,7 @@ When the accounts reach Mognagna, Dara invites a cooperative representative to t
 
 Dara compares the last page of the notebook with a loading list from the depot.
 
-> **Owin Dara:** "The depots can carry another run of food baskets for 6.0. It's 10.0 if we send seed too. We can use the same trucks and the cooperative can take the seed when the baskets arrive. The water deliveries have their own schedule."
+> **Owin Dara:** "Another delivery of food baskets would cost six billion. Ten billion if we include the seed. We can use the same trucks and the cooperative can take the seed when the baskets arrive. The water deliveries have their own schedule."
 
 1. **"Fund the additional food run."** `[cost: 6 FC]` `[flag: fiscal_relief_order = food]`
    ↳ Dara signs the food order and gives the woman the depot's contact.

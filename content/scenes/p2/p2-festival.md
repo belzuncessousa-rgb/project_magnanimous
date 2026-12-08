@@ -46,7 +46,19 @@ The girl sings the first line. A whole row of people waiting for fried cakes joi
 
 > **Nara Luzia:** "There, Governor. You've had an encore and you haven't had to pay us twice."
 
-She puts the shoe back on and shakes your hand. Porper looks at the microphone. Somebody has already switched it on. He introduces you from the stage while Nara waits to let you past on the steps.
+She puts the shoe back on and shakes your hand.
+
+> "Is it going to hold?"
+
+> **Nara Luzia:** "For the photographs, I hope. Have you seen the floor up there?"
+
+She lifts her foot and shows you a thin curl of wood caught under the strap. The little girl is still at the barrier.
+
+> **Nara Luzia:** "What's your name, love?"
+
+The answer gets lost as the musicians strike up again. Nara bends down to ask her a second time.
+
+Porper looks at the microphone. Somebody has already switched it on. He introduces you from the stage while Nara waits to let you past on the steps.
 
 1. **Speak about the transfers, the water and what the government will give the region.** `[approval +5 @ mognagna]` `[+1 WELF]` `[cv opinion +1]` `[fff opinion +1]` `[approval -1 @ tekoku, ibicui]` `[flag: festival = 1]`
    ↳ > **Lara Vento:** "The towns here have had a hard year. Farming families need to be able to buy food and still have seed to plant."

@@ -27,6 +27,16 @@ Marco brings you to a table by the side wall. Dorival Sena, the president of the
 
 > **Marco Prestes:** "I tell them to eat breakfast. It's what I do."
 
+He takes a fresh pot of coffee over to the counter. A man in a faded work shirt catches his sleeve and asks whether anyone from the night shift is coming up.
+
+> "What time did they finish?"
+
+> **Dorival Sena:** "Six. If they've missed the first bus, some of them will still be walking up."
+
+> **Marco Prestes:** "Save them the seats by the door, Dorival. Last time you had a meeting here they had to stand through the whole thing."
+
+Sena gets up and carries his jacket over to the window ledge.
+
 > `[if: flag.marco_deadline && !flag.budget_deferred]` **Marco Prestes:** "In January you asked me for time until the budget. When the Senate voted in March, we went through the paper here. People wanted to know when the decisions would reach this street."
 
 > `[if: flag.marco_deadline && flag.budget_deferred && !flag.budget_vote_returned]` **Marco Prestes:** "In January you asked me for time until the budget. In March I came down here with the paper to explain the vote. We read the whole thing over breakfast. There hadn't been one."

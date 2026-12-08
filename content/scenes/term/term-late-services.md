@@ -54,9 +54,9 @@ Vidal has put a second sheet under the estimate. Down the left are the names of 
 
 > **Owin Dara:** "The packing house closes at noon on Saturday. It's a ten-minute walk. We could get through that whole sheet in one afternoon."
 
-> `[if: flag.initiative.public_health && flag.budget.health != 'cut']` **Owin Dara:** "I can move a team from Thursday. The people who come in on the Thursday bus would have to wait another week. Keeping both days costs two."
+> `[if: flag.initiative.public_health && flag.budget.health != 'cut']` **Owin Dara:** "I can move a team from Thursday. The people who come in on the Thursday bus would have to wait another week. Keeping both days would cost another 2.0 billion."
 
-> `[if: !flag.initiative.public_health || flag.budget.health == 'cut']` **Owin Dara:** "Every team on that rota is already covering two desks. An extra shift costs two."
+> `[if: !flag.initiative.public_health || flag.budget.health == 'cut']` **Owin Dara:** "Every team on that rota is already covering two desks. I’d need another 2.0 billion to cover the extra shift."
 
 > `[if: flag.control.health == 'mixed' || flag.control.health == 'private']` **Owin Dara:** "That includes the patients' fees. Otherwise half the names on that page will wait for payday."
 
@@ -176,9 +176,9 @@ A photograph slips out of the staffing return. Two schoolhouses, taken from the 
 
 > **Marta Leal, by telephone:** "The woman we sent up last winter came down on the third Sunday. She'd spent two Sundays waiting for somebody to go past so she'd have someone to talk to."
 
-> `[if: education@mognagna >= 40]` **Marta Leal, by telephone:** "We have two local passes this year. They've applied together. I can offer them both posts if you'll let the district appoint ahead of the national list."
+> `[if: education@mognagna >= 40]` **Marta Leal, by telephone:** "Two women from here passed the exam this year. They’ve applied together. I can offer them both posts if you'll let the district appoint ahead of the national list."
 
-> `[if: education@mognagna < 40]` **Marta Leal, by telephone:** "One local pass this year. Her sister has to sit the arithmetic paper again in June. The one who passed won't go up alone."
+> `[if: education@mognagna < 40]` **Marta Leal, by telephone:** "Only one of the sisters passed this year. She won’t go up there on her own, and her sister can’t take the arithmetic paper again until June."
 
 > **Marta Leal, by telephone:** "Two relief teachers will go for a term if we pay for lodgings. Or I can keep the morning bus going down to the valley. It leaves the ridge at five."
 
@@ -197,7 +197,7 @@ A photograph slips out of the staffing return. Two schoolhouses, taken from the 
 
 ⚙️ One line of invitation (3 December): the year's count at Sugar Bay (`party-faith-count`) is an optional stop of its own in this turn, and the Health minister says it exists. Spoken by the acting minister if Dara has left.
 
-> `[if: flag.first_budget_signed && !done.party-faith-count]` **Owin Dara:** "One more thing for your diary. Sugar Bay closes its count of the dry season this week, and both churches bring their books. Nobody expects you there. If you came, they would notice."
+> `[if: flag.first_budget_signed && !done.party-faith-count]` **Owin Dara:** "One more thing for your diary. Both churches are bringing their accounts to Sugar Bay this week to go over what they spent during the dry season. You’d be welcome if you had time to come."
 
 1. **"Publish the record, with the gaps in it."** `[flag: late_service_public = true]`
    ↳ > **Owin Dara:** "I'll keep the district names on every page and put the office number beside the items still open."

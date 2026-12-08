@@ -43,6 +43,14 @@ Your mother is at the kitchen table when you arrive. Her ankles are swollen and 
 
 Ivone takes the August appointment slip off the fridge and lays it by your cup. Your mother turns it round so you can read it.
 
+> "Is that your writing, Mum?"
+
+> **Celia Vento:** "The date is mine. Your father put the time on it."
+
+> **Ivone:** "He's put the time the bus leaves. The appointment's an hour later."
+
+> **Celia Vento:** "Yes, well, last time he did it the other way round."
+
 > **Celia Vento:** "Your father says he'll take me. I've told him to get there early. Last time he wanted to fit the market in first."
 
 1. **"I'll have a doctor come to the house this week."** `[celia loyalty -1]` `[flag: celia_doctor = true]`

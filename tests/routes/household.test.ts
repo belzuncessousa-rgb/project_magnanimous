@@ -110,7 +110,7 @@ describe('the household voice: what she says is the state of the country', () =>
       [charge, /charge at the clinic door/, /fee for the later years/],
       [usersPay, /takes a card now/, /pays the school every month/],
       [{ 'budget.health': 'cut', 'budget.education': 'cut' }, /closed the clinic's afternoon shift/, /two classes in one room/],
-      [{}, /Some days the numbers run out/, /still has no mathematics teacher/],
+      [{}, /Some days the numbers run out/, /still hasn't got a maths teacher of its own/],
     ];
     const all = lines.flatMap(([, clinic, school]) => [clinic, school]);
     for (const [flags, clinic, school] of lines) {
@@ -124,7 +124,7 @@ describe('the household voice: what she says is the state of the country', () =>
 
   it('4.3, the port and the south: the strike, the compact, the settlement; living conditions in Mognagna as they stand', () => {
     // the port, as the labour specialist corrected it (3 December): exactly one line for where the port stands
-    const PORT = [/walked out this week/, /working at half/, /Nothing was signed at the port/, /on the register at the port/, /sit in the talks with the Confederation/, /They signed at the port/, /pay a floor now/, /is picked or isn't\. The same as before/];
+    const PORT = [/walked out this week/, /working at half/, /Nothing was signed at the port/, /on the register at the port/, /sit in the talks with the Confederation/, /They signed at the port/, /minimum wage at the port now/, /is picked or isn't\. The same as before/];
     const port = (flags: Flags, line: RegExp) => { const heard = evening(flags); expect(PORT.filter(re => re.test(heard)).map(String), JSON.stringify(flags)).toEqual([String(line)]); return heard; };
     const met = { crisis_strikes: true, seen_crisis_strikes: true };
     // an unresolved strike is a port at half capacity, as the crisis scene says, never a stopped one
@@ -143,7 +143,7 @@ describe('the household voice: what she says is the state of the country', () =>
     const force = port({ ...met, strike_outcome: 3, strike_force_used: true }, PORT[7]!);
     expect(force).toMatch(/the morning the police reopened it/);
     expect(force).not.toMatch(/He was out for the strike/);
-    expect(evening({ port_settlement: 'wage_floor' })).toMatch(/pay a floor now/);
+    expect(evening({ port_settlement: 'wage_floor' })).toMatch(/minimum wage at the port now/);
     expect(evening({})).toMatch(/is picked or isn't\. The same as before/);
     expect(evening({ famine_relief: 1 }, region('mognagna', { col: 48 }))).toMatch(/the trucks came[^]*better in the south than it was/);
     expect(evening({ famine_relief: 3 }, region('mognagna', { col: 35 }))).toMatch(/told to ask the state government[^]*harder in the south/);
@@ -151,7 +151,7 @@ describe('the household voice: what she says is the state of the country', () =>
     // a president who never sat down with her is not reminded of a promise, and is still told who these people are
     const stranger = play(fixture(4, 3, {}, done('p3-year-end')), 'household-quiet-evening', [/sit a minute/i, /anyone in your family at school/i, /miss your bus/i]);
     expect(stranger.heard).not.toMatch(/the first morning/);
-    expect(stranger.heard).toMatch(/My sister's girl/);
+    expect(stranger.heard).toMatch(/My niece's school/);
   });
 
   const third = (flags: Flags, more?: (g: Game) => void) =>
@@ -174,14 +174,14 @@ describe('the household voice: what she says is the state of the country', () =>
     const boom = third({ ...usersPay, port_authority_sold: true, 'control.port_authority': 'private' }, both(region('ibicui', { output: 870 }), region('mognagna', { col: 39 })));
     expect(boom).toMatch(/more ships than men/);
     expect(boom).toMatch(/rent went up twice/);
-    expect(boom).toMatch(/A contractor picks the men/);
+    expect(boom).toMatch(/A contractor chooses the men at the port gate/);
     expect(boom).toMatch(/has been inside it once this year/);
     expect(boom).toMatch(/Worse, in the south/);
 
     expect(third({ labor_compact: true, port_settlement: 'compact' })).toMatch(/on the register at the port\. The same pay every week/);
     expect(third({ labor_compact: true })).not.toMatch(/on the register at the port/);
     // a port authority taken back by an emergency order has no contractor at its gate
-    expect(third({ ...usersPay, port_authority_sold: true, 'control.port_authority': 'state', 'orders.port': true }, region('ibicui', { output: 870 }))).not.toMatch(/A contractor picks the men/);
+    expect(third({ ...usersPay, port_authority_sold: true, 'control.port_authority': 'state', 'orders.port': true }, region('ibicui', { output: 870 }))).not.toMatch(/A contractor chooses the men at the port gate/);
     expect(third({ port_settlement: 'indexed' })).toMatch(/written in the port's agreement now/);
     expect(third({})).toMatch(/Some days\. My brother goes to the port gate/);
     expect(third({ strike_unresolved: true, crisis_strikes: true, seen_crisis_strikes: true }, region('ibicui', { output: 900 }))).toMatch(/still working at half/);
@@ -231,9 +231,9 @@ describe('the household voice: what she says is the state of the country', () =>
     expect(cuts.heard).not.toMatch(/Guava/);
     expect(winter({ cartel_war: true }).heard).toMatch(/safest house in the country/);
     // under a Health cut one line links the two mothers, by whether Celia is alive; without the cut, none
-    const TWO = /the two of them wait(ed)? in the same queue, in two different towns/;
-    expect(winter({ 'budget.health': 'cut' }).heard).toMatch(/She asks after your mother[^]*wait in the same queue/);
-    expect(winter({ 'budget.health': 'cut', celia_died: true }).heard).toMatch(/lit a candle for your mother herself[^]*waited in the same queue/);
+    const TWO = /queue for the clinic up on your mother's hill|your mother used to leave for the clinic/;
+    expect(winter({ 'budget.health': 'cut' }).heard).toMatch(/My mother keeps asking after yours[^]*queue for the clinic up on your mother's hill/);
+    expect(winter({ 'budget.health': 'cut', celia_died: true }).heard).toMatch(/lit a candle for yours[^]*your mother used to leave for the clinic[^]*That's when I go/);
     expect(winter({ 'budget.education': 'cut', celia_died: true }).heard).not.toMatch(TWO);
     expect(winter({ ...welfare, celia_died: true }).heard).not.toMatch(TWO);
     // the port taken back by an emergency order: her brother rang; a port that was never sold, or never taken, no line

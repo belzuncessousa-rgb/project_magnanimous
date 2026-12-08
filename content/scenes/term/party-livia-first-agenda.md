@@ -18,7 +18,7 @@ Livia waits for the acting Chief of Staff to finish with your diary. She has com
 
 > `[if: flag.livia_handoff_release == 'deputy' || flag.public_record == 'released']` **Livia Harvan:** "Our spokesman has the reply dates the palace made public. Two districts still want to know who will answer their request. He can ask on those dates or keep the question for the first estimates hearing of the new term."
 
-> `[if: flag.livia_handoff_release != 'deputy' && flag.public_record != 'released']` **Livia Harvan:** "The replies are still with your office. Our spokesman will use the first estimates hearing of the new term to ask what the ministries expect to carry forward."
+> `[if: flag.livia_handoff_release != 'deputy' && flag.public_record != 'released']` **Livia Harvan:** "We haven't had the replies from your office yet. At the first estimates hearing our spokesman will ask which promises the ministries still intend to keep."
 
 1. **"Ask him to follow the published reply dates."** `[show if: flag.livia_handoff_release == 'deputy' || flag.public_record == 'released']` `[flag: livia_opp_agenda = replies]`
    ↳ Livia sends the spokesman the dates from the published replies. He files the question under the OPP's name and the Senate clerk gives it a place on the agenda.

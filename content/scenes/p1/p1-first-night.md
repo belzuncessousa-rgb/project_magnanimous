@@ -68,12 +68,18 @@ She starts laughing.
 
 1. **"You got the job, though."** `[flag: amanda_jacket_callback = 1]`
    ↳ > **Amanda Troes:** "Yes. They asked me to start on Monday. I had to call you and ask if I could keep it for another week."
+   ↳ > "You rang me at the office. They put you through to my supervisor."
+   ↳ Amanda covers her face with one hand.
+   ↳ > **Amanda Troes:** "I asked that poor woman if she'd mind wearing something else on Monday."
 2. **"And I had to wait in the corridor in my shirt."** `[flag: amanda_jacket_callback = 2]`
    ↳ > **Amanda Troes:** "I told you to go home! You insisted on waiting for me."
    ↳ She smiles at the memory.
+   ↳ > "You'd left your keys in the pocket. How were you going to get back into the flat?"
+   ↳ > **Amanda Troes:** "Is that why you stayed? I always thought you wanted to know how I'd done."
 3. **"That was a long time ago."** `[flag: amanda_jacket_callback = 3]`
    ↳ > **Amanda Troes:** "It was."
    ↳ She watches the television for a moment.
+   ↳ > **Amanda Troes:** "I've still got the letter offering me the job. My mother had it framed. It's hanging in her hall, just under my degree."
 
 ## evening
 
@@ -99,7 +105,7 @@ She looks at you.
 
 1. **"Did anyone mention my commitments?"** `[show if: flag.promised_CoL || flag.promised_GDP || flag.promised_power || flag.promised_integrity]`
    ↳ `[if: flag.promised_CoL]` > **Amanda Troes:** "A woman from Mognagna came up to me afterwards. She wanted to know when you'd be visiting. She'd been listening to what you said about living standards in the regions."
-   ↳ `[if: flag.promised_GDP]` > **Amanda Troes:** "There were several people from the business delegation talking about your economic commitment afterwards. I expect we'll hear from them soon."
+   ↳ `[if: flag.promised_GDP]` > **Amanda Troes:** "Two of the businessmen who were sitting behind me wanted to know when you could see them. I think they had a few questions about what you said about growth."
    ↳ `[if: flag.promised_power]` > **Amanda Troes:** "A couple of our old party colleagues were particularly pleased that you spoke about giving citizens a greater voice."
    ↳ `[if: flag.promised_integrity]` > **Amanda Troes:** "And someone from the newspaper asked whether your promise on appointments would apply to the coalition parties. I told him to send his question to the press office."
 2. **"I wanted to leave myself some room to manoeuvre."** `[show if: !flag.promised_CoL && !flag.promised_GDP && !flag.promised_power && !flag.promised_integrity]`
@@ -129,7 +135,7 @@ She sits up a little.
    ↳ She nods slowly.
    ↳ > **Amanda Troes:** "I understand. I'd still like to know who they're sending us."
 3. **"I'll make sure they meet the standard I promised today."** `[show if: flag.promised_integrity]`
-   ↳ > **Amanda Troes:** "Good. We should make sure Livia has that instruction before she starts processing the appointments."
+   ↳ > **Amanda Troes:** "I'll catch Livia in the morning, then, before she gets started on the list."
 4. **"We can deal with that tomorrow."**
    ↳ > **Amanda Troes:** "All right. I'll leave it on your desk."
 
@@ -160,7 +166,7 @@ She closes the notebook.
 2. **"We need to find another way to work with him."**
    ↳ > **Amanda Troes:** "I'm sure Caio can help with that."
 3. **"I made a commitment about appointments today."** `[show if: flag.promised_integrity]`
-   ↳ > **Amanda Troes:** "Yes. It will be interesting to see what the newspapers make of your first appointments."
+   ↳ > **Amanda Troes:** "I know. I had a reporter on the phone about it before I'd even got back here."
 
 → evening
 

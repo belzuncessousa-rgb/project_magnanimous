@@ -24,7 +24,7 @@ It is eleven. The hymn on the Esplanade has reached its last verse. A woman near
 
 > `[if: flag.vote.church_donations == 'passed' || flag.vote.church_donations == 'watered']` **Renata Salgado:** "They are carrying the donations law, page by page. Baal reads from it between hymns."
 
-> `[if: !flag.initiative.basic_education]` **Helena Kaval:** "Some of the names on the banners are from districts where we opened no classroom this term. The Tabernacle has halls there. Some of those children go there to read after lunch."
+> `[if: !flag.initiative.basic_education]` **Helena Kaval:** "I recognise some of the districts on those banners. We haven't opened a single classroom there this term. Some of the children go to the Tabernacle halls after lunch to learn to read."
 
 > `[if: flag.initiative.basic_education]` **Helena Kaval:** "A head in one of our new schools asked me what time the buses would be back. Some of her pupils are here with their parents. She wanted to know if she should keep their desks free in the morning."
 
@@ -36,7 +36,7 @@ It is eleven. The hymn on the Esplanade has reached its last verse. A woman near
 
 Pastor Suren Baal tells the crowd to stay for another prayer. An aide brings word that Kerner Muul is at the palace gate with two members of his bench. You speak to him on the telephone.
 
-> **Kerner Muul:** "Madam President. The people at the front keep asking what they should tell the people at the back. I can take them an answer if you give me one."
+> **Kerner Muul:** "Madam President, I'm at the gate. People here keep turning round to ask me what's happening. Is there anything I can tell them?"
 
 → decide
 

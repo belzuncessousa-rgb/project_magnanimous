@@ -1,6 +1,10 @@
 # Project Magnanimous — sound plan
 
-This is the working audio inventory for the game. It is intentionally separate from UI implementation: sound assets can be created, reviewed, and kept here before a later integration pass connects them to screens and scene events.
+## First playthrough · 8 December 2026
+
+The local build includes the title theme, all seven P0/P1 effects and two original campaign pieces. Open Settings and select **Music during play** to hear the alternating score. Dialogue and map music remain off by default. See [the audio inventory and rebuild guide](../../public/audio/README.md) and [the score and synthesis code](../../tools/render-audio.py). The recordings are ready for listening review.
+
+The sections below preserve the original production brief and initial priorities.
 
 ## Audio direction to test
 
@@ -53,8 +57,3 @@ Priority reflects value in a playable build, not how easy an asset is to make. D
 For each item, write a prompt or search brief, generate/find a few candidates, compare them in context, choose one, document its provenance and terms, then make a game-ready export. AI tools are useful for quick variations and designed UI sounds; a curated sound library or original recording may be better for convincing paper details. A hybrid set is fine if the final mix feels coherent.
 
 Dreamina's official audio pages describe web audio generation for music, ambience, and effects. However, the live `model list --type audio` result for the installed CLI (v1.4.0) exposes speech-generation models only; none has a music mode, and no standalone sound-effect model is listed. The CLI can quote supported saved audio nodes, but cannot currently quote the title theme or interface effects in this inventory. The web audio tool is a separate route to investigate; confirm that it offers the needed standalone outputs and shows a credit price before generating. Confirm export and commercial-use terms on the account and model actually used.
-
-## Integration boundary for a later session
-
-There is no audio playback layer in the current game yet. Keep this work asset-only until the set is reviewed. A later integration pass should add a small audio manager, user volume/mute settings, and explicit hooks for title music and interface actions. Do not start map/dialogue music automatically. If the radio idea is adopted, it should be explicitly player-controlled and respect the same master/music volume controls.
-

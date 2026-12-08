@@ -25,11 +25,11 @@ It is the second week of July. Congress meets in a long semicircular chamber und
 
 ## result-senate | The Result
 
-The President of Congress reads the result. There is shouting from the Tekoku benches, then applause, or silence, depending on where you look.
+The President of Congress reads the result. Someone calls out from the Tekoku benches. The clerk waits for the noise to die down before reading the figures a second time.
 
 1. **The motion passes** `[show if: flag.vote.senate_reform == 'passed']` `[approval +4 @ ibicui, tekoku]` `[approval -5 @ mognagna, ibira, tapira]` `[opp opinion -2]` `[mertens loyalty -1]` `[lessa loyalty +3]` `[flag: reform_result = 1]` `→ after`
    ↳ Lessa stands in the gallery and looks across at your box. She nods once.
-   ↳ > **Caio Mertens:** "It goes to the Senate now. It will pass there. Odel will call me tonight."
+   ↳ > **Caio Mertens:** "It goes to the Senate now. I think we've got the votes there. I'll know more when I speak to Odel tonight."
 2. **The motion passes in a weakened form** `[show if: flag.vote.senate_reform == 'watered']` `[approval +2 @ ibicui, tekoku]` `[approval -2 @ mognagna, ibira]` `[opp opinion -1]` `[flag: reform_result = 2]` `→ after`
    ↳ > **Caio Mertens:** "An amendment saved it: two more senators for Ibicuí and one for Tekoku, and nobody loses any. Everyone will say they won. Lessa will say she was robbed."
 3. **The motion fails** `[show if: flag.vote.senate_reform != 'passed' && flag.vote.senate_reform != 'watered']` `[approval -3 @ ibicui, tekoku]` `[approval +2 @ mognagna, ibira]` `[lessa loyalty -1]` `[nf opinion -1]` `[flag: reform_result = 3]` `[flag: reform_failed = true]` `→ after`
@@ -68,6 +68,6 @@ She has a new notebook. The first one is full.
 ## close
 
 1. **Go to bed** `[flag: seen_reform_vote = true]` `[flag: chapter2_complete = true]`
-   ↳ `[if: flag.voice >= 4]` *Before you sleep, you go over the six months. Each concession had a reason. You can list them. You notice that you can list them very quickly now.*
+   ↳ `[if: flag.voice >= 4]` *Before you sleep, you go over the six months. You can still remember what you asked for in return every time you gave a little ground.*
 
 → END

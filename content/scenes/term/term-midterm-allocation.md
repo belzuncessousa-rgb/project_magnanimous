@@ -46,15 +46,15 @@ Livia sees the visitor out and leaves both sheets beside the green case. Fontes 
 
 ⚙️ R5 skeleton line (Claude, for the writer). Must convey: the Senate ceiling of the first budget still applies at this review, with 5.0 a turn more than it allowed then; what was borrowed and what the tax law changed are counted in it. Tone: Fontes, exact, no drama.
 
-> **Alexander Fontes:** "The Senate's ceiling still stands. This review may go 5.0 a turn above it. The case counts what we borrowed and what the tax law changed."
+> **Alexander Fontes:** "The Senate let us go up to 5.0 a turn above the ceiling at this review. I’ve already allowed for the loans and the change in tax receipts."
 
 ⚙️ The Fund's ceiling (Claude, skeleton; great-powers-debt and economy-state dossiers). Shown while `fund_conditions` holds, also right after a rollover with new credit. Must convey: no department can be raised to an expanded total at this review or the next while the Fund's loan runs; what is already expanded stays; the conditions end when the Fund's share is replaced or repudiated. Tone: Fontes naming a rule he did not write.
 
-> `[if: flag.fund_conditions]` **Alexander Fontes:** "One more limit, and it is the Fund's, not the Senate's. While their conditions run, the case will not take an expanded total for any department. Increased totals, yes."
+> `[if: flag.fund_conditions]` **Alexander Fontes:** "The Fund still has a say in this. You can take a ministry up to the increased rate, but while the loan conditions apply, you can’t give it the full expansion."
 
 ⚙️ What was decided a moment ago, in one line by branch (`debt_second`). No line for holding the schedule.
 
-> `[if: flag.debt_second == 'zharan' || flag.debt_second == 'federation']` **Alexander Fontes:** "The new creditor takes over the Fund's share, and the Fund's conditions go with it. The case is free of that ceiling."
+> `[if: flag.debt_second == 'zharan' || flag.debt_second == 'federation']` **Alexander Fontes:** "Our new creditor is taking over the Fund’s share. That means we can drop the Fund’s spending limit."
 
 > `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Alexander Fontes:** "After this morning's decision there is no Fund ceiling. There is also less to put in the case. The first figures on the economy come next quarter."
 
@@ -73,11 +73,11 @@ Livia sees the visitor out and leaves both sheets beside the green case. Fontes 
 
 ⚙️ The sale of one inherited asset (Claude, skeleton; author's direction D4, second budget follow-up; content/assets.json). At most one sale in this sitting; the three assets are the Katanaí port authority, the national power utility and the state development bank. Must convey, in money: the one-time payment, and the income the Treasury gives up every turn from now on; the payment is always less than that income over a full term. Selling moves the economy toward private hands (engine: control.<asset> = private, the private share rises) and -2 ECON. Each sale writes a flag for a consequence scene still to be written: port_authority_sold (the port table and the Zharan berth), utility_sold (household bills in a regional scene, the poorer states first), bank_sold (credit for farmers and small firms). Nationalising something private is out of scope; a later stage may add it here as the reverse choice. Tone: Fontes reading a short list; he neither urges nor warns. Here: the Treasury sitting at 5.1, offered when payments are overdue or the president's economic line is on the market side; the allocation is still open afterwards.
 
-> **Alexander Fontes:** "There is a list of what the state owns and could sell. Three items. Each pays us once and stops paying us after."
+> **Alexander Fontes:** "I’ve had offers priced for three of our biggest earners. Before you look at the prices, let me show you what we’d lose in revenue."
 
 > **Alexander Fontes:** "The Katanaí port authority: 40.0 now, against the 3.0 a turn it brings in. The power utility: 65.0 now, against 5.0 a turn. The development bank: 50.0 now, against 4.0 a turn."
 
-> **Alexander Fontes:** "Over a whole term each one earns more than its price. The price arrives today."
+> **Alexander Fontes:** "Keep any one of them for a full term and you’ll earn more than you’d get by selling it. The question is how badly you need the money today."
 
 1. **"Sell the Katanaí port authority."** `[show if: !flag.port_authority_sold]` `[gain: 40 FC]` `[flag: control.port_authority = private]` `[flag: port_authority_sold = true]` `[-2 ECON]` `→ opening`
    ↳ > **Alexander Fontes:** "40.0 at signature. The 3.0 a turn it paid us stops this month."

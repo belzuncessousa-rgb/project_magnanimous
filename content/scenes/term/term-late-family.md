@@ -25,7 +25,7 @@ Your sister takes the extra plate off the pile and sets it beside her own.
 > **Sister:** "Before everyone asks you about the government, can you pass me the bread?"
 
 1. **"How has everyone been?"** `[flag: late_family_visit = true]` `→ plates`
-   ↳ Your sister went for an interview. They asked her to add up a column while two people watched. She asks if you have time to hear what she did when they got a different answer.
+   ↳ “I had that interview,” your sister says. “They stood there watching me add up a column of figures. Two of them. Then they told me I’d got it wrong.” She leans across the table. “I made them do it again.”
 2. **"I can stay a little longer today."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `[celia loyalty +1]` `→ plates`
    ↳ Your father goes to put more water on. "Good. I made enough for somebody to come back for a second plate."
 3. **"I have to be back at the palace after lunch."** `[flag: late_family_visit = true]` `→ plates`
@@ -35,7 +35,7 @@ Your sister takes the extra plate off the pile and sets it beside her own.
 
 > `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.p3-celia-ill]` **Sister:** "Is this the first time you have sat at this table without somebody waiting to take you back? Dad's offering the driver lunch. He wants to keep you ten minutes longer."
 
-> `[if: flag.mother_visits_promised && !flag.celia_visits && !done.personal-celia-sunday]` **Celia Vento:** "You said once a month, on the telephone, that first year. I wrote the Sundays on the calendar. I stopped after the summer."
+> `[if: flag.mother_visits_promised && !flag.celia_visits && !done.personal-celia-sunday]` **Celia Vento:** "Do you remember telling me you’d ring one Sunday a month? I used to write it on the calendar. I gave up about the end of that first summer."
 
 > `[if: flag.celia_call_status == 2]` **Celia Vento:** "When you rang after the offices reopened, I told your father I'd let him know the next time you were going to call. He wanted to put it on the calendar. I told him we could wait till we had a date."
 
@@ -50,7 +50,7 @@ Your sister takes the extra plate off the pile and sets it beside her own.
 2. **"Can we leave the call for another day?"** `[show if: flag.celia_call_status == 1 || flag.celia_call_status == 3 || (!flag.celia_call_status && flag.celia_ward_call_status == 3)]` `→ follow-up`
    ↳ Celia nods and carries the empty bread basket to the counter.
 3. **"Help me with the plates, Mum."** `[show if: flag.celia_call_status != 1 && flag.celia_call_status != 3 && (flag.celia_call_status || flag.celia_ward_call_status != 3)]` `→ follow-up`
-   ↳ Celia stacks the little plates and hands you the one with the loose slice of bread on it to carry separately.
+   ↳ Celia hands you the stack and takes the bread through to the kitchen.
 
 ## follow-up
 
@@ -66,10 +66,10 @@ Celia asks your father to check the dates on the back of her clinic card.
 
 > **Father:** "We should know the dates before we pack anything."
 
-1. **"Check the dates with both of you now."** `→ residence-dates`
+1. **"Let’s check those dates now."** `→ residence-dates`
 2. **"Keep the offer open while you check with the clinic."** `→ after-lunch`
    ↳ Celia takes back the card. "We'll decide when we know the dates."
-3. **"Let's leave the accommodation as it is, then."** `[flag: celia_move_offer_status = 4]` `→ after-lunch`
+3. **"Maybe it’s easier if you stay here, then."** `[flag: celia_move_offer_status = 4]` `→ after-lunch`
    ↳ Your father gives the card back to Celia. "That's all right. We can do those mornings from here."
 
 ## residence-dates
@@ -117,7 +117,7 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
 
-> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'lower_blocks']` **Celia Vento:** "The order gives the lower blocks. Ivone asks me every week when our street will get its own order, because I told her what you said."
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'lower_blocks']` **Celia Vento:** "They’re only doing the lower blocks. I told Ivone what you said, and now every week she asks me when they’re coming up here."
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && flag.project1_operating != 6 && flag.project2_operating != 6 && flag.project3_operating != 6 && flag.project4_operating != 6]` **Celia Vento:** "The site office put our street on the order. We still use the tank. I'll tell Ivone when the utility says we can switch over."
 
@@ -125,7 +125,7 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 Your sister waits until your father has taken the plates to the sink. She takes a folded notice out of her bag.
 
-> **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
+> **Sister:** "I sent it in last week. There’s a woman there who knows we’re sisters. I can’t tell if that helps or makes it worse. Can you tell from this if they got it?"
 
 1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ clinic`
    ↳ She opens the confirmation on her phone. You show her where the application number is next to the received stamp. She writes it on the notice.
@@ -137,7 +137,7 @@ Your sister waits until your father has taken the plates to the sink. She takes 
 > **Celia Vento:** "Your father can come with me until the end of the term. After that he needs the mornings for himself. Would you come to the first appointment with me? I can ask them to send you the date when they set it."
 
 1. **"Send me the date. I'll come with you."** `[flag: celia_clinic_commitment = promised]` `→ END`
-   ↳ Celia writes down your own number. She'll ask the clinic to ring you once she has agreed to a date.
+   ↳ Celia turns the card over and writes your number on the back. “I’ll have them ring you as soon as I know.”
 2. **"Ask someone who can keep the morning free."** `[flag: celia_clinic_commitment = declined]` `→ END`
    ↳ Your sister offers to check her shifts. Celia takes back the card and says she'll ask for a morning that works for them both.
 
@@ -169,7 +169,7 @@ When you arrive, three places are set at the kitchen table. Your father made lun
 
 Your sister waits until your father has taken the plates to the sink. She takes a folded notice out of her bag.
 
-> **Sister:** "I applied last week. One person there knows my surname. I can't tell whether that will make it easier or harder. Could you help me find out if they received it?"
+> **Sister:** "I sent it in last week. There’s a woman there who knows we’re sisters. I can’t tell if that helps or makes it worse. Can you tell from this if they got it?"
 
 1. **"I'll help you find the receipt."** `[flag: sister_application = receipt]` `→ END`
    ↳ She opens the confirmation on her phone. You show her where the application number is next to the received stamp. She writes it on the notice.

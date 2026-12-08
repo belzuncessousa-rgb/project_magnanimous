@@ -17,7 +17,7 @@ portraits: [voss, salgado, kesht]
 
 ## opening
 
-There are two reports on the table and neither is long.
+Salgado has laid two short reports side by side on the table.
 
 The first is from the upper Ibira. A federal police post at a river landing was overrun in the night. The district officer attached the names of the people on duty and the families he has been able to reach.
 
@@ -25,7 +25,7 @@ The second is from Ibicuí. The passengers on a bus above Katanaí were made to 
 
 > **Renata Salgado:** "The first report names the Red Tree. The bus driver names the Piranhas. Justice has opened two files. The reports came in on the same night."
 
-> `[if: flag.informants == 1]` **Darian Kesht:** "In the spring we arrested three of their people in public. I told you then what it would cost us. This is part of the bill."
+> `[if: flag.informants == 1]` **Darian Kesht:** "When we arrested those three in public last spring, I told you to expect trouble. I think at least some of what happened last night goes back to those arrests."
 
 > `[if: flag.cartel_strike]` **Aldric Voss:** "The landings and the terminal were back on their schedules after November. This morning the district offices are asking whether to send passengers home."
 
@@ -33,7 +33,7 @@ The second is from Ibicuí. The passengers on a bus above Katanaí were made to 
 
 ⚙️ The understanding withdrawn at the security cabinet (`cartel_retracted`, 3.3): Kesht carried that message himself and answers for how it was heard.
 
-> `[if: flag.cartel_retracted]` **Darian Kesht:** "In November I let the river know there was no understanding with this government. Somebody there had already spent what he thought it was worth."
+> `[if: flag.cartel_retracted]` **Darian Kesht:** "I told my contacts on the river in November that there was no agreement with us. By then somebody had already been spending money on the assumption there was."
 
 > `[if: flag.security_coop.federation == 'full']` **Darian Kesht:** "The Arennian officers at the joint post were not touched. Everyone on the river has noticed that as well."
 

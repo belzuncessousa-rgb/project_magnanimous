@@ -22,7 +22,7 @@ turn: 1
 
 Marne has asked for one morning before you sign anything.
 
-> **Tobias Marne:** "The order is ready. I'd like you to see who it lands on before your name is under it."
+> **Tobias Marne:** "I’ve got the order ready for you. Can we take a look at the site together before you sign?"
 
 `[flag: met.independent_planning = true]` Site engineer Iara Melo kneels on one corner of the survey to hold it flat. Three people have drawn on it in different inks. She has written their names in the margin.
 
@@ -90,7 +90,7 @@ The rector of the university in Tekoku meets you behind the physics building. He
 
 A district engineer has laid the map of the new cisterns on the bonnet of a truck. Two other people are waiting beside it: the agent of the largest estate in the district, and a woman from the well-keepers' association who has not been offered a chair.
 
-> **Tobias Marne:** "The pipes are the easy part. The question is who holds the keys to the cisterns once they are full."
+> **Tobias Marne:** "We’ve agreed on where the pipes will go. We’re still arguing about who gets the keys."
 
 > **District Engineer:** "The municipality can hold them. It will need a year to train people. The state utility can hold them from the first day. Or the estates can; the tanks stand on their land in four places out of six."
 
@@ -99,7 +99,7 @@ A district engineer has laid the map of the new cisterns on the bonnet of a truc
 1. **"The municipalities hold the keys."** `[flag: water_keys = municipal]` `→ END`
    ↳ > **District Engineer:** "A slower first year. I'll start the training with the people who keep the old wells."
 2. **"The state utility holds them."** `[flag: water_keys = state]` `[+1 ECON]` `→ END`
-   ↳ > **Tobias Marne:** "One office, one telephone number. Katanaí will be blamed for every dry tap, which is at least clear."
+   ↳ > **Tobias Marne:** "I’ll give the well-keepers the number in Katanaí. If a tap runs dry, they can go straight to the utility."
 3. **"The estates hold them. They are there already."** `[flag: water_keys = estates]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]` `[approval +2 @ mognagna]` `→ END`
    ↳ The agent thanks you before the engineer has folded the map. The woman from the association picks up her bag and goes.
    ↳ *It's the fastest way to get water into those tanks. The keys can be taken back later.*

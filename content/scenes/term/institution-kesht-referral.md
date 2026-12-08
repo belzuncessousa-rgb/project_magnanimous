@@ -26,12 +26,12 @@ The Justice minister has brought a folder for the referral. Kesht leaves a seale
 
 > `[if: flag.informants == 2]` **Darian Kesht:** "The assignment is still running. I can send Justice a list of the records we examined and the copies the custodian clears."
 
-> `[if: flag.informants == 2]` **Renata Salgado:** "One of these names is a clerk in Justice. This is the first time I've seen his name on the list. I want the date the ministry was first advised."
+> `[if: flag.informants == 2]` **Renata Salgado:** "Wait a moment. This man is one of our clerks. When did you tell the ministry? It's the first I've heard of it."
 
 > `[if: flag.informants == 3]` **Renata Salgado:** "I have the transfer dates. I'd like a record of what their offices had received up to that point."
 
 1. **"Ask Justice to review the material it can receive."** `[flag: kesht_review_action = review]`
-   ↳ > **Renata Salgado:** "I'll get a registry number for what we can receive. The office can use it to record which papers arrive before deciding whether they warrant a case."
+   ↳ > **Renata Salgado:** "I'll get a file opened. We'll log each document as it comes in and see whether there's enough for a case."
 2. **"Record what's missing and keep the request open."** `[flag: kesht_review_action = outstanding]`
    ↳ Kesht opens the request list. He puts the copies still awaiting clearance on it with the offices that owe a reply.
 3. **"Close the executive review."** `[flag: kesht_review_action = close]`

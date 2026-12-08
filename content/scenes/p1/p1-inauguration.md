@@ -45,7 +45,7 @@ Caio Mertens, your vice president, comes over with a glass of water. You have kn
 
 ## doors
 
-You look back at your ministers and the senior figures of your party, ready to follow you out. There is a great deal of work ahead of all of you. Two guards of the Jaguar Guard, the old presidential guard in green armour, stand at the doors with their hands on the handles, waiting for your signal.
+Your ministers gather behind you. Two members of the Jaguar Guard, in their green armour, take their places beside the balcony doors. One of them looks over at you, waiting for your signal.
 
 ⚙️ The nod marks every address topic as skipped; speaking a topic clears its flag.
 
@@ -116,14 +116,14 @@ The microphone picks up the sound of the page turning. People near the speakers 
 
 ## topic-econ | Work
 
-> "Let me speak first of work. It was work that built this country, and it is work that has waited longest for its reward. Most of you earn your living on the land, on the docks, behind a counter or on a factory line. You start early and you finish late. For as long as most of us can remember, what you produce has gone to other people first. I have spent years talking with people who do this work, in the countryside and in the cities. I have watched the money move away from them. Very little of it comes back to the people who made it."
+> "Let me speak first of work. Many of you have spoken to me about the economy over the past year. About how difficult it has become to find work, to start a business, or simply to afford the things your families need. We will have difficult decisions to make in the coming months, and I want you to know what will guide them."
 
 1. **"The wealth of this land has flowed upward for too long — and we are going to turn that current around."** `[+2 ECON]` `[flag: address_econ = 1]` `[flag: address_skipped_econ = false]` `[flag: address_topics += 1]`
-   ↳ > "This will be done fairly and within the law. For generations, the people who plant, harvest and carry have been told to wait for their share. Wait for a good harvest. Wait for the markets to improve. Wait until others have been paid. That waiting ends with this government. Those who work the land will have a stake in it. Those who create wealth will share in it. We will not tear down what Kunasai has built. We will make sure the people who built it are properly paid."
+   ↳ > "When the price of a harvest goes up, how much of that increase reaches the people who brought it in? For generations they have had to wait for their share. My government will work to see that those who work the land have a stake in it, and that wages keep pace with what it costs to raise a family."
 2. **"Prosperity cannot be summoned by decree — so we will unbind the hands that build."** `[-2 ECON]` `[flag: address_econ = 2]` `[flag: address_skipped_econ = false]` `[flag: address_topics += 1]`
    ↳ > "No country has ever taxed its way to prosperity, and I will not pretend otherwise to win applause. Farmers, traders and the people who open small shops at dawn keep this economy running. For too long they have been held back by permits, fines and a state that does not trust its own people. We will reduce that burden. We will make it easier to start and run a business. When a country grows, the people at the bottom should rise with it, and I intend to make sure they do."
 3. **"I will not promise you a new economy. I will promise you an honest one."** `[0 ECON]` `[flag: address_econ = 3]` `[flag: address_skipped_econ = false]` `[flag: address_topics += 1]`
-   ↳ > "Many governments have promised from this balcony that next year will be better if you are patient now. I will not repeat that promise. What I can offer is a government that keeps honest accounts, taxes fairly and does not steal. There will be no miracles. There will be work, measured fairly and paid fairly. Given time, that builds real wealth."
+   ↳ > "You have heard a good many promises from this balcony about how much better things will be next year. We owe you a full account of the money we collect in taxes and where we spend it. I intend to see that those taxes are fair and that the people we employ are paid fairly for their work."
 
 → hub
 
@@ -136,7 +136,7 @@ The microphone picks up the sound of the page turning. People near the speakers 
 2. **"I would sooner govern small and honest than vast and feared."** `[-2 STRUCT]` `[flag: address_struct = 2]` `[flag: address_skipped_struct = false]` `[flag: address_topics += 1]`
    ↳ > "I have seen what unchecked power does in this country, and I do not want to add to that history. The reasons for more power always sound good at the start. This government will step in where people need protection and step back when the job is done. I will not create any power that I would be afraid to hand to whoever comes after me. The state should be strong enough to serve you, and never strong enough to own you."
 3. **"Power is a tool, never a throne."** `[0 STRUCT]` `[flag: address_struct = 3]` `[flag: address_skipped_struct = false]` `[flag: address_topics += 1]`
-   ↳ > "I intend to use power where it is needed and give it up where it is not. When my term ends, I would like to be judged by how little of it I needed to keep. The temptation of this office is not money. It is a quiet voice that says *just this once, just a little more, just until the work is done.* I have heard that voice already. I intend to keep saying no to it, in public, where you can hold me to it."
+   ↳ > "I intend to use power where it is needed and give it up where it is not. When my term ends, I would like to be judged by how little of it I needed to keep. When we ask for new powers, you have every right to ask us how long we intend to keep them. I will answer that question in public, where you can hold me to it."
 
 → hub
 
@@ -158,11 +158,11 @@ The microphone picks up the sound of the page turning. People near the speakers 
 > "And let us not forget the people, who are the reason any of this matters. I spent most of my life in places the government had forgotten. Poor neighbourhoods on the edge of the big cities. Dry towns where one bad season means hunger. Villages where the nearest doctor is a day away. I did not discover these places as a politician. I grew up in one of them, and I have not forgotten it."
 
 1. **"No child in this country will learn hunger before they learn to read."** `[+2 WELF]` `[flag: address_welf = 1]` `[flag: address_skipped_welf = false]` `[flag: address_topics += 1]`
-   ↳ > "Taking care of each other is not charity, offered in good years and withdrawn in bad ones. It is the floor everyone stands on. I intend to build that floor for every Kunasaian, in remote places as well as in the capital. A clinic with staff. A school with a roof. Enough to eat. These are not luxuries a poor country cannot afford. They are how a poor country stops being poor. We will find the money."
+   ↳ > "Every family in Kunasai should be able to put food on the table and send their children to school. When a child falls ill there should be a doctor within reach, however far you live from the capital. These are the first things I will look for when my ministers bring me the budget. We will find the money."
 2. **"A compassion that outruns the treasury becomes a cruelty by the next season."** `[-2 WELF]` `[flag: address_welf = 2]` `[flag: address_skipped_welf = false]` `[flag: address_topics += 1]`
-   ↳ > "I will help those who have fallen behind. That is a promise. But I will do it honestly, within our means, and in ways that last beyond my term. I have seen governments make generous promises they could not pay for. When the money ran out, the poorest suffered first. A programme we cannot sustain is a debt we have not admitted to yet. We will help in ways that last."
+   ↳ > "I will help those who have fallen behind. That is a promise. But I will do it honestly, within our means, and in ways that last beyond my term. I have seen governments make generous promises they could not pay for. When the money ran out, the poorest suffered first. Before we ask a family to depend on a payment, we had better be sure it will be there next year too."
 3. **"Ask, every year: are the least among us better off than we found them?"** `[0 WELF]` `[flag: address_welf = 3]` `[flag: address_skipped_welf = false]` `[flag: address_topics += 1]`
-   ↳ > "I want this government to be measured by one question, and I want you to ask it every year: are the poorest Kunasaians better off than when we started? Not the averages. Not the figures that look good in a speech. The people at the very bottom, the people I grew up with. If the answer is yes, we will have earned this office. If it is no, nothing else we report will matter much."
+   ↳ > "I grew up in a neighbourhood where you could go a long time without seeing any sign of the growth the ministers were announcing on the radio. When we report to you on the state of the country, I want the families who live there today to recognise the place we are describing."
 
 → hub
 

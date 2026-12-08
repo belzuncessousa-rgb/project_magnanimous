@@ -36,7 +36,7 @@ The volunteer closes the door when the service begins. A man near the front puts
 
 After the last hymn, Ezequiel asks whether you'd like a cup of tea. While the volunteer brings the cups out, he lowers his voice.
 
-> **Pastor Ezequiel:** "Would you like to say a few words before we move the chairs? We have time if you'd like it."
+> **Pastor Ezequiel:** "Would you like to say a few words before we move the chairs? It's quite all right if you'd rather just have your tea."
 
 1. **"I'll stay for tea."** `[flag: tabernacle_visit_status = 2]` `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_reach -= 1]` `[celia loyalty +1]` `-> end`
    ↳ The volunteer asks how much sugar you take. Ezequiel introduces you to two people who helped organise the service. One of them runs the meal rota. She asks the other whether he has found anyone to bring a gas cylinder upstairs before Wednesday.

@@ -20,13 +20,13 @@ background: president-office
 
 They come at eleven. Mertens pulls a chair out for the clerk and waits for you to sit.
 
-> **Caio Mertens:** "Madam President. I said I would come back with other people if the numbers did not change. They did not change."
+> **Caio Mertens:** "I’m afraid the numbers haven’t moved, Madam President. I’ve brought the delegation we spoke about."
 
-> `[if: !flag.crisis_avros]` **Pelan Avros:** "The delegates in my districts have stopped putting your name on the leaflets. I'm not telling you what I think. I'm telling you what they print."
+> `[if: !flag.crisis_avros]` **Pelan Avros:** "Have you seen the leaflets they’re handing out in my districts? They’ve taken your name off them. I only found out when somebody put one through my door."
 
 > `[if: flag.crisis_avros]` **Livia Harvan:** "The Popular Movement's bench sent its clerk. He brought the letter the senators asked him to read."
 
-> **Caio Mertens:** "The coalition asks you to step aside before the campaign opens. The Senate would swear me in to finish the term, and the parties would choose their candidates freely. I am carrying this. I did not write it, and I don't want your office."
+> **Caio Mertens:** "The coalition asks you to step aside before the campaign opens. The Senate would swear me in to finish the term, and the parties would choose their candidates freely. Lara, they asked me to read that to you. I meant what I said the other day. I don’t want your job."
 
 → answer
 
@@ -52,7 +52,7 @@ The delegation leaves as it came. Mertens is the last out, and stops at the door
 
 ⚙️ The resignation's own closing lines: the Senate swears Mertens in, in the chamber and not in the palace; Lara leaves as a private citizen, free to go where she likes. No reproach from anyone.
 
-> **Caio Mertens:** "I'll take the oath in the chamber, not in this building. It is still your building until you have left it."
+> **Caio Mertens:** "They’re swearing me in over at the chamber. Take as long as you need here, Lara."
 
 > **Livia Harvan:** "The clerk will record the hour. I've asked for the car at the front doors, not the side gate. You came in that way."
 

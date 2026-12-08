@@ -7,6 +7,8 @@ when: "flag.files_petition == 1"
 priority: 1
 ---
 
-# The President Receives the Families
+# Vento meets the Families of the Disappeared
 
-For the first time since the Amnesty Act, a sitting President received the Families of the Disappeared in person. Rosa Delmar, who has led them for twenty years, came out of the Ministry of Justice carrying the same supermarket bag she went in with. Asked what was said, she answered: "Nothing was opened. Something was heard." The Voice supports the families' demand.
+Rosa Delmar came out of the Justice Ministry with the supermarket bag of signatures she had carried in. She said she’d been able to put the families’ request for access to the military archives to Vento in person. They still have no date for the files to open.
+
+Delmar has led the group for twenty years. This was the first time since the Amnesty Act that a sitting president had met them.

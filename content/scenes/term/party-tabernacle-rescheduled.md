@@ -34,7 +34,7 @@ You take the chair by the aisle. When the first hymn starts, the man beside you 
 
 ## reschedule
 
-> **Pastor Ezequiel:** "I'll tell your mother you had to leave. If you find a Sunday you can make, give me a ring yourself."
+> **Pastor Ezequiel:** "I'll tell your mother you had to go. Next time just ring me on the morning, will you? We can always find another chair."
 
 He lifts the spare chair and takes it to the end of the row for someone standing by the door.
 

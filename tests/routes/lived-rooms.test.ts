@@ -47,7 +47,7 @@ describe('The queue in Tekoku, lived', () => {
   it('Daur is in the room three ways, by what was said in the Atiaiaba office', () => {
     for (const channel of ['tekoku', 'open']) {
       const withFront = play(gameAt(5, 2, { nf_channel: channel }), 'term-tekoku');
-      expect(said(withFront, /this is a service/i), channel).toBe(true);
+      expect(said(withFront, /working together in Tekoku/i), channel).toBe(true);
       expect(withFront.offered.some(l => INSIDE.test(l)), channel).toBe(true);
     }
     // `declined` is written only from 6.3 (the syllabus withdrawn), so the room of 5.2 reads `refused` alone
@@ -117,9 +117,9 @@ describe('The school term, lived', () => {
   it('the speech of 1.3 is answered in the room it was about: one line, by what was done for those children', () => {
     const FIRST = /first duty was to the children who never got as far as that room/i;
     const rooms: [Record<string, string | boolean>, RegExp][] = [
-      [{ 'initiative.basic_education': true, 'budget.education': 'regular' }, /this year they have a teacher/i],
-      [{}, /nobody to put in front of them/i],
-      [{ 'budget.education': 'cut' }, /the one that was locked/i],
+      [{ 'initiative.basic_education': true, 'budget.education': 'regular' }, /finally sent us a teacher/i],
+      [{}, /still haven't found them a teacher/i],
+      [{ 'budget.education': 'cut' }, /little ones are still waiting outside/i],
     ];
     for (const [flags, answer] of rooms) {
       const heard = play(gameAt(5, 2, { ...flags, education_floor_first: true, grad_student: 'floor_first' }), 'institution-school-term');

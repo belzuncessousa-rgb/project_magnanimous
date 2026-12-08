@@ -118,7 +118,7 @@ Voss takes off his cap.
    ↳ He puts his cap back on.
    ↳ `[if: flag.address_force == 2]` > **Aldric Voss:** "I'll add one thing. Since the inauguration, the officers' clubs talk about very little except what you said about armies. I tell them a president is entitled to her opinions. They ask me whether she is entitled to their budget."
 2. **"Nobody is opening anything this year."** `[voss loyalty +1]` `[flag: files_promise_voss = true]` `[flag: voice += 1]`
-   ↳ > **Aldric Voss:** "This year. I'll remember that you said 'this year'."
+   ↳ > **Aldric Voss:** "I can tell them that much, then. They'll ask me about next year too."
    ↳ `[if: flag.delmar_time_asked]` *You told Rosa Delmar "not forever" and Voss "not this year". Both are true, for now.*
    ↳ `[if: !flag.delmar_time_asked && flag.voice_tone == 'tentative']` *It is true for this year. You said nothing about the next one.*
    ↳ `[if: !flag.delmar_time_asked && flag.voice_tone == 'hold']` *One year. He heard the word.*

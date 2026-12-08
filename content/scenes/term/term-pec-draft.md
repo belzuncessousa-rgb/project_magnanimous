@@ -25,7 +25,19 @@ turn: 1
 
 The clerk has left three seat tables at the front of the folder. Lessa puts her signed motion beside the one headed 'National Output'.
 
-> **Augusta Lessa:** "This table goes with the sponsors' motion. The population table is for a government text if you choose it. The third shows the seats each state has now."
+> **Augusta Lessa:** "The sponsors signed this one. If you’d rather go by population, the government will have to introduce its own text. I’ve brought the present figures along so you can compare them."
+
+You lay the three sheets side by side. On the first, Ibira has four seats. On the other two it has eleven and twenty.
+
+> **Lara Vento:** "What do you say to the sixteen senators from Ibira who’d lose their seats under your proposal?"
+
+Lessa draws the first sheet back towards her.
+
+> **Augusta Lessa:** "One of them asked me that in the lift this morning. I told him I thought the states that earn most of the country’s income ought to have more say in how we spend it."
+
+> **Lara Vento:** "And what did he say?"
+
+> **Augusta Lessa:** "He asked me how much of it I thought we’d earn if his state stopped sending us goods down the river."
 
 > `[if: flag.reform_position == 1]` **Caio Mertens:** "You told the benches you'd support her motion. If you put the output table in your own package, they'll vote on it together with whatever other clauses you file."
 
@@ -39,7 +51,7 @@ The clerk has left three seat tables at the front of the folder. Lessa puts her 
 2. **"Weight the Senate by population."** `[flag: pec_representation = population]` `→ terms`
    ↳ `[if: !flag.room.opp]` > **Caio Mertens:** "Odel's party is against any seat change. Its price for one is high: senators protected in the text and something outside it."
    ↳ `[if: !flag.room.nf]` > **Caio Mertens:** "The Front is against a text that puts Tekoku behind Mognagna. It wants retention, the services and a road before it would think again."
-   ↳ > **Caio Mertens:** "That is thirty-two seats against unless both were given what they asked."
+   ↳ > **Caio Mertens:** "That’s thirty-two votes against us unless we can come to terms with both parties."
    ↳ `[if: flag.side.opp.ministry || flag.side.opp.works || flag.side.nf.road || flag.side.nf.statement]` > **Caio Mertens:** "They'll count what you promised in my office. They'll still read the other clauses before they give us their votes."
 3. **"Weight the Senate by GDP."** `[if: !flag.pec_marked.seats]` `[-1 WELF]` `[flag: pec_marked.seats = true]` `[if: true]` `[flag: pec_representation = output]` `→ terms`
    ↳ `[if: !flag.room.opp]` > **Caio Mertens:** "Odel's party is against any seat change. Its price for one is high: senators protected in the text and something outside it."
@@ -131,7 +143,7 @@ The clerk has left three seat tables at the front of the folder. Lessa puts her 
 2. **"Protect the President while in office."** `[if: !flag.pec_marked.immunity]` `[+1 STRUCT]` `[flag: pec_marked.immunity = true]` `[if: true]` `[flag: pec_immunity = president]` `→ terms`
    ↳ Salgado marks the provision that says when the protection ends.
 3. **"Protect both."** `[if: !flag.pec_marked.immunity]` `[+1 STRUCT]` `[flag: pec_marked.immunity = true]` `[if: true]` `[flag: pec_immunity = both]` `→ terms`
-   ↳ `[if: !flag.room.ca]` > **Caio Mertens:** "The Civic Alliance is against that clause more than against anything else. To bring it back to them I'd want their selection rule, the orders ended, the veto on separable lines and the audit posts filled by competition."
+   ↳ `[if: !flag.room.ca]` > **Caio Mertens:** "That’s the clause the Civic Alliance objects to most. To bring it back to them I'd want their selection rule, the orders ended, the veto on separable lines and the audit posts filled by competition."
    ↳ > **Caio Mertens:** "Odel will sign it twice."
 4. **"Keep the current rule."** `[flag: pec_immunity = current]` `→ terms`
 

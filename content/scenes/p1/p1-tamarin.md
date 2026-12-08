@@ -44,13 +44,13 @@ The kitchen is small. The calendar on the wall comes from the pharmacy.
 
 > **Celia Vento:** "The engineers say it's three hundred metres from the end of the pipe to the bottom of our street. Ivone's grandson says that if the street pays for that last part, the contractor will connect it. I'll pay. The neighbours will pay me back when they can."
 
-*She has clearly thought about this for months.*
+*On the back of the envelope she's written down what each household could afford.*
 
 1. **"Keep your money, Mum. This is the government's job."** `[celia loyalty -1]` `[flag: celia_savings = 1]` `[flag: path_hold += 1]`
    ↳ > **Celia Vento:** "The government has had forty years. I'm sixty-six."
    ↳ She puts the envelope back in the biscuit tin, but leaves the tin on the table.
 2. **"Give it to Marco's kitchen instead. I'll make sure the street gets its sewer."** `[celia loyalty +1]` `[marco loyalty +1]` `[flag: celia_savings = 2]` `[flag: promised_mother_street = true]` `[flag: mother_street_guaranteed = true]`
-   ↳ > **Celia Vento:** "From you. Not from Corvel, not from Tercilio. I'll tell Ivone."
+   ↳ > **Celia Vento:** "I'll tell Ivone you gave me your word yourself. She's had quite enough of hearing it from Corvel and Tercilio."
    ↳ *Now the whole street will know you promised.*
 3. **"It's your money. If you want to pay for the street, pay for it."** `[celia loyalty +2]` `[flag: celia_savings = 3]`
    ↳ > **Celia Vento:** "Good. I didn't need your permission, but thank you."
@@ -69,7 +69,7 @@ He sits down and accepts a coffee from your mother.
 
 > **Marco Prestes:** "There are about fourteen hundred families on the upper slopes who came from Mognagna since the last harvest. They have no sewer, no school, and not much work. Many of the young men work at the port. If nothing improves by winter, I think the port workers will strike. Nobody will need to organise it."
 
-> **Marco Prestes:** "I won't lead it. I won't stop it either. I'm telling you now, so you know."
+> **Marco Prestes:** "They'll have to find somebody else to lead it. If you're hoping I'll talk them out of it, Lara, I can't do that."
 
 1. **"Give me until the budget, Marco. Then judge me."** `[marco loyalty +1]` `[flag: marco_deadline = true]` `[flag: path_hold += 1]`
    ↳ > **Marco Prestes:** "All right. Until the budget. I'll tell them."

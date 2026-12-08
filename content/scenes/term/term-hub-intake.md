@@ -20,7 +20,7 @@ turn: 1
 
 In the cloister of the old monastery in Atiaiaba, the placement officer has pinned up the first intake's application lists. People are checking their numbers and passing the notice of office hours down the line.
 
-> `[if: flag.project.2 == 'awarded']` **Tobias Marne:** "The hub has its signed work order. The local office hasn't confirmed it open. We're meeting about where the first students can start."
+> `[if: flag.project.2 == 'awarded']` **Tobias Marne:** "We've signed the work order, but I'm still waiting for the local office to tell me we can open the doors. I need to know where to send those students for their first class."
 
 > `[if: flag.project.2 == 'operating']` **Tobias Marne:** "The first part of the hub is open. Today we have to tell the applicants how many students it can take and where their first classes will be."
 
@@ -75,7 +75,7 @@ Marne shows you the customs notice. The placement officer moves her list to the 
 1. **"Start smaller, in the borrowed rooms."** `[flag: hub_intake = reduced]`
    ↳ > **Placement officer:** "I'll write to the people we can take now and give them the borrowed rooms' addresses. The other applicants need to know when to check in again."
 2. **"Pay the fee. The full class starts on the day we said."** `[cost: 8 FC]` `[flag: hub_intake = full]` `[approval +2 @ tekoku]`
-   ↳ > `[if: !flag.kaval_resigned]` **Helena Kaval:** "I'll have the placement office confirm the full list and the first morning's rooms. We owe the applicants the same answer in their letters and on this wall."
+   ↳ > `[if: !flag.kaval_resigned]` **Helena Kaval:** "I'll have the placement office confirm the full list and the rooms for the first morning. When they send those letters out, I'd like someone to check them against the list on this wall."
    ↳ > `[if: flag.kaval_resigned]` **Acting Education Minister:** "I'll have the placement office send each student their room and the time to report on the first morning."
 3. **"Ask the researchers who came back from Veldmoor to teach the first term."** `[show if: flag.veldmoor_exchange == 'accepted']` `[flag: hub_intake = returnees]` `[veldmoor relation +1]`
    ↳ > **Placement officer:** "Six are in the city. Two have already asked whether there's a blackboard. I'll ask which of them can teach a full term and put those classes on the first timetable."

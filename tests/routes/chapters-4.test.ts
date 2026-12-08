@@ -142,8 +142,8 @@ describe('4.1 The bench round and the drafting table', () => {
     const struct = game.state.compass.STRUCT;
     const r = play(game, 'p2-reform-push', [/caio\. your party/i, /bring in the capital party/i, /treasury cannot give up/i, /let's talk about what/i, /takes no position/i]);
     expect(r.heard).toMatch(/Lucas Belzens: We spoke at the dinner/);
-    expect(r.heard).toMatch(/Vando Trembolo: My bench voted your budget and is owed/);
-    expect(r.heard).toMatch(/Caio Mertens: He is already owed/);
+    expect(r.heard).toMatch(/Vando Trembolo: My people voted for your budget.*keep your end of the bargain/);
+    expect(r.heard).toMatch(/Caio Mertens: .*still paying him back for the budget/);
     expect(f['rival.lucas.charge']).toBe('taxes');
     expect(game.state.actors.cp!.base.capacity).toBe(54);
     expect(f.reform_position).toBe(2);
@@ -589,7 +589,7 @@ describe('4.2 The port table', () => {
       return { game, before, r, meter: crisisPressure(game.state, strikes()) };
     };
     const sectoral = play42(/temporary housing/i, /a scale for the whole port/i);
-    expect(sectoral.r.heard).toMatch(/temporary housing and the bus were for one season/);
+    expect(sectoral.r.heard).toMatch(/When the season ends we lose the housing and the bus/);
     expect(sectoral.game.state.resources.FC).toBeCloseTo(sectoral.before.fc - 12, 5);
     expect(sectoral.game.state.compass.ECON).toBe(sectoral.before.compass.ECON + 1);
     expect(sectoral.game.state.compass.WELF).toBe(sectoral.before.compass.WELF + 1);
@@ -875,11 +875,11 @@ describe('4.3 The quiet evening', () => {
     expect(evening({ lara_course: 'harden' }, [/read it to me/i]).r.heard).toMatch(/stopped asking me what I think/);
     expect(evening({ lara_course: 'corrupt' }, [/read it to me/i]).r.heard).toMatch(/a lot of arrangements/);
     const open = evening({ lara_course: 'open', promised_no_hunger: true }, [/read it to me/i, /some things don't need to be in it/i]);
-    expect(open.r.heard).toMatch(/I can't give you a total yet/);
+    expect(open.r.heard).toMatch(/promise you'd kept.*things you'd done halfway/);
     expect(open.r.heard).toMatch(/Nobody in Mognagna will go hungry/);
     expect(flagsOf(open.game).amanda_record).toBe('partial');
     const asked = evening({ lara_course: 'hold' }, [/read it to me/i, /why do you keep it/i]);
-    expect(asked.r.heard).toMatch(/It protects you/);
+    expect(asked.r.heard).toMatch(/what you knew on a particular morning.*only person I show it to/);
     expect(flagsOf(asked.game).amanda_record).toBe('asked');
     // not asking leaves the notebook as it is
     expect(flagsOf(evening({}, []).game).amanda_record).toBeUndefined();
@@ -1126,7 +1126,7 @@ describe('4.3 The Tabernacle and the trial plot', () => {
     expect(available(none, 'region-tapira-trial')).toBe(false);
     flagsOf(none).tech_partner = 'federation';
     expect(available(none, 'region-tapira-trial')).toBe(true);
-    expect(play(none, 'region-tapira-trial', [/keep the proposal at the cooperative/i]).heard).toMatch(/licensed from the partner's laboratory/);
+    expect(play(none, 'region-tapira-trial', [/keep the proposal at the cooperative/i]).heard).toMatch(/The lab that licensed us the seed gets a copy of our readings/);
     expect(flagsOf(none).tapira_trial_held).toBe(true);
     const veldmoor = startOf('4.3');
     Object.assign(flagsOf(veldmoor), { veldmoor_exchange: 'accepted', tech_partner: undefined });

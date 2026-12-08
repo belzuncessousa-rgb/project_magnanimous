@@ -7,6 +7,8 @@ when: "true"
 priority: 3
 ---
 
-# Arvane at Atiaiaba Lowest in Twelve Januaries
+# Arvane falls to a twelve-year January low
 
-Gauges at the mouth of the Arvane recorded the lowest January level in twelve years. Hydrologists at the Federal University of Tekoku blame a weak rainy season upstream, compounded by "unlicensed withdrawals" along the middle course that no agency has yet catalogued. Water samples are pending. Both of Kunasai's great rivers flow north, so changes upstream affect Tekoku.
+The river gauge at Atiaiaba recorded its lowest January reading in twelve years. The Arvane reaches the sea here after flowing north through the interior.
+
+Researchers at the Federal University of Tekoku say there was little rain upstream. They also suspect that farms along the middle reaches are drawing water without permits. Nobody has a reliable count of the pumps in use.

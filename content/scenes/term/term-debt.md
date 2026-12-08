@@ -18,7 +18,7 @@ turn: 3
 
 Fontes brings a green case to your office. He sets it at the edge of the desk and opens a separate folder. The first page is the debt schedule, with the next instalment marked in red.
 
-> `[if: flag.budget_deferred && !flag.budget_vote_returned]` **Alexander Fontes:** "The Senate still has to vote on the new ceiling. The existing debt payments are due in the meantime. I have the ministry totals under standing authority in the green case."
+> `[if: flag.budget_deferred && !flag.budget_vote_returned]` **Alexander Fontes:** "We're still waiting for the Senate to set a ceiling. In the meantime we owe this instalment. I've worked out what each ministry can spend under the present rules. That's in the green case."
 
 > `[if: flag.budget_outcome == 'reduced' && (!flag.budget_deferred || flag.budget_vote_returned)]` **Alexander Fontes:** "The Senate left us less room than the inherited budget. I've set aside the payments already due before pricing the ministry requests."
 
@@ -40,7 +40,7 @@ Fontes turns to a clean schedule with a blank column for payments against princi
 
 > `[if: done.p2-fund-mission && !flag.no_more_fund && !fiscal.lenders_closed]` **Alexander Fontes:** "There's a separate limit on what lenders will advance against our receipts. The amount you can draw is the lower of that limit and the Fund's offer. A draw adds cash now and interest to later budgets."
 
-> **Alexander Fontes:** "We can keep paying on the existing dates or set aside a regular amount to bring down the principal. Once you've made the debt decision, the department totals are a separate signature in the green case."
+> **Alexander Fontes:** "If you'd like to pay down the principal, we can put a regular amount in this column. Otherwise we'll keep to the old dates. Either way, I'll need a separate signature for the departments when we open the green case."
 
 1. **"Keep the existing schedule."** `[flag: debt_policy = 3]` `→ END`
    ↳ > **Alexander Fontes:** "I'll keep the dates and leave the extra principal column blank."

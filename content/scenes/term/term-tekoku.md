@@ -30,9 +30,9 @@ A registry clerk has been sent to meet you. She has a ring of keys in one hand a
 
 She stops beside an old man near the front of the queue. He holds a folder against his chest with both arms.
 
-> **Registry clerk:** "This gentleman has been here on four Tuesdays. Show the President the certificate, please."
+> **Registry clerk:** "This is his fourth Tuesday here. Would you mind showing the President what you showed me?"
 
-> **Man in the queue:** "It is my birth certificate. It is in Veldran, because that is what the parish wrote in when I was born. The notice says to get a translation stamped at the old office. I took the bus there this morning and there was nobody to see."
+> **Man in the queue:** "It’s my birth certificate. The parish used to do them all in Veldran. See where it says I have to get the translation stamped? I took the bus over there this morning. The place was locked."
 
 > **Man in the queue:** "I want my pension card. I am not asking for anything else."
 
@@ -40,7 +40,7 @@ Outside the open door there is a folding table on the pavement. Three people sit
 
 `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` Henrick Daur gets up from the table and comes in. He shakes the clerk's hand first and calls the old man by his name.
 
-> `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` **Henrick Daur:** "Madam President. We said we could work together on Tekoku's services. This is a service. My volunteers have filled in ninety forms since the morning. The people who brought them still have to wait for a clerk to check them."
+> `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` **Henrick Daur:** "Madam President. When we talked about working together in Tekoku, this was the sort of thing I had in mind. My volunteers have filled in ninety forms this morning. The people who brought them still have to wait for a clerk to check them."
 
 > `[if: flag.nf_channel == 'refused']` **Registry clerk:** "That is Senator Daur at the table. He comes on Tuesdays. I have not asked him to leave, because the forms he sends in are filled in correctly."
 

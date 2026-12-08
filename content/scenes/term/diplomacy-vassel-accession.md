@@ -21,7 +21,7 @@ turn: 3
 
 The Vasseli delegate slides over the proposed timetable. She has marked the two new calls in pencil.
 
-> **Vasseli delegate:** "Our operator has held the Tuesday and Thursday slots. My assembly will take up accession if the text says we can keep deciding what calls our ports accept."
+> **Vasseli delegate:** "Our operator has held the Tuesday and Thursday slots. My assembly will consider joining if you put one thing in writing. We decide which ships can call at our ports."
 
 > **Celeste Aroun:** "Arenza has signed its consent with that provision. You can give ours today. Then Vassel's assembly has to ratify, and its government has to deposit the instrument. The sailings keep to the present timetable until that is done."
 
@@ -56,11 +56,11 @@ Aroun opens a letter on the Royal Academy of Veldmoor's paper. The Education min
 
 > `[if: flag.veldmoor_member]` **Helena Kaval:** "Our researchers have applied for that seat for thirty years. I'll tell the rector tonight and ask who can go to the next meeting."
 
-> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'files']` **Celeste Aroun:** "The council declines the seat. It says our decision still leaves the families without the records they asked for."
+> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'files']` **Celeste Aroun:** "They've turned down our application. It says our decision still leaves the families without the records they asked for."
 
-> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'cartels']` **Celeste Aroun:** "The council declines the seat. It says we haven't answered its concern about the arrangement on the river."
+> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'cartels']` **Celeste Aroun:** "They've turned down our application. It says we haven't answered its concern about the arrangement on the river."
 
-> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "The council declines the seat. It says the file still gives it no assurance that the people at Tauá will be heard on the works."
+> `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "They've turned down our application. It says the file still gives it no assurance that the people at Tauá will be heard on the works."
 
 > `[if: !flag.veldmoor_member]` **Helena Kaval:** "The researchers can carry on with the programme. I'll tell the rector what the council decided. Our people still won't have a vote when it meets."
 

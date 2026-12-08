@@ -23,7 +23,7 @@ Aroun brings the Arenzan election return and the list of officials its embassy h
 
 > `[if: flag.arenza_terms == 'narrow']` **Celeste Aroun:** "The customs article still stands. Drivers can use the agreed form at the border. Kunasai hasn't signed the rest of the commission terms."
 
-> `[if: flag.arenza_terms != 'signed' && flag.arenza_terms != 'narrow']` **Celeste Aroun:** "The commission draft stayed unsigned. The embassy can tell us where to send any new papers."
+> `[if: flag.arenza_terms != 'signed' && flag.arenza_terms != 'narrow']` **Celeste Aroun:** "We never signed the draft. I'll check with the embassy before we send anything to the new cabinet."
 
 1. **"Send official greetings and keep the commission papers separate."** `[flag: arenza_delegation_reply = greet]`
    ↳ Aroun sends the greeting through the embassy. She puts the papers in a separate envelope.
@@ -59,7 +59,7 @@ The telephone rings. Aroun answers it and passes you the receiver. She holds up 
 1. **"Keep the commission. The charter can wait for another year."** `[flag: arenza_freeze = kept]` `→ END`
    ↳ > **Celeste Aroun:** "I'll leave the instructions where they stand."
 2. **"Widen the quota. Send the charter to your legislature."** `[cost: 1 EPI]` `[flag: arenza_freeze = bargained]` `[approval_rv -1 @ tapira]` `[arenza relation +1]` `→ END`
-   ↳ > **Inés Leiva:** "I will send it. I do not promise how they vote."
+   ↳ > **Inés Leiva:** "I'll send it. I wish I could tell you how they'll vote."
 3. **"Then we'll build with Vassel, the two of us."** `[show if: flag.strait_port_terms == 'capacity_requested']` `[flag: arenza_freeze = kept]` `[flag: vassel_port_instruction = separate_agreement]` `→ END`
    ↳ > **Celeste Aroun:** "I'll ask Vassel what it would take to run those sailings under a separate agreement."
 4. **"If the charter is dead, say so. We will not pretend."** `[flag: arenza_freeze = lapsed]` `[arenza relation -1]` `→ END`

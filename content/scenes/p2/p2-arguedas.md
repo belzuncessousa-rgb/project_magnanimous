@@ -48,7 +48,15 @@ Arguedas is in his early sixties. He taught history before he ran for office and
 
 > **Celeste Aroun:** "The truck at the top has already cleared both inspections. It's still waiting for the second office to accept the first office's stamp."
 
-> **Tomás Arguedas:** "I would like our trade and customs officials to meet regularly. They can sort out problems like this and bring us changes we can both approve. We'd each appoint our own people. Anything beyond that would take a separate agreement."
+> "What is it carrying?"
+
+> **Tomás Arguedas:** "Empty bottles. The bottler has a second load booked for Thursday and the driver's still out there with the first one."
+
+> **Celeste Aroun:** "Our inspector needs the certificate in our language. The driver has a translation, but nobody at the crossing will certify it."
+
+> **Tomás Arguedas:** "I'd like to agree on a form we could print in both languages. If it takes a call from me every time somebody needs a signature, we'll be here again next month."
+
+> **Tomás Arguedas:** "I would like our trade and customs officials to meet regularly. They can sort out problems like this and bring us changes we can both approve. We'd each appoint our own people. If we wanted something larger, we'd have to negotiate a separate agreement."
 
 → questions
 

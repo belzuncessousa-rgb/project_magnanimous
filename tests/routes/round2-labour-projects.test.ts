@@ -96,7 +96,7 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
       const game = gameAt(6, 3, flags);
       game.state.completedScenes.push('p3-marco');
       const played = play(game, 'personal-marco-kitchen');
-      expect(said(played, /welcome to the ten minutes/i), JSON.stringify(flags)).toBe(true);
+      expect(said(played, /closing in ten minutes.*while I finish up/i), JSON.stringify(flags)).toBe(true);
       expect(said(played, /now's your chance/i), JSON.stringify(flags)).toBe(false);
     }
   });
@@ -145,7 +145,7 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
     expect(a.speakers).toContain('Marco Prestes');
     const neutral = gameAt(8, 2, { campaign_active: true, candidate: 'cp', port_settlement: 'indexed', marco_bond: 'held' });
     const n = play(neutral, 'term-campaign-ibicui');
-    expect(said(n, /prints no name this year/i)).toBe(true);
+    expect(said(n, /leaving the name off the Confederation's posters this year/i)).toBe(true);
     expect(said(n, /posters carry the Movement's candidate|Confederation is with the Movement/i)).toBe(false);
     const movement = gameAt(8, 2, { campaign_active: true, candidate: 'pm' });
     expect(play(movement, 'term-campaign-ibicui').speakers).not.toContain('Dorival Sena');

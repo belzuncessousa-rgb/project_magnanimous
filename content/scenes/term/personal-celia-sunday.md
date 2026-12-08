@@ -44,7 +44,7 @@ It is the second Sunday of the month. In Vila Tamarin your father pulls the kitc
 
 > `[if: flag.lara_course == 'hold']` **Father:** "A man at the depot asked me if it was true you turned something down that was offered to you. I said I didn't know. I said it sounded like you."
 
-> `[if: flag.lara_course == 'harden']` **Celia Vento:** "You talk to us like a briefing now. 'I'll look into it.' I am your mother. Look into the salad."
+> `[if: flag.lara_course == 'harden']` **Celia Vento:** "The other day I asked if you'd be home for lunch and you said, 'I'll look into it.' You used to just ask what we were having."
 
 > `[if: flag.lara_course == 'corrupt']` **Celia Vento:** "People bring me things for you. Envelopes, a ham. I send them back. I'd like to know why they think I wouldn't."
 
@@ -91,7 +91,7 @@ Your mother takes the envelope down. The flap is still open and there are bankno
 
 ⚙️ Lara's own account (`personal_balance`), never the Treasury's. Her sister wants to finish a bookkeeping course; her brother owes money on the van. She can pay one of them, or neither. `family_helped` = true, `family_helped_who`. The sister says the honest line about the surname either way.
 
-> **Sister:** "I'm three terms from a bookkeeping certificate and I've stopped paying for it. He owes the dealer for the van. We're managing. That's the answer you wanted."
+> **Sister:** "Well, he's still paying off the van. I've had to stop paying for my bookkeeping course, and I only had three terms left. So yes, we're managing, if that's what you mean."
 
 > **Sister:** "If I get a job with that certificate, half the street will say it was the surname. I've decided I don't care."
 

@@ -16,11 +16,11 @@ when: "flag.candidate && !flag.withdrawn"
 
 ## opening
 
-> **Livia Harvan:** "The poll is closed. The broadcasters have their estimates. The commission will send its own return when it finishes checking the count."
+> **Livia Harvan:** "The polls have closed. The broadcasters are giving their estimates now. We'll have to wait until the commission finishes checking the count to get the official result."
 
 ⚙️ One vote per state in force (`pec_electoral_effective`): one line so the player knows what the return will count. Flat.
 
-> `[if: flag.pec_electoral_effective]` **Livia Harvan:** "Tonight the commission counts states, not votes. Each state is one vote, and the candidate with most states is elected."
+> `[if: flag.pec_electoral_effective]` **Livia Harvan:** "Remember, each state gets one vote this time. Whoever carries the most states wins."
 
 > `[if: flag.tekoku_external_jurisdiction]` **Livia Harvan:** "The certification covers the states still in Kunasai. Tekoku's federal register closed on the transfer date."
 
@@ -28,7 +28,7 @@ when: "flag.candidate && !flag.withdrawn"
 
 `[if: flag.candidate == 'cp']` Lucas Belzens has come to wait for the return with you. He has brought his own copy of the state lists.
 
-> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Whatever the commission reads out, I do not regret the second line."
+> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "My people keep asking how I feel about seeing my name under yours on the ballot. Well, Lara, I'd do it again. I thought I should tell you that before we hear the result."
 
 > `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "My people have sent their last estimates. I told the party office I'd wait here with you for the return. They'll come to us for a statement once we have it."
 
@@ -42,21 +42,21 @@ when: "flag.candidate && !flag.withdrawn"
 
 ⚙️ The parties left without a chair answer (author, 2 December 2026; src/game/cabinet.ts). One line from the leader of each party whose support was withdrawn when the list closed (`cabinet_deal.<party> == 'none'`) or that was betrayed in public after it (`cabinet_betrayed.<party>`, the late faces of `term-final-address`). They move nothing here: the opinion and the withdrawn support were written when it happened.
 
-> `[if: flag.cabinet_betrayed.cv]` **Ziara Keln:** "My conference read your new list in a newspaper, Madam President. Whatever the count says tonight, it signed one page and you are governing on another."
+> `[if: flag.cabinet_betrayed.cv]` **Ziara Keln:** "My conference read your new list in a newspaper, Madam President. Try explaining to my delegates why the cabinet on that page is different from the one we agreed to."
 
-> `[if: flag.cabinet_deal.cv == 'none' && !flag.cabinet_betrayed.cv]` **Ziara Keln:** "My conference asked for a chair and read a list without one, Madam President. Its speakers left your platforms the same day."
+> `[if: flag.cabinet_deal.cv == 'none' && !flag.cabinet_betrayed.cv]` **Ziara Keln:** "Do you know how long my delegates spent looking for our ministry on that list? We pulled our speakers off your platforms the day you published it."
 
-> `[if: flag.cabinet_deal.opp == 'none' || flag.cabinet_betrayed.opp]` **Odel Harvan:** "You promised my party a ministry and gave it to another name. I have closed the diary, Madam President."
+> `[if: flag.cabinet_deal.opp == 'none' || flag.cabinet_betrayed.opp]` **Odel Harvan:** "You promised my party a ministry and gave it to another name on the list. I'm afraid I won't be keeping any more dates free for you, Madam President."
 
-> `[if: flag.cabinet_deal.nf == 'none' || flag.cabinet_betrayed.nf]` **Henrick Daur:** "My benches asked for one chair and were given none. The paper I initialled no longer binds them."
+> `[if: flag.cabinet_deal.nf == 'none' || flag.cabinet_betrayed.nf]` **Henrick Daur:** "We asked you for one ministry. You couldn't find us a place, so I told my senators they're free to disregard the agreement I signed."
 
-> `[if: flag.cabinet_deal.fff == 'none' || flag.cabinet_betrayed.fff]` **Kerner Muul:** "The conference asked for a chair and was given none. It read another name from its pulpits. I am sorry it came to that."
+> `[if: flag.cabinet_deal.fff == 'none' || flag.cabinet_betrayed.fff]` **Kerner Muul:** "We'd asked for one place in your cabinet. When it was clear we weren't getting it, the pastors endorsed someone else. I'm sorry it came to that."
 
-> `[if: flag.cabinet_deal.ca == 'none' || flag.cabinet_betrayed.ca]` **Roan Telves:** "The Alliance stood on your platform and found itself outside your cabinet. I withdrew our letter. You were told what we read for."
+> `[if: flag.cabinet_deal.ca == 'none' || flag.cabinet_betrayed.ca]` **Roan Telves:** "I stood up at your meetings and asked people to vote for you. Then you left the Alliance out of your cabinet. You knew why I withdrew that letter."
 
-> `[if: flag.cabinet_deal.cp == 'none' || flag.cabinet_betrayed.cp]` **Vando Trembolo:** "My bench campaigned for a ticket that had no chair for it. It stopped campaigning before the end."
+> `[if: flag.cabinet_deal.cp == 'none' || flag.cabinet_betrayed.cp]` **Vando Trembolo:** "My people stopped campaigning for you the day they found out there was no place for us in your cabinet."
 
-> `[if: flag.cabinet_deal.pm == 'none' || flag.cabinet_betrayed.pm]` **Bench clerk:** "The Movement's delegates asked for one chair in their own government and were given none. They are watching the count with their arms folded."
+> `[if: flag.cabinet_deal.pm == 'none' || flag.cabinet_betrayed.pm]` **Bench clerk:** "The Movement asked for one ministry in its own government. I wish you could see your delegates here now. Most of them are watching the count with their arms folded."
 
 > `[if: flag.runoff && flag.runoff_lara]` **Livia Harvan:** "Nobody has a majority. The commission has called a second round, and your name is in it."
 
@@ -64,7 +64,7 @@ when: "flag.candidate && !flag.withdrawn"
 
 ⚙️ The count explained, state by state, when the election is decided tonight (draft 1, 8.3; election dossier 7.2 item 5). The same flags the second round reads: `election.leader.<region>` and `election.reason.<region>` (the largest single term in her margin there). One line per state, then one for a reason that ran through several. No figures. A second round has its own explanation in `term-runoff`.
 
-> `[if: !flag.runoff && flag.election_winner]` **Livia Harvan:** "It is decided tonight. State by state."
+> `[if: !flag.runoff && flag.election_winner]` **Livia Harvan:** "They've finished the count. Let's go through it state by state."
 
 > `[if: !flag.runoff && flag.election.leader.ibicui == 'lara' && (flag.election.reason.ibicui == 'col' || flag.election.reason.ibicui == 'approval' || flag.election.reason.ibicui == 'project' || flag.election.reason.ibicui == 'local')]` **Livia Harvan:** "Ibicuí voted for what changed there."
 
@@ -116,31 +116,31 @@ when: "flag.candidate && !flag.withdrawn"
 
 > `[if: !flag.runoff && flag.election.leader.ibira == 'solano']` **Livia Harvan:** "Ibira went to Solano."
 
-> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'scandal' || flag.election.reason.mognagna == 'scandal' || flag.election.reason.tekoku == 'scandal' || flag.election.reason.tapira == 'scandal' || flag.election.reason.ibira == 'scandal')]` **Livia Harvan:** "Where you lost ground, the hearing is what people named."
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'scandal' || flag.election.reason.mognagna == 'scandal' || flag.election.reason.tekoku == 'scandal' || flag.election.reason.tapira == 'scandal' || flag.election.reason.ibira == 'scandal')]` **Livia Harvan:** "People who'd changed their vote kept bringing up the hearing. I think that cost us ground."
 
-> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'foreign' || flag.election.reason.mognagna == 'foreign' || flag.election.reason.tekoku == 'foreign' || flag.election.reason.tapira == 'foreign' || flag.election.reason.ibira == 'foreign')]` **Livia Harvan:** "Where Solano gained, it was the foreign papers he talked about."
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'foreign' || flag.election.reason.mognagna == 'foreign' || flag.election.reason.tekoku == 'foreign' || flag.election.reason.tapira == 'foreign' || flag.election.reason.ibira == 'foreign')]` **Livia Harvan:** "Solano made up ground talking about those foreign agreements. I think we underestimated how much that worried people."
 
-> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'rival' || flag.election.reason.mognagna == 'rival' || flag.election.reason.tekoku == 'rival' || flag.election.reason.tapira == 'rival' || flag.election.reason.ibira == 'rival')]` **Livia Harvan:** "Where the other side gained, it was their own standing, not your record."
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'rival' || flag.election.reason.mognagna == 'rival' || flag.election.reason.tekoku == 'rival' || flag.election.reason.tapira == 'rival' || flag.election.reason.ibira == 'rival')]` **Livia Harvan:** "Some of the people who voted against us were happy enough with your record. They just liked the other candidate better."
 
-> `[if: !flag.runoff && flag.candidate == 'cp' && (flag.election.reason.ibicui == 'movement' || flag.election.reason.mognagna == 'movement' || flag.election.reason.tekoku == 'movement' || flag.election.reason.tapira == 'movement' || flag.election.reason.ibira == 'movement')]` **Livia Harvan:** "Where the Movement held, its people named the tax law and the clauses."
+> `[if: !flag.runoff && flag.candidate == 'cp' && (flag.election.reason.ibicui == 'movement' || flag.election.reason.mognagna == 'movement' || flag.election.reason.tekoku == 'movement' || flag.election.reason.tapira == 'movement' || flag.election.reason.ibira == 'movement')]` **Livia Harvan:** "The Movement held on to people who liked the tax law and the constitutional changes. That's what its organisers are telling us."
 
 ⚙️ Why a state was lost (election review round 2, T29): until now only a state she carried had a sentence. One line per reason that decided a state she did NOT carry (`election.reason.<region>` where `election.leader.<region>` is not hers): the programme (`fit`), a state that was never hers (`home`), living conditions (`col`), approval, and on another party's ticket the part of the fit that the ticket changed (`ticket`). No figures. No line for arrears: there is no arrears term at the ballot (author's decision D9).
 
-> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'fit') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'fit') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'fit') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'fit') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'fit'))]` **Livia Harvan:** "Where you lost on the programme itself, the state did not see itself in it."
+> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'fit') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'fit') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'fit') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'fit') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'fit'))]` **Livia Harvan:** "We lost votes over the programme, too. People read through it and couldn't find much that would help them where they lived."
 
-> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'home') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'home') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'home') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'home') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'home'))]` **Livia Harvan:** "Some of what you lost was never ours, and four years did not change that."
+> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'home') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'home') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'home') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'home') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'home'))]` **Livia Harvan:** "We were a long way behind in parts of the country when you took office. We never quite made up the difference."
 
-> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'col') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'col') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'col') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'col') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'col'))]` **Livia Harvan:** "Where living conditions fell, that is what people voted on."
+> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'col') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'col') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'col') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'col') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'col'))]` **Livia Harvan:** "People who were worse off than they were four years ago told us that was why they voted against us."
 
-> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'approval') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'approval') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'approval') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'approval') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'approval'))]` **Livia Harvan:** "Where people had stopped believing the government, the campaign did not reach them."
+> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'approval') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'approval') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'approval') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'approval') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'approval'))]` **Livia Harvan:** "By the time the campaign started, some people had stopped believing what we told them. I don't think we won many of them back."
 
-> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'ticket') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'ticket') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'ticket') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'ticket') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'ticket')) && flag.candidate == 'cp']` **Livia Harvan:** "Where the Movement's people left you, they did not follow you to the Capital Party."
+> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'ticket') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'ticket') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'ticket') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'ticket') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'ticket')) && flag.candidate == 'cp']` **Livia Harvan:** "We thought more of the Movement's voters would follow you to the Capital Party."
 
-> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'ticket') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'ticket') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'ticket') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'ticket') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'ticket')) && flag.candidate == 'cv']` **Livia Harvan:** "Where you lost the middle of the country, it did not follow you to the Vanguard."
+> `[if: !flag.runoff && flag.candidate && ((flag.election.leader.ibicui != 'lara' && flag.election.reason.ibicui == 'ticket') || (flag.election.leader.mognagna != 'lara' && flag.election.reason.mognagna == 'ticket') || (flag.election.leader.tekoku != 'lara' && flag.election.reason.tekoku == 'ticket') || (flag.election.leader.tapira != 'lara' && flag.election.reason.tapira == 'ticket') || (flag.election.leader.ibira != 'lara' && flag.election.reason.ibira == 'ticket')) && flag.candidate == 'cv']` **Livia Harvan:** "We lost some of the centre when you went over to the Vanguard. I think that cost us a state."
 
-> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'campaign' || flag.election.reason.mognagna == 'campaign' || flag.election.reason.tekoku == 'campaign' || flag.election.reason.tapira == 'campaign' || flag.election.reason.ibira == 'campaign')]` **Livia Harvan:** "And in one state the campaign visit decided it."
+> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'campaign' || flag.election.reason.mognagna == 'campaign' || flag.election.reason.tekoku == 'campaign' || flag.election.reason.tapira == 'campaign' || flag.election.reason.ibira == 'campaign')]` **Livia Harvan:** "There's one state where I think your visit made all the difference."
 
-> `[if: !flag.runoff && flag.pec_electoral_effective]` **Livia Harvan:** "Each of those is one vote. That is the whole count."
+> `[if: !flag.runoff && flag.pec_electoral_effective]` **Livia Harvan:** "One vote apiece. That's the final count."
 
 ⚙️ The election-night call (author addition D3), for an election decided in the first round (a second round has its own call in `term-runoff`). Whoever lost calls whoever won: the rival calls Lara when she is elected; Lara calls the winner when she is not. A short exchange. Its warmth is gated on `bond.lucas` / `bond.solano` >= 2 (the counters the personal beats of the term will write; absent today, so the plain version plays). NEUTRAL SKELETON: nothing about either man's private life or manner is invented here; the author and ChatGPT supply the personal detail. If he wins, he comes for the handover folder himself: he says so on the telephone only in the warm version, and the visit is the last image of `term-epilogue` in both.
 

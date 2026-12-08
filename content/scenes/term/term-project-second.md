@@ -20,11 +20,11 @@ turn: 3
 
 Marne spreads the appraisals across the table. Fontes leaves the payment schedule beside them.
 
-> **Tobias Marne:** "We can give an office a priority today. The work order comes when the price, access and financing are settled."
+> **Tobias Marne:** "Which of these do you want us to take on next? We’ll still need to agree on a price, access to the site and who’s paying before the crews can start."
 
-> `[if: flag.project1_operating]` **Tobias Marne:** "The first project is open and working. That is one model off this table for good."
+> `[if: flag.project1_operating]` **Tobias Marne:** "Now that the first project’s up and running, I’ve sent the model back to the engineers."
 
-> `[if: flag.project1_awarded && !flag.project1_operating]` **Tobias Marne:** "The first project is still under scaffolding. A second order means two sites and one works office."
+> `[if: flag.project1_awarded && !flag.project1_operating]` **Tobias Marne:** "I’m still sending engineers out to the first site most mornings. If you go ahead today, they’ll have to divide their time between the two jobs."
 
 > `[if: flag.fiscal_estimate_instruction == 'transfer_review']` **Alexander Fontes:** "I checked the transfer against the signed schedules. The other lines belong to commitments already in force. The balance can go to a new award under this review. It can't be moved out of those commitments."
 
@@ -36,9 +36,9 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.midterm_budget_reserved]` **Alexander Fontes:** "You kept the mid-term balance for this. It is still there."
 
-> `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Alexander Fontes:** "After what we told the Fund in February, nobody abroad lends against these models at an ordinary rate. Whatever you choose, assume it is paid from here."
+> `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Alexander Fontes:** "After what we told the Fund in February, nobody abroad lends against these models at an ordinary rate. We’ll have to put up the money ourselves."
 
-> `[if: flag.debt_second != 'repudiate' && flag.debt_second != 'suspend' && fiscal.lenders_closed]` **Alexander Fontes:** "The interest already takes more of our receipts than any lender will accept. Nobody abroad adds to our balance this year. Whatever you choose, assume it is paid from here."
+> `[if: flag.debt_second != 'repudiate' && flag.debt_second != 'suspend' && fiscal.lenders_closed]` **Alexander Fontes:** "The interest already takes more of our receipts than any lender will accept. Nobody abroad adds to our balance this year. We’ll have to put up the money ourselves."
 
 > `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && !flag.initiative.higher_ed && !(flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Tobias Marne:** "There is no model for the technology hub. We would need a higher education programme to train its students and a partner to help staff the labs or take placements."
 
@@ -48,7 +48,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 ⚙️ The appraisals: one pair of lines for each project still on the table, read out before the list (revision, December 2026: they were six questions inside the list, which then showed eleven options at once; nothing was decided by asking). The price quoted is the award price in force for a state company.
 
-> `[if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` **Tobias Marne:** "Tauá, in the upper Ibira. The ore is there and the world wants it. The road is the cartels' road, and the hills belong to people who have not been asked."
+> `[if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` **Tobias Marne:** "Tauá, in the upper Ibira. The ore is there and the world wants it. The cartels control the road. We haven’t even spoken to the people who own the land up there yet."
 
 > `[if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` **Alexander Fontes:** "65.0 as a state company. It is the one model on this table that pays the Treasury back."
 
@@ -56,7 +56,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Alexander Fontes:** "50.0 as a state company. The estimate gives us little direct revenue. Most of the return would come from the work those graduates go on to do."
 
-> `[if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` **Tobias Marne:** "Cisterns in the sertão and a desalination plant on the Mognagna coast. It reaches part of the dry area. The trucks keep running for the rest. Whoever holds the keys to the cisterns holds the villages."
+> `[if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` **Tobias Marne:** "Cisterns in the sertão and a desalination plant on the Mognagna coast. It reaches part of the dry area. The trucks keep running for the rest. The villages want to know who’ll be allowed to let them draw water."
 
 > `[if: flag.project1_awarded != 3 && flag.project3_awarded != 3]` **Alexander Fontes:** "43.0 as a state company. It costs to run and it returns nothing I can count."
 
@@ -70,7 +70,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` **Tobias Marne:** "The housing and sanitation works President Luz began in the Katanaí periphery and left half dug. The streets are surveyed. People there have been promised it twice."
 
-> `[if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` **Alexander Fontes:** "36.0 as a state company. The cheapest. It earns almost nothing and nobody who lives there will care."
+> `[if: flag.project1_awarded != 6 && flag.project3_awarded != 6]` **Alexander Fontes:** "36.0 as a state company. That’s the lowest estimate here. We’d recover very little of it in fees."
 → room
 
 ## room
@@ -124,7 +124,7 @@ Kaval turns the campus appraisal to a plan of the proposed laboratories.
 > `[if: !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3)) && (relation.federation >= 3 || relation.zharan >= 3)]` **Alexander Fontes:** "Abroad, each power that is still speaking to us will put in 15.0 if it is the only one. Each will say why the other should not."
 
 1. **"Keep it domestic. The Treasury pays."** `[flag: project2_financing = domestic]` `→ END`
-   ↳ > **Alexander Fontes:** "Then it is ours and so is the bill. I'll mark the balance."
+   ↳ > **Alexander Fontes:** "I’ll set aside the full amount, then."
 2. **"Accept Lucia Brandt's co-investment."** `[gain: 20 FC]` `[flag: project2_financing = private]` `[flag: private_coinvestment = true]` `[flag: project2_advance = 20]` `[business opinion +2]` `[unions opinion -1]` `[cv opinion -1]` `[-1 ECON]` `→ END`
    ↳ > **Alexander Fontes:** "I'll answer her today. She will want the operator named in the work order, and she will read the work order."
 3. **"Take the Arennian Federation's money."** `[show if: relation.federation >= 3 && !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3))]` `[gain: 15 FC]` `[flag: project2_financing = federation]` `[flag: project2_advance = 15]` `[federation relation +1]` `[zharan relation -1]` `[nf opinion -1]` `[-1 IDEN]` `→ END`
@@ -132,4 +132,4 @@ Kaval turns the campus appraisal to a plan of the proposed laboratories.
 4. **"Take Zharan's money."** `[show if: relation.zharan >= 3 && !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3))]` `[gain: 15 FC]` `[flag: project2_financing = zharan]` `[flag: project2_advance = 15]` `[zharan relation +1]` `[federation relation -1]` `[nf opinion -1]` `[-1 IDEN]` `→ END`
    ↳ > **Alexander Fontes:** "Their bank, their equipment. Sadrah will want to see the site."
 5. **"Both powers, each on separate work."** `[show if: relation.federation >= 3 && relation.zharan >= 3]` `[cost: 1 EPI]` `[gain: 25 FC]` `[flag: project2_financing = both]` `[flag: project2_advance = 25]` `[marne loyalty +1]` `→ END`
-   ↳ > **Alexander Fontes:** "Two banks on one site, each watching the other's invoices. It is the cheapest money here, and the most letters."
+   ↳ > **Alexander Fontes:** "That’s the cheapest offer. I’ll need someone in my office just to keep up with the letters from those two banks."

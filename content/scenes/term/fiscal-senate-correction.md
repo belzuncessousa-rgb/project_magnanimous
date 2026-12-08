@@ -27,13 +27,13 @@ Fontes puts a batch of district receipts on the desk. The oldest still has the d
 
 `[if: flag.vote.fiscal_reimbursement == 'passed']` `→ appropriation`
 
-> **Alexander Fontes:** "We came back without authority for the batch. The receipts are still verified. I'll send each district the vote and the amount outstanding."
+> **Alexander Fontes:** "The Senate wouldn't authorise payment. We've already checked the receipts. I'll send each district the vote and the amount outstanding."
 
 1. **"File the vote and keep the balance outstanding."** `[flag: fiscal_reimbursement = outstanding]` `→ END`
 
 ## appropriation
 
-> **Alexander Fontes:** "The clerk has entered the authority. If you order payment, Treasury will set aside the seven billion and put this batch into the next run."
+> **Alexander Fontes:** "The Senate has given us the go-ahead. If you order payment, Treasury will set aside the seven billion and put this batch into the next run."
 
 1. **"Pay the verified district reimbursements."** `[cost: 7 FC]` `[flag: fiscal_reimbursement = ordered]` `→ END`
    ↳ Fontes marks the batch for the next run and deducts the amount from the available balance.

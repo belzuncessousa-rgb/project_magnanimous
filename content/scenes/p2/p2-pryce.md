@@ -65,7 +65,7 @@ Pryce takes the chair Aroun has set out for him.
    ↳ > **Lionel Pryce:** "Of course. I'll pass that on exactly."
    ↳ `[if: flag.address_iden == 1]` > **Lionel Pryce:** "Yes. I heard the speech in January."
 3. **"We'll talk to everyone. Make us the best offer and you'll have a fair chance."** `[zharan relation +1]` `[aroun loyalty +1]` `[flag: pryce_tone = 3]`
-   ↳ > **Lionel Pryce:** "An auction. Well. We are good at those too."
+   ↳ > **Lionel Pryce:** "Then I'll ask our people to give you a price. May I tell them who they'll be bidding against?"
 
 ## close
 

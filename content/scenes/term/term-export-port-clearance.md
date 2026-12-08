@@ -11,9 +11,9 @@ portraits: [marne]
 
 ## opening
 
-> **Tobias Marne:** "Our loads missed the ship while they waited at the gate. Out of the berths working tomorrow, the board gives the first hours to the cargo already inside."
+> **Tobias Marne:** "Our loads were still at the gate when the ship sailed. The board says the first berths available tomorrow will go to the cargo that's already inside."
 
-> **Port delegate:** "The director and our members have agreed to one shared unloading window if the revised schedule leaves time for the cooperatives and gives the crews the hours in writing. The buyer will accept one departure."
+> **Port delegate:** "The director's agreed we can share a slot. My members want the hours in writing and time left for the cooperatives to unload. I've checked with the buyer. They'll take one departure."
 
 1. **"Register the shared window and post the crews' hours."** `[flag: rail_export_port_clearance = shared]` `[flag: rail_export_review = released]`
    ↳ The director, delegate and buyer file matching copies. Dispatch posts the next berth window beside the crews' hours.

@@ -7,6 +7,8 @@ when: "flag.jaguars_defunded"
 priority: 1
 ---
 
-# SHE SENDS THE JAGUARS HOME!
+# Vento disbands the Jaguars
 
-Three hundred years of loyal service — ENDED by a signature! The emerald guard that protected every leader of this nation since the Viceroy has been DISBANDED to save the price of a few breastplates. THE WATCHMAN asks: who guards the President now? And more importantly — who guards the Republic from a President who throws away its oldest shield?
+The Jaguars have guarded successive heads of government for three hundred years, going back to the days of the Viceroy. President Vento has signed the order disbanding the guard.
+
+The palace owes the families who served in it an explanation. How much does it actually expect to save, and what happens to the people who reported for duty this morning?

@@ -16,7 +16,7 @@ The district bus planner has brought back the sheet with the route number. The o
 
 > **Bus planner:** "On the working nights they've listed, the last bus goes twelve minutes before she clocks out. For two million the operator can move the departure twenty minutes later through the end of the term. That gives her eight minutes to get to the stop."
 
-> **Kitchen volunteer:** "I can make it in eight. The people who take it now will be waiting twenty minutes longer. My neighbour catches it after the shops shut. She'll want the date before it changes."
+> **Kitchen volunteer:** "Eight minutes? Yes, I can make that. Could you let us know which day it'll change? My neighbour catches that bus when the shops shut. She'll have an extra twenty minutes to wait."
 
 > `[if: flag.ibicui_port_rota == 'settled']` **Marco Prestes:** "The signed rota gives us the Sunday hours too. Put the days you've checked beside the departure time so people can see which nights it covers."
 

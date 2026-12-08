@@ -119,10 +119,8 @@ export class MapView {
     onclick: () => this.setView(this.view === 'political' ? 'terrain' : 'political') });
   private dismissed = new Set<string>();
   private toastEls = new Map<string, HTMLElement>();
-  /** screen-pixel offset of each pin from its anchor, from the last full declutter */
-  private toastOffsets = new Map<string, Pt>();
-  private solvedZoom = 0;
-  private resolveTimer = 0;
+  /** Pin centres in atlas coordinates, independent of the current camera. */
+  private pinCentres = new Map<string, Pt>();
   private markerKey = '';
   private dragged = false;
   private targeting: Set<string> | null = null;
@@ -193,7 +191,8 @@ export class MapView {
       s('svg', { viewBox: '0 0 20 28', width: 18, height: 24 },
         s('path', { d: 'M10 1L1 26L10 20Z', fill: 'currentColor' }),
         s('path', { d: 'M10 1L19 26L10 20Z', fill: 'none', stroke: 'currentColor' }))));
-    this.el.append(this.svg, this.deskCase, this.deskProject, glassHud, this.toastLayer, this.markerSvg, controls, this.tooltip, this.tablet);
+    this.el.append(h('div', { class: 'desk-rail rail-top', 'aria-hidden': 'true' }),
+      h('div', { class: 'desk-rail rail-bottom', 'aria-hidden': 'true' }), this.svg, this.deskCase, this.deskProject, glassHud, this.toastLayer, this.markerSvg, controls, this.tooltip, this.tablet);
     this.layoutGlass();
     new ResizeObserver(() => this.resizeFrame()).observe(this.el);
     this.applyViewBox();
@@ -241,11 +240,11 @@ export class MapView {
     st.setProperty('--tablet-w', Math.round(Math.min(310, bay * .75)) + 'px');
     this.el.classList.toggle('desk-narrow', cw <= 900);
     const rootStyle = document.documentElement.style;
-    rootStyle.setProperty('--rail-x', compact ? '14px' : (margin + 9) + 'px');
+    rootStyle.setProperty('--rail-x', compact ? '14px' : Math.round(cw * .073) + 'px');
     rootStyle.setProperty('--rail-cy', compact ? '24px' : (top * .48) + 'px');
     document.documentElement.toggleAttribute('data-brail', true);
     rootStyle.setProperty('--brail-cy', ((bottom + ch) / 2) + 'px');
-    rootStyle.setProperty('--brail-right', margin + 'px');
+    rootStyle.setProperty('--brail-right', Math.round(cw * .073) + 'px');
     requestAnimationFrame(() => this.fitTabletPreview());
   }
 
@@ -264,6 +263,7 @@ export class MapView {
       h: this.base.h / oldZoom,
     };
     this.applyViewBox();
+    this.pinCentres.clear();
     this.solveToasts();
   }
 
@@ -518,14 +518,13 @@ export class MapView {
     });
     this.placePieces();
     this.declutterLabels();
-    this.solveToasts();
   }
 
   private placePieces() {
     const unit = (window.innerWidth <= 600 ? 0.86 : 1) / (this.screenScale() || 1);
     if (Math.abs(unit - this.markerUnit) < 0.001) return;
     this.markerUnit = unit;
-    const positions = fanOut(this.markerAnchors, 57 * unit, 0);
+    const positions = fanOut(this.markerAnchors, 57 * unit * this.base.w / this.vb.w, 0);
     Array.from(this.markerLayer.children).forEach((piece, i) => {
       const [x, y] = positions[i]!;
       piece.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + unit + ')');
@@ -545,15 +544,11 @@ export class MapView {
     this.renderToasts();
   }
 
-  /**
-   * Author 2026-11-30: pins must not re-render or jump. Pins are kept by id (a refresh only adds or removes what
-   * changed); their decluttered offsets are solved once and then simply carried along while the map pans. A full
-   * re-solve happens only when a pin is added or after zooming settles.
-   */
+  /** Keep existing pins in place when another message is opened or delivered. */
   private renderToasts() {
     const ids = new Set(this.toasts.map((t) => t.id));
     for (const [id, el] of this.toastEls) {
-      if (!ids.has(id)) { el.remove(); this.toastEls.delete(id); this.toastOffsets.delete(id); }
+      if (!ids.has(id)) { el.remove(); this.toastEls.delete(id); this.pinCentres.delete(id); }
     }
     let added = false;
     // many items at once: icon-only pins, titles on hover (the agenda lists them too)
@@ -581,51 +576,58 @@ export class MapView {
     if (added) {
       this.declutterLabels();
       this.solveToasts();
-    } else this.placeToasts();
+    } else if (this.pinCentres.size < this.toastEls.size) this.solveToasts();
+    else this.placeToasts();
   }
 
-  /** View changed (pan/zoom) or markers changed: carry pins along; re-solve only once a zoom has settled. */
-  private layoutToasts() {
-    this.placeToasts();
-    const zoom = this.base.w / this.vb.w;
-    if (this.toastEls.size && Math.abs(zoom - this.solvedZoom) / Math.max(zoom, 1e-6) > 0.004) {
-      window.clearTimeout(this.resolveTimer);
-      this.resolveTimer = window.setTimeout(() => this.solveToasts(), 220);
-    }
-  }
-
-  /** Position every pin at its anchor plus its solved offset; pins carried outside the glass are hidden. */
   private placeToasts() {
     const glass = this.glassRect();
     for (const t of this.toasts) {
       const el = this.toastEls.get(t.id);
-      if (!el) continue;
-      const c = this.toScreen(t.at);
-      const off = this.toastOffsets.get(t.id) ?? [-(el.offsetWidth || 24) / 2, 12];
-      const x = c.x + off[0];
-      const y = c.y + off[1];
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      const w = el.offsetWidth || 24;
-      const hgt = el.offsetHeight || 24;
-      const out = !!glass && (x < glass.x || y < glass.y || x + w > glass.x + glass.w || y + hgt > glass.y + glass.h);
+      const centre = this.pinCentres.get(t.id);
+      if (!el || !centre) continue;
+      const c = this.toScreen(centre);
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const x = c.x - w / 2, y = c.y - h / 2;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      const out = glass && (x < glass.x || y < glass.y || x + w > glass.x + glass.w || y + h > glass.y + glass.h);
       el.style.visibility = out ? 'hidden' : '';
     }
   }
 
-  /** Full declutter: markers and labels are obstacles (screen space), pins slide until free. */
+  /** Solve new arrivals at the widest zoom so zooming out cannot collapse a cluster.
+   * Panning and zooming only project those same points, just like map locations. */
   private solveToasts() {
-    const els = this.toasts.map((t) => this.toastEls.get(t.id)).filter((el): el is HTMLElement => !!el);
-    if (!els.length) return;
-    const obstacles = this.pieceRects();
-    const control = this.scaleButton.parentElement!.getBoundingClientRect();
+    const glass = this.glassRect();
+    if (!glass || !this.toastEls.size || this.toastLayer.hidden) return;
+    const scale = this.screenScale() * this.vb.w / this.base.w;
+    const ox = glass.x + glass.w / 2 - (this.base.x + this.base.w / 2) * scale;
+    const oy = glass.y + glass.h / 2 - (this.base.y + this.base.h / 2) * scale;
+    const project = ([x, y]: Pt): Pt => [ox + x * scale, oy + y * scale];
     const host = this.el.getBoundingClientRect();
+    const obstacles = [...this.pieceRects(), ...this.labelRects()].map(({ x, y, w, h }) => {
+      const [cx, cy] = project(this.toSvg(host.left + x + w / 2, host.top + y + h / 2));
+      return { x: cx - w / 2, y: cy - h / 2, w, h };
+    });
+    const control = this.scaleButton.parentElement!.getBoundingClientRect();
     obstacles.push({ x: control.left - host.left, y: control.top - host.top, w: control.width, h: control.height });
-    const anchors = this.toasts.map((t) => this.toScreen(t.at));
-    const pins = els.map((el, i) => ({ at: [anchors[i]!.x, anchors[i]!.y] as Pt, w: el.offsetWidth || 160, h: el.offsetHeight || 24 }));
-    const pos = stackPins(pins, [...obstacles, ...this.labelRects()], 3, this.glassRect());
-    this.toasts.forEach((t, i) => this.toastOffsets.set(t.id, [pos[i]![0] - anchors[i]!.x, pos[i]![1] - anchors[i]!.y]));
-    this.solvedZoom = this.base.w / this.vb.w;
+    const pending = [];
+    for (const t of this.toasts) {
+      const el = this.toastEls.get(t.id)!;
+      const w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h) continue;
+      const fixed = this.pinCentres.get(t.id);
+      if (fixed) {
+        const [cx, cy] = project(fixed);
+        obstacles.push({ x: cx - w / 2, y: cy - h / 2, w, h });
+      } else pending.push({ id: t.id, at: project(t.at), w, h });
+    }
+    const positions = stackPins(pending, obstacles, 3, glass);
+    pending.forEach(({ id, w, h }, i) => {
+      const [x, y] = positions[i]!;
+      this.pinCentres.set(id, [(x + w / 2 - ox) / scale, (y + h / 2 - oy) / scale]);
+    });
     this.placeToasts();
   }
 
@@ -824,7 +826,7 @@ export class MapView {
       this.cb.onScaleChange(this.scale);
     }
     this.declutterLabels();
-    this.layoutToasts();
+    this.placeToasts();
   }
 
   zoomBy(f: number, clientX?: number, clientY?: number) {

@@ -7,6 +7,8 @@ when: "flag.great_project == 4"
 priority: 1
 ---
 
-# The Railway: Sensible, Slow, and Tapira's
+# Tapira growers welcome railway decision
 
-President Vento has chosen the National Railway Integration as her first great project — a reasonable choice. Grain will reach Katanaí more cheaply; Mognagna will be connected to something; Tekoku will be connected to Ibicuí. Nobody will see the full benefit before the next election. Governor Arturo Trembolo of Tapira has welcomed the decision.
+Governor Arturo Trembolo of Tapira welcomed the choice of the national railway as Vento’s first major investment. The line should bring down the cost of carrying grain to Katanaí.
+
+The plans also include links to Mognagna and a branch to Tekoku. It will take several years to complete the network.

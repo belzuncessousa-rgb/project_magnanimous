@@ -22,7 +22,7 @@ She takes the microphone to the end of the first row, where a woman has been wai
 
 > `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'tapira']` **Cooperative secretary:** "The new yard has the same charges posted at both gates. Who do I call if the bill comes back different? Our truck gets back for a second load some days now. I'd like to be able to tell the farms what it will cost them."
 
-> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'engineers']` **Cooperative secretary:** "Our truck delivered grain to the old yard this morning. Getting a load onto the new line works fine once he's there. I still pay for the long trip from the farms."
+> `[if: (flag.project.4 == 'operating') && flag.rail_award_alignment == 'engineers']` **Cooperative secretary:** "Our driver took a load of grain to the old yard this morning. He says it's easy enough to get it onto the new line once he's there. It's getting it all that way from the farms that costs us."
 
 > `[if: flag.great_project == 4 && flag.project1_held && flag.project2_awarded != 4]` **Cooperative secretary:** "We got two maps from Planning. Our truck still runs to the old yard on the same schedule. If there was ever a date to start work, nobody sent it to us."
 
@@ -54,7 +54,7 @@ The woman running the meeting brings the microphone back to your table. Someone 
    ↳ > **Lara:** "Freight is running on the first section. The opening notice says where you can take a load and which office handles a complaint about access. I'll leave a copy here so you have the number."
    ↳ A woman near the door asks if she can take a picture of the notice for her brother. The chair offers to put it up by the entrance.
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ tapira]` `[flag: campaign.honest.tapira = true]` `[if: flag.record.col.tapira == 'fell']` `[approval +3 @ tapira]`
-   ↳ > **Lara:** "Let me say what I can give you this evening. We can go through the open requests and put a department beside each one. Some of you have been given dates. I'll tell you which ones the department has confirmed."
+   ↳ > **Lara:** "Let's go down your list together. I'll tell you which department to call about each job. And if someone's already given you a date, let's see whether the department has confirmed it."
    ↳ The woman who spoke first opens her notes again. She has written two telephone numbers beside the same question.
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ tapira]`
    ↳ > **Lara:** "Let's take the questions in order. Who would like to go first?"

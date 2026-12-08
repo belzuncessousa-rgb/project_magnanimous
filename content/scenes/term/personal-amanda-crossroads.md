@@ -29,7 +29,7 @@ Amanda's office is the only lit room on the corridor. The grey notebooks stand i
 
 > `[if: flag.lara_course == 'corrupt']` **Amanda Troes:** "There are pages where I wrote your reasons exactly as you gave them. I usually put quotation marks round two or three words. There are whole sentences in quotation marks this year."
 
-> `[if: flag.lara_course != 'hold' && flag.lara_course != 'harden' && flag.lara_course != 'corrupt']` **Amanda Troes:** "I can't tell yet which president you'll have been. Someone will ask me one day. I don't think I could pick a page and say, there she is."
+> `[if: flag.lara_course != 'hold' && flag.lara_course != 'harden' && flag.lara_course != 'corrupt']` **Amanda Troes:** "I can't tell yet which president people are going to remember. If anyone ever asks me what it was like working for you, I think I'll have to ask them which year they mean."
 
 `[if: flag.lara_course == 'corrupt' || flag.lara_course == 'harden' || flag.amanda_record == 'partial' || flag.celia_priority_decision == 1 || flag.lara_benefit > 0 || flag.press_story == 'held' || flag.own_file]` `→ record`
 
@@ -67,7 +67,7 @@ Amanda's office is the only lit room on the corridor. The grey notebooks stand i
 > **Amanda Troes:** "They want an answer before the campaign. Before I call them back, I'd like to know how long you need me here."
 
 1. **"Stay until the end of the term. Then take it with my name on the letter."** `[flag: amanda_status = stayed]` `[amanda loyalty +1]` `→ close`
-   ↳ > `[if: flag.lara_course == 'hold']` **Amanda Troes:** "Until the handover. I was going to stay anyway. I've been here since the first page."
+   ↳ > `[if: flag.lara_course == 'hold']` **Amanda Troes:** "Of course I'll stay for the handover. I was planning to anyway. I want to be here when you clear out that desk."
    ↳ > `[if: flag.lara_course != 'hold']` **Amanda Troes:** "Until the handover, then. I'll ask the party to put that in the offer before I sign it."
 2. **"Take it now. You've earned it, and they need you more than I do."** `[flag: amanda_status = moved_on]` `[amanda loyalty +2]` `[pm opinion +1]` `→ close`
    ↳ > **Amanda Troes:** "I'll tell them yes. When the offices reopen in January, someone else can keep the diary. I'll show them where I file the changes before I go."

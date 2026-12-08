@@ -7,6 +7,8 @@ when: "true"
 priority: 2
 ---
 
-# Inauguration Guest List Reads Like a Map of the Contest
+# Zharan brings a port proposal to the inauguration
 
-NEW VELDRANIA — The Arennian Federation sent a deputy secretary and a large delegation; Zharan sent a vice-premier, a smaller delegation and a twelve-page memorandum on port cooperation, delivered before the ceremony began. Arenza sent its foreign minister, who left before the reception. Mondrath sent a telegram. Diplomats in the capital expect both powers to seek early meetings with the new government.
+NEW VELDRANIA — Before Lara Vento took the oath, Zharan’s delegation had delivered a twelve-page proposal on the port. A vice-premier led the delegation. The Arennian Federation sent a deputy secretary and a considerably larger party.
+
+Arenza’s foreign minister left before the reception. A telegram arrived from Mondrath. Diplomats expect the Federation and Zharan to seek appointments with Vento in the next few days.

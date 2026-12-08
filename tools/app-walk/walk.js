@@ -66,6 +66,7 @@ async function run(routeName, options) {
   app.settings.transitions = false;
   app.applySettings();
   qa('.title-screen button').find(b => /new game/i.test(b.textContent)).click();
+  q('.begin-term').click();
   await until(() => app.game, 5000, 'new game');
   const game = app.game;
   const content = game.content;
@@ -195,12 +196,16 @@ async function run(routeName, options) {
     const marker = q(`.marker[data-scene="${id}"]`);
     let rec = { at: S.at, id, title: game.scene(id)?.meta.title, blocks: 0, choices: 0, maxOptions: 0, hubVisits: 0, picked: [] };
     S.scenes.push(rec);
-    if (marker) marker.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    if (marker) {
+      marker.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const go = await until(() => q('.kind-invite .invite-go'), 3000, `invitation for ${id}`);
+      go.click();
+    }
     else {
       // the green case is a button beside "End turn", not a marker
       const folder = qa('.term-folder.budget-folder').find(visible);
       if (folder && /allocation$/.test(id)) folder.click();
-      else { issue('map', 'scene has no marker on the map', id); void app.playScene(id); }
+      else throw new Error(`no map marker or folder for ${id} at ${S.at}`);
     }
     await until(() => app.busy, 3000, `scene ${id} to open`);
     let prefs = picks[id] ?? [];
@@ -214,7 +219,7 @@ async function run(routeName, options) {
       if (r.hubVisits > 6) issue('length', 'the same list shown more than six times', `${r.id} (${r.hubVisits})`);
     };
     for (let step = 0; step < 40000; step++) {
-      if (!app.busy || q('.np-return') || q('.title-screen')) break;
+      if (!app.busy || q('.newspaper.overlay .np-return') || q('.title-screen')) break;
       if (app.playing && app.playing !== id) {
         // the meeting goes on with a scene that follows this one: no return to the map
         close(rec);
@@ -263,7 +268,7 @@ async function run(routeName, options) {
           if (b.getBoundingClientRect().right > innerWidth + 1) issue('layout', 'choice wider than the window', id);
         }
         if (options.some(b => b.classList.contains('locked'))) issue('choices', 'locked option shown', id);
-        if (!enabled.length) { issue('choices', 'no option can be taken', id); options[0].disabled = false; options[0].click(); continue; }
+        if (!enabled.length) throw new Error(`no enabled choice in ${id} at ${S.at}`);
         const text = b => { const shown = q('.label', b).textContent; return asFrozen[id]?.[shown] ?? shown; };
         let chosen;
         for (let i = 0; i < prefs.length && !chosen; i++) {
@@ -284,7 +289,7 @@ async function run(routeName, options) {
       if (cont) { cont.click(); await sleep(1); continue; }
       await sleep(2);
     }
-    await until(() => !app.busy || q('.np-return') || q('.title-screen'), 8000, `scene ${id} to close`);
+    await until(() => !app.busy || q('.newspaper.overlay .np-return') || q('.title-screen'), 8000, `scene ${id} to close`);
     await sleep(2);
     close(rec);
     return played;
@@ -311,18 +316,18 @@ async function run(routeName, options) {
       turnRec.played.push(meeting.join(' + '));
       // a turn's closing scene ends the turn by itself: the edition opens without the button
       await sleep(30);
-      const edition = q('.np-return');
+      const edition = q('.newspaper.overlay .np-return');
       if (edition) { turnRec.news = qa('.np-tabs button').length; turnRec.closedByScene = true; edition.click(); await until(() => !app.busy, 8000, 'the turn to end'); }
       if (`${game.state.chapter}.${game.state.turn}` !== S.at) break;
     }
     if (game.state.ended || q('.title-screen')) break;
     if (`${game.state.chapter}.${game.state.turn}` !== S.at) continue;
     const end = q('.end-turn');
-    if (end.disabled) throw new Error(`end turn disabled at ${S.at}: ${q('.end-note')?.textContent}`);
+    if (end.disabled || end.getAttribute('aria-disabled') === 'true') throw new Error(`end turn disabled at ${S.at}: ${q('.end-note')?.textContent}`);
     end.click();
     // the tablet with the edition, when there is one
     await sleep(20);
-    const tablet = await until(() => q('.np-return') ?? (!app.busy ? 'none' : null), 8000, 'the edition');
+    const tablet = await until(() => q('.newspaper.overlay .np-return') ?? (!app.busy ? 'none' : null), 8000, 'the edition');
     if (tablet !== 'none') {
       turnRec.news = qa('.np-tabs button').length;
       tablet.click();

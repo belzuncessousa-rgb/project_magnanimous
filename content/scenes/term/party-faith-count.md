@@ -29,7 +29,7 @@ turn: 2
 
 At the municipal meal hall beside Sugar Bay cathedral, the Health minister holds the door for a woman carrying two ledgers against her apron. Someone inside calls for another chair.
 
-> **Owin Dara:** "This is the municipality's count for the dry season. Each kitchen brings the meals it recorded. The secretary reads back what goes in the municipal book. The kitchen signs beside its number."
+> **Owin Dara:** "They're counting up the meals they served over the dry season. Watch what happens when the secretary reads out a figure. One of the cooks checks it against her own book before she signs."
 
 > **Owin Dara:** "The count is for meals already served. If they bring out a second paper, read what it asks for next year before you put your name on it."
 
@@ -105,7 +105,7 @@ Archbishop Therecio pours the coffee himself. The parish books lie within reach 
 
 > `[if: flag.communion_service_operating]` **Archbishop Therecio:** "The stamp on my kitchens' doors is the municipality's. The cook at Saint Martha's said she stopped having to explain whose meal tickets she could take."
 
-> **Kerner Muul:** "Pastor Baal sends his regrets. He says he will not sit at the bottom of a table in a city where his halls feed more people than the cathedral does. I came because the books have to come."
+> **Kerner Muul:** "Pastor Baal sends his regrets. He says he will not sit at the bottom of a table in a city where his halls feed more people than the cathedral does. He did ask me to make sure the secretary got our figures."
 
 > `[if: flag.church_donations_position == 'register' || flag.vote.church_donations == 'passed' || flag.vote.church_donations == 'watered']` **Kerner Muul:** "The Archbishop's vicar has read the public register at our halls. I asked to read his. The woman at the parish desk said she'd have to check when I could come."
 
@@ -141,7 +141,7 @@ Archbishop Therecio and Pastor Suren Baal sit side by side. Therecio steadies Ba
 
 > `[if: flag.church_donations_position == 'backed' && flag.vote.church_donations == 'failed']` **Suren Baal:** "You stood behind the Alliance's clause and the floor refused it. We remember who stood where."
 
-> `[if: flag.communion_kitchens == 'state']` **Archbishop Therecio:** "You told me that feeding people was the state's work, and that I might help. I have helped. The state's kitchens are not in this book yet."
+> `[if: flag.communion_kitchens == 'state']` **Archbishop Therecio:** "You told me that feeding people was the state's work, and that I might help. We've been serving lunch every day since. When do you expect your kitchens to open?"
 
 > `[if: flag.holy_visit == 'declined']` **Archbishop Therecio:** "The Holy Father did not come. I told him the Republic was busy. He has stopped asking me when."
 
@@ -182,9 +182,9 @@ Archbishop Therecio and Pastor Suren Baal sit side by side. Therecio steadies Ba
 
 At the middle table the Archbishop reads the parish totals while Muul checks them against the municipal book. Baal is by the window with a telephone. He puts up a finger when they stop to greet you and goes on listening.
 
-> `[if: !flag.holy_visit && !flag.communion_kitchens && !flag.fff_negotiating_relationship && flag.tabernacle_visit_status != 2]` **Archbishop Therecio:** "Madam President. Forgive us, we began. The Republic has not come to this count in four years, and we stopped laying a place for it."
+> `[if: !flag.holy_visit && !flag.communion_kitchens && !flag.fff_negotiating_relationship && flag.tabernacle_visit_status != 2]` **Archbishop Therecio:** "Madam President, forgive us for starting without you. It's been four years since the government sent anyone. Let me find you a chair."
 
-> `[if: flag.holy_visit || flag.communion_kitchens || flag.fff_negotiating_relationship || flag.tabernacle_visit_status == 2]` **Archbishop Therecio:** "Madam President. Forgive us, we began. You have been correct with each of us, so neither of us thought you would need to be here."
+> `[if: flag.holy_visit || flag.communion_kitchens || flag.fff_negotiating_relationship || flag.tabernacle_visit_status == 2]` **Archbishop Therecio:** "Madam President, I'm sorry. We've already started. You've been quite fair to both of us and I think we assumed you'd be happy to leave us to it."
 
 > **Kerner Muul:** "We drew up a rota in March. The halls take Wednesdays on the outskirts and the parishes take Thursdays in the old town. The cooks have both addresses on their doors so they can send people on if they come on the wrong day."
 
@@ -246,7 +246,7 @@ The secretary reads the last column, blots the page and closes the book.
 
 > `[if: flag.faith_table == 'tabernacle']` **Owin Dara:** "The parishes will go on feeding people whether they are in the book or not. I'll keep my own count of them."
 
-> `[if: flag.faith_table == 'open']` **Municipal secretary:** "One list, then. Any kitchen that admits whoever comes and files its month."
+> `[if: flag.faith_table == 'open']` **Municipal secretary:** "One list, then. Any kitchen can apply if it feeds whoever comes and sends us its figures every month."
 
 > `[if: flag.faith_table == 'common']` **Owin Dara:** "Give me a copy too. I'd like the bus office to have the days when the hall puts up its sign."
 

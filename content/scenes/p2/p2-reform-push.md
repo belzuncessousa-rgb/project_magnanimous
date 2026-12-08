@@ -24,6 +24,24 @@ Mertens has asked to see you before the drafting begins. Lessa takes the chair n
 
 > **Caio Mertens:** "Lessa's motion is on the Senate's list. The government can take a position on it and still put forward a package of its own. Before you draft that, we should see what each bench would need to vote for it."
 
+Lessa puts the motion on the table. Beside the printed totals she has written the names of the states in order of the seats they would lose.
+
+> "If I send this to Ibira, what do I tell them about the sixteen senators they'd lose?"
+
+> **Augusta Lessa:** "I'd tell them exactly what I told my mayors. Our share can fall too. If the mines in Ibira start producing, the next count could give them more seats."
+
+> **Livia Harvan:** "When would they get those seats?"
+
+> **Augusta Lessa:** "At the next revision, once the figures were in."
+
+> **Livia Harvan:** "And in the meantime four senators have to defend their share of the transfers. I spoke to the governor's office this morning. They wanted to know if you'd put a floor under the payments."
+
+Lessa picks up her pen.
+
+> **Augusta Lessa:** "I'd sit down with them about that. Will they come?"
+
+> **Livia Harvan:** "I can ask. All they asked me for today was a copy of the motion."
+
 → round
 
 ## round | The Benches
@@ -42,9 +60,9 @@ Mertens has asked to see you before the drafting begins. Lessa takes the chair n
 
 > **Caio Mertens:** "My party first. Odel wants to keep the Senate seats and the presidential count as they are. He told his bench that before he sent me in. It would take a great deal for him to go back with a different answer."
 
-> **Caio Mertens:** "On everything else Odel has a price. A real concession now, or an office later. He prefers later. He likes to be owed."
+> **Caio Mertens:** "On the other clauses I can usually get Odel to move if we give him something. He's quite happy to wait for an appointment to come up."
 
-> `[if: flag.bench_debt.opp]` **Caio Mertens:** "He is already owed, since the budget. He mentioned it to me twice this week, kindly."
+> `[if: flag.bench_debt.opp]` **Caio Mertens:** "Of course, we're still paying him back for the budget. He's been good enough to remind me twice this week."
 
 > **Caio Mertens:** "The National Front wants Tekoku to keep more of what it collects, the states to run their own services, and the President's emergency orders left alone. Daur asked me to put the last one in the minutes before he left."
 
@@ -94,7 +112,7 @@ Livia brings in Lucas Belzens and Vando Trembolo. Belzens leads the Capital Part
 
 > **Vando Trembolo:** "What I want is simple. The states keep more of what they raise. Put that in your text and I can bring the farms to almost anything else in it."
 
-> `[if: flag.bench_debt.cp]` **Vando Trembolo:** "My bench voted your budget and is owed for it. I am not collecting today. I am reminding you."
+> `[if: flag.bench_debt.cp]` **Vando Trembolo:** "My people voted for your budget. A few of them have started asking me when you're going to keep your end of the bargain."
 
 1. **"Retention goes in the government's text. Tell your bench."** `[flag: rival.lucas.charge = none]` `[cp capacity_rv -4]` `[cp opinion +1]`
    ↳ > **Lucas Belzens:** "Then we have less to argue about than I expected. I will say so, in public."
@@ -103,7 +121,7 @@ Livia brings in Lucas Belzens and Vando Trembolo. Belzens leads the Capital Part
 3. **"I won't redraw the Senate for Ibicuí."** `[flag: rival.lucas.charge = seats]` `[cp capacity_rv +4]`
    ↳ > **Lucas Belzens:** "A president from Ibicuí who leaves it a fifth of the Senate. People at home will ask me about that."
 4. **"If the seats stay as they are, the presidential count may have to change."** `[flag: rival.lucas.charge = count]` `[cp capacity_rv +4]`
-   ↳ > **Lucas Belzens:** "Then you have heard my answer before you asked. I will repeat it wherever I am invited to speak."
+   ↳ > **Lucas Belzens:** "Well, you know where I stand. If it comes to that, I'll be campaigning against you."
    ↳ > **Vando Trembolo:** "Mine was different."
 
 Livia sees the two senators out. Trembolo takes his table with him.
@@ -151,12 +169,12 @@ Livia sees the two senators out. Trembolo takes his table with him.
 2. **"The government opposes it. The poor regions need their senators."** `[flag: reform_position = 3]` `[approval +3 @ mognagna, ibira]` `[approval -4 @ ibicui]` `[opp opinion +1]` `[lessa loyalty -2]` `[+1 WELF]`
    ↳ > **Caio Mertens:** "It will be hard for her to carry it without the government. She can still ask the clerk to put it to a vote."
    ↳ `[if: flag.reform_stance == 1 && !flag.reform_stance_public]` `[lessa loyalty -1]` Lessa takes the copy she had set aside for you and puts it back in her case.
-   ↳ `[if: flag.reform_stance == 1 && flag.reform_stance_public]` `[lessa loyalty -1]` > **Augusta Lessa:** "In January you were open. I wrote the word down."
+   ↳ `[if: flag.reform_stance == 1 && flag.reform_stance_public]` `[lessa loyalty -1]` > **Augusta Lessa:** "You said in January you'd consider it. I wish you'd told me sooner what you'd decided."
 3. **"We'll propose an alternative: more powers and revenue for the states, and leave the Senate as it is."** `[flag: reform_position = 4]` `[flag: decentralisation_seed = true]` `[livia loyalty +1]` `[lessa loyalty -1]` `[approval +1 @ all]`
    ↳ > **Caio Mertens:** "I'll tell the clerk you're preparing a government text with the same seats and more powers for the states. Odel can look at its other clauses once we have them."
    ↳ > **Livia Harvan:** "We should have the draft ready before the governors ask which powers and which receipts."
    ↳ `[if: flag.reform_stance == 4 && !flag.reform_stance_public]` She has the draft on state powers ready when Mertens asks for it.
-   ↳ `[if: flag.reform_stance == 4 && flag.reform_stance_public]` > **Augusta Lessa:** "You said as much in January. I cannot say I was not told."
+   ↳ `[if: flag.reform_stance == 4 && flag.reform_stance_public]` > **Augusta Lessa:** "I thought you might go that way after our talk in January."
 4. **"The government takes no position. Each senator votes as they see fit."** `[flag: reform_position = 2]` `[flag: reform_bench_freed = true]` `[pm opinion +1]` `[lessa loyalty +1]`
    ↳ > **Caio Mertens:** "I'll count it as a free vote. Some of our senators have been waiting to hear that. The government can still bring its own draft."
 
@@ -171,7 +189,7 @@ Livia sees the two senators out. Trembolo takes his table with him.
 
 Lessa stands.
 
-> **Augusta Lessa:** "I'll be quick. I hear you've decided. I'd like to hear it from you."
+> **Augusta Lessa:** "Before I go back to the chamber, can I be quite sure what you want me to tell the sponsors?"
 
 1. **Tell her**
    ↳ `[if: flag.reform_position == 1]` > **Augusta Lessa:** "Thank you. I'll ask your floor leader how many of your senators I can count."

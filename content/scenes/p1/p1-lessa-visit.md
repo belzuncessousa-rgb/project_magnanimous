@@ -33,6 +33,12 @@ Livia takes a chair beside the table.
 
 She opens her folder to a table of figures.
 
+> **Augusta Lessa:** "I had a meeting with the mayors in my constituency on Friday. Every year I ask them to defend the transfers to the poorer states. This year one of them brought along the minutes of the last three meetings and asked what I'd got them in return."
+
+> "What did you tell him?"
+
+> **Augusta Lessa:** "That I'd put this in front of you before you drew up your first budget."
+
 ⚙️ Lessa's case is contribution: Ibicuí produces about half the country's output and holds a fifth of the Senate. Courteous, prepared, not apologetic.
 
 > **Augusta Lessa:** "The Senate has one hundred members, with twenty elected from each of the five states. Ibicuí produces close to half of what this country earns, and Ibira about a twenty-fifth. Both states have the same number of senators."
@@ -45,7 +51,7 @@ Livia studies the page.
 
 > **Livia Harvan:** "That arrangement was part of the compromise reached when the democratic constitution was adopted."
 
-> **Augusta Lessa:** "I know. The smaller states were concerned that they would have little influence under any other system. I would argue that the present arrangement has consequences of its own."
+> **Augusta Lessa:** "I know. The smaller states were concerned that they would have little influence under any other system. And now I have to explain to my constituents why a vote in Ibira carries so much more weight than theirs."
 
 She looks at you.
 
@@ -75,7 +81,7 @@ Lessa gives a small nod.
 > **Augusta Lessa:** "I will read a population schedule on its merits. It costs Tapira nine seats, and my own party sits there. I prefer to begin with contribution."
 
 1. **"Would you accept a compromise combining those approaches?"**
-   ↳ > **Augusta Lessa:** "I would read any serious proposal. I would want to see what it means for the actual distribution."
+   ↳ > **Augusta Lessa:** "Show me the figures. I'll want to know exactly how many seats each state stands to lose."
 2. **"Understood."**
 
 → questions
@@ -84,7 +90,7 @@ Lessa gives a small nod.
 
 ⚙️ Livia names the losers under Lessa's text: Ibira and Mognagna.
 
-> **Augusta Lessa:** "Every state would still elect senators. The question is whether the equal state allocation should remain, or whether economic contribution or population should affect the distribution. We could also retain a guaranteed minimum for every state."
+> **Augusta Lessa:** "We could guarantee each state a minimum number of seats. I'd be prepared to negotiate that figure with the smaller delegations."
 
 Livia turns the table towards herself.
 
@@ -128,7 +134,7 @@ Lessa smiles.
 
 > **Augusta Lessa:** "Giving the states greater control of their own affairs would reduce the number of decisions on which they depend on the federal government."
 
-> **Livia Harvan:** "It would also change the distribution of responsibilities and revenue. The governors would have a considerable interest in the details."
+> **Livia Harvan:** "The first thing the governors will ask is whether we're handing over the tax revenue to pay for it."
 
 Lessa considers this.
 

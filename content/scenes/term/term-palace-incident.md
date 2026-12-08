@@ -16,7 +16,7 @@ portraits: [amanda, kesht]
 
 ## opening
 
-The afternoon meeting is cancelled. In the adjoining room someone is reading out the visitors' names. When a name is answered by a member of staff, the clerk checks whether the visitor has a number to call for a new appointment.
+The afternoon meeting has been cancelled. Through the open door you can hear a clerk reading out the visitors’ names. Every so often he stops to ask if anyone has a number for someone who’s already gone home.
 
 An official puts the account beside the cancelled schedule. The shorter version has the details the press office can confirm. The visitors' names are on a separate sheet.
 
@@ -39,11 +39,11 @@ An official puts the account beside the cancelled schedule. The shorter version 
 
 > `[if: flag.jaguars_defunded]` **Chief of the detail:** "The federal police have filed their account. A woman from the afternoon meeting left her papers here. I've asked the diary office to call her so she knows we have them."
 
-> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "I was at the photocopier. I counted the staff twice. I'd like not to do that again."
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "I was getting copies when it happened. I counted everyone twice, Lara. I kept coming up one short until I remembered I was on the list."
 
 > **Darian Kesht:** "The review isn't ready to name anyone. You were able to come back to your desk today. I can't promise the same if there is another incident."
 
-> `[if: flag.protection_reinforced]` **Darian Kesht:** "The review has entered the reinforcement you approved. It can say when the change took effect. It still has questions about today."
+> `[if: flag.protection_reinforced]` **Darian Kesht:** "They’ve confirmed when the extra staff you approved came on duty. They’re still piecing together what happened today."
 
 1. **"Keep the current arrangement."** `→ END`
    ↳ > **Darian Kesht:** "I'll put that in the review. The diary office can start giving the cancelled meetings new dates."

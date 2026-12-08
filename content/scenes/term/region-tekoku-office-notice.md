@@ -21,7 +21,7 @@ The governor puts a list between you. At the top are pension payments, passenger
 
 > **Lara:** "What are they telling people now?"
 
-> **Clerk:** "The pension office took a woman's application yesterday. Her son rang us from the port. He's already bought his ticket and wants to know which document to show at the gate."
+> **Clerk:** "Well, we took a pension application yesterday. Then the woman's son rang us from the port. He'd already bought his ticket home and wanted to know if the papers he had would get him through the gate."
 
 The governor slides the proposed papers across the table. The clerk keeps one hand on the phone.
 
@@ -79,7 +79,7 @@ The governor slides the proposed papers across the table. The clerk keeps one ha
 
 ## refused
 
-> **Governor:** "The Senate did not assent to this text. I'll take the return to the assembly. The offices will still need the current instructions."
+> **Governor:** "The Senate turned it down. I'll take the result back to the assembly. Can we send the offices a copy of the rules that still apply?"
 
 1. **"Send the vote and the interim instructions."** `[flag: tekoku_status_notice = refused]` `→ interim`
 

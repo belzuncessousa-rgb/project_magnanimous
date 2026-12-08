@@ -13,6 +13,7 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   };
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('button', { name: 'Begin presidency' }).click();
   const button = (name: string) => page.getByRole('button', { name });
   await expect(button('End turn')).toBeDisabled();
   const tablet = button('Open the tablet where you left it');

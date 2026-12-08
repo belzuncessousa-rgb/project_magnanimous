@@ -15,7 +15,7 @@ turn: 2
 
 In the room above the library, the director has cleared the long table. An organiser has put down a programme for a Veldran heritage festival. Beside it, a curator has a list of objects the library could preserve and lend to schools. A university student, home between terms, checks the spellings of the owners' names with her.
 
-> **Festival organizer:** "The groups already meet here. The grant would pay for a hall, travel and a stage. There's a choir whose older members can do the songs in Veldran but can't get from their village after dark. I'd like to give them a time and a bus."
+> **Festival organizer:** "The groups already meet here. The grant would pay for a hall, travel and a stage. The older singers in one of the choirs still know all the words in Veldran. There's no bus from their village after dark, though. I'd like to book one for them."
 
 The curator turns the list so you can see the entry the student was checking. It is a box of handwritten readers a teacher kept from the old Veldran classes.
 
@@ -30,4 +30,4 @@ The director lays the hall's provisional booking beside the festival budget. The
 2. **"Fund the museum and school programme."** `[cost: 12 FC]` `[flag: tekoku_heritage = museum]`
    ↳ The curator writes the staffing and loan arrangements on the museum's file. She'll confirm when people can visit once the names on the staffing sheet and the schools' dates are settled.
 3. **"Leave the proposals with the library."** `[flag: tekoku_heritage = held]`
-   ↳ The director receipts both proposals and files them. She will tell the groups to keep their regular library meetings while they wait for an allocation.
+   ↳ The director gives them each a receipt and puts both proposals in the same folder. She will tell the groups to keep their regular library meetings while they wait for an allocation.

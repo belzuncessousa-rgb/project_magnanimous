@@ -17,7 +17,7 @@ Kesht sets two thin files on the desk. Livia has brought the service's staffing 
 
 > **Livia Harvan:** "Before you look at the budget, Darian wanted you to see what the service can staff."
 
-> **Darian Kesht:** "At the present total I can give one of these teams enough staff to do the work I've set out. With more people I can give one team a wider remit or keep two teams working. Either way, I'll need to know which work comes first."
+> **Darian Kesht:** "I have enough people to run one of these teams properly. If I can hire more, we could take on both jobs or go further with the one you choose. I'll still need to know which you'd like us to start with."
 
 `[flag: met.independent_intelligence = true]` Kesht introduces Nuno Sá, the analyst who wrote the summaries. Sá pulls a loose sheet from under the staffing list and lays it between the two files.
 
@@ -60,7 +60,7 @@ Kesht closes the file and leaves it on the desk.
 
 ## reduction
 
-> **Darian Kesht:** "I'd cover the work we are already required to do first. The regional offices would wait longer for an analyst to read what they send us. I'd have to tell them which requests we could still take."
+> **Darian Kesht:** "I'd have to start by telling the regional offices which requests we could still take. Even then they'd wait longer for an analyst. The work we're required to do by law comes first."
 
 → briefing
 

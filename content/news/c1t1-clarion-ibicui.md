@@ -7,6 +7,8 @@ when: "!(flag.address_skipped_force || flag.address_force == 2)"
 priority: 2
 ---
 
-# A PRESIDENT FOR IBICUÍ — AND THE BILL FOR TEKOKU
+# What did Tekoku get out of the speech?
 
-She spoke of Katanaí. She spoke of St. Veldra. She spoke of the sertão and the jungle. And the North? THE WATCHMAN counted: Tekoku, which pays for this Republic, was mentioned exactly as often as decency requires and not once more. Tekoku has heard these speeches before.
+Here in Atiaiaba we had a fairly simple question for the new president. How much of the money we send to the capital will come back to Tekoku this year?
+
+We went through the transcript again this afternoon. Anyone looking for an answer will have to wait for the budget.

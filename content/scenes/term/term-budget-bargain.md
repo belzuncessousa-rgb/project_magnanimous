@@ -20,11 +20,21 @@ Avros is still on the telephone when you arrive. Fontes has left a copy of the b
 
 He writes the municipality's name beside the school. You can hear the senator thanking him as he puts down the receiver.
 
-> **Pelan Avros:** "I have a senator asking about two closed classrooms. Your people can give the municipality a date even if the answer is no."
+> **Pelan Avros:** "He's got two classrooms sitting empty. Even if we can't pay for the work, could somebody at least tell the town when they'll get an answer?"
+
+> **Lara Vento:** "Did he ask you for the money or for a date?"
+
+Avros taps the school’s name with the end of his pen.
+
+> **Pelan Avros:** "Both, of course. I told him I'd ask about the date first."
+
+> **Alexander Fontes:** "Education can give him a date for a reply. I'd like him to understand that's all they'd be offering at this point."
+
+> **Pelan Avros:** "I think he knows the difference, Alexander. He's got two empty classrooms to remind him."
 
 > `[if: flag.port_appointed == 'opp']` **Caio Mertens:** "Odel has the director's appointment. He's prepared to discuss the ceiling. He still wants to see the district terms."
 
-> `[if: flag.port_appointed != 'opp' && flag.port_staff_decision == 'confirmed']` **Caio Mertens:** "Odel saw which department candidates cleared. He knows the director was the board's choice. He'll talk to his bench when he sees the ceiling."
+> `[if: flag.port_appointed != 'opp' && flag.port_staff_decision == 'confirmed']` **Caio Mertens:** "Odel knows which of his people qualified and that the board chose the director. He'll talk to his bench when he sees the ceiling."
 
 > `[if: flag.opp_price_1 == 1 && flag.port_appointed != 'opp' && flag.port_staff_decision != 'confirmed']` **Caio Mertens:** "Odel sent the names. He's still waiting for an appointment he can take back to the bench."
 
@@ -46,24 +56,24 @@ He writes the municipality's name beside the school. You can hear the senator th
    ↳ `[if: flag.amendments == 4]` > **Pelan Avros:** "You asked me to come back when we had a budget. I told the mayors to hold on to their estimates. This afternoon they'll want an answer."
    ↳ `[if: !flag.amendments]` > **Pelan Avros:** "They've seen the first estimate. They're still waiting for instructions from us."
 5. **"What would the opposition need in writing?"** `[once]` `→ terms`
-   ↳ > **Caio Mertens:** "Can our senators submit requests? That's the first question. If they can, they'll ask who signs the refusal."
+   ↳ > **Caio Mertens:** "'Can our senators put in a request?' That's the first thing they'll ask. Then they'll want to know who signs the letter turning them down."
    ↳ > **Alexander Fontes:** "The Senate can vote a ceiling. A district still needs a line and a signature. I'll keep a space for both in the text."
 
 ## close
 
 ⚙️ What the vote will cost or buy, in words (Claude, skeleton; author's direction D4). Mertens says it before the vote screen opens. Must convey: a president who makes the usual small agreements with two or three benches gets more room; one who agrees with nobody gets no more than she has, and then every new thing is paid by cutting another department; one who has also refused the benches what they asked earlier (the port, the districts) will see the ceiling cut; buying most of the benches gets the most room and leaves the most owed. No vote counts and no thresholds. Tone: Mertens counting aloud, practical, not a warning.
 
-> **Caio Mertens:** "Before the clerk calls it. Two or three ordinary agreements with the benches and the Senate gives you room to raise several departments."
+> **Caio Mertens:** "We've got a minute before the clerk calls the vote. If we can make two or three ordinary agreements with the benches, we can afford to give several departments a little more money."
 
 ⚙️ The graded ceiling, in one line (Claude, skeleton; budget follow-up to D4). Must convey that the room grows bench by bench, not in jumps: each bench brought over is worth roughly one more department raised. No vote counts. Tone: Mertens, a rule of thumb.
 
-> **Caio Mertens:** "Count it this way. Each bench you bring over is roughly one more department you can raise."
+> **Caio Mertens:** "As a rule of thumb, each bench you bring over is roughly one more department you can give a raise to."
 
-> **Caio Mertens:** "Agree with no one and you keep what you inherited. Then anything new is paid by cutting something else."
+> **Caio Mertens:** "If we agree with no one, we're left with the budget we inherited. You want more teachers, say, you'd have to find the money in another department."
 
 > **Caio Mertens:** "Refuse them here after refusing them at the port, and they will cut the ceiling. Even cuts in two departments might only just cover the difference."
 
-> **Caio Mertens:** "Buy most of the benches and you get the most room. You will also owe the most, and they will come to collect."
+> **Caio Mertens:** "Of course, you could buy most of the benches. That would give you the biggest budget. I'd hate to be the one answering the telephone the following morning."
 
 Avros folds the page with the name of the municipality showing. Mertens buttons his coat. He holds the door while Avros gets up.
 

@@ -122,7 +122,7 @@ Amanda takes one more envelope from the back of the folder. It is sealed, and it
 
 `[if: (!flag.avros_charged && flag.avros_outcome != 3) && flag.avros_envelope]` The last sealed envelope with his name near it was the one Renata Salgado put on your desk in your first week.
 
-> **Amanda Troes:** "I have put the date on it. I put the date on everything."
+> **Amanda Troes:** "I've written down when it came. Do you want to open it here?"
 
 1. **"Decline it. Write him two lines."** `[flag: lara_offer = declined]`
    ↳ Amanda writes that you have declined. She keeps the original in the folder with her delivery note.
@@ -160,7 +160,7 @@ Amanda closes the folder and keeps her hand on the notebook under it.
 
 > `[if: flag.amanda_reading == 'corrupt' && (flag.lara_offer == 'accepted' || flag.lara_offer == 'care')]` **Amanda Troes:** "The last one is tonight's. I wrote your reason for that too."
 
-> `[if: flag.amanda_reading == 'open']` **Amanda Troes:** "I can't give you a total yet. Some weeks you hold a line and some weeks you find a way round it. I have both kinds of page."
+> `[if: flag.amanda_reading == 'open']` **Amanda Troes:** "I started putting a tick beside each promise you'd kept. Then I found I had three pages of things you'd done halfway and I didn't know what to put beside those."
 
 > `[if: flag.amanda_reading == 'open' && flag.promised_no_hunger]` **Amanda Troes:** "January of the first year, Sugar Bay. 'Nobody in Mognagna will go hungry while I'm in office.' That one is still open."
 
@@ -174,7 +174,7 @@ Amanda closes the folder and keeps her hand on the notebook under it.
    ↳ Amanda turns back two pages, looks at them, and closes the notebook without tearing anything out.
    ↳ > **Amanda Troes:** "Tell me which, when the time comes. I won't guess."
 3. **"Why do you keep it?"** `[flag: amanda_record = asked]`
-   ↳ > **Amanda Troes:** "So that when someone says what you did, there is a page that says what you were told that morning. It protects you. It isn't for anyone else."
+   ↳ > **Amanda Troes:** "Do you remember how often we used to sit up half the night trying to work out who'd told us what before a hearing? If anyone ever asks you what you knew on a particular morning, I want to be able to tell you. You're the only person I show it to."
 
 ## evening
 
@@ -183,7 +183,12 @@ Amanda rubs the crease out of an envelope with her thumb. Outside, the guard bri
 > **Amanda Troes:** "Do you want me to stay a little longer?"
 
 1. **"Yes. Tell me about your day."** `[flag: amanda_private_contact = true]`
-   ↳ Amanda sets the envelope down. The tailor rang while she was on her way here. He'd found an old cinema ticket in the jacket she left with him to mend and wanted to know which film it was for. She tells you the title and asks if you remember seeing it.
+   ↳ Amanda sets the envelope down.
+   ↳ > **Amanda Troes:** "The tailor rang while I was on my way over. He found a cinema ticket in the lining of my jacket. Do you remember that film we went to see the night before our last exam?"
+   ↳ > "The one with the missing bride?"
+   ↳ > **Amanda Troes:** "Yes. He wanted to know how it ended. Apparently he had to leave early to catch his bus."
+   ↳ > "Could you remember?"
+   ↳ > **Amanda Troes:** "I fell asleep about ten minutes after she went missing. I was hoping you could tell me."
 2. **"Go home. I'll see you in the morning."**
    ↳ She puts the notebook in her bag and takes her coat from the back of the chair.
 

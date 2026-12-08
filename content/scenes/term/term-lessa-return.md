@@ -60,20 +60,20 @@ The clerk has left a place beside the witness rail for the sponsors' papers. Les
 
 Lucas Belzens is standing at the back of the gallery, away from his own senators. He comes forward when you look at him.
 
-> **Lucas Belzens:** "You have dealt with me straight twice when you did not have to. I will do it once. If the count stays as it is, my bench is not whipped against your text. They vote as they read it."
+> **Lucas Belzens:** "You’ve been straight with me a couple of times now, Lara. So here’s what I can do. Leave the presidential count alone and I’ll let my senators vote as they please."
 
-> **Lucas Belzens:** "That is the whole of it. Trembolo will tell you it costs me something at home. He is right."
+> **Lucas Belzens:** "I’d appreciate it if you kept that between us. I’ve got enough trouble with Trembolo back home."
 
 1. **"Thank you. I'll remember who said it."** `[flag: lucas_tempered = true]` `[cp opinion +4]` `→ table`
    ↳ > **Lucas Belzens:** "Don't thank me in public. It would cost us both."
 2. **"I'd rather win it without owing you."** `[flag: lucas_tempered = declined]` `→ table`
-   ↳ > **Lucas Belzens:** "As you like. Then they are whipped, and you know where we stand."
+   ↳ > **Lucas Belzens:** "All right. I’ll tell them to vote against it."
 
 ## seats
 
 ⚙️ The seat page again. Choosing a schedule other than the current one takes one vote per state off the paper: the count is only offered beside equal seats.
 
-> **Augusta Lessa:** "Here are the three schedules from February. The second counts people. The third counts output. I'd still sign either."
+> **Augusta Lessa:** "These are the same three proposals we had in February. I’d still sign either of the last two, whether you go by population or by what each state produces."
 
 1. **"Keep the current distribution of Senate seats."** `[flag: pec_representation = equal]` `→ table`
 2. **"Weight the Senate by population."** `[flag: pec_representation = population]` `[flag: pec_electoral_proposed = false]` `→ table`
@@ -186,7 +186,7 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > **Vando Trembolo:** "If it is on the paper, Tapira counts as much as Ibicuí. I said in February I could explain that at home. I still can."
 
-> **Lucas Belzens:** "And I said I could not. I will say it to you myself so that nobody relays it wrong. The Capital Party will not sign one vote per state. Not for retention, not for anything beside it."
+> **Lucas Belzens:** "And I told you what my voters would make of that, Vando. Lara, even if you let us keep more of our taxes, I can’t get my party to agree to one vote per state."
 
 > **Caio Mertens:** "Odel will not either. The count is the other half of his rule."
 
@@ -228,11 +228,11 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed]` **Livia Harvan:** "And the count: five states, one vote each, three to win. Ibicuí weighs a fifth where it weighed more than a third."
 
-> `[if: flag.rival.lucas.charge == 'count']` **Lucas Belzens:** "You know what I will say about the count, and where. I will say it in October, at a lectern."
+> `[if: flag.rival.lucas.charge == 'count']` **Lucas Belzens:** "I hope you’re ready to explain the new count in October, Lara. I’ll be asking you about it at the debate."
 
 > `[if: flag.rival.lucas.charge == 'seats']` **Lucas Belzens:** "My party will speak about these seats until the election. Today I only came to hear the number read."
 
-> `[if: flag.rival.lucas.charge == 'taxes' || flag.rival.lucas.charge == 'arrears']` **Lucas Belzens:** "The Senate is not what I will argue with you about. The Treasury is. Good evening, Madam President."
+> `[if: flag.rival.lucas.charge == 'taxes' || flag.rival.lucas.charge == 'arrears']` **Lucas Belzens:** "I can live with the seats. I still want to know how the Treasury’s going to pay for this. Good evening, Madam President."
 
 > `[if: !flag.rival.lucas.charge || flag.rival.lucas.charge == 'none']` **Lucas Belzens:** "The Capital Party will read the registered text before it says anything. Good evening, Madam President."
 

@@ -19,7 +19,7 @@ Voss brings the register of boats he mentioned at the palace. He sets a second s
 
 > **Aldric Voss:** "The border posts are asking for crews and people to maintain the boats. The Institute is asking who can teach. I'd like to be able to give each office an answer before it starts offering posts."
 
-> **Aldric Voss:** "Allow 5.0 from Treasury to start each programme. Defense can meet the continuing cost from the total you've signed."
+> **Aldric Voss:** "It’ll cost Treasury 5.0 billion to start each programme. Defense can cover the salaries from then on."
 
 → instructions
 

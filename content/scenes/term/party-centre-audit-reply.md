@@ -13,7 +13,7 @@ portraits: [salgado]
 
 The municipal auditor sets the first voucher beside a copy of the second. Both carry the same invoice number. She keeps her finger on the line for the payment reference while you read the latest reply.
 
-> `[if: flag.centre_audit_referral == 'referred']` **Municipal auditor:** "The treasury found the dispatch sheet. The municipal review office issued a recovery notice for the duplicate payment. Here is the date the supplier has to answer. The repayments column is still blank."
+> `[if: flag.centre_audit_referral == 'referred']` **Municipal auditor:** "The treasury found the dispatch sheet. The municipal review office issued a recovery notice for the duplicate payment. That's the deadline for the supplier to reply. So far we haven't had a penny back."
 
 > `[if: flag.centre_audit_referral == 'evidence_requested']` **Municipal auditor:** "There's no recovery notice. They sent a copy of the dispatch sheet. We need the signed original to check who released the second voucher."
 

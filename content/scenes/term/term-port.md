@@ -15,7 +15,7 @@ turn: 1
 
 Livia sets two folders on your desk. The thinner one is for the director's post at Katanaí. Mertens sits back while she opens it.
 
-> **Livia Harvan:** "The board has assessed a shortlist for the director's post. The department vacancies are in the other folder. We'll take them in order. The board publishes a notice to put each signed appointment into effect."
+> **Livia Harvan:** "Let’s start with the director. The board’s gone through the applications, and I’ve got the department vacancies here for afterwards. Once you sign, the appointments take effect as soon as the board publishes them."
 
 > `[if: flag.opp_price_1 == 1]` **Caio Mertens:** "Odel has sent a candidate for the director's post. The board says he meets the requirements. You can also take someone from the board's independent shortlist."
 
@@ -31,7 +31,7 @@ Livia sets two folders on your desk. The thinner one is for the director's post 
    ↳ Livia marks Álvaro Neri's name on the decision sheet for the board. Mertens takes the second copy.
    ↳ > **Caio Mertens:** "I'll send Odel the appointment notice and ask what he can support when he sees the budget."
 3. **"Keep the acting director."** `[flag: port_appointed = acting]` `[if: flag.asked.nominee_opp_port]` `[flag: nominee.opp_port = refused]` `→ staff`
-   ↳ > **Livia Harvan:** "I'll tell the board to leave the acting director in charge under the current delegation."
+   ↳ > **Livia Harvan:** "I’ll let the board know. The acting director can carry on for now."
 4. **"Who is Odel's candidate?"** `[show if: flag.opp_price_1 == 1]` `[once]` `[flag: asked.nominee_opp_port = true]` `→ opening`
    ↳ > **Caio Mertens:** "Álvaro Neri. Harbour engineer, eighteen years at Katanaí. When the east quay subsided he kept two berths working while they rebuilt the wall. Ask any pilot who was there."
    ↳ > **Caio Mertens:** "The director signs off on berth assignments and the rota. He'll also sign future appointments to the departments once the board has cleared them. Odel would like to know whose desk they will cross."

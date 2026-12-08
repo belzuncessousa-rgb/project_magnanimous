@@ -7,6 +7,8 @@ when: "flag.great_project == 4"
 priority: 2
 ---
 
-# Zharani Firms Ask About Railway Tenders
+# Two Zharani builders ask about railway bids
 
-NEW VELDRANIA — Representatives of two Zharani state construction firms requested meetings at the Ministry of Planning within days of the railway announcement. An Arennian diplomat, asked whether the Federation's firms would bid, said they "do not chase tenders, they are invited to them". In Arenza, President Tomás Arguedas observed that a railway to the eastern border "would be interesting, if it continued".
+NEW VELDRANIA — Two state construction firms from Zharan have asked to meet Planning officials about the railway. An Arennian diplomat said firms in the Federation would wait for invitations to bid.
+
+President Tomás Arguedas of Arenza said he was interested in an extension across the eastern border.

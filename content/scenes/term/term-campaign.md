@@ -30,13 +30,13 @@ On the table there are five state schedules and the final list of names from the
 
 > `[if: flag.record_focus == 'reforms']` **Campaign aide:** "The first page gives the rules you changed and the dates they took effect. The staff put the proposals that stayed in the Senate on the briefing sheet."
 
-> `[if: flag.record_focus == 'honest']` **Campaign aide:** "You asked us to lead with the unfinished work. The volunteers asked who to send people to when the questions begin. We've put the offices on the page."
+> `[if: flag.record_focus == 'honest']` **Campaign aide:** "We're opening with the work we didn't finish, as you asked. One of the volunteers asked me, 'And when they want to know who to ring?' So we've put the numbers beside each item."
 
 > `[if: flag.late_service_public]` **Campaign aide:** "Health's published service record gives the district names and a contact number beside the cases still open. The local desks have that page."
 
 > `[if: flag.late_service_followup]` **Campaign aide:** "Health sent the unresolved cases back to the offices holding them and asked each office for a date it can reply. The campaign brief can say exactly that."
 
-> `[if: flag.coalition_offer.cv == 'accepted' && flag.candidate != 'cv']` **Campaign aide:** "The Vanguard has our dates. We've left space beside ours on the speaking lists we sent them."
+> `[if: flag.coalition_offer.cv == 'accepted' && flag.candidate != 'cv']` **Campaign aide:** "The Vanguard has our dates. We've left room for their speakers alongside ours."
 
 > `[if: flag.coalition_offer.ca == 'accepted']` **Campaign aide:** "Roan Telves has confirmed the Alliance agreement. His office has the programme we're speaking from."
 
@@ -44,13 +44,13 @@ On the table there are five state schedules and the final list of names from the
 
 ⚙️ Nominees who come back here (author, 2 December 2026), one clipboard line each, by chair and not by name (PLACEHOLDER slots): `nominee_cv_justice` and the Vanguard's security chairs on its ticket, `nominee_cp_planning` on the Capital Party's, `nominee_ca_audit` for the Alliance. They move nothing.
 
-> `[if: flag.candidate == 'cv' && flag.nominee.cv_justice == 'accepted']` **Campaign aide:** "The Vanguard's posters carry its name for Justice, Interior and Labour beside yours."
+> `[if: flag.candidate == 'cv' && flag.nominee.cv_justice == 'accepted']` **Campaign aide:** "Have you seen the Vanguard posters? They've put the person they want for Justice, Interior and Labour right next to you."
 
-> `[if: flag.candidate == 'cv' && flag.nominee.cv_justice == 'other_name']` **Campaign aide:** "The Vanguard has not yet printed its second name for Justice, Interior and Labour. Its halls ask who it will be."
+> `[if: flag.candidate == 'cv' && flag.nominee.cv_justice == 'other_name']` **Campaign aide:** "People keep asking our speakers who the Vanguard's second choice is for Justice, Interior and Labour. We're still waiting for them to print the name."
 
-> `[if: flag.candidate == 'cv' && (flag.nominee.cv_defense == 'accepted' || flag.nominee.cv_intelligence == 'accepted')]` **Campaign aide:** "Its name for the security chair is on none of our platforms. Keln's office says that is how the conference wants it."
+> `[if: flag.candidate == 'cv' && (flag.nominee.cv_defense == 'accepted' || flag.nominee.cv_intelligence == 'accepted')]` **Campaign aide:** "You won't find the Vanguard's choice for the security post on any of our platforms. Keln's office says the conference asked to keep it that way."
 
-> `[if: flag.candidate == 'cp' && flag.nominee.cp_planning == 'accepted']` **Campaign aide:** "The Capital Party's bench is telling Tapira that Planning is its chair. The farm halls are full for it."
+> `[if: flag.candidate == 'cp' && flag.nominee.cp_planning == 'accepted']` **Campaign aide:** "The Capital Party is drawing quite a crowd in the farm districts. They're telling everyone in Tapira they'll be running Planning."
 
 > `[if: flag.candidate == 'cp' && (flag.nominee.cp_planning == 'other_name' || flag.nominee.cp_planning == 'refused')]` **Campaign aide:** "The Capital Party's bench is campaigning in Tapira on the programme as filed. It does not mention Planning."
 
@@ -88,7 +88,7 @@ On the table there are five state schedules and the final list of names from the
 
 > `[if: flag.record.runoff_read == 'at_risk' && flag.record.runoff_rival == 'pm']` **Campaign aide:** "If we face the Movement in a runoff, their candidate is ahead on our canvass. We would need more of the people who are voting for Solano first."
 
-> `[if: flag.record.runoff_read == 'close']` **Campaign aide:** "Our canvass puts a runoff close. A vote for somebody else today could go either way at that count."
+> `[if: flag.record.runoff_read == 'close']` **Campaign aide:** "We think a runoff would be close. When we ask people who they'd back if their first choice went out, quite a few still haven't made up their minds."
 
 ⚙️ No withdrawal (author's decision D3, review round 2): she decided whether to run before she filed. The two answers left are to campaign or to stop appearing; her name stays on the ballot in both.
 

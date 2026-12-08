@@ -21,7 +21,7 @@ Aroun takes the Arenzan instrument out of the embassy envelope. She leaves the c
 
 > `[if: flag.arenza_freeze == 'bargained']` **Celeste Aroun:** "Leiva sent it to her legislature after the quota was widened, as she said she would. It passed by four votes."
 
-> **Celeste Aroun:** "Arenza's legislature approved this text. Both countries keep their own tariffs. The council can agree on how to handle things like duplicated customs papers, but both members have to agree to each change. A country that wants to join needs consent from every member and has to ratify its own terms."
+> **Celeste Aroun:** "We'd each keep our own tariffs. Say a driver has to fill in the same form twice at the border. The council could drop one of the copies if we both agree. A country that wants to join needs consent from every member and has to ratify its own terms."
 
 > **Celeste Aroun:** "Our Senate has to approve the same text. After that you can register our instrument for exchange. If you leave it here, the commission keeps its appointments under the December agreement."
 
@@ -33,7 +33,7 @@ Aroun takes the Arenzan instrument out of the embassy envelope. She leaves the c
 
 `[if: flag.vote.arenza_trade_charter == 'passed']` `→ ratification`
 
-> **Celeste Aroun:** "The charter fell short. The embassy will get the return and the dates we already owe under the commission."
+> **Celeste Aroun:** "We lost the vote. I'll give the embassy the result and confirm the dates for the commission."
 
 1. **"Send the Senate's return to Arenza."** `[flag: arenza_charter_decision = failed]` `→ END`
 

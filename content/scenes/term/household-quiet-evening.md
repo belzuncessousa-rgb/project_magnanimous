@@ -67,13 +67,13 @@ She sits on the edge of the chair and keeps the oranges on her knees. One has wo
 
 > `[if: flag.budget.education == 'regular' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl has a mathematics teacher again. He came in March and he has stayed. She called me on Sunday to ask if I remembered how to divide fractions. I had to get the girl to show me."
 
-> `[if: flag.budget.education != 'cut' && flag.budget.education != 'regular' && flag.budget.education != 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My sister's girl still has no mathematics teacher. They share one with the school across the road. She teaches the younger ones what she remembers."
+> `[if: flag.budget.education != 'cut' && flag.budget.education != 'regular' && flag.budget.education != 'high' && flag.control.education != 'mixed' && flag.control.education != 'private']` **Irene Mourão:** "My niece's school still hasn't got a maths teacher of its own. They borrow one from across the road. In between visits she helps the little ones with their sums."
 
 > `[if: flag.budget.education != 'cut' && flag.control.education == 'mixed']` **Irene Mourão:** "The school asks a fee for the later years now. My sister is putting money by for it. Her girl has two years before it comes, and she counts them."
 
 > `[if: flag.budget.education != 'cut' && flag.control.education == 'private']` **Irene Mourão:** "My sister pays the school every month now. She took a second job cleaning offices at night. Her girl brings her books over to our house on those evenings."
 
-> `[if: flag.budget.education == 'cut']` **Irene Mourão:** "They put two classes in one room at my sister's girl's school. Sixty children. She sits at the front so she can hear."
+> `[if: flag.budget.education == 'cut']` **Irene Mourão:** "They put two classes in one room at my niece's school. Sixty children. She sits at the front so she can hear."
 
 
 → news
@@ -92,7 +92,7 @@ She sits on the edge of the chair and keeps the oranges on her knees. One has wo
 
 > `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral')]` **Irene Mourão:** "They signed at the port, where my brother works. His day's pay is written in the agreement now. He is still picked at the gate each morning, but he knows what he'll get if he is."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'wage_floor']` **Irene Mourão:** "The operators at my brother's port pay a floor now. It's more than it was. He says they pay it the way people pay a fine, and he doesn't know for how long."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement == 'wage_floor']` **Irene Mourão:** "There's a minimum wage at the port now. My brother gets a bit more, though he says the foreman grumbles every payday. He wonders how long it'll last."
 
 > `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && flag.port_settlement != 'held_out' && flag.port_settlement != 'compact' && !(flag.port_settlement == 'strike_deal' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.port_settlement != 'wage_floor']` **Irene Mourão:** "My brother goes to the port gate every morning and is picked or isn't. The same as before."
 

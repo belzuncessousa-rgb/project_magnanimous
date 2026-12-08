@@ -142,9 +142,8 @@ export class App {
         h('img', { class: 'title-emblem', src: 'identity/kunasai-arms.svg', alt: 'Coat of arms of Kunasai' }),
         h('div', { class: 'title-kicker' }, 'The Republic of Kunasai'),
         h('h1', { class: 'title-name' }, 'Magnanimous'),
-        h('div', { class: 'title-sub' }, 'A presidency in five regions and one conscience'),
         h('div', { class: 'title-buttons' },
-          h('button', { class: 'btn primary', onclick: () => this.newGame() }, 'New game'),
+          h('button', { class: 'btn primary', onclick: () => this.createPresident(save?.dateLabel) }, 'New game'),
           cont,
           h('button', { class: 'btn', onclick: () => this.openSettings() }, 'Settings')),
         save ? h('div', { class: 'title-save' }, `Saved game: ${save.dateLabel}`) : null,
@@ -153,11 +152,33 @@ export class App {
   }
 
   private closeTitle() {
-    sound.music(null);
+    sound.music(this.settings.playMusic ? 'the-long-road' : null);
     this.titleScreen?.remove();
     this.titleScreen = null;
     this.map.el.classList.remove('dim');
     this.layer.hidden = false;
+  }
+
+  private createPresident(savedDate?: string) {
+    const title = this.titleScreen;
+    if (!title) return;
+    let draft = { ...this.settings.laraLook };
+    const editor = laraAppearance(draft, look => { draft = look; });
+    const start = h('button', { class: 'btn primary begin-term', onclick: () => {
+      dialog.remove();
+      this.settings.laraLook = draft;
+      saveSettings(this.settings);
+      this.newGame();
+    } }, 'Begin presidency');
+    const body = h('div', { class: 'president-setup' },
+      editor,
+      h('p', { class: 'setup-hint' }, 'You can change your portrait later in the menu.'),
+      savedDate ? h('p', { class: 'setup-replace' }, `Beginning a new term will replace your save from ${savedDate}.`) : null,
+      h('div', { class: 'setup-actions' },
+        h('button', { class: 'btn', onclick: () => dialog.querySelector<HTMLButtonElement>('.x')?.click() }, 'Back'),
+        start));
+    const dialog = this.modal('President Lara Vento', body, () => { title.inert = false; });
+    title.inert = true;
   }
 
   private newGame() {
@@ -169,7 +190,7 @@ export class App {
     }
     this.lastTabletPage = { app: 'home' };
     this.closeTitle();
-    saveGame(this.game.state);
+    this.saveProgress();
     this.refresh();
   }
 
@@ -241,6 +262,12 @@ export class App {
         'Transitions & animations'),
       h('fieldset', { class: 'settings-audio' },
         h('legend', {}, 'Sound'),
+        h('label', { class: 'check' },
+          h('input', { type: 'checkbox', checked: this.settings.playMusic, onchange: (ev: Event) => {
+            this.settings.playMusic = (ev.target as HTMLInputElement).checked;
+            saveSettings(this.settings);
+            if (this.game) sound.music(this.settings.playMusic ? 'the-long-road' : null);
+          } }), 'Music during play'),
         ...([['masterVolume', 'Master volume'], ['musicVolume', 'Music'], ['sfxVolume', 'Interface sounds']] as const).map(([key, label]) =>
           h('label', { class: 'range' }, label,
             h('input', {
@@ -264,6 +291,19 @@ export class App {
     this.modal('Lara’s appearance', body);
   }
 
+  private saveFailed = false;
+
+  private saveProgress(manual = false): boolean {
+    if (!this.game) return false;
+    const saved = saveGame(this.game.state);
+    if (!saved && (manual || !this.saveFailed)) {
+      this.modal('Game could not be saved', h('p', { role: 'alert' },
+        'Your game is still open. Allow browser storage or free up space, then choose Save in the menu before leaving.'));
+    }
+    this.saveFailed = !saved;
+    return saved;
+  }
+
   private openMenu() {
     sound.play('ui-confirm');
     let m: HTMLElement;
@@ -275,11 +315,11 @@ export class App {
     const body = h('div', { class: 'menu-buttons' },
       h('div', { class: 'menu-section-label' }, 'SESSION'),
       option('↗', 'Resume', 'Return to the map', () => m.remove()),
-      option('▣', 'Save', 'Keep your current progress', () => { if (this.game) saveGame(this.game.state); this.flash('Game saved.'); m.remove(); }),
+      option('▣', 'Save', 'Keep your current progress', () => { m.remove(); if (this.saveProgress(true)) this.flash('Game saved.'); }),
       h('div', { class: 'menu-section-label menu-section-secondary' }, 'PREFERENCES'),
       option('☷', 'Settings', 'Text and display options', () => { m.remove(); this.openSettings(); }),
       option('✧', 'Lara’s appearance', 'Outfit, hair and bearing', () => { m.remove(); this.openAppearance(); }),
-      option('⇱', 'Save & quit to title', 'Save before leaving this session', () => { if (this.game) saveGame(this.game.state); m.remove(); this.game = null; this.showTitle(); }, 'menu-option-quit'));
+      option('⇱', 'Save & quit to title', 'Save before leaving this session', () => { m.remove(); if (!this.saveProgress(true)) return; this.game = null; this.showTitle(); }, 'menu-option-quit'));
     m = this.modal('Menu', body);
   }
 
@@ -291,7 +331,7 @@ export class App {
     this.busy = true;
     try {
       const signed = await showBudget(this.root, g.state, this.content.ministries, true);
-      if (signed) { delete g.state.flags.desk_budget; saveGame(g.state); }
+      if (signed) { delete g.state.flags.desk_budget; this.saveProgress(); }
     } finally {
       this.busy = false;
       this.refresh();
@@ -362,7 +402,7 @@ export class App {
         if (!game) return undefined;
         const popup = game.readPopup(id);
         if (popup) {
-          saveGame(game.state);
+          this.saveProgress();
           this.refresh();
         }
         return popup;
@@ -432,7 +472,7 @@ export class App {
     this.map.setMarkers(markers);
     this.map.setToasts(
       // Author 2026-11-29: a note leaves the map once read (it stays open while its card is up); Notes keeps them all.
-      g.activePopups().filter((p) => !g.isRead(p.id) || p.id === this.openCardId).map((p) => ({ id: `${g.state.turnIndex}:${p.id}`, title: p.title, kind: p.kind, read: g.isRead(p.id), at: this.map.locate(p.location) ?? this.map.locate('capital')! })),
+      g.activePopups().filter((p) => !g.isRead(p.id) || p.id === this.openCardId).map((p) => ({ id: `${g.state.turnIndex}:${p.id}`, title: p.kind === 'note' ? p.from ?? p.title : p.title, kind: p.kind, read: g.isRead(p.id), at: this.map.locate(p.location) ?? this.map.locate('capital')! })),
     );
     // end turn
     const pending = g.pendingRequired().length;
@@ -520,7 +560,7 @@ export class App {
     const r = g.doFreeAction(id, target);
     if (!r) return;
     this.flash(r.text);
-    saveGame(g.state);
+    this.saveProgress();
     this.refresh();
     if (r.scene && g.scene(r.scene)) void this.playScene(r.scene, true);
   }
@@ -604,16 +644,16 @@ export class App {
     }
     this.card.append(
       h('div', { class: 'info-head' },
-        h('div', {}, h('div', { class: 'info-sub' }, KIND[p.kind] ?? 'Report'), h('h3', {}, p.title ?? '')),
+        p.kind === 'note' ? null : h('div', {}, h('div', { class: 'info-sub' }, KIND[p.kind] ?? 'Report'), h('h3', {}, p.title ?? '')),
         h('button', { class: 'x', 'aria-label': 'Close', onclick: () => this.hideCard() }, '×')),
       h('p', { class: 'readable-text' }, p.text),
-      p.from ? h('div', { class: 'readable-from' }, `— ${p.from}`) : '');
+      p.from ? h('div', { class: 'readable-from' }, p.kind === 'note' ? p.from : `— ${p.from}`) : '');
     this.card.hidden = false;
     const w = this.card.offsetWidth;
     const height = this.card.offsetHeight;
     this.card.style.left = `${Math.min(window.innerWidth - w - 16, Math.max(16, x + 16))}px`;
     this.card.style.top = `${Math.min(window.innerHeight - height - 16, Math.max(16, y - 30))}px`;
-    saveGame(g.state);
+    this.saveProgress();
     this.refresh();
   }
 
@@ -670,8 +710,8 @@ export class App {
       items.length
         ? h('ul', { class: 'notes-list' }, ...items.map((p) => h('li', {},
           h('button', { class: 'notes-row', onclick: () => { m.remove(); this.showReadable(p.id, window.innerWidth / 2 - 160, window.innerHeight / 2 - 120); } },
-            h('span', { class: 'notes-kind' }, KIND[p.kind] ?? 'Note'), h('span', { class: 'notes-title' }, p.title ?? 'Untitled'),
-            p.from ? h('span', { class: 'notes-from' }, p.from) : ''))))
+            h('span', { class: 'notes-kind' }, KIND[p.kind] ?? 'Note'), h('span', { class: 'notes-title' }, p.kind === 'note' ? p.from ?? 'Correspondence' : p.title ?? 'Untitled'),
+            p.kind === 'note' ? h('span', { class: 'notes-from' }, p.text.split('\n').filter(Boolean).at(-1) ?? '') : p.from ? h('span', { class: 'notes-from' }, p.from) : ''))))
         : h('p', { class: 'notes-empty' }, 'Nothing read yet.'));
     m = this.modal('Notes', body);
   }
@@ -752,7 +792,7 @@ export class App {
     else if (action === 'open' && arg === 'debt') await showDebt(this.root, g.state, g.fullTerm ? termTurnsLeft(g.state, this.content) : undefined);
     else if (action === 'vote') await showVote(this.root, g.state, this.content.bills.find((b) => b.id === arg));
     else console.warn(`[ui] unknown screen ${action}: ${arg}`);
-    if (!g.fullTerm) saveGame(g.state);
+    if (!g.fullTerm) this.saveProgress();
   }
 
   private hideInfo() {
@@ -802,7 +842,7 @@ export class App {
       this.playing = null;
       this.busy = false;
       this.layer.classList.remove('hidden-ui');
-      saveGame(g.state);
+      this.saveProgress();
       this.refresh();
     }
     // DATA-SCHEMAS: the turn's closing scene ends the turn when finished
@@ -837,7 +877,7 @@ export class App {
     }
     this.layer.classList.remove('hidden-ui');
     this.busy = false;
-    saveGame(g.state);
+    this.saveProgress();
     if (res.ended) {
       await this.showEnd();
       return;
@@ -846,6 +886,7 @@ export class App {
   }
 
   private async showEnd() {
+    sound.music('title-theme');
     this.layer.hidden = true;
     this.map.el.classList.add('dim');
     const el = h('div', { class: 'title-screen overlay open' },

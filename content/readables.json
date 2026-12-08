@@ -7,7 +7,8 @@
     "kind": "reaction",
     "title": "Katanaí watches the speech",
     "when": "!flag.address_skipped_welf",
-    "text": "In the peripheries of Katanaí, people watched the speech on televisions set up in bars and churches. When you spoke about the poor neighbourhoods, several streets in Vila Tamarin set off fireworks. The port worked normally. Local radio stations replayed the speech in the evening."
+    "text": "In Vila Tamarin the fireworks started while you were still speaking about the neighbourhoods. People watching in the bars had to wait for the evening replay on local radio to hear the rest.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-katanai-muted",
@@ -17,7 +18,8 @@
     "kind": "reaction",
     "title": "Katanaí watches the speech",
     "when": "flag.address_skipped_welf",
-    "text": "In the peripheries of Katanaí, people watched the speech on televisions in bars and churches. Many had expected you to talk about the poor neighbourhoods you come from, and you did not. The reaction was quieter than the party had planned. A few local leaders told the radio they would 'wait and see'."
+    "text": "Several churches in Katanaí put televisions out for the speech. Afterwards, the local radio station asked neighbourhood leaders what they’d made of it. Most had expected you to say something about growing up here.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-stveldra-worried",
@@ -27,7 +29,8 @@
     "kind": "reaction",
     "title": "St. Veldra's financial district",
     "when": "flag.address_econ == 1",
-    "text": "In St. Veldra's financial district, the line about wealth 'flowing upward' was not well received. Shares in the largest banks fell slightly during the afternoon. Business associations issued short statements asking the new government for 'clarity' on taxes."
+    "text": "Bank shares slipped in St. Veldra this afternoon. After hearing you speak about wealth flowing upward, several business associations asked whether you intend to raise taxes.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-stveldra-pleased",
@@ -37,7 +40,8 @@
     "kind": "reaction",
     "title": "St. Veldra's financial district",
     "when": "flag.address_econ == 2",
-    "text": "In St. Veldra's financial district, the promise to reduce the burden on business was a surprise from a PM president. Shares rose slightly. The Katanaí Industrial Federation called the speech 'a promising start'."
+    "text": "Share prices rose a little in St. Veldra. Few traders had expected a Popular Movement president to offer businesses relief. The Katanaí Industrial Federation called it “a promising start.”",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-stveldra-neutral",
@@ -47,7 +51,8 @@
     "kind": "reaction",
     "title": "St. Veldra's financial district",
     "when": "!(flag.address_econ == 1 || flag.address_econ == 2)",
-    "text": "In St. Veldra's financial district, the speech was followed with attention and little reaction. Markets closed almost unchanged. Analysts said they would wait for the first budget before forming an opinion."
+    "text": "Share prices in St. Veldra barely moved during the address. The analysts on the afternoon broadcast said they’d have a better idea of your plans once they’d seen the budget.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-atiaiaba-nationalist",
@@ -57,7 +62,8 @@
     "kind": "reaction",
     "title": "Atiaiaba",
     "when": "flag.address_iden == 1",
-    "text": "In Atiaiaba, the capital of Tekoku, the speech was watched by fewer people than in other cities. Your words on sovereignty were noticed. Local National Front deputies said they agreed with them and doubted you meant them."
+    "text": "Few people in Atiaiaba tuned in for the whole address. The local stations have been replaying the passage on sovereignty. Several National Front deputies said they agreed with you and wanted to see what you’d do about it.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-atiaiaba-cold",
@@ -67,7 +73,8 @@
     "kind": "reaction",
     "title": "Atiaiaba",
     "when": "!(flag.address_iden == 1)",
-    "text": "In Atiaiaba, the capital of Tekoku, the speech was watched by fewer people than in other cities. You won few votes here. Local commentators noted that Tekoku was mentioned only briefly, and that the new cabinet has one minister from the region."
+    "text": "In Atiaiaba, the talk on local radio turned quickly to the cabinet. Only one minister comes from Tekoku. You spent little time on the region in your speech.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-sugarbay-warm",
@@ -77,7 +84,8 @@
     "kind": "reaction",
     "title": "Sugar Bay",
     "when": "flag.address_welf == 1 || flag.promised_CoL",
-    "text": "In Sugar Bay and the towns of Mognagna, where you won most of the votes, people gathered in squares to watch. Your promises about poverty and hunger were applauded. Governor Porper said the region 'expects the government to keep its word on the transfers'."
+    "text": "In Sugar Bay, the crowd applauded your promise to improve living conditions. Governor Porper told reporters he was counting on the federal transfers reaching the towns in the interior.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-sugarbay-waiting",
@@ -87,7 +95,8 @@
     "kind": "reaction",
     "title": "Sugar Bay",
     "when": "!(flag.address_welf == 1 || flag.promised_CoL)",
-    "text": "In Sugar Bay and the towns of Mognagna, where you won most of the votes, people gathered in squares to watch. The reaction was warm but cautious. Governor Porper said the region would 'wait for the budget' before celebrating."
+    "text": "The crowd in Sugar Bay gave you a warm reception. Asked whether the towns of Mognagna could expect more federal money, Governor Porper said he’d wait for the budget.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-tapira",
@@ -97,7 +106,8 @@
     "kind": "reaction",
     "title": "Tapira",
     "when": "true",
-    "text": "In Tapira, where few people voted for you, the speech was broadcast without much attention. The farmers' association said it hoped the government would 'remember who feeds the country'. The Tabernacle churches held their usual evening services."
+    "text": "Few people stopped to watch the broadcast in Tapira. The farmers’ association sent a message asking you to “remember who feeds the country.”",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-ibira",
@@ -107,7 +117,8 @@
     "kind": "reaction",
     "title": "Ibira",
     "when": "true",
-    "text": "In Ibira, most villages have no television. The speech was heard on community radio. The Ibira Peoples' Council issued a short statement congratulating you and asking for a meeting about land rights. Governor Gaciarez attended the inauguration in person."
+    "text": "Community stations carried the ceremony to villages along the Ibira where few families have television. The Ibira Peoples’ Council sent congratulations and asked to meet you about land rights. Governor Gaciarez was in the square for the oath.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "r1-barracks",
@@ -117,7 +128,8 @@
     "kind": "reaction",
     "title": "The armed forces",
     "when": "flag.address_skipped_force || flag.address_force == 2",
-    "text": "In the officers' clubs of the capital, the speech was discussed for the rest of the day. Retired officers told journalists they had hoped for a word of recognition for the armed forces. General Cazal, the Chief of Army Staff, made no comment."
+    "text": "Several retired officers told reporters at the club that they’d expected you to thank the armed forces. General Cazal declined to comment.",
+    "afterScene": "p1-inauguration"
   },
   {
     "id": "n1-arenza",
@@ -125,9 +137,8 @@
     "turn": 1,
     "location": "arenza",
     "kind": "note",
-    "from": "President Tomás Arguedas of Arenza",
-    "title": "Telegram from Arenza",
-    "text": "On behalf of the people of Arenza, I congratulate you on your inauguration. Our countries have not always agreed. I hope we can meet during your term and speak frankly about the region. — Tomás Arguedas"
+    "from": "Tomás Arguedas",
+    "text": "Madam President,\n\nCongratulations from all of us in Arenza. I’d like to meet you soon. There are a few things between our countries that I’d much rather discuss with you in person."
   },
   {
     "id": "n1-veldmoor",
@@ -135,9 +146,8 @@
     "turn": 1,
     "location": "veldmoor",
     "kind": "note",
-    "from": "Prime Minister Ottilie Varn of Veldmoor",
-    "title": "Letter from Veldmoor",
-    "text": "Dear President Vento, please accept the warm congratulations of the Government of Veldmoor. We value our scientific and cultural ties with Kunasai, especially with Tekoku. Our universities would welcome closer cooperation with yours. With best wishes, Ottilie Varn."
+    "from": "Ottilie Varn",
+    "text": "Dear President Vento,\n\nMy warmest congratulations. I hope we’ll have a chance to talk about the work our universities are doing together. My colleagues at the Royal Academy speak very highly of the people they’ve met in Tekoku."
   },
   {
     "id": "n1-mondrath",
@@ -145,9 +155,8 @@
     "turn": 1,
     "location": "mondrath",
     "kind": "note",
-    "from": "The Chancellery of the Archduchy of Mondrath",
-    "title": "Note from Mondrath",
-    "text": "The Chancellery of His Highness the Archduke of Mondrath acknowledges the inauguration of the new President of the Republic of Kunasai and conveys its formal greetings."
+    "from": "Chancellery of Mondrath",
+    "text": "His Highness the Archduke of Mondrath sends his greetings to President Vento on the occasion of her inauguration and wishes her good health throughout her term."
   },
   {
     "id": "n1-tarev",
@@ -155,9 +164,8 @@
     "turn": 1,
     "location": "tarev",
     "kind": "note",
-    "from": "Chairman Edin Morav of Tarev",
-    "title": "Telegram from Tarev",
-    "text": "Chairman Edin Morav congratulates President Vento and expresses Tarev's wish for continued good relations along our common border, and for cooperation in trade and in the fight against crime."
+    "from": "Edin Morav",
+    "text": "President Vento,\n\nPlease accept my congratulations. I hope we can keep trade moving across the river while our police work out how to deal with the smuggling. You have my cooperation."
   },
   {
     "id": "n1-federation",
@@ -166,8 +174,7 @@
     "location": "capital",
     "kind": "note",
     "from": "Embassy of the Arennian Federation",
-    "title": "Message from the Arennian embassy",
-    "text": "President Conrad Ashby sends his congratulations to President Vento. The Federation looks forward to working with the new government on economic stability, open trade and regional security. Ambassador Lionel Pryce requests an early meeting at the President's convenience."
+    "text": "Madam President,\n\nPresident Ashby sends his congratulations. He looks forward to working with you on trade and security in the region.\n\nCould your office suggest a time for Ambassador Pryce to call on you this week?"
   },
   {
     "id": "n1-zharan",
@@ -176,8 +183,7 @@
     "location": "capital",
     "kind": "note",
     "from": "Mission of Zharan",
-    "title": "Message from the Zharani mission",
-    "text": "Premier Daryun Kasrai extends his congratulations to President Vento and to the people of Kunasai. Zharan is ready to support Kunasai's development in infrastructure, ports and energy, on the basis of mutual benefit. A special envoy will be available to visit whenever the President wishes."
+    "text": "Madam President,\n\nPremier Kasrai sends his best wishes to you and the people of Kunasai. He would like to send an envoy to discuss what Zharan can offer for your ports and power projects. We can arrange the visit around your schedule."
   },
   {
     "id": "n1-belzens",
@@ -185,10 +191,9 @@
     "turn": 1,
     "location": "st-veldra",
     "kind": "note",
-    "from": "Senator Lucas Belzens, Capital Party",
-    "title": "A note from Lucas Belzens",
-    "note": "D3, slot 1.1 (Lucas). A handwritten note: correct, a little dry, one sentence that is not politics. Personal detail: author and ChatGPT (the last sentence is a placeholder about the palace, not about him). No flag: bond.lucas first moves at the state dinner (p2-arguedas, 3.2).",
-    "text": "Handwritten, on Senate paper. \"Madam President: my congratulations, and my party's. We will oppose a good part of what you propose, and we will say why each time. I am told the palace kitchen closes at nine. Nobody warns a new president about that.\" It is signed L. Belzens."
+    "from": "Lucas Belzens",
+    "note": "D3, slot 1.1 (Lucas). A handwritten note: correct, a little dry, one sentence that is not politics. No flag: bond.lucas first moves at the state dinner (p2-arguedas, 3.2).",
+    "text": "Dear Lara,\n\nI tried to catch you on the way in, but you were already halfway up the steps by the time I got out of the car.\n\nCongratulations. I know how much today means to you. Give my best to Amanda, will you?"
   },
   {
     "id": "n1-solano",
@@ -196,10 +201,9 @@
     "turn": 1,
     "location": "atiaiaba",
     "kind": "note",
-    "from": "Edvar Solano, National Front",
-    "title": "Two lines from Edvar Solano",
+    "from": "Edvar Solano",
     "note": "D3, slot 1.1 (Solano). The man she beat in the runoff six weeks ago (working result 56 to 44) attends the ceremony; the handshake is the first image of him; then two lines. Personal detail: author and ChatGPT. No flag: bond.solano first moves in the ten minutes alone at Atiaiaba (party-nf-solano, 3.2 to 3.3).",
-    "text": "Edvar Solano was on the platform this morning, in the second row. Six weeks ago he lost the runoff to you. After the oath he waited in the line with the others and shook your hand without hurrying. His card reached the palace in the afternoon. \"You won it fairly. Govern for the North as well.\""
+    "text": "Madam President,\n\nI meant what I said when I shook your hand after the count. You won fair and square.\n\nCome up north when you can. There are people here I’d like you to meet."
   },
   {
     "id": "i1-arvane-low",
@@ -310,7 +314,7 @@
     "from": "Ministry of Intelligence",
     "title": "Intelligence summary (restricted)",
     "when": "true",
-    "text": "Summary for the President. Foreign services: routine activity by Arennian and Zharani personnel in the capital and in Katanaí. Organised crime: the truce between the Red Tree and the Blue Piranhas holds. Evidence of informants in at least two federal offices in Ibira. Full briefing on request. — D. Kesht"
+    "text": "Our staff in the capital and Katanaí report routine activity by the Arennian and Zharani services. The truce between the Red Tree and the Blue Piranhas is holding. We have evidence of informants in at least two federal offices in Ibira."
   },
   {
     "id": "i3-dock-slowdown",
@@ -360,8 +364,8 @@
     "kind": "report",
     "title": "Fund mission: closing statement",
     "when": "true",
-    "text": "The Fund's review mission concluded its visit to Kunasai. The mission held 'constructive discussions' with the authorities and looks forward to the government's plan for the public debt. — Anselm Royce, Head of Mission",
-    "from": "The Fund"
+    "text": "We’ve completed our visit to Kunasai and met with the government to discuss how it intends to repay the debt. We’re waiting for the Treasury to send us its plan.",
+    "from": "Anselm Royce, Head of Mission"
   },
   {
     "id": "r4-sugarbay-cut",
@@ -389,10 +393,9 @@
     "turn": 1,
     "location": "veldmoor",
     "kind": "note",
-    "title": "Letter from Veldmoor",
     "when": "true",
-    "text": "Dear President Vento, the Royal Academy of Veldmoor would be glad to host twenty young Kunasaian researchers next year, if your Ministry of Education wishes. We hope they would return home afterwards. With best wishes, Ottilie Varn.",
-    "from": "Prime Minister Ottilie Varn"
+    "text": "Dear President Vento,\n\nThe Royal Academy has room for twenty young researchers from Kunasai next year. Could you put us in touch with someone at Education? We’d like to know what sort of posts they could return to when they finish here.",
+    "from": "Ottilie Varn"
   },
   {
     "id": "i4-police-post",
@@ -452,7 +455,7 @@
     "kind": "report",
     "title": "Labour talks: first round",
     "when": "flag.initiative.labor_compact",
-    "text": "The first round of talks between the Ministry of Justice, Interior and Labour and the unions took place in Katanaí. The unions asked for a minimum wage increase and transport subsidies for port workers. A second round is scheduled for August.",
+    "text": "We met union representatives in Katanaí for the first round of talks. They asked for a higher minimum wage and help with the cost of getting to the port. We meet again in August.",
     "from": "Ministry of Justice, Interior and Labour"
   },
   {
@@ -461,10 +464,9 @@
     "turn": 2,
     "location": "tarev",
     "kind": "note",
-    "title": "Note from Tarev",
     "when": "true",
-    "text": "The Government of Tarev requests that Kunasaian border units refrain from pursuing suspects across the river border, following an incident on the 14th. Tarev remains committed to joint efforts against crime.",
-    "from": "Ministry of Foreign Affairs of Tarev"
+    "text": "Following the incident on the 14th, we ask that your patrols stop at the river. If a suspect crosses to our bank, please radio our nearest post so our officers can take up the pursuit.",
+    "from": "Foreign Ministry of Tarev"
   },
   {
     "id": "i6-tamarin-families",
@@ -502,9 +504,8 @@
     "turn": 3,
     "location": "vassel",
     "kind": "note",
-    "title": "Message from Vassel",
     "when": "flag.mondrath_reply == 3",
-    "text": "The Government of Vassel welcomes Kunasai's proposal for talks on the Strait and will attend. We have also received the Archduchy's notice on fees.",
+    "text": "We’ll send a delegation to the talks on the Strait. The Archduchy’s notice about pilotage fees reached us too. Please put it on the agenda.",
     "from": "Government of Vassel"
   },
   {
@@ -535,7 +536,7 @@
     "kind": "report",
     "title": "Procedural motions in Congress",
     "when": "crisis.impasse.meter >= 4.2",
-    "text": "Congress spent three sessions this week on procedural motions. Deputies on both sides of the representation question are using them to delay votes. The Secretary of Congress warns that next year's budget review may not be scheduled in time.",
+    "text": "Deputies on both sides of the dispute over Senate seats have kept Congress on procedural motions for three sittings. If this continues, we may have to postpone the review of next year’s budget.",
     "from": "Secretary of Congress"
   },
   {
@@ -546,7 +547,7 @@
     "kind": "report",
     "title": "A question from a journalist",
     "when": "crisis.avros.meter >= 5.4",
-    "text": "A reporter from the St. Veldra Ledger has asked the press office whether the President knew that the Anti-Corruption Department was investigating 'a senior PM deputy from Mognagna'. The press office has not replied.",
+    "text": "The St. Veldra Ledger wants to know whether you were aware of an investigation into a senior Popular Movement deputy from Mognagna. The question refers to the Anti-Corruption Department’s investigation. We’ve held off replying.",
     "from": "Presidential press office"
   },
   {
@@ -577,7 +578,7 @@
     "kind": "report",
     "title": "Harvest estimate",
     "when": "true",
-    "text": "The Ministry of Agriculture expects a good grain harvest in Tapira this year, about four percent above last year. The interior of Mognagna will produce less than half of a normal year.",
+    "text": "We expect Tapira’s grain harvest to come in about four percent above last year’s. In the interior of Mognagna, farmers will be lucky to bring in half their usual crop.",
     "from": "Ministry of Agriculture"
   },
   {
@@ -586,10 +587,9 @@
     "turn": 3,
     "location": "arenza",
     "kind": "note",
-    "title": "Letter from Arenza",
     "when": "flag.np_seed >= 1",
-    "text": "Dear President Vento, the joint commission holds its first meeting in Arenza next month. The first item is customs forms. It is a small thing. I believe small things are how we start. — Tomás Arguedas",
-    "from": "President Tomás Arguedas"
+    "text": "Dear President Vento,\n\nThe commission holds its first meeting in Arenza next month. I’ve put the customs forms first. If your people bring a set of theirs, we can go through both copies together.",
+    "from": "Tomás Arguedas"
   },
   {
     "id": "n8-arenza-missed",
@@ -597,11 +597,10 @@
     "turn": 3,
     "location": "arenza",
     "kind": "note",
-    "title": "Letter from Arenza",
     "note": "Skip carrier for p2-arguedas (3.2): the engine wrote np_seed = 0 and arenza_visit_missed when 3.3 began (src/game/course.ts chapterThreeSkips). term-arenza (6.3) answers with its cold face.",
     "when": "flag.arenza_visit_missed",
-    "text": "Dear President Vento, I thank Minister Aroun for her hospitality in July. I had hoped to put a proposal to you in person. I left it with her. It does not expire, though I cannot say how long it will interest my own cabinet. — Tomás Arguedas",
-    "from": "President Tomás Arguedas"
+    "text": "Dear President Vento,\n\nPlease thank Minister Aroun for looking after me in July. I’d hoped to put a proposal to you myself, so I left a copy with her.\n\nIt’s still open. I’d appreciate an answer soon, though. Some of my ministers are having second thoughts.",
+    "from": "Tomás Arguedas"
   },
   {
     "id": "i8-sugarbay-rain",
@@ -673,10 +672,9 @@
     "turn": 3,
     "location": "veldmoor",
     "kind": "note",
-    "title": "Season's greetings from Veldmoor",
     "when": "flag.veldmoor_exchange == 'accepted'",
-    "text": "Dear President Vento, warm greetings for the end of the year. Our Academy has selected the first twenty Kunasaian researchers. We hope they will come home with good ideas. — Ottilie Varn",
-    "from": "Prime Minister Ottilie Varn"
+    "text": "Dear President Vento,\n\nThe Academy has picked the first twenty researchers from Kunasai. Please pass on my congratulations to them and my thanks to everyone who helped with the selection.\n\nMy best wishes to you and your family for the new year.",
+    "from": "Ottilie Varn"
   },
   {
     "id": "n9-mondrath",
@@ -684,10 +682,9 @@
     "turn": 3,
     "location": "mondrath",
     "kind": "note",
-    "title": "Note from Mondrath",
     "when": "true",
-    "text": "The Chancellery of His Highness the Archduke of Mondrath conveys the season's greetings to the President of the Republic of Kunasai.",
-    "from": "The Chancellery of the Archduchy of Mondrath"
+    "text": "His Highness the Archduke of Mondrath sends President Vento and her family his best wishes for the new year.",
+    "from": "Chancellery of Mondrath"
   },
   {
     "id": "i9-port",
@@ -721,24 +718,23 @@
     "id": "sig-war-post",
     "location": "katanai",
     "kind": "report",
-    "title": "A note for the security cabinet",
-    "text": "Madam President. In the last month a patrol boat was shot at above the Tauá road and two buses were stopped and searched by armed men on the Katanaí ring road. Nobody was hurt. Both organisations are showing that they can reach us. I would treat the next incident as the first of a series.",
+    "title": "Incidents on the river and ring road",
+    "text": "Madam President,\n\nLast month someone fired on a patrol boat above the Tauá road. Armed men also stopped and searched two buses on the Katanaí ring road. Nobody was hurt. I’m concerned that both groups are testing how quickly we respond.",
     "from": "Darian Kesht"
   },
   {
     "id": "sig-order-boats",
     "location": "upper-ibira",
     "kind": "note",
-    "title": "The boats are on time",
-    "text": "The river company reports that for the first season in ten years no boat on the upper Ibira was delayed by a robbery. It thanks 'the local arrangements' and does not say whose they are.",
-    "from": "Ibira River Company, quarterly notice"
+    "text": "For the first time in ten years, none of our boats on the upper Ibira lost a day to robbery this season. We thank the people who made the local arrangements for our crews.",
+    "from": "Ibira River Company"
   },
   {
     "id": "sig-order-complaints",
     "location": "upper-ibira",
     "kind": "report",
     "title": "No complaints filed",
-    "text": "Madam President. The police posts on the upper river registered no complaint of extortion this quarter. Last year they registered ninety. I do not believe the extortion stopped. I believe people stopped coming to us with it.",
+    "text": "Madam President,\n\nThe police posts upriver recorded ninety complaints of extortion last year. This quarter they haven’t had a single one. I’m worried people are afraid to come into the stations.",
     "from": "Renata Salgado"
   },
   {
@@ -754,16 +750,15 @@
     "location": "atiaiaba",
     "kind": "report",
     "title": "A date for the square",
-    "text": "Madam President. The Front has asked the municipality of Atiaiaba for the cathedral square on a Saturday next month, for 'a count of the North'. Solano will speak. Daur is choosing the other speakers. If the government means to answer them, it should decide how before the date is public.",
+    "text": "Madam President,\n\nThe Front has asked to use the cathedral square in Atiaiaba one Saturday next month. Solano is speaking and Daur is putting the rest of the programme together. Can we discuss our response before they announce the date?",
     "from": "Darian Kesht"
   },
   {
     "id": "sig-faith-halls",
     "location": "tapira",
     "kind": "note",
-    "title": "A new hall on the Tapira road",
-    "text": "The Tabernacle of the Living Word has opened its fourth meal hall this year on the road between Tapira and Mognagna, in a neighbourhood with no public school. It serves on Wednesdays. The pastor says the hall is full by six.",
-    "from": "The Voice"
+    "text": "The new meal hall on the Tapira road fills up by six every Wednesday, the pastor told us. It’s the fourth one the Tabernacle has opened this year. The neighbourhood is still waiting for a public school.",
+    "from": "The Katanaí Voice"
   },
   {
     "id": "sig-faith-vigils",
@@ -777,8 +772,7 @@
     "id": "sec-federation-certification",
     "location": "federation",
     "kind": "note",
-    "title": "Note from the Arennian embassy",
-    "text": "The Government of the Arennian Federation informs the Government of Kunasai that it is unable this year to certify Kunasai as a state cooperating against the river trade. Preferences that depend on that certification will be reviewed.",
+    "text": "The Federation cannot certify Kunasai’s cooperation against trafficking on the river this year. We are reviewing the trade preferences that require certification and will notify your government of any changes.",
     "from": "Embassy of the Arennian Federation"
   },
   {
@@ -801,9 +795,8 @@
     "id": "sig-strawberry-recruiters",
     "location": "atiaiaba",
     "kind": "note",
-    "title": "Recruiters at the campus gate",
-    "from": "The Canopy",
-    "text": "A Moreyan recruiting firm has taken a room opposite the university in Atiaiaba. It interviews final-year engineers on Tuesdays and Thursdays. Strawberry's design office lost eleven people last quarter. The rector says graduates have always travelled. He does not say they come back."
+    "from": "The Canopy Review",
+    "text": "An agency from Moreya is interviewing final-year engineering students across the street from the university in Atiaiaba on Tuesdays and Thursdays. Strawberry’s design office lost eleven staff last quarter. The rector said he had no figures for how many graduates return."
   },
   {
     "id": "m32-port-floor",
@@ -847,7 +840,7 @@
     "title": "A date for the wage talks",
     "note": "3.1 p3-marco, wage talks opened (port_talks). Sena wants to be the one who signs and is losing the port union.",
     "when": "flag.port_talks && !(flag.port_concession_extension) && !(flag.strike_palliatives == 'housing') && !(flag.strike_palliatives == 'meals')",
-    "text": "The Ministry of Justice, Interior and Labour has given the port workers a date for wage talks. Dorival Sena of the National Workers' Confederation says he will sign for the workers. In the church hall above Vila Tamarin, the workers have not yet said he may."
+    "text": "The Labour Ministry has set a date for wage talks at the port. Dorival Sena says he’ll sign on the crews’ behalf. At the meeting above Vila Tamarin, workers were still debating whether to give him that authority."
   },
   {
     "id": "m32-port-refused",
@@ -899,11 +892,10 @@
     "turn": 2,
     "location": "sugar-bay",
     "kind": "note",
-    "title": "From the Archbishop's vicar",
     "from": "Diocese of Sugar Bay",
     "note": "Skip carrier for party-communion-therecio (3.1, optional): holy_visit stays unset; the diocese says so politely.",
     "when": "!(flag.holy_visit == 'state') && !(flag.holy_visit == 'pastoral') && !(flag.holy_visit == 'declined')",
-    "text": "Madam President. His Grace kept a place at his table in May and understands that your calendar did not allow it. The Holy Father's secretariat has asked whether a visit would be welcome. We have answered that we do not yet know."
+    "text": "Madam President,\n\nWe’re sorry you couldn’t join His Grace for lunch in May. The Holy Father’s office has asked us whether you would welcome a visit. May we give them an answer?"
   },
   {
     "id": "m33-sertao-programme",
@@ -969,7 +961,7 @@
     "title": "The Families read the terms",
     "note": "3.3 p2-files, files_study: Rosa Delmar answers for the Families. Her receipt comes at 5.1 (term-archives); the reckoning at 6.1.",
     "when": "flag.files_study",
-    "text": "The Families of the Disappeared met in a parish hall in Sugar Bay to read the terms of the government's legal study. Rosa Delmar told them a study is not a register. She also told them it is the first paper with a date on it that any government has given her."
+    "text": "Rosa Delmar brought the terms of the legal study to a parish hall in Sugar Bay. Several families asked when they could see the registers. The only date she could give them was the deadline for the study."
   },
   {
     "id": "m41-families-statement",
@@ -1013,7 +1005,7 @@
     "title": "A calm season on the river",
     "note": "3.3 term-cartel-truce, a tacit calm (cartel_line = soften, cartel_accommodation): the dominance meter rises from 5.1.",
     "when": "flag.cartel_line == 'soften' && !(flag.cartel_strike)",
-    "text": "No boat was robbed on the upper Ibira this season. The fishermen say somebody decided it. Mayor Jatobá of Porto Jari says the town is quiet and that he does not know who to thank."
+    "text": "Boat crews on the upper Ibira made it through the season without a single robbery. Several fishermen in Porto Jari believe someone arranged a truce. Mayor Jatobá says he doesn’t know who was involved."
   },
   {
     "id": "m41-river-ignore",
@@ -1024,7 +1016,7 @@
     "title": "Six police at Porto Jari",
     "note": "3.3 term-cartel-truce, 'not where the government's attention goes' (cartel_line = ignore).",
     "when": "flag.cartel_line == 'ignore' && !(flag.cartel_strike) && !(flag.cartel_line == 'soften')",
-    "text": "The police post at Porto Jari still has six officers and one boat. Mayor Jatobá wrote to the capital in November to ask whether the river was on anyone's list this year. He has had an acknowledgement."
+    "text": "Porto Jari has six officers and one police boat. The capital confirmed receipt of Mayor Jatobá’s request for help in November. He’s still waiting for a decision."
   },
   {
     "id": "m41-river-quiet",
@@ -1047,7 +1039,7 @@
     "from": "Ministry of Planning",
     "note": "3.3 term-award-1-x, control.project1 = state: the whole price now, income every turn later.",
     "when": "flag.control.project1 == 'state'",
-    "text": "The work order for the Great Project is signed and a state company will run it when it opens. Minister Marne has named its first director. The Treasury paid the whole price this quarter; Minister Fontes initialled each page."
+    "text": "We’ve signed the work order and named the first director of the state company that will run the project. Treasury paid the full amount this quarter."
   },
   {
     "id": "m41-award-private",
@@ -1059,7 +1051,7 @@
     "from": "Ministry of Planning",
     "note": "3.3 term-award-1-x, control.project1 = private: one payment, faster output.",
     "when": "flag.control.project1 == 'private' && !(flag.control.project1 == 'state')",
-    "text": "The work order for the Great Project is signed and a private operator will run it under a concession. The operator's payment reached the Treasury on Tuesday. Minister Marne said the country will see it working sooner. Nobody at the Ministry would say what the operator expects to earn."
+    "text": "A private operator signed the concession and paid Treasury on Tuesday. Minister Marne expects the project to open sooner under this arrangement. The ministry hasn’t released the operator’s earnings forecast."
   },
   {
     "id": "m41-award-mixed",
@@ -1071,7 +1063,7 @@
     "from": "Ministry of Planning",
     "note": "3.3 term-award-1-x, control.project1 = mixed.",
     "when": "flag.control.project1 == 'mixed' && !(flag.control.project1 == 'state') && !(flag.control.project1 == 'private')",
-    "text": "The work order for the Great Project is signed. A partnership will run it: the state keeps a share and a seat, a private operator does the work. Minister Marne called it the form nobody loves and everybody can live with."
+    "text": "We’ve signed the work order. A private firm will handle day-to-day operations. The government keeps a stake in the project and a seat on the board."
   },
   {
     "id": "m41-award-held",
@@ -1135,11 +1127,10 @@
     "turn": 1,
     "location": "atiaiaba",
     "kind": "note",
-    "title": "A letter from Strawberry",
     "from": "Martin Works, Strawberry",
     "note": "Skip carrier for p3-strawberry (3.3, optional): Works is still asking.",
     "when": "!done.p3-strawberry && !(flag.strawberry_protected) && !(flag.strawberry_research) && !(flag.strawberry_open) && !(flag.strawberry_trade_review)",
-    "text": "Madam President. We prepared the plant for your visit in November and were told the schedule had changed. Our request has not. I can come to the capital on any day you name."
+    "text": "Madam President,\n\nWe had the plant ready for your visit in November when your office called to cancel. Could we find another date? If it’s easier, I can come to the capital to discuss our request."
   },
   {
     "id": "m42-post-police",
@@ -1161,7 +1152,7 @@
     "title": "An office for the association",
     "note": "4.1 p3-project-incident, periphery_post = community (periphery_security).",
     "when": "flag.periphery_post == 'community' && !(flag.periphery_post == 'police')",
-    "text": "The residents' association in the Katanaí periphery has an office beside the works, with a telephone that reaches the city. Marco Prestes helped paint it. He said a telephone is not a police post and that people here trust it more."
+    "text": "Marco Prestes helped paint the residents’ association office beside the works in Katanaí. There’s a phone there now. He says neighbours who are reluctant to go to the police have been using it to call the city."
   },
   {
     "id": "m42-works-paused",
@@ -1170,10 +1161,10 @@
     "location": "capital",
     "kind": "report",
     "title": "Works paused",
-    "from": "Ministry of Planning",
+    "from": "Tobias Marne, Ministry of Planning",
     "note": "4.1 p3-project-incident, the works paused (project_delayed): Marne counts weeks.",
     "when": "flag.project_delayed && !(flag.periphery_post == 'police') && !(flag.periphery_post == 'community')",
-    "text": "Madam President. Work on the affected section has stopped as you instructed, until the inquiry reports. The crews are on half pay. I expect to lose two months. — Tobias Marne"
+    "text": "Madam President,\n\nWe’ve stopped work on the section you asked about until the inquiry reports. The crews are on half pay. I expect the delay to cost us about two months."
   },
   {
     "id": "m42-voss-refused",
@@ -1181,11 +1172,11 @@
     "turn": 2,
     "location": "capital",
     "kind": "report",
-    "title": "A note from the Minister of Defense",
+    "title": "February meeting with the officers",
     "from": "Aldric Voss",
     "note": "4.1 institution-defense-report, command_warning = refused: Voss keeps the line open. Seed of the barracks meter (chapter 6).",
     "when": "flag.command_warning == 'refused'",
-    "text": "Madam President. I told the officers what you told me in February. They heard it. I would rather you learned the rest from me than from a newspaper, so I will keep writing."
+    "text": "Madam President,\n\nI spoke to the officers about our conversation in February. Some of them are still unhappy about it. I’ll keep you informed if I hear anything more."
   },
   {
     "id": "m42-voss-assured",
@@ -1193,11 +1184,11 @@
     "turn": 2,
     "location": "capital",
     "kind": "report",
-    "title": "A note from the Minister of Defense",
+    "title": "General Cazal’s reply",
     "from": "Aldric Voss",
     "note": "4.1 institution-defense-report, command_assured: an assurance the 5.1 allocation is expected to honour.",
     "when": "flag.command_assured && !(flag.command_warning == 'refused')",
-    "text": "Madam President. I passed on your assurance in the words you used. General Cazal asked me to thank you and to say the officers will read the next budget."
+    "text": "Madam President,\n\nI repeated your assurance to the officers exactly as you gave it to me. General Cazal asked me to pass on his thanks. He’ll be looking at the figures in the next budget."
   },
   {
     "id": "m43-tax-progressive",
@@ -1219,7 +1210,7 @@
     "title": "St. Veldra is hiring",
     "note": "4.2 p3-tax-reform passed, lower and simpler (tax_reformed = 2): growth first, the gap now; Fontes brings the gap at 4.3.",
     "when": "flag.tax_reformed == 2 && !(flag.tax_reformed == 1)",
-    "text": "Since the tax reform, two banks and a shipping company in St. Veldra have announced new hiring. The Treasury's receipts are below last year's. A clerk at the district tax office says she has fewer forms to check and fewer colleagues to check them."
+    "text": "Two banks and a shipping firm in St. Veldra have announced plans to hire since the tax changes. Treasury has collected less than it had at this point last year. The district tax office is working with a smaller staff."
   },
   {
     "id": "m43-tax-loopholes",
@@ -1249,11 +1240,10 @@
     "turn": 3,
     "location": "tarev",
     "kind": "note",
-    "title": "Note from Tarev",
-    "from": "Ministry of Foreign Affairs of Tarev",
+    "from": "Foreign Ministry of Tarev",
     "note": "World moving without Lara: Tarev heard that Pryce and Sadrah both raised the river (4.2, 4.3). Leads to the river-border section of the Ibira visit (5.2) and the tarev_border meter.",
     "when": "true",
-    "text": "The Government of Tarev has noted the visits of the Arennian ambassador and the Zharani envoy to the Government of Kunasai this season. Tarev expects to be consulted on any arrangement that concerns the river border. Chairman Morav remains available."
+    "text": "We understand that you’ve met with the Arennian ambassador and the envoy from Zharan. Please consult us before agreeing to any changes on the river border. Chairman Morav can meet at short notice."
   },
   {
     "id": "m43-table-compact",
@@ -1264,7 +1254,7 @@
     "title": "The compact on the notice board",
     "note": "4.2 region-ibicui-port-gate, port_settlement = compact: held to its terms at 7.2.",
     "when": "flag.port_settlement == 'compact'",
-    "text": "A copy of the labour compact hangs on the notice board of the port office in Katanaí: a wage scale, a night bus, a date for review. Dorival Sena signed for the Confederation. A delegate from the slopes signed under him, in larger letters."
+    "text": "Port workers in Katanaí can check the new wage rates and the night bus arrangements on the notice board inside the office. Dorival Sena and a delegate from the slopes signed the agreement, which includes a date for review."
   },
   {
     "id": "m43-table-wage",
@@ -1286,7 +1276,7 @@
     "title": "Back at work",
     "note": "The port table's strike face, port_settlement = strike_deal.",
     "when": "flag.port_settlement == 'strike_deal' && !(flag.port_settlement == 'compact') && !(flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral')",
-    "text": "The port of Katanaí is working every shift again. The agreement that ended the strike is pinned inside the gate. Marco Prestes has gone back to the kitchen in Vila Tamarin and says he was never anywhere else."
+    "text": "All shifts are running again at the port of Katanaí. Workers have pinned a copy of the agreement inside the gate. Marco Prestes was back at the Vila Tamarin kitchen this morning."
   },
   {
     "id": "m51-berth-lease",
@@ -1330,7 +1320,7 @@
     "title": "Counters closed on Fridays",
     "note": "4.3 institution-tax-notice, lean_state: the smaller state at a counter.",
     "when": "flag.lean_state == true",
-    "text": "Federal district offices in Mognagna and Ibira now close on Fridays. The clerk at one counter in the interior says the queue is the same length; it is only a day longer. The union has put up a notice with the President's name on it."
+    "text": "Federal district offices in Mognagna and Ibira have stopped opening on Fridays. Staff say people who used to come in on Friday now join the Monday queue. The union has posted a notice blaming the President."
   },
   {
     "id": "m51-utility-bill",
@@ -1385,7 +1375,7 @@
     "title": "A receipt, and a study",
     "note": "5.1 term-archives after files_study: what the receipt is worth. The reckoning comes at 6.1.",
     "when": "flag.files_study",
-    "text": "Rosa Delmar has a receipt from the registry with a file number, and the legal study that goes with it. She told the Families of the Disappeared that the study says what can be opened and who may refuse. She has underlined the second part."
+    "text": "Rosa Delmar took the registry receipt and the legal study to the families in Sugar Bay. They went through the passages explaining which records they could request and who could refuse them access."
   },
   {
     "id": "m52-delmar-receipt",
@@ -1396,7 +1386,7 @@
     "title": "A receipt",
     "note": "5.1 term-archives without a study: the receipt alone.",
     "when": "!(flag.files_study)",
-    "text": "Rosa Delmar has a receipt from the registry with a file number on it. She showed it to the Families of the Disappeared in Sugar Bay. Someone asked what it was a receipt for. She said: for asking."
+    "text": "Rosa Delmar showed the families in Sugar Bay the receipt for their request. They now have a file number they can use to follow it up at the registry."
   },
   {
     "id": "m52-school-shift",
@@ -1458,24 +1448,22 @@
     "chapter": 5,
     "turn": 3,
     "location": "upper-ibira",
-    "kind": "reaction",
-    "title": "From the Mayor of Porto Jari",
+    "kind": "note",
     "from": "Mayor Aurelio Jatobá",
     "note": "5.2 term-dry-river, ibira_river_service = funded: the same mayor who appears if dominance fires.",
     "when": "flag.ibira_river_service == 'funded'",
-    "text": "Madam President. The clinic boat came on Tuesday and again the Tuesday after. People here did not believe it until the second Tuesday. I am writing so that somebody in the capital knows it was noticed."
+    "text": "Madam President,\n\nThe clinic boat came two Tuesdays in a row. Quite a few people missed the second visit because they thought they’d have to wait another week. We’re getting the word round now. Thank you."
   },
   {
     "id": "m53-jatoba-police",
     "chapter": 5,
     "turn": 3,
     "location": "upper-ibira",
-    "kind": "reaction",
-    "title": "From the Mayor of Porto Jari",
+    "kind": "note",
     "from": "Mayor Aurelio Jatobá",
     "note": "5.2 term-dry-river, ibira_river_service = policing.",
     "when": "flag.ibira_river_service == 'policing' && !(flag.ibira_river_service == 'funded')",
-    "text": "Madam President. The six new officers have arrived and the post has a second boat. The men who used to stand at the landing in the evening stand somewhere else now. I do not know yet whether that is better."
+    "text": "Madam President,\n\nThe six officers are here and the post has its second boat. We haven’t seen the usual group of men at the landing in the evenings. I’m trying to find out where they’ve gone."
   },
   {
     "id": "m53-jatoba-waiting",
@@ -1483,11 +1471,10 @@
     "turn": 3,
     "location": "upper-ibira",
     "kind": "note",
-    "title": "From the Mayor of Porto Jari",
-    "from": "Mayor Aurelio Jatobá",
+    "from": "Aurelio Jatobá, Mayor of Porto Jari",
     "note": "No river service for Porto Jari (deferred, none, or the visit not made).",
     "when": "!(flag.ibira_river_service == 'funded') && !(flag.ibira_river_service == 'policing')",
-    "text": "Madam President. Porto Jari has a clinic boat twice a month and a police post of six. I have written this sentence to three governments. I will keep writing it."
+    "text": "Madam President,\n\nThe clinic boat comes twice a month. We have six officers at the police post. I’ve sent those same figures to two presidents before you.\n\nWould you tell me who in your cabinet I should speak to about getting more help here?"
   },
   {
     "id": "m53-lessa-voted",
@@ -1509,7 +1496,7 @@
     "title": "Senator Lessa's office",
     "note": "5.2 term-lessa-return, the file lapsed or was withdrawn.",
     "when": "flag.lessa_second_sitting_closed && !(flag.lessa_second_sitting_closed == 'voted')",
-    "text": "The second reading of the seat question closed without a vote. Senator Augusta Lessa told her staff to keep the tables on the wall. She said files close and questions do not."
+    "text": "The second reading ended without a vote on Senate seats. Augusta Lessa asked her staff to leave the state figures up on the wall in her office."
   },
   {
     "id": "m53-lessa-none",
@@ -1520,7 +1507,7 @@
     "title": "Senator Lessa's office",
     "note": "No second reading (the package passed at 4.1, or the sitting was not held).",
     "when": "!(flag.lessa_second_sitting_closed == 'voted') && !(flag.lessa_second_sitting_closed)",
-    "text": "The Senate's calendar has no second reading of the seat question this year. Senator Augusta Lessa's office says she is working on the next budget and has not changed her mind about anything."
+    "text": "The Senate has no date for a second reading on seats this year. Lessa’s staff say she’s working on the next budget and still intends to bring the proposal back."
   },
   {
     "id": "m53-tapira-backpay",
@@ -1564,7 +1551,7 @@
     "title": "Surveyors at the reservoir",
     "note": "5.3 great_project2 = 3 (water). The well-keeper appears at the second site (6.1).",
     "when": "flag.great_project2 == 3",
-    "text": "Surveyors from the Ministry of Planning are measuring the old reservoir in the interior of Mognagna. The well-keeper of the nearest town walks out every morning to watch them. He says three governments have measured it and none has filled it."
+    "text": "Surveyors are measuring the old reservoir in inland Mognagna. The man who looks after the town well has been walking out to see them every morning. He remembers two earlier surveys. The reservoir is still empty."
   },
   {
     "id": "m61-second-sanitation",
@@ -1630,7 +1617,7 @@
     "title": "The model room",
     "note": "No second project chosen (great_project2 = 0): Marne wants to build.",
     "when": "!(flag.great_project2 == 3) && !(flag.great_project2 == 6) && !(flag.great_project2 == 4) && !(flag.great_project2 == 1) && !(flag.great_project2 == 2) && !(flag.great_project2 == 5)",
-    "text": "The model room at the Ministry of Planning has been closed for cleaning. The six models of the Great Projects are under dust sheets. Minister Marne still has the key."
+    "text": "Planning has closed the model room for cleaning. Staff have covered all six project models and left the key with Minister Marne."
   },
   {
     "id": "m61-mondrath-cold",
@@ -1638,11 +1625,10 @@
     "turn": 1,
     "location": "mondrath",
     "kind": "note",
-    "title": "Note from Mondrath",
-    "from": "The Chancellery of the Archduchy of Mondrath",
+    "from": "Chancellery of Mondrath",
     "note": "5.3 mondrath_note = rebuke: colder, and 'as amended'. The Strait gate reads the relation.",
     "when": "flag.mondrath_note == 'rebuke'",
-    "text": "The Chancellery of His Highness the Archduke has received the communication of the Government of Kunasai and will reply in due course. Pilotage in the Archduchy's waters continues under the published schedule, as amended."
+    "text": "We have received your letter concerning the Strait. Pending a reply from His Highness, ships entering our waters must continue to pay the revised pilotage fees."
   },
   {
     "id": "m61-vassel-note",
@@ -1650,11 +1636,10 @@
     "turn": 1,
     "location": "vassel",
     "kind": "note",
-    "title": "Message from Vassel",
     "from": "Government of Vassel",
     "note": "The world without Lara: the small neighbour profits quietly from the quarrel over the Strait.",
     "when": "!(flag.mondrath_note == 'rebuke')",
-    "text": "The Government of Vassel has replied to the Archduchy's letter on the Strait and encloses a copy for the Government of Kunasai. Our pilotage fees are unchanged this year. Ships bound for Katanaí are welcome on our side of the channel."
+    "text": "I enclose a copy of our reply to the Archduchy. Our fees will stay the same this year. Ships bound for Katanaí are welcome to take on a pilot on our side of the channel."
   },
   {
     "id": "m61-pledge",
@@ -1676,7 +1661,7 @@
     "title": "The list of unpaid suppliers",
     "note": "5.3 party-capital-chairs, arrears_published.",
     "when": "flag.arrears_published && !(flag.no_new_taxes_pledge)",
-    "text": "The Treasury has published the list of suppliers it has not paid, as the Capital Party asked. Vando Trembolo's office counted the names from Tapira. A builder in St. Veldra found his own firm on page three and said at least now it is official."
+    "text": "At the Capital Party’s request, Treasury has published the names of suppliers still waiting for payment. Vando Trembolo’s staff are checking the entries for Tapira. A St. Veldra builder found his firm on page three."
   },
   {
     "id": "m62-files-queue",
@@ -1709,7 +1694,7 @@
     "title": "The sergeant's street",
     "note": "6.1 files_outcome = curated / sealed: the leak goes on without the government.",
     "when": "(flag.files_outcome == 'curated' || flag.files_outcome == 'sealed') && !(flag.files_outcome == 'opened') && !(flag.files_outcome == 'compact')",
-    "text": "Reporters wait outside the house of the retired sergeant whose ledger was printed. He does not come out. A neighbour says he was a quiet man for thirty years and has been quieter this month."
+    "text": "Reporters have been waiting outside the retired sergeant’s house since the ledger appeared in the papers. A neighbour who has known him for thirty years says he hasn’t seen him outside this month."
   },
   {
     "id": "m62-files-waiting",
@@ -1720,7 +1705,7 @@
     "title": "Page nine",
     "note": "6.1 files_outcome = waiting.",
     "when": "!(flag.files_outcome == 'opened') && !(flag.files_outcome == 'compact') && !(flag.files_outcome == 'curated' || flag.files_outcome == 'sealed')",
-    "text": "The Katanaí Voice printed page nine of the sergeant's ledger. Rosa Delmar bought four copies at the kiosk in Sugar Bay. The registry counter had no comment and the same hours as always."
+    "text": "The Katanaí Voice published page nine of the sergeant’s ledger. Rosa Delmar bought four copies at a kiosk in Sugar Bay. Staff at the registry declined to discuss the names on the page."
   },
   {
     "id": "m62-accounts-arrears",
@@ -1742,7 +1727,7 @@
     "title": "A lower rate",
     "note": "clean_ledger_rate: the reward for restraint (fiscal-bank-reply, 6.2).",
     "when": "flag.clean_ledger_rate && !(flag.arrears > 0)",
-    "text": "The Fund has lowered the rate on Kunasai's loan after four payments of principal with nothing overdue. Banks in St. Veldra noticed before the Treasury announced it. Minister Fontes allowed himself one sentence to the press."
+    "text": "The Fund has lowered the interest rate on Kunasai’s loan. Treasury has made four payments against the principal and is up to date on all its bills. Banks in St. Veldra circulated the new rate before the official announcement."
   },
   {
     "id": "m62-accounts-plain",
@@ -1753,7 +1738,7 @@
     "title": "St. Veldra reads the forecast",
     "note": "Neither arrears nor a clean-ledger rate.",
     "when": "!(flag.arrears > 0) && !(flag.clean_ledger_rate)",
-    "text": "Analysts in St. Veldra spent a morning on the Treasury's final forecast. Their notes to clients are short. The debt is where it was expected to be, and so is everything else."
+    "text": "After reviewing Treasury’s final forecast this morning, analysts in St. Veldra told clients that borrowing was in line with their estimates."
   },
   {
     "id": "m62-justice-acting",
@@ -1772,11 +1757,11 @@
     "turn": 3,
     "location": "capital",
     "kind": "report",
-    "title": "A card from Odel Harvan",
+    "title": "Outstanding appointments",
     "from": "Odel Harvan, Order and Progress Party",
     "note": "6.2 bench_debts = broken: after it the OPP no longer accepts 'a ministry, later'.",
     "when": "flag.bench_debts == 'broken'",
-    "text": "Madam President. My diary shows four appointments your government did not keep. I have moved them to the first week after the election, whoever is in your chair. — O. H."
+    "text": "Madam President,\n\nI still have four appointments in my diary that your office cancelled. I’ve pencilled them in again for the week after the election. Please let me know who’ll be keeping them."
   },
   {
     "id": "m63-debts-cousin",
@@ -1839,11 +1824,10 @@
     "turn": 3,
     "location": "vila-tamarin",
     "kind": "note",
-    "title": "From Ivone",
-    "from": "Ivone, Vila Tamarin",
+    "from": "Ivone",
     "note": "celia_died: the neighbour, before the farewell (6.3). Handle with care.",
     "when": "flag.celia_died",
-    "text": "Lara. I have your mother's keys and I am watering the plants. The street has asked me to say that nobody needs anything from you this week. Come when you can."
+    "text": "Lara,\n\nI’ve got your mother’s keys. I went round this morning to water the plants.\n\nEveryone on the street keeps asking me to tell you the same thing. We’re all fine here. Come by when you feel up to it."
   },
   {
     "id": "m61-river-ordinary",
@@ -1854,7 +1838,7 @@
     "title": "An ordinary season on the upper Ibira",
     "note": "Low end of both cartel meters (war and dominance): cases built quietly and a state that stayed present. Their high ends are the signal notes sig-war-* and sig-order-*.",
     "when": "(crisis.cartel_war.meter < 1.2 && crisis.cartel_dominance.meter < 0.8 && !flag.crisis_cartel_war && !flag.crisis_cartel_dominance)",
-    "text": "Two men arrested on the upper Ibira last year were convicted in the federal court at Porto Jari, on evidence given by boatmen in open court. Nobody burned anything afterwards. Mayor Jatobá says the town has not seen a trial end that way before."
+    "text": "Two men arrested on the upper Ibira last year have been convicted in Porto Jari. Boatmen gave evidence in open court. Mayor Jatobá said it was the first such trial he could remember without reprisals afterwards."
   },
   {
     "id": "m62-hub-strawberry",
@@ -1909,7 +1893,7 @@
     "title": "The ranchers' meeting",
     "note": "No cattle quota: Vando doing politics in the farm state.",
     "when": "!(flag.arenza_cattle_quota)",
-    "text": "Tapira's ranchers met to discuss the election year. Senator Vando Trembolo told them the Capital Party will ask every candidate the same three questions about land, water and the border. He did not say what the right answers were."
+    "text": "Vando Trembolo met Tapira’s ranchers to discuss the election. He said his party will ask every candidate about land rights, water supplies and the border."
   },
   {
     "id": "m71-conventions",
@@ -1931,7 +1915,7 @@
     "title": "Twelve votes",
     "note": "6.3 party-nf-terms, nf_pact: what the pact costs Daur at home.",
     "when": "(flag.nf_pact == 'curriculum' || flag.nf_pact == 'defense' || flag.nf_pact == 'tekoku')",
-    "text": "The National Front's twelve senators voted with the government on the first bill of the year. In Atiaiaba, Henrick Daur explained it to a party meeting for an hour. He was applauded at the end, though not at the beginning."
+    "text": "All twelve National Front senators backed the government on the first bill of the year. Henrick Daur spent an hour explaining the vote to party members in Atiaiaba. They applauded as he finished."
   },
   {
     "id": "m71-title",
@@ -1964,7 +1948,7 @@
     "title": "Governor Porper's calendar",
     "note": "High approval in Mognagna: Porper stands beside the government.",
     "when": "approval@mognagna >= 75",
-    "text": "Governor Porper has told his staff to keep October free. He says he will campaign in every town where the transfers arrived, and that he expects to be busy."
+    "text": "Governor Porper is keeping October clear for campaign visits. He wants to get to every town that received the transfers."
   },
   {
     "id": "m72-porper-distance",
@@ -1975,7 +1959,7 @@
     "title": "Governor Porper's calendar",
     "note": "Approval in Mognagna below its old level: Porper keeps his distance.",
     "when": "!(approval@mognagna >= 75)",
-    "text": "Governor Porper has not said whom he will campaign for in October. Asked about the President, he said Mognagna gave her its votes four years ago and has been counting what came back."
+    "text": "Governor Porper says he’s checking how much federal money reached Mognagna over the last four years before he decides whom to back in October."
   },
   {
     "id": "m72-arenza-leiva",
@@ -1983,11 +1967,10 @@
     "turn": 2,
     "location": "arenza",
     "kind": "note",
-    "title": "Note from Arenza",
-    "from": "Office of President Inés Leiva",
+    "from": "Office of Inés Leiva, President of Arenza",
     "note": "arenza_election_certified = leiva: cold and correct.",
     "when": "flag.arenza_election_certified == 'leiva'",
-    "text": "The President of Arenza acknowledges the congratulations of the President of Kunasai. Agreements concluded by the previous government are under review. Kunasai will be informed of the outcome."
+    "text": "President Leiva thanks you for your congratulations. Her cabinet is reviewing the agreements signed by the previous government. We’ll write again as soon as we know which ones will go ahead."
   },
   {
     "id": "m72-arenza-arguedas",
@@ -1995,11 +1978,10 @@
     "turn": 2,
     "location": "arenza",
     "kind": "note",
-    "title": "Letter from Arenza",
-    "from": "President Tomás Arguedas",
+    "from": "Tomás Arguedas",
     "note": "Arguedas re-elected with np_seed >= 1: the dinner of 3.2 answered.",
     "when": "flag.np_seed >= 1 && !(flag.arenza_election_certified == 'leiva')",
-    "text": "Dear President Vento, I was re-elected by fewer votes than I would have liked, and partly on what we began at a dinner table four years ago. I would like to finish it before either of us leaves office. — Tomás Arguedas"
+    "text": "Dear President Vento,\n\nThank you for your message. It was a much closer election than I’d have liked. I spent quite a bit of the campaign talking about what we started over dinner four years ago.\n\nShall we meet again and see how much we can finish while we’re both still here?"
   },
   {
     "id": "m73-belzens-nominated",
@@ -2040,11 +2022,11 @@
     "turn": 3,
     "location": "capital",
     "kind": "report",
-    "title": "From the Chief of Staff",
+    "title": "Attendance at the committee sitting",
     "from": "Livia Harvan",
     "note": "hearing_requested: Livia counts votes before the hearing (8.1).",
     "when": "flag.hearing_requested",
-    "text": "Madam President. The committee's request is on your desk with my count beside it. I have the benches that will sit through it and the ones that will not. Read the second list first."
+    "text": "Lara,\n\nI left the committee’s request on your desk with my count. I’ve marked the benches I think will walk out. Could we go over those together before the sitting?"
   },
   {
     "id": "m81-atiaiaba-hearing",
@@ -2066,7 +2048,7 @@
     "title": "Atiaiaba, a month before the vote",
     "note": "Approval in Tekoku at its floor: Solano's home state.",
     "when": "!(approval@tekoku >= 25)",
-    "text": "A shopkeeper on the cathedral square of Atiaiaba told the radio that the election here was decided four years ago and nobody from the capital has come to argue. Solano's posters are on every lamp post."
+    "text": "Solano’s posters are up all round the cathedral square in Atiaiaba. A shopkeeper told local radio he’d seen very little of the other campaigns there in four years."
   },
   {
     "id": "m81-sugarbay-warm",
@@ -2077,7 +2059,7 @@
     "title": "Sugar Bay, a month before the vote",
     "note": "High approval in Mognagna: the base held.",
     "when": "approval@mognagna >= 75",
-    "text": "In the market of Sugar Bay a woman selling manioc flour said the water came and the transfers came, and that she does not need a poster to remember who sent them."
+    "text": "A woman selling manioc flour in Sugar Bay said she’d vote for Vento again. She mentioned the water supply and the transfers her neighbourhood received."
   },
   {
     "id": "m81-sugarbay-cool",
@@ -2110,7 +2092,7 @@
     "title": "The last rally in Atiaiaba",
     "note": "Solano's closing rally: politics only. With bond.solano he calls off the harder speakers (the scene's business, not shown here).",
     "when": "true",
-    "text": "Edvar Solano closed his campaign in the cathedral square of Atiaiaba. He spoke about Tekoku's money and about the President's four years, and asked the square to count. Senator Daur stood beside him and counted the square."
+    "text": "Edvar Solano ended his campaign in the cathedral square in Atiaiaba. With Senator Daur beside him, he asked voters to look at how much of Tekoku’s revenue had come back to the state during Vento’s term."
   },
   {
     "id": "m82-belzens-rally",
@@ -2121,7 +2103,7 @@
     "title": "The last rally in St. Veldra",
     "note": "Lucas's closing rally as a candidate: politics only. On a Capital Party run the ticket variant prints instead.",
     "when": "!(flag.candidate == 'cp')",
-    "text": "Lucas Belzens closed his campaign in the financial district of St. Veldra, at noon, so that people could attend in their lunch hour. He spoke for twenty minutes about the debt and thanked them for coming back to work on time."
+    "text": "Lucas Belzens held his last rally at noon in St. Veldra’s financial district. Office workers came out on their lunch break to hear him speak about the debt. He finished in twenty minutes."
   },
   {
     "id": "m82-belzens-rally-ticket",
@@ -2132,7 +2114,7 @@
     "title": "The last rally in St. Veldra",
     "note": "Capital Party run (author's decision, 1 December 2026): Lucas is her running mate and closes the ticket's campaign. Politics only.",
     "when": "flag.candidate == 'cp'",
-    "text": "Lucas Belzens closed the Capital Party's campaign in the financial district of St. Veldra, at noon, so that people could attend in their lunch hour. He spoke for twenty minutes about the debt, asked for a vote for the President's name with his own beneath it, and thanked them for coming back to work on time."
+    "text": "Lucas Belzens closed the Capital Party campaign at a lunchtime rally in St. Veldra. He spent most of his twenty minutes on the debt, then asked the crowd to vote for the ticket with Vento’s name above his."
   },
   {
     "id": "m82-movement-rally",
@@ -2165,7 +2147,7 @@
     "title": "The kitchen on the hill",
     "note": "marco_bond held or strained: Marco speaks for the street she came from.",
     "when": "!(flag.marco_bond == 'broken')",
-    "text": "The community kitchen in Vila Tamarin is registering voters at a table by the door. Marco Prestes runs the table. Asked whom he will vote for, he said he has known one of the candidates a long time and that it does not make the choice easier."
+    "text": "Marco Prestes is registering voters at the door of the Vila Tamarin kitchen. He said he’s known one of the candidates for years and is still making up his mind."
   },
   {
     "id": "mx-legitimacy-corridor",
@@ -2175,35 +2157,33 @@
     "from": "Livia Harvan",
     "note": "The legitimacy meter past its half: Livia counts, a turn or more before Mertens's warning (term-senate-warning).",
     "when": "(crisis.legitimacy.meter >= 0.35 && !flag.legitimacy_warned && chapter >= 6)",
-    "text": "Madam President. Three senators of the coalition were heard in the corridor asking each other what happens if a president steps aside before a campaign. I do not count corridor talk. I am telling you because Caio will hear it next."
+    "text": "Lara,\n\nThree of our senators were asking what happens if you stand down before the campaign. They were talking in the corridor and I don’t know how seriously to take it. I thought you should know before it gets back to Caio."
   },
   {
     "id": "mx-tarev-posts",
     "location": "tarev",
     "kind": "note",
-    "title": "Note from Tarev",
-    "from": "Ministry of Foreign Affairs of Tarev",
+    "from": "Foreign Ministry of Tarev",
     "note": "The tarev_border meter at its half, before the crossings signal at 0.75.",
     "when": "(crisis.tarev_border.meter >= 2.4 && crisis.tarev_border.meter < 3.6 && !flag.crisis_tarev_border)",
-    "text": "The Government of Tarev informs the Government of Kunasai that two further police posts have been established on its bank of the river. The measure is defensive. Tarev remains open to proposals."
+    "text": "We’ve opened two more police posts on our bank of the river to protect the crossing points. We’d be glad to hear any proposals your government has for patrols along the border."
   },
   {
     "id": "sig-strait-pilots",
     "location": "strait",
     "kind": "note",
-    "title": "Pilots at the narrows",
-    "from": "Port of Katanaí, masters' notice",
+    "from": "Port of Katanaí",
     "note": "First warning of the Strait chain (strait_escalation at 0.3): the fees were the first paper, this is the second. Mondrath is slow and formal; nothing is said about why.",
-    "text": "Masters report that Mondrathi pilots now board Katanaí-bound ships an hour later than the timetable and ask to see the cargo manifest as well as the pilotage receipt. The Chancellery's harbour office calls it 'attention to detail'. No ship has been refused."
+    "text": "Allow an extra hour for boarding in Mondrathi waters. Pilots now ask for the cargo manifest as well as the pilotage receipt. So far, every ship bound for Katanaí has been cleared."
   },
   {
     "id": "sig-strait-frigates",
     "location": "strait",
     "kind": "report",
-    "title": "A note on the Strait",
+    "title": "Shipping through the Strait",
     "from": "Celeste Aroun",
     "note": "Second warning of the Strait chain (strait_escalation at 0.6), from the person who will carry the crisis scene. It names what is still open to do: answer the Chancellery.",
-    "text": "Madam President. Mondrath has moved two frigates from its northern station to the harbour nearest the narrows. Its Chancellery has not written to us since its last note, and it is not a ministry that stays silent by accident. If there is anything we still owe them an answer to, I would send it this month."
+    "text": "Madam President,\n\nMondrath has moved two frigates to the harbour nearest the narrows. We haven’t heard from the Chancellery since its last note. I’d like to clear any correspondence we still owe them this month."
   },
   {
     "id": "sig-strait-freighter",
@@ -2218,8 +2198,7 @@
     "id": "sig-debt-rating",
     "location": "capital",
     "kind": "note",
-    "title": "Kunasai placed under review",
-    "from": "The Ledger",
-    "text": "Two rating agencies have placed Kunasai's debt under review. Their notes give the same reason: interest now takes a larger share of what the Treasury collects than it did when this government took office, and bills to suppliers are counted with it. A bank in Moreya has stopped renewing short credit to Kunasaian importers. The Treasury says every payment due abroad has been made on its date."
+    "from": "The St. Veldra Ledger",
+    "text": "Two agencies are reviewing Kunasai’s credit rating. Interest and unpaid bills to suppliers now take up more of the Treasury’s revenue than when Vento took office. A bank in Moreya has stopped renewing short-term loans to importers here. The Treasury says it’s made every foreign payment on time."
   }
 ]

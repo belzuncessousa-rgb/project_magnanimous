@@ -66,7 +66,7 @@ In the office Dara unrolls a map against the glass of the window. You hold one c
 > **Owin Dara:** "There are journalists outside. They will want a sentence from you."
 
 1. **"Nobody in Mognagna will go hungry while I'm in office."** `[approval +3 @ mognagna]` `[dara loyalty +2]` `[fontes loyalty -1]` `[flag: promised_no_hunger = true]`
-   ↳ The sentence is on the radio across the region by noon. That evening Fontes calls Amanda to ask whether it was a policy or a sentence.
+   ↳ By noon, the local stations are playing your answer on the hour. That evening Amanda passes on a question from Fontes. How much should he put aside for food aid?
 2. **"We're preparing for the dry season, and we'll be honest about what it costs."** `[approval +1 @ mognagna]` `[fontes loyalty +1]`
    ↳ The statement is reported accurately, after a longer interview with Governor Porper.
 3. **"I came to listen today. Decisions will come with the budget."** `[dara loyalty -1]`

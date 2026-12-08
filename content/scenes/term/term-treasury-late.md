@@ -55,7 +55,7 @@ Fontes sets the Treasury balance beside the debt register. He keeps a finger in 
 1. **"Offer a partial settlement."** `[cost: 10 FC]` `[flag: creditor_answer = settled]` `[federation relation +1]` `→ kept`
    ↳ > **Celeste Aroun:** "I'll send the offer and ask the bank to review the freeze. Arenza can have a copy of what we send."
 2. **"We hold the line. The account can stay frozen."** `[flag: creditor_answer = held]` `[nf opinion +1]` `[+1 IDEN]` `→ kept`
-   ↳ > **Alexander Fontes:** "The Clarion will print that sentence. So will every lender."
+   ↳ > **Alexander Fontes:** "I’d better ring the banks before they read about it in the Clarion."
 
 ## zharan
 
@@ -87,7 +87,7 @@ Fontes sets the Treasury balance beside the debt register. He keeps a finger in 
 
 > **Alexander Fontes:** "The Fund's head of mission is in the anteroom. He has the sale list we agreed to and wants one name for this year's sale. He's left the choice to us."
 
-> `[if: flag.port_authority_sold && flag.utility_sold && flag.bank_sold]` **Alexander Fontes:** "I will tell him the list is already sold. He will ask what else we own."
+> `[if: flag.port_authority_sold && flag.utility_sold && flag.bank_sold]` **Alexander Fontes:** "I’ll have to tell him we’ve sold everything on his list. I imagine he’ll ask what else we own."
 
 ⚙️ The hidden door (engineered crisis 1, docs/story/arcs/_ENGINEERED-CRISES.md). One more line and one more answer exist only for a president who did all of this: accepted the Fund's sale list at 5.1 (the only way into this beat), sold the port authority and the development bank, still has suppliers unpaid (`arrears`), signed the Vanguard's sheet in Marco's kitchen or on Keln's call (`cv_price == 'signed'`) and left temporary orders in the constitution (`constitution.emergency`). The line is Fontes stating the failure. The answer does not say what it opens: it refuses the Fund exactly as the first answer does and writes `orders_room = open`, and `term-emergency-orders` then plays in this same sitting (`follows`).
 
@@ -137,7 +137,7 @@ Fontes sets the Treasury balance beside the debt register. He keeps a finger in 
 3. **"A housing and clinics push before winter."** `[cost: 60 FC]` `[flag: treasury_kept = push]` `[health +4 @ ibicui, mognagna, ibira]` `[household +4 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
    ↳ > **Owin Dara:** "The teams can be on the road in three weeks. I will send you the first district's name when they arrive."
 4. **"The whole list, every district that asked."** `[show if: resource.FC >= 250]` `[cost: 120 FC]` `[flag: treasury_kept = push]` `[health +8 @ ibicui, mognagna, ibira]` `[household +8 @ ibicui, mognagna, ibira]` `[+1 WELF]` `→ close`
-   ↳ > **Owin Dara:** "Every district on the list, then. 120.0. I did not expect to say that number in this room."
+   ↳ > **Owin Dara:** "All of them? That’s 120.0 billion. I’ll ring the district offices tonight so they can start taking on staff."
 
 ## close
 

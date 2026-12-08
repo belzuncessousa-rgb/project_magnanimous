@@ -116,7 +116,7 @@ function playScene(game: Game, id: string, route: Route, picks: Record<string, R
     const item = runner.next();
     if (item.type === 'prose' && route.hear) {
       const line = `${item.prose.speaker ? item.prose.speaker + ': ' : ''}${item.prose.text}`;
-      if (route.hear.test(line)) heard.push(line.slice(0, 120));
+      if (route.hear.test(line)) heard.push(line);
     }
     if (item.type === 'end') {
       warnings.push(...runner.warnings.map(w => `${id}: ${w}`));

@@ -16,7 +16,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Tobias Marne:** "Either one takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+> **Tobias Marne:** "I’ve got room for the planners on my payroll. It’ll cost 5.0 billion to set up each team."
 
 → instructions
 
@@ -27,7 +27,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 ⚙️ Pace lever (Claude, skeleton; budget dossier 7b-8). This programme replaces the inert "Staff the Great Project office": an awarded Great Project opens one turn sooner while it runs. It no longer comes with an expanded Planning total. Must convey: faster works, and that the award itself is still a separate decision. Tone: Marne, practical.
 
 1. **"Put the Great Project works on a faster schedule"** `[show if: !flag.initiative.great_project_works && !flag.mandate.great_project_works]` `[flag: mandate.great_project_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
-   ↳ > **Tobias Marne:** "I'll give the works office staff to bring the schedule forward. The authority to sign an award stays on its own page."
+   ↳ > **Tobias Marne:** "I'll give the works office staff to bring the schedule forward. You’ll still have to approve the contract separately."
 2. **"Back the municipal works programme"** `[show if: !flag.initiative.municipal_works && !flag.mandate.municipal_works]` `[flag: mandate.municipal_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
    ↳ > **Tobias Marne:** "I’ll begin with the municipalities that have supplied a costed request."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.great_project_works || flag.mandate.municipal_works)]` `→ END`
@@ -45,6 +45,6 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
 
-> **Tobias Marne:** "The total leaves room to staff the other office too. Shall I price that start for the schedule?"
+> **Tobias Marne:** "I could put a second team to work too. Shall I include them?"
 
 → instructions

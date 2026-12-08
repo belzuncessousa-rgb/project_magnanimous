@@ -362,7 +362,7 @@ describe('R9 nomination tension', () => {
 
   it('a president who enacted the whole market platform is refused by her own party and the Capital Party invitation is open', () => {
     const { game, steps } = runRoute({
-      until: 8.1, hear: /before you ask the movement|statement names the tax law/i,
+      until: 8.1, hear: /come home without the nomination|statement names the tax law/i,
       deals: { tax_reform: { opp: 'high' }, term_pec: { pm: 'appeal', cp: 'appeal' } },
       picks: { ...platform, 'term-budget-bargain': [/leave the requests with the benches/i], 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler/i],
         'term-nomination': [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i] },
@@ -374,7 +374,7 @@ describe('R9 nomination tension', () => {
     expect(game.state.actors.pm!.loyalty).toBeLessThan(0);
     const scene = steps.find(step => step.scene === 'term-nomination')!;
     // the risk is spoken one turn before she asks, at the record review (7.1), and the refusal names the programme
-    expect(steps.find(step => step.scene === 'term-record-review')!.heard.join(' | ')).toMatch(/before you ask the movement/i);
+    expect(steps.find(step => step.scene === 'term-record-review')!.heard.join(' | ')).toMatch(/come home without the nomination/i);
     expect(scene.heard.join(' | ')).toMatch(/statement names the tax law/i);
     expect(f.cp_nomination_platform).toBe(true);
     expect(f.candidate).toBe('cp');
@@ -393,13 +393,13 @@ describe('R9 nomination tension', () => {
 
   it('one market measure alone leaves the nomination hers; a government with none is not warned', () => {
     const taxOnly = runRoute({
-      until: 8.1, hear: /before you ask the movement/i, deals: { tax_reform: { opp: 'high' } },
+      until: 8.1, hear: /come home without the nomination/i, deals: { tax_reform: { opp: 'high' } },
       picks: { 'p3-tax-reform': [/here's what we'll propose/i, /lower and simpler/i], 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] },
     });
     expect(taxOnly.game.state.flags['pm_market.tax']).toBe(true);
     expect(taxOnly.game.state.actors.pm!.loyalty).toBeGreaterThanOrEqual(0);
     expect(taxOnly.game.state.flags.candidate).toBe('pm');
-    const none = runRoute({ until: 8.1, hear: /before you ask the movement/i, picks: { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } });
+    const none = runRoute({ until: 8.1, hear: /come home without the nomination/i, picks: { 'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } });
     expect(none.steps.flatMap(step => step.heard)).toHaveLength(0);
     expect(none.game.state.flags.candidate).toBe('pm');
   });
@@ -478,7 +478,7 @@ describe('Review round 2: a lost state has a reason the scenes can say (T29)', (
     expect(pm.lara.standing.ticket).toBe(0);
     for (const scene of ['term-election', 'term-runoff']) {
       const text = JSON.stringify(content.scenes.find(row => row.id === scene));
-      for (const line of [/did not see itself in it/, /was never ours/, /Where living conditions fell/, /did not follow you to the Capital Party/, /did not follow you to the Vanguard/])
+      for (const line of [/couldn't find much that would help them/, /never quite made up the difference/, /worse off than they were four years ago/, /Movement's voters would follow you to the Capital Party/, /lost some of the centre when you went over to the Vanguard/])
         expect(text, scene).toMatch(line);
     }
   });

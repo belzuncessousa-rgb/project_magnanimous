@@ -7,6 +7,8 @@ when: "!(flag.address_econ == 1)"
 priority: 1
 ---
 
-# Vento Sworn In; the Easy Part Is Over
+# Lara Vento takes office
 
-Lara Vento took the oath of office yesterday before a crowd the capital police estimated at "very large" and her party at "historic". The address was competent and, in places, moving. Like most first speeches, it was short on specifics. The new government inherits a coalition it does not control and a treasury it has not yet been shown. The Ledger wishes it well.
+Lara Vento took the oath of office in Plateau Square today. People had been gathering since early morning and the police closed several streets around the palace.
+
+Vento will need support from other parties to get her first budget through the Senate. How much she can offer them will depend in part on what the Treasury finds in the accounts left by her predecessor.

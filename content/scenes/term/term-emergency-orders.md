@@ -22,21 +22,21 @@ chapter: 7
 
 Fontes has not left. The Fund's head of mission is still in the anteroom with his list. The Justice minister brings in the statute book and opens it where a clerk has left a strip of paper.
 
-> `[if: flag.strike_outcome == 2]` **Renata Salgado:** "You asked for the statute on temporary orders. It is the one we used at the port. An order of the President can place an undertaking under public administration when a public service is at risk. It holds for ninety days. After that the Senate has to take it up."
+> `[if: flag.strike_outcome == 2]` **Renata Salgado:** "Here's the law we used at the port. If a public service is in danger, you can put the company that runs it under public administration for ninety days. After that you have to go to the Senate."
 
-> `[if: flag.strike_outcome != 2]` **Renata Salgado:** "You asked for the statute on temporary orders. No order of yours has rested on it until now. An order of the President can place an undertaking under public administration when a public service is at risk. It holds for ninety days. After that the Senate has to take it up."
+> `[if: flag.strike_outcome != 2]` **Renata Salgado:** "Here's the law you asked for. You haven't used it before. If a public service is in danger, you can put the company that runs it under public administration for ninety days. After that you have to go to the Senate."
 
 > **Alexander Fontes:** "We sold the port authority and the development bank, and we still have unpaid suppliers. If you put a company under public administration, I need to know which balance we're taking onto our books."
 
 Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks at Fontes, then at the volume on the desk, and sits where she can see the door.
 
-> **Ziara Keln:** "Madam President. I was told the president who sold the port wished to see me tonight. I came to hear the reason from you."
+> **Ziara Keln:** "When they rang, I asked them twice if it was the president who sold the port who wanted to see me. Well, Madam President, here I am."
 
 > **Ziara Keln:** "If you put an undertaking under public administration, the people who work there will want to know who to report to in the morning. I can tell them as soon as I see which orders you've signed."
 
 > **Aldric Voss:** "The General Staff will ask what you've signed and how long it runs. I'll take them the order and the statute together."
 
-`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda Troes has opened the notebook and has not written anything yet.
+`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda sits with her notebook open, her pen resting in the fold.
 
 → orders
 
@@ -48,7 +48,7 @@ Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks 
 
 1. **"The Katanaí port authority. Public administration, from tonight."** `[show if: flag.control.port_authority == 'private' && !flag.orders.port]` `[flag: control.port_authority = state]` `[flag: orders.port = true]` `[flag: orders_count += 1]` `[gain: 12 FC]` `[+2 ECON]` `[unions opinion +2]` `[business opinion -2]` `[approval +3 @ ibicui]` `[marco loyalty +1]` `→ orders`
    ↳ > **Renata Salgado:** "The berth operators keep their working contracts. The public authority takes back the rota, the charges and the gate."
-   ↳ > `[if: flag.port_concession_extension]` **Renata Salgado:** "The operators hold five more years of their concession. You gave it to them for the wage floor. The order sets that paper aside. They will say the government broke its own bargain, and on the paper they will be right."
+   ↳ > `[if: flag.port_concession_extension]` **Renata Salgado:** "You gave the operators another five years on their concession in exchange for the wage floor. This order sets that agreement aside. They'll say we've broken our word, and I'm afraid the contract bears them out."
    ↳ > **Alexander Fontes:** "The port's operating account holds 12.0. I'll enter it separately from the 40.0 we received on the original sale."
 2. **"The development bank. The same order."** `[show if: flag.control.development_bank == 'private' && !flag.orders.bank]` `[flag: control.development_bank = state]` `[flag: orders.bank = true]` `[flag: orders_count += 1]` `[gain: 20 FC]` `[+2 ECON]` `[business opinion -2]` `[approval +2 @ mognagna, ibira]` `→ orders`
    ↳ > **Alexander Fontes:** "The bank's operating account is 20.0. The public administrator takes over the loan book. Its borrowers can keep paying at the same counters."
@@ -87,7 +87,7 @@ Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks 
 
 > **Renata Salgado:** "Then I will take the volume back to the library. Nothing was drafted."
 
-> **Ziara Keln:** "I crossed the city to watch a president close a book. I will remember the evening. Good night, Madam President."
+> **Ziara Keln:** "Is that all? I could have saved myself a trip across town if you'd told me that on the telephone. Good night, Madam President."
 
 1. **Send the Fund's head of mission home**
 

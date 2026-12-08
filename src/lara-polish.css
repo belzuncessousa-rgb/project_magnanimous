@@ -79,3 +79,38 @@
     justify-self: center;
   }
 }
+
+/* The portrait folio replaces the title card until the player begins or goes back. */
+.title-screen[inert] .title-card { visibility: hidden; }
+.modal.menu-folio .modal-card.paper:has(.president-setup) {
+  max-height: 94dvh;
+  overflow-y: auto;
+  transform: none;
+}
+.president-setup .look { padding-top: 0; }
+.setup-hint, .setup-replace {
+  font-size: .9rem;
+  line-height: 1.35;
+  margin: 1rem 0 0;
+  text-align: center;
+  color: #4e594d;
+}
+.setup-replace { color: #773c23; font-weight: 600; margin-top: .4rem; }
+.setup-actions {
+  display: flex;
+  gap: .8rem;
+  margin-top: 1rem;
+  border-top: 1px solid #b99a6080;
+  padding-top: 1rem;
+}
+.setup-actions .btn { min-height: 44px; }
+.setup-actions .begin-term { flex: 1; }
+@media (max-width: 480px) {
+  .president-setup .look { gap: .45rem; }
+  .president-setup .look-portrait { width: min(175px, 46vw, 24dvh); }
+  .president-setup .look-controls { gap: 4px; }
+  .president-setup .look-row { padding-bottom: 0; }
+  .setup-hint, .setup-replace { font-size: .8rem; margin-top: .5rem; }
+  .setup-actions { margin-top: .65rem; padding-top: .65rem; gap: .5rem; }
+  .setup-actions .btn { padding-inline: .6rem; }
+}

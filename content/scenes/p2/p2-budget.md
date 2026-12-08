@@ -18,7 +18,7 @@ scheduled: true
 
 ## opening
 
-The Blue Room again. Livia has put a single sheet in front of each minister: the total requests of all ministries, and below it, a smaller number.
+In the Blue Room, Livia has put a single sheet in front of each minister. The top line shows what the ministries have asked for. Below it, in smaller type, is what the Treasury can give them.
 
 > **Livia Harvan:** "Madam President, this meeting sets the budget for the rest of the year. Each ministry has a set of programmes. For each one you choose a level: cut, low, regular, and for some, high. Each level costs money every month. Alexander will explain what we have."
 
@@ -31,9 +31,9 @@ The Blue Room again. Livia has put a single sheet in front of each minister: the
 ## questions
 
 1. **"What happens if I cut a ministry completely?"** `[once]` `→ questions`
-   ↳ > **Livia Harvan:** "Its programmes stop, and its minister will be unhappy every month it stays cut. Some cuts have other consequences. Cutting Planning stops the great project. Cutting Health stops the transfers."
+   ↳ > **Livia Harvan:** "Its programmes stop, and you can expect to hear from the minister every month until you put the money back. Some cuts have other consequences. Cutting Planning stops the great project. Cutting Health stops the transfers."
 2. **"Which requests are fixed?"** `[once]` `→ questions`
-   ↳ > **Alexander Fontes:** "None, legally. Politically, the transfers in Mognagna and the great project you announced in January are the hardest to touch."
+   ↳ > **Alexander Fontes:** "Legally, we can change any of them. I'd be very careful with the transfers in Mognagna. And if we take money out of Planning, Tobias can't start work on a major project."
 3. **"Can we change this later?"** `[once]` `→ questions`
    ↳ > **Livia Harvan:** "There will be a review at mid-term, with the next debt meeting. Until then, this is the budget."
 4. **"Let's go through it."** `→ screen`
@@ -58,7 +58,7 @@ The Blue Room again. Livia has put a single sheet in front of each minister: the
 
 1. **Hear the ministers' reactions**
    ↳ `[if: flag.transfers_cut]` > **Owin Dara:** "You've cut the transfers. I'll have to explain that in Sugar Bay. I'll tell them it was your decision."
-   ↳ `[if: flag.transfers_cut && flag.promised_no_hunger]` *You told the radio in Sugar Bay that nobody would go hungry. Dara has not forgotten. Neither has the radio.*
+   ↳ `[if: flag.transfers_cut && flag.promised_no_hunger]` *You told the radio in Sugar Bay that nobody would go hungry. The station played the recording again this morning.*
    ↳ `[if: flag.initiative.transfers]` > **Owin Dara:** "The transfers continue. Thank you, Madam President."
    ↳ `[if: flag.project_paused]` > **Livia Harvan:** "With Planning cut, the great project stops. Tobias will want to see you."
    ↳ `[if: flag.initiative.anticorruption]` > **Livia Harvan:** "The anti-corruption department will be noticed in Congress. Pelan Avros has already asked me what it's for."
@@ -66,7 +66,7 @@ The Blue Room again. Livia has put a single sheet in front of each minister: the
    ↳ `[if: flag.intelligence_cut]` > **Livia Harvan:** "Darian asked me to tell you he has 'noted the decision'."
    ↳ > **Alexander Fontes:** "Now the debt."
    ↳ `[if: flag.transfers_cut && compass.WELF >= 4]` > **Owin Dara:** "I'll say it once, here. You speak about the poor more than anyone at this table, and you cut the transfers. Sugar Bay will notice the difference before Congress does."
-   ↳ `[if: compass.WELF >= 5 && !flag.transfers_cut]` > **Alexander Fontes:** "For the record: almost every choice this government has made so far has gone toward spending on people. I don't object. I only want it written down, because the Fund will write it down too."
+   ↳ `[if: compass.WELF >= 5 && !flag.transfers_cut]` > **Alexander Fontes:** "Could we put the total for social spending in the minutes? We've gone quite a way beyond the figures I gave the Fund. I'd like to be able to explain how we got there."
 
 ## debt | The Debt
 

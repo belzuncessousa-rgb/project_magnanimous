@@ -12,7 +12,7 @@ when: "flag.term_ending == 'fatal'"
 
 > **Spokesperson:** "President Lara Vento died this afternoon. We have informed her family. The office of the constitutional successor will issue a separate statement about the transfer of authority."
 
-Later, the broadcaster reads the name of the constitutional successor and the time of the swearing-in from a separate sheet. The public-service bulletin follows. It gives the telephone numbers for the offices confirmed to be open in the morning.
+Later that evening, the announcer gives the successor’s name and the time of the swearing-in. He asks listeners to have a pencil handy and reads out the numbers of the offices that will open in the morning.
 
 ⚙️ The already-public subset of the epilogue (draft 2 B): only what the country could see on the day. Works that are open, a treaty in force, Tekoku's status, what became of the files. Each line appears only when its fact exists; a term that ended with none of them has none. `record.*` is computed whenever the term ends (src/game/record.ts), so nothing here reads an empty value.
 
@@ -28,13 +28,13 @@ Later, the broadcaster reads the name of the constitutional successor and the ti
 
 `[if: flag.archive_military_registers_open && flag.files_outcome != 'opened']` The archive lists the military registers already available to the public and gives the hours of the reading room.
 
-`[if: flag.files_outcome == 'compact']` At Sugar Bay somebody leaves flowers on the row the compact named.
+`[if: flag.files_outcome == 'compact']` At Sugar Bay, someone has laid flowers along the row of graves listed in the compact.
 
 `[if: flag.record.cartels == 'both' || flag.record.cartels == 'one']` Justice gives the court clerk's number for people with notices in the river cases.
 
 `[if: flag.celia_died]` Her sister holds the programme while her father takes the flag with both hands.
 
-`[if: flag.amanda_status == 'witness' || flag.amanda_status == 'shield']` Amanda Troes gives the archivist the reference for the office diary. The public notice goes in the archive's copy of the record.
+`[if: flag.amanda_status == 'witness' || flag.amanda_status == 'shield']` Amanda Troes helps the archivist find the office diary. He slips a copy of the public notice between its pages.
 
 `[if: flag.late_family_visit == true]` The family arranges a service. The usher puts a second stack of programmes beside the door when more people arrive.
 

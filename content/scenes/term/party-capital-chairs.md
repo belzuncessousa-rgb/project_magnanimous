@@ -62,9 +62,9 @@ The door opens again. Lucas Belzens comes in alone and sits in the fourth chair.
 
 Trembolo tells the aide the other two senators will wait outside. When Lucas Belzens arrives, he takes the chair beside Trembolo and waits while he finishes with the farm figures.
 
-> `[if: flag.tapira_bailout == 'plain']` **Vando Trembolo:** "Tapira's growers had their season carried by the Treasury. I said in the Senate who decided it. I am saying it here as well."
+> `[if: flag.tapira_bailout == 'plain']` **Vando Trembolo:** "Treasury got our growers through the season. I thanked you on the floor of the Senate. I wanted to thank you in person, too."
 
-> `[if: flag.tapira_bailout == 'crews_first']` **Vando Trembolo:** "The growers got their season, and the cutters were paid before them. My members did not enjoy the order. They took the money."
+> `[if: flag.tapira_bailout == 'crews_first']` **Vando Trembolo:** "My growers were furious when they heard the cutters had been paid first. I don't recall anyone sending their cheque back, though."
 
 > `[if: flag.tapira_bailout == 'refused']` **Vando Trembolo:** "Tapira's growers were sent to their banks in a drought. Eleven small farms have changed hands since. I have the names if you want them."
 
@@ -82,7 +82,7 @@ Trembolo tells the aide the other two senators will wait outside. When Lucas Bel
 
 > `[if: flag.tax_reformed == 1]` **Lucas Belzens:** "You raised the business rates. Two firms from my district put their orders on hold after the vote. They'll ask me what comes next when I speak to them."
 
-> `[if: flag.tax_reformed != 1 && flag.tax_reformed != 2]` **Lucas Belzens:** "Half a term, and the tax code is the one you inherited. My party will ask what the time was used for."
+> `[if: flag.tax_reformed != 1 && flag.tax_reformed != 2]` **Lucas Belzens:** "It's been two years, Lara. What do I tell people when they ask why they're still paying exactly the same taxes?"
 
 > `[if: flag.debt_second == 'repudiate' || flag.debt_second == 'suspend']` **Lucas Belzens:** "Since the Treasury's debt announcement, firms in Katanaí have told me their lenders abroad want higher rates. I'll ask the Treasury which of those costs it counted before it made the announcement."
 

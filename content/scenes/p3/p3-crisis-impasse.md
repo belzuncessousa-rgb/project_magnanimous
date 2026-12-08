@@ -15,6 +15,18 @@ From the Senate gallery, you watch the clerk cross out the last items on the ord
 
 Mertens and the chief of staff meet you outside the gallery. Mertens has a copy of the list of motions, with the sponsors' names underlined.
 
+> "How much of tomorrow's sitting is left for the budget?"
+
+Mertens looks towards the clerk, who is still sorting papers at the front of the chamber.
+
+> **Caio Mertens:** "If they take as long over the minutes as they did today, we might just get to it by supper."
+
+> **Livia Harvan:** "They've asked for a separate vote on each correction."
+
+Mertens folds the list in half.
+
+> **Caio Mertens:** "In that case I'd cancel supper."
+
 1. **Hear the situation** `[show if: !(flag.constitution.representation == 'population' || flag.constitution.representation == 'output')]` `→ blocked`
 2. **Hear the situation** `[show if: flag.constitution.representation == 'output']` `→ backlash`
 3. **Hear the situation** `[show if: flag.constitution.representation == 'population']` `→ backlash-population`

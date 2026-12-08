@@ -47,7 +47,7 @@ it('the visit secures a survey, the district needs actual graduates, and relief 
     r.base.education = 45;
     const { text, options } = read(g, 'term-late-services', level < 40 ? /relief teachers/ : /local applicants/);
     expect(options.includes('local applicants')).toBe(level >= 40);
-    expect(text).toContain(level < 40 ? 'One local pass' : 'two local passes');
+    expect(text).toContain(level < 40 ? 'Only one of the sisters passed' : 'Two women from here passed');
     expect(r.education).toBeCloseTo(level + 1);
     expect(g.state.resources.FC).toBe(level < 40 ? 18 : 20);
     const result = read(at(8, 2, g.state.flags), 'term-campaign-mognagna');
@@ -263,10 +263,10 @@ it('a real government without an expansion can request the same survey and recov
   const result = runRoute({ ...base, seed: 1, first: ['institution-school-term', 'term-late-services'],
     picks: { ...base.picks, 'term-mandate-education': [/Keep the current instructions/i, /fund research and higher education/i],
       'institution-school-term': [/price the vacancies/i], 'term-late-services': [/relief teachers/i] },
-    hear: /One local pass|two local passes/ });
+    hear: /Only one of the sisters passed|Two women from here passed/ });
   expect(result.warnings).toEqual([]);
   expect(result.steps.find(s => s.scene === 'institution-school-term')!.choices.join()).toMatch(/price the vacancies/i);
-  expect(result.steps.find(s => s.scene === 'term-late-services')!.heard.join()).toMatch(/One local pass/);
+  expect(result.steps.find(s => s.scene === 'term-late-services')!.heard.join()).toMatch(/Only one of the sisters passed/);
   expect(result.game.state.flags.hill_schools).toBe('relief');
   expect(result.played).toContain('term-epilogue');
 });

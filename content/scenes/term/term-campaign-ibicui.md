@@ -14,7 +14,7 @@ turn: 2
 
 ## opening
 
-Someone has set folding chairs along the school corridor at Vila Tamarin. At the door, a woman lends her pen to each person signing the attendance sheet. Someone has added a column headed *Street*.
+Folding chairs line the school corridor at Vila Tamarin. A woman at the door lends her pen to each person signing the attendance sheet. There's an extra column in her handwriting headed *Street*.
 
 > `[if: !flag.sanitation_first_service && flag.celia_savings == 3]` **Resident:** "I've nearly paid off my share of the pipe your mother bought. I still pay for the tank. Which office do I take the two receipts to?"
 
@@ -48,7 +48,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 
 ⚙️ Engineered crisis 1 (state-economy specialist, 3 December): the port back in public hands, or given back, as the gate saw it. One line, only when the port authority was under an order (`orders.port`).
 
-> `[if: flag.orders.port && flag.control.port_authority == 'state']` **Port worker:** "The gate is the authority's again since your order. Marco read the rota aloud at gate four the first morning. It was the same rota. The men wanted to hear whose name was under it."
+> `[if: flag.orders.port && flag.control.port_authority == 'state']` **Port worker:** "The first morning the Port Authority took over again, Marco read the rota out at gate four. Same shifts we'd always had. We made him read all the way down to the signature."
 
 > `[if: flag.orders.port && flag.orders_status == 'struck']` **Port worker:** "The operator's sign went back up at gate four after the vote. Marco stood and watched them hang it. We had the authority's rota for ninety days."
 
@@ -58,7 +58,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 
 > `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held')]` **Dorival Sena:** "The Confederation's posters carry the Movement's candidate this year. Forty years with one party, Madam President. You are the one who changed lists."
 
-> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held']` **Dorival Sena:** "The Confederation prints no name this year. You signed at the port, and you are on Belzens's list. My members can read both."
+> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held']` **Dorival Sena:** "We're leaving the name off the Confederation's posters this year. After what you signed at the port, Madam President, how am I supposed to ask our members to vote for Belzens's list?"
 
 > `[if: flag.candidate == 'cp' && flag.marco_bond != 'broken' && flag.cv_price != 'warned']` **Marco Prestes:** "I'll pour your coffee whatever list you're on, Lara. I won't hand out the Capital Party's paper on this hill. Don't ask me."
 
@@ -68,7 +68,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 
 > `[if: flag.celia_died]` **Resident:** "We were sorry about your mother. She came to the kitchen on Fridays. Nobody has sat in her place."
 
-> `[if: flag.treasury_kept == 'push']` **Resident:** "The winter team mended the clinic roof. They said the money came late in the term. It came."
+> `[if: flag.treasury_kept == 'push']` **Resident:** "They finally found some money for the clinic roof towards the end of your term. The winter team came out and fixed it."
 
 ⚙️ The stop reads the state's record (election rule R8; `record.col.ibicui` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
@@ -77,7 +77,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.ibicui`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.ibicui`, for the epilogue). The player learns which from the room's reply. No figures.
 
 1. **"Talk about the work people can already use."** `[show if: flag.project.6 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ ibicui]`
-   ↳ > **Lara:** "The utility has put the connections on this notice into use. Check the address before you cancel the tank. Leave your name with the chair if your street is still waiting for an order."
+   ↳ > **Lara:** "Is your address on this notice? If it is, the utility says you're connected and you can cancel the tank. If you're still waiting for your street to get an order, leave your name with the chair."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: campaign.honest.ibicui = true]` `[if: flag.record.col.ibicui == 'fell']` `[approval +3 @ ibicui]`
    ↳ `[if: !flag.sanitation_first_service]` > **Lara:** "We haven't signed an order for the first street here. Planning owes you that decision. Keep the tank booking."
    ↳ `[if: flag.sanitation_first_service && flag.project.6 != 'operating']` > **Lara:** "We've signed for the first streets. The utility still has to test those connections. Until you get its card with your address on it, keep the tank booking."
@@ -86,7 +86,7 @@ Someone has set folding chairs along the school corridor at Vila Tamarin. At the
    ↳ > **Resident:** "Can we start with the woman who wrote her street on the sheet twice? She has one address for her mother and another for where she lives."
 
 4. **"Tell them who can renew the later bus."** `[show if: flag.marco_route_result == 'later_bus']` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]`
-   ↳ > **Lara:** "The district can renew the agreement. I'll give the kitchen the contact who has the signed timetable and the date it expires."
+   ↳ > **Lara:** "The district can renew it. I'll leave a name at the kitchen for you. They'll be able to show you the signed timetable and tell you when it runs out."
 5. **"Put the streets still waiting on the public handover list."** `[show if: flag.sanitation_first_service && (flag.project.6 == 'operating')]` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: sanitation_remaining_published = true]`
    ↳ > **Lara:** "Planning will publish which streets still need an order and who has their estimates."
 6. **"Ask Marco to speak before you."** `[show if: flag.cv_price == 'signed' && flag.marco_bond != 'broken']` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: marco_on_stage = true]`

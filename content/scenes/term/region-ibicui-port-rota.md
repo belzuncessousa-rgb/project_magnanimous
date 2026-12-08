@@ -18,7 +18,7 @@ The director meets you by the staff entrance. A worker in heavy gloves braces th
 
 > `[if: flag.ibicui_port_rota == 'temporary']` **Delegate:** "This rota takes us through Sunday. I've booked someone to watch my boy that morning. For the next Sunday I'll have to wait for Wednesday's meeting with the mediator."
 
-> `[if: flag.ibicui_port_rota == 'pending']` **Delegate:** "The office has drawn up the rota from the port table. People have asked when the hours start and what week they'd see the pay on their slips."
+> `[if: flag.ibicui_port_rota == 'pending']` **Delegate:** "We've drawn up the rota we agreed on at the port. People keep asking me two things. When does my first shift start, and when will I get paid for it?"
 
 > `[if: flag.ibicui_port_rota == 'settled']` **Delegate:** "The new Sunday hours are on the signed rota. People want the payroll date beside them. The men who work two Sundays in a row want to know which slip to check."
 

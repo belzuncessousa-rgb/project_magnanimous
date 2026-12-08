@@ -18,7 +18,7 @@ when: "flag.great_project > 0"
 
 Marne and Fontes meet you in the model room at the Ministry of Planning. The side table has been cleared of model buildings. In their place are the latest proposals and one sheet from the Treasury comparing the prices.
 
-> **Tobias Marne:** "I'd like your direction on hiring the people who will build the project. The site office is still working out what can go into the first order. We'll come back to you for that signature and for the decision on who runs it once it opens."
+> **Tobias Marne:** "I'd like to know who we can start talking to about the work. The engineers are still checking the site. You'll see the first order for signature once they tell us what we can build there. We can settle who'll run it a little later."
 
 1. **Hear the options** `[show if: flag.great_project == 1]` `→ mine`
 2. **Hear the options** `[show if: flag.great_project == 4]` `→ rail`

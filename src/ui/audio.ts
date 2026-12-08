@@ -1,11 +1,9 @@
-// Small audio manager (C-07, docs/audio/SOUND-PLAN.md). Silence is the default: nothing plays unless the file exists
-// in public/audio/, the player has interacted with the page (browser autoplay rules) and volume/mute allow it.
-// Missing files are remembered and never retried, so the game is silent until the art lead delivers sounds.
+// Browser playback starts on the first gesture. The campaign playlist is opt-in.
 
 /** Interface sounds from the sound plan's P0/P1 inventory: public/audio/sfx/<id>.ogg */
 export type Sfx = 'ui-confirm' | 'ui-back' | 'choice-select' | 'tablet-open' | 'document-open' | 'end-turn' | 'crisis-alert';
 /** Music cues: public/audio/music/<id>.ogg */
-export type MusicCue = 'title-theme';
+export type MusicCue = 'title-theme' | 'the-long-road' | 'after-the-vote';
 
 export interface AudioLevels {
   master: number; // 0..1
@@ -38,7 +36,12 @@ export class AudioManager {
 
   setLevels(levels: Partial<AudioLevels>) {
     this.levels = { ...this.levels, ...levels };
-    if (this.musicEl) this.musicEl.volume = this.volume('music');
+    for (const [path, el] of this.cache) {
+      el.muted = this.levels.muted;
+      if (path.startsWith('sfx/')) el.volume = this.volume('sfx');
+      else if (el === this.musicEl) el.volume = this.volume('music');
+      else el.volume = Math.min(el.volume, this.volume('music'));
+    }
   }
 
   private volume(kind: 'music' | 'sfx') {
@@ -75,11 +78,17 @@ export class AudioManager {
     this.musicCue = cue;
     const old = this.musicEl;
     this.musicEl = null;
-    if (old) fadeOut(old);
+    if (old) {
+      old.onended = null;
+      if (!old.ended) fadeOut(old, () => this.musicEl === old);
+    }
     if (!cue || !this.unlocked) return;
     const el = this.load(`music/${cue}.ogg`);
     if (!el) return;
-    el.loop = true;
+    el.loop = cue === 'title-theme';
+    el.onended = el.loop ? null : () => {
+      if (this.musicEl === el) this.music(cue === 'the-long-road' ? 'after-the-vote' : 'the-long-road');
+    };
     el.volume = this.volume('music');
     el.currentTime = 0;
     this.musicEl = el;
@@ -87,12 +96,13 @@ export class AudioManager {
   }
 }
 
-function fadeOut(el: HTMLAudioElement, ms = 600) {
+function fadeOut(el: HTMLAudioElement, reused: () => boolean, ms = 600) {
   const start = el.volume;
   const t0 = performance.now();
   const step = (t: number) => {
-    const k = Math.min(1, (t - t0) / ms);
-    el.volume = start * (1 - k);
+    if (reused()) return;
+    const k = Math.max(0, Math.min(1, (t - t0) / ms));
+    el.volume = Math.min(el.volume, start * (1 - k));
     if (k < 1) requestAnimationFrame(step);
     else el.pause();
   };

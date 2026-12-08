@@ -27,7 +27,7 @@ The government forms are stacked at the end of the desk. The financial officer w
 
 The officer unfolds a letter from a neighbour who has offered to buy your flat in Ibicuí. A photograph from the valuation shows the view from the kitchen. You recognise the corner where the buses turn towards the port. The flat has been empty since you moved into the Residence.
 
-> **Financial officer:** "The neighbour has offered eight thousand. The registrar has cleared the sale. If you accept, the buyer has arranged the transfer for the next statement. Until the payment arrives, the balance stays at six thousand. If you keep the flat, it remains on the declaration as it is."
+> **Financial officer:** "Your neighbour's offering eight thousand. The registrar cleared the sale this morning. If you agree, the transfer should show up on your next statement. Until it clears you still have six thousand to draw on. If you keep the flat, we can leave the declaration as it is."
 
 1. **"Accept the sale and report the proceeds when paid."** `[flag: personal_sale_authorized = true]` `→ END`
    ↳ You sign the acceptance. The officer puts the buyer's letter with the declaration and marks the payment as pending. The registrar will record the eight thousand when the transfer clears.

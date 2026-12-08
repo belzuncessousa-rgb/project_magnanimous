@@ -32,9 +32,9 @@ Muul asks where the campaign staff will speak to the press. Then he asks for a s
 
 > `[if: flag.faith_table == 'common']` **Kerner Muul:** "The hall by the bus station in Sugar Bay has two names over its door now, the Archbishop's and mine. Half my bench came to see it open. That half sent me here."
 
-> `[if: flag.faith_table == 'tabernacle']` **Kerner Muul:** "Since the count at Sugar Bay our halls carry the municipal meals in the south. The conference counts your signature there as the first half of this page."
+> `[if: flag.faith_table == 'tabernacle']` **Kerner Muul:** "Since the count at Sugar Bay our halls carry the municipal meals in the south. Several delegates told me they'd seen you sign the book. That made the first part of this agreement quite easy."
 
-> `[if: flag.faith_table == 'parish']` **Kerner Muul:** "At the count in Sugar Bay you asked my halls to wait a year behind the parishes. The conference heard that as an answer. I am here in spite of it."
+> `[if: flag.faith_table == 'parish']` **Kerner Muul:** "At the count in Sugar Bay you asked my halls to wait a year behind the parishes. Some of the delegates wanted to make you wait a year for an answer, too. I persuaded them to hear me out."
 
 > `[if: flag.faith_table == 'open']` **Kerner Muul:** "One book for any kitchen that admits whoever comes. You signed that at Sugar Bay. It is what my bench asked for before Pastor Baal asked for more."
 

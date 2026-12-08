@@ -72,9 +72,9 @@ At the cooperative, the chair borrows a table from the storeroom. People bring t
 
 ⚙️ The seat schedule comes back (mechanics-pec review, round 2, B53): one line that answers the governor's question from the sitting that passed the text (`constitution.seats_applied`, `transfer_safeguard`; equalization protects the payments as well).
 
-> `[if: flag.constitution.seats_applied == 'output' && (flag.transfer_safeguard || flag.constitution.finance == 'equalization')]` **Grower:** "Mognagna has nine senators where it had twenty. The payments still come on the same day. Somebody wrote that down for us, and we know who."
+> `[if: flag.constitution.seats_applied == 'output' && (flag.transfer_safeguard || flag.constitution.finance == 'equalization')]` **Grower:** "We had twenty senators and now we've got nine. Our payments still come on the same day, just like we were promised in writing. I remember who signed that paper."
 
-> `[if: flag.constitution.seats_applied == 'output' && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Grower:** "Mognagna has nine senators where it had twenty. The payments got smaller the year after. Nobody here thinks those are two stories."
+> `[if: flag.constitution.seats_applied == 'output' && !flag.transfer_safeguard && flag.constitution.finance != 'equalization']` **Grower:** "We went from twenty senators to nine. A year later our payments got smaller. Do you think we'd have lost that money with all twenty still there?"
 
 > `[if: flag.constitution.seats_applied == 'population']` **Grower:** "Mognagna has twenty-five senators now. People here have started to learn their names."
 
@@ -108,7 +108,7 @@ At the cooperative, the chair borrows a table from the storeroom. People bring t
 
 ⚙️ The Communion's answer (religion review round 2, change 2; B68). The old church is losing ground to the Tabernacle and never asks for anything aloud. A president who stood with it (the Holy Father received, the parish kitchens kept working) and whom it still thinks well of (`opinion.communion`, written five times in the term and read here) gets a parish vicar in the hall, who says nothing from a pulpit, and one option that claim earns. A president who cleared the vigil or traded the Communion away hears that the parish stayed home. Earlier decisions answered for: the cathedral lunch and the visit (3.1), the kitchens (4.2), the vigil.
 
-> `[if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` **Parish vicar:** "Archbishop Therecio asked me to come, and to say nothing from the pulpit. So I am here, in a school corridor. The parish kitchens will be open on voting day. People may make of that what they like."
+> `[if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` **Parish vicar:** "Archbishop Therecio asked me to come along. He was very clear about keeping the election out of my sermon. I can tell you here, though, that the parish kitchens will be open on voting day."
 
 ⚙️ The year's count at Sugar Bay (`party-faith-count`, 7.2): what Lara signed in the room with both churches (`faith_table`) is seen from the hall. One line, for the two outcomes that changed who feeds the town.
 
@@ -137,7 +137,7 @@ At the cooperative, the chair borrows a table from the storeroom. People bring t
 6. **"Give the districts the next relief contact."** `[show if: flag.fiscal_relief_delivered]` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]` `[flag: fiscal_relief_contact = true]`
    ↳ > **Lara:** "Take the depot receipt to the district office on this sheet. Its clerk can check which deliveries were recorded and where you can ask about seed for the next planting."
 9. **"Thank the parish kitchens, and say who kept them open."** `[show if: opinion.communion >= 1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` `[flag: campaign_count += 1]` `[approval +4.5 @ mognagna]` `[flag: communion_stood = true]`
-   ↳ > **Parish vicar:** "I will not say a name on Sunday. I will say who was at the kitchen door when it was cold. They can count."
+   ↳ > **Parish vicar:** "I'll leave your name out of the sermon on Sunday. I expect most of them remember who came to the kitchen that cold spell."
 7. **"Promise what is coming next."** `[show if: flag.record.col.mognagna == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ mognagna]`
    ↳ > **Lara:** "If I'm returned, I'll put the villages the trucks still miss into the first water estimate. I'll ask the district to print the proposed stops at the cooperative."
    ↳ > **Resident:** "Put that one up where the driver can see it too."

@@ -79,7 +79,7 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 > `[if: flag.bench_debt.opp]` **Odel Harvan:** "You already owe my party for the budget. I have that date here. If you ask us to change the seats as well, I'll have to show the bench what we've secured this time."
 
-> `[if: flag.nominee.opp_port == 'accepted']` **Odel Harvan:** "You took my name for the port in your first year. I mention it because it means my names are good."
+> `[if: flag.nominee.opp_port == 'accepted']` **Odel Harvan:** "You took my name for the port in your first year. You know I can find you somebody for a ministry."
 
 > `[if: flag.nominee.opp_port == 'refused']` **Odel Harvan:** "In your first year you asked for my name for the port and gave the post to someone else. I will write today's answer down more carefully."
 
@@ -89,7 +89,7 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 > `[if: flag.side.pm.districts]` **Mantel Harvan:** "Your own bench already has first place on the works list. The order we brought would put different councils at the top."
 
-> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
+> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "Odel, we've already made three commitments. Let's hear what you have in mind, but I'm afraid we can't give you a fourth."
 
 → room-opp-ask
 
@@ -117,7 +117,7 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 > **Caio Mertens:** "Nobody has filed it."
 
-> **Lucas Belzens:** "It is in the corridors. I am answering it before it is filed."
+> **Lucas Belzens:** "I passed two of your senators discussing it on the stairs. I'd like them to hear my answer while they can still change their minds."
 
 > **Caio Mertens:** "And if it were filed beside what Senator Trembolo listed?"
 
@@ -127,13 +127,13 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 > `[if: flag.rival.lucas.charge == 'none']` **Vando Trembolo:** "You said retention goes in the government's text. Then the larger part is already on the table."
 
-> `[if: flag.rival.lucas.charge == 'taxes']` **Vando Trembolo:** "You told us the Treasury cannot give up those receipts. Then the road would be a road and nothing more. I will still take a road."
+> `[if: flag.rival.lucas.charge == 'taxes']` **Vando Trembolo:** "You told us the Treasury cannot give up those receipts. Well, the mayors would still like that road. I can't promise you my bench for it."
 
-> `[if: flag.bench_debt.cp]` **Vando Trembolo:** "My bench is still owed for the budget. A road from a government that owes us buys less than a road from one that does not."
+> `[if: flag.bench_debt.cp]` **Vando Trembolo:** "My bench is still owed for the budget. I know exactly what they'll ask me. When are we getting what you promised us last time?"
 
 > `[if: flag.side.nf.road]` **Vando Trembolo:** "I am told the road money went to Tekoku this morning. If Planning has only one place in the programme, I'll tell the mayors we've got to wait for the next one."
 
-> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
+> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "Vando, we've promised as much as we can today. I'm happy to look at the map with you."
 
 → room-cp-ask
 
@@ -169,7 +169,7 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 > `[if: flag.nf_channel == 'open']` **Edvar Solano:** "You said we want the same thing on sovereignty. I have repeated it. This would be the first time it cost you anything."
 
-> `[if: flag.nf_channel == 'tekoku']` **Henrick Daur:** "You told us Tekoku's ports and services, and nothing wider. A road in Tekoku is inside that door."
+> `[if: flag.nf_channel == 'tekoku']` **Henrick Daur:** "You told us Tekoku's ports and services, and nothing wider. How about the road the lorries take to the port?"
 
 > `[if: !flag.nf_channel]` **Henrick Daur:** "This is the first time your government has asked the Front into a room. We noticed the wait."
 
@@ -177,7 +177,7 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 > `[if: flag.side.cp.farms]` **Henrick Daur:** "The road has gone to Tapira's farms. Then I have the statement left to ask for, and it will not carry a schedule by population on its own."
 
-> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
+> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "That's as far as we can go today, Senator. I've already got three promises to account for."
 
 → room-nf-ask
 
@@ -212,7 +212,7 @@ Pastor Suren Baal leads the Faith and Family Front. Pastor Kerner Muul leads its
 
 > `[if: flag.side.cv.housing]` **Kerner Muul:** "We hear the new line in Social Programmes has gone to the Vanguard's housing. There is one new line. We will ask again at the next budget."
 
-> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
+> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "Pastor, I can take down the details of the centres. We've made three commitments already, so I can't offer you anything today."
 
 → room-fff-ask
 
@@ -254,7 +254,7 @@ Curite looks up from the notebook. Telves gives her the copy Mertens has been re
 
 > `[if: flag.side.opp.ministry]` **Maria Curite:** "We are told a ministry was promised in this room today. My bench will ask how a promise to advertise the audit posts would stand alongside it. I'll leave the figures with you."
 
-> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
+> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "I'll keep those figures, Senator. We're already up to three commitments and I can't recommend another one."
 
 → room-ca-ask
 
@@ -275,7 +275,7 @@ Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold
 
 > **Ziara Keln:** "The equalization payments protected, and the palace's temporary orders put under the Senate. We voted for you and got no ministry, so we read your texts closely."
 
-> **Amber Babau:** "The line is a Senate by output. A state's voice would be its income. We would be voting that a poor state is a smaller part of the Republic. I write the party's explanations, and I cannot write that one."
+> **Amber Babau:** "I write the circulars we send out after a vote. How am I supposed to explain to a member in Ibira that we've just voted to give him fewer senators because his state is poor?"
 
 > **Caio Mertens:** "And if the rest of the text were yours?"
 
@@ -291,7 +291,7 @@ Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold
 
 > `[if: flag.side.fff.centres]` **Ziara Keln:** "The pastors have the new line in Social Programmes. Then it is the council seat."
 
-> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
+> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises, Lara. I'll hear the Professor out, but I can't take on any more."
 
 → room-cv-ask
 
@@ -323,7 +323,7 @@ Pelan Avros leads the Popular Movement's twenty-four senators. He comes in witho
 
 > `[if: flag.side.opp.works]` **Pelan Avros:** "Odel has the works list. Then our councils go after his. I'll take that order back to the bench."
 
-> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "You have made three promises. I will not carry a fourth into the same text, because the first three would hear of it. Listen, and promise nothing more."
+> `[if: flag.sides_taken >= 3]` **Caio Mertens:** "Pelan, I can show you the three things we've already agreed to. I'm afraid that's our limit for today."
 
 → room-pm-ask
 

@@ -17,7 +17,7 @@ Senator Ana Sollis lays the draft beside a letter from a shopkeeper. The woman h
 
 > **Ana Sollis:** "She wants to know when she'd have to take her sign down. She's already paid for the cartons in that delivery, and she's asking which tax notice to use."
 
-> **Owin Dara:** "For now she should use the current Treasury notice. The draft restricts advertising and raises the levy. If it passes, she'll need the final notices to see when to take the sign down and how to account for the stock she still has."
+> **Owin Dara:** "She can use the same notice she used last time. If the bill passes, the levy goes up and the advertising restrictions come in. We'll have to tell her when the sign comes down and what she owes on the cartons she's already bought."
 
 Sollis turns to the commencement clauses near the end of the draft.
 

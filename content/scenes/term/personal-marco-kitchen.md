@@ -25,7 +25,7 @@ Marco comes round to your side of the counter.
 
 ⚙️ The cool opening also answers a president who left the port to its operators (Claude, review round 2 T17): the operators' wage floor of 3.1 that the men never signed (`port_settlement == 'wage_floor'`) or the port authority sold (`control.port_authority == 'private'`). He is polite and short, as after a refusal.
 
-> `[if: flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused' || flag.port_settlement == 'wage_floor' || flag.control.port_authority == 'private']` **Marco Prestes:** "Madam President. We close in ten minutes. You're welcome to the ten minutes."
+> `[if: flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused' || flag.port_settlement == 'wage_floor' || flag.control.port_authority == 'private']` **Marco Prestes:** "Madam President. We're closing in ten minutes. If you want to talk, you'll have to do it while I finish up."
 
 > `[if: done.p3-marco && !(flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused' || flag.port_settlement == 'wage_floor' || flag.control.port_authority == 'private')]` **Marco Prestes:** "You came when the queue was out in the street last time. If you want to sit down, now's your chance."
 
@@ -103,6 +103,6 @@ Marco takes a folded bus timetable from beside the ledger. On the back the volun
 3. **"I'll keep my own programme, Marco. I won't put my name under theirs."** `[flag: cv_price = declined]`
    ↳ > **Marco Prestes:** "I'll take it back to Keln. When people ask at breakfast, I'll tell them you read it and left it unsigned."
 4. **"Don't campaign against me on that sheet, Marco."** `[show if: flag.marco_bond != 'held']` `[flag: cv_price = warned]` `[marco loyalty -2]` `[flag: path_harden += 1]` `[cv opinion -1]`
-   ↳ > **Marco Prestes:** "I told them I'd take the sheet round. I have other people to ask."
+   ↳ > **Marco Prestes:** "I gave them my word I'd take it round, Lara. There are still a few people I need to speak to."
 
 → END

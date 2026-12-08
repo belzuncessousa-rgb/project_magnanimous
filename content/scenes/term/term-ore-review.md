@@ -13,7 +13,7 @@ portraits: [aroun, marne]
 
 Marne brings a wooden crate into your office. He has to turn sideways to get it through the door. The address on the lid is a grocer's in the capital.
 
-> **Tobias Marne:** "They paid to send it to the port full of beans. It came back on the same lorry. The buyer had first call on the space and the yard filled it with ore."
+> **Tobias Marne:** "It was full of beans when it left here. The grocer paid to have them sent to the port, but the ore buyer had first call on the space. The lorry brought the whole lot back."
 
 > **Lara Vento:** "What happened to the beans?"
 

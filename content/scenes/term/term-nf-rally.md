@@ -16,9 +16,9 @@ portraits: [solano, daur, kesht, mertens]
 
 ## opening
 
-The car stops two streets from the cathedral square of Atiaiaba. You can hear the square from there.
+The car stops two streets short of the cathedral square in Atiaiaba. Even with the windows up you can hear the crowd chanting.
 
-Kesht lowers the window a little to hear the loudspeakers. He recognises the voice reading the speakers' list.
+Kesht lowers the window a little to hear the loudspeakers. A man is reading out the names of the speakers.
 
 > **Darian Kesht:** "About twenty thousand. The banners say 'Tekoku keeps what Tekoku earns.' The older ones say 'Count the North.' Solano speaks last."
 
@@ -26,7 +26,7 @@ Kesht lowers the window a little to hear the loudspeakers. He recognises the voi
 
 > `[if: !flag.pec_passed]` **Darian Kesht:** "Their complaint about the constitution is simple. A year of sittings, and nothing in force that Tekoku can spend or decide."
 
-> `[if: flag.constitution.representation == 'population' || flag.constitution.representation == 'output']` **Darian Kesht:** "And the new seat schedule. Tekoku had twenty senators and has fewer. They count that too."
+> `[if: flag.constitution.representation == 'population' || flag.constitution.representation == 'output']` **Darian Kesht:** "They’re asking why Tekoku should have fewer than the twenty senators it had before."
 
 > `[if: flag.submission_degree >= 3]` **Darian Kesht:** "Solano's brought a list of the agreements with the Federation and with Zharan. His people say he'll read each name and ask what it cost."
 
@@ -36,15 +36,15 @@ Kesht lowers the window a little to hear the loudspeakers. He recognises the voi
 
 > `[if: flag.nf_meeting_missed || (!flag.nf_channel && !done.party-nf-solano)]` **Darian Kesht:** "He will say that Daur's invitation was never answered. I delivered it myself."
 
-> `[if: !flag.nf_channel && !done.party-nf-solano && !flag.pec_passed && !flag.tekoku_fund]` **Darian Kesht:** "We gave them no answer from the palace on Daur's invitation or the clauses he wanted. They needed an empty square, and we left them one."
+> `[if: !flag.nf_channel && !done.party-nf-solano && !flag.pec_passed && !flag.tekoku_fund]` **Darian Kesht:** "Nobody at the palace answered Daur’s invitation. He’s still waiting to hear about those clauses, too."
 
 > `[if: flag.nf_channel == 'open' || flag.nf_channel == 'tekoku']` **Darian Kesht:** "Solano's people say he'll stick to the offices and the money. You kept a door open to him. Daur has sent round his own speech."
 
 > `[if: flag.veldra_name_effective]` **Darian Kesht:** "There are old Veldran flags in the crowd. The organisers have put the name change on the notices they handed out."
 
-The telephone is Caio Mertens, from the Senate.
+Your phone rings. It’s Caio Mertens, calling from the Senate.
 
-> **Caio Mertens:** "Odel wants to know whether the government answers this or lets it burn out. I told him I would ask. I am asking."
+> **Caio Mertens:** "I’ve got Odel here in my office. He wants to know if you’re going to answer Solano or wait for everyone to go home. What can I tell him?"
 
 > `[if: flag.bond.solano >= 2]` **Darian Kesht:** "One thing you should know. Two of Daur's speakers were taken off the list an hour ago, the ones who talk about the South eating our taxes. Solano did that himself."
 
@@ -68,9 +68,9 @@ The telephone is Caio Mertens, from the Senate.
 
 ⚙️ One closing line by route. With the bond, Solano's own word to her (D3: an act of restraint, said without warmth). Otherwise the square, heard from the car.
 
-> `[if: flag.bond.solano >= 2 && flag.nf_rally_response != 'policed']` **Edvar Solano:** "I kept two men off that platform today. Not for you. Do not make me regret it."
+> `[if: flag.bond.solano >= 2 && flag.nf_rally_response != 'policed']` **Edvar Solano:** "Daur’s furious with me for taking those two off the programme. I hope you know how hard it was to get him to agree."
 
-> `[if: flag.bond.solano >= 2 && flag.nf_rally_response == 'policed']` **Edvar Solano:** "I kept two men off that platform today. You sent the police anyway. I will not make that mistake twice."
+> `[if: flag.bond.solano >= 2 && flag.nf_rally_response == 'policed']` **Edvar Solano:** "I spent an hour getting those two off the platform and you sent the police in anyway. Next time Daur can choose his own speakers."
 
 `[if: !(flag.bond.solano >= 2) && flag.nf_rally_response == 'answered']` As you give the microphone back, a man at the foot of the platform asks where the fund's notice will go up.
 

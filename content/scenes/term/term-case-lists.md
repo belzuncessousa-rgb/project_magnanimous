@@ -43,13 +43,13 @@ Kesht brings two grey folders like the one he opened for you in March. He sets t
 
 > `[if: flag.cartel_war == 'won']` **Darian Kesht:** "The fighting on the river is over and the boats run every day again. Justice still has to decide how much it can bring to court."
 
-> `[if: flag.dominance_retaken && !flag.cartel_dominance]` **Darian Kesht:** "Porto Jari has its police post back. The mayor has not thanked us. He has stopped thanking them."
+> `[if: flag.dominance_retaken && !flag.cartel_dominance]` **Darian Kesht:** "The police are back at their post in Porto Jari. The mayor's stopped thanking the others for keeping the peace. We're still waiting to hear from him ourselves."
 
 > `[if: flag.informants == 2]` **Darian Kesht:** "The three people I told you about in March are still reporting. Both folders draw on what they told us."
 
 > `[if: flag.informants == 1]` **Darian Kesht:** "After the three arrests in the spring, the reports from inside thinned out. There are months with very little in either folder."
 
-> `[if: flag.cartel_line == 'ignore' && !flag.cartel_dominance && !flag.crisis_cartel_dominance && !flag.crisis_cartel_war]` **Darian Kesht:** "The word from your office was that this was not the year for them. It was not the year four times. They have grown."
+> `[if: flag.cartel_line == 'ignore' && !flag.cartel_dominance && !flag.crisis_cartel_dominance && !flag.crisis_cartel_war]` **Darian Kesht:** "Every year for four years your office has asked me to put these cases off. Both groups have grown considerably in that time."
 
 > `[if: flag.cartel_order_names]` **Darian Kesht:** "The eleven names from Porto Jari are in the first folder. Two of them have talked since. A judge would hear them now."
 
@@ -63,9 +63,9 @@ Kesht brings two grey folders like the one he opened for you in March. He sets t
 
 > `[if: capacity.cartels >= 45 && capacity.cartels < 60]` **Darian Kesht:** "They've lost people and some of their money. We have a better chance of getting one case into court with a full staff than giving both a partial one."
 
-> `[if: capacity.cartels >= 60]` **Darian Kesht:** "They are as strong as when you took office, or stronger. I can open cases. I cannot promise you they end."
+> `[if: capacity.cartels >= 60]` **Darian Kesht:** "They're at least as strong as they were when you took office. If we open both cases now, I wouldn't count on seeing either of them through."
 
-> `[if: flag.cartel_backed == 'piranhas' && !flag.salgado_resigned]` **Renata Salgado:** "And one of these folders is thin because we chose to leave it thin. The Piranhas were useful against the Tree. I have not forgotten who decided that."
+> `[if: flag.cartel_backed == 'piranhas' && !flag.salgado_resigned]` **Renata Salgado:** "Before we decide how to divide up the work, I'd like us to remember why there's so little in the port file. We agreed to leave the Piranhas alone while they went after the Tree."
 
 → decide
 

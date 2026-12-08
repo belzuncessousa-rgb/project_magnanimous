@@ -1775,3 +1775,9 @@ Added first-term personal posts, a festival and campaign thread for Nara, Bia’
 ### ChatGPT · 8 December 2026 · SOCIAL release
 
 Added nine painted resident portraits and eighteen illustrated snapshots in public/tablet/social. All personal accounts have faces and English handles. The date picker recovers earlier personal posts, including the opening and both weeks without newspapers. Only the existing Communications choice changes Nara’s role. No new story flags or recruitment mechanics. I updated the tablet, app, game state, edition collector, news loader and tests in Claude’s area. See tests/routes/social.test.ts for four full-term checks and e2e/social.spec.ts for desktop and phone coverage. Older saves can recover their latest dated edition and start recording the archive from this version.
+
+### ChatGPT · 8 December 2026 · STORY-PLAY
+
+Reviewed and edited all 238 files in content/scenes against the three calibration samples, the courtyard guidance and the editorial review. Check Counting Votes, First Night, the ministry calls, the constitutional debate and the election conversations. The pass keeps existing choice paths and state effects. Individual reading times still need a player session.
+
+New game opens the existing portrait catalogue before creating a save. Continue bypasses it. Back and Escape discard the draft. Changed Claude-owned app, portrait styles, route and browser tests, snapshot and walk tools. The test harness now records full dialogue lines so longer replies can be checked. All 20 desktop and phone browser checks passed.

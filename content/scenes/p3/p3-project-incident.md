@@ -84,7 +84,7 @@ Marne asks you to come to the Ministry of Planning. The Justice minister is wait
 
 > `[if: flag.project.4 != 'operating']` **Tobias Marne:** "The junction is still being built. The site office can't give us an opening date until it knows when work on the bridge can resume."
 
-The Justice minister sets a copy of the union's letter beside the site report. The families have asked the union to put them in touch with someone who can tell them when the belongings left in the lockers will be returned.
+The Justice minister sets a copy of the union's letter beside the site report. The families have asked when they can collect the men's belongings. One of them has drawn a little plan of the changing room in the margin and marked the two lockers.
 
 > **Tobias Marne:** "Their delegate wrote, 'Tell the night shift when you'll post the inspection report. They hear everything a day later.'"
 
@@ -146,7 +146,7 @@ Marne points to a line at the foot of the city engineer's report. The engineer i
 
 ## none
 
-> **Tobias Marne:** "The site office has corrected its first report. There's no confirmed incident on the signed works. I'll keep the inspection schedule as it stands."
+> **Tobias Marne:** "The site office rang back while you were on your way over. They had the wrong job on the report. As far as we know, everything's all right on our site. I'll keep the inspections as planned."
 
 → close
 

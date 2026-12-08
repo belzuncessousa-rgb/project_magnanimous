@@ -19,7 +19,7 @@ Salgado brings the form a district office uses when it sends Justice a complaint
 
 > `[if: flag.initiative.anticorruption]` **Renata Salgado:** "The new staff can examine material under the current rules. I want the clerk to give the same answer whether the complaint names a minister or someone in a district office."
 
-> `[if: !flag.initiative.anticorruption]` **Renata Salgado:** "Complaints still come through these offices. A clerk here can confirm which office received a file and which office can decide what follows."
+> `[if: !flag.initiative.anticorruption]` **Renata Salgado:** "People still bring their complaints here. The clerk can tell them where the file went and who's responsible for deciding what happens next."
 
 1. **"Ask the registry to give every complainant a receipt with a contact office."** `[flag: justice_referral_action = receipt]`
    ↳ Salgado marks the existing form where the contact information goes.

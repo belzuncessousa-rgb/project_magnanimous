@@ -7,6 +7,10 @@ when: "flag.address_skipped_welf"
 priority: 1
 ---
 
-# The Part She Didn't Say
+# What I waited to hear
 
-*A column by Marco Prestes.* I have known Lara Vento since she was a girl who corrected the spelling on our protest banners. Yesterday she spoke of work, of power, of the world. All true, all well said. I waited at the barrier for the part about the people who live where the pipe stops. It did not come. Maybe it is in the next speech. In Vila Tamarin we have waited a long time already. The kitchen opens at six, Madam President.
+*Marco Prestes writes from Vila Tamarin.*
+
+I got a place up against the barrier. I could just about make out Lara from there. When she was a girl she used to come round and correct the spelling on our banners before we went out on a march.
+
+I thought she might say something about the houses up here that still have no running water. When she finished, the woman next to me asked if she’d missed that bit. I told her I’d been listening for it too.

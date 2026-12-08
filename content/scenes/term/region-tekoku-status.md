@@ -23,13 +23,13 @@ The governor brings a photograph taken from the road above the port. A row of tr
 
 > `[if: flag.tekoku_representation_answer == 'hearing']` **Governor:** "The assembly kept its members on the joint board after your office gave us a hearing date. I can take proposals to the committee. The hearing itself left the board's authority where it was."
 
-The last page of the resolution has two signatures. One belongs to the chair of the port committee. The other you have to ask about.
+At the bottom of the resolution you recognise the signature of the port committee chair. You point to the name below it.
 
 > **Governor:** "The woman who supervises the passenger desk. She asked to sign. Half her staff have family in other Kunasaian states. When someone at the assembly mentions a border, people ring the passenger office to ask if they'll need new papers to visit."
 
 > **Lara:** "What have you told them so far?"
 
-> **Governor:** "That the rules are the same this morning. Whatever we agree to discuss, their passengers still travel under those rules."
+> **Governor:** "I told them to bring the same papers they used last time. They'll still get through the gate while we're talking."
 
 1. **"Negotiate powers and funding inside the federation."** `[flag: tekoku_status_talks = powers]`
    ↳ The governor marks the provisions on revenue and appointments. He will ask the assembly for authority to negotiate within the federation and bring you its terms.

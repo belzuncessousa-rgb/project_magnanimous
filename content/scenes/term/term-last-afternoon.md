@@ -24,7 +24,7 @@ The press secretary sets a draft notice beside the transition schedule. The tran
 > `[if: !flag.withdrawn && !flag.nomination_closed]` **Livia Harvan:** "The first paragraph says you chose to finish your term. The date has been set. We'll put the name in when the commission sends its certified return."
 
 1. **"Put the transfer date in the public notice."** `[flag: handover_notice = public]` `→ archive-box`
-   ↳ The press secretary takes the notice to release the transfer date. The schedule leaves the name for the commission.
+   ↳ The press secretary takes the notice downstairs. For now, it gives only the date.
 2. **"Release the notice with the certified return."** `[flag: handover_notice = certification]` `→ archive-box`
    ↳ The press secretary marks the notice to go out with the return and puts it beside the empty envelope.
 
@@ -36,7 +36,7 @@ The archivist has put a grey box on the desk and left the form beside it. The dr
 
 > `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "They take whatever is in the box at six. The diary's on their list already. My notebooks have their own entry, so the archivist knows where to ask for them."
 
-1. **"Everything goes to the archive. They are the Republic's notes."** `[flag: archive_box = records]` `[flag: path_hold += 1]`
+1. **"They can have the whole folder. I won’t need a copy."** `[flag: archive_box = records]` `[flag: path_hold += 1]`
    ↳ You put the folder in the box and sign the first line of the form.
 2. **"Ask for a copy of my own notes. The originals stay."** `[flag: archive_box = copy]`
    ↳ You put the folder in the box. The archivist gives you a receipt for the copy request. Each page will be stamped, and you can collect them in a week.

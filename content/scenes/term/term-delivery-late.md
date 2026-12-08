@@ -16,9 +16,9 @@ turn: 3
 
 ## opening
 
-Marne brings the handover copy with the operating notices behind the orders that authorized the work. He clears enough of the desk to open the appraisal folder beside it.
+Marne clears a space on your desk for two thick folders. In the one marked for handover, each work order has a notice tucked behind it where the local office has confirmed that work is complete.
 
-> `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope == 'road']` **Tobias Marne:** "At Tauá the local office has signed for the survey road and landing in use. The page for the yard is still a proposal."
+> `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope == 'road']` **Tobias Marne:** "At Tauá you can take the survey road right down to the landing now. The local office has signed for both. The yard's still at the proposal stage."
 
 > `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope != 'road']` **Tobias Marne:** "The Tauá yard is in use. I've attached its operating boundary and the record of requests that would need a separate clearance."
 
@@ -28,7 +28,7 @@ Marne brings the handover copy with the operating notices behind the orders that
 
 > `[if: flag.project1_awarded == 6 && flag.project1_operating && flag.sanitation_first_service != 'upper_lane']` **Tobias Marne:** "The utility is serving the addresses in the first lower-blocks order. The remaining connection requests are listed on the next page."
 
-> `[if: flag.project1_operating && !(flag.project1_awarded == 1 || flag.project1_awarded == 4 || flag.project1_awarded == 6)]` **Tobias Marne:** "The local office has signed for the first phase in use. I've attached the operating notice."
+> `[if: flag.project1_operating && !(flag.project1_awarded == 1 || flag.project1_awarded == 4 || flag.project1_awarded == 6)]` **Tobias Marne:** "The local office has opened the first section. Here's the notice they signed."
 
 > `[if: flag.project1_awarded && !flag.project1_operating]` **Tobias Marne:** "The first project has a signed order and a work schedule. The handover lists the work still due before the local office can issue an opening notice."
 
@@ -36,7 +36,7 @@ Marne brings the handover copy with the operating notices behind the orders that
 
 > `[if: flag.project1_held && !flag.project1_awarded]` **Tobias Marne:** "The first order stayed unsigned. The appraisal is here, with the work still to do before it can come back for a decision."
 
-> `[if: flag.project2_operating]` **Tobias Marne:** "The second project's first phase is open. The office that runs it has signed the notice."
+> `[if: flag.project2_operating]` **Tobias Marne:** "The first part of the second project is open now. Here's the notice from the people running it."
 
 > `[if: flag.project2_awarded && !flag.project2_operating]` **Tobias Marne:** "The second project has a signed order and an operator on the paperwork. The opening date stays blank until the first phase clears inspection."
 
@@ -90,7 +90,7 @@ Marne brings the handover copy with the operating notices behind the orders that
 
 > `[if: flag.taua_second_scope == 'hearing']` **Tobias Marne:** "The order stayed unsigned. The title office has the third landing's request for a hearing."
 
-> `[if: flag.taua_second_scope == 'unreviewed']` **Tobias Marne:** "The yard's clearance is in the file. We passed the award window before the palace chose a scope. The site received no order to begin."
+> `[if: flag.taua_second_scope == 'unreviewed']` **Tobias Marne:** "The yard had clearance. By the time we reached the deadline we still hadn't heard from the palace how much of it to include, so I couldn't tell the crew to start."
 
 > `[if: flag.rail_equipment_loan_drawn]` **Tobias Marne:** "The bank has paid for the loading equipment. Treasury's debt schedule carries the loan."
 

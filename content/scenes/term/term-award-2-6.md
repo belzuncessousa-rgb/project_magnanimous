@@ -41,13 +41,13 @@ Fontes checks which address list is attached and sets out the operating agreemen
 
 > **Alexander Fontes:** "We still need to decide who will run the network after the crew has finished. With a state company, the whole cost is ours. We pay the 36.0 now. The income comes to Treasury once service starts."
 
-> **Alexander Fontes:** "A partnership. We pay 21.5, a private operator pays the rest, and we share the income every turn."
+> **Alexander Fontes:** "We could share the cost with a partner. We pay 21.5, a private operator pays the rest, and we split the income once the network opens."
 
-> **Alexander Fontes:** "A concession. We pay nothing. The operator pays us 3.0 at signature and keeps the income. That is less than a state company would earn by the end of the term."
+> **Alexander Fontes:** "With a concession we wouldn't have to put up any money. The operator pays us 3.0 at signature and keeps the income. We'd earn more by the end of the term with a state company."
 
 > `[if: flag.zharan_financing_project == 6]` **Alexander Fontes:** "The foreign partner offers 4.0. Its operator would hold the concession."
 
-> **Tobias Marne:** "We expect a concession operator to make fuller use of the plant sooner after opening. With a partnership we'd share the decisions. Either way, the street crew has the same work to do before the households can use it."
+> **Tobias Marne:** "I'd expect a company with a concession to get the plant up to capacity sooner. We'd have a say in those decisions with a partner. The crew in the street still has to finish the same work before anyone can use the sewer."
 
 1. **"A state company runs it."** `[cost: 36 FC]` `[flag: project2_awarded = 6]` `[flag: control.project2 = state]` `[+2 ECON]`
    ↳ You sign. Fontes records the charge, and Marne takes the site's copy out of the folder.

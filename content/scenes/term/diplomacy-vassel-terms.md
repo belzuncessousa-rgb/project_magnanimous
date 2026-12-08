@@ -14,7 +14,7 @@ follows: diplomacy-arenza-delegation   # merged by meeting (revision, December 2
 
 ## opening
 
-The Vasseli delegate opens the port authority's timetable across her knees and puts it on your desk. She has circled two evenings in pencil.
+The Vasseli delegate unfolds the port authority's timetable on your desk. She has circled two evenings in pencil.
 
 > **Vasseli delegate:** "Our port has room for extra calls on Tuesday and Thursday evenings. A shipping company can hold the slots for us. Before it puts a crew on the roster, it wants to know who pays if a sailing is missed and who can change the schedule."
 

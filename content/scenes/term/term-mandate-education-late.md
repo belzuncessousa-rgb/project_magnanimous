@@ -21,7 +21,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Helena Kaval:** "Each new programme costs 5.0 to start. The Treasury pays that once. Salaries and places after that come out of the Education total you signed."
+> **Helena Kaval:** "I’ve allowed for salaries and research places in my budget. We’d still need 5.0 billion from Treasury to start each programme."
 
 `[if: !flag.who_pays_asked_late.education]` `→ who-pays`
 
@@ -59,7 +59,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.basic_education || flag.mandate.higher_ed)]` `→ END`
    ↳ > **Helena Kaval:** "Then the schools can keep the appointments they've made. I'll ask the districts to leave the empty posts on the return."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.basic_education || flag.mandate.higher_ed]` `→ END`
-   ↳ > **Helena Kaval:** "I'll tell the other office its request is still open. It hasn't a date to give anybody."
+   ↳ > **Helena Kaval:** "I’ll ring the others and tell them we can’t give them a date yet."
 
 ## more
 
@@ -87,7 +87,7 @@ Kaval leaves the vacancy folder to one side. She sets the disputed papers in fro
 
 1. **"A voluntary hour, outside class time. The schools lend the room and nothing else."** `[show if: flag.faith_concession == 'curriculum']` `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `[fff opinion -1]` `→ curriculum-after`
    ↳ > **Helena Kaval:** "A room after four o'clock. Families decide whether to come, and the school takes no attendance. I'll tell the head she can lend the key."
-   ↳ > `[if: flag.nf_pact == 'curriculum']` **Helena Kaval:** "The history paper is still on the table. This answers the hour."
+   ↳ > `[if: flag.nf_pact == 'curriculum']` **Helena Kaval:** "That takes care of the timetable. What do I tell the history teachers?"
 2. **"You're right. I withdraw it."** `[flag: curriculum_answer = withdrawn]` `[kaval loyalty +2]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion_rv -2]` `[flag: history_list_withdrawn = true]` `[flag: nf_channel = declined]` `[flag: nf_pact = false]` `[if: flag.faith_concession == 'curriculum']` `[fff opinion_rv -2]` `[-1 RELIG]` `[flag: faith_concession = withdrawn]` `→ curriculum-after`
    ↳ > **Helena Kaval:** "I'll tell the heads to use the timetable and books they already have. If anyone asks who sent the notice, give them my number."
 3. **"The promise stands. I'm sorry, Helena."** `[flag: curriculum_answer = kept]` `[flag: kaval_resigned = true]` `[media opinion -1]` `[ca opinion -1]` `[if: flag.faith_concession == 'curriculum']` `[+1 RELIG]` `[fff opinion +1]` `[if: flag.nf_pact == 'curriculum']` `[nf opinion +1]` `→ curriculum-gone`

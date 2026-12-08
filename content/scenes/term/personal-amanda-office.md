@@ -26,7 +26,7 @@ Amanda has the diary open beside a list of telephone numbers. Two of the regiona
 
 She taps one date.
 
-> **Amanda Troes:** "This one has moved twice. I know because I moved it both times."
+> **Amanda Troes:** "I've already rung this poor man twice to change the date. If I call again he'll know what I'm going to say as soon as he hears my voice."
 
 1. **"Let's settle the work first."** `→ schedule`
 2. **"I'd like to see you outside the palace."** `[show if: flag.amanda_private_contact || flag.amanda_jacket_callback == 1 || flag.amanda_jacket_callback == 2]` `→ invitation`

@@ -23,6 +23,7 @@
 }
 .title-card .title-sub { margin-bottom: 2rem; color: #c7d2c8; font: italic 16px 'Source Serif 4', Georgia, serif; }
 .title-card .title-buttons { width: auto; gap: .35rem; align-items: center; }
+.title-card .title-name + .title-buttons { margin-top: 1.25rem; }
 .title-card .title-buttons::before, .title-card .title-buttons::after {
   content: ''; width: 140px; height: 1px; margin: .3rem 0; background: linear-gradient(90deg, transparent, #c9a96488, transparent);
 }

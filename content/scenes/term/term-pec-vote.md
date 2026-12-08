@@ -39,7 +39,7 @@ From the government seats you can see the clerk matching the names on the attend
 
 > `[if: !flag.pec_ready]` **Livia Harvan:** "The government has no text on the order paper. The sponsors' motion can still be heard on its own."
 
-> `[if: flag.pec_ready && flag.bench_debt.any]` **Livia Harvan:** "Some benches are still owed from the budget. They'll ask more if we go to them again. Caio has room to make deals with two benches on this vote."
+> `[if: flag.pec_ready && flag.bench_debt.any]` **Livia Harvan:** "We still owe a few parties favours from the budget vote. They’ll ask for more this time. Caio reckons he can come to terms with two of them today."
 
 > `[if: flag.pec_ready && flag.sides_taken]` **Livia Harvan:** "I've counted what you promised the benches in the Vice President's office. Where they're still against, I've marked the clauses they say are keeping them there."
 
@@ -152,6 +152,6 @@ The Senate clerk brings the seat schedule up from its flat drawer before the cha
 > **Livia Harvan:** "Senator Lessa sent the seat table back to the clerk's desk before she left the floor. There is a note on it. 'For the President's records, since nothing in it has changed.'"
 
 1. **"Send her a reply."** `[cost: 1 PT]` `[lessa loyalty +1]` `→ END`
-   ↳ > **Livia Harvan:** "I'll draft it. She will read it for a date."
+   ↳ > **Livia Harvan:** "I’ll draft something. The first thing she’ll look for is a date."
 2. **"No reply."** `[flag: lessa_unanswered = true]` `→ END`
    ↳ The clerk puts the table back in the drawer.

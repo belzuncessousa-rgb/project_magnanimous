@@ -16,9 +16,9 @@ turn: 1
 
 ## opening
 
-Livia has not brought folders. She has asked each ministry to send one person from a place where the first budget arrived. They wait in the anteroom and come in one at a time, each with the minister who invited them.
+Livia has asked the ministries to bring along people who could tell you what changed where they live after the first budget passed. They wait in the anteroom and come in one at a time, each with the minister who invited them.
 
-> **Livia Harvan:** "You have read what the ministries say about themselves. I thought you should hear the other end. Nobody was told what to say."
+> **Livia Harvan:** "You’ve had the ministers’ reports. I thought you might like to ask the people who’ve been doing the work. A couple of them rang me to ask what to say. I told them that was up to them."
 
 > `[if: flag.initiative.public_health]` **Nurse from a Sugar Bay clinic:** "There are two of us on the morning rota now. Before April I was alone. We still send people home at noon with a number for the next day."
 
@@ -32,7 +32,7 @@ Livia has not brought folders. She has asked each ministry to send one person fr
 
 > `[if: flag.initiative.municipal_works]` **Mayor of a river town:** "The first municipal order reached us in May. A bridge deck and two culverts, and the crew started on Monday. Three towns upriver are still waiting for the form."
 
-> `[if: flag.initiative.great_project_works]` **Site engineer:** "The works office hired me in April. There is no site yet. Once there is an award, the orders reach the site sooner, because we will already be there."
+> `[if: flag.initiative.great_project_works]` **Site engineer:** "I’ve been with the works office since April. We’re getting the surveys ready now. That ought to save us a few weeks once somebody gets the contract."
 
 > `[if: flag.initiative.basic_education]` **Teacher posted to Ibira:** "I was given a post in May. Forty-one children in my class. The room beside mine has a class and no teacher."
 
@@ -54,7 +54,7 @@ Livia has not brought folders. She has asked each ministry to send one person fr
 
 > `[if: flag.initiative.anticorruption]` **Renata Salgado:** "The department has its first staff. Its first written request was for my own ministry's contracts. I signed the release."
 
-> `[if: flag.initiative.labor_compact]` **Port delegate:** "The first session met, and both sides came. Nobody signed anything. We were told there would be a second."
+> `[if: flag.initiative.labor_compact]` **Port delegate:** "We got the employers to sit down with us once. We haven’t signed anything yet. They said they’d come back for another meeting."
 
 > `[if: flag.initiative.border_staff]` **River patrol sergeant:** "The new boat arrived in May. The other four are the old ones. On the nights we have the new boat, they use another channel."
 
@@ -64,7 +64,7 @@ Livia has not brought folders. She has asked each ministry to send one person fr
 
 > `[if: flag.initiative.domestic_monitoring]` **Darian Kesht:** "The monitoring unit is staffed. It works inside the limits you signed, and its people do not come to meetings."
 
-> `[if: flag.budget.intelligence == 'cut']` **Darian Kesht:** "I have closed two desks. The people who sat at them have other work. What they were watching is no longer watched."
+> `[if: flag.budget.intelligence == 'cut']` **Darian Kesht:** "I’ve had to move two of my analysts onto other work. Nobody’s reading the reports they used to handle."
 
 > `[if: flag.initiative.ballistics_institute]` **Institute applicant:** "Defense took my application and gave me a number. I teach on Mondays. When I asked which Mondays to keep free, they said they were still looking for a place to hold the classes."
 

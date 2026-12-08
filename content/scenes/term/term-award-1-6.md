@@ -18,7 +18,7 @@ turn: 3
 
 Marne lays the survey on your desk. The address list is clipped to an unsigned work order. Fontes has brought a separate sheet for the operating agreement.
 
-> **Tobias Marne:** "The survey clears the lower blocks for a first order. The list shows the houses that would be connected and the tests the crew has to complete before anyone can use the sewer. The work has to be covered by the contract."
+> **Tobias Marne:** "We can start on the lower blocks. These are the houses we'd connect. I've put the tests in the contract too. The crew has to finish those before the first household can use the sewer."
 
 > `[if: flag.site_audit]` **Alexander Fontes:** "The independent team matched the invoices to the site books. Some equipment was billed as delivered, but the records don't say whether it's still there. I've kept that claim out of the order while they check it."
 
@@ -26,7 +26,7 @@ Marne lays the survey on your desk. The address list is clipped to an unsigned w
 
 > `[if: flag.site_visits]` **Tobias Marne:** "The progress reports are going to the district as well as your office. A neighbourhood representative asked to see where the survey team found the old line. We've told her when the next inspection is."
 
-> `[if: flag.tamarin_first_phase_estimate]` **Tobias Marne:** "I have the upper lane estimate you asked for. The engineer cleared that plan too. One crew means we can do one area first. The lower blocks have more households. The upper lane still uses temporary tanks. The area you leave out will need a separate order."
+> `[if: flag.tamarin_first_phase_estimate]` **Tobias Marne:** "The engineer cleared the upper lane too. Here's the estimate you asked for. We've only got one crew. Do we start where there are more houses, down here, or up in the lane where they're still using temporary tanks? We'll need another order for whichever we leave till later."
 
 Fontes keeps the operating sheet beside the address list.
 
@@ -58,7 +58,7 @@ Fontes turns the operating sheet towards you. The addresses you have chosen are 
 
 > `[if: flag.zharan_financing_project == 6]` **Alexander Fontes:** "The foreign partner on the works offers 6.5 for the concession. Its operator would take over when the network opens."
 
-> **Tobias Marne:** "We expect a concession operator to get more out of the plant sooner once it's open. Under a partnership we'd still share the decisions. The repair and inspection schedule applies to all three."
+> **Tobias Marne:** "I'd expect a company with a concession to get the plant running at full capacity sooner. We'd have more say with a partner. Whoever runs it has to stick to the same repair and inspection schedule."
 
 1. **"A state company runs it."** `[cost: 34 FC]` `[flag: project1_awarded = 6]` `[flag: control.project1 = state]` `[+2 ECON]`
    ↳ You sign. Fontes records the payment while Marne prepares a copy for the site office.

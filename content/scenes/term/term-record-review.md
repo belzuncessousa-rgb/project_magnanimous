@@ -42,7 +42,7 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 `[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged']` The chair at the end of the table is empty. A clerk from the secretariat takes the notes. He asks how to spell Fontes.
 
-> **Caio Mertens:** "A short list, Lara. People remember three things. If we give them nine they remember the one that went wrong."
+> **Caio Mertens:** "Can we keep it short, Lara? Last time I went on the radio with a list like this I got halfway through it before they cut to the weather."
 
 → record
 
@@ -68,9 +68,9 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 > `[if: flag.public_turnover >= 50]` **Livia Harvan:** "One thing the Clarion will ask. The Treasury takes in far more than it did when we came. People will want to know where it went."
 
-> `[if: flag.public_turnover >= 50]` **Alexander Fontes:** "Take a public ferry. The fares come into the Treasury. The crew's wages and the repair bills go out of it. A state through which more money passes has more people on its payroll. It does not have more to spend. The balance is what's left when the bills are paid."
+> `[if: flag.public_turnover >= 50]` **Alexander Fontes:** "Take the ferry. We collect every fare now. That looks wonderful in the accounts until you turn the page and see what it costs to pay the crew and keep the thing afloat."
 
-> `[if: flag.arrears > 0]` **Alexander Fontes:** "And this sheet. Suppliers we have not paid. Lucas Belzens has the same sheet, because the suppliers sent it to him."
+> `[if: flag.arrears > 0]` **Alexander Fontes:** "These are the suppliers we still owe money to. They’ve sent Lucas Belzens a copy, by the way."
 
 > `[if: flag.record.social == 'deteriorated']` **Caio Mertens:** "In some states people live worse than when we came in. Solano will say it in every one of them."
 
@@ -84,9 +84,9 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 ⚙️ The nomination risk for a market president (endings dossier review, point 2; election rule R9): named here, one turn before the delegates answer. Mertens collects for the Movement and knows its delegates by name. The Capital Party's interest is the other half of the same fact. Gate: any `pm_market.*` and the Movement's opinion below a safe margin.
 
-> `[if: opinion.pm < 3 && (flag.pm_market.tax || flag.pm_market.veto || flag.pm_market.retention)]` **Caio Mertens:** "Before you ask the Movement for its nomination in September. Its delegates have counted what you signed with the other side of the chamber: the tax law, the clauses. They may not send your name."
+> `[if: opinion.pm < 3 && (flag.pm_market.tax || flag.pm_market.veto || flag.pm_market.retention)]` **Caio Mertens:** "There’s something I’d like you to think about before September. Our delegates remember how often you needed the Capital Party to get a vote through. The tax law, those clauses in the constitution. You could go to the Movement conference and come home without the nomination."
 
-> `[if: opinion.pm < 3 && (flag.pm_market.tax || flag.pm_market.veto || flag.pm_market.retention)]` **Livia Harvan:** "The Capital Party has counted the same things. If our own delegates refuse you, theirs may not."
+> `[if: opinion.pm < 3 && (flag.pm_market.tax || flag.pm_market.veto || flag.pm_market.retention)]` **Livia Harvan:** "It’s worth finding out what the Capital Party would do if that happened. You’ve got friends there now."
 
 → stand
 
@@ -145,7 +145,7 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 > `[if: flag.side_kept.cp.farms]` **Caio Mertens:** "The road to Tapira's farm districts is under way. Vando Trembolo has been photographed on it."
 
-> `[if: flag.side_kept.nf.road]` **Caio Mertens:** "The border road in Tekoku is under way. Daur tells the North he got it. He does not say from whom."
+> `[if: flag.side_kept.nf.road]` **Caio Mertens:** "Work’s started on the border road in Tekoku. You should hear Daur taking credit for it up north."
 
 > `[if: flag.side_kept.fff.centres]` **Caio Mertens:** "The family centres have their line. The pastors named you from the pulpit when it was signed."
 
@@ -161,7 +161,7 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 > `[if: flag.side_broken.ca]` **Caio Mertens:** "Telves is still asking for an open competition for the audit posts. He sent me a copy of the paragraph he wanted in the announcement."
 
-> `[if: flag.side_broken.pm]` **Caio Mertens:** "Our own bench was promised its districts first and saw nothing. It has not forgotten who was in the room."
+> `[if: flag.side_broken.pm]` **Caio Mertens:** "Our own people were supposed to get the first crews in their districts. They’re still waiting, and I’m the one they ring every Friday."
 
 > `[if: flag.nf_pact]` **Caio Mertens:** "Daur's benches have their paper with us. Solano did not sign it, and he will campaign as if it did not exist."
 
@@ -200,7 +200,7 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 > `[if: !flag.cv_price]` **Ziara Keln:** "Madam President. My conference meets before yours. It will ask me what the workers got from four years of a president who came from Vila Tamarin."
 
-> **Ziara Keln:** "A national wage floor, decreed before the election. Not the port's rate. Everyone's."
+> **Ziara Keln:** "I want you to set a minimum wage by decree before the election. It ought to cover every worker in the country, wherever they earn their living."
 
 ⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
 ⚙️ The Vanguard as an ally on another party's ticket asks Justice, Interior and Labour, and would take Defense: slots `nominee_cv_justice`, `nominee_cv_defense` (ideas in `term-nomination`, beat `vanguard`). The ask is written when she accepts its price here (`ask.cv`, `ask.cv.fallback`); if she later files on the Vanguard's own ticket, the nomination's rule replaces it.
@@ -282,13 +282,13 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 The telephone on Livia's side of the table rings. She listens for a long time and writes one word.
 
-> **Livia Harvan:** "The Ledger. They have a document. It did not come from us and I do not know who gave it to them. They print on Thursday and they are asking whether the President wishes to comment."
+> **Livia Harvan:** "That was the Ledger. Somebody’s given them a document. I don’t know who, but it didn’t come from this office. They’re running it on Thursday and they’d like a comment from you."
 
-> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "It concerns Pelan Avros's cousin's company. And a payment to you."
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "They say they’ve got a record of a payment to you from the company Pelan Avros’s cousin runs."
 
 > `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from != 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It names Pelan Avros's cousin's company. The company paid for your mother's care. The money went straight to the provider. The reporter read me the entry."
 
-> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "It concerns a director at Corvel. And a payment to you."
+> `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer != 'care']` **Livia Harvan:** "It names a director at Corvel. Apparently there’s a payment to you on there, too."
 
 > `[if: (flag.lara_benefit > 0 && (flag.avros_charged || flag.avros_outcome == 3 || flag.avros_cousin_refused || flag.own_file || flag.amanda_status == 'witness' || flag.amanda_status == 'her_call')) && flag.lara_offer_from == 'corvel' && flag.lara_offer == 'care']` **Livia Harvan:** "It names a director at Corvel and a payment from the consortium to your mother's care provider. The reporter read me the entry."
 

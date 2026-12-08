@@ -23,7 +23,7 @@ Marne has put the signed work order in the middle of the model table. Beside it 
 
 > `[if: flag.project2_operating]` **Tobias Marne:** "The part already open has its own operating notice. I need an instruction for the next section. That's what this report covers."
 
-> `[if: !flag.project2_operating]` **Tobias Marne:** "The site has the signed order. I need an instruction on this report before the office can confirm the schedule."
+> `[if: !flag.project2_operating]` **Tobias Marne:** "They’ve got your order, but the foreman’s waiting to hear what we’re going to do about this before he gives anyone a date."
 
 `[if: flag.project2_awarded == 1]` `→ mine`
 
@@ -91,7 +91,7 @@ Marne has put the signed work order in the middle of the model table. Beside it 
 2. **"Pay the family, hire the guards, and the trains run."** `[flag: works_second_response = rail_guards]` `[cost: 5 FC]` `[unions opinion +1]` `→ extra`
    ↳ > **Tobias Marne:** "I'll put the 5.0 against the compensation and crossings. The train can use that section again when the guards are in place."
 3. **"The operator carries it. It was their train."** `[flag: works_second_response = rail_operator]` `[show if: flag.control.project2 == 'private' || flag.control.project2 == 'mixed']` `[unions opinion -1]` `[business opinion -1]` `→ extra`
-   ↳ > **Tobias Marne:** "I'll send the claim to the operator with the incident report. The contract office can tell the family who is responsible for answering it."
+   ↳ > **Tobias Marne:** "I’ll send the operator the claim today and make sure the family knows who’s handling it."
 
 ## river | The Landing at Santa Fé
 

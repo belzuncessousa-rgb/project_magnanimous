@@ -17,11 +17,11 @@ background: president-office
 
 ## opening
 
-The Chief of Staff hands you the statement the broadcaster has received. They keep their copy on the table.
+The chief of staff hands you a copy of the statement that went to the broadcaster. A second copy lies open on the table.
 
 > `[if: !flag.cazal_retired]` **Livia Harvan:** "General Cazal signed it with four other officers. It names someone to act in your place. The Senate clerk has sent no such notice."
 
-> `[if: flag.cazal_retired]` **Livia Harvan:** "Six colonels signed it. Cazal is retired and his name is absent. The statement claims to name the acting authority. The Senate clerk has sent no such notice."
+> `[if: flag.cazal_retired]` **Livia Harvan:** "Six colonels signed it. General Cazal has retired and his name isn't here. They say they've appointed someone to take your place. I've had no such notice from the Senate clerk."
 
 > **Aldric Voss:** "My office did not authorize this. I can send the legislature the position of the ministry."
 
@@ -40,7 +40,7 @@ The Chief of Staff hands you the statement the broadcaster has received. They ke
 
 ⚙️ The government holds. Must convey: it held because people chose to sit, to stay in barracks, to answer the telephone; and the army comes out of it lighter. Back to the map and the ordinary calendar.
 
-> **Clerk:** "The senators have confirmed a session. The presiding officer will send its decision to the civil offices through the clerk."
+> **Clerk:** "The Senate's agreed to sit. As soon as the presiding officer tells me what they've decided, I'll let the civil offices know."
 
 > `[if: !flag.voss_resigned && loyalty.voss >= 1]` **Aldric Voss:** "I sent the ministry's instruction under my own name. I've had confirmation that the commands are observing it."
 

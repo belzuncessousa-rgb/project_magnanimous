@@ -16,7 +16,7 @@ turn: 1
 
 Fontes lays a narrow payment calendar beside the ministry returns. The dates run past the end of the term.
 
-> **Alexander Fontes:** "I started with the receipts we have in hand. The ministry commitments are here, and any instalments on signed works go on the capital page. Each payment is charged once."
+> **Alexander Fontes:** "I've started with the money that's actually come in. Here are the promises we've made to the ministries. If you're looking for the instalments on the work orders, they're on the capital page. I've checked we haven't counted them twice."
 
 ⚙️ What comes due (Claude, skeleton; chapter 6). Two lines so the forecast names the chapter's bills before they arrive, each only when true: the benches' list (`bench_debt.any`, collected at 6.2 in `party-coalition-calendar`, before the final case) and the payment date (`fiscal-payment-date`, this turn). Tone: Fontes dislikes surprises and is removing two.
 
@@ -34,7 +34,7 @@ Fontes lays a narrow payment calendar beside the ministry returns. The dates run
 
 > `[if: flag.arrears > 0]` **Alexander Fontes:** "I've allowed for the overdue bills in the cash forecast. You can see what the departments have left after them."
 
-> `[if: flag.fiscal_estimate_instruction == 'transfer_review']` **Alexander Fontes:** "We left the signed lines in place after the transfer review. Any unsigned proposal still needs its own award and room in the balance."
+> `[if: flag.fiscal_estimate_instruction == 'transfer_review']` **Alexander Fontes:** "After the transfer review we kept the commitments we'd signed. We'd still have to award a contract and find the money for anything else."
 
 > `[if: flag.fiscal_estimate_instruction == 'protect']` **Alexander Fontes:** "The departments have returned their dates for the signed work. New starts are on a separate list."
 

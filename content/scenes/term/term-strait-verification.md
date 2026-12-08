@@ -28,7 +28,7 @@ Aroun carries a single sheet from the embassy. The Defense minister has left the
 
 > `[if: (flag.arenza_charter_in_force || flag.vassel_member) && flag.arenza_government != 'leiva']` **Celeste Aroun:** "Arenza's government has offered to use the charter council to bring us and Mondrath together. They can put the release of the crew first."
 
-> `[if: !flag.arenza_charter_in_force && !flag.vassel_member && (flag.arenza_terms == 'signed' || flag.mondrath_reply == 3)]` **Celeste Aroun:** "Vassel has offered a room and a date. We can ask it to carry a proposal for the crew's release while the governments arrange to meet."
+> `[if: !flag.arenza_charter_in_force && !flag.vassel_member && (flag.arenza_terms == 'signed' || flag.mondrath_reply == 3)]` **Celeste Aroun:** "Vassel’s offered to host the talks. We could ask them to press for the crew’s release while we work out who’s going."
 
 > `[if: !flag.arenza_charter_in_force && !flag.vassel_member && flag.arenza_terms != 'signed' && flag.mondrath_reply != 3]` **Celeste Aroun:** "I asked whether a neighbour could bring the two governments together. The embassy has no offer it can take back to the families."
 

@@ -23,7 +23,13 @@ Fontes opens the debt register to the page he brought you before the first budge
 
 > **Alexander Fontes:** "This balance goes back to the loans we inherited. We can keep paying on the old dates or review the terms now. I need your answer before we open the green case."
 
-> `[if: flag.clean_ledger_rate]` **Alexander Fontes:** "We have paid principal on time and nothing is overdue. The Fund noticed. That is why our rate is lower than the one you inherited."
+> **Lara Vento:** "Can I see the page we started with?"
+
+Fontes lifts the top sheet. The paper underneath has a faint green mark across one corner where the cover has rubbed against it.
+
+> **Alexander Fontes:** "Here you are. Look down this column first. If you go by the payment dates alone, it's quite easy to miss how much we still owe."
+
+> `[if: flag.clean_ledger_rate]` **Alexander Fontes:** "We've kept up the payments on the principal. Nothing's overdue. The Fund took that into account when they brought the rate down."
 
 > `[if: flag.arrears > 0]` **Alexander Fontes:** "I've marked the overdue payments in red. Changing the schedule still leaves us with bills we should already have paid."
 
@@ -66,7 +72,7 @@ Fontes opens the debt register to the page he brought you before the first budge
 
 > `[if: flag.pryce_bargain]` **Alexander Fontes:** "The Federation's director got us a lower rate on the share they're renewing. The board waived the sale list for this renewal. Any spending ceiling already in force stays in force."
 
-> `[if: !fiscal.lenders_closed]` **Alexander Fontes:** "They've offered a fresh line as well. A draw would give us cash for the next project and add interest to the bill from this quarter. We can renew the old balance without taking the cash."
+> `[if: !fiscal.lenders_closed]` **Alexander Fontes:** "They've also offered us fresh credit. We could use it for the next project, though we'd start paying interest this quarter. They'll renew the old loan even if we turn the new money down."
 
 > `[if: !fiscal.lenders_closed && !flag.fund_conditions && !flag.pryce_bargain && !flag.fund_terms_eased]` **Alexander Fontes:** "If we take new money, the board wants two state companies put up for sale before the term ends. It would also cap every department below its expanded budget."
 
@@ -155,7 +161,7 @@ Fontes opens the debt register to the page he brought you before the first budge
 
 > **Celeste Aroun:** "The Fund will close its books to us. The Federation will withdraw the preference our exporters have at its ports."
 
-> **Alexander Fontes:** "There is a saving on the debt. I've also allowed for a drop in output when buyers and lenders pull back. The two belong on the same page."
+> **Alexander Fontes:** "It's true we'd owe less. Look at the line just below that, though. That's how much output I think we'd lose once the buyers and the lenders start pulling back."
 
 1. **"We do not owe that part. Write it off."** `[flag: debt_second = repudiate]` `[federation relation -3]` `[fontes loyalty -1]` `[nf opinion +2]` `[cv opinion +1]` `[business opinion -2]` `[cp capacity_rv +4]` `[+1 IDEN]` `→ close`
    ↳ > **Alexander Fontes:** "I'll file the notice with the costing attached. I would like my objection minuted, and then I will defend it in public as if it were mine."
@@ -172,7 +178,7 @@ Fontes opens the debt register to the page he brought you before the first budge
 > **Alexander Fontes:** "I've put the drop in output into the forecast. We will have less coming in by the time the next ministry bills arrive."
 
 1. **"Suspend payments."** `[flag: debt_second = suspend]` `[federation relation -3]` `[fontes loyalty -3]` `[business opinion -3]` `[cp capacity_rv +8]` `→ close`
-   ↳ > **Alexander Fontes:** "Then I draft the notice tonight, and the letter to the banks before it."
+   ↳ > **Alexander Fontes:** "I'll write to the banks first. I can have the notice ready tonight."
 2. **"Not this one."** `→ ways`
 
 ## close

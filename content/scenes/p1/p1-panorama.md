@@ -31,7 +31,19 @@ Livia is sitting on the sofa with a folder open on her lap.
 
 ## overview
 
-> **Livia Harvan:** "We've prepared a summary of the composition of the Senate."
+> **Caio Mertens:** "I was hoping to have you to myself for five minutes before Odel got to you. Has he been up to the palace yet?"
+
+> **Livia Harvan:** "He's downstairs. I passed him on the way over."
+
+Mertens looks towards the door.
+
+> **Caio Mertens:** "Did you tell him we were here?"
+
+> **Livia Harvan:** "I told him I'd let him know when we'd finished."
+
+> **Livia Harvan:** "He has a request about the port. Before you hear it, you ought to know where we stand on the budget."
+
+> **Livia Harvan:** "Here, I've got the numbers for you."
 
 She hands you a sheet. The parties are arranged in columns with the number of seats beside each name.
 
@@ -51,10 +63,26 @@ Mertens sits down opposite you.
 
 > **Caio Mertens:** "Most of the time, we'll have to negotiate with two or three groups. It depends on the issue."
 
+> "And how many can you count on for the budget today?"
+
+> **Caio Mertens:** "Well, I've got my vote."
+
+Livia looks up at him. He sets his coffee down.
+
+> **Caio Mertens:** "I can get most of our twenty into the chamber. Odel can get the others there. Until we know what's in the bill, neither of us can tell you what they'll do when the clerk calls their names."
+
+> "What about the independents?"
+
+> **Caio Mertens:** "I had breakfast with one of them yesterday. He spent forty minutes telling me what it costs him to get a lorry from his district to the port. I think he'd listen if we had something to offer on transport."
+
+> **Livia Harvan:** "Did he say he'd vote with us?"
+
+> **Caio Mertens:** "He asked me to come back with a map. That's about as far as we got."
+
 1. **"Who would you approach first?"**
    ↳ > **Caio Mertens:** "I'd start with the parties that have something to gain from the proposal. Then find out how many votes we're still missing."
 2. **"What if our own coalition disagrees?"**
-   ↳ > **Livia Harvan:** "We should identify its disagreements before introducing the bill. It will be considerably easier to negotiate while the text is still being prepared."
+   ↳ > **Livia Harvan:** "Then I'd like to know where we disagree while we can still change the bill. It gets much harder once everyone's taken a public position."
 3. **"Let's go through the parties."**
 
 → parties
@@ -112,6 +140,14 @@ Mertens sets his cup down.
 
 > **Livia Harvan:** "Lucas Belzens speaks for the national party, but Vando Trembolo has considerable influence over the senators. Their priorities don't always coincide."
 
+> **Caio Mertens:** "If you ask Vando about a new road, he'll want to see where it goes. Get it close enough to his growers and you might have the beginnings of a conversation."
+
+> "Has he asked you for a road?"
+
+> **Caio Mertens:** "No. I've sat beside him through six transport debates, though."
+
+> **Livia Harvan:** "His office asked for the freight figures last week. That's all we've heard from them directly."
+
 1. **"Could we work with Belzens?"**
    ↳ > **Caio Mertens:** "On some subjects, certainly. He's interested in growth, industrial development and private enterprise. Vando will want to know how any agreement affects the agricultural sector."
 2. **"Will the scandal still affect them?"**
@@ -129,7 +165,7 @@ Mertens sets his cup down.
 > **Caio Mertens:** "Solano came rather close to sitting in your office himself."
 
 1. **"Is there much difference between Solano and his senators?"**
-   ↳ > **Caio Mertens:** "There are differences. We shouldn't assume that every member of the National Front would take the same position Solano would."
+   ↳ > **Caio Mertens:** "Try asking a senator from Tekoku about a foreign company that wants to hire people in his district. You might get a warmer welcome than you'd get from Solano."
 2. **"Understood."**
 
 → parties
@@ -147,7 +183,7 @@ Mertens sets his cup down.
 > **Livia Harvan:** "Pastor Baal leads the party. Pastor Muul leads the bench in the Senate. They are not the same kind of man."
 
 1. **"Who should we speak to?"**
-   ↳ > **Caio Mertens:** "Pastor Muul leads their bench. I'll arrange a meeting if we need one."
+   ↳ > **Caio Mertens:** "Muul, if it's votes you're after. Give me a day's notice and I'll get him in here."
 2. **"Thank you."**
 
 → parties
@@ -181,7 +217,7 @@ Mertens sets his cup down.
 
 > **Livia Harvan:** "The independents have different constituencies and interests. We should approach them individually when we know what we need."
 
-> **Caio Mertens:** "The states all have the same share of those seats. An independent from Ibira and one from Ibicuí can still want opposite things from the same bill."
+> **Caio Mertens:** "Each state elects twenty senators, whatever the size of its population. An independent from Ibira and one from Ibicuí can still want opposite things from the same bill."
 
 1. **"Has anyone proposed changing how seats are shared?"**
    ↳ > **Livia Harvan:** "Several times. The larger states have argued for a different distribution of representation."
@@ -211,6 +247,22 @@ Livia gives him a stern look.
 He smiles at her, but she is already looking back at the list.
 
 The port was at the centre of the bribery scandal that brought down the previous government. You recognise several of the departments on the page.
+
+> "If we say yes, how soon does he want these people in place?"
+
+> **Caio Mertens:** "He'd like to tell his senators tonight that he's got the jobs. Some of them have been trying to get people into the port for years."
+
+> **Livia Harvan:** "The director signs off on a great deal of spending. Anyone looking into those contracts will want to know who chose the new director, and on what grounds."
+
+Mertens turns the sheet round and runs his finger down the column of figures.
+
+> **Caio Mertens:** "I think I can get Odel to sit down with us over the budget this week if I can take him an answer on this. I'd like him there when we start cutting things out. It's much harder to get him to defend a cut after the fact."
+
+> "And if you go back downstairs empty-handed?"
+
+> **Caio Mertens:** "I'll go and see his senators one at a time. Some of them will want to talk about the budget whatever Odel says. I'll need a few days, and I may be coming back here with quite a long list."
+
+> **Livia Harvan:** "He can start with the people who've already asked to see us. I'll have the office send you their letters, Caio."
 
 → port-hub
 
@@ -408,6 +460,14 @@ Livia checks her phone.
 Mertens stands and starts collecting the empty cups.
 
 > **Caio Mertens:** "I'll let you know when I've spoken to Odel."
+
+He glances at the clock above the television.
+
+> **Caio Mertens:** "Livia, where did you leave him?"
+
+> **Livia Harvan:** "By the lift, talking to the man who brought us the coffee."
+
+Mertens takes the cups into the hall with him. You hear him asking the usher which way Odel went.
 
 1. **Return to your office.** `[flag: seen_panorama = true]`
 

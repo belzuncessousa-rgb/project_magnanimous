@@ -45,11 +45,11 @@ Fontes lifts the top signature page. The space for the operator is blank.
 
 > `[if: flag.project1_draft == 'loan']` **Alexander Fontes:** "A state company costs us 44.0 up front with this offer. The bank pays the supplier directly when you sign. We owe the bank 12.0 billion whichever operator you choose. When the state company opens the yard, its earnings come to the Treasury."
 
-> `[if: flag.project1_draft != 'loan']` **Alexander Fontes:** "A state company. We pay the 65.0 now. Once it operates, it pays the Treasury every turn."
+> `[if: flag.project1_draft != 'loan']` **Alexander Fontes:** "A state company would cost us the full amount on this page. We pay the 65.0 now. Once the yard opens, the Treasury gets regular payments from the company."
 
-> **Alexander Fontes:** "A partnership. We pay 39.0, a private operator pays the rest, and we share the income every turn."
+> **Alexander Fontes:** "We could bring in a partner. We pay 39.0, a private operator pays the rest, and we share the income from the yard."
 
-> **Alexander Fontes:** "A concession. We pay nothing. The operator pays us 15.0 at signature and keeps the income. That is less than a state company would earn by the end of the term."
+> **Alexander Fontes:** "With a concession, we don't put up any money. The operator pays us 15.0 at signature and keeps the income. By the end of the term I'd expect us to have earned more with a state company."
 
 Marne turns back to the first page of the estimate.
 

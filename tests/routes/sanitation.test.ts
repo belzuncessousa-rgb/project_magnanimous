@@ -40,7 +40,7 @@ describe('Sanitation work orders', () => {
     }, { skip: ['p2-site-tamarin'] });
     expect(game.state.flags.tamarin_first_phase_estimate).toBeUndefined();
     expect(game.state.flags.sanitation_first_service).toBe('lower_blocks');
-    expect(steps.find(step => step.scene === 'term-late-family')?.heard.join()).toMatch(/ivone asks me every week/i);
+    expect(steps.find(step => step.scene === 'term-late-family')?.heard.join()).toMatch(/Ivone what you said.*every week she asks me/i);
     expect(steps.find(step => step.scene === 'term-campaign-ibicui')?.heard.join()).toMatch(/still on the tanks up here/i);
   });
 

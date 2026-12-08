@@ -23,7 +23,7 @@ The growers' association has put the water office's last schedule on the wall of
 
 > **Vando Trembolo:** "The association is asking the Treasury to carry its debts for one season. That's 15.0. The growers expect to repay it once they can harvest again. We can give Treasury the list of loans and when each one falls due."
 
-> `[if: flag.tapira_trial_recorded]` **Grower:** "The trial register tells us which plots we can start with and what water they received. I can put a smaller seed order together from that. The planting measure comes to 5.0 this time."
+> `[if: flag.tapira_trial_recorded]` **Grower:** "The trial register tells us which plots we can start with and what water they received. I can put a smaller seed order together from that. We can get those plots planted for 5.0 billion."
 
 > `[if: !flag.tapira_trial_recorded]` **Grower:** "We have a 9.0 estimate for the first planting order. That's for the farms the water office could reach once it confirms the schedule."
 
@@ -41,7 +41,7 @@ The crew foreman is standing by the door. He takes a folded list out of his hat 
    ↳ > **Vando Trembolo:** "I'll tell the association Treasury is carrying the loans for the season. I'll take the schedule to the banks."
    ↳ The foreman folds the wage list. He asks the grower to keep a copy for their next meeting.
 4. **"It carries the season, and the crews' back pay is paid first."** `[cost: 15 FC]` `[flag: tapira_bailout = crews_first]` `[cp opinion +1]` `[unions opinion +1]` `[landless opinion +1]` `[stability +1 @ tapira]` `[approval +2 @ tapira]` `[+1 WELF]`
-   ↳ > **Crew foreman:** "First. I'll tell them the word was first. I'll come back with a copy of the wage list and ask the association when each payment goes out."
+   ↳ > **Crew foreman:** "Can I have that in writing? When I tell them they’re getting paid first, they’re going to want to see it. I’ll bring the list round so we can put a date against each name."
 5. **"No bailout. The association settles with its banks."** `[flag: tapira_bailout = refused]` `[cp opinion -2]` `[approval -4 @ tapira]` `[stability -1 @ tapira]` `[-1 WELF]`
    ↳ > **Vando Trembolo:** "The smaller farms have fewer months to carry those payments. I'll tell the association to go back to the banks and explain what we asked for here."
 6. **"Return after the water schedule is confirmed."** `[flag: planting_wait = true]`

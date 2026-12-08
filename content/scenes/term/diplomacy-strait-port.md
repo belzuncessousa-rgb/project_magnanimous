@@ -26,7 +26,7 @@ The Mondrathi delegate takes out a folder and asks to see the port's copy of the
 1. **"Ask them to hold the existing charge pending a joint review."** `[flag: strait_port_terms = hold_charge_proposed]`
    ↳ > **Celeste Aroun:** "Hold the rate on this schedule, and set a date to review it together. That's what I'd like you to take back."
    ↳ > **Mondrathi delegate:** "I'll send the proposal. Until there's an answer, the schedule on your notice is still the one to use."
-2. **"Ask the port authority to verify alternative capacity."** `[flag: strait_port_terms = capacity_requested]`
+2. **"Find out how many crossings we could run through Vassel."** `[flag: strait_port_terms = capacity_requested]`
    ↳ > **Celeste Aroun:** "I'll ask for sailings and berths that the operators can actually commit to. We can look at a new timetable once we have those answers."
 3. **"Leave the current arrangements in force."** `[flag: strait_port_terms = current]`
    ↳ Aroun thanks the delegate for coming. The attendant gathers the copies and goes back to the passenger hall.

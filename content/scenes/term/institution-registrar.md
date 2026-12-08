@@ -17,9 +17,9 @@ Leonor Paes waits for the Justice minister to check the number on her copy again
 
 > `[if: flag.accountant_review == 'referral']` **Renata Salgado:** "The receiving office acknowledged the referral. It's still waiting on the accounts office for the second payment record."
 
-> `[if: flag.accountant_review == 'audit']` **Renata Salgado:** "The auditors confirmed the first entry. Their request for the original supporting the second one is still open."
+> `[if: flag.accountant_review == 'audit']` **Renata Salgado:** "The auditors confirmed the first entry. They're still waiting for Accounts to send the other invoice."
 
-1. **"Request a certified copy and give the accountant the status."** `[flag: registrar_followup = copies]` `→ END`
+1. **"Request a certified copy and tell the accountant where things stand."** `[flag: registrar_followup = copies]` `→ END`
    ↳ The minister gives the clerk the address for the certified copy and the receipt number to put on the accountant's status letter.
 2. **"File the registrar's reply and keep the record open."** `[flag: registrar_followup = file]` `→ END`
    ↳ The clerk attaches the list of outstanding records so the next person can see what the office is waiting for.

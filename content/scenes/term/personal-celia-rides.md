@@ -19,7 +19,7 @@ Celia has the clinic dates beside the pharmacy calendar. Your sister has put a t
 
 She turns the calendar so you can see the dates.
 
-> **Celia Vento:** "I've sorted the appointments with the clinic. If we book him, I'll sort the times with him too."
+> **Celia Vento:** "I've already spoken to the clinic. If we go with the driver, let me ring him. I've got all the times here."
 
 1. **"Pay for the rides from my own account."** `[show if: flag.personal_balance >= 2]` `[flag: personal_balance -= 2]` `[flag: celia_ride_arrangement = booked]`
    ↳ Celia calls the driver from the kitchen. She reads out the dates one by one and waits for him to read them back.

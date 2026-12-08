@@ -20,7 +20,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ## rail
 
-> **Celeste Aroun:** "The yard has put the offers next to the bookings it already has. Each buyer needs a slot before the depot can give it a dispatch date."
+> **Celeste Aroun:** "I've asked the yard to mark the bookings on these offers. Until we find each buyer a place on the timetable, the depot can't give them a date."
 
 > `[if: flag.rail_equipment_loan_drawn]` **Celeste Aroun:** "The Zharani buyer will take two departures a week for the rest of the term if we reserve the morning slots. The small cooperatives use those slots now. The supplier loan is due under its own terms whichever schedule you choose."
 
@@ -53,7 +53,7 @@ portraits: [aroun, marne, pryce, sadrah]
 
 > `[if: flag.export_agreement == 'concession']` **Lionel Pryce:** "Madam President. You gave my government the first refusal last year, and we are taking it up. I have come only for the dates of the first departures."
 
-> `[if: flag.export_agreement != 'concession']` **Celeste Aroun:** "There are two contracts. An Arennian consortium will buy at the market price, departure by departure. Or it takes the whole output for ten years, pays more and sooner, and writes the terms."
+> `[if: flag.export_agreement != 'concession']` **Celeste Aroun:** "The Arennian consortium has given us two offers. We can sell one shipment at a time at the going price. They'll pay more, and pay sooner, if we let them set the terms and take everything the mine produces for ten years."
 
 1. **"Sign the departures."** `[show if: flag.export_agreement == 'concession']` `[flag: export_order = signed]` `[flag: ore_offtake = concession]` `[federation relation +1]` `→ ore-rail-gate`
    ↳ > **Lionel Pryce:** "I'll give the buyer the signed terms. Let its shipping office know the first date the yard can confirm."
@@ -93,9 +93,9 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ⚙️ Water and railway both open (great-projects combo 3+4, with Nima Sadrah). The irrigated land in Mognagna has a harvest to sell for the first time, and a Zharani buyer will take it by rail through Katanaí at a fixed price for five years. Sadrah wants a steady supplier and a second reason for the berth. `zharan_trade` = mognagna / declined. The fixed price is good now and binds later; the 7.1 creditor's visit and the Mognagna campaign stop read it.
 
-> **Nima Sadrah:** "Madam President. Mognagna has water now, and so it has a harvest. My country buys food. We would take all of it, by your railway, at a price fixed for five years."
+> **Nima Sadrah:** "Madam President, now that Mognagna has water, your growers will be looking for a buyer. We'd take the entire harvest by rail and guarantee them the same price for five years."
 
-> **Celeste Aroun:** "It is a good price this year. In the fourth year it will be their price, whatever the market does."
+> **Celeste Aroun:** "I'd be happy to get that price this year. I'm less sure about the fourth year. Even if the market goes up, we'll still have to sell at today's price."
 
 1. **"Leave Mognagna free to sell where it chooses, year by year."** `[flag: zharan_trade = declined]` `[zharan relation -1]` `→ freight-gate`
    ↳ > **Nima Sadrah:** "As you prefer. The offer does not improve with waiting."

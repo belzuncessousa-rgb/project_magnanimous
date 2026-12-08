@@ -50,7 +50,7 @@ describe('Tauá: the second-round scope', () => {
     expect(steps.some(s => s.scene === 'term-award-2-1')).toBe(false);
     expect(game.state.flags.project2_held).toBe(true);
     expect(game.state.flags.taua_second_scope).toBe('unreviewed');
-    expect(steps.find(s => s.scene === 'term-delivery-late')?.heard.join()).toMatch(/before the palace chose a scope/i);
+    expect(steps.find(s => s.scene === 'term-delivery-late')?.heard.join()).toMatch(/deadline we still hadn't heard from the palace how much of it to include/i);
     if (process.env.TRACE) console.log('project2 flags', game.state.flags.project2_awarded, game.state.flags.project2_held, steps.find(s => s.scene === 'term-delivery-late')?.heard);
   });
 });

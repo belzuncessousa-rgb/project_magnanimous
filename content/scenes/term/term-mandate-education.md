@@ -23,7 +23,7 @@ Kaval brings the head teachers' vacancy list and a note from the university. One
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Helena Kaval:** "Each programme we start costs 5.0 once, from the Treasury today. The salaries and grants after that come out of the Education total you signed."
+> **Helena Kaval:** "We’ll need 5.0 billion from Treasury to start each programme. After that, I can pay the teachers and the research grants out of my budget."
 
 `[if: !flag.who_pays_asked.education]` `→ who-pays`
 
@@ -39,7 +39,7 @@ Kaval turns over the vacancy list. On the back is a draft of the enrolment notic
 
 > **Helena Kaval:** "Before we decide which posts to fill, the districts need to know what to put on that notice. At present, families can enrol a child without a fee. The Treasury pays for the places out of taxes."
 
-> **Helena Kaval:** "If we charge in the later years and buy places from private schools, the same Education total costs the Treasury less. Some families can keep their youngest in class and still have to take an older child out when the fee comes due. I'd expect that first in the poorer districts."
+> **Helena Kaval:** "If we charge in the later years and buy places from private schools, we save some money. Some families can keep their youngest in class and still have to take an older child out when the fee comes due. I'd expect that first in the poorer districts."
 
 > **Helena Kaval:** "With private schools running the places and families paying the fees, the Treasury pays less again. There are towns in Mognagna and Ibira where families already struggle to cover the bus fare. Fewer of those children will enrol even if we fund additional places."
 

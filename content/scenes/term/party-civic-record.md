@@ -15,7 +15,7 @@ turn: 2
 
 Livia has asked the municipal clerk back. The council has begun reviewing the next season's bus timetable. The two delegates have brought a fresh count for that review. The woman from the market keeps the page open at the figures for the six-ten.
 
-> `[if: flag.civic_bill_scope]` **Livia Harvan:** "The senator who's offered to sponsor the bill brought a draft and the cost of putting it into effect. I asked the delegates to come so we could go through what would happen to their figures under that draft."
+> `[if: flag.civic_bill_scope]` **Livia Harvan:** "The senator brought us a draft and an estimate. I thought we could try it out on a real case. What would happen if these two walked in with their figures tomorrow?"
 
 > `[if: flag.civic_pilot_operating]` **Clerk:** "The council has confirmed the transport pilot. I brought the notice with the dates and the address for filing. Your passenger counts are already in the packet for the next route vote."
 
@@ -27,7 +27,7 @@ Livia has asked the municipal clerk back. The council has begun reviewing the ne
 
 > `[if: flag.civic_pilot_stalled]` **Clerk:** "Your figures are at the office. I can call you when the chair decides whether the councillors will get them with the agenda."
 
-1. **"Compare the bill with the sponsor."** `[show if: flag.civic_bill_scope]` `-> statutory`
+1. **"Compare the bill with the council's current rules."** `[show if: flag.civic_bill_scope]` `-> statutory`
 2. **"Leave the record here."** `-> close`
    ↳ `[if: flag.civic_bill_scope]` > **Livia Harvan:** "I'll keep the draft here. Nothing goes to the Senate today."
    ↳ `[if: flag.civic_pilot_operating]` > **Market delegate:** "I'll ask someone to open the stall while I'm at the meeting."

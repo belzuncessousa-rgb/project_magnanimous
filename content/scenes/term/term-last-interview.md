@@ -18,9 +18,9 @@ The interviewer asks whether you can hear her through the earpiece. When you tel
 > **Interviewer:** "We sent this one to your office yesterday. If I'm still waiting for an answer when the term ends, where do I find out who has my file?"
 
 1. **"Tell her about the outstanding requests."** `[flag: interview_record = requests]`
-   ↳ > **Lara Vento:** "Give the district office the reference on your receipt. The handover lists open requests by the office that has them, so the clerk can tell you where to ask for a reply."
-2. **"Give her the verified operating notice."** `[show if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` `[flag: interview_record = delivery]`
-   ↳ > **Lara Vento:** "Ask for the operating notice. It gives the first phase that people can use today and the office that runs it. The rest of the work has its own schedule."
+   ↳ > **Lara Vento:** "Call your district office. If you read them the number on your receipt, they can tell you who’s handling it. We’re giving them a list of every case we still have open."
+2. **"Tell her where to find out what’s open."** `[show if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` `[flag: interview_record = delivery]`
+   ↳ > **Lara Vento:** "Ask for a copy of the operating notice. It tells you which parts are open and who runs them. You’ll need the works schedule for the rest."
 3. **"Keep the interview to the announced dates."** `[flag: interview_record = dates]`
    ↳ The interviewer looks down at the second question, then slides that page under the first.
 
@@ -51,6 +51,6 @@ The interviewer takes a folded cutting from under her notes. A reader's question
    ↳ > `[if: flag.debt_second != 'zharan' && done.power-sadrah-port && flag.zharan_port == 'lease']` **Lara Vento:** "She would work for the terminal operator. The first page says it must hire the crews locally. It brings its own supervisors and holds the lease for thirty years."
    ↳ > `[if: flag.debt_second != 'zharan' && done.power-sadrah-port && flag.zharan_port == 'refused']` **Lara Vento:** "He went home without a berth or a lease. His ships use the ordinary booking office."
    ↳ > `[if: flag.debt_second != 'zharan' && (!done.power-sadrah-port || !flag.zharan_port) && flag.export_agreement == 'concession']` **Lara Vento:** "Yes. Arennian buyers can match her price before the contract is signed. I gave them that right for the next sale."
-   ↳ > `[if: flag.debt_second != 'zharan' && (!done.power-sadrah-port || !flag.zharan_port) && flag.export_agreement != 'concession' && flag.security_coop.federation == 'full']` **Lara Vento:** "The river agreement provides for cooperation and extradition. An arrest on the river is one decision. A request to transfer someone for trial would have to be decided on its own."
+   ↳ > `[if: flag.debt_second != 'zharan' && (!done.power-sadrah-port || !flag.zharan_port) && flag.export_agreement != 'concession' && flag.security_coop.federation == 'full']` **Lara Vento:** "Yes, the agreement allows extradition. But even if we make the arrest together, they still have to ask us to send someone abroad for trial. We’d consider that request separately."
 2. **"Have my office send the relevant clause to your reader."** `→ END`
    ↳ > **Interviewer:** "I'll give your office our address. We can forward the answer without printing the reader's name."

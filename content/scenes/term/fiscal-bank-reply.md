@@ -20,7 +20,7 @@ when: "!flag.debt_default && (flag.fiscal_payment_instruction == 'revised_terms_
 
 Fontes opens the rating agencies' review at the page marked with a paper clip. The payment calendar is still in his file.
 
-> `[if: flag.clean_ledger_rate]` **Alexander Fontes:** "Four payments toward principal and nothing overdue. The clean ledger has lowered our rate. On every hundred we owe, that is 0.4 less to find each turn."
+> `[if: flag.clean_ledger_rate]` **Alexander Fontes:** "We've paid down the principal four times and we're up to date on every bill. They've cut our rate. That saves us four tenths on every hundred we owe each time we pay interest."
 
 > `[if: flag.clean_ledger_rate]` **Alexander Fontes:** "If a bill falls overdue, we lose that reduction. I've carried the due dates into the final case."
 
@@ -30,7 +30,7 @@ Fontes opens the rating agencies' review at the page marked with a paper clip. T
 
 > `[if: !flag.clean_ledger_rate && !(flag.arrears > 0) && fiscal.debt_stress >= 0.75]` **Alexander Fontes:** "The agencies are looking at how much interest takes out of every hundred we collect. It's more than when you came in. Lenders charge us for that even with the bills paid on time."
 
-> `[if: flag.fiscal_payment_instruction == 'revised_terms_requested' && flag.fund_deferral_offer > 0]` **Alexander Fontes:** "The Fund has signed an offer. If you sign, this turn's principal instalment goes on the first payment after the handover. Interest is still due this turn, and the following instalments keep their dates. The fee is 1.0 billion, added to what we owe at signature."
+> `[if: flag.fiscal_payment_instruction == 'revised_terms_requested' && flag.fund_deferral_offer > 0]` **Alexander Fontes:** "The Fund has signed. If you sign too, we'll pay just the interest this time. They'll add the principal we were due to pay to the first bill after the handover. All the other dates stay the same. The moment you sign, we owe another billion in fees."
 
 > `[if: flag.fiscal_payment_instruction == 'revised_terms_requested' && !(flag.fund_deferral_offer > 0)]` **Alexander Fontes:** "The Fund has written back to keep the dates as they are. The account for the next payment is in the letter."
 

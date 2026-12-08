@@ -25,7 +25,7 @@ The clerk opens the list of vacancies. Two are at the registry and one at the pa
 
 > **Clerk:** "The woman at the passenger office is covering both windows on Fridays. The board is meant to appoint her relief. The current staff can keep the counters open, but if the assembly withdraws its members, those appointments have to wait."
 
-> **Clerk:** "I can take back a hearing date if you give me one. That tells the assembly when it can put its case. The seats and appointments are still under the current rules."
+> **Clerk:** "A hearing date would give me something to take back to the assembly. You'd only be agreeing to hear them out. The rules on seats and appointments would stay as they are."
 
 1. **"Give the assembly a date to put its case to the government."** `[flag: tekoku_representation_answer = hearing]`
    ↳ The secretariat enters the hearing on the calendar. The clerk wires the assembly the date and asks it to bring the petition and the vacancy list.

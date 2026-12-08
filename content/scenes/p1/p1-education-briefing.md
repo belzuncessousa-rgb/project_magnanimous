@@ -33,12 +33,22 @@ The students stand up when you come in. The rector asks a few of them what comes
 
 The rector asks where she gets her samples. Her grandmother posts them from Mognagna. This gets a laugh from the students. They've all seen the parcels arrive.
 
+> "What will your grandmother do when you go to Moreya?"
+
+The student looks across the aisle at a friend.
+
+> **Physics student:** "She's already asked how much the postage is. I haven't told her yet. We usually open the parcel while I've got her on the phone. She likes to know if she's picked out a good one."
+
+> **Helena Kaval:** "You can still have them sent here, if you like. I'll see that somebody rings her."
+
+> **Physics student:** "You'd better give them a good half hour, Professor."
+
 > **Helena Kaval:** "Would you say a few words to them? Short is fine."
 
 1. **"Stay if you can. I can't promise better salaries yet, but this country needs you."** `[approval +2 @ tekoku]` `[kaval loyalty +1]` `[+1 IDEN]` `[flag: grad_student = asked_stay]`
    ↳ The young woman in the front row puts up her hand. "Can I give the lab here your office number? They need somebody on nights. The rector keeps telling me they can't pay me." Kaval gives her a card and writes a direct number on the back.
 2. **"If you go, learn everything you can, and then come back. We'll try to be ready for you."** `[approval +1 @ tekoku]` `[-1 IDEN]` `[kaval loyalty +1]` `[flag: grad_student = come_back]`
-   ↳ The young woman in the front row asks Kaval for the department's address. "My university account closes when I graduate. If a job comes up, could somebody write to my grandmother? She always knows where I am." Kaval turns over the attendance sheet and takes down the address.
+   ↳ The young woman in the front row waves Kaval over. "My university account closes when I graduate. If a job comes up, could somebody write to my grandmother? She always knows where I am." Kaval turns over the attendance sheet and takes down the address.
 3. **"Some of you will leave. My first duty is to the children who never got as far as this room."** `[+1 WELF]` `[approval -3 @ tekoku]` `[approval +2 @ mognagna]` `[kaval loyalty -1]` `[flag: education_floor_first = true]` `[flag: grad_student = floor_first]`
    ↳ "My sister teaches those children," says the young woman in the front row. "She sent me the fare to come up here for the entrance exam. She'd like to hear what you decide." Somebody at the back starts to clap. The student sits down before anyone joins in.
 
@@ -48,7 +58,7 @@ Afterwards, in her old office, Kaval pulls out the chair on the visitor's side f
 
 > **Helena Kaval:** "In Mognagna and Ibira we have children of ten who have already left school. Pay a teacher to take the empty post and some of those children can go back on Monday. It'll be fifteen years before you meet one in a room like this as the lecturer."
 
-> **Helena Kaval:** "The other is universities and research: laboratories, salaries for researchers, grants. That keeps people like the students you just met. The results come faster, but mostly here in Tekoku and in Ibicuí."
+> **Helena Kaval:** "Or we could put the money into our universities. A grant for that lab would let us hire some of the students you've just met. We'd see results fairly quickly, mostly here in Tekoku and over in Ibicuí."
 
 > **Helena Kaval:** "The left of your party will want the schools first. Tekoku and the businesses here will want the universities. Once the Senate votes the ceiling, I'll bring you what we can afford."
 
@@ -63,7 +73,7 @@ Afterwards, in her old office, Kaval pulls out the chair on the visitor's side f
 2. **"What does this have to do with the minerals in Ibira?"** `[once]` `→ questions`
    ↳ > **Helena Kaval:** "Tobias will tell you about the rare earths. To mine them without poisoning the rivers, you need engineers and chemists we mostly don't have. Many of them are in that hall, planning to leave."
 3. **"Is there a way to do both programmes?"** `[once]` `→ questions`
-   ↳ > **Helena Kaval:** "With enough money. If we only have money for one, I'd keep the universities, because the schools can't move abroad and the graduates can. I don't like that answer, but I think it's right."
+   ↳ > **Helena Kaval:** "We could put a little into each. If you asked me to choose today, I'd take the universities. We have until July to make that young woman an offer. I wish I could say the children will be all right for another year."
 4. **"Thank you, Helena."** `→ son`
 
 ## son

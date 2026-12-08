@@ -49,6 +49,10 @@ export function validateContent(c: ContentBundle, state: GameState, locations?: 
       for (const n of t.news) if (!newsIds.has(n.id)) w.push(`chapters: ch${ch.id} turn ${t.turn} lists unknown news '${n.id}'`);
     }
   for (const cr of c.crises) if (cr.scene && !sceneIds.has(cr.scene)) w.push(`crises: ${cr.id} fires unknown scene '${cr.scene}'`);
+  for (const p of c.popups) {
+    if (p.afterScene && !sceneIds.has(p.afterScene)) w.push(`popups: ${p.id} awaits unknown scene '${p.afterScene}'`);
+    if (p.afterScene && (p.chapter === undefined || p.turn === undefined)) w.push(`popups: ${p.id} needs a chapter and turn for afterScene`);
+  }
   for (const p of c.popups) if (locations && p.location && !locations.has(p.location) && !resolveRegion(state, p.location)) w.push(`popups: ${p.id} unknown location '${p.location}'`);
   return w;
 }

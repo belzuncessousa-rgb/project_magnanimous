@@ -22,6 +22,14 @@ Amanda calls on a September morning, just before your first appointment. She ask
 
 > `[flag: celia_ill = true]` **Amanda Troes:** "Your father called the residence. Your mother is at Katanaí General. She's conscious, and he's with her. He asked me to let you know."
 
+> "Did you speak to him yourself?"
+
+> **Amanda Troes:** "Yes. He rang from the desk by the lift. He'd been trying to get through to your office since eight."
+
+> "Has he got someone there with him?"
+
+> **Amanda Troes:** "Ivone went in with them. He's just sent her home for your mother's slippers. I've got the ward number here when you're ready."
+
 1. **"Make time for me to go."** `→ ward`
 2. **"Put me through to the ward."** `→ telephone`
 3. **"Ask my father to call when there's news."** `→ message`
@@ -57,7 +65,7 @@ Celia is watching the television mounted on the opposite wall.
 
 > **Celia Vento:** "I told him there was no need to call you. He doesn't listen."
 
-> `[if: flag.mother_asked_to_move]` **Celia Vento:** "And before you start, you asked me in July to move in with you. The answer is still no. I meant it last year and I mean it now."
+> `[if: flag.mother_asked_to_move]` **Celia Vento:** "And before you start, you asked me in July to move in with you. The answer is still no. You can ask your father if you like. He'll tell you the same thing."
 
 1. **"How are you feeling?"** `→ conversation`
    ↳ She reaches for the remote and turns down the television.
@@ -68,7 +76,7 @@ Celia is watching the television mounted on the opposite wall.
 
 ## conversation
 
-> **Celia Vento:** "Better than yesterday. They keep telling me I need to rest, and then somebody comes in to ask me another question."
+> **Celia Vento:** "I'm feeling better than I did yesterday. They keep telling me I need to rest, and then somebody comes in to ask me another question."
 
 A doctor comes to the bed and introduces herself. She asks Celia whether she can speak in front of you and your father. Celia nods and asks her to move closer so she can hear.
 
@@ -155,7 +163,7 @@ Amanda comes in from the corridor with her telephone held against her coat.
    ↳ > **Lucas Belzens:** "I'll give her the ward number so she can speak to the team first. I hope your mother is home soon."
    ↳ When you tell Celia about the offer, she asks what the physician will need from the ward and says she'll speak to her when she comes.
 3. **"My mother is not a matter between our parties, Senator."** `[flag: lucas_favour = refused]`
-   ↳ > **Lucas Belzens:** "No. She is not. I am sorry to have disturbed you."
+   ↳ > **Lucas Belzens:** "Of course. I'm sorry I caught you at a bad time."
 
 → hours
 
@@ -193,7 +201,7 @@ A man in a grey jacket waits at the door of the ward until Celia waves him in. H
 2. **"I'll come. Put me at the back, beside her."** `[if: !flag.promised_tabernacle_visit]` `[+1 RELIG]` `[fff opinion +1]` `[if: true]` `[flag: promised_tabernacle_visit = true]` `[flag: tabernacle_invited = true]` `[celia loyalty +1]`
    ↳ > **Celia Vento:** "At the back. She will last ten minutes at the back before someone brings her forward."
 3. **"A president does not attend one church's services, Pastor. I hope you understand."** `[flag: promised_tabernacle_visit = false]` `[flag: tabernacle_visit_status = 3]` `[celia loyalty -1]` `[fff opinion_rv -1]` `[-1 RELIG]`
-   ↳ > **Pastor Ezequiel:** "I understand the sentence. I will tell them you asked after their prayers."
+   ↳ > **Pastor Ezequiel:** "Of course, Madam President. I'll tell them I passed on the invitation."
    ↳ Celia looks at the television.
 
 → goodbye

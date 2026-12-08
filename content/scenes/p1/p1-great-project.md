@@ -15,11 +15,11 @@ turn: 3
 
 ## opening
 
-The Blue Room is much quieter than it was during your first cabinet meeting. Four chairs have been arranged at one end of the table, and the staff have left three project summaries at your place.
+The Blue Room is much quieter than it was during your first cabinet meeting. Five chairs have been arranged at one end of the table, and the staff have left three project summaries at your place.
 
 Livia is standing beside a small display board.
 
-> **Livia Harvan:** "We've received the updated proposals from Planning and Treasury. Planning has the staff to prepare a first order. Tobias needs to know which set of drawings to send them back with."
+> **Livia Harvan:** "We've received the updated proposals from Planning and Treasury. Tobias has a team ready to start on the drawings. We've got enough people for one job at a time."
 
 Fontes opens his folder.
 
@@ -34,6 +34,30 @@ Fontes has left the signature box on his payment schedule empty.
 Mertens takes his seat.
 
 > **Caio Mertens:** "And give me something to discuss with the senators."
+
+He looks over Marne's shoulder at the board.
+
+> **Caio Mertens:** "Tobias, if I go to Tapira and tell them the railway will get their grain to the port more cheaply, when can I say they'll see the difference?"
+
+> **Tobias Marne:** "As soon as we open the first stretch. We can use the existing junction."
+
+> **Alexander Fontes:** "Which farmers are you talking about?"
+
+Marne gets up and traces a short section of the route with his finger.
+
+> **Tobias Marne:** "Anyone who can get a load here by road."
+
+> **Alexander Fontes:** "That's what I thought. The growers further inland could be paying the same haulage bill for years. They'd be paying their share of the railway from the first day."
+
+> "Have you allowed for that in the figures you've given me?"
+
+> **Alexander Fontes:** "In mine, yes. Tobias has a different estimate of how far a lorry can get in a morning."
+
+> **Tobias Marne:** "I had a driver take me out there last month. Alexander's still using the times from before they resurfaced the road."
+
+Fontes leans across to look at the junction.
+
+> **Alexander Fontes:** "Let me have those times, then. I'll run it again."
 
 → counsel
 
@@ -50,19 +74,19 @@ Mertens takes his seat.
 
 Fontes gives you his copy of the estimates. Two columns run down the page, one for Treasury receipts and one for what it will cost to keep each project operating.
 
-> **Alexander Fontes:** "The mineral development has substantial initial costs and the potential to generate considerable revenue later. The railway would require a sustained commitment over several years, with much of the financial benefit accruing indirectly through economic activity."
+> **Alexander Fontes:** "We'd spend a good deal on the mine before we sold the first shipment. After that, it could earn the Treasury quite a bit. We'd be paying for the railway for years. Most of what we'd get back would come from taxes on the businesses along the line."
 
 > **Alexander Fontes:** "Finishing the sanitation works would ordinarily be the least expensive of the three, because much of the infrastructure has already been built. The outstanding contractual terms will matter."
 
 1. **"Which has the most predictable financial return?"**
-   ↳ > **Alexander Fontes:** "They have different types of return. The mine depends on production and market conditions. The railway depends on usage and economic development. Much of the value of sanitation is in living conditions, health and the costs families currently bear."
+   ↳ > **Alexander Fontes:** "I can give you a fairly good estimate of what a family saves once they're connected to the water supply. For the mine I'd have to guess what the ore will sell for, and for the railway, how much freight we'll carry."
 2. **"Thank you."**
 
 → counsel
 
 ## delivery
 
-> **Tobias Marne:** "The mine requires several preliminary agreements, assessments and supporting facilities. The railway can be developed in sections, although coordination will be important. The sanitation works need an inspection and a resolution of the outstanding contract."
+> **Tobias Marne:** "I'd send an inspector out to the sanitation works tomorrow if we could settle the contract. We could also start on one section of the railway while we're still working out the rest of the route. The mine will take longer. We have surveys to do and agreements to reach before we can even start on the access roads."
 
 1. **"Can we monitor the projects directly from the presidency?"**
    ↳ > **Tobias Marne:** "Certainly. My office can prepare progress reports and arrange visits when there are particular matters you want to review."
@@ -81,7 +105,7 @@ Livia points to the three project locations.
 1. **"What would the indigenous communities expect from the government?"**
    ↳ > **Livia Harvan:** "We would need to speak with the affected communities. Their concerns may include land, environmental protection and the arrangements for sharing any local benefits."
 2. **"Which regions would see the earliest improvements?"**
-   ↳ > **Livia Harvan:** "That will depend on the proposal and its implementation. Sanitation could deliver relatively direct improvements once connections are completed. The other two have more extensive preparatory work."
+   ↳ > **Livia Harvan:** "Probably Ibicuí. There are streets in Katanaí where all that's left to do is connect the houses. It'll be a while before anyone can put a consignment on a train."
 3. **"Understood."**
 
 → counsel
@@ -94,7 +118,7 @@ Livia points to the three project locations.
 
 1. **"I won't make commitments to contractors in exchange for support."** `[show if: flag.patronage_redline]`
    ↳ He nods.
-   ↳ > **Caio Mertens:** "I remember. I'll focus on the proposal and the interests of the constituencies."
+   ↳ > **Caio Mertens:** "I remember. I can talk to a senator about what his district needs without asking who he wants to build it."
 2. **"We'll discuss congressional support when the budget is ready."**
    ↳ > **Caio Mertens:** "I'll prepare the ground in the meantime."
 3. **"Thank you."**
@@ -105,9 +129,9 @@ Livia points to the three project locations.
 
 Fontes glances at Marne.
 
-> **Alexander Fontes:** "Potentially. It would depend on the funding available, the terms of any external financing and what you intend to spend on other priorities."
+> **Alexander Fontes:** "Possibly. How much are you prepared to borrow? And what else would you be willing to give up in the budget?"
 
-> **Tobias Marne:** "There are other projects under preparation as well. We can review the investment programme again once we have a clearer picture of the government's capacity."
+> **Tobias Marne:** "Let's have another look when the budget's ready. I'll have a few more proposals for you by then."
 
 > **Alexander Fontes:** "I would prefer not to commit the same money twice."
 
@@ -116,13 +140,13 @@ Fontes glances at Marne.
 ## choice
 
 1. **"Develop the rare earths in Ibira."** `[flag: great_project = 1]`
-   ↳ > **Tobias Marne:** "The survey can tell us where the work could begin. It can’t tell us what the communities will agree to."
+   ↳ > **Tobias Marne:** "I'll take the survey up to Ibira. I'd like the communities there to see the sites we're considering."
    ↳ > **Alexander Fontes:** "It is the one that can pay for itself. Until it opens, the people who see a difference live in Ibira."
 2. **"Develop the national railway."** `[flag: great_project = 4]`
    ↳ > **Tobias Marne:** "The junction can come into use ahead of the full line. We still need a route the local offices can act on."
    ↳ > **Alexander Fontes:** "It pays back slowly and to many people. The producers along the line will notice first."
 3. **"Finish the housing and sanitation works."** `[flag: great_project = 6]`
    ↳ > **Tobias Marne:** "The survey lists the streets that can be connected first. The contract still has to cover that work."
-   ↳ > **Alexander Fontes:** "It will not show in the output figures. It will show on the hills above Katanaí."
+   ↳ > **Alexander Fontes:** "The families on the hills above Katanaí should see quite a saving on water. It'll hardly register in our output figures."
 4. **"Leave the capital uncommitted."** `[flag: great_project = 0]`
    ↳ > **Alexander Fontes:** "I’ll keep the estimates. No one can order work against them."

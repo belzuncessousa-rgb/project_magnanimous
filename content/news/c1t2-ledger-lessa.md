@@ -7,6 +7,8 @@ when: "!(flag.reform_stance_public && flag.reform_stance == 1)"
 priority: 1
 ---
 
-# Who Pays, Who Votes
+# Lessa renews push for Senate vote
 
-Senator Augusta Lessa has renewed her nine-year campaign to apportion the Senate by each state's share of national output, under which Ibicuí, which produces close to half of what the country earns, would no longer carry the same twenty senators as states a tenth of its size. The Civic Alliance and Ibicuí's business associations are reported to be signing her motion "faster than she can print it". The senator has yet to secure a place for the motion on the Senate calendar.
+Ibicuí produces close to half the country’s output and has the same twenty senators as every other state. Augusta Lessa has spent nine years trying to change that.
+
+Her proposal to link seats to economic output has won support from the Civic Alliance and business associations in Ibicuí. She still needs a place on the Senate calendar.

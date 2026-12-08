@@ -103,7 +103,7 @@ describe('a big state: the money passes through the Treasury', () => {
   }, 300000);
 
   it('Fontes says in plain words why a state through which more money passes has no more to spend, only to that state', () => {
-    const SAY = /A state through which more money passes has more people on its payroll\. It does not have more to spend/;
+    const SAY = /collect every fare now.*pay the crew and keep the thing afloat/;
     const review = (turnover: number) => {
       const game = fixture(7, 1);
       game.state.flags.public_turnover = turnover;

@@ -18,7 +18,7 @@ Marne spreads a site plan on your desk and sets the draft work order beside it. 
 
 `[if: flag.taua_consulted || flag.taua_forced]` Iracema Tuyú is sitting beside Marne. The map she brought to the shelter lies folded on her lap.
 
-> **Tobias Marne:** "This is the first work order for Tauá. I'll show you the area it covers. If you're ready to use this draft, we'll fill in who operates the mine and put the finished page in front of you."
+> **Tobias Marne:** "Let me show you how much of Tauá we can start on. If you're happy with the boundary, all we need on this order is the name of the company that'll run the mine."
 
 > `[if: !flag.taua_consulted && !flag.taua_forced && flag.taua_parallel_review]` **Tobias Marne:** "We kept the surveys going while the councils discussed access. Here's where those surveys stopped. The title office has since cleared the old loading yard, and Tuyú brought signed access terms from two councils for that parcel. The third landing still has its hearing to come. Its road is outside the order."
 
@@ -42,7 +42,7 @@ Marne spreads a site plan on your desk and sets the draft work order beside it. 
 3. **"Reserve the capital."** `[flag: project1_held = true]` `→ END`
    ↳ > **Tobias Marne:** "I'll leave the draft here. I'll tell the site the work order is on hold."
 4. **"Include the survey road and the landing."** `[show if: flag.taua_consulted]` `[flag: project1_draft = road]` `→ operator`
-   ↳ > **Tobias Marne:** "On this scope I expect the mine to open a season later. I'll leave the yard for a separate order."
+   ↳ > **Tobias Marne:** "That puts the opening back a season, I think. We'll need a separate order for the yard."
    ↳ > **Iracema Tuyú:** "If you sign, may I take a copy? The boatman will want to see the landing works marked on it."
 5. **"Put the full yard in the order."** `[show if: flag.taua_forced]` `[flag: project1_draft = full]` `→ operator`
    ↳ > **Tobias Marne:** "Once you sign, the crew can start on the full yard this month."
@@ -52,7 +52,7 @@ Marne spreads a site plan on your desk and sets the draft work order beside it. 
 
 Fontes points to a blank line above the place for your signature.
 
-> **Alexander Fontes:** "The draft needs the operator before you can sign. That's the company responsible for the mine when the works are finished. I've put the financing for each arrangement on this sheet."
+> **Alexander Fontes:** "Before you sign, I'd like to go over the figures with you. How much we pay now depends on who you want to run the mine once it's built."
 
 > **Alexander Fontes:** "A state company. We pay the 61.0 now. Once the mine opens, the company makes regular payments to the Treasury."
 
@@ -60,7 +60,7 @@ Fontes points to a blank line above the place for your signature.
 
 > **Alexander Fontes:** "A concession requires no payment from the Treasury. The operator pays us 20.0 at signature and keeps the income from the mine. I expect the state company would pay us more over what's left of the term."
 
-> **Tobias Marne:** "With a concession, I'd expect the company to get more ore out of the mine and reach that level sooner. The company would run the mine itself."
+> **Tobias Marne:** "I'd expect a company with a concession to reach full production sooner. It would be free to decide how much ore to take out."
 
 > `[if: flag.zharan_in_ibira || flag.zharan_financing_project == 1]` **Alexander Fontes:** "The Zharani offer for the concession is 26.0. We'd be accepting their operator and their bank with it."
 

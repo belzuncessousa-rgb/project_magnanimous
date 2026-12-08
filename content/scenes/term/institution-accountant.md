@@ -23,11 +23,11 @@ The Justice minister lays one invoice and a handwritten note on your desk. The p
 
 > `[if: !flag.justice_referral_action]` **Renata Salgado:** "She came to the Justice counter after she couldn't get the second invoice at work. The clerk took a copy of what she had."
 
-> **Renata Salgado:** "We can match the first reference to the invoice here. The accounts office hasn't confirmed the second entry. We would need the original record to say whether money went out on it."
+> **Renata Salgado:** "This invoice accounts for the first payment. I asked Accounts about the second one. Until we see the original entry, we can't even be sure the money went out."
 
 > **Lara Vento:** "What did she ask for?"
 
-> **Renata Salgado:** "She wants to know who has the references now. She goes back to work on Monday and would like someone she can call before then."
+> **Renata Salgado:** "A name and a phone number. She wants to talk to whoever has her papers before she goes back to work on Monday."
 
 1. **"Ask the protection office to contact her and refer the records."** `[flag: accountant_review = referral]`
    ↳ > **Renata Salgado:** "I'll send the records on and have the registry confirm where they went. The protection office can speak to her directly and tell her what it can offer."

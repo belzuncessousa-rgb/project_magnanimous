@@ -47,9 +47,9 @@ The chief of staff has called the security cabinet back to the room where it hea
 
 > `[if: flag.files_study && flag.archive_military_registers_open]` **Renata Salgado:** "The authority for inspection covers the two registers on the tables. Requests for individual files still go through the registry."
 
-> `[if: flag.files_statement]` **Renata Salgado:** "We gave them a statement and no study. The statement is being quoted back to us."
+> `[if: flag.files_statement]` **Renata Salgado:** "We never commissioned the study. The families have been quoting our own statement back to us."
 
-> `[if: flag.files_shelved && !flag.voss_resigned]` **Aldric Voss:** "We decided in this room to leave the arrangements as they were. I would prefer to leave them."
+> `[if: flag.files_shelved && !flag.voss_resigned]` **Aldric Voss:** "Last time we discussed this, we agreed to keep the rules as they were. I'd still prefer that."
 
 > `[if: !flag.files_study && !flag.files_statement && !flag.files_shelved && !flag.archive_military_registers_open]` **Renata Salgado:** "This cabinet has yet to take a position on the petition. The registry has its number and the addresses to write to. We still owe it an instruction."
 
@@ -158,13 +158,13 @@ The chief of staff calls Rosa Delmar from the next room. She leaves the door ope
 
 > `[if: flag.files_outcome == 'opened' && flag.archive_military_registers_open]` **Rosa Delmar:** "I'll go back, then. I found the date in the second register. I want to see what it gives for the place."
 
-> `[if: flag.files_outcome == 'compact']` **Rosa Delmar:** "So I will know where he is. And I am not to ask who took him there. Tell the President I'll come for the first part."
+> `[if: flag.files_outcome == 'compact']` **Rosa Delmar:** "Then I'll come and find out where he's buried. Will you tell the President I still want to know who took him there?"
 
-> `[if: flag.files_outcome == 'curated']` **Rosa Delmar:** "A complete box. After all this time. Tell her thank you. Tell her I said it twice."
+> `[if: flag.files_outcome == 'curated']` **Rosa Delmar:** "Did you say the whole box? Please thank her for me. Would you tell her yourself?"
 
 > `[if: flag.files_outcome == 'sealed']` **Rosa Delmar:** "Then we will stand outside on Thursdays, as we did before she was elected. She knows where to find us."
 
-> `[if: flag.files_outcome == 'waiting' && !flag.archive_military_registers_open]` **Rosa Delmar:** "No answer is an answer we know. I'll tell the others."
+> `[if: flag.files_outcome == 'waiting' && !flag.archive_military_registers_open]` **Rosa Delmar:** "I was hoping I'd have something to tell the others this time. I'll let them know we're still waiting."
 
 > `[if: flag.files_outcome == 'waiting' && flag.archive_military_registers_open]` **Rosa Delmar:** "We'll keep going to the room. Can the registrar tell us where to ask for the files that are still closed? Some of us have got as far as a date."
 
@@ -182,11 +182,11 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 ⚙️ The two files of this morning touch (armed-forces dossier, review round 2): the law applied to the army, then to the presidency. One line, by what Lara has just decided about the registers (`files_outcome`).
 
-> `[if: flag.files_outcome == 'opened' || flag.files_outcome == 'compact']` **Renata Salgado:** "This morning you asked the officers to accept a file. This one is yours."
+> `[if: flag.files_outcome == 'opened' || flag.files_outcome == 'compact']` **Renata Salgado:** "The investigators will be asking this office for records, just as we've asked Defense for theirs."
 
-> `[if: flag.files_outcome == 'sealed' || flag.files_outcome == 'curated']` **Renata Salgado:** "This morning you closed one file. I'm asking you not to close this one."
+> `[if: flag.files_outcome == 'sealed' || flag.files_outcome == 'curated']` **Renata Salgado:** "I know you've decided to limit what people can see in the military files. I'd like you to give the department access to everything it needs in this case."
 
-> `[if: flag.files_outcome == 'waiting']` **Renata Salgado:** "This morning you asked one file to wait. This one won't."
+> `[if: flag.files_outcome == 'waiting']` **Renata Salgado:** "We could put off a decision on the registers. I'm afraid the investigators here are already getting ready to write to you."
 
 > `[if: flag.lara_benefit > 0 && flag.lara_offer_from != 'corvel' && flag.lara_offer != 'care']` **Renata Salgado:** "A payment you received from a company that holds federal contracts. It belongs to a senator's cousin."
 
@@ -202,14 +202,14 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 > `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision != 1 && flag.accountant_review != 'receipt']` **Renata Salgado:** "Favours paid for votes, and papers that were filed without the page that explained them."
 
-> **Renata Salgado:** "I am telling you before the investigators ask for the records. I think I owe you that. I don't owe you more."
+> **Renata Salgado:** "I thought you ought to hear it from me before the investigators start asking for records. That's as much as I can do for you, Madam President."
 
 1. **"Give the department what it asks for. Keep me out of the room."** `[flag: own_file = cooperate]` `[salgado loyalty +2]` `[flag: path_hold += 1]` `[-1 STRUCT]`
    ↳ > **Renata Salgado:** "Then it will go as any file goes. Thank you."
 2. **"Ask them to wait until after the election."** `[flag: own_file = pending]` `[flag: salgado_resigned = true]` `[flag: corruption += 1]` `[flag: voice += 1]` `[media opinion -1]`
    ↳ > **Renata Salgado:** "I can't ask them that, and I can't stay if you do. The file stays where it is. My letter will be on your desk tonight."
 3. **"Fold the department back into the ministry."** `[flag: own_file = suppressed]` `[flag: salgado_resigned = true]` `[flag: initiative.anticorruption = false]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[ca opinion -2]` `[media opinion -2]` `[+1 STRUCT]`
-   ↳ > **Renata Salgado:** "You can do that with a signature. You'll do it without mine. I'll clear my office by Friday."
+   ↳ > **Renata Salgado:** "You have the authority to do that. You'll need someone else to sign for Justice. I'll clear my office by Friday."
 
 → close
 

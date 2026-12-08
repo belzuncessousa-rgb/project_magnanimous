@@ -316,7 +316,7 @@ describe('The benches in person: the rooms', () => {
     expect(unheard).toMatch(/Caio Mertens: The Front is against a text that puts Tekoku behind Mognagna/);
     const heard = play(fixture(4, 1, { 'room.opp': true, 'room.nf': true }), 'term-pec-draft', [...picks]).heard;
     expect(heard).not.toMatch(/Odel's party is against|The Front is against/);
-    expect(heard).toMatch(/Caio Mertens: That is thirty-two seats against unless both were given what they asked/);
+    expect(heard).toMatch(/Caio Mertens: That’s thirty-two votes against us unless we can come to terms with both parties/);
   });
 });
 
@@ -418,7 +418,7 @@ describe('A side-demand is a debt: kept or broken at the coalition calendar', ()
     benchesStep(s);
     expect(s.regions.tekoku!.infrastructure).toBe(road + 2);
     const review = play(later(s, 7, 1), 'term-record-review').heard;
-    expect(review).toMatch(/Caio Mertens: The border road in Tekoku is under way/);
+    expect(review).toMatch(/Caio Mertens: Work’s started on the border road in Tekoku/);
     expect(review).toMatch(/Caio Mertens: Professor Babau sits on the wage council/);
     const stop = play(later(s, 8, 2, { campaign_active: true }), 'term-campaign-tekoku').heard;
     expect(stop).toMatch(/Resident: There are crews on the border road/);
@@ -472,11 +472,11 @@ describe('A side-demand is a debt: kept or broken at the coalition calendar', ()
 
   it('the calendar names the promises of February', () => {
     const calendar = play(later(promised().state, 6, 2), 'party-coalition-calendar').heard;
-    expect(calendar).toMatch(/Caio Mertens: Some of these were said in this office in February/);
+    expect(calendar).toMatch(/Caio Mertens: .*meetings we had here in February/);
     expect(calendar).toMatch(/Caio Mertens: Daur, for the Front: the border road/);
     expect(calendar).toMatch(/Caio Mertens: Keln again: the seat on the wage council/);
     expect(calendar).not.toMatch(/the housing line you promised/);
-    expect(calendar).toMatch(/Odel Harvan: The promise to my party was a ministry, later/);
+    expect(calendar).toMatch(/Odel Harvan: When I asked you about a ministry for my party, you said we'd settle it later/);
   });
 });
 

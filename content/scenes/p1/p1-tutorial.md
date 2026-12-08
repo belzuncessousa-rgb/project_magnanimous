@@ -20,7 +20,9 @@ scheduled: true
 
 Your office is on the first floor of the palace, with a view of Plateau Square. Workers are already taking down the stage from this morning.
 
-Amanda Troes is waiting at a small table by the window with a laptop and a grey notebook. She is your personal secretary. She manages your diary, your correspondence and the briefings that reach your desk, and she will be with you at most meetings. She is the same age as you. You met at law school and shared a flat for three years. She has no party and has never wanted one. She has short grey hair and reading glasses on a cord.
+Amanda Troes is waiting at a small table by the window with a laptop and a grey notebook. She pushes her reading glasses up into her short grey hair as you come in. The cord catches on her earring.
+
+You and Amanda are the same age. You met at law school and shared a flat for three years. She's always stayed out of party politics. As your personal secretary, she'll manage your diary, sort through your letters and briefings, and sit in on most of your meetings.
 
 > **Amanda Troes:** "Ten minutes. Livia's people have set up the system the way they set it up for every president. I'd like you to know how it works before they start using it on you."
 
@@ -28,6 +30,14 @@ Amanda Troes is waiting at a small table by the window with a laptop and a grey 
 2. **"Just give me the essentials, Amanda."** `→ skip`
 
 ## map | The Map
+
+Amanda turns the laptop towards you. Tomorrow's diary is open at an entry marked *Private meeting with the President*.
+
+> "Who am I meeting?"
+
+> **Amanda Troes:** "You. That's the half hour I put aside for you to read your post. If I leave it blank, somebody books it."
+
+She switches to the map.
 
 > **Amanda Troes:** "Everything you have to deal with appears on this map of the country."
 
@@ -89,7 +99,7 @@ The screen shows Kunasai and its neighbours. `[highlight: map]`
 
 `[highlight: end-turn]` When you have done what you need to, end the period here. The country moves on, the newspapers come out, and the next period begins.
 
-> **Amanda Troes:** "That's all of it. The rest you'll learn by doing, which is how you learned everything else."
+> **Amanda Troes:** "That's as far as I got this morning. If you get stuck, give me a shout and we'll work it out together."
 
 1. **"Thank you, Amanda."** `[flag: tutorial_done = true]` `[flag: seen_tutorial = true]`
    ↳ She closes the laptop and opens the notebook.

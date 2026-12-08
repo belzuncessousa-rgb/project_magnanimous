@@ -26,13 +26,13 @@ The municipal engineer puts a second map on the table.
 
 > **Resident:** "My father wants to stay. He asked me to make sure the truck still comes if we put our names down to ask about a room."
 
-> **Lara:** "Leave him on the relief list. Asking about a move doesn't change the household's place on it."
+> **Lara:** "Yes, the truck will still come. Your father can ask about a room and keep his place on the relief list."
 
 The clerk sets out a form for questions and a separate form for households interested in an offer.
 
 > **Clerk:** "The travel and settling money is on this estimate. Housing and school places are for the receiving town to confirm. Once we have a written offer, the family can decide whether it wants to take it."
 
-1. **"Fund a voluntary relocation offer and ask each receiving town for a capacity limit."** `[cost: 10 FC]` `[flag: mognagna_relocation = offered]`
+1. **"Fund a voluntary relocation programme. Ask each town how many families it can take."** `[cost: 10 FC]` `[flag: mognagna_relocation = offered]`
    ↳ > **Clerk:** "I'll register interest and ask each town for its limit. Before I book anyone's travel, I'll need the town's written offer and the family's consent."
 2. **"Keep people in place and bring me a costed water network."** `[flag: mognagna_relocation = water_review]`
    ↳ > **Engineer:** "I'll survey the network and bring back prices and a schedule for the repairs. The depot will still use the present delivery list while we do that."

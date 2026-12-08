@@ -13,13 +13,13 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ## opening
 
-The chief of staff puts a blank coalition reply form beside a stack of letters from municipal arts offices. Both have names on them. Neither has a staff rota attached.
+Livia brings in a stack of letters from the municipal arts offices. Halfway down she finds a request from a coalition deputy and puts it to one side.
 
-> **Livia Harvan:** "The coalition office would give each bench someone to call about its written commitments. The culture fund needs staff to read applications and send decisions back to the towns. People are already asking which desk will answer."
+> **Livia Harvan:** "I’ve had this one twice already. He wants to know what we’ve agreed to in writing. If we open the coalition office, somebody there can keep track of that for each party."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Livia Harvan:** "Each new programme takes a one-time 5.0 to set up. The staff after that are paid out of the total you signed."
+> **Livia Harvan:** "And I need people to read the grant applications. Some of these towns have been waiting weeks for an answer. It’ll cost 5.0 billion to open each office. I can pay the staff out of my budget after that."
 
 → instructions
 
@@ -34,7 +34,7 @@ The chief of staff puts a blank coalition reply form beside a stack of letters f
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.coalition_office || flag.mandate.culture_fund)]` `→ END`
    ↳ > **Livia Harvan:** "The existing desks can answer through their usual numbers. I'll tell them the new requests are still with us."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.coalition_office || flag.mandate.culture_fund]` `→ END`
-   ↳ > **Livia Harvan:** "That rota goes to staffing today. I'll put the other request back with the letters still waiting."
+   ↳ > **Livia Harvan:** "I’ll get them started today. I can handle the other calls for now."
 
 ## more
 

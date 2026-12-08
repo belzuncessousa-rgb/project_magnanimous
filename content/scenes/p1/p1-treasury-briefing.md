@@ -43,7 +43,7 @@ He leaves the annex open between you.
 ⚙️ Optional follow-ups (information only).
 
 1. **"Who else knows all this?"** `[once]` `→ questions`
-   ↳ > **Alexander Fontes:** "The Fund knows the size of the debt; it's in their reports. The unpaid bills, only the last Treasury minister and my staff. The details of the Corvel contract, probably only me. They're in the annexes, and few people read those."
+   ↳ > **Alexander Fontes:** "The Fund publishes the debt figures. As far as I know, only my staff and the last minister have seen the unpaid bills. As for Corvel, I doubt anyone else here has read all fourteen annexes."
 2. **"How bad are Corvel's prices?"** `[once]` `→ questions`
    ↳ > **Alexander Fontes:** "Annex nine lists the unit prices. A metre of sewer pipe was priced at about what a metre of railway costs. I'd estimate the works were overpriced by about forty percent."
 3. **"What does the Fund expect from us?"** `[once]` `→ questions`
@@ -54,7 +54,7 @@ He leaves the annex open between you.
 
 ⚙️ Two decisions in this office: who is told about the unpaid bills, and where the Corvel binder goes. Fontes guards the Treasury and dislikes surprises; he wants the figures trusted. Earlier decision answered for: none (he reads back the inherited accounts). Who answers for these: Anselm Royce at 2.1 (`p2-fund-mission`: the Fund already has most of the numbers), Pelan Avros at 1.3 (`p1-avros-bench`, who has heard someone is reading the contract), Marne at 3.1 (`p2-contractor`, the Corvel option), and Salgado's department if it is funded (`p3-crisis-avros`). Compass: none (how the news is handled informs; it is not yet a direction). Course: public = a line held; blaming the last government = an outcome forced; the binder kept closed = a rule bent. One voice beat at most: the binder's thought is silent when "nobody" already had its own.
 
-> **Alexander Fontes:** "The first thing I can't decide for you: who do we tell about the unpaid bills and the real size of the problem, and how?"
+> **Alexander Fontes:** "How do you want me to handle the unpaid bills? I need to know who gets to see these figures and what we should tell them."
 
 1. **"The public. This week, in plain language."** `[fontes loyalty +2]` `[flag: hole_public = true]` `[approval -3 @ all]` `[media opinion +1]` `[flag: path_hold += 1]`
    ↳ > **Alexander Fontes:** "Good. The markets will be unhappy for a few days. After that they'll trust our figures more."

@@ -32,15 +32,15 @@ The chair waits for the boat from the far bank. Its passengers leave their bags 
 
 ⚙️ Tuyú's consent at the stop (Claude, review round 2 B44, T24): the full yard signed over two councils (`ibira_consent_breach`, `term-award-1-1`) is said to her face by Iracema Tuyú.
 
-> `[if: flag.ibira_consent_breach]` **Iracema Tuyú:** "You asked what we agreed. Two councils agreed to nothing, and the yard was signed over them. I have come to say that in a room where it is written down."
+> `[if: flag.ibira_consent_breach]` **Iracema Tuyú:** "You asked me what we'd agreed to. Two of our councils objected and you signed off on the yard anyway. I'd like whoever's taking the minutes to include that, please."
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
-> `[if: flag.rt_status == 'dismantled']` **Resident:** "The district office on the river opened again in the spring. There is a clerk in it. She is from here."
+> `[if: flag.rt_status == 'dismantled']` **Resident:** "They opened the district office down by the river again this spring. I know the woman they've got behind the counter. She's from here."
 
 > `[if: flag.record.cartels == 'war']` **Resident:** "Half the benches are empty because people will not cross the river after dark."
 
-> `[if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` **Fixer:** "A full hall is easy to arrange, Madam President. The people who keep the river quiet can also fill it. You need only not ask who they are."
+> `[if: flag.record.cartels == 'dominance' || flag.rt_status == 'stronger']` **Fixer:** "I could have this hall full for you, Madam President. I know a few people who keep things quiet along the river. Best if we leave their names out of it."
 
 ⚙️ The seat schedule comes back (mechanics-pec review, round 2, B53): one line that answers the governor's question from the sitting that passed the text (`constitution.seats_applied`, `transfer_safeguard`; equalization protects the payments as well).
 
@@ -56,7 +56,7 @@ The chair waits for the boat from the far bank. Its passengers leave their bags 
 
 ⚙️ The stop reads the state's record (election rule R8; `record.col.ibira` = rose / flat / fell is written by the engine at 8.1 and 8.2 from the change in living conditions here over the term). Where conditions fell, a resident says so before Lara speaks. Tone: tired, not hostile.
 
-> `[if: flag.record.col.ibira == 'fell']` **Resident:** "I used to take the market boat twice a week. These days I wait till I have enough to sell to pay for the fare. Tell me when that boat gets easier to take."
+> `[if: flag.record.col.ibira == 'fell']` **Resident:** "I used to get the market boat twice a week. Now I wait until I've got enough to sell to cover the fare. When's that going to come down?"
 
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.ibira`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.ibira`, for the epilogue). The player learns which from the room's reply. No figures.
 

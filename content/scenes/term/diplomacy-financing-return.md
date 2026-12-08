@@ -17,7 +17,7 @@ Fontes has laid the replies beside the domestic estimate. He shows you the space
 
 > `[if: flag.pryce_financing_project == flag.great_project]` **Alexander Fontes:** "Pryce sent us the lender's name. They want to agree on the review conditions before they give us a repayment schedule. I can't put a date on that."
 
-> `[if: flag.zharan_financing_project == flag.great_project]` **Tobias Marne:** "Sadrah's office sent a list of the orders its suppliers would take. The full proposal still leaves us to price the work those orders would leave out."
+> `[if: flag.zharan_financing_project == flag.great_project]` **Tobias Marne:** "Sadrah sent us a list of what his suppliers can deliver. Look how much of the work we'd still have to get quotes for ourselves."
 
 Fontes turns the domestic estimate towards you.
 

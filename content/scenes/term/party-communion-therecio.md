@@ -43,7 +43,7 @@ Therecio sets the ladle down and passes Mertens a folded sheet.
 
 > **Caio Mertens:** "If we issue a state invitation, the Faith and Family Front will say the government has chosen a church. They have nine seats and long memories."
 
-> **Archbishop Therecio:** "The second matter is those plates. Forty parishes run kitchens. They'd like to apply to the municipalities, be inspected, and be paid for the meals they serve, as a bakery would be. At the moment the municipalities don't pay them for those meals."
+> **Archbishop Therecio:** "My other question is about lunch. Forty of my parishes run kitchens like this one, at our own expense. Could we apply to the municipality the way that bakery across town does? We'd be happy to have an inspector in if it meant we could get paid for the meals."
 
 → questions
 
@@ -52,7 +52,7 @@ Therecio sets the ladle down and passes Mertens a folded sheet.
 1. **"Why does he want to come now?"** `[once]` `→ questions`
    ↳ > **Archbishop Therecio:** "Because my churches are emptier than they were, Madam President, and the halls of the Tabernacle are full on Wednesdays. A visit will not change that. It would remind people that we are still here."
 2. **"What would a state visit cost?"** `[once]` `→ questions`
-   ↳ > **Caio Mertens:** "About 6.0 from the Treasury for the ceremony and security. And Pastor Muul's good humour for a year, which has no line in the budget."
+   ↳ > **Caio Mertens:** "About 6.0 from the Treasury for the ceremony and security. I wouldn't count on another invitation to Pastor Muul's for a while, either."
 3. **"Who eats in the parish kitchens?"** `[once]` `→ questions`
    ↳ > **Archbishop Therecio:** "Whoever comes. We do not ask what they believe. Some of them eat at the Tabernacle's hall on Wednesday and with us on Thursday. I think that is sensible of them."
 4. **"I'll give you my answers."** `→ visit`

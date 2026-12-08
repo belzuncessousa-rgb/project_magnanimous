@@ -33,14 +33,14 @@ The registrar opens the third file. The estate and the household have both signe
 
 > **Julio Porper:** "He wants his holding left off the first docket. The district can choose where the registry team starts."
 
-> **Tenant representative:** "We heard that, Governor. We are standing here."
+> **Tenant representative:** "Governor, if you leave him off the list, what am I supposed to tell my mother?"
 
 1. **"Fund the registry, legal assistance and independent hearings."** `[cost: 12 FC]` `[flag: mognagna_title = hearings]`
    ↳ The justice officer posts the first filing date and where the households can get help preparing papers. The clerk writes a docket number on the tenant's receipt.
 2. **"Advance the filed voluntary transfer under current law."** `[flag: mognagna_title = voluntary]`
    ↳ The registrar sends the voluntary sale to the office that checks both signatures and the payment. The boundary dispute and the receipts claim keep their places on the docket.
 3. **"Hold the question until the legal and fiscal review is complete."** `[flag: mognagna_title = held]`
-   ↳ The clerk receipts all three files. She gives each household the office to contact for the missing authority or estimate. The current entries stay in use.
+   ↳ The clerk writes out three receipts. On the back of each she puts the number of the office handling the next step. The register stays as it was.
 4. **"His estate stays off the first docket. Take his trucks."** `[flag: coronel_pact = true]` `[flag: mognagna_title = held]` `[porper loyalty +1]` `[opp opinion_rv +1]` `[landless opinion_rv -3]` `[cv opinion_rv -1]` `[approval_rv +2 @ mognagna]` `[household -4 @ mognagna]` `[-1 WELF]`
    ↳ > **Julio Porper:** "I'll ask Almeida to send the trucks tomorrow. I'll have his office send the stops to the district."
    ↳ The tenant representative folds her receipts back into their envelope. The clerk removes one file from the docket and leaves the other two.

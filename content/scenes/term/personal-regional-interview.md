@@ -22,7 +22,7 @@ The producer turns the copy round. The clerk has written both telephone numbers 
    ↳ > **Lara Vento:** "I'll ask each ministry for a number the district clerk can use while someone's at the desk. Ask me again when they've sent the list."
    ↳ The producer writes down the promise beside the two numbers.
 2. **"Tell her which questions are still waiting for a reply."** `[flag: regional_interview = waiting]`
-   ↳ > **Lara Vento:** "We owe that woman an answer about who inspects her road. There are requests waiting for a department to take them. You can say which ones are waiting. I'll give you the ones I can verify."
+   ↳ > **Lara Vento:** "We owe her an answer about that road. There are other requests like hers that no department has picked up yet. I'll give you a list of the ones I can confirm, and you can report those."
    ↳ The producer asks for the dates beside each request so she can check them before the interview airs.
 3. **"Keep the conversation off the record."** `[flag: regional_interview = private]`
    ↳ The producer stops the recorder in front of you. The red light goes out. She turns the request over and asks whether she can leave a copy for the office.

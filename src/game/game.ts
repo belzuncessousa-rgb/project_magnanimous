@@ -55,6 +55,7 @@ export class Game {
     state.activePopups ??= [];
     const game = new Game(content, state);
     if (game.fullTerm) initializeTerm(state);
+    game.syncSceneReactions();
     return game;
   }
 
@@ -196,6 +197,7 @@ export class Game {
     if (!this.state.completedScenes.includes(id)) this.state.completedScenes.push(id);
     // DATA-SCHEMAS: seen_<scene_id_with_underscores>
     this.state.flags[`seen_${id.replace(/-/g, '_')}`] = true;
+    this.syncSceneReactions(id);
     if (!this.fullTerm) return;
     recordTermDecision(this.state, id);
     finishStoryEncounter(this.state, id);
@@ -266,11 +268,28 @@ export class Game {
     return this.state.activePopups.map((id) => this.popup(id)).filter((p): p is Popup => !!p);
   }
 
+  /** Resolve same-turn reactions only once the triggering choices have been made.
+   * Older saves may already have a default reaction queued before the speech. */
+  private syncSceneReactions(sceneId?: string) {
+    const s = this.state;
+    for (const p of this.content.popups) {
+      if (!p.afterScene || (sceneId && p.afterScene !== sceneId) || p.chapter !== s.chapter || p.turn !== s.turn) continue;
+      if (s.completedScenes.includes(p.afterScene) && test(s, p.when)) {
+        if (!s.activePopups.includes(p.id)) s.activePopups.push(p.id);
+        if (!s.shownPopups.includes(p.id)) s.shownPopups.push(p.id);
+      } else if (s.activePopups.includes(p.id)) {
+        s.activePopups = s.activePopups.filter(id => id !== p.id);
+        if (!this.isRead(p.id)) s.shownPopups = s.shownPopups.filter(id => id !== p.id);
+      }
+    }
+  }
+
   private selectPopups(): Popup[] {
     const s = this.state;
     const listed = new Set(this.turnDef()?.popups ?? []);
     const queued = new Set(s.popupQueue);
     return this.content.popups.filter((p) => {
+      if (p.afterScene) return false;
       if (!p.repeat && s.shownPopups.includes(p.id)) return false;
       const timed = p.chapter !== undefined || p.turn !== undefined;
       const timeOk = (p.chapter === undefined || p.chapter === s.chapter) && (p.turn === undefined || p.turn === s.turn);

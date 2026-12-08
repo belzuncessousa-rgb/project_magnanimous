@@ -24,7 +24,7 @@ Once Livia and Sá have gone, Kesht closes the door. He has kept one folder on t
 
 > `[if: flag.cartel_line == 'pressure']` **Darian Kesht:** "You said in public that we were watching. Since then the people in this file have become more careful about who speaks to them. We still have their names."
 
-> `[if: flag.cartel_line == 'ignore']` **Darian Kesht:** "In January you had other priorities. The file was kept up to date, as Livia promised. This is the file."
+> `[if: flag.cartel_line == 'ignore']` **Darian Kesht:** "Livia said in January that we'd keep you up to date. I've brought you the names we have so far."
 
 > `[if: flag.cartel_line == 'soften']` **Darian Kesht:** "In January the operations in Ibira were postponed. The people on this list still have access to the same offices."
 
@@ -33,6 +33,16 @@ Once Livia and Sá have gone, Kesht closes the door. He has kept one folder on t
 > **Darian Kesht:** "The third is a deputy director at the Port Authority of Katanaí. We believe the Blue Piranhas are paying him to let containers through without inspection."
 
 > **Darian Kesht:** "I have recordings and bank records for all three. There's enough for me to bring this to you. The case for a trial would be Salgado's to make."
+
+> "How sure are you about the man at the port?"
+
+Kesht opens the folder and looks through the pages at the back.
+
+> **Darian Kesht:** "Less sure than I am about the other two. I can show you a payment. I have one man's account of what it was for, and so far I haven't been able to check it with anyone else."
+
+> "How long have you had that account?"
+
+> **Darian Kesht:** "Three weeks. The two people I'd usually put on it are still in Ibira. If I tell you I'll have an answer by Friday, I'll be guessing."
 
 → questions
 
@@ -45,7 +55,7 @@ Once Livia and Sá have gone, Kesht closes the door. He has kept one folder on t
    ↳ `[if: !done.term-port]` > **Darian Kesht:** "If the board brings you a list for the director's post, keep the two matters separate. The name here belongs to an existing deputy."
 2. **"Why did Livia keep postponing this meeting?"** `[once]` `→ questions`
    ↳ > **Darian Kesht:** "You'd have to ask her. I sent the request through her office in January. She asked me twice whether Justice had seen the names."
-   ↳ `[if: compass.STRUCT <= -3]` > **Darian Kesht:** "And because you have said, more than once, that the state should be small and should step back. My service hopes you'll make an exception for us. A state that steps back too far stops being able to protect anyone."
+   ↳ `[if: compass.STRUCT <= -3]` > **Darian Kesht:** "Perhaps she's been listening to your speeches about a smaller government. I hope I can persuade you to make an exception for my department."
 3. **"What would you do?"** `[once]` `→ questions`
    ↳ > **Darian Kesht:** "I'd leave the two on the river in place for intelligence work and keep the port deputy under review. That would give my service time to see how far this goes."
    ↳ > **Darian Kesht:** "I'd need money for the work and time before we refer it. In the meantime, Renata would still have a clerk working in her ministry who ought to be in a case file. She will have every right to ask when I first knew."
@@ -63,7 +73,7 @@ Once Livia and Sá have gone, Kesht closes the door. He has kept one folder on t
    ↳ > **Darian Kesht:** "As you wish, Madam President."
    ↳ `[if: flag.voice_tone == 'tentative']` *The cartels are calm at the moment. There is no need to change that yet.*
    ↳ `[if: flag.voice_tone == 'fluent']` *Three paid men in three offices, and a calm river. This year the calm is worth more.*
-   ↳ `[if: flag.voice_tone == 'bored']` *Calm is calm.*
+   ↳ `[if: flag.voice_tone == 'bored']` *We can leave things alone for a few more weeks.*
    ↳ `[if: flag.voice_tone == 'hold']` *You know their names now. You have left them at their desks.*
    ↳ `[if: flag.voice_tone == 'harden']` *The river is calm. It stays calm until you decide otherwise.*
 

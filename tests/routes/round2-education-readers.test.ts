@@ -120,7 +120,7 @@ describe('Education and technology (B21 to B27, T9, T18, N3)', () => {
     expect(said(moreya, /the inquiry you ordered into the dumping claim/)).toBe(true);
     expect(moreya.lines.join(' ')).not.toMatch(/Veldmoor/);
     const brand = play(drain({ strawberry_open: true }), 'diplomacy-strawberry-terms', [/match it/i]);
-    expect(said(brand, /Arennian brand that has sold under my cost/)).toBe(true);
+    expect(said(brand, /Arennian firm selling phones here for less than it costs me to make them/)).toBe(true);
     expect(brand.lines.join(' ')).not.toMatch(/Veldmoor/);
   });
 

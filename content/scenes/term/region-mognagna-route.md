@@ -31,11 +31,11 @@ The municipal engineer has asked the clerk to bring the driver's delivery sheets
 
 The clerk finds an application with a receipt marked Tuesday. The address is written again on the back, in a different hand.
 
-> **Clerk:** "This woman came to our counter first. She's had to come back twice to ask whether the driver saw the request. The last time we sent her to the estate office as well. She asked which list she should take with her when she goes to wait."
+> **Clerk:** "She came here first. She's been back twice to see if the driver got her request. Last time we sent her over to the estate as well. She said, 'Which list do I take with me when I go out to wait for the truck?'"
 
 The clerk sets a copy of a boundary filing beside the application. The estate survey puts the woman's home inside its holding. The older registration puts it on a separate plot. The registrar has acknowledged both filings.
 
-> **Engineer:** "We can give her a place to ask about the delivery while the registrar looks at the boundary. Who signs the delivery sheet is what I need settled today."
+> **Engineer:** "She can come here about the water while the registrar checks the boundary. What I need to know today is whose signature goes on the driver's sheet."
 
 > `[if: flag.constitution.authority == 'state']` **Engineer:** "Porper has signed for drivers and depot staff from the state budget. Under the new clause his office can schedule across municipal boundaries. We can keep the counter here for requests. The handover estimate is 8.0 billion."
 

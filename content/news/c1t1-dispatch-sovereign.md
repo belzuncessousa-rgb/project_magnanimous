@@ -7,6 +7,8 @@ when: "flag.address_iden == 1"
 priority: 3
 ---
 
-# "Not for Sale": Federation Embassy Takes Note
+# Embassies asked about Vento’s remarks on sovereignty
 
-NEW VELDRANIA — President Vento's declaration that Kunasai's harbours and laws are "not for sale, not to the Arennian Federation, not to Zharan" was received politely in both embassies. An Arennian official, asked for comment, said the Federation "has never sought to buy anything that was not already on offer". The Zharani mission did not comment.
+NEW VELDRANIA — “Our soil is our own,” Lara Vento told the crowd in Plateau Square. The new president said Kunasai would decide its own future.
+
+An Arennian official played down suggestions that the remarks were aimed at the Federation. The mission of Zharan declined to comment.

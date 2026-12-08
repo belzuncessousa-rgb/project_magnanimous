@@ -36,7 +36,7 @@ Livia reads to the end of the paragraph.
 
 > **Roan Telves:** "Minister Kaval showed us the teaching vacancies in Mognagna and Ibira. I spoke to a head teacher who's covering two classes herself. She asked whether she can advertise the second post before the next term."
 
-> **Roan Telves:** "If you leave our clause out, I would ask for a commitment on Education instead. Give it the increased total or the expanded total at the final allocation. You can choose what the ministry does with it. When the case closes, we'll check the department's total. My bench will still have to decide how to vote on the text."
+> **Roan Telves:** "If you leave our clause out, I would ask for a commitment on Education instead. At the final allocation we'll need to see at least an increase in Education. If you can afford the full expansion, so much the better. I'll leave it to you and Kaval to decide where it goes. My bench will still have to decide how to vote on the text."
 
 1. **"The selection rule goes in the government's text."** `[flag: ca_terms = merit]` `→ donations`
    ↳ > **Roan Telves:** "I'll send the wording to Livia for the drafting table. We'll read the filed text before we vote."
@@ -51,7 +51,7 @@ Livia reads to the end of the paragraph.
 
 Telves waits while Curite finishes her note.
 
-> **Roan Telves:** "At a later sitting the Alliance will file a clause on large donations to churches. We'll propose a public register and ask the Treasury to treat gifts above a set amount as income. I wanted to give you notice before our bench files it. It will have its own sitting."
+> **Roan Telves:** "One more thing before I go. We're bringing a proposal to the Senate on large donations to churches. We'll propose a public register and ask the Treasury to treat gifts above a set amount as income. It'll have a sitting of its own. I thought you'd appreciate a little warning."
 
 > **Livia Harvan:** "The Faith and Family Front will come to this office the same afternoon."
 

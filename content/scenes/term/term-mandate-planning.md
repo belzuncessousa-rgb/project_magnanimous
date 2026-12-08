@@ -21,7 +21,7 @@ Marne sets two folders on the desk beside the signed totals. A culvert drawing s
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Tobias Marne:** "It costs 5.0 from the Treasury to set up each team. The running costs are in the department total you signed."
+> **Tobias Marne:** "We’d need 5.0 billion from Treasury to set up each team. Planning can take it from there."
 
 → instructions
 

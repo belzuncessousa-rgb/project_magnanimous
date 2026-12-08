@@ -14,7 +14,7 @@ turn: 1
 
 ## opening
 
-Marne puts the plan of the Atiaiaba laboratories beside the draft work order. The rector's estimate has the number of places the first intake could support once staff and placements are confirmed.
+Marne unfolds the plan of the Atiaiaba laboratories. In the margin the rector has pencilled in how many students he thinks they can take in the first year. He's still waiting for confirmation from staff and the firms offering placements.
 
 ⚙️ The site visit comes back at the signature (Claude, skeleton; `term-project-site-second`, 6.1). One line by Marne naming who was given the laboratories that morning (`hub_partner`), so the award is signed knowing whose project it now is. No line when the visit was not made.
 
@@ -34,11 +34,11 @@ Marne puts the plan of the Atiaiaba laboratories beside the draft work order. Th
 
 ⚙️ Who runs it (Claude, skeleton; author's direction D4, second budget follow-up). The operating form of the finished project, chosen once, at signature; who builds it was settled earlier and is a separate fact. Must convey the trade in money and in plain words: a state company costs the whole price now and pays the Treasury every turn once it operates; a concession costs nothing, pays once, less than a state company would earn by the end of the term, and the country produces more, sooner; a partnership sits between on each. No figure for output. The foreign concession appears only when a foreign partner is already on the works; it pays more and ties the project to that partner. Compass: state company +2 ECON, concession -2 ECON, partnership none. Tone: Fontes reading three lines of a page, Marne adding one sentence; neither recommends. Figures: TUNING.control.project.
 
-> **Alexander Fontes:** "The host arrangements say who runs the laboratories. This page is for the operator of the hub as a whole and for who pays the cost. The building contractor has its own papers."
+> **Alexander Fontes:** "We've settled who gets the keys to the laboratories. We still have to decide who'll run the whole hub and how we'll pay for it. The builders have a separate contract."
 
 > `[if: flag.project2_advance > 0]` **Alexander Fontes:** "The advance we took earlier is already in the accounts. The operating choice is separate. If the order stays unsigned, the advance goes back."
 
-> **Alexander Fontes:** "A state company. We pay the 50.0 now. The Treasury receives regular payments once the hub is operating."
+> **Alexander Fontes:** "Let's start with what it would cost to run the hub ourselves. We pay the 50.0 now. Once the hub opens, the state company makes regular payments to the Treasury."
 
 > **Alexander Fontes:** "A partnership. We pay 30.0, a private operator pays the rest, and we share the receipts from the hub."
 

@@ -726,7 +726,7 @@ describe('First results for every funded programme', () => {
     });
     const heard = steps.find(s => s.scene === 'term-results')!.heard.join('\n');
     expect(heard).toMatch(/merged classes/);
-    expect(heard).toMatch(/closed two desks/);
+    expect(heard).toMatch(/move two of my analysts onto other work/);
     expect(heard).toMatch(/Alexander Fontes: .*behind on payments/);
   });
 });

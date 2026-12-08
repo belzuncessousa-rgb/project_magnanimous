@@ -30,6 +30,16 @@ Royce opens the report at a table of interest payments and moves it within reach
 
 > **Anselm Royce:** "If you request a new loan, the board will want to discuss what the government would commit to in exchange. We've left you our preliminary terms."
 
+> **Anselm Royce:** "There's one point on which your minister and I still disagree. If a supplier delivers in March and you expect to pay him in June, I want the money set aside in March."
+
+> **Alexander Fontes:** "Even if we have three months to inspect the delivery and dispute the invoice?"
+
+> **Anselm Royce:** "That's how some of the last government's invoices went missing from this table."
+
+Fontes turns back a page.
+
+> **Alexander Fontes:** "Then let's show the disputed bills separately. I'll give you the date each one came in. I won't tell a ministry it's run out of money because a contractor sent the same bill twice."
+
 → questions
 
 ## questions
@@ -57,7 +67,7 @@ Royce opens the report at a table of interest payments and moves it within reach
 
 ## close
 
-After they leave, Fontes stays behind.
+Fontes stays behind when the delegation leaves.
 
 > **Alexander Fontes:** "I'll bring you the schedule we already owe on and any offer the board makes. Treasury enters the money when we draw it. Until then I'll keep the loan off the allocation pages."
 

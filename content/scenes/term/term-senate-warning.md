@@ -19,11 +19,11 @@ The meeting ends and the others go. Caio Mertens stays in his chair, turning his
 
 > `[flag: legitimacy_warned = true]` **Caio Mertens:** "I'd rather you heard this from me. The benches met on Tuesday without us. Yours and mine both. They talked about asking you to step aside before the campaign."
 
-> `[if: flag.budget_outcome == 'reduced']` **Caio Mertens:** "They start from the budget. They cut it once. Now they're asking the whips what they could take out of the next one."
+> `[if: flag.budget_outcome == 'reduced']` **Caio Mertens:** "You remember what they took out of the budget last time? They’re already asking the whips where they could cut the next one."
 
 > `[if: flag.strike_unresolved]` **Caio Mertens:** "They keep coming back to the port. The strike file is still open. People want to know who can get both sides back to the table."
 
-> `[if: flag.crisis_impasse]` **Caio Mertens:** "They asked me what came of the sittings on seats. Their districts still ask which schedule they'll be counted under."
+> `[if: flag.crisis_impasse]` **Caio Mertens:** "They’re still getting calls from home about how many senators they’ll have. They’d like to know what came of all those sittings."
 
 > `[if: flag.bench_debts == 'broken']` **Caio Mertens:** "Odel brought the list of things you promised the benches. The people who put their names to it have been asking him which promises are still in the estimates."
 

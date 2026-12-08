@@ -25,9 +25,9 @@ On the first morning of term, children cross the yard to find their rooms. Helen
 
 ⚙️ The speech of 1.3 answered (education specialist, 3 December): a president who told the physics class in Atiaiaba that her first duty was "to the children who never got as far as this room" (`education_floor_first`) is standing among those children here. One line from Kaval, by what the green cases did for them; the cut room has its own. Kaval disliked the sentence when it was said and does not soften it now.
 
-> `[if: flag.education_floor_first && flag.initiative.basic_education]` **Helena Kaval:** "In your first month you told a physics class that your first duty was to the children who never got as far as that room. These are those children. This year they have a teacher."
+> `[if: flag.education_floor_first && flag.initiative.basic_education]` **Helena Kaval:** "In your first month you told a physics class that your first duty was to the children who never got as far as that room. I wish you could have seen this room last year. They've finally sent us a teacher."
 
-> `[if: flag.education_floor_first && !flag.initiative.basic_education]` **Helena Kaval:** "In your first month you told a physics class that your first duty was to the children who never got as far as that room. These are those children. I have nobody to put in front of them."
+> `[if: flag.education_floor_first && !flag.initiative.basic_education]` **Helena Kaval:** "In your first month you told a physics class that your first duty was to the children who never got as far as that room. Look who's standing at the board today. I still haven't found them a teacher."
 
 `[if: flag.initiative.basic_education]` `[flag: school_visit_teacher = true]` In the second room a young woman is writing the date on the blackboard. Thirty children are sitting down. Some of them have not sat at a desk before and are looking at how the others do it.
 
@@ -113,13 +113,13 @@ Kaval helps the caretaker bring a desk out into the shade. He starts taking down
 
 > **Helena Kaval:** "These are the rooms with no teacher in them when the term opens. And this is a letter I wrote in March and have not sent. I am showing it to you so that you know it exists."
 
-> `[if: flag.education_floor_first]` **Helena Kaval:** "In your first month you told a physics class that your first duty was to the children who never got as far as that room. These are those children. Their room is the one that was locked."
+> `[if: flag.education_floor_first]` **Helena Kaval:** "In your first month you told a physics class that your first duty was to the children who never got as far as that room. I've been thinking about that ever since we got here. Those little ones are still waiting outside."
 
 > `[if: flag.grad_student == 'asked_stay']` **Helena Kaval:** "The physics student you asked to stay is still in Atiaiaba. Her grant was not renewed. She marks first-year papers for the department and has not told me she is leaving."
 
 > `[if: flag.grad_student == 'come_back']` **Helena Kaval:** "The physics student you told to go and come back is in Moreya. She has not asked me about coming back."
 
-> **Helena Kaval:** "I am not asking for a programme. I am asking for a minimum I can tell the districts about."
+> **Helena Kaval:** "The districts keep ringing me, Lara. How many teachers can I promise them next time? I need to give them a figure they can count on."
 
 1. **"Restore a minimum at the next allocation. You have my word."** `[flag: education_restore_promise = true]` `[flag: school_term_followup = none]` `[kaval loyalty +1]`
    ↳ > **Helena Kaval:** "Then the letter goes back in my bag. I will read the next allocation myself."

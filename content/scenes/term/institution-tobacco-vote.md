@@ -14,7 +14,7 @@ background: president-office
 
 Sollis takes a photograph out of the bill folder. The shopkeeper who wrote to her went across the street to get the whole frontage in the picture. On the back she's drawn the tobacco sign she owns and the awning below it, which belongs to her landlord. You can see a tear in the canvas.
 
-> `[if: flag.tobacco_draft_action == 'cost_transition']` **Ana Sollis:** "Treasury priced the extra time. If this version passes, both changes are due to start next February. The shops would get a second notice before then."
+> `[if: flag.tobacco_draft_action == 'cost_transition']` **Ana Sollis:** "Treasury's worked out what it would cost to give her a little longer. If this version passes, both changes are due to start next February. The shops would get a second notice before then."
 
 > `[if: flag.tobacco_draft_action == 'seek_support']` **Ana Sollis:** "The benches have seen the draft. If it passes as written, both changes are due to start in December. The clerk will publish the final schedule."
 
@@ -47,7 +47,7 @@ Sollis takes a photograph out of the bill folder. The shopkeeper who wrote to he
 
 Salgado lays the Senate text beside the photograph.
 
-> **Renata Salgado:** "The new veto clause applies to the whole bill. The Senate can override a return. The text on your desk keeps both commencement clauses as approved."
+> **Renata Salgado:** "Under the new clause you'd have to send the whole bill back, and the Senate could override you. If you sign it as it stands, both changes go ahead on the dates they approved."
 
 1. **"Send the approved text for commencement."** `[flag: tobacco_signature = approved]` `→ END`
    ↳ The clerk sends the advertising notice to the shops' offices and the levy schedule to Treasury. Sollis marks the date the sign comes down on the shopkeeper's copy and circles the awning on the back of the photograph.

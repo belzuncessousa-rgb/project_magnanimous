@@ -16,7 +16,7 @@ turn: 1
 
 Over the phone you hear the market delegate ask for the page with the passenger counts.
 
-> **Market delegate:** "My receipt says west gate. Could I check that they got the figures for the six-ten?"
+> **Market delegate:** "I've got a receipt here for the west gate stop. Could you check something for me? Did they get the figures for the six-ten?"
 
 > **Clerk:** "Here they are, with the dates you counted. The councillors have the same page in their packets."
 

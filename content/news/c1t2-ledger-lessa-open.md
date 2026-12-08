@@ -7,6 +7,8 @@ when: "flag.reform_stance_public && flag.reform_stance == 1"
 priority: 1
 ---
 
-# Lessa: the President Is "Open"
+# Lessa sees room for talks on Senate seats
 
-Senator Augusta Lessa left the palace yesterday saying that President Vento is "open" to rebalancing the Senate by each state's economic contribution — a word the Senator repeated four times to reporters in the space of a minute, so that nobody could misquote it. The Ledger has long supported the reform. It notes that the President's own senators from Mognagna and Ibira are likely to oppose it.
+Augusta Lessa said yesterday that Vento was open to discussing a change in the way Senate seats are divided. Asked whether the President would back her proposal, Lessa repeated the word “open.”
+
+Lessa wants each state’s share of national output to determine how many senators it elects. Several members of Vento’s own party in Mognagna and Ibira stand to lose seats under that plan.

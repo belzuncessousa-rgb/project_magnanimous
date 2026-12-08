@@ -24,11 +24,11 @@ From the inspectorate's window you can see a column of trucks waiting to enter t
 
 ⚙️ Engineered crisis 1 (docs/story/arcs/_ENGINEERED-CRISES.md): the business answer to the orders of 7.1 (`emergency_orders`, `orders.port`; the scene's gate admits them). Brandt's members bought neither company, but they sign contracts with the state. One line, two when the port itself was taken, three when the port order set aside the concession extension her members were given for the wage floor (`port_concession_extension`, 3.1; market specialist, 3 December).
 
-> `[if: flag.emergency_orders == 'signed']` **Lucia Brandt:** "Before the agenda. My members have asked me what a signature on a sale is worth in this country now. I had no answer for them."
+> `[if: flag.emergency_orders == 'signed']` **Lucia Brandt:** "Before we start, my members want to know what their signatures on a sale contract are worth these days. I didn't know what to tell them."
 
 > `[if: flag.emergency_orders == 'signed' && flag.orders.port]` **Lucia Brandt:** "There are men at the port gate this morning who are neither police nor the authority's staff. The ships are loading. My members would still like to know who they are."
 
-> `[if: flag.emergency_orders == 'signed' && flag.orders.port && flag.port_concession_extension]` **Lucia Brandt:** "And the operators paid your wage floor for five more years of their concession. They are still paying the floor. The five years went with the order."
+> `[if: flag.emergency_orders == 'signed' && flag.orders.port && flag.port_concession_extension]` **Lucia Brandt:** "My members agreed to pay your wage floor in exchange for five more years on their concession. Your order cost them those five years. We're still paying the new rate."
 
 > `[if: flag.minimum_wage == 'raised']` **Lucia Brandt:** "The wage decree went straight into my members' pay calculations. A few of them learned what rate to budget from a newspaper at breakfast."
 
@@ -36,19 +36,19 @@ From the inspectorate's window you can see a column of trucks waiting to enter t
 
 ⚙️ Katanaí is the port that pays Mondrath's fees, and Brandt's members are the ones who pay them (foreign-regional dossier, review round 2). One line by what was done about the Strait: the first reply (`mondrath_reply`), the review date (`strait_port_terms == 'hold_charge_agreed'`), Vassel's calls (`vassel_port_instruction`) and how the announcement was answered (`strait_outcome`).
 
-> `[if: flag.strait_outcome == 'conceded']` **Lucia Brandt:** "And the Strait. Every sailing loses a day at the narrows because we agreed that it would. My members have put the day into their prices."
+> `[if: flag.strait_outcome == 'conceded']` **Lucia Brandt:** "The extra day at the narrows is costing us on every sailing. We've had to put it in our prices."
 
-> `[if: flag.strait_outcome == 'standoff']` **Lucia Brandt:** "And the Strait. There are warships at the end of my members' quay. The insurers have noticed them before the customers have."
+> `[if: flag.strait_outcome == 'standoff']` **Lucia Brandt:** "My members can see warships from the end of the quay. We've already heard from the insurers. I expect the customers will be next."
 
-> `[if: flag.strait_outcome == 'mediated']` **Lucia Brandt:** "And the Strait. A register that two navies sign is a thing a shipping clerk can plan around. Thank you for that."
+> `[if: flag.strait_outcome == 'mediated']` **Lucia Brandt:** "And thank you for settling the register in the Strait. Once both navies have signed it, our clerks can actually give a customer a date."
 
-> `[if: flag.strait_outcome == 'rerouted']` **Lucia Brandt:** "And the Strait. The long way round costs my members more a tonne. They prefer it to a foreign officer in the hold."
+> `[if: flag.strait_outcome == 'rerouted']` **Lucia Brandt:** "Going the long way round the Strait costs us more per tonne. My members would still rather pay it than let a foreign officer into the hold."
 
 > `[if: !flag.strait_outcome && flag.strait_port_terms == 'hold_charge_agreed']` **Lucia Brandt:** "One thing I did not expect to say. The pilotage charge has not moved since the review date was agreed. My members can quote a year ahead."
 
-> `[if: !flag.strait_outcome && flag.vassel_port_instruction && flag.strait_port_terms != 'hold_charge_agreed']` **Lucia Brandt:** "The evening calls at Vassel help. It is a second door, and Mondrath knows we have it."
+> `[if: !flag.strait_outcome && flag.vassel_port_instruction && flag.strait_port_terms != 'hold_charge_agreed']` **Lucia Brandt:** "The evening calls at Vassel have helped. Mondrath knows now we can take our business elsewhere."
 
-> `[if: !flag.strait_outcome && !flag.vassel_port_instruction && flag.strait_port_terms != 'hold_charge_agreed' && (flag.mondrath_reply == 0 || flag.mondrath_reply == 1)]` **Lucia Brandt:** "The pilotage fees went up fifteen in a hundred in your first year and nobody in the capital said a word about it. We pay them. I mention it because nobody else will."
+> `[if: !flag.strait_outcome && !flag.vassel_port_instruction && flag.strait_port_terms != 'hold_charge_agreed' && (flag.mondrath_reply == 0 || flag.mondrath_reply == 1)]` **Lucia Brandt:** "We've been paying fifteen per cent more for pilotage since your first year. I've yet to hear anyone in the capital mention it."
 
 `[if: flag.labor_compact || flag.port_settlement == 'compact']` `→ compact`
 
@@ -110,7 +110,7 @@ From the inspectorate's window you can see a column of trucks waiting to enter t
 1. **"Leave it to the ordinary schedule."** `[flag: concession_terms = scheduled]` `→ close`
    ↳ > **Lucia Brandt:** "Then nothing changes."
 2. **"Publish them now. All of them."** `[flag: concession_terms = public]` `[flag: concession_terms_public = true]` `[media opinion +1]` `[ca opinion_rv +1]` `[flag: path_hold += 1]` `→ close`
-   ↳ > **Lucia Brandt:** "Two of my members will telephone me tonight. I will tell them they signed what they signed."
+   ↳ > **Lucia Brandt:** "I can think of two members who'll ring me tonight. I'll have to remind them they agreed to the terms in the first place."
 3. **"Seal them for five years. Commercial confidence."** `[flag: concession_terms = sealed]` `[media opinion_rv -1]` `[if: flag.port_settlement == 'plain']` `[flag: corruption += 0.5]` `→ close`
    ↳ > **Lucia Brandt:** "I did not ask for that, Madam President. I would like that to be remembered if someone asks later."
 
@@ -118,7 +118,7 @@ From the inspectorate's window you can see a column of trucks waiting to enter t
 
 ⚙️ Brandt leaves. No decision.
 
-Brandt buttons her coat. At the door she stops to let the inspector go through first with his files.
+Brandt buttons her coat. At the door she steps aside to let the inspector through with the files.
 
 1. **Go back to the car**
 

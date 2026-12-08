@@ -58,7 +58,7 @@ Alexander Fontes is the Minister of the Treasury. He has worked at the Central B
 
 He unfolds a sheet with several columns of figures.
 
-> **Alexander Fontes:** "Our largest source of revenue is domestic economic activity, particularly the industrial and service sectors in Ibicuí. Agriculture and foreign trade make substantial contributions as well. Most of what we collect is already committed to the ordinary operation of the state."
+> **Alexander Fontes:** "Most of our tax revenue comes from businesses here at home, particularly industry and services in Ibicuí. We also collect quite a bit from agriculture and foreign trade. By the time we've paid public employees and kept the schools and hospitals running, there's very little left over."
 
 > "And the debt?"
 
@@ -255,7 +255,7 @@ There is a short pause. Livia glances between them before making another note.
 
 ## crime-q
 
-> **Renata Salgado:** "Two organisations account for much of the activity we're concerned about. They operate differently, and it is important that we understand those differences."
+> **Renata Salgado:** "Most of our cases lead back to one of two groups. My people in Ibira are dealing with smugglers on the rivers. Here in the capital it's a different organisation altogether."
 
 > **Darian Kesht:** "Livia has a short briefing for you. I'll arrange the more detailed one."
 
@@ -349,7 +349,7 @@ Livia closes her folder.
 
 Chairs move back and people begin gathering their papers. Fontes and Marne stop near the door to discuss the cost figures, and Dara waves to Kaval as he leaves.
 
-Mertens stays at the table. Livia waits for the last minister to leave before drawing a separate folder towards her.
+Mertens stays at the table. Livia waits for the last minister to leave.
 
 > **Livia Harvan:** "One more thing, if you have a moment."
 
@@ -379,7 +379,7 @@ She takes a folder with no title from the bottom of her pile.
 
 ## close
 
-> **Livia Harvan:** "Thank you. The Vice President is ready when you are. He'll take you through Congress."
+> **Livia Harvan:** "Thank you. Caio, I'll leave you to take the President through the numbers in Congress."
 
 1. **Leave the Blue Room** `[flag: seen_blue_room = true]`
 

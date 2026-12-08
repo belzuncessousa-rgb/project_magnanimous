@@ -28,13 +28,13 @@ The mayor, Aurelio Jatobá, meets you at the landing himself.
 
 > `[if: !flag.cartel_accommodation && (flag.cartel_line == 'ignore' || flag.cartels_ignored)]` **Mayor Jatobá:** "Nobody in the capital asked us for anything this year. So we made our own arrangements. They work."
 
-> `[if: flag.ibira_river_service == 'policing']` **Mayor Jatobá:** "The policemen you sent are still at the post. They are paid on time now. Not by you."
+> `[if: flag.ibira_river_service == 'policing']` **Mayor Jatobá:** "The men you sent are still at the police post. They get paid on time these days. Somebody here took care of that for you."
 
 > `[if: flag.cartel_toll]` **Mayor Jatobá:** "The company at the works pays what everyone pays. It is not much, and the road is safe."
 
 Iracema Tuyú of the Ibira Peoples' Council has come down from the upper landing. She waits until he has finished.
 
-> **Iracema Tuyú:** "Ask him who left. Four families from the upper landing since March, and the health agent. Nobody filed a complaint, because there is nobody to file it with."
+> **Iracema Tuyú:** "Has he told you who's gone? Four families from the upper landing since March. Our health agent went too. And who would we have gone to with a complaint?"
 
 The mayor hands you his telephone. The Justice minister is calling from the capital.
 
@@ -44,7 +44,7 @@ The mayor hands you his telephone. The Justice minister is calling from the capi
 
 > `[if: flag.security_coop.federation == 'limited']` **Renata Salgado:** "The Arennian embassy asked whether we will widen the agreement beyond liaison. It wants to know what the police post can still take up."
 
-> `[if: flag.initiative.anticorruption]` **Renata Salgado:** "My department has three names of municipal officials in that town on its list. If the answer today is that we leave it, I would like to hear it from you and not read it."
+> `[if: flag.initiative.anticorruption]` **Renata Salgado:** "I've got the names of three municipal officials there on my list. If you want me to leave them alone, I'd appreciate it if you'd tell me yourself while I've got you on the phone."
 
 → decide
 
@@ -53,8 +53,8 @@ The mayor hands you his telephone. The Justice minister is calling from the capi
 1. **"Darian, who runs this town now?"** `[once]` `[flag: cartel_order_names = true]` `→ decide`
    ↳ > **Darian Kesht:** "The Red Tree has people here taking payments and answering complaints. Around the Katanaí terminal the Piranhas have established the same practice. I have eleven names. Justice still needs statements it can put before a judge."
 2. **"Leave it as it is."** `[flag: cartel_dominance = true]` `[flag: corruption += 1]` `[tarev relation +1]` `[veldmoor relation -1]` `[indigenous opinion -2]` `[kesht loyalty -1]` `[salgado loyalty -2]` `[cartels opinion +2]` `[-2 FORCE]` `[flag: voice += 1]` `[flag: path_corrupt += 1]` `→ END` `[if: flag.initiative.anticorruption]` `[salgado loyalty -2]`
-   ↳ > **Mayor Jatobá:** "Then I will tell them the President came, saw a quiet town and went home. They will take it as it is meant."
+   ↳ > **Mayor Jatobá:** "I'll tell them you came down, saw how quiet things were and went home. I think they'll be quite happy with that."
 3. **"We take it back, town by town. Starting here."** `[show if: flag.budget.defense == 'regular' || flag.budget.defense == 'high']` `[cost: 6 FC]` `[flag: cartel_accommodation = 0]` `[flag: cartel_line = quiet]` `[flag: dominance_retaken = true]` `[cartels capacity_rv -3]` `[cartels opinion -2]` `[salgado loyalty +1]` `[kesht loyalty +1]` `[stability -2 @ ibira]` `[+1 FORCE]` `[flag: path_hold += 1]` `→ END`
-   ↳ > **Mayor Jatobá:** "You will leave on the afternoon boat, Madam President. I live here. Send the police before you send the speech."
+   ↳ > **Mayor Jatobá:** "And after you get back on that boat, Madam President? I'm the one they'll come and see. Please have the police here before you announce anything."
 4. **"I will say in the capital what this calm is."** `[show if: flag.budget.defense != 'regular' && flag.budget.defense != 'high']` `[flag: cartel_accommodation = 0]` `[flag: cartel_line = pressure]` `[flag: cartels_watch_loud = true]` `[flag: dominance_retaken = true]` `[cartels opinion -1]` `[salgado loyalty +1]` `[+1 STRUCT]` `→ END`
    ↳ > **Renata Salgado:** "I'll open the cases. Defense has no staff to send on the budget it has. Tell the town which office will take the complaints in the meantime."

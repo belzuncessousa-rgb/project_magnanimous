@@ -25,7 +25,7 @@ The chief of staff brings the committee's letter and the attached schedule. Each
 
 > `[if: flag.case_source == 'press']` **Livia Harvan:** "It began with the Ledger. The committee has a copy of the document they printed. It wants the pages that show how the payment was recorded."
 
-> `[if: flag.case_source == 'bench']` **Livia Harvan:** "It began with the bench. The committee is asking what this office knew about the arrangements made in its name."
+> `[if: flag.case_source == 'bench']` **Livia Harvan:** "The bench brought this to them. They want to know how much we knew about the arrangements people were making on our behalf."
 
 > `[if: flag.curated_release]` **Livia Harvan:** "They want the full inventory of the military files, with the pages we released marked. The registry can show what went into the public copy."
 
@@ -48,6 +48,6 @@ The chief of staff brings the committee's letter and the attached schedule. Each
 > `[if: flag.avros_notice_status == 'refused' || flag.avros_notice_status == 'stayed']` **Livia Harvan:** "The notice for the senator's own correspondence is still in the referral file. This request covers copies already held by government offices."
 
 1. **"Submit the authorized records."** `[flag: hearing_requested = true]`
-   ↳ > **Livia Harvan:** "I'll send the documents with an index. The clerk can receipt each item and see where a seal still applies."
+   ↳ > **Livia Harvan:** "I'll send an index with the documents. That way the clerk can sign for each one and see which ones we still have under seal."
 2. **"Answer through counsel."** `[flag: hearing_requested = true]` `[flag: hearing_counsel = true]`
-   ↳ > **Livia Harvan:** "I'll send counsel the request and the inventory. Counsel can tell the clerk which office can release each item."
+   ↳ > **Livia Harvan:** "I'll give our lawyer the request and the inventory. They can go through it with the clerk, office by office."

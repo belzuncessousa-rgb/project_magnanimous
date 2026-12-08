@@ -304,7 +304,7 @@ describe('nominees: the epilogue reads the answers', () => {
     expect(heard).toMatch(/Intelligence is not on the Vanguard's page/);
     expect(heard).toMatch(/Renata Salgado heard it from you/);
     expect(heard).toMatch(/in place of the Front's first name/);
-    expect(heard).toMatch(/The secretariat Odel's man was promised is on no page/);
+    expect(heard).toMatch(/Odel's candidate never took up the post/);
     expect(heard).not.toMatch(/Darian Kesht returned his pass/);
 
     const lost = play(fixture(8, 3, { ...flags, term_ending: 'defeated', election_winner: 'solano' }), 'term-epilogue').heard;
@@ -430,7 +430,7 @@ describe('the cabinet for the run: people met during the term', () => {
     move(game, 8, 1);
     const before = ['pm', 'ca'].map(id => game.state.actors[id]!.loyalty);
     const { heard } = play(game, 'term-nomination', pm);
-    expect(heard).toMatch(/The Movement asks Health for one of its own/);
+    expect(heard).toMatch(/someone from the Movement to run Health/);
     expect(deals(game)).toEqual({ ca: 'first', pm: 'first' });
     expect(chairs(game)).toEqual({ education: 'ca', health: 'pm' });
     expect(['pm', 'ca'].map(id => game.state.actors[id]!.loyalty)).toEqual(before);
@@ -447,8 +447,8 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(chosen.at(-1)).toMatch(/leave the list as it stands/i);
     expect(chairs(game)).toEqual({ education: 'nf', justice: 'fff', health: 'pm' });
     expect(deals(game)).toEqual({ nf: 'first', fff: 'second', ca: 'none', pm: 'first' });
-    expect(heard).toMatch(/Faith and Family has its second choice/);
-    expect(heard).toMatch(/The Alliance asked for a chair and has none/);
+    expect(heard).toMatch(/Faith and Family will stay with us.*accepted their second choice/);
+    expect(heard).toMatch(/The Alliance has withdrawn its endorsement.*counted on a ministry/);
     // second: one point; none: three points and the support withdrawn, through what the election reads
     expect(game.state.actors.nf!.loyalty).toBe(before.nf);
     expect(game.state.actors.fff!.loyalty).toBe(before.fff! - 1);

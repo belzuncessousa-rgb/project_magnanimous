@@ -26,15 +26,15 @@ Fontes lifts the payment calendar and sets the ledger beside it, open to the nex
 
 > `[if: flag.debt_bonds]` **Alexander Fontes:** "The bonds we sold at home have their own interest line. The coupon is due to the savers who bought them."
 
-> **Alexander Fontes:** "I've marked the interest due this turn. If you want to set a regular payment toward principal, I can show you what that leaves us."
+> **Alexander Fontes:** "I've marked the interest due now. If you want to set a regular payment toward principal, I can show you what that leaves us."
 
 > `[if: flag.debt_borrowed_amount > 0]` **Alexander Fontes:** "The money we drew is already in the balance. Project estimates are on the capital page until we sign the work."
 
-> **Alexander Fontes:** "Part of any principal you set aside comes out of what the final case can add to the departments. The amount can be zero."
+> **Alexander Fontes:** "If you pay down the principal, we'll have less room to increase the departments' budgets. You can leave the principal alone if you like."
 
 1. **"Keep the current payment instructions in place."** `[flag: fiscal_payment_instruction = current]`
    ↳ > **Alexander Fontes:** "I'll keep the existing dates in the Treasury instructions and bring the next confirmed balance."
-2. **"Set a principal payment for each remaining turn."** `[show if: FC > 0]` `[flag: fiscal_payment_instruction = principal_review]` `[flag: debt_policy = 1]` `[open: debt]`
+2. **"Set a regular payment towards the principal for the rest of the term."** `[show if: FC > 0]` `[flag: fiscal_payment_instruction = principal_review]` `[flag: debt_policy = 1]` `[open: debt]`
 3. **"Ask the Fund which revised dates it could consider."** `[show if: !flag.debt_repudiated && flag.debt_creditor != 'zharan' && flag.debt_creditor != 'federation']` `[flag: fiscal_payment_instruction = revised_terms_requested]`
    ↳ > **Alexander Fontes:** "I'll ask what schedule they'd consider in writing. The notice on this table still sets the due date."
 4. **"Prepare a funding correction for the Senate."** `[show if: done.p2-dry-season]` `[flag: fiscal_payment_instruction = senate_estimate]`

@@ -414,15 +414,15 @@ describe('The Capital Party ticket: Lucas beside her, the Movement against her',
     const { heard } = play(game, 'term-nomination', file);
     const f = game.state.flags;
     expect(f).toMatchObject({ candidate: 'cp', running_mate: 'lucas', 'record.third_candidate': 'pm' });
-    expect(said(heard, /^Lucas Belzens: My party's members put your name on the first line/)).toHaveLength(1);
-    expect(said(heard, /^Lucas Belzens: We have been on opposite sides/)).toHaveLength(1);
+    expect(said(heard, /^Lucas Belzens: Well, Lara, .*your running mate/)).toHaveLength(1);
+    expect(said(heard, /^Lucas Belzens: After four years of trying to beat you/)).toHaveLength(1);
     expect(said(heard, /^Pelan Avros: Then the conference sends me/)).toHaveLength(1);
     expect(said(heard, /bench's leader/)).toHaveLength(0);
     for (const region of REGIONS) expect(['pm', 'solano']).toContain(f['record.main_rival.' + region]);
     // a bond colours his line; with Avros charged the bench's new leader is the name
     const warm = at(8, 1, { cp_nomination_platform: true, 'bond.lucas': 2, avros_charged: true, avros_outcome: 1, bench_leader: 'reformer' });
     const second = play(warm, 'term-nomination', file).heard;
-    expect(said(second, /I have sat across a table from you/)).toHaveLength(1);
+    expect(said(second, /spent more time negotiating with you/)).toHaveLength(1);
     expect(said(second, /^Pelan Avros:/)).toHaveLength(0);
     expect(said(second, /^Bench clerk: The conference has voted to send its own name against you\. It is the bench's leader/)).toHaveLength(1);
     // on her own party's ticket the beat does not play

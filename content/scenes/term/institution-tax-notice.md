@@ -16,7 +16,7 @@ turn: 3
 
 ## opening
 
-A clerk at the revenue office is helping a man check the date at the top of his return. She finds the form he needs and shows him which box to fill in. Fontes waits beside the counter with a forecast and a list of payments already due.
+A clerk at the revenue office is helping a man check the date at the top of his return. She finds the form he needs and shows him which box to fill in. On the counter beside you are two sheets from Fontes, his forecast and a list of payments already due.
 
 > `[if: flag.tax_reformed == 1]` **Revenue Clerk:** "People keep asking whether the new schedule applies to income they've already declared. That's the first question I'd put on the notice."
 
@@ -112,15 +112,15 @@ Lucia Brandt is in the Minister's office with a ledger of her own. Livia has com
 
 > `[if: flag.port_settlement == 'sectoral']` **Lucia Brandt:** "And at the port my members now pay a scale the Treasury signed. They would like to know what else is being signed."
 
-> `[if: flag.port_concession_extension]` **Lucia Brandt:** "My members kept their word at the port. They paid the floor. I say that so you know they are not the kind who walk away."
+> `[if: flag.port_concession_extension]` **Lucia Brandt:** "We agreed to a minimum rate at the port. If you're wondering whether my members would honour another agreement, ask the men what they took home last week."
 
 > **Alexander Fontes:** "A five-year commitment on investment taxes takes no cash from today's balance. It limits what we can ask for in the next budgets."
 
 > `[if: !flag.bank_sold]` **Alexander Fontes:** "If you want the development bank to lend directly, it needs 15.0 in additional capital now. The bank would still have to assess the applications, and repayments would come in over time."
 
-> **Livia Harvan:** "The Capital Party will read a five-year rule as theirs. The Vanguard will read it as a surrender. Both will say so."
+> **Livia Harvan:** "Give them five years and the Capital Party will want the credit. I can already hear the Vanguard asking what we got in return."
 
-1. **"They'll invest when the customers are there. The schedule stands and so do I."** `[flag: confidence_ignored = true]`
+1. **"They'll invest when they have customers. Leave the taxes as they are."** `[flag: confidence_ignored = true]`
    ↳ > **Lucia Brandt:** "I'll tell them the schedule stands. The warehouse builder will want to know whether he should keep the crew free. That's between him and the firm."
 2. **"A five-year rule: no new taxes on investment. In writing."** `[flag: business_pact = true]` `[business opinion_rv +3]` `[cp opinion_rv +1]` `[cv opinion_rv -1]` `[-1 ECON]`
    ↳ > **Alexander Fontes:** "I'll draft it and bring you the wording. The revenue office will need to be able to say which taxes the commitment covers."

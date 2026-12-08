@@ -7,6 +7,8 @@ when: "flag.great_project == 1 || flag.great_project == 4"
 priority: 1
 ---
 
-# Mines and Rails. The Slopes Can Wait?
+# Families on the upper slopes still waiting for sewers
 
-The government's first great project is a fine thing for somebody. On the upper slopes of Katanaí, fourteen hundred families from Mognagna are still waiting for a pipe, a school and a reason to stay calm. The dockers' union met on Thursday. The word "strike" was not used, but several speakers mentioned the possibility.
+The government has picked its first big construction project. The sewer line above Katanaí will have to wait.
+
+Some 1,400 families who came here from Mognagna still need a connection and a school on the upper slopes. Dockworkers discussed the delay at their union meeting on Thursday.

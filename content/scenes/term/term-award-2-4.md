@@ -18,7 +18,7 @@ Marne brings in a folder with the latest estimate clipped to the front. Inside i
 
 > **Tobias Marne:** "We have clearance to build into this yard. We can have freight running from the first junction while work continues on the rest of the line."
 
-> `[if: flag.rail_route == 2 || flag.rail_route == 3]` **Tobias Marne:** "The state has confirmed its proposal as well. It puts the loading yard near the warehouses, including the governor's family's two. Farms nearby would have a shorter trip, and whoever runs the yard would have to post the same loading charges at both gates."
+> `[if: flag.rail_route == 2 || flag.rail_route == 3]` **Tobias Marne:** "The state still wants the yard by the warehouses. Two of them belong to the governor's family. The trip would be shorter for nearby farms and the operator would have to post the same loading charges at both gates."
 
 > `[if: flag.zharan_financing_project == 4 && flag.project_financing_followup == 'smaller_quote']` **Alexander Fontes:** "The Zharani state bank signed the smaller offer. It's 12.0 billion for loading equipment at the existing yard. The supplier's name is on the offer."
 
@@ -44,11 +44,11 @@ Marne finds the page for the operator. It starts with the duties that come with 
 
 > `[if: flag.project2_draft == 'loan']` **Alexander Fontes:** "A state company costs us 47.0 up front with this offer. The bank pays its supplier when the order takes effect. The Treasury owes the 12.0 billion whichever operator we appoint. Once a state company opens the yard, the earnings come to us."
 
-> `[if: flag.project2_draft != 'loan']` **Alexander Fontes:** "A state company. We pay the 68.0 now. Once it operates, it pays the Treasury every turn."
+> `[if: flag.project2_draft != 'loan']` **Alexander Fontes:** "Without the loan we'd have to find the full amount for a state company. We pay the 68.0 now. Once the yard opens, its earnings come to the Treasury."
 
-> **Alexander Fontes:** "A partnership. We pay 41.0, a private operator pays the rest, and we share the income every turn."
+> **Alexander Fontes:** "We can also split the cost. We pay 41.0, a private operator pays the rest, and we share the income from the yard."
 
-> **Alexander Fontes:** "A concession. We pay nothing. The operator pays us 9.0 at signature and keeps the income. That is less than a state company would earn by the end of the term."
+> **Alexander Fontes:** "Give them a concession and we pay nothing up front. The operator pays us 9.0 at signature and keeps the income. A state company would bring us more by the end of the term."
 
 > **Tobias Marne:** "We expect a private operator to bring in more freight sooner. If you choose a concession, it'll be their timetable once the yard opens, within the terms on this page. We'd have a say under a partnership."
 

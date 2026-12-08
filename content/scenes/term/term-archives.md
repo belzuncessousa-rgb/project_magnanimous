@@ -39,7 +39,7 @@ Rosa takes the receipt first and holds it beside the copy she brought from home.
 
 The Justice minister brings the registry's copy of a letter. A receipt is pinned to the top.
 
-> **Renata Salgado:** "Justice received the families that January. This week the registry sent Rosa Delmar a receipt. She came in to check the number against her own copy. Then she asked when she might hear from you directly."
+> **Renata Salgado:** "I met the families that January. This week the registry sent Rosa Delmar a receipt. She came in to check the number against her own copy. Then she asked when she might hear from you directly."
 
 → registry
 
@@ -47,7 +47,7 @@ The Justice minister brings the registry's copy of a letter. A receipt is pinned
 
 The Justice minister puts a registry receipt on the desk, face down. There is handwriting on the back.
 
-> **Renata Salgado:** "Rosa Delmar returned the receipt with this on it. 'The office has now answered. The President has not. We are still waiting to be seen.' She sent a copy to the Voice."
+> **Renata Salgado:** "Rosa Delmar sent the receipt back. She wrote, 'Thank you for answering my letter. When can the President see us?' She sent a copy to the Voice."
 
 → registry
 
@@ -61,15 +61,15 @@ The Justice minister unfolds a copy of the notice the registry sent the Families
 
 ## registry
 
-> `[if: flag.files_study]` **Renata Salgado:** "The study has identified the offices the registry can ask to search. The notice says where the petition is held. The custodians still need a request before they look for the records."
+> `[if: flag.files_study]` **Renata Salgado:** "We know from the study which offices to approach. This tells the families where their petition is. Someone still has to ask those offices to search their records."
 
 > `[if: flag.files_statement]` **Renata Salgado:** "The registry cites the government's statement about the families' right to seek answers. It's given them a number for their petition. The statement left the rules for searching and releasing records as they were."
 
-> `[if: !flag.files_study && !flag.files_statement]` **Renata Salgado:** "The registry has acknowledged the petition through its existing procedure. There is no separate study. The letter gives the name of the office where they can ask about the request."
+> `[if: !flag.files_study && !flag.files_statement]` **Renata Salgado:** "It's the usual letter they send when a petition comes in. It tells the families which office to call. We haven't commissioned a separate study."
 
 1. **"The answer is yours. You decide whom to tell."** `[show if: flag.files_petition == 1]` `[flag: archive_reply = private]`
    ↳ > **Rosa Delmar:** "I’ll take it home first. I want to read it with people who know the names."
 2. **"The answer belongs to the families. Leave it with them."** `[show if: flag.files_petition != 1]` `[flag: archive_reply = private]`
-   ↳ > **Renata Salgado:** "The registry can keep writing to the families in their own names. I'll return the copy it sent us."
+   ↳ > **Renata Salgado:** "I'll send our copy back and ask the registry to write directly to the families as before."
 3. **"Ask the registry about a family meeting."** `[flag: archive_reply = meeting]`
    ↳ > **Renata Salgado:** "I’ll ask what they can discuss before anyone sets a date. The families can decide whom they want to bring."

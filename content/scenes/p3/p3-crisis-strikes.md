@@ -76,6 +76,14 @@ You go to the port gates with your security detail. A crew delegate makes room b
 
 A driver has brought the timetable from the bus stop outside the gate. He holds it up by one corner so the people behind him can see. Somebody at the back asks him to read it out.
 
+He turns the timetable round. Two women in work clothes move up beside him. One has a bundle of bus tickets held together with a hairpin.
+
+> "Are those all from this week?"
+
+The woman holding the tickets shakes her head.
+
+> **Night cleaner:** "Since the first of the month. I collect them from the women who get the last bus. Every time we ask for a later one, the office wants to know how many of us there are."
+
 > **Bus driver:** "Last bus up the hill, ten past ten. The people who clean the cranes come out at half past. Shall I tell you how many I can get in my car?"
 
 1. **Return to the decision.** `→ decide`

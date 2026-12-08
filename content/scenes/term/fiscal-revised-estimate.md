@@ -15,7 +15,7 @@ follows: term-midterm-allocation   # merged by meeting (revision, December 2026)
 
 Fontes lifts the last sheet out of the green case. Livia shifts the allocation papers aside to make room for it.
 
-> **Alexander Fontes:** "The dates on the left are when we expect the receipts. The dates on the right are when the bills fall due. The contracts we've signed are entered first. The works still awaiting a decision are underneath."
+> **Alexander Fontes:** "On the left you can see when we expect the money to come in. On the right, when we have to pay it out. The contracts we've signed are entered first. The works still awaiting a decision are underneath."
 
 > `[if: flag.constitution.finance == 'retention']` **Alexander Fontes:** "I've used the new federal share. The states keep the rest at collection, so less reaches this account."
 
@@ -29,7 +29,7 @@ Fontes lifts the last sheet out of the green case. Livia shifts the allocation p
 
 1. **"Protect the schedule of existing obligations."** `[flag: fiscal_estimate_instruction = protect]`
    ↳ > **Alexander Fontes:** "I'll confirm the dates on the signed work first and ask departments which proposed starts can wait."
-2. **"Find a lawful transfer for the pending capital priority."** `[show if: flag.great_project >= 1 && !flag.project1_awarded && FC > 0]` `[flag: fiscal_estimate_instruction = transfer_review]`
+2. **"Find a lawful transfer to cover our next project."** `[show if: flag.great_project >= 1 && !flag.project1_awarded && FC > 0]` `[flag: fiscal_estimate_instruction = transfer_review]`
    ↳ > **Livia Harvan:** "Check which lines are free, how much they could yield, and whose authority a transfer would need. Bring the figures back before anyone issues an order."
 3. **"Keep the available balance in reserve."** `[show if: FC > 0]` `[flag: fiscal_estimate_instruction = reserve]`
    ↳ > **Alexander Fontes:** "I'll carry it forward in the forecast and leave it off the list of proposed starts."

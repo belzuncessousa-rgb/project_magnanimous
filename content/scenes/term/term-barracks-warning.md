@@ -18,11 +18,11 @@ background: president-office
 
 ## opening
 
-At the Defense ministry the minister waits for the clerks to finish crossing the corridor before opening the office door.
+Voss waits for the last of the clerks to pass before he opens the door to his office at the Defense ministry.
 
 > **Aldric Voss:** "I am telling you this because nobody else will. There are colonels who think a council could run the ministries until an election. They have stopped saying it quietly."
 
-> `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Aldric Voss:** "They count the Guard you disbanded. To them it was the first thing you took."
+> `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Aldric Voss:** "They still talk about the day you disbanded the Guard. That's where they say it started."
 
 > `[if: flag.budget.defense == 'cut']` **Aldric Voss:** "The cut is on their list. They bring the current budget to every meeting now."
 
@@ -38,9 +38,9 @@ At the Defense ministry the minister waits for the clerks to finish crossing the
 
 General Ernesto Cazal stands when you come in. He is in service dress, without decorations.
 
-> **Ernesto Cazal:** "Madam President. I command the army. I do not command what officers say at dinner. I can tell you what would let me answer for them."
+> **Ernesto Cazal:** "Madam President, I can't answer for what my officers say over dinner. As commander of the army, though, I'd be prepared to give you certain assurances. I'd need three things from you first."
 
-> **Ernesto Cazal:** "The Defense budget restored. A written guarantee that no officer will be named or tried over the old files. And my own term as Chief of Staff extended past the election, so that the man who gives his word is still here to keep it."
+> **Ernesto Cazal:** "Restore the Defense budget and give me a written guarantee that no officer will be named or tried over the old files. I'd also need to stay on as Chief of Staff until after the election. Otherwise I may have to leave it to my successor to keep my word."
 
 1. **"I've heard you, General. Leave it with me."** `[flag: barracks_warned = true]` `→ end`
    ↳ > **Ernesto Cazal:** "Then I will wait. I cannot promise that everyone will."
@@ -50,7 +50,7 @@ General Ernesto Cazal stands when you come in. He is in service dress, without d
 3. **"General, you retire at the end of the month. I'll name your successor."** `[show if: opinion.opp >= 0 || opinion.pm >= 2 || approval >= 45]` `[flag: barracks_warned = true]` `[flag: cazal_retired = true]` `[-1 FORCE]` `[+1 STRUCT]` `[voss loyalty -2]` `[cazal loyalty -5]` `→ end`
    ↳ > **Ernesto Cazal:** "You have the authority to sign that. My office will wait for your notice."
 4. **"Minister, this is yours to settle. I expect it settled."** `[show if: !flag.voss_resigned]` `[flag: barracks_warned = true]` `[flag: barracks_answer = delegated]` `→ end`
-   ↳ > **Aldric Voss:** "I will do what my name is still good for."
+   ↳ > **Aldric Voss:** "I'll speak to them myself. I think a few of them will still listen to me."
 5. **"No. None of the three."** `[flag: barracks_warned = true]` `[flag: barracks_answer = refused]` `[flag: path_hold += 1]` `→ end`
    ↳ > **Ernesto Cazal:** "Then I have nothing to take back to them."
 
@@ -60,8 +60,8 @@ The minister walks you to the stairs. Neither of you speaks until the sentry is 
 
 ⚙️ "Leave it with me" is not an answer, and the minister says so (armed-forces dossier, review round 2). When nothing was answered (`barracks_answer` unset and Cazal still in command) the meter stays where it stood and the coup can come at the next turn end. The same line is in the hosted warning (`term-mandate-defense-late` › `after-cazal`); the numbers are unchanged.
 
-> `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "You heard a general, Madam President. That is not the same as answering him. The colonels will read the silence, and they will read it their way."
+> `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "What do I tell them tomorrow, Madam President? If I go back and say you listened and left it there, some of those colonels will take that as encouragement."
 
-> **Aldric Voss:** "If they ask my office for an answer tomorrow, it must give them what you've decided today."
+> **Aldric Voss:** "If they call my office tomorrow, I'll tell them exactly what you told the general."
 
 → END

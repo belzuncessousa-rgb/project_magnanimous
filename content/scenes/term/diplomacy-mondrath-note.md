@@ -58,7 +58,7 @@ Aroun reads the next paragraph aloud.
 
 > **Celeste Aroun:** "'His Highness follows with a kinsman's concern the condition of the Veldran people of Tekoku, and trusts that the Republic's present difficulties will not fall upon them.'"
 
-> **Celeste Aroun:** "The rest of the note is about the Strait. This paragraph tells us what the Archduke is following in Tekoku. People in Atiaiaba will hear that he called them kin if the Chancellery releases the letter."
+> **Celeste Aroun:** "That's the only mention of Tekoku in a letter about shipping fees. If they publish it, people in Atiaiaba are going to read that the Archduke considers them family."
 
 > `[if: flag.crisis_nf_mobilization]` **Celeste Aroun:** "Look at the date. A week after the rally in the cathedral square. This is the first letter since then."
 

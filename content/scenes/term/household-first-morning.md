@@ -43,7 +43,7 @@ She wipes her hands on the apron.
 
 ## family
 
-`[flag: household_asked = true]` She counts them on the hand that is not holding the knife.
+`[flag: household_asked = true]` Irene sets down the bread knife.
 
 > **Irene Mourão:** "My mother lives with me, out where the bus line ends. My brother is in Katanaí. He works at the port, when the port has work. I have a cousin who stayed in the south, in the dry country, with her children. And my sister's girl is at school here. She is the clever one."
 
@@ -53,7 +53,7 @@ She wipes her hands on the apron.
 
 > **Irene Mourão:** "The boiler takes ten minutes. The third stair creaks. The guards change at six in the morning and six at night, and they'll wave at you whether you like it or not."
 
-> **Irene Mourão:** "If you want something that isn't on the menu, tell me and not the office. The office writes it down."
+> **Irene Mourão:** "If you want something that isn't on the menu, come straight to me. Last time we went through the office they made me fill in a form."
 
 → table
 

@@ -42,7 +42,7 @@ On the morning of the funeral in September, it rained from first light. People s
 
 1. **"Family and neighbours. The press stays at the bottom of the hill."** `[flag: funeral = private]` `→ bill`
    ↳ Your brother goes down to speak to the reporters. He comes back with rain running off his sleeves and puts his coat over the rail outside.
-2. **"Let them in. She belonged to this hill, and the hill is here."** `[flag: funeral = public]` `[approval +2 @ all]` `→ bill`
+2. **"Let them in. Ask them to stay at the back, please."** `[flag: funeral = public]` `[approval +2 @ all]` `→ bill`
    ↳ Your brother shows two photographers to the back of the church. He asks them to leave a place for people who need to sit down.
 
 ## bill
@@ -62,9 +62,9 @@ On the morning of the funeral in September, it rained from first light. People s
 
 Before the service, Amanda brings you one envelope out of the stack your sister has been setting aside. The hand is neat and the paper is plain.
 
-> `[if: flag.lucas_favour == 'accepted']` **Amanda Troes:** "From Lucas Belzens, by hand. He writes that the physician he sent remembers how she made him wait while she finished the crossword. Lucas says he wishes he'd met her."
+> `[if: flag.lucas_favour == 'accepted']` **Amanda Troes:** "It's from Lucas Belzens. He mentions the physician he sent. Listen to this. 'He told me your mother made him wait while she finished her crossword. I wish I'd had the chance to meet her, Lara. I'm very sorry.'"
 
-> `[if: flag.lucas_favour != 'accepted']` **Amanda Troes:** "From Lucas Belzens. Four lines, by hand. He sends his condolences to your father as well. He's put his home address under his name."
+> `[if: flag.lucas_favour != 'accepted']` **Amanda Troes:** "It's from Lucas Belzens. 'Dear Lara, I'm so sorry to hear about your mother. Please give my condolences to your father as well.' He's put his home address at the bottom."
 
 1. **"Ask Amanda to send the usual card."** `→ back-row`
    ↳ Amanda puts the envelope with the others.
@@ -77,7 +77,7 @@ Before the service, Amanda brings you one envelope out of the stack your sister 
 
 When the church empties you see Edvar Solano in the last pew. On the steps he takes your father's hand in both of his. Your father bends closer to hear him over the rain.
 
-1. **Let him go. It was your father he came to see.** `→ evening`
+1. **Let him finish speaking to your father and leave.** `→ evening`
    ↳ Solano puts his hat on in the rain and walks down the hill alone.
 2. **Go over and thank him for coming.** `[flag: bond.solano += 1]` `→ evening`
    ↳ > **Edvar Solano:** "Madam President. I'm sorry for your loss. Your father asked me to take a card home for my sister. She knew your mother from the school kitchen."

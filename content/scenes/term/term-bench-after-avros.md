@@ -18,7 +18,7 @@ portraits: [livia, avros]
 
 The chief of staff spreads the Movement's bench list on the table and sets a second copy aside for the whip.
 
-> **Chief of Staff:** "The Movement's bench has met twice without inviting our office. The whip can give us the votes he has today. He won't put names beside next week's business until we've answered the bench."
+> **Chief of Staff:** "They've met twice now without asking anyone from our office to come along. The whip gave me a count for today. I asked him about next week and he said he'd like an answer from us first."
 
 1. **Hear who is asking** `[show if: flag.avros_outcome == 1]` `→ successor`
 2. **Hear who is asking** `[show if: flag.avros_outcome == 2]` `→ favour`
@@ -34,7 +34,7 @@ The chief of staff spreads the Movement's bench list on the table and sets a sec
 > **Deputy Leader:** "Madam President. The bench followed you when you asked it to give up one of its own. It would like to know that it still chooses its own leader."
 
 1. **"The bench chooses. The government has no candidate."** `[flag: bench_leader = statist]` `[pm opinion +1]`
-   ↳ > **Deputy Leader:** "Thank you. I will remember that you did not make me ask twice."
+   ↳ > **Deputy Leader:** "Thank you. I'll pass that on when we meet."
 2. **"I'd like the senator from Ibira to have the chair. Tell the bench I said so."** `[flag: bench_leader = reformer]` `[pm opinion -2]` `[ca opinion +1]` `[flag: path_hold += 1]`
    ↳ > **Chief of Staff:** "Then I'll tell her she has your support. The Statists will remember whose name you put forward when we ask them for votes."
 3. **"Before the bench votes, the deputy leader should know what Kesht's service heard on Pelan's telephone."** `[show if: flag.kesht_avros_file]` `[flag: bench_leader = statist]` `[flag: bench_disciplined = true]` `[pm opinion +1]` `[flag: path_harden += 1]` `[+1 STRUCT]`
@@ -47,11 +47,11 @@ The chief of staff spreads the Movement's bench list on the table and sets a sec
 
 ⚙️ The government took no position and the vote to lift immunity failed without it. Avros kept his chair and lost half his weight. He asks for one thing, the way a man asks who used to grant them: his cousin's firm holds a contract on the public works and the review should leave it alone. Granting it is a rule bent for an ally (`shielded_avros`, which also quiets the case in the Avros meter's own terms). Refusing costs the bench, and writes `avros_cousin_refused`: the review reaches the cousin's books, which is one of the ways the offer of 4.3 (`lara_benefit`) reaches the Ledger at 7.1.
 
-> **Pelan Avros:** "Madam President. I am still here, which I owe partly to your silence. I will not pretend otherwise."
+> **Pelan Avros:** "I owe you a thank you, Madam President. If you'd spoken up, I doubt I'd still be sitting here."
 
 > **Pelan Avros:** "One thing. My cousin's firm has the paving contract. Justice is asking for contracts associated with my name. I've told him his papers are in order. I would like his file left where it is."
 
-> **Chief of Staff:** "He still has sixteen of our twenty-four. He can deliver them or not."
+> **Chief of Staff:** "He can still count on sixteen of our twenty-four senators. We'll need him to bring them along."
 
 1. **"The review looks at what it looks at, Pelan. I won't touch it."** `[flag: bench_leader = avros]` `[flag: avros_cousin_refused = true]` `[avros loyalty -2]` `[pm opinion -1]` `[flag: path_hold += 1]`
    ↳ > **Pelan Avros:** "Then I will tell my cousin to find a lawyer, and the bench to read the order paper carefully."
@@ -72,7 +72,7 @@ The chief of staff spreads the Movement's bench list on the table and sets a sec
 
 > `[if: flag.salgado_resigned]` **Chief of Staff:** "Renata's office has an acting minister. Justice will answer for the case through that office."
 
-> **Deputy Leader:** "The bench is calm, Madam President. It would be calmer if the palace said the word 'confirmed'."
+> **Deputy Leader:** "I think most of them are happy with me, Madam President. It would help if I could tell them the palace has confirmed me in the post."
 
 1. **"Confirmed."** `[flag: bench_leader = statist]` `[pm opinion +1]`
    ↳ > **Deputy Leader:** "Thank you."

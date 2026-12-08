@@ -126,7 +126,7 @@ The engineer looks at the top address in the notebook.
 > **Inspecting Engineer:** "That's one of the streets we still have to survey. I can tell the district where we're going next. A date for connecting the houses will take longer."
 
 1. **"Publish an updated schedule once the milestones are verified."**
-   ↳ > **Tobias Marne:** "I'll have the district office replace the old notice once the engineers have verified the milestones. We'll say what each date is for."
+   ↳ > **Tobias Marne:** "I'll get that old notice taken down. As soon as we've checked the dates, we'll put up two lists, one for inspections and one for connections."
    ↳ > **Resident:** "Could you put a copy by the bus stop? More people go past there than past the office."
    ↳ Marne writes down the suggestion.
 2. **"Arrange regular briefings with the neighbourhood associations."**

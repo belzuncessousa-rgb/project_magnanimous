@@ -37,7 +37,7 @@ The minister sets the file aside. When the chief of staff comes in, she takes th
    ↳ `[if: !flag.salgado_resigned]` > **Renata Salgado:** "Bank records, the company's accounts and two witnesses. Together they're enough to put the request to the Senate. The case against Avros still has to be proved."
    ↳ `[if: flag.salgado_resigned]` > **Acting Justice Minister:** "The request cites bank records, company accounts and two witness statements. The department is asking to continue the case."
 2. **"What does this do to the bench?"** `[once]` `→ questions`
-   ↳ > **Livia Harvan:** "Some of our senators have asked for a meeting of the bench. If Avros goes, they'll have to choose who takes the chair. Even before that, we need to know who's prepared to vote on the request."
+   ↳ > **Livia Harvan:** "Two of our senators rang me before breakfast to ask who'd take the chair if Avros goes. When I asked how they meant to vote, both of them said they'd like to hear from you first."
 3. **"Did the envelope in January have anything to do with this?"** `[show if: flag.avros_envelope >= 1]` `[once]` `→ questions`
    ↳ `[if: flag.avros_envelope == 1 && !flag.envelope_asked && !flag.salgado_resigned]` > **Renata Salgado:** "The three contracts in that envelope were where we started. I asked for the originals after we opened it in January."
    ↳ `[if: flag.avros_envelope == 1 && flag.envelope_asked && !flag.salgado_resigned]` > **Renata Salgado:** "After the budget, when we opened it, I asked for the originals of the three contracts it named. The investigators followed the payments from there."
@@ -59,7 +59,7 @@ The minister sets the file aside. When the chief of staff comes in, she takes th
    ↳ `[if: flag.salgado_resigned]` > **Acting Justice Minister:** "I'll tell the department to expect the vote without a government instruction."
    ↳ The clerk sends the result after the sitting. The Senate keeps his immunity by six votes.
 3. **"Ask Avros to resign as bench leader, quietly, in exchange for the vote failing."** `[salgado loyalty -6]` `[pm opinion +1]` `[avros loyalty +1]` `[flag: avros_outcome = 3]` `[flag: salgado_resigned = true]` `[flag: corruption += 2]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
-   ↳ Avros steps down as bench leader, and the vote to lift his immunity fails. The clerk files the bench's instructions with Justice's written objection. Salgado's resignation is recorded in the ministry register.
+   ↳ Avros steps down as bench leader, and the vote to lift his immunity fails. The clerk files the bench's instructions with Justice's written objection. The ministry register lists Salgado's resignation alongside the objection.
 
 ## close
 

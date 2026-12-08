@@ -24,7 +24,7 @@ Arguedas has brought two copies of the draft. Aroun opens the first to a sample 
 
 > `[if: flag.arenza_scope == 'trade']` **Tomás Arguedas:** "You asked us to begin with trade. The customs article is ready to sign on its own. Anything broader would have to come back separately."
 
-> `[if: flag.arenza_scope != 'trade']` **Tomás Arguedas:** "For the full commission, we can set meeting dates and give each office the same right to bring disputes. My government wants a quota for Arenzan cattle at your southern posts in return. If we want a charter later, we'll each have to take it to our legislature."
+> `[if: flag.arenza_scope != 'trade']` **Tomás Arguedas:** "If we set up the commission, we'll agree on dates and either of us can bring a dispute to a meeting. In return, I want a quota for Arenzan cattle at your southern posts. A charter would still have to go before both legislatures."
 
 > `[if: flag.arenza_scope != 'trade']` **Celeste Aroun:** "Tapira's cattle growers have written about the quota. They want to know how many head could come in during their selling season."
 
@@ -48,9 +48,9 @@ Arguedas has brought two copies of the draft. Aroun opens the first to a sample 
 
 Celeste Aroun brings a copy of the notice from the Arenzan embassy. It goes to the newspapers tomorrow.
 
-> `[if: flag.arenza_visit_missed]` **Celeste Aroun:** "When I hosted Arguedas, he left a proposal for our two governments. I kept it open with the embassy. Arenza and Vassel are signing their commission next month."
+> `[if: flag.arenza_visit_missed]` **Celeste Aroun:** "When Arguedas came to see me, he left us a proposal. I've been talking to the embassy about it ever since. Well, now he's signing an agreement with Vassel. They're setting up the commission next month."
 
-> `[if: !flag.arenza_visit_missed]` **Celeste Aroun:** "We kept to the embassies, as you told Arguedas in St. Veldra. He went ahead with Vassel. They're signing their commission next month."
+> `[if: !flag.arenza_visit_missed]` **Celeste Aroun:** "We kept to the embassies, as you told Arguedas in St. Veldra. He's gone ahead with Vassel. They're signing the agreement to set up a commission next month."
 
 > **Celeste Aroun:** "He called this morning. We can still put a third signature on the customs article and use the same forms. The two of them have already agreed the rest of the terms."
 

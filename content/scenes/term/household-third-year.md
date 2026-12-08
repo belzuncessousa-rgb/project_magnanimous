@@ -42,7 +42,7 @@ The kitchen light is on when you come in. Irene is ironing a tablecloth, with th
 She folds the cloth in four and puts the iron on its stand.
 
 1. **"How are things at home?"** `[once]` `→ home`
-2. **"Is there work, for your family?"** `[once]` `→ brother`
+2. **"Is there work for your family these days?"** `[once]` `→ brother`
 3. **"What do you hear from the south?"** `[once]` `→ cousin`
 4. **"Do you still take the late bus?"** `[once]` `→ road`
 5. **"Goodnight."** `→ leave`
@@ -69,7 +69,7 @@ She folds the cloth in four and puts the iron on its stand.
 
 > `[if: flag.budget.education != 'cut' && flag.control.education == 'mixed']` **Irene Mourão:** "And my sister's girl is in the years with the fee now. My sister pays it. She doesn't complain in front of the girl."
 
-> `[if: flag.budget.education != 'cut' && flag.control.education == 'private']` **Irene Mourão:** "And my sister's girl is still at school because my sister works nights. Two of her friends are not."
+> `[if: flag.budget.education != 'cut' && flag.control.education == 'private']` **Irene Mourão:** "And my sister's girl is still at school because my sister works nights. Two of her friends have already had to leave school."
 
 > `[if: flag.budget.education == 'cut']` **Irene Mourão:** "My niece's school lost its last two years. She takes two buses to the next one. Her mother leaves breakfast in a bag by the door so she can eat it on the first bus."
 
@@ -86,7 +86,7 @@ She folds the cloth in four and puts the iron on its stand.
 
 > `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && output@ibicui >= 850]` **Irene Mourão:** "The rent went up twice this year. His wife puts it aside before he gets home on payday. She says he buys things for the bike if he sees the whole amount."
 
-> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && output@ibicui >= 850 && flag.control.port_authority == 'private']` **Irene Mourão:** "The gate isn't the port's any more. A contractor picks the men. My brother is picked because he is quick. He says the slow ones are not."
+> `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && output@ibicui >= 850 && flag.control.port_authority == 'private']` **Irene Mourão:** "A contractor chooses the men at the port gate now. My brother's quick so he usually gets a shift. The ones who can't keep up with him go home empty-handed."
 
 > `[if: !(flag.crisis_strikes && !flag.seen_crisis_strikes) && !(flag.strike_unresolved && flag.port_settlement != 'held_out') && output@ibicui < 850 && flag.labor_compact && flag.port_settlement == 'compact']` **Irene Mourão:** "My brother is on the register at the port. The same pay every week, rain or no ship. It isn't much more than before. He says the difference is that he can promise his wife a number."
 

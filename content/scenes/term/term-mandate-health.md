@@ -21,7 +21,7 @@ Dara sets a clinic rota beside a list from the district payments office. The nur
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Owin Dara:** "Each programme takes a one-time 5.0 from Treasury to get started. The Health total you signed covers the shifts or the payments that follow. The clinic can put those hours on the door once the shifts are confirmed."
+> **Owin Dara:** "We’ll need 5.0 billion from Treasury to start each programme. I’ve already allowed for the shifts and the payments in my budget."
 
 `[if: !flag.who_pays_asked.health]` `→ who-pays`
 
@@ -35,12 +35,12 @@ Dara pulls out the appointment slip the clinic uses. It gives the time of the vi
 
 > **Owin Dara:** "Who pays when a patient comes in? As it stands, the clerk gives her a number. The Treasury pays for the visit out of taxes."
 
-> **Owin Dara:** "We could ask the clerk to take a small charge and buy some appointments from private clinics under contract. The same Health total would cost the Treasury less. In Mognagna and Ibira, plenty of patients already have to put the bus fare aside. Some will wait longer to come in if they need money at the desk as well."
+> **Owin Dara:** "We could ask the clerk to take a small charge and buy some appointments from private clinics under contract. That would bring our costs down. In Mognagna and Ibira, plenty of patients already have to put the bus fare aside. Some will wait longer to come in if they need money at the desk as well."
 
 > **Owin Dara:** "With private providers running the clinics, patients or their insurers pay. The Treasury saves more. I can staff a session on paper and still see fewer patients if they can't afford to use it. That will show up first in the poorer districts."
 
 1. **"Keep it free. The Treasury pays."** `[flag: control.health = state]` `[flag: who_pays_asked.health = true]` `→ instructions`
-   ↳ > **Owin Dara:** "I'll tell the clinic desks to keep the same admissions instructions. People can take a number when they arrive. We can talk now about which sessions the clinics can add."
+   ↳ > **Owin Dara:** "Good. That leaves us with the question the nurses keep asking me. How many mornings can we offer?"
 2. **"A charge at the door, and contracted clinics."** `[flag: control.health = mixed]` `[flag: who_pays_asked.health = true]` `[-1 ECON]` `→ instructions`
    ↳ > **Owin Dara:** "I'll put the charge and any exemptions on the notice where people can see them before they set out. The contracts go out this month. I'll have the district desks confirm which clinics they can book."
 3. **"Patients and insurers pay. Private providers run the clinics."** `[flag: control.health = private]` `[flag: who_pays_asked.health = true]` `[-2 ECON]` `[-1 WELF]` `→ instructions`
@@ -52,7 +52,11 @@ Dara pulls out the appointment slip the clinic uses. It gives the time of the vi
 
 1. **"Staff additional clinics"** `[show if: !flag.initiative.public_health && !flag.mandate.public_health]` `[flag: mandate.public_health = true]` `[flag: mandate_left.health -= 1]` `→ more`
    ↳ Dara draws the rota towards him.
-   ↳ > **Owin Dara:** "I'll ask the district to confirm those mornings with the nurses. The admissions desk can give people appointment times once it has the signed rota."
+   ↳ > **Lara Vento:** "What happens if you get the money for the extra mornings and one of those nurses turns you down?"
+   ↳ > **Owin Dara:** "Then I’m back on the telephone. Last time I put the hours up too early, a woman spent half the morning with us waiting for a nurse who’d taken a job across town."
+   ↳ He taps the two names on the rota.
+   ↳ > **Owin Dara:** "I’d like to speak to these two myself."
+   ↳ > **Owin Dara:** "Once they’ve signed, we can start booking appointments."
 2. **"Expand household transfers"** `[show if: !flag.initiative.transfers && !flag.mandate.transfers]` `[flag: mandate.transfers = true]` `[flag: mandate_left.health -= 1]` `→ more`
    ↳ > **Owin Dara:** "I'll have the district offices check the names against the existing list. As each payment goes out, the office can tell people how much was sent and where to ask if it hasn't come."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.public_health || flag.mandate.transfers)]` `→ END`

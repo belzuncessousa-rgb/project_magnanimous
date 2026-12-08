@@ -14,7 +14,7 @@ turn: 1
 
 ## opening
 
-The acting Chief of Staff sets the palace diary on your desk. The deputy has kept Livia's appointments in place. Beside each open decision there is now a name and a telephone number.
+The acting Chief of Staff sets the palace diary on your desk. The appointments are just as Livia left them. The deputy has pencilled in a name and a telephone number beside each question you still need to settle.
 
 `[if: flag.livia_ballot_status == 'elected']` The certified result from the OPP clerk is clipped to Livia's departure notice. Her name is on both sheets.
 

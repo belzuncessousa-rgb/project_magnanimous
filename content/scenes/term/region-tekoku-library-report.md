@@ -17,9 +17,9 @@ turn: 2
 
 `[if: flag.tekoku_heritage_delivered == 'festival']` The library director brings up the festival's programme and attendance sheet. The organiser has added the names of the groups that came in on the last bus.
 
-> `[if: flag.tekoku_heritage_delivered == 'museum']` **Curator:** "The room opened with its librarian. Two schools signed for the pieces they borrowed. One teacher wants to keep the readers until her other class has had a chance to see them. I have the agreed return dates for both schools here."
+> `[if: flag.tekoku_heritage_delivered == 'museum']` **Curator:** "We had a librarian in the room from the day we opened. Two schools have already taken things out on loan. One teacher wants to keep the readers until her other class has had a chance to see them. I have the agreed return dates for both schools here."
 
-> `[if: flag.tekoku_heritage_delivered == 'festival']` **Festival organizer:** "The last choir finished before the hall closed. The driver waited to take their group home. The bookings and the paid hall invoice are in the festival file."
+> `[if: flag.tekoku_heritage_delivered == 'festival']` **Festival organizer:** "We got the last choir on before closing time. Their bus was still outside when they finished, so the older singers got a lift home. The bookings and the paid hall invoice are in the festival file."
 
 1. **"Give the schools the loan dates and the library contact."** `[show if: flag.tekoku_heritage_delivered == 'museum']` `[flag: tekoku_heritage_report = schools]` `[approval +1 @ tekoku]`
    ↳ The librarian sends both schools their confirmed return dates and the name of the person who can answer questions about their loans.

@@ -217,18 +217,18 @@ describe('Engineered crisis 1: the market that was made to fail, and the orders'
     expect(stateProvision(gameAt(8, 1, { 'orders.port': true, 'control.port_authority': 'private' }).state)).toBe(0);
   });
 
-  it('the port order names what it breaks, and the decree is "the one we used" only where a strike decree existed', () => {
+  it('the port order names what it breaks, and the minister recalls using the law only where a strike decree existed', () => {
     const room = (flags: Record<string, string | number | boolean>) => play(gameAt(7, 1, { ...SOLD, orders_room: 'open', ...flags }), 'term-emergency-orders', [/port authority/i, /that is the order/i]).lines.join('\n');
-    expect(room({ strike_outcome: 2 })).toMatch(/the one we used at the port/i);
+    expect(room({ strike_outcome: 2 })).toMatch(/the law we used at the port/i);
     for (const flags of [{}, { strike_outcome: 1 }, { strike_outcome: 3 }] as Record<string, number>[]) {
-      expect(room(flags)).not.toMatch(/the one we used at the port/i);
-      expect(room(flags)).toMatch(/no order of yours has rested on it/i);
+      expect(room(flags)).not.toMatch(/the law we used at the port/i);
+      expect(room(flags)).toMatch(/you haven't used it before/i);
     }
-    expect(room({ port_concession_extension: true })).toMatch(/five more years of their concession/i);
-    expect(room({})).not.toMatch(/five more years of their concession/i);
+    expect(room({ port_concession_extension: true })).toMatch(/another five years on their concession/i);
+    expect(room({})).not.toMatch(/another five years on their concession/i);
     const brandt = (flags: Record<string, string | number | boolean>) => play(gameAt(7, 2, { emergency_orders: 'signed', 'orders.port': true, 'control.port_authority': 'state', ...flags }), 'term-katanai-terms').lines.join('\n');
-    expect(brandt({ port_concession_extension: true })).toMatch(/the five years went with the order/i);
-    expect(brandt({})).not.toMatch(/the five years went with the order/i);
+    expect(brandt({ port_concession_extension: true })).toMatch(/your order cost them those five years/i);
+    expect(brandt({})).not.toMatch(/your order cost them those five years/i);
   });
 
   // The price, printed with TRACE=1 for the design note (no assertion: the election stage owns its bands).

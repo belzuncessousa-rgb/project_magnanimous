@@ -21,7 +21,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Aldric Voss:** "Either one takes a one-time 5.0 to set up. After that it runs inside the total you signed."
+> **Aldric Voss:** "I can cover salaries. I’ll need 5.0 billion from Treasury to get each programme started."
 
 → instructions
 
@@ -56,22 +56,28 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 The minister does not sit down. General Ernesto Cazal is standing by the window, in service dress, without decorations.
 
-> **Aldric Voss:** "Before the instructions. I am telling you this because nobody else will. There are colonels who think a council could run the ministries until an election. They have stopped saying it quietly."
+> **Aldric Voss:** "There’s something you should hear before we get to the budget. Some of the colonels have been talking openly about putting a council in charge of the ministries until we hold an election."
 
-> `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Aldric Voss:** "They count the Guard you disbanded."
+> `[if: flag.jaguars_defunded && !flag.jaguars_restored]` **Aldric Voss:** "They’re still angry about your decision to disband the Guard."
 
-> `[if: flag.archive_military_registers_open || flag.files_outcome == 'opened']` **Aldric Voss:** "They count the registers. The senior officers have been asking which entries the registry will release."
+> `[if: flag.archive_military_registers_open || flag.files_outcome == 'opened']` **Aldric Voss:** "Some of the senior officers have been asking whose names are likely to come out when the registry opens its files."
 
 > `[if: flag.command_assured]` **Aldric Voss:** "What you told the service chiefs last year still holds some of them. It will not hold all of them."
 
-> **Ernesto Cazal:** "Madam President. I command the army. I do not command what officers say at dinner. Three things would let me answer for them. The Defense budget restored. A written guarantee that no officer will be named or tried over the old files. And my own term extended past the election."
+> **Ernesto Cazal:** "Madam President, you’ll want to know whether I can keep them in line. I believe I can, if you restore the Defense budget and give me a written guarantee that no officer will be named or tried over the old files."
+
+> **Lara Vento:** "And when you retire, General?"
+
+Cazal glances at Voss before he answers.
+
+> **Ernesto Cazal:** "That’s the third thing I came to ask you for. I’d like you to extend my term until after the election."
 
 1. **"I've heard you, General. Leave it with me."** `[flag: barracks_warned = true]` `→ after-cazal`
-   ↳ > **Ernesto Cazal:** "Then I will wait. I cannot promise that everyone will."
+   ↳ > **Ernesto Cazal:** "How long shall I tell them to wait?"
 2. **"You will have all three."** `[show if: FC >= 6]` `[gain: -6 FC]` `[flag: barracks_warned = true]` `[flag: barracks_answer = conceded]` `[flag: files_guarantee = true]` `[+1 FORCE]` `[armed_forces opinion_rv +2]` `[cv opinion_rv -1]` `[media opinion_rv -1]` `[flag: voice += 1]` `→ after-cazal`
    ↳ > **Ernesto Cazal:** "Thank you. The transfer to the ministry this month will be understood. The rest in writing, please."
 3. **"General, you retire at the end of the month. I'll name your successor."** `[show if: opinion.opp >= 0 || opinion.pm >= 2 || approval >= 45]` `[flag: barracks_warned = true]` `[flag: cazal_retired = true]` `[-1 FORCE]` `[+1 STRUCT]` `[voss loyalty -2]` `[cazal loyalty -5]` `→ after-cazal`
-   ↳ > **Ernesto Cazal:** "You have the authority to sign that. I will see whether you have the rest."
+   ↳ > **Ernesto Cazal:** "You can sign the order, Madam President. You’ll have to see who turns up to relieve me."
 4. **"Minister, this is yours to settle. I expect it settled."** `[show if: !flag.voss_resigned]` `[flag: barracks_warned = true]` `[flag: barracks_answer = delegated]` `→ after-cazal`
    ↳ > **Aldric Voss:** "I will do what my name is still good for."
 5. **"No. None of the three."** `[flag: barracks_warned = true]` `[flag: barracks_answer = refused]` `[flag: path_hold += 1]` `→ after-cazal`
@@ -83,6 +89,6 @@ The General leaves by the outer door. The minister waits until it has closed, an
 
 ⚙️ Kept in step with `term-barracks-warning` › `end`: hearing Cazal without answering him is said aloud as what it is.
 
-> `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "You heard a general, Madam President. That is not the same as answering him. The colonels will read the silence, and they will read it their way."
+> `[if: !flag.barracks_answer && !flag.cazal_retired]` **Aldric Voss:** "He’ll be back with the colonels in an hour. What do you suppose he’ll tell them you’ve agreed to?"
 
 → opening

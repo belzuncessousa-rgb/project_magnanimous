@@ -30,23 +30,23 @@ Kesht unrolls the map of Ibira across the space the clerk cleared for him. The r
 
 > `[if: !flag.project.1]` **Darian Kesht:** "Upriver means the landings, where there is one police post for a day's travel by boat."
 
-> `[if: flag.informants == 1]` **Darian Kesht:** "Since the arrests in March both organisations have changed their people. I see less than I did. They also know this government acts."
+> `[if: flag.informants == 1]` **Darian Kesht:** "Since the arrests in March both organisations have changed their people. I know less about what goes on there now. At least they know we're prepared to act."
 
 > `[if: flag.informants == 2]` **Darian Kesht:** "The two men we left in place on the river are how I know this a month before the newspapers. The man at the port tells us what the Piranhas are charging."
 
-> `[if: flag.informants == 3]` **Darian Kesht:** "The three we moved in March were replaced within a season. I have the new names. I do not have their habits yet."
+> `[if: flag.informants == 3]` **Darian Kesht:** "They've replaced all three of the people we moved in March. It took them barely a season. I've got the names of the new people, though I don't know much about them yet."
 
 > `[if: flag.informants == 4]` **Darian Kesht:** "The three names from March are at the same desks. Nobody has asked me to do anything about them."
 
-> `[if: flag.cartel_line == 'quiet']` **Renata Salgado:** "We have watched for ten months without announcing it, as you asked. I have four cases a judge would open. I have none yet that a judge would close."
+> `[if: flag.cartel_line == 'quiet']` **Renata Salgado:** "We've spent ten months gathering evidence quietly, as you asked. I could take four cases to a judge tomorrow. If you asked me how many would end in a conviction, I couldn't give you one."
 
 > `[if: flag.cartel_line == 'pressure']` **Renata Salgado:** "In January you said in public that we were watching. They heard it. So did the witnesses, and fewer of them come to my offices now."
 
-> `[if: flag.cartel_line == 'ignore']` **Renata Salgado:** "In January this was not a priority. The files are ten months thinner than they could have been. I am not reproaching anyone. That is the state of them."
+> `[if: flag.cartel_line == 'ignore']` **Renata Salgado:** "We put other cases first in January. That was ten months ago. If you want us to take these up now, we'll need time to catch up on the statements."
 
-> `[if: flag.cartel_line == 'soften']` **Renata Salgado:** "In January the operations in Ibira were postponed. The river has been calm since. I do not believe the calm is ours."
+> `[if: flag.cartel_line == 'soften']` **Renata Salgado:** "We put off the operations in Ibira in January. It's been quiet on the river since then. I wish I could tell you we'd had something to do with it."
 
-> `[if: flag.judicial_target == 1]` **Renata Salgado:** "The courts' new capacity went to the river cases. It is the reason any of them stand."
+> `[if: flag.judicial_target == 1]` **Renata Salgado:** "We used the extra time the courts gave us for the river cases. I doubt we'd have a case left without it."
 
 > `[if: flag.cartel_accommodation >= 1]` **Darian Kesht:** "Somebody on the river believes there is an understanding with this government. I did not tell them so. Nobody told them otherwise."
 
@@ -73,7 +73,7 @@ Kesht unrolls the map of Ibira across the space the clerk cleared for him. The r
 ⚙️ The decision. The third answer is offered only to a government whose line so far was soft or absent (`cartel_accommodation >= 1`, or `cartel_line` ignore or soften): Kesht would not carry that message for anyone else. The first answer is the patient one and commits nothing new.
 
 1. **"Keep building the cases. No operation yet."** `[if: flag.cartel_line != 'soften']` `[flag: cartel_line = quiet]` `[if: flag.cartel_line == 'soften']` `[flag: cartel_cases_late = true]` `[if: flag.cartel_line == 'soften']` `[flag: cartel_line = ignore]` `[if: flag.cartel_accommodation]` `[flag: cartel_retracted = true]` `[flag: cartel_accommodation = 0]`
-   ↳ `[if: flag.cartel_retracted]` > **Darian Kesht:** "I'll see that the river hears there is no understanding. It will not thank us."
+   ↳ `[if: flag.cartel_retracted]` > **Darian Kesht:** "I'll make it clear to the people on the river that there's no agreement with us. I expect we'll hear from them."
    ↳ `[if: flag.cartel_cases_late]` > **Renata Salgado:** "I'll have my staff go back through the files. We have months of statements and records still to collect before I can give you a date for any of them."
    ↳ `[if: !flag.cartel_cases_late]` > **Renata Salgado:** "I'll keep the people working on these files where they are. I'll tell you when I have enough to bring a case before a judge."
 2. **"Move now, in Ibira and in Katanaí."** `[cost: 10 FC]` `[cartels capacity_rv -4]` `[cartels suspicion +20]` `[approval +2 @ tekoku, tapira]` `[stability -2 @ ibira]` `[voss loyalty +1]` `[+2 FORCE]` `[flag: cartel_strike = true]` `[flag: cartels_provoked = true]` `[flag: cartel_line = pressure]` `[flag: path_harden += 1]` `[if: flag.cartel_accommodation]` `[flag: cartel_retracted = true]` `[flag: cartel_accommodation = 0]`
@@ -88,15 +88,15 @@ Kesht unrolls the map of Ibira across the space the clerk cleared for him. The r
    ↳ `[if: flag.voice_tone == 'hold']` *You have chosen which of them stays. Renata walked out so she would not have to hear it.*
    ↳ `[if: flag.voice_tone == 'harden']` *The Tree goes. The Piranhas will learn later whose river it is.*
 4. **"Keep it quiet. Whatever keeps the river calm."** `[kesht loyalty -3]` `[cartels opinion +1]` `[-1 FORCE]` `[flag: cartel_accommodation = 2]` `[flag: cartel_line = soften]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
-   ↳ > **Darian Kesht:** "A calm river that is not ours. I have served governments that preferred it. I told them what I am telling you: it does not stay the size it is."
+   ↳ > **Darian Kesht:** "A calm river that is not ours. I've worked for other governments that were happy with that, Madam President. In my experience, the people you make that arrangement with keep asking for more."
    ↳ `[if: flag.voice_tone == 'tentative']` *Nobody is being shot on the river this month. That has to count for something.*
    ↳ `[if: flag.voice_tone == 'fluent']` *A calm river and a free year. You have paid more for less.*
    ↳ `[if: flag.voice_tone == 'bored']` *Calm is calm.*
    ↳ `[if: flag.voice_tone == 'hold']` *You have told three ministers to look away, and they heard you.*
    ↳ `[if: flag.voice_tone == 'harden']` *The river stays calm until you decide otherwise.*
 5. **"This is not where the government's attention goes this year."** `[kesht loyalty -1]` `[flag: cartel_line = ignore]`
-   ↳ > **Renata Salgado:** "Then the petition and the receipts are today's work, and the river belongs to whoever takes it."
-   ↳ > **Darian Kesht:** "I'll tell you which of them that is when I know."
+   ↳ > **Renata Salgado:** "All right. We'll finish up with the petition and the receipts today. I can't tell you who'll be running the river by the time we get back to it."
+   ↳ > **Darian Kesht:** "I'll let you know as soon as I can, Minister."
 
 ## close
 

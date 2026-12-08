@@ -718,7 +718,7 @@ describe('6.1: the second site, the payment date, the crossings', () => {
     expect(labels(done({ debt_repudiated: 'odious' }), 'fiscal-payment-date', 'opening').join()).not.toMatch(/ask the fund/i);
     expect(offered(done({ debt_default: true }), 'fiscal-payment-date')).toBe(false);
     // Fontes says the principal comes out of the final case
-    expect(play(done({}), 'fiscal-payment-date').lines.join('\n')).toMatch(/comes out of what the final case can add/);
+    expect(play(done({}), 'fiscal-payment-date').lines.join('\n')).toMatch(/pay down the principal, we'll have less room to increase the departments' budgets/);
   });
 
   it('the Tarev closure plays alone with three ways out', () => {
@@ -771,12 +771,12 @@ describe('6.2: the coalition calendar', () => {
     const cash = honoured.state.resources.FC;
     const sitting = play(honoured, 'party-coalition-calendar', [/pay it\. all of it/i]);
     expect(sitting.speakers).toEqual(expect.arrayContaining(['Caio Mertens', 'Odel Harvan', 'Livia Harvan']));
-    expect(sitting.lines.join('\n')).toMatch(/a ministry, later/);
+    expect(sitting.lines.join('\n')).toMatch(/a ministry for my party, you said we'd settle it later/);
     expect(honoured.state.flags.bench_debts).toBe('honoured');
     expect(honoured.state.flags.opp_ministry_honoured).toBe(true);
     // the price follows the heaviest debt: the ministry, promised and not paid for at the vote, is collected here
     expect(honoured.state.resources.FC).toBe(cash - 16);
-    expect(sitting.lines.join('\n')).toMatch(/farms voted your constitution for retention/);
+    expect(sitting.lines.join('\n')).toMatch(/farm districts got the right to keep more of their revenue/);
     const deals = gameAt(6, 2, { 'bench_debt.any': true, 'bench_debt.ca': 'deal' });
     const dealsCash = deals.state.resources.FC;
     play(deals, 'party-coalition-calendar', [/pay it\. all of it/i]);
@@ -840,12 +840,12 @@ describe('6.2: the ratings review, Baal and Kaval', () => {
   it('the bank\'s answer has a face for a clean ledger, one for arrears, and the Fund\'s reply', () => {
     const clean = gameAt(6, 2, { clean_ledger_rate: true });
     expect(offered(clean, 'fiscal-bank-reply')).toBe(true);
-    expect(play(clean, 'fiscal-bank-reply').lines.join('\n')).toMatch(/lowered our rate/);
+    expect(play(clean, 'fiscal-bank-reply').lines.join('\n')).toMatch(/They've cut our rate/);
     const arrears = gameAt(6, 2, { arrears: 12 });
     expect(play(arrears, 'fiscal-bank-reply').lines.join('\n')).toMatch(/marked us down/);
     const reply = gameAt(6, 2, { fiscal_payment_instruction: 'revised_terms_requested', fund_deferral_offer: 3 });
     const signed = play(reply, 'fiscal-bank-reply', [/sign the one-instalment deferral/i]);
-    expect(signed.lines.join('\n')).toMatch(/Fund has signed an offer/);
+    expect(signed.lines.join('\n')).toMatch(/Fund has signed.*interest this time/);
     expect(reply.state.flags.fiscal_bank_instruction).toBe('signed_deferral');
     expect(offered(gameAt(6, 2, {}), 'fiscal-bank-reply')).toBe(false);
     expect(offered(gameAt(6, 2, { arrears: 12, debt_default: true }), 'fiscal-bank-reply')).toBe(false);
@@ -955,7 +955,7 @@ describe('6.3: Daur, the second works, Arenza, Strawberry', () => {
   it('reads Kaval\'s answer on the curriculum, and a syllabus promised here goes to her next scene', () => {
     expect(labels(channel({ curriculum_answer: 'withdrawn' }), 'party-nf-terms', 'list').join()).not.toMatch(/the syllabus/i);
     const kept = channel({ curriculum_answer: 'kept', kaval_resigned: true });
-    expect(play(kept, 'party-nf-terms', [/the syllabus/i]).lines.join('\n')).toMatch(/already give an hour to a pastor/);
+    expect(play(kept, 'party-nf-terms', [/the syllabus/i]).lines.join('\n')).toMatch(/already found an hour a week for a pastor/);
     expect(kept.state.flags.nf_pact).toBe('curriculum');
     kept.state.chapter = 7; kept.state.turn = 2;
     expect(offered(kept, 'term-late-services')).toBe(false);

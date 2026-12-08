@@ -19,11 +19,11 @@ turn: 1
 
 The committee clerk puts the exhibit list in front of you. The copy on the committee's table is open to the same page.
 
-> **Committee clerk:** "The committee is here to hear your answer to these exhibits. Any decision on the office goes to the Senate. You can file a resignation before we proceed."
+> **Committee clerk:** "We're here to hear your response to the evidence on this list. The Senate will decide whether you remain in office. Before we begin, you have the right to submit your resignation."
 
 > `[if: flag.hearing_records == 'withheld']` **Committee clerk:** "The committee's request in July went unanswered. It proceeds on the records it obtained elsewhere. The government's own are noted as withheld."
 
-> `[if: flag.hearing_counsel]` **Committee clerk:** "Counsel's reply is entered under counsel's signature. You can answer in person today."
+> `[if: flag.hearing_counsel]` **Committee clerk:** "We have your lawyer's signed reply on the record. You can also address the committee yourself today."
 
 > `[if: flag.amanda_status == 'witness']` **Committee clerk:** "The committee has requested Amanda Troes's notebooks. She has said she will bring them herself. The request is on the list."
 

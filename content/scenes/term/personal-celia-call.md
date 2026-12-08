@@ -16,7 +16,7 @@ turn: 1
 
 ## opening
 
-Amanda takes the appointments sheet with her when she leaves. She shuts the door without taking the telephone. At home your mother answers on the third ring.
+Amanda gathers up the appointment sheets and pulls the door shut behind her. You ring home. Your mother answers on the third ring.
 
 > **Celia Vento:** "You made it. Your father said you might be busy until late."
 

@@ -19,7 +19,7 @@ background: president-office
 
 Tarev closed the river crossings at dawn after a shooting at the Santa Fé landing. Four hundred traders from Ibira are waiting on the far bank. Some have produce aboard that will miss the market even if the crossing opens that afternoon.
 
-> **Celeste Aroun:** "Chairman Morav's office says the closure is a police measure and will last as long as it is needed. They have not asked us for anything. That is the message."
+> **Celeste Aroun:** "Chairman Morav's office says the closure is a police measure and will last as long as it is needed. I've read it twice. As far as I can tell, they aren't asking us for anything."
 
 > `[if: flag.tarev_stance == 'pressure']` **Celeste Aroun:** "Morav's office has attached our earlier demands about the river. It treats this closure as its answer."
 
@@ -36,7 +36,7 @@ Tarev closed the river crossings at dawn after a shooting at the Santa Fé landi
 > **Celeste Aroun:** "Envoy Sadrah telephoned within the hour. Zharan offers its good offices. Tarev listens to Zharan."
 
 1. **"We hold our line. The crossings are theirs to reopen."** `[flag: tarev_outcome = held]` `[stability_rv -2 @ ibira]` `[approval_rv -2 @ ibira]` `[cartels capacity -2]` `[nf opinion +1]`
-   ↳ > **Aldric Voss:** "Then it lasts some weeks. The posts will hold. The traders will remember who made them wait."
+   ↳ > **Aldric Voss:** "We can hold the posts for weeks if we have to. What do I tell the traders in the meantime?"
 2. **"Accept Zharan's good offices."** `[flag: tarev_outcome = zharan]` `[-1 IDEN]` `[zharan relation +1]` `[federation relation -1]` `[approval +1 @ ibira]`
    ↳ > **Celeste Aroun:** "I'll ask Sadrah to take the crossing request to Morav. Gaciarez needs the reopening date in writing before the traders set out."
 3. **"Ask Arenza and Vassel for a joint statement on the river."** `[show if: flag.arenza_charter_in_force || flag.arenza_terms == 'signed']` `[flag: tarev_outcome = regional]` `[arenza relation +1]` `[aroun loyalty +1]`

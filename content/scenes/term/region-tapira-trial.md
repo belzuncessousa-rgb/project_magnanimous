@@ -20,7 +20,7 @@ The cooperative's engineer sets a map beside the proposed trial. A grower follow
 
 > **Engineer:** "The university would take the readings at both ends. The people who work the plots can file their own account with the cooperative. The draft covers only the plots marked here."
 
-> `[if: flag.tech_partner == 'federation' || flag.tech_partner == 'zharan']` **Engineer:** "The seed is licensed from the partner's laboratory for the trial. Its licence gives that laboratory a copy of the readings. The agreement on who measures and reports them is here in the protocol."
+> `[if: flag.tech_partner == 'federation' || flag.tech_partner == 'zharan']` **Engineer:** "The lab that licensed us the seed gets a copy of our readings. Here, this is the page that says who takes them and who sends them in."
 
 > `[if: flag.veldmoor_exchange == 'accepted']` **Engineer:** "Two of the researchers who went to Veldmoor wrote this protocol with us. Their note asks that we publish every reading, including the bad ones."
 
@@ -28,7 +28,7 @@ The cooperative's engineer sets a map beside the proposed trial. A grower follow
 
 > `[if: flag.initiative.higher_ed && flag.tech_partner != 'federation' && flag.tech_partner != 'zharan']` **Engineer:** "The seed line comes from our university. Its first-year research budget paid for the work so far."
 
-> **Grower:** "Then the new rules would start here, if the Senate approves it. I'll leave the rest of our water schedule where it is."
+> **Grower:** "If the Senate approves the trial, these are the plots we'll start with. I'll leave the rest of our water schedule where it is."
 
 1. **"Submit the limited trial to the Senate."** `[vote: tapira_trial_plot]`
    ↳ The map and the reporting terms go in the record with the text put to the Senate.

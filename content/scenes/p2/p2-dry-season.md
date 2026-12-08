@@ -48,6 +48,16 @@ Governor Julio Porper meets you at the town hall. A woman has brought a jar of s
 
 Dara sets out the two federal estimates on the table.
 
+> "How far did the water truck get on its last run?"
+
+Porper asks a clerk for the driver's sheet. There are signatures against the first six stops. At the last two, somebody has written the same registration number beside tomorrow's date.
+
+> **Julio Porper:** "He had to go back for a refill. By the time he'd queued at the pump, it was too late to get up there and back. I'd take the first vehicles I could get. We can send the seed on afterwards."
+
+> **Owin Dara:** "Who'll pay for that second trip, Julio? If we have a depot send everything together, at least the seed's on the order."
+
+> **Julio Porper:** "I can ask a family to wait a few days for seed. What am I supposed to tell them about the water?"
+
 > **Owin Dara:** "20.0 for water, food and seed through the civilian depots. With 10.0 the army can move water and food sooner. Seed would still need a separate order."
 
 > **Julio Porper:** "If the state has to cover the first round, I'll ask the districts what they can send on their own. I can't give all forty towns a date from the state budget."

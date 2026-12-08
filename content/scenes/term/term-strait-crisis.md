@@ -18,13 +18,13 @@ background: president-office
 
 Celeste Aroun brings the announcement from Mondrath and the port's draft reply. Its last line is blank. The passenger office has asked whether to sell Monday's tickets on the current timetable.
 
-> **Celeste Aroun:** "The Chancellery of Mondrath published it an hour ago. From Monday it says ships bound for Katanaí have to stop for inspection. The port wants to know what to tell people who've already paid for a passage."
+> **Celeste Aroun:** "Mondrath announced this an hour ago. Starting Monday, they’ll be stopping ships bound for Katanaí for inspection. What do we tell people who’ve already bought their tickets?"
 
 > `[if: flag.mondrath_reply == 0]` **Celeste Aroun:** "It says the Republic 'has shown no wish to be consulted'. They're referring to the pilotage letter we left unanswered."
 
 > `[if: flag.mondrath_reply == 1]` **Celeste Aroun:** "It thanks us for 'the understanding shown when the fees were revised'. I checked the file. Our reply confirmed receipt."
 
-> `[if: flag.mondrath_reply == 2]` **Celeste Aroun:** "It quotes the date of our protest. Our request to be consulted is off the page again."
+> `[if: flag.mondrath_reply == 2]` **Celeste Aroun:** "They’ve quoted the date of our protest and left out the part where we asked them to consult us. Again."
 
 > `[if: flag.mondrath_reply == 3]` **Celeste Aroun:** "There's no reference to the talks we proposed with Vassel. I can ask Vassel to take that invitation back to them."
 

@@ -21,6 +21,16 @@ Darian Kesht sits at the far end of the table with a closed folder and says noth
 
 The Justice minister sets out photographs from the families' annual gathering. They have come to ask about relatives who disappeared under the military government. In one photograph Rosa Delmar stands beside a young man holding a portrait of his grandfather. Livia waits while the photographs go round the table.
 
+Salgado turns one of them over. There are a few lines in blue ink on the back.
+
+> **Renata Salgado:** "Mrs Delmar asked me to read you this."
+
+She takes off her glasses and holds the photograph closer.
+
+> **Renata Salgado:** "‘My brother had a bad leg. The morning they took him he was wearing the brace. If you have a list of men who went to the infirmary, would you please look there too? I've put his name both ways on the back.’"
+
+You can see two spellings of the surname below the message.
+
 > **Livia Harvan:** "Before we discuss what the government can do, I'd like Justice to tell us what the families have asked for."
 
 > **Renata Salgado:** "They've renewed the petition asking us to open the archives. Some of the records could establish what happened to the people in these photographs. I want a legal assessment of which records can be searched and who has the authority to release them."
@@ -152,7 +162,7 @@ The Justice minister puts a printed form beside the petition. It is the one a di
 
 > `[if: done.party-nf-solano && flag.nf_channel == 'refused']` **Darian Kesht:** "A word on Atiaiaba, since I carried the invitation. Edvar Solano has quoted your refusal at every meeting since. His halls are fuller."
 
-> `[if: done.party-nf-solano && flag.nf_channel != 'refused']` **Darian Kesht:** "A word on Atiaiaba, since I carried the invitation. Senator Daur has told his bench the door is open. He has not told them how wide."
+> `[if: done.party-nf-solano && flag.nf_channel != 'refused']` **Darian Kesht:** "A word on Atiaiaba, since I carried the invitation. Senator Daur has told his bench the door is open. Several of them have already asked me when you're coming."
 
 → close
 

@@ -20,7 +20,7 @@ The National Front keeps its regional office on the second floor of a merchant's
 
 Edvar Solano opens the door himself. The leader of the Front is taller than he looks on a platform. You last spoke when you shook hands at the inauguration, after you defeated him in the runoff. He has taken off his jacket and goes back to hang it over the chair when you come in.
 
-> **Edvar Solano:** "Madam President. Henrick is late. The Senate keeps him, or he lets it. We have ten minutes."
+> **Edvar Solano:** "Madam President. Henrick just rang from the Senate. He says he'll be here in ten minutes. Can I get you some water?"
 
 → alone
 
@@ -65,11 +65,11 @@ Henrick Daur comes in without knocking. He leads the Front's bench in the Senate
 
 > `[if: flag.mondrath_reply == 1 || flag.mondrath_unanswered]` **Edvar Solano:** "The Archduke raised the pilotage fee. I haven't seen a protest from our government. I'd ask for notice before he changes the next rate."
 
-> `[if: !flag.pryce_tone && !flag.fund_tone && !flag.zharan_financing]` **Edvar Solano:** "On the powers you have said very little so far. The North is waiting to hear it, and so am I."
+> `[if: !flag.pryce_tone && !flag.fund_tone && !flag.zharan_financing]` **Edvar Solano:** "I've been waiting to hear what you intend to do about the great powers. People here keep asking me, and I haven't much to tell them."
 
 > `[if: compass.IDEN <= -3]` **Edvar Solano:** "The Clarion says you apologise for Kunasai when you travel. People bring me the clipping. I've let the paper speak for itself."
 
-> **Henrick Daur:** "That is abroad. I'll say the part at home. Our carriers pay into the Treasury every month. Every time the port asks for work on a berth, somebody in the capital tells us to wait behind a project down south."
+> **Henrick Daur:** "Can we talk about the port while you're here? Our carriers pay into the Treasury every month. Every time the port asks for work on a berth, somebody in the capital tells us to wait behind a project down south."
 
 > `[if: flag.reform_stance_public && flag.reform_stance == 1]` **Henrick Daur:** "And in January you told Senator Lessa you were open to her Senate. Ibicuí's Senate. We heard that here the same week."
 

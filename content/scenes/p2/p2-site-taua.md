@@ -110,7 +110,7 @@ Marne puts his pencil down.
 
 ## preparation
 
-> **Tobias Marne:** "The team can work through the surveys it already has permission to do. It can take water samples at the points it can already reach. Clearing ground for the yard would take a separate order."
+> **Tobias Marne:** "We have permission to finish some of the surveys. The team can take samples wherever they can get to the water on foot. They'd need a separate order to clear any ground for the yard."
 
 Tuyú taps the corner of the plan where the track meets the yard.
 

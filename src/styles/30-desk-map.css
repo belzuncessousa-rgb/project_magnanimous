@@ -668,3 +668,29 @@ body.vn-active .desk-project, .map.dim .desk-project { display: none; }
 @media (max-width: 750px) {
   .map .map-svg .label-canal { font-size: calc(7px * var(--map-unit)); letter-spacing: .03em; }
 }
+
+/* Use only the two gold-edged strips of the original desk painting.
+   The glass and the tablet still share the continuous walnut centre. */
+.map .desk-rail {
+  position: absolute; inset-inline: 0; pointer-events: none;
+  background: url('/map/strategy-table-background-ultrawide.png') no-repeat;
+}
+.map .rail-top {
+  top: 0; height: calc(var(--glass-t) - 14px);
+  background-size: 100% 955%; background-position: center top;
+  mask-image: linear-gradient(black 91%, transparent);
+}
+.map .rail-bottom {
+  bottom: 0; height: calc(100% - var(--glass-t) - var(--glass-h) - 14px);
+  background-size: 100% 805%; background-position: center bottom;
+  mask-image: linear-gradient(transparent, black 10%);
+}
+.ui-layer .readable-card.kind-note {
+  width: min(382px, calc(100vw - 32px)); padding: 1.65rem 1.8rem 1.45rem;
+  background: linear-gradient(174deg, #fffdf3, #f7efd9); color: #25384b;
+}
+.ui-layer .readable-card.kind-note .info-head { position: absolute; right: 12px; top: 10px; border: 0; padding: 0; }
+.ui-layer .readable-card.kind-note .readable-text { white-space: pre-line; margin: .65rem 0 1rem; font: 16px/1.48 'Source Serif 4', Georgia, serif; }
+.ui-layer .readable-card.kind-note .readable-from { text-align: right; font-size: 23px; line-height: 1.14; }
+.notes-row .notes-from { grid-column: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-layer .readable-card.kind-report .readable-text, .np-report-text { white-space: pre-line; }

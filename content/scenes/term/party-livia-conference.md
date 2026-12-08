@@ -19,7 +19,7 @@ Livia sets the cabinet papers in front of you. She has marked the two decisions 
 
 She turns the card over. The deadlines for nominations and objections are on the back.
 
-> **Livia Harvan:** "The conference clerk still has to confirm the ballot. If it goes ahead, the delegates will vote. I wanted you to hear that I'm standing from me."
+> **Livia Harvan:** "The clerk still has to confirm the ballot. I wanted to tell you myself before you heard it from one of the delegates."
 
 > **Livia Harvan:** "If they elect me, I'll hand in my notice as Chief of Staff when the clerk certifies the result. I've put the cabinet's next appointments in order for whoever takes the diary."
 
@@ -42,6 +42,6 @@ Livia opens her conference folder to a page from the last party programme. She h
 
 She puts a finger on the programme.
 
-> **Livia Harvan:** "And at the next conference I want these chairs to tell us what they did with what we voted for. I'll have to give my own account too. I can start with the promises I took into the cabinet."
+> **Livia Harvan:** "Next time I'd like each of these people to stand up and tell us how far they got with the promises we made. I'll have to give my own account too. I can start with the promises I took into the cabinet."
 
 → leadership-position

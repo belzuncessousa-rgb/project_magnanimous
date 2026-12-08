@@ -19,9 +19,15 @@ The Senate clerk is waiting outside the room. He has kept the place for the gove
 
 > **Livia Harvan:** "The clerk has the same copy as the benches. You can put it to a vote or leave the standing authority in place."
 
+> **Lara Vento:** "If we wait, what happens to the requests from the ministries?"
+
+> **Alexander Fontes:** "They can keep paying the people they already employ. If a school wants to hire another teacher under a new programme, that has to wait for the vote."
+
+The clerk holds out his hand for the government's copy.
+
 ⚙️ Deferral has a price and a return date (Claude, skeleton). The second reply line under "Let the existing authority stand" must convey: no new programme starts in any ministry until the Senate votes, and the vote comes back with the first results, next turn. Tone: Fontes stating terms, not a threat.
 
 1. **"Call the Senate vote."** `[vote: term_budget]`
 2. **"Let the existing authority stand."** `[flag: budget_deferred = true]`
-   ↳ > **Alexander Fontes:** "Then I’ll bring you only the room we already have."
+   ↳ > **Alexander Fontes:** "Then I'll show you what we can afford under the present ceiling."
    ↳ > **Alexander Fontes:** "No new programme starts until the Senate votes. I’ll bring the ceiling back with the first results."

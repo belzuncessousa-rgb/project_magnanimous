@@ -16,7 +16,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Darian Kesht:** "Either file takes a one-time 5.0 to open. After that it runs inside the total you signed."
+> **Darian Kesht:** "I’ll need 5.0 billion to set up each unit. My budget covers the staff."
 
 → instructions
 
@@ -43,6 +43,6 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 ⚙️ Shown only when the signed total pays for another programme in the same sitting. Must convey: there is room for one more instruction now, no need to come back. Tone: brief, matter-of-fact.
 
-> **Darian Kesht:** "The other team is still on the requests sheet. There's room to staff it under the total you signed."
+> **Darian Kesht:** "I can afford to staff the other team as well. Do you want them to start now?"
 
 → instructions

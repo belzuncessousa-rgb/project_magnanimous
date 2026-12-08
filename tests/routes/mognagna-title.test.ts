@@ -5,7 +5,7 @@ function titleRoute(route: RegExp, title: RegExp, until?: number) {
   return runRoute({
     until,
     first: ['term-campaign-mognagna'],
-    hear: /corrected boundary|buyer.s name|old register|collected water|still need a date|registry has sent/i,
+    hear: /corrected boundary|buyer.s name|nothing.s changed in the register|collected water|still need a date|registry has sent/i,
     picks: {
       'region-mognagna-route': [route],
       'region-mognagna-land-register': [title],
@@ -48,6 +48,6 @@ describe('Mognagna land registry', () => {
     const { game, steps } = titleRoute(/transfer the route/i, /hold the question/i);
     expect(game.state.flags.mognagna_title_resolution).toBe('held');
     expect(game.state.flags.mognagna_title_water).toBeUndefined();
-    expect(steps.find(step => step.scene === 'region-mognagna-title-report')?.heard.join()).toMatch(/old register/i);
+    expect(steps.find(step => step.scene === 'region-mognagna-title-report')?.heard.join()).toMatch(/nothing.s changed in the register/i);
   });
 });

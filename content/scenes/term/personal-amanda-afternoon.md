@@ -35,6 +35,6 @@ Amanda has a table by the window of the café. There is a cup by her hand and a 
 The waiter leaves the bill between the cups. Amanda reads it, fishes a note out of her bag and puts it under the saucer for her share.
 
 1. **"I'd like to do this again."** `[flag: amanda_lunch = attended]` `[flag: amanda_private_contact = true]` `[flag: amanda_lunch_again = true]` `[amanda loyalty +1]` `→ END`
-   ↳ > **Amanda Troes:** "So would I. I've got my mother's photographs to finish on Sunday. Send me a day after that and I'll see what I can do."
-2. **"I'm glad we had lunch. I'll let you get back to your day."** `[flag: amanda_lunch = attended]` `→ END`
+   ↳ > **Amanda Troes:** "I'd like that. Sunday's no good, I promised Mum we'd finish sorting her photographs. How about sometime next week?"
+2. **"Thanks for lunch, Amanda. I should get going."** `[flag: amanda_lunch = attended]` `→ END`
    ↳ Amanda gathers the menus and puts them back between the salt and the sugar. She asks you to wait under the awning while she goes to get the umbrella she left at the door.

@@ -17,11 +17,11 @@ The port clerk calls from the passenger counter. You have the signed notice on y
 
 > `[if: flag.tekoku_federal_settlement_effective]` **Clerk:** "The federal settlement is in force. The Tekoku registry has taken its first application under the new instructions. People still travel on their federal papers, and the pensions office is paying on its existing schedule."
 
-> `[if: flag.tekoku_external_jurisdiction == 'independent']` **Clerk:** "The transfer is in force. The Tekoku registry is issuing new passenger papers in its own name. The man who rang about his ticket travelled on it this morning. We took it under the transition schedule."
+> `[if: flag.tekoku_external_jurisdiction == 'independent']` **Clerk:** "The transfer is in force. The Tekoku registry is issuing new passenger papers in its own name. Remember the man who rang about his ticket? He travelled on it this morning. I was at the counter when he came through."
 
 > `[if: flag.tekoku_external_jurisdiction == 'union']` **Clerk:** "The transfer is in force. The Mondrath desk is open and taking new passenger applications. We've accepted the tickets people bought before the date on the notice."
 
-> `[if: flag.tekoku_external_jurisdiction]` **Clerk:** "We're giving people who ask about their existing pensions the federal office's number. Kunasai still pays the pensions it already awarded."
+> `[if: flag.tekoku_external_jurisdiction]` **Clerk:** "When people ring about a pension Kunasai's already awarded, I give them the federal number. Their payments still come from Kunasai."
 
 > `[if: flag.tekoku_external_jurisdiction && (flag.tekoku_heritage == 'festival' || flag.tekoku_heritage == 'museum')]` **Clerk:** "The library will send the invoices due under its old grant. The new authority will decide about any future funding."
 

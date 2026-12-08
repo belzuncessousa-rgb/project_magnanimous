@@ -61,7 +61,7 @@ She leaves the pencil on the plan. The surveyor copies both marks onto his sheet
 
 ⚙️ Hub: the rest of the visit, at the pier of Porto Jari. The mayor greets her by how the river stands (the cartels' order, a war, or neither). Each item is offered while its flag is unset. The exit is always there.
 
-> `[if: !flag.ibira_river_service || !flag.ibira_camp || !flag.tarev_border_heard]` **Mayor Jatobá:** "Madam President. Aurelio Jatobá, mayor of Porto Jari. The works are the capital's business. The town has business of its own, if you have the afternoon."
+> `[if: !flag.ibira_river_service || !flag.ibira_camp || !flag.tarev_border_heard]` **Mayor Jatobá:** "Madam President. Aurelio Jatobá, mayor of Porto Jari. If you have a little time before the afternoon boat, I'd like to show you what else is happening here in town."
 
 > `[if: flag.cartel_dominance]` **Mayor Jatobá:** "People still have to ask the same men whether they can unload upriver. I've heard that all week from the boat crews."
 
@@ -91,7 +91,7 @@ The community health agent hands Jatobá two lists. One is the boat's timetable.
 3. **"It goes in the final allocation file, with my name on it."** `[flag: ibira_river_service = deferred]` `→ town`
    ↳ > **Mayor Jatobá:** "Give me the Treasury reference when you have it. The health agent can keep using the present schedule while it waits for an allocation."
 4. **"I can't promise either today."** `[flag: ibira_river_service = none]` `→ town`
-   ↳ > **Mayor Jatobá:** "Then you said so on the pier and not in a letter."
+   ↳ > **Mayor Jatobá:** "Well, thank you for coming down here to tell us. I'll let the crews know."
 
 ## camp | The Camp by the Road
 
@@ -140,4 +140,4 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 3. **"The border stays as it is."** `[show if: !flag.tarev_stance]` `[flag: tarev_stance = none]` `[flag: tarev_stance_host = ibira]` `→ town` `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened]` `[tarev relation +1]`
    ↳ > **Envoy of Tarev:** "Then we understand each other, Madam President."
 4. **"I have nothing to add to what is on paper."** `[show if: flag.tarev_stance]` `→ town`
-   ↳ > **Celeste Aroun:** "That will do. He has his sentence to take home."
+   ↳ > **Celeste Aroun:** "I'll give him another copy of our letter before he leaves."

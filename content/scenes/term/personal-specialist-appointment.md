@@ -20,7 +20,7 @@ The Health Minister brings the appointments office's reply. Celia has her own ap
 
 > `[if: flag.budget.health != 'cut' && !flag.initiative.public_health && flag.celia_specialist_requested]` `[flag: celia_specialist_priority_status = 3]` **Owin Dara:** "The clinic checked the ordinary list. The date on her card is the first one they can offer her. If someone cancels and her name comes up, the clinic will ring her."
 
-> `[if: flag.budget.health != 'cut' && !flag.initiative.public_health && flag.celia_preference_requested]` `[flag: celia_specialist_priority_status = 2]` **Owin Dara:** "There's a draft behind that page. It moves your mother forward and puts somebody who already has an appointment a week later. The clinical lead says that patient can safely wait a week. Both patients still have the dates on their cards. The office wants an instruction in writing before it changes either one."
+> `[if: flag.budget.health != 'cut' && !flag.initiative.public_health && flag.celia_preference_requested]` `[flag: celia_specialist_priority_status = 2]` **Owin Dara:** "Turn the page. To get your mother in sooner we'd have to ask someone else to wait another week. The clinical lead says it's safe for that patient to wait. Neither appointment has changed yet. The office wants your instructions in writing."
 
 1. **"Keep the date the clinic offered."** `[show if: flag.celia_specialist_priority_status == 1 || flag.celia_specialist_priority_status == 3]` `→ END`
    ↳ > **Owin Dara:** "I'll leave the arrangements with the clinic and your mother."

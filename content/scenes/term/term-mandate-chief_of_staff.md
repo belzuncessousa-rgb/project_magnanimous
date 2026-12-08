@@ -25,7 +25,7 @@ She puts one slip on either side of the signed allocation.
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Livia Harvan:** "Treasury needs 5.0 to open each office. The running costs are in the total you signed."
+> **Livia Harvan:** "I can cover salaries out of my budget. Treasury would have to find another 5.0 billion up front for each office we open."
 
 → instructions
 

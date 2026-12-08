@@ -16,7 +16,7 @@ turn: 1
 
 ## opening
 
-The district officer has brought in a woman from a settlement at the end of the road. She brings a water notice folded to the size of a card. One of the dates has been crossed out and written again a week later.
+A woman from the last settlement on the road comes in with the district officer. She takes a water delivery notice out of her pocket and unfolds it on your desk. One of the dates has been crossed out and written again a week later.
 
 > `[if: flag.famine_relief == 1]` **District officer:** "I copied both names from the first emergency deliveries. The chapel is what the residents put on the receipt. The mill is the driver's turn. I'll keep them together so the depot sends one truck to the right place."
 
@@ -70,7 +70,7 @@ The district officer marks both stops on the funded order.
 
 ## held
 
-The officer folds the proposed route back inside his folder and gives the woman the ordinary schedule.
+The officer puts the proposed route away. The woman looks down the list of stops on the timetable he hands her.
 
 > **District officer:** "These are the dates the depot can confirm. I'll keep the households beyond the route on the next request."
 

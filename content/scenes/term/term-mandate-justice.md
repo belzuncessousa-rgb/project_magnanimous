@@ -25,11 +25,11 @@ follows: term-first-allocation   # merged by meeting (revision, December 2026): 
 
 `[if: !flag.mandate_open.justice]` `→ no-room`
 
-> **Renata Salgado:** "Tell me what work you want the additional capacity to do. The terms will have to leave room for an independent decision."
+> **Renata Salgado:** "You can tell me where you’d like the new staff to work. If we find grounds to bring a case, I’ll need to be free to pursue it."
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Renata Salgado:** "Treasury charges 5.0 once for each office we start. I can pay the people who work there from the total you signed."
+> **Renata Salgado:** "Treasury puts the cost of opening each office at 5.0 billion. I can cover the salaries."
 
 → instructions
 
@@ -47,18 +47,18 @@ Salgado has the Justice register under her arm. The envelope is still at her min
 
 Salgado puts the envelope on your desk before she sits down. It is still sealed. A date is written across the flap in her handwriting.
 
-> **Renata Salgado:** "Before the instructions. In January you asked me to keep this closed until the budget had passed. The budget has passed."
+> **Renata Salgado:** "Do you remember what you asked me in January? I was to keep this sealed until the budget passed. That was the vote I was waiting for."
 
 1. **"Keep it sealed for now."** `[flag: envelope_sealed_after_budget = true]` `[flag: envelope_asked = true]` `[salgado loyalty -1]` `[flag: voice += 1]` `[flag: path_corrupt += 1]` `→ opening`
    ↳ > **Renata Salgado:** "Then I will write today's date under the first one."
    ↳ `[if: flag.voice_tone == 'tentative']` *The ministers do not have their instructions yet. One more month changes nothing inside the envelope.*
-   ↳ `[if: flag.voice_tone == 'fluent']` *The bench still has to carry the instructions. The envelope keeps.*
+   ↳ `[if: flag.voice_tone == 'fluent']` *I still need those votes. I can give her a date later.*
    ↳ `[if: flag.voice_tone == 'bored']` *Not yet.*
    ↳ `[if: flag.voice_tone == 'hold']` *You said after the budget. The budget has passed.*
    ↳ `[if: flag.voice_tone == 'harden']` *It opens when you say it opens.*
 2. **"Open it now."** `[flag: avros_envelope = 1]` `[flag: envelope_asked = true]` `[salgado loyalty +1]` `[avros suspicion +10]` `[flag: path_hold += 1]` `→ opening`
    ↳ She opens it and reads the two pages inside, then turns them face down.
-   ↳ > **Renata Salgado:** "Names, dates and three contracts in Mognagna. Pelan Avros is named. So is someone in the OPP. From today I have to look."
+   ↳ > **Renata Salgado:** "There are three contracts here, all in Mognagna. I recognise two of the names. One’s in the OPP. The other is Pelan Avros. I’ll have to investigate both."
 
 ## taken | The Register
 

@@ -44,9 +44,21 @@ Livia turns the cover sheet over to show what the narrower vote would allow.
 
 > **Caio Mertens:** "Or no reform this year. Congress is tired, and so are we."
 
+Mertens draws the tax calendar towards him.
+
+> **Caio Mertens:** "When do the first payments come in if we pass the bill this month?"
+
+> **Alexander Fontes:** "It depends on the return. A business could be paying at the new rate before we see a thing from the larger estates."
+
+> "So if a minister sees a higher ceiling and places an order straight away, can you pay the supplier?"
+
+> **Alexander Fontes:** "I'd ask to see the delivery date first. We could have authority to buy a year's supplies and still be short when the first invoice comes in."
+
+> **Caio Mertens:** "Would you put that in the note to the benches? Preferably up at the top. They'll have spent it by the time they get to the back."
+
 > `[if: flag.bench_debt.any]` **Caio Mertens:** "And some benches are still owed for the budget. Whatever you choose, they will ask more this time."
 
-> `[if: flag.fund_conditions]` **Alexander Fontes:** "The Fund's conditions on last year's drawing are still in force. It will read the second direction as compliance and the first as a question."
+> `[if: flag.fund_conditions]` **Alexander Fontes:** "We're still bound by the conditions on last year's loan. The Fund would accept the simpler code. If we raise rates instead, they'll want an explanation."
 
 → questions
 

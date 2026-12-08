@@ -20,7 +20,7 @@ Marne lays out the map of the first cisterns and a copy of the delivery schedule
 
 > `[if: flag.water_keys == 'municipal']` **Tobias Marne:** "The order puts the municipalities in charge of the cisterns. I'll send the first list to the well-keepers' association so it can arrange training with the towns."
 
-> `[if: flag.water_keys == 'state']` **Tobias Marne:** "The state utility will hold the keys. It has given us a number for the notices when it confirms which tanks are ready."
+> `[if: flag.water_keys == 'state']` **Tobias Marne:** "The state utility will keep the keys. They've given us a phone number to put on the notices so people know who to call once the tanks are ready."
 
 > `[if: flag.water_keys == 'estates']` **Tobias Marne:** "The order leaves the cisterns in the estates' keeping. The district office will need the name of the person responsible at each tank before it can tell families whom to ask."
 
@@ -36,17 +36,17 @@ Marne lays out the map of the first cisterns and a copy of the delivery schedule
 
 ⚙️ Who runs it (Claude, skeleton; author's direction D4, second budget follow-up). The operating form of the finished project, chosen once, at signature; who builds it was settled earlier and is a separate fact. Must convey the trade in money and in plain words: a state company costs the whole price now and pays the Treasury every turn once it operates; a concession costs nothing, pays once, less than a state company would earn by the end of the term, and the country produces more, sooner; a partnership sits between on each. No figure for output. The foreign concession appears only when a foreign partner is already on the works; it pays more and ties the project to that partner. Compass: state company +2 ECON, concession -2 ECON, partnership none. Tone: Fontes reading three lines of a page, Marne adding one sentence; neither recommends. Figures: TUNING.control.project.
 
-> **Alexander Fontes:** "The line for the operator covers running the system when it opens. The contractor builds it. Who holds the keys at each cistern is on the map Marne brought."
+> **Alexander Fontes:** "Marne's map tells you who can open each tank. What I need here is the name of the company that takes over the whole system when the builders finish."
 
 > `[if: flag.project2_advance > 0]` **Alexander Fontes:** "The earlier advance is in the accounts already. It gives the partner no operating right on its own. If we leave the order unsigned, Treasury has to send it back."
 
-> **Alexander Fontes:** "A state company. We pay the 43.0 now. Its operating receipts go to the Treasury when service begins."
+> **Alexander Fontes:** "If we set up a state company, we cover the whole bill. We pay the 43.0 now. The Treasury gets the receipts once the water starts running."
 
 > **Alexander Fontes:** "A partnership. We pay 26.0, a private operator pays the rest, and we share the receipts from the system."
 
 > **Alexander Fontes:** "A concession would need no payment from Treasury. The operator pays us 3.0 at signature and keeps the receipts. I'd expect more to reach the Treasury through a state company by the end of the term."
 
-> **Tobias Marne:** "I would expect an operator on a concession to put capacity into use sooner. The handover still has to say who can open the tanks and which towns each section serves."
+> **Tobias Marne:** "I'd expect a company with a concession to get more of the system running sooner. They'll still need to know which towns they're serving and who's allowed to open each tank."
 
 > `[if: flag.project2_financing == 'federation' || flag.project2_financing == 'zharan' || flag.project2_financing == 'both']` **Alexander Fontes:** "The foreign concession offer is 4.0 at signature. It would put that partner's operator in charge. I've put the advance on its own line."
 

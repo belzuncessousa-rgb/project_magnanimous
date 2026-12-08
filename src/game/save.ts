@@ -19,6 +19,7 @@ export interface Settings {
   /** Audio levels 0..1 (src/ui/audio.ts). */
   masterVolume: number;
   musicVolume: number;
+  playMusic: boolean;
   sfxVolume: number;
   muted: boolean;
   /** Lara's cosmetic appearance (src/ui/lara.ts); never affects the story. */
@@ -27,7 +28,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   textSize: 'medium', transitions: true, mapView: 'political',
-  masterVolume: 0.8, musicVolume: 0.6, sfxVolume: 0.7, muted: false,
+  masterVolume: 0.8, musicVolume: 0.6, playMusic: false, sfxVolume: 0.7, muted: false,
   laraLook: { ...DEFAULT_LARA_LOOK },
 };
 
@@ -45,7 +46,9 @@ function storage(s?: StorageLike): StorageLike | undefined {
 export function saveGame(state: GameState, s?: StorageLike): boolean {
   try {
     const file: SaveFile = { savedAt: new Date().toISOString(), dateLabel: state.dateLabel, state };
-    storage(s)?.setItem(SAVE_KEY, JSON.stringify(file));
+    const target = storage(s);
+    if (!target) return false;
+    target.setItem(SAVE_KEY, JSON.stringify(file));
     return true;
   } catch {
     return false;

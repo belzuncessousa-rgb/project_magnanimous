@@ -917,7 +917,7 @@ describe('The second reading (5.2, hosted in term-lessa-return)', () => {
     const heard = won.steps.find(step => step.scene === 'term-lessa-return')!.heard.join('\n');
     expect(heard).toMatch(/Livia Harvan: One vote for each state/);
     expect(heard).toMatch(/Livia Harvan: Tekoku is Solano/);
-    expect(heard).toMatch(/Lucas Belzens: .*I will say it to you myself/);
+    expect(heard).toMatch(/Lucas Belzens: .*can’t get my party to agree to one vote per state/);
     expect(heard).toMatch(/Vando Trembolo/);
 
     const lost = runRoute({ ...afterImpasse, until: 5.3, picks: { ...picks, 'term-lessa-return': [...COUNT_TEXT] } }).game.state.flags;
@@ -1009,7 +1009,7 @@ describe('Scenes of the constitutional package', () => {
     const { game, played, steps } = runRoute({ until: 3.3, hear: /donations to churches/ });
     expect(played.filter(id => id === 'party-ca-terms')).toHaveLength(1);
     expect(game.state.flags.ca_terms).toBe('none');
-    expect(steps.find(step => step.scene === 'party-ca-terms')!.heard.join('\n')).toMatch(/At a later sitting the Alliance will file a clause/);
+    expect(steps.find(step => step.scene === 'party-ca-terms')!.heard.join('\n')).toMatch(/proposal to the Senate on large donations to churches.*sitting of its own/);
     const required = Game.newGame(content);
     expect(required.isRequired(required.scene('party-ca-terms')!)).toBe(true);
     // without Alliance senators the scene has nobody to send
@@ -1118,7 +1118,7 @@ describe('Scenes of the constitutional package', () => {
       Object.assign(game.state.flags, flags);
       return listen(game, id, pick);
     };
-    expect(lines('term-election', { candidate: 'pm', pec_electoral_effective: true }, /wait for the return/i).heard).toMatch(/counts states, not votes/);
+    expect(lines('term-election', { candidate: 'pm', pec_electoral_effective: true }, /wait for the return/i).heard).toMatch(/each state gets one vote this time/);
     expect(lines('term-election', { candidate: 'pm' }, /wait for the return/i).heard).not.toMatch(/counts states/);
     // the Capital Party's invitation reads the enacted veto, not the draft
     const invited = (flags: Record<string, unknown>) => {

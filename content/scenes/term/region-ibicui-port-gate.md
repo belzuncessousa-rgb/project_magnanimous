@@ -39,11 +39,11 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 > `[if: flag.strike_outcome == 3]` **Lucia Brandt:** "The port has worked every shift since the police opened the gate. Nobody speaks to the director. Forty-one files are with the prosecutor."
 
-> `[if: flag.strike_outcome == 3]` **Delegate:** "We load the ships. We were not asked to like it."
+> `[if: flag.strike_outcome == 3]` **Delegate:** "We're back loading ships. None of us has had a word with the director since."
 
 > `[if: flag.strike_outcome == 4 || !flag.strike_outcome]` **Lucia Brandt:** "Half the cranes are working. Two lines have moved their calls to another port. Mr. Sena is negotiating, and the men outside say he does not speak for them."
 
-> `[if: flag.marco_stance == 'refused']` **Delegate:** "In May you told Marco the government could not buy every strike off. We remember the sentence. We would like to hear a different one."
+> `[if: flag.marco_stance == 'refused']` **Delegate:** "In May you told Marco the government could not buy every strike off. He came back and told us exactly what you said. Has anything changed since then?"
 
 > `[if: !flag.marco_arrested || flag.marco_released]` **Marco Prestes:** "They will sign what they can read, Lara. Put the Sunday shift and the night bus in it, in numbers."
 
@@ -82,7 +82,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 > **Renata Salgado:** "Both drafts give the workers a roster notice and a pay record they can check. The port delegates also want the Sunday shift and the night buses written in. The employers have both copies for review."
 
-> **Dorival Sena:** "The Confederation has signed for the workers of this state for forty years. One signature. It is faster and it holds."
+> **Dorival Sena:** "The Confederation has signed for the workers of this state for forty years. We can settle it here today if you'll accept my signature."
 
 > **Delegate:** "It holds for the people in his office. Ask the gate who they sent."
 
@@ -119,7 +119,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
 
 ⚙️ The contract face (economy-state, `econ-port-contract`; economy-market, the concession). A lever of 3.1 is holding the port and runs out this season: the housing or the meals, the operators' floor, or the talks Salgado opened. This is the second lever. The first answer is the middle form (raises tied to what the port moves); when the operators' floor exists, holding them to it comes first. The sectoral agreement needs the port authority to be the state's (`port_authority_sold` hides it).
 
-> `[if: flag.strike_palliatives == 'housing']` **Delegate:** "The temporary housing and the bus were for one season. The season ends. The wage is the same."
+> `[if: flag.strike_palliatives == 'housing']` **Delegate:** "When the season ends we lose the housing and the bus. We'll have to pay for both out of the same wages we were getting in May."
 
 > `[if: flag.strike_palliatives == 'meals']` **Delegate:** "The kitchens fed us through the winter. The Treasury's money for them ends this season. The wage is the same."
 
@@ -138,7 +138,7 @@ The port office looks down on the gate. The loading schedule is pinned to the wa
    ↳ > **Dorival Sena:** "A scale, signed by the state. That I can take to the gate today."
    ↳ > **Lucia Brandt:** "12.0 from the Treasury, and my members pay the same scale without the Treasury behind them."
 4. **"The existing agreement stands. The port has its contract."** `[flag: port_settlement = plain]` `[flag: ibicui_port_rota = existing]` `[unions opinion_rv -1]` `[business opinion_rv +1]` `[-1 WELF]` `→ close`
-   ↳ > **Delegate:** "Then we go back and tell them the President came, and sat down, and it is the same."
+   ↳ > **Delegate:** "All right. When the men ask me what we got out of meeting you I'll have to tell them nothing's changed."
 
 ## grievance | The Sunday Shift
 

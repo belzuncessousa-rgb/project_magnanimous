@@ -23,6 +23,22 @@ Works leads you over to a table. He takes a second phone out of its box and sets
 
 > **Martin Works:** "The shop across the road sells this one for less than it costs me to make ours. I think some Arennian and Zharani suppliers are selling below their own costs to get the market. I have our figures and the prices at the shops. Customs would need to look at their figures."
 
+Kaval picks up the two phones and hands them to the engineer.
+
+> **Helena Kaval:** "Which one would you buy?"
+
+> **Graduate engineer:** "I bought that one in March."
+
+She points to the imported handset. Works laughs.
+
+> **Martin Works:** "Did you at least ask about the staff discount?"
+
+> **Graduate engineer:** "I did. It was still a week's pay cheaper across the road. And if they drop the evening run here, that's the week I lose every month."
+
+> "Has anyone told you they're dropping it?"
+
+> **Graduate engineer:** "No. We usually get next month's shifts on the fifteenth. We're four days late already."
+
 > **Martin Works:** "I'm asking for a higher import tax on finished phones for five years. I'd also like more engineering graduates to be able to work here. We can train them on the line once they're here."
 
 > `[if: flag.grad_student == 'asked_stay' && flag.initiative.higher_ed]` **Helena Kaval:** "You asked a class of mine to stay. The student from Mognagna took the grant and turned down the lab in Moreya. She asked me if Strawberry takes applications from researchers on her programme."

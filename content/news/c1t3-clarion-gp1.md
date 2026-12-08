@@ -7,6 +7,8 @@ when: "flag.great_project == 1"
 priority: 2
 ---
 
-# SELLING THE JUNGLE TO FOREIGNERS?
+# Solano wants guarantees on the Tauá mine
 
-Arennian engineers! Zharani ports! And who gets the TREASURE under Ibira? THE WATCHMAN has seen this film before — it ends with foreign flags on Kunasaian soil and a plaque with the President's name on it. Edvar Solano demands guarantees that "not one gram leaves this country without a Kunasaian hand on the scale".
+With firms from the Federation and Zharan already interested in Ibira, Edvar Solano wants the government to spell out who will check what leaves the mine.
+
+The Front wants Kunasaian staff to weigh every shipment. We’d also like to see the price the buyers agree to pay.

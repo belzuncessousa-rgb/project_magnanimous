@@ -31,9 +31,9 @@ Muul takes a chair beside the window. Joana sits at the other end of the table w
 
 > `[if: flag.communion_kitchens == 'offered']` **Kerner Muul:** "You told the Archbishop his parishes could take their applications to the municipality. We ask for the same register. Joana has brought the figures for this hall."
 
-> `[if: flag.communion_kitchens == 'state']` **Kerner Muul:** "I am told you said to the Archbishop that feeding people is the state's work. This room has not seen the state at lunchtime. I would like to hear the sentence myself."
+> `[if: flag.communion_kitchens == 'state']` **Kerner Muul:** "I am told you said to the Archbishop that feeding people is the state's work. If that's still your view, I'd like to know when Joana can expect some help here at lunchtime."
 
-> **Lara Vento:** "Who decides who can use the service?"
+> **Lara Vento:** "How do you decide who gets a meal?"
 
 > **Joana Reis:** "Anyone can eat here. Usually we run out around half past one. The names in this book are people we've agreed to deliver to."
 
@@ -89,7 +89,7 @@ The municipal clerk brings in the Archbishop's vicar for the service appointment
 2. **"Return the proposal for revised terms."** `[flag: communion_service_decision = 3]` `-> centre-hub`
    ↳ The vicar takes the marked schedule back to the council. The clerk leaves the existing meal rota in place.
 3. **"Leave meal delivery with the municipality."** `[flag: communion_service_decision = 2]` `[communion opinion -1]` `[-1 RELIG]` `-> centre-hub`
-   ↳ The representative closes the proposal folder. Existing public services continue under their current authority.
+   ↳ The vicar gathers up his papers. The clerk leaves the municipal rota on the table.
 
 ## fff
 

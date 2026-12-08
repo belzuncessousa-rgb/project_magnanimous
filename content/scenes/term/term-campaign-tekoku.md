@@ -28,9 +28,9 @@ The chair at the chamber of commerce hands the agenda to the university delegati
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 
-> `[if: flag.hub_intake == 'full']` **University lecturer:** "The hub's first class started on the day you said. I teach two of them. Our question is whether there is a second class."
+> `[if: flag.hub_intake == 'full']` **University lecturer:** "You got the first class started on time. Two of those students are in my lectures. Will there be another class next year?"
 
-> `[if: flag.hub_intake == 'reduced']` **University lecturer:** "The hub opened in our borrowed rooms with a smaller class. Our question is when the others on the list are called."
+> `[if: flag.hub_intake == 'reduced']` **University lecturer:** "We lent the hub a couple of rooms so they could start with a smaller class. I've still got students on the waiting list. When will they hear?"
 
 > `[if: flag.hub_intake == 'returnees']` **University lecturer:** "I went to Veldmoor on one of the twenty places. Now I teach in the afternoons at the hub. When one of my students asks about going abroad, I take them down the corridor to talk to somebody who stayed. They ought to hear both of us."
 
@@ -65,7 +65,7 @@ The chair at the chamber of commerce hands the agenda to the university delegati
 ⚙️ Three ways to speak, one rule. "Work people can use" needs an operating project here, as before. "What is still pending" is the honest answer: it counts a little everywhere and, where conditions fell, it limits the damage (`campaign.honest.tekoku`). "Promise what is coming next" is one option on screen with two outcomes: it lands only where conditions rose; anywhere else it is an unsupported boast and costs her (`campaign.boast.tekoku`, for the epilogue). The player learns which from the room's reply. No figures.
 
 1. **"Talk about the work people can already use."** `[show if: flag.project.2 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ tekoku]`
-   ↳ > **Lara:** "The technology hub has a first class. The placement office can tell you who's been offered a place or is still waiting. I'll leave its address with the chair. Ask there before you give up another course."
+   ↳ > **Lara:** "The first class has started at the hub. If you're still waiting to hear from them, please check with the placement office before you give up another course. I'll leave the address with the chair."
 2. **"Tell them what is still pending."** `[flag: campaign_count += 1]` `[approval +3 @ tekoku]` `[flag: campaign.honest.tekoku = true]` `[if: flag.record.col.tekoku == 'fell']` `[approval +3 @ tekoku]`
    ↳ > **Lara:** "We can put the current office instructions where people can see them. A clerk should tell you which papers their counter accepts before you join the queue. The university needs to give its own answer on the next places."
 3. **"Hear their questions without making a promise."** `[flag: campaign_count += 1]` `[approval +1.5 @ tekoku]`

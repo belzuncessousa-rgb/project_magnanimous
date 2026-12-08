@@ -21,7 +21,7 @@ The woman points to the stop by the market's west gate. A pencil line crosses it
 
 > **Market delegate:** "I catch the six-ten near my house. If it goes past the west gate, I'll have to take the next bus. That one still stops there, but I'd get in after the market opens. The council votes on this timetable on Tuesday."
 
-> `[if: flag.term_districts == 'public']` **Neighbourhood delegate:** "We got the published district allocation and could see what they had for the route. That's why I went out to count how many people get off the six-ten at the market."
+> `[if: flag.term_districts == 'public']` **Neighbourhood delegate:** "When the district published its budget I looked up what they spent on our bus. I thought, well, let's see how many people actually use that stop. So I went down there to count them."
 
 > **Neighbourhood delegate:** "We brought these figures to the last meeting. We sat there all morning before someone told us we'd been put down to speak after the vote. Then they postponed the route item to Tuesday. Will it be any different this time?"
 
@@ -56,7 +56,7 @@ The clerk runs her finger down the agenda. The budget and two permit appeals com
 
 Livia asks the clerk for the speaking list. There is one line for public comments and no space beside it for attachments.
 
-> **Livia Harvan:** "We can ask a senator to draft a right to file evidence in time for a council vote. The clerk could still run out of time for speakers. The written submission would have to go into the public record before the decision. How widely would you like us to draft it?"
+> **Livia Harvan:** "We could ask a senator to sponsor a bill giving people the right to submit evidence before a council votes. The clerk could still run out of time for speakers. The written submission would have to go into the public record before the decision. How widely would you like us to draft it?"
 
 1. **"Ask for a costed draft for municipal councils."** `[flag: civic_bill_scope = municipal]`
    ↳ > **Livia Harvan:** "I'll ask the sponsor to price a registry and notices for municipal business. I'll bring you the draft before anything goes to the Senate."

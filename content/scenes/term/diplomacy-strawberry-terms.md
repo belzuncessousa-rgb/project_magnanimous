@@ -23,7 +23,7 @@ Martin Works has brought a staffing sheet from Atiaiaba. He turns it sideways so
 
 > `[if: !flag.strawberry_open]` **Martin Works:** "A Moreyan firm has offered us a building, a tax holiday and two hundred visas if we move the design office to Moreya."
 
-> `[if: flag.strawberry_open]` **Martin Works:** "The Arennian brand that has sold under my cost has made us an offer. A building in the Federation, a tax holiday and two hundred visas if we move our design office."
+> `[if: flag.strawberry_open]` **Martin Works:** "Remember the Arennian firm selling phones here for less than it costs me to make them? They'd like us to move. A building in the Federation, a tax holiday and two hundred visas if we move our design office."
 
 He puts a finger on the first column.
 
@@ -37,7 +37,7 @@ He puts a finger on the first column.
 
 > `[if: flag.grad_student == 'asked_stay' && flag.initiative.higher_ed]` **Helena Kaval:** "The physics student you asked to stay is working with a supervisor here. She keeps asking when the design office will advertise again. I told her I'd ask you, Martin."
 
-> `[if: flag.grad_student == 'asked_stay' && !flag.initiative.higher_ed]` **Helena Kaval:** "The physics student you asked to stay asked me where she can apply for paid work in a lab. If this office goes, there'll be one fewer place on the list."
+> `[if: flag.grad_student == 'asked_stay' && !flag.initiative.higher_ed]` **Helena Kaval:** "That physics student you spoke to about staying came to see me. She's looking for paid work in a lab. If this office goes, there'll be one fewer place on the list."
 
 > `[if: flag.grad_student == 'come_back']` **Helena Kaval:** "You asked that class to come back with what they learned. Some have written to me about jobs here. I've been waiting until I can send them dates and addresses."
 
@@ -62,7 +62,7 @@ Works folds the staff sheet at the line between the columns.
 
 Aroun opens the Federation's proposal at the list of models it would cover. Works checks it against the dates when his factory changes over to its next handsets.
 
-> **Celeste Aroun:** "The Federation wants a twelve-month pilot exempting its finished handsets from Kunasai's handset duties. It hasn't offered the same access to Kunasaian handsets. Their embassy can take changes back to its trade ministry."
+> **Celeste Aroun:** "For a year they'd like to sell their phones here duty-free. We'd still pay duty on every phone we sell there. Their embassy can take changes back to its trade ministry."
 
 > **Martin Works:** "Our suppliers price parts for a whole model run. If imports come in cheaper halfway through, I've already committed to the orders. Could they give us the same access to their shops?"
 

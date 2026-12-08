@@ -24,7 +24,7 @@ The radio has been on since morning. When Aroun calls she asks you to turn it do
 
 > **Celeste Aroun:** "The statement gives the dates. We announced that our ships would refuse inspection. Then the Santa Rita was held. The government's bulletin today confirms that the next convoy went with an escort."
 
-> **Celeste Aroun:** "The clerk has published the notice calling the Senate. The election commission has told the stations to wait for a further notice. They haven't given them a date to read."
+> **Celeste Aroun:** "The Senate’s been called into session. The stations keep asking the election commission for a date. So far they’ve been told to wait."
 
 The port superintendent comes on the radio after the statement. Behind her, someone asks whether the telephone line for passengers is still working.
 

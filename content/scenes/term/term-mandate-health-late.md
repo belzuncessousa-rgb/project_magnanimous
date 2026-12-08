@@ -22,7 +22,7 @@ There are two slips clipped to the district returns. The clinic has marked which
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 
-> **Owin Dara:** "Each new programme costs 5.0 to start. The Treasury pays that once. The sessions or payments it runs after that come out of the Health total you signed."
+> **Owin Dara:** "I can keep either programme going on what you’ve given me. Starting one will cost Treasury 5.0 billion."
 
 `[if: !flag.who_pays_asked_late.health]` `→ who-pays`
 
@@ -34,14 +34,14 @@ There are two slips clipped to the district returns. The clinic has marked which
 
 > **Owin Dara:** "Before I send these back, the clinics need the notice that goes on the door. This is our last chance this term to change who pays."
 
-> `[if: flag.control.health == 'mixed']` **Owin Dara:** "The charge is small enough that most patients find it. The nurse at Sugar Bay tells me she can tell when the payments are due by how many people come in the next morning."
+> `[if: flag.control.health == 'mixed']` **Owin Dara:** "Most patients manage the fee. But the nurse at Sugar Bay says she always knows when the payments have gone out. The waiting room’s full the next morning."
 
 > `[if: flag.control.health == 'private']` **Owin Dara:** "A woman sent me a receipt because she thought the ministry would pay her back. Her insurer covered the appointment. The receipt was for a second visit her policy didn't cover. I had to send it back to her."
 
 1. **"Leave it as it is."** `[flag: who_pays_asked_late.health = true]` `→ instructions`
    ↳ > **Owin Dara:** "I'll have the clinics keep the same notice by the appointments desk."
 2. **"Keep it free. The Treasury pays."** `[show if: flag.control.health == 'mixed']` `[flag: control.health = state]` `[flag: who_pays_asked_late.health = true]` `[+1 ECON]` `→ instructions`
-   ↳ > **Owin Dara:** "I'll send the notice pulling the charge. The receptionist can tell the next person who asks that the appointment is free."
+   ↳ > **Owin Dara:** "I’ll call the clinics now. They can take those signs down and stop charging people today."
 3. **"Keep it free. The Treasury pays."** `[show if: flag.control.health == 'private']` `[flag: control.health = state]` `[flag: who_pays_asked_late.health = true]` `[+2 ECON]` `[+1 WELF]` `→ instructions`
    ↳ > **Owin Dara:** "The Treasury will pay for the service again. I'll tell the desks which insurers they can stop asking patients to ring."
 4. **"A charge at the door, and contracted clinics."** `[show if: !flag.control.health || flag.control.health == 'state']` `[flag: control.health = mixed]` `[flag: who_pays_asked_late.health = true]` `[-1 ECON]` `→ instructions`

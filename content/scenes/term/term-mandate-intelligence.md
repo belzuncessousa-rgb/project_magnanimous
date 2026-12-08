@@ -19,14 +19,14 @@ Kesht brings back the two staffing sheets Sá checked at the briefing. He lays t
 
 > **Darian Kesht:** "The foreign team can check reports the ministries send us about foreign services. The domestic team would take cases here. Its staff need written instructions on what they're allowed to examine and who can read their reports."
 
-> **Darian Kesht:** "It costs the Treasury 5.0 once to open each desk. Its continuing staff costs are in the total you've signed."
+> **Darian Kesht:** "The initial cost is 5.0 billion for each unit we open. I can pay the analysts from my own budget."
 
 → instructions
 
 ## instructions
 
 1. **"Staff the foreign shielding unit"** `[show if: !flag.initiative.foreign_shielding && !flag.mandate.foreign_shielding]` `[flag: mandate.foreign_shielding = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
-   ↳ > **Darian Kesht:** "I'll tell the ministries who will answer when they send something in. I can give them one name for the return call."
+   ↳ > **Darian Kesht:** "I’ll give each ministry a single contact. At present they can spend half a day trying to find out who’s read a report."
 2. **"Staff the domestic monitoring unit"** `[show if: !flag.initiative.domestic_monitoring && !flag.mandate.domestic_monitoring]` `[flag: mandate.domestic_monitoring = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
    ↳ > **Darian Kesht:** "I'll send you the written remit. The team will have the same copy, so there is a record of what it was asked to do."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring)]` `→ END`

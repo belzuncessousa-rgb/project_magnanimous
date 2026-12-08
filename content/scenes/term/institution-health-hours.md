@@ -25,7 +25,7 @@ Dara waits at the reception desk while a clerk writes a clinic address on the ba
 
 Vidal marks the eleven o'clock slot. The man turns his ticket over again. This time he writes the hour down himself.
 
-> `[if: flag.budget.health == 'cut']` **Inês Vidal:** "The reduced total cost this district two sessions, Madam President. I have listed who was on them, and where each of them can be seen instead."
+> `[if: flag.budget.health == 'cut']` **Inês Vidal:** "We lost two sessions here when the budget was cut, Madam President. I've been through those appointments to see where else we can fit people in."
 
 > `[if: flag.budget.health != 'cut']` **Inês Vidal:** "The list is in order of how long each patient has waited, Madam President, with the bus that reaches each clinic beside the name."
 
@@ -33,7 +33,7 @@ The clerk leaves the early slot open. She can offer it to somebody who comes on 
 
 1. **"Give patients the confirmed hours and addresses."** `[flag: sugar_bay_hours_response = notice]`
    ↳ The clerk makes a copy for the district offices and leaves the staffing requests in Dara's folder.
-2. **"Bring me a costed option for the people who are still waiting."** `[flag: sugar_bay_hours_response = cost]`
+2. **"Bring me a costed option for another clinic session."** `[flag: sugar_bay_hours_response = cost]`
    ↳ > **Owin Dara:** "I'll ask the district which patients another session would reach and who it would take to staff it."
 3. **"Report the next confirmed change."** `[flag: sugar_bay_hours_response = report]`
    ↳ Dara asks the clerk to count appointments offered separately from completed visits.

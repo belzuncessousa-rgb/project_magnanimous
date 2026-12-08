@@ -7,6 +7,8 @@ when: "!flag.address_skipped_welf"
 priority: 1
 ---
 
-# From Vila Tamarin to Plateau Square
+# The bus home to Vila Tamarin
 
-The first President to have grown up on the slopes above Katanaí took office yesterday, and the slopes came down to watch. On the buses home people sang and argued about the speech. The Voice congratulates the President and reminds her of the oldest rule of the periphery: a promise made in public is paid in public. We have written hers down.
+People were singing on the bus back to Katanaí until someone asked what the new president had actually promised the neighbourhood. By the time we got to Vila Tamarin half the bus had joined in the argument.
+
+Lara Vento is the first president who grew up on these slopes. Fireworks went off here when she spoke about the poorer neighbourhoods. Several people on the bus wanted to hear that part again on the evening news.

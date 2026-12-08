@@ -16,7 +16,7 @@ turn: 2
 
 Fontes sets the green case between you with the ministry totals open to the signature page. Each department's current budget is printed beside the space where an increase would go.
 
-> **Alexander Fontes:** "These are the totals you've already signed. We can add to them if there's enough cash for every remaining turn. The existing instructions stay in force."
+> **Alexander Fontes:** "Here are the budgets you signed. We can still raise them if we can cover the extra cost right through to the end of the term. Anything you leave as it is will carry on under the instructions you've already given."
 
 ⚙️ The final case reads the cash still available and applies both 5.0-per-turn allowances above the Senate ceiling (`senateAuthority`). Keeping the balance leaves all signed departmental instructions in force.
 
@@ -28,7 +28,7 @@ Fontes sets the green case between you with the ministry totals open to the sign
 
 ⚙️ The benches' list on the first page (budget dossier review 1; draft 2 D, 6.2). `party-coalition-calendar` plays before this case; what Lara answered there is read back by Fontes in money terms. Honoured: paid, and the case opens on a smaller balance. Renegotiated: part is owed to the next budget. Broken: nothing was paid and Fontes says who will remember. Also one line when principal payments are set aside (the debit from `fiscal-payment-date`).
 
-> `[if: flag.bench_debts == 'honoured' && flag.bench_debts_quiet]` **Alexander Fontes:** "The district transfers have gone out. They're in the total. Anyone looking for a settlement on the coalition page will find it blank."
+> `[if: flag.bench_debts == 'honoured' && flag.bench_debts_quiet]` **Alexander Fontes:** "We've already paid the district transfers. They're included in this total. If you turn to the page for the coalition, you'll see we haven't paid a settlement."
 
 > `[if: flag.bench_debts == 'honoured' && !flag.bench_debts_quiet]` **Alexander Fontes:** "The benches' list is on the first page. It is paid as agreed. The balance already reflects what Treasury spent."
 
@@ -36,7 +36,7 @@ Fontes sets the green case between you with the ministry totals open to the sign
 
 > `[if: flag.bench_debts == 'broken']` **Alexander Fontes:** "The money the benches asked for is still in the balance. Mertens has kept their demands on his list."
 
-> `[if: flag.fiscal_payment_instruction == 'principal_review']` **Alexander Fontes:** "The case uses the principal instruction you left with Treasury. You can see its effect on what the departments can add."
+> `[if: flag.fiscal_payment_instruction == 'principal_review']` **Alexander Fontes:** "I've allowed for the payments you told us to make against the principal. This is how much that leaves us for the ministries."
 
 > `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The interest is still on this payment sheet. The one principal instalment we deferred is on the next administration's schedule."
 

@@ -15,7 +15,7 @@ The first time the children sing the second verse, the little boy on the end com
 
 > **Radio producer:** "Listen to the woman behind him."
 
-The woman sings four words, very softly, to get him started. The tune is the same. The words are different.
+The woman sings four words, very softly, to get him started. You recognise the tune, but the boy sings different words.
 
 > **Radio producer:** "That's his grandmother. She learned it in Mognagna. The school has the version they printed in Tekoku. We've had letters about which one we're allowed to put on the national programme."
 
@@ -32,7 +32,7 @@ The woman sings four words, very softly, to get him started. The tune is the sam
 1. **"Let the producer choose. The ministry can send the schools both texts."** `[flag: songbook = editors]`
    ↳ The producer marks the first take. She asks for the grandmother's name for the credits.
 2. **"Use the printed verse for the opening. The rest of the hour is theirs."** `[flag: songbook = printed]` `[nf opinion +1]` `[+1 IDEN]`
-   ↳ > **Radio producer:** "I'll tell the boy he's got the opening. I'll give his grandmother the last word."
+   ↳ > **Radio producer:** "I'll tell him he's opening the programme. Do you think his grandmother would sing the last verse for us?"
 3. **"Put both voices on the air. Let a different state open for Kunasai every week."** `[show if: nation.culture >= 45]` `[flag: songbook = exchange]` `[nf capacity_rv -2]` `[flag: nf_course += 1]` `[+1 IDEN]` `[approval_rv +1 @ mognagna, tekoku]`
    ↳ > **Caio Mertens:** "Daur's booked himself on the wireless tomorrow to ask why nobody in the capital has any pride in this country. I'd like to be there when they play him that."
 4. **"Only the official text on school broadcasts. Send the rule to every station."** `[show if: flag.nf_pact == 'curriculum' && flag.curriculum_answer != 'withdrawn' && flag.syllabus_answer != 'withdrawn']` `[flag: songbook = rule]` `[flag: nf_course -= 1]` `[nf opinion_rv +1]` `[ca opinion -1]` `[approval_rv -1 @ mognagna, ibira]` `[+1 IDEN]` `[+1 STRUCT]`

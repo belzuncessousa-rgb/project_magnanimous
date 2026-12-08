@@ -23,7 +23,7 @@ A councillor who signed the petition has brought the committee's proposed wordin
 
 > **Petition councillor:** "The city's name honours the Veldran settlers. My neighbours come from all over the country. We chose Estuário because we wanted a name for the place we all live. I'd like that reason in the minutes before we vote."
 
-> **Opposing councillor:** "My family came here from Mognagna. We call it St. Veldra because that's the city we've lived in for three generations. I don't want to change it. I also want an answer for people whose deeds and certificates already say St. Veldra."
+> **Opposing councillor:** "My family came here from Mognagna. Three generations of us have called this place St. Veldra. I'd like to keep the name. And if we do change it, what happens to the deeds and certificates we've already got?"
 
 The mayor puts the minutes between the envelopes.
 

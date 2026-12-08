@@ -7,6 +7,8 @@ when: "flag.great_project == 6"
 priority: 1
 ---
 
-# The Pipe Will Climb the Hill
+# Work to resume on the line above Vila Tamarin
 
-It is official: the Great Sanitation Works will resume, and the trunk line that has stopped three streets above Vila Tamarin for eight years is to be finished. On the slopes, nobody is celebrating yet. Residents say they will believe it when the work starts. The Voice will report on progress.
+For eight years the trunk line has ended three streets above Vila Tamarin. The government has now agreed to finish it.
+
+People on the upper lane want to know when a crew will arrive. Until the houses are connected, they’ll still be using the tank.

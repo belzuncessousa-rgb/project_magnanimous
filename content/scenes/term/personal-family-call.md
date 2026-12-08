@@ -64,9 +64,9 @@ The study telephone rings on Sunday evening. When you answer, you hear a chair s
 
 Your brother takes the telephone. You can hear him moving away from the television.
 
-> **Your brother:** "Since I have you. The permit for the shop. Eleven months now. I've been to the municipal office four times. This time they wanted a stamped copy of the lease. I've had the lease in the folder since the first visit."
+> **Your brother:** "Lara, do you remember that permit for the shop? It's been eleven months. I went back to the municipal office again yesterday, for the fourth time. This time they wanted a stamped copy of the lease. I've had the lease in the folder since the first visit."
 
-> **Your brother:** "I'm not asking for anything. I'm telling you what it's like, because somebody should."
+> **Your brother:** "Look, you don't have to do anything. I just thought you ought to know what happens when you go down there."
 
 1. **Listen until he has finished**
    ↳ He tells you how the man at the second window sent him back to the first. By the time he gets to the part where the man shut the window for lunch, you can hear him laughing.
@@ -75,7 +75,7 @@ Your brother takes the telephone. You can hear him moving away from the televisi
    ↳ `[if: flag.voice_tone == 'tentative']` *It is one permit. Somebody only has to find the file.*
    ↳ `[if: flag.voice_tone == 'fluent']` *An office that takes a year over a shop permit should be asked why, whoever asks.*
    ↳ `[if: flag.voice_tone == 'bored']` *One call.*
-   ↳ `[if: flag.voice_tone == 'hold']` *Like everyone else, except for the call.*
+   ↳ `[if: flag.voice_tone == 'hold']` *How many people waiting at that window can ring the palace?*
    ↳ `[if: flag.voice_tone == 'harden']` *The office will find the file because you asked it to.*
 3. **"Go through the office like everyone else. It has to work for everyone."** `[flag: brother_permit = ordinary]` `[flag: path_hold += 1]`
    ↳ > **Your brother:** "I knew you'd say that. Mum said you'd say that."

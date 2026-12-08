@@ -32,7 +32,7 @@ Aroun straightens the two sheets so you can see where the same rate appears on b
 1. **"Is the increase legal?"** `[once]` `→ questions`
    ↳ > **Celeste Aroun:** "Yes. The last increase was twelve years ago. We can ask to see the maintenance costs or ask for advance consultation before the next change."
 2. **"Why address it to me personally?"** `[once]` `→ questions`
-   ↳ > **Celeste Aroun:** "I think they want to see whether you raise the conversation beyond the fee. The Chancellery watches what we say about Tekoku. I'd keep the two questions separate in whatever we send."
+   ↳ > **Celeste Aroun:** "My guess is they're looking for a mention of Tekoku. The Chancellery reads everything we say about it. I'd keep our reply to the fee."
 3. **"What does it cost us?"** `[once]` `→ questions`
    ↳ > **Celeste Aroun:** "The Treasury has no bill to pay. For a company with regular calls at Katanaí, the higher fee goes into the cost of every crossing. Some shippers will see it in their freight quotes."
 4. **"Let's draft a reply."** `→ reply`
@@ -40,7 +40,7 @@ Aroun straightens the two sheets so you can see where the same rate appears on b
 ## reply
 
 1. **"A short, polite acknowledgement. Nothing more."** `[aroun loyalty +1]` `[flag: mondrath_reply = 1]`
-   ↳ > **Celeste Aroun:** "I'll acknowledge receipt. They may take that as acceptance. The note will record exactly what we said."
+   ↳ > **Celeste Aroun:** "I'll thank him for the letter. He may choose to read that as acceptance."
 2. **"A formal protest. Kunasai expects to be consulted."** `[mondrath relation -1]` `[mondrath aggressiveness_rv +2]` `[+1 IDEN]` `[nf opinion +1]` `[flag: mondrath_reply = 2]`
    ↳ > **Celeste Aroun:** "I'll put the request for consultation in writing. The published charge still takes effect in September unless Mondrath issues a new notice."
 3. **"Propose talks on the Strait, together with Vassel."** `[cost: 1 EPI]` `[mondrath relation +1]` `[flag: mondrath_reply = 3]`

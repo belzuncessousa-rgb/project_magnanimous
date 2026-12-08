@@ -7,6 +7,8 @@ when: "flag.great_project == 6"
 priority: 2
 ---
 
-# VENTO PAYS THE CORVEL GANG — TWICE!
+# Corvel still holds the sewer contract
 
-The same pipes. The same consortium. The same party. Eight years after Tercilio Luz cut the ribbon on the most expensive sewer in the history of the world, his heir signs the cheque to finish it. THE WATCHMAN asks only one question: how much of it will reach the pipes this time?
+Eight years after Tercilio Luz opened the works, whole streets in Katanaí are still waiting for a connection. Now Vento wants to pay to finish the job under the original Corvel contract.
+
+Before the first cheque goes out, the ministry ought to publish what it paid Corvel last time and how many houses were connected.

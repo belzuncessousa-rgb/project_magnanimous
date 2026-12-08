@@ -271,9 +271,9 @@ describe('Rhythm: at least one required scene in every turn of chapters 7 and 8'
 describe('7.1 the record review', () => {
   it('names the nomination risk to a market president one turn before the delegates answer, and to nobody else', () => {
     const risk = fixture(7, 1, { 'pm_market.tax': true, 'pm_market.veto': true }, game => { const pm = game.state.actors.pm!; pm.base.loyalty -= 8; pm.loyalty = -2; });
-    expect(play(risk, 'term-record-review', [], /may not send your name|theirs may not/).heard).toHaveLength(2);
+    expect(play(risk, 'term-record-review', [], /come home without the nomination|what the Capital Party would do/).heard).toHaveLength(2);
     const none = fixture(7, 1);
-    expect(play(none, 'term-record-review', [], /may not send your name/).heard).toHaveLength(0);
+    expect(play(none, 'term-record-review', [], /come home without the nomination/).heard).toHaveLength(0);
   });
 
   it('the bench hub takes two conversations and no third', () => {
@@ -311,21 +311,21 @@ describe('7.1 the record review', () => {
     expect(available(fixture(7, 2, { amanda_private_contact: true }, g => { g.state.completedScenes.push('p1-first-night'); }))).toContain('personal-amanda-office');
     expect(available(fixture(7, 2, {}, g => { g.state.completedScenes.push('p1-first-night'); }))).not.toContain('personal-amanda-office');
     expect(available(fixture(7, 2, { amanda_private_contact: true, amanda_status: 'resigned' }, g => { g.state.completedScenes.push('p1-first-night'); }))).not.toContain('personal-amanda-office');
-    const here = play(fixture(7, 1, { amanda_status: 'witness' }), 'term-record-review', [], /Amanda Troes sits|chair at the end of the table is empty|The Ledger\. They have a document/);
+    const here = play(fixture(7, 1, { amanda_status: 'witness' }), 'term-record-review', [], /Amanda Troes sits|chair at the end of the table is empty|That was the Ledger.*given them a document/);
     expect(here.heard.join(' ')).toMatch(/Amanda Troes sits/);
     expect(here.heard.join(' ')).not.toMatch(/Ledger/);
     const game = fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2, avros_charged: true, domestic_monitoring: true });
-    const gone = play(game, 'term-record-review', [/call the owner/i], /Amanda Troes sits|chair at the end of the table is empty|The Ledger\. They have a document/);
+    const gone = play(game, 'term-record-review', [/call the owner/i], /Amanda Troes sits|chair at the end of the table is empty|That was the Ledger.*given them a document/);
     expect(gone.heard.join(' ')).toMatch(/chair at the end of the table is empty/);
     expect(gone.heard.join(' ')).toMatch(/Ledger/);
     expect(game.state.flags.press_story).toBe('held');
     expect(game.state.flags.press_pressured).toBe(true);
     // D1: while Avros keeps his chair he keeps the receipt. The Ledger has no document, and he sends word instead
-    const held = play(fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2 }), 'term-record-review', [], /The Ledger\. They have a document|keeps his papers in order/);
+    const held = play(fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2 }), 'term-record-review', [], /That was the Ledger.*given them a document|keeps his papers in order/);
     expect(held.heard.join(' ')).not.toMatch(/Ledger/);
     expect(held.heard.join(' ')).toMatch(/keeps his papers in order/);
     const refused = fixture(7, 1, { amanda_status: 'resigned', lara_benefit: 2, avros_cousin_refused: true });
-    expect(play(refused, 'term-record-review', [/no comment/i], /cousin's company/).heard).toHaveLength(1);
+    expect(play(refused, 'term-record-review', [/no comment/i], /payment to you from the company Pelan Avros[’']s cousin runs/).heard).toHaveLength(1);
     expect(refused.state.flags.lara_benefit_exposed).toBe(true);
   });
 });
@@ -472,9 +472,9 @@ describe('7.2 the families, Katanaí, the last run, Saturday lunch, Arenza', () 
     expect(without.state.flags.late_family_visit).toBe(true);
     expect(without.state.flags.celia_clinic_commitment).toBeUndefined();
     const absent = fixture(7, 2, { mother_visits_promised: true });
-    expect(play(absent, 'term-late-family', [], /first time you have sat at this table|I stopped after the summer/).heard).toHaveLength(2);
+    expect(play(absent, 'term-late-family', [], /first time you have sat at this table|I gave up about the end of that first summer/).heard).toHaveLength(2);
     const kept = fixture(7, 2, { mother_visits_promised: true, celia_visits: 3, communion_kitchens: 'offered' });
-    const lines = play(kept, 'term-late-family', [], /first time you have sat at this table|I stopped after the summer|municipal stamp/).heard;
+    const lines = play(kept, 'term-late-family', [], /first time you have sat at this table|I gave up about the end of that first summer|municipal stamp/).heard;
     expect(lines).toHaveLength(1);
     expect(lines[0]).toMatch(/municipal stamp/);
   });
@@ -601,7 +601,7 @@ describe('8.1 the hearing and the nomination', () => {
       const pm = g.state.actors.pm!; pm.base.loyalty -= 10; pm.loyalty = -2;
     });
     const game = refused({});
-    const { heard, chosen } = play(game, 'term-nomination', [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i], /statement names the tax law|The invitation is real|read the Movement's statement as a recommendation/);
+    const { heard, chosen } = play(game, 'term-nomination', [/seek the popular movement/i, /take up the capital party/i, /file the capital party/i], /statement names the tax law|They want you to stand|read the Movement's statement as a recommendation/);
     expect(heard).toHaveLength(3);
     // the three picks, and the plain answer at the ticket (the question about the bench's name for Planning is optional)
     expect(chosen).toHaveLength(4);
@@ -842,7 +842,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     /Planning has filed its work in progress/, /Who owns what, and who is taxed, is as you found it/, /The balance is about what you found/, /owed to the Fund/,
     /signed little and owes little/, /The schools ran as before/, /your mother still waits for a Sunday visit/, /Marco Prestes voted and did not say/,
     /Amanda Troes stayed to the last day/, /Lucas Belzens speaks of you correctly/, /Edvar Solano speaks of you as he did/, /No arrangement of this government|Arrangements were made/,
-    /did not make her one thing/,
+    /After four years I still have to ask her/,
   ];
 
   it.each(['reelected', 'defeated', 'handover', 'removed', 'resigned', 'coup'])('the last page has a line for every arc and finishes on every ending, at any point of the term (%s)', ending => {
@@ -862,7 +862,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     for (const line of [/are in front of judges/, /registers of the old regime are open/, /Rosa Delmar read one name/, /was paid\. Nothing is owed/,
       /National Front's benches kept the paper/, /port works under an agreement both sides signed/, /national wage floor/, /Trains run from Tapira/, /hub in Atiaiaba has students/,
       /owed to Kunasaians who bought the bonds/, /left a reserve on the first page of the handover/, /hub's first class started on the day/, /Marco Prestes stood on a platform/,
-      /Amanda Troes kept every notebook\. She has said she will give them/, /still takes your calls/, /done you a courtesy/, /drew lines and stood on her side/,
+      /Amanda Troes kept every notebook\. She has said she will give them/, /still takes your calls/, /done you a courtesy/, /list of the things Lara wouldn't agree to/,
       /Edvar Solano comes up the stairs himself/]) expect(heard).toMatch(line);
   });
 
@@ -971,7 +971,7 @@ describe('8.1 the nomination after review round 2', () => {
     expect(game.state.flags['record.vanguard']).toBe(true);
     const { heard } = play(game, 'term-nomination', [/communist vanguard invitation/i, /file the communist vanguard/i, /both chairs/i], /Ziara Keln/);
     expect(game.state.flags).toMatchObject({ candidate: 'cv', nomination_approved: true, cv_terms: 'ministries' });
-    expect(heard.join(' | ')).toMatch(/did not ask me to bargain/);
+    expect(heard.join(' | ')).toMatch(/without a list of demands/);
     expect(heard.join(' | ')).toMatch(/two chairs in the next cabinet/);
     // one chair is an answer too
     const one = fixture(8, 1, acted, loyal('cv', 1));
@@ -1000,15 +1000,15 @@ describe('review round 2: endings, faith and the two squares', () => {
     const acted = { 'control.project1': 'state', tax_reformed: 1, labor_compact: true, cv_price: 'signed', minimum_wage: 'raised' };
     const won = fixture(8, 3, { ...acted, marco_platform_signed: true, candidate: 'cv', cv_terms: 'ministries', term_ending: 'reelected', election_winner: 'lara' });
     const heard = all(won, 'term-epilogue');
-    for (const line of [/stood on the Communist Vanguard's ticket and was elected/, /already in public hands/, /had already signed their paper/, /two names, for Justice and for Defense/,
-      /You did it with a ballot box/, /Marco Prestes has pinned the return/, /it moved by a vote/]) expect(heard).toMatch(line);
+    for (const line of [/won a majority on the Communist Vanguard's ticket/, /government take over the projects and the companies/, /had already signed their paper/, /two names, for Justice and for Defense/,
+      /checked that count tonight, Madam President/, /Marco Prestes has pinned the return/, /election gives the Vanguard four years in government/]) expect(heard).toMatch(line);
     expect(won.state.flags).toMatchObject({ 'legacy.vanguard': true, 'record.country': 'vanguard', 'legacy.course': 'vanguard' });
     const one = fixture(8, 3, { ...acted, candidate: 'cv', cv_terms: 'labour', term_ending: 'reelected', election_winner: 'lara' });
     expect(all(one, 'term-epilogue')).toMatch(/one name, for Justice, Interior and Labour/);
     // a defeat on that ticket, and a win on any other, do not get the block
     for (const flags of [{ ...acted, candidate: 'cv', term_ending: 'defeated', election_winner: 'solano' }, { ...acted, candidate: 'pm', term_ending: 'reelected', election_winner: 'lara' }] as Flags[]) {
       const other = fixture(8, 3, flags);
-      expect(all(other, 'term-epilogue')).not.toMatch(/Communist Vanguard's ticket|ballot box/);
+      expect(all(other, 'term-epilogue')).not.toMatch(/Communist Vanguard's ticket|checked that count tonight/);
       expect(other.state.flags['legacy.vanguard']).toBeUndefined();
     }
   });
@@ -1030,7 +1030,7 @@ describe('review round 2: endings, faith and the two squares', () => {
     expect(unpaid.heard).not.toMatch(/for overdue bills, is blank/);
     expect(country({ 'control.project1': 'state', tax_reformed: 1 }).heard).not.toMatch(/bill arrives in the next term/);
     // the course is Amanda's line on the first page, not the narrator's verdict
-    expect(country({ lara_course_locked: 'corrupt' }).heard).toMatch(/in Amanda's hand: "The rules moved where she leaned on them/);
+    expect(country({ lara_course_locked: 'corrupt' }).heard).toMatch(/in Amanda's hand: "Every time Lara asked for an exception, I wrote down the date/);
     expect(country({ lara_course_locked: 'corrupt' }).heard).not.toMatch(/You leave these four years/);
   });
 
@@ -1075,15 +1075,15 @@ describe('review round 2: endings, faith and the two squares', () => {
     const quiet = fixture(5, 2, {});
     const square = all(quiet, 'term-nf-rally');
     expect(square).toMatch(/Daur's invitation was never answered/);
-    expect(square).toMatch(/They needed an empty square, and we left them one/);
+    expect(square).toMatch(/Nobody at the palace answered Daur’s invitation/);
     expect(square).toMatch(/nothing in force that Tekoku can spend or decide/);
     const met = fixture(5, 2, { nf_channel: 'open' });
     met.state.completedScenes.push('party-nf-solano');
-    expect(all(met, 'term-nf-rally')).not.toMatch(/never answered|empty square/);
+    expect(all(met, 'term-nf-rally')).not.toMatch(/never answered|Nobody at the palace answered/);
     const vigil = all(fixture(5, 2, {}), 'term-crisis-vigil');
     expect(vigil).toMatch(/Neither letter was answered/);
     expect(vigil).toMatch(/Faith and Family's name on the invoice/);
-    expect(vigil).toMatch(/we opened no classroom this term/);
+    expect(vigil).toMatch(/haven't opened a single classroom there this term/);
     expect(all(fixture(5, 2, { fff_negotiating_relationship: true, 'initiative.basic_education': true }), 'term-crisis-vigil')).not.toMatch(/Neither letter was answered/);
     // B59: only a policed square gives Solano the police line; a refusal to his face gives him that
     const policed = fixture(5, 2, {});
@@ -1179,7 +1179,7 @@ describe('What the election year papers can verify', () => {
     const campaign = fixture(8, 2, { ...flags, record_focus: 'works', candidate: 'pm' });
     expect(play(campaign, 'term-campaign', [], /operating notices for the works speech/).heard).toHaveLength(1);
     const end = fixture(8, 3, { ...flags, term_ending: 'handover' });
-    expect(play(end, 'term-epilogue', [], /Planning has filed the notices/).heard).toHaveLength(1);
+    expect(play(end, 'term-epilogue', [], /Planning has filed the opening notices/).heard).toHaveLength(1);
   });
 
   it('holding an announcement and explicitly backing Solano give different reports', () => {

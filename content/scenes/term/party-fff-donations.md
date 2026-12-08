@@ -32,9 +32,9 @@ Muul opens the hall's accounts and points to a row of payments for food and gas.
 
 > `[if: flag.fff_deal == 'open_rules']` **Kerner Muul:** "At the centre you asked for the same rules for anyone applying for municipal money. I'll still take that to my people. The donations on this page came out of their own pockets."
 
-> `[if: flag.muul_bridge]` **Kerner Muul:** "I came up to your office from the Esplanade and told them you had received me. I would like not to have been wrong."
+> `[if: flag.muul_bridge]` **Kerner Muul:** "When I came back from your office that night, I told the people on the Esplanade you'd listened to us. They'll ask me about that on Wednesday."
 
-> `[if: flag.vigil_response == 'cleared']` **Kerner Muul:** "You cleared the Esplanade. They went home and they remember. I will not tell you what a second night would look like."
+> `[if: flag.vigil_response == 'cleared']` **Kerner Muul:** "You cleared the Esplanade. People still talk about that night. I don't know what they'd do if somebody called them back there."
 
 > `[if: flag.ca_terms == 'merit']` **Roan Telves:** "When we discussed appointments, we talked about who could see the results. Here I want the donors and the congregations to know which gifts will appear in the register, and who can read it."
 

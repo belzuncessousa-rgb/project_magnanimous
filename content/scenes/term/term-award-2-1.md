@@ -31,9 +31,9 @@ Fontes turns the draft to the signature page.
 
 ## operator | Who Runs It
 
-> **Alexander Fontes:** "The operator takes over when construction is finished. Let me go through what each arrangement would cost us and what we'd get back."
+> **Alexander Fontes:** "Let me go through the figures with you before you decide. Some of the money changes hands today. The rest depends on how well the mine does once it opens."
 
-> **Alexander Fontes:** "A state company. We pay the 65.0 now. The Treasury gets regular payments once the mine is operating."
+> **Alexander Fontes:** "If we want all the income, we'd have to set up a state company. We pay the 65.0 now. The Treasury starts getting regular payments when the mine opens."
 
 > **Alexander Fontes:** "In a partnership, we share the cost. We pay 39.0, a private operator pays the rest, and we split the income once the mine opens."
 

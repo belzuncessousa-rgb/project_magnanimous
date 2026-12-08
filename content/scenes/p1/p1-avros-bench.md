@@ -38,11 +38,11 @@ Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a se
 ## questions
 
 1. **"How much money are we talking about?"** `[once]` `→ questions`
-   ↳ > **Pelan Avros:** "Not much, divided among a hundred senators. A small part of the budget. But for a town in the interior, a new bridge is everything."
+   ↳ > **Pelan Avros:** "By the time you divide it among a hundred of us, very little. You try telling a mayor he has to wait another year for his bridge, though."
 2. **"Do the other parties get them too?"** `[once]` `→ questions`
    ↳ > **Pelan Avros:** "All hundred senators. That's why it's popular. Mertens will tell you the OPP cares about them more than about any ministry."
 3. **"I've heard some of that money never reaches the bridge."** `[once]` `→ questions`
-   ↳ > **Pelan Avros:** "Some of it. In every party. Less than people say."
+   ↳ > **Pelan Avros:** "Oh, it happens. Less often than you'd think if you read the papers."
 4. **"What do you want from me?"** `→ decision`
 
 ## decision
@@ -75,7 +75,7 @@ Avros is in his sixties, from Mognagna, heavy-set and friendly. He has been a se
    ↳ `[if: flag.lessa_met && !flag.reform_stance_public]` > **Pelan Avros:** "Eleven of our senators come from Mognagna and Ibira. They sent me to ask whether Lessa got a yes out of you. I told them if you wanted us to hear it, we'd hear it from you."
    ↳ `[if: !flag.lessa_met]` > **Pelan Avros:** "You haven't met her yet? Be careful when you do. She's very good."
 2. **"Will the bench hold, whatever I decide?"**
-   ↳ > **Pelan Avros:** "The bench holds when the senators can go home with something to show. That's all a bench is."
+   ↳ > **Pelan Avros:** "I can usually get them to come round if they've got something to take home to their districts. Eleven of them are going to be a hard sell on this one."
 
 ## corvel
 

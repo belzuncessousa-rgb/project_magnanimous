@@ -23,7 +23,7 @@ turn: 1
 
 ⚙️ The delegates' answer (election rule R9; draft 2 B and D "7.1"). The warning that a market president may be refused by her own party is given one turn earlier, by Mertens in `term-record-review` (7.1); here only the answer is heard. Tension on the Popular Movement ticket is real: the delegates hold the lower tax, the veto on separable lines and the state revenue rule against her (`pm_market.*`, engine), and refuse below a neutral opinion. A president refused for her programme (`nomination_refused = market`) can reach the Capital Party's selection on that route: its members count for her what the Movement counted against her. The Vanguard's invitation reads what she answered Marco at 6.3 and Keln at 7.1 (`cv_price`, `coalition_offer.cv`, `minimum_wage`). People who answer here for earlier decisions: Avros or his successor on the bench (`bench_leader`, after the Avros crisis), Ziara Keln, the Capital Party's delegate. Later: the campaign (8.2), the count, the epilogue.
 
-> `[if: flag.bench_leader == 'reformer']` **Bench clerk:** "The bench's new leader has released her delegates. She says they may vote as they read the record."
+> `[if: flag.bench_leader == 'reformer']` **Bench clerk:** "The bench's new leader has released her delegates. She’s told them to make up their own minds."
 
 > `[if: flag.bench_leader == 'statist']` **Bench clerk:** "The bench's new leader has instructed his delegates to ask one question: what the Movement got for four years of its votes."
 
@@ -33,11 +33,11 @@ turn: 1
 
 ⚙️ The Vanguard does not deny a president who acted the part (author's decision D5, review round 2). `record.vanguard` (engine, src/game/record.ts `vanguardRecord`) is true when she carried its measures in the economy (a project or an asset kept in public hands, the progressive tax), in social affairs (the registered compact, the wage decree, national districts) and empowered the Vanguard itself (its clauses signed in Marco's kitchen at 6.3, its coalition offer accepted at 7.1, or its opinion of her at the invitation's line). Then the invitation is certain and the selection is a formality; Keln says so before she is asked. Tone: Keln is dry and exact, and for once has nothing to bargain for.
 
-> `[if: flag.record.vanguard]` **Ziara Keln:** "Madam President. My conference has read four years of your decrees. It has asked me to invite you, and it did not ask me to bargain."
+> `[if: flag.record.vanguard]` **Ziara Keln:** "Madam President, we went through four years of your decrees yesterday. The delegates voted to invite you. For once they’ve sent me here without a list of demands."
 
 ⚙️ Engineered crisis 1 (docs/story/arcs/_ENGINEERED-CRISES.md): the road the Vanguard did not expect. One line by what became of the orders of 7.1 (`orders_status`, written at 7.3 in `term-orders-ninety`). Renewed: the conference is invited by a record it never planned for. Struck: she gave the companies back, the engine no longer counts them (`record.vanguard` may be false), and Keln says what her conference saw. Heard aloud and not signed (`emergency_orders == 'withdrawn'`): Keln remembers the evening (the line stood in the record review until the Treasury sitting was placed after it, 3 December).
 
-> `[if: flag.orders_status == 'renewed' && flag.cv_price != 'warned']` **Ziara Keln:** "It read the last orders more than once. Nobody in my party had planned for them to come from you."
+> `[if: flag.orders_status == 'renewed' && flag.cv_price != 'warned']` **Ziara Keln:** "I had to read those last orders out twice. You’re about the last person we expected to sign them."
 
 > `[if: flag.orders_status == 'struck' && flag.cv_price != 'warned']` **Ziara Keln:** "My conference watched you take back what you had sold and then send it to a chamber you knew would return it. It has not decided what to call that."
 
@@ -67,9 +67,9 @@ turn: 1
 ⚙️ The coalition price (author, 2 December 2026: "the asks must collide"). When Lara secures a party's support for the run, the party asks for a ministry from the ones the design documents say it covets (docs/gdd, party pages "Coveted ministries" and ministry pages "Coveted by"; the six ministries of content/ministries.json only). First choice / fallback: OPP Justice / Intelligence; National Front Education / Defense; Communist Vanguard Justice / Defense (on its own ticket the author's rule instead); Faith and Family Education / Justice; Civic Alliance Education / Justice; Capital Party Planning / Justice; Popular Movement Health / Planning. The scene writes `ask.<party>` and `ask.<party>.fallback`; each chair is given once, in the list at 8.1 (`term-nomination`), and the outcome per party is computed when the list closes (src/game/cabinet.ts): `cabinet_deal.<party>` = first / second / none.
 ⚙️ The Popular Movement's own price on its ticket: Health and Social Programmes first, Planning and Development as its fallback. Slots `nominee_pm_health`, `nominee_pm_planning` (PLACEHOLDERS). Said by Pelan Avros while he leads the bench, otherwise by the bench clerk; written with the filing (`ask.pm`, `ask.pm.fallback`). Planning collides with the Capital Party; Health with nobody.
 
-> `[if: flag.nomination_requested == 'pm' && flag.nomination_approved && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "The delegates had one question, and I answered it for them. The Movement asks Health for one of its own in the next cabinet. If Health is promised elsewhere, Planning."
+> `[if: flag.nomination_requested == 'pm' && flag.nomination_approved && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "The delegates had one question, and I answered it for them. They want someone from the Movement to run Health next term. If you’ve promised Health to somebody else, they’ll settle for Planning."
 
-> `[if: flag.nomination_requested == 'pm' && flag.nomination_approved && (flag.avros_charged || flag.avros_outcome == 3)]` **Bench clerk:** "The delegates attached one request to the return. The Movement asks Health for one of its own in the next cabinet. If Health is promised elsewhere, Planning."
+> `[if: flag.nomination_requested == 'pm' && flag.nomination_approved && (flag.avros_charged || flag.avros_outcome == 3)]` **Bench clerk:** "The delegates attached one request to the return. They want someone from the Movement to run Health next term. If you’ve promised Health to somebody else, they’ll settle for Planning."
 
 > `[if: flag.nomination_requested == 'cv' && flag.nomination_approved && flag.record.vanguard]` **Ziara Keln:** "The conference voted before lunch. Nobody asked for the floor against you. That has not happened in my time."
 
@@ -89,7 +89,7 @@ turn: 1
 
 > `[if: !flag.nomination_approved]` **Election clerk:** "The party has confirmed it isn't sending your name. You can approach another party while filings remain open."
 
-> `[if: !flag.nomination_approved && flag.nomination_refused == 'market' && !flag.nomination_tried.cp]` **Livia Harvan:** "The Capital Party's secretary telephoned ten minutes after the statement. What our delegates read against you, theirs read for you. The invitation is real."
+> `[if: !flag.nomination_approved && flag.nomination_refused == 'market' && !flag.nomination_tried.cp]` **Livia Harvan:** "The Capital Party’s secretary was on the phone ten minutes later. He says half his delegates would be delighted to run on the very things ours objected to. They want you to stand."
 
 > `[if: flag.nomination_approved && flag.nomination_requested == 'cp' && flag.nomination_refused == 'market' && !flag.cp_nomination_platform]` **Capital Party delegate:** "Our members read the Movement's statement as a recommendation. They voted this afternoon."
 
@@ -114,7 +114,7 @@ turn: 1
 
 `[if: !(flag.met.independent_defense || flag.met.independent_justice || flag.met.independent_intelligence || flag.met.independent_planning || flag.met.independent_health || flag.met.independent_education || flag.met.celebrity_communications || flag.cv_terms || flag.ask.opp || flag.ask.nf || flag.ask.cv || flag.ask.fff || flag.ask.ca)]` `→ END`
 
-> **Livia Harvan:** "This is the cabinet list for the next term if you win. It goes out with your filing. Settle any chair yourself and I hold it there. On the others I start with the earliest agreement and use the fallback wherever a chair is spoken for."
+> **Livia Harvan:** "We have to file a proposed cabinet with your candidacy. Tell me who you want to appoint yourself. I’ll fill the remaining posts in the order we made the agreements. If someone’s first choice is taken, I’ll try their second."
 
 1. **"Leave the list as it stands."** `[flag: cabinet_closing = true]` `→ list-close`
 2. **Defense** `[show if: flag.met.independent_defense || ((flag.cv_terms == 'all' || flag.cv_security == 'defense') || (flag.candidate != 'cv' && flag.ask.cv.fallback == 'defense')) || (flag.ask.nf == 'defense' || flag.ask.nf.fallback == 'defense')]` `[once]` `→ list-defense`
@@ -258,55 +258,55 @@ turn: 1
 
 1. **"No secretariat. The press office does the work."** `→ list`
 2. **"Offer Communications to the headliner from the festival."** `[cost: 0.5 FC]` `[flag: cabinet_listed = true]` `[flag: cabinet.communications = celebrity]` `[flag: cabinet.communications.name = celebrity_communications]` `[approval +1.5 @ mognagna]` `→ list`
-   ↳ > **Livia Harvan:** "Then I will telephone an agent. I did not expect to say that sentence in this office."
+   ↳ > **Livia Harvan:** "Do you have her agent’s number, or am I going to have to ring the festival office again?"
 
 ## list-close | The List, Read Back
 
 ⚙️ Livia reads the closed list back, one line per party whose support Lara has (`cabinet_deal.<party>`, written by the engine at the choice that closed the list). First choice: content. Fallback: one line of grumbling (one point of its opinion). Nothing: its support for the run is withdrawn. No decision here.
 
-> **Livia Harvan:** "Then the list is closed. This is how it reads to each of them."
+> **Livia Harvan:** "Let me run through who’s still with us now that they’ve seen the list."
 
-> `[if: flag.cabinet_deal.opp == 'first']` **Livia Harvan:** "The OPP has what it asked for. It will say so on your platforms."
+> `[if: flag.cabinet_deal.opp == 'first']` **Livia Harvan:** "Odel’s got his first choice. He’ll be out campaigning for you."
 
-> `[if: flag.cabinet_deal.opp == 'second']` **Livia Harvan:** "The OPP has its second choice. It will take the chair and tell everyone it was the second."
+> `[if: flag.cabinet_deal.opp == 'second']` **Livia Harvan:** "Odel will take his second choice. He’s made sure his deputies know what he asked for first."
 
-> `[if: flag.cabinet_deal.opp == 'none']` **Livia Harvan:** "The OPP asked for a chair and has none. Its support for the run is withdrawn as of today."
+> `[if: flag.cabinet_deal.opp == 'none']` **Livia Harvan:** "There’s nobody from the OPP in this cabinet. Odel’s withdrawn his support."
 
-> `[if: flag.cabinet_deal.nf == 'first']` **Livia Harvan:** "The National Front has what it asked for. It will say so on your platforms."
+> `[if: flag.cabinet_deal.nf == 'first']` **Livia Harvan:** "The National Front got the ministry it wanted. They’ll announce it on the campaign trail."
 
-> `[if: flag.cabinet_deal.nf == 'second']` **Livia Harvan:** "The National Front has its second choice. It will take the chair and tell everyone it was the second."
+> `[if: flag.cabinet_deal.nf == 'second']` **Livia Harvan:** "The Front’s accepted its second choice. They want it known they had to compromise."
 
-> `[if: flag.cabinet_deal.nf == 'none']` **Livia Harvan:** "The National Front asked for a chair and has none. Its support for the run is withdrawn as of today."
+> `[if: flag.cabinet_deal.nf == 'none']` **Livia Harvan:** "The National Front won’t campaign for a cabinet it has no part in. They’ve pulled out."
 
-> `[if: flag.cabinet_deal.cv == 'first']` **Livia Harvan:** "The Vanguard has what it asked for. It will say so on your platforms."
+> `[if: flag.cabinet_deal.cv == 'first']` **Livia Harvan:** "Keln can tell her members they got what they asked for. She’ll say so at the rallies."
 
-> `[if: flag.cabinet_deal.cv == 'second']` **Livia Harvan:** "The Vanguard has its second choice. It will take the chair and tell everyone it was the second."
+> `[if: flag.cabinet_deal.cv == 'second']` **Livia Harvan:** "The Vanguard will take the alternative. Keln’s going to tell the delegates which post she’d have preferred."
 
-> `[if: flag.cabinet_deal.cv == 'none']` **Livia Harvan:** "The Vanguard asked for a chair and has none. Its support for the run is withdrawn as of today."
+> `[if: flag.cabinet_deal.cv == 'none']` **Livia Harvan:** "Keln’s seen the list. Without a seat in cabinet, the Vanguard won’t back you."
 
-> `[if: flag.cabinet_deal.fff == 'first']` **Livia Harvan:** "Faith and Family has what it asked for. It will say so on your platforms."
+> `[if: flag.cabinet_deal.fff == 'first']` **Livia Harvan:** "Faith and Family got its first choice. You’ll hear about it at their next meeting."
 
-> `[if: flag.cabinet_deal.fff == 'second']` **Livia Harvan:** "Faith and Family has its second choice. It will take the chair and tell everyone it was the second."
+> `[if: flag.cabinet_deal.fff == 'second']` **Livia Harvan:** "Faith and Family will stay with us. They’ve accepted their second choice and intend to say so publicly."
 
-> `[if: flag.cabinet_deal.fff == 'none']` **Livia Harvan:** "Faith and Family asked for a chair and has none. Its support for the run is withdrawn as of today."
+> `[if: flag.cabinet_deal.fff == 'none']` **Livia Harvan:** "Faith and Family wanted a place in government. Now that they’re out, so is their endorsement."
 
-> `[if: flag.cabinet_deal.ca == 'first']` **Livia Harvan:** "The Alliance has what it asked for. It will say so on your platforms."
+> `[if: flag.cabinet_deal.ca == 'first']` **Livia Harvan:** "The Alliance is ready to campaign on the appointment it asked for."
 
-> `[if: flag.cabinet_deal.ca == 'second']` **Livia Harvan:** "The Alliance has its second choice. It will take the chair and tell everyone it was the second."
+> `[if: flag.cabinet_deal.ca == 'second']` **Livia Harvan:** "The Alliance has agreed to its second choice. They’ll explain the compromise to their voters."
 
-> `[if: flag.cabinet_deal.ca == 'none']` **Livia Harvan:** "The Alliance asked for a chair and has none. Its support for the run is withdrawn as of today."
+> `[if: flag.cabinet_deal.ca == 'none']` **Livia Harvan:** "The Alliance has withdrawn its endorsement. They’d counted on a ministry."
 
-> `[if: flag.cabinet_deal.pm == 'first']` **Livia Harvan:** "The Movement's bench has what it asked for. It will say so on your platforms."
+> `[if: flag.cabinet_deal.pm == 'first']` **Livia Harvan:** "The Movement deputies have their first choice. They’ll be happy to tell the voters."
 
-> `[if: flag.cabinet_deal.pm == 'second']` **Livia Harvan:** "The Movement's bench has its second choice. It will take the chair and tell everyone it was the second."
+> `[if: flag.cabinet_deal.pm == 'second']` **Livia Harvan:** "The Movement deputies will take Planning. They’ll want people to know they asked for Health first."
 
-> `[if: flag.cabinet_deal.pm == 'none']` **Livia Harvan:** "The Movement's bench asked for a chair and has none. Its support for the run is withdrawn as of today."
+> `[if: flag.cabinet_deal.pm == 'none']` **Livia Harvan:** "The Movement deputies have walked away. They expected to see one of their own on that list."
 
-> `[if: flag.cabinet_deal.cp == 'first']` **Livia Harvan:** "The Capital Party's bench has what it asked for. It will say so on your platforms."
+> `[if: flag.cabinet_deal.cp == 'first']` **Livia Harvan:** "The Capital Party deputies can go home and tell their voters they got Planning."
 
-> `[if: flag.cabinet_deal.cp == 'second']` **Livia Harvan:** "The Capital Party's bench has its second choice. It will take the chair and tell everyone it was the second."
+> `[if: flag.cabinet_deal.cp == 'second']` **Livia Harvan:** "The Capital Party deputies will settle for Justice. They’re still telling everyone they wanted Planning."
 
-> `[if: flag.cabinet_deal.cp == 'none']` **Livia Harvan:** "The Capital Party's bench asked for a chair and has none. Its support for the run is withdrawn as of today."
+> `[if: flag.cabinet_deal.cp == 'none']` **Livia Harvan:** "The Capital Party deputies have pulled their support. Neither of the jobs they asked for came through."
 
 → END
 
@@ -316,11 +316,11 @@ turn: 1
 
 The election clerk leaves the filing on the table. The second line is still blank. Lucas Belzens has come to sign it himself. Vando Trembolo waits by the door.
 
-> **Lucas Belzens:** "My party's members put your name on the first line. I have come to put mine on the second."
+> **Lucas Belzens:** "Well, Lara, it looks as though I’m going to be your running mate. Where do I sign?"
 
-> `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "I would not do this for a candidate I had only read about. I have sat across a table from you."
+> `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "I told them I’d be happy to do it. By now I’ve probably spent more time negotiating with you than half your cabinet has."
 
-> `[if: !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "We have been on opposite sides of one table for four years. I know how you count. That is enough for a ticket."
+> `[if: !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "After four years of trying to beat you in the Senate, I’m quite looking forward to having you on my side."
 
 > `[if: flag.lucas_breach]` **Lucas Belzens:** "The executive wants you at the top of the ticket. I'll sign. I'd like the party secretary present whenever we settle terms."
 
@@ -398,9 +398,9 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
 2. **"Justice, Interior and Labour. Defense stays where it is."** `[show if: flag.record.vanguard]` `[flag: cv_terms = labour]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ list`
    ↳ > **Ziara Keln:** "One chair, and the one that matters to the people who work. I will take it to them as it is."
 3. **"All three chairs. Write them into the filing."** `[show if: !flag.record.vanguard]` `[flag: cv_terms = all]` `[flag: cv_security = both]` `[cv opinion_rv +1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `[if: !flag.nominee.cv_defense]` `[flag: nominee.cv_defense = accepted]` `[if: !flag.nominee.cv_intelligence]` `[flag: nominee.cv_intelligence = accepted]` `→ list`
-   ↳ > **Ziara Keln:** "Then it is written, all of it. My conference will be surprised. I will let it be."
+   ↳ > **Ziara Keln:** "All three? I’ll take the signed copy back myself. I doubt they’d believe me over the phone."
 4. **"Two of the three. Justice, Interior and Labour, and one security chair."** `[show if: !flag.record.vanguard]` `[flag: cv_terms = ministries]` `[cv opinion -1]` `[if: !flag.nominee.cv_justice]` `[flag: nominee.cv_justice = accepted]` `→ security`
-   ↳ > **Ziara Keln:** "Two. My conference asked for three and will count the difference. I will sign, and I will tell them who subtracted."
+   ↳ > **Ziara Keln:** "I can get them to accept two. You’ll have to explain to them yourself why you drew the line there."
 5. **"Who would sit in Justice, Interior and Labour?"** `[once]` `[flag: asked.nominee_cv_justice = true]` `→ vanguard-terms`
    ↳ > **Ziara Keln:** "Eva Amaro. She takes the Friday sitting for the dockworkers. I once brought her a man who had been given a full day's wages for a week of lifting. She got him his week's pay and sent me back to the hall to find the other seven men on the same shift."
    ↳ > **Ziara Keln:** "She's willing to leave her practice. She asked me who gets the letters the inspectors send up from the ports. For a lawyer who has spent years waiting for answers, that's a considerable inducement."
@@ -409,7 +409,7 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
 7. **"Not that name for Justice. Ask your conference for another."** `[show if: flag.asked.nominee_cv_justice && !flag.nominee.cv_justice]` `[once]` `[flag: nominee.cv_justice = other_name]` `[cv opinion -1]` `→ vanguard-terms`
    ↳ > **Ziara Keln:** "Then my conference chooses again. You will have another name before the convention."
 8. **"Not that name for Defense. Ask your conference for another."** `[show if: !flag.record.vanguard && flag.asked.nominee_cv_defense && !flag.nominee.cv_defense]` `[once]` `[flag: nominee.cv_defense = other_name]` `[cv opinion -1]` `→ vanguard-terms`
-   ↳ > **Ziara Keln:** "My conference chose that name with some care. It will choose again, with the same care."
+   ↳ > **Ziara Keln:** "We took a long time settling on him. I’ll ask them to draw up another list."
 9. **"Not that name for Intelligence. Ask your conference for another."** `[show if: !flag.record.vanguard && flag.asked.nominee_cv_intelligence && !flag.nominee.cv_intelligence]` `[once]` `[flag: nominee.cv_intelligence = other_name]` `[cv opinion -1]` `→ vanguard-terms`
    ↳ > **Ziara Keln:** "I will make a note of it. You will be sent another name."
 
@@ -434,7 +434,7 @@ Ziara Keln has the filing in front of her and has not signed it yet. She turns t
    ↳ > **Ziara Keln:** "I'll enter Intelligence. Whoever takes the chair will have letters waiting from people who still want to see their own files."
 3. **"Who would hold each of them?"** `[show if: !flag.asked.nominee_cv_defense || !flag.asked.nominee_cv_intelligence]` `[once]` `[flag: asked.nominee_cv_defense = true]` `[flag: asked.nominee_cv_intelligence = true]` `→ security-names`
 4. **"Not that name for Defense. Ask your conference for another."** `[show if: flag.asked.nominee_cv_defense && !flag.nominee.cv_defense]` `[once]` `[flag: nominee.cv_defense = other_name]` `[cv opinion -1]` `→ security-terms`
-   ↳ > **Ziara Keln:** "My conference chose that name with some care. It will choose again, with the same care."
+   ↳ > **Ziara Keln:** "We took a long time settling on him. I’ll ask them to draw up another list."
 5. **"Not that name for Intelligence. Ask your conference for another."** `[show if: flag.asked.nominee_cv_intelligence && !flag.nominee.cv_intelligence]` `[once]` `[flag: nominee.cv_intelligence = other_name]` `[cv opinion -1]` `→ security-terms`
    ↳ > **Ziara Keln:** "I will make a note of it. You will be sent another name."
 6. **"Neither, with those names. One chair, as the first line says."** `[show if: flag.record.vanguard && flag.asked.nominee_cv_defense]` `[flag: cv_terms = labour]` `[cv opinion -1]` `[flag: nominee.cv_defense = refused]` `[flag: nominee.cv_intelligence = refused]` `→ list`
