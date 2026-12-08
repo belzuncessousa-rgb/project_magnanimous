@@ -24,7 +24,15 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   for (const selector of ['.offmap-token[data-id="zharan"]', '.offmap-token[data-id="federation"]']) {
     await expect(page.locator(selector)).toBeInViewport({ ratio: .95 });
   }
+  await expect(page.locator('.label-canal')).toBeInViewport({ ratio: .95 });
+  await expect(page.locator('.terrain-borders')).toBeHidden();
   await capture('continent');
+  const mail = button('Show map messages');
+  await mail.click();
+  await expect(page.locator('.map-toasts')).toBeHidden();
+  await expect(piece).toBeHidden();
+  await mail.click();
+  await expect(piece).toBeVisible();
   await button('Menu').click();
   const menu = page.getByRole('dialog', { name: 'Menu' });
   await expect(menu).toBeVisible();
@@ -36,6 +44,12 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await expect(page.locator('.map')).toHaveClass(/view-terrain/);
   await page.waitForTimeout(260); // Map notes settle after the zoom transition.
   await capture('kunasai');
+  await expect(page.locator('.terrain-borders')).toBeVisible();
+  await expect(page.locator('.towns .settlement')).toHaveCount(6);
+  await button('Increase map zoom').click();
+  await button('Increase map zoom').click();
+  await expect(page.locator('.map')).toHaveClass(/deep-atlas/);
+  await expect(page.locator('.settlement-detail').first()).toBeVisible();
   await button('Zoom out to Arvain').click();
   await expect(page.locator('.map')).toHaveClass(/view-political/);
   await piece.click();

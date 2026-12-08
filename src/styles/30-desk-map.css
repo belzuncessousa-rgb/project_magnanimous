@@ -166,7 +166,7 @@ body.vn-active .map-toasts, .map.dim .map-toasts { display: none; }
 .map-svg .hot-kunasai:hover .hot-kunasai-piece, .map-svg .hot-kunasai:focus .hot-kunasai-piece {
   fill: #f6e4bd26 !important; stroke: #f4d58f !important; stroke-width: 3 !important;
 }
-.view-political .hot-region { display: none !important; }
+
 .view-political:not(.targeting) .hot-kunasai { display: inline !important; }
 @media (max-width: 900px) {
   .map-svg .label-country { font-size: 17px; }
@@ -370,20 +370,24 @@ body.vn-active .glass-hud, .map.dim .glass-hud { opacity: .4; }
 .map-toasts .map-toast.kind-incident .toast-icon { background-image: url('/map/pins/incident.svg'); }
 .map-toasts .map-toast.read { opacity: 1; filter: saturate(.35) brightness(.8) drop-shadow(0 2px 2px #04100b99); }
 
-/* Off-map nations: engraved brass nameplates with a direction arrow (no letter discs). */
-.offmap-plate { fill: #b99a60; stroke: #6e5a33; stroke-width: 1; }
-.offmap-plate-shadow { fill: #020806; opacity: .45; }
-.offmap-plate-inlay { fill: none; stroke: #f1dfb0; stroke-width: .8; opacity: .7; }
-.offmap-plate-arrow { fill: #b99a60; stroke: #6e5a33; stroke-width: 1; }
-.offmap-plate-name { fill: #24301f; font: 700 12px 'Source Serif 4', Georgia, serif; text-anchor: middle; letter-spacing: .04em; }
-.offmap-plate-note { fill: #4a4126; font: italic 9.5px 'Source Serif 4', Georgia, serif; text-anchor: middle; }
-.offmap-token:hover .offmap-plate, .offmap-token:focus-visible .offmap-plate, .offmap-token.selected .offmap-plate { fill: #d9bd80; stroke: #fff1cf; }
+/* Overseas destinations stay readable at the edges of the glass. */
+.offmap-plate { fill: #06253bf5; stroke: #83deeb; stroke-width: 1; }
+.offmap-plate-shadow { fill: #020806; opacity: .35; }
+.offmap-plate-inlay { display: none; }
+.offmap-plate-arrow { fill: #9bf7e9; }
+.offmap-plate-name { fill: #e5ffff; font: 600 13px var(--ui-sans); text-anchor: middle; }
+.offmap-plate-note { fill: #acd4e1; font: 500 11px var(--ui-sans); text-anchor: middle; }
+.offmap-token:is(:hover,:focus-visible,.selected) .offmap-plate { fill: #165773; stroke: #fff1cf; }
 .targeting .offmap-token.valid .offmap-plate { stroke: #f1d38c; stroke-width: 2.4; stroke-dasharray: 5 3; }
 /* the closed actions folio must not peek in from the left edge */
 .ui-layer .sidebar:not(.open) { transform: translateX(calc(-100% - var(--rail-x, 14px) - 40px)); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
 .ui-layer .sidebar.open { visibility: visible; transition: transform .25s ease; }
-.offmap-token-body { transform: scale(calc(1.55 / var(--zoom, 1))); }
-.offmap-token:hover .offmap-token-body, .offmap-token:focus-visible .offmap-token-body, .offmap-token.selected .offmap-token-body { transform: scale(calc(1.65 / var(--zoom, 1))); }
+.map .offmap-token-body { transform: scale(calc(var(--plate-scale, .93) * var(--map-unit))); }
+@media (max-width: 750px) {
+  .map { --plate-scale: .66; --country-min: 8px; }
+  .offmap-plate-note { display: none; }
+  .offmap-plate-name { font-size: 15px; transform: translateY(8px); }
+}
 
 /* Never a rectangular focus box on map targets: focus is the gold contour on the actual geometry
    (Interface system rule). Covers the Kunasai group, region/country shapes, pins and nameplates. */
@@ -580,3 +584,59 @@ body.vn-active .desk-project, .map.dim .desk-project { display: none; }
 .atlas-scale:hover, .atlas-scale:focus-visible { background: #215048; color: white; box-shadow: 0 0 9px #ffd792; }
 .marker.required:not(.locked) .marker-shadow { stroke: #ffd987; stroke-width: 3; opacity: .95; }
 @media (prefers-reduced-motion: reduce) { .marker .pulse { animation: none; } .marker-body { transition: none; } }
+
+/* December atlas. The terrain and every interactive boundary use one survey. */
+.map .map-svg { touch-action: none; }
+.map .atlas-coast, .foreign-shade, .towns, .planning-grid, .political-borders,
+.political-border-underlay, .terrain-borders, .map-svg .labels { pointer-events: none; }
+.atlas-coast { fill: none; stroke: #98e6de; stroke-width: 1; opacity: .8; vector-effect: non-scaling-stroke; }
+.map .planning-grid { opacity: .21; }
+.map.view-political .terrain-borders, .view-political .towns, .view-political .foreign-shade,
+.map:not(.deep-atlas) .settlement-detail { display: none !important; }
+.foreign-shade { fill: #667887; opacity: .65; }
+.map .political-border-underlay path { stroke: #102a36; stroke-width: 3.1; opacity: .8; }
+.map .political-borders path { stroke: #fff0ba; stroke-width: 1.2; opacity: .96; }
+.map .terrain-borders .border-internal { stroke: #f5fffd; stroke-width: 1.35; stroke-dasharray: 5 3; opacity: .94; filter: drop-shadow(0 1px 1px #0a2128); }
+.map .map-svg .label-country, .map .map-svg .label-region, .map .map-svg .label-national {
+  fill: #fff5d7; stroke: #10272c; stroke-opacity: .88; stroke-width: 2.8px; paint-order: stroke;
+  letter-spacing: .09em; font-weight: 650; text-shadow: 0 1px 3px #071e25;
+}
+.map .map-svg .label-region { font: 650 clamp(10px, calc(14px * var(--map-unit)), 21px) 'Source Serif 4', serif; }
+.map .map-svg .label-water, .map .map-svg .label-point {
+  font: 550 clamp(8px, calc(12px * var(--map-unit)), 18px) 'Source Serif 4', serif;
+  fill: #f5fffe; stroke: #0b2029; stroke-width: 2.6px; letter-spacing: .015em;
+}
+.map .map-svg .label-canal { fill: #c6e2ea; stroke: #042138; font-size: 15px; }
+.map .glass-hud {
+  box-shadow: inset 0 0 0 1px #86dfef66, inset 0 0 22px #46c4ed36, inset 0 0 52px #00182899;
+  background: linear-gradient(155deg,#b6e7ff0d,transparent 36%,#07182709);
+  color: #c2f1fa;
+}
+.atlas-mode, .atlas-north { position: absolute; top: 26px; font: 600 10px var(--ui-sans); letter-spacing: .17em; text-shadow: 0 1px 4px #021425; }
+.atlas-mode { left: 28px; display: flex; align-items: center; gap: 9px; }
+.atlas-mode::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #8ffde6; box-shadow: 0 0 8px #84ffe7; }
+.view-political .atlas-mode::after { content: 'ARVAIN   /   NATIONS'; }
+.view-terrain .atlas-mode::after { content: 'KUNASAI   /   REGIONS'; }
+.deep-atlas .atlas-mode::after { content: 'KUNASAI   /   LOCAL'; }
+.atlas-north { right: 27px; display: grid; justify-items: center; gap: 3px; }
+.map .atlas-controls {
+  position: absolute; z-index: 5; display: flex; align-items: center; color: #d8f7fb;
+  left: calc(var(--glass-l) + 23px); top: calc(var(--glass-t) + var(--glass-h) - 65px);
+  border: 1px solid #78d3e39c; border-radius: 5px; background: #042136ed;
+  box-shadow: 0 3px 14px #02131e66, inset 0 0 12px #518bc524;
+}
+.map .atlas-controls button { position: static; min-width: 40px; min-height: 40px; padding: 0 8px; background: none; color: inherit;
+  font: 500 20px var(--ui-sans); border: 0; box-shadow: none; border-radius: 3px; cursor: pointer; }
+.map .atlas-controls .atlas-scale { min-width: 100px; border-right: 1px solid #67b5ca66; font: 600 13px var(--ui-sans); letter-spacing: .02em; }
+.atlas-readout { font: 550 12px var(--ui-sans); min-width: 32px; text-align: center; font-variant-numeric: tabular-nums; }
+.map .atlas-controls .atlas-mail { display: grid; place-items: center; border-left: 1px solid #67b5ca66; color: #a5faec; }
+.map .atlas-controls .atlas-mail[aria-pressed=false] { color: #8296a3; }
+.map .atlas-controls button:disabled { opacity: .43; cursor: default; }
+.map .atlas-controls button:enabled:is(:hover,:focus-visible) { background: #165773; color: white; box-shadow: inset 0 -2px #86ffe6; }
+.map .map-toasts[hidden] { display: none; }
+@media (max-width: 750px) {
+  .atlas-mode, .atlas-north { display: none; }
+  .map .atlas-controls { left: calc(var(--glass-l) + var(--glass-w) / 2); transform: translateX(-50%); top: calc(var(--glass-t) + var(--glass-h) - 53px); }
+  .map .atlas-controls .atlas-scale { min-width: 87px; font-size: 12px; }
+  .map .map-svg .label-country { letter-spacing: .035em; }
+}

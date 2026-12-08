@@ -1,6 +1,14 @@
 # Project Magnanimous map review
 
-Status: art and frontier proposal for review only. No game map or production code was changed in this branch. `arvane-terrain-frontier-v2.png` is the latest near-final terrain candidate. `arvane-frontier-overlay-review.jpg` and `frontier-proposal.geojson` are approximate traces from the author's markup, not approved borders.
+## Playable review · 7 December 2026
+
+The original handoff ended at `e929252`. Its three commits supplied art, rough paths and feedback. The playable version now uses the v2 painting on both scales. Open a new game and use the envelope to clear the glass. Select Kunasai to reveal its five regions, then use + for local settlement detail. Drag to pan and select Arvain to return. The envelope restores the meeting pieces and letters.
+
+[Arvain](atlas-continent.jpg) · [Kunasai](atlas-regions.jpg) · [Local detail](atlas-local.jpg) · [Phone](atlas-phone.jpg)
+
+The coastline follows the painting down to the canal. Shared routes in `tools/map-geometry.mjs` close the hand-drawn gaps and generate the same outlines for drawing and selection. Run `npm run map` to rebuild from `reference/arvain-coast.json` and the inland routes. The original GeoJSON remains a sketch.
+
+Three choices are open for author review. Vassel touches Cabral on the west, the central river divides Mognagna and Tapira, and the northern frontier closes across the neck below Veldmoor. The capital sits at the junction of Ibicuí, Mognagna and Tapira. The map keeps its existing independent capital ID.
 
 ## Author feedback captured
 
@@ -18,7 +26,7 @@ Status: art and frontier proposal for review only. No game map or production cod
 
 Mondrath northwest; Veldmoor at the northern tip; Tarev northeast; Kunasai central; Vassel west; Orvane east; Cabral southwest; Arenza southeast; Selvara farther south/east; Torreval in the southern funnel.
 
-## Open map questions visible in the sketch
+## Questions in the original sketch
 
 - The red west/southwest route appears to add a Vassel–Cabral border absent from the current map data.
 - The black marks do not clearly show a Mognagna–Tapira divider, if those remain separate internal regions.
@@ -28,7 +36,6 @@ Mondrath northwest; Veldmoor at the northern tip; Tarev northeast; Kunasai centr
 ## Files
 
 - `arvane-terrain-frontier-v2.png`: latest clean map art: narrow west-shifted frontier mountains, integrated rivers, open plains, Mognagna sertão, and sea-to-rainforest desert strip.
-- `arvane-frontier-overlay-review.png`: same terrain with traced red international and black Kunasai internal routes and country labels.
 - `frontier-proposal.geojson`: approximate traced paths in the game's map viewBox coordinates.
 - `arvane-terrain-frontier-v1.jpg`, `arvane-terrain-for-border-markup.jpg`, `arvane-blue-candidate-v5.jpg`, and `arvane-blue-candidate-v4.jpg`: earlier terrain drafts, compressed for convenient review.
 - `kunasai-detail-small-cities.jpg`: regional detail art with smaller integrated settlements.

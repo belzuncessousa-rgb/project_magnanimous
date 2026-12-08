@@ -1747,3 +1747,9 @@ Integrated visual-ui-qa into art/playthrough on d5a8978. The old monolithic CSS 
 - All 87 records in content/characters.json now have at least one portrait. Run npx vite-node tools/audit-portraits.ts for staging, speaker and discovery coverage. Twelve seated requests still use the standing pose. Unregistered dialogue roles are a separate list.
 - Windows playthrough launches from Jogar Magnanimous.cmd. The build is local at 127.0.0.1 port 4267. Use the same browser and origin to continue. Run npm run build after changing the source.
 - Full suite during integration passed 1,672 with ten skipped. After completing the wardrobe, 18 focused checks and four Chrome flows passed. Production smoke reached the inauguration on 320×568 and 1440×900. The existing Vite bundle size warning remains.
+
+## 2026-12-07 · ChatGPT · G-16 and the digital map
+
+The author's map-review branch ended at e929252. I used the supplied v2 painting and redrew the shared frontiers for a playable review. Screenshots and the three frontier interpretations are in `art-review/maps/MAP-REVIEW.md`. G-16 adds six noninteractive towns, with extra detail at local zoom. The envelope toggles correspondence and meeting pieces together.
+
+I also changed Claude-owned files in `src/ui`, `src/styles`, `tools`, `tests` and `e2e` to integrate the painting, align selection with the new survey and verify the controls. No scene or save IDs changed. Regenerate with `npm run map`. The production build, art check, 1,672 existing tests, three additional survey tests and four browser checks passed. Ten existing tests were skipped.
