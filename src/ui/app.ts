@@ -21,7 +21,6 @@ import { tokenFor } from './tokens';
 import { VNView } from './vn';
 import { sound } from './audio';
 import { laraAppearance } from './lara-appearance';
-import { laraPortraitStems } from './lara-catalog';
 import { resolveDialogueStage } from './dialogue-stage';
 
 export class App {
@@ -180,13 +179,18 @@ export class App {
       saveSettings(this.settings);
       this.newGame();
     } }, 'Begin presidency');
-    const body = h('div', { class: 'president-setup' },
-      editor,
+    const paper = h('div', { class: 'setup-paper' },
+      h('div', { class: 'setup-letterhead' },
+        h('img', { src: 'identity/kunasai-arms.svg', alt: '' }),
+        h('div', { class: 'setup-republic' }, 'Republic of Kunasai'),
+        h('h2', {}, 'President Lara Vento')),
+      editor.querySelector<HTMLElement>('.look-controls')!,
       h('p', { class: 'setup-hint' }, 'You can change your portrait later in the menu.'),
       savedDate ? h('p', { class: 'setup-replace' }, `Beginning a new term will replace your save from ${savedDate}.`) : null,
       h('div', { class: 'setup-actions' },
         h('button', { class: 'btn', onclick: () => dialog.querySelector<HTMLButtonElement>('.x')?.click() }, 'Back'),
         start));
+    const body = h('div', { class: 'president-setup' }, editor, paper);
     const dialog = this.modal('President Lara Vento', body, () => { title.inert = false; });
     title.inert = true;
   }
@@ -394,7 +398,11 @@ export class App {
     return {
       edition,
       social: g.fullTerm ? socialIssues(g.state) : undefined,
-      people,
+      people: people.map(person => {
+        const profile = this.content.world.actors.find(actor => actor.id === person.id);
+        const party = person.party && g.state.actors[person.party];
+        return { ...person, age: profile?.age, hometown: profile?.hometown, partyName: party ? party.name : undefined };
+      }),
       readItems: g.state.readTabletItems,
       onReadItems: ids => {
         g.state.readTabletItems = [...new Set([...(g.state.readTabletItems ?? []), ...ids])];
@@ -405,7 +413,7 @@ export class App {
         .sort((a, b) => g.state.shownPopups.indexOf(b.id) - g.state.shownPopups.indexOf(a.id))
         .map((popup) => ({ popup, read: g.isRead(popup.id) })),
       initialPage,
-      portraitStems: (person) => (person.id === 'lara' ? laraPortraitStems(this.settings.laraLook) : undefined),
+      laraLook: this.settings.laraLook,
       footer,
       closeLabel,
       onAppChange: (_app, screen, page) => {

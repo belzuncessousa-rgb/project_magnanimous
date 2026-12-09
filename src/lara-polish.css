@@ -10,14 +10,14 @@
   margin: 0;
   border: 1px solid #725a36;
   border-radius: 3px;
-  background: radial-gradient(ellipse at 52% 27%, #537766, #173f35 66%, #102c25);
+  background: radial-gradient(ellipse at 48% 31%, #dfd0b7, #9c8870 68%, #65513e);
   box-shadow: inset 0 0 0 4px #b99a6070, 0 6px 14px #392b2426;
 }
 
-.look-portrait img {
+.look-portrait :is(img, canvas) {
   object-fit: contain;
   object-position: center bottom;
-  padding: 6px 6px 0;
+  display: block; width: 100%; height: 100%;
 }
 
 .look-controls { gap: 10px; }
@@ -80,37 +80,63 @@
   }
 }
 
-/* The portrait folio replaces the title card until the player begins or goes back. */
 .title-screen[inert] .title-card { visibility: hidden; }
-.modal.menu-folio .modal-card.paper:has(.president-setup) {
-  max-height: 94dvh;
-  overflow-y: auto;
+.modal.menu-folio:has(.president-setup) {
+  background: radial-gradient(ellipse, #170e0750, #0e0804cb), url('/backgrounds/president-office.webp') center / cover;
+}
+.modal.menu-folio .modal-card.paper:has(.look) {
+  background: url('/documents/paper-texture.webp') center / cover;
   transform: none;
+  max-height: 96dvh;
+  overflow: auto;
 }
-.president-setup .look { padding-top: 0; }
-.setup-hint, .setup-replace {
-  font-size: .9rem;
-  line-height: 1.35;
-  margin: 1rem 0 0;
-  text-align: center;
-  color: #4e594d;
+.modal.menu-folio .modal-card.paper:has(.president-setup) {
+  width: min(960px, 96vw);
+  padding: 0;
+  background: url('/documents/desk-case-open.webp') center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 20px #1008039c);
 }
+.modal.menu-folio .modal-card:has(.president-setup)::before,
+.modal.menu-folio .modal-card:has(.president-setup) .modal-head h2 { display: none; }
+.modal.menu-folio .modal-card:has(.president-setup) .modal-head {
+  position: absolute; top: 6%; right: 5%; border: none; z-index: 2; padding: 0;
+}
+.president-setup { display: grid; grid-template-columns: 1fr 1fr; padding: 4.6% 4.8%; }
+.president-setup .look { display: grid; grid-template-columns: 1fr; padding: 0 7% 0 0; place-items: center; }
+.president-setup .look-portrait {
+  width: 87%; border: 8px solid #eadcbb; outline: 1px solid #b1985e;
+  box-shadow: 2px 5px 14px #100903bd; transform: rotate(-1.3deg);
+}
+.setup-paper {
+  margin-left: 6%; padding: 6% 7%;
+  background: url('/documents/paper-texture.webp') center / cover;
+  outline: 1px solid #886b3780; outline-offset: -10px;
+  box-shadow: 1px 2px #d1be96, 2px 4px #ad936a, 2px 5px 12px #130a05a8;
+}
+.setup-letterhead { text-align: center; color: #422f1f; border-bottom: 3px double #94744391; padding-bottom: 9px; margin-bottom: 12px; }
+.setup-letterhead img { width: 78px; height: 68px; object-fit: contain; }
+.setup-republic, .look-label { font: 600 10px/1.4 var(--ui-sans); text-transform: uppercase; letter-spacing: .17em; color: #745232; }
+.setup-letterhead h2 { font: 600 clamp(20px, 2.3vw, 28px)/1.2 'Source Serif 4', Georgia, serif; margin: 4px 0 0; }
+.setup-paper .look-controls { gap: 7px; }
+.setup-paper .look-row { padding-bottom: 1px; }
+.setup-paper .look-value { color: #352316; }
+.setup-hint, .setup-replace { font-size: .87rem; line-height: 1.3; margin: 12px 0 0; text-align: center; color: #584635; }
 .setup-replace { color: #773c23; font-weight: 600; margin-top: .4rem; }
-.setup-actions {
-  display: flex;
-  gap: .8rem;
-  margin-top: 1rem;
-  border-top: 1px solid #b99a6080;
-  padding-top: 1rem;
-}
-.setup-actions .btn { min-height: 44px; }
-.setup-actions .begin-term { flex: 1; }
-@media (max-width: 480px) {
-  .president-setup .look { gap: .45rem; }
-  .president-setup .look-portrait { width: min(175px, 46vw, 24dvh); }
-  .president-setup .look-controls { gap: 4px; }
-  .president-setup .look-row { padding-bottom: 0; }
-  .setup-hint, .setup-replace { font-size: .8rem; margin-top: .5rem; }
-  .setup-actions { margin-top: .65rem; padding-top: .65rem; gap: .5rem; }
-  .setup-actions .btn { padding-inline: .6rem; }
+.setup-actions { display: flex; gap: .6rem; margin-top: 14px; }
+.setup-actions .btn { min-height: 44px; padding-inline: .7rem; }
+.setup-actions .begin-term { flex: 1; background: #492819; color: #fff1cc; border: 1px solid #937143; box-shadow: inset 0 0 0 3px #492819, inset 0 0 0 4px #ad8b57; }
+@media(max-width: 740px) {
+  .modal.menu-folio .modal-card.paper:has(.president-setup) { width: min(430px, 97vw); background-size: 200% 100%; background-position: right; }
+  .president-setup { display: block; padding: 6%; position: relative; }
+  .president-setup .look { position: absolute; left: 10%; top: 6%; width: 33%; padding: 0; }
+  .president-setup .look-portrait { width: min(100%, 16dvh); border-width: 4px; }
+  .setup-paper { margin: 0; padding: 5%; }
+  .setup-letterhead { display: grid; justify-items: center; align-content: center; padding-left: 43%; min-height: min(41vw, 21dvh); }
+  .setup-letterhead img { width: 50px; height: 42px; }
+  .setup-republic { font-size: 8px; }
+  .setup-letterhead h2 { font-size: 18px; }
+  .setup-paper .look-controls { gap: 3px; }
+  .setup-actions, .setup-hint { margin-top: 8px; }
+  .setup-actions .btn { padding-inline: 8px; }
 }

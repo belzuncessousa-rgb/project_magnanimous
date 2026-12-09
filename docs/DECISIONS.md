@@ -284,4 +284,7 @@ Keep handles, captions and replies in English. Nara Luzia is the sole recruitabl
 - Remove cultural power as a game mechanic. Foreign correspondence identifies its sender's office and country.
 - One exclamation mark at each location opens its list of messages. Meetings keep their own pieces. Keep the zoom buttons and show map messages throughout map play.
 - The tablet uses app tiles. Badges count unread items and clear when the player reads them.
+- Use the face from Renata Salgado's original standing Codex portrait in every pose. Frame her directory portrait like the rest of the cast.
+- Codex entries give age, hometown and party affiliation where applicable. The atlas can reveal smaller towns at closer scales, with roughly thirty named cities at most.
+- Triple the previous maximum map magnification and preserve the principal cities at existing scales.
 - In conversations, give Lara ordinary ways to participate before consequential choices. Ministers should have reasons a player can sympathise with or question. Let the player meet the press and hear the question before selecting a public statement. Use Amanda, the Blue Room, the address and the debt conversation as writing benchmarks. Remove the order to Alexander from the debt scene. Its possible future placement is undecided.

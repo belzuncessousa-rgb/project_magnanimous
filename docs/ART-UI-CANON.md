@@ -118,3 +118,7 @@ The author approved the revised blue strategic map's river treatment: preserve t
 ## Social timeline · 8 December 2026
 
 Keep the tablet’s dark green, single-column feed. Personal accounts use circular painted portraits for every speaker, including replies, readable handles and short Inter captions. A slim vertical line connects a reply to its parent. Occasional wide, rounded pictures of familiar places and personal snapshots sit under the caption. Only a publication post links to an article.
+
+## Renata Salgado · 9 December 2026
+
+Renata's new Codex portrait depicts her Japanese ancestry. Use the same face in seated scenes, including the silver-streaked bob, gold earrings, ivory blouse and navy jacket.

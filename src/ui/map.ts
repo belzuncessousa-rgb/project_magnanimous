@@ -27,7 +27,7 @@ export interface Geometry {
   canal: Pt[];
   kunasai: Pt[];
   borders?: BorderLine[];
-  points: Record<string, { name: string; at: Pt; region?: string | null; kind?: string }>;
+  points: Record<string, { name: string; at: Pt; region?: string | null; kind?: string; minZoom?: number }>;
 }
 
 /** Countries that are not drawn on the map get an edge chip (DECISIONS: Federation south, Zharan east). */
@@ -45,6 +45,7 @@ const SEA_TILE = { w: 769, h: 769 } as const;
 // Deep blue v2 water, continuous beyond the digitised shoreline.
 const SEA_MATCH = '0.50 0 0 0 0  0 0.53 0 0 0.015  0 0 0.80 0 0.046  0 0 0 1 0';
 const MIN_ZOOM = 1;
+const MAX_ZOOM = 12;
 
 export interface MarkerSpec {
   id: string;
@@ -364,6 +365,12 @@ export class MapView {
     labels.append(s('text', { class: 'label label-national', x: 329, y: 710 }, 'KUNASAI'));
     labels.append(s('text', { class: 'label label-canal', x: 259, y: 1183 }, 'CONTINENTAL CANAL'));
     for (const [id, p] of Object.entries(this.geo.points)) {
+      if (p.minZoom) {
+        labels.append(s('g', { class: 'local-town', 'data-min-zoom': p.minZoom, transform: `translate(${p.at[0]} ${p.at[1]})` },
+          s('circle', { r: 1.25, fill: '#f0dfb0', stroke: '#283b32', 'stroke-width': .5 }),
+          s('text', { class: 'label label-local-town', y: -2.4 }, p.name)));
+        continue;
+      }
       if (p.kind === 'capital' || p.kind === 'city' || id === 'vila-tamarin') towns.append(settlement(id, p.at));
       if (id === 'capital') {
         labels.append(
@@ -688,7 +695,7 @@ export class MapView {
 
   private applyViewBox() {
     const b = this.base;
-    this.vb.w = Math.min(b.w / MIN_ZOOM, Math.max(b.w / 4, this.vb.w));
+    this.vb.w = Math.min(b.w / MIN_ZOOM, Math.max(b.w / MAX_ZOOM, this.vb.w));
     this.vb.h = (this.vb.w * b.h) / b.w;
     if (this.vb.w > b.w) {
       this.vb.x = b.x + (b.w - this.vb.w) / 2;
@@ -709,6 +716,10 @@ export class MapView {
     const zoom = b.w / this.vb.w;
     this.el.style.setProperty('--zoom', String(zoom));
     this.el.classList.toggle('deep-atlas', zoom >= 2.25);
+    this.el.classList.toggle('local-atlas', zoom >= 5);
+    for (const town of this.svg.querySelectorAll<SVGGElement>('.local-town')) {
+      town.style.display = zoom >= Number(town.dataset.minZoom) ? '' : 'none';
+    }
     this.el.style.setProperty('--map-unit', String(1 / (this.screenScale() || 1)));
     const nextScale: MapScale = zoom >= KUNASAI_ZOOM - 1e-8 ? 'kunasai' : 'continent';
     const nextView = nextScale === 'kunasai' ? 'terrain' : 'political';
@@ -732,7 +743,7 @@ export class MapView {
     }
     this.placePieces();
     this.zoomOut.disabled = zoom <= 1.001;
-    this.zoomIn.disabled = zoom >= 3.999;
+    this.zoomIn.disabled = zoom >= MAX_ZOOM - 0.001;
     this.svg.setAttribute('aria-label', this.view === 'political' ? 'Continental map of Arvane' : 'Kunasai regional map');
     if (nextScale !== this.scale) {
       this.scale = nextScale;
@@ -745,7 +756,7 @@ export class MapView {
   zoomBy(f: number, clientX?: number, clientY?: number) {
     const r = this.svg.getBoundingClientRect();
     const [cx, cy] = this.toSvg(clientX ?? r.left + r.width / 2, clientY ?? r.top + r.height / 2);
-    const nw = Math.min(this.base.w / MIN_ZOOM, Math.max(this.base.w / 4, this.vb.w / f));
+    const nw = Math.min(this.base.w / MIN_ZOOM, Math.max(this.base.w / MAX_ZOOM, this.vb.w / f));
     const k = nw / this.vb.w;
     this.vb = { x: cx - (cx - this.vb.x) * k, y: cy - (cy - this.vb.y) * k, w: nw, h: this.vb.h * k };
     this.applyViewBox();

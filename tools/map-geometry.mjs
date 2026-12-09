@@ -133,6 +133,22 @@ const places = {
  strait:['Mondrath Strait',null,103,295,'sea'],
 };
 export const POINTS=Object.fromEntries(Object.entries(places).map(([id,[name,region,x,y,kind]])=>[id,{name,region,at:world([x,y]),kind}]));
+// Local survey towns come into view beyond the original regional scale.
+const localTowns = [
+ ['pedra-clara','Pedra Clara','tekoku',265,207,5],
+ ['santa-bruma','Santa Bruma','tekoku',294,220,8],
+ ['ponte-de-cedro','Ponte de Cedro','ibicui',275,253,5],
+ ['cais-do-junco','Cais do Junco','ibicui',217,264,8],
+ ['passo-do-cobre','Passo do Cobre','tapira',284,343,5],
+ ['alto-do-sino','Alto do Sino','tapira',302,389,8],
+ ['tres-bicas','Três Bicas','mognagna',190,353,5],
+ ['serra-do-linho','Serra do Linho','mognagna',197,390,8],
+ ['barra-do-murici','Barra do Murici','ibira',214,448,5],
+ ['lagoa-das-garcas','Lagoa das Garças','ibira',265,460,8],
+];
+for (const [id,name,region,x,y,minZoom] of localTowns) {
+ POINTS[id] = {name,region,at:world([x,y]),kind:'city',minZoom};
+}
 const regions=REGIONS;
 const mainland = ringPoints('ABDEFGHIJKLM');
 const kunasai = ringPoints('IJKNLMOYPZQRSTUV');

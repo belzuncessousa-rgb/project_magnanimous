@@ -1790,6 +1790,10 @@ Updated the UI-owned map and correspondence browser test. Message pins now follo
 
 Updated the UI-owned atlas and tablet, the country data loader, trade simulation and related story conditions. Each place opens one text list of notices. Country and state sheets use stationery. News and Social remember which published pages the player has opened. Reports retain their per-document read state. The international sheet uses authored GDP. The regional radio exchange now follows the Culture and Festivals Fund decision.
 
+### ChatGPT · 9 December 2026 · Cast directory and local atlas
+
+Replaced both Salgado portrait masters and their WebP derivatives. Authored ages at inauguration and hometowns for the cast. Updated the UI-owned Codex, content loader, map, survey generator and browser test. Read biography fields from installed content so earlier saves receive the new profiles. The local atlas reveals five towns at 5× and five at 8× and reaches 12×. Checked the regional boundaries and the browser controls on desktop and phone.
+
 ### ChatGPT · 9 December 2026 · First-term dialogue review
 
 Reviewed the 238 playable scene files and revised 67. The three principal rewrites are Sugar Bay General, The Envelope and The Jaguars. Removed the order to Fontes from The Debt. Updated the two working manuscripts and the engineering-owned frozen choice labels for the changed menus. The [editorial index](../story/rewrite/PLAYABLE-SCENE-REVIEW.md) records a reading for each scene.
