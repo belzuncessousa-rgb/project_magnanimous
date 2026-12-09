@@ -1,3 +1,5 @@
+import atlas from '../public/map/regions.json' with { type: 'json' };
+import messages from '../content/readables.json' with { type: 'json' };
 import { expect, test } from '@playwright/test';
 
 test('letters stay anchored through zoom and reading a neighbour', async ({ page }, info) => {
@@ -8,16 +10,27 @@ test('letters stay anchored through zoom and reading a neighbour', async ({ page
   const pins = page.locator('.map-toast');
   await expect(pins.first()).toBeVisible();
   await page.waitForTimeout(750);
-  const positions = () => pins.evaluateAll(els => {
+  const locations = Object.fromEntries([
+    ...Object.entries(atlas.points).map(([id, point]) => [id, point.at]),
+    ...atlas.regions.map(region => [region.id, region.center]),
+  ]);
+  const anchors = Object.fromEntries(messages.map(m => [m.id, locations[m.location]]));
+  const positions = () => pins.evaluateAll((els, anchors) => {
     const svg = document.querySelector<SVGSVGElement>('.map-svg')!;
-    const inv = svg.getScreenCTM()!.inverse();
+    const host = svg.parentElement!.getBoundingClientRect();
     return Object.fromEntries(els.map(el => {
       const p = el as HTMLElement;
-      const pt = new DOMPoint(parseFloat(p.style.left) + p.offsetWidth / 2, parseFloat(p.style.top) + p.offsetHeight / 2).matrixTransform(inv);
-      return [p.dataset.id!, [pt.x, pt.y]];
+      const id = p.dataset.id!;
+      const [x, y] = anchors[id.replace(/^\d+:/, '')];
+      const anchor = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()!);
+      return [id, [host.left + parseFloat(p.style.left) + p.offsetWidth / 2 - anchor.x,
+        host.top + parseFloat(p.style.top) - anchor.y]];
     }));
-  });
+  }, anchors);
   const start = await positions();
+  for (const offset of Object.values(start)) expect(offset[1]).toBeCloseTo(4, 1);
+  const veldra = Object.entries(start).find(([id]) => id.endsWith(':n1-belzens'))!;
+  expect(veldra[1][0]).toBeCloseTo(0, 1);
   const stable = async () => {
     const current = await positions();
     for (const id of Object.keys(current)) {

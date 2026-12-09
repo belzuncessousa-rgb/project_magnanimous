@@ -1781,3 +1781,7 @@ Added nine painted resident portraits and eighteen illustrated snapshots in publ
 Reviewed and edited all 238 files in content/scenes against the three calibration samples, the courtyard guidance and the editorial review. Check Counting Votes, First Night, the ministry calls, the constitutional debate and the election conversations. The pass keeps existing choice paths and state effects. Individual reading times still need a player session.
 
 New game opens the existing portrait catalogue before creating a save. Continue bypasses it. Back and Escape discard the draft. Changed Claude-owned app, portrait styles, route and browser tests, snapshot and walk tools. The test harness now records full dialogue lines so longer replies can be checked. All 20 desktop and phone browser checks passed.
+
+### ChatGPT · 9 December 2026 · Playthrough map messages
+
+Updated the UI-owned map and correspondence browser test. Message pins now follow their authored atlas coordinates. Reading a neighbour preserves each remaining message's slot. Verified on desktop and phone.

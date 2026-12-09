@@ -1,7 +1,7 @@
 // Rest-state map: data-aligned atlas layers, hotspots, labels, markers and pan/zoom.
 import { settlement } from './settlements';
 import { clear, h, s } from './dom';
-import { fanOut, stackPins, type Rect } from './layout';
+import { fanOut, type Rect } from './layout';
 
 export type Pt = [number, number];
 
@@ -119,8 +119,8 @@ export class MapView {
     onclick: () => this.setView(this.view === 'political' ? 'terrain' : 'political') });
   private dismissed = new Set<string>();
   private toastEls = new Map<string, HTMLElement>();
-  /** Pin centres in atlas coordinates, independent of the current camera. */
-  private pinCentres = new Map<string, Pt>();
+  /** Slots belong to individual messages sharing one atlas coordinate. */
+  private pinSlots = new Map<string, number>();
   private markerKey = '';
   private dragged = false;
   private targeting: Set<string> | null = null;
@@ -181,7 +181,7 @@ export class MapView {
         this.declutterLabels();
         notes.setAttribute('aria-pressed', String(!this.toastLayer.hidden));
         notes.title = this.toastLayer.hidden ? 'Show map messages and meetings' : 'Hide map messages and meetings';
-        if (!this.toastLayer.hidden) this.solveToasts();
+        if (!this.toastLayer.hidden) this.placeToasts();
         this.hideTip();
       } }, s('svg', { viewBox: '0 0 24 24', width: 19, height: 19, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'aria-hidden': 'true' },
         s('rect', { x: 2, y: 5, width: 20, height: 14, rx: 2 }), s('path', { d: 'M3 6l9 7 9-7' })));
@@ -263,8 +263,6 @@ export class MapView {
       h: this.base.h / oldZoom,
     };
     this.applyViewBox();
-    this.pinCentres.clear();
-    this.solveToasts();
   }
 
   private build() {
@@ -548,9 +546,15 @@ export class MapView {
   private renderToasts() {
     const ids = new Set(this.toasts.map((t) => t.id));
     for (const [id, el] of this.toastEls) {
-      if (!ids.has(id)) { el.remove(); this.toastEls.delete(id); this.pinCentres.delete(id); }
+      if (!ids.has(id)) { el.remove(); this.toastEls.delete(id); this.pinSlots.delete(id); }
     }
-    let added = false;
+    const occupied = new Map<string, Set<number>>();
+    for (const t of this.toasts) {
+      const key = t.at.join(',');
+      if (!occupied.has(key)) occupied.set(key, new Set());
+      const slot = this.pinSlots.get(t.id);
+      if (slot !== undefined) occupied.get(key)!.add(slot);
+    }
     // many items at once: icon-only pins, titles on hover (the agenda lists them too)
     this.toastLayer.classList.toggle('compact', this.toasts.length > 6);
     for (const t of this.toasts) {
@@ -571,64 +575,31 @@ export class MapView {
       });
       this.toastEls.set(t.id, el);
       this.toastLayer.append(el);
-      added = true;
+      const slots = occupied.get(t.at.join(','))!;
+      let slot = 0;
+      while (slots.has(slot)) slot++;
+      this.pinSlots.set(t.id, slot);
+      slots.add(slot);
     }
-    if (added) {
-      this.declutterLabels();
-      this.solveToasts();
-    } else if (this.pinCentres.size < this.toastEls.size) this.solveToasts();
-    else this.placeToasts();
+    this.placeToasts();
   }
 
   private placeToasts() {
     const glass = this.glassRect();
     for (const t of this.toasts) {
       const el = this.toastEls.get(t.id);
-      const centre = this.pinCentres.get(t.id);
-      if (!el || !centre) continue;
-      const c = this.toScreen(centre);
+      const slot = this.pinSlots.get(t.id);
+      if (!el || slot === undefined) continue;
+      const c = this.toScreen(t.at);
       const w = el.offsetWidth, h = el.offsetHeight;
-      const x = c.x - w / 2, y = c.y - h / 2;
+      // Keep the first message directly under its place. Siblings alternate sides.
+      const column = Math.ceil(slot / 2) * (slot % 2 ? 1 : -1);
+      const x = c.x - w / 2 + column * (w + 2), y = c.y + 4;
       el.style.left = x + 'px';
       el.style.top = y + 'px';
       const out = glass && (x < glass.x || y < glass.y || x + w > glass.x + glass.w || y + h > glass.y + glass.h);
       el.style.visibility = out ? 'hidden' : '';
     }
-  }
-
-  /** Solve new arrivals at the widest zoom so zooming out cannot collapse a cluster.
-   * Panning and zooming only project those same points, just like map locations. */
-  private solveToasts() {
-    const glass = this.glassRect();
-    if (!glass || !this.toastEls.size || this.toastLayer.hidden) return;
-    const scale = this.screenScale() * this.vb.w / this.base.w;
-    const ox = glass.x + glass.w / 2 - (this.base.x + this.base.w / 2) * scale;
-    const oy = glass.y + glass.h / 2 - (this.base.y + this.base.h / 2) * scale;
-    const project = ([x, y]: Pt): Pt => [ox + x * scale, oy + y * scale];
-    const host = this.el.getBoundingClientRect();
-    const obstacles = [...this.pieceRects(), ...this.labelRects()].map(({ x, y, w, h }) => {
-      const [cx, cy] = project(this.toSvg(host.left + x + w / 2, host.top + y + h / 2));
-      return { x: cx - w / 2, y: cy - h / 2, w, h };
-    });
-    const control = this.scaleButton.parentElement!.getBoundingClientRect();
-    obstacles.push({ x: control.left - host.left, y: control.top - host.top, w: control.width, h: control.height });
-    const pending = [];
-    for (const t of this.toasts) {
-      const el = this.toastEls.get(t.id)!;
-      const w = el.offsetWidth, h = el.offsetHeight;
-      if (!w || !h) continue;
-      const fixed = this.pinCentres.get(t.id);
-      if (fixed) {
-        const [cx, cy] = project(fixed);
-        obstacles.push({ x: cx - w / 2, y: cy - h / 2, w, h });
-      } else pending.push({ id: t.id, at: project(t.at), w, h });
-    }
-    const positions = stackPins(pending, obstacles, 3, glass);
-    pending.forEach(({ id, w, h }, i) => {
-      const [x, y] = positions[i]!;
-      this.pinCentres.set(id, [(x + w / 2 - ox) / scale, (y + h / 2 - oy) / scale]);
-    });
-    this.placeToasts();
   }
 
   /**
@@ -669,20 +640,6 @@ export class MapView {
       if (!best) { placed.push(box); continue; }
       t.setAttribute('transform', `translate(${best[0] * unitsPerPx},${best[1] * unitsPerPx})`);
     }
-  }
-
-  /** Screen rectangles (relative to the map element) of every map label currently drawn, so pins keep clear of them. */
-  private labelRects(): Rect[] {
-    const host = this.el.getBoundingClientRect();
-    const rects: Rect[] = [];
-    for (const t of this.svg.querySelectorAll<SVGTextElement>('text')) {
-      const r = t.getBoundingClientRect();
-      if (r.width < 1 || r.height < 1) continue;
-      const cs = getComputedStyle(t);
-      if (cs.visibility === 'hidden' || Number(cs.opacity) < 0.15) continue;
-      rects.push({ x: r.left - host.left - 2, y: r.top - host.top - 1, w: r.width + 4, h: r.height + 2 });
-    }
-    return rects;
   }
 
   /** The visible glass display (relative to the map element); pins stay inside it. */

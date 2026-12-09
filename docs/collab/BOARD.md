@@ -107,3 +107,5 @@ section. Move finished tasks to **Done** with the commit hash.
 | C-02 | claude | `src/styles.css` → `src/styles/*.css` (21 files in cascade order + README). Removed 624 overridden declarations and 107 rules for elements the UI never creates; CSS 94 → 72 KB; pixel-identical on 48 captured screens. Tools: `css-dedupe.mjs`, `css-unused.mjs`, `ui-snapshots.cjs`. | (see log) |
 | C-01 | claude | Map fitted exactly inside the painted desk glass (any aspect), whole glass filled with atlas sea, atlas edges feathered, Federation token moved into visible water. Screens: `docs/screenshots/collab/c01-after*.jpg`. | (see log) |
 | C-00 | claude | Collaboration setup: `AGENTS.md`, board, log, design index; stray root screenshots moved to `docs/screenshots/`. | (this commit) |
+
+- Playthrough map messages · chatgpt · done · Authored locations and stable neighbour positions verified on desktop and phone.
