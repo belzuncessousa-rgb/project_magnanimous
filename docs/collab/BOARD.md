@@ -42,6 +42,8 @@ section. Move finished tasks to **Done** with the commit hash.
 | G-15 | chatgpt | review | design, art | **Election-night presentation proposal.** Recommend the room television as a restrained, data-driven live returns broadcast; no ballot screen, floating dashboard, invented vote data, channel marks, or mechanics. | Proposal: `docs/design/G-15-election-night-presentation.md`; awaiting author approval and narrative-track confirmation that the Planalto study TV staging still applies. |
 
 
+| SOCIAL-PROFILES | chatgpt | doing | ui, ux | Open Social profiles and read published post history | Author request, 9 December |
+
 ## Done
 
 | G-16 | chatgpt | Six decorative settlement illustrations at regional and local scale. See art-review/maps for the playthrough captures. | 68ba271, 8014bb7 |
