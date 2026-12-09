@@ -1,9 +1,11 @@
 import { h } from './dom';
 import { labelOf, normalizeLaraLook, type LaraLook } from './lara';
-import { browseLaraLook, laraPortraitStems } from './lara-catalog';
+import { browseLaraLook } from './lara-catalog';
 import { loadPortrait } from './portraits';
 
-const selectors = [['outfit', 'Outfit'], ['hair', 'Hairstyle'], ['demeanor', 'Pose & expression']] as const;
+import { paintLara } from './lara-portrait';
+
+const selectors = [['outfit', 'Outfit'], ['hair', 'Hairstyle'], ['demeanor', 'Pose & expression'], ['accessory', 'Accessory']] as const;
 
 export function laraAppearance(initialLook: LaraLook, onChange: (look: LaraLook) => void): HTMLElement {
   let look = normalizeLaraLook(initialLook);
@@ -11,7 +13,7 @@ export function laraAppearance(initialLook: LaraLook, onChange: (look: LaraLook)
   const status = h('p', { class: 'look-note', role: 'status' });
   const note = h('p', { class: 'look-note', hidden: true });
   status.classList.add('look-announcement');
-  let pending: HTMLImageElement | undefined;
+  let pending: HTMLCanvasElement | undefined;
 
   const render = (announce = false) => {
     const labels = rows.map(({ field, value }) => {
@@ -20,21 +22,20 @@ export function laraAppearance(initialLook: LaraLook, onChange: (look: LaraLook)
       return label;
     });
     const description = labels.join(', ');
-    const img = h('img', { alt: `Lara Vento, ${description}` });
-    const stems = laraPortraitStems(look);
-    pending = img;
+    const canvas = h('canvas', { role: 'img', 'aria-label': 'Lara Vento, ' + description });
+    pending = canvas;
     note.hidden = true;
     if (announce) status.textContent = description;
-    loadPortrait(img, stems, (index) => {
-      if (pending !== img) return;
-      if (index > 0 && stems[0]?.startsWith('lara/combinations/')) {
-        console.info('[lara] Portrait unavailable:', stems[0]);
-        img.alt = 'Lara Vento, standard portrait';
-        note.textContent = 'Showing Lara’s standard portrait while this portrait is unavailable.';
-        note.hidden = false;
-        status.textContent = note.textContent;
-      }
+    paintLara(canvas, look).then(() => {
+      if (pending === canvas) frame.replaceChildren(canvas);
+    }).catch(() => {
+      if (pending !== canvas) return;
+      const img = h('img', { alt: 'Lara Vento, standard portrait' });
       frame.replaceChildren(img);
+      loadPortrait(img, ['lara-standing', 'lara-seated', 'lara']);
+      note.textContent = 'Custom portrait unavailable. Showing Lara’s standard portrait.';
+      note.hidden = false;
+      status.textContent = note.textContent;
     });
   };
 
