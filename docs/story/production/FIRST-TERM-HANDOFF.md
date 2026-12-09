@@ -1,5 +1,7 @@
 # Magnanimous first-term handoff
 
+Read the [mechanics for scene design](MECHANICS-FOR-SCENE-DESIGN.md) for the agreed rules governing new scenes and revisions.
+
 This checkpoint carries Lara Vento’s first term from inauguration through an election or an effective early ending and the eligible epilogues. Use the [eight-chapter rewrite calendar](REWRITE-CALENDAR.md), the [manuscript index](TERM-MANUSCRIPT.md), the [scene inventory](SCENE-INVENTORY.md), and the [state handoff](SCENE-STATE-HANDOFF.md). The earlier six-chapter calendar is a source index. The runtime uses `content/chapters.json`, the original opening scene directories, and `content/scenes/term`. Some conditional encounters use their own chapter, turn, and eligibility metadata.
 
 ## Design decisions from the discussion

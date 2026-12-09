@@ -1,5 +1,7 @@
 # Writing style guide (from the author's feedback — mandatory)
 
+Before designing a scene or route, read the [mechanics for scene design](production/MECHANICS-FOR-SCENE-DESIGN.md).
+
 The author read chapter 1 and gave this feedback. Every scene must follow it. When in doubt, re-read the
 author's own prose in `content/scenes/p1/p1-inauguration.md` (the Notion original in
 `docs/gdd/06-scenes/p1-opening-the-curtain/inauguration-address.md`) — but note the author ALSO found the

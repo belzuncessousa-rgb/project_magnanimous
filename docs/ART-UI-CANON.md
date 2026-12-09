@@ -126,3 +126,7 @@ Renata's new Codex portrait depicts her Japanese ancestry. Use the same face in 
 ## Scene reading and character presence (9 December 2026)
 
 Personal names in the scene transcript use muted emerald ink. Their hover or focus card contains the portrait, role and party affiliation when applicable. The Blue Room sets the desktop scale with two principal figures and eight small portraits alternating along the margins, starting on the right. Smaller groups occupy the middle positions. Compact screens use a scrollable portrait row above the transcript. A character without portrait art keeps a text speaker label.
+
+## Late cosmetic pass
+
+- Coffee mug reward. If Lara accepts coffee at every opportunity during a playthrough, award an achievement and unlock a coffee mug the player can choose to display on the presidential desk in later playthroughs. Design and implement this near the end of the cosmetic pass.
