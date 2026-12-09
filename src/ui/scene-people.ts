@@ -1,4 +1,6 @@
 import type { Actor, GameState } from '../core/types';
+import type { LaraLook } from './lara';
+import { paintLara } from './lara-portrait';
 import { h } from './dom';
 import { avatarPortraitStems, loadPortrait } from './portraits';
 
@@ -9,7 +11,7 @@ export class ScenePeople {
   private anchor?: HTMLElement;
   readonly card = h('aside', { class: 'vn-person-card', hidden: true, role: 'tooltip', id: 'vn-person-card' });
 
-  constructor(private state: () => GameState, private portraitStems?: (id: string) => string[] | undefined) {}
+  constructor(private state: () => GameState, private laraLook?: () => LaraLook) {}
 
   refresh() {
     this.close();
@@ -61,7 +63,11 @@ export class ScenePeople {
         const img = h('img', { alt: '' });
         const face = h('span', { class: 'vn-card-face' }, img);
         this.card.append(face);
-        loadPortrait(img, this.portraitStems?.(actor.id) ?? avatarPortraitStems(actor.portrait));
+        const stems = avatarPortraitStems(actor.portrait);
+        if (actor.id === 'lara' && this.laraLook) {
+          const canvas = h('canvas');
+          paintLara(canvas, this.laraLook()).then(() => img.replaceWith(canvas)).catch(() => loadPortrait(img, stems));
+        } else loadPortrait(img, stems);
       }
       const party = actor.party && (this.state().actors[actor.party]?.name ?? actor.party.toUpperCase());
       this.card.append(h('div', {}, h('strong', {}, actor.name), actor.role && h('div', {}, actor.role), party && h('small', {}, party)));

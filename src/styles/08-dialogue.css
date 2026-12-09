@@ -115,7 +115,7 @@
 .vn-person-name:hover, .vn-person-name:focus-visible { text-decoration: underline; text-underline-offset: .16em; }
 .vn-person-card { position: fixed; z-index: 20; display: flex; gap: .75rem; align-items: center; width: max-content; max-width: min(18rem, calc(100vw - 16px)); padding: .7rem .85rem; background: #f4efe3; color: #26382d; border: 1px solid #a9b4a4; border-radius: 5px; box-shadow: 0 4px 18px #173f3530; font: 400 .85rem/1.4 var(--ui-sans); pointer-events: none; }
 .vn-person-card strong { font-family: 'Source Serif 4', Georgia, serif; font-size: 1rem; }
-.vn-person-card img, .vn-cast-chip img { object-fit: cover; object-position: center top; border-radius: 50%; width: 100%; height: 100%; }
+.vn-person-card :is(img, canvas), .vn-cast-chip img { object-fit: cover; object-position: center top; border-radius: 50%; width: 100%; height: 100%; }
 .vn-card-face { overflow: hidden; border-radius: 50%; width: 3rem; height: 3rem; background: #dae1d1; flex: none; }
 .vn .portrait-frame[hidden], .vn-person-card[hidden], .vn-cast-chip[hidden] { display: none; }
 .vn-roster { position: absolute; inset: 0; pointer-events: none; }

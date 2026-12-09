@@ -9,6 +9,7 @@ import { dialoguePortraitPose, resolveDialogueStage, stagePortraitSources, type 
 import { avatarPortraitStems, loadPortrait } from './portraits';
 import { attachScrollBall } from './scroll-ball';
 import { SEATED_SCALE } from './portrait-scale';
+import type { LaraLook } from './lara';
 import { ScenePeople } from './scene-people';
 import { sound } from './audio';
 
@@ -17,7 +18,7 @@ export interface VNHooks {
   onUi?: (action: string, arg: string) => Promise<void>;
   /** tutorial highlights for the block on screen ([] clears) */
   onHighlight?: (ids: string[]) => void;
-  portraitStems?: (id: string) => string[] | undefined;
+  laraLook?: () => LaraLook;
   onSpeaker?: (id: string) => void;
   /** costs are hidden until the tutorial is done, then shown as a tooltip */
   showCosts?: () => boolean;
@@ -62,7 +63,7 @@ export class VNView {
     private opts: VNOptions,
     private hooks: VNHooks = {},
   ) {
-    this.people = new ScenePeople(this.state, this.hooks.portraitStems);
+    this.people = new ScenePeople(this.state, this.hooks.laraLook);
     this.titleEl = h('div', { class: 'vn-title' });
     this.log = h('div', { class: 'vn-log', 'aria-live': 'polite' });
     this.choices = h('div', { class: 'vn-choices' });
