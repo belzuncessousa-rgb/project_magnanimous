@@ -20,9 +20,13 @@ Fontes has put two letters side by side on your desk. One is from the schools th
 
 ⚙️ The possible rooms, in money (Claude, skeleton). Must convey before the player drafts that the Senate's answer is a range, not four fixed prizes: the amount follows how many benches vote yes (TUNING.budget.ceilingScale), from a cut of up to 8.0 a turn to at most 22.0 a turn more, against inherited totals of 23.0 a turn; and that the usual result of ordinary bargaining is about 7.0 to 13.0 more. Tone: Fontes, figures only, no advice.
 
-> **Alexander Fontes:** "The departments cost 23.0 a turn today."
+> **Alexander Fontes:** "Those teachers who are already in classrooms, those nurses already on the rota? Along with the other departments, they cost us 23.0 a turn."
+
+> **Lara Vento:** "So if the Senate votes for less, we could be writing back to a clinic about a morning it already opens."
 
 > **Alexander Fontes:** "The Senate can take as much as 8.0 a turn off that, or add as much as 22.0. It depends on how many benches vote with us."
+
+> **Lara Vento:** "And on a vote where everybody gets a little of what they want?"
 
 > **Alexander Fontes:** "When the parties reach their usual agreements, we come away with 7.0 to 13.0 a turn more than we started with."
 

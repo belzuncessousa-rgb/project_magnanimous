@@ -40,6 +40,8 @@ Marne unfolds the plan of the Atiaiaba laboratories. In the margin the rector ha
 
 > **Alexander Fontes:** "Let's start with what it would cost to run the hub ourselves. We pay the 50.0 now. Once the hub opens, the state company makes regular payments to the Treasury."
 
+> **Lara Vento:** "Does keeping the laboratories here mean Treasury has to pay for the entire hub?"
+
 > **Alexander Fontes:** "A partnership. We pay 30.0, a private operator pays the rest, and we share the receipts from the hub."
 
 > **Alexander Fontes:** "A concession requires no payment from Treasury. The operator pays us 4.5 at signature and keeps the receipts once the hub is operating. Over the rest of the term, I'd expect a state company to pay us more."

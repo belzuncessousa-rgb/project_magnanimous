@@ -27,7 +27,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 1. **"Staff the foreign shielding unit"** `[show if: !flag.initiative.foreign_shielding && !flag.mandate.foreign_shielding]` `[flag: mandate.foreign_shielding = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
    ↳ > **Darian Kesht:** "I'll put the assignment in the register and send the first written brief to your office."
 2. **"Staff the domestic monitoring unit"** `[show if: !flag.initiative.domestic_monitoring && !flag.mandate.domestic_monitoring]` `[flag: mandate.domestic_monitoring = true]` `[flag: mandate_left.intelligence -= 1]` `→ more`
-   ↳ > **Darian Kesht:** "I'll have Justice read the remit before the team takes any files."
+   ↳ > **Darian Kesht:** "Renata gets the first copy. I want the analyst who opens a file on Monday to know whose authority she's acting under."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring)]` `→ END`
    ↳ > **Darian Kesht:** "The current briefs stay with the people already responsible for them."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.foreign_shielding || flag.mandate.domestic_monitoring]` `→ END`

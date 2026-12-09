@@ -16,6 +16,13 @@ turn: 2
 
 The chair waits for the boat from the far bank. Its passengers leave their bags by the door. A woman comes up to the table with a map folded to the bend where she lives.
 
+1. **Help her unfold the map.**
+   ↳ You hold down what you take to be the top. She turns it round between your hands. "It's easier if the water's going the same way it does when you're standing on the bank."
+2. **Pull up a chair beside hers.**
+   ↳ She slips her bag under the table and puts one foot through the strap. "I've gone home without that twice. Once I had to buy another boat ticket."
+
+## landing
+
 > **Resident:** "This is the path we take to the landing. Who did your office ask before it drew that line across it?"
 
 > `[if: flag.river_bus == 'missed']` **Market trader:** "The bus pulls out while we're still coming round the bend. I can see my sister on it. I give her the eggs the night before now."

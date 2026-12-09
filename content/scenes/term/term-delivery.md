@@ -38,4 +38,4 @@ Marne sets the order you signed on one side of the plan and the notice from the 
 1. **"Publish the opening notice for this phase."** `[flag: project1_public = true]`
    ↳ > **Tobias Marne:** "I'll send the notice and the plan to the local office so people can see what it covers when they ask."
 2. **"Check who still needs access."** `[flag: project1_access_review = true]`
-   ↳ > **Livia Harvan:** "I'll ask the local offices for the requests that fall outside this notice. We'll need to see what each one would take before we can issue another order."
+   ↳ > **Livia Harvan:** "There's usually somebody who can see the works from the kitchen window and still can't use them. I'd like the local offices to send me those letters. We can see what it would take to reach the people who wrote them."

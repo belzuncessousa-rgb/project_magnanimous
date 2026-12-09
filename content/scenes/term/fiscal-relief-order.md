@@ -30,6 +30,13 @@ When the accounts reach Mognagna, Dara invites a cooperative representative to t
 
 > `[if: flag.famine_relief == 3]` **Owin Dara:** "Porper has confirmed the dates the state is paying for. This request is for federal money to reach households those deliveries leave out."
 
+1. **Ask what the little circles beside the names mean.**
+   ↳ She turns the book towards you. "People who've lent me their glasses. Mine broke. I need theirs to read the names and they need theirs to sign. You should see the two of us at it."
+2. **Make space for her to lay the notebook flat.**
+   ↳ A loose page falls out. She finds its place by matching a child's green crayon mark across the fold. "He's my bookkeeper on Saturdays."
+
+## loading
+
 Dara compares the last page of the notebook with a loading list from the depot.
 
 > **Owin Dara:** "Another delivery of food baskets would cost six billion. Ten billion if we include the seed. We can use the same trucks and the cooperative can take the seed when the baskets arrive. The water deliveries have their own schedule."

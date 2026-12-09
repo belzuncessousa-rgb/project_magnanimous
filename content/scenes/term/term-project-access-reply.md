@@ -22,4 +22,4 @@ portraits: [marne]
 1. **"Show people which areas are covered and where to apply."** `[flag: project1_access_reply = public]`
    ↳ The district offices post the boundary with the address for requests. The existing order continues under the same terms.
 2. **"Put the uncovered requests on the next planning docket."** `[flag: project1_access_reply = docket]`
-   ↳ Planning puts the requests on the agenda for its next meeting. Staff will work out what it would cost to reach those areas.
+   ↳ Marne pencils the places still out of reach onto the agenda for the next meeting. He leaves room beside each for the estimate. "Last time somebody copied the names down and told a whole street we were coming."

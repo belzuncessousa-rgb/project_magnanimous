@@ -16,7 +16,14 @@ turn: 2
 
 The woman running the meeting waits while a few people in work clothes come in from the car park. She offers to find them chairs. They tell her they're fine standing.
 
-She takes the microphone to the end of the first row, where a woman has been waiting with a page of notes folded in her lap.
+1. **Go and stand with the people at the back for a moment.**
+   ↳ From here you can hear the speakers perfectly well and see almost nothing. A man in overalls nods towards the car park. "I'm staying here so I can leave when my lift comes. Last time they sat me right up front and I had to climb over the mayor."
+2. **Help pass the microphone down.**
+   ↳ The lead catches under a chair leg. Three people have to stand up before it will reach the end of the row.
+
+## first-row
+
+The chair takes the microphone to the end of the first row, where a woman has been waiting with a page of notes folded in her lap.
 
 > **Resident:** "We send people to these meetings every election. Then we all ring different offices to find out what's happening. Can we leave here with somebody to call?"
 

@@ -20,7 +20,20 @@ The Ministry of Planning has a long hall full of scale models of the country: ri
 
 Tobias Marne is waiting by the models with three folders.
 
-> **Tobias Marne:** "Madam President. As I said in the Blue Room, there are three large projects ready for a decision. The Treasury thinks we can afford one this year. I'll explain each of them: what it is, what it costs roughly, who benefits, and the main problems."
+Marne catches you looking for Katanaí among the little wooden blocks. He reaches across one of his engineers and turns a model round so the coast faces you.
+
+> **Tobias Marne:** "There. I always let people find their house first."
+
+1. **Look for the hill above Vila Tamarin.**
+   ↳ Your thumbnail would cover half the neighbourhood. From here the road you walked to school looks perfectly straight. You remember a bend where you could stop on the way home and be quite sure your mother couldn't see you.
+2. **"Where's your house, Tobias?"**
+   ↳ "They made a railway siding out of it." He points. "They needed somewhere to put the label. Apparently nobody lives in my street who matters to the railways."
+3. **Make room for the engineer to turn the model back.**
+   ↳ She thanks you. She's been lettering the rivers all morning and the slow-drying blue has come off on the side of her hand.
+
+## appraisal
+
+> **Tobias Marne:** "Fontes says there's money for one job this year. Which would you like to see first?"
 
 → models
 
@@ -89,6 +102,8 @@ The last model is older and dusty. A small plate reads *Great Sanitation Works �
 > **Tobias Marne:** "Finishing it would give about a million and a half people proper sewage and water. It's the cheapest of the three, because much of the work is already done."
 
 > **Tobias Marne:** "The problems: the builder, Corvel, still holds the contract at very high prices. And it was President Luz's project, so people will associate it with your party and with what went wrong."
+
+> **Lara Vento:** "Where does a child who can finally drink from the tap show up in your accounts?"
 
 > **Tobias Marne:** "It would barely change the figures for national output. But once we close those open drains, Owin should start seeing fewer children in his clinics. You'd see that well before we could get the mine or the railway running."
 

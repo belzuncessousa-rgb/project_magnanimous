@@ -126,10 +126,14 @@
   "\"Ask the Fund which revised dates it could consider.\"",
   "\"Prepare a funding correction for the Senate.\""
  ],
- "fiscal-relief-order/opening/0": [
+ "fiscal-relief-order/loading/0": [
   "\"Fund the additional food run.\"",
   "\"Fund the food run and the seed order.\"",
   "\"Keep the existing deliveries and return these requests to the budget list.\""
+ ],
+ "fiscal-relief-order/opening/0": [
+  "Ask what the little circles beside the names mean.",
+  "Make space for her to lay the notebook flat."
  ],
  "fiscal-revised-estimate/opening/0": [
   "\"Protect the schedule of existing obligations.\"",
@@ -438,6 +442,11 @@
   "\"Keep the Guard, but drop the ceremonial armour and halberds.\"",
   "\"Keep them as they are. I'll tell Fontes.\""
  ],
+ "p1-defense-jaguars/driver/0": [
+  "\"Did you ask him what he saw while he waited?\"",
+  "\"What did you tell him to say to his daughter?\"",
+  "Let him finish."
+ ],
  "p1-defense-jaguars/files/0": [
   "\"Mrs. Delmar has already been to see me.\"",
   "\"Renata is handling the petition.\"",
@@ -602,12 +611,22 @@
   "\"How much do the transfers cost compared to the hospitals?\"",
   "\"Which regions need hospitals most?\"",
   "\"What would you do, if it were only up to you?\"",
+  "\"Where did your patients sit?\"",
   "\"Thank you. What else should I know?\""
+ ],
+ "p1-health-briefing/old-office/0": [
+  "Sit down and try the view.",
+  "\"How long did you have this room?\""
  ],
  "p1-health-briefing/opening/0": [
   "Stop and talk to her",
   "Ask Dara what people here usually ask about",
   "Keep walking with Dara"
+ ],
+ "p1-health-briefing/stairs/0": [
+  "\"Give me a second. Have I got biro on my cheek?\"",
+  "\"Walk out with me, Owin.\"",
+  "Go ahead and find the reporter."
  ],
  "p1-health-briefing/tobacco/0": [
   "\"Tell Deputy Sollis I'll read her bill.\"",
@@ -704,9 +723,8 @@
   "Thank Salgado and leave"
  ],
  "p1-justice-briefing/delmar/0": [
-  "\"I know they are closed, and I know why.\"",
-  "\"I can't promise you anything yet, and I won't pretend otherwise.\"",
-  "\"Give me time. Not forever, but time.\""
+  "Bring her a chair and let her put the bag down.",
+  "\"Did you collect all these yourselves?\""
  ],
  "p1-justice-briefing/envelope/0": [
   "\"Open it.\"",
@@ -716,8 +734,19 @@
  "p1-justice-briefing/questions/0": [
   "\"Which would you choose if you could fund only one?\"",
   "\"How likely are strikes without the labour agreement?\"",
-  "\"Why only one area for the courts?\"",
+  "\"Who needs the court postings?\"",
+  "\"Have you found a place for the portrait?\"",
+  "\"Can I see the union letter again?\"",
   "\"And the envelope?\""
+ ],
+ "p1-justice-briefing/signatures/0": [
+  "\"I know they are closed, and I know why.\"",
+  "\"I can't promise you anything yet, and I won't pretend otherwise.\"",
+  "\"Give me time. Not forever, but time.\""
+ ],
+ "p1-lessa-visit/arrival/0": [
+  "\"Is that still the comfortable one?\"",
+  "Take the seat beside her."
  ],
  "p1-lessa-visit/capital-party/0": [
   "\"Would the party support a proposal its own members oppose?\"",
@@ -865,6 +894,11 @@
   "The sanitation works",
   "\"Thank you, Tobias. I've seen all three.\""
  ],
+ "p1-planning-briefing/opening/0": [
+  "Look for the hill above Vila Tamarin.",
+  "\"Where's your house, Tobias?\"",
+  "Make room for the engineer to turn the model back."
+ ],
  "p1-planning-briefing/railway-q/0": [
   "\"Who benefits most?\"",
   "\"What about jobs?\"",
@@ -920,8 +954,7 @@
  "p1-treasury-briefing/telling/0": [
   "\"The public. This week, in plain language.\"",
   "\"Nobody, until we have a plan to present with it.\"",
-  "\"Tell it, and make clear it was the last government's doing.\"",
-  "\"That's an order, Alexander. Figure it out.\""
+  "\"Tell it, and make clear it was the last government's doing.\""
  ],
  "p1-tutorial/actions/0": [
   "\"Thank you, Amanda.\""
@@ -2077,10 +2110,14 @@
   "\"Send me the route number so the district office can check it.\"",
   "\"Leave it with the kitchen for now.\""
  ],
- "personal-regional-interview/opening/0": [
+ "personal-regional-interview/on-air/0": [
   "\"Ask the ministries to publish where those questions go.\"",
   "\"Tell her which questions are still waiting for a reply.\"",
   "\"Keep the conversation off the record.\""
+ ],
+ "personal-regional-interview/opening/0": [
+  "\"Would you play me the bit where they put her through?\"",
+  "Read what the clerk wrote in the margin."
  ],
  "personal-specialist-appointment/opening/0": [
   "\"Keep the date the clinic offered.\"",
@@ -2289,6 +2326,10 @@
   "\"Close the funded period.\""
  ],
  "region-tekoku-library/opening/0": [
+  "Ask which song the choir usually starts with.",
+  "Look at the names with the student."
+ ],
+ "region-tekoku-library/readers/0": [
   "\"Fund the festival grant.\"",
   "\"Fund the museum and school programme.\"",
   "\"Leave the proposals with the library.\""
@@ -2333,6 +2374,10 @@
   "\"The answer is yours. You decide whom to tell.\"",
   "\"The answer belongs to the families. Leave it with them.\"",
   "\"Ask the registry about a family meeting.\""
+ ],
+ "term-archives/rosa/0": [
+  "Move the lamp so she can read the small print.",
+  "Wait while she checks."
  ],
  "term-arenza/cold/0": [
   "\"Leave it. Kunasai was not at the table and will not pretend it was.\"",
@@ -2513,6 +2558,10 @@
   "\"Let the existing authority stand.\""
  ],
  "term-campaign-ibicui/opening/0": [
+  "Sign in along with everyone else.",
+  "Ask why she added a column."
+ ],
+ "term-campaign-ibicui/streets/0": [
   "\"Talk about the work people can already use.\"",
   "\"Tell them what is still pending.\"",
   "\"Hear their questions without making a promise.\"",
@@ -2522,13 +2571,17 @@
   "\"Promise what is coming next.\"",
   "\"Promise what is coming next.\""
  ],
- "term-campaign-ibira/opening/0": [
+ "term-campaign-ibira/landing/0": [
   "\"Talk about the work people can already use.\"",
   "\"Tell them what is still pending.\"",
   "\"Hear their questions without making a promise.\"",
   "\"Accept the help to fill the hall.\"",
   "\"Promise what is coming next.\"",
   "\"Promise what is coming next.\""
+ ],
+ "term-campaign-ibira/opening/0": [
+  "Help her unfold the map.",
+  "Pull up a chair beside hers."
  ],
  "term-campaign-mognagna/opening/0": [
   "\"Talk about the work people can already use.\"",
@@ -2541,12 +2594,16 @@
   "\"Promise what is coming next.\"",
   "\"Promise what is coming next.\""
  ],
- "term-campaign-tapira/opening/0": [
+ "term-campaign-tapira/first-row/0": [
   "\"Talk about the work people can already use.\"",
   "\"Tell them what is still pending.\"",
   "\"Hear their questions without making a promise.\"",
   "\"Promise what is coming next.\"",
   "\"Promise what is coming next.\""
+ ],
+ "term-campaign-tapira/opening/0": [
+  "Go and stand with the people at the back for a moment.",
+  "Help pass the microphone down."
  ],
  "term-campaign-tekoku/opening/0": [
   "\"Talk about the work people can already use.\"",
@@ -2697,6 +2754,10 @@
   "\"I can't promise either today.\""
  ],
  "term-election/opening/0": [
+  "Turn the radio up when they go back to the polling station.",
+  "Ask for a minute of quiet."
+ ],
+ "term-election/waiting/0": [
   "\"Wait for the return.\""
  ],
  "term-emergency-orders/orders/0": [

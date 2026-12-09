@@ -32,6 +32,8 @@ Once Livia and Sá have gone, Kesht closes the door. He has kept one folder on t
 
 > **Darian Kesht:** "The third is a deputy director at the Port Authority of Katanaí. We believe the Blue Piranhas are paying him to let containers through without inspection."
 
+> **Lara Vento:** "If I brought Renata in here now, could you play her something she could use?"
+
 > **Darian Kesht:** "I have recordings and bank records for all three. There's enough for me to bring this to you. The case for a trial would be Salgado's to make."
 
 > "How sure are you about the man at the port?"

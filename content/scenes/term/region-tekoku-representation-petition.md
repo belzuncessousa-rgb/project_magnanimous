@@ -30,4 +30,4 @@ The clerk opens the list of vacancies. Two are at the registry and one at the pa
 1. **"Give the assembly a date to put its case to the government."** `[flag: tekoku_representation_answer = hearing]`
    ↳ The secretariat enters the hearing on the calendar. The clerk wires the assembly the date and asks it to bring the petition and the vacancy list.
 2. **"Keep the petition on file without setting a date."** `[flag: tekoku_representation_answer = deferred]`
-   ↳ The clerk asks for a stamped copy to take back to the assembly. The receipt records the day the petition arrived. The space on the covering sheet for a hearing date stays blank.
+   ↳ The clerk waits for the ink to dry on the assembly's receipt. "They'll ask me what day to come back," she says. She folds it with the empty space for the hearing date on the inside.

@@ -16,6 +16,8 @@ turn: 2
 
 At the cooperative, the chair borrows a table from the storeroom. People bring their delivery notices up in pairs. They hold them side by side to check which villages are on both.
 
+The chair takes your end of the table and gives it a shake. One leg is short. A man in the back offers his campaign leaflet, folded twice. By the time the table stands firm, the only bit of your picture anyone can see is an ear.
+
 > **Resident:** "I can see the names that made the list. Where does my neighbour go to ask why hers didn't?"
 
 > `[if: flag.mognagna_repair_result == 'operating']` **Resident:** "Both repaired taps are open. My sister's village is past the second one. She still needs the truck."

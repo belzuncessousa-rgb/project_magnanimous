@@ -31,6 +31,13 @@ Rosa Delmar has come back to the palace. The Justice minister sets a short lette
 
 Rosa takes the receipt first and holds it beside the copy she brought from home.
 
+1. **Move the lamp so she can read the small print.**
+   ↳ "Thank you, love." For a moment she sounds as if the two of you are doing a crossword at her kitchen table. She runs her nail along the line.
+2. **Wait while she checks.**
+   ↳ She reads the digits to herself in pairs. The last one's on its own and she goes back and does them again.
+
+## receipt
+
 > **Rosa Delmar:** "Same number. I thought they might have given it another one when they sent it upstairs."
 
 → registry

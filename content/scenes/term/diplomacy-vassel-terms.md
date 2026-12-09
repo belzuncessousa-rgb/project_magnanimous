@@ -23,4 +23,4 @@ The Vasseli delegate unfolds the port authority's timetable on your desk. She ha
 1. **"Ask for a separate service agreement covering those calls."** `[flag: vassel_port_instruction = separate_agreement]`
    ↳ The delegate folds the timetable and puts it back in her case. She'll ask which operators can keep both evenings free while the terms are discussed.
 2. **"Share the timetable and keep the agreements as they stand."** `[flag: vassel_port_instruction = timetable_only]`
-   ↳ Aroun clips the existing timetable to the reply. The operators keep running the departures already confirmed.
+   ↳ Aroun reads the last confirmed sailing back to the delegate, who checks it against her copy. Both timetables go back to the operators with the same departures on them.

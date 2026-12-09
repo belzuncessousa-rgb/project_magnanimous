@@ -66,7 +66,9 @@ The Justice minister moves a blank sheet beside the photographs.
 
 ## concern
 
-> **Aldric Voss:** "The officers ask whether the government still intends to keep the transition agreements. Some of the service chiefs were in uniform when those were signed. When I tell them the rules still stand, they ask whether they've been asked for a view on changing them."
+> **Lara Vento:** "And if a family only wants a date and a place? Is that a question I can take back to them?"
+
+> **Aldric Voss:** "I'd welcome that question. I can't promise you every colonel who sees his name in a duty book will hear it that way. The officers ask whether the government still intends to keep the transition agreements. Some of the service chiefs were in uniform when those were signed. When I tell them the rules still stand, they ask whether they've been asked for a view on changing them."
 
 > **Renata Salgado:** "The study can address those agreements. Some families have gone to the same office for years. We ought to be able to tell them what the law requires that office to do."
 

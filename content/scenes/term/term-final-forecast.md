@@ -16,7 +16,9 @@ turn: 1
 
 Fontes lays a narrow payment calendar beside the ministry returns. The dates run past the end of the term.
 
-> **Alexander Fontes:** "I've started with the money that's actually come in. Here are the promises we've made to the ministries. If you're looking for the instalments on the work orders, they're on the capital page. I've checked we haven't counted them twice."
+> **Lara Vento:** "You've gone past the election here. Did you mean to?"
+
+> **Alexander Fontes:** "Yes. We still owe the builders for a roof even if somebody else gets to cut the ribbon. I've started with the money that's actually come in. Here are the promises we've made to the ministries. If you're looking for the instalments on the work orders, they're on the capital page. I've checked we haven't counted them twice."
 
 ⚙️ What comes due (Claude, skeleton; chapter 6). Two lines so the forecast names the chapter's bills before they arrive, each only when true: the benches' list (`bench_debt.any`, collected at 6.2 in `party-coalition-calendar`, before the final case) and the payment date (`fiscal-payment-date`, this turn). Tone: Fontes dislikes surprises and is removing two.
 

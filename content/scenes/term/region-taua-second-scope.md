@@ -24,4 +24,4 @@ Tuyú lays the council minutes over one corner of Marne's survey. Two signatures
 1. **"Use the cleared yard as the limit of the work order."** `[flag: taua_second_scope = yard]`
    ↳ Marne sends the cleared parcel and access terms for a draft order. Tuyú keeps the hearing request with the map of the landing.
 2. **"Keep the work order on hold for the third landing's hearing."** `[flag: taua_second_scope = hearing]` `[flag: project2_held = true]`
-   ↳ The contract office keeps the order unsigned. Tuyú sends the hearing request through the title office.
+   ↳ Tuyú takes the hearing request to the title office. Before she goes, she turns back to check the signature line on the order for herself. It is still empty.

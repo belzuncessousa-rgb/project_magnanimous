@@ -27,6 +27,6 @@ The Mondrathi delegate takes out a folder and asks to see the port's copy of the
    ↳ > **Celeste Aroun:** "Hold the rate on this schedule, and set a date to review it together. That's what I'd like you to take back."
    ↳ > **Mondrathi delegate:** "I'll send the proposal. Until there's an answer, the schedule on your notice is still the one to use."
 2. **"Find out how many crossings we could run through Vassel."** `[flag: strait_port_terms = capacity_requested]`
-   ↳ > **Celeste Aroun:** "I'll ask for sailings and berths that the operators can actually commit to. We can look at a new timetable once we have those answers."
+   ↳ > **Celeste Aroun:** "The agent can tell me when his ship can sail. I want the harbourmaster on the same call. A ship can arrive exactly on time and spend all night waiting for somewhere to tie up."
 3. **"Leave the current arrangements in force."** `[flag: strait_port_terms = current]`
    ↳ Aroun thanks the delegate for coming. The attendant gathers the copies and goes back to the passenger hall.

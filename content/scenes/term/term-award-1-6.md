@@ -52,6 +52,8 @@ Fontes turns the operating sheet towards you. The addresses you have chosen are 
 
 > **Alexander Fontes:** "If we set up a state company, the whole cost is ours. We pay the 34.0 now. The Treasury receives the income once service begins."
 
+> **Lara Vento:** "Could we keep some of that income and still leave Treasury enough to start another job?"
+
 > **Alexander Fontes:** "With a partnership the bill is split. We pay 20.5, a private operator pays the rest, and we share the income when the network is running."
 
 > **Alexander Fontes:** "With a concession we put up none of the capital. The operator pays us 5.0 at signature and keeps the income. By the end of the term, we'd expect more income from a state company than from that single payment."

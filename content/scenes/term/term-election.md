@@ -16,7 +16,18 @@ when: "flag.candidate && !flag.withdrawn"
 
 ## opening
 
-> **Livia Harvan:** "The polls have closed. The broadcasters are giving their estimates now. We'll have to wait until the commission finishes checking the count to get the official result."
+The broadcaster has been calling the result imminent for long enough that the coffee has cooled. Someone has pencilled the stations down the edge of a newspaper. Two of them are quoting each other.
+
+> **Lara Vento:** "Which one is the commission listening to?"
+
+> **Livia Harvan:** "They've got people counting in rooms where they won't even let you bring in a radio. When their figure comes through they'll call us here."
+
+1. **Turn the radio up when they go back to the polling station.**
+   ↳ You can hear chairs scraping and someone asking after a missing coat. Then the studio takes over again.
+2. **Ask for a minute of quiet.**
+   ↳ Livia reaches over and turns the knob. For a moment all you can hear is the lift travelling between floors.
+
+## waiting
 
 ⚙️ One vote per state in force (`pec_electoral_effective`): one line so the player knows what the return will count. Flat.
 

@@ -37,6 +37,8 @@ Fontes turns the draft to the signature page.
 
 > **Alexander Fontes:** "In a partnership, we share the cost. We pay 39.0, a private operator pays the rest, and we split the income once the mine opens."
 
+> **Lara Vento:** "Why is there a payment to us on the day we sign? Nobody has taken so much as a stone out yet."
+
 > **Alexander Fontes:** "A concession requires no payment from us. The operator pays us 12.0 at signature and keeps the income from production. A state company would be worth more to the Treasury over the rest of the term."
 
 > **Tobias Marne:** "Under a concession, the company makes the decisions about production. I'd expect it to increase output more quickly than we could on our own."

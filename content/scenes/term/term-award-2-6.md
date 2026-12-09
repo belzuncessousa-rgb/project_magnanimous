@@ -43,6 +43,8 @@ Fontes checks which address list is attached and sets out the operating agreemen
 
 > **Alexander Fontes:** "We could share the cost with a partner. We pay 21.5, a private operator pays the rest, and we split the income once the network opens."
 
+> **Lara Vento:** "That last figure looks low. What have we sold them for it?"
+
 > **Alexander Fontes:** "With a concession we wouldn't have to put up any money. The operator pays us 3.0 at signature and keeps the income. We'd earn more by the end of the term with a state company."
 
 > `[if: flag.zharan_financing_project == 6]` **Alexander Fontes:** "The foreign partner offers 4.0. Its operator would hold the concession."

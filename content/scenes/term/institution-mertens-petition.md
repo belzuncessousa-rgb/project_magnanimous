@@ -25,6 +25,6 @@ Mertens points to the address beside the school’s name. Nobody has approved th
 1. **"Send the ministries' reply to the public register."** `[show if: flag.mertens_petition_route == 'hearing']` `[flag: mertens_petition_result = public_register]`
    ↳ The committee clerk publishes the reply with the petition's reference and sends the page to every district that signed.
 2. **"Put the named contacts in a letter to each district."** `[show if: flag.mertens_petition_route == 'working_meeting']` `[flag: mertens_petition_result = district_contacts]`
-   ↳ The ministries send the signed contact list to each delegation. The district clerks can use it to forward the requests they already have.
+   ↳ The district clerk reads the first number back over the phone. "Good. I've still got the people who brought this in sitting outside." The ministries send a signed copy of the list to each delegation.
 3. **"Keep the reply on file with the petition."** `[flag: mertens_petition_result = filed]`
    ↳ Mertens puts the original and the reply in the same folder for the Senate clerk.

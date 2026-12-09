@@ -20,7 +20,11 @@ turn: 3
 
 Marne spreads the appraisals across the table. Fontes leaves the payment schedule beside them.
 
-> **Tobias Marne:** "Which of these do you want us to take on next? We’ll still need to agree on a price, access to the site and who’s paying before the crews can start."
+Fontes lifts one of the appraisals by a corner. There's a second sheet underneath, in Marne's handwriting.
+
+> **Alexander Fontes:** "I like this page better. The other one says how long the job takes. This one says how long the people beside it will have to live with a hole in the road."
+
+> **Tobias Marne:** "It's in pencil for a reason, Alexander. If there's a place on here you want a closer look at, Madam President, I'll take you myself. Which of these do you want us to take on next? We’ll still need to agree on a price, access to the site and who’s paying before the crews can start."
 
 > `[if: flag.project1_operating]` **Tobias Marne:** "Now that the first project’s up and running, I’ve sent the model back to the engineers."
 

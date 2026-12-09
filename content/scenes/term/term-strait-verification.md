@@ -43,7 +43,7 @@ Aroun carries a single sheet from the embassy. The Defense minister has left the
 2. **"Ask the neighbours to sit between us."** `[show if: flag.arenza_charter_in_force || flag.vassel_member || flag.arenza_terms == 'signed' || flag.mondrath_reply == 3]` `[flag: strait_second = mediated]` `[flag: strait_outcome = mediated]` `[flag: strait_crisis_resolved = true]` `[mondrath relation +2]` `[mondrath aggressiveness_rv -2]` `[arenza relation +1]` `[vassel relation +1]` `[aroun loyalty +1]`
    ↳ > **Celeste Aroun:** "The crew's release comes first. The neighbours will ask us both to sign the same inspection register. I'll give the families the release notice as soon as it reaches the embassy."
 3. **"The navy escorts the next convoy through the narrows."** `[flag: strait_second = held]` `[mondrath relation -4]` `[mondrath aggressiveness_rv +3]` `[armed_forces opinion +1]` `[nf opinion +1]` `[+2 FORCE]` `[+1 IDEN]` `[flag: path_harden += 1]`
-   ↳ > **Aldric Voss:** "I'll give the port the government's decision. I'll report back when the ministry has confirmation."
+   ↳ > **Aldric Voss:** "I'll ring the port myself. When I have something definite to tell the families, you'll hear from me."
    ↳ > **Celeste Aroun:** "I'll keep asking their chargé for a release date. The families should still have an answer from our office, even if what we have to say is that we're waiting."
 
 → END

@@ -29,6 +29,8 @@ Vidal marks the eleven o'clock slot. The man turns his ticket over again. This t
 
 > `[if: flag.budget.health != 'cut']` **Inês Vidal:** "The list is in order of how long each patient has waited, Madam President, with the bus that reaches each clinic beside the name."
 
+`[if: flag.sugar_bay_bus]` The woman you met with the feverish little boy is here again. He has the timetable spread over his knees while she runs her finger down the return journeys. "Three," he tells you solemnly. His mother turns the page the right way up for him. "Still three," she says.
+
 The clerk leaves the early slot open. She can offer it to somebody who comes on foot.
 
 1. **"Give patients the confirmed hours and addresses."** `[flag: sugar_bay_hours_response = notice]`

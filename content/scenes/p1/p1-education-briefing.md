@@ -58,11 +58,15 @@ Afterwards, in her old office, Kaval pulls out the chair on the visitor's side f
 
 > **Helena Kaval:** "In Mognagna and Ibira we have children of ten who have already left school. Pay a teacher to take the empty post and some of those children can go back on Monday. It'll be fifteen years before you meet one in a room like this as the lecturer."
 
-> **Helena Kaval:** "Or we could put the money into our universities. A grant for that lab would let us hire some of the students you've just met. We'd see results fairly quickly, mostly here in Tekoku and over in Ibicuí."
+> **Lara Vento:** "What about the girl you gave your card to? Is there anything here she could come back for?"
+
+> **Helena Kaval:** "Well, we could put the money into our universities. A grant for that lab would let us hire some of the students you've just met. We'd see results fairly quickly, mostly here in Tekoku and over in Ibicuí."
 
 > **Helena Kaval:** "The left of your party will want the schools first. Tekoku and the businesses here will want the universities. Once the Senate votes the ceiling, I'll bring you what we can afford."
 
-> **Helena Kaval:** "One thing for later. Tobias has a study for a university and industry hub here in Tekoku. It could go to the second round of works, if a research programme is already running by then. Without one, there would be nobody to put in the building."
+> **Lara Vento:** "Marne showed me a drawing of a new laboratory. Could she work there?"
+
+> **Helena Kaval:** "I hope so. Tobias has a study for a university and industry hub here in Tekoku. It could go to the second round of works, if a research programme is already running by then. Without one, there would be nobody to put in the building."
 
 → questions
 

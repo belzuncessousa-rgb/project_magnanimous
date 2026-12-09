@@ -57,7 +57,7 @@ The telephone rings. Aroun answers it and passes you the receiver. She holds up 
 > **Inés Leiva:** "I'm told your producers in Tapira would have something to say about it."
 
 1. **"Keep the commission. The charter can wait for another year."** `[flag: arenza_freeze = kept]` `→ END`
-   ↳ > **Celeste Aroun:** "I'll leave the instructions where they stand."
+   ↳ > **Celeste Aroun:** "I'll ring the commission secretary. She's got people waiting to hear whether they should pack up their desks. She can tell them to come in tomorrow as usual."
 2. **"Widen the quota. Send the charter to your legislature."** `[cost: 1 EPI]` `[flag: arenza_freeze = bargained]` `[approval_rv -1 @ tapira]` `[arenza relation +1]` `→ END`
    ↳ > **Inés Leiva:** "I'll send it. I wish I could tell you how they'll vote."
 3. **"Then we'll build with Vassel, the two of us."** `[show if: flag.strait_port_terms == 'capacity_requested']` `[flag: arenza_freeze = kept]` `[flag: vassel_port_instruction = separate_agreement]` `→ END`

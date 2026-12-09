@@ -69,9 +69,13 @@ Avros taps the school’s name with the end of his pen.
 
 > **Caio Mertens:** "As a rule of thumb, each bench you bring over is roughly one more department you can give a raise to."
 
+> **Lara Vento:** "Suppose they all walk out. What do I tell the teachers then?"
+
 > **Caio Mertens:** "If we agree with no one, we're left with the budget we inherited. You want more teachers, say, you'd have to find the money in another department."
 
 > **Caio Mertens:** "Refuse them here after refusing them at the port, and they will cut the ceiling. Even cuts in two departments might only just cover the difference."
+
+A clerk opens the door a crack to see if you are finished. Mertens holds up one finger. She gives him a look that suggests he has done that several times already.
 
 > **Caio Mertens:** "Of course, you could buy most of the benches. That would give you the biggest budget. I'd hate to be the one answering the telephone the following morning."
 

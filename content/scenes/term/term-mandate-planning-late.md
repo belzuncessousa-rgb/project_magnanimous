@@ -29,7 +29,7 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 1. **"Put the Great Project works on a faster schedule"** `[show if: !flag.initiative.great_project_works && !flag.mandate.great_project_works]` `[flag: mandate.great_project_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
    ↳ > **Tobias Marne:** "I'll give the works office staff to bring the schedule forward. You’ll still have to approve the contract separately."
 2. **"Back the municipal works programme"** `[show if: !flag.initiative.municipal_works && !flag.mandate.municipal_works]` `[flag: mandate.municipal_works = true]` `[flag: mandate_left.planning -= 1]` `→ more`
-   ↳ > **Tobias Marne:** "I’ll begin with the municipalities that have supplied a costed request."
+   ↳ > **Tobias Marne:** "A few town engineers have already spent their evenings pricing the repairs. I'd like those to be the first people who get a call back from us."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.great_project_works || flag.mandate.municipal_works)]` `→ END`
    ↳ > **Tobias Marne:** "I'll send the districts the dates we already have."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.great_project_works || flag.mandate.municipal_works]` `→ END`

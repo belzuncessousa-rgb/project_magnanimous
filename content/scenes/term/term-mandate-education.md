@@ -39,6 +39,8 @@ Kaval turns over the vacancy list. On the back is a draft of the enrolment notic
 
 > **Helena Kaval:** "Before we decide which posts to fill, the districts need to know what to put on that notice. At present, families can enrol a child without a fee. The Treasury pays for the places out of taxes."
 
+> **Lara Vento:** "Would a family with two children in different years get the same letter for both?"
+
 > **Helena Kaval:** "If we charge in the later years and buy places from private schools, we save some money. Some families can keep their youngest in class and still have to take an older child out when the fee comes due. I'd expect that first in the poorer districts."
 
 > **Helena Kaval:** "With private schools running the places and families paying the fees, the Treasury pays less again. There are towns in Mognagna and Ibira where families already struggle to cover the bus fare. Fewer of those children will enrol even if we fund additional places."

@@ -31,7 +31,9 @@ The Justice minister takes a second paper out of the folder. It carries the arch
 
 > **Renata Salgado:** "The board cleared these two registers from the military period for public inspection. Individual service files stay sealed. A family looking for a particular record will still get its answer through the registry."
 
-> **Renata Salgado:** "If you sign the order, the registrar can put the two registers in the reading room at the next review."
+> **Lara Vento:** "Could Rosa walk in tomorrow and ask for one?"
+
+> **Renata Salgado:** "She'd have a wasted journey tomorrow. If you sign the order, the registrar can put the two registers in the reading room at the next review."
 
 > `[if: !flag.voss_resigned && flag.files_promise_voss]` **Renata Salgado:** "Defense was told nothing would open during your first year. That year has passed. Their copy of any order should give the exact date and scope."
 

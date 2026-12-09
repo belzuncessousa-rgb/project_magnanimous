@@ -37,6 +37,8 @@ Dara pulls out the appointment slip the clinic uses. It gives the time of the vi
 
 > **Owin Dara:** "We could ask the clerk to take a small charge and buy some appointments from private clinics under contract. That would bring our costs down. In Mognagna and Ibira, plenty of patients already have to put the bus fare aside. Some will wait longer to come in if they need money at the desk as well."
 
+> **Lara Vento:** "Suppose she brings her boy back the day after we hand the clinic over. Who asks her for the money?"
+
 > **Owin Dara:** "With private providers running the clinics, patients or their insurers pay. The Treasury saves more. I can staff a session on paper and still see fewer patients if they can't afford to use it. That will show up first in the poorer districts."
 
 1. **"Keep it free. The Treasury pays."** `[flag: control.health = state]` `[flag: who_pays_asked.health = true]` `→ instructions`

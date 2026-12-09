@@ -16,6 +16,13 @@ turn: 2
 
 Folding chairs line the school corridor at Vila Tamarin. A woman at the door lends her pen to each person signing the attendance sheet. There's an extra column in her handwriting headed *Street*.
 
+1. **Sign in along with everyone else.**
+   ↳ You write your name. The woman taps the empty column. "I know it's you, Lara. Which street shall I put you down for these days?"
+2. **Ask why she added a column.**
+   ↳ "We had a meeting last time and they wrote down that the whole hill had been consulted. Every last one of us lived in the same street."
+
+## streets
+
 > `[if: !flag.sanitation_first_service && flag.celia_savings == 3]` **Resident:** "I've nearly paid off my share of the pipe your mother bought. I still pay for the tank. Which office do I take the two receipts to?"
 
 > `[if: !flag.sanitation_first_service && flag.celia_savings != 3]` **Resident:** "The tank lorry comes on Wednesdays. My husband loses half a shift waiting for it. Has anybody put our street on an order yet?"

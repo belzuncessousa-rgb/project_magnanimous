@@ -111,3 +111,4 @@ section. Move finished tasks to **Done** with the commit hash.
 - Playthrough map messages · chatgpt · done · Authored locations and stable neighbour positions verified on desktop and phone.
 
 - Playthrough atlas and tablet · chatgpt · done · Local correspondence, country and state sheets, app icons and unread counters.
+- First-term playable dialogue · chatgpt · review · [Scene-by-scene reading and revisions](../story/rewrite/PLAYABLE-SCENE-REVIEW.md).

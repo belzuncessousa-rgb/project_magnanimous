@@ -45,5 +45,5 @@ Livia has placed cabinet papers at each seat. Yours includes a letter from a reg
 1. **"Prepare a public reply. Include the dates we can confirm."** `[flag: fiscal_accounts_instruction = public_reply]`
    ↳ > **Livia Harvan:** "I'll clear the draft against the departments' records before the office issues it."
 2. **"Give me a timetable for the orders already authorized."** `[flag: fiscal_accounts_instruction = timetable]`
-   ↳ > **Livia Harvan:** "I'll ask each office for dates it's willing to confirm. The remaining proposals can come to the budget review."
+   ↳ > **Livia Harvan:** "Let me ring the districts before I put a date beside anything. Last month somebody pinned my working copy up in a waiting room. The other proposals can come back at the budget review."
 3. **"Keep the present agenda."** `[flag: fiscal_accounts_instruction = current]`

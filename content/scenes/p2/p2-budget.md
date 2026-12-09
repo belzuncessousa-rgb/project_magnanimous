@@ -20,7 +20,9 @@ scheduled: true
 
 In the Blue Room, Livia has put a single sheet in front of each minister. The top line shows what the ministries have asked for. Below it, in smaller type, is what the Treasury can give them.
 
-> **Livia Harvan:** "Madam President, this meeting sets the budget for the rest of the year. Each ministry has a set of programmes. For each one you choose a level: cut, low, regular, and for some, high. Each level costs money every month. Alexander will explain what we have."
+> **Livia Harvan:** "Everybody's checked their own line. Alexander, would you mind showing us what happens when you add them up?"
+
+Dara turns his sheet over. The other side gives the monthly cost of keeping each ministry at its regular level, cutting it back, or, where the ministry has asked for it, taking on more work.
 
 > **Alexander Fontes:** "After salaries, pensions and interest, what's left for programmes is about three units a month, plus what we've kept. The requests on your sheet add up to almost five. So something has to be smaller than its minister would like."
 

@@ -20,4 +20,4 @@ The municipal auditor sets the first voucher beside a copy of the second. Both c
 1. **"Publish the procedural update without naming the supplier."** `[flag: centre_audit_reply = published]`
    ↳ The clerk checks the notice against the file. The copy for the public gives the stage of the review and the audit office's number. She leaves the vouchers in the folder.
 2. **"Send the update only to the offices responsible."** `[flag: centre_audit_reply = internal]`
-   ↳ The clerk sends the offices a copy of the update under the existing file number. The auditor marks the date for the next entry.
+   ↳ The clerk writes the existing file number on the offices' copies. The auditor stops her before she seals them. "Put the date I'm coming back on there too. They asked me last time and I didn't have one."

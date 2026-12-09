@@ -26,7 +26,7 @@ Sollis turns to the commencement clauses near the end of the draft.
 1. **"Ask the benches what support this draft has."** `[flag: tobacco_draft_action = seek_support]` `[flag: cp_agriculture_dispute = true]`
    ↳ > **Ana Sollis:** "I'll circulate this version and bring you their answers before anything goes to the clerk."
 2. **"Cost a longer transition before we seek support."** `[flag: tobacco_draft_action = cost_transition]`
-   ↳ Dara marks both commencement clauses on his copy and makes a note for Treasury. Sollis puts the draft back in its folder.
+   ↳ Dara circles both dates for Treasury. Sollis watches him put the cap back on his pen. "Would you mind making those circles on my copy too? I'm the one who has to go back to the shop."
 3. **"Leave the bill here."** `[flag: tobacco_draft_action = hold]`
    ↳ Sollis folds the letter.
    ↳ > **Ana Sollis:** "I'll write back to say the current rules still apply."

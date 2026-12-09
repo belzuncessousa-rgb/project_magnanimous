@@ -63,11 +63,7 @@ He leaves the annex open between you.
    ↳ *A few weeks, then the whole truth with a plan attached. That is better for everyone.*
 3. **"Tell it, and make clear it was the last government's doing."** `[cp opinion -2]` `[approval +2 @ ibicui, mognagna]` `[fontes loyalty +1]` `[flag: hole_castelar = true]` `[flag: path_harden += 1]`
    ↳ > **Alexander Fontes:** "It's true, so I can say it. The Capital Party will remember that we said it."
-4. **"That's an order, Alexander. Figure it out."** `[fontes loyalty -1]` `[flag: alexander_ordered = true]`
-   ↳ He takes off his glasses and looks at you for a moment.
-   ↳ > **Alexander Fontes:** "Very well, Madam President. I'll put that in the minutes, word for word."
 
-⚙️ Option 4 is the hook for the achievement "That's an order from your commander — tell Alexander to figure it out" (flag alexander_ordered).
 
 ## corvel
 

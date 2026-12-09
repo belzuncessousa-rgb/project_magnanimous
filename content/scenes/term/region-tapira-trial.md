@@ -16,6 +16,10 @@ background: president-office
 
 The cooperative's engineer sets a map beside the proposed trial. A grower follows the canal with her finger to the plot at the far end. She has brought her irrigation bill and puts it on the corner of the map to hold it flat.
 
+> **Lara Vento:** "May I see the bill?"
+
+The grower lets you lift the corner. The water charge is the same every month. She's written the hours she had water alongside it in blue.
+
 > **Grower:** "Who measures what we actually get at this end?"
 
 > **Engineer:** "The university would take the readings at both ends. The people who work the plots can file their own account with the cooperative. The draft covers only the plots marked here."

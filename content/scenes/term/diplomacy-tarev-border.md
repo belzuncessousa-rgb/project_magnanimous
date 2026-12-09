@@ -19,6 +19,8 @@ background: president-office
 
 Tarev closed the river crossings at dawn after a shooting at the Santa Fé landing. Four hundred traders from Ibira are waiting on the far bank. Some have produce aboard that will miss the market even if the crossing opens that afternoon.
 
+Aroun has a message from a boatman who called his wife from the other bank. He asked her to collect their daughter from school. She rang the landing to say she was already there with the child, waiting for his boat.
+
 > **Celeste Aroun:** "Chairman Morav's office says the closure is a police measure and will last as long as it is needed. I've read it twice. As far as I can tell, they aren't asking us for anything."
 
 > `[if: flag.tarev_stance == 'pressure']` **Celeste Aroun:** "Morav's office has attached our earlier demands about the river. It treats this closure as its answer."

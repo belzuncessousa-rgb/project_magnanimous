@@ -82,6 +82,8 @@ Lessa picks up her pen.
 
 > **Livia Harvan:** "Faith and Family would give the states control of services. A Senate by output would cost Mognagna seats. Population would cost Tapira seats. They have voters in both, so their bench will look at what the rest of the package gives those states."
 
+> **Lara Vento:** "And what would Ziara say if I asked her to go home and defend this?"
+
 > **Livia Harvan:** "Keln wants the transfers protected. She'll have a hard time defending a Senate by output to her bench when Mognagna and Ibira lose so many seats. She would need something substantial to take back with it."
 
 1. **"And our own bench?"**

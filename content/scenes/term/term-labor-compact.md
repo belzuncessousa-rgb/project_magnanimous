@@ -24,4 +24,4 @@ The Justice minister lays out the union copy and the employers' copy. Each carri
 1. **"Register the compact for the next payroll."** `[flag: labor_compact = true]` `[+1 WELF]` `[cv opinion_rv +1]` `[cp opinion_rv -1]` `[business opinion_rv -1]`
    ↳ The minister sends the date and the list to the inspectorate. Each delegate gets a copy with the same registration number.
 2. **"Keep the existing rules while employers prepare."** `[flag: labor_compact_status = deferred]`
-   ↳ The delegates take the agreed text back to their members. The registration line stays blank, and the next payroll runs under the existing rules.
+   ↳ One of the delegates puts the agreed text in his coat. "I'll read it to the night shift myself. The first thing they'll ask is whether Friday's pay changes." Salgado shows him the empty registration line. Friday's payroll goes through under the old rules.

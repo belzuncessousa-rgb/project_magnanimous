@@ -14,6 +14,13 @@ The producer tests her recorder with her own name. She sets it between you and l
 
 > **Producer:** "At a district office I watched a woman bring this in. She wants to know who can look at the culvert on the road her bus uses. The clerk called the number on the first stamp while she waited. They gave him the number on the second stamp."
 
+1. **"Would you play me the bit where they put her through?"**
+   ↳ The producer winds the tape back. A telephone rings eleven times. Just as you think somebody has answered, the clerk asks the woman if she can stay another ten minutes.
+2. **Read what the clerk wrote in the margin.**
+   ↳ There's a time beside the last number. The woman had to get back to work, and the clerk had promised to try again in her lunch hour.
+
+## on-air
+
 The producer turns the copy round. The clerk has written both telephone numbers at the bottom in the same hand.
 
 > **Producer:** "You've been visiting district offices. When someone asks at the desk who can give them an answer, what should the clerk tell them?"

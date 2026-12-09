@@ -24,7 +24,11 @@ Marne lays out the map of the first cisterns and a copy of the delivery schedule
 
 > `[if: flag.water_keys == 'estates']` **Tobias Marne:** "The order leaves the cisterns in the estates' keeping. The district office will need the name of the person responsible at each tank before it can tell families whom to ask."
 
-> **Tobias Marne:** "The first works would reach only part of the area. The current relief deliveries have to continue."
+> **Lara Vento:** "Which of these stops could the water trucks give up?"
+
+Marne puts the map over the delivery schedule. Three of the stops disappear under the margin. He draws the sheet back until you can see them again.
+
+> **Tobias Marne:** "None yet. Even when the first cisterns fill, the people out here will still need a delivery. If we pay for the digging out of the truck money, they'll run dry before we get a tank to them."
 
 1. **"Prepare the work order."** `→ operator`
 2. **"Return the estimate for revision."** `[flag: project2_held = true]` `→ END`
@@ -41,6 +45,8 @@ Marne lays out the map of the first cisterns and a copy of the delivery schedule
 > `[if: flag.project2_advance > 0]` **Alexander Fontes:** "The earlier advance is in the accounts already. It gives the partner no operating right on its own. If we leave the order unsigned, Treasury has to send it back."
 
 > **Alexander Fontes:** "If we set up a state company, we cover the whole bill. We pay the 43.0 now. The Treasury gets the receipts once the water starts running."
+
+> **Lara Vento:** "We have to keep those trucks on the road too. How much would we need today if somebody shared the cost?"
 
 > **Alexander Fontes:** "A partnership. We pay 26.0, a private operator pays the rest, and we share the receipts from the system."
 

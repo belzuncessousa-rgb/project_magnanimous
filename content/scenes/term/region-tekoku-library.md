@@ -17,6 +17,13 @@ In the room above the library, the director has cleared the long table. An organ
 
 > **Festival organizer:** "The groups already meet here. The grant would pay for a hall, travel and a stage. The older singers in one of the choirs still know all the words in Veldran. There's no bus from their village after dark, though. I'd like to book one for them."
 
+1. **Ask which song the choir usually starts with.**
+   ↳ The organiser sings a few bars under her breath. From the stairs somebody sings the next line. She cups her hand to her mouth. "Thursday, Paulo! We've changed the rehearsal!"
+2. **Look at the names with the student.**
+   ↳ She has pencilled in three versions of one surname. "My aunt says it depends on which priest christened you. I'm ringing the owner before we print it."
+
+## readers
+
 The curator turns the list so you can see the entry the student was checking. It is a box of handwritten readers a teacher kept from the old Veldran classes.
 
 > **Curator:** "Her family will lend them if we write down who can take them out and when they'll come back. Two schoolteachers asked whether they could bring classes in to read them. We'd need someone here on the days they can come."

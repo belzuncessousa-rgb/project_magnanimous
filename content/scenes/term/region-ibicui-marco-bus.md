@@ -14,6 +14,10 @@ portraits: [marco]
 
 The district bus planner has brought back the sheet with the route number. The operator's departure sheet and the port rota are clipped behind it. The kitchen volunteer points to the stop by the gate, then moves her finger down to the time her shift ends.
 
+> **Lara Vento:** "Is it far from the gate?"
+
+> **Kitchen volunteer:** "Depends whether you've got to change your shoes. I once ran out in my work clogs. You could hear me coming long before you saw me."
+
 > **Bus planner:** "On the working nights they've listed, the last bus goes twelve minutes before she clocks out. For two million the operator can move the departure twenty minutes later through the end of the term. That gives her eight minutes to get to the stop."
 
 > **Kitchen volunteer:** "Eight minutes? Yes, I can make that. Could you let us know which day it'll change? My neighbour catches that bus when the shops shut. She'll have an extra twenty minutes to wait."

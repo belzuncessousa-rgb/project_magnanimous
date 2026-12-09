@@ -56,6 +56,8 @@ Fontes points to a blank line above the place for your signature.
 
 > **Alexander Fontes:** "A state company. We pay the 61.0 now. Once the mine opens, the company makes regular payments to the Treasury."
 
+> **Lara Vento:** "Can we keep an interest in the mine without finding all sixty-one today?"
+
 > **Alexander Fontes:** "With a partnership, we put up part of the cost. We pay 36.5, a private operator pays the rest, and we share the income once the mine opens."
 
 > **Alexander Fontes:** "A concession requires no payment from the Treasury. The operator pays us 20.0 at signature and keeps the income from the mine. I expect the state company would pay us more over what's left of the term."

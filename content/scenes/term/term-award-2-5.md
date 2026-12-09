@@ -42,6 +42,8 @@ Marne opens the river plan beside a sheet of proposed sailing times. The survey 
 
 > **Alexander Fontes:** "We could set up a state company. We pay the 40.0 now. Once the boats are running, the fares go to the Treasury."
 
+> **Lara Vento:** "What if the fares in the first year barely cover the crews? Could we share that risk?"
+
 > **Alexander Fontes:** "A partnership. We pay 24.0, a private operator pays the rest, and we share the receipts from the service."
 
 > **Alexander Fontes:** "A concession requires no Treasury payment. The operator pays us 6.0 at signature and keeps the service receipts. A state company would pay more to the Treasury across the rest of the term."

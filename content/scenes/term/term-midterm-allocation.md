@@ -77,6 +77,8 @@ Livia sees the visitor out and leaves both sheets beside the green case. Fontes 
 
 > **Alexander Fontes:** "The Katanaí port authority: 40.0 now, against the 3.0 a turn it brings in. The power utility: 65.0 now, against 5.0 a turn. The development bank: 50.0 now, against 4.0 a turn."
 
+> **Lara Vento:** "How many times would those accounts have paid us by the time my successor takes this chair?"
+
 > **Alexander Fontes:** "Keep any one of them for a full term and you’ll earn more than you’d get by selling it. The question is how badly you need the money today."
 
 1. **"Sell the Katanaí port authority."** `[show if: !flag.port_authority_sold]` `[gain: 40 FC]` `[flag: control.port_authority = private]` `[flag: port_authority_sold = true]` `[-2 ECON]` `→ opening`

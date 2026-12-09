@@ -49,6 +49,8 @@ Fontes lifts the top signature page. The space for the operator is blank.
 
 > **Alexander Fontes:** "We could bring in a partner. We pay 39.0, a private operator pays the rest, and we share the income from the yard."
 
+> **Lara Vento:** "Suppose the trains run full from the first week. Who gets the freight money if we sign the yard over?"
+
 > **Alexander Fontes:** "With a concession, we don't put up any money. The operator pays us 15.0 at signature and keeps the income. By the end of the term I'd expect us to have earned more with a state company."
 
 Marne turns back to the first page of the estimate.

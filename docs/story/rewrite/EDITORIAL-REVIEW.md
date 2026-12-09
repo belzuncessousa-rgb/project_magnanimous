@@ -2,6 +2,8 @@
 
 First pass on the pilot and selected later scenes in the [first-term manuscript](FIRST-TERM-MANUSCRIPT.md). This review measures the experience of reading and making choices. The timing targets come from the author. The scene treatments below are editorial proposals.
 
+The subsequent [playable scene review](PLAYABLE-SCENE-REVIEW.md) records the December 9 pass against all 238 scene files.
+
 ## Review standard
 
 - **Speech throughout the manuscript.** The Congress line is a diagnostic. Read the exchange aloud and ask what this person would naturally say to this listener. Livia can speak in full sentences without losing precision. Lara's “That's fifty” works as an immediate reaction. Save clipped speech for an intentional voice, moment or change in pressure. Read characters across adjacent scenes for repeated cadences, identical sentence shapes and replies that sound like summaries of their own dialogue.

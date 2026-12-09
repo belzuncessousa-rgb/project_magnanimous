@@ -22,4 +22,4 @@ The clerk hands you the registry's reply. She's brought along one of the council
 1. **"Send both valid address forms to the federal offices."** `[show if: flag.veldra_name_effective]` `[flag: veldra_address_notice = true]`
    ↳ The clerk sends federal mailrooms both address forms with the registry date. She underlines the instruction about replying to anyone whose papers still say St. Veldra.
 2. **"Keep the council record with the standing address instructions."** `[show if: !flag.veldra_name_effective]` `[flag: veldra_address_notice = true]`
-   ↳ The clerk files the reply under St. Veldra and sends the standing mailing instructions to the federal offices.
+   ↳ The clerk writes St. Veldra on the file tab. "The postman knows both names. It's the machine in the sorting office I have trouble explaining things to." She sends the standing address to the federal offices.

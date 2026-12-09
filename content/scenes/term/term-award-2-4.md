@@ -48,6 +48,8 @@ Marne finds the page for the operator. It starts with the duties that come with 
 
 > **Alexander Fontes:** "We can also split the cost. We pay 41.0, a private operator pays the rest, and we share the income from the yard."
 
+> **Lara Vento:** "So the same train could bring in money for the yard every morning and Treasury would see it only once?"
+
 > **Alexander Fontes:** "Give them a concession and we pay nothing up front. The operator pays us 9.0 at signature and keeps the income. A state company would bring us more by the end of the term."
 
 > **Tobias Marne:** "We expect a private operator to bring in more freight sooner. If you choose a concession, it'll be their timetable once the yard opens, within the terms on this page. We'd have a say under a partnership."

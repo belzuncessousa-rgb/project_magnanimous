@@ -17,7 +17,15 @@ follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting 
 
 `[if: (chapter == 6 || (chapter == 7 && turn <= 2)) && crisis.civilian_authority >= 4.5 && !flag.barracks_warned && !flag.authority_survived]` `→ barracks`
 
-> **Aldric Voss:** "I have the staffing returns from the border posts and the Institute's teaching estimate. The posts and the Institute would each need their own start date."
+> **Aldric Voss:** "Look at the name on these two letters. The Institute wants him for the first teaching term. His border post wants to know whether to keep his room."
+
+> **Lara Vento:** "Which does he want?"
+
+> **Aldric Voss:** "He wants to be asked. He's quite right. We've managed to discuss him twice without anyone ringing him."
+
+He separates the teaching estimate from the staffing return and leaves room beside each for a start date.
+
+> **Lara Vento:** "What do you still need from Treasury before either of them can start?"
 
 ⚙️ Start cost (Claude, skeleton; budget dossier R4). Must convey: each programme started costs a one-time 5.0 from the Treasury now (the engine adds it to every programme option, from TUNING.budget.programmeStartCost; keep this figure equal to it), and its running cost is already inside the department total. Tone: the minister stating the price before the choice.
 

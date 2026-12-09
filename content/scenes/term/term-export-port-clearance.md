@@ -18,4 +18,4 @@ portraits: [marne]
 1. **"Register the shared window and post the crews' hours."** `[flag: rail_export_port_clearance = shared]` `[flag: rail_export_review = released]`
    ↳ The director, delegate and buyer file matching copies. Dispatch posts the next berth window beside the crews' hours.
 2. **"Keep the signed order and wait for a berth."** `[flag: rail_export_port_decision = wait]`
-   ↳ The director leaves the loads on the waiting list. The buyer keeps the order open pending a new berth notice.
+   ↳ The director telephones the yard. "Leave the loads where they are. I'll ring the minute there's a berth." The buyer wants to know whether to cancel the order. He asks her to keep it open.

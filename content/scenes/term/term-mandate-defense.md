@@ -30,7 +30,7 @@ Voss brings the register of boats he mentioned at the palace. He sets a second s
 2. **"Modernise the border staff"** `[show if: !flag.initiative.border_staff && !flag.mandate.border_staff]` `[flag: mandate.border_staff = true]` `[flag: mandate_left.defense -= 1]` `→ more`
    ↳ > **Aldric Voss:** "I'll ask the posts which vacancies they can fill first. I want the register to show which boats actually have crews when I bring it back."
 3. **"Keep the current instructions."** `[show if: !(flag.mandate.ballistics_institute || flag.mandate.border_staff)]` `→ END`
-   ↳ > **Aldric Voss:** "I'll tell the districts to work from the current roster. The Institute can keep the applications it already has."
+   ↳ > **Aldric Voss:** "I'll ring the posts before anybody makes up a new roster. The Institute can hold on to the applications. Some of those people are waiting to hear before they take another job."
 4. **"Leave the other instructions as they are."** `[show if: flag.mandate.ballistics_institute || flag.mandate.border_staff]` `→ END`
    ↳ Voss puts away the other estimate and clips the instruction you've given him to the front of his folder.
 

@@ -24,6 +24,6 @@ Salgado brings the form a district office uses when it sends Justice a complaint
 1. **"Ask the registry to give every complainant a receipt with a contact office."** `[flag: justice_referral_action = receipt]`
    ↳ Salgado marks the existing form where the contact information goes.
 2. **"Show me which files the current offices can review this month."** `[flag: justice_referral_action = capacity]`
-   ↳ > **Renata Salgado:** "I'll ask for the numbers and any deadlines the receiving offices have already set."
+   ↳ > **Renata Salgado:** "I'll ring the people opening the post. They can tell me how many complaints are waiting and which ones will miss a hearing date if they sit another week."
 3. **"Keep the current instructions."** `[flag: justice_referral_action = current]`
    ↳ Salgado takes the form back to the registry.

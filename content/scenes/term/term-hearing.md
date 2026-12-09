@@ -17,6 +17,8 @@ turn: 1
 
 ⚙️ The hearing (corruption dossier; draft 2 B). It follows the committee's request of 7.3 by one turn, or arrives without the government's records when that request was ignored (`hearing_records == 'withheld'`, engine). Two ways out, both Lara's own: answer the exhibits (the finding comes at 8.2: `term-hearing-finding`) or resign (`term_ending = resigned`, `resignation_reason = hearing`). Nobody advises her. Amanda's notebook is on the committee's list when she kept one as a witness (`amanda_status == 'witness'`). Tone: a clerk's voice; the weight is in what is listed.
 
+The people in the gallery stand when you come in. A woman halfway down the row stays sitting and somebody behind her asks her to take off her hat. In the room where they're going to decide whether you keep your job, two people are having an ordinary whispered argument about seeing over a hat.
+
 The committee clerk puts the exhibit list in front of you. The copy on the committee's table is open to the same page.
 
 > **Committee clerk:** "We're here to hear your response to the evidence on this list. The Senate will decide whether you remain in office. Before we begin, you have the right to submit your resignation."

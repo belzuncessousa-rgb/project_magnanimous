@@ -35,7 +35,7 @@ Once the vicar has gone, Muul takes his seat with the FFF's proposal. He leaves 
 > **Kerner Muul:** "We propose two units in the next services appropriation for meal centres. The centres would admit anyone and file the meal register once a month."
 
 1. **"Put the costed grant in the legislative agreement."** `[show if: seats.fff > 0]` `[flag: fff_bill_position = submitted]` `[flag: fff_negotiating_relationship = true]` `[flag: fff_deal = grant]` `[+1 RELIG]` `-> close`
-   ↳ Muul takes the grant proposal. He'll ask his senators to read it alongside the rest of the bill.
+   ↳ Muul folds the grant proposal inside his copy of the bill. "I'll ask them to read both. They can at least do me the courtesy of reading the page our people wrote."
 2. **"Bring back a programme any eligible provider can use."** `[show if: seats.fff > 0]` `[flag: fff_bill_position = revise]` `[flag: fff_negotiating_relationship = true]` `[flag: fff_deal = open_rules]` `[flag: muul_bridge_possible = true]` `-> close`
    ↳ Muul makes a note to ask the municipalities what they would need to administer a grant under the same rules for every applicant.
 3. **"Keep the grant and the bill separate."** `[flag: fff_bill_position = separate]` `[fff opinion -1]` `[-1 RELIG]` `-> close`

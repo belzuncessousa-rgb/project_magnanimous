@@ -492,9 +492,6 @@ Fontes turns the summary towards himself.
 3. **"Publish it and identify the previous government's responsibility."** `[flag: hole_castelar = true]`
    ↳ Fontes pauses.
    ↳ > **Alexander Fontes:** "Where we can establish that responsibility, I will include it. I would prefer not to name officials before we have examined their records."
-4. **"That's an order, Alexander. Figure it out."** `[flag: alexander_ordered = true]`
-   ↳ He sets his glasses down and looks at you.
-   ↳ > **Alexander Fontes:** "Very well. I'll prepare a recommendation and send it to your office."
 
 ##### corvel
 
@@ -571,7 +568,7 @@ Fontes writes a short note on the cover of his summary.
 
 A woman shifts her son to her other shoulder when the ticket number changes. Dara moves his chair out of the aisle so she can see the display.
 
-> **Dara** — “They came in on the early bus. The last one home leaves just after four.”
+> **Dara** — “They came in on the early bus. The last one home leaves at three.”
 
 The director shows you the afternoon roster. One nurse covers both outpatient bookings and calls from the district clinics. On Dara’s second page, household payment authority ends before the next full cycle.
 
@@ -585,7 +582,38 @@ Dara waits until she is looking back at the display before asking the director h
 
 **Inspect** · Current outpatient sessions and household renewals serve existing patients and registered households in Mognagna and Ibira. A shorter staffed rota moves appointments. A lower payment reaches the same households with less money. Narrower eligibility removes households from the list. Public Health System can add staffed follow-up sessions at Sugar Bay after cover and bookings are arranged. Staff cost continues after setup. Social Assistance / Transfers can extend household coverage at the first funded, verified payment run. Transfers recur.
 
-**“What if we reduce the payments?”** Dara puts the two lists side by side. “Here, every household gets less. On this other list, the people we take off get nothing. The district still has to tell each of them before the next payment.” Return to the visit. If Lara pledged better living conditions, she can ask which change people would feel first. Continue the dry-season discussion and Sollis’s tobacco proposal under their own gates.
+**“What if we reduce the payments?”** Dara puts the two lists side by side. “Here, every household gets less. On this other list, the people we take off get nothing. The district still has to tell each of them before the next payment.” Return to the visit. If Lara pledged better living conditions, she can ask which change people would feel first.
+
+Someone knocks twice and puts a head around the door. The local radio reporter has a live slot in five minutes. Could they have the president for a minute before then?
+
+> **Owin Dara:** "Are you ready to go out? They'll want to ask about the water. Porper's already sending trucks to twelve towns inland."
+
+> **Lara Vento:** "This early?"
+
+> **Owin Dara:** "Usually we get a little longer. If it rains in March they'll manage. It's when people have to start buying water with the housekeeping money that I worry about what the children are eating."
+
+1. **"Give me a second. Have I got biro on my cheek?"**
+   ↳ Dara looks. "Just by your ear." He offers you his handkerchief and waits while you use the dark glass in the office door.
+2. **"Walk out with me, Owin."**
+   ↳ He holds the door. On the stairs you can already hear somebody testing the sound.
+3. **Go ahead and find the reporter.**
+   ↳ You follow the cable from the socket just inside the entrance to a woman crouched beside a tape recorder.
+
+The reporters have left a gap by the ramp for people coming out. A man with a camera steps into the gap to get you in focus. The radio reporter puts a hand on his elbow. He looks round, sees the wheelchair coming up behind him and gives the woman room.
+
+> **Reporter:** "Sorry, Madam President. Could you stand on my left? My lead won't reach. We heard the governor this morning about the water trucks. My listeners already know when the next one's due. What they're asking us about now is their children."
+
+She brings the microphone up between you.
+
+> **Reporter:** "One mother rang us this morning. She said, ‘By the time I've paid for water, what am I going to feed them?’ We told her you were visiting the hospital and we'd put that to you. What should we tell her?"
+
+1. **"Nobody in Mognagna will go hungry while I'm in office."** `[approval +3 @ mognagna]` `[dara loyalty +2]` `[fontes loyalty -1]` `[flag: promised_no_hunger = true]`
+   ↳ By noon, the local stations are playing your answer on the hour. That evening Amanda passes on a question from Fontes. How much should he put aside for food aid?
+2. **"We're preparing for the dry season, and we'll be honest about what it costs."** `[approval +1 @ mognagna]` `[fontes loyalty +1]`
+   ↳ The reporter lowers the microphone. "When you have a figure, could your office ring us here? Last time we had to wait for the capital station to give us our own news." She writes the studio number on the back of Dara's visitor pass.
+3. **"I came to listen today. Decisions will come with the budget."** `[dara loyalty -1]`
+   ↳ > **Reporter:** "All right. I've got you saying we'll hear in March. I'll put that to the governor when he comes on after lunch."
+   ↳ Dara looks as though he'd have liked a second minute at the microphone. The light is already out.
 
 #### The report from Ibicuí
 
@@ -629,19 +657,19 @@ Salgado waits until the clerk is out of earshot. “She'll have an answer about 
 
 ##### envelope
 
-Salgado moves an unmarked envelope towards the edge of her desk.
+The flap of the envelope is sealed with clear tape. Salgado lifts it by the corners.
 
-> **Renata Salgado:** "An anonymous allegation was sent to this office shortly after the election. It concerns contracts in Mognagna and appears to name Pelan Avros."
+> **Lara Vento:** "Who brought it in?"
 
-She leaves the envelope where it is.
+> **Renata Salgado:** "Somebody who wanted the porter to promise he'd put it straight into my hands. He remembers writing my name in his book. He never got theirs."
 
-> **Renata Salgado:** "I have not yet examined its contents in detail. It will need to be assessed by the appropriate authorities. I wanted to inform you because Avros leads your deputies in Congress."
+1. **"And what makes you think it's about Avros?"**
+   ↳ **Renata Salgado:** "Contracts in Mognagna. Three times I've had people come as far as my office to talk about them. Ask if they'll let me write Pelan's name down and suddenly everybody remembers a bus they have to catch. This time someone actually left me something."
+2. **"Could somebody else have a copy?"**
+   ↳ **Renata Salgado:** "They might. The only envelope my porter signed for was this one. I wish I could tell a witness exactly where their name would go once they put it on paper."
+3. **Let her keep it in her hands.**
+   ↳ She rubs a loose edge of the tape back down with her thumb. The writing on the front has smudged a little where the porter held it.
 
-1. **"What do you know about the allegation?"**
-   ↳ > **Renata Salgado:** "Only what was indicated when it arrived. An allegation is not proof. We need to establish whether there is anything that can be corroborated."
-2. **"Have other people received it?"**
-   ↳ > **Renata Salgado:** "I don't know. Whoever sent this may have sent copies elsewhere."
-3. **"I see."**
 
 ##### assessment
 
@@ -684,7 +712,30 @@ Voss folds his estimate when a member of the guard stops to adjust a buckle. He 
 - **“Keep the Guard. Remove the ceremonial orders.”** Voss marks the armour and halberd orders. “They can use what they have. The protection detail will be here as usual.” Record the trim and verified net savings when effective.
 - **“Arrange a transfer of protective duties to federal police.”** Show when the office can use this authority. Voss asks to agree the transfer date with their director. Record disbandment only after the verified handoff, and credit effective net savings once.
 
-Keep any conversation about archives and the protective handover on their own records.
+When the guards disperse, Voss asks for a word in the arcade about the families asking to see the military archives.
+
+Voss takes off his cap. From this side of the arcade you can hear the guards greeting the people who waited for them at the fence.
+
+> **Aldric Voss:** "A corporal I knew used to drive for the ministry. When he applied for his pension he had to fetch his old duty sheets. He showed me one. There was his name, the address he'd driven to and the hour he got back. He asked me what I'd make of that if I were his daughter."
+
+> **Lara Vento:** "What would you make of it if you were looking for your brother?"
+
+> **Aldric Voss:** "I'd want the address. I can see why Mrs. Delmar keeps asking. But I knew the driver. He said he spent most of those afternoons in the street waiting for an officer to come out. Nobody wrote that part down."
+
+1. **"Did you ask him what he saw while he waited?"**
+   ↳ Voss turns his cap over. "No. I wish I had now. I was helping an old man get his pension. If I could ask him now, I'd start with which door the officer went through."
+2. **"What did you tell him to say to his daughter?"**
+   ↳ > **Aldric Voss:** "To sit down with her and tell her about those years while she could still ask him questions. He told me she was twelve. I'd been picturing a grown woman."
+3. **Let him finish.**
+   ↳ He watches the last of the families leave the fence before he goes on.
+
+> **Aldric Voss:** "When the army went back to barracks, the civilian government agreed those files would stay sealed. Men with very little say in what went on went home on the strength of that agreement. Some still serve. If I ask them to take a government at its word again, what am I supposed to say about the last time?"
+
+> **Lara Vento:** "What undertaking did anybody give Mrs. Delmar's mother?"
+
+> **Aldric Voss:** "I don't know that anybody even went to see her. They should have. I'd go with Renata tomorrow if Mrs. Delmar wanted me there. What I'm asking you to keep is the agreement about the files. I've stood in front of men who served under me and told them it binds me too. If you decide otherwise you'll need somebody else at Defense to carry it out."
+
+Lara can acknowledge his position, give him her word for this year, speak for the families, or reserve her decision.
 
 #### The Senator from Ibicuí
 

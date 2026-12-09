@@ -25,6 +25,10 @@ The Justice minister lays one invoice and a handwritten note on your desk. The p
 
 > **Renata Salgado:** "This invoice accounts for the first payment. I asked Accounts about the second one. Until we see the original entry, we can't even be sure the money went out."
 
+> **Lara Vento:** "You said she wrote the numbers down herself. Does anybody she works with know she brought them here?"
+
+> **Renata Salgado:** "She hopes they don't. She asked the clerk to ring her at home, and then she realised she'd be at work when he rang."
+
 > **Lara Vento:** "What did she ask for?"
 
 > **Renata Salgado:** "A name and a phone number. She wants to talk to whoever has her papers before she goes back to work on Monday."

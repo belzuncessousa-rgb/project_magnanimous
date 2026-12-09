@@ -17,7 +17,14 @@ scheduled: true
 
 Livia accompanies Senator Augusta Lessa into your office. Lessa has represented Ibicuí in the Senate for twelve years and belongs to the Capital Party. You are familiar with her from your own time in the Senate; she is a persistent speaker on matters affecting your home state.
 
-She places a folder on the table and shakes your hand.
+She puts her folder down to shake your hand and looks for the chair she used the last time she came here. Livia has to move her bag off it.
+
+1. **"Is that still the comfortable one?"**
+   ↳ Lessa sits down and considers the question. "It was twelve years ago. I may have been the comfortable one."
+2. **Take the seat beside her.**
+   ↳ She moves her papers so you can both read them. Her visitor's pass is caught inside the cover. She slips it back into her pocket.
+
+## greeting
 
 > **Augusta Lessa:** "Congratulations, Madam President. I hope you've had an opportunity to settle in."
 

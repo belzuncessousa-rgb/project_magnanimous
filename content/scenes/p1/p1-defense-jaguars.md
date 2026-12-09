@@ -104,15 +104,30 @@ You follow him into the covered arcade.
    ↳ > **Aldric Voss:** "I'll make sure she has someone at Defense she can speak to directly."
 3. **Hear him out.**
 
+## driver
+
+Voss takes off his cap. From this side of the arcade you can hear the guards greeting the people who waited for them at the fence.
+
+> **Aldric Voss:** "A corporal I knew used to drive for the ministry. When he applied for his pension he had to fetch his old duty sheets. He showed me one. There was his name, the address he'd driven to and the hour he got back. He asked me what I'd make of that if I were his daughter."
+
+> **Lara Vento:** "What would you make of it if you were looking for your brother?"
+
+> **Aldric Voss:** "I'd want the address. I can see why Mrs. Delmar keeps asking. But I knew the driver. He said he spent most of those afternoons in the street waiting for an officer to come out. Nobody wrote that part down."
+
+1. **"Did you ask him what he saw while he waited?"**
+   ↳ Voss turns his cap over. "No. I wish I had now. I was helping an old man get his pension. If I could ask him now, I'd start with which door the officer went through."
+2. **"What did you tell him to say to his daughter?"**
+   ↳ > **Aldric Voss:** "To sit down with her and tell her about those years while she could still ask him questions. He told me she was twelve. I'd been picturing a grown woman."
+3. **Let him finish.**
+   ↳ He watches the last of the families leave the fence before he goes on.
+
 ## settlement
 
-Voss takes off his cap.
+> **Aldric Voss:** "When the army went back to barracks, the civilian government agreed those files would stay sealed. Men with very little say in what went on went home on the strength of that agreement. Some still serve. If I ask them to take a government at its word again, what am I supposed to say about the last time?"
 
-> **Aldric Voss:** "Some of the officers I deal with today were already serving when civilian government returned. They understood that the records would stay closed under the settlement. I've told them I would defend that arrangement."
+> **Lara Vento:** "What undertaking did anybody give Mrs. Delmar's mother?"
 
-> **Lara Vento:** "What would you do if we opened them?"
-
-> **Aldric Voss:** "I'd resign. And I would explain publicly why I'd done it. I thought you should hear that from me before you discuss it with the cabinet."
+> **Aldric Voss:** "I don't know that anybody even went to see her. They should have. I'd go with Renata tomorrow if Mrs. Delmar wanted me there. What I'm asking you to keep is the agreement about the files. I've stood in front of men who served under me and told them it binds me too. If you decide otherwise you'll need somebody else at Defense to carry it out."
 
 1. **"I understand, General."**
    ↳ He puts his cap back on.
@@ -123,8 +138,8 @@ Voss takes off his cap.
    ↳ `[if: !flag.delmar_time_asked && flag.voice_tone == 'tentative']` *It is true for this year. You said nothing about the next one.*
    ↳ `[if: !flag.delmar_time_asked && flag.voice_tone == 'hold']` *One year. He heard the word.*
    ↳ `[if: !flag.delmar_time_asked && flag.voice_tone != 'tentative' && flag.voice_tone != 'hold']` *A year is long enough to pass a budget with the army quiet.*
-3. **"Then I hope your reasons are good. I'll have mine."** `[voss loyalty -1]` `[flag: path_hold += 1]`
-   ↳ > **Aldric Voss:** "I'm sure we both will."
+3. **"I owe those families an answer too, General."** `[voss loyalty -1]` `[flag: path_hold += 1]`
+   ↳ > **Aldric Voss:** "Yes, you do. If you find an answer you can give them while keeping the files sealed, I'd like to hear it."
 4. **"I'll examine the question before I decide."**
    ↳ > **Aldric Voss:** "I'll send you the ministry's reading of the settlement. I expect Renata will want to give you hers."
 
@@ -137,7 +152,7 @@ Voss takes off his cap.
 2. **"Ask Kesht what the cartels know about our patrols."** `[kesht loyalty +1]` `[voss loyalty -1]`
    ↳ > **Aldric Voss:** "He'll know something. He won't tell me how he knows it."
 3. **"New boats alone won't solve Ibira."** `[-1 FORCE]`
-   ↳ > **Aldric Voss:** "No. But the old ones are a problem anyway."
+   ↳ > **Aldric Voss:** "I'd agree with you there. I'd still like to be able to tell a boatman when he can have his engine back. At the moment the workshop has to strip one of the other boats to get the parts."
 
 Voss walks with you as far as the door to the palace offices. His aide stays behind to gather the budget papers.
 

@@ -1789,3 +1789,7 @@ Updated the UI-owned map and correspondence browser test. Message pins now follo
 ### ChatGPT · 9 December 2026 · Playthrough map and tablet
 
 Updated the UI-owned atlas and tablet, the country data loader, trade simulation and related story conditions. Each place opens one text list of notices. Country and state sheets use stationery. News and Social remember which published pages the player has opened. Reports retain their per-document read state. The international sheet uses authored GDP. The regional radio exchange now follows the Culture and Festivals Fund decision.
+
+### ChatGPT · 9 December 2026 · First-term dialogue review
+
+Reviewed the 238 playable scene files and revised 67. The three principal rewrites are Sugar Bay General, The Envelope and The Jaguars. Removed the order to Fontes from The Debt. Updated the two working manuscripts and the engineering-owned frozen choice labels for the changed menus. The [editorial index](../story/rewrite/PLAYABLE-SCENE-REVIEW.md) records a reading for each scene.

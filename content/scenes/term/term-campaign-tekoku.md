@@ -16,6 +16,10 @@ turn: 2
 
 The chair at the chamber of commerce hands the agenda to the university delegation. A municipal official starts to speak before the chair has come back to her seat. He has brought two sets of instructions from the office.
 
+> **Lara Vento:** "Are both of those for me?"
+
+He looks down. "The clean one's yours. My wife's shopping is on the back of mine." He checks before he hands it over. The chair has found her seat by then.
+
 > `[if: !flag.tekoku_federal_settlement_effective && flag.tekoku_assembly_return != 'contested']` **Resident:** "We've had calls all week from people checking which form to bring. Whose signature do I tell them to look for?"
 
 > `[if: flag.tekoku_federal_settlement_effective]` **Resident:** "The new registry took my application. My father still wants to know which office can replace his old pension card."

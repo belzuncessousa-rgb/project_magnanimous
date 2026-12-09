@@ -29,7 +29,7 @@ Fontes turns the domestic estimate towards you.
 2. **"Send the domestic estimate to the award review."** `[flag: project_financing_followup = domestic]`
    ↳ > **Tobias Marne:** "I'll attach the site papers. You'll have the details and the price in front of you when you decide whether to sign."
 3. **"Close the financing request and reserve the capital."** `[flag: project_financing_followup = reserve]` `[flag: project1_held = true]`
-   ↳ Fontes puts the replies back in their folder. Marne takes the draft work order with him.
+   ↳ Fontes slips the replies back into their envelopes. Marne keeps the draft work order. "If anyone rings about a start date," he says, "give them my number. I've had two calls already."
 4. **"Send the equipment-only offer to the first rail award."** `[show if: flag.great_project == 4 && flag.zharan_financing_project == 4 && flag.zharan_financing]` `[flag: project_financing_followup = early_equipment]`
    ↳ Fontes takes the bank's offer for the equipment out from under the rest of the proposal.
    ↳ > **Alexander Fontes:** "This is the 12.0 billion for loading equipment at the existing yard. The bank would pay the supplier named on the schedule, and we would repay the bank. I'll put this beside the domestic order. We'd take on the loan only if you sign the order that uses it."

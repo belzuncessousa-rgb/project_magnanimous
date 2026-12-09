@@ -151,6 +151,6 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 1. **"Release the verified results."** `[show if: flag.livia_handoff_release != 'president']` `[flag: public_record = released]`
    ↳ > **Livia Harvan:** "I'll send the verified pages to the press office for release. The open items stay on the list with their current dates."
 2. **"Prepare the record for the next administration."** `[flag: public_record = handover]`
-   ↳ > **Livia Harvan:** "I'll put the record in the handover file. The next office can see which replies still need its approval."
+   ↳ > **Livia Harvan:** "I'll leave it in the handover file with my telephone number. Whoever takes this desk will want to know why some people are still waiting to hear from us."
 3. **"Read the replies and approve the public release."** `[show if: flag.livia_handoff_release == 'president']` `[cost: 1 PT]` `[flag: public_record = released]`
    ↳ The chief of staff takes the approved replies and gives the press office the dated record for release.
