@@ -1797,3 +1797,7 @@ Replaced both Salgado portrait masters and their WebP derivatives. Authored ages
 ### ChatGPT · 9 December 2026 · First-term dialogue review
 
 Reviewed the 238 playable scene files and revised 67. The three principal rewrites are Sugar Bay General, The Envelope and The Jaguars. Removed the order to Fontes from The Debt. Updated the two working manuscripts and the engineering-owned frozen choice labels for the changed menus. The [editorial index](../story/rewrite/PLAYABLE-SCENE-REVIEW.md) records a reading for each scene.
+
+### ChatGPT · 9 December 2026 · Scene character references and arrivals
+
+Updated the scene reader and stage directions in the UI, parser and narrative tracks. The Blue Room exercises a ten-person cabinet. Sugar Bay General keeps the unnamed visitor in dialogue, and The Envelope has separate coverage for direct reception and delegation. The authoring conventions are in docs/SCENE-FORMAT.md and the browser checks in e2e/scene-people.spec.ts. Review on desktop and phone.

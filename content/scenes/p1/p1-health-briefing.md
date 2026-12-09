@@ -5,6 +5,7 @@ kind: briefing
 location: sugar-bay
 token: health
 portraits: [dara]
+openingCast: []
 background: hospital-corridor
 chapter: 1
 turn: 2
@@ -17,7 +18,7 @@ scheduled: true
 
 At Sugar Bay General a porter has wedged the front door open with his shoe so a woman on crutches can get through. Your party starts through after her. He lets the door swing shut on the photographer and goes back to work.
 
-Dara is waiting by the lifts. A little girl runs up to him with a ticket. He bends down to read it.
+Dara is waiting by the lifts. A little girl runs up to him with a ticket. He bends down to read it. `[room: dara]`
 
 > **Owin Dara:** "You've got the right floor, love. See where that lady's taking her coat off? Ask her when she sits down."
 

@@ -6,7 +6,8 @@ location: capital
 required: false
 when: "(flag.fff_negotiating_relationship || flag.coalition_offer.fff == 'accepted' || flag.pulpit_tour || flag.muul_bridge) && flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && seats.fff > 0 && flag.cabinet_deal.fff != 'none'"
 background: president-office
-portraits: [muul]
+portraits: [muul, durres]
+openingCast: [muul]
 chapter: 8
 turn: 2
 ---
@@ -22,7 +23,7 @@ Muul asks where the campaign staff will speak to the press. Then he asks for a s
 
 > **Kerner Muul:** "I've got the wording our conference authorised. Read the last page before I give anyone outside a copy."
 
-`[if: flag.pulpit_tour]` Elom Durres has come with him. He stands by the door with the programme of the tour under his arm.
+`[if: flag.pulpit_tour]` Elom Durres has come with him. He stands by the door with the programme of the tour under his arm. `[room: durres]`
 
 > `[if: flag.pulpit_tour]` **Elom Durres:** "Eleven churches, Madam President. I brought the programme with the dates on it. The people who put chairs out at each stop wanted the conference to have a copy."
 

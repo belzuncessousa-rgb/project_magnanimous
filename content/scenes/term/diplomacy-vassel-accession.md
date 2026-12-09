@@ -8,6 +8,7 @@ scheduled: false
 when: "(flag.arenza_charter_in_force && flag.strait_port_terms == 'capacity_requested') || flag.veldmoor_terms == 'academy'"
 background: president-office
 portraits: [aroun, kaval]
+openingCast: [aroun]
 chapter: 7
 turn: 3
 ---
@@ -54,7 +55,7 @@ Aroun opens a letter on the Royal Academy of Veldmoor's paper. The Education min
 
 > `[if: flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "The council is satisfied that the people on the land at Tauá have a say in the works. That's the question it put to us."
 
-> `[if: flag.veldmoor_member]` **Helena Kaval:** "Our researchers have applied for that seat for thirty years. I'll tell the rector tonight and ask who can go to the next meeting."
+> `[if: flag.veldmoor_member]` **Helena Kaval:** "Our researchers have applied for that seat for thirty years. I'll tell the rector tonight and ask who can go to the next meeting." `[room: kaval]`
 
 > `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'files']` **Celeste Aroun:** "They've turned down our application. It says our decision still leaves the families without the records they asked for."
 
@@ -62,6 +63,6 @@ Aroun opens a letter on the Royal Academy of Veldmoor's paper. The Education min
 
 > `[if: !flag.veldmoor_member && flag.veldmoor_condition == 'taua']` **Celeste Aroun:** "They've turned down our application. It says the file still gives it no assurance that the people at Tauá will be heard on the works."
 
-> `[if: !flag.veldmoor_member]` **Helena Kaval:** "The researchers can carry on with the programme. I'll tell the rector what the council decided. Our people still won't have a vote when it meets."
+> `[if: !flag.veldmoor_member]` **Helena Kaval:** "The researchers can carry on with the programme. I'll tell the rector what the council decided. Our people still won't have a vote when it meets." `[room: kaval]`
 
 → END

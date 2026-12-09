@@ -2,7 +2,8 @@
 id: p2-intelligence-briefing
 title: The service Kesht can staff
 location: capital
-portraits: [kesht, livia]
+portraits: [kesht, livia, independent_intelligence]
+openingCast: [kesht, livia]
 chapter: 2
 turn: 1
 scheduled: true
@@ -19,7 +20,7 @@ Kesht sets two thin files on the desk. Livia has brought the service's staffing 
 
 > **Darian Kesht:** "I have enough people to run one of these teams properly. If I can hire more, we could take on both jobs or go further with the one you choose. I'll still need to know which you'd like us to start with."
 
-`[flag: met.independent_intelligence = true]` Kesht introduces Nuno Sá, the analyst who wrote the summaries. Sá pulls a loose sheet from under the staffing list and lays it between the two files.
+`[flag: met.independent_intelligence = true]` Kesht introduces Nuno Sá, the analyst who wrote the summaries. Sá pulls a loose sheet from under the staffing list and lays it between the two files. `[room: independent_intelligence]`
 
 > **Nuno Sá:** "There's one copy of this sheet for both files, Minister. It shows which posts the teams have in common."
 

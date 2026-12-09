@@ -8,6 +8,7 @@ turn: 2
 required: false
 when: "flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped"
 portraits: [belzens, solano, avros]
+openingCast: []
 background: president-office
 ---
 
@@ -17,7 +18,7 @@ background: president-office
 
 `[if: !flag.lucas_workshop]` `→ green-room`
 
-Lucas Belzens catches you outside the studio. In his trade circular the two sisters from Katanaí are holding an export award.
+Lucas Belzens catches you outside the studio. In his trade circular the two sisters from Katanaí are holding an export award. `[room: belzens]`
 
 > **Lucas Belzens:** "Third order. Twelve new jobs, exactly as we worked it out. In June I was still telling audiences what a good living those two made. The younger one sold her half in March."
 
@@ -42,7 +43,7 @@ Lucas Belzens catches you outside the studio. In his trade circular the two sist
 
 ## green-room | The Green Room
 
-`[if: flag.candidate != 'cp']` The floor manager shows you to the waiting room. Edvar Solano is by the window. He pushes his folded notes into his pocket when you come in.
+`[if: flag.candidate != 'cp']` The floor manager shows you to the waiting room. Edvar Solano is by the window. He pushes his folded notes into his pocket when you come in. `[room: reset solano]`
 
 ⚙️ The Capital Party ticket (author's decision, 1 December 2026): Lucas Belzens is her running mate and has no lectern tonight; the third lectern is the Popular Movement's. One line from Lucas at the door, coloured by `bond.lucas`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
@@ -103,7 +104,7 @@ The moderator sets the clock where all three lecterns can see it. A woman in the
 
 ⚙️ The third lectern on a Capital Party run: the Movement's candidate, Pelan Avros while he leads the bench (`!avros_charged && avros_outcome != 3`), otherwise the bench's new leader (unnamed). He brings no charge the engine derives. He answers for decisions that already happened and says what the Movement got for four years of its votes: the market measures its delegates counted (`pm_market.tax`, `.veto`, `.retention`), the bench's own request left unpaid (`bench_debt.pm` with `bench_debts = broken`) and, in Avros's mouth, the day the department came for him and the government took no position (`avros_outcome == 2`). One opening question, then only the lines that apply. None of it is a factual error, so no correction is offered: she stands on the programme, answers him, or concedes.
 
-> `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "For four years the Movement's bench voted this President's budgets. I counted those votes myself. Tonight she stands under another party's name. What did the Movement get for them?"
+> `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "For four years the Movement's bench voted this President's budgets. I counted those votes myself. Tonight she stands under another party's name. What did the Movement get for them?" `[room: avros]`
 
 > `[if: flag.candidate == 'cp' && !flag.avros_charged && flag.avros_outcome != 3 && flag.pm_market.tax]` **Pelan Avros:** "The tax law passed with the Capital Party's votes. Tell the people who elected you who pays less under it."
 

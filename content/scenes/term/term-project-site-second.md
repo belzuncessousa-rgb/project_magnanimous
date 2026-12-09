@@ -8,7 +8,8 @@ required: true
 scheduled: true
 order: 2
 when: "(flag.great_project2 == 2 || flag.great_project2 == 3 || flag.great_project2 == 4 || flag.great_project2 == 6) && !flag.project2_awarded && !flag.project2_held"
-portraits: [marne, kaval, works]
+portraits: [marne, kaval, works, independent_planning]
+openingCast: [marne]
 background: construction-site
 chapter: 6
 turn: 1
@@ -24,7 +25,7 @@ Marne has asked for one morning before you sign anything.
 
 > **Tobias Marne:** "I’ve got the order ready for you. Can we take a look at the site together before you sign?"
 
-`[flag: met.independent_planning = true]` Site engineer Iara Melo kneels on one corner of the survey to hold it flat. Three people have drawn on it in different inks. She has written their names in the margin.
+`[flag: met.independent_planning = true]` Site engineer Iara Melo kneels on one corner of the survey to hold it flat. Three people have drawn on it in different inks. She has written their names in the margin. `[room: independent_planning]`
 
 > **Iara Melo:** "I took a clean copy out to each group. People say different things to an engineer on her own. I've put the changes on one sheet so everybody can see them before we price anything."
 
@@ -40,7 +41,7 @@ Marne lets the engineer do the explaining.
 
 ## campus | Atiaiaba, the Campus
 
-The rector of the university in Tekoku meets you behind the physics building. Helena Kaval walks over from the edge of the car park, where the survey team has marked the footprint of the proposed wing.
+The rector of the university in Tekoku meets you behind the physics building. Helena Kaval walks over from the edge of the car park, where the survey team has marked the footprint of the proposed wing. `[room: kaval works]`
 
 > `[if: flag.hub_partner == 'university']` **Helena Kaval:** "You asked the university to run the laboratories. The rector has brought a proposed intake and a list of firms that could take students on placement."
 

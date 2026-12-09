@@ -52,6 +52,7 @@ export interface DialogueStage {
   label: string;
   pose: DialoguePose;
   cast: string[];
+  supporting: string[];
   showEnvironment: boolean;
 }
 
@@ -76,7 +77,7 @@ export function resolveDialogueStage(meta: Pick<SceneMeta, 'id' | 'background' |
   let cast = [...new Set(meta.portraits.filter(id => id !== playerId))];
   // Family is on the phone in the revised first night, not in the residence.
   if (firstNight) cast = beat && residenceSoloBeats.has(beat) ? [] : cast.filter(id => id === 'amanda');
-  return { background, label: room.label, pose: room.pose, cast: cast.slice(0, room.slots),
+  return { background, label: room.label, pose: room.pose, cast: cast.slice(0, room.slots), supporting: cast.slice(room.slots),
     showEnvironment: !!background && meta.id !== 'p1-tutorial' };
 }
 

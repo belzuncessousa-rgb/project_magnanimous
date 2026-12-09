@@ -8,6 +8,7 @@ required: true
 scheduled: true
 when: "flag.celia_died"
 portraits: [amanda, marco, ivone, solano]
+openingCast: [ivone]
 background: tamarin-kitchen
 chapter: 6
 turn: 3
@@ -30,7 +31,7 @@ On the morning of the funeral in September, it rained from first light. People s
 
 > `[if: flag.budget.health != 'cut' && flag.mother_visits_promised && !(flag.celia_visits >= 2)]` **Father:** "She used to leave your chair out on Sundays. When she started going round to Ivone's, she'd ask me to ring her there if you came."
 
-> `[if: !flag.marco_arrested || flag.marco_released]` **Marco Prestes:** "We shut the kitchen for the morning. The woman who makes the coffee asked me to tell your father there's a pot of soup for him when we open."
+> `[if: !flag.marco_arrested || flag.marco_released]` **Marco Prestes:** "We shut the kitchen for the morning. The woman who makes the coffee asked me to tell your father there's a pot of soup for him when we open." `[room: marco]`
 
 → funeral
 
@@ -60,7 +61,7 @@ On the morning of the funeral in September, it rained from first light. People s
 
 ## rivals | The Letter and the Back Row
 
-Before the service, Amanda brings you one envelope out of the stack your sister has been setting aside. The hand is neat and the paper is plain.
+Before the service, Amanda brings you one envelope out of the stack your sister has been setting aside. The hand is neat and the paper is plain. `[room: amanda]`
 
 > `[if: flag.lucas_favour == 'accepted']` **Amanda Troes:** "It's from Lucas Belzens. He mentions the physician he sent. Listen to this. 'He told me your mother made him wait while she finished her crossword. I wish I'd had the chance to meet her, Lara. I'm very sorry.'"
 
@@ -75,7 +76,7 @@ Before the service, Amanda brings you one envelope out of the stack your sister 
 
 `[if: flag.pastor_photo || flag.promised_tabernacle_visit]` Pastor Ezequiel reads the psalm she had marked in her own Bible. He reads it slowly, the way she liked.
 
-When the church empties you see Edvar Solano in the last pew. On the steps he takes your father's hand in both of his. Your father bends closer to hear him over the rain.
+When the church empties you see Edvar Solano in the last pew. On the steps he takes your father's hand in both of his. Your father bends closer to hear him over the rain. `[room: reset solano]`
 
 1. **Let him finish speaking to your father and leave.** `→ evening`
    ↳ Solano puts his hat on in the rain and walks down the hill alone.
@@ -84,7 +85,7 @@ When the church empties you see Edvar Solano in the last pew. On the steps he ta
 
 ## evening | The House
 
-In December your father puts the invoice back in the dresser. He brings down a clean cup for Amanda, who has come to take you back to the residence. She sits at the table while he goes out to return a dish to Ivone.
+In December your father puts the invoice back in the dresser. He brings down a clean cup for Amanda, who has come to take you back to the residence. She sits at the table while he goes out to return a dish to Ivone. `[room: reset amanda]`
 
 > `[if: flag.lara_course == 'hold']` **Amanda Troes:** "She asked me once whether you were keeping your promises. I told her you had kept more than I expected. She wanted an example, so I gave her one."
 

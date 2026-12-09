@@ -6,7 +6,7 @@ location: capital
 required: false
 when: "chapter >= 5 && flag.mandate_open.intelligence && (flag.midterm_budget_signed || done.term-final-allocation)"
 background: president-office
-portraits: []
+portraits: [kesht]
 follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting (revision, December 2026): the ministers whose totals were raised come in after the green case, one after another
 ---
 

@@ -6,6 +6,7 @@ kind: crisis
 location: capital
 token: crisis
 portraits: [mertens, livia, lessa, avros, vando]
+openingCast: [mertens, livia]
 background: congress-gallery
 ---
 

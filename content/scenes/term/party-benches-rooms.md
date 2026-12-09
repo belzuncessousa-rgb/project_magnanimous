@@ -8,6 +8,8 @@ follows: p2-reform-push   # the same sitting in the Vice President's office: no 
 order: 11.5               # between the bench round (11) and the drafting table (12), which are played in order
 when: "turn == 1 && !done.term-pec-vote"
 portraits: [mertens, livia, odel, mantel, belzens, vando, solano, daur, baal, muul, telves, curite, keln, babau, avros]
+openingCast: [mertens, livia]
+resetCastAt: [corridor, rooms-close]
 background: vp-office
 chapter: 4
 turn: 1
@@ -53,7 +55,7 @@ Lessa and the two Capital Party senators have left. Mertens stays in his chair a
 
 ⚙️ Odel Harvan (party leader) and Mantel Harvan (bench leader, first speaking part). Red lines: any change to the Senate seats, any change to the presidential count. Swallowed with senators' immunity in the text and one promise outside it. Side-demands: a ministry in the next cabinet (the existing "ministry, later", collected at 6.2) or the district works list in the party's order. Dry, exact; Odel writes dates down.
 
-Odel Harvan leads the Order and Progress Party, the Vice President's party and your coalition partner. He has brought his desk diary. Mantel Harvan, who leads the party's twenty senators on the floor, moves his chair close enough to set their list between them.
+Odel Harvan leads the Order and Progress Party, the Vice President's party and your coalition partner. He has brought his desk diary. Mantel Harvan, who leads the party's twenty senators on the floor, moves his chair close enough to set their list between them. `[room: odel mantel]`
 
 > `[if: flag.lessa_odel_message == 'full']` **Odel Harvan:** "Livia rang me after Lessa came to you. I appreciated hearing what you said before somebody asked me to vote on it."
 
@@ -105,9 +107,9 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 ⚙️ Lucas Belzens (party leader, Ibicuí) and Vando Trembolo (bench leader, Tapira), in person for the second time this sitting if Lara heard them in the bench round. Red line: one vote per state in the presidential count (Lucas; it can only be filed at the second reading, 5.2, and a promise made here still counts there). Swallowed with retention and one more of the party's clauses, and the road. Side-demand: the federal road to the farm districts of Tapira (collides with the Front's border road). Politics only.
 
-`[if: flag.seen.p2-reform-push.round.3]` Lucas Belzens and Vando Trembolo come back in and take the chairs they had an hour ago.
+`[if: flag.seen.p2-reform-push.round.3]` Lucas Belzens and Vando Trembolo come back in and take the chairs they had an hour ago. `[room: belzens vando]`
 
-`[if: !flag.seen.p2-reform-push.round.3]` Lucas Belzens leads the Capital Party and sits for Ibicuí. Vando Trembolo leads its bench and sits for Tapira. They come in together and sit apart.
+`[if: !flag.seen.p2-reform-push.round.3]` Lucas Belzens leads the Capital Party and sits for Ibicuí. Vando Trembolo leads its bench and sits for Tapira. They come in together and sit apart. `[room: belzens vando]`
 
 > **Caio Mertens:** "Senators, I want to know what you can take from here to the rest of your bench."
 
@@ -147,11 +149,11 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 ⚙️ Edvar Solano (party leader) and Henrick Daur (bench leader). After a refusal at 3.2 (`nf_channel == 'refused'`) Solano does not come and Daur speaks alone. Red line: a Senate by population (Tekoku behind Mognagna). The bench starts hostile, so it takes both requests, with retention and state services in the text. Side-demands: the border road in Tekoku (collides with the Capital Party's road) and a public statement (a deed done today: it costs time and a little approval in Mognagna, and leaves no debt). Solano: politics only; his private life is not written here.
 
-`[if: flag.nf_channel == 'refused']` Henrick Daur comes in alone. He leads the National Front's twelve senators.
+`[if: flag.nf_channel == 'refused']` Henrick Daur comes in alone. He leads the National Front's twelve senators. `[room: daur]`
 
 > `[if: flag.nf_channel == 'refused']` **Henrick Daur:** "Senator Solano is not coming. You told him you would oppose the Front in every state, and he took you at your word. I lead the bench, and the bench is what votes."
 
-`[if: flag.nf_channel != 'refused']` Edvar Solano leads the National Front, whose strength is in Tekoku. Henrick Daur leads its twelve senators. Solano takes the chair by the window and lets Daur begin.
+`[if: flag.nf_channel != 'refused']` Edvar Solano leads the National Front, whose strength is in Tekoku. Henrick Daur leads its twelve senators. Solano takes the chair by the window and lets Daur begin. `[room: solano daur]`
 
 > **Caio Mertens:** "Senator Daur. The text first."
 
@@ -194,7 +196,7 @@ Mantel runs his finger down the names before Odel closes the diary.
 
 ⚙️ Pastor Suren Baal (party leader) and Pastor Kerner Muul (bench leader). No red line: the room shows a bench that can simply be pleased. It wants state authority over services and dislikes a Senate by output. Side-demand: the family centres as a line in Social Programmes (collides with the Vanguard's housing line). Courteous; Muul does the arithmetic.
 
-Pastor Suren Baal leads the Faith and Family Front. Pastor Kerner Muul leads its nine senators. Baal shakes your hand and Mertens's before he sits.
+Pastor Suren Baal leads the Faith and Family Front. Pastor Kerner Muul leads its nine senators. Baal shakes your hand and Mertens's before he sits. `[room: baal muul]`
 
 > **Caio Mertens:** "Pastor Baal, Pastor Muul. Which part of the constitution brought you here?"
 
@@ -224,9 +226,9 @@ Pastor Suren Baal leads the Faith and Family Front. Pastor Kerner Muul leads its
 
 ## room-ca | The Civic Alliance
 
-`[if: done.party-ca-terms]` Roan Telves and Maria Curite were in your office in November. Curite opens the notebook she brought then to a page she's marked with a folded corner.
+`[if: done.party-ca-terms]` Roan Telves and Maria Curite were in your office in November. Curite opens the notebook she brought then to a page she's marked with a folded corner. `[room: telves curite]`
 
-`[if: !done.party-ca-terms]` Roan Telves, the Civic Alliance leader, takes a seat beside his colleague Maria Curite. She won the Laurel Award for her research. She puts an open notebook between them as Telves takes out his copy of the proposals.
+`[if: !done.party-ca-terms]` Roan Telves, the Civic Alliance leader, takes a seat beside his colleague Maria Curite. She won the Laurel Award for her research. She puts an open notebook between them as Telves takes out his copy of the proposals. `[room: telves curite]`
 
 > **Caio Mertens:** "Senator Telves, which provisions should we look at first?"
 
@@ -269,7 +271,7 @@ Curite looks up from the notebook. Telves gives her the copy Mertens has been re
 
 ⚙️ Ziara Keln (party and bench leader) and Professor Amber Babau (first speaking part; the party's theorist). Red line: a Senate by output. Swallowed with equalization and temporary orders ended in the text, and one promise. Side-demands: a housing line in Social Programmes (collides with the family centres) or a seat for Babau on the wage council (business dislikes it). The bench voted for Lara and holds no ministry: "critical support". Keln is practical; Babau explains.
 
-Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold no ministry. Professor Amber Babau teaches at the university and writes the party's programme. Keln sits; Babau stays standing until Mertens points at a chair.
+Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold no ministry. Professor Amber Babau teaches at the university and writes the party's programme. Keln sits; Babau stays standing until Mertens points at a chair. `[room: keln babau]`
 
 > **Caio Mertens:** "Senator Keln. Professor. Which clauses would give you something to take back to your party?"
 
@@ -307,7 +309,7 @@ Ziara Keln leads the Communist Vanguard. Its six senators voted for you and hold
 
 ⚙️ Pelan Avros, bench leader of the Popular Movement, alone: the party's leader is Lara. Listed only while he leads the bench (`avros_outcome` unset or 2). No red line; its Mognagna and Ibira senators vote against a Senate by output. Side-demand: the Movement's districts first on the works list (collides with the OPP's order). Warm, a little aggrieved.
 
-Pelan Avros leads the Popular Movement's twenty-four senators. He comes in without a paper.
+Pelan Avros leads the Popular Movement's twenty-four senators. He comes in without a paper. `[room: avros]`
 
 > **Caio Mertens:** "Pelan. How many of your people can we ask to support a change?"
 

@@ -7,6 +7,7 @@ token: foreign
 required: false
 background: president-office
 portraits: [aroun, casimir]
+openingCast: [aroun]
 chapter: 5
 turn: 3
 ---

@@ -5,6 +5,7 @@ kind: personal
 location: katanai
 token: personal
 portraits: [celia, amanda, dara]
+openingCast: []
 background: hospital-ward
 chapter: 4
 turn: 2
@@ -51,7 +52,7 @@ Your father answers on the ward. He asks you to wait while Celia takes off her g
 
 ## message
 
-Amanda writes down the ward number.
+Amanda writes down the ward number. `[room: amanda]`
 
 > **Amanda Troes:** "I'll give him my direct number. If he gets an answer while you're in a meeting, he can leave word with me."
 
@@ -59,7 +60,7 @@ Amanda writes down the ward number.
 
 ## ward
 
-`[flag: seen_celia_ill = true]` At the hospital, you find your father sitting beside Celia's bed with the newspaper folded to the sports page. He stands when you enter and gives up his chair.
+`[flag: seen_celia_ill = true]` At the hospital, you find your father sitting beside Celia's bed with the newspaper folded to the sports page. He stands when you enter and gives up his chair. `[room: reset celia]`
 
 Celia is watching the television mounted on the opposite wall.
 
@@ -136,7 +137,7 @@ Celia looks at your father.
 
 ## dara
 
-Dara meets you in the corridor away from the beds. A nurse is taking the appointment book back to the desk. He lets her pass before he speaks.
+Dara meets you in the corridor away from the beds. A nurse is taking the appointment book back to the desk. He lets her pass before he speaks. `[room: reset dara]`
 
 > **Owin Dara:** "I can ask if the right specialist has a place. If you ask for her to be moved up the list, the clinic will have to check whether another patient would have to wait. I want you to have that answer before a date changes."
 
@@ -151,7 +152,7 @@ Dara meets you in the corridor away from the beds. A nurse is taking the appoint
 
 ⚙️ Lucas Belzens's call (D3). He is the leader of the party that votes against most of what she signs, and he sat across the table at the bench round in February. He offers one thing and asks for nothing. Neutral and short; the warmth or the coldness is Lara's. Personal detail (why his family has a physician worth offering, what illness he knows): author and ChatGPT.
 
-Amanda comes in from the corridor with her telephone held against her coat.
+Amanda comes in from the corridor with her telephone held against her coat. `[room: reset celia amanda]`
 
 > **Amanda Troes:** "Senator Belzens is on the line. He says it is not about the Senate. He asked me to say that first."
 
@@ -218,7 +219,7 @@ Celia raises a hand as you prepare to leave.
 
 ## next-day
 
-The next day, Amanda sets the ward number beside your telephone. She has written *after lunch* on the card.
+The next day, Amanda sets the ward number beside your telephone. She has written *after lunch* on the card. `[room: reset amanda]`
 
 1. **Make the call after lunch.** `[cost: 1 PT]` `[flag: celia_ward_call_status = 2]` `[celia loyalty +1]` `→ END`
    ↳ Amanda checks whether the ward can take the call before transferring it. Celia answers after a moment.

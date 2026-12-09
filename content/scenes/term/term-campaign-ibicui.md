@@ -7,7 +7,8 @@ required: false
 scheduled: true
 when: "flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && flag.campaign_count < 3"
 background: president-office
-portraits: []
+portraits: [sena, marco, lessa]
+openingCast: []
 chapter: 8
 turn: 2
 ---
@@ -63,15 +64,15 @@ Folding chairs line the school corridor at Vila Tamarin. A woman at the door len
 
 ⚙️ The Movement's side on a Capital Party run (Claude, review round 2 T25; author's answer 11: the Popular Movement fields Pelan Avros, or its bench's new leader). Dorival Sena says whom the Confederation backs: the Movement's candidate, unless a port deal was signed (`port_settlement` = strike_deal / compact / indexed / sectoral) and Marco still trusts her (`marco_bond == 'held'`), in which case it prints no name. Marco, where he has not broken with her, says the same thing as a neighbour. They want her to hear it from them and not from a poster. No vote moves here.
 
-> `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held')]` **Dorival Sena:** "The Confederation's posters carry the Movement's candidate this year. Forty years with one party, Madam President. You are the one who changed lists."
+> `[if: flag.candidate == 'cp' && !((flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held')]` **Dorival Sena:** "The Confederation's posters carry the Movement's candidate this year. Forty years with one party, Madam President. You are the one who changed lists." `[room: sena]`
 
-> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held']` **Dorival Sena:** "We're leaving the name off the Confederation's posters this year. After what you signed at the port, Madam President, how am I supposed to ask our members to vote for Belzens's list?"
+> `[if: flag.candidate == 'cp' && (flag.port_settlement == 'strike_deal' || flag.port_settlement == 'compact' || flag.port_settlement == 'indexed' || flag.port_settlement == 'sectoral') && flag.marco_bond == 'held']` **Dorival Sena:** "We're leaving the name off the Confederation's posters this year. After what you signed at the port, Madam President, how am I supposed to ask our members to vote for Belzens's list?" `[room: sena]`
 
-> `[if: flag.candidate == 'cp' && flag.marco_bond != 'broken' && flag.cv_price != 'warned']` **Marco Prestes:** "I'll pour your coffee whatever list you're on, Lara. I won't hand out the Capital Party's paper on this hill. Don't ask me."
+> `[if: flag.candidate == 'cp' && flag.marco_bond != 'broken' && flag.cv_price != 'warned']` **Marco Prestes:** "I'll pour your coffee whatever list you're on, Lara. I won't hand out the Capital Party's paper on this hill. Don't ask me." `[room: marco]`
 
 ⚙️ Lessa answers for the note left without a reply (`lessa_unanswered`, written in the sitting that confirmed equal seats; representation and mechanics-pec reviews, round 2, B54). She is a senator for Ibicuí and stands at the back of the hall.
 
-> `[if: flag.lessa_unanswered]` **Augusta Lessa:** "I sent your office the seat table with a note, and had no reply. Ibicuí still has twenty seats in a hundred. I came to hear what you tell this hall about that."
+> `[if: flag.lessa_unanswered]` **Augusta Lessa:** "I sent your office the seat table with a note, and had no reply. Ibicuí still has twenty seats in a hundred. I came to hear what you tell this hall about that." `[room: lessa]`
 
 > `[if: flag.celia_died]` **Resident:** "We were sorry about your mother. She came to the kitchen on Fridays. Nobody has sat in her place."
 
@@ -97,10 +98,10 @@ Folding chairs line the school corridor at Vila Tamarin. A woman at the door len
 5. **"Put the streets still waiting on the public handover list."** `[show if: flag.sanitation_first_service && (flag.project.6 == 'operating')]` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: sanitation_remaining_published = true]`
    ↳ > **Lara:** "Planning will publish which streets still need an order and who has their estimates."
 6. **"Ask Marco to speak before you."** `[show if: flag.cv_price == 'signed' && flag.marco_bond != 'broken']` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]` `[flag: marco_on_stage = true]`
-   ↳ `[if: flag.marco_platform_signed]` > **Marco Prestes:** "I brought the sheet you signed. Here are the wages we asked you to put in it, and here are the titles. Some of the people who asked are in this room. I'd like them to hear your answer."
-   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage == 'indexed']` > **Marco Prestes:** "People at the port want to see when the floor goes up and how the office works it out. I'll leave the microphone with you. The woman in front brought her daughter's slip."
-   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage == 'raised']` > **Marco Prestes:** "Some of the people here have seen the new rate on their slip. They'd like to know where to go when the contractor still pays at the old one."
-   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage != 'indexed' && flag.minimum_wage != 'raised']` > **Marco Prestes:** "I said I'd put the questions to you in front of everyone. There's the wage floor and there's the land. I'll give the microphone back so they can hear your answer."
+   ↳ `[if: flag.marco_platform_signed]` > **Marco Prestes:** "I brought the sheet you signed. Here are the wages we asked you to put in it, and here are the titles. Some of the people who asked are in this room. I'd like them to hear your answer." `[room: marco]`
+   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage == 'indexed']` > **Marco Prestes:** "People at the port want to see when the floor goes up and how the office works it out. I'll leave the microphone with you. The woman in front brought her daughter's slip." `[room: marco]`
+   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage == 'raised']` > **Marco Prestes:** "Some of the people here have seen the new rate on their slip. They'd like to know where to go when the contractor still pays at the old one." `[room: marco]`
+   ↳ `[if: !flag.marco_platform_signed && flag.minimum_wage != 'indexed' && flag.minimum_wage != 'raised']` > **Marco Prestes:** "I said I'd put the questions to you in front of everyone. There's the wage floor and there's the land. I'll give the microphone back so they can hear your answer." `[room: marco]`
 7. **"Promise what is coming next."** `[show if: flag.record.col.ibicui == 'rose']` `[flag: campaign_count += 1]` `[approval +3 @ ibicui]`
    ↳ > **Lara:** "If I'm returned, I'll put the streets still waiting for a connection in the first works estimate. The utility can give the committee a copy of the proposed list."
    ↳ > **Resident:** "Put the house numbers next to the streets. There are people on my lane who still share a tank."

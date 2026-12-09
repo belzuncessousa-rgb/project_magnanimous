@@ -7,7 +7,7 @@ required: false
 scheduled: true
 when: "flag.first_budget_signed && flag.mandate_open.chief_of_staff"
 background: president-office
-portraits: []
+portraits: [livia]
 chapter: 2
 turn: 3
 follows: term-first-allocation   # merged by meeting (revision, December 2026): the ministers whose totals were signed come in after the green case, one after another

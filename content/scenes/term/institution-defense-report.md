@@ -6,7 +6,8 @@ location: capital
 required: false
 when: "flag.first_budget_signed && done.p1-defense-jaguars"
 background: president-office
-portraits: [voss, cazal]
+portraits: [voss, cazal, independent_defense]
+openingCast: [voss]
 defense_office: true
 chapter: 4
 turn: 1
@@ -25,7 +26,7 @@ The Defense minister brings the notebook he used in the courtyard. He opens it b
 
 > `[if: flag.initiative.ballistics_institute]` **Aldric Voss:** "The Institute has a separate list. Its first students need a host and instructors before it can send an opening date."
 
-`[flag: met.independent_defense = true]` Quartermaster Davi Rios keeps the ministry's equipment register and checks it against depot receipts. He brings it over with one hand under the spine, where the green cloth has split, and holds it open at the right month for the minister.
+`[flag: met.independent_defense = true]` Quartermaster Davi Rios keeps the ministry's equipment register and checks it against depot receipts. He brings it over with one hand under the spine, where the green cloth has split, and holds it open at the right month for the minister. `[room: independent_defense]`
 
 > `[if: flag.budget.defense == 'cut']` **Davi Rios:** "The reduced Defense total is in the register. Next to each repair we had to postpone, I've written the workshop and the office that's waiting for it."
 
@@ -48,7 +49,7 @@ The minister points to a pencilled entry at the bottom of the page. Rios shows h
 
 ⚙️ The first officers' warning. Must convey: nobody has threatened anyone; officers are asking who still speaks for them; Voss tells her before anyone else does. One line per cause, each an earlier decision. Tone: formal, uneasy. The first answer only hears him.
 
-The Defense minister waits until the quartermaster has left. He closes the register and keeps his hand on it.
+The Defense minister waits until the quartermaster has left. He closes the register and keeps his hand on it. `[room: -independent_defense]`
 
 > **Aldric Voss:** "Officers have been asking who still speaks for them. So far they've brought that question to my office. I wanted you to hear it here."
 
@@ -66,7 +67,7 @@ The Defense minister waits until the quartermaster has left. He closes the regis
    ↳ > **Aldric Voss:** "I'll tell the chiefs what you've promised. They'll look for the total on the next signed allocation."
 3. **"Invite the chiefs to lunch. I'll listen to them myself."** `[cost: 1 PT]` `[flag: command_assured = true]` `[flag: command_warning = met]` `[armed_forces opinion +1]`
    ↳ > **Aldric Voss:** "I'll ask them to come. I can give them the topics we've just discussed so they know what you're willing to hear."
-   ↳ At lunch, General Ernesto Cazal comes in service dress, without decorations. The Chief of Army Staff waits for the others to take their seats before he addresses you.
+   ↳ At lunch, General Ernesto Cazal comes in service dress, without decorations. The Chief of Army Staff waits for the others to take their seats before he addresses you. `[room: cazal]`
    ↳ > **Ernesto Cazal:** "Thank you for inviting us, Madam President. The last time a decision like this was taken, some of my officers first heard about it in the papers. I'd appreciate a call."
 4. **"The budget stands. Officers do not ask the Republic who speaks for them."** `[flag: command_warning = refused]` `[flag: path_hold += 1]` `[-1 FORCE]`
    ↳ > **Aldric Voss:** "I'll tell them the budget stands and remind them where they're to send their requests."

@@ -9,6 +9,7 @@ scheduled: true
 when: "flag.labor_compact || flag.port_settlement == 'compact' || flag.tax_reformed == 2 || flag.export_agreement || flag.private_coinvestment || flag.port_concession_extension || flag.control.port_authority == 'private' || flag.control.project1 == 'private' || flag.control.project2 == 'private' || flag.emergency_orders == 'signed'"
 background: port-office
 portraits: [brandt, salgado, sena]
+openingCast: [brandt]
 chapter: 7
 turn: 2
 ---
@@ -68,11 +69,11 @@ From the inspectorate's window you can see a column of trucks waiting to enter t
 
 > `[if: flag.compact_exemption]` **Inspector:** "His solicitor sent me that. The year you gave the small firms ran out in March. I've left the earlier slips out of the count. These are all from April."
 
-> **Dorival Sena:** "Read the hours on both copies. The crew asked him for an answer before they stopped. I want his name on the notice when it goes out."
+> **Dorival Sena:** "Read the hours on both copies. The crew asked him for an answer before they stopped. I want his name on the notice when it goes out." `[room: sena]`
 
 > **Lucia Brandt:** "He's a member of my federation. The pay records speak for themselves. I also want an answer on the stoppage. Other employers are reading the same notice rules."
 
-> `[if: !flag.salgado_resigned]` **Renata Salgado:** "We can issue both notices or fine the employer and put the stoppage through as a dispute. Give the inspector an instruction she can sign."
+> `[if: !flag.salgado_resigned]` **Renata Salgado:** "We can issue both notices or fine the employer and put the stoppage through as a dispute. Give the inspector an instruction she can sign." `[room: salgado]`
 
 > `[if: flag.salgado_resigned]` **Acting Justice Minister:** "The inspector can put a penalty on the employer's notice and enter the stoppage as a dispute. If you want a penalty for the crew as well, it needs its own notice."
 

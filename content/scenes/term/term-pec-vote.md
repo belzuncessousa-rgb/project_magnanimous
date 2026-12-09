@@ -7,7 +7,8 @@ required: true
 scheduled: true
 order: 13
 background: congress-gallery
-portraits: [livia, lessa, arturo, gaciarez]
+portraits: [livia, lessa, arturo, gaciarez, vando]
+openingCast: [livia, lessa]
 chapter: 4
 turn: 1
 follows: term-pec-draft   # merged by meeting (revision, December 2026): the drafting table and the vote are one sitting; "Back to the draft" reopens both as before
@@ -27,7 +28,7 @@ From the government seats you can see the clerk matching the names on the attend
 
 > **Livia Harvan:** "I'll see that they get a copy."
 
-> `[if: flag.side.cp.farms]` **Vando Trembolo:** "The growers keep asking which page the road is on. I've told them it goes through Planning. May I send them there when we're done here?"
+> `[if: flag.side.cp.farms]` **Vando Trembolo:** "The growers keep asking which page the road is on. I've told them it goes through Planning. May I send them there when we're done here?" `[room: vando]`
 
 > `[if: flag.side.cp.farms]` **Livia Harvan:** "Send them to my office. The road is a separate undertaking. I can tell them who has it in Planning."
 

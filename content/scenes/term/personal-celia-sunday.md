@@ -8,6 +8,7 @@ required: false
 when: "!flag.strike_unresolved"
 background: president-office
 portraits: [celia, amanda, marco, ivone]
+openingCast: []
 chapter: 5
 turn: 3
 ---
@@ -24,7 +25,7 @@ turn: 3
 
 ## lunch
 
-It is the second Sunday of the month. In Vila Tamarin your father pulls the kitchen table away from the wall and brings in a chair from the yard. Your security detail has a plate of sliced bread out there. Ivone knocks on the kitchen window and holds up an empty water jug. Your father takes it from her at the door.
+It is the second Sunday of the month. In Vila Tamarin your father pulls the kitchen table away from the wall and brings in a chair from the yard. Your security detail has a plate of sliced bread out there. Ivone knocks on the kitchen window and holds up an empty water jug. Your father takes it from her at the door. `[room: celia ivone]`
 
 > **Celia Vento:** "Sit there. Not at the head. You're not at the head of anything in this house."
 
@@ -48,7 +49,7 @@ It is the second Sunday of the month. In Vila Tamarin your father pulls the kitc
 
 > `[if: flag.lara_course == 'corrupt']` **Celia Vento:** "People bring me things for you. Envelopes, a ham. I send them back. I'd like to know why they think I wouldn't."
 
-`[if: done.p3-marco && (!flag.marco_arrested || flag.marco_released)]` Marco comes in from the yard with the empty bread plate. Celia gives him the knife and points him towards the loaf.
+`[if: done.p3-marco && (!flag.marco_arrested || flag.marco_released)]` Marco comes in from the yard with the empty bread plate. Celia gives him the knife and points him towards the loaf. `[room: marco]`
 
 > `[if: done.p3-marco && flag.strike_force_used && flag.marco_released]` **Marco Prestes:** "One of the men they took from the gate came in for breakfast yesterday. He asked if he could pay for the woman behind him. I told him he could help me with the bread."
 
@@ -106,7 +107,7 @@ Your mother takes the envelope down. The flap is still open and there are bankno
 
 ⚙️ The face without the family (Celia has died, or there was never a thread to pick up): a Saturday at the Sugar Bay market with Amanda. A fish stall, a woman who recognises her, the detail trying to look like shoppers. The stall owner says one thing about what the government did or did not do, read from the record: the transfers (`initiative.transfers`), a project that opened (`project1_operating`), the strike (`crisis_strikes`). Then the presidency intrudes once: a photograph, or the telephone. `day_off` = taken / public / cut_short.
 
-Amanda puts the folder on the seat and shuts the car door. At the Sugar Bay market she stops beside a stall where the owner is shovelling ice around a row of red fish. Two of your detail are examining the same mango.
+Amanda puts the folder on the seat and shuts the car door. At the Sugar Bay market she stops beside a stall where the owner is shovelling ice around a row of red fish. Two of your detail are examining the same mango. `[room: reset amanda]`
 
 > **Amanda Troes:** "Give me the telephone. If Mertens rings, I'll tell you."
 

@@ -7,6 +7,7 @@ required: false
 when: "((flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && (flag.rail_equipment_loan_drawn || flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow') && !flag.rail_export_order) || (((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !(flag.project1_operating == 1 && flag.taua_award_scope == 'road')) && !flag.ore_offtake) || (((flag.project1_operating == 1 || flag.project2_operating == 1 || flag.project.1 == 'operating') && !(flag.project1_operating == 1 && flag.taua_award_scope == 'road')) && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && !flag.ore_on_rail) || ((flag.project1_operating == 3 || flag.project2_operating == 3 || flag.project.3 == 'operating') && (flag.project1_operating == 4 || flag.project2_operating == 4 || flag.project.4 == 'operating') && done.p2-sadrah && !flag.zharan_trade) || ((flag.project1_operating == 5 || flag.project2_operating == 5 || flag.project.5 == 'operating') && !flag.river_freight_agreement)"
 background: president-office
 portraits: [aroun, marne, pryce, sadrah]
+openingCast: [aroun, marne]
 ---
 
 ⚙️ What Kunasai ships, and on whose terms (merged plan 5.1, draft 2 section D; great-projects review 2.1 and 2.2; economy-market review 2). Unslotted on purpose: it opens the turn after any of its five gates holds, and it comes back when a later project opens a new section (src/game/chapter-five.ts reopenExportOrder), so a mine taken as the second project still gets its buyer. One meeting, Celeste Aroun and Tobias Marne, with up to five items in a fixed order; an item whose gate fails is passed over; each is decided once. Chapter question: what will you build or sell for the long run? This is where a finished project is turned into a contract, and each contract says who sets the terms.
@@ -51,12 +52,12 @@ portraits: [aroun, marne, pryce, sadrah]
 
 > `[if: flag.cartel_toll || flag.cartel_dominance]` **Tobias Marne:** "One thing for this room only. Part of every load on that river is paid for before it reaches the scale. The contractor calls it insurance."
 
-> `[if: flag.export_agreement == 'concession']` **Lionel Pryce:** "Madam President. You gave my government the first refusal last year, and we are taking it up. I have come only for the dates of the first departures."
+> `[if: flag.export_agreement == 'concession']` **Lionel Pryce:** "Madam President. You gave my government the first refusal last year, and we are taking it up. I have come only for the dates of the first departures." `[room: pryce]`
 
 > `[if: flag.export_agreement != 'concession']` **Celeste Aroun:** "The Arennian consortium has given us two offers. We can sell one shipment at a time at the going price. They'll pay more, and pay sooner, if we let them set the terms and take everything the mine produces for ten years."
 
 1. **"Sign the departures."** `[show if: flag.export_agreement == 'concession']` `[flag: export_order = signed]` `[flag: ore_offtake = concession]` `[federation relation +1]` `→ ore-rail-gate`
-   ↳ > **Lionel Pryce:** "I'll give the buyer the signed terms. Let its shipping office know the first date the yard can confirm."
+   ↳ > **Lionel Pryce:** "I'll give the buyer the signed terms. Let its shipping office know the first date the yard can confirm." `[room: pryce]`
 2. **"Sell at the market price, departure by departure."** `[show if: flag.export_agreement != 'concession']` `[flag: export_agreement = standard]` `[flag: export_order = signed]` `[flag: ore_offtake = standard]` `[marne loyalty +1]` `→ ore-rail-gate`
    ↳ > **Tobias Marne:** "I'll enter the market-price terms. Each departure will have its own price and booking."
 3. **"Give them the whole output, on their terms."** `[show if: flag.export_agreement != 'concession']` `[flag: export_agreement = concession]` `[flag: export_order = signed]` `[flag: ore_offtake = concession]` `[federation relation +2]` `[zharan relation -1]` `[business opinion_rv +1]` `[nf opinion_rv -1]` `[-1 IDEN]` `→ ore-rail-gate`
@@ -93,14 +94,14 @@ portraits: [aroun, marne, pryce, sadrah]
 
 ⚙️ Water and railway both open (great-projects combo 3+4, with Nima Sadrah). The irrigated land in Mognagna has a harvest to sell for the first time, and a Zharani buyer will take it by rail through Katanaí at a fixed price for five years. Sadrah wants a steady supplier and a second reason for the berth. `zharan_trade` = mognagna / declined. The fixed price is good now and binds later; the 7.1 creditor's visit and the Mognagna campaign stop read it.
 
-> **Nima Sadrah:** "Madam President, now that Mognagna has water, your growers will be looking for a buyer. We'd take the entire harvest by rail and guarantee them the same price for five years."
+> **Nima Sadrah:** "Madam President, now that Mognagna has water, your growers will be looking for a buyer. We'd take the entire harvest by rail and guarantee them the same price for five years." `[room: sadrah]`
 
 > **Celeste Aroun:** "I'd be happy to get that price this year. I'm less sure about the fourth year. Even if the market goes up, we'll still have to sell at today's price."
 
 1. **"Leave Mognagna free to sell where it chooses, year by year."** `[flag: zharan_trade = declined]` `[zharan relation -1]` `→ freight-gate`
-   ↳ > **Nima Sadrah:** "As you prefer. The offer does not improve with waiting."
+   ↳ > **Nima Sadrah:** "As you prefer. The offer does not improve with waiting." `[room: sadrah]`
 2. **"Sell Mognagna's harvest to Zharan."** `[flag: zharan_trade = mognagna]` `[zharan relation +1]` `[federation relation -1]` `[household +4 @ mognagna]` `[approval_rv +2 @ mognagna]` `[-1 IDEN]` `→ freight-gate`
-   ↳ > **Nima Sadrah:** "I'll send the price to the growers before planting. The first autumn loading dates can go on the freight schedule when the yard confirms them."
+   ↳ > **Nima Sadrah:** "I'll send the price to the growers before planting. The first autumn loading dates can go on the freight schedule when the yard confirms them." `[room: sadrah]`
 
 ## freight-gate
 

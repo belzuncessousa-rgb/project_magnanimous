@@ -8,7 +8,8 @@ scheduled: true
 order: 8
 when: "flag.retired || flag.withdrawn || (done.term-campaign && !flag.campaign_stopped)"
 background: president-office
-portraits: []
+portraits: [late_face_1, late_face_2]
+openingCast: []
 chapter: 8
 turn: 2
 ---
@@ -143,11 +144,11 @@ turn: 2
 ⚙️ Two late faces (author, 2 December 2026): two very capable people Lara only meets here, after the deals are done and the list has gone out with the filing (8.1). Slots `late_face_1` (a candidate for Justice, Interior and Labour) and `late_face_2` (a candidate for Defense), both PLACEHOLDERS — identity to be written by the author and ChatGPT. Only for a president who is running. Each has one short moment (`met.late_face_1`, `met.late_face_2`), and each gives one hidden option to telephone the palace and change the list for that chair: `cabinet.<ministry> = independent`, `cabinet.<ministry>.name = late_face_N`.
 ⚙️ A chair no party holds is taken at no cost. Where the closed list gave that chair to a party (`cabinet.<ministry>` is a party id: any party, not only the Vanguard), the change after the announcement is a public betrayal, stronger than losing the chair at the list. The scene writes `cabinet_switch` and `cabinet_switch.name`, and the engine does the rest at that choice (src/game/cabinet.ts, `lateCabinetSwitch`): four points of that party's opinion, its support withdrawn at once through what the election already reads (`coalition_offer.<party> = declined`, `nf_pact`, `fff_endorses`, `bench_debts`, as at the list), `cabinet_betrayed.<party>` and `cabinet_betrayed.<ministry>` for the lines that answer (the party's leader on election night, `term-election`; one epilogue line). No new election term. The two chairs stay Justice and Defense: making the second face follow whichever chair a party holds would need the placeholder to be two people.
 
-`[if: flag.candidate && !flag.withdrawn && !flag.retired]` `[flag: met.late_face_1 = true]` At the foot of the platform, a woman is folding the hall's copy of the constitution back along its creases. The organiser introduces Lídia Foz. She runs the legal advice desk at the municipal library and took questions while your car was on the way.
+`[if: flag.candidate && !flag.withdrawn && !flag.retired]` `[flag: met.late_face_1 = true]` At the foot of the platform, a woman is folding the hall's copy of the constitution back along its creases. The organiser introduces Lídia Foz. She runs the legal advice desk at the municipal library and took questions while your car was on the way. `[room: late_face_1]`
 
 > `[if: flag.candidate && !flag.withdrawn && !flag.retired]` **Lídia Foz:** "A woman brought a summons for tomorrow. She thought the debate over immunity meant she needn’t go. I showed her whose offices the article actually names. She’s arranged for her sister to open the shop."
 
-`[if: flag.candidate && !flag.withdrawn && !flag.retired]` `[flag: met.late_face_2 = true]` The other woman is Teresa Aral, a retired officer who now teaches public accounts. On her copy of the campaign sheet she has crossed out a column total in green pencil.
+`[if: flag.candidate && !flag.withdrawn && !flag.retired]` `[flag: met.late_face_2 = true]` The other woman is Teresa Aral, a retired officer who now teaches public accounts. On her copy of the campaign sheet she has crossed out a column total in green pencil. `[room: late_face_2]`
 
 > `[if: flag.candidate && !flag.withdrawn && !flag.retired]` **Teresa Aral:** "Your sheet counts the pensioners twice. Once under their old service and again under pensions. My husband’s on both lists. He’d be delighted if it meant he got paid twice."
 

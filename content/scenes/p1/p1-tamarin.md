@@ -5,6 +5,7 @@ kind: personal
 location: vila-tamarin
 token: personal
 portraits: [celia, marco, amanda]
+openingCast: [amanda]
 background: tamarin-kitchen
 chapter: 1
 turn: 3
@@ -21,7 +22,7 @@ Neighbours come out to their doors as you pass. By the time you reach your mothe
 
 At the corner there is a large sign from the Luz years: *GREAT SANITATION WORKS — WORKS WILL RESUME SOON*. Someone has written *WHEN?* underneath in marker pen.
 
-Celia is waiting at her gate. She is wearing her best blouse.
+Celia is waiting at her gate. She is wearing her best blouse. `[room: celia]`
 
 > **Celia Vento:** "You walked up the hill. Good. People should see you can still walk."
 
@@ -57,7 +58,7 @@ The kitchen is small. The calendar on the wall comes from the pharmacy.
 
 ## marco
 
-Marco Prestes arrives without knocking, as he always has. He is in his late sixties and runs a community kitchen in the neighbourhood that opens at six every morning. He has been arrested three times in his life, each time for organising something. He taught you, years ago, how to run a meeting. He is carrying a crate of onions.
+Marco Prestes arrives without knocking, as he always has. He is in his late sixties and runs a community kitchen in the neighbourhood that opens at six every morning. He has been arrested three times in his life, each time for organising something. He taught you, years ago, how to run a meeting. He is carrying a crate of onions. `[room: marco]`
 
 > **Marco Prestes:** "Madam President."
 
@@ -82,7 +83,7 @@ He sits down and accepts a coffee from your mother.
 
 ## evening
 
-It is dark when you leave. You walk down the hill with Amanda. At the bottom, by the cars, she puts her notebook away.
+It is dark when you leave. You walk down the hill with Amanda. At the bottom, by the cars, she puts her notebook away. `[room: reset amanda]`
 
 > **Amanda Troes:** "She'll be all right."
 

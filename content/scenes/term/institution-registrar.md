@@ -6,14 +6,15 @@ location: capital
 required: false
 when: "flag.accountant_review == 'referral' || flag.accountant_review == 'audit'"
 background: president-office
-portraits: [salgado]
+portraits: [salgado, nominee_ca_audit]
+openingCast: [salgado]
 chapter: 6
 turn: 1
 ---
 
 ## opening
 
-Leonor Paes waits for the Justice minister to check the number on her copy against the accountant's receipt. A line runs through the last digit. She slides the carbon underneath toward the minister. One reference matches the invoice in the file, and the request for the other is still open.
+Leonor Paes waits for the Justice minister to check the number on her copy against the accountant's receipt. A line runs through the last digit. She slides the carbon underneath toward the minister. One reference matches the invoice in the file, and the request for the other is still open. `[room: nominee_ca_audit]`
 
 > `[if: flag.accountant_review == 'referral']` **Renata Salgado:** "The receiving office acknowledged the referral. It's still waiting on the accounts office for the second payment record."
 

@@ -8,6 +8,7 @@ required: true
 order: -17
 background: president-office
 portraits: [solano, daur, kesht, mertens]
+openingCast: [kesht]
 ---
 
 ⚙️ Crisis scene (content/crises.json `nf_mobilization`; nationalism dossier N2 and its review, items 1 and 2). The National Front fills the cathedral square of Atiaiaba, the capital of Tekoku. The grievance is money and autonomy: "Tekoku keeps what Tekoku earns". The meter reads what the constitutional sitting left Tekoku (no revenue retention and no state authority fills it; either one drains it), how much Lara has conceded abroad (`submission_degree`), her answer to Solano and Daur at 3.2 to 3.3 (`nf_channel`), the Veldra name, Mondrath, and Tekoku's own approval. This crisis, and not the seat impasse, is what opens Tekoku's petition on its status (`region-tekoku-representation-petition`, `region-tekoku-status`).
@@ -57,7 +58,7 @@ Your phone rings. It’s Caio Mertens, calling from the Senate.
 1. **"Let it pass. A rally is a rally."** `[flag: nf_rally_response = passed]` `→ after`
    ↳ > **Darian Kesht:** "Then we drive back. They will say you came as far as the corner."
 2. **"I'll go up there and answer them. With a fund for Tekoku in my hand."** `[cost: 6 FC]` `[flag: nf_rally_response = answered]` `[flag: tekoku_fund = true]` `[approval_rv +4 @ tekoku]` `[stability_rv +1 @ tekoku]` `[nf opinion +1]` `[flag: nf_course += 1]` `[nf capacity_rv -4]` `[-1 STRUCT]` `→ after`
-   ↳ The platform makes room. Solano gives you the microphone himself and stands one step behind you while you speak.
+   ↳ The platform makes room. Solano gives you the microphone himself and stands one step behind you while you speak. `[room: solano]`
    ↳ > **Lara:** "The fund has an allocation. The state office can bring its requests for port access and services to it. I'll ask both offices to give you the same list of what the fund can pay for."
 3. **"I'll answer from the capital: this is a country of many origins."** `[flag: nf_rally_response = speech]` `[approval +2 @ ibicui, ibira]` `[approval -2 @ tekoku]` `[nf opinion -1]` `[flag: nf_course -= 1]` `[nf capacity_rv +4]` `[-1 IDEN]` `→ after`
    ↳ > **Caio Mertens:** "I'll tell the station you're taking the address from the capital. The people in this square are still waiting to hear who will take their questions."
@@ -68,9 +69,9 @@ Your phone rings. It’s Caio Mertens, calling from the Senate.
 
 ⚙️ One closing line by route. With the bond, Solano's own word to her (D3: an act of restraint, said without warmth). Otherwise the square, heard from the car.
 
-> `[if: flag.bond.solano >= 2 && flag.nf_rally_response != 'policed']` **Edvar Solano:** "Daur’s furious with me for taking those two off the programme. I hope you know how hard it was to get him to agree."
+> `[if: flag.bond.solano >= 2 && flag.nf_rally_response != 'policed']` **Edvar Solano:** "Daur’s furious with me for taking those two off the programme. I hope you know how hard it was to get him to agree." `[room: solano]`
 
-> `[if: flag.bond.solano >= 2 && flag.nf_rally_response == 'policed']` **Edvar Solano:** "I spent an hour getting those two off the platform and you sent the police in anyway. Next time Daur can choose his own speakers."
+> `[if: flag.bond.solano >= 2 && flag.nf_rally_response == 'policed']` **Edvar Solano:** "I spent an hour getting those two off the platform and you sent the police in anyway. Next time Daur can choose his own speakers." `[room: solano]`
 
 `[if: !(flag.bond.solano >= 2) && flag.nf_rally_response == 'answered']` As you give the microphone back, a man at the foot of the platform asks where the fund's notice will go up.
 

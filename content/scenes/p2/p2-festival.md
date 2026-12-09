@@ -4,7 +4,8 @@ title: The Folk Festival
 kind: conditional
 location: mognagna-sertao
 token: palace
-portraits: [livia, porper]
+portraits: [livia, porper, celebrity_communications]
+openingCast: [livia]
 background: festival-square
 chapter: 3
 turn: 3
@@ -34,11 +35,11 @@ Livia leaves the programme on your desk and takes the invitation with her.
 
 ## attend | The Festival
 
-It is still hot when you arrive in the market town. Near the square, people are carrying folding chairs out of shops and setting them down where they can see the stage. Governor Porper meets you beside a stall and walks with you behind the barrier. A woman holds a plate over her head to get it past the crowd and sets it on the steps for the musicians.
+It is still hot when you arrive in the market town. Near the square, people are carrying folding chairs out of shops and setting them down where they can see the stage. Governor Porper meets you beside a stall and walks with you behind the barrier. A woman holds a plate over her head to get it past the crowd and sets it on the steps for the musicians. `[room: porper]`
 
 > **Julio Porper:** "They ran the first songs while people were coming in. Once Nara's finished, I'll take you up."
 
-`[flag: met.celebrity_communications = true]` Nara Luzia, the singer from the sertão who is headlining the festival, comes off the stage with one shoe in her hand. The heel has come loose. Porper begins to introduce you, but a little girl at the barrier wants to know what happened to the last verse.
+`[flag: met.celebrity_communications = true]` Nara Luzia, the singer from the sertão who is headlining the festival, comes off the stage with one shoe in her hand. The heel has come loose. Porper begins to introduce you, but a little girl at the barrier wants to know what happened to the last verse. `[room: celebrity_communications]`
 
 > **Nara Luzia:** "I forgot it. I was rather hoping you'd do it for me."
 

@@ -7,7 +7,7 @@ required: false
 when: "chapter >= 5 && flag.mandate_open.chief_of_staff && (flag.midterm_budget_signed || done.term-final-allocation)"
 chief_of_staff: true
 background: president-office
-portraits: []
+portraits: [livia]
 follows: [term-midterm-allocation, term-final-allocation]   # merged by meeting (revision, December 2026): the ministers whose totals were raised come in after the green case, one after another
 ---
 

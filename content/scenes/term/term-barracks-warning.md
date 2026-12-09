@@ -8,6 +8,7 @@ required: true
 order: -15
 when: "((chapter == 7 && turn <= 2) || (chapter == 6 && turn >= 3)) && crisis.civilian_authority >= 4.5 && !flag.barracks_warned && !flag.authority_survived"
 portraits: [voss, cazal]
+openingCast: [voss]
 background: president-office
 ---
 
@@ -36,7 +37,7 @@ Voss waits for the last of the clerks to pass before he opens the door to his of
 
 ## cazal | The General
 
-General Ernesto Cazal stands when you come in. He is in service dress, without decorations.
+General Ernesto Cazal stands when you come in. He is in service dress, without decorations. `[room: cazal]`
 
 > **Ernesto Cazal:** "Madam President, I can't answer for what my officers say over dinner. As commander of the army, though, I'd be prepared to give you certain assurances. I'd need three things from you first."
 

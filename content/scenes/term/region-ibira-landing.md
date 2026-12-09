@@ -7,6 +7,7 @@ required: false
 when: "flag.project1_awarded == 1 || flag.great_project2 == 1 || flag.great_project2 == 5"
 background: president-office
 portraits: [tuyu, arruda, aroun]
+openingCast: [tuyu]
 chapter: 6
 turn: 1
 ---
@@ -97,7 +98,7 @@ The community health agent hands Jatobá two lists. One is the boat's timetable.
 
 ⚙️ As in `term-dry-river` (labour dossier `region-ibira-camp`): the settler families beside the new road, the Council's boundary, the land officer. `ibira_camp` = titled / cleared / left.
 
-Bento Arruda of the Landless Workers' Front shows you a sketch of the tents beside the road. Tuyú has the Council's filing with her.
+Bento Arruda of the Landless Workers' Front shows you a sketch of the tents beside the road. Tuyú has the Council's filing with her. `[room: tuyu arruda]`
 
 > **Bento Arruda:** "Ninety families, Madam President. They came from Tapira looking for land they could plant. Two of the men haven't dared put a seed order in because they don't know if they'll be here to use it."
 
@@ -125,7 +126,7 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 
 ⚙️ As in `term-dry-river` (foreign-regional dossier): the envoy of Tarev at the pier, with the thank-you line for a government that left the cartels alone. `tarev_stance` is written here only if no earlier host wrote it; the border crisis cannot fire in the turn it is written (`tarev_stance_turn`).
 
-`[flag: tarev_border_heard = true]` A launch from the far bank is tied up below the works' jetty. The envoy of Tarev waits beside Celeste Aroun.
+`[flag: tarev_border_heard = true]` A launch from the far bank is tied up below the works' jetty. The envoy of Tarev waits beside Celeste Aroun. `[room: reset aroun]`
 
 > `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened]` **Envoy of Tarev:** "Chairman Morav asks me to thank the President. There has been calm on the river since your government took office. Our side appreciates a neighbour who does not go looking for trouble."
 

@@ -5,6 +5,7 @@ kind: briefing
 location: capital
 token: security
 portraits: [salgado, delmar]
+openingCast: [salgado]
 background: justice-office
 chapter: 1
 turn: 2
@@ -103,7 +104,7 @@ The secretary starts counting aloud. Renata gets up and pulls the door almost sh
 
 ## delmar | Rosa Delmar
 
-Rosa Delmar is a small woman in her late sixties. She carries the petition in a plastic shopping bag. The box broke on the bus, she says.
+Rosa Delmar is a small woman in her late sixties. She carries the petition in a plastic shopping bag. The box broke on the bus, she says. `[room: delmar]`
 
 > **Rosa Delmar:** "Thank you for seeing me. Most presidents didn't."
 

@@ -5,6 +5,7 @@ kind: briefing
 location: mognagna-sertao
 token: health
 portraits: [dara, porper]
+openingCast: [dara]
 background: sertao-town
 chapter: 3
 turn: 2
@@ -19,7 +20,7 @@ required: true
 
 Dara asked you to come to a town in the sertão, the dry interior of Mognagna, four hours by road from Sugar Bay. The rains came in March on the coast, but very little fell inland. The reservoir outside the town is a cracked mud basin. Water trucks arrive twice a week.
 
-Governor Julio Porper meets you at the town hall. A woman has brought a jar of seed beans for the governor to look at. She tips a handful into his palm. He breaks one with his thumbnail and gives her the two halves back. She puts both in the jar.
+Governor Julio Porper meets you at the town hall. A woman has brought a jar of seed beans for the governor to look at. She tips a handful into his palm. He breaks one with his thumbnail and gives her the two halves back. She puts both in the jar. `[room: porper]`
 
 > **Woman with the beans:** "My husband wants to keep these to plant. We've eaten all the ones I put away for the table. I told him I'd come and find out when the baskets were coming, and then we'd decide."
 

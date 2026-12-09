@@ -10,6 +10,8 @@ background: residence-garden
 chapter: 7
 turn: 2
 follows: personal-amanda-office   # the household voice: the same afternoon. Where Amanda's office is not open to her any more, an optional stop at the residence
+supportingPortraits: [household_1]
+openingCast: []
 ---
 
 ⚙️ The household voice, fourth moment (`household_1`, a placeholder; see `household-first-morning`). May of the last year, a Saturday: she comes back from the market by the garden door. Short. It is about the price of food and about what her street says of Lara. Free to watch: no cost, no effect, no flag.
@@ -19,7 +21,7 @@ follows: personal-amanda-office   # the household voice: the same afternoon. Whe
 
 ## opening
 
-On Saturday Irene comes in by the garden door with the market bag over her arm. She sets it down carefully and holds the egg carton level while she lifts it out.
+On Saturday Irene comes in by the garden door with the market bag over her arm. She sets it down carefully and holds the egg carton level while she lifts it out. `[room: household_1]`
 
 > **Irene Mourão:** "Don't get up, Madam President. I'm only putting these away."
 

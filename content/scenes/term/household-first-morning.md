@@ -10,6 +10,8 @@ background: residence-night
 chapter: 1
 turn: 1
 follows: p1-first-night   # the household voice (author, 2 December 2026): the same house, early the next morning, no stop of its own
+supportingPortraits: [household_1]
+openingCast: []
 ---
 
 ⚙️ The household voice, first of five moments (author, 2 December 2026: "she could probably have ... a butler or something like that. That is like a common person and can give her a little bit of insight ... a person that adores her, and Lara can see how their life is going with the decisions that she made"). The housekeeper of the residence is the one ordinary person Lara sees every week. Irene Mourão is the housekeeper of the residence (`household_1`). This moment introduces her and sets the baseline: how her family lives on the day Lara takes office. The later moments (`household-quiet-evening` 4.3, `household-third-year` 6.3, `household-last-winter` 7.2, `household-election-eve` 8.2) and the epilogue's lines about her say what changed, reading the real state of the country. Free to watch: no cost and no effect; the first choice of every moment is the way out. One flag in the five moments, here: `household_asked`, written when Lara sits down and asks about her family or her street (personal-arc specialist, 3 December). A president who took her cup and left never learned who these people are, so the later moments do not say "you asked me" to her and the epilogue does not speak of the housekeeper's mother and niece as people she knows. Readers: `household-quiet-evening` (the callback and the question about the girl) and `term-epilogue` (the housekeeper's lines).
@@ -19,7 +21,7 @@ follows: p1-first-night   # the household voice (author, 2 December 2026): the s
 
 It is still dark when you come down. There is a light on in the kitchen and a smell of coffee.
 
-The woman at the stove is the one who showed you to your room last night. Her name is Irene Mourão. She runs the household and has done so under three presidents. Last night she told you which bedroom window sticks when it rains. She wears an apron over a dark dress and is cutting bread on a board.
+The woman at the stove is the one who showed you to your room last night. Her name is Irene Mourão. She runs the household and has done so under three presidents. Last night she told you which bedroom window sticks when it rains. She wears an apron over a dark dress and is cutting bread on a board. `[room: household_1]`
 
 > **Irene Mourão:** "Good morning, Madam President. I didn't know how you take it. There's milk on the table and sugar in the bowl."
 

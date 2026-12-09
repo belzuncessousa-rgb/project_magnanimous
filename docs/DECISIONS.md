@@ -288,3 +288,7 @@ Keep handles, captions and replies in English. Nara Luzia is the sole recruitabl
 - Codex entries give age, hometown and party affiliation where applicable. The atlas can reveal smaller towns at closer scales, with roughly thirty named cities at most.
 - Triple the previous maximum map magnification and preserve the principal cities at existing scales.
 - In conversations, give Lara ordinary ways to participate before consequential choices. Ministers should have reasons a player can sympathise with or question. Let the player meet the press and hear the question before selecting a public statement. Use Amanda, the Blue Room, the address and the debt conversation as writing benchmarks. Remove the order to Alexander from the debt scene. Its possible future placement is undecided.
+
+## 2026-12-09 — Character references and arrivals
+
+The author requested character lookup directly from scene text, including recognizable people the president has yet to meet. Show portrait, role and party when applicable. Fixed portraits represent people physically present on the selected path. Rosa Delmar enters The Envelope only if the president receives her.

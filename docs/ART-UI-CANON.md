@@ -122,3 +122,7 @@ Keep the tablet’s dark green, single-column feed. Personal accounts use circul
 ## Renata Salgado · 9 December 2026
 
 Renata's new Codex portrait depicts her Japanese ancestry. Use the same face in seated scenes, including the silver-streaked bob, gold earrings, ivory blouse and navy jacket.
+
+## Scene reading and character presence (9 December 2026)
+
+Personal names in the scene transcript use muted emerald ink. Their hover or focus card contains the portrait, role and party affiliation when applicable. The Blue Room sets the desktop scale with two principal figures and eight small portraits alternating along the margins, starting on the right. Smaller groups occupy the middle positions. Compact screens use a scrollable portrait row above the transcript. A character without portrait art keeps a text speaker label.

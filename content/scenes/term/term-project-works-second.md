@@ -8,6 +8,7 @@ required: false
 scheduled: true
 when: "flag.project2_awarded >= 1"
 portraits: [marne, salgado, kaval]
+openingCast: [marne]
 background: planning-model-room
 chapter: 6
 turn: 3
@@ -54,7 +55,7 @@ Marne has put the signed work order in the middle of the model table. Beside it 
 
 ## campus | The Customs Shed
 
-> **Tobias Marne:** "The laboratory equipment has been at Katanaí customs for three weeks. The Federation has put the export licence under review. It has offered equivalent equipment through a supplier it has already approved. That comes with a separate price."
+> **Tobias Marne:** "The laboratory equipment has been at Katanaí customs for three weeks. The Federation has put the export licence under review. It has offered equivalent equipment through a supplier it has already approved. That comes with a separate price." `[room: kaval]`
 
 > `[if: flag.hub_partner == 'veldmoor']` **Helena Kaval:** "The Academy placed the original order. Its staff have arranged the teaching around those benches. I asked them which classes could start with what we already have."
 
@@ -69,7 +70,7 @@ Marne has put the signed work order in the middle of the model table. Beside it 
 
 ## water | The Colonel's Bend
 
-> **Tobias Marne:** "The district engineer says the Almeida estate moved the stakes for the next length of pipe. On the estate's line it would run past their cattle tanks before reaching the town's cisterns. The engineer put the original marks back and has asked us which plan the crews should use."
+> **Tobias Marne:** "The district engineer says the Almeida estate moved the stakes for the next length of pipe. On the estate's line it would run past their cattle tanks before reaching the town's cisterns. The engineer put the original marks back and has asked us which plan the crews should use." `[room: salgado]`
 
 > `[if: flag.water_keys == 'estates']` **Tobias Marne:** "We gave the estates responsibility for the cisterns. Almeida says the same arrangement ought to cover where the pipe runs."
 

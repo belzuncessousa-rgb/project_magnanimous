@@ -7,7 +7,8 @@ required: false
 scheduled: false
 when: "flag.great_project2 == 1 && flag.project1_awarded != 1 && ((chapter == 5 && turn == 3) || (chapter == 6 && turn == 1))"
 background: president-office
-portraits: [marne]
+portraits: [marne, tuyu]
+openingCast: [tuyu, marne]
 follows: term-project-second   # merged by meeting (revision, December 2026): Marne is still at the model table when the mine is the second project
 ---
 

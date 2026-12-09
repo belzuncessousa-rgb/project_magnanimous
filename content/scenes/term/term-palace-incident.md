@@ -7,6 +7,7 @@ required: true
 order: -20
 background: president-office
 portraits: [amanda, kesht]
+openingCast: []
 ---
 
 ⚙️ First link of the palace chain (content/crises.json `palace_incident`): an attempt on the President inside the palace. It is gated on the cartels (an open war or public arrests, while they are still strong) and on a weak government. The first attempt is always survived (survival counter, src/game/security.ts; the armed-forces dossier owns the rule), so this scene is the event warning for the fatal one: the review that follows says plainly that the next attempt may not fail. No detail of violence; the scene is told through the cancelled afternoon. Earlier decisions answered for: the arrests at 2.1 or the war (`cartels_provoked`, `cartel_war`), the Guard at 1.2 (`jaguars_defunded`), the detail reinforced or not at 4.1 (`protection_reinforced`).
@@ -39,9 +40,9 @@ An official puts the account beside the cancelled schedule. The shorter version 
 
 > `[if: flag.jaguars_defunded]` **Chief of the detail:** "The federal police have filed their account. A woman from the afternoon meeting left her papers here. I've asked the diary office to call her so she knows we have them."
 
-> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "I was getting copies when it happened. I counted everyone twice, Lara. I kept coming up one short until I remembered I was on the list."
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "I was getting copies when it happened. I counted everyone twice, Lara. I kept coming up one short until I remembered I was on the list." `[room: amanda]`
 
-> **Darian Kesht:** "The review isn't ready to name anyone. You were able to come back to your desk today. I can't promise the same if there is another incident."
+> **Darian Kesht:** "The review isn't ready to name anyone. You were able to come back to your desk today. I can't promise the same if there is another incident." `[room: kesht]`
 
 > `[if: flag.protection_reinforced]` **Darian Kesht:** "They’ve confirmed when the extra staff you approved came on duty. They’re still piecing together what happened today."
 

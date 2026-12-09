@@ -6,6 +6,7 @@ location: vila-tamarin
 token: strike
 when: "!flag.crisis_strikes"
 portraits: [marco, sena, brandt]
+openingCast: [marco, sena]
 background: community-kitchen
 chapter: 3
 turn: 1
@@ -53,7 +54,7 @@ Sena gets up and carries his jacket over to the window ledge.
 
 > **Marco Prestes:** "More families from the interior come up every week. Last night a couple who arrived with two children asked whether they could fill a kettle here. The bus doesn't run up the hill after dark. Some of the crews have started talking in the queue about staying outside the gate when the next shift starts."
 
-A woman in a grey coat steps away from the door to let the next person through. Sena brings her to the table. She is Lucia Brandt, president of the Katanaí Industrial Federation, which represents the port operators and many of the city's factories.
+A woman in a grey coat steps away from the door to let the next person through. Sena brings her to the table. She is Lucia Brandt, president of the Katanaí Industrial Federation, which represents the port operators and many of the city's factories. `[room: brandt]`
 
 > **Lucia Brandt:** "Dorival asked me to listen to what the crews are saying. My members would pay to keep the port working. I'd like to put an offer to you."
 

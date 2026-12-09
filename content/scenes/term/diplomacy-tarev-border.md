@@ -8,6 +8,7 @@ required: true
 order: -12
 when: "!flag.tarev_outcome"
 portraits: [voss, aroun, salgado, sadrah]
+openingCast: [voss, aroun, salgado]
 background: president-office
 ---
 

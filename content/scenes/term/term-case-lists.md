@@ -7,7 +7,8 @@ token: security
 required: true
 scheduled: true
 background: intelligence-office
-portraits: [kesht, salgado]
+portraits: [kesht, salgado, independent_justice]
+openingCast: [kesht, salgado]
 chapter: 7
 turn: 2
 ---
@@ -25,7 +26,7 @@ Kesht brings two grey folders like the one he opened for you in March. He sets t
 
 > `[if: flag.salgado_resigned]` **Acting Justice Minister:** "I have the registry and the notes Minister Salgado left for my office. I can confirm which statements Justice has accepted."
 
-`[flag: met.independent_justice = true]` At the end of the table, federal prosecutor Rosa Vilar turns two files face down so you can see the labels on their backs. Both carry the same witness number.
+`[flag: met.independent_justice = true]` At the end of the table, federal prosecutor Rosa Vilar turns two files face down so you can see the labels on their backs. Both carry the same witness number. `[room: independent_justice]`
 
 > **Rosa Vilar:** "These looked like two accounts until we checked them. It's one person telling the same story twice. I've left both on the list so whoever takes them next knows why I haven't signed."
 

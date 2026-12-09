@@ -13,6 +13,7 @@ export type Token =
   | { kind: 'lock'; expr: Expr; raw: string }
   | { kind: 'if'; expr: Expr; raw: string }
   | { kind: 'once' }
+  | { kind: 'room'; ids: string[] }
   | { kind: 'highlight'; ids: string[] }
   | { kind: 'goto'; target: string }
   | { kind: 'unknown'; raw: string };
@@ -80,6 +81,7 @@ export function parseBracket(inner: string): Token {
   const s = inner.trim();
   let m: RegExpExecArray | null;
 
+  if ((m = /^room:\s*([a-z0-9_ -]+)$/.exec(s))) return { kind: 'room', ids: m[1]!.trim().split(/\s+/) };
   if (/^once$/i.test(s)) return { kind: 'once' };
   if ((m = /^highlight\s*:\s*(.+)$/i.exec(s))) return { kind: 'highlight', ids: m[1]!.split(/[,\s]+/).filter(Boolean) };
   if ((m = /^(open|vote|leave)\s*:\s*(\S+)$/i.exec(s))) return { kind: 'effect', effect: { type: 'ui', action: m[1]!.toLowerCase(), arg: m[2]! } };

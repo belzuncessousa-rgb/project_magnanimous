@@ -4,7 +4,8 @@ title: Sunday in Vila Tamarin
 kind: personal
 location: vila-tamarin
 token: personal
-portraits: [celia, marco, amanda]
+portraits: [celia, marco, amanda, ivone]
+openingCast: [amanda]
 background: tamarin-kitchen
 chapter: 3
 turn: 2
@@ -20,7 +21,7 @@ required: false
 
 It is a Sunday in July. You visit Vila Tamarin without the press. Amanda comes with you.
 
-Your mother is at the kitchen table when you arrive. Her ankles are swollen and she's slipped her shoes off. Ivone, her neighbour, is making coffee at the stove. She reaches into the cupboard for two more cups when Amanda comes in behind you.
+Your mother is at the kitchen table when you arrive. Her ankles are swollen and she's slipped her shoes off. Ivone, her neighbour, is making coffee at the stove. She reaches into the cupboard for two more cups when Amanda comes in behind you. `[room: celia ivone]`
 
 > **Celia Vento:** "Don't look at me like that. I'm fine."
 
@@ -91,7 +92,7 @@ Amanda looks at the newsletter when Celia turns it her way.
 
 ## marco
 
-Marco comes in at four, with bread from the kitchen.
+Marco comes in at four, with bread from the kitchen. `[room: marco]`
 
 `[if: flag.celia_savings == 1]` Your mother takes the lid off the biscuit tin for Marco. Under the biscuits you can still see the corner of the envelope. He chooses a broken one and gives you the other half.
 

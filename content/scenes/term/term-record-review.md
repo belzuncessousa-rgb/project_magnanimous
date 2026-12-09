@@ -9,6 +9,7 @@ required: true
 scheduled: true
 background: president-office
 portraits: [mertens, livia, fontes, amanda, keln, muul, telves]
+openingCast: [mertens, livia, fontes, amanda]
 chapter: 7
 turn: 1
 ---

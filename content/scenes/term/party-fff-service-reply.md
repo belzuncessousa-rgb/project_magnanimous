@@ -7,6 +7,7 @@ required: false
 when: "flag.communion_service_decision == 3 && flag.communion_service_revised_ready"
 background: president-office
 portraits: [muul]
+openingCast: []
 chapter: 5
 turn: 1
 ---
@@ -26,7 +27,7 @@ The Archbishop's vicar has brought the schedule you sent back. The council has s
 
 ## legislative
 
-Once the vicar has gone, Muul takes his seat with the FFF's proposal. He leaves the revised Communion schedule with the municipal papers.
+Once the vicar has gone, Muul takes his seat with the FFF's proposal. He leaves the revised Communion schedule with the municipal papers. `[room: muul]`
 
 > `[if: flag.communion_service_decision == 1]` **Kerner Muul:** "The market kitchen's got its notice. Joana's going to ask me how much longer our centres have to wait. Have you had a chance to look at our application?"
 

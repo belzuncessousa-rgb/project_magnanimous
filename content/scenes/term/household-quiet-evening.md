@@ -10,6 +10,8 @@ background: residence-night
 chapter: 4
 turn: 3
 follows: p3-year-end   # the household voice: the same evening at the residence, after Amanda has gone
+supportingPortraits: [household_1]
+openingCast: []
 ---
 
 ⚙️ The household voice, second moment (see `household-first-morning` for who she is; `household_1`, a placeholder). The end of the second year. The first decisions have reached her family: who pays at the clinic and the school and how much they were given (the first green case and the ministers' sittings of 2.3), the port (the warning of 3.1, the strike or its settlement, the port table of 4.2), the dry season of 3.2. Free to watch: no cost, no effect, no flag.
@@ -20,7 +22,7 @@ follows: p3-year-end   # the household voice: the same evening at the residence,
 
 ## opening
 
-After Amanda leaves, you find Irene Mourão locking the pantry for the holiday. Her coat is on, and a paper bag of oranges sits on the kitchen table. She puts the pantry key back on its hook and tells you the oranges are for her mother.
+After Amanda leaves, you find Irene Mourão locking the pantry for the holiday. Her coat is on, and a paper bag of oranges sits on the kitchen table. She puts the pantry key back on its hook and tells you the oranges are for her mother. `[room: household_1]`
 
 > **Irene Mourão:** "I've left supper under the cloth, Madam President. The cook is back on the second."
 

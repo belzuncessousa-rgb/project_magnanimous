@@ -6,6 +6,7 @@ location: atiaiaba
 token: congress
 when: "true"
 portraits: [solano, daur, kesht]
+openingCast: [kesht]
 background: congress-office
 chapter: 3
 turn: 2
@@ -18,7 +19,7 @@ The National Front keeps its regional office on the second floor of a merchant's
 
 > **Darian Kesht:** "Senator Daur sent the invitation through me. He preferred it that way to going through the Vice President's office. I'll wait downstairs."
 
-Edvar Solano opens the door himself. The leader of the Front is taller than he looks on a platform. You last spoke when you shook hands at the inauguration, after you defeated him in the runoff. He has taken off his jacket and goes back to hang it over the chair when you come in.
+Edvar Solano opens the door himself. The leader of the Front is taller than he looks on a platform. You last spoke when you shook hands at the inauguration, after you defeated him in the runoff. He has taken off his jacket and goes back to hang it over the chair when you come in. `[room: reset solano]`
 
 > **Edvar Solano:** "Madam President. Henrick just rang from the Senate. He says he'll be here in ten minutes. Can I get you some water?"
 
@@ -45,7 +46,7 @@ He pours two glasses of water and sits across from you. There is no desk between
 
 ## record | The Record
 
-Henrick Daur comes in without knocking. He leads the Front's bench in the Senate, a broad man in his sixties who was in politics before the Front had a name. He shakes your hand and sits beside Solano, a little behind him.
+Henrick Daur comes in without knocking. He leads the Front's bench in the Senate, a broad man in his sixties who was in politics before the Front had a name. He shakes your hand and sits beside Solano, a little behind him. `[room: daur]`
 
 > **Edvar Solano:** "I'll say what my party sees, Madam President, and you'll tell me where I am wrong."
 

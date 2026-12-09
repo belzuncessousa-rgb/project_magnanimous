@@ -8,6 +8,7 @@ required: true
 when: "flag.avros_aftermath_due && turnIndex >= flag.avros_aftermath_due && chapter >= 4 && (chapter < 7 || (chapter == 7 && turn == 1))"
 background: congress-office
 portraits: [livia, avros]
+openingCast: [livia]
 ---
 
 ⚙️ The Popular Movement bench names its price for the Avros case (corruption dossier; draft 2 D). Floating and required: it plays the turn after the crisis scene (`p3-crisis-avros`), from 4.1 to 7.1; the engine writes `avros_aftermath_due` (src/game/chapter-four.ts). If the case breaks later than that, it is never asked and Avros's chair is read as it stood. Livia counts the bench and wants it to keep voting. The deputy leader is a new face (the Statist wing's heir on the bench; name and portrait: author and ChatGPT) who wants the chair. Pelan Avros is in the room only when he kept his seat. Chapter question: which rules will you change, and for whom? Here it is the unwritten rule of her own party: who is protected.
@@ -47,7 +48,7 @@ The chief of staff spreads the Movement's bench list on the table and sets a sec
 
 ⚙️ The government took no position and the vote to lift immunity failed without it. Avros kept his chair and lost half his weight. He asks for one thing, the way a man asks who used to grant them: his cousin's firm holds a contract on the public works and the review should leave it alone. Granting it is a rule bent for an ally (`shielded_avros`, which also quiets the case in the Avros meter's own terms). Refusing costs the bench, and writes `avros_cousin_refused`: the review reaches the cousin's books, which is one of the ways the offer of 4.3 (`lara_benefit`) reaches the Ledger at 7.1.
 
-> **Pelan Avros:** "I owe you a thank you, Madam President. If you'd spoken up, I doubt I'd still be sitting here."
+> **Pelan Avros:** "I owe you a thank you, Madam President. If you'd spoken up, I doubt I'd still be sitting here." `[room: avros]`
 
 > **Pelan Avros:** "One thing. My cousin's firm has the paving contract. Justice is asking for contracts associated with my name. I've told him his papers are in order. I would like his file left where it is."
 
