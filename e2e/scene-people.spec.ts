@@ -45,11 +45,11 @@ test('Rosa can be identified in the anteroom before she enters', async ({ page }
   await enter(page, 'p1-justice-briefing');
   const cast = page.locator('.vn-roster');
   await expect(cast).not.toHaveAttribute('data-cast', /delmar/);
-  await advanceUntil(page, /I think it concerns Pelan Avros/);
+  await advanceUntil(page, /put Pelan Avros's name on paper/);
   await page.getByText('Pelan Avros', { exact: true }).first().hover();
   await expect(page.getByRole('tooltip')).toContainText('Popular Movement');
   await expect(cast).not.toHaveAttribute('data-cast', /avros/);
-  await advanceUntil(page, /Their spokeswoman is Rosa Delmar/);
+  await advanceUntil(page, /Rosa Delmar. I said we'd give her a receipt/);
   const mention = page.locator('.blk .vn-person-name', { hasText: 'Rosa Delmar' });
   await mention.hover();
   await expect(page.getByRole('tooltip')).toContainText('Rosa Delmar');
@@ -60,7 +60,7 @@ test('Rosa can be identified in the anteroom before she enters', async ({ page }
 
 test('an unnamed hospital visitor speaks without a portrait', async ({ page }) => {
   await enter(page, 'p1-health-briefing');
-  await advanceUntil(page, /You used to see my mother/);
+  await advanceUntil(page, /Doctor Dara! My mother still goes in on Thursdays/);
   const speaker = page.locator('.blk.current .speaker');
   await expect(speaker).toHaveText('Woman');
   await expect(speaker.locator('img, .vn-speaker-icon')).toHaveCount(0);
@@ -68,10 +68,10 @@ test('an unnamed hospital visitor speaks without a portrait', async ({ page }) =
 
 test('declining the petition keeps Rosa outside', async ({ page }) => {
   await enter(page, 'p1-justice-briefing');
-  await advanceUntil(page, /General Voss will hear about it/);
+  await advanceUntil(page, /Does Voss know/);
   const delegate = page.getByRole('button', { name: /Receive them yourself/ });
   while (!(await delegate.count())) await page.locator('.vn .continue:visible').click();
   await delegate.click();
-  await advanceUntil(page, /A letter from the President will matter/);
+  await advanceUntil(page, /where she wants the letter sent/);
   await expect(page.locator('.vn-roster')).not.toHaveAttribute('data-cast', /delmar/);
 });
