@@ -1,8 +1,8 @@
 // Survey grid is 500 × 693, aligned with the December v2 painting. The ocean-facing
-// contour is digitised in reference/arvain-coast.json, clockwise through the southern isthmus.
+// contour is digitised in reference/arvane-coast.json, clockwise through the southern isthmus.
 // Each inland route is authored once. Neighbours traverse it in opposite directions.
 import { readFileSync, writeFileSync } from 'node:fs';
-const shore = JSON.parse(readFileSync(new URL('../reference/arvain-coast.json', import.meta.url)));
+const shore = JSON.parse(readFileSync(new URL('../reference/arvane-coast.json', import.meta.url)));
 export const VIEWBOX = { x: -55, y: 140, w: 800, h: 1120 };
 const world = ([x,y]) => [+(x*1.6-55).toFixed(2), +(140+y*1120/693).toFixed(2)];
 // Torreval ends at the canal. Land beyond it is scenery, outside every hit target.

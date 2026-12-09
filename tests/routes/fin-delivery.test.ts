@@ -144,15 +144,14 @@ it('reaches the new decisions through the calendar without injected capacity', (
   expect(result.played).toContain('term-epilogue');
 });
 
-it('culture enables the regional broadcast while a live curriculum pact enables the binding rule', () => {
-  for (const power of [44.99, 45]) {
-    const g = at(7, 2, { mognagna_festival_grant: 'school' });
-    g.state.nation.culturalPower = power;
+it('the culture fund enables the regional broadcast while a live curriculum pact enables the binding rule', () => {
+  for (const funded of [false, true]) {
+    const g = at(7, 2, { mognagna_festival_grant: 'school', culture_fund: funded });
     expect(g.isAvailable(g.scene('institution-songbook')!)).toBe(true);
     const result = read(g, 'institution-songbook', /both voices/);
-    expect(result.options.includes('both voices')).toBe(power >= 45);
+    expect(result.options.includes('both voices')).toBe(funded);
     expect(result.options).not.toContain('Only the official');
-    expect(g.state.flags.songbook).toBe(power >= 45 ? 'exchange' : 'editors');
+    expect(g.state.flags.songbook).toBe(funded ? 'exchange' : 'editors');
     expect(read(at(8, 2, g.state.flags), 'term-campaign-mognagna').text).toContain('borrow chairs');
   }
   const other = at(7, 2, { nf_pact: 'curriculum' });
@@ -190,7 +189,7 @@ it('can run an evening laboratory and a regional broadcast from a fresh inaugura
       'institution-school-term': [/have a supervisor/i], 'term-hub-intake': [/evening lab/i], 'institution-songbook': [/both voices/i] },
   }));
   const f = result.game.state.flags;
-  if (process.env.TRACE) console.log('CAMPUS', JSON.stringify(result.steps.filter(s => /mandate-chief|festival|hub-intake|songbook|school-term|award-2|project-second/.test(s.scene)).map(s => [s.at, s.scene, s.choices])), f.hub_missing, result.game.state.regions.tekoku!.education, result.game.state.nation.culturalPower);
+  if (process.env.TRACE) console.log('CAMPUS', JSON.stringify(result.steps.filter(s => /mandate-chief|festival|hub-intake|songbook|school-term|award-2|project-second/.test(s.scene)).map(s => [s.at, s.scene, s.choices])), f.hub_missing, result.game.state.regions.tekoku!.education);
   expect(result.warnings).toEqual([]);
   expect(f.hub_evening).toBe(true);
   expect(f.songbook).toBe('exchange');

@@ -111,7 +111,7 @@ export function checkArt(root = ROOT) {
   if (stale.length) warnings.push(`${stale.length} portrait master(s) without an up-to-date web copy (run python3 tools/make-portrait-webp.py): ${stale.join(', ')}`);
 
   // ---- files the UI references directly
-  const direct = ['public/map/regions.json', 'public/map/arvain-terrain-art.png', 'public/map/kunasai-terrain-art.png',
+  const direct = ['public/map/regions.json', 'public/map/arvane-terrain-art.png', 'public/map/kunasai-terrain-art.png',
     'public/map/strategy-table-background.png', 'public/map/sea-tile.png',
     ...['kunasai-arms', 'kunasai-flag', 'kunasai-mark', 'presidential-standard'].map((n) => `public/identity/${n}.svg`)];
   const tokenSrc = readFileSync(p('src/ui/tokens.ts'), 'utf8').match(/TOKENS = \[([^\]]*)\]/)?.[1] ?? '';

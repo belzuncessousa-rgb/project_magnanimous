@@ -151,7 +151,7 @@ export function updateCountry(state: GameState, c: Country): void {
   if (c.embargo) {
     c.trade = 0;
   } else {
-    const exp = 1 + c.relation / 100 + Math.abs(c.culturalInfluence) / 10 + edu / 1000;
+    const exp = 1 + c.relation / 100 + edu / 1000;
     let tv = Math.max(T.country.tradeFloor, c.trade * Math.pow(T.country.tradeGrowthBase, exp));
     tv -= tv * state.taxes.trade * 0.3 * T.country.tradeTaxSuppressionPerTurn;
     c.trade = Math.max(T.country.tradeFloor, tv);
@@ -160,8 +160,6 @@ export function updateCountry(state: GameState, c: Country): void {
     c.base.relation -= (state.taxes.trade - T.country.tradeTaxRelationThreshold) * T.country.tradeTaxRelationFactor;
   }
   c.relation = clamp(relationRV(state, c), T.country.relationMin, T.country.relationMax);
-  // Rest Values page: CI_drift = (YourCulturalPower − TheirCulturalPower) / 100 per phase.
-  c.culturalInfluence = clamp(c.culturalInfluence + (state.nation.culturalPower - c.culturalPower) * T.drift.culturalInfluencePerPower, -10, 10);
   c.aggressiveness = clamp(driftToward(c.aggressiveness, aggressivenessRV(state, c), T.drift.aggressiveness), -10, 10);
 }
 

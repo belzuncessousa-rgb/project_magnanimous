@@ -122,7 +122,7 @@
         "effects_per_turn": "[opp opinion +0.2] [pm opinion +0.2]", "once": "[gain: 1 IPI]" },
       { "id": "culture_fund", "name": "Culture and Festivals Fund",
         "summary": "Money for national and regional festivals and museums. Allows investment at the Mognagna Folk Festival and the Veldran Heritage Festival.",
-        "effects_per_turn": "[nation culture +0.5]", "once": "[flag: culture_fund = true]" }
+        "once": "[flag: culture_fund = true]" }
     ]
   }
 ]

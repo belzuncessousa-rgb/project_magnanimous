@@ -136,9 +136,9 @@ export function parseBracket(inner: string): Token {
     return { kind: 'effect', effect: { type: 'tax', which: m[1]!.toLowerCase() as 'domestic' | 'trade', delta: d } };
   }
 
-  // a figure of the whole country: [nation culture +1] / [nation military +0.3] / [nation technology +0.2]
-  if ((m = /^nation\s+(culture|military|technology)\s+([+-]?\d+(?:\.\d+)?)$/i.exec(s))) {
-    return { kind: 'effect', effect: { type: 'nation', stat: m[1]!.toLowerCase() as 'culture', delta: num(m[2]!) } };
+  // a figure of the whole country: [nation military +0.3] / [nation technology +0.2]
+  if ((m = /^nation\s+(military|technology)\s+([+-]?\d+(?:\.\d+)?)$/i.exec(s))) {
+    return { kind: 'effect', effect: { type: 'nation', stat: m[1]!.toLowerCase() as 'military' | 'technology', delta: num(m[2]!) } };
   }
 
   // regional index: [approval +5 @ ibicui, mognagna] / [stability +3 @ national] / [col_rv +1 @ all] / [stability +3]

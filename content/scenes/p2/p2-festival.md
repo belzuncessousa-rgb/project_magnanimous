@@ -86,7 +86,7 @@ At the foot of the steps, Livia has the organizers' request folded open at the p
 
 > `[if: flag.culture_fund]` **Livia Harvan:** "With the Culture Fund in place, there's also a 10.0 proposal for the permanent stage and regional music school. It would pay for the project. They'd still have to settle who runs the space and when it can open."
 
-1. **"Fund the stage and the school."** `[show if: flag.culture_fund]` `[cost: 10 FC]` `[approval +3 @ mognagna]` `[porper loyalty +2]` `[nation culture +2]` `[flag: mognagna_festival_grant = school]`
+1. **"Fund the stage and the school."** `[show if: flag.culture_fund]` `[cost: 10 FC]` `[approval +3 @ mognagna]` `[porper loyalty +2]` `[flag: mognagna_festival_grant = school]`
    ↳ Porper calls the coordinator over from the steps.
    ↳ > **Julio Porper:** "The grant is for the stage and the school. Bring the site papers when you come in on Monday. The groups have been asking about rehearsal space between festivals. We can sit down with them now."
 2. **"Fund a smaller grant for the festival itself."** `[cost: 4 FC]` `[flag: mognagna_festival_grant = event]` `[approval +1 @ mognagna]` `[porper loyalty +1]`

@@ -18,7 +18,7 @@ Only the **new GDD** in Notion ("📖 GDD — Project Magnanimous") counts. The 
 - Letters: A=Vassel, B(left)=Mondrath, B(right)=Tarev, C=Veldmoor, D=Orvane, E=Arenza, F=Selvara, G=Cabral, H=Torreval.
 - Strait (Mondrath/Vassel) on the far west opens into the gulf that bathes Ibicuí and Mognagna. Rivers Arvane & Ibira run north to Tekoku.
 - Updated map-art direction (author, 26 Nov): keep the central dry regions plain, retain the northern highlands and the eastern mountain chain outside Kunasai, and extend rainforest south through neighboring land. Use one continuous terrain artwork across the zoomable map; borders remain separate, organic game geometry.
-- Arvain's southern land narrows into a Central American-style isthmus that continues to the bottom of the continental art frame. Two low-prominence background nations occupy it: Caurena to the north and Vayuma farther south. Vayuma is more oriented toward the Arennian Federation than toward the rest of Arvain. They are geographical context only for now; do not add playable mechanics or story arcs without later direction.
+- Arvane's southern land narrows into a Central American-style isthmus that continues to the bottom of the continental art frame. Two low-prominence background nations occupy it: Caurena to the north and Vayuma farther south. Vayuma is more oriented toward the Arennian Federation than toward the rest of Arvane. They are geographical context only for now; do not add playable mechanics or story arcs without later direction.
 - The sea texture should fill the full map viewport. Place inspectable tokens for off-map nations in that open water, rather than treating the water as empty margin. The current playable map geometry still stops at its existing boundary; the southern continuation is art/world context until separately integrated.
 - Art budget: Creative Claw, ~12 credits/image at 2K (88 left after map v1). Spend on map + map tokens.
 
@@ -217,7 +217,7 @@ Only the **new GDD** in Notion ("📖 GDD — Project Magnanimous") counts. The 
 - Keep the current official paper-ledger format, but make the resource numerals look like Lara's handwritten annotations. The chapter/date and Office of the Presidency letterhead remain formal and readable.
 - Remove the small white home-indicator line beneath the resting tablet. Its resting face must exactly match the last app/page left open on the device, and keep doing so when apps change.
 - Give News, Social, Codex and Reports individually considered in-app layouts. Social should read as a familiar vertically scrolling short-post feed, with inline photos only where authored content/art exists; do not invent accounts, reactions, engagement counts or story mechanics.
-- Remove the top-of-map ARVAINE/ARVAIN label. The interactive map must read as a purpose-built screen seated in the table's glass opening, not a separate rectangular map image laid over leather; sea texture should continue around the atlas within the glass.
+- Remove the top-of-map ARVANE label. The interactive map must read as a purpose-built screen seated in the table's glass opening, not a separate rectangular map image laid over leather; sea texture should continue around the atlas within the glass.
 - Replace plain circular map markers that rely on a letter or tiny generic symbol with more distinctive, tactile tokens whose silhouette and material communicate their role. Keep them tied to actual cities/locations, readable at PC scale, and away from map labels.
 
 
@@ -277,3 +277,10 @@ Use the existing regional education percentage, with immediate gains where justi
 The author wants a primarily text-based social feed with occasional pictures, everyday accounts exclusive to Social, and two frequent creators. Political figures including Lucas, Solano and Avros should have distinct voices and react to Lara. Other leaders, including foreign heads of government, can appear more selectively. The recruitable creator should reflect her campaign role.
 
 Keep handles, captions and replies in English. Nara Luzia is the sole recruitable creator, through the existing festival and Communications choices. Other residents and creators have lives of their own. Show effects on their work, travel and households without turning them into campaign commentators.
+
+## 2026-12-09 · Playthrough
+
+- Spell the continent Arvane. A country sheet shows GDP in currency and a state sheet shows numeric stability. Both use the desk stationery.
+- Remove cultural power as a game mechanic. Foreign correspondence identifies its sender's office and country.
+- One exclamation mark at each location opens its list of messages. Meetings keep their own pieces. Keep the zoom buttons and show map messages throughout map play.
+- The tablet uses app tiles. Badges count unread items and clear when the player reads them.

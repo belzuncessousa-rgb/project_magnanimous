@@ -48,7 +48,7 @@ edit the source document listed below and only update this index if the location
 | Room plates | `public/backgrounds/<id>.webp` | 29 | 1672×941. All 27 referenced by scenes exist; `residence-study` and `residence-upstairs` are used by per-beat staging. |
 | Character masters | `public/portraits/<id>-{seated,standing}.png` | 55 characters | RGBA PNG, every character in `content/characters.json` has at least one. 104 MB total (C-05). |
 | Portrait candidates | `public/portraits/proposal-import/` | 5 | undecided (G-07) |
-| Map art | `public/map/arvain-terrain-art.png`, `kunasai-terrain-art.png`, `terrain*.jpg` | — | interaction geometry is separate: `public/map/regions.json` |
+| Map art | `public/map/arvane-terrain-art.png`, `kunasai-terrain-art.png`, `terrain*.jpg` | — | interaction geometry is separate: `public/map/regions.json` |
 | Desk | `public/map/strategy-table-background.png` | 1 | 1672×941; painted glass opening ≈ x 2.5–67.5 %, y 14–85 % |
 | Map tokens | `public/map/tokens/*.png` | 12 | congress, palace, education, health, treasury, project, security, foreign, personal, news, strike, crisis |
 | Identity | `public/identity/*.svg` | 4 | flag, arms, mark, presidential standard |

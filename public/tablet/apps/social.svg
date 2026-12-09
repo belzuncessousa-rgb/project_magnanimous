@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Social app">
-<defs>
- <linearGradient id="paperBack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8dfca"/><stop offset="1" stop-color="#c8b990"/></linearGradient>
- <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e4d9c0"/></linearGradient>
- <linearGradient id="photo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8aab96"/><stop offset="1" stop-color="#355d4e"/></linearGradient>
- <filter id="shadow" x="-.3" y="-.2" width="1.7" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dx="1" dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".36"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g filter="url(#shadow)" transform="rotate(4 64 64)">
- <path d="M30 24h60a8 8 0 0 1 8 8v43a8 8 0 0 1-8 8H73L60 96V83H30a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8Z" fill="url(#paperBack)" stroke="#8e7955" stroke-width="1.4"/>
- <path d="M40 18h58a9 9 0 0 1 9 9v51a9 9 0 0 1-9 9H72L58 101V87H40a9 9 0 0 1-9-9V27a9 9 0 0 1 9-9Z" fill="url(#paper)" stroke="#9b8456" stroke-width="1.6" stroke-linejoin="round"/>
- <path d="M42 30h20v20H42Z" fill="url(#photo)" stroke="#b99a60" stroke-width="1"/>
- <path d="m43 47 7-8 5 5 3-3 4 6Z" fill="#dfd5b8"/>
- <circle cx="48" cy="36" r="2.3" fill="#f4e2b5"/>
- <path d="M69 33h24M69 39h18" stroke="#a18b61" stroke-width="1.7" stroke-linecap="round"/>
- <path d="M42 58h49M42 64h43M42 71h34" stroke="#8f8673" stroke-width="1.6" stroke-linecap="round"/>
- <path d="M43 78h22" stroke="#286251" stroke-width="2" stroke-linecap="round"/>
- <path d="M37 26c2-3 5-4 9-4" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="Social">
+  <defs><linearGradient id="tile" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#20b398"/><stop offset="1" stop-color="#00745d"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <path d="M12 28c0-8 7-14 17-14s17 6 17 14-7 14-17 14h-4l-10 6 2-11q-5-4-5-9z" fill="white"/><path d="M37 45q14-3 12-16 8 12-1 18l1 5-9-4z" fill="#a5ffe6"/>
+</svg>

@@ -4,7 +4,6 @@
     "capital": "New Veldrania",
     "population": 280,
     "military": 40,
-    "culture": 40,
     "debt": {
       "creditor": "the Fund",
       "interest_share_of_revenue": 0.11
@@ -191,10 +190,8 @@
       "onMap": false,
       "relation": 3,
       "trade": 150,
-      "culturalInfluence": 6,
       "aggressiveness": 0,
       "military": 85,
-      "culture": 72,
       "gdp": 28000,
       "compass": {
         "ECON": -6,
@@ -214,10 +211,8 @@
       "onMap": false,
       "relation": 5,
       "trade": 90,
-      "culturalInfluence": 0,
       "aggressiveness": -8,
       "military": 80,
-      "culture": 55,
       "gdp": 22000,
       "leader": "kasrai",
       "note": "Relation and aggressiveness from GDD 3.1; the rest are placeholders."
@@ -229,10 +224,8 @@
       "onMap": true,
       "relation": -1,
       "trade": 18,
-      "culturalInfluence": 0,
       "aggressiveness": 0,
       "military": 45,
-      "culture": 45,
       "gdp": 1400,
       "leader": "arguedas",
       "note": "Relation from GDD 3.1; the rest are placeholders."
@@ -244,10 +237,8 @@
       "onMap": true,
       "relation": 0,
       "trade": 6,
-      "culturalInfluence": -1,
       "aggressiveness": 2,
       "military": 25,
-      "culture": 15,
       "gdp": 220,
       "leader": "morav",
       "note": "Placeholders."
@@ -259,10 +250,8 @@
       "onMap": true,
       "relation": 2,
       "trade": 22,
-      "culturalInfluence": 2,
       "aggressiveness": -2,
       "military": 35,
-      "culture": 60,
       "gdp": 900,
       "leader": "varn",
       "note": "Placeholders."
@@ -274,10 +263,8 @@
       "onMap": true,
       "relation": -4,
       "trade": 0,
-      "culturalInfluence": -3,
       "aggressiveness": 0,
       "military": 45,
-      "culture": 25,
       "gdp": null,
       "compass": {
         "ECON": 4,

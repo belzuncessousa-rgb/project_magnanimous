@@ -29,13 +29,14 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await expect(page.locator('.terrain-borders')).toBeHidden();
   await expect(page.locator('.canal')).toBeInViewport({ ratio: .98 });
   await expect(page.locator('.hot-country[data-id=torreval]')).toBeInViewport({ ratio: .98 });
+  await page.locator('.offmap-token[data-id="federation"]').click();
+  const sheet = page.locator('.info-panel');
+  await expect(sheet).toContainText('GDP');
+  await expect(sheet).toContainText('$28T');
+  await expect(sheet).not.toContainText('Cultural power');
+  await sheet.getByRole('button', { name: 'Close' }).click();
   await capture('continent');
-  const mail = button('Show map messages');
-  await mail.click();
-  await expect(page.locator('.map-toasts')).toBeHidden();
-  await expect(piece).toBeHidden();
-  await mail.click();
-  await expect(piece).toBeVisible();
+  await expect(page.locator('.atlas-controls button')).toHaveCount(2);
   await button('Menu').click();
   const menu = page.getByRole('dialog', { name: 'Menu' });
   await expect(menu).toBeVisible();
@@ -43,9 +44,13 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await button('Actions').click();
   await expect(page.locator('.sidebar')).toHaveClass(/open/);
   await button('Actions').click();
-  await button('Zoom in to Kunasai').click();
+  await button('Increase map zoom').click();
+  await button('Increase map zoom').click();
   await expect(page.locator('.map')).toHaveClass(/view-terrain/);
   await page.waitForTimeout(260); // Map notes settle after the zoom transition.
+  await page.locator('.hot-region[data-id="mognagna"]').press('Enter');
+  await expect(sheet.locator('dt').filter({ hasText: 'Stability' }).locator('+ dd')).toHaveText(/^\d+$/);
+  await sheet.getByRole('button', { name: 'Close' }).click();
   await capture('kunasai');
   await expect(page.locator('.terrain-borders')).toBeVisible();
   await expect(page.locator('.towns .settlement')).toHaveCount(6);
@@ -53,7 +58,7 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await button('Increase map zoom').click();
   await expect(page.locator('.map')).toHaveClass(/deep-atlas/);
   await expect(page.locator('.settlement-detail').first()).toBeVisible();
-  await button('Zoom out to Arvain').click();
+  while (await button('Decrease map zoom').isEnabled()) await button('Decrease map zoom').click();
   await expect(page.locator('.map')).toHaveClass(/view-political/);
   await piece.click();
   await expect(button('Go to the meeting')).toBeVisible();

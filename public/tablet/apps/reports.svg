@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Reports app">
-<defs>
- <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1e7d2"/><stop offset=".6" stop-color="#ddcfb1"/><stop offset="1" stop-color="#c6b18a"/></linearGradient>
- <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#326554"/><stop offset=".45" stop-color="#1d4a3c"/><stop offset="1" stop-color="#14372e"/></linearGradient>
- <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ead49a"/><stop offset=".5" stop-color="#b99a60"/><stop offset="1" stop-color="#80623b"/></linearGradient>
- <filter id="shadow" x="-.3" y="-.2" width="1.7" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dx="1" dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".37"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g filter="url(#shadow)" transform="rotate(3 64 64)">
- <path d="M31 17h56l13 13v77H31Z" fill="#102c24" opacity=".27" transform="translate(2 3)"/>
- <path d="M29 15h58l13 13v78H29Z" fill="url(#cover)" stroke="#8f764c" stroke-width="1.6" stroke-linejoin="round"/>
- <path d="M29 15h15v91H29Z" fill="url(#spine)"/>
- <path d="M87 15v14h13" fill="#cbb683" stroke="#8f764c" stroke-width="1"/>
- <path d="M52 39h33" stroke="#285746" stroke-width="3.2" stroke-linecap="round"/>
- <path d="M52 49h32m-32 7h31m-31 7h32m-32 7h25m-25 7h32" stroke="#92866e" stroke-width="1.55" stroke-linecap="round"/>
- <path d="M75 84h13v10H75Z" fill="url(#brass)" stroke="#80623b" stroke-width="1"/>
- <path d="M35 22v76" stroke="#b9a16e" stroke-width=".8" opacity=".65"/>
- <path d="M25 111h80" stroke="#fff2d4" stroke-width="1" opacity=".45"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="Reports">
+  <defs><linearGradient id="tile" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ed9454"/><stop offset="1" stop-color="#ae5427"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <path d="M17 13h23l8 9v29H17z" fill="#fff8ea"/><path d="M39 13v11h9" fill="#f5c994"/><path d="M23 42v-6m8 6V31m8 11V28" stroke="#ac542a" stroke-width="5"/>
+</svg>

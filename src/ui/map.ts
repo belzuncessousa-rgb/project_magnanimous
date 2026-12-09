@@ -60,20 +60,18 @@ export interface MarkerSpec {
 export interface MapToast {
   id: string;
   title?: string;
-  kind: string;
-  read: boolean;
+  location: string;
   at: Pt;
 }
 
 const NATURAL_FEATURES = new Set(['mognagna-sertao', 'tapira-mines', 'upper-ibira', 'taua-hills']);
-const READABLE_ICON: Record<string, string> = { reaction: '❝', note: '✎', report: '▤', incident: '!', popup: '◉' };
 
 export interface MapCallbacks {
   onSelect(id: string, clientX: number, clientY: number): void;
   onMarker(sceneId: string, clientX: number, clientY: number): void;
   onTarget(id: string): void;
   onBackground(): void;
-  onReadable(id: string, clientX: number, clientY: number): void;
+  onMessages(place: string, messages: MapToast[], clientX: number, clientY: number): void;
   onTablet(): void;
   onDeskCase(): void;
   onDeskProject(): void;
@@ -109,18 +107,12 @@ export class MapView {
   private hotLayer: SVGGElement;
   private toastLayer: HTMLElement;
   private tooltip: HTMLElement;
-  private toasts: MapToast[] = [];
+  private messagesByPlace = new Map<string, MapToast[]>();
   private markerAnchors: Pt[] = [];
   private markerUnit = 0;
-  private readout = h('span', { class: 'atlas-readout', 'aria-hidden': 'true' });
   private zoomIn = h('button', { type: 'button', 'aria-label': 'Increase map zoom', title: 'Zoom in', onclick: () => this.zoomBy(1.35) }, '+');
   private zoomOut = h('button', { type: 'button', 'aria-label': 'Decrease map zoom', title: 'Zoom out', onclick: () => this.zoomBy(1 / 1.35) }, '−');
-  private scaleButton = h('button', { class: 'atlas-scale', type: 'button',
-    onclick: () => this.setView(this.view === 'political' ? 'terrain' : 'political') });
-  private dismissed = new Set<string>();
   private toastEls = new Map<string, HTMLElement>();
-  /** Slots belong to individual messages sharing one atlas coordinate. */
-  private pinSlots = new Map<string, number>();
   private markerKey = '';
   private dragged = false;
   private targeting: Set<string> | null = null;
@@ -145,9 +137,9 @@ export class MapView {
     this.vb = { ...this.base };
     this.el = h('div', { class: 'map', 'data-ui': 'map' });
 
-    this.atlasArtHref = new URL(`${import.meta.env.BASE_URL}map/arvain-terrain-art.png`, document.baseURI).href;
+    this.atlasArtHref = new URL(`${import.meta.env.BASE_URL}map/arvane-terrain-art.png`, document.baseURI).href;
     this.seaTileHref = new URL(`${import.meta.env.BASE_URL}map/sea-tile.png`, document.baseURI).href;
-    this.svg = s('svg', { class: 'map-svg', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Map of Arvain', tabindex: 0 });
+    this.svg = s('svg', { class: 'map-svg', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Map of Arvane', tabindex: 0 });
     this.markerLayer = s('g', { class: 'markers' });
     this.markerSvg = s('svg', { class: 'map-svg marker-svg', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Available scenes', 'data-ui': 'markers' },
       this.markerLayer);
@@ -174,19 +166,8 @@ export class MapView {
       h('span', { class: 'desk-project-tab', 'aria-hidden': 'true' }), h('span', { class: 'desk-project-clip', 'aria-hidden': 'true' }), this.deskProjectLabel);
     // Planning-display furniture on the glass: thin corner brackets (decorative, fixed to the glass, not the map).
     const glassHud = h('div', { class: 'glass-hud', 'aria-hidden': 'true' }, h('i', {}), h('i', {}), h('i', {}), h('i', {}));
-    const notes = h('button', { class: 'atlas-mail', type: 'button', 'aria-label': 'Show map messages and meetings',
-      'aria-pressed': 'true', title: 'Hide map messages and meetings', onclick: () => {
-        this.toastLayer.hidden = !this.toastLayer.hidden;
-        this.markerLayer.style.display = this.toastLayer.hidden ? 'none' : '';
-        this.declutterLabels();
-        notes.setAttribute('aria-pressed', String(!this.toastLayer.hidden));
-        notes.title = this.toastLayer.hidden ? 'Show map messages and meetings' : 'Hide map messages and meetings';
-        if (!this.toastLayer.hidden) this.placeToasts();
-        this.hideTip();
-      } }, s('svg', { viewBox: '0 0 24 24', width: 19, height: 19, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'aria-hidden': 'true' },
-        s('rect', { x: 2, y: 5, width: 20, height: 14, rx: 2 }), s('path', { d: 'M3 6l9 7 9-7' })));
     const controls = h('div', { class: 'atlas-controls', role: 'group', 'aria-label': 'Map controls' },
-      this.scaleButton, this.zoomOut, this.readout, this.zoomIn, notes);
+      this.zoomOut, this.zoomIn);
     glassHud.append(h('span', { class: 'atlas-mode' }), h('span', { class: 'atlas-north' }, 'N',
       s('svg', { viewBox: '0 0 20 28', width: 18, height: 24 },
         s('path', { d: 'M10 1L1 26L10 20Z', fill: 'currentColor' }),
@@ -292,7 +273,7 @@ export class MapView {
     const sea = s('g', { class: 'sea-water', 'aria-hidden': 'true' },
       s('rect', { class: 'sea-water-fill', x, y, width: w, height: hgt, fill: 'url(#sea-tile)', filter: 'url(#sea-match)' }));
     this.seaLayer = sea;
-    // The approved Arvain painting is the continuous map surface at every map scale.
+    // The approved Arvane painting is the continuous map surface at every map scale.
     // Game hit areas and political borders stay above the artwork as separate layers.
     const atlasArt = s('image', {
       class: 'atlas-art', href: this.atlasArtHref,
@@ -538,63 +519,45 @@ export class MapView {
   }
 
   setToasts(list: MapToast[]) {
-    this.toasts = list.filter((t) => !this.dismissed.has(t.id));
-    this.renderToasts();
-  }
-
-  /** Keep existing pins in place when another message is opened or delivered. */
-  private renderToasts() {
-    const ids = new Set(this.toasts.map((t) => t.id));
-    for (const [id, el] of this.toastEls) {
-      if (!ids.has(id)) { el.remove(); this.toastEls.delete(id); this.pinSlots.delete(id); }
+    this.messagesByPlace.clear();
+    for (const message of list) {
+      const messages = this.messagesByPlace.get(message.location) ?? [];
+      messages.push(message);
+      this.messagesByPlace.set(message.location, messages);
     }
-    const occupied = new Map<string, Set<number>>();
-    for (const t of this.toasts) {
-      const key = t.at.join(',');
-      if (!occupied.has(key)) occupied.set(key, new Set());
-      const slot = this.pinSlots.get(t.id);
-      if (slot !== undefined) occupied.get(key)!.add(slot);
-    }
-    // many items at once: icon-only pins, titles on hover (the agenda lists them too)
-    this.toastLayer.classList.toggle('compact', this.toasts.length > 6);
-    for (const t of this.toasts) {
-      const tip = `${t.title ?? 'Report'}${t.read ? ' (read)' : ''}`;
-      const existing = this.toastEls.get(t.id);
-      if (existing) {
-        existing.classList.toggle('read', t.read);
-        existing.dataset.tip = tip;
-        continue;
+    for (const [location, pin] of this.toastEls) {
+      if (!this.messagesByPlace.has(location)) {
+        pin.remove();
+        this.toastEls.delete(location);
       }
-      // a small titled pin; click opens the paper card (App)
-      const el = h('button', { class: `map-toast kind-${t.kind}${t.read ? ' read' : ''}`, 'data-id': t.id, 'data-tip': tip, 'aria-label': t.title ?? 'Report' },
-        h('span', { class: 'toast-icon' }, READABLE_ICON[t.kind] ?? '◉'),
-        h('span', { class: 'toast-title' }, t.title ?? 'Report'));
-      el.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        this.cb.onReadable(t.id.replace(/^\d+:/, ''), (ev as MouseEvent).clientX, (ev as MouseEvent).clientY);
-      });
-      this.toastEls.set(t.id, el);
-      this.toastLayer.append(el);
-      const slots = occupied.get(t.at.join(','))!;
-      let slot = 0;
-      while (slots.has(slot)) slot++;
-      this.pinSlots.set(t.id, slot);
-      slots.add(slot);
+    }
+    for (const [location, messages] of this.messagesByPlace) {
+      const place = this.geo.points[location]?.name ?? this.geo.regions.find(r => r.id === location)?.name ?? OFFMAP[location]?.name ?? location;
+      let pin = this.toastEls.get(location);
+      if (!pin) {
+        pin = h('button', { type: 'button', class: 'map-toast place-alert', 'data-location': location }, '!');
+        pin.onclick = event => {
+          event.stopPropagation();
+          const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+          this.cb.onMessages(place, this.messagesByPlace.get(location)!, rect.right, rect.top);
+        };
+        this.toastEls.set(location, pin);
+        this.toastLayer.append(pin);
+      }
+      const label = place + ' · ' + messages.length + (messages.length === 1 ? ' message' : ' messages');
+      pin.setAttribute('aria-label', label);
+      pin.dataset.tip = label;
     }
     this.placeToasts();
   }
 
   private placeToasts() {
     const glass = this.glassRect();
-    for (const t of this.toasts) {
-      const el = this.toastEls.get(t.id);
-      const slot = this.pinSlots.get(t.id);
-      if (!el || slot === undefined) continue;
-      const c = this.toScreen(t.at);
+    for (const [location, messages] of this.messagesByPlace) {
+      const el = this.toastEls.get(location)!;
+      const c = this.toScreen(messages[0]!.at);
       const w = el.offsetWidth, h = el.offsetHeight;
-      // Keep the first message directly under its place. Siblings alternate sides.
-      const column = Math.ceil(slot / 2) * (slot % 2 ? 1 : -1);
-      const x = c.x - w / 2 + column * (w + 2), y = c.y + 4;
+      const x = c.x - w / 2, y = c.y + 4;
       el.style.left = x + 'px';
       el.style.top = y + 'px';
       const out = glass && (x < glass.x || y < glass.y || x + w > glass.x + glass.w || y + h > glass.y + glass.h);
@@ -768,16 +731,9 @@ export class MapView {
       plate.setAttribute('transform', 'translate(' + x + ',' + y + ')');
     }
     this.placePieces();
-    this.readout.textContent = zoom.toFixed(1) + '×';
     this.zoomOut.disabled = zoom <= 1.001;
     this.zoomIn.disabled = zoom >= 3.999;
-    const scaleLabel = this.view === 'political' ? 'Zoom in to Kunasai' : 'Zoom out to Arvain';
-    if (this.scaleButton.title !== scaleLabel) {
-      this.scaleButton.title = scaleLabel;
-      this.scaleButton.setAttribute('aria-label', scaleLabel);
-      this.scaleButton.textContent = this.view === 'political' ? 'Kunasai ↗' : '↙ Arvain';
-    }
-    this.svg.setAttribute('aria-label', this.view === 'political' ? 'Continental map of Arvain' : 'Kunasai regional map');
+    this.svg.setAttribute('aria-label', this.view === 'political' ? 'Continental map of Arvane' : 'Kunasai regional map');
     if (nextScale !== this.scale) {
       this.scale = nextScale;
       this.cb.onScaleChange(this.scale);

@@ -393,3 +393,8 @@
 .np-app-grid .np-app-icon-button:focus-visible { outline: none; }
 .np-app-grid .np-app-icon-button:focus-visible .np-app-icon { box-shadow: 0 0 0 2px #b99a60cc, 0 0 18px 4px #b99a6088, 0 7px 16px #0007, inset 0 1px #ffffff55; }
 .np-app-grid .np-app-icon-button[aria-current="true"]::after { content: ''; position: absolute; bottom: -9px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #b99a60; }
+
+.np-app-grid .np-app-icon, .np-appbar-icon[class*="np-icon-"] {
+  padding: 0; background: transparent; overflow: hidden;
+}
+.np-app-grid .np-app-icon img, .np-appbar-icon img { filter: none; }

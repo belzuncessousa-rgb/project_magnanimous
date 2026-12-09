@@ -42,8 +42,6 @@ export interface Country {
   /** economic weight 0..100 (GDD: "Economic Weight" / GDP proxy) */
   weight: number;
   military: number;
-  culturalPower: number;
-  culturalInfluence: number;
   embargo: boolean;
   /** context neighbours: newspaper/map only, excluded from EPI */
   context: boolean;
@@ -131,7 +129,6 @@ export interface GameState {
   taxes: { domestic: number; trade: number };
   nation: {
     debtInterest: number;
-    culturalPower: number;
     /** the armed forces' strength (content/world.json `military`); `baseProwess` is where it stood on inauguration day */
     militaryProwess?: number;
     baseProwess?: number;
@@ -169,6 +166,7 @@ export interface GameState {
   codexSpeakers?: string[];
   newsQueue: QueuedNews[];
   printedNews: string[];
+  readTabletItems?: string[];
   /** Last published issue, separate from the cumulative list used to prevent reprints. */
   socialIssues?: { slot: string; dateLabel: string; ids: string[]; recruited: boolean }[];
   lastIssue?: { slot: string; dateLabel: string; ids: string[] };

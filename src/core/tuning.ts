@@ -16,8 +16,6 @@ export const TUNING = {
     aggressiveness: 0.6,
     loyalty: 0.6,
     capacity: 1,
-    /** Cultural influence (Rest Values page): CI += (own Cultural Power − theirs) / 100 every turn. */
-    culturalInfluencePerPower: 0.01,
     /** Output has no drift rate in the GDD: it closes this fraction of the gap to its RV each turn. */
     outputFraction: 0.25,
   },

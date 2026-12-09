@@ -41,12 +41,11 @@ export interface CountryInput {
   relation: number;
   trade: number;
   aggressiveness: number;
+  gdp?: number;
   weight: number;
   military: number;
-  culturalPower: number;
   context: boolean;
   embargo?: boolean;
-  culturalInfluence?: number;
   compass?: Compass;
   relevance?: Compass;
   diploSensitivity?: number;
@@ -78,7 +77,7 @@ export interface WorldInput {
   taxes?: { domestic?: number; trade?: number };
   resources?: Partial<Resources>;
   flags?: Record<string, FlagValue>;
-  nation?: { culturalPower?: number; debtInterest?: number; military?: number };
+  nation?: { debtInterest?: number; military?: number };
   start?: { chapter?: number; turn?: number; dateLabel?: string };
 }
 
@@ -124,8 +123,6 @@ export function createState(world: WorldInput): GameState {
       aggressiveness: ci.aggressiveness,
       weight: ci.weight,
       military: ci.military,
-      culturalPower: ci.culturalPower,
-      culturalInfluence: ci.culturalInfluence ?? 0,
       compass: ci.compass ? { ...ci.compass } : undefined, // a copy: drift and effects must not touch the content
       relevance: ci.relevance,
       diploSensitivity: ci.diploSensitivity,
@@ -171,7 +168,7 @@ export function createState(world: WorldInput): GameState {
       domestic: world.taxes?.domestic ?? TUNING.taxes.domesticDefault,
       trade: world.taxes?.trade ?? TUNING.taxes.tradeDefault,
     },
-    nation: { debtInterest: 0, culturalPower: world.nation?.culturalPower ?? 40, costPerCapita: 0, militaryProwess: world.nation?.military ?? 40, baseProwess: world.nation?.military ?? 40, technology: 0 },
+    nation: { debtInterest: 0, costPerCapita: 0, militaryProwess: world.nation?.military ?? 40, baseProwess: world.nation?.military ?? 40, technology: 0 },
     completedScenes: [],
     newsQueue: [],
     printedNews: [],

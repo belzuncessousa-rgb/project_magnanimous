@@ -1564,7 +1564,7 @@ smeared.
 
 Delivery that integrates with no code guesswork:
 - **Continent view:** RGB PNG at 1600×2240, framed exactly like `atlas-land-mask.png` (map units −55,140 to 745,1260).
-  Path: `public/map/arvain-terrain-art.png`, or a `-candidate` suffix while it is under review.
+  Path: `public/map/arvane-terrain-art.png`, or a `-candidate` suffix while it is under review.
 - **Close Kunasai view:** PNG at 1524×1869, framed like `kunasai-land-mask.png`. Code clips it to Kunasai's land.
   Path: `public/map/kunasai-terrain-art.png`.
 - **City vignettes:** please deliver them as a **separate transparent PNG** on the Kunasai frame, e.g.
@@ -1785,3 +1785,7 @@ New game opens the existing portrait catalogue before creating a save. Continue 
 ### ChatGPT · 9 December 2026 · Playthrough map messages
 
 Updated the UI-owned map and correspondence browser test. Message pins now follow their authored atlas coordinates. Reading a neighbour preserves each remaining message's slot. Verified on desktop and phone.
+
+### ChatGPT · 9 December 2026 · Playthrough map and tablet
+
+Updated the UI-owned atlas and tablet, the country data loader, trade simulation and related story conditions. Each place opens one text list of notices. Country and state sheets use stationery. News and Social remember which published pages the player has opened. Reports retain their per-document read state. The international sheet uses authored GDP. The regional radio exchange now follows the Culture and Festivals Fund decision.

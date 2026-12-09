@@ -41,8 +41,6 @@ describe('initial state is at rest', () => {
 
   it('nothing moves over many turns without events', () => {
     const s = testState();
-    // equal cultural power → no cultural drift (culture spreading is a real force, tested separately)
-    for (const c of Object.values(s.countries)) c.culturalPower = s.nation.culturalPower;
     const before = cloneState(s);
     for (let i = 0; i < 10; i++) simulateTurn(s);
     for (const id of Object.keys(s.regions)) {
@@ -64,14 +62,7 @@ describe('formula fixes (audit)', () => {
     for (let i = 0; i < 5; i++) simulateTurn(s);
     expect(s.regions.ibicui!.education).toBe(e);
   });
-  it('cultural influence moves by (own − their) / 100 per turn', () => {
-    const s = testState();
-    const c = Object.values(s.countries)[0]!;
-    c.culturalInfluence = 0;
-    c.culturalPower = s.nation.culturalPower - 20;
-    simulateTurn(s);
-    expect(c.culturalInfluence).toBeCloseTo(0.2, 5);
-  });
+
 });
 
 describe('shock deltas decay toward the rest value', () => {

@@ -11,10 +11,10 @@ export function testWorld(): WorldInput {
       { id: 'ibira', name: 'Ibira', population: 30, approval: 70, stability: 35, output: 6, education: 30, infrastructure: 20 },
     ],
     countries: [
-      { id: 'federation', name: 'Arennian Federation', relation: 4, trade: 30, aggressiveness: -4, weight: 100, military: 95, culturalPower: 80, context: false },
-      { id: 'zharan', name: 'Zharan', relation: 5, trade: 20, aggressiveness: -8, weight: 95, military: 90, culturalPower: 60, context: false },
-      { id: 'arenza', name: 'Arenza', relation: -1, trade: 8, aggressiveness: 0, weight: 40, military: 45, culturalPower: 45, context: false },
-      { id: 'vassel', name: 'Vassel', relation: 1, trade: 2, aggressiveness: 0, weight: 10, military: 10, culturalPower: 15, context: true },
+      { id: 'federation', name: 'Arennian Federation', relation: 4, trade: 30, aggressiveness: -4, weight: 100, military: 95, context: false },
+      { id: 'zharan', name: 'Zharan', relation: 5, trade: 20, aggressiveness: -8, weight: 95, military: 90, context: false },
+      { id: 'arenza', name: 'Arenza', relation: -1, trade: 8, aggressiveness: 0, weight: 40, military: 45, context: false },
+      { id: 'vassel', name: 'Vassel', relation: 1, trade: 2, aggressiveness: 0, weight: 10, military: 10, context: true },
     ],
     actors: [
       { id: 'mertens', name: 'Caio Mertens', kind: 'character', loyalty: 2, suspicion: 0, capacity: 60, party: 'opp' },

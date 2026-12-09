@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Codex app">
-<defs>
- <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#326554"/><stop offset=".56" stop-color="#214a3d"/><stop offset="1" stop-color="#15372e"/></linearGradient>
- <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#d9c8a4"/></linearGradient>
- <linearGradient id="pageR" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e6dbc3"/></linearGradient>
- <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4ca82"/><stop offset=".5" stop-color="#b99a60"/><stop offset="1" stop-color="#80623b"/></linearGradient>
- <filter id="shadow" x="-.3" y="-.2" width="1.7" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".36"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g filter="url(#shadow)" transform="rotate(-3 64 64)">
- <path d="M19 37q23-15 45 1v67q-22-17-45-4Z" fill="url(#leather)" stroke="#102c24" stroke-width="2" stroke-linejoin="round"/>
- <path d="M64 38q22-16 45-1v64q-23-13-45 4Z" fill="#1b4438" stroke="#102c24" stroke-width="2" stroke-linejoin="round"/>
- <path d="M25 40q19-10 35 1v56q-18-12-35-3Z" fill="url(#pageL)" stroke="#c5ad7c" stroke-width="1"/>
- <path d="M68 41q17-11 35-1v53q-18-9-35 3Z" fill="url(#pageR)" stroke="#d3c29e" stroke-width="1"/>
- <path d="M63 39v64" stroke="url(#brass)" stroke-width="3"/>
- <path d="M31 49q12-4 22 1m-22 6q12-4 22 1m-22 6q12-4 22 1m-22 6q12-4 22 1m21-14q12-5 23-2m-23 8q12-5 23-2m-23 8q12-5 23-2" fill="none" stroke="#999078" stroke-width="1.3" stroke-linecap="round"/>
- <path d="M71 82v26l6-5 6 5V80" fill="url(#brass)" stroke="#80623b" stroke-width="1" stroke-linejoin="round"/>
- <path d="M23 39q20-11 39 1M67 40q18-12 38-1" fill="none" stroke="#b6a16e" stroke-width="1" opacity=".75"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="Codex">
+  <defs><linearGradient id="tile" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9174c9"/><stop offset="1" stop-color="#6550a0"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <path d="M10 18q11-4 20 3v28q-9-7-20-4zm44 0q-11-4-20 3v28q9-7 20-4z" fill="#fff8ff"/>
+</svg>

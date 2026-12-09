@@ -2,23 +2,23 @@
 
 ## Playthrough build · 8 December 2026
 
-The original handoff ended at `e929252`. Its three commits supplied art, rough paths and feedback. The playthrough uses the revised painting in `public/map/arvain-terrain-art.png` at every scale. The western drylands in Vassel and Mognagna have open grassland, scattered scrub and low granite outcrops. The desert ribbon and rainforest remain distinct. Open a new game and use the envelope to clear the glass. Select Kunasai to reveal its five regions, then use + for local settlement detail. Drag to pan and select Arvain to return. The envelope restores the meeting pieces and letters.
+The original handoff ended at `e929252`. Its three commits supplied art, rough paths and feedback. The playthrough uses the revised painting in `public/map/arvane-terrain-art.png` at every scale. The western drylands in Vassel and Mognagna have open grassland, scattered scrub and low granite outcrops. The desert ribbon and rainforest remain distinct. Use + and − to move between Arvane, Kunasai and the local settlement view. Drag to pan. Select an exclamation mark to read the messages from that place.
 
-[Arvain](atlas-continent.jpg) · [Kunasai](atlas-regions.jpg) · [Local detail](atlas-local.jpg) · [Phone](atlas-phone.jpg)
+[Arvane](atlas-continent.jpg) · [Kunasai](atlas-regions.jpg) · [Local detail](atlas-local.jpg) · [Phone](atlas-phone.jpg)
 
 ## Second playable pass
 
 Ibira now occupies 40.2% of Kunasai by polygon area. Its northern border runs along the dry strip, with the rainforest filling the broad south. Orvane (D on the original sketch) runs from the eastern river down the far slope of the mountains. Tarev, Orvane and Selvara separate Kunasai from Arenza. Arenza remains the largest foreign country. The former smoothing pass has been replaced by irregular reaches between shared river, ridge and coastal junctions.
 
-Torreval reaches the canal. The forest beyond it continues to the screen edge, including on tall phones, as scenery. The display sits in a recess in the wood, with the navigation and end-turn controls above and below the opening. The envelope hides and restores letters and meetings.
+Torreval reaches the canal. The forest beyond it continues to the screen edge, including on tall phones, as scenery. The display sits in a recess in the wood, with the navigation and end-turn controls above and below the opening. Letters and meetings stay on the map.
 
-The coastline follows the painting down to the canal. Shared routes in `tools/map-geometry.mjs` close the hand-drawn gaps and generate the same outlines for drawing and selection. Run `npm run map` to rebuild from `reference/arvain-coast.json` and the inland routes. The original GeoJSON remains a sketch.
+The coastline follows the painting down to the canal. Shared routes in `tools/map-geometry.mjs` close the hand-drawn gaps and generate the same outlines for drawing and selection. Run `npm run map` to rebuild from `reference/arvane-coast.json` and the inland routes. The original GeoJSON remains a sketch.
 
 Vassel touches Cabral on the west, the central river divides Mognagna and Tapira, and the northern frontier closes across the neck below Veldmoor. The capital sits at the junction of Ibicuí, Mognagna and Tapira. The map keeps its existing independent capital ID.
 
 ## Author feedback captured
 
-- Keep the continent's established overall silhouette and portrait framing. The continental view should show Arvain through the canal/southern neck, with water beyond the drawn land.
+- Keep the continent's established overall silhouette and portrait framing. The continental view should show Arvane through the canal/southern neck, with water beyond the drawn land.
 - Keep one underlying world art for continent and Kunasai views. The continent view shows national borders with Kunasai as one country; the Kunasai view reveals its internal regions and should support deeper zoom detail.
 - Plains in central Mognagna and Tapira are open and mostly level. Remove scattered bush-like clumps from plains. Keep rainforest to the south and extending to the strait.
 - Concentrate the eastern mountain chain into a narrow, organic frontier range and shift it west toward the Kunasai/eastern-country boundary. Add only small hills between Mondrath and Kunasai.

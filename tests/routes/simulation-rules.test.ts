@@ -22,7 +22,6 @@ import { hold, held } from '../../src/game/standing';
 import { CLAUSE_EFFECTS, PROJECT_OPENING, PROJECT_PAYOFFS, SEAT_SCHEDULES, STANDING_SHARE, advanceTermRecords, applyServiceForms, enactSeatSchedule, openProject } from '../../src/game/term';
 import { recordStoryCrises } from '../../src/game/term-story';
 import { upkeepTurn } from '../../src/game/upkeep';
-import { parseBracket } from '../../src/scene/tokens';
 
 const fresh = (): GameState => Game.newGame(content).state;
 const X = TUNING.region.colExtra, W = TUNING.region.col;
@@ -402,15 +401,6 @@ describe('Strength deters, provocation provokes', () => {
 });
 
 describe('Dead ends wired', () => {
-  it('culture is a figure of the country: the culture fund raises it and neighbours feel it', () => {
-    const s = fresh(), before = s.nation.culturalPower;
-    const fund = content.ministries.find(m => m.id === 'chief_of_staff')!.initiatives.find(i => i.id === 'culture_fund')!;
-    expect(fund.perTurn.map(e => e.effect)).toEqual([{ type: 'nation', stat: 'culture', delta: 0.5 }]);
-    applyEffect(s, fund.perTurn[0]!.effect);
-    expect(s.nation.culturalPower).toBe(before + 0.5);
-    expect(parseBracket('nation culture +2')).toMatchObject({ kind: 'effect', effect: { type: 'nation', stat: 'culture', delta: 2 } });
-  });
-
   it('nothing writes the flags nobody read', () => {
     const everything = JSON.stringify(ministryData) + Object.values(content.scenes).map(s => JSON.stringify(s)).join('');
     for (const flag of ['cultural_power', 'military_prowess', 'survival_bonus', '"research"']) expect(everything.includes(flag), flag).toBe(false);

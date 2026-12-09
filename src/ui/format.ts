@@ -20,15 +20,6 @@ export function militaryWord(m: number): string {
   return 'Global power';
 }
 
-export function stabilityWord(v: number): string {
-  if (v < 20) return 'Collapsing';
-  if (v < 35) return 'Volatile';
-  if (v < 50) return 'Tense';
-  if (v < 65) return 'Steady';
-  if (v < 80) return 'Secure';
-  return 'Unshakeable';
-}
-
 export const pct1 = (v: number) => `${v.toFixed(1)}%`;
 export const int = (v: number) => `${Math.round(v)}`;
 export const money = (v: number) => `$${v.toFixed(v < 10 ? 1 : 0)}bn`;

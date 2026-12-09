@@ -109,3 +109,5 @@ section. Move finished tasks to **Done** with the commit hash.
 | C-00 | claude | Collaboration setup: `AGENTS.md`, board, log, design index; stray root screenshots moved to `docs/screenshots/`. | (this commit) |
 
 - Playthrough map messages · chatgpt · done · Authored locations and stable neighbour positions verified on desktop and phone.
+
+- Playthrough atlas and tablet · chatgpt · done · Local correspondence, country and state sheets, app icons and unread counters.

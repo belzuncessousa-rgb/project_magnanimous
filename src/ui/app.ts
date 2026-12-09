@@ -6,7 +6,7 @@ import { validateContent } from '../content/validate';
 import { Game, type Edition } from '../game/game';
 import { deleteSave, loadGame, loadSettings, saveGame, saveSettings, type Settings } from '../game/save';
 import { clear, h } from './dom';
-import { costText, int, militaryWord, millions, money, pct1, relationWord, stabilityWord } from './format';
+import { costText, int, militaryWord, millions, money, pct1, relationWord } from './format';
 import { Hud } from './hud';
 import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
 import { showBudget, showDebt, showElectionReturn, showVote } from './screens';
@@ -60,7 +60,17 @@ export class App {
       onMarker: (id, x, y) => this.confirmScene(id, x, y),
       onTarget: (id) => this.finishTargeting(id),
       onBackground: () => { this.hideInfo(); this.hideCard(); },
-      onReadable: (id, x, y) => this.showReadable(id, x, y),
+      onMessages: (place, messages, x, y) => {
+        this.hideCard();
+        this.hideInfo();
+        clear(this.info);
+        this.info.append(
+          h('div', { class: 'info-head' }, h('h3', {}, place), h('button', { class: 'x', 'aria-label': 'Close', onclick: () => this.hideInfo() }, '×')),
+          h('ul', { class: 'place-messages' }, ...messages.map(message => h('li', {},
+            h('button', { onclick: () => this.showReadable(message.id, x, y) }, message.title ?? 'Dispatch')))));
+        this.placeInfo(x, y);
+        this.info.querySelector<HTMLButtonElement>('li button')?.focus();
+      },
       onTablet: () => this.openTablet(),
       onDeskCase: () => void this.openDeskCase(),
       onDeskProject: () => void this.openDeskProject(),
@@ -385,6 +395,11 @@ export class App {
       edition,
       social: g.fullTerm ? socialIssues(g.state) : undefined,
       people,
+      readItems: g.state.readTabletItems,
+      onReadItems: ids => {
+        g.state.readTabletItems = [...new Set([...(g.state.readTabletItems ?? []), ...ids])];
+        this.saveProgress();
+      },
       reports: this.content.popups
         .filter((popup) => popup.kind === 'report' && seenReports.has(popup.id))
         .sort((a, b) => g.state.shownPopups.indexOf(b.id) - g.state.shownPopups.indexOf(a.id))
@@ -472,7 +487,7 @@ export class App {
     this.map.setMarkers(markers);
     this.map.setToasts(
       // Author 2026-11-29: a note leaves the map once read (it stays open while its card is up); Notes keeps them all.
-      g.activePopups().filter((p) => !g.isRead(p.id) || p.id === this.openCardId).map((p) => ({ id: `${g.state.turnIndex}:${p.id}`, title: p.kind === 'note' ? p.from ?? p.title : p.title, kind: p.kind, read: g.isRead(p.id), at: this.map.locate(p.location) ?? this.map.locate('capital')! })),
+      g.activePopups().filter((p) => !g.isRead(p.id) || p.id === this.openCardId).map((p) => ({ id: p.id, title: p.kind === 'note' ? p.from ?? p.title : p.title, location: p.location ?? 'capital', at: this.map.locate(p.location) ?? this.map.locate('capital')! })),
     );
     // end turn
     const pending = g.pendingRequired().length;
@@ -598,13 +613,15 @@ export class App {
       sub = rid === 'tekoku' && st.flags.tekoku_external_jurisdiction
         ? (st.flags.tekoku_external_jurisdiction === 'union' ? 'Under Mondrath jurisdiction' : 'Independent republic')
         : 'Region of Kunasai';
-      rows.push(['Approval', pct1(r.approval)], ['Stability', `${stabilityWord(r.stability)} (${int(r.stability)})`], ['Conditions of living', int(r.col)],
+      rows.push(['Approval', pct1(r.approval)], ['Stability', int(r.stability)], ['Conditions of living', int(r.col)],
         ['Education', int(r.education)], ['Infrastructure', int(r.infrastructure)], ['Economic output', `${money(r.output)} / month`], ['Population', millions(r.population)]);
     } else if (cid) {
       const c = st.countries[cid]!;
       title = c.name;
       sub = c.context ? 'Neighbour' : 'Foreign power';
-      rows.push(['Relations', relationWord(c.relation)], ['Trade volume', money(c.trade)], ['Economy', `${int(c.weight)} / 100`], ['Military', militaryWord(c.military)], ['Cultural power', int(c.culturalPower)]);
+      const gdp = this.content.world.countries.find(country => country.id === cid)?.gdp;
+      rows.push(['Relations', relationWord(c.relation)], ['Trade volume', money(c.trade)],
+        ['GDP', gdp === undefined ? 'Unavailable' : gdp >= 1000 ? '$' + (gdp / 1000).toLocaleString('en-US') + 'T' : money(gdp)], ['Military', militaryWord(c.military)]);
     } else {
       const shape = this.geo.regions.find((r) => r.id === id);
       title = shape?.name ?? OFFMAP[id]?.name ?? id;
@@ -616,13 +633,14 @@ export class App {
       h('dl', { class: 'info-rows' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
       here.length ? h('div', { class: 'info-events' }, ...here.map((sc) => h('button', { class: 'btn small', disabled: g.isLocked(sc), onclick: () => void this.playScene(sc.id) }, sc.meta.title))) : '',
     );
-    this.info.hidden = false;
-    const w = 280;
-    const left = Math.min(window.innerWidth - w - 16, Math.max(16, x + 18));
-    const top = Math.min(window.innerHeight - 340, Math.max(70, y - 40));
-    this.info.style.left = `${left}px`;
-    this.info.style.top = `${top}px`;
+    this.placeInfo(x, y);
     this.map.setSelected(id);
+  }
+
+  private placeInfo(x: number, y: number) {
+    this.info.hidden = false;
+    this.info.style.left = Math.max(8, Math.min(x + 12, window.innerWidth - this.info.offsetWidth - 8)) + 'px';
+    this.info.style.top = Math.max(8, Math.min(y - 30, window.innerHeight - this.info.offsetHeight - 8)) + 'px';
   }
 
   // ---------------------------------------------------------------- readables, tutorial, tooltips, screens

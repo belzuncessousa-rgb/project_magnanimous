@@ -5,7 +5,7 @@ border lines exactly.
 
 | Frame | Map units (x, y, w, h) | Pixels | Scale | Used for |
 |---|---|---|---|---|
-| `atlas-*` | −55, 140, 800, 1120 | 1600×2240 | 2 px per unit | Continent view (replaces `public/map/arvain-terrain-art.png`) |
+| `atlas-*` | −55, 140, 800, 1120 | 1600×2240 | 2 px per unit | Continent view (replaces `public/map/arvane-terrain-art.png`) |
 | `kunasai-*` | 92, 392, 508, 623 | 1524×1869 | 3 px per unit | Close Kunasai view, clipped to Kunasai's land (replaces `public/map/kunasai-terrain-art.png`) |
 
 Each frame has three files:

@@ -131,9 +131,8 @@ export function resolveVar(state: GameState, name: string, extra: ResolveExtra =
       }
       case 'national':
       case 'nation': {
-        // figures of the whole country (core/turn.ts): strength, culture, technology
+        // figures of the whole country (core/turn.ts): strength and technology
         if (rest === 'military') return state.nation.militaryProwess ?? 0;
-        if (rest === 'culture') return state.nation.culturalPower;
         if (rest === 'technology') return state.nation.technology ?? 0;
         // graft and scandal (src/game/integrity.ts): a deed recorded since the last step counts already
         if (rest === 'graft') return Math.max(0, (state.nation.graft ?? 0) + (typeof state.flags.corruption === 'number' ? state.flags.corruption : 0) - (state.nation.graftDeeds ?? 0));

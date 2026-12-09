@@ -27,6 +27,8 @@ export interface TabletReport {
 export interface TabletOptions {
   edition: Edition;
   social?: { slot: string; dateLabel: string; posts: Post[] }[];
+  readItems?: string[];
+  onReadItems?(ids: string[]): void;
   people: Actor[];
   reports: TabletReport[];
   onOpenReport(id: string): Popup | undefined;
@@ -79,7 +81,31 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
           options.footer ? h('span', { class: 'np-note' }, options.footer) : '',
           options.closeLabel ? closeBottom : '')));
 
-    const newsCount = options.edition.papers.reduce((n, paper) => n + paper.items.length, 0);
+    const read = new Set(options.readItems);
+    const newsKey = (id: string) => 'news/' + options.edition.dateLabel + '/' + id;
+    const pressKey = (id: string) => 'social/' + newsKey(id);
+    const issueKeys = (issue: NonNullable<TabletOptions['social']>[number]) =>
+      issue.posts.map(post => 'social/' + issue.slot + '/' + post.author + '/' + post.body);
+    const articles = options.edition.papers.flatMap(paper => paper.items);
+    const latest = options.social?.[0];
+    const items = {
+      news: articles.map(item => newsKey(item.id)),
+      social: [...(latest ? issueKeys(latest) : []),
+        ...(!latest || latest.dateLabel === options.edition.dateLabel ? articles.map(item => pressKey(item.id)) : [])],
+    };
+    const markRead = (app: 'news' | 'social', keys: string[]) => {
+      if (options.previewOnly) return;
+      const fresh = keys.filter(key => !read.has(key));
+      if (!fresh.length) return;
+      fresh.forEach(key => read.add(key));
+      options.onReadItems?.(fresh);
+      const badge = appNav.querySelector<HTMLElement>('[data-count="' + app + '"]');
+      if (badge) {
+        const count = items[app].filter(key => !read.has(key)).length;
+        if (count) badge.textContent = String(count);
+        else badge.remove();
+      }
+    };
     const unreadReports = () => reports.filter(({ read }) => !read).length;
     const navEntries = APPS;
     const navButtons = new Map<TabletApp, HTMLButtonElement>();
@@ -90,7 +116,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         onclick: () => openApp(app.id),
       }, h('span', { class: `np-app-icon np-icon-${app.id}`, 'aria-hidden': 'true' }, h('img', { src: `tablet/apps/${app.id}.svg`, alt: '', draggable: 'false' })),
       h('span', { class: 'np-app-name' }, app.name));
-      const count = app.id === 'reports' ? unreadReports() : app.id === 'news' ? newsCount : app.id === 'social' ? options.social?.[0]?.posts.length ?? 0 : 0;
+      const count = app.id === 'reports' ? unreadReports() : app.id === 'news' || app.id === 'social' ? items[app.id].filter(key => !read.has(key)).length : 0;
       if (count > 0) button.append(h('span', { class: 'np-app-count', 'data-count': app.id }, String(count)));
       appNav.append(button);
       navButtons.set(app.id, button);
@@ -109,14 +135,14 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
     };
     close.addEventListener('click', closeTablet);
 
-    const openApp = (app: TabletApp) => {
+    const openApp = (app: TabletApp, page?: TabletPage) => {
       currentApp = app;
       where = { app };
       for (const [id, button] of navButtons) button.setAttribute('aria-current', String(id === app));
       screen.classList.add('is-switching');
       if (app === 'home') renderHome();
-      else if (app === 'news') renderNews(0);
-      else if (app === 'social') renderSocial();
+      else if (app === 'news') renderNews(page?.newsIndex ?? 0, page?.storyId);
+      else if (app === 'social') renderSocial(page?.socialSlot);
       else if (app === 'codex') renderCodex();
       else renderReports();
       screen.scrollTop = 0;
@@ -165,6 +191,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         }, h('span', { class: 'np-outlet-name' }, item.paper.name), h('small', {}, `${item.items.length} ${item.items.length === 1 ? 'story' : 'stories'}`))));
         page.append(tabs);
         if (paper) {
+          markRead('news', paper.items.map(item => newsKey(item.id)));
           const [lead, ...rest] = story ? [...paper.items.filter(i => i.id === story), ...paper.items.filter(i => i.id !== story)] : paper.items;
           page.append(h('article', { class: `np-sheet paper paper-${paper.paper.id}` },
             h('header', { class: 'np-masthead' }, h('div', { class: 'np-name' }, paper.paper.name),
@@ -235,6 +262,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         bar.append(dates);
       }
       page.append(bar);
+      markRead('social', [...(issue ? issueKeys(issue) : []), ...posts.map(({ item }) => pressKey(item.id))]);
       const personal = (issue?.posts ?? []).map(personalPost);
       if (!posts.length && !personal.length) page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '◉'), h('h2', {}, 'The feed is quiet'),
         h('p', {}, 'Press posts appear here alongside the newspaper edition.')));
@@ -246,7 +274,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
               h('span', { class: 'np-source-dot', 'aria-hidden': 'true' }, '·'), h('span', { class: 'np-source-label' }, options.edition.dateLabel)),
             h('h2', { html: inlineMd(item.post ?? item.headline) }),
             h('p', { class: 'np-post-link-only' },
-              h('button', { class: 'np-post-open', onclick: () => { openApp('news'); renderNews(paperIndex, item.id); screen.scrollTop = 0; notify(); } }, 'Read in the paper')),
+              h('button', { class: 'np-post-open', onclick: () => { openApp('news', { app: 'news', newsIndex: paperIndex, storyId: item.id }); screen.scrollTop = 0; notify(); } }, 'Read in the paper')),
           ),
         );
       });
@@ -374,9 +402,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
     });
     if (!options.previewOnly) root.append(overlay);
     const start = options.initialPage ?? { app: options.initialApp ?? 'home' };
-    openApp(start.app);
-    if (start.app === 'news' && (start.newsIndex || start.storyId)) renderNews(start.newsIndex ?? 0, start.storyId);
-    if (start.app === 'social' && start.socialSlot) renderSocial(start.socialSlot);
+    openApp(start.app, start);
     if (start.app === 'reports' && start.reportId && reports.some((r) => r.popup.id === start.reportId)) openReport(start.reportId);
     if (start.app === 'codex' && (start.query || start.personId)) {
       where.query = start.query;

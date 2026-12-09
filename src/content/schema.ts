@@ -134,17 +134,17 @@ const GDD_REGIONS: Record<string, Partial<RegionInput>> = {
 };
 
 const DEFAULT_COUNTRIES: CountryInput[] = [
-  { id: 'federation', name: 'Arennian Federation', relation: 4, trade: 30, aggressiveness: -4, weight: 100, military: 95, culturalPower: 85, context: false },
-  { id: 'zharan', name: 'Zharan', relation: 5, trade: 20, aggressiveness: -8, weight: 95, military: 90, culturalPower: 60, context: false },
-  { id: 'arenza', name: 'Arenza', relation: -1, trade: 8, aggressiveness: 0, weight: 40, military: 45, culturalPower: 45, context: false },
-  { id: 'tarev', name: 'Tarev', relation: 0, trade: 3, aggressiveness: 2, weight: 12, military: 20, culturalPower: 15, context: false },
-  { id: 'veldmoor', name: 'Veldmoor', relation: 2, trade: 6, aggressiveness: -3, weight: 30, military: 25, culturalPower: 70, context: false },
-  { id: 'mondrath', name: 'Mondrath', relation: -3, trade: 4, aggressiveness: 3, weight: 25, military: 40, culturalPower: 35, context: false },
-  { id: 'vassel', name: 'Vassel', relation: 1, trade: 2, aggressiveness: 0, weight: 8, military: 10, culturalPower: 15, context: true },
-  { id: 'orvane', name: 'Orvane', relation: 1, trade: 1, aggressiveness: 0, weight: 5, military: 8, culturalPower: 10, context: true },
-  { id: 'selvara', name: 'Selvara', relation: 1, trade: 2, aggressiveness: 0, weight: 10, military: 12, culturalPower: 20, context: true },
-  { id: 'cabral', name: 'Cabral', relation: 0, trade: 2, aggressiveness: 0, weight: 10, military: 15, culturalPower: 15, context: true },
-  { id: 'torreval', name: 'Torreval', relation: 0, trade: 2, aggressiveness: 1, weight: 12, military: 18, culturalPower: 18, context: true },
+  { id: 'federation', name: 'Arennian Federation', relation: 4, trade: 30, aggressiveness: -4, weight: 100, military: 95, context: false },
+  { id: 'zharan', name: 'Zharan', relation: 5, trade: 20, aggressiveness: -8, weight: 95, military: 90, context: false },
+  { id: 'arenza', name: 'Arenza', relation: -1, trade: 8, aggressiveness: 0, weight: 40, military: 45, context: false },
+  { id: 'tarev', name: 'Tarev', relation: 0, trade: 3, aggressiveness: 2, weight: 12, military: 20, context: false },
+  { id: 'veldmoor', name: 'Veldmoor', relation: 2, trade: 6, aggressiveness: -3, weight: 30, military: 25, context: false },
+  { id: 'mondrath', name: 'Mondrath', relation: -3, trade: 4, aggressiveness: 3, weight: 25, military: 40, context: false },
+  { id: 'vassel', name: 'Vassel', relation: 1, trade: 2, aggressiveness: 0, weight: 8, military: 10, context: true },
+  { id: 'orvane', name: 'Orvane', relation: 1, trade: 1, aggressiveness: 0, weight: 5, military: 8, context: true },
+  { id: 'selvara', name: 'Selvara', relation: 1, trade: 2, aggressiveness: 0, weight: 10, military: 12, context: true },
+  { id: 'cabral', name: 'Cabral', relation: 0, trade: 2, aggressiveness: 0, weight: 10, military: 15, context: true },
+  { id: 'torreval', name: 'Torreval', relation: 0, trade: 2, aggressiveness: 1, weight: 12, military: 18, context: true },
 ];
 
 // ------------------------------------------------------------------------------------------------
@@ -250,12 +250,11 @@ export function normalizeCountries(raw: unknown): CountryInput[] {
       relation: n(c, d?.relation ?? 0, 'relation', 'diplomaticRelation'),
       trade: n(c, d?.trade ?? 2, 'trade', 'tradeVolume'),
       aggressiveness: n(c, d?.aggressiveness ?? 0, 'aggressiveness'),
+      gdp: typeof c.gdp === 'number' ? c.gdp : undefined,
       weight: n(c, d?.weight ?? 10, 'weight', 'economicWeight', 'gdp', 'nationalGdp'),
       military: n(c, d?.military ?? 20, 'military', 'militaryProwess'),
-      culturalPower: n(c, d?.culturalPower ?? 20, 'culturalPower', 'culture'),
       context: typeof pick(c, 'context') === 'boolean' ? (pick(c, 'context') as boolean) : (d?.context ?? false),
       embargo: pick(c, 'embargo') === true,
-      culturalInfluence: pick(c, 'culturalInfluence') !== undefined ? n(c, 0, 'culturalInfluence') : undefined,
       compass: compassOf(pick(c, 'compass')),
       relevance: compassOf(pick(c, 'relevance')),
       diploSensitivity: pick(c, 'diploSensitivity') !== undefined ? n(c, 1, 'diploSensitivity') : undefined,
@@ -329,7 +328,6 @@ export function normalizeWorld(worldRaw: unknown, charactersRaw: unknown): World
     resources: Object.fromEntries(['PT', 'FC', 'IPI', 'EPI'].filter((k) => typeof resources[k] === 'number').map((k) => [k, resources[k] as number])),
     flags: { ...regionFlags(w.regions), ...(isObj(w.flags) ? (w.flags as Record<string, boolean | number | string>) : {}) },
     nation: {
-      culturalPower: typeof nation.culturalPower === 'number' ? nation.culturalPower : typeof nation.culture === 'number' ? nation.culture : undefined,
       debtInterest: typeof nation.debtInterest === 'number' ? nation.debtInterest : undefined,
       military: typeof nation.military === 'number' ? nation.military : undefined,
     },

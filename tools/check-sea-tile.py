@@ -18,7 +18,7 @@ diff = lambda a, b: sum(abs(i - j) for i, j in zip(a, b)) / len(a)
 lr, lr_ref = diff(col(0), col(w - 1)), diff(col(w // 2), col(w // 2 + 1))
 tb, tb_ref = diff(row(0), row(h - 1)), diff(row(h // 2), row(h // 2 + 1))
 tile_mean = ImageStat.Stat(t).mean
-atlas = Image.open('public/map/arvain-terrain-art.png').convert('RGB').crop((738, 1215, 991, 1466))
+atlas = Image.open('public/map/arvane-terrain-art.png').convert('RGB').crop((738, 1215, 991, 1466))
 atlas_mean = ImageStat.Stat(atlas).mean
 print(f'{path}: {w}x{h}')
 print(f'left/right seam {lr:.1f}  (interior neighbours {lr_ref:.1f})  ' + ('OK' if lr <= 2 * lr_ref + 1 else 'SEAM VISIBLE'))

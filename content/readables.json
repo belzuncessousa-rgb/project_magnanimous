@@ -137,7 +137,7 @@
     "turn": 1,
     "location": "arenza",
     "kind": "note",
-    "from": "Tomás Arguedas",
+    "from": "Tomás Arguedas, President of Arenza",
     "text": "Madam President,\n\nCongratulations from all of us in Arenza. I’d like to meet you soon. There are a few things between our countries that I’d much rather discuss with you in person."
   },
   {
@@ -146,7 +146,7 @@
     "turn": 1,
     "location": "veldmoor",
     "kind": "note",
-    "from": "Ottilie Varn",
+    "from": "Ottilie Varn, Prime Minister of Veldmoor",
     "text": "Dear President Vento,\n\nMy warmest congratulations. I hope we’ll have a chance to talk about the work our universities are doing together. My colleagues at the Royal Academy speak very highly of the people they’ve met in Tekoku."
   },
   {
@@ -164,7 +164,7 @@
     "turn": 1,
     "location": "tarev",
     "kind": "note",
-    "from": "Edin Morav",
+    "from": "Edin Morav, Chairman of Tarev",
     "text": "President Vento,\n\nPlease accept my congratulations. I hope we can keep trade moving across the river while our police work out how to deal with the smuggling. You have my cooperation."
   },
   {
@@ -365,7 +365,7 @@
     "title": "Fund mission: closing statement",
     "when": "true",
     "text": "We’ve completed our visit to Kunasai and met with the government to discuss how it intends to repay the debt. We’re waiting for the Treasury to send us its plan.",
-    "from": "Anselm Royce, Head of Mission"
+    "from": "Anselm Royce, Fund Mission Chief from the Arennian Federation"
   },
   {
     "id": "r4-sugarbay-cut",
@@ -395,7 +395,7 @@
     "kind": "note",
     "when": "true",
     "text": "Dear President Vento,\n\nThe Royal Academy has room for twenty young researchers from Kunasai next year. Could you put us in touch with someone at Education? We’d like to know what sort of posts they could return to when they finish here.",
-    "from": "Ottilie Varn"
+    "from": "Ottilie Varn, Prime Minister of Veldmoor"
   },
   {
     "id": "i4-police-post",
@@ -589,7 +589,7 @@
     "kind": "note",
     "when": "flag.np_seed >= 1",
     "text": "Dear President Vento,\n\nThe commission holds its first meeting in Arenza next month. I’ve put the customs forms first. If your people bring a set of theirs, we can go through both copies together.",
-    "from": "Tomás Arguedas"
+    "from": "Tomás Arguedas, President of Arenza"
   },
   {
     "id": "n8-arenza-missed",
@@ -600,7 +600,7 @@
     "note": "Skip carrier for p2-arguedas (3.2): the engine wrote np_seed = 0 and arenza_visit_missed when 3.3 began (src/game/course.ts chapterThreeSkips). term-arenza (6.3) answers with its cold face.",
     "when": "flag.arenza_visit_missed",
     "text": "Dear President Vento,\n\nPlease thank Minister Aroun for looking after me in July. I’d hoped to put a proposal to you myself, so I left a copy with her.\n\nIt’s still open. I’d appreciate an answer soon, though. Some of my ministers are having second thoughts.",
-    "from": "Tomás Arguedas"
+    "from": "Tomás Arguedas, President of Arenza"
   },
   {
     "id": "i8-sugarbay-rain",
@@ -674,7 +674,7 @@
     "kind": "note",
     "when": "flag.veldmoor_exchange == 'accepted'",
     "text": "Dear President Vento,\n\nThe Academy has picked the first twenty researchers from Kunasai. Please pass on my congratulations to them and my thanks to everyone who helped with the selection.\n\nMy best wishes to you and your family for the new year.",
-    "from": "Ottilie Varn"
+    "from": "Ottilie Varn, Prime Minister of Veldmoor"
   },
   {
     "id": "n9-mondrath",
@@ -1978,7 +1978,7 @@
     "turn": 2,
     "location": "arenza",
     "kind": "note",
-    "from": "Tomás Arguedas",
+    "from": "Tomás Arguedas, President of Arenza",
     "note": "Arguedas re-elected with np_seed >= 1: the dinner of 3.2 answered.",
     "when": "flag.np_seed >= 1 && !(flag.arenza_election_certified == 'leiva')",
     "text": "Dear President Vento,\n\nThank you for your message. It was a much closer election than I’d have liked. I spent quite a bit of the campaign talking about what we started over dinner four years ago.\n\nShall we meet again and see how much we can finish while we’re both still here?"

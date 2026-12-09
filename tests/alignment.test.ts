@@ -51,12 +51,11 @@ describe('alignment in the game (real content)', () => {
     for (const c of Object.values(s.countries)) expect(relationRV(s, c)).toBeCloseTo(c.relation);
   });
 
-  it('regions and countries carry compass/relevance from world.json; culturalInfluence is loaded', () => {
+  it('regions and countries carry compass/relevance from world.json', () => {
     const s = fresh();
     expect(s.regions.tekoku!.compass?.IDEN).toBe(7);
     expect(s.regions.tekoku!.relevance?.IDEN).toBe(1);
     expect(s.countries.mondrath!.compass?.STRUCT).toBe(7);
-    expect(s.countries.federation!.culturalInfluence).toBe(6);
   });
 
   it('a nationalist shift raises Tekoku approval RV and lowers Ibicuí, moves Mondrath and the Federation', () => {

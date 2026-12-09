@@ -18,8 +18,8 @@ export type Effect =
   | { type: 'news'; paper?: string; id: string }
   | { type: 'popup'; id: string }
   | { type: 'embargo'; country: string; value: boolean }
-  /** a figure of the whole country: `[nation culture +1]`, `[nation military +0.3]`, `[nation technology +0.2]` */
-  | { type: 'nation'; stat: 'culture' | 'military' | 'technology'; delta: number }
+  /** a figure of the whole country: `[nation military +0.3]`, `[nation technology +0.2]` */
+  | { type: 'nation'; stat: 'military' | 'technology'; delta: number }
   /** UI request: `[open: budget]` → {action:'open', arg:'budget'}, `[vote: bill]` → {action:'vote', arg:'bill'} */
   | { type: 'ui'; action: string; arg: string };
 
@@ -181,8 +181,7 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
       return;
     case 'nation': {
       const n = state.nation;
-      if (e.stat === 'culture') n.culturalPower = clamp(n.culturalPower + e.delta, 0, 100);
-      else if (e.stat === 'military') n.militaryProwess = clamp((n.militaryProwess ?? 0) + e.delta, 0, 100);
+      if (e.stat === 'military') n.militaryProwess = clamp((n.militaryProwess ?? 0) + e.delta, 0, 100);
       else n.technology = Math.max(0, (n.technology ?? 0) + e.delta);
       return;
     }
