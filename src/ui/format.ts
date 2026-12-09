@@ -23,6 +23,9 @@ export function militaryWord(m: number): string {
 export const pct1 = (v: number) => `${v.toFixed(1)}%`;
 export const int = (v: number) => `${Math.round(v)}`;
 export const money = (v: number) => `$${v.toFixed(v < 10 ? 1 : 0)}bn`;
+export function formatGdp(billions: number): string {
+  return billions >= 1000 ? '$' + (billions / 1000).toLocaleString('en-US') + 'T' : money(billions);
+}
 /** FC is money in billions: always one decimal */
 export const bn = (v: number) => `${v.toFixed(1)} bn`;
 /** Resource costs for buttons/tooltips: "12.5 bn · 1 IPI" */

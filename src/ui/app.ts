@@ -6,7 +6,7 @@ import { validateContent } from '../content/validate';
 import { Game, type Edition } from '../game/game';
 import { deleteSave, loadGame, loadSettings, saveGame, saveSettings, type Settings } from '../game/save';
 import { clear, h } from './dom';
-import { costText, int, militaryWord, millions, money, pct1, relationWord } from './format';
+import { costText, formatGdp, int, militaryWord, millions, money, pct1, relationWord } from './format';
 import { Hud } from './hud';
 import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
 import { showBudget, showDebt, showElectionReturn, showVote } from './screens';
@@ -602,11 +602,13 @@ export class App {
     const cid = rid ? undefined : resolveCountry(st, id);
     if (id === 'kunasai') {
       const regions = domesticRegions(st);
+      const monthlyOutput = regions.reduce((sum, region) => sum + region.output, 0);
       title = 'Kunasai';
       sub = 'Republic · national overview';
       rows.push(['Regions', String(regions.length)],
         ['Population', millions(regions.reduce((sum, region) => sum + region.population, 0))],
-        ['Economic output', `${money(regions.reduce((sum, region) => sum + region.output, 0))} / month`]);
+        ['GDP', formatGdp(monthlyOutput * 12)],
+        ['Economic output', `${money(monthlyOutput)} / month`]);
     } else if (rid) {
       const r = st.regions[rid]!;
       title = r.name;
@@ -621,7 +623,7 @@ export class App {
       sub = c.context ? 'Neighbour' : 'Foreign power';
       const gdp = this.content.world.countries.find(country => country.id === cid)?.gdp;
       rows.push(['Relations', relationWord(c.relation)], ['Trade volume', money(c.trade)],
-        ['GDP', gdp === undefined ? 'Unavailable' : gdp >= 1000 ? '$' + (gdp / 1000).toLocaleString('en-US') + 'T' : money(gdp)], ['Military', militaryWord(c.military)]);
+        ['GDP', gdp === undefined ? 'Unavailable' : formatGdp(gdp)], ['Military', militaryWord(c.military)]);
     } else {
       const shape = this.geo.regions.find((r) => r.id === id);
       title = shape?.name ?? OFFMAP[id]?.name ?? id;

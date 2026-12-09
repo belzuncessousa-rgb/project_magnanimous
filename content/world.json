@@ -265,7 +265,8 @@
       "trade": 0,
       "aggressiveness": 0,
       "military": 45,
-      "gdp": null,
+      "weight": 25,
+      "gdp": 680,
       "compass": {
         "ECON": 4,
         "WELF": 1,
@@ -289,6 +290,8 @@
       "name": "Vassel",
       "position": "west, southern half of the Strait",
       "onMap": true,
+      "weight": 8,
+      "gdp": 165,
       "context": true
     },
     {
@@ -296,6 +299,8 @@
       "name": "Orvane",
       "position": "east-southeast",
       "onMap": true,
+      "weight": 5,
+      "gdp": 95,
       "context": true
     },
     {
@@ -303,6 +308,8 @@
       "name": "Selvara",
       "position": "southeast, borders Ibira",
       "onMap": true,
+      "weight": 10,
+      "gdp": 285,
       "context": true
     },
     {
@@ -310,6 +317,8 @@
       "name": "Cabral",
       "position": "southwest",
       "onMap": true,
+      "weight": 10,
+      "gdp": 145,
       "context": true
     },
     {
@@ -317,6 +326,8 @@
       "name": "Torreval",
       "position": "south, the continental canal",
       "onMap": true,
+      "weight": 12,
+      "gdp": 310,
       "context": true
     }
   ],
