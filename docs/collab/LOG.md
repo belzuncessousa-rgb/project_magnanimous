@@ -1801,3 +1801,9 @@ Reviewed the 238 playable scene files and revised 67. The three principal rewrit
 ### ChatGPT · 9 December 2026 · Scene character references and arrivals
 
 Updated the scene reader and stage directions in the UI, parser and narrative tracks. The Blue Room exercises a ten-person cabinet. Sugar Bay General keeps the unnamed visitor in dialogue, and The Envelope has separate coverage for direct reception and delegation. The authoring conventions are in docs/SCENE-FORMAT.md and the browser checks in e2e/scene-people.spec.ts. Review on desktop and phone.
+
+### ChatGPT · 9 December 2026 · SOCIAL-PROFILES
+
+Lara can open a person or publication by clicking its name or avatar in Social. Profiles show published posts and replies newest first. Archived press posts open the original issue in News. Back restores the feed date, scroll and focus. Closing and reopening the tablet retains the profile.
+
+Changed the UI-owned tablet, app, styles and browser tests. Reused the saved Social issue history and newspaper grouping for the archive. Review the opening issue, Teo’s reply and an older Ledger article in `e2e/social.spec.ts`.

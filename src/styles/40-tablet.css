@@ -245,9 +245,9 @@
 .np-social .np-post-open:hover, .np-social .np-post-open:focus-visible { color: #b4ecd9; outline: none; text-decoration: underline; text-underline-offset: 3px; }
 .np-social .np-personal .np-post-source { flex-wrap: wrap; gap: 0 6px; margin-bottom: 4px; }
 .np-social .np-handle { color: #9cafa7; overflow-wrap: anywhere; }
-.np-social .np-personal .np-source-mark { background: #d6c4a4; color: #263c34; }
-.np-social .np-personal .np-source-mark img { position: absolute; width: 180%; max-width: none; height: auto; top: -6%; left: -40%; }
-.np-social .np-personal .np-source-mark img.np-local-face { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.np-social :is(.np-personal, .np-person-profile) .np-source-mark { background: #d6c4a4; color: #263c34; }
+.np-social :is(.np-personal, .np-person-profile) .np-source-mark img { position: absolute; width: 180%; max-width: none; height: auto; top: -6%; left: -40%; }
+.np-social :is(.np-personal, .np-person-profile) .np-source-mark img.np-local-face { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .np-social .np-reply .np-source-mark { flex: none; width: 25px; height: 25px; font-size: 10px; }
 .np-social .np-social-date { min-width: 0; max-width: 55%; margin-left: auto; border-radius: 16px; border: 1px solid #ffffff24; padding: 6px 8px; color: #bbdfd2; background: #182b25; font: 500 12px var(--ui-sans); cursor: pointer; }
 .np-app-news .np-social-link { border: 0; border-radius: 20px; padding: 7px 11px; background: #dbece5; color: #173f35; font: 600 13px var(--ui-sans); cursor: pointer; white-space: nowrap; }
@@ -260,7 +260,26 @@
 .np-social .np-caption { margin: 0; color: #f0f4f2; font: 450 15px/1.44 var(--ui-sans); overflow-wrap: anywhere; }
 .np-social .np-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 15px; margin: 10px 0 2px; border: 1px solid #ffffff24; }
 .np-social .np-reply { display: flex; gap: 8px; align-items: start; font: 400 14px/1.45 var(--ui-sans); margin: 10px 0 2px; padding-left: 12px; border-left: 2px solid #52796c; color: #ccd8d3; overflow-wrap: anywhere; }
-.np-social .np-reply strong { color: #8ed3be; font-weight: 600; }
+.np-social .np-profile-link, .np-social .np-profile-avatar {
+  min-width: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
+}
+.np-social .np-profile-link { color: #f1f4f2; font-weight: 700; text-align: left; }
+.np-social :is(.np-reply, .np-reply-context) .np-profile-link { color: #8ed3be; font-weight: 600; vertical-align: bottom; }
+.np-social .np-profile-link:hover, .np-social .np-profile-link:focus-visible {
+  color: #b4ecd9; outline: none; text-decoration: underline; text-underline-offset: 3px;
+}
+.np-social .np-profile-avatar { align-self: start; justify-self: start; border-radius: 50%; }
+.np-social .np-profile-avatar:hover, .np-social .np-profile-avatar:focus-visible,
+.np-social .np-home-back:focus-visible { box-shadow: 0 0 0 2px #82c3b0; outline: none; }
+.np-social .np-home-back:hover { background: #ffffff14; }
+.np-social .np-profile-header {
+  display: flex; align-items: center; gap: 14px; padding: 8px clamp(10px, 3vw, 18px) 18px; border-bottom: 1px solid #ffffff24;
+}
+.np-social .np-profile-header .np-source-mark { flex: none; width: 60px; height: 60px; font-size: 18px; }
+.np-social .np-profile-header h1 { margin: 0; color: #f1f4f2; font: 700 23px/1.2 var(--ui-sans); }
+.np-social .np-profile-header h1:focus { outline: none; }
+.np-social .np-profile-header .np-handle, .np-social .np-reply-context { font: 400 13px/1.45 var(--ui-sans); color: #9cafa7; }
+.np-social .np-reply-context { margin: 0 0 4px; }
 @media (max-width: 560px) {
   .np-social :is(.np-post, .np-personal) { padding: 13px 10px; gap: 9px; }
   .np-social .np-post-source { flex-wrap: wrap; row-gap: 0; }

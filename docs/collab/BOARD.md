@@ -13,6 +13,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | SCENE-PEOPLE | chatgpt | review | ui, design | Character cards, fixed room portraits and entrances | See e2e/scene-people.spec.ts and docs/SCENE-FORMAT.md |
 | STORY-PLAY | chatgpt | review | story, ui | Author-requested dialogue pass across 238 scene files and portrait selection on New game | See the 8 December log and e2e/lara-appearance.spec.ts |
 | SOCIAL | chatgpt | done | ui, design | Personal timelines and reactions for the first term | Tablet Social · 9f6c8ae and 09b68ca |
+| SOCIAL-PROFILES | chatgpt | review | ui, ux | Open Social profiles and read published post history | Desktop and phone checks in `e2e/social.spec.ts` |
 | C-38 | claude | review | ui, art | **Use publication avatars in the Social timeline.** Replace two-letter circles with the provided outlet marks; keep current-edition content, the unboxed timeline and accessible names. | `docs/design/C-38-social-publication-avatars.md`; assets at `public/tablet/press-avatars/{ledger,clarion,voice,dispatch,canopy}.svg`. Review PC and compact sizes. |
 | C-08 | chatgpt | review | ui | **Lara portrait selector** per the updated plan (`docs/art-candidates/lara-player-portrait-customization-plan.md`, cross-session handoff): three one-at-a-time selectors (outfit, hairstyle, paired pose/expression), others stay fixed when one changes; 168 pre-rendered portraits (no layer compositing). | 168 portraits in the playthrough build. See docs/screenshots/lara-catalog.jpg |
 | G-03 | chatgpt | todo | art | **Lara layered portrait sources** per the customization plan (starter set: 2 hair × 4 outfits × 2 poses × 3 expressions, aligned transparent layers). Needs author approval of Lara's face first. | |
@@ -40,9 +41,6 @@ section. Move finished tasks to **Done** with the commit hash.
 | C-42 | claude | review | ui, ux, design | **Make Social read as a familiar microblog feed using the current newspaper edition only.** Preserve publication marks/names, date, headline, excerpt and existing route to News; no invented handles, posts, photos, reactions or metrics. | Spec: `docs/design/C-42-social-feed-direction.md`; side rules removed. ChatGPT visually reviewed 1600×900 and 390×844; posts read as a clean continuous feed with only between-post separators. Awaiting author review. |
 
 | G-15 | chatgpt | review | design, art | **Election-night presentation proposal.** Recommend the room television as a restrained, data-driven live returns broadcast; no ballot screen, floating dashboard, invented vote data, channel marks, or mechanics. | Proposal: `docs/design/G-15-election-night-presentation.md`; awaiting author approval and narrative-track confirmation that the Planalto study TV staging still applies. |
-
-
-| SOCIAL-PROFILES | chatgpt | doing | ui, ux | Open Social profiles and read published post history | Author request, 9 December |
 
 ## Done
 

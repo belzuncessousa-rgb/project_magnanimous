@@ -22,6 +22,15 @@ export interface Edition {
   papers: { paper: Paper; items: NewsItem[] }[];
 }
 
+export function makeEdition(dateLabel: string, publications: Paper[], items: NewsItem[]): Edition {
+  const papers = publications
+    .map((paper) => ({ paper, items: items.filter(item => item.paper === paper.id).sort((a, b) => a.priority - b.priority) }))
+    .filter(entry => entry.items.length > 0);
+  const unknown = items.filter(item => !publications.some(paper => paper.id === item.paper));
+  if (unknown.length) papers.push({ paper: { id: 'wire', name: 'Wire Services', slant: '', tagline: '' }, items: unknown });
+  return { dateLabel, papers };
+}
+
 export interface EndTurnResult {
   edition: Edition;
   firedCrises: string[];
@@ -336,13 +345,7 @@ export class Game {
     if (this.fullTerm && !s.socialIssues?.some(entry => entry.slot === issue.slot)) {
       (s.socialIssues ??= []).push({ ...issue, ids: [...issue.ids], recruited: s.flags['cabinet.communications'] === 'celebrity' });
     }
-    const papers = this.content.papers
-      .map((paper) => ({ paper, items: chosen.filter((i) => i.paper === paper.id).sort((a, b) => a.priority - b.priority) }))
-      .filter((p) => p.items.length > 0);
-    // items for unknown papers go to a generic sheet
-    const unknown = chosen.filter((i) => !this.content.papers.some((p) => p.id === i.paper));
-    if (unknown.length) papers.push({ paper: { id: 'wire', name: 'Wire Services', slant: '', tagline: '' }, items: unknown });
-    return { dateLabel: s.dateLabel, papers };
+    return makeEdition(s.dateLabel, this.content.papers, chosen);
   }
 
   /** End the current turn: newspaper, simulation, crises, advance. */

@@ -292,3 +292,7 @@ Keep handles, captions and replies in English. Nara Luzia is the sole recruitabl
 ## 2026-12-09 — Character references and arrivals
 
 The author requested character lookup directly from scene text, including recognizable people the president has yet to meet. Show portrait, role and party when applicable. Fixed portraits represent people physically present on the selected path. Rosa Delmar enters The Envelope only if the president receives her.
+
+## 2026-12-09 · Social profiles
+
+Lara can open accounts in Social and read their published message history.

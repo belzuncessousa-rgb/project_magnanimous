@@ -7,14 +7,21 @@ import type { Edition } from '../game/game';
 import { clear, h, initials, inlineMd } from './dom';
 import { avatarPortraitStems, loadPortrait } from './portraits';
 
+type SocialProfile = { kind: 'person'; id: Account } | { kind: 'publication'; id: string };
+type SocialIssue = { slot: string; dateLabel: string; posts: Post[]; edition: Edition };
+
 export type TabletApp = 'home' | 'news' | 'social' | 'codex' | 'reports';
 
 /** Where the tablet was left: the app plus the page inside it, so the device reopens (and rests) exactly there. */
 export interface TabletPage {
   app: TabletApp;
   newsIndex?: number;
+  newsSlot?: string;
   storyId?: string;
   socialSlot?: string;
+  socialProfile?: SocialProfile;
+  socialFeedScroll?: number;
+  socialFeedFocus?: number;
   reportId?: string;
   personId?: string;
   query?: string;
@@ -30,7 +37,7 @@ type CodexPerson = Actor & { age?: number; hometown?: string; partyName?: string
 
 export interface TabletOptions {
   edition: Edition;
-  social?: { slot: string; dateLabel: string; posts: Post[] }[];
+  social?: SocialIssue[];
   readItems?: string[];
   onReadItems?(ids: string[]): void;
   people: CodexPerson[];
@@ -86,15 +93,15 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
           options.closeLabel ? closeBottom : '')));
 
     const read = new Set(options.readItems);
-    const newsKey = (id: string) => 'news/' + options.edition.dateLabel + '/' + id;
-    const pressKey = (id: string) => 'social/' + newsKey(id);
-    const issueKeys = (issue: NonNullable<TabletOptions['social']>[number]) =>
-      issue.posts.map(post => 'social/' + issue.slot + '/' + post.author + '/' + post.body);
+    const issues = options.social ?? [];
+    const latest = issues[0];
+    const newsKey = (id: string, date = options.edition.dateLabel) => 'news/' + date + '/' + id;
+    const pressKey = (id: string, date = options.edition.dateLabel) => 'social/' + newsKey(id, date);
+    const postKey = (slot: string, post: Post) => 'social/' + slot + '/' + post.author + '/' + post.body;
     const articles = options.edition.papers.flatMap(paper => paper.items);
-    const latest = options.social?.[0];
     const items = {
       news: articles.map(item => newsKey(item.id)),
-      social: [...(latest ? issueKeys(latest) : []),
+      social: [...(latest?.posts.map(post => postKey(latest.slot, post)) ?? []),
         ...(!latest || latest.dateLabel === options.edition.dateLabel ? articles.map(item => pressKey(item.id)) : [])],
     };
     const markRead = (app: 'news' | 'social', keys: string[]) => {
@@ -145,18 +152,25 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
       for (const [id, button] of navButtons) button.setAttribute('aria-current', String(id === app));
       screen.classList.add('is-switching');
       if (app === 'home') renderHome();
-      else if (app === 'news') renderNews(page?.newsIndex ?? 0, page?.storyId);
-      else if (app === 'social') renderSocial(page?.socialSlot);
+      else if (app === 'news') renderNews(page?.newsIndex ?? 0, page?.storyId, page?.newsSlot);
+      else if (app === 'social') {
+        where.socialFeedScroll = page?.socialFeedScroll;
+        where.socialFeedFocus = page?.socialFeedFocus;
+        renderSocial(page?.socialSlot, page?.socialProfile);
+      }
       else if (app === 'codex') renderCodex();
       else renderReports();
       screen.scrollTop = 0;
       notify();
       requestAnimationFrame(() => requestAnimationFrame(() => screen.classList.remove('is-switching')));
     };
-    const renderAppBar = (id: Exclude<TabletApp, 'home'>) => {
+    const renderAppBar = (id: Exclude<TabletApp, 'home'>, backToFeed?: () => void) => {
       const app = APPS.find((entry) => entry.id === id)!;
       return h('div', { class: 'np-appbar' },
-        h('button', { class: 'np-home-back', 'aria-label': 'Back to home screen', onclick: () => openApp('home') }, '‹'),
+        h('button', {
+          class: 'np-home-back', 'aria-label': backToFeed ? 'Back to Social feed' : 'Back to home screen',
+          onclick: backToFeed ?? (() => openApp('home')),
+        }, '‹'),
         h('span', { class: `np-appbar-icon np-icon-${id}`, 'aria-hidden': 'true' }, h('img', { src: `tablet/apps/${id}.svg`, alt: '', draggable: 'false' })),
         h('strong', {}, app.name),
         h('span', { class: 'np-appbar-date' }, options.edition.dateLabel));
@@ -176,30 +190,34 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
     };
 
     // ---------------------------------------------------------------- News: a newspaper reader
-    const renderNews = (index: number, story?: string) => {
+    const renderNews = (index: number, story?: string, slot?: string) => {
       clear(screen);
+      const archived = issues.find(issue => issue.slot === slot)?.edition;
+      const edition = archived ?? options.edition;
+      where.newsSlot = archived ? slot : undefined;
       where.newsIndex = index;
       where.storyId = story;
-      const paper = options.edition.papers[index];
+      const paper = edition.papers[index];
       const page = h('section', { class: 'np-page np-app-news' });
       const bar = renderAppBar('news');
+      bar.querySelector('.np-appbar-date')!.textContent = edition.dateLabel;
       if (options.social?.length) bar.append(h('button', { class: 'np-social-link', onclick: () => openApp('social') }, 'Social ↗'));
       page.append(bar);
-      if (!options.edition.papers.length) {
+      if (!edition.papers.length) {
         page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '▤'), h('h2', {}, 'No edition on file'),
           h('p', {}, 'Today’s newspaper is prepared when the sitting closes. Previously published articles will appear here.')));
       } else {
-        const tabs = h('nav', { class: 'np-tabs np-outlets', 'aria-label': 'Publications' }, ...options.edition.papers.map((item, i) => h('button', {
+        const tabs = h('nav', { class: 'np-tabs np-outlets', 'aria-label': 'Publications' }, ...edition.papers.map((item, i) => h('button', {
           class: `np-tab np-outlet outlet-${item.paper.id}${i === index ? ' active' : ''}`, 'aria-current': String(i === index),
-          onclick: () => { renderNews(i); screen.scrollTop = 0; notify(); },
+          onclick: () => { renderNews(i, undefined, slot); screen.scrollTop = 0; notify(); },
         }, h('span', { class: 'np-outlet-name' }, item.paper.name), h('small', {}, `${item.items.length} ${item.items.length === 1 ? 'story' : 'stories'}`))));
         page.append(tabs);
         if (paper) {
-          markRead('news', paper.items.map(item => newsKey(item.id)));
+          markRead('news', paper.items.map(item => newsKey(item.id, edition.dateLabel)));
           const [lead, ...rest] = story ? [...paper.items.filter(i => i.id === story), ...paper.items.filter(i => i.id !== story)] : paper.items;
           page.append(h('article', { class: `np-sheet paper paper-${paper.paper.id}` },
             h('header', { class: 'np-masthead' }, h('div', { class: 'np-name' }, paper.paper.name),
-              h('div', { class: 'np-dateline' }, paper.paper.tagline ? h('span', {}, paper.paper.tagline) : '', h('span', {}, options.edition.dateLabel))),
+              h('div', { class: 'np-dateline' }, paper.paper.tagline ? h('span', {}, paper.paper.tagline) : '', h('span', {}, edition.dateLabel))),
             lead ? h('section', { class: 'np-lead' }, h('h2', { html: inlineMd(lead.headline) }), lead.text ? h('div', { class: 'np-body', html: inlineMd(lead.text) }) : '') : '',
             rest.length ? h('section', { class: 'np-rest' }, ...rest.map((item) => h('div', { class: 'np-item' },
               h('h3', { html: inlineMd(item.headline) }), item.text ? h('div', { class: 'np-body', html: inlineMd(item.text) }) : ''))) : '',
@@ -231,26 +249,120 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
       }
       return avatar;
     };
-    const personalPost = ({ author, body, photo, reply }: Post) => {
+    const profileButtons = '.np-profile-link, .np-profile-avatar';
+    const profileButton = (profile: SocialProfile, name: string, avatar?: HTMLElement, label = name) => {
+      if (where.socialProfile?.kind === profile.kind && where.socialProfile.id === profile.id) {
+        return avatar ?? h('span', { class: 'np-account-name' }, label);
+      }
+      return h('button', {
+        class: avatar ? 'np-profile-avatar' : 'np-profile-link np-account-name',
+        'aria-label': 'View profile for ' + (avatar ? name : label),
+        onclick: (event: Event) => {
+          if (!where.socialProfile) {
+            where.socialFeedScroll = screen.scrollTop;
+            where.socialFeedFocus = [...screen.querySelectorAll(profileButtons)].indexOf(event.currentTarget as HTMLElement);
+          }
+          renderSocial(where.socialSlot, profile);
+          screen.scrollTop = 0;
+          screen.querySelector<HTMLElement>('.np-profile-header h1')?.focus({ preventScroll: true });
+          notify();
+        },
+      }, avatar ?? label);
+    };
+    const personalPost = ({ author, body, photo, reply }: Post, date?: string, replyingTo?: Account) => {
       const [name, handle] = accounts[author];
-      return h('article', { class: 'np-personal by-' + author }, socialAvatar(author),
+      const profile = { kind: 'person', id: author } as const;
+      return h('article', { class: 'np-personal by-' + author }, profileButton(profile, name, socialAvatar(author)),
         h('div', { class: 'np-post-content' },
-          h('div', { class: 'np-post-source' }, h('span', { class: 'np-account-name' }, name),
-            h('span', { class: 'np-handle' }, '@' + handle)),
+          h('div', { class: 'np-post-source' }, profileButton(profile, name),
+            h('span', { class: 'np-handle' }, '@' + handle), date && h('span', { class: 'np-source-label' }, date)),
+          replyingTo && h('p', { class: 'np-reply-context' }, 'Reply to ',
+            profileButton({ kind: 'person', id: replyingTo }, accounts[replyingTo][0], undefined, '@' + accounts[replyingTo][1])),
           h('p', { class: 'np-caption' }, body),
           photo && h('img', { class: 'np-photo', src: photoPath(photo), alt: photos[photo], loading: 'lazy' }),
-          reply && h('div', { class: 'np-reply' }, socialAvatar(reply[0]),
-            h('span', {}, h('strong', {}, '@' + accounts[reply[0]][1] + ' '), reply[1]))));
+          reply && h('div', { class: 'np-reply' },
+            profileButton({ kind: 'person', id: reply[0] }, accounts[reply[0]][0], socialAvatar(reply[0])),
+            h('span', {}, profileButton({ kind: 'person', id: reply[0] }, accounts[reply[0]][0], undefined, '@' + accounts[reply[0]][1]), ' ', reply[1]))));
     };
-    const renderSocial = (slot?: string) => {
+    const pressPosts = (edition: Edition, slot?: string) => edition.papers.flatMap(({ paper, items }, paperIndex) =>
+      items.map(item => ({ paper, item, paperIndex, date: edition.dateLabel, slot })));
+    const pressPost = ({ paper, item, paperIndex, date, slot }: ReturnType<typeof pressPosts>[number]) => {
+      const profile = { kind: 'publication', id: paper.id } as const;
+      return h('article', { class: 'np-post src-' + paper.id },
+        profileButton(profile, paper.name, sourceMark(paper)),
+        h('div', { class: 'np-post-content' },
+          h('div', { class: 'np-post-source' }, profileButton(profile, paper.name),
+            h('span', { class: 'np-source-dot', 'aria-hidden': 'true' }, '·'), h('span', { class: 'np-source-label' }, date)),
+          h('h2', { html: inlineMd(item.post ?? item.headline) }),
+          h('p', { class: 'np-post-link-only' },
+            h('button', { class: 'np-post-open', onclick: () => {
+              openApp('news', { app: 'news', newsIndex: paperIndex, storyId: item.id, newsSlot: slot });
+              screen.querySelector<HTMLElement>('.np-home-back')?.focus({ preventScroll: true });
+            } }, 'Read in the paper')),
+        ),
+      );
+    };
+    const renderProfile = (profile: SocialProfile, feed: HTMLElement) => {
+      if (profile.kind === 'person') {
+        const [name, handle] = accounts[profile.id];
+        feed.append(h('header', { class: 'np-profile-header np-person-profile' }, socialAvatar(profile.id),
+          h('div', {}, h('h1', { tabindex: -1 }, name), h('span', { class: 'np-handle' }, '@' + handle))));
+        const keys: string[] = [];
+        for (const issue of issues) {
+          for (const post of issue.posts) {
+            if (post.author === profile.id) {
+              feed.append(personalPost(post, issue.dateLabel));
+              keys.push(postKey(issue.slot, post));
+            }
+            if (post.reply?.[0] === profile.id) {
+              feed.append(personalPost({ author: profile.id, body: post.reply[1] }, issue.dateLabel, post.author));
+            }
+          }
+        }
+        markRead('social', keys);
+      } else {
+        const current = pressPosts(options.edition);
+        const currentIssue = issues.find(issue => issue.dateLabel === options.edition.dateLabel);
+        const history = issues.flatMap(issue => issue === currentIssue ? current : pressPosts(issue.edition, issue.slot));
+        if (!currentIssue) history.unshift(...current);
+        const posts = history.filter(({ paper }) => paper.id === profile.id);
+        const paper = posts[0]?.paper;
+        if (!paper) return;
+        feed.append(h('header', { class: 'np-profile-header src-' + paper.id }, sourceMark(paper),
+          h('h1', { tabindex: -1 }, paper.name)));
+        feed.append(...posts.map(pressPost));
+        markRead('social', posts.map(({ item, date }) => pressKey(item.id, date)));
+      }
+    };
+    const renderSocial = (slot?: string, profile?: SocialProfile) => {
       clear(screen);
-      const issues = options.social ?? [];
-      const issue = issues.find(entry => entry.slot === slot) ?? issues[0];
+      const issue = issues.find(entry => entry.slot === slot) ?? latest;
       where.socialSlot = issue?.slot;
-      const showPress = !issue || (issue === issues[0] && issue.dateLabel === options.edition.dateLabel);
-      const posts = (showPress ? options.edition.papers : []).flatMap(({ paper, items }, paperIndex) => items.map((item) => ({ paper, item, paperIndex })));
+      where.socialProfile = profile;
       const page = h('section', { class: 'np-page np-social' });
-      const bar = renderAppBar('social');
+      const backToFeed = () => {
+        const { socialFeedScroll = 0, socialFeedFocus } = where;
+        where = { app: 'social' };
+        renderSocial(issue?.slot);
+        screen.scrollTop = socialFeedScroll;
+        const source = socialFeedFocus === undefined ? undefined : screen.querySelectorAll<HTMLElement>(profileButtons)[socialFeedFocus];
+        (source ?? screen.querySelector<HTMLElement>('.np-home-back'))?.focus({ preventScroll: true });
+        notify();
+      };
+      const bar = renderAppBar('social', profile ? backToFeed : undefined);
+      page.append(bar);
+      const feed = h('div', { class: 'np-posts' });
+      if (profile) {
+        bar.querySelector('.np-appbar-date')?.remove();
+        renderProfile(profile, feed);
+        if (feed.childElementCount) {
+          page.append(feed);
+          screen.append(page);
+          return;
+        }
+        renderSocial(slot);
+        return;
+      }
       if (issue && issues.length > 1) {
         bar.querySelector('.np-appbar-date')?.remove();
         const dates = h('select', { class: 'np-social-date', 'aria-label': 'Browse personal posts by date' },
@@ -265,29 +377,18 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         };
         bar.append(dates);
       }
-      page.append(bar);
-      markRead('social', [...(issue ? issueKeys(issue) : []), ...posts.map(({ item }) => pressKey(item.id))]);
-      const personal = (issue?.posts ?? []).map(personalPost);
-      if (!posts.length && !personal.length) page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '◉'), h('h2', {}, 'The feed is quiet'),
-        h('p', {}, 'Press posts appear here alongside the newspaper edition.')));
-      const press = posts.map(({ paper, item, paperIndex }) => {
-        return h('article', { class: `np-post src-${paper.id}` },
-          sourceMark(paper),
-          h('div', { class: 'np-post-content' },
-            h('div', { class: 'np-post-source' }, h('span', { class: 'np-account-name' }, paper.name),
-              h('span', { class: 'np-source-dot', 'aria-hidden': 'true' }, '·'), h('span', { class: 'np-source-label' }, options.edition.dateLabel)),
-            h('h2', { html: inlineMd(item.post ?? item.headline) }),
-            h('p', { class: 'np-post-link-only' },
-              h('button', { class: 'np-post-open', onclick: () => { openApp('news', { app: 'news', newsIndex: paperIndex, storyId: item.id }); screen.scrollTop = 0; notify(); } }, 'Read in the paper')),
-          ),
-        );
-      });
-      const feed = h('div', { class: 'np-posts' });
+      const posts = !issue || (issue === latest && issue.dateLabel === options.edition.dateLabel)
+        ? pressPosts(options.edition) : [];
+      markRead('social', [...(issue?.posts.map(post => postKey(issue.slot, post)) ?? []), ...posts.map(({ item }) => pressKey(item.id))]);
+      const personal = (issue?.posts ?? []).map(post => personalPost(post));
+      const press = posts.map(pressPost);
       for (let i = 0; i < Math.max(personal.length, press.length); i++) {
         if (personal[i]) feed.append(personal[i]!);
         if (press[i]) feed.append(press[i]!);
       }
       if (feed.childElementCount) page.append(feed);
+      else page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '◉'), h('h2', {}, 'The feed is quiet'),
+        h('p', {}, 'Press posts appear here alongside the newspaper edition.')));
       screen.append(page);
     };
 

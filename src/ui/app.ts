@@ -3,7 +3,7 @@ import { resolveCountry, resolveRegion } from '../core/ids';
 import { domesticRegions } from '../core/query';
 import type { ContentBundle, FreeAction, Popup } from '../content/schema';
 import { validateContent } from '../content/validate';
-import { Game, type Edition } from '../game/game';
+import { Game, makeEdition, type Edition } from '../game/game';
 import { deleteSave, loadGame, loadSettings, saveGame, saveSettings, type Settings } from '../game/save';
 import { clear, h } from './dom';
 import { costText, formatGdp, int, militaryWord, millions, money, pct1, relationWord } from './format';
@@ -395,10 +395,14 @@ export class App {
       for (const person of g.scene(id)?.meta.portraits ?? []) ids.add(person);
     }
     const people = Object.values(g.state.actors).filter((actor) => actor.kind === 'character' && ids.has(actor.id));
+    const newsById = new Map(this.content.news.map(item => [item.id, item]));
     const seenReports = new Set([...g.state.shownPopups, ...g.state.activePopups]);
     return {
       edition,
-      social: g.fullTerm ? socialIssues(g.state) : undefined,
+      social: g.fullTerm ? socialIssues(g.state).map(({ slot, dateLabel, ids, posts }) => ({
+        slot, dateLabel, posts,
+        edition: makeEdition(dateLabel, this.content.papers, ids.flatMap(id => newsById.get(id) ?? [])),
+      })) : undefined,
       people: people.map(person => {
         const profile = this.content.world.actors.find(actor => actor.id === person.id);
         const party = person.party && g.state.actors[person.party];
@@ -449,12 +453,7 @@ export class App {
       }
     }
     const printed = history.filter(item => !g.state.lastIssue || g.state.lastIssue.ids.includes(item.id));
-    const papers = this.content.papers
-      .map((paper) => ({ paper, items: printed.filter((item) => item.paper === paper.id).sort((a, b) => a.priority - b.priority) }))
-      .filter((entry) => entry.items.length > 0);
-    const unknown = printed.filter((item) => !this.content.papers.some((paper) => paper.id === item.paper));
-    if (unknown.length) papers.push({ paper: { id: 'wire', name: 'Wire Services', slant: '', tagline: '' }, items: unknown });
-    return { dateLabel: g.state.lastIssue?.dateLabel ?? g.state.dateLabel, papers };
+    return makeEdition(g.state.lastIssue?.dateLabel ?? g.state.dateLabel, this.content.papers, printed);
   }
 
   // ---------------------------------------------------------------- rest state

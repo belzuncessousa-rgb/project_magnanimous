@@ -514,6 +514,6 @@ export function socialIssues(state: GameState) {
   const history = state.socialIssues?.length ? state.socialIssues : latest
     ? [{ ...latest, recruited: state.flags['cabinet.communications'] === 'celebrity' }] : [];
   return [...history].reverse().map(({ slot, dateLabel, ids, recruited }) => ({
-    slot, dateLabel, posts: timeline(slot, ids, recruited),
-  })).concat([{ slot: 'opening', dateLabel: 'Before the oath', posts: life.opening! }]);
+    slot, dateLabel, ids, posts: timeline(slot, ids, recruited),
+  })).concat([{ slot: 'opening', dateLabel: 'Before the oath', ids: [], posts: life.opening! }]);
 }
