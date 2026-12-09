@@ -28,12 +28,11 @@ export interface Geometry {
 
 /** Countries that are not drawn on the map get an edge chip (DECISIONS: Federation south, Zharan east). */
 export const OFFMAP: Record<string, { at: Pt; name: string; note: string }> = {
-  federation: { at: [505, 1325], name: 'Arennian Federation', note: 'South, beyond the canal' },
+  federation: { at: [690, 1270], name: 'Arennian Federation', note: 'South, beyond the canal' },
   zharan: { at: [900, 540], name: 'Zharan', note: 'Across the eastern ocean' },
 };
 
-export type MapScale = 'table' | 'continent' | 'kunasai';
-const SCALE_LABEL: Record<MapScale, string> = { table: 'Strategy table', continent: 'Arvain', kunasai: 'Kunasai detail' };
+export type MapScale = 'continent' | 'kunasai';
 
 /** Muted atlas fills for the regional political map. Kunasai receives one national colour. */
 export const POLITICAL_COLORS: Record<string, string> = {
@@ -58,9 +57,8 @@ const MAP_FRAMES = {
   political: { x: -55, y: 135, w: 1150, h: 1280 },
   terrain: { x: 45, y: 350, w: 610, h: 700 },
 } as const;
-const TABLE_ZOOM = 0.72;
 const KUNASAI_ZOOM = 1.48;
-const MIN_ZOOM = 0.56;
+const MIN_ZOOM = 1;
 
 export interface MarkerSpec {
   id: string;
@@ -121,40 +119,79 @@ export class MapView {
   private view: 'terrain' | 'political' = 'terrain';
   private scale: MapScale = 'continent';
   private tablet: HTMLButtonElement;
+  private tabletScreen: HTMLSpanElement;
+  private atlasArtHref: string;
+  private seaLayer: SVGGElement | null = null;
+  private glassClipRect: SVGRectElement | null = null;
 
   constructor(
     readonly geo: Geometry,
     private cb: MapCallbacks,
   ) {
-    this.base = { ...MAP_FRAMES.political };
+    this.base = this.responsivePoliticalFrame((window.innerWidth * 0.60) / Math.max(1, window.innerHeight * 0.94));
     this.vb = { ...this.base };
     this.el = h('div', { class: 'map', 'data-ui': 'map' });
-    this.svg = s('svg', { class: 'map-svg', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Map of Kunasai' });
+    const tableBackground = new URL(`${import.meta.env.BASE_URL}map/strategy-table-background.png`, document.baseURI);
+    this.el.style.setProperty('--strategy-table-background', `url("${tableBackground.href}")`);
+    this.atlasArtHref = new URL(`${import.meta.env.BASE_URL}map/arvain-terrain-art.png`, document.baseURI).href;
+    this.svg = s('svg', { class: 'map-svg', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Map of Arvain', tabindex: 0 });
     this.markerLayer = s('g', { class: 'markers' });
     this.markerSvg = s('svg', { class: 'map-svg marker-svg', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Available scenes', 'data-ui': 'markers' }, this.markerLayer);
     this.hotLayer = s('g', { class: 'hotspots' });
     this.toastLayer = h('div', { class: 'map-toasts', 'data-ui': 'readables' });
     this.tooltip = h('div', { class: 'map-tooltip', hidden: true });
+    this.tabletScreen = h('span', { class: 'map-tablet-screen' },
+      h('span', { class: 'tablet-status', 'aria-hidden': 'true' }, h('b', {}, '09:41'), h('span', {}, '◉  Wi-Fi  ▰')),
+      h('img', { class: 'map-tablet-wallpaper', src: 'identity/kunasai-flag.svg', alt: '', draggable: 'false' }),
+      h('span', { class: 'map-tablet-shade', 'aria-hidden': 'true' }),
+      h('span', { class: 'map-tablet-apps', 'aria-hidden': 'true' },
+        h('i', { class: 'mini-news' }, h('b', {}, '▤'), h('small', {}, 'News')),
+        h('i', { class: 'mini-social' }, h('b', {}, '◉'), h('small', {}, 'Social')),
+        h('i', { class: 'mini-codex' }, h('b', {}, '✣'), h('small', {}, 'Codex')),
+        h('i', { class: 'mini-reports' }, h('b', {}, '▧'), h('small', {}, 'Reports'))));
     this.tablet = h('button', {
       class: 'map-tablet',
       type: 'button',
-      'aria-label': 'Pick up the presidential tablet',
+      'aria-label': 'Open the tablet where you left it',
       onclick: () => this.cb.onTablet(),
     },
-      h('span', { class: 'map-tablet-screen' },
-        h('span', { class: 'tablet-status', 'aria-hidden': 'true' }, h('b', {}, '09:41'), h('span', {}, '◉  Wi-Fi  ▰')),
-        h('img', { src: 'identity/kunasai-flag.svg', alt: '', draggable: 'false' }),
-        h('span', { class: 'map-tablet-apps', 'aria-hidden': 'true' },
-          h('i', { class: 'mini-news' }, h('b', {}, '▤'), h('small', {}, 'News')),
-          h('i', { class: 'mini-social' }, h('b', {}, '◉'), h('small', {}, 'Social')),
-          h('i', { class: 'mini-codex' }, h('b', {}, '◫'), h('small', {}, 'Codex')),
-          h('i', { class: 'mini-reports' }, h('b', {}, '▥'), h('small', {}, 'Reports')))),
-      h('span', { class: 'map-tablet-caption' }, 'PRESIDENTIAL TABLET'));
+      this.tabletScreen);
     this.build();
     this.el.append(this.svg, this.toastLayer, this.markerSvg, this.tooltip, this.tablet);
     this.applyViewBox();
     this.bindPanZoom();
-    window.addEventListener('resize', () => this.layoutToasts());
+    window.addEventListener('resize', () => this.resizeFrame());
+  }
+
+  /** Keep the portrait atlas proportionate while giving the digital glass board a landscape viewport. */
+  private responsivePoliticalFrame(aspect: number) {
+    const art = this.geo.viewBox;
+    const width = Math.max(MAP_FRAMES.political.h * aspect, art.w + 120);
+    const height = width / aspect;
+    const artCenterX = art.x + art.w / 2;
+    const anchorX = aspect > 1.15 ? 0.3 : 0.5;
+    return {
+      x: artCenterX - width * anchorX,
+      y: art.y - (height - art.h) / 2,
+      w: width,
+      h: height,
+    };
+  }
+
+  private resizeFrame() {
+    const rect = this.svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const oldZoom = this.base.w / this.vb.w;
+    const centerX = this.vb.x + this.vb.w / 2;
+    const centerY = this.vb.y + this.vb.h / 2;
+    this.base = this.responsivePoliticalFrame(rect.width / rect.height);
+    this.vb = {
+      x: centerX - this.base.w / oldZoom / 2,
+      y: centerY - this.base.h / oldZoom / 2,
+      w: this.base.w / oldZoom,
+      h: this.base.h / oldZoom,
+    };
+    this.applyViewBox();
   }
 
   private build() {
@@ -166,8 +203,11 @@ export class MapView {
       s('radialGradient', { id: 'sea-grad', cx: '45%', cy: '50%', r: '75%' },
         s('stop', { offset: '0%', 'stop-color': 'var(--sea-light)' }),
         s('stop', { offset: '100%', 'stop-color': 'var(--sea-deep)' })),
-      s('pattern', { id: 'sea-lines', width: 180, height: 120, patternUnits: 'userSpaceOnUse' },
-        s('path', { d: 'M-12 28 C18 18 44 18 72 28 S126 38 154 28 S202 18 224 28 M-40 80 C-10 70 16 70 44 80 S98 90 126 80 S180 70 208 80', fill: 'none', stroke: '#9bb4ac', 'stroke-width': 1 })),
+      s('filter', { id: 'water-paint', x: '-10%', y: '-10%', width: '120%', height: '120%', 'color-interpolation-filters': 'sRGB' },
+        s('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.018 0.026', numOctaves: '3', seed: '19', stitchTiles: 'stitch', result: 'grain' }),
+        s('feColorMatrix', { in: 'grain', type: 'saturate', values: '0' }),
+        s('feComponentTransfer', {}, s('feFuncR', { type: 'linear', slope: '0.22', intercept: '0.28' }), s('feFuncG', { type: 'linear', slope: '0.22', intercept: '0.34' }), s('feFuncB', { type: 'linear', slope: '0.22', intercept: '0.34' })),
+        s('feBlend', { in: 'SourceGraphic', mode: 'soft-light' })),
       s('pattern', { id: 'terrain-contours', width: 92, height: 82, patternUnits: 'userSpaceOnUse' },
         s('path', { d: 'M-20 38 C2 18 28 17 48 31 S83 48 110 24 M-23 54 C4 34 29 33 49 47 S82 64 112 40 M-22 70 C3 51 29 50 49 64 S82 81 111 57', fill: 'none', stroke: '#f1e5c8', 'stroke-width': 1.25, opacity: 0.6 })),
       s('filter', { id: 'organic', x: '-3%', y: '-3%', width: '106%', height: '106%' },
@@ -182,26 +222,41 @@ export class MapView {
         s('feDiffuseLighting', { in: 'n', 'lighting-color': '#f4ead2', surfaceScale: '3', result: 'l' }, s('feDistantLight', { azimuth: '235', elevation: '55' })),
         s('feComposite', { in: 'l', in2: 'SourceGraphic', operator: 'in' })),
       s('filter', { id: 'label-shadow' }, s('feDropShadow', { dx: '0', dy: '0', stdDeviation: '1.2', 'flood-color': '#f3ead6', 'flood-opacity': '0.9' })),
+      s('filter', { id: 'atlas-land-key', x: '0', y: '0', width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' },
+        s('feColorMatrix', {
+          type: 'matrix',
+          values: '0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.55 1.7085 -2.55 0 0.2',
+        }),
+        s('feComponentTransfer', {}, s('feFuncA', { type: 'linear', slope: '6', intercept: '-1.2' }))),
+      s('mask', {
+        id: 'atlas-land-mask', maskUnits: 'userSpaceOnUse', maskContentUnits: 'userSpaceOnUse', 'mask-type': 'alpha',
+        x: this.geo.viewBox.x, y: this.geo.viewBox.y, width: this.geo.viewBox.w, height: this.geo.viewBox.h,
+      }, s('image', {
+        href: this.atlasArtHref, x: this.geo.viewBox.x, y: this.geo.viewBox.y,
+        width: this.geo.viewBox.w, height: this.geo.viewBox.h, preserveAspectRatio: 'none', filter: 'url(#atlas-land-key)',
+      })),
+      s('clipPath', { id: 'strategy-glass-clip', clipPathUnits: 'userSpaceOnUse' },
+        this.glassClipRect = s('rect', { x: this.vb.x, y: this.vb.y, width: this.vb.w, height: this.vb.h, rx: this.vb.w * 0.012 })),
       ...shapes.map((g) => s('clipPath', { id: `land-clip-${g.id}` }, s('path', { d: pathOf(g.polygon) }))),
       s('clipPath', { id: 'kunasai-art-clip', clipPathUnits: 'userSpaceOnUse' },
         ...shapes.filter((g) => g.kind === 'region').map((g) => s('path', { d: pathOf(g.polygon) }))),
     );
-    const sea = s('g', { class: 'sea' },
-      s('rect', { x, y, width: w, height: hgt, fill: 'url(#sea-grad)' }),
-      s('rect', { x, y, width: w, height: hgt, filter: 'url(#paper-noise)', fill: '#000', opacity: '0.45' }),
-      s('rect', { x, y, width: w, height: hgt, fill: 'url(#sea-lines)', opacity: '0.24' }),
-      s('rect', { class: 'sea-frame', x: x + 3, y: y + 3, width: w - 6, height: hgt - 6, rx: 5 }));
+    const sea = s('g', { class: 'sea', 'clip-path': 'url(#strategy-glass-clip)' },
+      s('rect', { class: 'sea-fill', x, y, width: w, height: hgt, fill: 'url(#sea-grad)', filter: 'url(#water-paint)' }),
+      s('rect', { class: 'sea-grain', x, y, width: w, height: hgt, filter: 'url(#paper-noise)', fill: '#000', opacity: '0.08' }));
+    this.seaLayer = sea;
     // The approved Arvain painting is the continuous map surface at every map scale.
     // Game hit areas and political borders stay above the artwork as separate layers.
     const atlasArt = s('image', {
-      class: 'atlas-art', href: 'map/arvain-terrain-art.png',
+      class: 'atlas-art', href: this.atlasArtHref,
       x: this.geo.viewBox.x, y: this.geo.viewBox.y,
       width: this.geo.viewBox.w, height: this.geo.viewBox.h,
       preserveAspectRatio: 'none', 'aria-hidden': 'true',
     });
     const kunasaiRegions = shapes.filter((g) => g.kind === 'region');
+    const kunasaiRegionIds = new Set(kunasaiRegions.map((g) => g.id));
     const outerKunasaiBorders = (this.geo.borders ?? []).filter((b) =>
-      b.between.some((id) => kunasaiRegions.some((r) => r.id === id)) && (b.type === 'coast' || b.type === 'international'));
+      b.between.some((id) => kunasaiRegionIds.has(id)) && b.type === 'international');
     const landFill = (g: GeoShape) => {
       const palette: Record<string, string> = {
         tekoku: '#c9b48a', ibicui: '#d7bd8c', mognagna: '#c9a66d', tapira: '#a9956a', ibira: '#638565',
@@ -229,17 +284,22 @@ export class MapView {
     const political = s('g', { class: 'layer-political' },
       ...shapes.map((g) => s('path', { d: pathOf(g.polygon), fill: POLITICAL_COLORS[g.id] ?? '#999', class: `pol-${g.kind} pol-${g.id}` })));
     const borderLines = this.geo.borders ?? [];
-    const terrainBorders = s('g', { class: 'terrain-borders' },
-      ...borderLines.filter((b) => b.type !== 'coast').map((b) => s('path', { d: linePath(b.line), class: `border-line border-${b.type}` })));
+    const landMasked = (className: string, ...children: SVGElement[]) => s('g', { class: className, mask: 'url(#atlas-land-mask)' }, ...children);
+    const kunasaiRegionalBorders = borderLines.filter((b) =>
+      b.type === 'internal' && b.between.length > 0 && b.between.every((id) => kunasaiRegionIds.has(id)));
+    const terrainBorders = landMasked('terrain-borders',
+      ...kunasaiRegionalBorders.map((b) => s('path', { d: linePath(b.line), class: 'border-line border-internal' })));
     const coastBorders = s('g', { class: 'coast-borders' },
       ...borderLines.filter((b) => b.type === 'coast').map((b) => s('path', { d: linePath(b.line) })));
-    const international = borderLines.filter((b) => b.type === 'international');
-    const politicalBorderUnderlay = s('g', { class: 'political-border-underlay' },
+    coastBorders.setAttribute('mask', 'url(#atlas-land-mask)');
+    const international = borderLines.filter((b) => b.type === 'international' && !b.between.some((id) => kunasaiRegionIds.has(id)));
+    const politicalBorderUnderlay = landMasked('political-border-underlay',
       ...international.map((b) => s('path', { d: linePath(b.line) })));
-    const politicalBorders = s('g', { class: 'political-borders' },
+    const politicalBorders = landMasked('political-borders',
       ...international.map((b) => s('path', { d: linePath(b.line), class: 'international-border' })));
-    const nationalOutline = s('g', { class: 'national-outline' },
+    const nationalOutline = landMasked('national-outline',
       ...outerKunasaiBorders.map((b) => s('path', { d: linePath(b.line) })));
+    this.hotLayer.setAttribute('mask', 'url(#atlas-land-mask)');
 
     for (const g of shapes) {
       const p = s('path', {
@@ -318,14 +378,30 @@ export class MapView {
     });
   }
 
-  setView(view: 'terrain' | 'political') {
-    this.view = view;
-    this.vb = view === 'political' ? { ...this.base } : { ...MAP_FRAMES.terrain };
-    this.applyViewBox();
+  setTabletPreview(screen: HTMLElement) {
+    const clone = screen.cloneNode(true) as HTMLElement;
+    clone.removeAttribute('tabindex');
+    clone.removeAttribute('aria-live');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.classList.remove('is-switching');
+    this.tabletScreen.replaceChildren(h('span', { class: 'map-tablet-preview' }, clone));
   }
 
-  getScaleLabel(): string {
-    return SCALE_LABEL[this.scale];
+  setView(view: 'terrain' | 'political') {
+    this.view = view;
+    if (view === 'political') {
+      this.vb = { ...this.base };
+    } else {
+      const points = this.geo.regions.filter((g) => g.kind === 'region').flatMap((g) => g.polygon);
+      const minX = Math.min(...points.map(([px]) => px));
+      const maxX = Math.max(...points.map(([px]) => px));
+      const minY = Math.min(...points.map(([, py]) => py));
+      const maxY = Math.max(...points.map(([, py]) => py));
+      const width = this.base.w / KUNASAI_ZOOM;
+      const height = this.base.h / KUNASAI_ZOOM;
+      this.vb = { x: (minX + maxX) / 2 - width / 2, y: (minY + maxY) / 2 - height / 2, w: width, h: height };
+    }
+    this.applyViewBox();
   }
 
   locate(id: string | undefined): Pt | undefined {
@@ -504,14 +580,26 @@ export class MapView {
     }
     this.svg.setAttribute('viewBox', `${this.vb.x} ${this.vb.y} ${this.vb.w} ${this.vb.h}`);
     this.markerSvg.setAttribute('viewBox', `${this.vb.x} ${this.vb.y} ${this.vb.w} ${this.vb.h}`);
+    if (this.glassClipRect) {
+      this.glassClipRect.setAttribute('x', String(this.vb.x));
+      this.glassClipRect.setAttribute('y', String(this.vb.y));
+      this.glassClipRect.setAttribute('width', String(this.vb.w));
+      this.glassClipRect.setAttribute('height', String(this.vb.h));
+      this.glassClipRect.setAttribute('rx', String(this.vb.w * 0.012));
+    }
+    for (const rect of this.seaLayer?.querySelectorAll<SVGRectElement>('rect') ?? []) {
+      rect.setAttribute('x', String(this.vb.x));
+      rect.setAttribute('y', String(this.vb.y));
+      rect.setAttribute('width', String(this.vb.w));
+      rect.setAttribute('height', String(this.vb.h));
+    }
     const zoom = b.w / this.vb.w;
     this.el.style.setProperty('--zoom', String(zoom));
-    const nextScale: MapScale = zoom < TABLE_ZOOM ? 'table' : zoom >= KUNASAI_ZOOM ? 'kunasai' : 'continent';
+    const nextScale: MapScale = zoom >= KUNASAI_ZOOM ? 'kunasai' : 'continent';
     const nextView = nextScale === 'kunasai' ? 'terrain' : 'political';
     if (nextView !== this.view) this.view = nextView;
     this.el.classList.toggle('view-political', this.view === 'political');
     this.el.classList.toggle('view-terrain', this.view === 'terrain');
-    this.el.classList.toggle('table-revealed', nextScale === 'table');
     this.svg.setAttribute('aria-label', this.view === 'political' ? 'Continental map of Arvain' : 'Kunasai regional map');
     if (nextScale !== this.scale) {
       this.scale = nextScale;
@@ -539,9 +627,24 @@ export class MapView {
       ev.preventDefault();
       this.zoomBy(ev.deltaY < 0 ? 1.15 : 1 / 1.15, ev.clientX, ev.clientY);
     }, { passive: false });
+    this.svg.addEventListener('keydown', (event) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      const key = event.key.toLowerCase();
+      if (key === '+' || key === '=' || key === 'add') {
+        event.preventDefault();
+        this.zoomBy(1.2);
+      } else if (key === '-' || key === '_' || key === 'subtract') {
+        event.preventDefault();
+        this.zoomBy(1 / 1.2);
+      } else if (key === '0') {
+        event.preventDefault();
+        this.resetZoom();
+      }
+    });
     let start: { x: number; y: number; vx: number; vy: number } | null = null;
     this.svg.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0) return;
+      this.svg.focus({ preventScroll: true });
       start = { x: ev.clientX, y: ev.clientY, vx: this.vb.x, vy: this.vb.y };
       this.dragged = false;
     });
@@ -550,7 +653,7 @@ export class MapView {
       const dx = ev.clientX - start.x;
       const dy = ev.clientY - start.y;
       if (!this.dragged && Math.hypot(dx, dy) < 5) return;
-      if (this.vb.w >= this.base.w / TABLE_ZOOM) return; // table framing remains centered
+      if (this.vb.w >= this.base.w / 1.001) return;
       this.dragged = true;
       this.el.classList.add('panning');
       const m = this.svg.getScreenCTM();

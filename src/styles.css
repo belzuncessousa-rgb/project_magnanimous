@@ -10,8 +10,8 @@
   --accent: #8a2e1e;
   --accent-soft: #a9553f;
   --gold: #b99a60;
-  --sea-light: #50686a;
-  --sea-deep: #142d26;
+  --sea-light: #176a6d;
+  --sea-deep: #0b3d42;
   --land-home: #d6c194;
   --land-foreign: #b4ab95;
   --shadow: 0 10px 30px rgba(20, 14, 8, 0.35), 0 2px 6px rgba(20, 14, 8, 0.25);
@@ -730,9 +730,9 @@ body.vn-active .tutorial-on .map.tut-highlight, .tutorial-on .map.tut-highlight 
 
 /* The strategy view is one painted atlas on an executive map desk. */
 .map {
-  background: #1a211c url('/map/strategy-table-background.png') center / cover no-repeat;
+  background: #1a211c var(--strategy-table-background, none) center / cover no-repeat;
 }
-.map.table-revealed { background: #1a211c url('/map/strategy-table-background.png') center / cover no-repeat; }
+.map.table-revealed { background: #1a211c var(--strategy-table-background, none) center / cover no-repeat; }
 .map.table-revealed::before { opacity: 0; background: none; mask-image: none; }
 .map:not(.table-revealed)::before {
   content: '';
@@ -744,16 +744,25 @@ body.vn-active .tutorial-on .map.tut-highlight, .tutorial-on .map.tut-highlight 
 }
 .map-svg { position: absolute; left: 0; top: 5%; width: 100%; height: 90%; z-index: 1; }
 .marker-svg { left: 0; top: 5%; width: 100%; height: 90%; }
-.map-svg .sea, .map-svg .layer-terrain, .map-svg .layer-political { display: none !important; }
+.map-svg .layer-terrain, .map-svg .layer-political { display: none !important; }
 .map-svg .atlas-art { pointer-events: none; }
-.map-svg .terrain-borders .border-internal { stroke: #153c2b; stroke-width: 1.35; opacity: .7; }
-.map-svg .terrain-borders .border-international { stroke: #f1e8d4; stroke-width: 1.8; opacity: .88; }
-.map-svg .political-border-underlay, .map-svg .political-borders,
-.map-svg .national-outline, .map-svg .coast-borders { display: inline; }
-.map-svg .political-border-underlay path { stroke: #102019; stroke-width: 4; opacity: .72; }
-.map-svg .political-borders path { stroke: #e9dec5; stroke-width: 1.3; opacity: .95; }
-.map-svg .national-outline path { stroke: #f0e5cb; stroke-width: 2.4; opacity: .96; }
-.map-svg .coast-borders path { stroke: #f1e0bd; stroke-width: 2.5; opacity: .55; }
+.map-svg .sea { display: inline !important; }
+.map-svg .terrain-borders, .map-svg .political-border-underlay, .map-svg .political-borders,
+.map-svg .national-outline, .map-svg .coast-borders { display: none !important; }
+.view-political .political-border-underlay, .view-political .political-borders,
+.view-political .national-outline, .view-terrain .terrain-borders { display: inline !important; }
+.political-border-underlay path { stroke: #082d2b; stroke-width: 3.8; opacity: .7; }
+.political-borders path { stroke: #e8d6ad; stroke-width: 1.35; opacity: .94; }
+.national-outline path { stroke: #f0dba9; stroke-width: 2.4; opacity: .98; }
+.terrain-borders .border-internal { stroke: #183c32; stroke-width: 1.6; opacity: .76; }
+.political-border-underlay path { stroke: #082d2b; stroke-width: 2; opacity: .34; }
+.political-borders path { stroke: #e8d6ad; stroke-width: 1.2; opacity: .86; }
+.national-outline path { stroke-width: 1.8; }
+.view-political .political-border-underlay path { stroke: #082d2b; stroke-width: 2; opacity: .34; }
+.view-political .political-borders path { stroke: #e8d6ad; stroke-width: 1.2; opacity: .86; }
+.view-political .national-outline path { stroke-width: 1.8; }
+.map-svg .label-country { font-size: 20px; }
+.map-svg .label-continent, .map-svg .label-canal { font-size: 17px; }
 .map-svg .label-region, .map-svg .label-country, .map-svg .label-national, .map-svg .label-continent,
 .map-svg .label-canal, .map-svg .label-water, .map-svg .label-point { paint-order: stroke; filter: drop-shadow(0 1px 2px #07150fbb); }
 .map-svg .label-region { fill: #183d2c; stroke: #f0dba9; stroke-width: 3px; }
@@ -761,14 +770,15 @@ body.vn-active .tutorial-on .map.tut-highlight, .tutorial-on .map.tut-highlight 
 .map-svg .label-national { fill: #f4ead4; stroke: #173c2e; }
 .map-svg .label-continent, .map-svg .label-canal { fill: #f0ebdd; }
 .map-svg .label-water { fill: #e1e8dd; stroke: #14362f; stroke-width: 3px; }
+.view-terrain .label-country { display: none; }
 
 /* Raised consumer tablet resting on the clear timber area of the desk. */
 .map-tablet {
-  top: 51%; right: 5.8%; width: clamp(250px, 19vw, 370px); aspect-ratio: 1.36;
+  top: 51%; right: 5.8%; width: clamp(290px, 19vw, 370px); aspect-ratio: 1.36;
   padding: clamp(10px, .8vw, 15px); border: 2px solid #c9aa68; border-radius: 24px;
   background: linear-gradient(150deg, #556059 0%, #202a25 20%, #101614 62%, #455047 100%);
   box-shadow: 0 29px 42px #080d0a99, 0 7px 13px #090e0a99, inset 0 2px 2px #fff8, inset 0 -4px 7px #000c;
-  transform: translateY(-50%) rotate(2deg) scale(.92); opacity: .98;
+  transform: translateY(-50%) rotate(2deg) scale(1); opacity: .98;
 }
 .view-political .map-tablet { transform: translateY(-50%) rotate(2deg) scale(.92); }
 .table-revealed .map-tablet { transform: translateY(-50%) rotate(-1.5deg) scale(1.08); }
@@ -793,12 +803,20 @@ body.vn-active .tutorial-on .map.tut-highlight, .tutorial-on .map.tut-highlight 
 .map-tablet-apps .mini-codex b { color: #806638; }
 .map-tablet-apps .mini-reports b { color: #8a2e1e; }
 
+/* Select map areas with their actual geographic contour, never a rectangular highlight. */
+.map-svg .hot:hover, .map-svg .hot.selected, .map-svg .hot:focus-visible,
+.map-svg .hot-kunasai:hover .hot-kunasai-piece, .map-svg .hot-kunasai:focus .hot-kunasai-piece {
+  fill: #f6e4bd26 !important; stroke: #f4d58f !important; stroke-width: 3 !important;
+}
+.view-political .hot-region { display: none !important; }
+.view-political:not(.targeting) .hot-kunasai { display: inline !important; }
+
 @media (max-width: 900px) {
   .map { background-position: 42% center; }
   .map-tablet, .view-political .map-tablet { width: clamp(178px, 34vw, 270px); top: 70%; right: 3%; transform: translateY(-50%) rotate(2deg) scale(.92); }
   .table-revealed .map-tablet { transform: translateY(-50%) rotate(-1deg) scale(1.02); }
-  .map-svg .label-country { font-size: 11px; }
-  .map-svg .label-region { font-size: 12px; }
+  .map-svg .label-country { font-size: 17px; }
+  .map-svg .label-region { font-size: 16px; }
 }
 @media (max-width: 600px) {
   .map { background-position: 36% center; }
@@ -1100,16 +1118,13 @@ button:focus-visible { filter: brightness(1.08); }
 }
 
 
-/* Zoomable strategy table: let the artwork read as a digital map floating over a real workspace. */
+/* Zooming back reveals the physical desk around the digital glass map. */
 .map { transition: filter .6s ease, background .45s ease; }
 .map.table-revealed {
-  background-color: #102a24;
-  background-image: radial-gradient(ellipse at 50% 48%, #24483d 0%, #18372e 48%, #0b201b 100%), var(--noise);
+  background: #1a211c var(--strategy-table-background, none) center / cover no-repeat;
 }
 .map.table-revealed::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .42;
-  background: repeating-linear-gradient(0deg, transparent 0 47px, #b99a6010 48px), repeating-linear-gradient(90deg, transparent 0 47px, #b99a6010 48px);
-  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 74%);
+  opacity: .08;
 }
 .sea-frame { display: none; }
 .view-political .offmap, .table-revealed .offmap { display: inline; }
@@ -1124,8 +1139,8 @@ button:focus-visible { filter: brightness(1.08); }
 .offmap-token-face { fill: #173f35; stroke: #0d281f; stroke-width: 1.5; }
 .offmap-token-inlay { fill: none; stroke: #d4c297; stroke-width: 1; opacity: .8; }
 .offmap-token-mark { font: 700 12px var(--ui-sans); letter-spacing: .04em; text-anchor: middle; fill: #f0ebdd; }
-.offmap-token-name { font: 700 12px var(--ui-sans); text-anchor: middle; fill: #f0ebdd; paint-order: stroke; stroke: #142d26; stroke-width: 3px; stroke-linejoin: round; }
-.offmap-token-note { font: italic 10px var(--serif); text-anchor: middle; fill: #d5cdae; paint-order: stroke; stroke: #142d26; stroke-width: 2.5px; stroke-linejoin: round; }
+.offmap-token-name { font: 700 15px var(--ui-sans); text-anchor: middle; fill: #f0ebdd; paint-order: stroke; stroke: #142d26; stroke-width: 3px; stroke-linejoin: round; }
+.offmap-token-note { font: italic 12px var(--serif); text-anchor: middle; fill: #d5cdae; paint-order: stroke; stroke: #142d26; stroke-width: 2.5px; stroke-linejoin: round; }
 .offmap-token:hover .offmap-token-rim, .offmap-token:focus-visible .offmap-token-rim, .offmap-token.selected .offmap-token-rim { fill: #d1b783; stroke: #fff1d2; stroke-width: 2; }
 .targeting .offmap-token { opacity: .34; pointer-events: none; }
 .targeting .offmap-token.valid { opacity: 1; pointer-events: auto; }
@@ -1166,4 +1181,147 @@ button:focus-visible { filter: brightness(1.08); }
   .map-tablet-apps { gap: 3px; }
   .map-tablet-apps i { width: 16px; height: 16px; border-radius: 5px; font-size: 7px; }
   .map-tablet-caption { right: 8px; font-size: 6px; }
+}
+
+/* Final size overrides follow all legacy device rules above. */
+@media (min-width: 901px) {
+  .map-tablet, .view-political .map-tablet { width: clamp(290px, 19vw, 370px); transform: translateY(-50%) rotate(2deg) scale(1); }
+  .table-revealed .map-tablet { transform: translateY(-50%) rotate(-1deg) scale(1.04); }
+}
+@media (max-width: 900px) {
+  .map-tablet, .view-political .map-tablet { width: clamp(190px, 31vw, 270px); top: 68%; right: 3%; transform: translateY(-50%) rotate(2deg) scale(1); }
+  .table-revealed .map-tablet { transform: translateY(-50%) rotate(-1deg) scale(1); }
+}
+@media (max-width: 600px) {
+  .map-tablet, .view-political .map-tablet { width: min(36vw, 142px); top: 77%; right: 4%; padding: 5px; border-radius: 13px; transform: translateY(-50%) rotate(2deg) scale(1); }
+  .table-revealed .map-tablet { transform: translateY(-50%) rotate(-1deg) scale(1); }
+  .map-tablet-caption { font-size: 5px; }
+  .map-tablet-apps { gap: 3px; margin-top: 2px; }
+  .map-tablet-apps i b { font-size: 12px; }
+  .map-tablet-apps i small { font-size: 5px; }
+}
+
+/* Make title and pause menus feel like fitted controls on the presidential board. */
+.title-card.paper {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid #cfb676; border-radius: 22px 4px 18px 4px;
+  background: linear-gradient(152deg, #2a5a49 0%, #173e32 38%, #102c25 100%);
+  box-shadow: 0 30px 72px #020a08b8, 0 5px 0 #0b241d, inset 0 2px 2px #f3e4bf38, inset 0 -5px 12px #06150f88;
+}
+.title-card .title-name { font-size: clamp(2.3rem, 3vw, 3rem); letter-spacing: -.025em; white-space: nowrap; }
+.title-card.paper::before {
+  content: ''; position: absolute; z-index: -1; inset: 10px;
+  border: 1px solid #c8a96470; border-radius: 14px 2px 12px 2px; pointer-events: none;
+}
+.title-card .btn { border-radius: 8px 2px 8px 2px; box-shadow: 0 3px 0 #071b15, inset 0 1px 1px #fff4; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+.title-card .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 0 #071b15, inset 0 1px 1px #fff5; }
+.title-card .btn.primary { box-shadow: 0 3px 0 #765f39, inset 0 1px 1px #fff7; }
+.modal-card.paper { border-radius: 16px 3px 14px 3px; box-shadow: 0 26px 72px #020907b8, 0 3px 0 #b99a60, inset 0 1px 1px #fff; }
+.menu-option {
+  padding-inline: .7rem; border: 1px solid transparent; border-bottom-color: #aab8ac;
+  border-radius: 10px 2px 9px 2px; transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.menu-option:hover, .menu-option:focus-visible {
+  transform: translateX(3px); border-color: #b99a606e; background: linear-gradient(100deg, #e5eadf, #f5f1e5);
+  box-shadow: inset 3px 0 #b99a60, 0 3px 10px #26382d1b;
+}
+.menu-option-icon { border-color: #b99a608c; border-radius: 50% 50% 44% 44%; background: radial-gradient(circle at 35% 25%, #f3e6c6, #cbb681 78%); color: #1e4c3d; box-shadow: 0 2px 0 #9c7b45, inset 0 1px 1px #fff; }
+.menu-option-arrow { color: #9a7843; }
+.map-tablet-apps { gap: clamp(7px, .8vw, 12px); }
+.map-tablet-apps i { width: clamp(24px, 2.3vw, 44px); height: clamp(28px, 2.5vw, 48px); border-radius: 10px; }
+.map-tablet-apps i b { font-size: clamp(14px, 1.45vw, 22px); }
+.map-tablet-apps i small { font-size: clamp(6px, .55vw, 10px); }
+@media (max-width: 600px) {
+  .map-tablet-apps { gap: 3px; }
+  .map-tablet-apps i { width: 22px; height: 25px; border-radius: 6px; }
+  .map-tablet-apps i b { font-size: 12px; }
+  .map-tablet-apps i small { font-size: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .title-card .btn, .menu-option { transition: none; }
+}
+
+/* The atlas stays inside one inset glass display; the desk itself never zooms. */
+.map:not(.table-revealed)::before, .map::before {
+  content: ''; position: absolute; left: 1%; top: 2.2%; width: 61.5%; height: 95%;
+  z-index: 2; pointer-events: none; border: 1px solid #73cdb08c; border-radius: 18px;
+  background: linear-gradient(128deg, #e0fff011 0%, transparent 28%, #49aa9410 100%);
+  box-shadow: 0 0 0 3px #0a1714, 0 0 0 5px #b99a605c, 0 12px 32px #06110d99,
+    inset 0 0 20px #45c9a321, inset 0 1px 0 #ffffff38;
+}
+.map-svg, .marker-svg { left: 1.7%; top: 3%; width: 60%; height: 94%; border-radius: 15px; overflow: hidden; }
+.map-svg:not(.marker-svg) { background: linear-gradient(145deg, #1b5559, #0a3942); }
+.marker-svg { background: transparent; }
+.map-svg:focus { outline: none; }
+.map-svg .sea-lines { display: none; }
+
+/* Keep the same consumer tablet resting on the wood at every map scale. */
+.map-tablet, .view-political .map-tablet, .table-revealed .map-tablet {
+  opacity: 1; pointer-events: auto; transform: translateY(-50%) rotate(1.5deg); transition: filter .2s ease, box-shadow .2s ease;
+}
+.map-tablet:hover, .map-tablet:focus-visible { transform: translateY(-50%) rotate(1.5deg); filter: brightness(1.08); outline: none; border-color: #e5cd91; box-shadow: 0 22px 42px #061510aa, inset 0 1px 2px #ffffff66, inset 0 -3px 5px #0009, 0 0 0 2px #f1d38c77; }
+.map-tablet-screen { isolation: isolate; }
+.map-tablet-screen .map-tablet-wallpaper { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 56%; margin: 0; }
+.map-tablet-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, #061d18a0 0%, #09251a38 35%, #06110fda 100%); }
+.map-tablet-apps { position: absolute; z-index: 1; bottom: 16%; left: 7%; width: 86%; margin: 0; justify-content: center; gap: clamp(4px, .55vw, 9px); }
+.map-tablet-apps i { width: 20%; height: auto; aspect-ratio: .84; gap: 3px; border-radius: 22%; box-shadow: 0 4px 9px #06130f99, inset 0 1px 1px #fff; }
+.map-tablet-apps i b { font-size: clamp(13px, 1.15vw, 21px); }
+.map-tablet-apps i small { font-size: clamp(6px, .48vw, 9px); }
+.map-tablet-caption { display: none; }
+.map-tablet-preview { position: absolute; z-index: 1; inset: 13% 1.5% 6%; overflow: hidden; border-radius: 7px; background: #e9e8dc; }
+.map-tablet-preview > .np-screen { position: absolute; inset: 0; width: 400%; height: 400%; transform: scale(.25); transform-origin: top left; overflow: hidden; }
+.map-tablet-preview .np-screen.is-switching { opacity: 1; transform: scale(.25); }
+.map-tablet-preview .np-home { min-height: 100%; padding: 1rem 1rem .7rem; }
+.map-tablet-preview .np-home-caption { display: none; }
+.map-tablet-preview .np-app-grid { grid-template-columns: repeat(4, 64px); gap: 8px; padding: 10px; }
+.map-tablet-preview button { cursor: default; }
+
+/* The persistent HUD is a turn ledger clipped from warm presidential stationery. */
+.ui-layer .hud.paper {
+  top: 14px; right: 18px; min-width: 390px; padding: .65em .9em .7em;
+  color: #273a30; border: 1px solid #9f8c62; border-left: 4px solid #a98b4b;
+  border-radius: 3px 15px 3px 3px;
+  background: linear-gradient(118deg, #f3ead5 0%, #e9dfc7 62%, #dfd1b3 100%);
+  box-shadow: 0 7px 22px #08150f70, inset 0 1px 0 #fff9, inset 0 -2px 6px #6d5b3719;
+  font-family: var(--ui-sans);
+}
+.ui-layer .hud-top { position: relative; border-color: #a9956b; }
+.ui-layer .hud-chapter, .ui-layer .hud-key { color: #596b5b; }
+.ui-layer .hud-date { color: #344638; }
+.ui-layer .hud-val { color: #203d30; }
+.ui-layer .res-APP .hud-val { color: #8a2e1e; }
+.ui-layer .hud-row { gap: .6em; }
+.ui-layer .hud-res { padding: .08em .2em; }
+.ui-layer .hud.ledger { isolation: isolate; overflow: hidden; padding: 10px 16px 13px 18px; min-width: 410px; border-left-width: 2px; border-radius: 2px 16px 3px 4px; }
+.ui-layer .hud.ledger { background-image: linear-gradient(90deg, #9b7d5920 24px, transparent 25px), repeating-linear-gradient(180deg, transparent 0 23px, #7e755116 24px, transparent 25px), linear-gradient(118deg, #f3ead5 0%, #e9dfc7 62%, #dfd1b3 100%); }
+.ui-layer .hud.ledger::before { content: ''; position: absolute; z-index: -1; inset: 6px; border: 1px solid #9b8a6570; border-radius: 2px 12px 2px 2px; pointer-events: none; }
+.ui-layer .hud.ledger::after { content: ''; position: absolute; top: 0; right: 0; width: 25px; height: 25px; background: linear-gradient(225deg, #c5b48c 0 49%, #9e8d676b 50%, transparent 54%); opacity: .58; pointer-events: none; }
+.ledger-letterhead { display: flex; align-items: center; gap: 9px; margin: 0 5px 7px 0; padding-bottom: 6px; border-bottom: 1px solid #a9956b80; }
+.ledger-letterhead img { width: 23px; height: 26px; object-fit: contain; opacity: .86; }
+.ledger-letterhead span { display: grid; gap: 1px; }
+.ledger-letterhead small { color: #687460; font: 700 7px var(--ui-sans); letter-spacing: .18em; }
+.ledger-letterhead strong { color: #354838; font: 600 13px 'Source Serif 4', Georgia, serif; letter-spacing: .035em; }
+.ui-layer .hud.ledger .hud-top { margin-bottom: 5px; padding-bottom: 4px; border-bottom-style: dotted; }
+.ui-layer .hud.ledger .hud-row { justify-content: flex-start; gap: .35em; }
+.ui-layer .hud.ledger .hud-res { gap: .28em; padding: .08em .34em .08em .08em; border-right: 1px solid #a9956b66; }
+.ui-layer .hud.ledger .hud-res:last-child { border: 0; }
+.ui-layer .hud.ledger .hud-chapter { font: 600 10px var(--ui-sans); letter-spacing: .045em; }
+.ui-layer .hud.ledger .hud-date { font: 600 11px 'Source Serif 4', Georgia, serif; }
+.ui-layer .hud.ledger .hud-val { font-size: .96em; }
+.end-turn { position: relative; display: inline-flex; align-items: center; gap: 9px; padding: 8px 18px 8px 9px; border: 1px solid #d3b779; border-radius: 999px; color: #f3ecd9; background: linear-gradient(180deg, #285b46, #143a2e 76%); box-shadow: 0 4px 0 #0a251c, 0 10px 22px #06120d99, inset 0 1px 1px #ffffff44; font: 700 .82em var(--ui-sans); letter-spacing: .06em; text-transform: uppercase; }
+.end-turn::before { content: '↻'; display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #d7bd82; border-radius: 50%; color: #263b2d; background: radial-gradient(circle at 35% 28%, #f1dfb4, #b2965e 78%); font-size: 17px; line-height: 1; box-shadow: 0 2px 0 #78613b, inset 0 1px #fff8; }
+.end-turn:hover:not(:disabled) { color: #fff9e9; background: linear-gradient(180deg, #347458, #1a4838 76%); transform: translateY(-1px); }
+.end-turn:disabled { color: #c0c1b2; border-color: #8f906f; background: linear-gradient(180deg, #4a5348, #303c34 76%); box-shadow: 0 4px 0 #202a24, inset 0 1px 1px #ffffff20; }
+.end-turn:disabled::before { color: #596457; background: radial-gradient(circle at 35% 28%, #d2c7a5, #8d876b 78%); border-color: #a49a76; }
+.ui-layer .end-turn { border: 1px solid #d3b779; border-radius: 999px; color: #f3ecd9; background: linear-gradient(180deg, #285b46, #143a2e 76%); box-shadow: 0 4px 0 #0a251c, 0 10px 22px #06120d99, inset 0 1px 1px #ffffff44; font: 700 .82em var(--ui-sans); letter-spacing: .06em; text-transform: uppercase; }
+.ui-layer .end-turn:hover:not(:disabled) { color: #fff9e9; background: linear-gradient(180deg, #347458, #1a4838 76%); transform: translateY(-1px); }
+.ui-layer .end-turn:disabled { color: #c0c1b2; border-color: #8f906f; background: linear-gradient(180deg, #4a5348, #303c34 76%); }
+.bottom-right[data-tip] { cursor: help; }
+@media (max-width: 900px) {
+  .ui-layer .hud.paper { top: 52px; left: auto; right: 10px; width: auto; min-width: 360px; }
+}
+@media (max-width: 600px) {
+  .ui-layer .hud.paper { left: 8px; right: 8px; top: 51px; min-width: 0; width: auto; }
+  .ui-layer .hud-top { border-color: #a9956b; }
+  .ui-layer .hud-res.res-APP { border-color: #a9956b; }
 }
