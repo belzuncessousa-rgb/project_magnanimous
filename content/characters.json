@@ -1,6 +1,8 @@
 [
   {
     "id": "lara",
+    "age": 44,
+    "hometown": "Vila Tamarin",
     "name": "Lara Vento",
     "short": "Lara",
     "role": "President of the Republic",
@@ -24,6 +26,8 @@
   },
   {
     "id": "amanda",
+    "age": 36,
+    "hometown": "Katanaí",
     "name": "Amanda Troes",
     "short": "Amanda",
     "role": "Personal Secretary",
@@ -53,6 +57,8 @@
   },
   {
     "id": "marco",
+    "age": 46,
+    "hometown": "Vila Tamarin",
     "name": "Marco Prestes",
     "short": "Marco",
     "role": "Periphery organiser, Vila Tamarin",
@@ -83,6 +89,8 @@
   },
   {
     "id": "celia",
+    "age": 69,
+    "hometown": "Cais do Junco",
     "name": "Celia Vento",
     "short": "Celia",
     "role": "Lara's mother",
@@ -112,6 +120,8 @@
   },
   {
     "id": "mertens",
+    "age": 58,
+    "hometown": "New Veldrania",
     "name": "Caio Mertens",
     "short": "Mertens",
     "role": "Vice President",
@@ -141,6 +151,8 @@
   },
   {
     "id": "livia",
+    "age": 49,
+    "hometown": "St. Veldra",
     "name": "Livia Harvan",
     "short": "Livia",
     "role": "Chief of Staff",
@@ -172,6 +184,8 @@
   },
   {
     "id": "fontes",
+    "age": 55,
+    "hometown": "St. Veldra",
     "name": "Alexander Fontes",
     "short": "Fontes",
     "role": "Minister of the Treasury",
@@ -203,6 +217,8 @@
   },
   {
     "id": "marne",
+    "age": 52,
+    "hometown": "Passo do Cobre",
     "name": "Tobias Marne",
     "short": "Marne",
     "role": "Minister of Planning & Development",
@@ -234,6 +250,8 @@
   },
   {
     "id": "salgado",
+    "age": 54,
+    "hometown": "Ponte de Cedro",
     "name": "Renata Salgado",
     "short": "Salgado",
     "role": "Minister of Justice, Interior & Labor",
@@ -265,6 +283,8 @@
   },
   {
     "id": "voss",
+    "age": 61,
+    "hometown": "New Veldrania",
     "name": "Aldric Voss",
     "short": "Voss",
     "role": "Minister of Defense",
@@ -296,6 +316,8 @@
   },
   {
     "id": "kesht",
+    "age": 52,
+    "hometown": "Santa Bruma",
     "name": "Darian Kesht",
     "short": "Kesht",
     "role": "Minister of Intelligence",
@@ -327,6 +349,8 @@
   },
   {
     "id": "dara",
+    "age": 47,
+    "hometown": "Três Bicas",
     "name": "Owin Dara",
     "short": "Dara",
     "role": "Minister of Health & Social Programs",
@@ -358,6 +382,8 @@
   },
   {
     "id": "kaval",
+    "age": 58,
+    "hometown": "Atiaiaba",
     "name": "Helena Kaval",
     "short": "Kaval",
     "role": "Minister of Education",
@@ -389,6 +415,8 @@
   },
   {
     "id": "aroun",
+    "age": 56,
+    "hometown": "New Veldrania",
     "name": "Celeste Aroun",
     "short": "Aroun",
     "role": "Minister of Exterior",
@@ -420,6 +448,8 @@
   },
   {
     "id": "avros",
+    "age": 57,
+    "hometown": "Sugar Bay",
     "name": "Pelan Avros",
     "short": "Avros",
     "role": "PM bench leader",
@@ -433,6 +463,8 @@
   },
   {
     "id": "luz",
+    "age": 72,
+    "hometown": "Três Bicas",
     "name": "Tercilio Luz",
     "short": "Luz",
     "role": "Former President (PM)",
@@ -446,6 +478,8 @@
   },
   {
     "id": "porper",
+    "age": 54,
+    "hometown": "Sugar Bay",
     "name": "Julio Porper",
     "short": "Porper",
     "role": "Governor of Mognagna",
@@ -459,6 +493,8 @@
   },
   {
     "id": "gaciarez",
+    "age": 51,
+    "hometown": "Barra do Murici",
     "name": "Marcia Gaciarez",
     "short": "Gaciarez",
     "role": "Governor of Ibira",
@@ -472,6 +508,8 @@
   },
   {
     "id": "picos",
+    "age": 38,
+    "hometown": "Katanaí",
     "name": "Marisa Picos",
     "short": "Picos",
     "role": "Actress, PM campaign face",
@@ -485,6 +523,8 @@
   },
   {
     "id": "odel",
+    "age": 62,
+    "hometown": "St. Veldra",
     "name": "Odel Harvan",
     "short": "Odel",
     "role": "OPP leader",
@@ -498,6 +538,8 @@
   },
   {
     "id": "mantel",
+    "age": 53,
+    "hometown": "New Veldrania",
     "name": "Mantel Harvan",
     "short": "Mantel",
     "role": "OPP bench leader",
@@ -511,6 +553,8 @@
   },
   {
     "id": "matel",
+    "age": 56,
+    "hometown": "Ponte de Cedro",
     "name": "Melissa Matel",
     "short": "Matel",
     "role": "Governor of Ibicuí",
@@ -524,6 +568,8 @@
   },
   {
     "id": "belzens",
+    "age": 64,
+    "hometown": "St. Veldra",
     "name": "Lucas Belzens",
     "short": "Belzens",
     "role": "CP leader",
@@ -537,6 +583,8 @@
   },
   {
     "id": "vando",
+    "age": 49,
+    "hometown": "Passo do Cobre",
     "name": "Vando Trembolo",
     "short": "Trembolo",
     "role": "CP bench leader",
@@ -550,6 +598,8 @@
   },
   {
     "id": "arturo",
+    "age": 58,
+    "hometown": "Alto do Sino",
     "name": "Arturo Trembolo",
     "short": "Arturo Trembolo",
     "role": "Governor of Tapira",
@@ -563,6 +613,8 @@
   },
   {
     "id": "lessa",
+    "age": 47,
+    "hometown": "Katanaí",
     "name": "Augusta Lessa",
     "short": "Lessa",
     "role": "Senator for Ibicuí, representation reform champion",
@@ -576,6 +628,8 @@
   },
   {
     "id": "castelar",
+    "age": 75,
+    "hometown": "St. Veldra",
     "name": "Silvio Castelar",
     "short": "Castelar",
     "role": "Former President (CP)",
@@ -589,6 +643,8 @@
   },
   {
     "id": "solano",
+    "age": 59,
+    "hometown": "Santa Bruma",
     "name": "Edvar Solano",
     "short": "Solano",
     "role": "NF leader",
@@ -602,6 +658,8 @@
   },
   {
     "id": "daur",
+    "age": 55,
+    "hometown": "Atiaiaba",
     "name": "Henrick Daur",
     "short": "Daur",
     "role": "NF bench leader",
@@ -615,6 +673,8 @@
   },
   {
     "id": "keln",
+    "age": 43,
+    "hometown": "Lagoa das Garças",
     "name": "Ziara Keln",
     "short": "Keln",
     "role": "CV leader",
@@ -628,6 +688,8 @@
   },
   {
     "id": "babau",
+    "age": 65,
+    "hometown": "Serra do Linho",
     "name": "Amber Babau",
     "short": "Babau",
     "role": "Professor, CV theorist",
@@ -641,6 +703,8 @@
   },
   {
     "id": "telves",
+    "age": 50,
+    "hometown": "Atiaiaba",
     "name": "Roan Telves",
     "short": "Telves",
     "role": "CA leader",
@@ -654,6 +718,8 @@
   },
   {
     "id": "curite",
+    "age": 68,
+    "hometown": "Santa Bruma",
     "name": "Maria Curite",
     "short": "Curite",
     "role": "CA, Laurel laureate",
@@ -667,6 +733,8 @@
   },
   {
     "id": "baal",
+    "age": 58,
+    "hometown": "Alto do Sino",
     "name": "Suren Baal",
     "short": "Baal",
     "role": "FFF leader (pastor)",
@@ -680,6 +748,8 @@
   },
   {
     "id": "muul",
+    "age": 46,
+    "hometown": "Serra do Linho",
     "name": "Kerner Muul",
     "short": "Muul",
     "role": "FFF bench leader (pastor)",
@@ -693,6 +763,8 @@
   },
   {
     "id": "works",
+    "age": 59,
+    "hometown": "Atiaiaba",
     "name": "Martin Works",
     "short": "Works",
     "role": "CEO of Strawberry",
@@ -706,6 +778,8 @@
   },
   {
     "id": "monsoon",
+    "age": 67,
+    "hometown": "Santa Bruma",
     "name": "Edgar Monsoon",
     "short": "Monsoon",
     "role": "Owner of The Kunasai Clarion",
@@ -719,6 +793,8 @@
   },
   {
     "id": "therecio",
+    "age": 66,
+    "hometown": "Sugar Bay",
     "name": "Archbishop Therecio",
     "short": "Therecio",
     "role": "Archbishop of Sugar Bay",
@@ -732,6 +808,8 @@
   },
   {
     "id": "cazal",
+    "age": 60,
+    "hometown": "New Veldrania",
     "name": "Ernesto Cazal",
     "short": "Cazal",
     "role": "Chief of Army Staff",
@@ -745,6 +823,8 @@
   },
   {
     "id": "sena",
+    "age": 48,
+    "hometown": "Katanaí",
     "name": "Dorival Sena",
     "short": "Sena",
     "role": "President, National Workers' Confederation",
@@ -758,6 +838,8 @@
   },
   {
     "id": "tuyu",
+    "age": 41,
+    "hometown": "Barra do Murici",
     "name": "Iracema Tuyú",
     "short": "Tuyú",
     "role": "Spokeswoman, Ibira Peoples' Council",
@@ -771,6 +853,8 @@
   },
   {
     "id": "arruda",
+    "age": 44,
+    "hometown": "Passo do Cobre",
     "name": "Bento Arruda",
     "short": "Arruda",
     "role": "Coordinator, Landless Workers' Front",
@@ -784,6 +868,8 @@
   },
   {
     "id": "brandt",
+    "age": 56,
+    "hometown": "St. Veldra",
     "name": "Lucia Brandt",
     "short": "Brandt",
     "role": "President, Katanaí Industrial Federation",
@@ -797,6 +883,8 @@
   },
   {
     "id": "delmar",
+    "age": 60,
+    "hometown": "Três Bicas",
     "name": "Rosa Delmar",
     "short": "Delmar",
     "role": "Spokeswoman, Families of the Disappeared",
@@ -810,6 +898,8 @@
   },
   {
     "id": "ashby",
+    "age": 61,
+    "hometown": "North Quay",
     "name": "Conrad Ashby",
     "short": "Ashby",
     "role": "President of the Arennian Federation",
@@ -819,6 +909,8 @@
   },
   {
     "id": "pryce",
+    "age": 51,
+    "hometown": "North Quay",
     "name": "Lionel Pryce",
     "short": "Pryce",
     "role": "Arennian Ambassador to Kunasai",
@@ -828,6 +920,8 @@
   },
   {
     "id": "kasrai",
+    "age": 60,
+    "hometown": "Meyran",
     "name": "Daryun Kasrai",
     "short": "Kasrai",
     "role": "Premier of Zharan",
@@ -837,6 +931,8 @@
   },
   {
     "id": "sadrah",
+    "age": 46,
+    "hometown": "Meyran",
     "name": "Nima Sadrah",
     "short": "Sadrah",
     "role": "Zharani Special Envoy",
@@ -846,6 +942,8 @@
   },
   {
     "id": "arguedas",
+    "age": 55,
+    "hometown": "Las Adelfas",
     "name": "Tomás Arguedas",
     "short": "Arguedas",
     "role": "President of Arenza",
@@ -855,6 +953,8 @@
   },
   {
     "id": "morav",
+    "age": 63,
+    "hometown": "Velin",
     "name": "Edin Morav",
     "short": "Morav",
     "role": "Chairman of Tarev",
@@ -864,6 +964,8 @@
   },
   {
     "id": "varn",
+    "age": 54,
+    "hometown": "Alderwick",
     "name": "Ottilie Varn",
     "short": "Varn",
     "role": "Prime Minister of Veldmoor",
@@ -873,6 +975,8 @@
   },
   {
     "id": "casimir",
+    "age": 62,
+    "hometown": "Montelune",
     "name": "Casimir III",
     "short": "the Archduke",
     "role": "Archduke of Mondrath",
@@ -882,6 +986,8 @@
   },
   {
     "id": "royce",
+    "age": 53,
+    "hometown": "North Quay",
     "name": "Anselm Royce",
     "short": "Royce",
     "role": "Head of the Fund's review mission",
@@ -891,6 +997,8 @@
   },
   {
     "id": "ivone",
+    "age": 67,
+    "hometown": "Vila Tamarin",
     "name": "Ivone",
     "short": "Ivone",
     "role": "Celia's neighbour in Vila Tamarin",
@@ -901,6 +1009,8 @@
   },
   {
     "id": "ramos",
+    "age": 45,
+    "hometown": "Katanaí",
     "name": "Lúcia Ramos",
     "short": "Dr. Ramos",
     "role": "Doctor, Katanaí General Hospital",
@@ -911,6 +1021,8 @@
   },
   {
     "id": "durres",
+    "age": 32,
+    "hometown": "Alto do Sino",
     "name": "Elom Durres",
     "short": "Durres",
     "role": "Young preacher of the Tabernacle",
@@ -921,6 +1033,8 @@
   },
   {
     "id": "nominee_opp_port",
+    "age": 48,
+    "hometown": "Katanaí",
     "name": "Álvaro Neri",
     "short": "Neri",
     "role": "Harbour engineer and OPP nominee for Director of the Port Authority of Katanaí",
@@ -932,6 +1046,8 @@
   },
   {
     "id": "nominee_opp_works",
+    "age": 46,
+    "hometown": "Ponte de Cedro",
     "name": "Rui Saldan",
     "short": "Saldan",
     "role": "Governor Matel's works secretary and OPP nominee for regional works",
@@ -943,6 +1059,8 @@
   },
   {
     "id": "nominee_opp_health",
+    "age": 42,
+    "hometown": "Cais do Junco",
     "name": "Dr. Ivo Valim",
     "short": "Dr. Valim",
     "role": "Dockside clinic physician and OPP nominee for Health",
@@ -954,6 +1072,8 @@
   },
   {
     "id": "nominee_cv_justice",
+    "age": 51,
+    "hometown": "Katanaí",
     "name": "Eva Amaro",
     "short": "Amaro",
     "role": "Dockworkers’ lawyer and Vanguard nominee for Justice, Interior and Labour",
@@ -965,6 +1085,8 @@
   },
   {
     "id": "nominee_cv_defense",
+    "age": 64,
+    "hometown": "New Veldrania",
     "name": "Bruno Sera",
     "short": "Sera",
     "role": "Pension society chairman and Vanguard nominee for Defense",
@@ -976,6 +1098,8 @@
   },
   {
     "id": "nominee_cv_intelligence",
+    "age": 43,
+    "hometown": "New Veldrania",
     "name": "Ada Urbel",
     "short": "Urbel",
     "role": "Records advocate and Vanguard nominee for Intelligence",
@@ -987,6 +1111,8 @@
   },
   {
     "id": "nominee_cp_planning",
+    "age": 49,
+    "hometown": "St. Veldra",
     "name": "Lia Veras",
     "short": "Veras",
     "role": "Freight exchange director and Capital Party nominee for Planning",
@@ -998,6 +1124,8 @@
   },
   {
     "id": "nominee_ca_audit",
+    "age": 53,
+    "hometown": "New Veldrania",
     "name": "Leonor Paes",
     "short": "Paes",
     "role": "Justice registrar and Civic Alliance nominee for the audit office",
@@ -1009,6 +1137,8 @@
   },
   {
     "id": "nominee_nf_commission",
+    "age": 51,
+    "hometown": "Santa Bruma",
     "name": "Tomás Veiga",
     "short": "Veiga",
     "role": "School history author and National Front nominee for the syllabus commission",
@@ -1020,6 +1150,8 @@
   },
   {
     "id": "nominee_fff_centres",
+    "age": 39,
+    "hometown": "Vila Tamarin",
     "name": "Joana Reis",
     "short": "Reis",
     "role": "Meal register volunteer and Faith and Family nominee to coordinate the municipal centres",
@@ -1031,6 +1163,8 @@
   },
   {
     "id": "independent_intelligence",
+    "age": 47,
+    "hometown": "New Veldrania",
     "name": "Nuno Sá",
     "short": "Sá",
     "role": "Career service analyst",
@@ -1042,6 +1176,8 @@
   },
   {
     "id": "independent_health",
+    "age": 44,
+    "hometown": "Sugar Bay",
     "name": "Inês Vidal",
     "short": "Vidal",
     "role": "District health officer at Sugar Bay",
@@ -1053,6 +1189,8 @@
   },
   {
     "id": "celebrity_communications",
+    "age": 34,
+    "hometown": "Serra do Linho",
     "name": "Nara Luzia",
     "short": "Nara",
     "role": "Singer from the sertão of Mognagna",
@@ -1064,6 +1202,8 @@
   },
   {
     "id": "independent_defense",
+    "age": 56,
+    "hometown": "Alto do Sino",
     "name": "Davi Rios",
     "short": "Rios",
     "role": "Quartermaster in the Defense ministry",
@@ -1075,6 +1215,8 @@
   },
   {
     "id": "independent_education",
+    "age": 52,
+    "hometown": "Três Bicas",
     "name": "Marta Leal",
     "short": "Leal",
     "role": "District schools officer in the sertão of Mognagna",
@@ -1086,6 +1228,8 @@
   },
   {
     "id": "independent_planning",
+    "age": 43,
+    "hometown": "Pedra Clara",
     "name": "Iara Melo",
     "short": "Melo",
     "role": "Site engineer in the works office",
@@ -1097,6 +1241,8 @@
   },
   {
     "id": "independent_justice",
+    "age": 48,
+    "hometown": "Ponte de Cedro",
     "name": "Rosa Vilar",
     "short": "Vilar",
     "role": "Federal prosecutor",
@@ -1108,6 +1254,8 @@
   },
   {
     "id": "late_face_1",
+    "age": 64,
+    "hometown": "New Veldrania",
     "name": "Lídia Foz",
     "short": "Foz",
     "role": "Constitutional jurist at a municipal library",
@@ -1119,6 +1267,8 @@
   },
   {
     "id": "late_face_2",
+    "age": 68,
+    "hometown": "Passo do Cobre",
     "name": "Teresa Aral",
     "short": "Aral",
     "role": "Retired officer and public accounts lecturer",
@@ -1130,6 +1280,8 @@
   },
   {
     "id": "nominee_opp_justice",
+    "age": 47,
+    "hometown": "St. Veldra",
     "name": "Cecília Moura",
     "short": "Moura",
     "role": "Defence lawyer and OPP nominee for Justice",
@@ -1140,6 +1292,8 @@
   },
   {
     "id": "nominee_opp_intelligence",
+    "age": 58,
+    "hometown": "New Veldrania",
     "name": "Gil Arantes",
     "short": "Arantes",
     "role": "Former service archivist and OPP nominee for Intelligence",
@@ -1150,6 +1304,8 @@
   },
   {
     "id": "nominee_nf_education",
+    "age": 54,
+    "hometown": "Atiaiaba",
     "name": "Ana Vilas",
     "short": "Vilas",
     "role": "Teachers’ college director and National Front nominee for Education",
@@ -1160,6 +1316,8 @@
   },
   {
     "id": "nominee_nf_defense",
+    "age": 62,
+    "hometown": "Santa Bruma",
     "name": "Bento Prado",
     "short": "Prado",
     "role": "Retired captain and National Front nominee for Defense",
@@ -1170,6 +1328,8 @@
   },
   {
     "id": "nominee_fff_education",
+    "age": 45,
+    "hometown": "Serra do Linho",
     "name": "Dina Salém",
     "short": "Salém",
     "role": "Night-school teacher and Faith and Family nominee for Education",
@@ -1180,6 +1340,8 @@
   },
   {
     "id": "nominee_fff_justice",
+    "age": 50,
+    "hometown": "Sugar Bay",
     "name": "Samuel Orta",
     "short": "Orta",
     "role": "Municipal service solicitor and Faith and Family nominee for Justice",
@@ -1190,6 +1352,8 @@
   },
   {
     "id": "nominee_ca_education",
+    "age": 54,
+    "hometown": "Atiaiaba",
     "name": "Maria Curite",
     "short": "Curite",
     "role": "Civic Alliance nominee for Education",
@@ -1200,6 +1364,8 @@
   },
   {
     "id": "nominee_ca_justice",
+    "age": 46,
+    "hometown": "Santa Bruma",
     "name": "Vera Domar",
     "short": "Domar",
     "role": "Legal clinic director and Civic Alliance nominee for Justice",
@@ -1210,6 +1376,8 @@
   },
   {
     "id": "nominee_cp_justice",
+    "age": 49,
+    "hometown": "St. Veldra",
     "name": "João Faria",
     "short": "Faria",
     "role": "Transport lawyer and Capital Party nominee for Justice, Interior and Labour",
@@ -1221,6 +1389,8 @@
   },
   {
     "id": "nominee_pm_health",
+    "age": 47,
+    "hometown": "Sugar Bay",
     "name": "Julio Porper",
     "short": "Porper",
     "role": "Popular Movement nominee for Health",
@@ -1231,6 +1401,8 @@
   },
   {
     "id": "nominee_pm_planning",
+    "age": 44,
+    "hometown": "Três Bicas",
     "name": "Elisa Monte",
     "short": "Monte",
     "role": "Road engineer and Popular Movement nominee for Planning",
@@ -1241,6 +1413,8 @@
   },
   {
     "id": "household_1",
+    "age": 57,
+    "hometown": "Cais do Junco",
     "name": "Irene Mourão",
     "short": "Irene",
     "role": "Housekeeper at the presidential residence",

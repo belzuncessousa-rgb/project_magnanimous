@@ -606,6 +606,10 @@ body.vn-active .desk-project, .map.dim .desk-project { display: none; }
   font: 550 clamp(8px, calc(12px * var(--map-unit)), 18px) 'Source Serif 4', serif;
   fill: #f5fffe; stroke: #0b2029; stroke-width: 2.6px; letter-spacing: .015em;
 }
+.map.local-atlas .map-svg :is(.label-local-town, .label-point, .label-water, .label-region) {
+  font-size: calc(13px * var(--map-unit)); stroke-width: calc(2.5px * var(--map-unit));
+}
+.map .label-local-town { text-anchor: middle; fill: #fff5d7; stroke: #25372f; paint-order: stroke; }
 .map .map-svg .label-canal { fill: #c6e2ea; stroke: #042138; font-size: 15px; }
 .map .glass-hud {
   box-shadow: inset 0 0 0 1px #86dfef66, inset 0 0 22px #46c4ed36, inset 0 0 52px #00182899;

@@ -58,6 +58,13 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await button('Increase map zoom').click();
   await expect(page.locator('.map')).toHaveClass(/deep-atlas/);
   await expect(page.locator('.settlement-detail').first()).toBeVisible();
+  const towns = page.locator('.local-town:visible');
+  await expect(towns).toHaveCount(0);
+  while (await towns.count() === 0) await button('Increase map zoom').click();
+  await expect(towns).toHaveCount(5);
+  while (await button('Increase map zoom').isEnabled()) await button('Increase map zoom').click();
+  await expect(towns).toHaveCount(10);
+  expect(await page.locator('.map').evaluate(el => Number((el as HTMLElement).style.getPropertyValue('--zoom')))).toBeCloseTo(12);
   while (await button('Decrease map zoom').isEnabled()) await button('Decrease map zoom').click();
   await expect(page.locator('.map')).toHaveClass(/view-political/);
   await piece.click();
@@ -67,6 +74,13 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await tablet.click();
   const dialog = page.getByRole('dialog', { name: 'Kunasai tablet' });
   await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Codex' }).click();
+  const facts = dialog.locator('.np-codex-facts');
+  await expect(facts).toContainText('44');
+  await expect(facts).toContainText('Vila Tamarin');
+  await expect(facts).toContainText('Popular Movement');
+  expect(await dialog.locator('.np-screen').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await dialog.getByRole('button', { name: 'Back to home screen' }).click();
   await dialog.getByRole('button', { name: 'News' }).click();
   await expect(dialog.locator('.np-app-news')).toBeInViewport();
   await dialog.getByRole('button', { name: 'Back to home screen' }).click();

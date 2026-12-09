@@ -394,7 +394,11 @@ export class App {
     return {
       edition,
       social: g.fullTerm ? socialIssues(g.state) : undefined,
-      people,
+      people: people.map(person => {
+        const profile = this.content.world.actors.find(actor => actor.id === person.id);
+        const party = person.party && g.state.actors[person.party];
+        return { ...person, age: profile?.age, hometown: profile?.hometown, partyName: party ? party.name : undefined };
+      }),
       readItems: g.state.readTabletItems,
       onReadItems: ids => {
         g.state.readTabletItems = [...new Set([...(g.state.readTabletItems ?? []), ...ids])];

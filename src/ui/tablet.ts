@@ -24,12 +24,14 @@ export interface TabletReport {
   read: boolean;
 }
 
+type CodexPerson = Actor & { age?: number; hometown?: string; partyName?: string };
+
 export interface TabletOptions {
   edition: Edition;
   social?: { slot: string; dateLabel: string; posts: Post[] }[];
   readItems?: string[];
   onReadItems?(ids: string[]): void;
-  people: Actor[];
+  people: CodexPerson[];
   reports: TabletReport[];
   onOpenReport(id: string): Popup | undefined;
   initialApp?: TabletApp;
@@ -310,7 +312,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
       }
       const people = [...options.people].sort((a, b) => a.name.localeCompare(b.name));
       const detail = h('article', { class: 'np-codex-detail', 'aria-live': 'polite' });
-      const showPerson = (person: Actor) => {
+      const showPerson = (person: CodexPerson) => {
         where.personId = person.id;
         for (const b of list.querySelectorAll<HTMLElement>('.np-person-entry')) b.setAttribute('aria-current', String(b.dataset.id === person.id));
         clear(detail);
@@ -320,6 +322,9 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
             h('div', { class: 'np-page-kicker' }, 'Codex'),
             h('h1', {}, person.name),
             person.role ? h('p', { class: 'np-codex-role' }, person.role) : '',
+            h('dl', { class: 'np-codex-facts' },
+              ...[['Age at inauguration', person.age], ['Hometown', person.hometown], ['Party', person.partyName]]
+                .flatMap(([label, value]) => value ? [h('dt', {}, String(label)), h('dd', {}, String(value))] : [])),
           ));
       };
       const search = h('input', { class: 'np-search', type: 'search', placeholder: 'Search people', 'aria-label': 'Search people' });

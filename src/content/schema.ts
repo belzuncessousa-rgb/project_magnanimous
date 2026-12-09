@@ -281,6 +281,8 @@ function normalizeActor(a: Obj, kind: ActorKind): ActorInput {
     kind: (s(a, 'kind', 'type') as ActorKind | undefined) && ['character', 'party', 'faction'].includes(s(a, 'kind', 'type')!) ? (s(a, 'kind', 'type') as ActorKind) : kind,
     role: s(a, 'role', 'title'),
     party: s(a, 'party'),
+    age: typeof a.age === 'number' ? a.age : undefined,
+    hometown: s(a, 'hometown'),
     portrait: s(a, 'portrait'),
     loyalty: n(a, 0, 'loyalty', 'opinion', 'personalLoyalty'),
     suspicion: n(a, 0, 'suspicion'),

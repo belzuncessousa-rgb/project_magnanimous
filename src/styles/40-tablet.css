@@ -298,6 +298,10 @@
 .np-codex-card h1 { margin: .2em 0 .25em; color: #173f35; font: 600 clamp(1.8rem, 3.4vw, 2.6rem)/1.1 'Source Serif 4', Georgia, serif; }
 .np-codex-role { margin: 0; padding-top: .6em; border-top: 1px solid #b99a6066; color: #5d5745; font: 15px/1.5 var(--ui-sans); }
 
+.np-codex-facts { display: grid; grid-template-columns: auto 1fr; gap: .4em 1em; font: 14px/1.45 var(--ui-sans); }
+.np-codex-facts dt { color: #655d49; }
+.np-codex-facts dd { margin: 0; color: #173f35; }
+
 /* ---- Reports: inbox + formal paper documents */
 .np-screen:has(.np-reports) { background: #d8d3c6; }
 .np-reports .np-appbar { background: #ece8dde6; }
@@ -333,11 +337,15 @@
 .np-report-placeholder { display: grid; justify-items: center; gap: .6rem; margin-top: 18vh; color: #7a7666; font: 13px var(--ui-sans); }
 .np-report-placeholder img { width: 72px; opacity: .35; filter: grayscale(.4); }
 
+.np-codex-detail { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: start; }
+
 /* ---- Compact widths: stack the two panes */
 @media (max-width: 700px) {
   .np-codex-body, .np-reports-body { grid-template-columns: minmax(0, 1fr); }
   .np-codex-index, .np-reports .np-report-list { border-right: 0; border-bottom: 1px solid #b9b19b80; }
-  .np-codex-detail { grid-template-columns: 120px minmax(0, 1fr); }
+  .np-codex-detail { grid-template-columns: minmax(72px, 30%) minmax(0, 1fr); }
+  .np-codex-facts { grid-template-columns: minmax(0, 1fr); gap: .15em; }
+  .np-codex-facts dd { margin-bottom: .45em; }
 }
 
 /* fixes after first capture */
@@ -345,7 +353,6 @@
 .np-app-news .np-lead .np-body { font-size: 16px; line-height: 1.6; max-width: 68ch; }
 .np-app-news .np-item .np-body { font-size: 14px; line-height: 1.6; }
 .np-codex .np-person-entry strong { color: inherit; }
-.np-codex-detail { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: start; }
 .np-codex-portrait { max-height: calc(100vh - 260px); }
 .np-codex-card { padding-top: 1.2rem; }
 .np-screen .np-reports .np-report-letterhead { justify-content: center; text-align: center; }
