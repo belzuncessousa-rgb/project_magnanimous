@@ -9,6 +9,7 @@ scheduled: true
 when: "flag.files_petition || flag.files_outcome || done.term-files-reckoning || done.p2-files"
 background: president-office
 portraits: [delmar, amanda, salgado, solano]
+openingCast: []
 chapter: 7
 turn: 2
 ---
@@ -21,7 +22,7 @@ turn: 2
 
 The envelope in the morning post has your name on it in Rosa Delmar's handwriting. Inside, a single sheet begins, "Madam President, could you meet me on Thursday?"
 
-> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "Rosa's put a time here. Listen to this bit. 'I'd like you to come yourself. If you send someone in your place, I'll understand.'"
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "Rosa's put a time here. Listen to this bit. 'I'd like you to come yourself. If you send someone in your place, I'll understand.'" `[room: amanda]`
 
 > `[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` **Secretariat clerk:** "It's from Rosa Delmar, with the Families. She's written the time just above the address."
 
@@ -77,15 +78,15 @@ The envelope in the morning post has your name on it in Rosa Delmar's handwritin
 
 ⚙️ She went. One place by `files_outcome`, one line from Rosa, one name read aloud. Salgado signs for the copy where the registers were opened or the compact made. Then Solano, on those two faces only.
 
-`[if: flag.files_outcome == 'opened']` In the archive reading room, Rosa Delmar has set a ruler under the line she is reading. A clerk brings a chair to the long table and waits for her to move the grey box aside.
+`[if: flag.files_outcome == 'opened']` In the archive reading room, Rosa Delmar has set a ruler under the line she is reading. A clerk brings a chair to the long table and waits for her to move the grey box aside. `[room: reset delmar]`
 
-`[if: flag.files_outcome == 'compact']` At the Sugar Bay cemetery, Rosa Delmar is standing at the end of the third row with a municipal map folded to one square. She gives you the plot number to read from the key.
+`[if: flag.files_outcome == 'compact']` At the Sugar Bay cemetery, Rosa Delmar is standing at the end of the third row with a municipal map folded to one square. She gives you the plot number to read from the key. `[room: reset delmar]`
 
-`[if: flag.files_outcome == 'curated']` At Rosa's kitchen table she clears a chair for you. She leaves the box of copied pages open where she can reach it.
+`[if: flag.files_outcome == 'curated']` At Rosa's kitchen table she clears a chair for you. She leaves the box of copied pages open where she can reach it. `[room: reset delmar]`
 
-`[if: flag.files_outcome == 'sealed' || ((!flag.files_outcome || flag.files_outcome == 'waiting') && !flag.archive_military_registers_open)]` Rosa Delmar is at the front of the line outside the palace gate, holding a photograph in a plastic sleeve. She stays where she is when you reach her.
+`[if: flag.files_outcome == 'sealed' || ((!flag.files_outcome || flag.files_outcome == 'waiting') && !flag.archive_military_registers_open)]` Rosa Delmar is at the front of the line outside the palace gate, holding a photograph in a plastic sleeve. She stays where she is when you reach her. `[room: reset delmar]`
 
-`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && flag.archive_military_registers_open]` At the archive counter, Rosa has laid her copy of a register page beside the receipt for her petition. She moves the receipt towards you.
+`[if: (!flag.files_outcome || flag.files_outcome == 'waiting') && flag.archive_military_registers_open]` At the archive counter, Rosa has laid her copy of a register page beside the receipt for her petition. She moves the receipt towards you. `[room: reset delmar]`
 
 > `[if: flag.files_outcome == 'opened']` **Rosa Delmar:** "Here, page two hundred and eleven. They've spelt his name wrong, but that's him. All this time it was in a box here in the city."
 
@@ -113,9 +114,9 @@ Rosa says her brother's name. She pronounces it slowly enough for you to hear ea
 
 ⚙️ See the note at the top. He is here as a private person. The exchange is one question and one answer; then he goes.
 
-`[if: flag.files_outcome == 'opened']` Edvar Solano is sitting alone at the far table with a grey box in front of him. When he sees you, he closes the register on his finger to keep his place.
+`[if: flag.files_outcome == 'opened']` Edvar Solano is sitting alone at the far table with a grey box in front of him. When he sees you, he closes the register on his finger to keep his place. `[room: solano]`
 
-`[if: flag.files_outcome == 'compact']` Two rows away, Edvar Solano is standing by himself with a folded copy of the burial list. When he sees you, he steps back onto the path.
+`[if: flag.files_outcome == 'compact']` Two rows away, Edvar Solano is standing by himself with a folded copy of the burial list. When he sees you, he steps back onto the path. `[room: solano]`
 
 > `[if: flag.files_outcome == 'opened']` **Edvar Solano:** "Madam President. My party said this week that these papers should have stayed where they were. You will have read it."
 

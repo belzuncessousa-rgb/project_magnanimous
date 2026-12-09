@@ -8,6 +8,7 @@ scheduled: true
 order: 90
 background: president-office
 portraits: [marne, fontes, kaval, brandt]
+openingCast: [marne, fontes]
 chapter: 5
 turn: 3
 ---
@@ -52,7 +53,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 > `[if: flag.project1_awarded != 1 && flag.project3_awarded != 1]` **Alexander Fontes:** "65.0 as a state company. It is the one model on this table that pays the Treasury back."
 
-> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Helena Kaval:** "A campus wing in Atiaiaba would give us room to teach materials science in the same labs where the university does its research. We can use the higher education programme to build up the intake. I want graduates to be able to do lab work and find an industry placement while they're still here. Too many of them leave to get that experience."
+> `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Helena Kaval:** "A campus wing in Atiaiaba would give us room to teach materials science in the same labs where the university does its research. We can use the higher education programme to build up the intake. I want graduates to be able to do lab work and find an industry placement while they're still here. Too many of them leave to get that experience." `[room: kaval]`
 
 > `[if: flag.project1_awarded != 2 && flag.project3_awarded != 2 && flag.initiative.higher_ed && (flag.strawberry_research || flag.tech_partner || flag.veldmoor_exchange == 'accepted')]` **Alexander Fontes:** "50.0 as a state company. The estimate gives us little direct revenue. Most of the return would come from the work those graduates go on to do."
 
@@ -94,7 +95,7 @@ Marne spreads the appraisals across the table. Fontes leaves the payment schedul
 
 ## hub-partner | Who Runs the Hub
 
-Kaval turns the campus appraisal to a plan of the proposed laboratories.
+Kaval turns the campus appraisal to a plan of the proposed laboratories. `[room: kaval]`
 
 > **Helena Kaval:** "The university can run them and arrange placements with firms. It would set the courses and recruit the laboratory staff. That will take time. You can choose a host now or ask us to show you the campus first."
 

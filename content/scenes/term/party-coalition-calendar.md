@@ -10,6 +10,7 @@ order: -1
 when: "flag.bench_debt.any || (!flag.voss_resigned && !flag.acting_chief_of_staff && !flag.salgado_resigned && !flag.kaval_resigned)"
 chief_of_staff: true
 portraits: [mertens, odel, livia, dara]
+openingCast: [mertens, odel, livia]
 background: vp-office
 chapter: 6
 turn: 2
@@ -145,7 +146,7 @@ Odel Harvan has a desk diary open on his knee. Caio Mertens has a single sheet. 
 
 ⚙️ The face when nothing is owed. Owin Dara, Minister of Health and Social Programs, asks to leave before the campaign. With Health cut, he says the department was starved; otherwise the transfers and the clinics have made him a name, and Mognagna's party has offered him a Senate seat: one of its nine under the schedule by output, one of its five new seats under population, its seat as before under equal seats (`constitution.seats_applied`; representation review, round 2). Mertens is there because a vacant ministry is a coalition matter. Tone: courteous and personal. The first option keeps him.
 
-Mertens has asked for ten minutes and brought Owin Dara with him. The Health minister has a letter in his jacket and has not taken it out.
+Mertens has asked for ten minutes and brought Owin Dara with him. The Health minister has a letter in his jacket and has not taken it out. `[room: reset mertens dara]`
 
 > `[if: flag.budget.health == 'cut']` **Owin Dara:** "Since the cut, the closure notices have gone out under my name. The campaign will ask me to defend them, and I would rather leave before then."
 

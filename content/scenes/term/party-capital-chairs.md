@@ -7,6 +7,7 @@ required: false
 when: "seats.cp >= 2"
 background: president-office
 portraits: [vando, belzens]
+openingCast: [vando]
 chapter: 5
 turn: 3
 ---
@@ -50,7 +51,7 @@ Trembolo gives you the two letters his group sent to the leadership. One asks to
 
 ⚙️ The leadership arrives after all: Lucas Belzens takes the fourth chair. He has heard the answer from the corridor. One line to Vando, then his own business with the President.
 
-The door opens again. Lucas Belzens comes in alone and sits in the fourth chair.
+The door opens again. Lucas Belzens comes in alone and sits in the fourth chair. `[room: belzens]`
 
 > **Lucas Belzens:** "I've told the executive we should hear it, Vando. I'll ask them to put it on the agenda. Madam President, while I'm here, there's something I'd like to ask for myself."
 
@@ -60,7 +61,7 @@ The door opens again. Lucas Belzens comes in alone and sits in the fourth chair.
 
 ⚙️ Face without the dispute: the two of them together, by appointment. Vando first, on what the farm states got this year. Then Lucas, on what the party will say about the economy, by the record. Information only until the ask.
 
-Trembolo tells the aide the other two senators will wait outside. When Lucas Belzens arrives, he takes the chair beside Trembolo and waits while he finishes with the farm figures.
+Trembolo tells the aide the other two senators will wait outside. When Lucas Belzens arrives, he takes the chair beside Trembolo and waits while he finishes with the farm figures. `[room: belzens]`
 
 > `[if: flag.tapira_bailout == 'plain']` **Vando Trembolo:** "Treasury got our growers through the season. I thanked you on the floor of the Senate. I wanted to thank you in person, too."
 

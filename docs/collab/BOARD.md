@@ -10,6 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
+| SCENE-PEOPLE | chatgpt | review | ui, design | Character cards, fixed room portraits and entrances | See e2e/scene-people.spec.ts and docs/SCENE-FORMAT.md |
 | STORY-PLAY | chatgpt | review | story, ui | Author-requested dialogue pass across 238 scene files and portrait selection on New game | See the 8 December log and e2e/lara-appearance.spec.ts |
 | SOCIAL | chatgpt | done | ui, design | Personal timelines and reactions for the first term | Tablet Social · 9f6c8ae and 09b68ca |
 | C-38 | claude | review | ui, art | **Use publication avatars in the Social timeline.** Replace two-letter circles with the provided outlet marks; keep current-edition content, the unboxed timeline and accessible names. | `docs/design/C-38-social-publication-avatars.md`; assets at `public/tablet/press-avatars/{ledger,clarion,voice,dispatch,canopy}.svg`. Review PC and compact sizes. |

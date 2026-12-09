@@ -5,6 +5,7 @@ kind: briefing
 location: sugar-bay
 token: health
 portraits: [dara]
+openingCast: []
 background: hospital-corridor
 chapter: 1
 turn: 2
@@ -17,7 +18,7 @@ scheduled: true
 
 Sugar Bay is the capital of Mognagna, on the coast. Sugar Bay General is its largest public hospital, built about fifty years ago. The corridors are wide and crowded. Patients wait on plastic chairs and on stretchers along the walls.
 
-Owin Dara meets you at the entrance. He worked here as a doctor for twenty years before he went into politics, and many of the staff greet him by name as you walk through.
+Owin Dara meets you at the entrance. He worked here as a doctor for twenty years before he went into politics, and many of the staff greet him by name as you walk through. `[room: dara]`
 
 > **Owin Dara:** "Thank you for coming, Madam President. This is one of the better hospitals in the region. I thought you should see it before we talk about the others."
 

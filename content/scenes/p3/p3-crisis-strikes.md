@@ -5,7 +5,8 @@ title: The Port Stops
 kind: crisis
 location: katanai
 token: strike
-portraits: [sena, marco, salgado, mertens, voss]
+portraits: [sena, marco, salgado, mertens, voss, livia]
+openingCast: []
 background: port-gates
 ---
 
@@ -18,7 +19,7 @@ The first report from Katanaí arrives shortly after five. The dock crews have s
 
 The National Workers' Confederation did not call the strike. It broadcasts an appeal to go back to work. When the television station returns to the main gate, Marco is still sitting on a crate while people around him read a list of demands.
 
-The chief of staff has gathered the vice president, the Justice and Defense ministers and Dorival Sena in the Blue Room. She lowers the television volume when Sena begins.
+The chief of staff has gathered the vice president, the Justice and Defense ministers and Dorival Sena in the Blue Room. She lowers the television volume when Sena begins. `[room: sena salgado mertens voss livia]`
 
 > **Dorival Sena:** "The list is housing and a sewer on the slopes, night buses, and higher pay at the port. The shift delegates want to hear the government's offer themselves. They turned down my request to speak for them."
 
@@ -64,7 +65,7 @@ The chief of staff has gathered the vice president, the Justice and Defense mini
 
 ## gates | At the Gates
 
-You go to the port gates with your security detail. A crew delegate makes room by the gate. Marco looks up from the crate when he hears your name.
+You go to the port gates with your security detail. A crew delegate makes room by the gate. Marco looks up from the crate when he hears your name. `[room: reset marco]`
 
 `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda waits beside you with her notebook open.
 
@@ -118,7 +119,7 @@ A man beside the gate repeats the answer for the people at the back.
 
 ## marco
 
-That evening Marco calls you on the private line, from a public phone near the port.
+That evening Marco calls you on the private line, from a public phone near the port. `[room: reset]`
 
 > `[if: flag.strike_outcome == 2]` **Marco Prestes:** "I read them the ninety days. One of the cleaners wrote the last day on the notice in red. They're going back on Monday."
 
@@ -133,7 +134,7 @@ That evening Marco calls you on the private line, from a public phone near the p
 
 ## force | The Port Reopens
 
-The port sends word in the morning that traffic is moving through the gates again. Federal police report scuffles and forty-one arrests.
+The port sends word in the morning that traffic is moving through the gates again. Federal police report scuffles and forty-one arrests. `[room: reset]`
 
 Marco Prestes is on the arrest list. Beside his name the officer has written “obstruction of a public road”. The television still shows the empty crate by the gate.
 

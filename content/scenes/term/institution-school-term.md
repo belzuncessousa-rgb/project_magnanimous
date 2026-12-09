@@ -5,7 +5,8 @@ kind: briefing
 location: mognagna-sertao
 required: true
 background: sertao-town
-portraits: [kaval]
+portraits: [kaval, independent_education]
+openingCast: [kaval]
 chapter: 5
 turn: 2
 ---
@@ -57,7 +58,7 @@ Kaval takes the district return to an empty desk at the back. Beside it is the o
 
 > **Helena Kaval:** "That's what I asked the district."
 
-`[flag: met.independent_education = true]` The district schools officer, Marta Leal, pulls up a pupil's chair. She holds the register open with the flat of her hand.
+`[flag: met.independent_education = true]` The district schools officer, Marta Leal, pulls up a pupil's chair. She holds the register open with the flat of her hand. `[room: independent_education]`
 
 > **Marta Leal:** "On the last Friday of term the teacher was away. The head sent the class home. When the teacher came in to hand over the register, he found the whole class marked present."
 

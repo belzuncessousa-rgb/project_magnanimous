@@ -8,6 +8,7 @@ location: capital
 token: congress
 when: "flag.seen_reform_push"
 portraits: [mertens, livia, lessa, amanda]
+openingCast: [mertens, livia, lessa]
 background: congress-gallery
 scheduled: true
 ---
@@ -47,7 +48,7 @@ The President of Congress reads the result. Someone calls out from the Tekoku be
 
 ## after
 
-That night you have dinner at the Residence with Amanda. It is the first evening in weeks with no meetings after eight.
+That night you have dinner at the Residence with Amanda. It is the first evening in weeks with no meetings after eight. `[room: reset amanda]`
 
 She has a new notebook. The first one is full.
 

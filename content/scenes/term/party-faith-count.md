@@ -8,6 +8,7 @@ required: false
 when: "turn == 2 && flag.first_budget_signed"
 background: community-kitchen
 portraits: [therecio, baal, muul, dara]
+openingCast: [dara]
 chapter: 7
 turn: 2
 ---
@@ -47,13 +48,13 @@ The long tables have been pushed against the walls. One table stands in the midd
 
 ⚙️ Room (b). Baal hosts; the Archbishop is at the far end. Callbacks, one line each: the tour, the day of prayer, the family hour, the Holy Father received as well, the clause withdrawn.
 
-Two cameras face the table. Pastor Suren Baal stands by the lamp, testing where the light falls. He comes across the hall with both hands out when he sees you.
+Two cameras face the table. Pastor Suren Baal stands by the lamp, testing where the light falls. He comes across the hall with both hands out when he sees you. `[room: baal muul]`
 
 > **Suren Baal:** "Madam President. I told them you would come. Elom, the President's chair."
 
 Elom Durres carries a chair to the middle of the table and turns it toward the cameras. He has a pen ready.
 
-At the far end Archbishop Therecio has laid his book open. His vicar takes an empty cup from the place beside him and goes to look for the pot.
+At the far end Archbishop Therecio has laid his book open. His vicar takes an empty cup from the place beside him and goes to look for the pot. `[room: therecio]`
 
 > `[if: flag.pulpit_tour]` **Elom Durres:** "The congregations you visited sent their books with me, Madam President. All eleven. They asked me to tell you so."
 
@@ -95,7 +96,7 @@ At the far end Archbishop Therecio has laid his book open. His vicar takes an em
 
 ⚙️ Room (c). The Archbishop hosts. Baal stayed away; Muul came alone. Callbacks: the Holy Father's visit, the municipal stamp on the parish kitchens, the register law (the halls' books are open and Muul asks the same of the parishes), a cleared Esplanade.
 
-Archbishop Therecio pours the coffee himself. The parish books lie within reach of the secretary. At the last place Kerner Muul is taking the halls' ledgers out of a cardboard box. The cup set out for Baal is still upside down.
+Archbishop Therecio pours the coffee himself. The parish books lie within reach of the secretary. At the last place Kerner Muul is taking the halls' ledgers out of a cardboard box. The cup set out for Baal is still upside down. `[room: therecio muul]`
 
 > **Archbishop Therecio:** "Madam President. Sit by me. You know how I keep a table."
 
@@ -133,7 +134,7 @@ Archbishop Therecio pours the coffee himself. The parish books lie within reach 
 
 ⚙️ Room (a). The Archbishop and Baal sit side by side for the first time. One paper, two signatures. With the register law in force they ask that food and fuel stay out of it; without it they ask that any kitchen in the book be paid for each meal. Callbacks: the clause backed and lost, "feeding people is the state's work", the visit declined, a break with Baal, a cleared Esplanade.
 
-Archbishop Therecio and Pastor Suren Baal sit side by side. Therecio steadies Baal's book so it stays open on the right page. Kerner Muul waits until the secretary has both totals before laying a single sheet across the two ledgers.
+Archbishop Therecio and Pastor Suren Baal sit side by side. Therecio steadies Baal's book so it stays open on the right page. Kerner Muul waits until the secretary has both totals before laying a single sheet across the two ledgers. `[room: therecio baal muul]`
 
 > **Archbishop Therecio:** "Pastor Baal had the secretary fetch a longer bench. We've been going through the same figures for an hour."
 
@@ -180,7 +181,7 @@ Archbishop Therecio and Pastor Suren Baal sit side by side. Therecio steadies Ba
 
 ⚙️ Room (d). They began without her and ask for nothing. Two openings: the president who answered no letter and took no visit, and the one who was correct with both. The vigil, if it was left to run or cleared, is in Muul's columns; if it is about to happen, the buses are outside and Muul says so (see the note at the top). Baal's telephone is the other campaign; no name is put to what it wants.
 
-At the middle table the Archbishop reads the parish totals while Muul checks them against the municipal book. Baal is by the window with a telephone. He puts up a finger when they stop to greet you and goes on listening.
+At the middle table the Archbishop reads the parish totals while Muul checks them against the municipal book. Baal is by the window with a telephone. He puts up a finger when they stop to greet you and goes on listening. `[room: therecio baal muul]`
 
 > `[if: !flag.holy_visit && !flag.communion_kitchens && !flag.fff_negotiating_relationship && flag.tabernacle_visit_status != 2]` **Archbishop Therecio:** "Madam President, forgive us for starting without you. It's been four years since the government sent anyone. Let me find you a chair."
 

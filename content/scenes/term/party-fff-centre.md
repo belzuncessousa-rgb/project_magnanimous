@@ -6,7 +6,8 @@ location: vila-tamarin
 required: false
 when: "flag.first_budget_signed && (flag.budget.health != 'cut' || flag.centre_audit_substantiated || flag.promised_tabernacle_visit || opinion.fff >= 0)"
 background: community-kitchen
-portraits: [muul, salgado, livia]
+portraits: [muul, salgado, livia, nominee_fff_centres]
+openingCast: []
 chapter: 4
 turn: 2
 ---
@@ -19,7 +20,7 @@ turn: 2
 
 The community centre lends its front room to the Tabernacle three afternoons a week. When you arrive, two volunteers are clearing the tables after lunch. One keeps a plate covered for a man who has gone to collect his daughter.
 
-Pastor Kerner Muul is waiting near the office door. He asks a volunteer whether they can use the room for another twenty minutes. She introduces herself as Joana Reis and checks a calendar pinned beside the door.
+Pastor Kerner Muul is waiting near the office door. He asks a volunteer whether they can use the room for another twenty minutes. She introduces herself as Joana Reis and checks a calendar pinned beside the door. `[room: muul nominee_fff_centres]`
 
 > **Joana Reis:** "Until three. After that the children have it."
 
@@ -66,7 +67,7 @@ The clerk opens the centre's application. She has put a note beside the meal fig
 
 ## records
 
-The Justice minister joins the table with the documents the audit office can release. The same kitchen-supply invoice appears on two paid municipal vouchers. The bank confirms both transfers. The auditor still needs the signed dispatch sheet to establish who released the second payment.
+The Justice minister joins the table with the documents the audit office can release. The same kitchen-supply invoice appears on two paid municipal vouchers. The bank confirms both transfers. The auditor still needs the signed dispatch sheet to establish who released the second payment. `[room: salgado]`
 
 > **Renata Salgado:** "The council can review the duplicate payment. The grants office still has to decide the new application under its rules. I'll leave that file with the clerk."
 

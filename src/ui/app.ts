@@ -74,6 +74,7 @@ export class App {
     this.vn = new VNView(() => this.game!.state, { transitions: this.settings.transitions, playerId: player?.id ?? 'lara' }, {
       onUi: (action, arg) => this.openScreen(action, arg),
       onHighlight: (ids) => this.setHighlight(ids),
+      portraitStems: id => id === 'lara' ? laraPortraitStems(this.settings.laraLook) : undefined,
       onSpeaker: (id) => {
         const state = this.game!.state;
         if (state.actors[id]?.kind !== 'character') return;

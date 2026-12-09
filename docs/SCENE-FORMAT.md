@@ -4,6 +4,10 @@ Scenes live in `content/scenes/**/*.md`. The format mirrors the author's Notion 
 (docs/gdd/06-scenes/index.md) so scenes can be copied between Notion and the repo with minimal edits.
 All player-facing text is **English**, second person, present tense.
 
+## Characters in the room
+
+List the scene participants in `portraits`, with the principal characters first. Use `supportingPortraits` for people shown only in the margin. For a scene with arrivals, set `openingCast` to the IDs present when it opens. An empty list opens on an empty room. Put the stage direction on the paragraph where the person enters or leaves, for example `[room: delmar]` or `[room: -delmar]`, enclosed in backticks like other scene tokens. A location change can replace the whole group with `[room: reset amanda]`. Conditional prose applies its direction only on the path where the paragraph appears. For a menu that resumes without repeating its introduction, `resetCastAt: [corridor]` restores the opening group on return.
+
 ## File layout
 
 ```markdown

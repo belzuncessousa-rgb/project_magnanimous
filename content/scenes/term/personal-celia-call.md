@@ -8,6 +8,7 @@ scheduled: false
 when: "flag.celia_call_status == 1 && turn == 1"
 background: residence-night
 portraits: [celia, amanda]
+openingCast: []
 chapter: 5
 turn: 1
 ---

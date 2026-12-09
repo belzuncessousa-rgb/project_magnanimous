@@ -10,6 +10,8 @@ background: residence-night
 chapter: 8
 turn: 2
 follows: [term-last-interview, term-final-address]   # the household voice: home from the hall the same night
+supportingPortraits: [household_1]
+openingCast: []
 ---
 
 ⚙️ The household voice, fifth moment (`household_1`, a placeholder; see `household-first-morning`). The night of the final address. She has listened to it on the kitchen radio with the staff. One face out of six, chosen by the real state of the country, in this order: fear (an attempt at the palace, the war on the river, the cartels' order, or low order in Mognagna), cuts (Health or Education on a cut total), a state that delivered (`state_provision` 3.5 and above with Health and Education both funded and free at the door), a market boom (`output@ibicui` 1100 and above at this date), a middle road (`state_provision` from 1.5), and a quiet term. The gates are complementary: exactly one face speaks. Free to watch: no cost, no effect, no flag.
@@ -19,7 +21,7 @@ follows: [term-last-interview, term-final-address]   # the household voice: home
 
 ## opening
 
-The staff have pulled their chairs close to the kitchen radio. When you come in they say good evening and go, leaving their cups in a row by the sink. Irene stays to put the chairs back.
+The staff have pulled their chairs close to the kitchen radio. When you come in they say good evening and go, leaving their cups in a row by the sink. Irene stays to put the chairs back. `[room: household_1]`
 
 > **Irene Mourão:** "We heard all of it, Madam President. The cook cried at the end. He'll deny it tomorrow."
 

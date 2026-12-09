@@ -5,6 +5,7 @@ kind: fixed
 location: capital
 token: congress
 portraits: [mertens, lessa, livia, belzens, vando]
+openingCast: [mertens, lessa, livia]
 background: vp-office
 chapter: 4
 turn: 1
@@ -94,7 +95,7 @@ Lessa picks up her pen.
 
 ⚙️ The Capital Party in person: Lucas Belzens (party leader, Ibicuí) and Vando Trembolo (bench leader, Tapira). Their split is the party's stance on each text. GDP suits both. Population divides them: Lucas for, Vando against. One vote per state reverses them: Vando for, Lucas will not sign. Retention is what Vando asks for in exchange. Lucas is courteous and exact; Vando is blunt. Politics only: their private lives are not written here (personal detail: author and ChatGPT). Vando answers for the budget vote when his bench was bought (`bench_debt.cp`); Lucas recalls the dinner at 3.2 when they spoke there (`bond.lucas`).
 
-Livia brings in Lucas Belzens and Vando Trembolo. Belzens leads the Capital Party and sits for Ibicuí. Trembolo leads its Senate bench and sits for Tapira. He unfolds a copy of the table and puts a finger on his state's row.
+Livia brings in Lucas Belzens and Vando Trembolo. Belzens leads the Capital Party and sits for Ibicuí. Trembolo leads its Senate bench and sits for Tapira. He unfolds a copy of the table and puts a finger on his state's row. `[room: belzens vando]`
 
 > `[if: flag.lucas_dinner == 'sharp']` **Lucas Belzens:** "After dinner I checked the minutes on the fish market. We let them cut the loading hall from the bill. You were right about my party."
 
@@ -124,7 +125,7 @@ Livia brings in Lucas Belzens and Vando Trembolo. Belzens leads the Capital Part
    ↳ > **Lucas Belzens:** "Well, you know where I stand. If it comes to that, I'll be campaigning against you."
    ↳ > **Vando Trembolo:** "Mine was different."
 
-Livia sees the two senators out. Trembolo takes his table with him.
+Livia sees the two senators out. Trembolo takes his table with him. `[room: -belzens -vando]`
 
 → round
 

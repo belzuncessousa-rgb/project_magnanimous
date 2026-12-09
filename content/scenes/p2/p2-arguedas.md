@@ -5,6 +5,7 @@ kind: conditional
 location: st-veldra
 token: foreign
 portraits: [arguedas, aroun, belzens]
+openingCast: [arguedas, belzens]
 background: residence-garden
 chapter: 3
 turn: 2
@@ -42,7 +43,7 @@ The protocol office has seated the leader of the largest opposition party to you
 
 ## opening
 
-Arguedas spends the next morning meeting business leaders in St. Veldra. At lunch he puts a page from their meeting beside his plate. Several entries list shipments that waited at customs while the two countries asked for different certificates.
+Arguedas spends the next morning meeting business leaders in St. Veldra. At lunch he puts a page from their meeting beside his plate. Several entries list shipments that waited at customs while the two countries asked for different certificates. `[room: reset arguedas aroun]`
 
 Arguedas is in his early sixties. He taught history before he ran for office and was elected president four years ago. Celeste Aroun, who served as your country's ambassador in Arenza, has brought her own copy of the list.
 

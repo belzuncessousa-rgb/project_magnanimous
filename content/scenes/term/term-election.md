@@ -8,7 +8,8 @@ required: true
 scheduled: true
 order: 1
 background: president-office
-portraits: []
+portraits: [belzens]
+openingCast: []
 chapter: 8
 turn: 3
 when: "flag.candidate && !flag.withdrawn"
@@ -26,7 +27,7 @@ when: "flag.candidate && !flag.withdrawn"
 
 ⚙️ On a Capital Party run Lucas Belzens, her running mate, waits for the return in her office (author's decision, 1 December 2026). One line, coloured by `bond.lucas`. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
-`[if: flag.candidate == 'cp']` Lucas Belzens has come to wait for the return with you. He has brought his own copy of the state lists.
+`[if: flag.candidate == 'cp']` Lucas Belzens has come to wait for the return with you. He has brought his own copy of the state lists. `[room: belzens]`
 
 > `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "My people keep asking how I feel about seeing my name under yours on the ballot. Well, Lara, I'd do it again. I thought I should tell you that before we hear the result."
 

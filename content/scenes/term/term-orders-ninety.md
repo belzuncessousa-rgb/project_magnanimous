@@ -9,6 +9,7 @@ chief_of_staff: true
 when: "flag.emergency_orders == 'signed' && !flag.orders_status"
 background: president-office
 portraits: [mertens, salgado, belzens, keln, livia]
+openingCast: [mertens, livia, salgado, belzens]
 chapter: 7
 turn: 3
 ---
@@ -36,7 +37,7 @@ Lucas Belzens has remained standing. He waits for the Justice minister to finish
 
 > `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "Lara, I’ve known you long enough to guess you’ve got another set of orders ready to sign. I wanted a chance to talk you out of it."
 
-The chief of staff opens the door to the next room. Ziara Keln comes in without sitting down.
+The chief of staff opens the door to the next room. Ziara Keln comes in without sitting down. `[room: keln]`
 
 > `[if: flag.orders.port]` **Ziara Keln:** "The ships are loading under a public rota. The dock delegates asked me whose rota they'll work on Saturday."
 

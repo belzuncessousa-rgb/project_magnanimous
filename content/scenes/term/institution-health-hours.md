@@ -6,7 +6,8 @@ location: sugar-bay
 required: false
 when: "flag.first_budget_signed && done.p1-health-briefing"
 background: hospital-corridor
-portraits: [dara]
+portraits: [dara, independent_health]
+openingCast: [dara]
 chapter: 3
 turn: 2
 ---
@@ -19,7 +20,7 @@ Dara waits at the reception desk while a clerk writes a clinic address on the ba
 
 > `[if: !flag.initiative.public_health]` **Owin Dara:** "This is the current rota. Some villages only have one bus that gets here in time for an appointment."
 
-`[flag: met.independent_health = true]` A woman at the second desk has a bus timetable tucked under the glass. Dara introduces her as Inês Vidal, the district health officer. She checks the timetable after the clerk tells her the patient's village.
+`[flag: met.independent_health = true]` A woman at the second desk has a bus timetable tucked under the glass. Dara introduces her as Inês Vidal, the district health officer. She checks the timetable after the clerk tells her the patient's village. `[room: independent_health]`
 
 > **Inês Vidal:** "You can have the one at eleven. The nine o'clock bus doesn't run on market days. I found that out the same way you did."
 

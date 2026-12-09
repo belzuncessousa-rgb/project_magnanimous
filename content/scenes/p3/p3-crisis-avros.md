@@ -6,12 +6,13 @@ kind: crisis
 location: capital
 token: crisis
 portraits: [salgado, avros, livia]
+openingCast: []
 background: president-office
 ---
 
 ## opening
 
-`[if: !flag.salgado_resigned]` Renata Salgado asks to see you alone before your first appointment. She brings a copy of the department's request to the Senate.
+`[if: !flag.salgado_resigned]` Renata Salgado asks to see you alone before your first appointment. She brings a copy of the department's request to the Senate. `[room: salgado]`
 
 `[if: flag.salgado_resigned]` The acting Justice minister asks to see you alone before your first appointment and brings a copy of the department's request to the Senate.
 
@@ -27,7 +28,7 @@ background: president-office
 
 > **Lara Vento:** "Let's ask the chief of staff to join us for the Senate count."
 
-The minister sets the file aside. When the chief of staff comes in, she takes the chair next to the door and opens her voting list.
+The minister sets the file aside. When the chief of staff comes in, she takes the chair next to the door and opens her voting list. `[room: livia]`
 
 → questions
 

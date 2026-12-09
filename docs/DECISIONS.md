@@ -277,3 +277,7 @@ Use the existing regional education percentage, with immediate gains where justi
 The author wants a primarily text-based social feed with occasional pictures, everyday accounts exclusive to Social, and two frequent creators. Political figures including Lucas, Solano and Avros should have distinct voices and react to Lara. Other leaders, including foreign heads of government, can appear more selectively. The recruitable creator should reflect her campaign role.
 
 Keep handles, captions and replies in English. Nara Luzia is the sole recruitable creator, through the existing festival and Communications choices. Other residents and creators have lives of their own. Show effects on their work, travel and households without turning them into campaign commentators.
+
+## 2026-12-09 — Character references and arrivals
+
+The author requested character lookup directly from scene text, including recognizable people the president has yet to meet. Show portrait, role and party when applicable. Fixed portraits represent people physically present on the selected path. Rosa Delmar enters The Envelope only if the president receives her.

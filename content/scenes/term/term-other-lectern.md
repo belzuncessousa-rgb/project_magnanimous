@@ -8,6 +8,7 @@ scheduled: true
 when: "done.term-final-address && flag.candidate && !flag.withdrawn && !flag.campaign_stopped && (flag.address.economy || flag.address.accountability || flag.address.abroad || flag.address.services || flag.address.safety)"
 background: president-office
 portraits: [belzens, solano, avros]
+openingCast: []
 chapter: 8
 turn: 2
 follows: term-final-address   # merged by meeting (revision, December 2026): the rival's reply is heard the same evening as the address

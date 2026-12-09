@@ -6,7 +6,8 @@ location: tapira
 token: congress
 required: false
 when: "(flag.fff_negotiating_relationship || flag.tabernacle_visit_status == 2 || compass.RELIG >= 2 || flag.holy_visit == 'state') && !flag.fff_baal_hostile"
-portraits: [baal, muul]
+portraits: [baal, muul, durres]
+openingCast: [baal, muul]
 background: president-office
 chapter: 6
 turn: 2
@@ -26,7 +27,7 @@ The studio is colder than the street. Three cameras stand under covers. Pastor S
 
 > `[if: flag.fff_negotiating_relationship]` **Suren Baal:** "Pastor Muul has done the talking between our centres and your ministries. I asked him to come today because this offer is mine."
 
-> **Suren Baal:** "This is Elom Durres. In ten years he will be standing where I stand. I would like him to have stood beside a president first."
+> **Suren Baal:** "This is Elom Durres. In ten years he will be standing where I stand. I would like him to have stood beside a president first." `[room: durres]`
 
 > **Elom Durres:** "It would be an honour, Madam President. I voted for you. I haven't told the Pastor."
 

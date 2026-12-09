@@ -6,6 +6,7 @@ location: capital
 token: palace
 order: 1
 portraits: [mertens]
+openingCast: []
 background: palace-doors
 chapter: 1
 turn: 1
@@ -32,7 +33,7 @@ Today, you assume the presidency of Kunasai.
 
 ## mertens
 
-Caio Mertens, your vice president, comes over with a glass of water. You have known him since your days in the Senate. He helped bring the Order and Progress Party into the coalition that won you this election.
+Caio Mertens, your vice president, comes over with a glass of water. You have known him since your days in the Senate. He helped bring the Order and Progress Party into the coalition that won you this election. `[room: mertens]`
 
 > **Caio Mertens:** "They're ready for us. Where would you like the party leaders to stand?"
 

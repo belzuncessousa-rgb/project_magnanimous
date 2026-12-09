@@ -104,6 +104,7 @@ class SceneBuilder {
         for (const [k, v] of Object.entries(t.amounts)) neg[k as keyof ResourceAmounts] = -(v ?? 0);
         prose.effects.push({ effect: { type: 'resource', amounts: neg }, ...(cond ? { cond } : {}) });
       } else if (t.kind === 'highlight') prose.highlights = [...(prose.highlights ?? []), ...t.ids];
+      else if (t.kind === 'room') prose.room = t.ids;
       else if (t.kind === 'unknown') this.warn(`unknown token [${t.raw}]`);
     }
   }

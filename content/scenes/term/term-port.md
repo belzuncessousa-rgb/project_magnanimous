@@ -6,7 +6,8 @@ location: capital
 required: false
 scheduled: true
 background: president-office
-portraits: []
+portraits: [livia, mertens]
+openingCast: [livia, mertens]
 chapter: 2
 turn: 1
 ---

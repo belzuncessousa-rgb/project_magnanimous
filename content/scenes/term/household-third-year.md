@@ -10,6 +10,8 @@ background: residence-night
 chapter: 6
 turn: 3
 follows: personal-amanda-crossroads   # an optional stop at the residence on the bereavement route
+supportingPortraits: [household_1]
+openingCast: []
 ---
 
 ⚙️ The household voice, third moment (`household_1`, a placeholder; see `household-first-morning`). The end of the third year, the night of Amanda's notebooks. This is the main place where the player SEES living conditions: every line reads the real state of the country and no flag of its own. Free to watch: no cost, no effect, no flag.
@@ -21,7 +23,7 @@ follows: personal-amanda-crossroads   # an optional stop at the residence on the
 
 ## opening
 
-The kitchen light is on when you come in. Irene is ironing a tablecloth, with the radio low.
+The kitchen light is on when you come in. Irene is ironing a tablecloth, with the radio low. `[room: household_1]`
 
 > `[if: flag.celia_died]` **Irene Mourão:** "I lit a candle for your mother, Madam President. Mine asked me to when I mentioned your father's house. I can put it by the window if you'd like to go straight up."
 

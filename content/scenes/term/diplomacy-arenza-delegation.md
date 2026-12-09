@@ -6,6 +6,7 @@ location: capital
 required: false
 background: president-office
 portraits: [aroun, arguedas]
+openingCast: [aroun]
 chapter: 7
 turn: 2
 when: "flag.arenza_government && (flag.arenza_terms == 'signed' || flag.arenza_terms == 'narrow' || (done.p2-arguedas && flag.np_seed >= 1))"

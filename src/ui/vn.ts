@@ -3,12 +3,13 @@ import { resolveActor } from '../core/ids';
 import type { GameState } from '../core/types';
 import type { ChoiceOption, SceneRunner } from '../scene/runner';
 import type { Prose } from '../scene/types';
-import { clear, h, initials, inlineMd, wait } from './dom';
+import { clear, h, inlineMd, wait } from './dom';
 import { costText } from './format';
 import { dialoguePortraitPose, resolveDialogueStage, stagePortraitSources, type DialoguePose } from './dialogue-stage';
 import { avatarPortraitStems, loadPortrait } from './portraits';
 import { attachScrollBall } from './scroll-ball';
 import { SEATED_SCALE } from './portrait-scale';
+import { ScenePeople } from './scene-people';
 import { sound } from './audio';
 
 export interface VNHooks {
@@ -16,6 +17,7 @@ export interface VNHooks {
   onUi?: (action: string, arg: string) => Promise<void>;
   /** tutorial highlights for the block on screen ([] clears) */
   onHighlight?: (ids: string[]) => void;
+  portraitStems?: (id: string) => string[] | undefined;
   onSpeaker?: (id: string) => void;
   /** costs are hidden until the tutorial is done, then shown as a tooltip */
   showCosts?: () => boolean;
@@ -45,7 +47,9 @@ export class VNView {
   private right: HTMLElement;
   private titleEl: HTMLElement;
   private advanceResolve: (() => void) | null = null;
-  private cast: Who[] = [];
+  private people: ScenePeople;
+  private roster = h('div', { class: 'vn-roster', 'aria-label': 'In the room' });
+  private present = new Set<string>();
   private background: HTMLElement;
   private roomLabel: HTMLElement;
   private latest: HTMLButtonElement;
@@ -58,6 +62,7 @@ export class VNView {
     private opts: VNOptions,
     private hooks: VNHooks = {},
   ) {
+    this.people = new ScenePeople(this.state, this.hooks.portraitStems);
     this.titleEl = h('div', { class: 'vn-title' });
     this.log = h('div', { class: 'vn-log', 'aria-live': 'polite' });
     this.choices = h('div', { class: 'vn-choices' });
@@ -69,10 +74,11 @@ export class VNView {
     this.topbar = h('div', { class: 'vn-topbar' }, h('span', { class: 'vn-wordmark' }, h('img', { src: 'identity/kunasai-mark.svg', alt: '' }), 'KUNASAI'), h('span', { class: 'vn-date' }));
     this.log.append(this.choices);
     this.log.tabIndex = 0;
-    const column = h('div', { class: 'vn-column paper' }, this.roomLabel, this.titleEl, this.latest, this.log);
-    this.el = h('div', { class: 'vn', hidden: true }, this.background, this.topbar, this.left, column, this.right);
+    const column = h('div', { class: 'vn-column paper' }, this.roomLabel, this.titleEl, this.latest, this.roster, this.log);
+    this.el = h('div', { class: 'vn', hidden: true }, this.background, this.topbar, this.left, column, this.right, this.people.card);
     attachScrollBall(this.log, column);
     this.log.addEventListener('scroll', () => {
+      this.people.close();
       this.followLog = this.log.scrollHeight - this.log.clientHeight - this.log.scrollTop < 48;
       this.latest.hidden = this.followLog;
     }, { passive: true });
@@ -83,6 +89,7 @@ export class VNView {
       this.advance();
     });
     window.addEventListener('keydown', (ev) => {
+      if (!this.el.hidden && ev.key === 'Escape') this.people.close();
       if (this.el.hidden || ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey) return;
       if (document.querySelector('.screen-overlay.open, .modal.open, .newspaper.open')) return;
       if ((ev.target as Element | null)?.closest('input, textarea, select, [contenteditable=true]')) return;
@@ -132,8 +139,8 @@ export class VNView {
     slot.dataset.pose = pose;
     clear(slot);
     if (!who) return;
-    const fig = h('figure', { class: 'portrait-frame' },
-      h('div', { class: 'silhouette' }, h('span', { class: 'initials' }, initials(who.name))),
+    const fig = h('figure', { class: 'portrait-frame', hidden: true },
+      h('div', { class: 'silhouette' }),
       h('figcaption', {}, who.name));
     if (who.portrait) {
       const img = h('img', { alt: '' });
@@ -143,6 +150,7 @@ export class VNView {
       loadPortrait(img, sources.map(source => source.stem), (i) => {
         const source = sources[i]!;
         if (fig.parentElement !== slot) return;
+        fig.hidden = false;
         slot.dataset.pose = source.pose ?? pose;
         img.classList.toggle('mirror-inward', right && !source.stem.endsWith('-right'));
         const scale = SEATED_SCALE[source.stem] ?? SEATED_SCALE[source.stem.replace(/-right$/, '')];
@@ -154,8 +162,32 @@ export class VNView {
   }
 
   private stage(runner: SceneRunner) {
-    const st = resolveDialogueStage(runner.scene.meta, this.opts.playerId, runner.currentBeat);
-    this.cast = st.cast.map(x => this.who(x));
+    const meta = runner.scene.meta;
+    const visible = (id: string) => this.present.has(id) && !!this.state().actors[id]?.portrait;
+    const st = resolveDialogueStage({ ...meta, portraits: meta.portraits.filter(visible) }, this.opts.playerId, runner.currentBeat);
+    const supporting = meta.extra.supportingPortraits;
+    if (Array.isArray(supporting)) st.supporting.push(...supporting.map(String).filter(visible));
+    const cast = st.cast.map(x => this.who(x));
+    const rosterKey = [...st.cast, '/', ...st.supporting].join(',');
+    if (this.roster.dataset.cast !== rosterKey) {
+      this.roster.dataset.cast = rosterKey;
+      this.roster.replaceChildren();
+      for (const id of [...st.cast, ...st.supporting]) {
+        const actor = this.state().actors[id];
+        if (!actor?.portrait) continue;
+        const main = st.cast.includes(id);
+        const chip = h('span', { class: 'vn-cast-chip' + (main ? ' compact-cast' : ''), 'aria-label': actor.name, hidden: true });
+        const img = h('img', { alt: '' });
+        chip.append(img);
+        this.people.bind(chip, actor);
+        this.roster.append(chip);
+        const index = st.supporting.indexOf(id);
+        chip.style.setProperty('--row', String(index));
+        chip.style.setProperty('--count', String(st.supporting.length));
+        chip.classList.toggle('left-edge', index % 2 === 1);
+        loadPortrait(img, avatarPortraitStems(actor.portrait), () => { chip.hidden = false; });
+      }
+    }
     this.el.dataset.room = st.background;
     this.el.dataset.pose = st.pose;
     this.roomLabel.textContent = st.label;
@@ -164,7 +196,7 @@ export class VNView {
     this.topbar.querySelector('.vn-date')!.textContent = this.state().dateLabel;
     const slots = [this.left, this.right];
     slots.forEach((slot, index) => {
-      const person = this.cast[index];
+      const person = cast[index];
       const pose = dialoguePortraitPose(runner.scene.id, runner.currentBeat, person?.id, st.pose);
       this.renderPortrait(slot, person ?? null, pose);
     });
@@ -184,26 +216,13 @@ export class VNView {
     }
   }
 
-  private speakerIcon(w: Who, fixed: boolean): HTMLElement {
-    const fallback = h('span', {}, initials(w.name));
-    const icon = h('span', { class: fixed ? 'vn-speaker-icon compact-only' : 'vn-speaker-icon', 'aria-hidden': 'true' }, fallback);
-    if (w.portrait) {
-      const img = h('img', { alt: '' });
-      img.loading = 'lazy';
-      icon.append(img);
-      loadPortrait(img, avatarPortraitStems(w.portrait), () => fallback.remove());
-    }
-    return icon;
-  }
-
   private block(p: Prose): HTMLElement {
     if (p.role === 'speech') {
       const w = this.who(p.speaker);
       if (w.id && w.id !== this.opts.playerId) this.hooks.onSpeaker?.(w.id);
-      const fixed = this.cast.some(c => (c.id ?? c.name) === (w.id ?? w.name));
       const key = w.id ?? w.name;
       return h('div', { class: `blk speech${w.id === this.opts.playerId ? ' speech-player' : ''}`, 'data-speaker': key, style: `--speaker-color: ${speakerColor(key)}` },
-        h('div', { class: 'speaker' }, w.id === this.opts.playerId ? null : this.speakerIcon(w, fixed), w.name),
+        h('div', { class: 'speaker' }, w.name),
         h('div', { class: 'text', html: inlineMd(p.text) }));
     }
     return h('div', { class: `blk ${p.role}`, html: inlineMd(p.text) });
@@ -221,6 +240,7 @@ export class VNView {
     const animate = this.opts.transitions && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.classList.add('current');
     if (animate) el.classList.add('enter');
+    this.people.annotate(el);
     this.log.insertBefore(el, this.choices);
     this.scrollToEnd();
     if (animate) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('enter')));
@@ -287,6 +307,7 @@ export class VNView {
           clear(this.choices);
           res(o);
         });
+        this.people.annotate(btn.querySelector<HTMLElement>('.label')!, true);
         this.choices.append(btn);
       });
       this.scrollToEnd();
@@ -305,6 +326,10 @@ export class VNView {
     this.right.dataset.who = '';
     clear(this.left);
     clear(this.right);
+    this.people.refresh();
+    const initial = runner.scene.meta.extra.openingCast;
+    const openingCast = Array.isArray(initial) ? initial.map(String) : runner.scene.meta.portraits;
+    this.present = new Set(openingCast);
     this.titleEl.textContent = title;
     let stagedBeat = runner.currentBeat;
     this.stage(runner);
@@ -317,6 +342,10 @@ export class VNView {
       const out = runner.next();
       if (out.type !== 'end' && runner.currentBeat !== stagedBeat) {
         stagedBeat = runner.currentBeat;
+        const resetAt = runner.scene.meta.extra.resetCastAt;
+        if (Array.isArray(resetAt) && resetAt.includes(stagedBeat)) {
+          this.present = new Set(openingCast);
+        }
         this.stage(runner);
       }
       if (out.type === 'ui') {
@@ -326,6 +355,14 @@ export class VNView {
       }
       if (out.type === 'prose') {
         this.hooks.onHighlight?.(out.prose.highlights ?? []);
+        if (out.prose.room) {
+          for (const change of out.prose.room) {
+            if (change === 'reset') this.present.clear();
+            else if (change.startsWith('-')) this.present.delete(change.slice(1));
+            else this.present.add(change);
+          }
+          this.stage(runner);
+        }
         const block = this.block(out.prose);
         await this.appendBlock(block);
         await this.reveal(block);
@@ -354,6 +391,7 @@ export class VNView {
   }
 
   async close() {
+    this.people.close();
     this.finishReveal?.();
     this.el.classList.remove('open');
     document.body.classList.remove('vn-active');

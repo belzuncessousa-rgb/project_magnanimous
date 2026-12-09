@@ -8,6 +8,7 @@ required: false
 when: "flag.project1_awarded != 1"
 background: president-office
 portraits: [tuyu, arruda, aroun]
+openingCast: []
 chapter: 5
 turn: 2
 ---
@@ -75,7 +76,7 @@ The health agent shows you the list she checks when the boat comes in. Two dates
 
 ⚙️ The settler camp (labour dossier `region-ibira-camp`). About ninety families from Tapira's estates, landless, camped on public land where the road meets the river. Bento Arruda speaks for them: he wants title. Iracema Tuyú says the camp's edge crosses the boundary the Council claims: she wants to be asked first. The federal land officer says what the law allows. Earlier decision answered for: the Tauá consultation, if there was one (`taua_consulted`). `ibira_camp` = titled / cleared / left. A camp left to itself is where the Red Tree hires (it weighs on `cartel_dominance`).
 
-Bento Arruda, who speaks for the Landless Workers' Front, has spread a sketch of the camp over the end of a bench. Iracema Tuyú, the Ibira Peoples' Council's spokeswoman, lays the Council's filed boundary beside it.
+Bento Arruda, who speaks for the Landless Workers' Front, has spread a sketch of the camp over the end of a bench. Iracema Tuyú, the Ibira Peoples' Council's spokeswoman, lays the Council's filed boundary beside it. `[room: reset arruda tuyu]`
 
 > **Bento Arruda:** "Ninety families, Madam President. They cut cane in Tapira until the mills mechanised. We came here looking for ground the families could plant without being told to move on. I want the registry to tell us which plots it can title."
 
@@ -105,7 +106,7 @@ The land officer writes her name on a separate sheet. He leaves the parcel numbe
 
 ⚙️ The river border (foreign-regional dossier, regional options of `diplomacy-tarev-river`). Tarev is the other bank. The cartels' laboratories are there and Tarev denies it. Its envoy has crossed to meet the President at the pier, with Aroun. If the stance on the border was already written at 4.2 or 4.3 (`tarev_stance`), the envoy only answers for it. If the government ignored or eased off the cartels, the envoy first thanks Kunasai for the calm on the river: a compliment nobody wants (draft 2, section D). Otherwise three options: a joint patrol (costs influence abroad), pursuit across the river (the hard line; it feeds the border crisis of chapter 6), or leaving the border as it is. The crisis cannot fire in the turn the stance is written.
 
-`[flag: tarev_border_heard = true]` A launch from the far bank is tied up below the dredges. The envoy of Tarev waits beside Celeste Aroun, with his hat in his hand.
+`[flag: tarev_border_heard = true]` A launch from the far bank is tied up below the dredges. The envoy of Tarev waits beside Celeste Aroun, with his hat in his hand. `[room: reset aroun]`
 
 > `[if: flag.cartel_line == 'ignore' || flag.cartel_line == 'soften' || flag.cartels_ignored || flag.cartels_softened]` **Envoy of Tarev:** "Chairman Morav asks me to thank the President. There has been calm on the river since your government took office. Our side appreciates a neighbour who does not go looking for trouble."
 

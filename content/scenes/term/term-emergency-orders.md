@@ -9,6 +9,7 @@ follows: term-treasury-late   # the same sitting: Fontes is still in the room an
 when: "flag.orders_room == 'open' && !flag.emergency_orders"
 background: president-office
 portraits: [fontes, salgado, keln, voss, amanda]
+openingCast: [fontes, salgado, voss]
 chapter: 7
 ---
 
@@ -28,7 +29,7 @@ Fontes has not left. The Fund's head of mission is still in the anteroom with hi
 
 > **Alexander Fontes:** "We sold the port authority and the development bank, and we still have unpaid suppliers. If you put a company under public administration, I need to know which balance we're taking onto our books."
 
-Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks at Fontes, then at the volume on the desk, and sits where she can see the door.
+Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks at Fontes, then at the volume on the desk, and sits where she can see the door. `[room: keln]`
 
 > **Ziara Keln:** "When they rang, I asked them twice if it was the president who sold the port who wanted to see me. Well, Madam President, here I am."
 
@@ -36,7 +37,7 @@ Ziara Keln is shown in a few minutes later. She has kept her coat on. She looks 
 
 > **Aldric Voss:** "The General Staff will ask what you've signed and how long it runs. I'll take them the order and the statute together."
 
-`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda sits with her notebook open, her pen resting in the fold.
+`[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` Amanda sits with her notebook open, her pen resting in the fold. `[room: amanda]`
 
 → orders
 

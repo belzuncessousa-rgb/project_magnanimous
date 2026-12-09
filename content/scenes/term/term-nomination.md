@@ -8,14 +8,15 @@ required: true
 scheduled: true
 order: 1
 background: president-office
-portraits: [avros, livia, belzens, mertens]
+portraits: [avros, livia, belzens, mertens, vando, keln]
+openingCast: [livia]
 chapter: 8
 turn: 1
 ---
 
 ## opening
 
-`[if: !flag.avros_charged && flag.avros_outcome != 3]` Avros has written the names of three delegates on the back of the agenda. He leaves it open on the table where you can read it.
+`[if: !flag.avros_charged && flag.avros_outcome != 3]` Avros has written the names of three delegates on the back of the agenda. He leaves it open on the table where you can read it. `[room: avros]`
 
 > `[if: !flag.avros_charged && flag.avros_outcome != 3]` **Pelan Avros:** "They'll ask who would be in the cabinet next term. Two of them asked me already. I told them to wait until you were in the room."
 
@@ -314,7 +315,7 @@ turn: 1
 
 ⚙️ The Capital Party ticket (author's decision, 1 December 2026). She earned her place on it: the ticket has no price as such. Lucas Belzens, who would have been its candidate, takes the second place in person, as candidate for Vice President (`running_mate = lucas`). He and Vando Trembolo sat across the table from her at the bench round (4.1); one line is coloured by `bond.lucas`. Then the cost that is real: the Popular Movement does not sit the election out. It sends its own name against her, Pelan Avros while he leads the bench, otherwise the bench's new leader (`bench_leader`), and the engine counts him as the third candidate (`record.third_candidate = pm`, src/game/election.ts). NEUTRAL SKELETON: nothing about Lucas's private life or manner is invented. Personal detail: author and ChatGPT (what it costs him to stand second; what the two of them say once the clerk has left). Earlier decisions answered for: the bench round and the package (4.1), every warm or cold choice toward Lucas (`bond.lucas`), the Avros crisis. Later: the forum (8.2), where Lucas is beside her and the Movement's candidate holds the third lectern; the count; the epilogue.
 
-The election clerk leaves the filing on the table. The second line is still blank. Lucas Belzens has come to sign it himself. Vando Trembolo waits by the door.
+The election clerk leaves the filing on the table. The second line is still blank. Lucas Belzens has come to sign it himself. Vando Trembolo waits by the door. `[room: reset belzens vando]`
 
 > **Lucas Belzens:** "Well, Lara, it looks as though I’m going to be your running mate. Where do I sign?"
 
@@ -336,7 +337,7 @@ The election clerk leaves the filing on the table. The second line is still blan
 
 ⚙️ Vice President Caio Mertens (author's decision D2, review round 2). He serves out the term: one line. Then the cost: the second line of her ticket was the OPP's for four years, and the OPP is angry. Unless its relation with her is very good (its opinion of her at 4 or more AND the benches' list of 6.2 paid, or nothing owed to it), it turns against her: `opp_ticket = turned`, its opinion falls by four, and the rules that already read that opinion in chapter 8 apply (the coalition count at the ballot, the blocking minority at the hearing, the supports in a coup). Otherwise it sits the campaign out (`opp_ticket = stayed`). Earlier decisions answered for: the port appointment and the ministry promised "later" (2.1, 2.2), the benches' list (6.2). Tone: Mertens reports it flatly; he is the one who loses the line.
 
-> **Caio Mertens:** "I am Vice President until the oath in January, and I will do the job until then."
+> **Caio Mertens:** "I am Vice President until the oath in January, and I will do the job until then." `[room: mertens]`
 
 > `[if: opinion.opp >= 4 && (flag.bench_debts == 'honoured' || !flag.bench_debt.opp)]` `[flag: opp_ticket = stayed]` **Caio Mertens:** "Odel has read the ticket. He says the OPP will sit this campaign out. We can still speak to them in the Senate."
 
@@ -375,7 +376,7 @@ The election clerk leaves the filing on the table. The second line is still blan
 ⚙️ Her answer to the Vanguard's price (author's decision D5; rule of 2 December 2026). `cv_terms` = labour (Justice, Interior and Labour only) / ministries (that chair and one security chair, named in `security`: `cv_security` = defense / intelligence) / all (all three chairs, `cv_security` = both). With `record.vanguard` she is asked for two chairs and may give one: both answers are acceptable to Keln, who is in no position to deny her. Without it the conference asks for all three and will not sign for one: she gives all three, or two of the three at a cost in the Vanguard's opinion. Nothing happens to the present ministers in this term; the epilogue reads the flags when she wins. NEUTRAL SKELETON.
 ⚙️ Nominees (author, 2 December 2026: "Lara should be able to ask who they are"; the author and ChatGPT decide who they are). Three slots stand behind the three chairs: `nominee_cv_justice`, `nominee_cv_defense`, `nominee_cv_intelligence` (content/characters.json, each a PLACEHOLDER). She may ask about each before she answers (`asked.nominee_cv_justice`, `asked.nominee_cv_defense`, `asked.nominee_cv_intelligence`); the questions are free and return to the same choice. Her answer about each person is `nominee.cv_justice` / `nominee.cv_defense` / `nominee.cv_intelligence` = accepted (the chair is given and the name stands) / other_name (the chair is given and she asked the conference for another name: one point of the Vanguard's opinion each) / refused (the chair is not given, after she asked about the name). Unset when she never engaged. The spoken lines carry the function only: the post, that the party vouches for the name, that Lara's side has a reservation. Livia says which sitting minister holds each chair (`salgado_resigned`, `voss_resigned`; Kesht has no departure).
 
-Ziara Keln has the filing in front of her and has not signed it yet. She turns the last page toward you.
+Ziara Keln has the filing in front of her and has not signed it yet. She turns the last page toward you. `[room: reset keln]`
 
 > `[if: flag.record.vanguard]` **Ziara Keln:** "Two chairs. You may tell me now if you can only give us Justice. On the record you brought us, I can sign for that alone."
 

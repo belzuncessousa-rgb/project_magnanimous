@@ -6,6 +6,8 @@ location: capital
 required: true
 background: president-office
 when: "flag.term_ending == 'war'"
+portraits: [aroun]
+openingCast: [aroun]
 ---
 
 ## opening

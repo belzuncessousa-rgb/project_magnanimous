@@ -5,6 +5,8 @@ export type ProseRole = 'narration' | 'thought' | 'speech';
 
 export interface Prose {
   role: ProseRole;
+  /** Physical cast changes on this exact, conditionally emitted paragraph. */
+  room?: string[];
   /** speech only: display name / id as written; undefined = Lara */
   speaker?: string;
   /** inline markdown (*italic*, **bold**) */

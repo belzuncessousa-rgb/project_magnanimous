@@ -118,3 +118,7 @@ The author approved the revised blue strategic map's river treatment: preserve t
 ## Social timeline · 8 December 2026
 
 Keep the tablet’s dark green, single-column feed. Personal accounts use circular painted portraits for every speaker, including replies, readable handles and short Inter captions. A slim vertical line connects a reply to its parent. Occasional wide, rounded pictures of familiar places and personal snapshots sit under the caption. Only a publication post links to an article.
+
+## Scene reading and character presence (9 December 2026)
+
+Personal names in the scene transcript use muted emerald ink. Their hover or focus card contains the portrait, role and party affiliation when applicable. The Blue Room sets the desktop scale with two principal figures and eight small portraits alternating along the margins, starting on the right. Smaller groups occupy the middle positions. Compact screens use a scrollable portrait row above the transcript. A character without portrait art keeps a text speaker label.

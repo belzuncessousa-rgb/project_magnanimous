@@ -7,6 +7,7 @@ required: true
 scheduled: true
 background: president-office
 portraits: [livia, dara, kaval, marne, salgado, kesht, fontes]
+openingCast: [livia]
 chapter: 3
 turn: 1
 ---
@@ -78,7 +79,7 @@ Livia has asked the ministries to bring along people who could tell you what cha
 
 > `[if: flag.term_districts == 'national']` **Visiting head teacher:** "Education took our application for the two classrooms. They asked for the register as well as the estimate. Now somebody in the ministry can see how many children are sharing the other room."
 
-> `[if: flag.arrears > 0]` **Alexander Fontes:** "One thing from my side. We are already behind on payments. The overdue amounts are on their own page, and the suppliers on it have started to telephone."
+> `[if: flag.arrears > 0]` **Alexander Fontes:** "One thing from my side. We are already behind on payments. The overdue amounts are on their own page, and the suppliers on it have started to telephone." `[room: fontes]`
 
 → review
 
@@ -110,7 +111,7 @@ Livia has asked the ministries to bring along people who could tell you what cha
 
 ## ceiling-result
 
-> **Alexander Fontes:** "The Senate has voted. The green case is back on your desk with the new ceiling. The ministers can take new instructions once you sign it."
+> **Alexander Fontes:** "The Senate has voted. The green case is back on your desk with the new ceiling. The ministers can take new instructions once you sign it." `[room: fontes]`
 
 `[if: flag.avros_envelope == 2 && !flag.envelope_asked]` `→ sealed-file`
 
@@ -118,7 +119,7 @@ Livia has asked the ministries to bring along people who could tell you what cha
 
 ## sealed-file
 
-Salgado lets the last visitor out and shuts the door. The date across the flap of the envelope is still January's.
+Salgado lets the last visitor out and shuts the door. The date across the flap of the envelope is still January's. `[room: salgado]`
 
 > **Renata Salgado:** "You told me to wait for the budget vote. We have the clerk's return now. Shall I open it?"
 

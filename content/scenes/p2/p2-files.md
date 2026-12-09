@@ -3,6 +3,7 @@ id: p2-files
 title: The Names We Carry
 location: capital
 portraits: [salgado, voss, kesht, livia, delmar]
+openingCast: [salgado, voss, kesht, livia]
 background: president-office
 chapter: 3
 turn: 3

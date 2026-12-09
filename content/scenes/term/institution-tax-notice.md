@@ -7,6 +7,7 @@ required: false
 when: "flag.tax_reformed || opinion.business <= -3"
 background: treasury-office
 portraits: [fontes, brandt, livia]
+openingCast: []
 chapter: 4
 turn: 3
 ---
@@ -60,7 +61,7 @@ A clerk at the revenue office is helping a man check the date at the top of his 
 
 ⚙️ The gap face: the lean-state choice (Claude, skeleton; author's direction D4, economy-market T3 and its review D-b). Only after the lower-and-simpler reform. Must convey: the cut costs revenue now and the economy pays it back over several turns, not at once; until then something has to give. Fontes offers a smaller state: fewer contracts and unfilled posts, for the rest of the term (engine: `flag.lean_state` takes TUNING.resources.leanStateSaving, 6%, off the cost of the state every turn, about 22.0 a turn at this date; recompute the figure at the balance pass). Its price is said plainly and falls on the states that live on federal payrolls (Mognagna, Ibira) and on the unions. The alternative is to keep the state as it is and carry the gap with the balance, a cut department or the overdue list. Compass: lean state is ECON toward the market and STRUCT toward a smaller centre. Tone: Fontes, figures first; no one argues.
 
-Fontes takes you upstairs. The orders coming due are clipped to a page he can remove from the forecast.
+Fontes takes you upstairs. The orders coming due are clipped to a page he can remove from the forecast. `[room: fontes]`
 
 > **Alexander Fontes:** "We could cut procurement and payroll to cover part of the shortfall. Leave some positions vacant as people retire and place fewer orders. I put the saving at about 22.0 a turn for the rest of the term."
 
@@ -104,7 +105,7 @@ Fontes sets the list of public holdings beside the payments. Each offer has a pr
 
 ⚙️ The order book face (economy-state, `econ-investment-pause`). Only after the higher taxes, or when business opinion has fallen well below its rest. Lucia Brandt does not threaten; she reads a list of orders her members have postponed and asks for a rule. Fontes says what each answer costs the Treasury. Livia says who in the Senate will hear of it. The first answer changes nothing and is a position.
 
-Lucia Brandt is in the Minister's office with a ledger of her own. Livia has come down from the palace for the same meeting.
+Lucia Brandt is in the Minister's office with a ledger of her own. Livia has come down from the palace for the same meeting. `[room: brandt livia]`
 
 > **Lucia Brandt:** "Madam President. This is my members' order book. One firm was going to fit out a second warehouse this year. It's told the builder to keep the drawings and wait. I'd like to be able to tell them which tax rules they'll be working under when they pick the phone back up."
 

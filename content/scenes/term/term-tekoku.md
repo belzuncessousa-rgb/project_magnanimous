@@ -7,6 +7,7 @@ required: false
 scheduled: true
 background: president-office
 portraits: [daur]
+openingCast: []
 chapter: 5
 turn: 2
 ---
@@ -38,7 +39,7 @@ She stops beside an old man near the front of the queue. He holds a folder again
 
 Outside the open door there is a folding table on the pavement. Three people sit at it, filling in forms for those who are waiting. A printed card on the table has the National Front's name on it.
 
-`[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` Henrick Daur gets up from the table and comes in. He shakes the clerk's hand first and calls the old man by his name.
+`[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` Henrick Daur gets up from the table and comes in. He shakes the clerk's hand first and calls the old man by his name. `[room: daur]`
 
 > `[if: flag.nf_channel == 'tekoku' || flag.nf_channel == 'open']` **Henrick Daur:** "Madam President. When we talked about working together in Tekoku, this was the sort of thing I had in mind. My volunteers have filled in ninety forms this morning. The people who brought them still have to wait for a clerk to check them."
 

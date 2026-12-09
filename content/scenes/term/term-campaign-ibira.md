@@ -7,7 +7,8 @@ required: false
 scheduled: true
 when: "flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && flag.campaign_count < 3"
 background: president-office
-portraits: []
+portraits: [tuyu]
+openingCast: []
 chapter: 8
 turn: 2
 ---
@@ -32,7 +33,7 @@ The chair waits for the boat from the far bank. Its passengers leave their bags 
 
 ⚙️ Tuyú's consent at the stop (Claude, review round 2 B44, T24): the full yard signed over two councils (`ibira_consent_breach`, `term-award-1-1`) is said to her face by Iracema Tuyú.
 
-> `[if: flag.ibira_consent_breach]` **Iracema Tuyú:** "You asked me what we'd agreed to. Two of our councils objected and you signed off on the yard anyway. I'd like whoever's taking the minutes to include that, please."
+> `[if: flag.ibira_consent_breach]` **Iracema Tuyú:** "You asked me what we'd agreed to. Two of our councils objected and you signed off on the yard anyway. I'd like whoever's taking the minutes to include that, please." `[room: tuyu]`
 
 ⚙️ Added in the skeleton pass (draft 1, 8.2: the stops read the state's record; cartels, labour, files, education and personal dossiers): one line each from someone who lives with an earlier decision, and at most one option that claim earns. Unset flags say nothing.
 

@@ -7,6 +7,7 @@ required: false
 when: "!flag.pec_passed && (flag.pec_deferred || flag.crisis_impasse || flag.reform_second_vote) && !flag.lessa_second_sitting_closed && ((chapter == 5 && turn >= 2) || chapter == 6 || chapter == 7)"
 background: congress-gallery
 portraits: [mertens, lessa, livia, belzens, vando, arturo, gaciarez]
+openingCast: [lessa, mertens, livia]
 ---
 
 ⚙️ The second reading of the constitutional question, hosted in the promised sitting. Open from 5.2 when no package has passed and one of three things happened: the package was held at 4.1 (`pec_deferred`), the impasse crisis fired (`crisis_impasse`), or Lara promised Lessa a new vote in that crisis (`reform_second_vote`). Three ways through: the refiled motion (the promise), a second government package, or letting the file close. One vote per state is offered only here and only after `crisis_impasse`. A package passed here takes effect the next turn (`pec_due`, src/game/term.ts recordTermDecision). After "Back to the draft" on the vote screen this scene plays again from the top, so no option is `[once]`. Tone: tired, late; Lessa wants a result she can announce.
@@ -58,7 +59,7 @@ The clerk has left a place beside the witness rail for the sponsors' papers. Les
 
 ⚙️ D3 beat, offered only when the bond with Lucas Belzens stands at two or more (the state dinner at 3.2, the physician at 4.2). Lucas tempers one Capital Party objection: his bench will not be whipped against the government's text for what it does to the Treasury's receipts, so long as the presidential count stays as it is. He does it once, says why in one sentence that is not politics, and asks for nothing. Engine: no new rule. A constitutional vote already adds each bench's opinion of the President to its reading of the text (src/game/politics.ts CONSTITUTIONAL), so his word is written as the Capital Party's opinion rising; `lucas_tempered` records it for the forum and the epilogue. It does nothing against his red line. Personal detail: author and ChatGPT (the reason he gives is a placeholder about being dealt with straight, nothing about his life).
 
-Lucas Belzens is standing at the back of the gallery, away from his own senators. He comes forward when you look at him.
+Lucas Belzens is standing at the back of the gallery, away from his own senators. He comes forward when you look at him. `[room: belzens]`
 
 > **Lucas Belzens:** "You’ve been straight with me a couple of times now, Lara. So here’s what I can do. Leave the presidential count alone and I’ll let my senators vote as they please."
 
@@ -182,7 +183,7 @@ Lucas Belzens is standing at the back of the gallery, away from his own senators
 
 ⚙️ Lucas Belzens and Vando Trembolo return because the count is on the table. Vando is for it (Tapira's weight doubles). Lucas states his red line himself: the Capital Party will not sign one vote per state. The Order and Progress Party will not either (Mertens). The Civic Alliance objects strongly and can be brought round through its selection rule. Politics only.
 
-Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Trembolo takes a seat.
+Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Trembolo takes a seat. `[room: belzens vando arturo]`
 
 > **Vando Trembolo:** "If it is on the paper, Tapira counts as much as Ibicuí. I said in February I could explain that at home. I still can."
 
@@ -238,7 +239,7 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'population']` **Arturo Trembolo:** "Madam President, I am on the clerk's telephone. Tapira has twenty senators tonight and will have eleven next month. The federal money for our roads was decided by those twenty. I want to know who decides it now."
 
-> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Marcia Gaciarez:** "Madam President, I am on the clerk's telephone. Ibira will have four senators. We cannot sit on all the committees. Tell me what happens to the transfers when nobody from Ibira is in the room."
+> `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_representation == 'output')]` **Marcia Gaciarez:** "Madam President, I am on the clerk's telephone. Ibira will have four senators. We cannot sit on all the committees. Tell me what happens to the transfers when nobody from Ibira is in the room." `[room: gaciarez]`
 
 `[if: flag.vote.term_lessa_return == 'passed' || (flag.pec_second_reading && flag.vote.term_pec == 'passed' && (flag.pec_representation == 'population' || flag.pec_representation == 'output'))]` `→ safeguard`
 

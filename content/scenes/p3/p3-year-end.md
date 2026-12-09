@@ -3,6 +3,7 @@ id: p3-year-end
 title: A Quiet Evening
 location: capital
 portraits: [amanda, mertens]
+openingCast: [mertens]
 background: residence-night
 chapter: 4
 turn: 3
@@ -54,7 +55,7 @@ Mertens takes out a petition with three district stamps. To one copy someone has
 
 ## residence
 
-Amanda is in the sitting room of the residence, with several folders on the table. One contains the government's public announcements. Another is a collection of requests and letters that have not yet been answered.
+Amanda is in the sitting room of the residence, with several folders on the table. One contains the government's public announcements. Another is a collection of requests and letters that have not yet been answered. `[room: reset amanda]`
 
 > **Amanda Troes:** "I thought we could put some of these in order before the offices open again. Or I could leave them for tomorrow."
 

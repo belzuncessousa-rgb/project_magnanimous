@@ -9,7 +9,8 @@ scheduled: false
 when: "flag.term_ending"
 order: 3
 background: president-office
-portraits: [livia, mertens, salgado, amanda]
+portraits: [livia, mertens, salgado, amanda, celia]
+openingCast: []
 chapter: 8
 turn: 3
 follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting (revision, December 2026): election night runs into the epilogue
@@ -17,27 +18,27 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ## opening
 
-> `[if: flag.term_ending == 'reelected']` **Livia Harvan:** "We have the certificate. I’ve started your new diary, and I'm afraid somebody's already booked the first meeting."
+> `[if: flag.term_ending == 'reelected']` **Livia Harvan:** "We have the certificate. I’ve started your new diary, and I'm afraid somebody's already booked the first meeting." `[room: livia]`
 
-> `[if: flag.term_ending == 'defeated']` **Caio Mertens:** "The commission's announced the winner. I've got their office on the line for you."
+> `[if: flag.term_ending == 'defeated']` **Caio Mertens:** "The commission's announced the winner. I've got their office on the line for you." `[room: mertens]`
 
 ⚙️ The list for the run on a defeat (author, 2 December 2026): one line, only when she settled a chair herself (`cabinet_listed`).
 
 `[if: flag.term_ending == 'defeated' && flag.cabinet_listed]` The cabinet list for the next term is still in its folder. It was never used.
 
-> `[if: flag.term_ending == 'handover']` **Livia Harvan:** "The signed handover notice is on the first page. The transfer date is printed underneath."
+> `[if: flag.term_ending == 'handover']` **Livia Harvan:** "The signed handover notice is on the first page. The transfer date is printed underneath." `[room: livia]`
 
 `[if: flag.term_ending == 'handover' && flag.handover_notice == 'public']` The date has been up outside the palace since you cleared your desk. This morning the clerk went out with a strip of paper bearing the name.
 
 `[if: flag.term_ending == 'handover' && flag.handover_notice == 'certification']` The clerk waited for the seal on the return. The name and the date went up together.
 
-> `[if: flag.term_ending == 'removed']` **Renata Salgado:** "The removal took effect at the time on the notice. The acting office has its copy."
+> `[if: flag.term_ending == 'removed']` **Renata Salgado:** "The removal took effect at the time on the notice. The acting office has its copy." `[room: salgado]`
 
 ⚙️ Two resignations, two openings (endings review round 2, B29): `resignation_reason` = hearing (Salgado, with the committee's exhibits) / delegation (Mertens, who brought the senators up the stairs; there are no exhibits). An unset reason reads as the hearing's.
 
-> `[if: flag.term_ending == 'resigned' && flag.resignation_reason == 'delegation']` **Caio Mertens:** "The Senate's clerk recorded the hour. The delegation asked me to say that it was done with dignity. The acting office has the files it needs today."
+> `[if: flag.term_ending == 'resigned' && flag.resignation_reason == 'delegation']` **Caio Mertens:** "The Senate's clerk recorded the hour. The delegation asked me to say that it was done with dignity. The acting office has the files it needs today." `[room: mertens]`
 
-> `[if: flag.term_ending == 'resigned' && flag.resignation_reason != 'delegation']` **Renata Salgado:** "The clerk recorded when your signature ceased to bind the office. I've separated the committee's exhibits from the files the acting president needs today."
+> `[if: flag.term_ending == 'resigned' && flag.resignation_reason != 'delegation']` **Renata Salgado:** "The clerk recorded when your signature ceased to bind the office. I've separated the committee's exhibits from the files the acting president needs today." `[room: salgado]`
 
 `[if: flag.election_winner == 'lucas']` The certified return names Lucas Belzens.
 
@@ -1104,7 +1105,7 @@ The chief of staff leaves the new diary open. A staff member brings in the same 
 
 ## departure
 
-The adviser sets the two travel estimates beside your private statement. Passage and the deposit on the small rental come to five thousand. Passage and the deposit on the longer lease near the waterfront come to twelve thousand.
+The adviser sets the two travel estimates beside your private statement. Passage and the deposit on the small rental come to five thousand. Passage and the deposit on the longer lease near the waterfront come to twelve thousand. `[room: reset]`
 
 `[if: flag.personal_sale_received]` The buyer's payment appears on the statement as a cleared receipt. The transfer from your neighbour in Ibicuí is for eight thousand.
 
@@ -1144,7 +1145,7 @@ The adviser sets the two travel estimates beside your private statement. Passage
 
 `[if: flag.celia_died]` `→ family-without-her`
 
-Your mother has set a place for you by the window. The sun is in your eyes. When you pull your chair round the corner of the table she passes you her plate as well.
+Your mother has set a place for you by the window. The sun is in your eyes. When you pull your chair round the corner of the table she passes you her plate as well. `[room: reset celia]`
 
 > **Celia Vento:** "Here, serve me while you're over there. A little of the rice. Your father thinks I still eat as much as he does."
 
@@ -1165,7 +1166,7 @@ He brings the pot over with a towel round the handle and waits for you to help y
 
 ## family-without-her
 
-Someone has moved the sugar bowl to make room for another plate. Your father brings lunch over from the stove. Her chair is pushed in at the end of the table.
+Someone has moved the sugar bowl to make room for another plate. Your father brings lunch over from the stove. Her chair is pushed in at the end of the table. `[room: reset]`
 
 > **Father:** "Your sister is coming at two. Taste this for me, will you? Your mother wrote down how much rice to use. Where the water ought to be it just says 'the usual'."
 
@@ -1180,7 +1181,7 @@ He turns the heat off. There's a pencil by the shopping list. Before he sits dow
 
 ## amanda
 
-Amanda calls your own telephone in the afternoon. You can hear her closing a window before she speaks.
+Amanda calls your own telephone in the afternoon. You can hear her closing a window before she speaks. `[room: reset]`
 
 > `[if: flag.amanda_lunch == 'missed']` **Amanda Troes:** "I waited for a bit at the café. If we try again, tell me yourself if you have to move it."
 
@@ -1196,7 +1197,7 @@ Amanda calls your own telephone in the afternoon. You can hear her closing a win
 
 ## constituency
 
-The person at reception has left your name off the list of people receiving visitors. He turns the list around when you arrive.
+The person at reception has left your name off the list of people receiving visitors. He turns the list around when you arrive. `[room: reset]`
 
 > **Receptionist:** "Would you like to start seeing people here next week? They've been asking me all morning and I didn't want to put your name down without checking."
 

@@ -9,6 +9,7 @@ order: -16
 when: "turnIndex >= flag.legitimacy_warned_turn + 1"
 chief_of_staff: true
 portraits: [mertens, avros, livia]
+openingCast: [mertens, livia]
 background: president-office
 ---
 
@@ -22,7 +23,7 @@ They come at eleven. Mertens pulls a chair out for the clerk and waits for you t
 
 > **Caio Mertens:** "I’m afraid the numbers haven’t moved, Madam President. I’ve brought the delegation we spoke about."
 
-> `[if: !flag.crisis_avros]` **Pelan Avros:** "Have you seen the leaflets they’re handing out in my districts? They’ve taken your name off them. I only found out when somebody put one through my door."
+> `[if: !flag.crisis_avros]` **Pelan Avros:** "Have you seen the leaflets they’re handing out in my districts? They’ve taken your name off them. I only found out when somebody put one through my door." `[room: avros]`
 
 > `[if: flag.crisis_avros]` **Livia Harvan:** "The Popular Movement's bench sent its clerk. He brought the letter the senators asked him to read."
 
