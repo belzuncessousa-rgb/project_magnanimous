@@ -76,6 +76,7 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   const dialog = page.getByRole('dialog', { name: 'Kunasai tablet' });
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Codex' }).click();
+  await dialog.getByRole('button', { name: /Lara Vento/ }).click();
   const facts = dialog.locator('.np-codex-facts');
   await expect(facts).toContainText('44');
   await expect(facts).toContainText('Vila Tamarin');

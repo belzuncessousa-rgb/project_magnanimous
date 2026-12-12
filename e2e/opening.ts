@@ -27,6 +27,6 @@ export async function finishOpening(page: Page, guide = false) {
   await advance();
   await scene.getByRole('button', { name: /Put the speech/ }).click();
   await scene.getByRole('button', { name: /Return to the map/ }).click();
-  await expect(scene).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Inauguration Address' })).toBeVisible();
   await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
 }
