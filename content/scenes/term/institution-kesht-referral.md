@@ -22,7 +22,7 @@ The Justice minister has brought a folder for the referral. Kesht leaves a seale
 
 > **Darian Kesht:** "The two Ibira names are in the Red Tree file. The third man is the deputy at the Port Authority of Katanaí. We have records suggesting he was paid by the Blue Piranhas. His case has a separate cover sheet."
 
-> `[if: flag.informants == 1]` **Renata Salgado:** "Justice can enter the arrests and what each office received afterwards. The office holding the evidence decides whether there is a case to pursue."
+> `[if: flag.informants == 1]` **Renata Salgado:** "I've got the names and the dates of arrest. If a lawyer asks me what we had on one of these men that morning, which folder do I open?"
 
 > `[if: flag.informants == 2]` **Darian Kesht:** "The assignment is still running. I can send Justice a list of the records we examined and the copies the custodian clears."
 
@@ -46,6 +46,10 @@ The Justice minister has brought a folder for the referral. Kesht leaves a seale
 > **Darian Kesht:** "The deputy was already at the port when I first brought you his name. He's named nobody since the arrest. The Vice President asked whether you'd move the director Odel's party put forward before a newspaper asks about the appointment."
 
 > `[if: flag.nominee.opp_port == 'accepted']` **Renata Salgado:** "The referral carries the deputy's name. There's nothing in it against Director Neri."
+
+> `[if: flag.port_accounts == 'joint']` **Renata Salgado:** "I've seen the two tug orders the board published. Those explain the payment. Neither one puts the director on that container manifest."
+
+> `[if: flag.port_accounts == 'selective']` **Renata Salgado:** "The East Quay bill is already before a committee. If you transfer the director, the board will want to know which case you mean. His name hasn't come up in the deputy's referral."
 
 1. **"The director stays. Nothing has been shown against him."** `[flag: port_director_kept = true]` `[opp opinion +1]`
    ↳ > **Darian Kesht:** "I'll tell the Vice President you've left the appointment in place. The deputy's referral stays on its own file."

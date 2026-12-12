@@ -49,11 +49,11 @@ Lucas Belzens catches you outside the studio. In his trade circular the two sist
 
 `[if: flag.candidate == 'cp']` The Movement's candidate is still in make-up. Lucas Belzens walks you to the waiting room, where Edvar Solano has his notes out by the window. The floor manager shows Lucas the door to the audience seats.
 
-> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "If it comes up, answer the Movement the way you answered me when we sat down together. I'll be in the front row."
+> `[if: flag.candidate == 'cp' && flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "If they ask, tell them what you told me when it was just us. I'll be in the front row, Lara."
 
 > `[if: flag.candidate == 'cp' && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "I'll be in the front row. Let's stick to the answers we gave the party."
 
-> `[if: flag.candidate == 'cp' && flag.lucas_breach]` **Lucas Belzens:** "I'm here for the ticket. Send any changes through the party office."
+> `[if: flag.candidate == 'cp' && flag.lucas_breach]` **Lucas Belzens:** "I gave the party my word I'd be here. If you need me to say anything else tonight, send it through the office."
 
 > **Edvar Solano:** "Madam President. The last time we waited in a room like this was the night of the runoff."
 

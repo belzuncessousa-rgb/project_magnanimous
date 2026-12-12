@@ -55,7 +55,7 @@ Amanda's office is the only lit room on the corridor. The grey notebooks stand i
    ↳ > **Amanda Troes:** "I'll send the diary. If they come back with an order for the notebooks, I'll have them ready."
    ↳ She clips the request inside the diary's cover. Her own book stays open beside it.
 4. **"Lose the pages from that week."** `[show if: flag.amanda_private_contact]` `[flag: amanda_status = resigned]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`
-   ↳ > **Amanda Troes:** "The pages stay. I'll write to the secretariat in the morning. They can send someone for the diary."
+   ↳ > **Amanda Troes:** "I'm keeping the pages, Lara. You know me well enough to have spared me that question. I'll tell the secretariat to send someone for the diary."
    ↳ She picks up her cup, then sets it down again.
 5. **"Lose the pages from that week."** `[show if: !(flag.amanda_private_contact)]` `[flag: amanda_status = estranged]` `[flag: path_corrupt += 1]` `[amanda loyalty -5]` `[if: flag.lara_benefit > 0]` `[flag: lara_course_locked = corrupt]` `→ gone`
    ↳ > **Amanda Troes:** "No, Madam President. The pages stay where they are. I'll finish the week. The secretariat can find someone else to keep your diary."

@@ -41,7 +41,7 @@ He pours two glasses of water and sits across from you. There is no desk between
 3. **"I expected you to leave politics. Most people would have."** `[flag: solano_ten_minutes = cold]`
    ↳ > **Edvar Solano:** "Most people did not get forty-four in a hundred."
    ↳ He takes a folded sheet out of his pocket and flattens it on his knee.
-   ↳ > **Edvar Solano:** "My sister said much the same thing. She'd spent the whole of Sunday driving our mother round to vote and back. She was entitled to ask."
+   ↳ > **Edvar Solano:** "My sister asked me on Monday. She'd spent half of Sunday getting our mother to the poll and the other half ringing round for results. I let her finish the question."
    ↳ He puts the sheet away when he hears Daur on the stairs.
 
 ## record | The Record

@@ -1,5 +1,6 @@
 ---
 id: n43-ledger-sale-utility
+after_scene: institution-tax-notice
 paper: ledger
 chapter: 4
 turn: 3

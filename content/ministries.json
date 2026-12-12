@@ -30,7 +30,7 @@
         "summary": "More prosecutors, judges and police in one area: the cartels (Ibira and the city peripheries) or the big landowners (Tapira and Mognagna).",
         "effects_per_turn": "[if: flag.judicial_target != 2] [cartels capacity_rv -0.7] [stability_rv +0.1 @ ibira] [if: flag.judicial_target == 2] [household +1.2 @ mognagna]", "once": "[if: flag.judicial_target == 2] [landless opinion +1]" },
       { "id": "anticorruption", "name": "Anti-Corruption Department",
-        "summary": "An autonomous department that investigates public officials. It will look into the Capital Party's links with the cartels and the scheme involving Pelan Avros and OPP members.",
+        "summary": "An independent department can follow payments involving public officials, including members of the governing coalition. Its investigators can refer a case without the President's permission.",
         "effects_per_turn": "[avros suspicion +3] [vando suspicion +3] [cartels suspicion +2]", "once": "[flag: anticorruption_formed = true] [salgado capacity +5] [ca opinion +1] [avros loyalty -2]" },
       { "id": "labor_compact", "name": "Labour Rights and Compact",
         "summary": "A formal negotiation with the unions on wages and rights. Reduces the risk of strikes in Katanaí.",
@@ -65,7 +65,7 @@
     },
     "initiatives": [
       { "id": "great_project_works", "name": "Great Project works office",
-        "summary": "Staff who keep an awarded Great Project on a faster schedule: its works open one turn sooner. project_irregularities is the trace speed leaves; nothing reads it yet.",
+        "summary": "Planning assigns extra staff to a project once its contract is awarded. The works can open one turn earlier.",
         "effects_per_turn": "[flag: project_progress += 1] [flag: project_irregularities += 0.2]", "once": "[flag: project_started = true]" },
       { "id": "municipal_works", "name": "Municipal works programme",
         "summary": "Small roads, drainage and repairs requested by mayors across the country. Popular with deputies.",

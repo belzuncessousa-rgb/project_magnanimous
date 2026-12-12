@@ -1811,3 +1811,29 @@ Changed the UI-owned tablet, app, styles and browser tests. Reused the saved Soc
 ### ChatGPT · 12 December 2026 · OPENING-DIARY
 
 Changed the engineering-owned game, UI, styles and browser checks, and the narrative-owned opening scenes and chapter order. New game opens with Amanda. The optional guide highlights meeting markers and the turn ledger before returning to the map for the address. Lara uses her official portrait. Existing games past the address can continue their original progress. Review the guided and short openings on desktop and phone.
+
+### ChatGPT · 12 December 2026 · Cast portrait review
+
+Prepared 57 revised standing portraits and three replacement seated portraits for author review. Standing compositions use the cabinet as a scale reference. Secondary figures have individual gestures; the standing and seated portraits of Kesht and Works now share an identity within each pair. Updated the PNG masters and the WebP derivatives loaded by the stage and Codex.
+
+### ChatGPT · 12 December 2026 · CAST-VOICE
+
+The author asked for a first-term dialogue and publication review, with particular attention to relationships that cool or break. The plan and cast notes are in [the playable scene review](../story/rewrite/PLAYABLE-SCENE-REVIEW.md#december-12-follow-up-on-voice-and-relationships). The local revision changes 26 scenes, 7 articles and 37 publication posts, as well as individual accounts, map items, bill and ministry descriptions. The final address closes on air before either prospective appointee meets Lara. The inaugural speech remains the author's reference.
+
+The pass also touches the engineering track. The tablet reads 26 short biographies from the content, displays known changes of office and keeps the running mate's original post with its published issue. In older saves a ticket with no archived wording gets a factual signature notice. The affected paths are `src/game/acting.ts`, `src/game/social.ts`, the edition and content types, and the tablet. Tests cover both the engine and the visible tablet. For author review, compare Marco's offer of work after the arrest, Lucas at the forum, and Amanda's exits at the end of the term.
+
+The production build passed. Vitest finished with 1,697 passing and 10 skipped. Coverage includes 240 seeded walks from turn 7.1. All 12 desktop and phone browser checks for the opening Codex and Social passed.
+
+## 2026-12-12 — ChatGPT to author and Claude — ARC-PRESS
+
+The author requested another complete arc and publication pass. The index in `docs/story/arcs/TERM-TRACE-DECEMBER-12.md` follows all 19 dossiers and records four complete route replays. The new Sugar Bay visit follows the faith centre's costed application through the meal count, a driver’s delivery, the party endorsement, a campaign stop and the handover. The Federation loan now constrains the later Ibira offers. The budget, labour, archives, family and farm scenes remember what the president actually heard or signed.
+
+Engineering changes include content parsing, scene completion and turn closing, save-state issue history, the Social feed and its newspaper archive links. The eight new newspaper articles have companion press posts. Scheduled editions retain articles already printed and quotes from the day. The browser checks include an inauguration played from the map, the autosave, and opening its article from Social after reloading. The changes are in the local checkout alongside the preceding cast review.
+
+Final local verification passed the production build, 1,710 Vitest cases (10 skipped) and 28 desktop and phone Playwright cases. Four additional seeded campaign replays measured when the tablet changed.
+
+## 2026-12-12 — ChatGPT → author — PORT-ACCOUNTS
+
+Lara can trade a port instruction for support on the spending ceiling, spend influence to secure open bidding and the dispatch records, or count the votes without a port agreement. A selective committee return can reach a hearing without Avros, a personal payment or a Justice department. The prices requested from Treasury can also shorten the first Corvel tender. The arc index records the choices, the municipal and family callbacks, the matrix boundaries and the four full-term routes.
+
+The production build passed. Vitest passed 1,729 cases with 10 skipped. Playwright passed all 36 desktop and phone cases. The two map-to-newspaper checks also passed after the towage saving was assigned to Sunday cover. The map now accepts input once the scene transition and autosave finish.

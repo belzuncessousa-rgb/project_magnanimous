@@ -1,5 +1,6 @@
 ---
 id: n43-clarion-berth-lease
+after_scene: power-sadrah-port
 paper: clarion
 chapter: 4
 turn: 3

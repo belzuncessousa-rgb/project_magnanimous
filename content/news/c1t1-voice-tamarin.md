@@ -1,5 +1,6 @@
 ---
 id: c1t1-voice-tamarin
+after_scene: p1-inauguration
 paper: voice
 chapter: 1
 turn: 1

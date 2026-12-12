@@ -414,8 +414,8 @@ describe('The Capital Party ticket: Lucas beside her, the Movement against her',
     const { heard } = play(game, 'term-nomination', file);
     const f = game.state.flags;
     expect(f).toMatchObject({ candidate: 'cp', running_mate: 'lucas', 'record.third_candidate': 'pm' });
-    expect(said(heard, /^Lucas Belzens: Well, Lara, .*your running mate/)).toHaveLength(1);
-    expect(said(heard, /^Lucas Belzens: After four years of trying to beat you/)).toHaveLength(1);
+    expect(said(heard, /Lucas checks the order of the names/)).toHaveLength(1);
+    expect(said(heard, /^Lucas Belzens: Vento and Belzens/)).toHaveLength(1);
     expect(said(heard, /^Pelan Avros: Then the conference sends me/)).toHaveLength(1);
     expect(said(heard, /bench's leader/)).toHaveLength(0);
     for (const region of REGIONS) expect(['pm', 'solano']).toContain(f['record.main_rival.' + region]);

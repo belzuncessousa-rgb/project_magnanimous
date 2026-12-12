@@ -10,4 +10,4 @@ priority: 3
 
 # The Districts Behind the State Figures
 
-Mognagna and Ibira have yet to clear both of the Review's benchmarks together. We are printing the district tables alongside the map this year. Readers can look up their own district before a candidate tells them how the state has done.
+Mognagna and Ibira have yet to clear both of the Review's benchmarks together. On the landing at Porto Jari, a passenger waiting for the clinic boat asked us which column counts a morning spent waiting. Travel time does not appear separately in either state figure.

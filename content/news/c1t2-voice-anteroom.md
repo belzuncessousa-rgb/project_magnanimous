@@ -1,5 +1,6 @@
 ---
 id: c1t2-voice-anteroom
+after_scene: p1-justice-briefing
 paper: voice
 chapter: 1
 turn: 2

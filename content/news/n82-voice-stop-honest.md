@@ -1,5 +1,6 @@
 ---
 id: n82-voice-stop-honest
+after_scene: term-campaign-ibicui
 paper: voice
 chapter: 8
 turn: 2

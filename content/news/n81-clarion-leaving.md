@@ -10,4 +10,4 @@ priority: 1
 
 # SHE IS LEAVING. THE QUESTION STAYS.
 
-The President will not run. THE WATCHMAN wishes her a quiet retirement and reminds her successor, whoever he is, of the sentence on the balconies of Atiaiaba. It has outlasted one government already.
+The President will not run. THE WATCHMAN wishes her a quiet retirement and invites anyone seeking the job to spend an evening in Atiaiaba. From the balconies they can read the words on the banners for themselves.

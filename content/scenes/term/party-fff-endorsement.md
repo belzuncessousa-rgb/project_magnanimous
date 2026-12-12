@@ -4,7 +4,7 @@ title: "The Endorsement"
 kind: briefing
 location: capital
 required: false
-when: "(flag.fff_negotiating_relationship || flag.coalition_offer.fff == 'accepted' || flag.pulpit_tour || flag.muul_bridge) && flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && seats.fff > 0 && flag.cabinet_deal.fff != 'none'"
+when: "(flag.fff_negotiating_relationship || flag.coalition_offer.fff == 'accepted' || flag.pulpit_tour || flag.muul_bridge || flag.faith_table == 'direct' || flag.faith_table == 'municipal') && flag.campaign_active && !flag.withdrawn && !flag.campaign_stopped && seats.fff > 0 && flag.cabinet_deal.fff != 'none'"
 background: president-office
 portraits: [muul, durres]
 openingCast: [muul]
@@ -58,18 +58,28 @@ Muul points to the last line before the signatures. It proposes Joana Reis to ke
 
 ## offer
 
+> `[if: flag.faith_table == 'direct']` **Kerner Muul:** "The cooks already take their claims to the clerk. I tried to tell the conference what the chapel got and had to ring the cook myself. You can ask her on the record if you like."
+
+> `[if: flag.faith_table == 'municipal']` **Kerner Muul:** "You paid for the second sitting at the town hall. My people still take supper out of the chapel. I can speak for my bench here. You'll have to ask the cooks what they make of your government."
+
 1. **"Accept the endorsement on the written terms."** `-> announcement`
 2. **"Ask them to endorse the published programme."** `[flag: fff_endorsement_counteroffer = true]` `-> end`
    ↳ Muul puts your published programme on top of the draft and takes both back to the conference. The copy for the press stays in his folder.
 3. **"Continue without their endorsement."** `[flag: fff_endorsement_declined = true]` `[flag: fff_endorses = solano]` `[if: flag.asked.nominee_fff_centres]` `[flag: nominee.fff_centres = refused]` `-> end`
    ↳ > **Kerner Muul:** "I'll tell our conference we didn't reach an agreement."
 4. **"Why does the conference want Joana for the post?"** `[once]` `[flag: asked.nominee_fff_centres = true]` `-> offer`
-   ↳ > **Kerner Muul:** "Joana Reis runs the lunch register at our community centre. She asked the council how to count a plate someone takes home. Three kitchens gave her three answers."
+   ↳ > `[if: !flag.meal_receipt || flag.meal_receipt == 'council']` **Kerner Muul:** "Joana Reis runs the lunch register at our community centre. She asked the council how to count a plate someone takes home. Three kitchens gave her three answers."
+   ↳ > `[if: flag.meal_receipt == 'return']` **Kerner Muul:** "Joana Reis keeps our lunch register. She tried the return slip you agreed at Sugar Bay. On the third day a man sent his back with a shopping list. Half the people on his floor wanted a dinner."
+   ↳ > `[if: flag.meal_receipt == 'runner']` **Kerner Muul:** "Joana Reis keeps our lunch register. Since the carriers started signing, she knows whose hands the plates go into. Last week she got a driver to take a meal upstairs to a woman none of us had seen since Christmas."
    ↳ He has brought the sample page she drew up. In the margin she has written, *Count it when it leaves the kitchen. Put a mark beside it so you can see who still needs the meal brought round.*
    ↳ > **Kerner Muul:** "She'd visit the centres and sign the count for the ministry. She asked for the travelling expenses in writing. Her husband needs the van on Tuesdays, so she gave us the bus fare for those visits."
    ↳ > **Campaign aide:** "Her own kitchen would send her a return every month. Who signs off on that one?"
    ↳ > **Kerner Muul:** "I take her kitchen's count to the town clerk now. He can check it while the other returns go to her. I'll put that in the statement if you want it there."
    ↳ He waits with the cap off his pen.
+
+5. **Invite the cooks to give their accounts and decline a party endorsement.** `[show if: flag.faith_table == 'direct' || flag.faith_table == 'municipal']` `[flag: fff_meals_separate = true]` `[flag: fff_endorsement_declined = true]` `[flag: fff_endorses = solano]` `[if: flag.asked.nominee_fff_centres]` `[flag: nominee.fff_centres = refused]` `→ end`
+   ↳ > **Kerner Muul:** "All right. I'll go back to the conference on my own. Ask Alzira yourself. If the invitation comes on our paper she'll think we've told her what to say."
+   ↳ Downstairs you invite the kitchens to put their own accounts on the public record. A reporter asks which party the chapel cook supports. “You can ask him,” you say.
 
 ## announcement
 

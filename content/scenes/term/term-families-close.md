@@ -22,6 +22,8 @@ turn: 2
 
 The envelope in the morning post has your name on it in Rosa Delmar's handwriting. Inside, a single sheet begins, "Madam President, could you meet me on Thursday?"
 
+`[if: flag.delmar_acknowledged]` Below the address she has added a line. “I remember you telling me you'd explain the seal on the books. My mother remembers too.”
+
 > `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "Rosa's put a time here. Listen to this bit. 'I'd like you to come yourself. If you send someone in your place, I'll understand.'" `[room: amanda]`
 
 > `[if: flag.amanda_status == 'resigned' || flag.amanda_status == 'estranged' || flag.amanda_status == 'moved_on']` **Secretariat clerk:** "It's from Rosa Delmar, with the Families. She's written the time just above the address."

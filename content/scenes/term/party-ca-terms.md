@@ -34,7 +34,7 @@ Livia reads to the end of the paragraph.
 
 > **Livia Harvan:** "We'd need to speak to Odel. The current appointment rules are part of how he secures his bench's support."
 
-> **Roan Telves:** "Minister Kaval showed us the teaching vacancies in Mognagna and Ibira. I spoke to a head teacher who's covering two classes herself. She asked whether she can advertise the second post before the next term."
+> **Roan Telves:** "Minister Kaval sent me the vacancies in Mognagna and Ibira. The head teachers want to advertise before term starts. They spotted a detail I missed. These contracts all expire at Christmas."
 
 > **Roan Telves:** "If you leave our clause out, I would ask for a commitment on Education instead. At the final allocation we'll need to see at least an increase in Education. If you can afford the full expansion, so much the better. I'll leave it to you and Kaval to decide where it goes. My bench will still have to decide how to vote on the text."
 

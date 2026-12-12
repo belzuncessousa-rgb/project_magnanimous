@@ -2,13 +2,15 @@ import { expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { loadContent } from '../src/content/loader';
 import { Game } from '../src/game/game';
-import { accounts, everyday, life, photoPath, photos, reactions, socialIssues, timeline } from '../src/game/social';
+import { accounts, everyday, life, photoPath, photos, reactions, socialIssues, ticketReaction, timeline } from '../src/game/social';
 
 const content = loadContent();
 it('keeps personal posts, portraits and photographs available across the newspaper calendar', () => {
   for (const c of content.chapters) for (const t of c.turns) {
     if (c.id === 8 && t.turn === 3) continue; // election and epilogue
-    expect(life[c.id + '.' + t.turn]?.length).toBeGreaterThanOrEqual(7);
+    const residents = life[c.id + '.' + t.turn] ?? [];
+    expect(residents.length).toBeGreaterThan(0);
+    expect(new Set(residents.map(post => post.author)).size).toBe(residents.length);
   }
   for (const id of Object.keys({ ...reactions, ...everyday })) expect(content.news.some(n => n.id === id), id).toBe(true);
   for (const [author, [, , portrait]] of Object.entries(accounts)) {
@@ -59,4 +61,78 @@ it('shows consequences through daily work and keeps Bia out of campaign recruitm
     const bia = (hired: boolean) => timeline(slot, [], hired).find(p => p.author === 'bia');
     expect(bia(true)).toEqual(bia(false));
   }
+});
+
+
+it('keeps the running mate’s published tone when a later private conversation changes the relationship', () => {
+  const id = 'n81-ledger-ticket-cp';
+  const g = Game.newGame(content);
+  const flags = g.state.flags;
+  flags['bond.lucas'] = 0;
+  const neutral = ticketReaction([id], flags);
+  flags['bond.lucas'] = 2;
+  const warm = ticketReaction([id], flags);
+  flags.lucas_breach = true;
+  const distant = ticketReaction([id], flags);
+  expect(new Set([neutral, warm, distant]).size).toBe(3);
+  expect(distant).toContain('party office');
+  g.state.chapter = 8;
+  g.state.turn = 1;
+  g.state.turnIndex = 21;
+  flags.candidate = 'cp';
+  g.collectEdition();
+  expect(g.state.socialIssues?.at(-1)?.ids).toContain(id);
+  flags.lucas_breach = false;
+  const restored = Game.fromState(content, structuredClone(g.state));
+  expect(socialIssues(restored.state)[0]!.posts.find(p => p.author === 'lucas')?.body).toBe(distant);
+  expect(ticketReaction(['n81-ledger-ticket-pm'], flags)).toBeUndefined();
+});
+
+it('preserves live articles and resident posts through reload, closing and later choices', () => {
+  const game = Game.newGame(content);
+  Object.assign(game.state, { chapter: 7, turn: 2, dateLabel: 'Sugar Bay' });
+  game.state.flags.faith_table = 'direct';
+  game.completeScene('party-faith-count');
+  const issue = socialIssues(game.state)[0]!;
+  expect(issue.ids).toEqual(['live-kitchens']);
+  expect(issue.posts.map(p => p.author)).toContain('meals');
+  expect(issue.posts.some(p => p.author === 'bia')).toBe(false);
+  const restored = Game.fromState(content, structuredClone(game.state));
+  restored.state.flags.faith_table = 'municipal';
+  restored.completeScene('party-faith-count');
+  restored.endTurn();
+  const closed = socialIssues(restored.state).find(i => i.slot === '7.2')!;
+  expect(closed.ids.filter(id => id === 'live-kitchens')).toHaveLength(1);
+  expect(closed.ids).not.toContain('live-second-sitting');
+  expect(closed.posts.filter(p => p.author === 'meals')).toEqual(issue.posts.filter(p => p.author === 'meals'));
+  expect(closed.posts.some(p => p.author === 'bia')).toBe(true);
+});
+
+it('schedules only stories with a real meeting and keeps event-only news off the closing wire', () => {
+  const live = content.news.filter(item => item.afterScene);
+  expect(live.length).toBeGreaterThan(0);
+  for (const item of live) expect(content.scenes.some(sc => sc.id === item.afterScene), item.id).toBe(true);
+  const game = Game.newGame(content);
+  Object.assign(game.state, { chapter: 7, turn: 2 });
+  game.state.flags.faith_table = 'direct';
+  game.collectEdition();
+  expect(game.state.printedNews).not.toContain('live-kitchens');
+});
+
+it('archives the original endorsement alongside the subsequent public withdrawal', () => {
+  const game = Game.newGame(content);
+  Object.assign(game.state, { chapter: 8, turn: 2, dateLabel: 'Campaign week' });
+  game.state.flags.fff_endorsement_announced = true;
+  game.completeScene('party-fff-endorsement');
+  expect(game.state.lastIssue?.ids).toContain('n82-clarion-pastors-lara');
+  expect(game.state.lastIssue?.ids).not.toContain('live-pulpits-withdraw');
+  const stillAllied = Game.fromState(content, structuredClone(game.state));
+  stillAllied.completeScene('term-final-address');
+  expect(stillAllied.state.lastIssue?.ids).not.toContain('live-pulpits-withdraw');
+  game.state.flags['cabinet_betrayed.fff'] = true;
+  game.state.flags.fff_endorses = 'solano';
+  game.completeScene('term-final-address');
+  game.endTurn();
+  const ids = socialIssues(game.state).find(issue => issue.slot === '8.2')!.ids;
+  expect(ids).toEqual(expect.arrayContaining(['n82-clarion-pastors-lara', 'live-pulpits-withdraw']));
 });

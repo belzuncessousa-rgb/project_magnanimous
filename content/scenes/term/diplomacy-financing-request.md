@@ -37,29 +37,29 @@ Marne leaves a copy of the estimate with Aroun.
 Aroun turns to a clean page in her notes.
 
 1. **"Ask Pryce for the Federation's terms."** `[show if: done.p2-pryce && !flag.pryce_financing_project && flag.great_project == 1]` `[flag: pryce_financing_project = 1]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "Pryce can give us the name of the bank. I'll ask him for the payment dates in the same letter."
 2. **"Ask Pryce for the Federation's terms."** `[show if: done.p2-pryce && !flag.pryce_financing_project && flag.great_project == 2]` `[flag: pryce_financing_project = 2]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "Pryce can give us the name of the bank. I'll ask him for the payment dates in the same letter."
 3. **"Ask Pryce for the Federation's terms."** `[show if: done.p2-pryce && !flag.pryce_financing_project && flag.great_project == 3]` `[flag: pryce_financing_project = 3]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "Pryce can give us the name of the bank. I'll ask him for the payment dates in the same letter."
 4. **"Ask Pryce for the Federation's terms."** `[show if: done.p2-pryce && !flag.pryce_financing_project && flag.great_project == 4]` `[flag: pryce_financing_project = 4]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "Pryce can give us the name of the bank. I'll ask him for the payment dates in the same letter."
 5. **"Ask Pryce for the Federation's terms."** `[show if: done.p2-pryce && !flag.pryce_financing_project && flag.great_project == 5]` `[flag: pryce_financing_project = 5]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "Pryce can give us the name of the bank. I'll ask him for the payment dates in the same letter."
 6. **"Ask Pryce for the Federation's terms."** `[show if: done.p2-pryce && !flag.pryce_financing_project && flag.great_project == 6]` `[flag: pryce_financing_project = 6]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "Pryce can give us the name of the bank. I'll ask him for the payment dates in the same letter."
 7. **"Ask Sadrah for Zharan's terms."** `[show if: done.p2-sadrah && !flag.zharan_financing_project && (flag.zharan_financing || flag.zharan_financing_studied) && flag.great_project == 1]` `[flag: zharan_financing_project = 1]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "I'll ask Sadrah to mark the orders his bank would cover. Marne can check the supplier list against the estimate."
 8. **"Ask Sadrah for Zharan's terms."** `[show if: done.p2-sadrah && !flag.zharan_financing_project && (flag.zharan_financing || flag.zharan_financing_studied) && flag.great_project == 2]` `[flag: zharan_financing_project = 2]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "I'll ask Sadrah to mark the orders his bank would cover. Marne can check the supplier list against the estimate."
 9. **"Ask Sadrah for Zharan's terms."** `[show if: done.p2-sadrah && !flag.zharan_financing_project && (flag.zharan_financing || flag.zharan_financing_studied) && flag.great_project == 3]` `[flag: zharan_financing_project = 3]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "I'll ask Sadrah to mark the orders his bank would cover. Marne can check the supplier list against the estimate."
 10. **"Ask Sadrah for Zharan's terms."** `[show if: done.p2-sadrah && !flag.zharan_financing_project && (flag.zharan_financing || flag.zharan_financing_studied) && flag.great_project == 4]` `[flag: zharan_financing_project = 4]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "I'll ask Sadrah to mark the orders his bank would cover. Marne can check the supplier list against the estimate."
 11. **"Ask Sadrah for Zharan's terms."** `[show if: done.p2-sadrah && !flag.zharan_financing_project && (flag.zharan_financing || flag.zharan_financing_studied) && flag.great_project == 5]` `[flag: zharan_financing_project = 5]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "I'll ask Sadrah to mark the orders his bank would cover. Marne can check the supplier list against the estimate."
 12. **"Ask Sadrah for Zharan's terms."** `[show if: done.p2-sadrah && !flag.zharan_financing_project && (flag.zharan_financing || flag.zharan_financing_studied) && flag.great_project == 6]` `[flag: zharan_financing_project = 6]` `→ lenders`
-   ↳ > **Celeste Aroun:** "I'll ask which bank we'd be dealing with and when each payment would fall due."
+   ↳ > **Celeste Aroun:** "I'll ask Sadrah to mark the orders his bank would cover. Marne can check the supplier list against the estimate."
 13. **"Return to the financing schedule."** `→ opening`
 14. **"Let Treasury follow up on the requests."** `[show if: flag.pryce_financing_project || flag.zharan_financing_project]` `[flag: project_financing_instruction = request]`
    ↳ Fontes takes the estimate with him. Aroun keeps the page with the requests so she can send them to the embassies.

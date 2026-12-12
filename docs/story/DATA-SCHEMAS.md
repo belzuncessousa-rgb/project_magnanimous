@@ -100,7 +100,8 @@ One file per item; the filename is the id.
 id: c1t1-voice-tamarin
 paper: voice            # ledger | clarion | voice | dispatch | canopy
 chapter: 1
-turn: 1                 # edition printed at the end of this turn
+turn: 1                 # issue containing the article
+after_scene: p1-inauguration   # optional, publish once the named meeting finishes
 when: "!flag.address_skipped_welf"
 priority: 1             # lower = higher on the page within its paper
 ---
@@ -113,3 +114,5 @@ Body: one paragraph, the paper's slant, no mechanics.
 Writers provide mutually exclusive variants (`when` / `!when`) when one paper reacts differently to the same decision.
 Items can also be queued from a choice with `[news: paper-id item-id]`; a queued item ignores the turn's candidate list but
 still respects its own `when`.
+
+An article with `after_scene` can appear as soon as the named scene completes. Its date and condition must match at that moment. The closing edition keeps already published articles even if a later decision changes the state. Add `queued: true` for a story that must only run after its meeting or an explicit queue entry. Otherwise normal closing selection also applies. First-hand posts with no newspaper article use the scene and condition in `src/game/social.ts`.

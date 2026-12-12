@@ -168,13 +168,13 @@ The chief of staff calls Rosa Delmar from the next room. She leaves the door ope
 
 > `[if: flag.files_outcome == 'waiting' && flag.archive_military_registers_open]` **Rosa Delmar:** "We'll keep going to the room. Can the registrar tell us where to ask for the files that are still closed? Some of us have got as far as a date."
 
-`[if: flag.anticorruption_formed && !flag.salgado_resigned && (flag.lara_benefit > 0 || flag.corruption >= 3 || flag.accountant_review == 'receipt' || flag.celia_priority_decision == 1)]` `→ own-file`
+`[if: flag.anticorruption_formed && !flag.salgado_resigned && (flag.lara_benefit > 0 || flag.corruption >= 3 || flag.accountant_review == 'receipt' || flag.celia_priority_decision == 1 || flag.port_service_terms == 'preference' || flag.port_accounts == 'selective' || flag.port_accounts == 'bargain')]` `→ own-file`
 
 → close
 
 ## own-file | Her Own Department
 
-⚙️ Salgado stays behind (corruption dossier). Shown only when her Anti-Corruption Department exists, she is still minister, and a decision of Lara's own has reached it (`lara_benefit`, government corruption, the accountant's receipt, the priority asked for Celia). She names the decision, not its conclusion. Tone: formal and personal at once; two former colleagues. Decision: `own_file` = cooperate / pending / suppressed, read by the case at 7.3 (`term-case`), the press and the epilogue. Asking her to wait, or folding the department, is her red line: she resigns here and nowhere else (`salgado_resigned`), and from then on every scene has an acting Justice minister. The first option keeps her.
+⚙️ Salgado stays behind (corruption dossier). Shown only when her Anti-Corruption Department exists, she is still minister, and a decision of Lara's own has reached it (`lara_benefit`, government corruption, the accountant's receipt, the priority asked for Celia, or the presidential towage instructions). She names the decision, not its conclusion. Tone: formal and personal at once; two former colleagues. Decision: `own_file` = cooperate / pending / suppressed, read by the case at 7.3 (`term-case`), the press and the epilogue. Asking her to wait, or folding the department, is her red line: she resigns here and nowhere else (`salgado_resigned`), and from then on every scene has an acting Justice minister. The first option keeps her.
 
 The others leave. Salgado stays in her chair and takes a thin folder out of the larger one.
 
@@ -200,7 +200,13 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 > `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision != 1 && flag.accountant_review == 'receipt']` **Renata Salgado:** "An accountant brought us two payment references. We gave her a receipt. The department wants to know who decided that was as far as we would go."
 
-> `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision != 1 && flag.accountant_review != 'receipt']` **Renata Salgado:** "Favours paid for votes, and papers that were filed without the page that explained them."
+> `[if: !(flag.lara_benefit > 0) && flag.celia_priority_decision != 1 && flag.accountant_review != 'receipt' && flag.corruption >= 3 && !(flag.port_service_terms == 'preference' || flag.port_accounts == 'selective' || flag.port_accounts == 'bargain')]` **Renata Salgado:** "Favours paid for votes, and papers that were filed without the page that explained them."
+
+> `[if: flag.port_accounts == 'selective']` **Renata Salgado:** "The committee got one towage bill. The Treasury copy lists two. My investigators have asked whoever prepared the return to account for the second one."
+
+> `[if: flag.port_accounts == 'bargain']` **Renata Salgado:** "Both standby claims were paid. The next rota came from a party office. The board secretary wants to know who gave that office the authority."
+
+> `[if: flag.port_service_terms == 'preference' && flag.port_accounts != 'selective' && flag.port_accounts != 'bargain']` **Renata Salgado:** "East Quay got first call on the strength of a letter you signed. A pilot gave us its number. We're asking for the original and the bids available to you that day."
 
 > **Renata Salgado:** "I thought you ought to hear it from me before the investigators start asking for records. That's as much as I can do for you, Madam President."
 

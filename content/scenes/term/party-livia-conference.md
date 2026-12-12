@@ -15,11 +15,11 @@ turn: 3
 
 Livia sets the cabinet papers in front of you. She has marked the two decisions due before the weekend. From her own folder she takes a card from the OPP conference, with the proposed date of the leadership ballot.
 
-> **Livia Harvan:** "The state delegates who asked me to stand sent me their signatures this morning. I checked them against the conference roll and filed my name. I want to lead the party."
+> **Livia Harvan:** "I want to lead the party. The state delegates sent me the last signatures this morning. I counted them myself before I put my name in."
 
 She turns the card over. The deadlines for nominations and objections are on the back.
 
-> **Livia Harvan:** "The clerk still has to confirm the ballot. I wanted to tell you myself before you heard it from one of the delegates."
+> **Livia Harvan:** "The clerk is checking the ballot now. Knowing my delegates, I have about half an hour before one of them calls you. I wanted you to hear it from me."
 
 > **Livia Harvan:** "If they elect me, I'll hand in my notice as Chief of Staff when the clerk certifies the result. I've put the cabinet's next appointments in order for whoever takes the diary."
 

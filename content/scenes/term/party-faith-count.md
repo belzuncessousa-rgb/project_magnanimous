@@ -36,6 +36,30 @@ At the municipal meal hall beside Sugar Bay cathedral, the Health minister holds
 
 The long tables have been pushed against the walls. One table stands in the middle with the municipal book open on it.
 
+`[if: flag.centre_grant_request == 'costed' || flag.centre_grant_request == 'municipal']` `→ cooks`
+
+→ delegations
+
+## cooks | What a Plate Costs
+
+A cook slips a folded sheet under the cover of the meal book. The secretary pulls it out again. “You did the sums, Alzira. You tell her.”
+
+> **Alzira:** "Three kitchens costed the same lunch. One's in a chapel, one belongs to the parish, and ours is upstairs at the bus depot. We all buy beans from the same man. Last winter he stopped giving us credit. The man at the chapel paid him out of his own pocket."
+
+> `[if: flag.centre_grant_request == 'costed']` **Municipal secretary:** "Your office asked for costs and an application anyone could use. The three cooks brought both. They want to be able to file here themselves."
+
+> `[if: flag.centre_grant_request == 'municipal']` **Municipal secretary:** "You sent the original application to us. We heard the three cooks together. The depot has no church to put its name on the form."
+
+1. **Hear the delegations before settling next year's terms.** `→ delegations`
+2. **Pay participating kitchens directly for meals, with a municipal audit.** `[cost: 4 FC]` `[flag: faith_table = direct]` `[muul loyalty +1]` `[baal loyalty -1]` `[+1 WELF]` `→ close`
+   ↳ > **Lara Vento:** "Take applications at the town hall. Each kitchen signs for its own meals and keeps its receipts. If the books come up short, the council can come back to whoever signed."
+   ↳ Alzira signs for the depot. The chapel cook asks if the council will accept a grocer's bill paid by someone else. The secretary asks him to bring the grocer with him on Tuesday.
+3. **Keep the new money in the municipal kitchen and open a second sitting.** `[cost: 4 FC]` `[flag: faith_table = municipal]` `[+1 ECON]` `[-1 RELIG]` `→ close`
+   ↳ > **Lara Vento:** "The town can hire a second shift here. Put the hours on the door. People who come straight from a service should have the same chance of a plate as somebody coming off the bus."
+   ↳ > **Alzira:** "Then I'll tell the depot we still owe the grocer. Tell me when the late sitting starts, though. I can send the drivers down."
+
+## delegations
+
 `[if: (flag.pulpit_tour || flag.fff_deal == 'donations' || flag.faith_concession == 'curriculum' || flag.faith_concession == 'holiday') && !flag.fff_baal_hostile]` `→ room-pulpit`
 
 `[if: flag.holy_visit == 'state' || flag.communion_kitchens == 'offered' || flag.communion_service_operating]` `→ room-parish`

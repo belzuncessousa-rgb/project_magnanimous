@@ -11,6 +11,9 @@ section. Move finished tasks to **Done** with the commit hash.
 
 |---|---|---|---|---|---|
 | OPENING-DIARY | chatgpt | review | ui, story | Fixed Lara portrait and pre-address orientation with Amanda | Author request, 12 December |
+| ARC-PRESS | chatgpt | review | story, ui | Follow first-term decisions through the public record and publish coverage after meetings throughout the turn | [Nineteen arcs and four campaign replays](../story/arcs/TERM-TRACE-DECEMBER-12.md) |
+| PORT-ACCOUNTS | chatgpt | review | story, mechanics | Follow the port contract across the spending vote, dispatch, Justice and the Senate. Reward a prepared tender and review the family callbacks. | [Route matrix](../story/arcs/TERM-TRACE-DECEMBER-12.md#the-port-appointment-the-night-boats-and-the-public-accounts) |
+| CAST-VOICE | chatgpt | review | story, ui | Character relationships, final speeches, public accounts and Codex roles | [Editorial plan and listening notes](../story/rewrite/PLAYABLE-SCENE-REVIEW.md#december-12-follow-up-on-voice-and-relationships) |
 | SCENE-PEOPLE | chatgpt | review | ui, design | Character cards, fixed room portraits and entrances | See e2e/scene-people.spec.ts and docs/SCENE-FORMAT.md |
 | STORY-PLAY | chatgpt | review | story, ui | Author-requested dialogue pass across 238 scene files and portrait selection on New game | See the 8 December log and e2e/lara-appearance.spec.ts |
 | SOCIAL | chatgpt | done | ui, design | Personal timelines and reactions for the first term | Tablet Social · 9f6c8ae and 09b68ca |
@@ -115,3 +118,4 @@ section. Move finished tasks to **Done** with the commit hash.
 - Playthrough atlas and tablet · chatgpt · done · Local correspondence, country and state sheets, app icons and unread counters.
 - Playthrough cast directory and atlas · chatgpt · review · Renata likeness, ages and hometowns, party affiliations and local map scales.
 - First-term playable dialogue · chatgpt · review · [Scene-by-scene reading and revisions](../story/rewrite/PLAYABLE-SCENE-REVIEW.md).
+- Cast framing and character poses · chatgpt · review · Cabinet-scale standing portraits, individual supporting-cast gestures, seated continuity for Kesht and Works, revised Voss and Solano.

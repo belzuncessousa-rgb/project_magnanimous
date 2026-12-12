@@ -99,7 +99,24 @@ Fontes sets the Corvel binder between you and Marne. A tab marks annex nine, whe
    ↳ > **Alexander Fontes:** "I'll ask Renata to prepare the notice. We need her advice on what can continue if Corvel files in court."
    ↳ > **Tobias Marne:** "I'll start the tender papers. The site office can still tell us what condition the old work is in."
 
+`[if: flag.contractor == 3]` `→ tender`
+
 → close
+
+## tender | The Uncontested Work
+
+> **Tobias Marne:** "Corvel can dispute the half-built mains. Nobody disputes that the street trenches still have to be dug. I can put that part out on its own if Treasury will certify a price for it."
+
+> `[if: flag.corvel_costed]` **Alexander Fontes:** "I can certify that today. The comparison you had me do lists the trench prices separately."
+
+> `[if: !flag.corvel_costed]` **Alexander Fontes:** "I can take a surveyor off the ministry estimates to certify that lot this week. Otherwise we wait for the whole tender."
+
+1. **"Keep the works in a single tender."** `→ close`
+   ↳ Marne puts the trench schedule back with the disputed mains.
+2. **"Use the certified prices. Tender the trenches separately."** `[show if: flag.corvel_costed]` `[flag: corvel_separate_lot = true]` `→ close`
+   ↳ Marne gives the site office the trench schedule. Corvel's claim on the old mains stays with Justice.
+3. **"Take the surveyor off estimates and tender the trenches separately."** `[show if: !flag.corvel_costed]` `[cost: 1 PT]` `[flag: corvel_separate_lot = true]` `→ close`
+   ↳ Fontes moves the estimates meeting. The surveyor and Marne take the trench schedule downstairs.
 
 ## close
 

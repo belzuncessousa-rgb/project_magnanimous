@@ -83,7 +83,7 @@ Kaval leaves the vacancy folder to one side. She sets the disputed papers in fro
 
 > `[if: flag.nf_pact == 'curriculum']` **Helena Kaval:** "Senator Daur's office has sent a list of chapters to remove from the history syllabus. My staff are the ones the teachers will ask what they can put on the exam."
 
-> **Helena Kaval:** "I have served three governments. These papers ask me to put somebody else's decision into the classroom. If you keep the instruction, you'll need another minister to sign it."
+> **Helena Kaval:** "Three governments have asked me to change what a school teaches. I've always been willing to go into a staff room and explain why I signed. I wouldn't sign this. If you want it to go ahead, you'll need another minister."
 
 1. **"A voluntary hour, outside class time. The schools lend the room and nothing else."** `[show if: flag.faith_concession == 'curriculum']` `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `[fff opinion -1]` `→ curriculum-after`
    ↳ > **Helena Kaval:** "A room after four o'clock. Families decide whether to come, and the school takes no attendance. I'll tell the head she can lend the key."

@@ -37,7 +37,7 @@ Kesht lowers the window a little to hear the loudspeakers. A man is reading out 
 
 > `[if: flag.nf_meeting_missed || (!flag.nf_channel && !done.party-nf-solano)]` **Darian Kesht:** "He will say that Daur's invitation was never answered. I delivered it myself."
 
-> `[if: !flag.nf_channel && !done.party-nf-solano && !flag.pec_passed && !flag.tekoku_fund]` **Darian Kesht:** "Nobody at the palace answered Daur’s invitation. He’s still waiting to hear about those clauses, too."
+> `[if: !flag.nf_channel && !done.party-nf-solano && !flag.pec_passed && !flag.tekoku_fund]` **Darian Kesht:** "The passages he underlined in the draft are about who runs the offices here and who pays. He'll want an answer on both."
 
 > `[if: flag.nf_channel == 'open' || flag.nf_channel == 'tekoku']` **Darian Kesht:** "Solano's people say he'll stick to the offices and the money. You kept a door open to him. Daur has sent round his own speech."
 

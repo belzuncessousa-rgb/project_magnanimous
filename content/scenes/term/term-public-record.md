@@ -32,6 +32,14 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 `[if: flag.livia_ballot_status == 'other_candidate']` The OPP conference elected another candidate. Livia will finish the term as Chief of Staff.
 
+`[if: flag.port_accounts == 'joint']` The port's accounts show one night tug on the east quay. Two paid crews had been answering the same call. Both orders are attached for publication.
+
+`[if: flag.port_accounts == 'selective']` The Senate docket lists a towage bill from East Quay. A committee member has requested the matching page from Treasury. The request is public.
+
+`[if: flag.port_accounts == 'bargain']` The port has published its new night rota. The board lists the OPP office as the contact for changes.
+
+`[if: flag.port_accounts == 'paid' || (flag.port_service_terms && !flag.port_accounts)]` The port's annual accounts still list two desks with authority to book night cover. Treasury has entered both standby payments against the same six dates.
+
 > `[if: flag.port_assessment_public]` **Livia Harvan:** "The port published how its appointments met the requirements. The press office can send that page with the record of your inaugural commitments."
 
 > `[if: flag.veldra_address_notice && flag.veldra_name_effective]` **Livia Harvan:** "The municipal register uses Estuário. The federal mailrooms have both valid address forms."

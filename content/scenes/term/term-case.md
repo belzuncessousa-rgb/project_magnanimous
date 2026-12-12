@@ -15,11 +15,13 @@ turn: 3
 
 ## opening
 
-⚙️ The committee's request now opens from more than one paper (corruption dossier; draft 2 B). `case_source` is written by the engine at the start of 7.3 (src/game/record.ts `caseSource`): `bench` (the Avros bargain or a government known to deal: the old gate), `department` (Renata Salgado's own file on the presidency, handed over or left pending at 6.1) or `press` (the Ledger's story about Lara's own gain, published at 7.1). Livia says which, as the person who has to assemble the answer. Either reply sends the case to the hearing at 8.1 (`hearing_requested`); answering through counsel is read at the finding (`hearing_counsel`). Skipped: the hearing goes ahead without the government's records (`hearing_records = withheld`, engine): ignoring the notice does not make the case vanish. This scene is the warning, one turn before the hearing and two before a possible removal.
+⚙️ The committee's request now opens from more than one paper (corruption dossier; draft 2 B). `case_source` is written by the engine at the start of 7.3 (src/game/record.ts `caseSource`): `bench` (the Avros bargain or a government known to deal: the old gate), `department` (Renata Salgado's own file on the presidency, handed over or left pending at 6.1) or `press` (the Ledger's story about Lara's own gain, published at 7.1). A fourth source, `port`, opens when Lara sent a selective towage return and the pilots submitted the full log. Livia says which, as the person who has to assemble the answer. Either reply sends the case to the hearing at 8.1 (`hearing_requested`); answering through counsel is read at the finding (`hearing_counsel`). Skipped: the hearing goes ahead without the government's records (`hearing_records = withheld`, engine): ignoring the notice does not make the case vanish. This scene is the warning, one turn before the hearing and two before a possible removal.
 
 The chief of staff brings the committee's letter and the attached schedule. Each item has a space for the name of the office that holds it.
 
 > **Livia Harvan:** "The clerk has asked us to identify the records we can send before the hearing. I've marked the entries that are still under seal."
+
+> `[if: flag.case_source == 'port']` **Livia Harvan:** "The pilots sent in both call signs. The committee has only the East Quay bill you released. The clerk wants the second bill and the instruction that kept it out of the return."
 
 > `[if: flag.case_source == 'department']` **Livia Harvan:** "It began in the anti-corruption department. The committee cites the file Justice opened on this office. It wants the government records that go with it."
 

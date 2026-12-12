@@ -134,7 +134,7 @@ Vidal has put a second sheet under the estimate. Down the left are the names of 
 
 > `[if: flag.faith_concession != 'curriculum' && flag.nf_pact == 'curriculum' && flag.nominee.nf_commission == 'accepted']` **Helena Kaval:** "The commission's chairman signed the list of chapters before it reached my ministry. I am told you were asked about him by name."
 
-> **Helena Kaval:** "I want to give the head an answer she can use. If you mean to keep this in the school day, you'll need another minister to sign it."
+> **Helena Kaval:** "I owe the teachers an answer before they go back into class. I'll sign the instruction myself if you withdraw this. If it goes ahead, the signature will have to be somebody else's."
 
 1. **"A voluntary hour, outside class time. The schools lend the room and nothing else."** `[show if: flag.faith_concession == 'curriculum']` `[flag: curriculum_answer = voluntary]` `[kaval loyalty -1]` `[fff opinion -1]`
    ↳ > **Helena Kaval:** "After classes end. No teacher has to take attendance. I'll send the head that instruction, and I'll stay."

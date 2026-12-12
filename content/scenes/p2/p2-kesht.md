@@ -34,7 +34,7 @@ Once Livia and Sá have gone, Kesht closes the door. He has kept one folder on t
 
 > **Lara Vento:** "If I brought Renata in here now, could you play her something she could use?"
 
-> **Darian Kesht:** "I have recordings and bank records for all three. There's enough for me to bring this to you. The case for a trial would be Salgado's to make."
+> **Darian Kesht:** "I have recordings and bank records for all three. I'd put my name on a briefing about all three. Ask Salgado which of them she'd put in front of a judge."
 
 > "How sure are you about the man at the port?"
 

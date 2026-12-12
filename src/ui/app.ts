@@ -16,6 +16,7 @@ import { showTermBudget } from './term-budget';
 import { countElection, termTurnsLeft } from '../game/term';
 import { showProjectFiles } from './project-files';
 import { socialIssues } from '../game/social';
+import { codexRole } from '../game/acting';
 import { showTablet, type TabletApp, type TabletOptions, type TabletPage } from './tablet';
 import { tokenFor } from './tokens';
 import { VNView } from './vn';
@@ -381,7 +382,8 @@ export class App {
       people: people.map(person => {
         const profile = this.content.world.actors.find(actor => actor.id === person.id);
         const party = person.party && g.state.actors[person.party];
-        return { ...person, age: profile?.age, hometown: profile?.hometown, partyName: party ? party.name : undefined };
+        return { ...person, role: codexRole(person, g.state), age: profile?.age, hometown: profile?.hometown,
+          biography: profile?.biography, partyName: party ? party.name : undefined };
       }),
       readItems: g.state.readTabletItems,
       onReadItems: ids => {
@@ -813,10 +815,9 @@ export class App {
     this.hideInfo();
     this.cancelTargeting();
     this.layer.classList.add('hidden-ui');
-    if (id === 'p1-tutorial') {
-      this.map.el.inert = true;
-      this.layer.inert = true;
-    }
+    // The scene owns input until its return transition and autosave finish.
+    this.map.el.inert = true;
+    this.layer.inert = true;
     let closingDone = false;
     try {
       // One meeting at a time: the scene, then every scene that belongs to the same meeting (front matter `follows`),

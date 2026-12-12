@@ -1,5 +1,6 @@
 ---
 id: n82-clarion-pastors-lara
+after_scene: party-fff-endorsement
 paper: clarion
 chapter: 8
 turn: 2

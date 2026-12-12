@@ -56,11 +56,11 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.term_ending == 'handover' && flag.election_winner == 'lucas' && flag.lucas_breach]` **Lucas Belzens:** "Thank you. Send the list to the party office. I'd like both our secretaries there for the transfer."
 
-> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && flag.bond.solano >= 2 && !flag.solano_breach]` **Edvar Solano:** "Thank you, Lara. I'll come for the folder myself. Do you have a few minutes to spare when I get there?"
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && flag.bond.solano >= 2 && !flag.solano_breach]` **Edvar Solano:** "Lara. I'm glad it's you on the line. I'll come for the folder myself. I'd like ten minutes with you before everybody starts coming through the door."
 
 > `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && !(flag.bond.solano >= 2) && !flag.solano_breach]` **Edvar Solano:** "Thank you, Madam President. Let me know what day suits you for the handover and I'll be there."
 
-> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && flag.solano_breach]` **Edvar Solano:** "Thank you, Madam President. We'll meet at the transfer. I have nothing to discuss in private."
+> `[if: flag.term_ending == 'handover' && flag.election_winner == 'solano' && flag.solano_breach]` **Edvar Solano:** "I'll see you at the transfer, Madam President. Anything you'd like to say to me can wait until the doors are open."
 
 ⚙️ Why the country voted as it did (election dossier 7.2 item 6): two or three lines, one per decisive state. `election.decisive.<region>` marks up to three states that weighed most in the certified count; `election.leader.<region>` and `election.reason.<region>` say who carried each and the largest term in Lara's margin there. Only for an election Lara contested. No figures. Tone: the first paragraph of the morning paper. A writer may split the lines by reason (growth, scandal, the foreign papers, the campaign) later; the skeleton separates only "the record there" from the rest.
 
@@ -334,6 +334,8 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.cartels == 'war']` The river is still fought over. A list of the dead is clipped to the reports for the next office.
 
+`[if: flag.cartel_hall]` A woman on the Ibira landing has kept the map she took to your campaign meeting. She got as far as circling the path before the extra chairs filled. Her question never made the minutes.
+
 `[if: flag.record.cartels == 'accommodated']` The arrangement on the river holds. Someone will have to explain it to the next president in person. There's no written record.
 
 `[if: flag.record.cartels == 'active' || !flag.record.cartels]` The Red Tree and the Piranhas are where they were when you took office. Their files are both in the handover.
@@ -394,7 +396,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.fff_endorses == 'solano']` Faith and Family's pastors read Solano's name from their pulpits.
 
-`[if: flag.fff_endorsement_announced]` Faith and Family endorsed you on written terms. The meal-centre appropriation it was promised is the first item it will ask the next Senate for.
+`[if: flag.fff_endorsement_announced && flag.cabinet_betrayed.fff]` The first Faith and Family circular backs your ticket. The second, issued after the cabinet change, tells the halls to campaign for Solano. Muul has kept both in the folder with the meal-centre bill.
+
+`[if: flag.fff_endorsement_announced && !flag.cabinet_betrayed.fff]` Faith and Family endorsed you on written terms. The meal-centre appropriation it was promised is the first item it will ask the next Senate for.
 
 `[if: flag.curriculum_answer == 'kept' && flag.faith_concession == 'curriculum']` The family hour is on the school timetable. A head teacher has written to ask how to mark the register when a parent takes a child home.
 
@@ -432,6 +436,20 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.faith_table == 'trucks']` The state's trucks are promised to both churches' kitchens for the next dry season. The order is in the Health ministry's file.
 
+`[if: flag.faith_table == 'direct']` At the town hall in Sugar Bay, the chapel cook and the woman from the bus depot queue at the same window with their receipts. Alzira counts hers before she leaves. On the way back to the depot she stops at the grocer’s.
+
+`[if: flag.faith_table == 'municipal']` The town hall pays for a second sitting at the municipal kitchen. The depot still buys its own beans. Drivers finishing late can eat at the municipal hall.
+
+`[if: flag.meal_receipt == 'runner']` The name beside a meal carried home is the runner's. The first time the auditor checks the book, the cook can account for every plate that went upstairs.
+
+`[if: flag.meal_receipt == 'return']` The kitchens keep the returned slips from meals taken home. On the top one a woman has written that her father would like a smaller helping of rice.
+
+`[if: flag.meal_receipt == 'council']` The council has the driver’s copy of the form on its agenda. In the space for a witness his father has written the time the plate arrived.
+
+`[if: flag.fff_meals_separate]` Copies of the cooks’ accounts are available at the town hall. The chapel cook keeps one on the shelf with the scales. People who stop by to ask him about the election sometimes stay to look at what a lunch costs.
+
+`[if: flag.fff_endorsement_counteroffer && !flag.fff_endorsement_announced]` The conference keeps the programme Lara sent back. The press copy in Muul's folder still has two empty spaces for signatures.
+
 `[if: flag.faith_table == 'witness']` Your name is in the Sugar Bay meal book for one year, as a witness, under the Archbishop's and Pastor Muul's.
 
 ⚙️ Checked against the year's count on 3 December (the endings reviewer's job, done by the fixer). Two pairs could contradict each other and no longer can: a president the Communion thought well of who then signed the municipal meals over to the Tabernacle on Baal's camera (`faith_table == 'tabernacle'`) does not read that she "did not hurry that along"; and where the Archbishop signed the common hall or kept the parishes' place (`communion_stood`), he is not also said to have stopped asking for an audience.
@@ -440,7 +458,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.fff_endorsement_announced || flag.pulpit_tour || flag.faith_concession == 'curriculum' || flag.faith_table == 'tabernacle') && opinion.communion <= -1 && !flag.communion_stood]` Archbishop Therecio has not asked for an audience since the Tabernacle was given what it asked.
 
-`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour && flag.faith_table != 'common' && flag.faith_table != 'tabernacle' && flag.faith_table != 'open' && flag.faith_table != 'exempt' && flag.faith_table != 'trucks']` The churches are where they were. No church was given state money or a say in the timetable.
+`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour && flag.faith_table != 'common' && flag.faith_table != 'tabernacle' && flag.faith_table != 'open' && flag.faith_table != 'exempt' && flag.faith_table != 'trucks' && flag.faith_table != 'direct' && flag.faith_table != 'municipal' && flag.faith_table != 'parish']` The churches are where they were. No church was given state money or a say in the timetable.
 
 ⚙️ Crises that were survived (endings review round 2, B31): one plain line each, so a crisis the president came through is on the last page and not only in the address. Each reads a flag its own scene wrote.
 
@@ -534,7 +552,9 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.record.debt_holder == 'federation']` The next Treasury inherits the share refinanced by the Federation. The river cooperation clause has its own file.
 
-`[if: flag.record.debt_holder == 'savers']` A good part of it is owed to Kunasaians who bought the bonds.
+`[if: flag.record.debt_holder == 'savers' && !flag.forecast_bonds_published]` A good part of it is owed to Kunasaians who bought the bonds.
+
+`[if: flag.forecast_bonds_published]` The bus drivers’ pension committee has filed the public schedule beside its bond statements. At its last meeting a driver used the two sheets to check what the Treasury had paid his fund.
 
 `[if: flag.record.debt_holder == 'repudiated' || flag.record.debt_holder == 'default']` Treasury has filed the notice about the disputed debt alongside the amounts lenders still claim.
 
@@ -714,7 +734,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && flag.bond.lucas >= 2 && !flag.lucas_breach]` Lucas Belzens opposes you in public and still takes your calls.
 
-`[if: flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` Lucas Belzens speaks of you correctly and briefly.
+`[if: flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` When someone asks Lucas Belzens about you in an interview, he calls you President Vento. He answers the question and takes the next one.
 
 `[if: flag.candidate != 'cp' && flag.lucas_breach]` Lucas Belzens has a standing instruction for his office. When you call, a secretary stays on the line.
 
@@ -1086,7 +1106,7 @@ The chief of staff leaves the new diary open. A staff member brings in the same 
 
 `[if: !flag.handover_seen && flag.election_winner == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` On the day of the transfer the leader of the Movement's bench comes up the stairs with one clerk.
 
-> `[if: !flag.handover_seen && flag.election_winner == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "Madam President. Thank you for having it ready. My office will sign for it."
+> `[if: !flag.handover_seen && flag.election_winner == 'pm' && (flag.avros_charged || flag.avros_outcome == 3)]` **Movement bench leader:** "Thank you, Madam President. Who needs my signature? I can do it while we’re both here."
 
 `[if: !flag.handover_seen && flag.election_winner == 'pm']` You hand over the folder.
 

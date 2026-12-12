@@ -58,7 +58,7 @@ Marne opens the river plan beside a sheet of proposed sailing times. The survey 
    ↳ > **Tobias Marne:** "I'll send the partner the list of landings and ask for a timetable it can confirm once the inspections are done."
 3. **"A concession to a private operator."** `[gain: 6 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[-2 ECON]`
    ↳ Fontes enters the one-time payment and leaves the requirements for access attached to the operator's copy.
-4. **"A concession to the foreign partner from Zharan."** `[show if: flag.project2_financing == 'zharan' || flag.project2_financing == 'both']` `[gain: 8 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
+4. **"A concession to the foreign partner from Zharan."** `[show if: !flag.zharan_financing_closed && (flag.project2_financing == 'zharan' || flag.project2_financing == 'both')]` `[gain: 8 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
    ↳ > **Alexander Fontes:** "I'll enter the 8.0 for the concession and send the Zharani operator the terms for the agreed landings."
 7. **"A concession to the Arennian partner."** `[show if: flag.project2_financing == 'federation' || flag.project2_financing == 'both']` `[gain: 8 FC]` `[flag: project2_awarded = 5]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[federation relation +1]` `[zharan relation -1]`
    ↳ Fontes enters the Arennian operator's 8.0 on the concession line. Marne sets aside its copy of the agreed landings.

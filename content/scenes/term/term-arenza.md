@@ -57,6 +57,6 @@ Celeste Aroun brings a copy of the notice from the Arenzan embassy. It goes to t
 1. **"Leave it. Kunasai was not at the table and will not pretend it was."** `[flag: arenza_terms = held]`
    ↳ > **Celeste Aroun:** "I'll thank him for the call. Our drivers will still need the separate forms at the border."
 2. **"Sign the customs article. Late is better than absent."** `[flag: arenza_terms = narrow]` `[arenza relation +1]` `[aroun loyalty +1]`
-   ↳ > **Celeste Aroun:** "I'll send him the signed page. I'll ask his office when the drivers here can start using the new form."
+   ↳ > **Celeste Aroun:** "I'll send him the page with both signatures. Before we tell the drivers, I'd like somebody at his end to tell me which morning the new form will actually get a truck through."
 
 → END

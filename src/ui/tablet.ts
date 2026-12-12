@@ -31,7 +31,7 @@ export interface TabletReport {
   read: boolean;
 }
 
-type CodexPerson = Actor & { age?: number; hometown?: string; partyName?: string };
+type CodexPerson = Actor & { age?: number; hometown?: string; biography?: string; partyName?: string };
 
 export interface TabletOptions {
   edition: Edition;
@@ -373,9 +373,8 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
         };
         bar.append(dates);
       }
-      const posts = !issue || (issue === latest && issue.dateLabel === options.edition.dateLabel)
-        ? pressPosts(options.edition) : [];
-      markRead('social', [...(issue?.posts.map(post => postKey(issue.slot, post)) ?? []), ...posts.map(({ item }) => pressKey(item.id))]);
+      const posts = issue ? pressPosts(issue.edition, issue.slot) : pressPosts(options.edition);
+      markRead('social', [...(issue?.posts.map(post => postKey(issue.slot, post)) ?? []), ...posts.map(({ item, date }) => pressKey(item.id, date))]);
       const personal = (issue?.posts ?? []).map(post => personalPost(post));
       const press = posts.map(pressPost);
       for (let i = 0; i < Math.max(personal.length, press.length); i++) {
@@ -384,7 +383,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
       }
       if (feed.childElementCount) page.append(feed);
       else page.append(h('div', { class: 'np-empty-state' }, h('span', { 'aria-hidden': 'true' }, '◉'), h('h2', {}, 'The feed is quiet'),
-        h('p', {}, 'Press posts appear here alongside the newspaper edition.')));
+        h('p', {}, 'When a paper reports a story, you can read it here.')));
       screen.append(page);
     };
 
@@ -421,6 +420,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
             h('div', { class: 'np-page-kicker' }, 'Codex'),
             h('h1', {}, person.name),
             person.role ? h('p', { class: 'np-codex-role' }, person.role) : '',
+            person.biography ? h('p', {}, person.biography) : '',
             h('dl', { class: 'np-codex-facts' },
               ...[['Age at inauguration', person.age], ['Hometown', person.hometown], ['Party', person.partyName]]
                 .flatMap(([label, value]) => value ? [h('dt', {}, String(label)), h('dd', {}, String(value))] : [])),

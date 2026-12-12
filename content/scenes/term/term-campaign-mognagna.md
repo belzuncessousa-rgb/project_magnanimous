@@ -116,6 +116,10 @@ The chair takes your end of the table and gives it a shake. One leg is short. A 
 
 > `[if: flag.faith_table == 'common']` **Resident:** "I eat at the hall by the bus station now. Wednesdays the pastor's people cook, Thursdays the parish. It's the same pot. They say you were in the room when they signed."
 
+> `[if: flag.faith_table == 'direct']` **Resident:** "My sister cooks up at the depot. Used to be she had to borrow the chapel stamp. Last month she went to the town hall with a bill and her own name on it. She’s still waiting on the money for March."
+
+> `[if: flag.faith_table == 'municipal']` **Resident:** "I come off the late bus at half past one. Used to be they’d be stacking the chairs. Now there’s a whole sitting to go. My daughter still eats first thing at the chapel."
+
 > `[if: flag.faith_table == 'tabernacle']` **Resident:** "The meal tickets are stamped at the Tabernacle's hall now. My mother still goes to the parish kitchen. Nobody stamps anything there."
 
 > `[if: opinion.communion <= -1 && (flag.holy_visit == 'state' || flag.holy_visit == 'pastoral' || flag.communion_kitchens == 'offered' || flag.communion_service_operating)]` **Resident:** "The vicar said he would come tonight. Then he said the parish had been asked to keep out of it."

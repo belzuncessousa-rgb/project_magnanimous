@@ -1,5 +1,6 @@
 ---
 id: n41-ledger-pec-withdrawn
+after_scene: term-pec-vote
 paper: ledger
 chapter: 4
 turn: 1

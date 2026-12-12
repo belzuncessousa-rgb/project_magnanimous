@@ -1,4 +1,5 @@
 import type { GameState } from '../core/types';
+import { test } from '../core/query';
 
 export const accounts = {
   nara: ['Nara Luzia', 'NaraSings', 'celebrity_communications'],
@@ -6,7 +7,7 @@ export const accounts = {
   lino: ['Lino Vieira', 'LinoOnRoute'],
   lena: ['Lena Sá', 'LenaByTheSea'],
   teo: ['Teo Nunes', 'TeoAfterDark'],
-  joana: ['Joana Reis', 'FirstCrossing'],
+  joana: ['Joana Barreto', 'FirstCrossing'],
   davi: ['Davi Melo', 'DaviInTheFields'],
   iara: ['Iara Costa', 'OneMoreFrame'],
   rui: ['Rui Vieira', 'RuiRepairs'],
@@ -18,6 +19,9 @@ export const accounts = {
   keln: ['Ziara Keln', 'ZiaraKeln', 'keln'],
   tuyu: ['Iracema Tuyú', 'IracemaTuyu', 'tuyu'],
   rosa: ['Rosa Delmar', 'RosaDelmar', 'delmar'],
+  meals: ['Joana Reis', 'JoanaAtLunch', 'nominee_fff_centres'],
+  works: ['Martin Works', 'MartinAtStrawberry', 'works'],
+  muul: ['Kerner Muul', 'KernerMuul', 'muul'],
   ashby: ['Conrad Ashby', 'PresidentAshby', 'ashby'],
   kasrai: ['Daryun Kasrai', 'PremierKasrai', 'kasrai'],
   varn: ['Ottilie Varn', 'OttilieVarn', 'varn'],
@@ -67,6 +71,95 @@ export interface Post {
 const post = (author: Account, body: string, photo?: Post['photo'], reply?: Post['reply']): Post =>
   ({ author, body, photo, reply });
 
+// Each writer can see the public notice, service or gathering they describe.
+// Keep the key with the issue so a later choice cannot rewrite an earlier post.
+const meetingPosts: Record<string, { scene: string; when: string; post: Post }> = {
+  nightTugs: { scene: 'institution-port-accounts', when: "flag.port_accounts == 'joint'", post: post('keln',
+    'One book for the night call. It lives by the radio. If the other desk rings, tell them who already took the tow. Vic at the east desk still has the red pencil. Somebody bring it round before the tide turns.') },
+  towCommittee: { scene: 'institution-port-accounts', when: "flag.port_accounts == 'selective'", post: post('lucas',
+    'The Senate list has one tug on it. The pilots’ log for the same night has two call signs. I asked the committee clerk for the rest of the return.') },
+  clinicNotice: { scene: 'institution-health-hours', when: "flag.sugar_bay_hours_response == 'notice'", post: post('teo',
+    'put the clinic times up by the lift. a patient took the one from the wall for her sister. i’m making some little ones you can take away.') },
+  broadcast: { scene: 'p1-health-briefing', when: 'flag.promised_no_hunger', post: post('bia',
+    'heard the president on the radio from sugar bay. dina turned the gas down so she could hear too. i’ve never seen her risk a whole pan of rolls for the news.') },
+  handsets: { scene: 'p3-strawberry', when: 'flag.strawberry_protected', post: post('rui',
+    'Five years of import tax on a new foreign handset. Had two customers ask if that means a tax on the phone already in their pocket. Keep your money. If the keys stick I’ll charge you for the repair.') },
+  competition: { scene: 'p3-strawberry', when: 'flag.strawberry_open', post: post('works',
+    'We asked for a tariff. The government turned us down. To the people on the afternoon line who heard the factory was closing, your supervisor has next week’s rota. I’ll be there for the change of shift.') },
+  lab: { scene: 'p3-strawberry', when: 'flag.strawberry_research', post: post('works',
+    'Our first meeting with the university is about what we can test there. Someone has already asked me for a delivery date for a new phone. Give the engineers time to unpack.') },
+  dockDiscipline: { scene: 'term-katanai-terms', when: "flag.compact_enforced == 'employers_first'", post: post('keln',
+    'The contractor got his fine. Our section got a notice too. If you were on the shift please bring your copy to the union office. The man who signed for the envelope had already clocked out.') },
+  dockDispute: { scene: 'term-katanai-terms', when: "flag.compact_enforced == 'both'", post: post('keln',
+    'We have the dispute entry. Nobody on that shift owes a penalty. I’ve left a copy behind the clock so the night crew can read it when they come in.') },
+  budgetRoll: { scene: 'term-budget-vote', when: "flag.vote.term_budget == 'passed' || flag.vote.term_budget == 'watered'", post: post('avros',
+    'The Senate has voted. The roll is going up at the district office. A woman rang to ask how her senator voted. I gave her my own vote first, since she lives on my street.') },
+  budgetLost: { scene: 'term-budget-vote', when: "flag.vote.term_budget == 'failed'", post: post('lucas',
+    'The budget fell. I have the roll here if anyone wants to check my name. What I’d like to see next is the schedule the ministries have to work from on Monday.') },
+  droughtTown: { scene: 'p2-dry-season', when: 'flag.famine_relief == 1', post: post('nara',
+    'The water, food and seed programme lists forty towns. Mama found our town and rang me. Then she rang her sister to see if the district spelling of her town had fooled her again.') },
+  droughtConvoy: { scene: 'p2-dry-season', when: 'flag.famine_relief == 2', post: post('bia',
+    'anyone in sugar bay know who keeps the list for water deliveries? the army announcement gave the town. my aunt lives past the last houses and wants to see if they count her road.') },
+  researchPlaces: { scene: 'diplomacy-veldmoor-academy', when: "flag.veldmoor_terms == 'places'", post: post('solano',
+    'Veldmoor has places for our researchers. If anyone at the university is collecting questions, mine is about the journey home. A year abroad is one thing. A one-way fare is another.') },
+  lateRecord: { scene: 'term-public-record', when: "flag.public_record == 'released'", post: post('iara',
+    'my editor wants a photo of the new returns. asked if i could go to the place in one of the returns instead. for once she said yes before i’d finished asking.') },
+  landNotice: { scene: 'region-mognagna-title-report', when: "flag.mognagna_title_report == 'published'", post: post('tuyu',
+    'If you want to ask for a review, bring your own notice to the counter. You can read the general findings on the wall. Please leave other families’ envelopes where they are.') },
+  bondSchedule: { scene: 'term-final-forecast', when: 'flag.forecast_bonds_published', post: post('lino',
+    'Pension committee tonight. I promised I’d bring the page with the bond payments on it. I printed it at the depot and left it on the machine. Can somebody on the late shift pick it up?') },
+  standingBudget: { scene: 'term-budget-vote', when: 'flag.budget_deferred', post: post('lena',
+    'the teaching post at my son’s school is still on the noticeboard. someone has crossed out the closing date. does anybody know if they’re keeping the applications?') },
+  festivalHire: { scene: 'p2-festival', when: "flag.mognagna_festival_grant == 'event'", post: post('nara',
+    'The sound crew have a booking for the next festival. If anyone at the office is reading, the woman who brought us all home in her bus is still waiting for a call.') },
+  directPay: { scene: 'party-faith-count', when: "flag.faith_table == 'direct'", post: post('meals',
+    'I can take the invoices to the clerk myself now. Could the depot cook wait for me on Monday? I want to see how she puts down things she bought on credit.') },
+  municipalShift: { scene: 'party-faith-count', when: "flag.faith_table == 'municipal'", post: post('meals',
+    'Glad there’s another sitting. We open the chapel before the first ferry. If anybody from the town kitchen wants our numbers for that hour I’ve kept them.') },
+  sharedDeparture: { scene: 'term-export-dispatch', when: "flag.rail_export_review == 'released'", post: post('davi',
+    'the co-op has its morning on the railway back. my sister rang the market to see if we still had a stall. same corner, different neighbour. she’s taking the awning.') },
+  fullOrder: { scene: 'term-ore-review', when: "flag.export_terms == 'retained'", post: post('bia',
+    'grocer downstairs is buying from a warehouse now. the last delivery came in tins big enough for the whole street. anyone near me want to split some peaches?') },
+  libraryLoan: { scene: 'region-tekoku-library-report', when: "flag.tekoku_heritage_report == 'schools'", post: post('solano',
+    'The library is lending its readers to the schools. My copy has my sister’s name in the front and mine under it. I’d lend it to them if I knew which of us had it last.') },
+  schoolNotice: { scene: 'region-tekoku-library-report', when: "flag.tekoku_heritage_report == 'next_edition'", post: post('lino',
+    'I’ve been asked for a price for taking the choirs to Tekoku again. Price sent. To the basses who left the drum behind the last time, I have included a seat for it.') },
+  carrier: { scene: 'party-meal-receipts', when: "flag.meal_receipt == 'runner'", post: post('meals',
+    'You can sign at the counter for a plate you’re taking upstairs. A gentleman came all the way down this morning to thank us and we made him stay for pudding.') },
+  returnedSlip: { scene: 'party-meal-receipts', when: "flag.meal_receipt == 'return'", post: post('meals',
+    'The slips are coming back with the plates. Someone wrote their recipe for the cabbage on the back. Same amount of butter as ours, for half the cabbage.') },
+  hymn: { scene: 'party-tabernacle-visit', when: 'flag.tabernacle_spoke', post: post('lena',
+    'mum sent me a video from church. the president thanked them for looking after her family. then mum put the phone in her bag still recording and i got the whole bus ride home.') },
+  kitchenKeys: { scene: 'party-faith-count', when: "flag.faith_table == 'common'", post: post('muul',
+    'We have the Wednesday key. The parish uses the hall on Thursdays. If you can stay to wash up on Wednesday please tell me. We owe the morning cook a clean stove.') },
+  kitchenRegister: { scene: 'party-faith-count', when: "flag.faith_table == 'open'", post: post('meals',
+    'Anyone who serves lunch can ask for a place in the municipal book. I’m taking our numbers over after we close. Does the woman who runs the little kitchen by the depot have a form?') },
+  kitchenTrucks: { scene: 'party-faith-count', when: "flag.faith_table == 'trucks'", post: post('meals',
+    'There’s a promise of a truck for the dry season. I’ll leave the delivery rota up until we have a day and a driver. Please keep your name on it if you can still come.') },
+  parishFirst: { scene: 'party-faith-count', when: "flag.faith_table == 'parish'", post: post('muul',
+    'The parish keeps its place in the meal book for another year. Our hall is still serving. A neighbour lent us pots on Sunday. I put one away with the lid on and now I owe her a lid as well.') },
+  hallFirst: { scene: 'party-faith-count', when: "flag.faith_table == 'tabernacle'", post: post('meals',
+    'People have started bringing their tickets here. A man came early because he thought he’d have to stay for the service. We gave him lunch to take to work.') },
+  donations: { scene: 'party-fff-donations', when: "flag.church_donations_position == 'register'", post: post('muul',
+    'Our hall will put the register beside the noticeboard. You can look up the big gifts there. The man who paid for our roof has asked us twice to spell his mother’s name correctly. I’ve asked him to come and check it himself.') },
+  portRates: { scene: 'term-katanai-terms', when: 'flag.concession_terms_public', post: post('teo',
+    'the port terms are up. dad went straight to the page about charges and took a picture. first time i’ve seen him use the zoom on that phone.') },
+  payroll: { scene: 'term-labor-compact', when: 'flag.labor_compact', post: post('keln',
+    'If your firm is on the list, keep your copy of the next pay slip. Bring it with the hours you worked. We can check them together at the gate.') },
+  trial: { scene: 'region-tapira-trial', when: "flag.vote.tapira_trial_plot == 'passed'", post: post('davi',
+    'found our neighbour’s plot on the trial map. my dad was already asking her about the yield. she said give her a chance to plant the stuff first.') },
+  campaignHall: { scene: 'term-campaign-ibira', when: 'flag.cartel_hall', post: post('joana',
+    'Plenty of people at the hall by the river today. The woman who came over on my boat with a question brought the map home folded. She wanted the early crossing back.') },
+  familyLetter: { scene: 'term-families-close', when: 'flag.families_letter', post: post('rosa',
+    'There’s a letter from the President. The families will have a chance to read it. If you want your copy brought round, ring me after six.') },
+};
+
+export function meetingPostsFor(scene: string, state: GameState): string[] {
+  return Object.entries(meetingPosts)
+    .filter(([, entry]) => entry.scene === scene && test(state, entry.when))
+    .map(([id]) => id);
+}
+
 // The opening feed precedes the first speech. Each subsequent issue covers one published turn.
 export const life: Record<string, Post[]> = {
   opening: [
@@ -86,13 +179,11 @@ export const life: Record<string, Post[]> = {
     post('avros', 'Our President. I have a photograph of the first room we hired in Vila Tamarin. Six chairs. We had to take two back to the bar by lunchtime.'),
     post('iara', 'every photographer in the square turned round at once when the singing started behind us. i got a beautiful shot of the backs of their heads.'),
     post('teo', 'just come off nights. apparently i slept through the bells, the band and a man selling whistles outside my bedroom window'),
-    post('joana', 'If you left your shoes in the bow, I have them. If you took a pair home that are two sizes too small, we should talk.'),
     post('davi', 'Dad records the first rain in the back of the feed book. Went to put the date in and found my height at seven.'),
     post('malu', 'Seven metres of green cloth left over. Anyone who wants a school skirt made before term starts, bring the child please. A piece of string isn’t a waist.'),
   ],
   '1.2': [
     post('bia', 'asked if i could film lunch service. they handed me an apron. here’s the last picture i had time to take.', 'community-kitchen', ['lena', 'you can come back thursday. same apron.']),
-    post('nara', 'First rehearsal of the year. The accordion player has learnt to whistle in harmony with himself. We’re looking into it.'),
     post('rui', 'This one still had a folded bus ticket inside holding the battery in place. I’ve put in a spring. Ticket’s in an envelope if you want it.', 'radio'),
     post('davi', 'Spent the afternoon looking for a hole in the fence. Watched the calf lift the latch on my way back in.'),
     post('iara', 'picked up my prints. the lab gave me six black ones for free. extremely kind of them.', undefined, ['rui', 'I have a spare strap that ties the cap to the shutter lever. Come by.']),
@@ -121,7 +212,6 @@ export const life: Record<string, Post[]> = {
   ],
   '2.2': [
     post('teo', '@BiaOrdersTwo if you do the place opposite the hospital please leave out the bit about the back table. some of us sleep there.'),
-    post('nara', 'A radio man asked me which of my songs I’d take to a desert island. Darling, I know them all. I’d take somebody else’s.'),
     post('bia', 'midnight map no. 2. the woman at the bus depot will fry you an egg till the last coach leaves. if you’re the driver she’ll wrap it in bread.'),
     post('rui', 'Found a tape in a player marked MARCH. Thought it was a brass band. Forty minutes of somebody’s baby trying to say “auntie”.'),
     post('lena', 'my son’s decided he’s too big to hold my hand on the way to school. halfway there he asked me to hold his sleeve.'),
@@ -134,7 +224,7 @@ export const life: Record<string, Post[]> = {
     post('nara', 'The wedding was at eleven. She wore yellow. He wept right through the accordion solo, which is generally my part.', 'wedding'),
     post('teo', 'my sister tells me i cried too. i was standing downwind of my mother’s perfume and i’m sticking to that'),
     post('malu', 'The bride wanted pockets. By the time they left she had a slice of cake in one and the little forks in the other.'),
-    post('joana', 'Teenagers on the crossing are teaching me to take a picture of myself. Apparently I’ve been taking pictures of my thumb for three years.'),
+    post('joana', 'If you were on the crossing at noon and got a picture of the two boats together, could you send it to me? Mine only has the stern.'),
     post('lino', 'Passengers on the last run, you can ask for the bakery even if the bell’s broken. I can hear you from the back.'),
     post('rui', 'The baby on the tape is thirty-two. She came in with a baby of her own. We played it twice.'),
     post('avros', 'The visitor in the gallery with the school drawing, I saw you. Leave it with the clerk if you have to catch your bus. I’ll take it home tonight.'),
@@ -144,8 +234,7 @@ export const life: Record<string, Post[]> = {
     post('bia', 'my first paid post! the flour people want a cake that serves eight. filming with my family so we’re making three.', 'cake'),
     post('lena', 'The woman upstairs is teaching my son piano. He knows the first six notes of a song. So does the whole building.'),
     post('nara', 'Thank you to the school choir who sent me their recording. The altos have changed my harmony. We’re doing it their way on Friday.'),
-    post('joana', 'Taking a piano stool upriver. The man who paid the fare wants it under cover and said nothing at all about his brother.'),
-    post('davi', 'The market scale says I’ve lost three kilos. Same sack of beans as yesterday. I’ve brought the scale home to have a word with it.'),
+    post('davi', 'Could someone bring a working scale to the co-op tomorrow? Same sack as yesterday and it’s three kilos lighter on mine. I’d like to check before I sell.'),
     post('iara', 'developed my first picture in the bathroom. nobody warned me how long you have to stand there in the dark with your brother knocking.', 'prints', ['teo', 'ten minutes is a very long time to be the brother in this story']),
     post('rui', 'If the match goes quiet when you turn the volume up, bring the set in this week. Once the match starts I’ll be listening too.'),
   ],
@@ -162,7 +251,6 @@ export const life: Record<string, Post[]> = {
   '3.3': [
     post('bia', 'festival fried cakes. had one with sugar and one without for comparison. the third was to get change for the bus.', 'festival-square'),
     post('lino', 'Found a black dress on the July coach to Mognagna. Just seen Nara Luzia asking about it. My wife has had it cleaned.'),
-    post('joana', 'Wedding party booked the boat for sunset. Bride walked down the jetty barefoot and made me promise to go the long way.'),
     post('teo', 'mum’s taped my class schedule to the fridge. i’m twenty-three and i look at it every time i go in there.'),
     post('malu', 'I keep a tin of buttons from clothes people have outgrown. A man recognised his school blazer in it today.'),
     post('davi', 'Last bit of light over our place. I went back for the hat in the morning.', 'field'),
@@ -252,7 +340,6 @@ export const life: Record<string, Post[]> = {
     post('lino', 'Last run tonight. If you’re at the stop by the cemetery, stand under the lamp so I can see you. I’ll wait.'),
     post('bia', 'putting the phone away for supper. dad’s asked me to take a picture of the table first. just for us.'),
     post('nara', 'I always ring Mama before the last show of the year. Tonight she answered from the second row. The band were all in on it.'),
-    post('davi', 'My sister’s brought the children out for the holidays. They’ve named every hen. We’re having fish.', undefined, ['joana', 'A little girl on my boat named a fish last week. We had eggs.']),
     post('iara', 'went back to the station to give the night porter his christmas print. he’d left me a card with a key drawn on the front.'),
     post('teo', 'covering the early shift so vera can catch the first coach to her daughter’s. she’s left me the thermos.'),
     post('rui', 'Shop closes at four. There’s a box by the door with working sets for anyone who’d like one. My granddaughter picked the stations.'),
@@ -283,7 +370,6 @@ export const life: Record<string, Post[]> = {
     post('joana', 'There’s a new baby on the morning run. The whole boat whispers for the first twenty minutes. Even the fish sellers.'),
     post('lino', 'My youngest passed her driving test. I’ve been invited to sit in the back and enjoy the view.'),
     post('iara', 'someone’s painted over my chalk mark. the woman in the corner shop knows exactly where i stand. she put me back by the drain.', undefined, ['rui', 'I’ll make you a little brass mark. Ask her where she wants it.']),
-    post('lena', 'the children downstairs have started a band. they’ve elected me to tell the drummer’s mother.', undefined, ['malu', 'I know her. Tell him to bring the sticks when he comes for the fitting.']),
     post('davi', 'Sunday market now. Dad wears a clean shirt and spends the whole morning pretending he doesn’t know me so he can hear what people say about the fruit.'),
     post('avros', 'Old campaign rule. Write the name of the person who lent you the chairs on the underside of the seat. I’m still getting calls about a dozen from my first election.'),
   ],
@@ -293,7 +379,6 @@ export const life: Record<string, Post[]> = {
     post('nara', 'For everyone asking about the autumn dates, I’ve put the extra night in Mognagna up first. Mama would like me to point out that her kitchen is full.'),
     post('malu', 'Made the band matching waistcoats. The drummer has asked if his can have flames. Negotiations with his mother continue.'),
     post('rui', 'We’re opening late tomorrow. My granddaughter’s getting a prize at school and somebody has to stand up when they call her name.'),
-    post('joana', 'A man asked to hire the boat for a photograph without leaving the bank. Easiest fare I’ve ever earned. Hardest I’ve ever worked keeping it still.'),
     post('iara', 'eight months of the same street on my wall. you can watch the little tree outside the chemist’s grow past the window.'),
     post('solano', 'Our office in Atiaiaba will answer you in the language you write to us in. We managed it before the election was called. We’ll manage it afterwards.'),
   ],
@@ -388,12 +473,12 @@ export const reactions: Record<string, Post> = {
   'n72-voice-families-waiting': post('rosa', 'We walk slowly so the oldest mothers can stay at the front. Please tell the photographers to leave them room.'),
   'n73-ledger-built-none': post('lucas', 'I asked for a list of opening dates. They sent me the dates on which work began. I’ve sent it back.'),
   'n73-ledger-built-four': post('lucas', 'Four in operation. I congratulate the President. Tomorrow I shall ask her what it costs to keep all four running.'),
-  'n81-ledger-ticket-cp': post('lucas', 'Yes, that’s my signature below Lara Vento’s. I’ve spent four years telling her what I’d do differently. She has very kindly called my bluff.'),
+  'n81-ledger-ticket-cp': post('lucas', 'That’s my signature below Lara Vento’s. She heads the Capital Party ticket. I’m standing for Vice President.'),
   'n81-ledger-ticket-pm': post('lucas', 'Congratulations on the nomination, Lara. I’ll see you at the forum in October.'),
   'n81-ledger-ticket-cv': post('keln', 'Lara Vento heads our ticket. Anyone who wants to know what we asked of her can pick up the programme at the hall. I’ll be there folding copies.'),
   'n81-ledger-ticket-retired': post('solano', 'I’ve just heard Vento won’t be standing again. I wish her and her family well. We’ll be in the square at the usual time tonight.'),
   'n82-voice-stop-honest': post('lena', 'first time i’ve heard somebody at that microphone say our street still isn’t finished. i’d like to hear a date next.'),
-  'n82-voice-stop-boast': post('lena', 'that woman in the corridor had the old leaflet in her bag. four years she’s kept it.', undefined, ['malu', 'She brought it to me last year to have a little plastic sleeve sewn for it.']),
+  'n82-voice-stop-boast': post('lena', 'my husband takes a book out to the gate when the tank’s due. he read most of one last wednesday.', undefined, ['malu', 'Tell him to come round for the folding stool. I’ve got it till Friday.']),
   'n82-voice-stop-none': post('lena', 'the leaflets are here. if anyone from the campaign is coming to collect them we could use a hand with the chairs.'),
   'n82-ledger-forum': post('solano', 'I’ve had messages asking why I didn’t follow up. We were allowed one question each. I’ll put the rest to her in writing.'),
 };
@@ -479,12 +564,20 @@ export const everyday: Record<string, Post> = {
   'n73-ledger-built-four': post('iara', 'four opening pictures side by side in tomorrow’s paper. the editor let me keep the one where everybody’s looking the wrong way.', undefined, ['lino', 'The bird landed on the roof behind you. I can prove it.']),
   'n81-canopy-map-same': post('iara', 'took the district map to my aunt. she drew in the bit she walks to get to the road. it runs right off the edge.'),
   'n81-canopy-map-moved': post('iara', 'went back to the two districts we photographed last year. a woman recognised me and took me straight to the bit she wanted me to see this time.'),
-  'n82-canopy-river': post('joana', 'A reporter asked everyone on the landing what we wanted first. A roof, said the woman next to me. Then it started raining.'),
+  'n82-canopy-river': post('joana', 'The woman next to me asked the reporter for a roof over the landing. She had her shopping under her coat. I said she could put it in the wheelhouse till we left.'),
   'n82-voice-stop-visit': post('lena', 'we had to turn the page sideways to fit all the streets. if you missed yours i’ve got the book till friday.', undefined, ['lino', 'I’ll put a copy up in the bus if you can spare one.']),
   'n82-voice-stop-marco': post('lena', 'that’s my folding chair in the photograph. someone’s taken it home. it’s got blue tape on one leg.'),
 };
 
-export function timeline(slot: string, ids: string[], recruited: boolean): Post[] {
+// A public endorsement can outlast a friendship. File the wording with the issue.
+export function ticketReaction(ids: string[], flags: GameState['flags']): string | undefined {
+  if (!ids.includes('n81-ledger-ticket-cp')) return;
+  if (flags.lucas_breach) return 'My name is on the Capital Party ticket. I will campaign on the programme we both signed. The party office has copies.';
+  if (Number(flags['bond.lucas'] ?? 0) >= 2) return 'Lara rang to ask if I was ready to put my name next to hers. I reminded her whose idea the order was. Yes, I’ve signed.';
+  return 'I signed the nomination papers this morning. Lara Vento heads the ticket. I’ll be taking questions about our programme when we meet the press.';
+}
+
+export function timeline(slot: string, ids: string[], recruited: boolean, ticketPost?: string): Post[] {
   const posts: Post[] = [];
   const seen = new Set<Account>();
   const add = (p: Post | undefined) => {
@@ -495,7 +588,7 @@ export function timeline(slot: string, ids: string[], recruited: boolean): Post[
   if (recruited && slot === '8.1') add(post('nara', 'I said yes to Lara. Communications. Mama’s delighted to learn that all those years on the telephone were professional training.'));
   if (recruited && slot === '8.2') add(post('nara', 'For those who missed me on the radio, the address I gave out was right. The bit about bringing a sandwich was my own advice.', undefined, ['bia', 'for a long wait i’d go with cheese. tomatoes soak straight through the bread.']));
   const ordinary = life[slot] ?? [];
-  const publicPosts = ids.map(id => reactions[id]);
+  const publicPosts = ids.map(id => id === 'n81-ledger-ticket-cp' && ticketPost ? post('lucas', ticketPost) : reactions[id]);
   const localPosts = ids.map(id => everyday[id]);
   // Let a resident’s first-hand account take the place of their routine update.
   const responding = new Set([...publicPosts, ...localPosts].map(p => p?.author));
@@ -511,9 +604,27 @@ export function timeline(slot: string, ids: string[], recruited: boolean): Post[
 // Rebuild text from edition IDs, preserving the choice as it stood when each issue ran.
 export function socialIssues(state: GameState) {
   const latest = state.lastIssue;
-  const history = state.socialIssues?.length ? state.socialIssues : latest
-    ? [{ ...latest, recruited: state.flags['cabinet.communications'] === 'celebrity' }] : [];
-  return [...history].reverse().map(({ slot, dateLabel, ids, recruited }) => ({
-    slot, dateLabel, ids, posts: timeline(slot, ids, recruited),
-  })).concat([{ slot: 'opening', dateLabel: 'Before the oath', ids: [], posts: life.opening! }]);
+  const history: NonNullable<GameState['socialIssues']> = state.socialIssues?.length ? state.socialIssues : latest
+    ? [{ ...latest, ticketPost: undefined, recruited: state.flags['cabinet.communications'] === 'celebrity' }] : [];
+  return [...history].reverse().map(issue => {
+    const { slot, dateLabel, ids, recruited, ticketPost } = issue;
+    const live: Post[] = [];
+    for (const update of issue.updates ?? []) {
+      for (const key of update.posts) {
+        const entry = meetingPosts[key];
+        if (entry) live.push(entry.post);
+      }
+      for (const id of update.articles) {
+        const reply = id === 'n81-ledger-ticket-cp' && ticketPost ? post('lucas', ticketPost) : reactions[id];
+        if (reply) live.push(reply);
+        if (everyday[id]) live.push(everyday[id]!);
+      }
+    }
+    const closing = issue.developing ? [] : timeline(slot, ids, recruited, ticketPost).filter(p => {
+      const byAuthor = live.filter(sent => sent.author === p.author);
+      if (!byAuthor.length) return true;
+      return !life[slot]?.includes(p) && !byAuthor.some(sent => sent.body === p.body);
+    });
+    return { slot, dateLabel, ids, posts: [...live, ...closing] };
+  }).concat([{ slot: 'opening', dateLabel: 'Before the oath', ids: [], posts: life.opening! }]);
 }

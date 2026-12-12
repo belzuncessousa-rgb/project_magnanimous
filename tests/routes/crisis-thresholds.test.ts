@@ -12,15 +12,8 @@
 // The delegation (revision, December 2026): the crises a term has met count toward it (`crises_met`: three or more
 // 0.25, five or more another 0.2), so the government that ignores everything reaches the Senate's line late in the
 // term; before, its terms were only a reduced budget, an open strike, the impasse and hostile benches, and neglect
-// held one of the three it takes (0.31 of the line). A hostile term reaches it sooner (random walk, seed 216 since the
-// simulation pass of 3 December 2026 moved consequences into rest values: of the seeds 200 to 239, seven now reach it,
-// 200, 215, 216, 228, 234, 235 and 237. Before that it was seed 225 since the
-// debt, unpaid-bills and federalism rules were merged with the benches' rooms: of the seeds 200 to 239, six now reach it,
-// 200, 225, 234, 235, 237 and 239. Before that it was seed 216; it was
-// seed 217 until the benches' rooms of 4.1 added choices and shifted the draws on 3 December 2026 (of the seeds 200 to
-// 239, the first four that reach it are now 200, 216, 225 and 234), and
-// seed 210 until the household scenes of 2 December 2026 shifted the draws: about one random term in five reaches it,
-// 26 of the seeds 200 to 329 with the `state_provision` terms of the strike and the vigil, 25 without them).
+// held one of the three it takes (0.31 of the line). A fixed family of walks checks whether a hostile term can
+// actually reach the delegation when new meetings change the order of the player's choices.
 import { describe, expect, it } from 'vitest';
 import { attentiveMiddle, crisisLog, ignoreEverything, type CrisisLog } from './crisis-log';
 import { content } from './harness';
@@ -81,12 +74,16 @@ describe('Crisis thresholds on whole terms', () => {
     expect(Number(police.trace.game.state.flags.cartel_war_won_turn ?? 99)).toBeGreaterThanOrEqual(TURN_8_1);
   }, 240_000);
 
-  it('the Senate delegation is reached by a hostile term (random walk, seed 202)', () => {
-    // After matching concessions to actual partners, 8 of 40 seeds reach the delegation:
-    // 202, 208, 219, 228, 231, 235, 236 and 238.
-    const walk = randomWalk(202, 8);
-    expect(walk.game.state.flags.crisis_legitimacy).toBe(true);
-    expect(walk.played.has('term-senate-delegation')).toBe(true);
+  it('a hostile term can trigger the legitimacy crisis and meet the Senate delegation', () => {
+    // Every walk starts at inauguration. A newly added decision can change all subsequent draws.
+    for (let seed = 200; seed < 240; seed++) {
+      const walk = randomWalk(seed, 8, game => { game.state.seed = seed; });
+      if (walk.game.state.flags.crisis_legitimacy && walk.played.has('term-senate-delegation')) {
+        expect(walk.warnings).toEqual([]);
+        return;
+      }
+    }
+    throw new Error('None of the forty terms triggered the crisis and received the delegation.');
   }, 120_000);
 
   it('the inquiry into the dumping claim takes half a point off the brain drain', () => {

@@ -1,5 +1,6 @@
 ---
 id: n82-ledger-forum
+after_scene: term-forum
 paper: ledger
 chapter: 8
 turn: 2
@@ -10,4 +11,4 @@ priority: 1
 
 # One Reply at the Forum
 
-After questions from Lucas Belzens and Edvar Solano the moderator gave the President one turn at the microphone. We print the exchange in the order the audience heard it, from the opening question to the moderator's reading of the reply.
+Lucas Belzens and Edvar Solano each had a question for President Vento. Between them, they got one reply. Under the forum rules Vento had the microphone once. The light at her lectern went out before either challenger had the floor again.

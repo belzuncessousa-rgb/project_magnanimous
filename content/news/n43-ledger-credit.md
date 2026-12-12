@@ -1,5 +1,6 @@
 ---
 id: n43-ledger-credit
+after_scene: institution-tax-notice
 paper: ledger
 chapter: 4
 turn: 3

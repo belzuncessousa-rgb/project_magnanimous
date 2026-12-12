@@ -32,9 +32,9 @@ turn: 2
 `[if: flag.record_focus == 'honest']` The first page is the one headed "What we did not finish". You asked for it to be first.
 
 1. **"Keep it brief."** `[flag: final_address = brief]` `→ close`
-   ↳ > **Lara Vento:** "Thank you for listening. We have several decisions to make before this term ends, and I know some of the people we need to hear from are waiting to get back to work. I'll be brief."
+   ↳ > **Lara Vento:** "Thank you for giving me a few minutes. There are people waiting to speak after me. I'll keep this short."
 2. **"I'll speak about the government's record."** `[flag: final_address = full]` `→ topics`
-   ↳ > **Lara Vento:** "Thank you for joining me. Before this term ends, I want to tell you where the work stands and which decisions are still ahead of us."
+   ↳ > **Lara Vento:** "Four years ago I stood before you and asked you to take my word for what I would do in office. Today you have my record. I'd like to give you my account of it."
 
 ## topics
 
@@ -42,7 +42,7 @@ turn: 2
 
 1. **"Close the address."** `→ close`
 2. **"Tell them what has opened."** `[show if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` `[once]` `[flag: address_projects = true]` `[flag: address.opened = true]` `→ topics`
-   ↳ > **Lara Vento:** "I'd like to start with the work you've seen open where you live. The local notices give the exact areas each project serves. We've listed the work still to come separately."
+   ↳ > **Lara Vento:** "Some of you can use what we built. Others are still waiting for work we announced. Let me tell you how far we got."
    ↳ > `[if: flag.project.1 == 'operating' && flag.project1_operating == 1 && flag.taua_award_scope == 'road']` **Lara Vento:** "At Tauá the survey road and landing are in use. An ore yard there would still need its own order."
    ↳ > `[if: flag.project.1 == 'operating' && !(flag.project1_operating == 1 && flag.taua_award_scope == 'road')]` **Lara Vento:** "At Tauá the cleared yard is in use. Any work across its boundary has to go back to the title office."
    ↳ > `[if: flag.project.2 == 'operating']` **Lara Vento:** "Students in Tekoku can now use the first part of the research hub. The university can tell you which courses have places left and when there's room in the laboratory."
@@ -61,11 +61,11 @@ turn: 2
    ↳ > `[if: flag.record.economy_outcome == 'stagnation']` **Lara Vento:** "National output has barely moved. I want the next budget to start with what the states can actually put to work."
    ↳ > `[if: flag.record.economy_outcome == 'contraction']` **Lara Vento:** "National output fell. We've already committed some of next year's income. The Treasury forecast shows how much we expect to have left for new work."
    ↳ > `[if: flag.record.debt == 'less']` **Lara Vento:** "The balance we owe is lower than the one we inherited."
-   ↳ > `[if: flag.record.debt == 'more']` **Lara Vento:** "The balance we owe is higher than the one we inherited. The Treasury schedule shows when the next payments fall due."
-   ↳ > `[if: flag.record.debt_holder == 'savers']` **Lara Vento:** "Part of that balance is now owed to Kunasaians who bought our bonds. Their coupon dates are on the schedule."
+   ↳ > `[if: flag.record.debt == 'more']` **Lara Vento:** "We owe more today than we did when I took office. Whoever signs the next budget will have those payments to make."
+   ↳ > `[if: flag.record.debt_holder == 'savers']` **Lara Vento:** "Some of you bought government bonds with your savings. When those payments fall due, it’s you the Treasury owes."
    ↳ > `[if: flag.record.debt_holder == 'repudiated']` **Lara Vento:** "We refused to pay the disputed part of the sanitation loan. The rest is on the schedule."
    ↳ > `[if: flag.record.debt_holder == 'default']` **Lara Vento:** "We suspended payments. The balance still belongs in the handover."
-   ↳ > `[if: flag.arrears > 0]` **Lara Vento:** "Some suppliers are still waiting to be paid. The overdue bills are in the Treasury file, with any dates the offices have confirmed."
+   ↳ > `[if: flag.arrears > 0]` **Lara Vento:** "We still owe people who did the work we ordered. Some know when they’ll be paid. The others have handed over the goods and are still waiting for a date."
    ↳ > `[if: flag.minimum_wage == 'raised' || flag.minimum_wage == 'indexed']` **Lara Vento:** "We set a national wage floor. The labour offices can tell workers which rate belongs on their next pay slip."
 4. **"Talk about the constitutional package."** `[show if: done.term-pec-vote]` `[once]` `[flag: address_constitution = true]` `[flag: address.institutions = true]` `[flag: address_programme = true]` `→ topics`
    ↳ > `[if: flag.pec_passed]` **Lara Vento:** "The Senate approved our constitutional package. When a government office issues an order under it, I want you to be able to look at that order and see exactly where its authority comes from."
@@ -76,21 +76,21 @@ turn: 2
    ↳ > `[if: flag.pec_passed && flag.constitution.service == 'merit']` **Lara Vento:** "The selection rule is in force. Applicants can ask to see the requirements and where they placed."
    ↳ > `[if: flag.pec_electoral_effective]` **Lara Vento:** "The next president is chosen by the states, one vote each. I asked the Senate for that rule, and I will be counted by it."
    ↳ > `[if: !flag.pec_passed && flag.constitution.representation == 'output' && (flag.vote.term_lessa == 'passed' || flag.vote.term_lessa_return == 'passed')]` **Lara Vento:** "Lessa's amendment changed how Senate seats are distributed. The government package did not take effect. The presidential count keeps its existing rule."
-   ↳ > `[if: !flag.pec_passed && flag.vote.term_lessa != 'passed' && flag.vote.term_lessa_return != 'passed' && (flag.vote.term_pec == 'failed' || flag.vote.term_lessa == 'failed' || flag.vote.term_lessa_return == 'failed')]` **Lara Vento:** "The proposal that went to the Senate fell short. The current rules stay in force."
+   ↳ > `[if: !flag.pec_passed && flag.vote.term_lessa != 'passed' && flag.vote.term_lessa_return != 'passed' && (flag.vote.term_pec == 'failed' || flag.vote.term_lessa == 'failed' || flag.vote.term_lessa_return == 'failed')]` **Lara Vento:** "I asked the Senate to change those rules. I couldn’t get enough senators to vote with me. The election will go ahead under the rules you already know."
    ↳ > `[if: !flag.pec_passed && !flag.vote.term_pec && !flag.vote.term_lessa && !flag.vote.term_lessa_return]` **Lara Vento:** "We left the rules in force. The clerk can make the proposals available to anyone who wants to see what was considered."
-   ↳ > `[if: flag.files_outcome == 'opened']` **Lara Vento:** "The registry has opened the records covered by the release. A family looking for a name can ask the registry which pages it may consult."
+   ↳ > `[if: flag.files_outcome == 'opened']` **Lara Vento:** "Families can go to the registry now and look for a name in the pages we opened. Some of them spent years just trying to find out who kept those records."
    ↳ > `[if: flag.files_outcome == 'compact']` **Lara Vento:** "Under the agreement I signed, families can find out where their relatives were buried. The names of the officers responsible remain sealed."
    ↳ > `[if: flag.files_next_term]` **Lara Vento:** "The files are still closed. I have promised in writing that the next term opens them."
    ↳ > `[if: flag.record.democracy == 'crisis_survived']` **Lara Vento:** "There was a week when I didn't know whether I'd still be here to hand over this office. I intend to see that transfer through."
 5. **"Talk about accountability."** `[show if: flag.record.corruption != 'clean' || flag.anticorruption_formed]` `[once]` `[flag: address.accountability = true]` `→ accountability`
 6. **"Review public services."** `[once]` `[flag: address_services = true]` `[flag: address.services = true]` `[flag: address_programme = true]` `→ topics`
-   ↳ > `[if: flag.initiative.public_health]` **Lara Vento:** "The clinics that added hours can tell patients which shifts are staffed. There's still a list of districts waiting for the same service."
-   ↳ > `[if: !flag.initiative.public_health]` **Lara Vento:** "The district offices hold the clinic schedules we inherited. People who asked for longer hours should get a reply from the office that assigns the shifts."
+   ↳ > `[if: flag.initiative.public_health]` **Lara Vento:** "Some clinics now have a team on duty at hours when their doors used to be shut. If you're still waiting for that extra shift, the district health office can tell you who's on duty and when."
+   ↳ > `[if: !flag.initiative.public_health]` **Lara Vento:** "If your clinic still shuts before you can get there after work, ask the district health office who set those hours. You deserve an answer from them."
    ↳ > `[if: flag.initiative.basic_education]` **Lara Vento:** "There are teachers in classrooms that had none."
    ↳ > `[if: flag.initiative.transfers]` **Lara Vento:** "If you're waiting to hear about a family payment, ask the office for the date against your application. They keep a record of payments and a separate list of people still waiting for a decision."
-   ↳ > `[if: flag.record.social == 'broad']` **Lara Vento:** "Living conditions improved over the term. The district returns should show where people can get a service now and what keeps it running."
+   ↳ > `[if: flag.record.social == 'broad']` **Lara Vento:** "Life has got a little easier for families in much of the country. Some of you will remember the first week in years when you could make plans for Saturday without having to cancel something else. I want more families to have that week."
    ↳ > `[if: flag.record.social == 'limited']` **Lara Vento:** "Some districts have seen improvements. Those of you still waiting should know who to call and when you can expect an answer."
-   ↳ > `[if: flag.record.social == 'deteriorated']` **Lara Vento:** "Living conditions have worsened. The next budget should name the services it can restore and what the district offices can keep open in the meantime."
+   ↳ > `[if: flag.record.social == 'deteriorated']` **Lara Vento:** "For too many families it's harder to get by now than it was when I took office. You know what you had to give up first. You were entitled to expect better of my government."
    ↳ > `[if: flag.strawberry_status == 'leaving']` **Lara Vento:** "Strawberry has said it plans to move its engineering work abroad. Works should put the notice with the offers we made, so the next team can see what was still open."
    ↳ > `[if: flag.strawberry_status == 'relocated']` **Lara Vento:** "Strawberry moved its engineering work abroad. The next government will have to decide what it can offer the people whose jobs went with it."
    ↳ > `[if: flag.strawberry_status == 'retained']` **Lara Vento:** "We reached terms to keep Strawberry's engineering work here. The university can tell students which places the agreement provides."
@@ -126,7 +126,7 @@ turn: 2
 
 > `[if: flag.record.corruption == 'scandal']` **Lara Vento:** "There have been allegations about this government. A contract file and a newspaper account can raise questions. The offices reviewing the evidence have to be free to answer them."
 
-> `[if: flag.hearing_requested && !flag.hearing_closed]` **Lara Vento:** "There are decisions still before the institutions. I will not comment on them tonight, except to say that I will accept what they find."
+> `[if: flag.hearing_requested && !flag.hearing_closed]` **Lara Vento:** "The hearing is still open. The committee has to hear the evidence. Whatever it finds, I’ll accept the finding."
 
 > `[if: flag.hearing_closed]` **Lara Vento:** "The Senate left me in office. The committee's report and its exhibits remain on the register."
 
@@ -140,6 +140,15 @@ turn: 2
 ## close
 
 ⚙️ A candidate who stated a position may ask for the vote; anyone may simply thank the room. A president who is leaving has nothing to ask for.
+
+1. **"Thank them for listening."**
+   ↳ > **Lara Vento:** "Thank you for hearing me out. To those of you who gave up the evening to be here, and to everyone listening at home, good night."
+2. **"Ask for their vote."** `[show if: flag.candidate && !flag.withdrawn && !flag.retired && flag.address_programme]` `[flag: address_asked = true]`
+   ↳ > **Lara Vento:** "When you vote, I hope you'll think about something my government did that mattered where you live. You know whether it worked. On that record, I'm asking you for four more years."
+
+The light by the microphone goes dark. The aide waits for you to step away before collecting the second copy.
+
+`[if: !flag.candidate || flag.withdrawn || flag.retired]` `→ END`
 
 ⚙️ Two late faces (author, 2 December 2026): two very capable people Lara only meets here, after the deals are done and the list has gone out with the filing (8.1). Slots `late_face_1` (a candidate for Justice, Interior and Labour) and `late_face_2` (a candidate for Defense), both PLACEHOLDERS — identity to be written by the author and ChatGPT. Only for a president who is running. Each has one short moment (`met.late_face_1`, `met.late_face_2`), and each gives one hidden option to telephone the palace and change the list for that chair: `cabinet.<ministry> = independent`, `cabinet.<ministry>.name = late_face_N`.
 ⚙️ A chair no party holds is taken at no cost. Where the closed list gave that chair to a party (`cabinet.<ministry>` is a party id: any party, not only the Vanguard), the change after the announcement is a public betrayal, stronger than losing the chair at the list. The scene writes `cabinet_switch` and `cabinet_switch.name`, and the engine does the rest at that choice (src/game/cabinet.ts, `lateCabinetSwitch`): four points of that party's opinion, its support withdrawn at once through what the election already reads (`coalition_offer.<party> = declined`, `nf_pact`, `fff_endorses`, `bench_debts`, as at the list), `cabinet_betrayed.<party>` and `cabinet_betrayed.<ministry>` for the lines that answer (the party's leader on election night, `term-election`; one epilogue line). No new election term. The two chairs stay Justice and Defense: making the second face follow whichever chair a party holds would need the placeholder to be two people.
@@ -158,16 +167,12 @@ turn: 2
 
 ## last-choices
 
-1. **"Thank them for listening."**
-2. **"Ask for their vote."** `[show if: flag.candidate && !flag.withdrawn && flag.address_programme]` `[flag: address_asked = true]`
-   ↳ > **Lara Vento:** "You've heard how far we've come and how much we have left to do. I'm asking for your vote and four more years to finish that work."
-3. **"Telephone the palace: the jurist for Justice, Interior and Labour."** `[show if: flag.met.late_face_1]` `[once]` `[flag: cabinet_switch.name = late_face_1]` `[flag: cabinet_switch = justice]` `→ last-choices`
+1. **Leave the list as it stands.** `→ END`
+2. **"Telephone the palace: the jurist for Justice, Interior and Labour."** `[show if: flag.met.late_face_1]` `[once]` `[flag: cabinet_switch.name = late_face_1]` `[flag: cabinet_switch = justice]` `→ last-choices`
    ↳ `[if: flag.cabinet_betrayed.justice]` The chief of staff's office takes the call and reads the line back twice. That chair was on a party's page, and the list was already public. Its leader will hear it on the radio.
    ↳ `[if: !flag.cabinet_betrayed.justice]` The chief of staff's office takes the call and writes the name in. No party held that chair.
-4. **"Telephone the palace: the specialist for Defense."** `[show if: flag.met.late_face_2]` `[once]` `[flag: cabinet_switch.name = late_face_2]` `[flag: cabinet_switch = defense]` `→ last-choices`
+3. **"Telephone the palace: the specialist for Defense."** `[show if: flag.met.late_face_2]` `[once]` `[flag: cabinet_switch.name = late_face_2]` `[flag: cabinet_switch = defense]` `→ last-choices`
    ↳ `[if: flag.cabinet_betrayed.defense]` The chief of staff's office takes the call and reads the line back twice. That chair was on a party's page, and the list was already public. Its leader will hear it on the radio.
    ↳ `[if: !flag.cabinet_betrayed.defense]` The chief of staff's office takes the call and writes the name in. No party held that chair.
-
-The light by the microphone goes dark. The aide waits for you to step away before collecting the second copy.
 
 → END

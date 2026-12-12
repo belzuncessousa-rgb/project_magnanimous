@@ -22,7 +22,7 @@ Kesht brings two grey folders like the one he opened for you in March. He sets t
 
 > **Darian Kesht:** "The Red Tree on the river in Ibira. The Piranhas around the port and in the hills of Ibicuí. I've written what is still open at the front of each file."
 
-> `[if: !flag.salgado_resigned]` **Renata Salgado:** "I have the register open beside your list. Some of the things you were told are still waiting for a statement Justice can put before a judge."
+> `[if: !flag.salgado_resigned]` **Renata Salgado:** "Darian, who would you have me call as a witness? I can show a judge some of this. For the rest, all I have is your word that somebody told you."
 
 > `[if: flag.salgado_resigned]` **Acting Justice Minister:** "I have the registry and the notes Minister Salgado left for my office. I can confirm which statements Justice has accepted."
 

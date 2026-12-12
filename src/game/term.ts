@@ -301,7 +301,8 @@ function worksTurns(state: GameState, slot: number): number {
   const mine = state.flags['project' + slot + '_awarded'] === 1;
   const builder = Number(state.flags.contractor);
   const pace = mine ? (builder === 2 ? 1 : builder === 1 || builder === 3 ? -1 : 0) : builder === 1 ? -1 : builder === 3 ? 1 : 0;
-  return Math.max(1, base + pace);
+  const separateTrenches = slot === 1 && state.flags.project1_awarded === 6 && builder === 3 && state.flags.corvel_separate_lot;
+  return Math.max(1, base + pace - (separateTrenches ? 1 : 0));
 }
 
 export function recordTermDecision(state: GameState, id: string): void {

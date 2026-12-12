@@ -43,7 +43,7 @@ Fontes turns the draft to the signature page.
 
 > **Tobias Marne:** "Under a concession, the company makes the decisions about production. I'd expect it to increase output more quickly than we could on our own."
 
-> `[if: flag.zharan_financing_project == 1]` **Alexander Fontes:** "The Zharani offer for the concession is 15.5. Their own operator would take over once the mine is open."
+> `[if: flag.zharan_financing_project == 1 && !flag.zharan_financing_closed]` **Alexander Fontes:** "The Zharani offer for the concession is 15.5. Their own operator would take over once the mine is open."
 
 1. **"A state company runs it."** `[cost: 65 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = state]` `[+2 ECON]`
    ↳ Fontes fills in the line for a state company. Marne checks it against the Treasury sheet.
@@ -51,7 +51,7 @@ Fontes turns the draft to the signature page.
    ↳ > **Tobias Marne:** "I'll arrange for the partner to sign its operating agreement this week."
 3. **"A concession to a private operator."** `[gain: 12 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[-2 ECON]`
    ↳ Fontes enters the one-time payment on the Treasury copy and returns the order to Marne.
-4. **"A concession to the foreign partner from Zharan."** `[show if: flag.project2_financing == 'zharan' || flag.project2_financing == 'both']` `[gain: 15.5 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
+4. **"A concession to the foreign partner from Zharan."** `[show if: !flag.zharan_financing_closed && (flag.project2_financing == 'zharan' || flag.project2_financing == 'both')]` `[gain: 15.5 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[zharan relation +1]` `[federation relation -1]`
    ↳ Fontes records the foreign partner's offer on the Treasury copy.
 7. **"A concession to the Arennian partner."** `[show if: flag.project2_financing == 'federation' || flag.project2_financing == 'both']` `[gain: 15.5 FC]` `[flag: project2_awarded = 1]` `[flag: control.project2 = private]` `[flag: concession_foreign.project2 = true]` `[-2 ECON]` `[federation relation +1]` `[zharan relation -1]`
    ↳ Fontes enters 15.5 beside the Arennian operator's name. Marne sets aside a copy of the yard plan for the operator.

@@ -29,7 +29,7 @@ Marco comes round to your side of the counter.
 
 > `[if: done.p3-marco && !(flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused' || flag.port_settlement == 'wage_floor' || flag.control.port_authority == 'private')]` **Marco Prestes:** "You came when the queue was out in the street last time. If you want to sit down, now's your chance."
 
-> `[if: !done.p3-marco]` **Marco Prestes:** "There's still coffee in the pot. Let me find you a cup."
+> `[if: !done.p3-marco && !(flag.port_settlement == 'lapsed' || flag.marco_stance == 'refused' || flag.port_settlement == 'wage_floor' || flag.control.port_authority == 'private')]` **Marco Prestes:** "There's still coffee in the pot. Let me find you a cup."
 
 > `[if: flag.strike_followup_due > turnIndex]` **Marco Prestes:** "I was at gate four until this week. The volunteers kept the kitchen open. Today I told the woman who locks up she could go home before it got dark."
 
@@ -69,7 +69,8 @@ Marco stays behind the counter and checks the weight beside the last delivery. T
 
 1. **"What are people asking for now?"** `→ requests`
 2. **"Is there anything I can do before you close?"** `[cost: 1 PT]` `[marco loyalty +1]` `[flag: marco_kitchen_help = true]` `→ platform`
-   ↳ Marco gives you a clean towel. He washes and you dry. The volunteer asks whether the two of you can hear her reading the numbers from the ledger.
+   ↳ `[if: flag.marco_bond != 'broken']` Marco gives you a clean towel. He washes and you dry. The volunteer asks whether the two of you can hear her reading the numbers from the ledger.
+   ↳ `[if: flag.marco_bond == 'broken']` Marco asks the volunteer to show you where the clean pans go. While you dry them, he finishes the count at the other end of the kitchen.
 3. **"I'll let you get on with closing."** `→ platform`
    ↳ Marco takes your cup before you can look for somewhere to put it.
 

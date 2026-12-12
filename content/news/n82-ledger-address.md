@@ -1,5 +1,6 @@
 ---
 id: n82-ledger-address
+after_scene: term-final-address
 paper: ledger
 chapter: 8
 turn: 2
@@ -10,4 +11,4 @@ priority: 1
 
 # A Last Address Without a Bid for Office
 
-President Vento has made her final address of the term. Her name is absent from the ballot. We print the text beside the speech she gave on taking office.
+President Vento has made her final address of the term. Her name is absent from the ballot. The parties still have ten days of campaigning ahead of them. Vento will hand over the office to the winner.

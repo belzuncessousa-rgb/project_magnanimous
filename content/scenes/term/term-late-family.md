@@ -37,7 +37,7 @@ Your sister takes the extra plate off the pile and sets it beside her own.
 
 > `[if: flag.mother_visits_promised && !flag.celia_visits && !done.personal-celia-sunday]` **Celia Vento:** "Do you remember telling me you’d ring one Sunday a month? I used to write it on the calendar. I gave up about the end of that first summer."
 
-> `[if: flag.celia_call_status == 2]` **Celia Vento:** "When you rang after the offices reopened, I told your father I'd let him know the next time you were going to call. He wanted to put it on the calendar. I told him we could wait till we had a date."
+> `[if: flag.celia_call_status == 2]` **Celia Vento:** "After you rang, your father wrote ‘Lara’ on the calendar for the following Sunday. I told him to rub it out. He'd have sat by that phone all afternoon, love."
 
 > `[if: !flag.celia_call_status && flag.celia_ward_call_status == 2]` **Celia Vento:** "I was glad you rang the ward that day. Your father had gone home for a shirt. He came back with two clean shirts and nothing for me to read."
 
@@ -117,11 +117,11 @@ Celia shows you the dates the clinic wrote on the card. The appointments are sti
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6)]` **Celia Vento:** "The utility took the tank away on Tuesday. Ivone kept the connection card so we have the number if anything goes wrong."
 
-> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'lower_blocks']` **Celia Vento:** "They’re only doing the lower blocks. I told Ivone what you said, and now every week she asks me when they’re coming up here."
+> `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'lower_blocks']` **Celia Vento:** "They're digging on the lower blocks. Up here we still split the tank bill three ways. Your father keeps forgetting there's a third house and tries to pay half."
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && flag.project1_operating != 6 && flag.project2_operating != 6 && flag.project3_operating != 6 && flag.project4_operating != 6]` **Celia Vento:** "The site office put our street on the order. We still use the tank. I'll tell Ivone when the utility says we can switch over."
 
-> `[if: flag.mother_street_guaranteed && !flag.sanitation_first_service && flag.project1_awarded != 6 && flag.project2_awarded != 6]` **Celia Vento:** "Ivone went back to the utility about the promise. She came home with a date for them to empty the tank again."
+> `[if: flag.mother_street_guaranteed && !flag.sanitation_first_service && flag.project1_awarded != 6 && flag.project2_awarded != 6]` **Celia Vento:** "The tank truck comes Thursday. If you stay over, leave the driveway clear."
 
 Your sister waits until your father has taken the plates to the sink. She takes a folded notice out of her bag.
 
@@ -149,6 +149,8 @@ When you arrive, three places are set at the kitchen table. Your father made lun
 
 > **Father:** "Sit where you like, except her chair."
 
+> `[if: flag.funeral_shared]` **Sister:** "Dad divided the undertaker’s bill by three. It left one cent over. He’s written it in the margin by his own name. Look at the handwriting. You’d swear it was Mum’s."
+
 > `[if: !flag.celia_visits && !done.personal-celia-sunday && !done.personal-celia-farewell]` **Sister:** "When I came for lunch she'd ask if I'd heard from you. Usually she'd ask while I was cutting the bread."
 
 > `[if: flag.communion_kitchens == 'offered']` **Father:** "The parish said the mass for her. The priest mentioned the kitchen."
@@ -158,7 +160,7 @@ When you arrive, three places are set at the kitchen table. Your father made lun
 
 > `[if: flag.mother_street_guaranteed && flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6)]` **Father:** "Ivone brought our connection card up herself. She wanted it kept in this kitchen. Here, the utility number is on the back."
 
-> `[if: flag.mother_street_guaranteed && !(flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6))]` **Father:** "Ivone still brings me the tank bill. She used to bring it to your mother because of what you promised the street."
+> `[if: flag.mother_street_guaranteed && !(flag.sanitation_first_service == 'upper_lane' && (flag.project1_operating == 6 || flag.project2_operating == 6 || flag.project3_operating == 6 || flag.project4_operating == 6))]` **Father:** "Ivone still brings me the tank bill. She does the sums on the back. Your mother used to check them. I take her word for it."
 
 1. **"I can stay the afternoon."** `[cost: 1 PT]` `[flag: late_family_visit = true]` `→ without-her-sister`
    ↳ Your father puts more water on. "Good. I cooked for four."

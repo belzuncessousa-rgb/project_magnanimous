@@ -1,5 +1,6 @@
 ---
 id: c1t1-ledger-current
+after_scene: p1-inauguration
 paper: ledger
 chapter: 1
 turn: 1

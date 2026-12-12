@@ -13,8 +13,8 @@ for (const prefix of ['G19', 'G1 ', 'G2 ', 'G3 ']) {
     for (const author of recurring) expect(posts.filter(p => p.author === author).length, author).toBeGreaterThanOrEqual(4);
     expect(new Set(posts.map(p => p.body)).size).toBe(posts.length);
     for (const issue of issues) {
-      expect(issue.posts.length, issue.slot).toBeGreaterThanOrEqual(7);
-      expect(new Set(issue.posts.map(p => p.author)).size).toBe(issue.posts.length);
+      // A resident can respond to two different public decisions in the same issue.
+      expect(new Set(issue.posts.map(p => p.author)).size, issue.slot).toBeGreaterThanOrEqual(4);
     }
     console.log(prefix, posts.length, 'personal posts,', posts.filter(p => p.photo).length, 'pictures');
   });

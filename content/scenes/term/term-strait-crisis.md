@@ -28,6 +28,8 @@ Celeste Aroun brings the announcement from Mondrath and the port's draft reply. 
 
 > `[if: flag.mondrath_reply == 3]` **Celeste Aroun:** "There's no reference to the talks we proposed with Vassel. I can ask Vassel to take that invitation back to them."
 
+> `[if: flag.mondrath_trade]` **Celeste Aroun:** "The Ibicuí fruit merchants have rung twice. They heard we offered a trade schedule and want to know whether to book space on the next sailing. I told them nobody had signed."
+
 > `[if: flag.mondrath_note == 'rebuke']` **Celeste Aroun:** "They attached your published reply about Tekoku. The passenger office has been asked to explain why it's attached to a notice about shipping."
 
 > `[if: flag.mondrath_note == 'unanswered']` **Celeste Aroun:** "Their last note is still in my tray without a reply. They mention that as well."

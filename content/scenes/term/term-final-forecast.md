@@ -52,9 +52,13 @@ Fontes lays a narrow payment calendar beside the ministry returns. The dates run
 
 > `[if: flag.constitution.finance == 'equalization']` **Alexander Fontes:** "The protected payments to the states are dated through the handover. We can send that page to the district offices so they know when to expect them."
 
+> `[if: flag.debt_bonds]` **Alexander Fontes:** "There’s a letter in there from the treasurer of the bus drivers’ pension fund. He can find our payments to foreign lenders. He wants to be able to point to his members’ money on the same page. Half his committee voted against buying the bonds."
+
 1. **"Keep the signed commitments on their dates."** `[flag: forecast_protect = true]`
    ↳ > **Alexander Fontes:** "The remaining amount will be on the first page when you open the case."
 2. **"Put the outstanding work in the handover papers."** `[flag: forecast_handover = true]`
    ↳ > **Alexander Fontes:** "I'll attach what is still owed, and mark the jobs that are waiting for an inspection or a signature."
 3. **"Send the protected payment schedule to the district offices."** `[show if: flag.constitution.finance == 'equalization']` `[flag: equalization_schedule_shared = true]`
    ↳ Fontes sends the dates and Treasury's contact for discrepancies. The signed allocations keep their place in the forecast.
+4. **"Show the bond payments beside the foreign instalments in the public forecast."** `[show if: flag.debt_bonds]` `[flag: forecast_bonds_published = true]`
+   ↳ > **Alexander Fontes:** "I'll send him the page we print. I bought one of those bonds myself. My statement gives me the interest to the last cent and tells me next to nothing about the rest of the loan."

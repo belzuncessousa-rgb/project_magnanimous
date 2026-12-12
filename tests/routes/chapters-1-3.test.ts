@@ -449,6 +449,9 @@ describe('2.2 Sunday call', () => {
     expect(flagsOf(promised).brother_permit).toBe('asked');
     expect(promised.state.chapter).toBe(3);
     expect(promised.freeActions().map(v => v.action.id)).toContain('visit_tamarin');
+    const bereaved = Game.fromState(content, structuredClone(promised.state));
+    Object.assign(bereaved.state.flags, { celia_died: true });
+    expect(bereaved.freeActions().map(v => v.action.id)).not.toContain('visit_tamarin');
     promised.doFreeAction('visit_tamarin');
     expect(flagsOf(promised).celia_visits).toBe(1);
     const ordinary = at({ picks: { 'personal-family-call': [/go through the office/i] } }, 2.3).game;

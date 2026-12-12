@@ -2,7 +2,7 @@
   {
     "id": "senate_reform",
     "title": "Senate Apportionment Amendment (Lessa motion)",
-    "summary": "Distributes senators by population instead of three per state. Ibicuí and Tekoku gain senators; Mognagna, Ibira and Tapira lose them.",
+    "summary": "Each state currently elects twenty senators. Lessa proposes that its share of national output determine how many seats it holds. The deputies can amend the motion before it goes to the Senate.",
     "note": "Seats 100. With the government 'open' (reform_stance 1) it passes narrowly; against it, it fails. OPP is against by redline.",
     "positions": {
       "pm": {
@@ -111,7 +111,7 @@
   {
     "id": "tax_reform",
     "title": "Tax Reform Act",
-    "summary": "Changes the national tax rates. Its content depends on the direction chosen with the Treasury (flag tax_direction: 1 progressive, 2 lower and simpler, 3 modest adjustment).",
+    "summary": "The Treasury is asking Congress to approve the changes to national tax rates that the President selected. The benches can pass the full bill or narrow the changes.",
     "positions": {
       "pm": {
         "base": 0.3,
@@ -236,7 +236,7 @@
   {
     "id": "term_budget",
     "title": "The Spending Ceiling",
-    "summary": "Senate support sets the authority available to sign.",
+    "summary": "The Senate sets the spending ceiling. Its vote determines how much the government can commit when it funds the ministries.",
     "positions": {
       "pm": 0.65,
       "opp": {
@@ -245,6 +245,14 @@
           {
             "when": "flag.port_appointed == \"opp\"",
             "delta": 0.27
+          },
+          {
+            "when": "flag.port_service_terms == 'preference'",
+            "delta": 0.35
+          },
+          {
+            "when": "flag.port_service_terms == 'open'",
+            "delta": 0.12
           },
           {
             "when": "flag.port_staff_decision == 'confirmed'",

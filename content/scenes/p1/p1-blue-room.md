@@ -205,13 +205,13 @@ Renata Salgado sits opposite you. You worked together during the corruption inve
 
 She closes a file she has been reading.
 
-> **Renata Salgado:** "There are investigations continuing from previous administrations, some involving public officials. I'd like to discuss with you how we make sure the institutions responsible for them have the resources to finish their work."
+> **Renata Salgado:** "I inherited investigations into people who held office before you. When we meet, I’d like to go through what the investigators still need to bring those cases to court."
 
 > **Renata Salgado:** "Organised crime is also a substantial problem, particularly in Ibira and in the larger cities. Our investigators have had difficulty working in areas where local authorities are under pressure from criminal groups."
 
 Mertens is turning a pen between his fingers. He puts it down when she mentions public officials.
 
-> **Renata Salgado:** "The third matter is labour. Several unions have asked to meet with us. I expect wages and conditions at the port to feature quite prominently."
+> **Renata Salgado:** "Several unions have asked to see me. I expect the port workers will want to talk about pay and what happens to someone who turns down an unsafe shift."
 
 She looks towards Livia.
 

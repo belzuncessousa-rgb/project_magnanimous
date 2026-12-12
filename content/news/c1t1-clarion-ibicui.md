@@ -1,5 +1,6 @@
 ---
 id: c1t1-clarion-ibicui
+after_scene: p1-inauguration
 paper: clarion
 chapter: 1
 turn: 1

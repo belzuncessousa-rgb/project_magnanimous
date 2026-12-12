@@ -126,7 +126,11 @@ Kaval turns the campus appraisal to a plan of the proposed laboratories. `[room:
 
 > `[if: flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3)]` **Alexander Fontes:** "Both embassies told me this week, separately, that they have no offer for this project. The Arennian one used the word 'shopping'. So did the other."
 
-> `[if: !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3)) && (relation.federation >= 3 || relation.zharan >= 3)]` **Alexander Fontes:** "Abroad, each power that is still speaking to us will put in 15.0 if it is the only one. Each will say why the other should not."
+> `[if: !(flag.zharan_financing_closed && (flag.great_project2 == 1 || flag.great_project2 == 5)) && !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3)) && (relation.federation >= 3 || relation.zharan >= 3)]` **Alexander Fontes:** "Abroad, each power that is still speaking to us will put in 15.0 if it is the only one. Each will say why the other should not."
+
+> `[if: flag.zharan_financing_closed && (flag.great_project2 == 1 || flag.great_project2 == 5)]` **Alexander Fontes:** "Pryce’s loan rules out Zharani firms in Ibira. Their bank offered to send its own equipment and people. I sent that page back when I saw where the work would be."
+
+> `[if: flag.zharan_financing_closed && flag.great_project2 == 4 && relation.zharan >= 3]` **Tobias Marne:** "The loading yard is inland. Sadrah’s people can work there. The port section stays with our own crews under the Federation loan."
 
 1. **"Keep it domestic. The Treasury pays."** `[flag: project2_financing = domestic]` `→ END`
    ↳ > **Alexander Fontes:** "I’ll set aside the full amount, then."
@@ -134,7 +138,7 @@ Kaval turns the campus appraisal to a plan of the proposed laboratories. `[room:
    ↳ > **Alexander Fontes:** "I'll answer her today. She will want the operator named in the work order, and she will read the work order."
 3. **"Take the Arennian Federation's money."** `[show if: relation.federation >= 3 && !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3))]` `[gain: 15 FC]` `[flag: project2_financing = federation]` `[flag: project2_advance = 15]` `[federation relation +1]` `[zharan relation -1]` `[nf opinion -1]` `[-1 IDEN]` `→ END`
    ↳ > **Alexander Fontes:** "Their bank, their approved suppliers. I'll have the list by Friday."
-4. **"Take Zharan's money."** `[show if: relation.zharan >= 3 && !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3))]` `[gain: 15 FC]` `[flag: project2_financing = zharan]` `[flag: project2_advance = 15]` `[zharan relation +1]` `[federation relation -1]` `[nf opinion -1]` `[-1 IDEN]` `→ END`
+4. **"Take Zharan's money."** `[show if: !(flag.zharan_financing_closed && (flag.great_project2 == 1 || flag.great_project2 == 5)) && relation.zharan >= 3 && !(flag.pryce_bargain && flag.zharan_port == 'berth' && (relation.federation < 3 || relation.zharan < 3))]` `[gain: 15 FC]` `[flag: project2_financing = zharan]` `[flag: project2_advance = 15]` `[zharan relation +1]` `[federation relation -1]` `[nf opinion -1]` `[-1 IDEN]` `→ END`
    ↳ > **Alexander Fontes:** "Their bank, their equipment. Sadrah will want to see the site."
-5. **"Both powers, each on separate work."** `[show if: relation.federation >= 3 && relation.zharan >= 3]` `[cost: 1 EPI]` `[gain: 25 FC]` `[flag: project2_financing = both]` `[flag: project2_advance = 25]` `[marne loyalty +1]` `→ END`
+5. **"Both powers, each on separate work."** `[show if: !(flag.zharan_financing_closed && (flag.great_project2 == 1 || flag.great_project2 == 5)) && relation.federation >= 3 && relation.zharan >= 3]` `[cost: 1 EPI]` `[gain: 25 FC]` `[flag: project2_financing = both]` `[flag: project2_advance = 25]` `[marne loyalty +1]` `→ END`
    ↳ > **Alexander Fontes:** "That’s the cheapest offer. I’ll need someone in my office just to keep up with the letters from those two banks."

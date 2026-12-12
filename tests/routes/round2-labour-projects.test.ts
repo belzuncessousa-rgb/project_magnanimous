@@ -129,6 +129,16 @@ describe('Labour (review round 2: B47, B48, B49, T17, T25, M6)', () => {
     expect(said(later, /at gate four until this week|this week, on bail/i)).toBe(false);
   });
 
+  it('lets Lara help at closing after the arrest without assuming Marco has forgiven her', () => {
+    for (const [answer, close] of [[/wrong about the charge/i, true], [/sign it again/i, false]] as const) {
+      const game = gameAt(6, 3, { marco_arrested: true });
+      const visit = play(game, 'personal-marco-kitchen', [answer, /anything I can do before you close/i]);
+      expect(game.state.flags.marco_kitchen_help).toBe(true);
+      expect(said(visit, /he washes and you dry/i)).toBe(close);
+      expect(said(visit, /other end of the kitchen/i)).toBe(!close);
+    }
+  });
+
   it('B49: the crews of the drought come back at the chairs (Vando) and at the Tapira stop', () => {
     const paid = gameAt(8, 2, { campaign_active: true, tapira_bailout: 'crews_first' });
     expect(said(play(paid, 'term-campaign-tapira'), /paid the crews before the growers/i)).toBe(true);
@@ -247,4 +257,17 @@ describe('Great Projects (review round 2: B41, B25, B38, and the extra order of 
     const both = JSON.stringify(choicesOf('term-project-second', 'finance').find(c => /both powers/i.test(c.label)));
     expect(both).not.toMatch(/pryce_bargain/);
   });
+});
+
+it('honours the Federation loan in Ibira while allowing inland works', () => {
+  for (const [project, restricted] of [[/rare earths in Ibira/i, true], [/Ibira river network/i, true], [/Mognagna water system/i, false], [/national railway/i, false]] as const) {
+    const game = gameAt(5, 3, { zharan_financing_closed: true });
+    game.state.countries.zharan!.relation = 5;
+    game.state.countries.federation!.relation = 5;
+    const meeting = play(game, 'term-project-second', [project]);
+    expect(meeting.choices.some(c => project.test(c))).toBe(true);
+    expect(meeting.offered.some(c => /take Zharan's money/i.test(c))).toBe(!restricted);
+    expect(meeting.offered.some(c => /both powers/i.test(c))).toBe(!restricted);
+    expect(meeting.offered.some(c => /take the Arennian Federation's money/i.test(c))).toBe(true);
+  }
 });

@@ -672,7 +672,7 @@ describe('8.2 the forum, the address, the other lectern', () => {
   it('the address is assembled from the spheres; only a stated position lets a candidate ask for the vote', () => {
     const game = fixture(8, 2, { candidate: 'pm', campaign_active: true, debt_bonds: true }, g => { g.state.completedScenes.push('term-campaign'); });
     const { heard } = play(game, 'term-final-address', [/speak about the government's record/i, /talk about kunasai abroad/i, /talk about the economy/i, /close the address/i, /ask for their vote/i],
-      /kept its own counsel|owed to Kunasaians/);
+      /kept its own counsel|bought government bonds with your savings/);
     expect(heard).toHaveLength(2);
     const f = game.state.flags;
     expect(f['address.abroad']).toBe(true);
@@ -697,6 +697,19 @@ describe('8.2 the forum, the address, the other lectern', () => {
     expect(game.state.flags['record.corruption']).toBe('captured');
     expect(game.state.flags.address_owned).toBe(true);
     expect(game.state.flags.path_hold).toBe(1);
+  });
+
+  it('names the office Lara can cite on the radio, in either speaking order and with or without longer clinic hours', () => {
+    for (const funded of [true, false]) for (const servicesFirst of [true, false]) {
+      const game = fixture(8, 2, { candidate: 'pm', campaign_active: true, 'initiative.public_health': funded });
+      const services = /review public services/i, abroad = /talk about kunasai abroad/i;
+      const topics = servicesFirst ? [services, abroad] : [abroad, services];
+      const { heard } = play(game, 'term-final-address', [/speak about the government's record/i, ...topics, /close the address/i],
+        /district health office|kept its own counsel/);
+      expect(heard).toHaveLength(2);
+      expect(heard[servicesFirst ? 0 : 1]).toMatch(/district health office/);
+      expect(game.state.flags['address.services']).toBe(true);
+    }
   });
 
   it('the rival answers the weakest sphere she addressed; a correction exists only when the record contradicts him', () => {
@@ -841,7 +854,7 @@ describe('8.3 the count, the call, the handover, the last page', () => {
     /twenty seats for each state/, /Tekoku is a state of the Republic/, /The churches are where they were/, /nobody signed anything new/,
     /Planning has filed its work in progress/, /Who owns what, and who is taxed, is as you found it/, /The balance is about what you found/, /owed to the Fund/,
     /signed little and owes little/, /The schools ran as before/, /your mother still waits for a Sunday visit/, /Marco Prestes voted and did not say/,
-    /Amanda Troes stayed to the last day/, /Lucas Belzens speaks of you correctly/, /Edvar Solano speaks of you as he did/, /No arrangement of this government|Arrangements were made/,
+    /Amanda Troes stayed to the last day/, /he calls you President Vento/, /Edvar Solano speaks of you as he did/, /No arrangement of this government|Arrangements were made/,
     /After four years I still have to ask her/,
   ];
 
@@ -1075,11 +1088,11 @@ describe('review round 2: endings, faith and the two squares', () => {
     const quiet = fixture(5, 2, {});
     const square = all(quiet, 'term-nf-rally');
     expect(square).toMatch(/Daur's invitation was never answered/);
-    expect(square).toMatch(/Nobody at the palace answered Daur’s invitation/);
+    expect(square).toMatch(/The passages he underlined in the draft/);
     expect(square).toMatch(/nothing in force that Tekoku can spend or decide/);
     const met = fixture(5, 2, { nf_channel: 'open' });
     met.state.completedScenes.push('party-nf-solano');
-    expect(all(met, 'term-nf-rally')).not.toMatch(/never answered|Nobody at the palace answered/);
+    expect(all(met, 'term-nf-rally')).not.toMatch(/never answered|passages he underlined in the draft/);
     const vigil = all(fixture(5, 2, {}), 'term-crisis-vigil');
     expect(vigil).toMatch(/Neither letter was answered/);
     expect(vigil).toMatch(/Faith and Family's name on the invoice/);
@@ -1249,15 +1262,15 @@ describe('Private conversations before the forum', () => {
   it('lets Lucas disagree over lending without losing trust and admits what the twelve jobs missed', () => {
     const g = workshop(/public bank/i);
     const text = play(g, 'term-forum', [/tell them next time/i], /./).heard.join(' ');
-    expect(text).toMatch(/twelve new jobs.*sold her half.*take her boy to school.*taking repairs.*answer the movement/i);
+    expect(text).toMatch(/twelve new jobs.*sold her half.*take her boy to school.*taking repairs.*tell them what you told me/i);
     expect(g.state.flags.lucas_breach).toBeFalsy();
   });
 
   it('distinguishes a personal attack, a later apology and embarrassing a running mate on air', () => {
     const angry = workshop(/even your own daughter/i);
     const cold = play(angry, 'term-forum', [/worth defending/i], /./).heard.join(' ');
-    expect(cold).toMatch(/send any changes/i);
-    expect(cold).not.toMatch(/answer the movement/i);
+    expect(cold).toMatch(/send it through the office/i);
+    expect(cold).not.toMatch(/tell them what you told me/i);
     const repair = workshop(/even your own daughter/i);
     expect(play(repair, 'term-forum', [/was cruel/i], /two sundays/i).heard).toHaveLength(1);
     expect(repair.state.flags.lucas_breach).toBe(false);

@@ -168,7 +168,8 @@ export interface GameState {
   printedNews: string[];
   readTabletItems?: string[];
   /** Last published issue, separate from the cumulative list used to prevent reprints. */
-  socialIssues?: { slot: string; dateLabel: string; ids: string[]; recruited: boolean }[];
+  socialIssues?: { slot: string; dateLabel: string; ids: string[]; recruited: boolean; ticketPost?: string;
+    developing?: boolean; updates?: { posts: string[]; articles: string[] }[] }[];
   lastIssue?: { slot: string; dateLabel: string; ids: string[] };
   popupQueue: string[];
   shownPopups: string[];

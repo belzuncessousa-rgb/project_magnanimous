@@ -1,5 +1,6 @@
 ---
 id: n61-voice-files-opened
+after_scene: term-files-reckoning
 paper: voice
 chapter: 6
 turn: 1

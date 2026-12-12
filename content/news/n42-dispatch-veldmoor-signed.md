@@ -1,5 +1,6 @@
 ---
 id: n42-dispatch-veldmoor-signed
+after_scene: diplomacy-veldmoor-academy
 paper: dispatch
 chapter: 4
 turn: 2

@@ -1,5 +1,6 @@
 ---
 id: n41-ledger-pec-modest
+after_scene: term-pec-vote
 paper: ledger
 chapter: 4
 turn: 1

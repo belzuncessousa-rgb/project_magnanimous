@@ -50,12 +50,14 @@ The chief of staff spreads the Movement's bench list on the table and sets a sec
 
 > **Pelan Avros:** "I owe you a thank you, Madam President. If you'd spoken up, I doubt I'd still be sitting here." `[room: avros]`
 
+> `[if: flag.warned_avros]` **Pelan Avros:** "You told me to get out of those contracts before Renata got in. I laughed. I'd give something to have that afternoon back."
+
 > **Pelan Avros:** "One thing. My cousin's firm has the paving contract. Justice is asking for contracts associated with my name. I've told him his papers are in order. I would like his file left where it is."
 
 > **Chief of Staff:** "He can still count on sixteen of our twenty-four senators. We'll need him to bring them along."
 
 1. **"The review looks at what it looks at, Pelan. I won't touch it."** `[flag: bench_leader = avros]` `[flag: avros_cousin_refused = true]` `[avros loyalty -2]` `[pm opinion -1]` `[flag: path_hold += 1]`
-   ↳ > **Pelan Avros:** "Then I will tell my cousin to find a lawyer, and the bench to read the order paper carefully."
+   ↳ > **Pelan Avros:** "I'll give my cousin the name of a lawyer. You'll have the order paper for the next sitting, I take it? So will my bench."
 2. **"I'll see that the review has other priorities."** `[flag: bench_leader = avros]` `[flag: shielded_avros = true]` `[flag: corruption += 1]` `[avros loyalty +2]` `[pm opinion +1]` `[salgado loyalty -1]` `[flag: path_corrupt += 1]` `[flag: voice += 1]`
    ↳ > **Pelan Avros:** "Thank you. You will have the bench for the allocation. All of it."
 3. **"You are here because of my silence. Kesht has a file that could end it."** `[show if: flag.kesht_avros_file]` `[flag: bench_leader = avros]` `[flag: bench_disciplined = true]` `[avros loyalty -3]` `[pm opinion +1]` `[flag: path_harden += 1]` `[+1 STRUCT]`

@@ -1,5 +1,6 @@
 ---
 id: n81-ledger-ticket-cv
+after_scene: term-nomination
 paper: ledger
 chapter: 8
 turn: 1

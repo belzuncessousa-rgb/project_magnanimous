@@ -20,7 +20,7 @@ Marne clears a space on your desk for two thick folders. In the one marked for h
 
 > `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope == 'road']` **Tobias Marne:** "At Tauá you can take the survey road right down to the landing now. The local office has signed for both. The yard's still at the proposal stage."
 
-> `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope != 'road']` **Tobias Marne:** "The Tauá yard is in use. I've attached its operating boundary and the record of requests that would need a separate clearance."
+> `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope != 'road']` **Tobias Marne:** "You can drive into the Tauá yard now. See this line on the drawing? If a contractor wants to work on the far side of it, he'll need a fresh clearance."
 
 > `[if: flag.project1_awarded == 4 && flag.project1_operating]` **Tobias Marne:** "The first railway junction is taking freight. I've attached the operator's loading terms and the schedule for the parts of the line still awaiting service."
 

@@ -23,6 +23,8 @@ The committee clerk puts the exhibit list in front of you. The copy on the commi
 
 > **Committee clerk:** "We're here to hear your response to the evidence on this list. The Senate will decide whether you remain in office. Before we begin, you have the right to submit your resignation."
 
+> `[if: flag.case_source == 'port']` **Committee clerk:** "The exhibits include the quay log and the return your office sent to the first committee. Two skippers signed for the same tide. The return lists one. You may address the difference."
+
 > `[if: flag.hearing_records == 'withheld']` **Committee clerk:** "The committee's request in July went unanswered. It proceeds on the records it obtained elsewhere. The government's own are noted as withheld."
 
 > `[if: flag.hearing_counsel]` **Committee clerk:** "We have your lawyer's signed reply on the record. You can also address the committee yourself today."

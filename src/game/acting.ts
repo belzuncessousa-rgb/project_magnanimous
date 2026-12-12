@@ -10,7 +10,7 @@
 //   their own. A scene that shows the former minister in person opts out with `former_ministers: true` in its front matter.
 // - Livia: only scenes marked `chief_of_staff: true`, as before. She leaves to lead her party and comes back as herself.
 // - Amanda is not a minister and is never replaced here (personal-arc dossier): her successor lives in her own scenes.
-import type { GameState } from '../core/types';
+import type { Actor, GameState } from '../core/types';
 import type { Prose, Scene } from '../scene/types';
 
 interface Office {
@@ -39,6 +39,19 @@ export const OFFICES: Office[] = [
   { flags: ['dara_resigned'], id: 'dara', speakers: ['Owin Dara', 'Dara'], acting: 'Acting Health Minister',
     successor: { flag: 'nominee.opp_health', value: 'accepted', name: 'Dr. Ivo Valim' } },
 ];
+
+/** The role the player currently knows, including publicly announced departures. */
+export function codexRole(person: Actor, state: GameState): string | undefined {
+  const flags = state.flags;
+  if (person.id === 'livia' && flags.opp_party_leader === 'livia') return 'Leader of Order and Progress';
+  if (person.id === 'odel' && flags.opp_party_leader === 'livia') return 'Former leader of Order and Progress';
+  if (person.id === 'avros' && (flags.avros_charged || flags.avros_outcome === 3)) return 'Former PM bench leader';
+  if (person.id === 'amanda' && (flags.amanda_status === 'resigned' || flags.amanda_status === 'estranged' ||
+      (flags.amanda_status === 'moved_on' && state.chapter >= 7))) return 'Former personal secretary';
+  const office = OFFICES.find(entry => entry.id === person.id);
+  if (person.role && office?.flags.some(flag => flags[flag] === true)) return 'Former ' + person.role;
+  return person.role;
+}
 
 /** The offices held by an acting minister in this scene, given the state at the moment it starts. */
 export function actingOffices(scene: Scene, state: GameState): Office[] {

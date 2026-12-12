@@ -11,4 +11,4 @@ foreign: true
 
 # The Federation Is Comfortable; Zharan Is Patient
 
-MOREYA — Officials of the Arennian Federation say privately that any of Kunasai's three candidates would inherit agreements the Federation can live with. Zharan's mission says it deals with governments, not candidates. Both have asked for meetings with all three campaigns.
+MOREYA — Officials of the Arennian Federation say privately that the agreements already signed leave them little to fear from a change of government in Kunasai. Zharan's mission says it deals with governments, not candidates. Both missions have asked the campaign offices for meetings.

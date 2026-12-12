@@ -60,7 +60,7 @@ The minister sets the file aside. When the chief of staff comes in, she takes th
    ↳ `[if: flag.salgado_resigned]` > **Acting Justice Minister:** "I'll tell the department to expect the vote without a government instruction."
    ↳ The clerk sends the result after the sitting. The Senate keeps his immunity by six votes.
 3. **"Ask Avros to resign as bench leader, quietly, in exchange for the vote failing."** `[salgado loyalty -6]` `[pm opinion +1]` `[avros loyalty +1]` `[flag: avros_outcome = 3]` `[flag: salgado_resigned = true]` `[flag: corruption += 2]` `[flag: voice += 1]` `[flag: path_corrupt += 1]`
-   ↳ Avros steps down as bench leader, and the vote to lift his immunity fails. The clerk files the bench's instructions with Justice's written objection. The ministry register lists Salgado's resignation alongside the objection.
+   ↳ Avros steps down as bench leader, and the vote to lift his immunity fails. The clerk files the bench's instructions with Justice's written objection. By the time the clerk enters the result, Salgado's letter of resignation is on file. Anyone asking how Justice advised the government can read its objection beside the vote.
 
 ## close
 

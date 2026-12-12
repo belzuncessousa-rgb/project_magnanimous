@@ -149,3 +149,71 @@ test('opens a publication history and reads an archived article in its own editi
   await expect(dialog.locator('.np-dateline')).toContainText('12 January · Year 1');
   await expect(dialog.locator('.np-lead')).toContainText('Lara Vento takes office');
 });
+
+test('the inauguration reaches the tablet before the first turn closes and survives a reload', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New game' }).click();
+  await finishOpening(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Inauguration Address' }).click();
+  await page.getByRole('button', { name: 'Go to the meeting' }).click();
+  const scene = page.locator('.vn.open');
+  await expect(scene).toBeVisible();
+  for (let i = 0; i < 150; i++) {
+    const leave = scene.getByRole('button', { name: 'Return to the map' });
+    if (await leave.isVisible()) {
+      await leave.click();
+      break;
+    }
+    const finish = scene.getByRole('button', { name: /thank you for entrusting/i });
+    await (await finish.isVisible() ? finish : scene.locator('.continue:visible, .choice:visible:not(:disabled)').first()).click();
+  }
+  await expect(scene).toBeHidden();
+  // The scene fades before the map is re-enabled and its autosave is written.
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('magnanimous.save.v1')!).state.completedScenes)).toContain('p1-inauguration');
+  await page.reload();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  const issue = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('magnanimous.save.v1')!).state;
+    return [state.chapter, state.turn, state.socialIssues.at(-1).developing];
+  });
+  expect(issue).toEqual([1, 1, true]);
+  await page.getByRole('button', { name: 'Open the tablet where you left it' }).click();
+  const tablet = page.getByRole('dialog', { name: 'Kunasai tablet' });
+  await tablet.getByRole('button', { name: 'Social' }).click();
+  await tablet.getByRole('button', { name: 'Read in the paper' }).first().click();
+  await expect(tablet.locator('.np-lead')).toBeVisible();
+});
+
+test('a port review reached from the map publishes the signed return in the current issue', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New game' }).click();
+  await finishOpening(page);
+  await page.evaluate(() => {
+    const key = 'magnanimous.save.v1';
+    const save = JSON.parse(localStorage.getItem(key)!);
+    Object.assign(save.state, { chapter: 4, turn: 1, turnIndex: 10, dateLabel: '21 February · Year 2' });
+    Object.assign(save.state.flags, { port_service_terms: 'open', port_appointed: 'merit' });
+    save.state.completedScenes.push('p2-reform-push', 'p3-project-incident', 'term-pec-draft', 'term-pec-vote');
+    localStorage.setItem(key, JSON.stringify(save));
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Two Boats on Standby', exact: true }).click();
+  await page.getByRole('button', { name: 'Go to the meeting' }).click();
+  const scene = page.locator('.vn.open');
+  const docket = scene.getByRole('button', { name: /both orders on the public docket/i });
+  for (let line = 0; line < 20 && !(await docket.isVisible()); line++) await scene.locator('.continue:visible').click();
+  await docket.click();
+  const warrant = scene.getByRole('button', { name: /sign the warrant/i });
+  for (let line = 0; line < 5 && !(await warrant.isVisible()); line++) await scene.locator('.continue:visible').click();
+  await warrant.click();
+  await scene.getByRole('button', { name: 'Return to the map' }).click();
+  await page.getByRole('button', { name: 'Open the tablet where you left it' }).click();
+  const tablet = page.getByRole('dialog', { name: 'Kunasai tablet' });
+  await tablet.getByRole('button', { name: 'Social' }).click();
+  await expect(tablet.getByRole('article').filter({ hasText: 'One book for the night call' })).toBeVisible();
+  await tablet.getByRole('article').filter({ hasText: 'Both skippers' }).getByRole('button', { name: 'Read in the paper' }).click();
+  await expect(tablet.locator('.np-lead')).toContainText('Two tugs answered one call');
+});

@@ -1,5 +1,6 @@
 ---
 id: n82-ledger-forum-cp
+after_scene: term-forum
 paper: ledger
 chapter: 8
 turn: 2

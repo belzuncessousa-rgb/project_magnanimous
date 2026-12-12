@@ -19,6 +19,12 @@ The Justice minister lays out the union copy and the employers' copy. Each carri
 
 > `[if: flag.ibicui_port_notice == 'payroll']` **Renata Salgado:** "The port form already gives the date workers will see a new rate. We can use that form for the firms on this list."
 
+> `[if: flag.compact_partner == 'delegates']` **Port delegate:** "Can I have two copies with the date on? The day shift voted to send us here. The night shift thinks we went ahead without asking. I'll take theirs in myself."
+
+> `[if: flag.compact_partner == 'confederation']` **Union delegate:** "The port crews didn't sign separately. I signed for them. Give me the date before they hear it from the contractor."
+
+> `[if: flag.compact_paused]` **Renata Salgado:** "The gate meeting ended with both drafts in my office. You'll find the old dates crossed out on the union copy. They need a new one if this is to start."
+
 > **Employer delegate:** "We’ve all signed. Could you give the smaller firms one more payday to get ready? Some of us still write these out by hand after every shift."
 
 1. **"Register the compact for the next payroll."** `[flag: labor_compact = true]` `[+1 WELF]` `[cv opinion_rv +1]` `[cp opinion_rv -1]` `[business opinion_rv -1]`

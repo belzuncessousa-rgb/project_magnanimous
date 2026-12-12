@@ -1,5 +1,6 @@
 ---
 id: c1t3-ledger-gp1
+after_scene: p1-great-project
 paper: ledger
 chapter: 1
 turn: 3

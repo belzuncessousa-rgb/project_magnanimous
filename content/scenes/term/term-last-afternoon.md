@@ -34,7 +34,9 @@ The press secretary sets a draft notice beside the transition schedule. The tran
 
 The archivist has put a grey box on the desk and left the form beside it. The drawers are empty. The last folder is on the blotter, full of pages in your handwriting from four years of meetings.
 
-> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on']` **Amanda Troes:** "They take whatever is in the box at six. The diary's on their list already. My notebooks have their own entry, so the archivist knows where to ask for them."
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on' && flag.amanda_private_contact && loyalty.amanda >= 7]` **Amanda Troes:** "They'll be here at six. Would you like me to stay, Lara? I can sit with you while you go through that last folder."
+
+> `[if: flag.amanda_status != 'resigned' && flag.amanda_status != 'estranged' && flag.amanda_status != 'moved_on' && !(flag.amanda_private_contact && loyalty.amanda >= 7)]` **Amanda Troes:** "The archivist comes at six, Madam President. I've listed the diary. You have until then to choose which of your notes you'd like copied."
 
 1. **"They can have the whole folder. I won’t need a copy."** `[flag: archive_box = records]` `[flag: path_hold += 1]`
    ↳ You put the folder in the box and sign the first line of the form.

@@ -172,7 +172,7 @@ describe('The year\'s count: one meeting for both churches', () => {
   it('every outcome it writes is read: the endorsement, the Mognagna stop and the epilogue', () => {
     const text = (file: string) => readFileSync(`content/scenes/term/${file}.md`, 'utf8');
     const written = new Set([...text(ID).matchAll(/\[flag: faith_table = (\w+)\]/g)].map(m => m[1]!));
-    expect([...written].sort()).toEqual(['common', 'exempt', 'law', 'open', 'parish', 'tabernacle', 'trucks', 'witness']);
+    expect([...written].sort()).toEqual(['common', 'direct', 'exempt', 'law', 'municipal', 'open', 'parish', 'tabernacle', 'trucks', 'witness']);
     const epilogue = text('term-epilogue');
     for (const value of written) expect(epilogue, value).toContain(`faith_table == '${value}'`);
     const campaign: Flags = { campaign_active: true, fff_negotiating_relationship: true };
@@ -215,3 +215,51 @@ describe('The year\'s count: reached on whole terms', () => {
     expect(game.state.flags.muul_bridge).toBe(true);
   }, 120_000);
 });
+
+describe('Kitchen accounts independent of a party endorsement', () => {
+  it.each([
+    ['costed', /costed programme/i, 'direct', /pay participating kitchens/i, 'live-kitchens', 'runner', /carrying the meal/i],
+    ['municipal', /municipality to decide/i, 'municipal', /open a second sitting/i, 'live-second-sitting', 'return', /come back with the next plate/i],
+  ] as const)('carries the %s application through the count, a delivery and the campaign', (request, apply, policy, fund, story, receipt, sign) => {
+    const game = gameAt(4, 2, { first_budget_signed: true });
+    play(game, 'party-fff-centre', [/grant application/i, apply, /finish the meeting/i]);
+    expect(game.state.flags.centre_grant_request).toBe(request);
+    game.state.chapter = 7;
+    game.state.turn = 2;
+    expect(game.isAvailable(game.scene(ID)!)).toBe(true);
+    play(game, ID, [fund]);
+    expect(game.state.flags.faith_table).toBe(policy);
+    expect(game.state.lastIssue?.ids).toContain(story);
+    expect(game.state.flags.fff_endorsement_announced).toBeFalsy();
+    game.endTurn();
+    expect(game.isAvailable(game.scene('party-meal-receipts')!)).toBe(true);
+    play(game, 'party-meal-receipts', [sign]);
+    expect(game.state.flags.meal_receipt).toBe(receipt);
+    game.state.chapter = 8;
+    game.state.turn = 2;
+    game.state.flags.campaign_active = true;
+    expect(game.isAvailable(game.scene('party-fff-endorsement')!)).toBe(true);
+    play(game, 'party-fff-endorsement', [/invite the cooks/i]);
+    expect(game.state.flags.fff_meals_separate).toBe(true);
+    expect(game.state.flags.fff_endorses).toBe('solano');
+    expect(game.state.flags.faith_table).toBe(policy);
+  });
+});
+
+it('brings the depot cook from the original application to an elected government’s handover', () => {
+  const { game, steps, warnings } = runRoute({
+    seed: 18,
+    picks: {
+      'party-fff-centre': [/grant application/i, /costed programme open/i, /finish the meeting/i],
+      'party-faith-count': [/pay participating kitchens/i],
+      'party-meal-receipts': [/carrying the meal/i],
+      'term-nomination': [/seek the popular movement/i, /file the popular movement/i],
+      'term-campaign': [/continue with the public appearances/i],
+      'party-fff-endorsement': [/invite the cooks/i],
+    },
+    hear: /the chapel cook and the woman from the bus depot|cooks’ accounts are available/i,
+  });
+  expect(warnings).toEqual([]);
+  expect(steps.find(s => s.scene === 'term-epilogue')?.heard.join(' ')).toMatch(/chapel cook and the woman from the bus depot/i);
+  expect(game.state.flags).toMatchObject({ faith_table: 'direct', meal_receipt: 'runner', fff_meals_separate: true });
+}, 120_000);

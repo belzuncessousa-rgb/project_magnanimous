@@ -125,6 +125,14 @@ Keep the tablet’s dark green, single-column feed. Personal accounts use circul
 
 Renata's new Codex portrait depicts her Japanese ancestry. Use the same face in seated scenes, including the silver-streaked bob, gold earrings, ivory blouse and navy jacket.
 
+## Cast framing and continuity · 12 December 2026
+
+Use the standing cabinet portraits to judge scale. Compare the face, shoulders, hands and visible thigh at equal display height. Keep extended hands within the silhouette frame. Choose a standing gesture and eyeline that suit each person's work and the scene. Preserve natural differences in build and height.
+
+Kesht's standing portrait defines his seated likeness. Martin Works uses the former Kesht design in both poses. Renata keeps her December likeness and seated portrait. Fontes is the framing reference. Voss sits upright with his feet planted. Solano has a broad, clean-shaven face and close-cropped greying hair. Arturo Trembolo keeps his existing physique and face at cabinet scale.
+
+
+
 ## Scene reading and character presence (9 December 2026)
 
 Personal names in the scene transcript use muted emerald ink. Their hover or focus card contains the portrait, role and party affiliation when applicable. The Blue Room sets the desktop scale with two principal figures and eight small portraits alternating along the margins, starting on the right. Smaller groups occupy the middle positions. Compact screens use a scrollable portrait row above the transcript. A character without portrait art keeps a text speaker label.

@@ -23,6 +23,8 @@ export interface Paper {
 
 export interface NewsItem {
   id: string;
+  /** Public encounter after which this article can appear during its issue. */
+  afterScene?: string;
   paper: string;
   headline: string;
   post?: string;
@@ -31,7 +33,7 @@ export interface NewsItem {
   chapter?: number;
   turn?: number;
   priority: number;
-  /** printed only when explicitly queued with [news: ...] */
+  /** Requires an explicit news queue entry or its named meeting, outside the automatic closing edition. */
   queuedOnly: boolean;
   repeat: boolean;
   /** news from abroad (front matter `foreign: true`): the ambient layer prints exactly one per turn (tests/routes/ambient.test.ts) */
@@ -283,6 +285,7 @@ function normalizeActor(a: Obj, kind: ActorKind): ActorInput {
     party: s(a, 'party'),
     age: typeof a.age === 'number' ? a.age : undefined,
     hometown: s(a, 'hometown'),
+    biography: s(a, 'biography'),
     portrait: s(a, 'portrait'),
     loyalty: n(a, 0, 'loyalty', 'opinion', 'personalLoyalty'),
     suspicion: n(a, 0, 'suspicion'),
@@ -392,6 +395,7 @@ export function parseNewsFile(path: string, src: string): NewsItem[] {
   const text = normalizeMarkup(body).trim();
   const common = {
     paper: normId(String(meta.paper ?? 'ledger')),
+    ...(typeof meta.after_scene === 'string' ? { afterScene: meta.after_scene } : {}),
     when: meta.when != null ? String(meta.when) : undefined,
     chapter: typeof meta.chapter === 'number' ? meta.chapter : undefined,
     turn: typeof meta.turn === 'number' ? meta.turn : undefined,

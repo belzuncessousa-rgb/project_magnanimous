@@ -734,8 +734,8 @@
     "location": "upper-ibira",
     "kind": "report",
     "title": "No complaints filed",
-    "text": "Madam President,\n\nThe police posts upriver recorded ninety complaints of extortion last year. This quarter they haven’t had a single one. I’m worried people are afraid to come into the stations.",
-    "from": "Renata Salgado"
+    "text": "Madam President,\n\nLast year the posts upriver received ninety complaints of extortion. This quarter every station sent in a blank return. We can count the people who came to the desk. We have no way of counting the people who turned back at the door.",
+    "from": "Upper Ibira district complaints office"
   },
   {
     "id": "sig-nf-banners",
@@ -1176,7 +1176,7 @@
     "from": "Aldric Voss",
     "note": "4.1 institution-defense-report, command_warning = refused: Voss keeps the line open. Seed of the barracks meter (chapter 6).",
     "when": "flag.command_warning == 'refused'",
-    "text": "Madam President,\n\nI spoke to the officers about our conversation in February. Some of them are still unhappy about it. I’ll keep you informed if I hear anything more."
+    "text": "Madam President,\n\nI gave the officers your answer. Two asked to see you themselves. I told them they had already had their answer from me. If they ask again, you will hear it from me first."
   },
   {
     "id": "m42-voss-assured",
@@ -2025,8 +2025,20 @@
     "title": "Attendance at the committee sitting",
     "from": "Livia Harvan",
     "note": "hearing_requested: Livia counts votes before the hearing (8.1).",
-    "when": "flag.hearing_requested",
+    "when": "(flag.hearing_requested) && !flag.livia_resigned && !flag.acting_chief_of_staff",
     "text": "Lara,\n\nI left the committee’s request on your desk with my count. I’ve marked the benches I think will walk out. Could we go over those together before the sitting?"
+  },
+  {
+    "id": "m73-case-livia-acting",
+    "chapter": 7,
+    "turn": 3,
+    "location": "capital",
+    "kind": "report",
+    "title": "Attendance at the committee sitting",
+    "from": "Office of the Chief of Staff",
+    "note": "Sent by the acting office after Livia leaves the post.",
+    "when": "(flag.hearing_requested) && (flag.livia_resigned || flag.acting_chief_of_staff)",
+    "text": "Madam President,\n\nThe committee’s request is on your desk. Our count includes several senators who may leave before the vote. Can you spare ten minutes before the sitting?"
   },
   {
     "id": "m81-atiaiaba-hearing",
@@ -2147,7 +2159,7 @@
     "title": "The kitchen on the hill",
     "note": "marco_bond held or strained: Marco speaks for the street she came from.",
     "when": "!(flag.marco_bond == 'broken')",
-    "text": "Marco Prestes is registering voters at the door of the Vila Tamarin kitchen. He said he’s known one of the candidates for years and is still making up his mind."
+    "text": "Marco Prestes has moved the registration table to the kitchen door so people coming off shift can sign up. Asked who had his vote, he said the woman behind the reporter had been waiting to borrow his pen."
   },
   {
     "id": "mx-legitimacy-corridor",
@@ -2156,8 +2168,18 @@
     "title": "Talk in the Senate corridor",
     "from": "Livia Harvan",
     "note": "The legitimacy meter past its half: Livia counts, a turn or more before Mertens's warning (term-senate-warning).",
-    "when": "(crisis.legitimacy.meter >= 0.35 && !flag.legitimacy_warned && chapter >= 6)",
+    "when": "((crisis.legitimacy.meter >= 0.35 && !flag.legitimacy_warned && chapter >= 6)) && !flag.livia_resigned && !flag.acting_chief_of_staff",
     "text": "Lara,\n\nThree of our senators were asking what happens if you stand down before the campaign. They were talking in the corridor and I don’t know how seriously to take it. I thought you should know before it gets back to Caio."
+  },
+  {
+    "id": "mx-legitimacy-corridor-acting",
+    "location": "capital",
+    "kind": "report",
+    "title": "Talk in the Senate corridor",
+    "from": "Office of the Chief of Staff",
+    "note": "Sent by the acting office after Livia leaves the post.",
+    "when": "((crisis.legitimacy.meter >= 0.35 && !flag.legitimacy_warned && chapter >= 6)) && (flag.livia_resigned || flag.acting_chief_of_staff)",
+    "text": "Madam President,\n\nThree government senators have been asking what happens if you stand down. This was a corridor conversation. I thought you should hear about it before it reaches the Vice President."
   },
   {
     "id": "mx-tarev-posts",
@@ -2192,7 +2214,7 @@
     "title": "A freighter overdue",
     "from": "The Katanaí Voice",
     "note": "Warning of the second step of the Strait chain (strait_verification), printed a turn before its scene: after the standoff, a Kunasaian ship is the first to be tested.",
-    "text": "The freighter Santa Rita, three days out of Katanaí, has not reported since she reached the narrows. Her owners say the radio is silent. The Ministry of Foreign Affairs says it has asked its embassy in Mondrath to confirm a report and will not comment until it has."
+    "text": "The Santa Rita last radioed her owners at the narrows, three days out of Katanaí. They have heard nothing from the freighter since. Foreign Affairs is waiting for its embassy in Mondrath to check a report about the ship."
   },
   {
     "id": "sig-debt-rating",

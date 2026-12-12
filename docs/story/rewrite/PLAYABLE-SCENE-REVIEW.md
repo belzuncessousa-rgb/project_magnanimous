@@ -6,6 +6,32 @@ At Sugar Bay, listen for the change from Dara speaking privately about bus fares
 
 The table links each playable scene to the choice or exchange that informed the edit or the decision to retain it. Scenes with a fixed chapter and turn appear in calendar order. Conditional scenes follow. The review covers authored text and branches. Play time has not been measured.
 
+The [arc and publication pass](../arcs/TERM-TRACE-DECEMBER-12.md) follows the revised campaign across 239 scenes.
+
+## December 12 follow-up on voice and relationships
+
+The table below records the earlier scene-by-scene reading. The December 12 pass used that index for all 238 playable scenes, searched the full corpus, and returned to individual exchanges where the government, the relationship or the speaker could change. The following order also works for a future editorial pass.
+
+1. Start at the inauguration, the Blue Room and the first evening at home. Read an exchange aloud with the names covered. Keep Lara's choices open wherever accepting blame, affection or a political commitment would tell the player how to feel.
+2. Follow each relationship from the first private conversation to a public encounter. Compare an acquaintance, a friend and someone Lara has hurt wherever the story supports those distinctions. Look for a practical difference in what the person will still do for her.
+3. Read the last chapters backwards from the result. At the kitchen, the convention, the forum and the handover, check who can be in the room and what they know. Then return to the early encounter that earned each callback.
+4. Assemble the final address in different orders. Read it as a candidate, as a retiring president, after a good term, and after one that went badly. Check the rival's broadcast against the words the player could actually have chosen.
+5. Compare a scene with the account that travels beyond the room. Check newspaper and feed IDs, what a reporter witnessed, who could sign a note, and what the Codex can tell the player by that date. Read the public explanation of a bill or programme at the point of choice as well.
+6. Run routes through the game, including a missed meeting, damaged bond, resignation and election loss. Check archived editions after loading a save and open the Codex and Social on both screen sizes.
+
+| Character | What to listen for |
+|---|---|
+| Amanda Troes | A friend can offer to sit with Lara while she clears her desk. A secretary can tell her when the archivist is coming. The notebooks belong to Amanda in either case. Taking another job with Lara's blessing has its own ending. |
+| Marco Prestes | Marco will put a neighbour's bus question before a president he distrusts. After Lara defends his arrest, she can still dry the kitchen pans, but the volunteer shows her where they go. |
+| Lucas Belzens | At the same forum a friend encourages Lara to speak as they do in private. An ally wants to keep to the party's answers. After a breach he expects the office to arrange anything beyond his appearance. Their names still go on the same ticket. |
+| Edvar Solano | In private he can admit what the last election cost his family. In public he measures his words for people who voted against Lara. A concession or a transfer can be scrupulously civil even when he asks to keep their business at arm's length. |
+| Celia Vento | She remembers the afternoon someone kept free and who wrote on the calendar. Her family and neighbours have their own claims on her time. A promise to visit her expires when she dies. |
+| Livia Harvan and Caio Mertens | Livia wants to set an agenda of her own. Mertens has to go back to the people who sent him. A change of office alters who can advise Lara or sign a note for the palace. |
+| Renata Salgado and Darian Kesht | Give them the same file. He is willing to put his name on a briefing. She needs to know what she could show a lawyer about a particular arrest. |
+| Helena Kaval, Alexander Fontes and Tobias Marne | Kaval imagines answering the teacher who must use an instruction. Fontes looks for the unpaid part of an apparently balanced account. Marne needs to know when he can give a crew a start date. |
+
+The opening speech supplies the author's benchmark. The revised final speech, its rebuttal, the cross-party nomination and the election-night calls are the places to listen for changes. The corpus checks covered 385 newspaper articles and their 385 companion posts. Changes to those texts were selective. The 212 map items include two counterparts for notes previously signed by Livia after she could leave. Cast profiles use public information. The original scene judgements continue below.
+
 ## Turn 1.1
 
 | Scene | Text | Editorial reading |
@@ -258,7 +284,8 @@ The table links each playable scene to the choice or exchange that informed the 
 | [The Market-Access Reply](../../../content/scenes/term/diplomacy-strawberry-reply.md) | Retained | Works has suppliers waiting this week. That deadline explains why a provisional reply leaves him using today's rate. |
 | [A Place at the Table](../../../content/scenes/term/diplomacy-vassel-terms.md) | Revised | Let the delegate and Aroun check the last sailing against both timetable copies. |
 | [The Market Bag](../../../content/scenes/term/household-last-winter.md) | Retained | Irene can let Lara help her put things away. Their changing familiarity is audible in her answer. |
-| [The Year's Count](../../../content/scenes/term/party-faith-count.md) | Retained | Keep a cook checking the count as it is read aloud. She can recognise a number the minister cannot. |
+| [The Year's Count](../../../content/scenes/term/party-faith-count.md) | Revised | If Lara asked for costs, the depot cook brings a bill the chapel and parish also recognise. A funded service can go ahead independently of an endorsement. |
+| [The Plates That Go Upstairs](../../../content/scenes/term/party-meal-receipts.md) | Added | A driver taking dinner to his father gives the municipal clerk a real case to settle. |
 | [Amanda's Office](../../../content/scenes/term/personal-amanda-office.md) | Retained | Keep Amanda's free afternoon distinct from the hours Lara can claim in her diary. |
 | [The Room in Use](../../../content/scenes/term/region-tekoku-library-report.md) | Retained | The loan dates allow a school to arrange a visit. A future festival still needs its own money. |
 | [The Case Lists](../../../content/scenes/term/term-case-lists.md) | Retained | Reassigning attention to the river leaves someone at the port waiting. Kesht can name that cost. |

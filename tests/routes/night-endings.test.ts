@@ -54,13 +54,13 @@ describe('the epilogue and the emergency orders', () => {
 });
 
 describe('the epilogue and the year\'s count', () => {
-  const TABLE = /hall by the bus station with two names|municipal meals pass through the Tabernacle's halls|parishes kept the first line|municipal meal book is one list now|signed one paper together, and you refused it|sack of beans given to a church kitchen|state's trucks are promised|as a witness, under the Archbishop's/;
+  const TABLE = /hall by the bus station with two names|municipal meals pass through the Tabernacle's halls|parishes kept the first line|municipal meal book is one list now|signed one paper together, and you refused it|sack of beans given to a church kitchen|state's trucks are promised|as a witness, under the Archbishop's|chapel cook and the woman from the bus depot|town hall pays for a second sitting/;
   const DEFAULT = /The churches are where they were/;
   const KEPT = /did not hurry that along/, SILENT = /has not asked for an audience/;
   const communion = (opinion: number) => (game: ReturnType<typeof gameAt>) => { game.state.actors.communion!.loyalty = opinion; };
 
   it('each outcome has one line, and the default line is silent after any outcome that gave something', () => {
-    const gave = ['common', 'tabernacle', 'open', 'exempt', 'trucks'], nothing = ['parish', 'law', 'witness'];
+    const gave = ['common', 'tabernacle', 'open', 'exempt', 'trucks', 'direct', 'municipal', 'parish'], nothing = ['law', 'witness'];
     for (const table of [...gave, ...nothing]) {
       const lines = epilogue({ faith_table: table });
       expect(count(lines, TABLE), table).toBe(1);

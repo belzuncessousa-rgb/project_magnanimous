@@ -1,6 +1,7 @@
 [
   {
     "id": "lara",
+    "biography": "Before she stood for the Senate, Vento was a public prosecutor. The corruption investigation that made her name also brought her into conflict with figures in her own party.",
     "age": 44,
     "hometown": "Vila Tamarin",
     "name": "Lara Vento",
@@ -26,6 +27,7 @@
   },
   {
     "id": "amanda",
+    "biography": "Troes and Vento shared a flat while they studied law. When they came to the palace, Troes kept the official diary and a separate set of notebooks in her own hand.",
     "age": 36,
     "hometown": "Katanaí",
     "name": "Amanda Troes",
@@ -57,6 +59,7 @@
   },
   {
     "id": "marco",
+    "biography": "Prestes helps run the community kitchen on the slopes of Vila Tamarin. Port workers come through before and after their shifts. He sometimes writes for The Katanaí Voice.",
     "age": 46,
     "hometown": "Vila Tamarin",
     "name": "Marco Prestes",
@@ -89,6 +92,7 @@
   },
   {
     "id": "celia",
+    "biography": "Vento grew up in her mother's house in Vila Tamarin. Celia stayed in the neighbourhood when her daughter went to the capital. She and Lara's father put aside part of their pension and household money. Their street is above the point where the sewer works stopped.",
     "age": 69,
     "hometown": "Cais do Junco",
     "name": "Celia Vento",
@@ -120,6 +124,7 @@
   },
   {
     "id": "mertens",
+    "biography": "Mertens and Vento knew each other in the Senate. He helped bring Order and Progress into the coalition that elected her.",
     "age": 58,
     "hometown": "New Veldrania",
     "name": "Caio Mertens",
@@ -151,6 +156,7 @@
   },
   {
     "id": "livia",
+    "biography": "Harvan came into government through Order and Progress. Odel Harvan is her uncle. As chief of staff she took the President's decisions back to the ministers responsible for carrying them out.",
     "age": 49,
     "hometown": "St. Veldra",
     "name": "Livia Harvan",
@@ -184,6 +190,7 @@
   },
   {
     "id": "fontes",
+    "biography": "Fontes taught economics and worked at the Central Bank before taking the Treasury job. He has never joined a political party.",
     "age": 55,
     "hometown": "St. Veldra",
     "name": "Alexander Fontes",
@@ -217,6 +224,7 @@
   },
   {
     "id": "marne",
+    "biography": "A civil engineer by training, Marne served two terms as a mayor in Tapira before joining the cabinet.",
     "age": 52,
     "hometown": "Passo do Cobre",
     "name": "Tobias Marne",
@@ -250,6 +258,7 @@
   },
   {
     "id": "salgado",
+    "biography": "Salgado was a judge before the Popular Movement recruited her. Her portfolio brings the federal investigators and the offices responsible for labour disputes under one minister.",
     "age": 54,
     "hometown": "Ponte de Cedro",
     "name": "Renata Salgado",
@@ -283,6 +292,7 @@
   },
   {
     "id": "voss",
+    "biography": "A career officer, Voss retired with the rank of general. Vento brought him into cabinet to speak for the armed forces. Operational command belongs to the serving officers.",
     "age": 61,
     "hometown": "New Veldrania",
     "name": "Aldric Voss",
@@ -316,6 +326,7 @@
   },
   {
     "id": "kesht",
+    "biography": "Kesht spent thirty years in the intelligence service. He joined the National Front late in his career and took a seat in Vento's cabinet after his party lost the election.",
     "age": 52,
     "hometown": "Santa Bruma",
     "name": "Darian Kesht",
@@ -349,6 +360,7 @@
   },
   {
     "id": "dara",
+    "biography": "Dara practised medicine at the public hospital in Sugar Bay. Patients still stop him in the corridor when he goes back on ministry business.",
     "age": 47,
     "hometown": "Três Bicas",
     "name": "Owin Dara",
@@ -382,6 +394,7 @@
   },
   {
     "id": "kaval",
+    "biography": "A former rector of the Federal University of Tekoku, Kaval entered the cabinet as an independent. In Atiaiaba she taught students who had to decide whether to leave the country to carry on their research.",
     "age": 58,
     "hometown": "Atiaiaba",
     "name": "Helena Kaval",
@@ -415,6 +428,7 @@
   },
   {
     "id": "aroun",
+    "biography": "Aroun served as ambassador to several countries before taking charge of the foreign ministry. Its embassies handle the everyday work behind the treaties she brings to the cabinet.",
     "age": 56,
     "hometown": "New Veldrania",
     "name": "Celeste Aroun",
@@ -448,6 +462,7 @@
   },
   {
     "id": "avros",
+    "biography": "Avros led the Popular Movement's senators when Vento took office. Deputies from Mognagna bring him local requests when a ministry has been slow to answer.",
     "age": 57,
     "hometown": "Sugar Bay",
     "name": "Pelan Avros",
@@ -463,6 +478,7 @@
   },
   {
     "id": "luz",
+    "biography": "Luz opened the sanitation works above Katanaí during his presidency. Several streets were still waiting for a sewer connection when Vento took office.",
     "age": 72,
     "hometown": "Três Bicas",
     "name": "Tercilio Luz",
@@ -523,6 +539,7 @@
   },
   {
     "id": "odel",
+    "biography": "Harvan led Order and Progress into Vento’s first coalition. Mantel Harvan speaks for its senators on the floor. The two offices can give a president different answers.",
     "age": 62,
     "hometown": "St. Veldra",
     "name": "Odel Harvan",
@@ -568,6 +585,7 @@
   },
   {
     "id": "belzens",
+    "biography": "Belzens leads the Capital Party. Its industrial wing backs him. Vando Trembolo speaks for its senators, including the rural interests whose votes Belzens needs.",
     "age": 64,
     "hometown": "St. Veldra",
     "name": "Lucas Belzens",
@@ -613,6 +631,7 @@
   },
   {
     "id": "lessa",
+    "biography": "Lessa represents the state that produces close to half the country’s output. At Vento’s inauguration, her state held the same twenty Senate seats as each of the other four. She proposed changing that calculation.",
     "age": 47,
     "hometown": "Katanaí",
     "name": "Augusta Lessa",
@@ -643,6 +662,7 @@
   },
   {
     "id": "solano",
+    "biography": "Solano won forty-four votes in every hundred in the runoff against Vento. At home in Atiaiaba he shares a party with Henrick Daur, who founded the National Front and leads its senators.",
     "age": 59,
     "hometown": "Santa Bruma",
     "name": "Edvar Solano",
@@ -658,6 +678,7 @@
   },
   {
     "id": "daur",
+    "biography": "Daur founded the National Front and speaks for its bench. He and Solano can share a platform in Atiaiaba and still come away wanting different things from a meeting with the President.",
     "age": 55,
     "hometown": "Atiaiaba",
     "name": "Henrick Daur",
@@ -673,6 +694,7 @@
   },
   {
     "id": "keln",
+    "biography": "Keln brings the Vanguard’s demands to the Senate. For workers paid by the shift, she wants a national wage floor that applies at the port gate as well as on the farms.",
     "age": 43,
     "hometown": "Lagoa das Garças",
     "name": "Ziara Keln",
@@ -838,6 +860,7 @@
   },
   {
     "id": "tuyu",
+    "biography": "Tuyú takes the Ibira Peoples’ Council’s decisions to the federal government. On questions of access to land, the communities on the river hear the terms and speak for themselves.",
     "age": 41,
     "hometown": "Barra do Murici",
     "name": "Iracema Tuyú",
@@ -883,6 +906,7 @@
   },
   {
     "id": "delmar",
+    "biography": "Delmar's brother disappeared in Sugar Bay during military rule. She brings the families' petitions to the government and takes its answers back to the people who signed.",
     "age": 60,
     "hometown": "Três Bicas",
     "name": "Rosa Delmar",
@@ -997,6 +1021,7 @@
   },
   {
     "id": "ivone",
+    "biography": "Ivone lives near the Ventos in Vila Tamarin. She is one of the neighbours who can take a loaf for Celia when the kitchen sends bread up the hill.",
     "age": 67,
     "hometown": "Vila Tamarin",
     "name": "Ivone",
@@ -1413,6 +1438,7 @@
   },
   {
     "id": "household_1",
+    "biography": "Mourão looks after the presidential residence. She lives with her mother at the end of the bus line. Her brother finds shifts at the port in Katanaí.",
     "age": 57,
     "hometown": "Cais do Junco",
     "name": "Irene Mourão",

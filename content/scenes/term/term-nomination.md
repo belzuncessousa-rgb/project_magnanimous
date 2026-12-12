@@ -317,11 +317,11 @@ turn: 1
 
 The election clerk leaves the filing on the table. The second line is still blank. Lucas Belzens has come to sign it himself. Vando Trembolo waits by the door. `[room: reset belzens vando]`
 
-> **Lucas Belzens:** "Well, Lara, it looks as though I’m going to be your running mate. Where do I sign?"
+Lucas checks the order of the names and takes the cap off his pen.
 
 > `[if: flag.bond.lucas >= 2 && !flag.lucas_breach]` **Lucas Belzens:** "I told them I’d be happy to do it. By now I’ve probably spent more time negotiating with you than half your cabinet has."
 
-> `[if: !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "After four years of trying to beat you in the Senate, I’m quite looking forward to having you on my side."
+> `[if: !(flag.bond.lucas >= 2) && !flag.lucas_breach]` **Lucas Belzens:** "Vento and Belzens. My constituency office will need a day or two to get used to saying that. Where do I sign?"
 
 > `[if: flag.lucas_breach]` **Lucas Belzens:** "The executive wants you at the top of the ticket. I'll sign. I'd like the party secretary present whenever we settle terms."
 

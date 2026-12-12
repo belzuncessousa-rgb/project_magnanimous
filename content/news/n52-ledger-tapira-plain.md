@@ -1,5 +1,6 @@
 ---
 id: n52-ledger-tapira-plain
+after_scene: term-tapira
 paper: ledger
 chapter: 5
 turn: 2

@@ -1,5 +1,6 @@
 ---
 id: n52-voice-school-registers
+after_scene: institution-school-term
 paper: voice
 chapter: 5
 turn: 2

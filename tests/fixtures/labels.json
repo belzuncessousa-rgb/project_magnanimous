@@ -286,6 +286,16 @@
   "\"Put the named contacts in the districts' hands.\"",
   "\"Keep the reply on file with the petition.\""
  ],
+ "institution-port-accounts/opening/0": [
+  "\"Pay both crews. Leave dispatch to the board.\"",
+  "\"Put both orders on the public docket. Use the watch books.\"",
+  "\"Give the board a sitting. Bring in both desks and publish both orders.\"",
+  "\"Send East Quay to committee. Leave our supplier off the return.\"",
+  "\"Let Odel settle the rota. Ask him for his bench at the reform sitting.\""
+ ],
+ "institution-port-accounts/report/0": [
+  "Sign the warrant"
+ ],
  "institution-registrar/authorized/0": [
   "\"Give the receiving office the Senate's order.\""
  ],
@@ -1058,6 +1068,11 @@
   "\"Pay their prices. People have waited eight years.\"",
   "\"Cancel the contract and tender the rest.\""
  ],
+ "p2-contractor/tender/0": [
+  "\"Keep the works in a single tender.\"",
+  "\"Use the certified prices. Tender the trenches separately.\"",
+  "\"Take the surveyor off estimates and tender the trenches separately.\""
+ ],
  "p2-dry-season/close/0": [
   "Return to Sugar Bay"
  ],
@@ -1787,6 +1802,11 @@
   "\"Kunasai will receive him as a guest of the Republic.\"",
   "\"Not during this term.\""
  ],
+ "party-faith-count/cooks/0": [
+  "Hear the delegations before settling next year's terms.",
+  "Pay participating kitchens directly for meals, with a municipal audit.",
+  "Keep the new money in the municipal kitchen and open a second sitting."
+ ],
  "party-faith-count/law-decide/0": [
   "\"No. The rule is the same for a hall, a parish and a bakery.\"",
   "\"Food and fuel given to a kitchen stay out of the register. The Treasury will write it down.\"",
@@ -1864,7 +1884,8 @@
   "\"Accept the endorsement on the written terms.\"",
   "\"Ask them to endorse the published programme.\"",
   "\"Continue without their endorsement.\"",
-  "\"Who would hold the register of the centres?\""
+  "\"Why does the conference want Joana for the post?\"",
+  "Invite the cooks to give their accounts and decline a party endorsement."
  ],
  "party-fff-service-reply/legislative/0": [
   "\"Put the costed grant in the legislative agreement.\"",
@@ -1889,6 +1910,11 @@
  "party-livia-handoff/opening/0": [
   "\"Release the signed replies once the ministries have sent them.\"",
   "\"Keep the diary moving. Bring the release to me for approval.\""
+ ],
+ "party-meal-receipts/opening/0": [
+  "Let the person carrying the meal sign for it at the counter.",
+  "Send a receipt home that can come back with the next plate.",
+  "Hear the clerk out and leave the form to the council."
  ],
  "party-nf-solano/alone/0": [
   "\"Then we'll wait for the Senator.\"",
@@ -2531,6 +2557,11 @@
   "\"I'd like the senator from Ibira to have the chair. Tell the bench I said so.\"",
   "\"Before the bench votes, the deputy leader should know what Kesht's service heard on Pelan's telephone.\""
  ],
+ "term-budget-bargain/freight/0": [
+  "\"Keep the current rota. I'll count the votes without it.\"",
+  "\"Open the night work to both operators. Collect the watch books.\"",
+  "\"Give East Quay first call. Tell Odel he can count on my signature.\""
+ ],
  "term-budget-bargain/terms/0": [
   "\"Restore district funds and publish every allocation.\"",
   "\"Leave the requests with the benches.\"",
@@ -2885,9 +2916,12 @@
   "\"Keep my remarks to the published record.\"",
   "\"I will answer for the decisions I authorized.\""
  ],
- "term-final-address/last-choices/0": [
+ "term-final-address/close/0": [
   "\"Thank them for listening.\"",
-  "\"Ask for their vote.\"",
+  "\"Ask for their vote.\""
+ ],
+ "term-final-address/last-choices/0": [
+  "Leave the list as it stands.",
   "\"Telephone the palace: the jurist for Justice, Interior and Labour.\"",
   "\"Telephone the palace: the specialist for Defense.\""
  ],
@@ -2912,7 +2946,8 @@
  "term-final-forecast/opening/0": [
   "\"Keep the signed commitments on their dates.\"",
   "\"Put the outstanding work in the handover papers.\"",
-  "\"Send the protected payment schedule to the district offices.\""
+  "\"Send the protected payment schedule to the district offices.\"",
+  "\"Show the bond payments beside the foreign instalments in the public forecast.\""
  ],
  "term-first-allocation/opening/0": [
   "\"Open the green case.\""

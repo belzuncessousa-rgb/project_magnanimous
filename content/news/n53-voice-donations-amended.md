@@ -1,5 +1,6 @@
 ---
 id: n53-voice-donations-amended
+after_scene: party-fff-donations
 paper: voice
 chapter: 5
 turn: 3

@@ -30,7 +30,7 @@ Avros taps the school’s name with the end of his pen.
 
 > **Alexander Fontes:** "Education can give him a date for a reply. I'd like him to understand that's all they'd be offering at this point."
 
-> **Pelan Avros:** "I think he knows the difference, Alexander. He's got two empty classrooms to remind him."
+> **Pelan Avros:** "Give me a day I can put in the letter. I'll take the call if the answer comes back no."
 
 > `[if: flag.port_appointed == 'opp']` **Caio Mertens:** "Odel has the director's appointment. He's prepared to discuss the ceiling. He still wants to see the district terms."
 
@@ -58,6 +58,23 @@ Avros taps the school’s name with the end of his pen.
 5. **"What would the opposition need in writing?"** `[once]` `→ terms`
    ↳ > **Caio Mertens:** "'Can our senators put in a request?' That's the first thing they'll ask. Then they'll want to know who signs the letter turning them down."
    ↳ > **Alexander Fontes:** "The Senate can vote a ceiling. A district still needs a line and a signature. I'll keep a space for both in the text."
+
+## freight | The Berth Contract
+
+Mertens keeps one sheet when Avros passes the district papers to the clerk. It is the renewal instruction for the tugs at Katanaí. The board can issue it under the port's existing appropriation.
+
+> **Caio Mertens:** "Odel's pilots want a night boat on the east quay. Fair request. There's a second page. He wants East Quay Towage to get first call on the night work. His brother owns half of it."
+
+> **Alexander Fontes:** "Two firms can do the job. Either can put a boat there by ten. If you want the board to compare their prices, ask for the watch books too. Otherwise you'll only see what each firm charged."
+
+> **Caio Mertens:** "Get the pilots' delegates in today and I can sell them on an open call. It'll take a favour to get them back from the docks before the vote. With his brother on the order Odel says he'll bring more of his bench across today."
+
+1. **"Keep the current rota. I'll count the votes without it."** `[flag: port_service_terms = rota]`
+   ↳ Mertens crosses the tugs off his list for the meeting. The board can keep buying night cover from either operator.
+2. **"Open the night work to both operators. Collect the watch books."** `[cost: 1 IPI]` `[flag: port_service_terms = open]`
+   ↳ Fontes asks the port to invite both bids and retain the signed watch sheets with each invoice. Mertens rings the pilots' delegate himself.
+3. **"Give East Quay first call. Tell Odel he can count on my signature."** `[flag: port_service_terms = preference]` `[flag: corruption += 1]`
+   ↳ Mertens takes the signed instruction across the corridor. Fontes enters the preference in the board's contract file. The other operator will cover nights East Quay turns down.
 
 ## close
 

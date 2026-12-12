@@ -21,6 +21,8 @@ Amanda gathers up the appointment sheets and pulls the door shut behind her. You
 
 > **Celia Vento:** "You made it. Your father said you might be busy until late."
 
+> `[if: flag.mother_invited_residence]` **Celia Vento:** "Your father still wants to see the house you invited us to. He has a question about the heating. I've made him promise to save it for whoever actually fixes it."
+
 1. **"Is Dad there?"** `[cost: 1 PT]` `[flag: celia_call_status = 2]` `[celia loyalty +1]` `→ END`
    ↳ You hear your mother call through the kitchen window. Your father comes to the phone out of breath.
    ↳ > **Father:** "I've put the shelf up. The one above the stove. Your mother can reach everything she wants if she stands exactly where I'm standing."

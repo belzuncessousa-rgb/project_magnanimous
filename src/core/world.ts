@@ -59,6 +59,7 @@ export interface ActorInput {
   party?: string;
   age?: number;
   hometown?: string;
+  biography?: string;
   portrait?: string;
   loyalty: number;
   suspicion: number;

@@ -9,7 +9,7 @@ import { content, runRoute, type Route, type Trace } from './harness';
 import { randomWalk, type Walk } from './random-walk';
 import { Game } from '../../src/game/game';
 import { whipOptions } from '../../src/game/politics';
-import { actingOffices, withActingMinisters } from '../../src/game/acting';
+import { actingOffices, codexRole, withActingMinisters } from '../../src/game/acting';
 import { CELIA_TUNING, celiaChance, celiaRisk } from '../../src/game/celia';
 import { BRAIN_DRAIN_THRESHOLD, prepareChapterSixTurn } from '../../src/game/chapter-six';
 import { crisisPressure, evaluateCrises } from '../../src/core/crisis';
@@ -1214,6 +1214,17 @@ describe('6.3: Marco, Celia and Amanda', () => {
 // The acting ministers.
 
 describe('Ministers who can leave', () => {
+  it('shows known changes of office in the Codex without changing the original character record', () => {
+    const state = createState(content.world);
+    const renata = state.actors.salgado!;
+    expect(codexRole(renata, state)).toBe(renata.role);
+    Object.assign(state.flags, { salgado_resigned: true, opp_party_leader: 'livia', amanda_status: 'resigned' });
+    expect(codexRole(renata, state)).toBe('Former ' + renata.role);
+    expect(codexRole(state.actors.livia!, state)).toBe('Leader of Order and Progress');
+    expect(codexRole(state.actors.odel!, state)).toBe('Former leader of Order and Progress');
+    expect(codexRole(state.actors.amanda!, state)).toBe('Former personal secretary');
+  });
+
   it('four departure flags, one mechanism', () => {
     const state: GameState = createState(content.world);
     const speaking = (id: string) => withActingMinisters(sceneOf(id), state).beats.flatMap(b => b.steps).flatMap(s => (s.type === 'prose' ? [s.prose.speaker] : [])).filter(Boolean);

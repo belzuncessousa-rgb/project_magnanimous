@@ -1,5 +1,6 @@
 ---
 id: n63-dispatch-arenza-signed
+after_scene: term-arenza
 paper: dispatch
 chapter: 6
 turn: 3

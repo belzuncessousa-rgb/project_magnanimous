@@ -546,6 +546,7 @@ describe('the cabinet for the run: people met during the term', () => {
     game.state.flags.campaign_active = true;
     const before = game.state.actors.fff!.loyalty;
     const { heard } = play(game, 'term-final-address', [/telephone the palace: the jurist/i, /telephone the palace: the specialist/i]);
+    expect(heard).toMatch(/good night\.[\s\S]*microphone goes dark[\s\S]*organiser introduces Lídia Foz/);
     expect(heard).toMatch(/That chair was on a party's page/);
     expect(game.state.flags).toMatchObject({ 'cabinet.justice': 'independent', 'cabinet.justice.name': 'late_face_1', 'cabinet_betrayed.fff': true, 'cabinet_betrayed.justice': true,
       'coalition_offer.fff': 'declined', fff_endorses: 'solano', 'cabinet_deal.fff': 'none', 'cabinet.defense': 'independent' });

@@ -38,7 +38,7 @@ Fontes sets the green case between you with the ministry totals open to the sign
 
 > `[if: flag.fiscal_payment_instruction == 'principal_review']` **Alexander Fontes:** "I've allowed for the payments you told us to make against the principal. This is how much that leaves us for the ministries."
 
-> `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "The interest is still on this payment sheet. The one principal instalment we deferred is on the next administration's schedule."
+> `[if: flag.fund_deferral_turn]` **Alexander Fontes:** "We still pay the interest. That instalment of principal you moved? Here it is, on the next government's first sheet."
 
 > **Alexander Fontes:** "If you keep the balance in reserve, nothing new starts. Each department carries on at its signed total."
 
@@ -46,4 +46,4 @@ Fontes sets the green case between you with the ministry totals open to the sign
 
 1. **"Open the final allocation."** `[open: budget-final]`
 2. **"Keep the balance in reserve."** `[flag: second_budget_reserved = true]`
-   ↳ > **Alexander Fontes:** "I'll send the departments the totals they can work to and keep the balance available."
+   ↳ > **Alexander Fontes:** "I'll ring the departments. Same totals as yesterday. The balance stays here."

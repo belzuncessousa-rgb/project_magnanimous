@@ -10,5 +10,6 @@ test('Amanda opens the term and hands the map to Lara for the address', async ({
   const tablet = page.getByRole('dialog', { name: 'Kunasai tablet' });
   await tablet.getByRole('button', { name: 'Codex' }).click();
   await tablet.getByRole('button', { name: /Lara Vento/ }).click();
+  await expect(tablet.getByText(/Vento was a public prosecutor/)).toBeVisible();
   await expect(tablet.locator('.np-codex-portrait img')).toHaveAttribute('src', /lara-standing/);
 });

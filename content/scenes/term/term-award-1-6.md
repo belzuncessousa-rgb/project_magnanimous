@@ -20,6 +20,8 @@ Marne lays the survey on your desk. The address list is clipped to an unsigned w
 
 > **Tobias Marne:** "We can start on the lower blocks. These are the houses we'd connect. I've put the tests in the contract too. The crew has to finish those before the first household can use the sewer."
 
+> `[if: flag.corvel_separate_lot]` **Tobias Marne:** "The trench crew has a price and a start date. If you sign today they can dig while Justice deals with Corvel. We can take one tender period off the schedule."
+
 > `[if: flag.site_audit]` **Alexander Fontes:** "The independent team matched the invoices to the site books. Some equipment was billed as delivered, but the records don't say whether it's still there. I've kept that claim out of the order while they check it."
 
 > `[if: flag.site_acceleration_requested]` **Tobias Marne:** "We priced a second crew. They could dig some of the street trenches sooner. The first houses would still have to wait for the tests at the plant, so we left the extra cost out of today's order."

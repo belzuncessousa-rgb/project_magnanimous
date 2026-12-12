@@ -21,6 +21,8 @@ openingCast: []
 
 The port office looks down on the gate. The loading schedule is pinned to the wall. Someone has moved the papers aside to make room for your chair.
 
+`[if: flag.port_accounts == 'joint']` The call sign for Sunday's relief tug is chalked beside the radio. A pilot copies it onto his cuff and goes back down to the quay.
+
 > `[if: flag.port_appointed == 'acting' || !flag.port_appointed || flag.port_director_moved]` **Acting Director:** "My delegation covers the rota for this week. The board will have to sign anything permanent."
 
 1. **Sit down** `[show if: flag.crisis_strikes]` `[flag: port_table_face = strike]` `→ strike`

@@ -1,5 +1,6 @@
 ---
 id: n61-clarion-files-opened
+after_scene: term-files-reckoning
 paper: clarion
 chapter: 6
 turn: 1

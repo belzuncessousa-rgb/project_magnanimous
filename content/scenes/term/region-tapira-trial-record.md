@@ -18,7 +18,9 @@ The cooperative engineer has brought the same canal map. The grower from the far
 
 > `[if: flag.vote.tapira_trial_plot == 'passed']` **Grower:** "Could you put the date beside each one? Then I can check it against the day they charged me for."
 
-> `[if: flag.vote.tapira_trial_plot != 'passed']` **Engineer:** "The cooperative is using the existing water schedule. There's no authority to start the trial. The growers have their usual times for the plots on the map."
+> `[if: flag.tapira_trial_held]` **Grower:** "We kept the map here, like you asked. Somebody's drawn five more plots on it in pencil. I've left them on. If they ever get a hearing I'd like the owners in the room."
+
+> `[if: flag.vote.tapira_trial_plot != 'passed' && !flag.tapira_trial_held]` **Engineer:** "The cooperative is using the existing water schedule. There's no authority to start the trial. The growers have their usual times for the plots on the map."
 
 1. **"Keep the first measurements with the register."** `[show if: flag.vote.tapira_trial_plot == 'passed']` `[flag: tapira_trial_recorded = true]` `[education RV +1 @ tapira]`
    ↳ The engineer dates the inlet reading and files it with the plan. The grower takes a copy to pin beside the water schedule.

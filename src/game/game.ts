@@ -15,6 +15,7 @@ import { finishStoryEncounter, prepareStoryTurn, recordStoryCrises, termEpilogue
 import { withActingMinisters } from './acting';
 import { cabinetAfterChoice, closeCabinetList } from './cabinet';
 import { staffTurn } from './staff';
+import { meetingPostsFor, ticketReaction } from './social';
 import type { Scene } from '../scene/types';
 
 export interface Edition {
@@ -241,6 +242,33 @@ export class Game {
       if (flags.term_ending) flags['record.read_final'] = true;
     }
     if (flags.term_ending && id === termEpilogue(String(flags.term_ending))) this.state.ended = true;
+    this.publishMeeting(id);
+  }
+
+  private publishMeeting(scene: string): void {
+    const s = this.state;
+    const ids = this.content.news.filter(item => item.afterScene === scene &&
+      (item.chapter === undefined || item.chapter === s.chapter) && (item.turn === undefined || item.turn === s.turn) &&
+      !s.printedNews.includes(item.id) && test(s, item.when)).map(item => item.id);
+    const posts = meetingPostsFor(scene, s);
+    if (!ids.length && !posts.length) return;
+    const slot = s.chapter + '.' + s.turn;
+    const history = s.socialIssues ??= [];
+    if (!history.length && s.lastIssue && s.lastIssue.slot !== slot) {
+      history.push({ ...s.lastIssue, recruited: s.flags['cabinet.communications'] === 'celebrity' });
+    }
+    let issue = history.find(entry => entry.slot === slot);
+    if (!issue) {
+      issue = { slot, dateLabel: s.dateLabel, ids: [], recruited: false, developing: true };
+      history.push(issue);
+    }
+    (issue.updates ??= []).unshift({ posts, articles: ids });
+    if (ids.length) {
+      issue.ids.unshift(...ids);
+      issue.ticketPost ??= ticketReaction(ids, s.flags);
+      s.printedNews.push(...ids);
+      s.lastIssue = { slot, dateLabel: s.dateLabel, ids: [...issue.ids] };
+    }
   }
 
   // ---------------------------------------------------------------- turn flow
@@ -315,10 +343,15 @@ export class Game {
   /** Newspaper items for the turn that is ending. Marks them printed. */
   collectEdition(): Edition {
     const s = this.state;
+    const slot = s.chapter + '.' + s.turn;
+    const existing = s.socialIssues?.find(entry => entry.slot === slot);
     const chosen: NewsItem[] = [];
     const add = (it: NewsItem | undefined) => {
       if (it && !chosen.includes(it)) chosen.push(it);
     };
+    if (existing?.developing) {
+      for (const id of existing.ids) add(this.content.news.find(item => item.id === id));
+    }
     const find = (ref: { paper?: string; id: string }) =>
       this.content.news.find((n) => n.id === ref.id && (!ref.paper || n.paper === normId(ref.paper))) ??
       this.content.news.find((n) => n.id === ref.id);
@@ -344,11 +377,14 @@ export class Game {
     }
     s.newsQueue = [];
     for (const it of chosen) if (!s.printedNews.includes(it.id)) s.printedNews.push(it.id);
-    const issue = { slot: String(s.chapter) + '.' + s.turn, dateLabel: s.dateLabel, ids: chosen.map(it => it.id) };
+    const issue = { slot, dateLabel: s.dateLabel, ids: chosen.map(it => it.id) };
     if (chosen.length) s.lastIssue = issue;
     // The calendar includes weeks with no papers. Social still publishes on those dates.
-    if (this.fullTerm && !s.socialIssues?.some(entry => entry.slot === issue.slot)) {
-      (s.socialIssues ??= []).push({ ...issue, ids: [...issue.ids], recruited: s.flags['cabinet.communications'] === 'celebrity' });
+    if (this.fullTerm && (!existing || existing.developing)) {
+      const closed = { ...issue, ids: [...issue.ids], recruited: s.flags['cabinet.communications'] === 'celebrity',
+        ticketPost: existing?.ticketPost ?? ticketReaction(issue.ids, s.flags) };
+      if (existing) Object.assign(existing, closed, { developing: false });
+      else (s.socialIssues ??= []).push(closed);
     }
     return makeEdition(s.dateLabel, this.content.papers, chosen);
   }
