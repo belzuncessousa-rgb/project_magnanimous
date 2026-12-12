@@ -1,3 +1,4 @@
+import { finishOpening } from './opening';
 import { mkdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
@@ -13,7 +14,7 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   };
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   const button = (name: string) => page.getByRole('button', { name });
   await expect(button('End turn')).toBeDisabled();
   const tablet = button('Open the tablet where you left it');

@@ -1,10 +1,11 @@
+import { finishOpening } from './opening';
 import { expect, test } from '@playwright/test';
 
 test('a failed save keeps the game open and a retry survives reload', async ({ page }) => {
   await page.goto('/');
   const button = (name: string | RegExp) => page.getByRole('button', { name });
   await button('New game').click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.evaluate(() => {
     localStorage.removeItem('magnanimous.save.v1');
     const original = Storage.prototype.setItem;

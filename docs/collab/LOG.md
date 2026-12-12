@@ -1807,3 +1807,7 @@ Updated the scene reader and stage directions in the UI, parser and narrative tr
 Lara can open a person or publication by clicking its name or avatar in Social. Profiles show published posts and replies newest first. Archived press posts open the original issue in News. Back restores the feed date, scroll and focus. Closing and reopening the tablet retains the profile.
 
 Changed the UI-owned tablet, app, styles and browser tests. Reused the saved Social issue history and newspaper grouping for the archive. Review the opening issue, Teo’s reply and an older Ledger article in `e2e/social.spec.ts`.
+
+### ChatGPT · 12 December 2026 · OPENING-DIARY
+
+Changed the engineering-owned game, UI, styles and browser checks, and the narrative-owned opening scenes and chapter order. New game opens with Amanda. The optional guide highlights meeting markers and the turn ledger before returning to the map for the address. Lara uses her official portrait. Existing games past the address can continue their original progress. Review the guided and short openings on desktop and phone.

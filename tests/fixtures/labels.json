@@ -956,24 +956,12 @@
   "\"Nobody, until we have a plan to present with it.\"",
   "\"Tell it, and make clear it was the last government's doing.\""
  ],
- "p1-tutorial/actions/0": [
-  "\"Thank you, Amanda.\""
- ],
- "p1-tutorial/map/0": [
-  "\"Go on.\""
- ],
- "p1-tutorial/markers/0": [
-  "\"Go on.\""
- ],
  "p1-tutorial/opening/0": [
   "\"Go ahead.\"",
   "\"I know how a diary works, Amanda. Skip it.\""
  ],
- "p1-tutorial/resources/0": [
-  "\"Go on.\""
- ],
- "p1-tutorial/skip/0": [
-  "\"Thank you.\""
+ "p1-tutorial/ready/0": [
+  "Put the speech in your pocket."
  ],
  "p2-arguedas/answer/0": [
   "\"Yes to the commission, as equals. Let's see where it leads.\"",

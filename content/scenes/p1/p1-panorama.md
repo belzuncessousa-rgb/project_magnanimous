@@ -455,7 +455,7 @@ He folds his copy of the list and puts it into his jacket pocket. When he speaks
 
 Livia checks her phone.
 
-> **Livia Harvan:** "Amanda is waiting in your office. She'd like to show you the new diary system before the end of the day."
+> **Livia Harvan:** "Amanda says she'll bring your papers to the Residence tonight."
 
 Mertens stands and starts collecting the empty cups.
 

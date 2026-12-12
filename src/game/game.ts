@@ -62,6 +62,11 @@ export class Game {
   static fromState(content: ContentBundle, state: GameState): Game {
     if (state.version !== STATE_VERSION) throw new Error('Incompatible save');
     state.activePopups ??= [];
+    // Saves from the previous opening can already be past the address.
+    if (state.completedScenes.includes('p1-inauguration') && !state.completedScenes.includes('p1-tutorial')) {
+      state.completedScenes.push('p1-tutorial');
+      state.flags.seen_tutorial = state.flags.tutorial_done = true;
+    }
     const game = new Game(content, state);
     if (game.fullTerm) initializeTerm(state);
     game.syncSceneReactions();

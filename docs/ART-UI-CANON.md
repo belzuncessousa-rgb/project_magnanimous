@@ -132,3 +132,7 @@ Personal names in the scene transcript use muted emerald ink. Their hover or foc
 ## Late cosmetic pass
 
 - Coffee mug reward. If Lara accepts coffee at every opportunity during a playthrough, award an achievement and unlock a coffee mug the player can choose to display on the presidential desk in later playthroughs. Design and implement this near the end of the cosmetic pass.
+
+## Opening orientation · 12 December 2026
+
+Use Lara’s existing official standing portrait for her Codex entry and character card. During the opening orientation, place Amanda on the left of the map and her dialogue in a dedicated lower caption band. Illuminate the map markers and the turn ledger in place.

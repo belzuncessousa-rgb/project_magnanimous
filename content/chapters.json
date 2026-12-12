@@ -8,10 +8,10 @@
           "turn": 1,
           "date": "1 January · Year 1",
           "scenes": [
+            "p1-tutorial",
             "p1-inauguration",
             "p1-blue-room",
             "p1-panorama",
-            "p1-tutorial",
             "p1-first-night"
           ],
           "news": [

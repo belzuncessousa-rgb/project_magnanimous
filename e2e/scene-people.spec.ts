@@ -1,9 +1,10 @@
+import { finishOpening } from './opening';
 import { expect, test, type Page } from '@playwright/test';
 
 async function enter(page: Page, id: string) {
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.evaluate(scene => {
     const app = (window as unknown as { __app: { playScene(id: string, force: boolean): Promise<void> } }).__app;

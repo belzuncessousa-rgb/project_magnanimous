@@ -1,3 +1,4 @@
+import { finishOpening } from './opening';
 import { test, expect } from '@playwright/test';
 
 test('title, campaign playlist, desk sounds, mute and resume', async ({ page }) => {
@@ -18,7 +19,7 @@ test('title, campaign playlist, desk sounds, mute and resume', async ({ page }) 
   await page.getByLabel('Music during play').check();
   await button('Close').click();
   await button('New game').click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await expect.poll(() => playing('the-long-road')).toBe(true);
   await button('Inauguration Address').click();
   await expect.poll(() => page.evaluate(() => (window as any).clips.some((a: HTMLAudioElement) =>

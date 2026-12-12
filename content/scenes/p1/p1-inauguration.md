@@ -5,6 +5,7 @@ kind: fixed
 location: capital
 token: palace
 order: 1
+when: "flag.seen_tutorial"
 portraits: [mertens]
 openingCast: []
 background: palace-doors

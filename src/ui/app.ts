@@ -20,7 +20,6 @@ import { showTablet, type TabletApp, type TabletOptions, type TabletPage } from 
 import { tokenFor } from './tokens';
 import { VNView } from './vn';
 import { sound } from './audio';
-import { laraAppearance } from './lara-appearance';
 import { resolveDialogueStage } from './dialogue-stage';
 
 export class App {
@@ -83,7 +82,6 @@ export class App {
     this.vn = new VNView(() => this.game!.state, { transitions: this.settings.transitions, playerId: player?.id ?? 'lara' }, {
       onUi: (action, arg) => this.openScreen(action, arg),
       onHighlight: (ids) => this.setHighlight(ids),
-      laraLook: () => this.settings.laraLook,
       onSpeaker: (id) => {
         const state = this.game!.state;
         if (state.actors[id]?.kind !== 'character') return;
@@ -172,27 +170,12 @@ export class App {
   private createPresident(savedDate?: string) {
     const title = this.titleScreen;
     if (!title) return;
-    let draft = { ...this.settings.laraLook };
-    const editor = laraAppearance(draft, look => { draft = look; });
-    const start = h('button', { class: 'btn primary begin-term', onclick: () => {
-      dialog.remove();
-      this.settings.laraLook = draft;
-      saveSettings(this.settings);
-      this.newGame();
-    } }, 'Begin presidency');
-    const paper = h('div', { class: 'setup-paper' },
-      h('div', { class: 'setup-letterhead' },
-        h('img', { src: 'identity/kunasai-arms.svg', alt: '' }),
-        h('div', { class: 'setup-republic' }, 'Republic of Kunasai'),
-        h('h2', {}, 'President Lara Vento')),
-      editor.querySelector<HTMLElement>('.look-controls')!,
-      h('p', { class: 'setup-hint' }, 'You can change your portrait later in the menu.'),
-      savedDate ? h('p', { class: 'setup-replace' }, `Beginning a new term will replace your save from ${savedDate}.`) : null,
-      h('div', { class: 'setup-actions' },
-        h('button', { class: 'btn', onclick: () => dialog.querySelector<HTMLButtonElement>('.x')?.click() }, 'Back'),
-        start));
-    const body = h('div', { class: 'president-setup' }, editor, paper);
-    const dialog = this.modal('President Lara Vento', body, () => { title.inert = false; });
+    if (!savedDate) { this.newGame(); return; }
+    const body = h('div', {},
+      h('p', {}, `Beginning a new term will replace your save from ${savedDate}.`),
+      h('button', { class: 'btn', onclick: () => dialog.querySelector<HTMLButtonElement>('.x')?.click() }, 'Back'),
+      h('button', { class: 'btn primary', onclick: () => { dialog.remove(); this.newGame(); } }, 'Begin presidency'));
+    const dialog = this.modal('Begin a new presidency?', body, () => { title.inert = false; });
     title.inert = true;
   }
 
@@ -207,6 +190,7 @@ export class App {
     this.closeTitle();
     this.saveProgress();
     this.refresh();
+    void this.playScene('p1-tutorial');
   }
 
   private continueGame() {
@@ -222,6 +206,7 @@ export class App {
     this.closeTitle();
     this.refresh();
     if (this.game.state.ended) void this.showEnd();
+    else if (this.game.forcedScene()?.id === 'p1-tutorial') void this.playScene('p1-tutorial');
   }
 
   private modal(title: string, body: HTMLElement, onClose?: () => void): HTMLElement {
@@ -297,15 +282,6 @@ export class App {
     this.modal('Settings', body);
   }
 
-  /** Three one-at-a-time selectors over Lara's pre-rendered portrait catalog (C-08). Cosmetic only. */
-  private openAppearance() {
-    const body = laraAppearance(this.settings.laraLook, (look) => {
-      this.settings.laraLook = look;
-      saveSettings(this.settings);
-    });
-    this.modal('Lara’s appearance', body);
-  }
-
   private saveFailed = false;
 
   private saveProgress(manual = false): boolean {
@@ -333,7 +309,6 @@ export class App {
       option('▣', 'Save', 'Keep your current progress', () => { m.remove(); if (this.saveProgress(true)) this.flash('Game saved.'); }),
       h('div', { class: 'menu-section-label menu-section-secondary' }, 'PREFERENCES'),
       option('☷', 'Settings', 'Text and display options', () => { m.remove(); this.openSettings(); }),
-      option('✧', 'Lara’s appearance', 'Outfit, hair and bearing', () => { m.remove(); this.openAppearance(); }),
       option('⇱', 'Save & quit to title', 'Save before leaving this session', () => { m.remove(); if (!this.saveProgress(true)) return; this.game = null; this.showTitle(); }, 'menu-option-quit'));
     m = this.modal('Menu', body);
   }
@@ -418,7 +393,6 @@ export class App {
         .sort((a, b) => g.state.shownPopups.indexOf(b.id) - g.state.shownPopups.indexOf(a.id))
         .map((popup) => ({ popup, read: g.isRead(popup.id) })),
       initialPage,
-      laraLook: this.settings.laraLook,
       footer,
       closeLabel,
       onAppChange: (_app, screen, page) => {
@@ -839,6 +813,10 @@ export class App {
     this.hideInfo();
     this.cancelTargeting();
     this.layer.classList.add('hidden-ui');
+    if (id === 'p1-tutorial') {
+      this.map.el.inert = true;
+      this.layer.inert = true;
+    }
     let closingDone = false;
     try {
       // One meeting at a time: the scene, then every scene that belongs to the same meeting (front matter `follows`),
@@ -869,6 +847,8 @@ export class App {
       this.setHighlight([]);
       this.playing = null;
       this.busy = false;
+      this.map.el.inert = false;
+      this.layer.inert = false;
       this.layer.classList.remove('hidden-ui');
       this.saveProgress();
       this.refresh();

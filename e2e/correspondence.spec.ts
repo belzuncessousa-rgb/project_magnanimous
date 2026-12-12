@@ -1,3 +1,4 @@
+import { finishOpening } from './opening';
 import atlas from '../public/map/regions.json' with { type: 'json' };
 import { expect, test } from '@playwright/test';
 
@@ -5,7 +6,7 @@ test('letters stay anchored through zoom and reading a neighbour', async ({ page
   await page.goto('/');
   const button = (name: string | RegExp) => page.getByRole('button', { name });
   await button('New game').click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   const pins = page.locator('.map-toast');
   await expect(pins.first()).toBeVisible();
   await page.waitForTimeout(750);
@@ -73,7 +74,7 @@ test('letters stay anchored through zoom and reading a neighbour', async ({ page
 test('a social post opens the matching story even when the paper has two articles', async ({ page }, info) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.evaluate(() => {
     const key = 'magnanimous.save.v1';
     const saved = JSON.parse(localStorage.getItem(key)!);
@@ -107,7 +108,7 @@ test('foreign correspondence shares a city pin and keeps its sender on the lette
   await page.goto('/');
   const button = (name: string) => page.getByRole('button', { name });
   await button('New game').click();
-  await button('Begin presidency').click();
+  await finishOpening(page);
   const pin = page.locator('.place-alert[data-location="capital"]');
   await expect(pin).toHaveCount(1);
   await pin.click();

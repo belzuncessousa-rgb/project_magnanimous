@@ -1,5 +1,3 @@
-import { paintLara } from './lara-portrait';
-import type { LaraLook } from './lara';
 import type { Actor } from '../core/types';
 import type { Popup } from '../content/schema';
 import { accounts, photos, photoPath, type Account, type Post } from '../game/social';
@@ -50,8 +48,6 @@ export interface TabletOptions {
   closeLabel?: string;
   /** Build the device and report its screen through onAppChange without showing it (the resting tablet's face). */
   previewOnly?: boolean;
-  /** The selected portrait for both Codex views. */
-  laraLook?: LaraLook;
   onAppChange?(app: TabletApp, screen: HTMLElement, page: TabletPage): void;
 }
 
@@ -396,14 +392,7 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
     const portraitImage = (person: Actor, cls: string) => {
       const fallback = h('span', {}, initials(person.name));
       const avatar = h('span', { class: cls, 'aria-hidden': 'true' }, fallback);
-      if (person.id === 'lara' && options.laraLook) {
-        const canvas = h('canvas');
-        paintLara(canvas, options.laraLook).then(() => avatar.replaceChildren(canvas)).catch(() => {
-          const image = h('img', { alt: '' });
-          avatar.append(image);
-          loadPortrait(image, avatarPortraitStems('lara'), () => fallback.remove());
-        });
-      } else if (person.portrait) {
+      if (person.portrait) {
         const image = h('img', { alt: '', loading: 'lazy' });
         avatar.append(image);
         loadPortrait(image, avatarPortraitStems(person.portrait), () => fallback.remove());

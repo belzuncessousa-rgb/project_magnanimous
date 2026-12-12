@@ -24,3 +24,48 @@
   top: calc(max(6.5vh, 60px) - 54px); bottom: auto; height: max(calc(100vh * var(--fig-scale, 1)), 95vh);
 }
 .vn .portrait[data-pose="standing"] .has-master .silhouette img { height: 94%; }
+
+/* Amanda stands at the edge of the desk, above a dedicated caption band. */
+.vn.vn-tutorial {
+  --caption-height: clamp(155px, 26dvh, 235px);
+  display: block;
+  padding: 0;
+}
+.vn-tutorial .vn-column.paper {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--caption-height);
+  max-height: 52dvh;
+  margin: 0;
+  padding: .85em max(5vw, calc((100vw - 820px) / 2)) .65em;
+  border-top: 2px solid #b99a60;
+}
+.vn-tutorial .vn-title, .vn-tutorial .vn-room-label, .vn-tutorial .vn-roster,
+.vn-tutorial .vn-latest, .vn-tutorial .blk:not(.current) { display: none; }
+.vn-tutorial .portrait-left {
+  position: absolute;
+  display: block;
+  left: 0;
+  bottom: min(var(--caption-height), 52dvh);
+  width: clamp(100px, 19vw, 280px);
+  pointer-events: none;
+}
+.vn.vn-tutorial .portrait-left .portrait-frame,
+.vn.vn-tutorial .portrait-left .silhouette { width: 100%; height: min(38dvh, 350px); overflow: hidden; }
+.vn.vn-tutorial .portrait-left .silhouette img {
+  inset: 0; transform: none; width: 100%; height: auto; object-position: top;
+}
+body.vn-active:has(.vn-tutorial.open) .map { filter: brightness(.76); }
+body.vn-active .tutorial-on:has(.vn-tutorial.open) .map:has(.marker-svg.tut-highlight) { filter: none; }
+.vn.vn-tutorial .blk.speech.speech-cont > .speaker { display: flex; }
+.tutorial-on .ui-layer.hidden-ui > .tut-visible { transition: none; }
+.tutorial-on:has(.vn-tutorial.open) .ui-layer { z-index: 29; }
+.tutorial-on .map .marker-svg.tut-highlight { position: absolute; }
+.tutorial-on .marker-svg.tut-highlight .marker-body { filter: drop-shadow(0 0 5px #f3d794); }
+.vn-tutorial .blk.current { margin-bottom: .25em; }
+@media (max-width: 600px) {
+  .vn.vn-tutorial { --caption-height: clamp(180px, 31dvh, 245px); }
+  .vn-tutorial .vn-column.paper { padding: .7em 1em; }
+  .vn.vn-tutorial .portrait-left .portrait-frame,
+  .vn.vn-tutorial .portrait-left .silhouette { height: 17dvh; }
+}

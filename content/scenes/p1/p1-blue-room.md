@@ -13,7 +13,7 @@ scheduled: true
 ---
 
 ⚙️ P1-S2, rewritten for STYLE-GUIDE §3–4. Livia Harvan conducts. Mandatory overview by groups (economy → social → state and security → foreign affairs); each group has optional informational follow-ups and nothing is decided. Nobody recommends a great project. The OPP price moved to p1-panorama. The cartel briefing (GDD) closes the scene.
-⚙️ No resource costs here (the tutorial comes after this scene and the panorama).
+⚙️ No resource costs here.
 
 ## opening
 

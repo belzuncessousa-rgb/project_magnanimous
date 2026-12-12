@@ -296,3 +296,7 @@ The author requested character lookup directly from scene text, including recogn
 ## 2026-12-09 · Social profiles
 
 Lara can open accounts in Social and read their published message history.
+
+## 2026-12-12 · Lara and the inauguration
+
+Lara Vento has a fixed portrait. Amanda opens a new presidency before the inaugural address, introduces Lara as the elected president and offers a brief tour of the desk. The player chooses when to open the speech from the map.

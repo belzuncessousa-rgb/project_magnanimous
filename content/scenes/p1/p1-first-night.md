@@ -5,7 +5,7 @@ kind: personal
 location: capital
 token: personal
 order: 5
-when: "flag.seen_tutorial"
+when: "flag.seen_panorama"
 portraits: [amanda, celia]
 background: residence-night
 chapter: 1

@@ -1,9 +1,10 @@
+import { finishOpening } from './opening';
 import { expect, test } from '@playwright/test';
 
 test('social opens before the speech with a reply, an illustration and readable handles', async ({ page }, info) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.getByRole('button', { name: 'Open the tablet where you left it' }).click();
   const dialog = page.getByRole('dialog', { name: 'Kunasai tablet' });
   await dialog.getByRole('button', { name: 'Social' }).click();
@@ -22,7 +23,7 @@ test('social opens before the speech with a reply, an illustration and readable 
 test('social restores just the campaign issue and Nara’s radio post for a hired singer', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.evaluate(() => {
     const key = 'magnanimous.save.v1';
     const save = JSON.parse(localStorage.getItem(key)!);
@@ -55,7 +56,7 @@ test('social restores just the campaign issue and Nara’s radio post for a hire
 test('social updates without a newspaper and the news shortcut opens the latest posts', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.evaluate(() => {
     const key = 'magnanimous.save.v1';
     const save = JSON.parse(localStorage.getItem(key)!);
@@ -81,7 +82,7 @@ test('social updates without a newspaper and the news shortcut opens the latest 
 test('opens a personal profile and a reply author, then restores the feed date and focus', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.evaluate(() => {
     const key = 'magnanimous.save.v1';
     const save = JSON.parse(localStorage.getItem(key)!);
@@ -123,7 +124,7 @@ test('opens a personal profile and a reply author, then restores the feed date a
 test('opens a publication history and reads an archived article in its own edition', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Begin presidency' }).click();
+  await finishOpening(page);
   await page.evaluate(() => {
     const key = 'magnanimous.save.v1';
     const save = JSON.parse(localStorage.getItem(key)!);
