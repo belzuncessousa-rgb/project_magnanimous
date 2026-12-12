@@ -10,6 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
+| OPENING-DIARY | chatgpt | doing | ui, story | Fixed Lara portrait and pre-address orientation with Amanda | Author request, 12 December |
 | SCENE-PEOPLE | chatgpt | review | ui, design | Character cards, fixed room portraits and entrances | See e2e/scene-people.spec.ts and docs/SCENE-FORMAT.md |
 | STORY-PLAY | chatgpt | review | story, ui | Author-requested dialogue pass across 238 scene files and portrait selection on New game | See the 8 December log and e2e/lara-appearance.spec.ts |
 | SOCIAL | chatgpt | done | ui, design | Personal timelines and reactions for the first term | Tablet Social · 9f6c8ae and 09b68ca |
