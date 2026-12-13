@@ -4,8 +4,8 @@ The title starts on the first click or key press. Open Settings from the title t
 
 ## Source and reuse
 
-Composed and synthesized for Project Magnanimous by ChatGPT on 8 December 2026. All ten recordings are built entirely from original note sequences, mathematical oscillators, filtered noise and synthesized room reflections in tools/render-audio.py. No DayZ recordings, external samples, downloaded music or third-party sound libraries are included. The script contains the score, sound design, envelopes and mix. No external recording license or sample attribution is needed for these files.
+The author supplied `folha2.mp4` for the paper sound. The cleaned page turn is stored as `sfx/document-open.ogg` in stereo at 48 kHz. The other nine cues were synthesized for Project Magnanimous on 8 December 2026 using the score and effects in `tools/render-audio.py`.
 
 ## Rebuild
 
-From the narrative directory with Python and numpy, scipy and soundfile installed, run `python tools/render-audio.py`. This replaces all ten exports and creates 24-bit WAV masters under artifacts/audio-masters. Back up any custom edits first. Run `npm run build` to refresh the playable copy. The game loads stereo 44.1 kHz Ogg Vorbis files from music/ and sfx/. To audition a different recording you have rights to, replace the matching Ogg file and rebuild. Use a natural ending for campaign cues and smooth loop points for the title.
+From the project directory with Python and numpy, scipy and soundfile installed, run `python tools/render-audio.py`. This replaces the nine synthesized exports and creates 24-bit WAV masters under artifacts/audio-masters. It leaves the page recording intact. Back up any custom edits first. Run `npm run build` to refresh the playable copy.

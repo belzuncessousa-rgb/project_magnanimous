@@ -5,6 +5,7 @@
 //   manila — a practical yellow project folder (great projects)
 // Documents carry no explanations: titles, names and costs only. Effects are never shown.
 import { clear, h } from './dom';
+import { sound } from './audio';
 
 export type DossierVariant = 'case' | 'papers' | 'manila';
 
@@ -54,6 +55,8 @@ export function showDossier(root: HTMLElement, o: DossierOptions): Promise<boole
     const overlay = h('div', { class: 'dossier-overlay overlay' }, shell);
 
     const show = (i: number, dir = 0) => {
+      if (dir && (i === index || i < 0 || i >= o.pages.length)) return;
+      if (dir) sound.play('document-open');
       index = Math.max(0, Math.min(o.pages.length - 1, i));
       clear(sheet);
       sheet.append(o.pages[index]!.render());

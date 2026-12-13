@@ -312,3 +312,7 @@ The budget belongs inside the green case on the desk. Use portrait stationery, s
 ## 2026-12-13 · Working budget
 
 Put down saves the simulation and leaves the green book on the desk as the player last saw it. Previous belongs on the left leaf. Signing remains a separate decision.
+
+## 2026-12-13 · Paper sound
+
+The Treasury cover opens silently. Use the cleaned page turn from folha2.mp4 for paper sounds in the game.

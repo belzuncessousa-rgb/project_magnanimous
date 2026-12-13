@@ -318,7 +318,6 @@ export class App {
   private async openDeskCase() {
     const g = this.game;
     if (!g || this.busy) return;
-    sound.play('document-open');
     this.busy = true;
     try {
       if (draftOnDesk(g)) {
@@ -340,7 +339,6 @@ export class App {
     if (!g || this.busy) return;
     const list = deskProjects(this.content.projects, g.state.flags);
     if (!list.length) return;
-    sound.play('document-open');
     this.busy = true;
     try {
       const seen = new Set(g.state.shownPopups);

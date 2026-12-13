@@ -5,6 +5,7 @@ import { allocationRefusal, allocationRefusalText, allocationRoom, commitMinistr
 import { TIERS, type Tier } from '../content/schema';
 import { clear, h } from './dom';
 import { bn } from './format';
+import { sound } from './audio';
 import './term-documents.css';
 import './budget-book.css';
 
@@ -118,8 +119,14 @@ function mountBudget(root: HTMLElement, game: Game, mode: string, resolve: () =>
     next.disabled = page === ministries.length - 1;
     if (focus) body.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
   }
-  prior.onclick = () => { page--; render(true); overlay.scrollTop = 0; };
-  next.onclick = () => { page++; render(true); overlay.scrollTop = 0; };
+  function turn(direction: -1 | 1) {
+    page += direction;
+    sound.play('document-open');
+    render(true);
+    overlay.scrollTop = 0;
+  }
+  prior.onclick = () => turn(-1);
+  next.onclick = () => turn(1);
   sign.onclick = () => {
     if (draft) {
       state.flags.budget_closed = closed;

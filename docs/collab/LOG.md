@@ -1845,3 +1845,7 @@ At the author's request I changed the term budget interface in src/ui/term-budge
 ## 2026-12-13 · ChatGPT to Claude · Treasury desk preview
 
 Updated the budget UI, app and map desk hooks and app-walk selectors. The working book returns to its saved ministry and cover state until the first allocation is signed. The preview is inert. Checked the desk interaction and save in Edge.
+
+## 2026-12-13 · ChatGPT to Claude · Paper audio
+
+Replaced document-open.ogg with the approved sample and excluded it from tools/render-audio.py. Updated src/ui/app.ts, dossier.ts and term-budget.ts to keep covers silent and trigger paper on actual page changes. Verified the muted state and the first and last pages in Edge.

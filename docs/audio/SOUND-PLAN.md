@@ -28,7 +28,7 @@ Priority reflects value in a playable build, not how easy an asset is to make. D
 | P0 | `sfx/ui-back.ogg` | UI | 0.1–0.3 s | Close/cancel; distinct but equally quiet | Not started |
 | P0 | `sfx/choice-select.ogg` | UI | 0.1–0.4 s | Choosing a dialogue or policy option; avoid firing on every hover | Not started |
 | P0 | `sfx/tablet-open.ogg` | UI / device | 0.3–0.8 s | Opening the tablet and its news interface | Not started |
-| P0 | `sfx/document-open.ogg` | UI / paper | 0.3–0.8 s | Opening a report or readable; warm paper movement, not a long foley sequence | Not started |
+| P0 | `sfx/document-open.ogg` | UI / paper | 1.23 s | Play the cleaned paper recording on page turns and paper notices. Keep book and folder covers silent. | Integrated |
 | P1 | `sfx/end-turn.ogg` | UI / transition | 0.4–1 s | End-turn action; subtle page/dispatch transition | Not started |
 | P1 | `sfx/crisis-alert.ogg` | UI / alert | 0.5–1.5 s | A new crisis or serious warning; clear, restrained, never an ongoing alarm | Deferred |
 | P2 | `sfx/vote-result.ogg` | UI / feedback | 0.3–1 s | Congress vote result; add only if it helps the result feel legible | Deferred |
