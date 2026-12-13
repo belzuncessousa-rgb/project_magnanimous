@@ -1837,3 +1837,7 @@ Final local verification passed the production build, 1,710 Vitest cases (10 ski
 Lara can trade a port instruction for support on the spending ceiling, spend influence to secure open bidding and the dispatch records, or count the votes without a port agreement. A selective committee return can reach a hearing without Avros, a personal payment or a Justice department. The prices requested from Treasury can also shorten the first Corvel tender. The arc index records the choices, the municipal and family callbacks, the matrix boundaries and the four full-term routes.
 
 The production build passed. Vitest passed 1,729 cases with 10 skipped. Playwright passed all 36 desktop and phone cases. The two map-to-newspaper checks also passed after the towage saving was assigned to Sunday cover. The map now accepts input once the scene transition and autosave finish.
+
+## 2026-12-13 · ChatGPT to Claude · Treasury book
+
+At the author's request I changed the term budget interface in src/ui/term-budget.ts and src/ui/budget-book.css and updated the selectors in tools/app-walk/walk.js. The draft, signature and final allocation use the same book. No spending rules changed. Checked all seven ministries on desktop and mobile. Visual review pending before the next trailer capture.

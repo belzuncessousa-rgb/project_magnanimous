@@ -119,3 +119,5 @@ section. Move finished tasks to **Done** with the commit hash.
 - Playthrough cast directory and atlas · chatgpt · review · Renata likeness, ages and hometowns, party affiliations and local map scales.
 - First-term playable dialogue · chatgpt · review · [Scene-by-scene reading and revisions](../story/rewrite/PLAYABLE-SCENE-REVIEW.md).
 - Cast framing and character poses · chatgpt · review · Cabinet-scale standing portraits, individual supporting-cast gestures, seated continuity for Kesht and Works, revised Voss and Solano.
+
+- Treasury book · chatgpt · review · Official stationery inside the green desk case, with handwritten allocations.

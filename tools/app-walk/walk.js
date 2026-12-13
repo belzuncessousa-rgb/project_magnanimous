@@ -155,32 +155,32 @@ async function run(routeName, options) {
         for (let page = 0; page < content.ministries.length; page++) {
           const m = content.ministries[page];
           const want = TIER_LABEL[choices[m.id].tier];
-          const btn = qa('.budget-tiers button.tier', o).find(b => b.firstChild?.textContent === want);
+          const btn = qa('.folio-choices button', o).find(b => b.firstChild?.textContent === want);
           if (!btn) issue('screen', 'tier not offered on the page', `${sceneId} ${m.id}:${choices[m.id].tier}`); else if (btn.getAttribute('aria-pressed') !== 'true') btn.click();
           await sleep(2);
-          const next = qa('.screen-foot button', o).find(b => b.textContent === 'Next');
+          const next = qa('.recto button', o).find(b => b.textContent === 'Next');
           if (page < content.ministries.length - 1) next.click();
           await sleep(2);
         }
       }
-      const sign = qa('.screen-foot button', o).find(b => /^(sign|save working copy)$/i.test(b.textContent.trim()));
+      const sign = qa('.recto button', o).find(b => /^(sign|save working copy)$/i.test(b.textContent.trim()));
       if (sign.disabled) {
-        issue('screen', 'budget refused on screen', `${sceneId}: ${q('.budget-total', o)?.textContent}`);
-        const reserve = qa('.screen-foot button', o).find(b => /keep in reserve/i.test(b.textContent));
+        issue('screen', 'budget refused on screen', `${sceneId}: ${q('.folio-total', o)?.textContent}`);
+        const reserve = qa('.recto button', o).find(b => /keep in reserve/i.test(b.textContent));
         if (reserve) reserve.click();
         else {
           // the first green case cannot be left unsigned: fall back to the inherited totals, as the harness does
           const fallback = term.inheritedBudget(content);
           if (state.flags.budget_outcome === 'reduced') cutToCeiling(fallback);
-          while (!qa('.screen-foot button', o).find(b => b.textContent === 'Previous').disabled) { qa('.screen-foot button', o).find(b => b.textContent === 'Previous').click(); await sleep(2); }
+          while (!qa('.recto button', o).find(b => b.textContent === 'Previous').disabled) { qa('.recto button', o).find(b => b.textContent === 'Previous').click(); await sleep(2); }
           for (let page = 0; page < content.ministries.length; page++) {
             const m = content.ministries[page];
-            qa('.budget-tiers button.tier', o).find(b => b.firstChild?.textContent === TIER_LABEL[fallback[m.id].tier])?.click();
+            qa('.folio-choices button', o).find(b => b.firstChild?.textContent === TIER_LABEL[fallback[m.id].tier])?.click();
             await sleep(2);
-            if (page < content.ministries.length - 1) qa('.screen-foot button', o).find(b => b.textContent === 'Next').click();
+            if (page < content.ministries.length - 1) qa('.recto button', o).find(b => b.textContent === 'Next').click();
             await sleep(2);
           }
-          qa('.screen-foot button', o).find(b => /^sign$/i.test(b.textContent.trim())).click();
+          qa('.recto button', o).find(b => /^sign$/i.test(b.textContent.trim())).click();
         }
       } else sign.click();
     } else {

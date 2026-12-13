@@ -304,3 +304,7 @@ Lara Vento has a fixed portrait. Amanda opens a new presidency before the inaugu
 ## 2026-12-12 · Cast portrait revision
 
 Keep Fontes as drawn. Use standing Kesht as the likeness for both poses and retain Renata's face when adjusting her standing composition. Distinguish Solano from Lucas. Use the cabinet framing for later standing portraits and give the supporting cast varied standing poses. The current set of seated roles is sufficient.
+
+## 2026-12-13 · Treasury book
+
+The budget belongs inside the green case on the desk. Use portrait stationery, substantial handwriting and clickable words in ink. Show the cover around the paper.

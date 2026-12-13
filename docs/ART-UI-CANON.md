@@ -144,3 +144,7 @@ Personal names in the scene transcript use muted emerald ink. Their hover or foc
 ## Opening orientation · 12 December 2026
 
 Use Lara’s existing official standing portrait for her Codex entry and character card. During the opening orientation, place Amanda on the left of the map and her dialogue in a dedicated lower caption band. Illuminate the map markers and the turn ledger in place.
+
+## Treasury book · 13 December 2026
+
+Use the open green desk case with two ivory leaves. Set official headings in Source Serif 4 beneath the arms of Kunasai. Write the minister, initiatives and spending options in blue Caveat. Mark the chosen line with a tick and circle its amount. Stack the leaves on small screens.

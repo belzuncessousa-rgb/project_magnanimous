@@ -6,6 +6,7 @@ import { TIERS, type Tier } from '../content/schema';
 import { clear, h } from './dom';
 import { bn } from './format';
 import './term-documents.css';
+import './budget-book.css';
 
 const labels: Record<Tier, string> = { cut: 'Reduce', low: 'Maintain', regular: 'Increase', high: 'Expand' };
 
@@ -27,18 +28,27 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
   let page = 0;
   return new Promise(resolve => {
     const heading = h('h2', { id: 'term-budget-title' }, draft ? 'Treasury working papers' : final ? 'Final allocation' : 'Ministry allocations');
-    const body = h('div', { class: 'budget-rows' });
-    const summary = h('p', { class: 'budget-total', 'aria-live': 'polite' });
-    const sign = h('button', { class: 'btn primary' }, draft ? 'Save working copy' : 'Sign');
-    const prior = h('button', { class: 'btn' }, 'Previous');
-    const next = h('button', { class: 'btn' }, 'Next');
-    const reserve = final ? h('button', { class: 'btn', onclick: () => {
+    const brief = h('section', { class: 'folio-brief' });
+    const body = h('div', { class: 'folio-choices' });
+    const number = h('span');
+    const summary = h('p', { class: 'folio-total', 'aria-live': 'polite' });
+    const sign = h('button', { class: 'folio-sign' }, draft ? 'Save working copy' : 'Sign');
+    const prior = h('button', {}, 'Previous');
+    const next = h('button', {}, 'Next');
+    const reserve = final ? h('button', { onclick: () => {
       reserveAllocation(state);
       finish();
     } }, 'Keep in reserve') : null;
-    const overlay = h('div', { class: 'screen-overlay overlay open', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'term-budget-title' },
-      h('div', { class: 'screen-card paper budget' }, h('div', { class: 'screen-head' }, heading), body,
-        h('div', { class: 'screen-foot' }, summary, h('div', {}, prior, next, reserve, sign))));
+    const overlay = h('div', { class: 'screen-overlay overlay open treasury', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'term-budget-title' },
+      h('div', { class: 'budget-book' },
+        h('div', { class: 'folio verso' },
+          h('img', { src: 'identity/kunasai-arms.svg', alt: '' }),
+          h('small', {}, 'Republic of Kunasai'), heading, brief),
+        h('div', { class: 'folio recto' },
+          h('header', {}, h('small', {}, 'Treasury'), number),
+          h('h3', {}, 'Proposed spending'), body, summary,
+          h('div', { class: 'folio-actions' }, reserve, sign),
+          h('footer', {}, prior, next))));
     function finish() {
       overlay.remove();
       lastFocus?.focus();
@@ -50,13 +60,16 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
       const chosen = choices[ministry.id]!;
       const minimum = final ? ministry.tiers[current[ministry.id]?.tier ?? baseline[ministry.id]!.tier]?.fc ?? 0 : 0;
       const options = TIERS.filter(tier => ministry.tiers[tier] && ministry.tiers[tier]!.fc >= minimum);
-      body.append(h('section', { class: 'budget-row' },
-        h('div', { class: 'budget-name' }, h('strong', {}, ministry.name), h('span', { class: 'budget-minister' }, ministry.minister ?? '')),
-        h('div', { class: 'budget-tiers' }, ...options.map(tier => h('button', {
-          class: `tier${chosen.tier === tier ? ' active' : ''}`, 'aria-pressed': String(chosen.tier === tier),
+      clear(brief);
+      number.textContent = `Folio ${String(page + 1).padStart(2, '0')} / ${ministries.length}`;
+      brief.append(h('h3', {}, ministry.name),
+        h('div', { class: 'folio-minister' }, ministry.minister ?? ''),
+        h('small', {}, 'Initiatives'),
+        h('ul', {}, ...ministry.initiatives.map(i => h('li', {}, i.name))));
+      body.append(...options.map(tier => h('button', {
+          'aria-pressed': String(chosen.tier === tier),
           onclick: () => { choices[ministry.id] = { tier }; render(true); },
-        }, labels[tier], h('span', { class: 'tier-fc' }, bn(ministry.tiers[tier]!.fc * serviceCostShare(state, ministry.id)))))),
-        h('div', { class: 'budget-init' }, ministry.initiatives.map(i => i.name).join(' · '))));
+        }, h('span', {}, labels[tier]), h('span', {}, bn(ministry.tiers[tier]!.fc * serviceCostShare(state, ministry.id))))));
       // what the Treasury pays: Health and Education cost it less for the same total where users pay for the service
       const total = budgetCostPerTurn(ministries, choices, state);
       // the working papers are only a proposal: they are compared with the room but never refused
@@ -67,7 +80,7 @@ export function showTermBudget(root: HTMLElement, game: Game, mode: string): Pro
         `${bn(total)} per turn · ${bn(Math.max(0, ceiling - total))} remaining`;
       prior.disabled = page === 0;
       next.disabled = page === ministries.length - 1;
-      if (focus) body.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
+      if (focus) body.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
     }
     prior.onclick = () => { page--; render(true); };
     next.onclick = () => { page++; render(true); };
