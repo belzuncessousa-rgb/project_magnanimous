@@ -148,3 +148,5 @@ Use Lara’s existing official standing portrait for her Codex entry and charact
 ## Treasury book · 13 December 2026
 
 Use the open green desk case with two ivory leaves. Set official headings in Source Serif 4 beneath the arms of Kunasai. Write the minister, initiatives and spending options in blue Caveat. Mark the chosen line with a tick and circle its amount. Stack the leaves on small screens.
+
+The closed Treasury book is vertical. Its desk miniature mirrors the cover or the open spread. Vary ink and slant subtly for the ministers while keeping the presidential entries consistent.

@@ -12,7 +12,7 @@ import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
 import { showBudget, showDebt, showElectionReturn, showVote } from './screens';
 import { deskProjects, projectPages } from './projects';
 import { showDossier } from './dossier';
-import { showTermBudget } from './term-budget';
+import { budgetPreview, draftOnDesk, showTermBudget } from './term-budget';
 import { countElection, termTurnsLeft } from '../game/term';
 import { showProjectFiles } from './project-files';
 import { socialIssues } from '../game/social';
@@ -321,6 +321,11 @@ export class App {
     sound.play('document-open');
     this.busy = true;
     try {
+      if (draftOnDesk(g)) {
+        await showTermBudget(this.root, g, 'budget-draft');
+        this.saveProgress();
+        return;
+      }
       const signed = await showBudget(this.root, g.state, this.content.ministries, true);
       if (signed) { delete g.state.flags.desk_budget; this.saveProgress(); }
     } finally {
@@ -489,7 +494,8 @@ export class App {
     this.endBtn.title = endTip;
     this.endBtn.setAttribute('aria-label', pending ? `End turn. ${pendingLabel}.` : 'End turn. All required matters are complete.');
     this.renderSidebar();
-    this.map.setDeskCase(g.state.flags.desk_budget === true);
+    const draft = draftOnDesk(g);
+    this.map.setDeskCase(draft || g.state.flags.desk_budget === true, draft ? budgetPreview(g) : null);
     const projects = deskProjects(this.content.projects, g.state.flags);
     this.map.setDeskProject(projects.length === 0 ? null : projects.length === 1 ? projects[0]!.name : 'Great projects');
     this.refreshTabletFace();

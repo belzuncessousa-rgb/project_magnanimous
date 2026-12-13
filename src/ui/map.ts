@@ -396,8 +396,10 @@ export class MapView {
    * Show the real device on the desk: `screen` is the tablet's .np-screen (inside its .np-wrap). The whole device is
    * cloned at its real pixel size and scaled down, so the resting tablet is exactly what the player picks up.
    */
-  setDeskCase(visible: boolean) {
+  setDeskCase(visible: boolean, preview: HTMLElement | null = null) {
     this.deskCase.hidden = !visible;
+    this.deskCase.querySelector('.treasury-mini')?.remove();
+    if (preview) this.deskCase.append(preview);
   }
 
   /** Show the great-project folder with its typed label, or hide it (null). */

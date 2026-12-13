@@ -146,7 +146,17 @@ async function run(routeName, options) {
       qa('button', o).find(b => /^close$/i.test(b.textContent.trim())).click();
     } else if (q('#term-budget-title', o)) {
       const draft = /working papers/i.test(title), final = /final allocation/i.test(title);
-      if (!draft) {
+      if (draft) {
+        q('.treasury-tools .folio-sign', o).click();
+        await until(() => !o.isConnected, 5000, 'draft to close');
+        return true;
+      }
+      const rewind = () => {
+        const previous = q('.verso footer button', o);
+        while (!previous.disabled) previous.click();
+      };
+      rewind();
+      {
         const choices = term.inheritedBudget(content);
         if (final) for (const m of content.ministries) { const t = state.flags['budget.' + m.id]; if (typeof t === 'string') choices[m.id] = { tier: t }; }
         else if (state.flags.budget_outcome === 'reduced' && !route.budget?.first) cutToCeiling(choices);
@@ -163,7 +173,7 @@ async function run(routeName, options) {
           await sleep(2);
         }
       }
-      const sign = qa('.recto button', o).find(b => /^(sign|save working copy)$/i.test(b.textContent.trim()));
+      const sign = q('.recto .folio-sign', o);
       if (sign.disabled) {
         issue('screen', 'budget refused on screen', `${sceneId}: ${q('.folio-total', o)?.textContent}`);
         const reserve = qa('.recto button', o).find(b => /keep in reserve/i.test(b.textContent));
@@ -172,7 +182,7 @@ async function run(routeName, options) {
           // the first green case cannot be left unsigned: fall back to the inherited totals, as the harness does
           const fallback = term.inheritedBudget(content);
           if (state.flags.budget_outcome === 'reduced') cutToCeiling(fallback);
-          while (!qa('.recto button', o).find(b => b.textContent === 'Previous').disabled) { qa('.recto button', o).find(b => b.textContent === 'Previous').click(); await sleep(2); }
+          rewind();
           for (let page = 0; page < content.ministries.length; page++) {
             const m = content.ministries[page];
             qa('.folio-choices button', o).find(b => b.firstChild?.textContent === TIER_LABEL[fallback[m.id].tier])?.click();

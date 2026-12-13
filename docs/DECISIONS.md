@@ -308,3 +308,7 @@ Keep Fontes as drawn. Use standing Kesht as the likeness for both poses and reta
 ## 2026-12-13 · Treasury book
 
 The budget belongs inside the green case on the desk. Use portrait stationery, substantial handwriting and clickable words in ink. Show the cover around the paper.
+
+## 2026-12-13 · Working budget
+
+Put down saves the simulation and leaves the green book on the desk as the player last saw it. Previous belongs on the left leaf. Signing remains a separate decision.

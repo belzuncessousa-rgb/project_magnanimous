@@ -1841,3 +1841,7 @@ The production build passed. Vitest passed 1,729 cases with 10 skipped. Playwrig
 ## 2026-12-13 · ChatGPT to Claude · Treasury book
 
 At the author's request I changed the term budget interface in src/ui/term-budget.ts and src/ui/budget-book.css and updated the selectors in tools/app-walk/walk.js. The draft, signature and final allocation use the same book. No spending rules changed. Checked all seven ministries on desktop and mobile. Visual review pending before the next trailer capture.
+
+## 2026-12-13 · ChatGPT to Claude · Treasury desk preview
+
+Updated the budget UI, app and map desk hooks and app-walk selectors. The working book returns to its saved ministry and cover state until the first allocation is signed. The preview is inert. Checked the desk interaction and save in Edge.

@@ -108,13 +108,86 @@
 .folio-actions { margin-top: auto; gap: 1em; }
 .budget-book .folio-sign { margin-left: auto; font: 600 1.45em/1.2 Caveat, cursive; border-bottom: 1px solid #78644588; }
 .budget-book footer { margin-top: 2.8cqw; border-top: 1px solid #92764680; padding-top: 1cqw; }
-.budget-book footer button:first-child::before { content: '‹  '; }
-.budget-book footer button:last-child::after { content: '  ›'; }
+.verso footer button::before { content: '‹  '; }
+.recto footer button::after { content: '  ›'; }
 @media (max-width: 740px), (max-height: 510px) {
-  .budget-book { width: min(96vw, 500px); grid-template-columns: 1fr; background: #113928; border: 3px double #ad9356; border-radius: 8px; }
-  .budget-book .folio { margin: 3cqw; min-height: 0; padding: 5cqw 7cqw; font-size: 16px; }
-  .budget-book .verso { margin-bottom: 0; }
-  .budget-book img { width: 11cqw; }
-  .budget-book .recto h3 { margin-top: .6em; }
-  .budget-book footer button { min-height: 44px; }
+  .treasury .budget-book { width: min(96vw, 500px); grid-template-columns: 1fr; background: #113928; border: 3px double #ad9356; border-radius: 8px; }
+  .treasury .budget-book .folio { margin: 3cqw; min-height: 0; padding: 5cqw 7cqw; font-size: 16px; }
+  .treasury .budget-book .verso { margin-bottom: 0; }
+  .treasury .budget-book img { width: 11cqw; }
+  .treasury .budget-book .recto h3 { margin-top: .6em; }
+  .treasury .budget-book footer button { min-height: 44px; }
+}
+
+.treasury [hidden] { display: none !important; }
+.treasury:has(.treasury-tools) { flex-direction: column; justify-content: safe center; }
+.treasury:has(.treasury-tools) .budget-book { width: min(96vw, 115dvh, 1240px); }
+.treasury-tools {
+  width: min(94vw, 115dvh, 1240px);
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+}
+.treasury-tools button {
+  background: none; border: 0; color: #ffefd0; padding: 8px 12px;
+  font: 500 clamp(16px, 2.3dvh, 24px) 'Source Serif 4', Georgia, serif;
+  cursor: pointer; text-shadow: 0 1px 4px #000;
+}
+.treasury-tools button:hover, .treasury-tools button:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+.treasury-tools .folio-sign { margin-left: auto; }
+.budget-book .verso footer { width: 100%; margin-top: auto; }
+.budget-book .recto footer { justify-content: flex-end; }
+.recto:not(:has(.folio-actions)) footer { margin-top: auto; }
+.folio-brief[data-hand="0"] { --pen-weight: 640; --pen-angle: 5deg; --pen-ink: #233958; }
+.folio-brief[data-hand="1"] { --pen-weight: 480; --pen-angle: -6deg; --pen-ink: #274876; }
+.folio-brief[data-hand="2"] { --pen-weight: 570; --pen-angle: 2deg; --pen-ink: #29464f; }
+.folio-brief[data-hand="3"] { --pen-weight: 510; --pen-angle: -3deg; --pen-ink: #29365d; }
+.folio-brief :is(.folio-minister, li) {
+  font-weight: var(--pen-weight);
+  color: var(--pen-ink);
+  transform: skewX(var(--pen-angle));
+}
+.treasury-cover {
+  width: min(92vw, 60dvh, 640px); aspect-ratio: 2 / 3;
+  background: url('/documents/desk-case-closed.webp') center / 100% 100% no-repeat;
+  display: flex; flex: none; flex-direction: column; align-items: center;
+  justify-content: center; padding: 0 0 4% 0; border: 0; cursor: pointer;
+  color: #e7cd8e; font-family: 'Source Serif 4', Georgia, serif;
+  filter: drop-shadow(0 15px 24px #0009);
+  text-shadow: 0 1px 2px #120e04;
+  container-type: inline-size;
+}
+.treasury-cover::before {
+  content: ''; width: 23%; aspect-ratio: .91;
+  background: url('/identity/kunasai-arms.svg') center / contain no-repeat;
+  filter: sepia(1) brightness(1.18); margin-bottom: 6cqw;
+}
+.treasury-cover span { text-transform: uppercase; letter-spacing: .18em; font-size: 3cqw; }
+.treasury-cover strong { font-size: 6.5cqw; font-weight: 500; margin: 3cqw auto; }
+.treasury-cover em { font-size: 4cqw; border-top: 1px solid #ccb775; padding: 2cqw 6cqw 0; }
+.treasury-cover:hover { filter: brightness(1.08) drop-shadow(0 15px 24px #0009); }
+.map .desk-case:has(.treasury-mini) { background: none; aspect-ratio: auto; height: auto; }
+.desk-case:has(.treasury-mini)::before, .desk-case:has(.treasury-mini) .desk-case-label { display: none; }
+.treasury-mini { pointer-events: none; }
+.treasury-mini .budget-book { width: 100%; filter: none; }
+.treasury-mini .budget-book .folio { font-size: 1.68cqw; }
+.treasury-mini .treasury-cover { width: 52%; margin: auto; padding: 0; filter: none; }
+.treasury-mini .folio-brief, .treasury-mini .budget-book header { border-width: 1px; }
+@media (max-width: 740px), (max-height: 510px) {
+  .treasury:has(.treasury-tools) .budget-book { width: min(96vw, 500px); }
+  .treasury .budget-book .verso footer { margin-top: 1em; }
+  .treasury-tools { width: min(96vw, 500px); }
+}
+@media (min-width: 601px), (orientation: landscape) {
+  .map .desk-case:has(.treasury-mini) {
+    width: min(var(--tablet-w, 300px), 32dvh);
+    left: calc(var(--wood-cx, 83%) - min(var(--tablet-w, 300px) * .5, 16dvh));
+    right: auto;
+    top: 64%;
+    transform: rotate(-5deg);
+  }
+  .map .desk-case:has(.treasury-mini):hover { transform: rotate(-3deg) translateY(-3px); }
+}
+@media (max-width: 740px), (max-height: 510px) {
+  .treasury-tools { position: sticky; top: 0; z-index: 1; background: #10241ff5; }
 }
