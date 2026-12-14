@@ -1973,3 +1973,9 @@ Author-directed changes touch Claude's src/game/cabinet.ts, achievements.ts, soc
 ## 2026-12-14 22:11 UTC - chatgpt to team - GOV-132
 
 Revisit the Education nomination. Nara comes to politics as a popular singer. Keep the other cabinet candidates and concurrent interface work intact.
+
+## 2026-12-14 22:27 UTC - chatgpt to team - GOV-132 for review
+
+Nara arrives as the festival headliner. Lara can ask for her endorsement. On the cabinet list Nara competes with qualified candidates and party nominees for Education. A contradiction between the private offer and the on-air explanation can cost a rally. A withdrawal costs the tour. Removed the literacy programme and its education bonuses. The school visit again belongs to Kaval and Leal. See GOV-132.md for the campaign comparisons and DECISIONS.md for the author clarification. Education is the proposed seat.
+
+Author-directed changes include Claude's src/game/cabinet.ts, src/game/social.ts, tests/routes/nominees.test.ts, tests/routes/achievement-routes.test.ts and tests/fixtures/labels.json. Tested the staged game separately from concurrent opening, interface and save changes. Production build passed with the existing bundle advisory. Full suite passed 1,828 with 16 skipped. Chrome checked the list at 1440 and 390 pixels, then the signature and interview at 390. Both passes through 48 matched campaigns reached endings without warnings. The wider audit returned the same unlocks as GOV-131 and the same 17 warning scripts. Only the 142 clean runs counted toward its 51 achievements.

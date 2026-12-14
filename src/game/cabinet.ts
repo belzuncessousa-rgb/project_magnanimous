@@ -165,7 +165,8 @@ export function closeCabinetList(state: GameState): void {
   for (const key of Object.keys(f)) if (key.startsWith('draft.')) delete f[key];
   if (f['cabinet.education.name'] === 'nara') {
     f.nara_recruited = true;
-    tour(state, 'naraTour', 'mognagna', f.radio_classes === 'teachers' ? 5 : 3);
+    // Recognition from the festival clip helps at home. A nomination alone changes no school outcomes.
+    tour(state, 'naraTour', 'mognagna', f.nara_meeting === 'duet' ? 5 : 3);
     tour(state, 'naraTour', 'ibicui', 1);
   }
   if (f['cabinet.health.name'] === 'porper') {

@@ -562,7 +562,7 @@ describe('the cabinet for the run: people met during the term', () => {
   it('Nara competes for Education, with no extra office, while older appointments still play', () => {
     const game = fixture(8, 1, { 'met.celebrity_communications': true }, loyal('pm', 2));
     const money = game.state.resources.FC;
-    const { heard, offered } = play(game, 'term-nomination', [...pm, /^Education$/, /get nara luzia/i, /nara luzia for education/i]);
+    const { heard, offered } = play(game, 'term-nomination', [...pm, /^Education$/, /get nara luzia/i, /you can get people to come/i, /nara luzia for education/i]);
     expect(heard).toMatch(/Education · Nara Luzia/);
     expect(offered).not.toMatch(/^Communications$/m);
     expect(game.state.flags).toMatchObject({ 'cabinet.education': 'independent', 'cabinet.education.name': 'nara', nara_recruited: true });
@@ -637,8 +637,8 @@ describe('the cabinet for the run: people met during the term', () => {
 });
 
 describe('The proposed cabinet before the count', () => {
-  const light = { 'met.celebrity_communications': true, 'met.independent_education': true, radio_classes: 'teachers' };
-  const recruit = [/^Education$/, /get nara luzia/i, /nara luzia for education/i];
+  const light = { 'met.celebrity_communications': true, 'met.independent_education': true, nara_meeting: 'duet' };
+  const recruit = [/^Education$/, /get nara luzia/i, /you can get people to come/i, /nara luzia for education/i];
   it('pitches two offices as a function of both seats and trust, without changing a signed Vanguard page', () => {
     const game = fixture(8, 1, {}, loyal('pm', 6));
     expect(wantsPair(game.state, 'pm')).toBe(true);
@@ -722,25 +722,77 @@ describe('The proposed cabinet before the count', () => {
     }
   });
 
+  it('distinguishes a licensed song from an endorsement and keeps a concert out of school results', () => {
+    const game = fixture(3, 3);
+    play(game, 'p2-festival', [/I'll go/i, /no money this year/i, /sing the chorus/i]);
+    expect(game.state.flags).toMatchObject({ 'met.celebrity_communications': true, nara_meeting: 'duet' });
+    const visit = (picks: RegExp[]) => {
+      const radio = fixture(7, 3, { ...game.state.flags });
+      const result = play(radio, 'term-delivery-late', picks);
+      expect(result.heard).toMatch(/other version has you singing/);
+      return radio.state;
+    };
+    const licensed = visit([/take her name off/i]);
+    const endorsed = visit([/let me ask her/i, /suspense/i]);
+    expect(licensed.flags.nara_spot).toBe('music');
+    expect(endorsed.flags.nara_spot).toBe('breakfast');
+    expect(endorsed.regions.mognagna!.approval).toBeCloseTo(licensed.regions.mognagna!.approval + 1);
+    expect(endorsed.regions.mognagna!.education).toBe(licensed.regions.mognagna!.education);
+    const skipped = fixture(7, 3);
+    expect(play(skipped, 'term-delivery-late').offered).not.toMatch(/take her name off/i);
+  });
+
+  it('lets the same public answer cost Lara a rally if it contradicts her private pitch', () => {
+    const interview = (pitch: RegExp) => {
+      const game = fixture(8, 1, light, loyal('pm', 3));
+      const education = game.state.regions.mognagna!.education;
+      play(game, 'term-nomination', [...pm, /^Education$/, /get nara luzia/i, pitch, /nara luzia for education/i]);
+      const { heard } = play(game, 'term-campaign', [/answer that question myself/i, /wanted her voters/i]);
+      expect(game.state.flags).toMatchObject({ 'cabinet.education.name': 'nara', nara_defence: 'votes' });
+      expect(game.state.regions.mognagna!.education).toBe(education);
+      return { heard, approval: game.state.regions.mognagna!.approval };
+    };
+    const direct = interview(/you can get people/i);
+    const outsider = interview(/someone from outside/i);
+    expect(direct.heard).toMatch(/almost word for word/i);
+    expect(outsider.heard).toMatch(/cancels the joint appearance/i);
+    expect(direct.approval).toBeCloseTo(outsider.approval + 3);
+  });
+
+  it('lets the teachers answer a campaign single when posts are unfilled or Kaval resigned', () => {
+    const single = (funded: boolean, resigned = false) => {
+      const game = fixture(8, 2, { candidate: 'pm', 'cabinet.education.name': 'nara',
+        'initiative.basic_education': funded, kaval_resigned: resigned });
+      const { heard } = play(game, 'term-campaign', [/play the single/i]);
+      expect(heard.includes('reads out the vacancies')).toBe(!funded || resigned);
+      return game.state.regions;
+    };
+    const staffed = single(true);
+    for (const other of [single(false), single(true, true)]) {
+      expect(staffed.ibicui!.approval).toBeCloseTo(other.ibicui!.approval + 3);
+      expect(staffed.tekoku!.approval).toBeCloseTo(other.tekoku!.approval + 4);
+    }
+  });
+
   it('makes the teachers’ question consequential once the political office is public', () => {
     const prepare = () => fixture(8, 2, {
       candidate: 'pm', 'cabinet.education': 'independent', 'cabinet.education.name': 'nara',
-      cabinet_closed: true, nara_recruited: true, service_public: true, radio_classes: 'teachers',
+      cabinet_closed: true, nara_recruited: true, service_public: true, nara_pitch: 'crowd',
     });
     const accepted = prepare();
     const before = accepted.state.resources.FC;
-    play(accepted, 'term-campaign', [/give the teachers another year/i, /give her the line/i]);
+    play(accepted, 'term-campaign', [/play the single/i, /give her the line/i]);
     expect(accepted.state.flags.nara_testimony).toBe(true);
     expect(accepted.state.flags.nara_exit).toBeUndefined();
-    expect(accepted.state.resources.FC).toBeCloseTo(before - 2);
+    expect(accepted.state.resources.FC).toBeCloseTo(before);
     const refused = prepare();
-    play(refused, 'term-campaign', [/no new money/i, /matter for the senate/i]);
+    play(refused, 'term-campaign', [/answer that question myself/i, /wanted her voters/i, /matter for the senate/i]);
     expect(refused.state.flags).toMatchObject({ nara_exit:'officers', 'cabinet.education':'vacant' });
     expect(refused.state.resources.FC).toBeCloseTo(before);
     const broke = prepare();
     broke.state.resources.FC = 0;
-    play(broke, 'term-campaign', [/give the teachers another year/i, /no new money/i, /give her the line/i]);
-    expect(broke.state.flags.nara_air).toBe('open');
+    play(broke, 'term-campaign', [/answer that question myself/i, /publish the qualifications/i, /give her the line/i]);
+    expect(broke.state.flags).toMatchObject({ nara_air: 'candid', nara_defence: 'directors', nara_testimony: true });
     expect(broke.state.resources.FC).toBe(0);
   });
 

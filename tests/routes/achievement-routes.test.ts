@@ -56,7 +56,7 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
   }
   const publicWorks = shapes!.state!();
   cases.headliner = { ...mixed, picks:{ ...mixed.picks, 'p2-festival':[/I'll go/i],
-    'term-nomination':[/seek the popular movement/i,/file the popular movement/i,/^Education$/i, /get Nara Luzia/i, /Nara Luzia for Education/i] } };
+    'term-nomination':[/seek the popular movement/i,/file the popular movement/i,/^Education$/i, /get Nara Luzia/i, /you can get people to come/i, /Nara Luzia for Education/i] } };
   const underworld = { ...mixed.picks, 'p1-blue-room':[/reduce the pressure for now/i],
     'term-cartel-truce':[/let the piranhas/i] };
   cases.piranhas = { ...mixed, picks:underworld };
@@ -130,7 +130,7 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
   // Hold the cabinet constant for the district-visit comparison. In another
   // replay Nara crosses the popularity threshold without changing the Senate vote.
   cases.naraSenate = { ...cases.senate, picks: { ...cases.senate.picks,
-    'term-nomination': [/seek the popular movement/i, /file the popular movement/i, /^Education$/i, /get Nara Luzia/i, /Nara Luzia for Education/i] } };
+    'term-nomination': [/seek the popular movement/i, /file the popular movement/i, /^Education$/i, /get Nara Luzia/i, /you can get people to come/i, /Nara Luzia for Education/i] } };
   cases.dura = { ...cases.senate, setup(game) {
     // Same policies. Spend one available PT on an actual district visit in each of the last seven turns.
     const close = game.endTurn.bind(game);

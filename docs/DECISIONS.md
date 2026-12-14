@@ -354,3 +354,7 @@ Lara should be able to authorise a political killing in an attempt to secure ree
 ## 2026-12-14 - The proposed cabinet
 
 The next cabinet should matter during the election. Party demands should reflect their strength in the Senate and their relationship with Lara. Competing offers for the same post should create a real choice. People Lara meets during the term can become credible recruits through their expertise or their public following. Nara should offer a meaningful popularity benefit and face competition for the appointment.
+
+## 2026-12-14 - Nara Luzia
+
+Nara is a popular singer. She brings her audience to Lara’s campaign. She has no experience running schools or a ministry. Education and Health and Family were both suggested as possible appointments.

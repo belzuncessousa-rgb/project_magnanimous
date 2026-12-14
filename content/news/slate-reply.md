@@ -9,6 +9,6 @@ when: "flag.nara_correction"
 priority: 1
 ---
 
-# Station replays Education nominee’s reply to Vento
+# Education nominee takes calls alone
 
-Luzia took questions for fifty minutes after the presidential statement. The campaign asked the station to include the full statement in its lunchtime repeat. The station played both contributions.
+The President was at the Palace during the broadcast. Nara Luzia took the questions intended for her. The station has put the full exchange in its lunchtime bulletin.

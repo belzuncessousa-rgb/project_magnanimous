@@ -31,7 +31,7 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > `[if: flag.nara_exit]` **Livia Harvan:** "They've asked for the name of the new Education nominee again. I told them we were a bit occupied."
 
-> `[if: flag.cabinet.education.name == 'nara' && !flag.rival_dead]` **Livia Harvan:** "Nara's asked me for the result in one particular polling station. Apparently her aunt's standing for the school board."
+> `[if: flag.cabinet.education.name == 'nara' && !flag.rival_dead]` **Livia Harvan:** "Nara's manager has called three times. The theatre in Sugar Bay can hold the autumn dates for her until midnight."
 
 1. **Turn the radio up when they go back to the polling station.**
    ↳ You can hear chairs scraping and someone asking after a missing coat. Then the studio takes over again.

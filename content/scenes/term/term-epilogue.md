@@ -38,7 +38,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.term_ending == 'defeated' && flag.cabinet_listed]` The cabinet list for the next term is still in its folder. It was never used.
 
-`[if: flag.term_ending == 'defeated' && flag.cabinet.education.name == 'nara']` Nara reinstates the Friday concert. Livia finds two tickets in the last envelope to arrive at the residence. Someone has written in the margin, “This time you can stay for the whole thing.”
+`[if: flag.term_ending == 'defeated' && flag.cabinet.education.name == 'nara']` Nara confirms the dates of her autumn tour. Livia finds two tickets in the last envelope to arrive at the residence. Someone has written in the margin, “The seats behind the piano are yours.”
 
 `[if: flag.term_ending == 'defeated' && flag.cabinet.health.name == 'porper']` Governor Porper calls the new president's office about the hospital bus. When the switchboard puts him through he asks whether you left the timetable behind.
 
@@ -1096,7 +1096,7 @@ The secretary has put a list of district appointments under the oath of office. 
 
 `[if: flag.cabinet.education == 'independent' && flag.cabinet.education.name == 'independent_education']` Marta Leal takes Education. Her first circular asks each district to give parents a telephone number where somebody knows which teaching posts are still vacant.
 
-`[if: flag.cabinet.education && flag.cabinet.education != 'sitting' && !flag.kaval_resigned && flag.legacy.education != 'declined' && flag.legacy.education != 'pending']` Helena Kaval heard it from you. She asked who would hold the line on the curriculum.
+`[if: flag.cabinet.education && flag.cabinet.education != 'sitting' && !flag.kaval_resigned && flag.cabinet.education.name != 'nara' && !flag.nara_exit]` Helena Kaval heard it from you. She asked who would hold the line on the curriculum.
 
 `[if: flag.cabinet.education == 'sitting' && !flag.kaval_resigned]` Helena Kaval keeps Education.
 
@@ -1138,11 +1138,15 @@ The secretary has put a list of district appointments under the oath of office. 
 
 `[if: flag.rival_dead != 'lucas' && flag.cabinet.planning == 'cp' && flag.nominee.cp_planning == 'refused']` The Capital Party puts another name forward for Planning and Development. Lucas sends the name with the appointment papers.
 
-`[if: flag.cabinet.education.name == 'nara' && flag.return_outcome != 'installed' && !flag.rival_dead]` `[flag: legacy.education = nara]` Nara Luzia takes Education. The ministry asks what time she wants the weekly meeting with her directors. She leaves Thursday evenings free.
+`[if: flag.cabinet.education.name == 'nara' && flag.return_outcome != 'installed' && !flag.rival_dead]` `[flag: legacy.education = nara]` Nara Luzia takes Education. On her first morning a photographer asks her to hold up the appointment letter. She waits for him to leave before asking the permanent secretary which of the other papers she has to sign today.
 
-`[if: flag.legacy.education == 'nara' && flag.nara_air == 'funded']` The pay circular reaches the evening teachers before the school holidays. The new minister's aunt sends it back with a correction to her surname.
+`[if: flag.legacy.education == 'nara' && !flag.kaval_resigned]` Helena Kaval's last contribution to the ministry is a list of the five decisions that cannot wait. She has written the telephone number of a head teacher beside each one.
 
-`[if: flag.legacy.education == 'nara' && flag.radio_classes == 'sponsor' && flag.nara_air != 'funded']` On her first morning Nara returns the draft contract to the coffee company. The commercial director asks whether she is still willing to do the calendars.
+`[if: flag.legacy.education == 'nara' && flag.nara_defence == 'directors']` The names of the school directors go into the Gazette with a page of qualifications for each. The minister insists on putting her own page in first. It takes up four lines.
+
+`[if: flag.legacy.education == 'nara' && flag.nara_defence == 'votes']` At her first committee hearing a senator asks how many votes she brought you. Nara gives him the attendance at her last three concerts. He writes it all down.
+
+`[if: flag.legacy.education == 'nara' && flag.nara_air == 'single']` The first time she visits a school the children have been rehearsing her single for a week. The head teacher has booked her for the morning assembly and given her ten minutes afterwards for the staff.
 
 `[if: flag.legacy.education == 'nara' && flag.nara_testimony]` Nara takes you to the teachers' association in her car. They keep you there until the caretaker asks for his keys.
 
@@ -1150,7 +1154,7 @@ The secretary has put a list of district appointments under the oath of office. 
 
 `[if: flag.cabinet.education.name == 'nara' && flag.rival_dead && flag.return_outcome != 'installed']` `[flag: legacy.education = pending]` Nara asks the Senate for a date for the inquiry. Her appointment to Education stays unsigned until she hears the President's evidence.
 
-`[if: flag.nara_exit]` `[flag: legacy.education = vacant]` The secretary leaves a gap in the seating plan for Education. On the first Thursday of the new term Nara takes calls from the same studio as before.
+`[if: flag.nara_exit]` `[flag: legacy.education = vacant]` The secretary leaves a gap in the seating plan for Education. Nara adds a second night in Sugar Bay. Both shows sell out by lunchtime.
 
 `[if: flag.cabinet.health.name == 'porper']` Julio Porper resigns the governorship to take Health and Social Programmes. At the first meeting the mayors bring their bus schedules. One of them has also brought the keys to the water depot.
 

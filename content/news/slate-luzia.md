@@ -11,4 +11,4 @@ priority: 1
 
 # Vento picks Nara Luzia for Education
 
-The singer will give up her tour if Vento wins. The head of the teachers’ association welcomed a meeting with the nominee and asked who would take charge of the day schools.
+The singer, who has never worked in a school or held public office, would take charge of Education if Vento wins. The teachers’ association has asked for an hour with Luzia before polling day.

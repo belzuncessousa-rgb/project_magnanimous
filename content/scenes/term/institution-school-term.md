@@ -5,7 +5,7 @@ kind: briefing
 location: mognagna-sertao
 required: true
 background: sertao-town
-portraits: [kaval, independent_education, celebrity_communications]
+portraits: [kaval, independent_education]
 openingCast: [kaval]
 chapter: 5
 turn: 2
@@ -92,7 +92,7 @@ Kaval takes the pencil from behind her ear and underlines the heading on her own
 5. **"Marta, price the vacancies anyway. Start with the hill schools."** `[show if: !flag.initiative.basic_education]` `[flag: school_term_followup = staffing]`
    ↳ > **Marta Leal:** "I'll send you the bus fare as well. We pay it every morning that those two schools stay shut. I'll find out how many of our own trainees are sitting their finals."
 
-→ after-class
+→ END
 
 ## cut | The Unsent Letter
 
@@ -127,44 +127,4 @@ Kaval helps the caretaker bring a desk out into the shade. He starts taking down
 2. **"Keep the budget as it is."** `[flag: school_term_followup = none]` `[kaval loyalty -1]`
    ↳ She squares the sheet against the edge of the desk and puts the envelope back in her bag, unsealed.
 
-→ after-class
-
-## after-class
-
-`[if: !flag.met.celebrity_communications]` `→ END`
-
-→ night-school
-
-## night-school | The Thursday Hour
-
-On the way out you pass a row of adults waiting at the school gate. Nara Luzia is sitting on the wall beside them, eating a pear. `[room: celebrity_communications]`
-
-> **Lara Vento:** "Have I kept you out of your classroom?"
-
-> **Nara Luzia:** "Only since half past. I've had time for lunch."
-
-> `[if: flag.nara_meeting == 'schools']` **Helena Kaval:** "Her aunt rang me eleven times. The eleventh was to tell me I had the job."
-
-> `[if: flag.nara_meeting == 'photo']` **Nara Luzia:** "The girl who took our picture does the sound now. She earns more on a Thursday than I did on my first tour."
-
-> `[if: flag.nara_meeting == 'listener']` **Nara Luzia:** "Did you ever tune in? We had a caller called Lara who couldn't get her kitchen radio to stop whistling."
-
-Nara holds out a sheet of paper. One column has a verse of a song in it. The next has an application for a place at the agricultural college.
-
-> **Nara Luzia:** "He filled in the whole thing last night. I've had that song out eleven years. First time anyone's sent me the second page."
-
-> `[if: flag.mognagna_festival_grant == 'school']` **Nara Luzia:** "The rehearsal room you paid for is quiet enough to record in. We've had six towns ask for a copy."
-
-> **Helena Kaval:** "The station will carry the hour up the valley. I've costed the evening shift across Mognagna. A billion for teachers, materials and the last bus home. We can start here in September."
-
-> `[if: flag.kaval_letter]` **Helena Kaval:** "I still have to tell those same teachers which of their day jobs will be here in September."
-
-> **Nara Luzia:** "Or I'll take a sponsor. They'll want the opening minute and my face on a packet of coffee. I can live with that."
-
-1. **"Keep the Thursday hour local. The day classes come first."** `[flag: radio_classes = local]` `→ END`
-   ↳ > **Nara Luzia:** "Fair enough. Will you sign his form as a witness? His father's next door looking for somebody with a pen."
-2. **"Pay the teachers. Put the next valley on the timetable."** `[cost: 1 FC]` `[flag: radio_classes = teachers]` `[education +2 @ mognagna]` `→ END`
-   ↳ > **Helena Kaval:** "Evenings until the end of the year. I'll put the vacancies up in the staff room."
-   ↳ > **Nara Luzia:** "I'll tell the station. Can you tell my aunt? She'd like to be able to tell people the President asked her to come out of retirement."
-3. **"Take the coffee money. Keep the lessons free."** `[flag: radio_classes = sponsor]` `[education +1 @ mognagna]` `→ END`
-   ↳ > **Nara Luzia:** "I'll get the first cheque before I do the photograph. Last time they paid me in coffee."
+→ END

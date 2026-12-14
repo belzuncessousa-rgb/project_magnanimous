@@ -100,24 +100,25 @@ At the foot of the steps, Livia has the organizers' request folded open at the p
 
 The first group after the speech is tuning up as you cross the edge of the square. A man near the steps lifts a chair so a musician can carry her case through.
 
-Nara has the girl from the barrier beside her. They're listening to a recording of the encore on a little red telephone.
+Nara has come back for the cakes. While the man at the stall counts out a dozen, somebody puts on her first record. The crowd gets to the chorus a fraction ahead of her.
 
-> **Nara Luzia:** "Go on, tell her. She can afford it."
+> **Lara Vento:** "I could do this one."
 
-> **Lara Vento:** "I'm afraid the Governor got here first."
+> **Nara Luzia:** "Go on, then."
 
-> **Nara Luzia:** "She wants a copy of the words. For her dad. He can read a song he knows. Give him the newspaper and he says he's left his glasses in the truck."
+She holds the paper bag out to Porper and takes the microphone off its stand.
 
-She scrolls back through a string of photographs. Each one is a sheet of lyrics, handwritten in large capitals, with a time and a frequency at the bottom.
-
-> **Nara Luzia:** "My aunt used to teach the night class here. On Thursdays I do a verse on the radio and she takes the rest of the hour. She'd like to do it in the next valley."
-
-1. **"Give me the frequency. I'll listen on the flight."** `[flag: nara_meeting = listener]` `→ goodbye`
-   ↳ > **Nara Luzia:** "Thursday. If you're still on that plane on Thursday, call me and I'll come and get you."
-2. **"Who'd teach the second class? I'll ask Kaval to call you."** `[flag: nara_meeting = schools]` `→ goodbye`
-   ↳ > **Nara Luzia:** "My aunt has a list. Please warn your minister that she'll have to hang up first."
-3. **"Can we get the two of you in the photograph?"** `[flag: nara_meeting = photo]` `→ goodbye`
-   ↳ Nara gives the girl the telephone. The picture that runs in the morning is of two women looking slightly downwards, waiting for instructions.
+1. **"I meant from here. Go on, you've got a lovely crowd."** `[flag: nara_meeting = audience]` `→ goodbye`
+   ↳ > **Nara Luzia:** "All right. I'll do the first bit. You're responsible for everybody on this side of the square."
+   ↳ She points to you on the first beat of the chorus. You get most of the words right.
+2. **Take the microphone and sing the chorus with her.** `[flag: nara_meeting = duet]` `→ goodbye`
+   ↳ Nara drops the key halfway through the first line. By the second you can reach the high note.
+   ↳ > **Lara Vento:** "Thank you for that."
+   ↳ > **Nara Luzia:** "You're welcome. I've been asking them to bring it down for years."
+3. **"Just a picture. I'd like to be able to prove I turned you down."** `[flag: nara_meeting = photo]` `→ goodbye`
+   ↳ Nara leans in. Three different people hold up telephones.
+   ↳ > **Nara Luzia:** "Which one's yours?"
+   ↳ > **Lara Vento:** "I thought one of them was yours."
 
 ## goodbye
 

@@ -503,11 +503,6 @@
   "\"Restore a minimum at the next allocation. You have my word.\"",
   "\"Keep the budget as it is.\""
  ],
- "institution-school-term/night-school/0": [
-  "\"Keep the Thursday hour local. The day classes come first.\"",
-  "\"Pay the teachers. Put the next valley on the timetable.\"",
-  "\"Take the coffee money. Keep the lessons free.\""
- ],
  "institution-school-term/opening/0": [
   "\"Ask the districts for a costed staffing schedule.\"",
   "\"Find out which research placements have a supervisor.\"",
@@ -1286,9 +1281,9 @@
   "Speak about schools, clinics and the state being present here every day, not only at festivals."
  ],
  "p2-festival/close/0": [
-  "\"Give me the frequency. I'll listen on the flight.\"",
-  "\"Who'd teach the second class? I'll ask Kaval to call you.\"",
-  "\"Can we get the two of you in the photograph?\""
+  "\"I meant from here. Go on, you've got a lovely crowd.\"",
+  "Take the microphone and sing the chorus with her.",
+  "\"Just a picture. I'd like to be able to prove I turned you down.\""
  ],
  "p2-festival/goodbye/0": [
   "Fly back to the capital"
@@ -2847,6 +2842,10 @@
   "\"Promise what is coming next.\"",
   "\"Promise what is coming next.\""
  ],
+ "term-campaign/answer/0": [
+  "\"I wanted her voters. I also expect her to do the job.\"",
+  "\"I'll publish the qualifications of the people running the schools. Nara answers to me for their work.\""
+ ],
  "term-campaign/calendar/0": [
   "\"Continue with the public appearances.\"",
   "\"End the appearances. Keep my name on the ballot.\""
@@ -2856,7 +2855,7 @@
   "\"That's a matter for the Senate. Take the next call.\""
  ],
  "term-campaign/script/0": [
-  "\"Then let's go on together. Bring the accounts.\"",
+  "\"Then let him ask the question. I'll answer it.\"",
   "\"I'll find somebody else for Education.\""
  ],
  "term-campaign/showcase/0": [
@@ -2869,10 +2868,10 @@
   "\"Marta Leal with the teachers in Mognagna.\"",
   "\"Governor Porper with the mayors in Mognagna.\""
  ],
- "term-campaign/thursday/0": [
-  "\"I'll do the first ten minutes. You can take the calls.\"",
-  "\"Give the teachers another year. I'll take the calls with you.\"",
-  "\"No new money. I'll explain the accounts on air.\"",
+ "term-campaign/soundcheck/0": [
+  "\"You go on first. I'll listen from here.\"",
+  "\"Play the single. Then introduce me to your audience.\"",
+  "\"I'll answer that question myself. Stay beside me.\"",
   "\"Cancel the phone-in. Read the statement my office sent you.\""
  ],
  "term-cartel-dominance/decide/0": [
@@ -2990,6 +2989,15 @@
   "\"Keep the normal schedule. Give the board the next readings.\"",
   "\"Hire the second crew. Carry smaller loads until the channel clears.\"",
   "\"Pay for the filters at the town intakes.\""
+ ],
+ "term-delivery-late/record/0": [
+  "\"Take her name off the announcement. Play the record.\"",
+  "\"Let me ask her. Would she actually come out for me?\"",
+  "\"Drop the whole thing. They can have their brass band back.\""
+ ],
+ "term-delivery-late/request/0": [
+  "\"I'll come. I can live with a little suspense.\"",
+  "\"I'd rather leave you out of the campaign for now.\""
  ],
  "term-delivery-late/works/0": [
   "\"Attach the outstanding payments.\"",
@@ -3566,6 +3574,10 @@
   "\"Take up the Capital Party's invitation.\"",
   "\"Who would the bench send to the cabinet?\""
  ],
+ "term-nomination/crowd/0": [
+  "\"Yes. Nara Luzia for Education. Put her on the list.\"",
+  "\"I was hoping you'd just do the appearances. Let's leave it.\""
+ ],
  "term-nomination/folders/0": [
   "\"Leave the list as it stands. Read it back before I sign.\"",
   "Defense",
@@ -3627,9 +3639,9 @@
   "\"Name the person I met for Planning and Development.\""
  ],
  "term-nomination/luzia/0": [
-  "\"Who's going to run the schools while you're on the radio?\"",
-  "\"Nara Luzia for Education. Put her on the list.\"",
-  "\"I'll take the tickets. Let me think about the job.\""
+  "\"You can get people to come and hear me who'd never come on their own.\"",
+  "\"I want someone from outside government. How would you start?\"",
+  "\"Perhaps I'll just take the tickets.\""
  ],
  "term-nomination/opening/0": [
   "\"Seek the Popular Movement nomination.\"",
@@ -3670,8 +3682,8 @@
   "\"Neither, with those names. One chair, as the first line says.\""
  ],
  "term-nomination/staff/0": [
-  "\"I'll take that chance. Put Nara Luzia down for Education.\"",
-  "\"I want to look at the other names again.\""
+  "\"You'll have the few weeks. Nara Luzia for Education.\"",
+  "\"Keep the tour. I'd be asking too much of you.\""
  ],
  "term-nomination/ticket-terms/0": [
   "\"Then we have a ticket.\"",

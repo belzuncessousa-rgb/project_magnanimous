@@ -5,10 +5,10 @@ chapter: 8
 turn: 2
 after_scene: term-campaign
 queued: true
-when: "flag.nara_air == 'funded' && !flag.nara_exit"
+when: "flag.nara_air == 'single' && !flag.nara_exit"
 priority: 1
 ---
 
-# Vento commits two billion to evening classes on live radio
+# Vento gets three minutes on Luzia’s new single
 
-The undertaking covers another year of pay and transport in Mognagna and the first courses in four other states. Producer and presenter Nara Luzia stayed on the air to take calls after the President left the studio.
+Listeners heard the President in place of the first chorus this morning. Vento said she would give details of her plans for schools at Friday’s launch. Several stations played the song again in full after the news.

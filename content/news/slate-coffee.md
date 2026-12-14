@@ -1,14 +1,14 @@
 ---
 id: slate-coffee
 paper: ledger
-chapter: 5
-turn: 2
-after_scene: institution-school-term
+chapter: 7
+turn: 3
+after_scene: term-delivery-late
 queued: true
-when: "flag.radio_classes == 'sponsor'"
+when: "flag.nara_spot == 'breakfast'"
 priority: 1
 ---
 
-# Coffee company buys the opening minute of Luzia’s classroom hour
+# Luzia backs Vento over breakfast
 
-A private sponsor will pay to extend the popular evening classes in Mognagna. The company has bought the opening minute of each broadcast. Rights to the printed lessons remain with the teachers.
+Asked on air who would get her vote, the singer named the President, who was in the studio with her. Calls for the recipe for the cake served to the guests kept the switchboard busy until noon.

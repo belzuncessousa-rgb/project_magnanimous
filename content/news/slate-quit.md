@@ -11,4 +11,4 @@ priority: 1
 
 # Nara Luzia withdraws from the proposed cabinet
 
-The campaign confirmed that Luzia’s name has been removed. It declined to name a successor for Education. The Thursday broadcast will go ahead as usual.
+The campaign confirmed that Luzia’s name has been removed. It declined to name a successor for Education. Her manager said the singer would honour the remaining dates on her tour.

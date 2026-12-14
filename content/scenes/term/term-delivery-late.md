@@ -6,7 +6,8 @@ location: capital
 required: true
 scheduled: true
 background: president-office
-portraits: [marne]
+portraits: [marne, livia, celebrity_communications]
+openingCast: [marne]
 chapter: 7
 turn: 3
 ---
@@ -133,4 +134,51 @@ Marne clears a space on your desk for two thick folders. In the one marked for h
 4. **"Write the note. File the list of what was not built, and why."** `[show if: !flag.project1_awarded && !flag.project2_awarded]` `[flag: project_handover = unbuilt]`
    ↳ > **Tobias Marne:** "Thank you. I will keep it to one page."
 
-→ END
+`[if: !flag.met.celebrity_communications]` `→ END`
+
+→ record
+
+## record | The Last Eight Seconds
+
+Marne has barely got the door shut when you hear Nara Luzia singing in the corridor. The door opens again. It's Livia, with the volume turned all the way up on her telephone. `[room: livia]`
+
+> **Livia Harvan:** "The party wants to use this for the campaign. Listen to what happens at the end."
+
+The record fades out. An announcer thanks Nara Luzia for her support.
+
+> **Lara Vento:** "Have we got her support?"
+
+> **Livia Harvan:** "We have a very nice letter from her agent saying we can play the record."
+
+> `[if: flag.nara_meeting == 'duet']` **Livia Harvan:** "And if you think this one's bad, the other version has you singing."
+
+> `[if: flag.nara_meeting == 'photo']` **Livia Harvan:** "They've found the photograph from the festival. I got a copy for you."
+
+> **Lara Vento:** "Does the agent know there's an announcer on it?"
+
+> **Livia Harvan:** "He does now. The breakfast show has a copy. They want to know which version we're sending them."
+
+1. **"Take her name off the announcement. Play the record."** `[flag: nara_spot = music]` `→ END`
+   ↳ > **Livia Harvan:** "I'll send the last eight seconds back to the party. They can thank each other."
+2. **"Let me ask her. Would she actually come out for me?"** `→ request`
+3. **"Drop the whole thing. They can have their brass band back."** `[flag: nara_spot = dropped]` `→ END`
+   ↳ > **Livia Harvan:** "I'll ring the bandmaster before he books another wedding."
+
+## request
+
+Nara answers from a dressing room. Somebody is rattling a handful of coat hangers against the receiver.
+
+> **Nara Luzia:** "Sorry. I'm trying to get out of a dress. Was it you who wanted to thank me for voting for you?"
+
+> **Lara Vento:** "For supporting me. They got a little ahead of themselves."
+
+> **Nara Luzia:** "So did my mother. She's been stopping people in the supermarket."
+
+> **Lara Vento:** "Would you do one appearance? Whatever you like, you pick the song."
+
+> **Nara Luzia:** "Dora and I are on the breakfast show on Thursday. She's bringing the first cake out of that new mixer. Come and have a slice. If they ask me who I'm voting for, I'll tell them."
+
+1. **"I'll come. I can live with a little suspense."** `[flag: nara_spot = breakfast]` `[approval +1 @ mognagna]` `→ END`
+   ↳ On Thursday you get as far as the second forkful before the presenter asks. Nara says your name. For the rest of the morning every station in the country has a clip of you trying to swallow.
+2. **"I'd rather leave you out of the campaign for now."** `[flag: nara_spot = dropped]` `→ END`
+   ↳ > **Nara Luzia:** "Good. I get your slice."

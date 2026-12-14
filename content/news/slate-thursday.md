@@ -1,14 +1,14 @@
 ---
 id: slate-thursday
 paper: voice
-chapter: 5
-turn: 2
-after_scene: institution-school-term
+chapter: 7
+turn: 3
+after_scene: term-delivery-late
 queued: true
-when: "flag.radio_classes == 'teachers'"
+when: "flag.nara_spot == 'music'"
 priority: 1
 ---
 
-# Teachers take the evening shift as Thursday classes expand
+# Campaign cuts eight seconds from Luzia spot
 
-The Education Ministry will pay teachers and cover the last bus home for evening pupils across Mognagna. The first new classes open in the valley in September. Nara Luzia will continue the Thursday broadcast. The agricultural college has asked for copies of the application exercise.
+The version sent to stations on Thursday ends on the last chord. An earlier recording thanked the singer for her support. Luzia’s agent confirmed that she had agreed to the use of the song.

@@ -17,44 +17,60 @@ turn: 2
 
 ## opening
 
-`[if: flag.cabinet.education.name == 'nara']` `→ thursday`
+`[if: flag.cabinet.education.name == 'nara']` `→ soundcheck`
 
 → calendar
 
-## thursday | Ten Minutes to Air
+## soundcheck | One More Song
 
-Nara's sitting on the window sill, trying to get the radio on her phone to agree with the one on the desk. The announcer laughs twice, half a second apart. `[room: celebrity_communications]`
+Nara is sitting on the window sill in stocking feet. Her shoes are under Livia's chair. The radio on her phone is half a second behind the one on your desk. You hear the announcer laugh twice. `[room: celebrity_communications]`
 
-> **Nara Luzia:** "We'll have to turn one of those off. Last week I answered a question I hadn't been asked yet."
+> **Nara Luzia:** "Six stations have picked it up. They'd have given you another two if you'd let them put the cameras in here."
 
-> **Lara Vento:** "Why are you here? I thought you were doing this from the school."
+> **Lara Vento:** "How do you know?"
 
-> `[if: flag.radio_classes == 'sponsor']` **Nara Luzia:** "They sent me a contract to sign there. Five years of coffee adverts in the school books. I need to tell the station whether to cancel the sponsorship before we go on."
+> **Nara Luzia:** "Same man books my interviews. He thinks I should open with the new single."
 
-> `[if: flag.radio_classes != 'sponsor' && flag.kaval_resigned]` **Nara Luzia:** "The school invited Kaval. She sent them the letter she wrote you before she resigned. They'll read it at the top of the hour."
+> `[if: flag.nara_meeting == 'duet']` **Nara Luzia:** "He's got a recording of us at the festival. I've offered him good money to lose it. You might want to put something in."
 
-> `[if: flag.radio_classes != 'sponsor' && !flag.kaval_resigned && flag.radio_classes == 'teachers']` **Nara Luzia:** "The teachers have a question about January. We only paid them through December. I can sing the first verse slowly if you'd like a minute to think."
+> `[if: flag.nara_pitch == 'crowd']` **Nara Luzia:** "You wanted people who'd turn the dial as soon as they heard your name. Well, we've got them. How long do you need?"
 
-> `[if: flag.radio_classes != 'sponsor' && !flag.kaval_resigned && flag.radio_classes != 'teachers']` **Nara Luzia:** "They want to know why their class still ends at the valley line. I thought you might remember. I've gone through three versions of the answer myself."
+> `[if: flag.nara_pitch == 'job']` **Nara Luzia:** "I made it through that report. I had to ring three people. One of them had to ring somebody else."
 
-> `[if: flag.service_public]` **Nara Luzia:** "They've asked me to read out the names of some district officers too. A woman from the teachers' association wants to know who put them there."
+Livia passes you the first question. It's in the presenter's own handwriting.
 
-Livia has put the ministry's estimate beside your coffee. Two billion buys a year's evening classes in Mognagna and a first round of courses in the other four states. It includes the transport the teachers asked for.
+*Would you hire Nara Luzia to teach your child?*
 
-> **Lara Vento:** "I understood we had ten minutes for a statement."
+> `[if: flag.met.independent_education]` **Livia Harvan:** "He's got Marta Leal waiting on the other line. She'll be on as soon as we're off."
 
-> **Nara Luzia:** "You do. Then I've got fifty minutes for callers. I was hoping you'd stay."
+> `[if: !flag.met.independent_education]` **Livia Harvan:** "The head of the teachers' association gets the next ten minutes."
 
-1. **"I'll do the first ten minutes. You can take the calls."** `[flag: nara_air = alone]` `→ alone`
-2. **"Give the teachers another year. I'll take the calls with you."** `[cost: 2 FC]` `[flag: nara_air = funded]` `[approval +3 @ mognagna, ibicui]` `[approval +1 @ tapira, tekoku, ibira]` `→ together`
-3. **"No new money. I'll explain the accounts on air."** `[flag: nara_air = open]` `→ open-books`
+> `[if: flag.kaval_resigned]` **Livia Harvan:** "They're going to read from Kaval's resignation letter too."
+
+> `[if: flag.service_public]` **Nara Luzia:** "One of the teachers wants to ask you about the district officers. I said I'd ask you to stay for it."
+
+> **Nara Luzia:** "I know what I'd say. You might want to tell me what you're going to say first."
+
+1. **"You go on first. I'll listen from here."** `[flag: nara_air = solo]` `→ solo`
+2. **"Play the single. Then introduce me to your audience."** `[flag: nara_air = single]` `→ single`
+3. **"I'll answer that question myself. Stay beside me."** `[flag: nara_air = candid]` `→ answer`
 4. **"Cancel the phone-in. Read the statement my office sent you."** `→ script`
 
-## alone
+## solo
 
-> **Nara Luzia:** "Fine. Leave the radio on when you go. You'll want to hear the first one."
+> **Radio presenter:** "Well, would you, Nara?"
 
-`[if: flag.kaval_resigned || flag.service_public || flag.radio_classes == 'sponsor']` `→ correction`
+> **Nara Luzia:** "I'd hire a teacher. Wouldn't you?"
+
+The presenter laughs. There's a pause long enough for him to realise she's waiting for an answer.
+
+> **Radio presenter:** "Then why on earth are you sitting there?"
+
+> **Nara Luzia:** "The President asked me. I said yes. My manager's still trying to get me to sleep on it."
+
+`[if: flag.kaval_resigned || flag.service_public]` `→ correction`
+
+`[approval +2 @ mognagna, tapira]` `[approval -1 @ ibicui]` By the time Nara gets to the chorus the station has taken twice as many calls as it had during the debate.
 
 > **Campaign aide:** "A caller asked if the President would be on time. Nara said to bring a sandwich. That bit's been on every station since breakfast."
 
@@ -62,41 +78,70 @@ Livia has put the ministry's estimate beside your coffee. Two billion buys a yea
 
 ## correction
 
-`[approval -3 @ mognagna]` `[approval -2 @ ibicui]` `[flag: nara_correction = true]` The station runs the President's ten minutes again at noon, followed by Nara's reply.
+`[approval -3 @ mognagna, ibicui]` `[approval -1 @ tapira, tekoku, ibira]` `[flag: nara_correction = true]` The station calls the Palace for a comment before Nara is off the air.
 
-> `[if: flag.service_public]` **Nara Luzia:** "The association didn't choose those officers. Its secretary has been on hold for half an hour. Put her through, please."
+> `[if: flag.service_public]` **Nara Luzia:** "I did ask her to stay for your question. She's here. Perhaps someone could open that door."
 
-> `[if: !flag.service_public && flag.radio_classes == 'sponsor']` **Nara Luzia:** "If the Palace wants to keep telling you the classes are free, perhaps somebody there could explain what the company gets in return."
-
-> `[if: !flag.service_public && flag.radio_classes != 'sponsor']` **Nara Luzia:** "I've got Helena Kaval's letter in front of me. She told the President what would happen to those schools. It's right here on the first page."
+> `[if: !flag.service_public]` **Nara Luzia:** "No, I hadn't seen the letter. The President told me the job was open. She didn't mention why."
 
 → calendar
 
-## together
+## single
 
-> `[if: flag.radio_classes == 'sponsor']` **Nara Luzia:** "Good. I'll tell the company we're taking our books back."
+`[approval +3 @ mognagna, tapira]` `[approval +1 @ ibira, tekoku]` The first eight bars are enough. Even the driver waiting in the courtyard has his windows down. Nara cuts the music herself and brings you in just before the chorus.
 
-> **Lara Vento:** "We can pay the teachers for another year. The first classes outside Mognagna start next term. I'll have the timetable for you on Friday."
+> **Nara Luzia:** "Lara Vento, ladies and gentlemen. She's asked for three minutes. Time her."
 
-> **Nara Luzia:** "There you are, Auntie. You can tell the headmaster."
+> **Radio presenter:** "Are we going to get an answer about the schools?"
 
-> **Lara Vento:** "Is that your aunt on the telephone?"
+> **Lara Vento:** "You'll have the full programme at the launch on Friday."
 
-> **Nara Luzia:** "She's on the other three lines as well. I've been trying to get somebody else through."
+`[if: flag.initiative.basic_education && !flag.kaval_resigned]` `[approval -1 @ ibicui]` The station reads out the list of new teaching posts after your statement. The presenter asks which of them Nara could apply for.
+
+`[if: !flag.initiative.basic_education || flag.kaval_resigned]` `[approval -4 @ ibicui, tekoku]` The teachers' association buys the spot immediately after yours in Katanaí and Atiaiaba. A woman reads out the vacancies to the opening bars of Nara's record.
 
 `[if: flag.service_public]` `→ officers`
 
 → calendar
 
-## open-books
+## answer
 
-> **Lara Vento:** "I haven't got the money to make that promise. We can publish what we've paid for and let every district see where it stands."
+> **Lara Vento:** "I'd hire a teacher."
+
+> **Radio presenter:** "And when you need somebody to run the entire ministry?"
+
+1. **"I wanted her voters. I also expect her to do the job."** `[flag: nara_defence = votes]` `[approval +2 @ mognagna]` `[approval -2 @ tapira]` `→ votes`
+2. **"I'll publish the qualifications of the people running the schools. Nara answers to me for their work."** `[flag: nara_defence = directors]` `→ directors`
+
+## votes
+
+> **Radio presenter:** "Did she tell you that when she offered you the job?"
+
+> `[if: flag.nara_pitch == 'crowd']` **Nara Luzia:** "Almost word for word. I made her say the second part twice."
+
+> `[if: flag.nara_pitch != 'crowd']` **Nara Luzia:** "That's the first I've heard of the first part."
+
+`[if: flag.nara_pitch != 'crowd']` `[approval -3 @ mognagna]` After the interview Nara's manager cancels the joint appearance in Sugar Bay.
 
 `[if: flag.service_public]` `→ officers`
 
-`[if: flag.radio_classes == 'teachers' && !flag.kaval_resigned]` `[approval +2 @ mognagna, ibicui]` The head teacher reads out the names of the towns that added a class this year. Two more ring in before she's finished.
+→ calendar
 
-`[if: flag.radio_classes != 'teachers' || flag.kaval_resigned]` `[approval -1 @ mognagna]` A caller asks where to send the names of the people who are still waiting. Nara gives out the number for your office.
+## directors
+
+> **Radio presenter:** "Nara, have you ever hired a head teacher?"
+
+> **Nara Luzia:** "No."
+
+She waits. The presenter checks his notes for a follow-up.
+
+> **Nara Luzia:** "I can give you a longer answer if you're short of material."
+
+`[if: flag.initiative.basic_education && !flag.kaval_resigned]` `[approval +2 @ ibicui, mognagna]` The education desk spends the next bulletin on the people who filled the new teaching posts.
+
+`[if: !flag.initiative.basic_education || flag.kaval_resigned]` `[approval -2 @ ibicui]` The education desk asks for the names of the people who'll be doing two jobs until the vacancies are filled.
+
+`[if: flag.service_public]` `→ officers`
 
 → calendar
 
@@ -112,7 +157,7 @@ Livia has put the ministry's estimate beside your coffee. Two billion buys a yea
 
 > **Nara Luzia:** "I can cancel the interview. I'll have to tell them why. You know what they'll ask me after that."
 
-1. **"Then let's go on together. Bring the accounts."** `[flag: nara_air = open]` `→ open-books`
+1. **"Then let him ask the question. I'll answer it."** `[flag: nara_air = candid]` `→ answer`
 2. **"I'll find somebody else for Education."** `[flag: nara_exit = script]` `[approval -2 @ mognagna, ibicui]` `→ quits`
 
 ## quits

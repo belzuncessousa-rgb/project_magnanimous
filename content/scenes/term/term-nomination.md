@@ -134,7 +134,7 @@ turn: 1
 
 > `[if: flag.second_bid.pm || flag.second_bid.opp || flag.second_bid.cp || flag.second_bid.nf]` **Livia Harvan:** "They'll honour that. If you want the extra help, give them both jobs yourself. Smaller benches settle sooner. So do the people who still take your word for things."
 
-> `[if: flag.met.celebrity_communications]` **Livia Harvan:** "Nara Luzia called to ask whether the invitations to the concert were any good to us. In the course of the conversation I seem to have interviewed her for Education."
+> `[if: flag.met.celebrity_communications]` **Livia Harvan:** "Somebody in the campaign office wrote Nara Luzia under Education. I assumed they wanted her to sing at the announcement. They meant the job."
 
 → folders
 
@@ -355,7 +355,7 @@ He lets you wait for the rest of the answer.
 
 ## list-education | Education
 
-> `[if: flag.met.celebrity_communications]` **Livia Harvan:** "Nara could fill the square here and put us on the air in Ibicuí. She'd want to take questions live. Remember the Thursday classes?"
+> `[if: flag.met.celebrity_communications]` **Livia Harvan:** "Nara sold out the stadium in Katanaí twice. We had to bus people in to fill the sports hall across the road. I can see why the campaign wants her."
 
 `[if: flag.met.independent_education]` *Marta Leal, the district schools officer in Mognagna. Dates in ink for the teachers who had said yes. Dates in pencil for the ones she was still ringing.*
 
@@ -381,41 +381,67 @@ He lets you wait for the rest of the answer.
 
 ## luzia | The Invitation
 
-Livia finds the number. You hear a piano playing the same three bars while you wait.
+> `[if: flag.met.independent_education]` **Livia Harvan:** "Before I dial, what do I say to Marta Leal? She's been at the school since seven waiting for this call."
 
-> **Nara Luzia:** "Are those tickets any good?"
+> `[if: !flag.met.independent_education && !flag.kaval_resigned]` **Livia Harvan:** "Helena's down the hall. I'd rather you told her yourself."
 
-> **Lara Vento:** "Livia says you'd come to work for me."
+> **Lara Vento:** "Ask Nara if she's free on Friday."
 
-> **Nara Luzia:** "I said I'd give up the tour for a particular job. She's very good, your Livia."
+The first thing you hear is the end of a song. A man in the studio asks for another take.
 
-> **Lara Vento:** "There are a few people ahead of you for Education. Most of them have run a school."
+> **Nara Luzia:** "Friday? I've sold both houses. I could get you two seats if you don't mind sitting behind the piano."
 
-> **Nara Luzia:** "I know. One of them taught me arithmetic. She still does my accounts."
+> **Lara Vento:** "I'm announcing my cabinet on Friday. I want to offer you Education."
 
-> `[if: flag.radio_classes == 'teachers']` **Nara Luzia:** "In the valley alone we have twenty teachers on the evening shift. Last term we had more people coming to the school after six than before it. I want a year to try that in the other states."
+For a while the only sound on the line is the man asking if anybody can hear him.
 
-> `[if: flag.radio_classes == 'sponsor']` **Nara Luzia:** "The coffee people want the next five years. Imagine how much they'd pay if I could promise them every classroom in the country. That's the first letter I'd have to answer."
+> **Nara Luzia:** "Sorry. Did you say you wanted me to be the minister?"
 
-> `[if: flag.radio_classes == 'local' || !flag.radio_classes]` **Nara Luzia:** "I still have to drive two hours on Thursdays to reach the only station that carries the classes. You could hear my records in every state when I was nineteen."
+> **Lara Vento:** "If we win."
 
-1. **"Who's going to run the schools while you're on the radio?"** `[once]` `→ staff`
-2. **"Nara Luzia for Education. Put her on the list."** `[flag: cabinet_listed = true]` `[flag: cabinet.education = independent]` `[flag: cabinet.education.name = nara]` `→ folders`
-   ↳ > **Nara Luzia:** "I'll let the theatre know. They can have the hall back for the entire week. I was going to ask you to introduce me on Friday."
-3. **"I'll take the tickets. Let me think about the job."** `→ folders`
+> **Nara Luzia:** "Lara, the last time I was inside a school I had to get my mother to sign me out."
+
+> `[if: flag.nara_spot == 'breakfast']` **Nara Luzia:** "I told half the country I was voting for you over a piece of cake. You could have asked me for a second appearance."
+
+> `[if: flag.nara_spot == 'music']` **Nara Luzia:** "When Livia rang I thought you wanted another song."
+
+> **Nara Luzia:** "Why me?"
+
+1. **"You can get people to come and hear me who'd never come on their own."** `→ crowd`
+2. **"I want someone from outside government. How would you start?"** `→ staff`
+3. **"Perhaps I'll just take the tickets."** `→ folders`
+
+## crowd
+
+> **Nara Luzia:** "I can do that. I'd have to ask the band about Friday."
+
+> **Lara Vento:** "So you'll say yes?"
+
+> **Nara Luzia:** "When I was twenty I let a record company put my name on a perfume. I found out what it smelled like at the airport."
+
+> **Nara Luzia:** "If I say yes to this, I get the keys to the office. Is that understood?"
+
+1. **"Yes. Nara Luzia for Education. Put her on the list."** `[flag: nara_pitch = crowd]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = independent]` `[flag: cabinet.education.name = nara]` `→ folders`
+   ↳ > **Nara Luzia:** "Give me five minutes to tell the band. If I ring Mama first they'll hear it from her."
+2. **"I was hoping you'd just do the appearances. Let's leave it."** `→ folders`
+   ↳ > **Nara Luzia:** "You can have the two seats on Friday. That's about as far as I'd go."
 
 ## staff
 
-> **Nara Luzia:** "I'd want a schools director who can tell me on Monday morning exactly how short we are of teachers. I'd take that number to the radio. Even if it's the week before an election."
+> **Nara Luzia:** "How long would I have between the election and going in?"
 
-> `[if: flag.met.independent_education]` **Nara Luzia:** "I'd ask Marta Leal. You might do better to give her the whole job if filling next year's vacancies is all you're after."
+> **Lara Vento:** "A few weeks."
 
-> **Lara Vento:** "And if I ask you to stick to the figures in my speech?"
+> **Nara Luzia:** "All right. I'd sit in on the meetings. For the first few I'd need somebody beside me who'd write down what the letters stand for."
 
-> **Nara Luzia:** "I'll read it. Then I'll take calls."
+> **Lara Vento:** "The letters?"
 
-1. **"I'll take that chance. Put Nara Luzia down for Education."** `[flag: cabinet_listed = true]` `[flag: cabinet.education = independent]` `[flag: cabinet.education.name = nara]` `→ folders`
-2. **"I want to look at the other names again."** `→ list-education`
+> **Nara Luzia:** "I opened one of your ministry reports while we were talking. I'm on page two."
+
+> **Nara Luzia:** "Look, I'd give it a go. I'd have to give up the tour. If you change your mind, tell me before I send everybody home."
+
+1. **"You'll have the few weeks. Nara Luzia for Education."** `[flag: nara_pitch = job]` `[flag: cabinet_listed = true]` `[flag: cabinet.education = independent]` `[flag: cabinet.education.name = nara]` `→ folders`
+2. **"Keep the tour. I'd be asking too much of you."** `→ list-education`
 
 ## review-list | Before the Announcement
 
@@ -522,6 +548,10 @@ Livia lays out a clean copy for the photographer. The signature line is empty.
 > `[if: flag.draft.pair.nf]` **Livia Harvan:** "Both National Front names are in. I'll tell the organisers in Tekoku to go ahead."
 
 > `[if: flag.draft.pair.cp]` **Livia Harvan:** "Both Capital Party names are in. I'll tell the organisers in Tapira to go ahead."
+
+> `[if: flag.draft.education == 'nara' && flag.met.independent_education]` **Livia Harvan:** "Marta rang back. She wanted to know whether the story about Nara was true. I said I'd call her as soon as you signed."
+
+> `[if: flag.draft.education == 'nara' && flag.kaval_resigned]` **Livia Harvan:** "The press have Kaval's resignation letter. You'll have to explain why a singer gets the job she left."
 
 1. **"Sign it. Leave the list as it stands."** `[flag: cabinet_closing = true]` `→ list-close`
 2. **"Hold the photograph. I want to make a change."** `→ folders`
