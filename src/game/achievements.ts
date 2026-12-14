@@ -1,5 +1,6 @@
 // Only entries in achievementNames issue campaign awards. Other outcomes remain design checks.
 import { ASSETS, PROJECT_SLOTS, mineClosed, projectForm, soldAssets } from '../core/control';
+import { granary } from './grain';
 import { BIG_STICK, WONDERFUL, grant, rememberHighs } from '../core/milestones';
 import { domesticRegions, nationalAvg } from '../core/query';
 import type { GameState } from '../core/types';
@@ -26,6 +27,7 @@ export const achievementNames: Record<string, string> = {
   bread: 'Breaking Bread', caesar: 'Render Unto Caesar', oldFaith: 'The Old Faith',
   eleven: 'Eleven Sundays', grace: 'Grace Before Politics',
   scenic: 'The Scenic Route', recovered: 'Water Under the Bridge', drought: 'Drought Is Coming',
+  granary: 'Granary of the World',
   bffs: 'BFFs', house: 'Full House', juggler: 'Knife Juggler',
   money: 'You Can Always Trust in Money', eastern: 'The Eastern Wind',
   preferences: 'The Price of Saying No', berth: 'No Room at the Port', alone: 'A Plague on Both Your Houses',
@@ -145,7 +147,7 @@ export function termAchievements(s: GameState): string[] {
       parts.federation >= RECORD_TUNING.alignedConcessions && parts.zharan >= RECORD_TUNING.alignedConcessions,
     mediation: f.strait_second === 'mediated' && f.strait_outcome === 'mediated' && !!f.strait_crisis_resolved,
     neighbours: f.tarev_outcome === 'regional' && charter && !!f.vassel_member,
-    granary: f.farm_result === 'orders' && f.farm_sales_route === 'train' && Number(f.farm_income) > 0,
+    granary: granary(s),
     flow: completed && !s.crisis.strikes?.fired && !f.crisis_strikes && !f.strike_outcome,
     fair: income,
     great: completed && built.size === 4,

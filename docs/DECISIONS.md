@@ -358,3 +358,7 @@ The next cabinet should matter during the election. Party demands should reflect
 ## 2026-12-14 - Nara Luzia
 
 Nara is a popular singer. She brings her audience to Lara’s campaign. She has no experience running schools or a ministry. Education and Health and Family were both suggested as possible appointments.
+
+## 2026-12-14 - Granary of the World
+
+Tapira can become a major agricultural exporter under mechanised private estates, agrarian reform with credit and cooperatives, or a state-led programme of investment and coordinated production. All three should be viable. They should differ in who receives the income and in their consequences for living conditions, political stability and the Treasury. Keep the achievement name Granary of the World.

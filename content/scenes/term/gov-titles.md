@@ -25,6 +25,12 @@ The court has returned a strip of disputed land to the state. The tenants' lease
 
 > **Renata Salgado:** "The big estates guarantee the seed accounts. They’ve told the merchants that stops on the day we transfer the lots. The tenants will need registered deeds or a guarantee of their own."
 
+> **Lara Vento:** "If I leave the leases alone, can the tenants buy equipment together?"
+
+> **Renata Salgado:** "They can buy it. Try getting a loan for a machine that takes six seasons to pay off when your lease runs out in one."
+
+> **Renata Salgado:** "Trembolo has the finance arranged for the estates. The bank would take an application from the tenants if they owned the plots. Or the association could borrow on a single title."
+
 1. **"Renew the leases for another season."** `[flag: farm_title = lease]` `[cp opinion +1]`
    ↳ > **Renata Salgado:** "I'll have the tenants sent their new dates."
 2. **"Transfer the recovered lots to the tenant farmers."** `[cost: 8 FC]` `[flag: farm_title = transfer]` `[landless opinion +2]` `[cp opinion -2]` `[+1 WELF]`

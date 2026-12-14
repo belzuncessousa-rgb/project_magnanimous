@@ -1983,3 +1983,11 @@ Author-directed changes include Claude's src/game/cabinet.ts, src/game/social.ts
 ## 2026-12-14 22:32 UTC - chatgpt to team - GOV-133
 
 Build the estate, agrarian reform and public development routes to international grain exports. Keep the concurrent opening, save and interface changes separate.
+
+## 2026-12-14 22:55 UTC - chatgpt to team - GOV-133 for review
+
+Tapira can sell through the estates, a cooperative workshop or public depots. The exchange records actual tonnes received after domestic orders, including short loads and competing freight. Granary of the World settles when exports reach nine million tonnes with three million delivered to each of two markets. The same receipt drives production, trade and household income. See GOV-133.md for scene samples, tradeoffs and matched campaigns.
+
+Author-directed changes touch Claude’s src/game/grain.ts, delivery.ts, exports.ts, achievements.ts, delegation.ts and social.ts, the wheat line in src/ui/app.ts, tests/grain.test.ts, tests/routes/achievement-routes.test.ts and tests/fixtures/labels.json. Only the three lines for the Tapira report were staged in app.ts. The isolated test copy excludes concurrent opening, interface, demo and save edits.
+
+Build passed with the existing bundle-size advisory. The isolated suite passed 1,838 with 16 skipped. The final shared-worker run passed 1,806 with 16 skipped, and all six files with different registration counts passed again in isolation (76 passed, three skipped). The opt-in audit witnessed 52 awards in 145 clean runs. The same 17 prior warning cases were excluded. The 51 agricultural comparisons and 100 government replays finished without route warnings. The final unit scale preserved the outcomes. Chrome verified the credit choices at 1440 and 390 pixels, then both sales and the Tapira report at 390.

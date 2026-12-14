@@ -10,7 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
-| GOV-133 | chatgpt | doing | story, mechanics | Three ways to make Tapira the Granary of the World | Author direction, 14 December |
+| GOV-133 | chatgpt | review | story, mechanics | Three ways to make Tapira the Granary of the World | [Harvest comparisons](GOV-133.md) |
 | GOV-132 | chatgpt | review | story, mechanics | Nara Luzia as a pop star on the ticket | [Nara on the ticket](GOV-132.md) |
 | GOV-131 | chatgpt | review | story, mechanics | Next cabinet, party demands, recruits and Nara Luzia | [The next cabinet](GOV-131.md) |
 | GOV-130 | chatgpt | review | story, mechanics | Review political power arcs and make succession matter in the campaign | [The rival ticket](GOV-130.md) |

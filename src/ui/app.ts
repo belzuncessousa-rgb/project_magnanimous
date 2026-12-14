@@ -2,6 +2,7 @@
 import { resolveCountry, resolveRegion } from '../core/ids';
 import { domesticRegions } from '../core/query';
 import { waterReport } from '../game/conservation';
+import { grainReport } from '../game/grain';
 import { earnedNames } from '../game/achievements';
 import type { ContentBundle, FreeAction, Popup } from '../content/schema';
 import { validateContent } from '../content/validate';
@@ -622,6 +623,8 @@ export class App {
         ['Education', int(r.education)], ['Infrastructure', int(r.infrastructure)], ['Economic output', `${money(r.output)} / month`], ['Population', millions(r.population)]);
       const water = waterReport(st, rid);
       if (water) rows.push(['Water & land', water]);
+      const grain = rid === 'tapira' ? grainReport(st) : '';
+      if (grain) rows.push(['Wheat', grain]);
     } else if (cid) {
       const c = st.countries[cid]!;
       title = c.name;

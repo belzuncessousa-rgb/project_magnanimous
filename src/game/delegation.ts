@@ -32,7 +32,7 @@ export const orders: Record<string,DefaultOrder> = {
   'gov-late': order('The district keeps the eleven titles on its normal waiting list. They will still be pending during the campaign.', 'farm_appeal', 'district'),
   'gov-ledger': order('The press office issues a national figure. Regional desks go to the opposition for a breakdown.', 'figures_release', 'national', local('ibicui','approval',-0.5)),
   'gov-licence': order('Strawberry keeps the test for one year. Other firms have to wait.', 'parts_rights', 'exclusive'),
-  'gov-orders': order('The cooperative uses its own receipts for the dryer. The members take a smaller distribution.', 'harvest_use', 'members', local('tapira','infrastructure',0.4), local('tapira','household',-0.3)),
+  'gov-orders': order('The growers pay for a dryer from their receipts. Any surplus goes to the local market and the foreign bids lapse.', 'harvest_use', 'members', local('tapira','infrastructure',0.4), local('tapira','household',-0.3)),
   'gov-ordinary': order('The ministries issue separate returns. The party leaves the renewal pledge out of its platform.', 'renewals', 'offices'),
   'gov-pharmacy': order('The current fee schedule renews. Patients pay for a separate follow-up visit.', 'pharmacy', 'local', local('ibicui','household',-0.3)),
   'gov-port': order('The operator keeps the current Saturday rate. Casual crews lose the proposed supplement.', 'port_review', 'local'),

@@ -134,6 +134,61 @@ Marne clears a space on your desk for two thick folders. In the one marked for h
 4. **"Write the note. File the list of what was not built, and why."** `[show if: !flag.project1_awarded && !flag.project2_awarded]` `[flag: project_handover = unbuilt]`
    ↳ > **Tobias Marne:** "Thank you. I will keep it to one page."
 
+`[if: flag.grain_buyer && flag.grain_buyer != 'home']` `→ grain`
+
+`[if: flag.grain_buyer == 'home']` Marne has a sample invoice from a bakery in Katanaí. Next to the price for flour through December, the owner has pencilled in the number of loaves he can quote the schools.
+
+> `[if: flag.grain_plan && flag.farm_result == 'local']` **Tobias Marne:** "Tapira filled the local trucks. We had inquiries from abroad but nobody could guarantee a full consignment."
+
+> `[if: flag.grain_plan && flag.delegated.gov-orders]` **Tobias Marne:** "The exchange closed without a federal order. The association put the extra wheat on sale at home. The foreign buyers have booked elsewhere."
+
+→ corridor
+
+## grain | The Second Contract
+
+Marne puts a thin blue slip on top of the folders. The customs clerk has stamped it twice.
+
+> **Tobias Marne:** "I asked for two copies. Apparently I ought to have been more specific."
+
+> `[if: flag.grain_shipped >= 3000000]` **Tobias Marne:** "Three million tonnes out of Katanaí. The buyer has paid in full."
+
+> `[if: flag.grain_shipped > 0 && flag.grain_shipped < 3000000]` **Tobias Marne:** "They paid for what we loaded. We owe them the balance of the first three million tonnes before another buyer gets a bag."
+
+> `[if: flag.grain_shipped == 0]` **Tobias Marne:** "We haven't sold a tonne abroad yet. The first buyer still has a call on three million tonnes."
+
+> `[if: flag.grain_hold == 'port']` **Tobias Marne:** "The harbourmaster put us on the waiting list. The other copy is probably somewhere in that office."
+
+> `[if: flag.grain_hold == 'road']` **Tobias Marne:** "The lorries are doing two trips a day. The yard can take more if we can get a train."
+
+> `[if: flag.grain_hold == 'arrears']` **Tobias Marne:** "The public depots are working a short week. Treasury hasn't covered the whole payroll."
+
+> `[if: flag.grain_hold == 'channel']` **Tobias Marne:** "The pilots had the last wagons sent back. If the loading limit stays, I'll need more sailings."
+
+> `[if: flag.grain_hold == 'buyer']` **Tobias Marne:** "The first offer's been suspended. We'll have to find another customer."
+
+> **Lara Vento:** "What would you do with the rest?"
+
+> **Tobias Marne:** "If a second mill wants in, it has to beat the price on that slip. How much by depends on how well we're getting on with them. The first buyer's offer includes a guaranteed payment to the farms."
+
+> `[if: flag.grain_plan == 'estates']` **Tobias Marne:** "The estates would renew on the same terms. The crews want a reserve. The mills pay by the week, even when there's no ship in."
+
+> `[if: flag.grain_plan == 'cooperative']` **Tobias Marne:** "I'd try a second buyer. The members borrowed against the crop. I wouldn't like to have one customer setting their price next season."
+
+> `[if: flag.grain_plan == 'public']` **Tobias Marne:** "The depots quoted the same rate to every district. A repeat order would let us keep to it. A second customer would give us somewhere to go if the first one walks away."
+
+1. **"Leave the rest with the first buyer at the guaranteed price."** `[show if: flag.grain_hold != 'buyer']` `[flag: grain_renewed = true]` `→ corridor`
+   ↳ > **Tobias Marne:** "I'll get the price on the books before the exchange closes."
+2. **"Offer the next lot to Arenza."** `[show if: flag.grain_bid.arenza && flag.grain_buyer != 'arenza']` `[flag: grain_followup = arenza]` `→ corridor`
+   ↳ > **Tobias Marne:** "Their inspectors are still here. I can get them to the yard today."
+3. **"Send the next lot to the Federation."** `[show if: flag.grain_bid.federation && flag.grain_buyer != 'federation']` `[flag: grain_followup = federation]` `→ corridor`
+   ↳ > **Tobias Marne:** "I'll have the exchange send over the other half of that sample."
+4. **"Give the Zharani mills the next lot."** `[show if: flag.grain_bid.zharan && flag.grain_buyer != 'zharan']` `[flag: grain_followup = zharan]` `→ corridor`
+   ↳ > **Tobias Marne:** "They've asked for a bag from each district. I'll tell the yard."
+5. **"Honour the first lot. Keep the balance for the bakeries."** `[flag: grain_followup = home]` `→ corridor`
+   ↳ > **Tobias Marne:** "I'll keep the remaining bins off the exchange until the millers have seen them."
+
+## corridor
+
 `[if: !flag.met.celebrity_communications]` `→ END`
 
 → record

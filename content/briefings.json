@@ -176,7 +176,7 @@
     {"when": "flag.parts_order == 'trial' && !flag.parts_ready", "lines": [["Tobias Marne", "The supplier has held the quotation open. We can’t accept a test batch while the supply arrangement is unsettled."]]},
     {"when": "flag.project4_operating == 6 && flag.control.project4 == 'mixed'", "lines": [["Tobias Marne", "The sanitation operator has sent its first bill. The Treasury pays half, just as it does on the ordinary partnership orders."]]},
     {"when": "flag.project4_operating == 6 && flag.control.project4 == 'state'", "lines": [["Tobias Marne", "The new connections are in the municipal return. The entire maintenance bill comes to us under the state arrangement."]]},
-    {"when": "flag.project.4 == 'operating' && flag.farm_result == 'orders' && flag.farm_sales_route == 'train'", "lines": [["Tobias Marne", "The cooperative filled its contracts on the morning service. We’ve had a request to extend the loading platform."]]},
+    {"when": "flag.project.4 == 'operating' && flag.farm_result == 'orders' && flag.farm_sales_route == 'train'", "lines": [["Tobias Marne", "The growers filled their contracts on the morning service. We’ve had a request to extend the loading platform."]]},
     {"when": "flag.project.5 == 'operating' && flag.river_freight_shared", "lines": [["Tobias Marne", "The two operators are using the same manifest for Ibira. We’ve counted that freight once."]]}
   ]},
   {"scene": "personal-marco-kitchen", "cases": [
@@ -234,7 +234,7 @@
     {"when": "flag.farm_result == 'late' && !flag.farm_registered", "lines": [["", "On the district list, the lots transferred to their tenants are still marked as awaiting registration."]]},
     {"when": "flag.farm_result == 'freight' && flag.freight_reply == 'yard'", "lines": [["", "The new collection point has a site number. The cooperative has kept the road invoices from the previous season for comparison."]]},
     {"when": "flag.farm_result == 'freight' && flag.ore_on_rail == 'rail'", "lines": [["", "The morning freight board lists ore from Tauá. The agricultural association has published what it paid to move the same tonnage by road."]]},
-    {"when": "flag.farm_result == 'orders' && flag.harvest_use == 'share'", "lines": [["", "The cooperative has printed the rebate as a separate line on the final wage sheet."]]},
+    {"when": "flag.farm_result == 'orders' && flag.harvest_use == 'share'", "lines": [["", "The rebate appears as a separate line on the final wage sheet."]]},
     {"when": "flag.farm_result == 'orders' && flag.farm_title == 'purchase'", "lines": [["", "The growers’ association has a new voting member. The purchasing cooperative sent its own delegate to the meeting."]]},
     {"when": "flag.farm_result == 'orders' && flag.farm_loan == 'bank'", "lines": [["", "The bank’s local branch has reopened the seasonal credit line after collecting on the first round."]]},
     {"when": "flag.planting_order && infrastructure@tapira >= 65 && stability@tapira >= 80", "lines": [["", "The association’s estimate for next season includes a second weekly collection from the farm districts."]]}

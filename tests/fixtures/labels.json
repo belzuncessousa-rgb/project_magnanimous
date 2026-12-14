@@ -208,6 +208,12 @@
   "\"Buy a trial batch for the public service.\"",
   "\"Keep the research open to other firms.\""
  ],
+ "gov-credit/combines/0": [
+  "\"Keep this year's arrangements. Send the list back.\"",
+  "\"Let the estates finance and run the combines.\"",
+  "\"Equip the cooperative workshop. The members own the machines.\"",
+  "\"Buy the fleet. Put Planning in charge of the depots.\""
+ ],
  "gov-credit/opening/0": [
   "\"Leave the terms to the local lenders.\"",
   "\"Use the development bank's seasonal rate.\"",
@@ -271,6 +277,12 @@
  "gov-licence/opening/0": [
   "\"Give Strawberry the year.\"",
   "\"License the procedure to all qualified firms.\""
+ ],
+ "gov-orders/bids/0": [
+  "\"Keep the surplus for our mills. Fix the flour price through the election.\"",
+  "\"Take the Arenzan flour order.\"",
+  "\"Ship the first lot to the Federation.\"",
+  "\"Start with the Zharani mills.\""
  ],
  "gov-orders/opening/0": [
   "\"Let the members decide.\"",
@@ -2984,6 +2996,13 @@
   "\"Keep the existing schedule.\"",
   "\"Direct some of the balance to principal.\"",
   "\"Draw on the Fund offer.\""
+ ],
+ "term-delivery-late/grain/0": [
+  "\"Leave the rest with the first buyer at the guaranteed price.\"",
+  "\"Offer the next lot to Arenza.\"",
+  "\"Send the next lot to the Federation.\"",
+  "\"Give the Zharani mills the next lot.\"",
+  "\"Honour the first lot. Keep the balance for the bakeries.\""
  ],
  "term-delivery-late/opening/0": [
   "\"Keep the normal schedule. Give the board the next readings.\"",

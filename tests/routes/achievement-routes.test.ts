@@ -82,6 +82,16 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     'term-project-second':[/water system/i,/keep it domestic/i], 'term-award-2-3':[/sign the work order/i] } };
   cases.growers = { ...mixed, budget:{...mixed.budget,mid:steady,final:steady}, picks:{ ...mixed.picks, 'term-tapira':[/support the costed/i],
     'gov-titles':[/transfer the recovered/i], 'gov-credit':[/guarantee the cooperative/i] } };
+  const wheat = approach(mixed, 'prepared');
+  for (const plan of ['estates', 'cooperative', 'public']) {
+    cases['grain/' + plan] = { ...wheat, picks: { ...wheat.picks,
+      'gov-titles': [plan === 'cooperative' ? /transfer the recovered/i : /renew the leases/i],
+      'gov-credit': plan === 'estates' ? [/leave the terms/i, /let the estates/i] :
+        plan === 'cooperative' ? [/guarantee the cooperative/i, /equip the cooperative/i] : [/seasonal rate/i, /buy the fleet/i],
+      'gov-orders': [/let the members/i, /ship the first lot/i],
+      'term-delivery-late': [/give the zharani mills/i],
+    } };
+  }
   cases.red = { ...cases.growers, picks:{ ...cases.growers.picks,
     'p1-blue-room':[/make it public that we are/i], 'p2-kesht':[/arrest all three/i],
     'term-cartel-truce':[/move now/i], 'term-cartel-war':[/send the army/i],
@@ -198,6 +208,13 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     const seed = name === 'members' ? 17 : policy.cases[name]?.seed ?? 1;
     const { game, warnings } = runRoute({ ...route, seed });
     const s = game.state, f = s.flags;
+    if (name.startsWith('grain/')) {
+      expect(warnings, name).toEqual([]);
+      expect(f.grain_plan).toBe(name.slice(6));
+      expect(f.grain_markets).toBe(2);
+      expect(f['achievement.granary']).toBe(23);
+      expect(f.grain_milestone).toBe(23);
+    }
     if (name === 'fiveCrises' || name === 'twoCrises') {
       const five = name === 'fiveCrises';
       const fired = Object.keys(s.crisis).filter(id => s.crisis[id]!.fired).sort();

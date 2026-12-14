@@ -203,6 +203,24 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.rail_export_dispatched && flag.rail_export_order == 'shared']` The rail operator has filed the buyer's first receipt and the shared customs timetable.
 
+`[if: flag.grain_milestone]` The Tapira exchange prints the two overseas bids side by side on its opening sheet. The millers at home have asked for a third column.
+
+`[if: flag.grain_plan == 'estates' && flag.grain_shipped > 0]` The dealers order a second consignment of combines. The labour office in the valley opens on Saturdays to register the seasonal crews looking for work.
+
+`[if: flag.grain_plan == 'cooperative' && flag.grain_shipped > 0]` The cooperative buys the workshop next door. Its first apprentice is the daughter of a tenant who used to bring her father's rent to that address.
+
+`[if: flag.grain_plan == 'public' && flag.grain_shipped > 0 && flag.grain_hold != 'arrears']` Planning keeps the depot routes for next season. Seven districts ask to join. Fontes leaves the price of another fleet in the first budget folder.
+
+`[if: flag.grain_plan == 'public' && flag.grain_hold == 'arrears']` The depots return the keys to the district offices. The drivers' outstanding wages go into the next Treasury statement.
+
+`[if: flag.grain_renewed && flag.grain_premium]` At the last auction the only foreign bidder gets the wheat at the price agreed in the spring. The growers collect their guaranteed payment.
+
+`[if: flag.grain_buyer == 'home' || flag.grain_reserve]` The bakers keep the price printed on their September list until the last week in December.
+
+`[if: flag.grain_buyer && flag.grain_buyer != 'home' && flag.grain_shipped == 0 && !flag.grain_reserve]` The exchange returns the sealed sample to Fontes. The space beside the weight received is blank.
+
+`[if: flag.grain_followup && flag.grain_followup != 'home' && flag.grain_shipped > 0 && !flag.grain_milestone]` The export programme closes below the exchange's target. Its final return gives a weight for each delivery, including the part loads.
+
 `[if: flag.sanitation_remaining_published && flag.sanitation_first_service == 'upper_lane']` Planning has published the lower blocks' outstanding connections and the office holding their estimate.
 
 `[if: flag.sanitation_remaining_published && flag.sanitation_first_service == 'lower_blocks']` Planning has put Tamarin's upper lane on the list of streets still waiting for an order. The notice tells residents where to ask for the estimate.

@@ -51,6 +51,16 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 ⚙️ One line per thing the state of the game supports, and only then. Each is said by the person who would have to defend it in public. A government that did little hears a short list, and Mertens says so. Read: `initiative.*`, `project1_operating` / `project2_operating`, `pec_passed`, `tax_reformed`, `arrears`, `crisis_avros`, `record.cartels`, `record.social`, `record.abroad` (engine, src/game/record.ts).
 
+> `[if: flag.grain_plan == 'estates']` **Alexander Fontes:** "Trembolo wants you in a photograph with the first combine. I've seen the payroll he sent you. Ask for the list of people who were on it last year before you say yes."
+
+> `[if: flag.grain_plan == 'cooperative']` **Alexander Fontes:** "The cooperative has booked an entire morning at the yard. The bank wants the weighbridge slips before it releases the members' share."
+
+> `[if: flag.grain_plan == 'public' && flag.arrears > 0]` **Alexander Fontes:** "The depots sent me a list of drivers we owe money to. There's no point booking a ship for wheat we can't get out of the district."
+
+> `[if: flag.grain_plan == 'public' && !flag.arrears]` **Alexander Fontes:** "The fleet reached the last two districts on Tuesday. One of the mayors has sent in the mileage. He'd like the depot moved nearer his end of the road."
+
+> `[if: flag.grain_plan && (flag.ore_on_rail == 'rail' || (flag.rail_export_order == 'reserved' && flag.rail_export_review != 'released'))]` **Alexander Fontes:** "The grain merchants are pricing trucks. We promised their morning trains to somebody else."
+
 > `[if: flag.initiative.public_health]` **Livia Harvan:** "The clinics that got longer hours have kept them. Health can give us the list of districts. Put the addresses and the hours on the same page."
 
 > `[if: flag.initiative.basic_education]` **Livia Harvan:** "Education can give us the posts the programme filled in the interior. Put the vacancies on that sheet too."

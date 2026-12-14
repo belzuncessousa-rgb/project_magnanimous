@@ -256,11 +256,7 @@ Example · G3 state-led line · reelected · GDP +23.4% · Living conditions +21
 
 ### 37. Granary of the World
 
-**Played** · Secure a successful Tapira harvest with positive farm income and orders carried by train.
-
-I’d use “Granary of Kunasai” for now. The simulation measures freight and orders. A worldwide export ranking would need more data.
-
-Example · mixed / prepared · reelected · GDP +34.9% · Living conditions +9.3 points
+Implemented in [GOV-133](GOV-133.md). Earned at turn settlement after Tapira exports nine million tonnes of wheat, with at least three million received by each of two foreign markets. All three agricultural programmes qualify. The player sees the earned title.
 
 ### 38. Let It Flow
 

@@ -5,8 +5,9 @@ import { applyEffect } from '../core/effects';
 import { paidShare } from '../core/fiscal';
 import type { GameState } from '../core/types';
 import { hubDelivery } from './hub';
+import { grainTurn, harvest } from './grain';
+export { farmAccess } from './grain';
 
-const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const slotFor = (s: GameState, id: number) =>
   PROJECT_SLOTS.find(slot => Number(s.flags['project' + slot + '_operating']) === id);
 const yard = (s: GameState) => {
@@ -16,40 +17,6 @@ const yard = (s: GameState) => {
 function move(s: GameState, id: string, index: 'infrastructure' | 'household' | 'health' | 'stability' | 'education', delta: number) {
   if (!delta || !s.regions[id] || (id === 'tekoku' && s.flags.tekoku_external_jurisdiction)) return;
   applyEffect(s, { type: 'region', regions: [id], index, delta, rv: index === 'education' || index === 'stability' });
-}
-
-// Independent of the source of roads. The plant can always send some goods by road.
-// Infrastructure already includes the effect of keeping the farm-road pledge.
-export function farmAccess(s: GameState) {
-  const t = s.regions.tapira, f = s.flags;
-  const rail = !!slotFor(s, 4);
-  const reserved = rail && ((f.ore_shipping && f.ore_on_rail === 'rail') ||
-    (f.rail_shipping && f.rail_export_order === 'reserved' && f.rail_export_review !== 'released'));
-  const road = clamp(((t?.infrastructure ?? 60) - 55) / 13);
-  return { rail, reserved: !!reserved, road, access: rail && !reserved ? 1 : road };
-}
-
-function harvest(s: GameState) {
-  const f = s.flags, t = s.regions.tapira;
-  if (!t || f.farm_result || !(f.planting_order || f.farm_title === 'transfer' || f.farm_title === 'purchase' ||
-      f.farm_loan === 'bank' || f.farm_loan === 'pool' || f.tapira_bailout === 'crews_first')) return;
-  const { rail, reserved, road, access } = farmAccess(s);
-  const delay = f.farm_title === 'transfer' && !f.farm_registered;
-  const credit = f.farm_loan === 'bank' || f.farm_loan === 'pool';
-  const workers = f.farm_title === 'transfer' || f.farm_title === 'purchase' || f.tapira_bailout === 'crews_first';
-  // Inputs influence a single season. The education, stability and infrastructure gains
-  // already in the economy persist. No extra GDP credit for opening a railway.
-  const supply = (f.planting_order ? 0.85 : 0.45) + (credit ? 0.45 : 0);
-  const readiness = clamp((t.education - 38) / 18) * clamp((t.stability - 45) / 32);
-  const sale = delay ? 0 : supply * readiness * (0.45 + 0.55 * access);
-  const loss = reserved ? (1 - road) * 1.6 : 0;
-  const value = delay ? -1.6 : sale * (workers ? 2.2 : 1.2) - loss;
-  move(s, 'tapira', 'household', value);
-  if (delay) move(s, 'tapira', 'stability', -1);
-  if (sale >= 0.8 && credit) move(s, 'tapira', 'infrastructure', 0.8); // reinvested receipts at the loading yard
-  f.farm_result = delay ? 'late' : reserved && road < 0.75 ? 'freight' : sale >= 0.8 ? 'orders' : 'local';
-  f.farm_sales_route = reserved ? 'diverted' : rail ? 'train' : 'truck';
-  f.farm_income = Math.round(value * 100) / 100;
 }
 
 export function finishDeliveryDecision(s: GameState, id: string) {
@@ -85,6 +52,7 @@ export function deliveryTurn(s: GameState) {
     move(s, 'tekoku', 'education', 0.4);
   }
   if (s.chapter === 7 && s.turn === 2) harvest(s);
+  grainTurn(s);
   if (s.chapter === 7 && s.turn === 1 && f.project4_awarded && !f.debt_creditor && !f.fund_privatisation &&
       !f.debt_bonds && !f.debt_repudiated && !f.debt_default && s.resources.FC < 120) f.extra_short = true;
   if (s.chapter === 7 && s.turn === 3) {

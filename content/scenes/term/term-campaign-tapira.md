@@ -55,6 +55,26 @@ The chair takes the microphone to the end of the first row, where a woman has be
 
 > `[if: flag.record.col.tapira == 'fell']` **Resident:** "My son moved in with us when his rent went up. There are four of us living on two wages now. I'd like you to tell us what you think has changed here."
 
+> `[if: flag.grain_plan == 'estates' && flag.grain_shipped > 0]` **Grower:** "My father used to wait here all day to sell half a truck. We sold a field over the telephone on Friday."
+
+> `[if: flag.grain_plan == 'estates' && flag.grain_shipped > 0 && flag.harvest_use != 'share']` **Crew foreman:** "I drove the combine on that field. Good money. I used to send a bus out for the men. Now the two of us go in my car."
+
+> `[if: flag.grain_plan == 'estates' && flag.harvest_use == 'share']` **Crew foreman:** "You've got to be on the wage sheet to get the rebate. Could we have the meeting about the rest of the men before you go?"
+
+> `[if: flag.grain_plan == 'cooperative' && flag.grain_shipped > 0]` **Cooperative secretary:** "The bank paid the dividend into my husband's account. He was delighted, right up until the other eighty-three members arrived."
+
+> `[if: flag.grain_plan == 'cooperative' && flag.grain_shipped > 0]` **Lara Vento:** "Did he get it sorted out?"
+
+> `[if: flag.grain_plan == 'cooperative' && flag.grain_shipped > 0]` **Cooperative secretary:** "Yes. He'd like to know when we're allowed to have another election."
+
+> `[if: flag.grain_plan == 'public' && flag.grain_hold == 'arrears']` **Depot driver:** "I can give you the dates we took each farm's wheat. Can I have a date for the rest of my pay?"
+
+> `[if: flag.grain_plan == 'public' && flag.grain_shipped > 0 && flag.grain_hold != 'arrears']` **Depot driver:** "The senator's farm came up on the list for Tuesday. We did it on Thursday. Would you mind telling him it was your idea to let the agronomist decide?"
+
+> `[if: flag.grain_buyer == 'home' || flag.grain_reserve]` **Baker:** "The mill gave us a price until December. The school wants a quote until March. How many months would you put down if you were me?"
+
+> `[if: flag.grain_hold == 'port' && !flag.grain_reserve]` **Grower:** "There's a storage charge on every bag we leave in the yard. Who's paying it while the port stays closed?"
+
 The woman running the meeting brings the microphone back to your table. Someone in the front row asks her to turn up the volume.
 
 1. **"Talk about the work people can already use."** `[show if: flag.project.4 == 'operating']` `[flag: campaign_count += 1]` `[approval +7.5 @ tapira]`

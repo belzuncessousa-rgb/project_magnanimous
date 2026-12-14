@@ -82,6 +82,15 @@ function grow(state: GameState, regionId: string, rate: number, extra = 0, ore =
   return added;
 }
 
+// Only value added by the new grain consignment. The existing freight service has already
+// paid for the port where another contract is active. Never book a second general railway order.
+export function grainFreight(s: GameState, receipts: number, loads: number) {
+  const share = s.flags.grain_plan === 'estates' ? 0.92 : s.flags.grain_plan === 'public' ? 0.74 : 0.68;
+  grow(s, 'tapira', EXPORT_TUNING.producerRate * receipts * share);
+  if (!s.flags.rail_shipping && !s.flags.ore_shipping && !s.flags.river_freight_shipping)
+    grow(s, EXPORT_TUNING.port, EXPORT_TUNING.portRate * loads * 0.35);
+}
+
 /** Called at the start of every term turn. */
 export function exportTurn(state: GameState): void {
   const f = state.flags;
