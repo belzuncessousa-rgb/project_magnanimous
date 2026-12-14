@@ -163,6 +163,12 @@ The light by the microphone goes dark. The aide waits for you to step away befor
 
 `[if: flag.candidate && !flag.withdrawn && !flag.retired]` The organiser tells you both women agreed to be considered for the cabinet if you won. Your aide still has the list you published. There is time to telephone the palace before tonight’s edition closes.
 
+> `[if: flag.candidate && !flag.withdrawn && !flag.retired]` **Campaign aide:** "Foz can bring the legal clinics in Ibira out for you. The pension societies in Tekoku have asked Aral to publish her corrections. If we change both names tonight the first question tomorrow will be who else is going."
+
+> `[if: flag.cabinet.justice && flag.cabinet.justice != 'independent' && flag.cabinet.justice != 'sitting']` **Campaign aide:** "Justice is in a signed party agreement. They can still pull their people off the campaign."
+
+> `[if: flag.cabinet.defense && flag.cabinet.defense != 'independent' && flag.cabinet.defense != 'sitting']` **Campaign aide:** "The party that holds Defense has already printed the posters. We'll lose their backing if you do this."
+
 → last-choices
 
 ## last-choices

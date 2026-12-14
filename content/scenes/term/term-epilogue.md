@@ -38,6 +38,11 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.term_ending == 'defeated' && flag.cabinet_listed]` The cabinet list for the next term is still in its folder. It was never used.
 
+`[if: flag.term_ending == 'defeated' && flag.cabinet.education.name == 'nara']` Nara reinstates the Friday concert. Livia finds two tickets in the last envelope to arrive at the residence. Someone has written in the margin, “This time you can stay for the whole thing.”
+
+`[if: flag.term_ending == 'defeated' && flag.cabinet.health.name == 'porper']` Governor Porper calls the new president's office about the hospital bus. When the switchboard puts him through he asks whether you left the timetable behind.
+
+
 > `[if: flag.term_ending == 'handover']` **Livia Harvan:** "The signed handover notice is on the first page. The transfer date is printed underneath." `[room: livia]`
 
 `[if: flag.term_ending == 'handover' && flag.handover_notice == 'public']` The date has been up outside the palace since you cleared your desk. This morning the clerk went out with a strip of paper bearing the name.
@@ -1051,7 +1056,7 @@ The secretary has put a list of district appointments under the oath of office. 
 
 `[if: flag.nominee.opp_health == 'other_name' && flag.cabinet.health != 'independent' && flag.cabinet.health != 'pm']` Health stays with the OPP's second doctor.
 
-`[if: flag.nominee.opp_health == 'refused']` Owin Dara's deputy signs the Health handover. The file still has the OPP doctor's application and the date the department answered it.
+`[if: flag.nominee.opp_health == 'refused' && !flag.cabinet.health]` Owin Dara's deputy signs the Health handover. The file still has the OPP doctor's application and the date the department answered it.
 
 ⚙️ The list for the run, read back (author, 2 December 2026; `term-nomination`, beat `list`, and the late faces of `term-final-address`). One line per chair that Lara settled herself (`cabinet.<ministry>` = independent, by `cabinet.<ministry>.name`: the person met during the term, or a late face), one line for the sitting minister who is replaced or kept, one for Communications, and one per chair given to a party that asked for it (`cabinet.<ministry>` = a party id), and one per party by its outcome (`cabinet_deal.<party>` second; `cabinet_broken.<party>` when it got nothing; `cabinet_betrayed.<party>` after the announcement). The people are PLACEHOLDER slots and are named by where she met them. Words only: nothing here moves an index.
 
@@ -1091,7 +1096,7 @@ The secretary has put a list of district appointments under the oath of office. 
 
 `[if: flag.cabinet.education == 'independent' && flag.cabinet.education.name == 'independent_education']` Marta Leal takes Education. Her first circular asks each district to give parents a telephone number where somebody knows which teaching posts are still vacant.
 
-`[if: flag.cabinet.education && flag.cabinet.education != 'sitting' && !flag.kaval_resigned]` Helena Kaval heard it from you. She asked who would hold the line on the curriculum.
+`[if: flag.cabinet.education && flag.cabinet.education != 'sitting' && !flag.kaval_resigned && flag.legacy.education != 'declined' && flag.legacy.education != 'pending']` Helena Kaval heard it from you. She asked who would hold the line on the curriculum.
 
 `[if: flag.cabinet.education == 'sitting' && !flag.kaval_resigned]` Helena Kaval keeps Education.
 
@@ -1132,6 +1137,22 @@ The secretary has put a list of district appointments under the oath of office. 
 `[if: flag.cabinet.planning == 'cp' && !flag.nominee.cp_planning]` Lia Veras leaves the freight exchange for Planning and Development. She asks which freight estimates are due for review before she signs the first order.
 
 `[if: flag.rival_dead != 'lucas' && flag.cabinet.planning == 'cp' && flag.nominee.cp_planning == 'refused']` The Capital Party puts another name forward for Planning and Development. Lucas sends the name with the appointment papers.
+
+`[if: flag.cabinet.education.name == 'nara' && flag.return_outcome != 'installed' && !flag.rival_dead]` `[flag: legacy.education = nara]` Nara Luzia takes Education. The ministry asks what time she wants the weekly meeting with her directors. She leaves Thursday evenings free.
+
+`[if: flag.legacy.education == 'nara' && flag.nara_air == 'funded']` The pay circular reaches the evening teachers before the school holidays. The new minister's aunt sends it back with a correction to her surname.
+
+`[if: flag.legacy.education == 'nara' && flag.radio_classes == 'sponsor' && flag.nara_air != 'funded']` On her first morning Nara returns the draft contract to the coffee company. The commercial director asks whether she is still willing to do the calendars.
+
+`[if: flag.legacy.education == 'nara' && flag.nara_testimony]` Nara takes you to the teachers' association in her car. They keep you there until the caretaker asks for his keys.
+
+`[if: flag.cabinet.education.name == 'nara' && flag.return_outcome == 'installed']` `[flag: legacy.education = declined]` The radio station gets Nara's answer before the Palace does. She reads the commission's original totals, declines Education and takes the first call.
+
+`[if: flag.cabinet.education.name == 'nara' && flag.rival_dead && flag.return_outcome != 'installed']` `[flag: legacy.education = pending]` Nara asks the Senate for a date for the inquiry. Her appointment to Education stays unsigned until she hears the President's evidence.
+
+`[if: flag.nara_exit]` `[flag: legacy.education = vacant]` The secretary leaves a gap in the seating plan for Education. On the first Thursday of the new term Nara takes calls from the same studio as before.
+
+`[if: flag.cabinet.health.name == 'porper']` Julio Porper resigns the governorship to take Health and Social Programmes. At the first meeting the mayors bring their bus schedules. One of them has also brought the keys to the water depot.
 
 `[if: flag.cabinet.communications == 'celebrity']` Nara Luzia signs for the Communications office in the looping hand she uses on record sleeves. Two members of the palace staff have brought copies for her to sign.
 

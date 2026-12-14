@@ -18,7 +18,9 @@
 // opinion. Nothing at all withdraws its support through flags the election already reads (no election term is added):
 // its opinion (the coalition entries `<party>_opinion`), `coalition_offer.<party>`, and for the National Front its
 // pact (`nf_pact`), for Faith and Family its pulpits (`fff_endorses = solano`), for the OPP its list (`bench_debts`).
+import { hold, holdOpinion } from './standing';
 import { applyEffect } from '../core/effects';
+import { domesticRegions } from '../core/query';
 import type { GameState } from '../core/types';
 
 export const MINISTRIES = ['defense', 'justice', 'intelligence', 'planning', 'health', 'education'] as const;
@@ -88,13 +90,21 @@ function withdraw(state: GameState, party: string): void {
   f['cabinet_broken.' + party] = true;
 }
 
-/** The list closes: unsettled chairs are given as promised, and each party's outcome is written once. */
-export function closeCabinetList(state: GameState): void {
-  const f = state.flags;
-  delete f.cabinet_closing;
-  if (f.cabinet_closed || !f.candidate) return;
-  f.cabinet_closed = true;
-  const claims = cabinetClaims(state);
+
+// These are requests for a second ministry on top of the original endorsement.
+// A friendly bench can settle for less. Keln's own ticket has its negotiated page.
+const DISTRICTS: Record<string, string> = { pm: 'ibicui', opp: 'mognagna', cp: 'tapira', nf: 'tekoku' };
+
+export function wantsPair(state: GameState, party: string): boolean {
+  const actor = state.actors[party];
+  const seats = actor?.seats ?? 0;
+  return !!actor && !!DISTRICTS[party] && seats >= 12 && seats - 2 * actor.loyalty >= 11;
+}
+
+// Both the rehearsal and the signed version use this allocation. No campaign
+// effects, appointment costs or broken promises until Lara signs.
+function allocate(state: GameState, claims: Claim[]) {
+  const f = { ...state.flags };
   const free = (chair: CabinetChair) => f['cabinet.' + chair] === undefined;
   for (const claim of claims) {
     if (claim.all) { for (const chair of claim.wants) if (free(chair)) f['cabinet.' + chair] = claim.party; continue; }
@@ -102,9 +112,71 @@ export function closeCabinetList(state: GameState): void {
     const chair = claim.wants.find(free);
     if (chair) f['cabinet.' + chair] = claim.party;
   }
+  return f;
+}
+
+function review(state: GameState) {
+  const f = state.flags;
+  const claims = cabinetClaims(state);
+  const plan = allocate(state, claims);
+  for (const chair of MINISTRIES) {
+    const holder = plan['cabinet.' + chair];
+    f['draft.' + chair] = holder === 'independent' ? plan['cabinet.' + chair + '.name'] ?? holder : holder ?? 'sitting';
+  }
+  for (const claim of claims) {
+    const deal = outcome({ ...state, flags: plan }, claim);
+    f['draft.deal.' + claim.party] = deal;
+    f['draft.pair.' + claim.party] = !!f['second_bid.' + claim.party] &&
+      claim.wants.every(chair => plan['cabinet.' + chair] === claim.party);
+  }
+  delete f.review_list;
+}
+
+// A campaign is short. The public announcement moves approval now and
+// the organisers keep it there until the candidate or the party walks out.
+function tour(state: GameState, key: string, region: string, level: number) {
+  const applied = Number(state.flags['standing.' + key + '.approval.' + region] ?? 0);
+  if (applied === level) return;
+  applyEffect(state, { type: 'region', regions: [region], index: 'approval', delta: level - applied });
+  hold(state, key, region, 'approval', level);
+}
+
+function pairCampaign(state: GameState, party: string, on: boolean) {
+  const region = DISTRICTS[party];
+  if (!region) return;
+  state.flags['joint_campaign.' + party] = on;
+  tour(state, 'jointCampaign' + party, region, on ? 3 : 0);
+  holdOpinion(state, 'jointCampaign', party, on ? 1 : 0);
+}
+
+/** The list closes: unsettled chairs are given as promised, and each party's outcome is written once. */
+export function closeCabinetList(state: GameState): void {
+  const f = state.flags;
+  delete f.cabinet_closing;
+  if (f.cabinet_closed || !f.candidate) return;
+  f.cabinet_closed = true;
+  const claims = cabinetClaims(state);
+  const plan = allocate(state, claims);
+  for (const chair of MINISTRIES) {
+    const holder = plan['cabinet.' + chair];
+    if (holder !== undefined) f['cabinet.' + chair] = holder;
+    if (holder !== 'independent') delete f['cabinet.' + chair + '.name'];
+  }
+  for (const key of Object.keys(f)) if (key.startsWith('draft.')) delete f[key];
+  if (f['cabinet.education.name'] === 'nara') {
+    f.nara_recruited = true;
+    tour(state, 'naraTour', 'mognagna', f.radio_classes === 'teachers' ? 5 : 3);
+    tour(state, 'naraTour', 'ibicui', 1);
+  }
+  if (f['cabinet.health.name'] === 'porper') {
+    tour(state, 'governorTour', 'mognagna', f.mognagna_route === 'current' ? 4 : 2);
+  }
   for (const claim of claims) {
     const deal = outcome(state, claim);
     f['cabinet_deal.' + claim.party] = deal;
+    if (f['second_bid.' + claim.party] && claim.wants.every(c => f['cabinet.' + c] === claim.party)) {
+      pairCampaign(state, claim.party, true);
+    }
     if (deal === 'second') opinion(state, claim.party, OPINION.second);
     if (deal === 'none') { opinion(state, claim.party, OPINION.none); withdraw(state, claim.party); }
   }
@@ -123,11 +195,26 @@ export function lateCabinetSwitch(state: GameState): void {
   if (!isChair(chair)) return;
   closeCabinetList(state);
   const holder = f['cabinet.' + chair];
+  const previous = f['cabinet.' + chair + '.name'];
+  if (previous === name) return;
+  if (name === 'late_face_1' || name === 'late_face_2') {
+    const legal = name === 'late_face_1';
+    const replacedLead = legal ? f.regional_hour === 'vilar' : f.regional_hour === 'rios';
+    const backing = legal && f.service_public && !f.service_closed ? -1 : 3;
+    applyEffect(state, { type: 'region', regions: [legal ? 'ibira' : 'tekoku'], index: 'approval', delta: backing - (replacedLead ? 4 : 0) });
+    if (replacedLead) f.disowned_lead = legal ? 'vilar' : 'rios';
+    if (f.amended_list && !f.double_revision) {
+      f.double_revision = true;
+      applyEffect(state, { type: 'region', regions: domesticRegions(state).map(region => region.id), index: 'approval', delta: -2 });
+    }
+    f.amended_list = true;
+  }
   f['cabinet.' + chair] = 'independent';
   if (typeof name === 'string') f['cabinet.' + chair + '.name'] = name;
   f.cabinet_listed = true;
   const claim = cabinetClaims(state).find(c => c.party === holder);
   if (!claim) return;
+  if (f['joint_campaign.' + claim.party]) pairCampaign(state, claim.party, false);
   opinion(state, claim.party, OPINION.betrayed);
   withdraw(state, claim.party);
   f['cabinet_betrayed.' + claim.party] = true;
@@ -135,8 +222,24 @@ export function lateCabinetSwitch(state: GameState): void {
   f['cabinet_deal.' + claim.party] = outcome(state, claim) === 'none' ? 'none' : 'second';
 }
 
-/** Run after every choice of a scene: the two moments a scene hands the list to the engine. */
+// Choices within the list remain drafts until the filing is signed. A departure
+// ends the tour but does not erase a recruitment the player already earned.
 export function cabinetAfterChoice(state: GameState): void {
-  if (state.flags.cabinet_closing === true) closeCabinetList(state);
-  if (state.flags.cabinet_switch !== undefined) lateCabinetSwitch(state);
+  const f = state.flags;
+  if (f.candidate && !f.cabinet_closed) {
+    for (const party of Object.keys(DISTRICTS)) {
+      if (isChair(f['ask.' + party]) && isChair(f['ask.' + party + '.fallback']) && wantsPair(state, party)) {
+        f['second_bid.' + party] = true;
+      } else delete f['second_bid.' + party];
+    }
+    if (f.review_list) review(state);
+    if (f.cabinet_closing === true) closeCabinetList(state);
+  }
+  if (f.cabinet_switch !== undefined) lateCabinetSwitch(state);
+  if (f.nara_exit && f['cabinet.education.name'] === 'nara') {
+    tour(state, 'naraTour', 'mognagna', 0);
+    tour(state, 'naraTour', 'ibicui', 0);
+    delete f['cabinet.education.name'];
+    f['cabinet.education'] = 'vacant';
+  }
 }

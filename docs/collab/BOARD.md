@@ -10,7 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
-| GOV-131 | chatgpt | doing | story, mechanics | Next cabinet, party demands, recruits and Nara Luzia | Author request, 14 December |
+| GOV-131 | chatgpt | review | story, mechanics | Next cabinet, party demands, recruits and Nara Luzia | [The next cabinet](GOV-131.md) |
 | GOV-130 | chatgpt | review | story, mechanics | Review political power arcs and make succession matter in the campaign | [The rival ticket](GOV-130.md) |
 | GOV-129 | chatgpt | review | story, mechanics | Presidential and Vanguard abuses of power, exposure and contested reelection | [What the count records](GOV-129.md) |
 | GOV-128 | chatgpt | review | design, tests | Hidden five-crisis award and a proposal on presidential power | [This Is Fine and the limits of presidential power](GOV-128.md) |

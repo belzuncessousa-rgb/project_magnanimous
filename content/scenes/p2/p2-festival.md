@@ -100,6 +100,27 @@ At the foot of the steps, Livia has the organizers' request folded open at the p
 
 The first group after the speech is tuning up as you cross the edge of the square. A man near the steps lifts a chair so a musician can carry her case through.
 
+Nara has the girl from the barrier beside her. They're listening to a recording of the encore on a little red telephone.
+
+> **Nara Luzia:** "Go on, tell her. She can afford it."
+
+> **Lara Vento:** "I'm afraid the Governor got here first."
+
+> **Nara Luzia:** "She wants a copy of the words. For her dad. He can read a song he knows. Give him the newspaper and he says he's left his glasses in the truck."
+
+She scrolls back through a string of photographs. Each one is a sheet of lyrics, handwritten in large capitals, with a time and a frequency at the bottom.
+
+> **Nara Luzia:** "My aunt used to teach the night class here. On Thursdays I do a verse on the radio and she takes the rest of the hour. She'd like to do it in the next valley."
+
+1. **"Give me the frequency. I'll listen on the flight."** `[flag: nara_meeting = listener]` `→ goodbye`
+   ↳ > **Nara Luzia:** "Thursday. If you're still on that plane on Thursday, call me and I'll come and get you."
+2. **"Who'd teach the second class? I'll ask Kaval to call you."** `[flag: nara_meeting = schools]` `→ goodbye`
+   ↳ > **Nara Luzia:** "My aunt has a list. Please warn your minister that she'll have to hang up first."
+3. **"Can we get the two of you in the photograph?"** `[flag: nara_meeting = photo]` `→ goodbye`
+   ↳ Nara gives the girl the telephone. The picture that runs in the morning is of two women looking slightly downwards, waiting for instructions.
+
+## goodbye
+
 1. **Fly back to the capital** `[flag: seen_festival = true]`
 
 → END

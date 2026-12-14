@@ -56,7 +56,7 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
   }
   const publicWorks = shapes!.state!();
   cases.headliner = { ...mixed, picks:{ ...mixed.picks, 'p2-festival':[/I'll go/i],
-    'term-nomination':[/seek the popular movement/i,/file the popular movement/i,/^Communications$/i,/Offer Communications/i] } };
+    'term-nomination':[/seek the popular movement/i,/file the popular movement/i,/^Education$/i, /get Nara Luzia/i, /Nara Luzia for Education/i] } };
   const underworld = { ...mixed.picks, 'p1-blue-room':[/reduce the pressure for now/i],
     'term-cartel-truce':[/let the piranhas/i] };
   cases.piranhas = { ...mixed, picks:underworld };
@@ -126,7 +126,11 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     'term-treasury-late': [/pay down what/i],
     'term-files-reckoning': [/open the cleared/i, /give the department/i],
     'p1-treasury-briefing': [/last government.s doing/i, /cost to finish/i, /prepare all three/i],
-    'term-nomination': [/seek the popular movement/i, /file the popular movement/i, /^communications$/i, /offer communications/i] } };
+    'term-nomination': [/seek the popular movement/i, /file the popular movement/i] } };
+  // Hold the cabinet constant for the district-visit comparison. In another
+  // replay Nara crosses the popularity threshold without changing the Senate vote.
+  cases.naraSenate = { ...cases.senate, picks: { ...cases.senate.picks,
+    'term-nomination': [/seek the popular movement/i, /file the popular movement/i, /^Education$/i, /get Nara Luzia/i, /Nara Luzia for Education/i] } };
   cases.dura = { ...cases.senate, setup(game) {
     // Same policies. Spend one available PT on an actual district visit in each of the last seven turns.
     const close = game.endTurn.bind(game);
@@ -283,11 +287,12 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
       expect(f.pryce_position).toBe('unanswered');
       for (const key of ['alone','preferences','berth']) expect(f['achievement.' + key]).toBeUndefined();
     }
-    if (name === 'senate' || name === 'dura') {
+    if (name === 'senate' || name === 'dura' || name === 'naraSenate') {
+      if (name === 'naraSenate') expect(f['achievement.shot']).toBe(22);
       expect(warnings, name).toEqual([]);
       expect(f.term_ending, name).toBe('removed');
-      expect(Number(f.approval_at_removal) > 60).toBe(name === 'dura');
-      expect(!!f['achievement.dura']).toBe(name === 'dura');
+      expect(Number(f.approval_at_removal) > 60).toBe(name !== 'senate');
+      expect(!!f['achievement.dura']).toBe(name !== 'senate');
       expect(f['achievement.lastDay']).toBeUndefined();
     }
     const unlocked = warnings.length ? [] : Object.keys(achievementNames).filter(id => f['achievement.' + id] !== undefined);

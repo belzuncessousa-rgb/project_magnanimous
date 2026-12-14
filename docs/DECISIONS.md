@@ -350,3 +350,7 @@ The most extreme first-term outcome is apparent reelection after losing the vote
 ## 2026-12-14 - Political violence in the election
 
 Lara should be able to authorise a political killing in an attempt to secure reelection. The decision should involve a real electoral rival or a senior figure in the rival party. Revisit the depth of the political power branches before moving on to more achievements.
+
+## 2026-12-14 - The proposed cabinet
+
+The next cabinet should matter during the election. Party demands should reflect their strength in the Senate and their relationship with Lara. Competing offers for the same post should create a real choice. People Lara meets during the term can become credible recruits through their expertise or their public following. Nara should offer a meaningful popularity benefit and face competition for the appointment.

@@ -23,6 +23,16 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > **Livia Harvan:** "They've got people counting in rooms where they won't even let you bring in a radio. When their figure comes through they'll call us here."
 
+> `[if: flag.double_revision]` **Caio Mertens:** "The morning papers printed your two lists side by side. Every minister who kept his job rang me to make sure."
+
+> `[if: flag.disowned_lead == 'rios']` **Livia Harvan:** "Rios was still answering questions at the depot when they told him you'd given the job to Aral. He left his microphone on."
+
+> `[if: flag.disowned_lead == 'vilar']` **Livia Harvan:** "The court reporters wanted Vilar's comment on her replacement. She told them to ask the woman who'd offered her the job."
+
+> `[if: flag.nara_exit]` **Livia Harvan:** "They've asked for the name of the new Education nominee again. I told them we were a bit occupied."
+
+> `[if: flag.cabinet.education.name == 'nara' && !flag.rival_dead]` **Livia Harvan:** "Nara's asked me for the result in one particular polling station. Apparently her aunt's standing for the school board."
+
 1. **Turn the radio up when they go back to the polling station.**
    ↳ You can hear chairs scraping and someone asking after a missing coat. Then the studio takes over again.
 2. **Ask for a minute of quiet.**

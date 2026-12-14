@@ -503,6 +503,11 @@
   "\"Restore a minimum at the next allocation. You have my word.\"",
   "\"Keep the budget as it is.\""
  ],
+ "institution-school-term/night-school/0": [
+  "\"Keep the Thursday hour local. The day classes come first.\"",
+  "\"Pay the teachers. Put the next valley on the timetable.\"",
+  "\"Take the coffee money. Keep the lessons free.\""
+ ],
  "institution-school-term/opening/0": [
   "\"Ask the districts for a costed staffing schedule.\"",
   "\"Find out which research placements have a supervisor.\"",
@@ -1281,6 +1286,11 @@
   "Speak about schools, clinics and the state being present here every day, not only at festivals."
  ],
  "p2-festival/close/0": [
+  "\"Give me the frequency. I'll listen on the flight.\"",
+  "\"Who'd teach the second class? I'll ask Kaval to call you.\"",
+  "\"Can we get the two of you in the photograph?\""
+ ],
+ "p2-festival/goodbye/0": [
   "Fly back to the capital"
  ],
  "p2-festival/invest/0": [
@@ -2837,9 +2847,33 @@
   "\"Promise what is coming next.\"",
   "\"Promise what is coming next.\""
  ],
- "term-campaign/opening/0": [
+ "term-campaign/calendar/0": [
   "\"Continue with the public appearances.\"",
   "\"End the appearances. Keep my name on the ballot.\""
+ ],
+ "term-campaign/officers/0": [
+  "\"Give her the line. I'll appear before the association.\"",
+  "\"That's a matter for the Senate. Take the next call.\""
+ ],
+ "term-campaign/script/0": [
+  "\"Then let's go on together. Bring the accounts.\"",
+  "\"I'll find somebody else for Education.\""
+ ],
+ "term-campaign/showcase/0": [
+  "\"Leave the hour to the local candidates.\"",
+  "\"Davi Rios with the border families in Tekoku.\"",
+  "\"Rosa Vilar with the court reporters in Ibira.\"",
+  "\"Nuno Sá with the interpreters in Tekoku.\"",
+  "\"Iara Melo at the works exhibition in Tapira.\"",
+  "\"Inês Vidal at the clinic in Sugar Bay.\"",
+  "\"Marta Leal with the teachers in Mognagna.\"",
+  "\"Governor Porper with the mayors in Mognagna.\""
+ ],
+ "term-campaign/thursday/0": [
+  "\"I'll do the first ten minutes. You can take the calls.\"",
+  "\"Give the teachers another year. I'll take the calls with you.\"",
+  "\"No new money. I'll explain the accounts on air.\"",
+  "\"Cancel the phone-in. Read the statement my office sent you.\""
  ],
  "term-cartel-dominance/decide/0": [
   "\"Darian, who runs this town now?\"",
@@ -3532,9 +3566,18 @@
   "\"Take up the Capital Party's invitation.\"",
   "\"Who would the bench send to the cabinet?\""
  ],
- "term-nomination/list-communications/0": [
-  "\"No secretariat. The press office does the work.\"",
-  "\"Offer Communications to the headliner from the festival.\""
+ "term-nomination/folders/0": [
+  "\"Leave the list as it stands. Read it back before I sign.\"",
+  "Defense",
+  "Justice, Interior and Labour",
+  "Intelligence",
+  "Planning and Development",
+  "Health and Social Programmes",
+  "Education",
+  "\"Ask the Movement about Health and Planning together.\"",
+  "\"Call Odel about Justice and Intelligence together.\"",
+  "\"Ask Daur why he needs two ministries.\"",
+  "\"Call Trembolo about Planning and Justice together.\""
  ],
  "term-nomination/list-defense/0": [
   "\"Defense stays as it stands.\"",
@@ -3549,13 +3592,15 @@
   "\"Education goes to the Alliance's name.\"",
   "\"Education goes to Faith and Family's name.\"",
   "\"Education goes to the National Front's name.\"",
-  "\"Name the person I met for Education.\""
+  "\"Name Marta Leal for Education.\"",
+  "\"Get Nara Luzia on the phone about Education.\""
  ],
  "term-nomination/list-health/0": [
   "\"Health and Social Programmes stays as it stands.\"",
   "\"Owin Dara keeps Health and Social Programmes, whatever was promised.\"",
   "\"Health and Social Programmes goes to the Movement bench's name.\"",
-  "\"Name the person I met for Health and Social Programmes.\""
+  "\"Name Inês Vidal for Health and Social Programmes.\"",
+  "\"Ask Porper to stand for Health in his own right.\""
  ],
  "term-nomination/list-intelligence/0": [
   "\"Intelligence stays as it stands.\"",
@@ -3581,21 +3626,40 @@
   "\"Planning and Development goes to the Movement bench's name.\"",
   "\"Name the person I met for Planning and Development.\""
  ],
- "term-nomination/list/0": [
-  "\"Leave the list as it stands.\"",
-  "Defense",
-  "Justice, Interior and Labour",
-  "Intelligence",
-  "Planning and Development",
-  "Health and Social Programmes",
-  "Education",
-  "Communications"
+ "term-nomination/luzia/0": [
+  "\"Who's going to run the schools while you're on the radio?\"",
+  "\"Nara Luzia for Education. Put her on the list.\"",
+  "\"I'll take the tickets. Let me think about the job.\""
  ],
  "term-nomination/opening/0": [
   "\"Seek the Popular Movement nomination.\"",
   "\"Accept the Communist Vanguard invitation to enter its selection.\"",
   "\"Accept the Capital Party invitation to enter its selection.\"",
   "\"Finish the term without standing.\""
+ ],
+ "term-nomination/pair-cp/0": [
+  "\"Give your bench Planning and Justice. I'll open the congress.\"",
+  "\"I'll take the questions myself. Leave the draft alone.\""
+ ],
+ "term-nomination/pair-nf/0": [
+  "\"Put Vilas at Education and Prado at Defense.\"",
+  "\"You can have the hall. I'm keeping the list open.\""
+ ],
+ "term-nomination/pair-opp/0": [
+  "\"Write in Moura and Arantes. I'll take the week.\"",
+  "\"The radio will do. I'll finish the list myself.\""
+ ],
+ "term-nomination/pair-pm/0": [
+  "\"Put the Movement down for both jobs. Book the tour.\"",
+  "\"I'll decide one job at a time.\""
+ ],
+ "term-nomination/porper/0": [
+  "\"Give Porper Health. The towns can set the schedules.\"",
+  "\"Send the timetable to Dara. I'll call you about the bus.\""
+ ],
+ "term-nomination/review-list/0": [
+  "\"Sign it. Leave the list as it stands.\"",
+  "\"Hold the photograph. I want to make a change.\""
  ],
  "term-nomination/security-terms/0": [
   "\"Defense.\"",
@@ -3604,6 +3668,10 @@
   "\"Not that name for Defense. Ask your conference for another.\"",
   "\"Not that name for Intelligence. Ask your conference for another.\"",
   "\"Neither, with those names. One chair, as the first line says.\""
+ ],
+ "term-nomination/staff/0": [
+  "\"I'll take that chance. Put Nara Luzia down for Education.\"",
+  "\"I want to look at the other names again.\""
  ],
  "term-nomination/ticket-terms/0": [
   "\"Then we have a ticket.\"",

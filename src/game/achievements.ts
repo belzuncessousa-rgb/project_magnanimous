@@ -12,7 +12,7 @@ export { rememberHighs };
 
 export const achievementNames: Record<string, string> = {
   castle: 'The Woman in the High Castle', die: 'You Win or You Die', certificate: 'By a Single Signature',
-  workers: 'Workers of Kunasai, Unite!', order: "That's an Order from Your Commander",
+  shot: 'A Tall Order', workers: 'Workers of Kunasai, Unite!', order: "That's an Order from Your Commander",
   beaches: 'We Shall Fight Them on the Beaches', wonderful: 'They Call Me Wonderful',
   material: 'Material Girl', midas: 'The Midas Touch', blue: 'Blue Pill', red: 'Red Pill',
   domestic: 'Made in Kunasai', dura: 'Dura Lex', stick: 'Big Stick',
@@ -114,7 +114,7 @@ export function termAchievements(s: GameState): string[] {
       f['vote.strike_package'] === 'passed' || f['vote.strike_package'] === 'watered' ||
       f['vote.church_donations'] === 'passed'),
     fine: crises >= 5,
-    shot: f['cabinet.communications'] === 'celebrity',
+    shot: !!f.nara_recruited || f['cabinet.communications'] === 'celebrity',
     disturbing: established,
     sunday: completed && status === 'secular' && f.tabernacle_visit_status === 2 && !f.tabernacle_spoke && !f.pulpit_tour,
     bread: f.faith_table === 'common' && !!f.muul_bridge && !!f.communion_stood,

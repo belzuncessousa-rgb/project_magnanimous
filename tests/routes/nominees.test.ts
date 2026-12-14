@@ -9,7 +9,8 @@ import { Game } from '../../src/game/game';
 import { resolveVote } from '../../src/game/politics';
 import { countElection } from '../../src/game/term';
 import { coalitionSupport } from '../../src/game/election';
-import { COVETED, MINISTRIES } from '../../src/game/cabinet';
+import { termAchievements } from '../../src/game/achievements';
+import { closeCabinetList, COVETED, MINISTRIES, wantsPair } from '../../src/game/cabinet';
 
 type Flags = Record<string, string | number | boolean>;
 
@@ -364,7 +365,8 @@ describe('the cabinet for the run: people met during the term', () => {
     const none = fixture(8, 1, {}, loyal('pm', 2));
     const skipped = play(none, 'term-nomination', pm);
     expect(none.state.flags.candidate).toBe('pm');
-    expect(skipped.offered).not.toMatch(/leave the list as it stands/i);
+    expect(skipped.offered).toMatch(/Health and Social Programmes/);
+    expect(skipped.offered).not.toMatch(/get Nara|Marta Leal|Porper to stand/i);
 
     const met = fixture(8, 1, { 'met.independent_defense': true, 'met.independent_health': true }, loyal('pm', 2));
     const cabinetFlags = (game: Game) => Object.keys(game.state.flags).filter(k => k.startsWith('cabinet'));
@@ -557,22 +559,22 @@ describe('the cabinet for the run: people met during the term', () => {
     expect(game.availableScenes().map(scene => scene.id)).not.toContain('party-fff-endorsement');
   });
 
-  it('Communications: a small cost, one campaign point the election already reads, and a risk line', () => {
+  it('Nara competes for Education, with no extra office, while older appointments still play', () => {
     const game = fixture(8, 1, { 'met.celebrity_communications': true }, loyal('pm', 2));
     const money = game.state.resources.FC;
-    const { heard } = play(game, 'term-nomination', [...pm, /^Communications$/, /offer communications/i]);
-    expect(heard).toMatch(/not a ministry/);
-    expect(game.state.flags).toMatchObject({ 'cabinet.communications': 'celebrity', 'cabinet.communications.name': 'celebrity_communications' });
-    // the name fills halls where she is from: approval in Mognagna, for the days of the campaign
-    expect(game.state.regions.mognagna!.approval).toBeCloseTo(Game.newGame(content).state.regions.mognagna!.approval + 1.5);
-    expect(game.state.resources.FC).toBe(money - 0.5);
+    const { heard, offered } = play(game, 'term-nomination', [...pm, /^Education$/, /get nara luzia/i, /nara luzia for education/i]);
+    expect(heard).toMatch(/Education · Nara Luzia/);
+    expect(offered).not.toMatch(/^Communications$/m);
+    expect(game.state.flags).toMatchObject({ 'cabinet.education': 'independent', 'cabinet.education.name': 'nara', nara_recruited: true });
+    expect(game.state.regions.mognagna!.approval).toBeCloseTo(Game.newGame(content).state.regions.mognagna!.approval + 3);
+    expect(game.state.resources.FC).toBe(money);
     expect(content.ministries.some(m => /communication/i.test(m.id))).toBe(false);
     const later = fixture(8, 2, { candidate: 'pm', 'cabinet.communications': 'celebrity' });
     expect(play(later, 'term-campaign').heard).toMatch(/Nara said to bring a sandwich/);
     // declined: nothing is written
     const no = fixture(8, 1, { 'met.celebrity_communications': true }, loyal('pm', 2));
-    play(no, 'term-nomination', [...pm, /^Communications$/, /no secretariat/i]);
-    expect(no.state.flags['cabinet.communications']).toBeUndefined();
+    play(no, 'term-nomination', [...pm, /^Education$/, /get nara luzia/i, /take the tickets/i]);
+    expect(no.state.flags.nara_recruited).toBeUndefined();
     expect(no.state.regions.mognagna!.approval).toBe(Game.newGame(content).state.regions.mognagna!.approval);
   });
 
@@ -631,5 +633,137 @@ describe('the cabinet for the run: people met during the term', () => {
     const lost = play(fixture(8, 3, { term_ending: 'defeated', election_winner: 'solano', candidate: 'pm', cabinet_listed: true, 'cabinet.education': 'independent', 'cabinet.education.name': 'independent_education' }), 'term-epilogue').heard;
     expect(lost).toMatch(/It was never used/);
     expect(lost).not.toMatch(/Education goes to/);
+  });
+});
+
+describe('The proposed cabinet before the count', () => {
+  const light = { 'met.celebrity_communications': true, 'met.independent_education': true, radio_classes: 'teachers' };
+  const recruit = [/^Education$/, /get nara luzia/i, /nara luzia for education/i];
+  it('pitches two offices as a function of both seats and trust, without changing a signed Vanguard page', () => {
+    const game = fixture(8, 1, {}, loyal('pm', 6));
+    expect(wantsPair(game.state, 'pm')).toBe(true);
+    game.state.actors.pm!.seats = 21;
+    expect(wantsPair(game.state, 'pm')).toBe(false);
+    game.state.actors.pm!.seats = 24;
+    loyal('pm', 8)(game);
+    expect(wantsPair(game.state, 'pm')).toBe(false);
+    loyal('opp', 2)(game);
+    expect(wantsPair(game.state, 'opp')).toBe(true);
+    expect(wantsPair(game.state, 'cv')).toBe(false);
+  });
+
+  it('can settle a second demand across the table, and take the offer back before signing', () => {
+    const game = fixture(8, 1, {}, loyal('pm', 2));
+    const result = play(game, 'term-nomination', [...pm, /ask the movement about health/i, /movement down for both/i,
+      /read it back/i, /hold the photograph/i, /^Planning and Development$/, /marne keeps/i]);
+    expect(result.heard).toMatch(/access road[\s\S]*Both Movement names are in/);
+    expect(game.state.flags['cabinet.planning']).toBe('sitting');
+    expect(game.state.flags['cabinet.health']).toBe('pm');
+    expect(game.state.flags['joint_campaign.pm']).toBeUndefined();
+    const game2 = fixture(8,1,{},loyal('pm',2));
+    play(game2, 'term-nomination', [...pm, /ask the movement about health/i, /movement down for both/i]);
+    expect(game2.state.flags['joint_campaign.pm']).toBe(true);
+    expect(game2.state.flags['cabinet.planning']).toBe('pm');
+  });
+
+  it('reviews a losing promise, changes the draft and announces only the corrected slate', () => {
+    const game = fixture(8, 1, { ...light, 'ask.ca': 'education', 'ask.ca.fallback': 'justice', 'coalition_offer.ca': 'accepted' }, loyal('pm', 2));
+    const before = game.state.regions.mognagna!.approval;
+    const { heard } = play(game, 'term-nomination', [...pm, ...recruit, /^Justice, Interior/, /renata salgado keeps/i,
+      /read it back/i, /hold the photograph/i, /^Education$/, /education goes to the alliance/i]);
+    expect(heard).toMatch(/Education · Nara Luzia[\s\S]*Telves gets nothing[\s\S]*Education · Maria Curite/);
+    expect(game.state.flags).toMatchObject({ 'cabinet.education': 'ca', 'cabinet_deal.ca': 'first', 'coalition_offer.ca': 'accepted' });
+    for (const k of ['nara_recruited','cabinet.education.name','cabinet_broken.ca','draft.education']) expect(game.state.flags[k], k).toBeUndefined();
+    expect(game.state.regions.mognagna!.approval).toBe(before);
+  });
+
+  it('gives Odel a second ministry only on request and loses the tour on a late betrayal', () => {
+    const asks = { 'ask.opp': 'justice', 'ask.opp.fallback': 'intelligence', bench_debts: 'honoured' };
+    const game = fixture(8, 1, asks, loyal('pm', 2));
+    const before = game.state.regions.mognagna!.approval;
+    const {heard} = play(game, 'term-nomination', [...pm, /^Justice, Interior/, /to the opp's name/i, /^Intelligence$/, /to the opp's name/i]);
+    expect(heard).toMatch(/Odel sent back/);
+    expect(game.state.flags).toMatchObject({ 'joint_campaign.opp': true, 'cabinet.justice': 'opp', 'cabinet.intelligence': 'opp' });
+    expect(game.state.regions.mognagna!.approval).toBeCloseTo(before + 3);
+    closeCabinetList(game.state);
+    expect(game.state.regions.mognagna!.approval).toBeCloseTo(before + 3);
+    play(game, 'term-final-address', [/jurist for justice/i]);
+    expect(game.state.flags).toMatchObject({ 'joint_campaign.opp': false, 'cabinet_betrayed.opp': true, bench_debts: 'broken' });
+    expect(game.state.regions.mognagna!.approval).toBeCloseTo(before);
+    const plain = fixture(8, 1, asks, loyal('pm', 2));
+    play(plain, 'term-nomination', pm);
+    expect(plain.state.flags['cabinet.intelligence']).toBeUndefined();
+  });
+
+  it('makes it possible to lose a nominee without losing the achievement or installing her at the handover', () => {
+    const game = fixture(8, 1, light, loyal('pm', 3));
+    const before = game.state.regions.mognagna!.approval;
+    play(game, 'term-nomination', [...pm, ...recruit]);
+    expect(game.state.regions.mognagna!.approval).toBeCloseTo(before + 5);
+    const air = play(game, 'term-campaign', [/cancel the phone/i, /find somebody else/i]);
+    expect(air.heard).toMatch(/Take my name off the list/);
+    expect(game.state.flags).toMatchObject({ 'cabinet.education': 'vacant', nara_exit: 'script' });
+    expect(game.state.flags['standing.naraTour.approval.mognagna']).toBeUndefined();
+    expect(game.state.regions.mognagna!.approval).toBeLessThan(before);
+    expect(termAchievements(game.state)).toContain('shot');
+    const ending = fixture(8, 3, { ...game.state.flags, term_ending: 'reelected', election_winner: 'lara' });
+    expect(play(ending, 'term-epilogue').heard).not.toMatch(/Nara Luzia takes Education/);
+    expect(ending.state.flags['legacy.education']).toBe('vacant');
+  });
+
+  it('a contested return, a public inquiry and a legitimate win give different answers from Nara', () => {
+    for (const [cause, result] of [['installed','declined'],['death','pending'],['won','nara']]) {
+      const game = fixture(8,3,{ candidate:'pm',term_ending:'reelected',election_winner:'lara',cabinet_listed:true,
+        'cabinet.education':'independent','cabinet.education.name':'nara',nara_recruited:true,
+        ...(cause === 'installed' ? {return_outcome:'installed',return_winner:'solano'} : cause === 'death' ? {rival_dead:'lucas'} : {}) });
+      const {heard} = play(game, 'term-epilogue');
+      expect(game.state.flags['legacy.education']).toBe(result);
+      expect(heard.includes('Nara Luzia takes Education')).toBe(cause === 'won');
+    }
+  });
+
+  it('makes the teachers’ question consequential once the political office is public', () => {
+    const prepare = () => fixture(8, 2, {
+      candidate: 'pm', 'cabinet.education': 'independent', 'cabinet.education.name': 'nara',
+      cabinet_closed: true, nara_recruited: true, service_public: true, radio_classes: 'teachers',
+    });
+    const accepted = prepare();
+    const before = accepted.state.resources.FC;
+    play(accepted, 'term-campaign', [/give the teachers another year/i, /give her the line/i]);
+    expect(accepted.state.flags.nara_testimony).toBe(true);
+    expect(accepted.state.flags.nara_exit).toBeUndefined();
+    expect(accepted.state.resources.FC).toBeCloseTo(before - 2);
+    const refused = prepare();
+    play(refused, 'term-campaign', [/no new money/i, /matter for the senate/i]);
+    expect(refused.state.flags).toMatchObject({ nara_exit:'officers', 'cabinet.education':'vacant' });
+    expect(refused.state.resources.FC).toBeCloseTo(before);
+    const broke = prepare();
+    broke.state.resources.FC = 0;
+    play(broke, 'term-campaign', [/give the teachers another year/i, /no new money/i, /give her the line/i]);
+    expect(broke.state.flags.nara_air).toBe('open');
+    expect(broke.state.resources.FC).toBe(0);
+  });
+
+  it('lets Daur use a fragile pact for two jobs while an existing endorsement stays on the table', () => {
+    const game = fixture(8, 1, { 'ask.nf':'education', 'ask.nf.fallback':'defense', nf_pact:'tekoku',
+      'ask.ca':'education', 'ask.ca.fallback':'justice', 'coalition_offer.ca':'accepted' }, loyal('pm', 7));
+    loyal('nf', 0)(game);
+    const result = play(game, 'term-nomination', [...pm, /ask daur why/i, /put vilas at education/i]);
+    expect(result.heard).toMatch(/pension society/);
+    expect(game.state.flags).toMatchObject({ 'joint_campaign.nf':true, 'cabinet.education':'nf',
+      'cabinet.defense':'nf', 'cabinet.justice':'ca', 'cabinet_deal.ca':'second', 'coalition_offer.ca':'accepted' });
+  });
+
+  it('books a single specialist and rewards a government that already funded the service', () => {
+    const playHour = (paid:boolean) => {
+      const game=fixture(8,2,{candidate:'pm', 'cabinet.health.name':'independent_health', 'cabinet.intelligence.name':'independent_intelligence','initiative.public_health':paid});
+      const before=game.state.regions.mognagna!.approval;
+      const {offered}=play(game,'term-campaign',[/continue with the public/i,/vidal at the clinic/i,/nuno sá with/i]);
+      expect(offered).toMatch(/Nuno Sá/);
+      expect(game.state.flags.regional_hour).toBe('vidal');
+      return game.state.regions.mognagna!.approval - before;
+    };
+    expect(playHour(true)).toBeCloseTo(5);
+    expect(playHour(false)).toBeCloseTo(1);
   });
 });
