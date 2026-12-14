@@ -10,6 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
+| GOV-128 | chatgpt | doing | design, tests | Verify This Is Fine as a hidden first-term award and review political power options | Author request, 14 December |
 | GOV-127 | chatgpt | review | design, mechanics | Faith across government, first-term outcomes and achievement 28 | [The churches and the Republic](GOV-127.md) |
 | GOV-126 | chatgpt | review | design, mechanics | Tauá timing and achievement 27, presidential immunity during a corruption inquiry | [Timing and route checks](GOV-126.md) |
 | GOV-125 | chatgpt | review | design, mechanics | Unrestricted mining, environmental awards and first-term diplomacy | [Awards and replay evidence](GOV-125.md) |
