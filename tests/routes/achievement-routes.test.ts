@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { achievementNames, termAchievements } from '../../src/game/achievements';
 import { termRecord } from '../../src/game/election';
 import { nationalAvg } from '../../src/core/query';
+import { policyCases } from './foreign-policy';
 import { governments } from './election-governments';
 import { approach } from './government-plans';
 import { families, stressCases } from './bal01-routes';
@@ -131,18 +132,34 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
       return close();
     };
   } };
+  const policy = policyCases(mixed, cases.charter);
+  Object.assign(cases, policy.cases);
   const proof: Record<string, string[]> = {
+    ...policy.proof,
     workers: ['workers'], institute: ['stick'], beaches: ['beaches'], strawberry: ['domestic'], privatise: ['market'],
     threeAxes: ['dictum', 'principles', 'lastDay', 'veni'], fontes: ['order', 'spineless'],
     dura: ['wonderful', 'dura'],
   };
   for (const [name, route] of Object.entries(cases)) {
-    const seed = name === 'members' ? 17 : 1;
+    const seed = name === 'members' ? 17 : policy.cases[name]?.seed ?? 1;
     const { game, warnings } = runRoute({ ...route, seed });
     const s = game.state, f = s.flags;
     if (proof[name]) {
       expect(warnings, name).toEqual([]);
       for (const id of proof[name]!) expect(f['achievement.' + id], name + ' / ' + id).toBeTypeOf('number');
+    }
+    if (name === 'simpleExchange' || name === 'failedSamples') {
+      expect(warnings, name).toEqual([]);
+      expect(f.veldmoor_terms).toBe('academy');
+      expect(!!f.veldmoor_samples_pending).toBe(name === 'failedSamples');
+      expect(f.veldmoor_member).toBeUndefined();
+      expect(f['achievement.academy']).toBeUndefined();
+    }
+    if (name === 'unanswered') {
+      expect(warnings).toEqual([]);
+      expect(f.zharan_port_unanswered).toBe(true);
+      expect(f.pryce_position).toBe('unanswered');
+      for (const key of ['alone','preferences','berth']) expect(f['achievement.' + key]).toBeUndefined();
     }
     if (name === 'senate' || name === 'dura') {
       expect(warnings, name).toEqual([]);
@@ -153,6 +170,9 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     }
     const unlocked = warnings.length ? [] : Object.keys(achievementNames).filter(id => f['achievement.' + id] !== undefined);
     rows.push({ name, seed, warnings, unlocked, peak: f['peak.approval'], atRemoval: f.approval_at_removal, ending: f.term_ending, ...termRecord(s), approval: nationalAvg(s,'approval'),
+      diplomacy: { stance: f['record.abroad'], rebuff: f['record.abroad.refused'], funding: f.project2_financing,
+        federation: s.countries.federation?.relation, zharan: s.countries.zharan?.relation, academy: f.veldmoor_member,
+        charter: f.arenza_charter_in_force, vassel: f.vassel_member, tarev: f.tarev_outcome, strait: f.strait_second },
       military: s.nation.militaryProwess, awards: warnings.length ? [] : termAchievements(s),
       completed: [1,2,3,4].map(i => f['project' + i + '_operating']),
       orders: [1,2,3,4].map(i => f['project' + i + '_awarded']),

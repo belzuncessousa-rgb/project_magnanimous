@@ -20,6 +20,10 @@ Fontes has stayed for the laboratory report. He puts his finger against the date
 
 > `[if: flag.taua_discharge]` **Tobias Marne:** "Repair, at Tauá. The sample above the yard passed. Below it, the intake had to close twice."
 
+> `[if: flag.taua_extra_shifts >= 3 && flag.taua_discharge]` **Alexander Fontes:** "The operator cleared the stockpile on the extra shift. The last two returns are back at the original estimate."
+
+> `[if: flag.taua_extra_shifts >= 3 && flag.taua_discharge]` **Tobias Marne:** "Both councils have asked for a hearing on the landing. They're sending someone from the water office this time."
+
 > `[if: flag.mine_water_turns && !flag.taua_discharge]` **Tobias Marne:** "The last sample below Tauá was better. There are still deposits along the bank."
 
 > `[if: flag.taua_water && !flag.mine_water_turns && !flag.taua_treated]` **Tobias Marne:** "Prevention at Tauá. We have the plans. I've no failed test below the yard."

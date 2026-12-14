@@ -1,11 +1,12 @@
-// The first 25 designs have named, campaign-local awards. Later ideas remain audit checks.
+// Only entries in achievementNames issue campaign awards. Other outcomes remain design checks.
 import { ASSETS, PROJECT_SLOTS, mineClosed, projectForm, soldAssets } from '../core/control';
 import { BIG_STICK, WONDERFUL, grant, rememberHighs } from '../core/milestones';
 import { domesticRegions, nationalAvg } from '../core/query';
 import type { GameState } from '../core/types';
-import { submission, termRecord } from './election';
+import { submission, submissionParts, termRecord } from './election';
+import { EXTRA_SHIFT_TURNS, unrestrictedYard } from './conservation';
 import { paymentOnRecord, scandal } from './integrity';
-import { partnershipStage } from './record';
+import { foreignStance, powerBreaks, RECORD_TUNING } from './record';
 
 export { rememberHighs };
 
@@ -18,6 +19,13 @@ export const achievementNames: Record<string, string> = {
   principles: "It's Called Principles", spineless: 'Broad Church', market: 'Freest Market',
   lastDay: 'Until the Last Day', veni: 'Veni, Vidi, Vici', dictum: 'Dictum Factum',
   swimming: 'Just Keep Swimming', survives: "What Doesn’t Kill Me", better: 'Much Better',
+  trees: "Turns Out Trees Aren't the Most Unique Thing in Ibira",
+  scenic: 'The Scenic Route', recovered: 'Water Under the Bridge', drought: 'Drought Is Coming',
+  bffs: 'BFFs', house: 'Full House', juggler: 'Knife Juggler',
+  money: 'You Can Always Trust in Money', eastern: 'The Eastern Wind',
+  preferences: 'The Price of Saying No', berth: 'No Room at the Port', alone: 'A Plague on Both Your Houses',
+  academy: 'A Seat in the Cold', twoMasters: 'Serving Two Masters',
+  mediation: 'The Eleventh Hour', neighbours: 'Good Neighbours',
 };
 
 /** Only the four promises from the inauguration's commitment menu count. */
@@ -50,7 +58,19 @@ export function termAchievements(s: GameState): string[] {
   const income = f.lara_offer === 'accepted' && Number(f.lara_benefit) >= 2;
   const both = r.col > 0 && r.gdpPct > 0;
   const clean = !f.corruption && !f.path_corrupt && !f.lara_benefit && f['record.corruption'] === 'clean';
-  const advanced = partnershipStage(s);
+  const stance = foreignStance(s);
+  const breaks = powerBreaks(s);
+  const parts = submissionParts(s);
+  // A hard line in an earlier conversation cannot cancel a concession on paper.
+  const tiedA = f.pryce_position === 'concede' || f.debt_creditor === 'federation' ||
+    f['security_coop.federation'] === 'full' || f.tech_partner === 'federation' ||
+    f.export_agreement === 'concession' || f.ore_offtake === 'concession' || !!f.fund_privatisation ||
+    f.fiscal_bank_instruction === 'signed_deferral' || !!f.fund_deferral_turn;
+  const tiedZ = f.zharan_port === 'lease' || f.debt_creditor === 'zharan' || f['security_coop.zharan'] === 'full' ||
+    f.tech_partner === 'zharan' || !!f.zharan_financing || !!f.zharan_in_ibira || !!f.rail_equipment_loan_drawn ||
+    f.rail_export_order === 'reserved' || f.zharan_trade === 'mognagna';
+  const liveSecond = !!f.project2_operating && f.project2_operating === f.project2_awarded && !mineClosed(s, 2);
+  const charter = !!f.arenza_charter_in_force;
   const promises = speechPledges(s);
   const checks: Record<string, boolean> = {
     workers: won && (f.candidate === 'cv' || f['coalition_offer.cv'] === 'accepted'),
@@ -81,11 +101,25 @@ export function termAchievements(s: GameState): string[] {
       f['vote.church_donations'] === 'passed'),
     fine: crises >= 5,
     shot: f['cabinet.communications'] === 'celebrity',
-    drought: completed && f.famine_relief === 1 && (built.has(3) || f.regional_water === 'delivered'),
-    bffs: advanced >= 2,
-    house: advanced >= 3 && !!f.vassel_member,
-    juggler: completed && f.project2_financing === 'both' && !!f.project2_operating && submission(s) === 0,
-    money: completed && f['record.abroad'] === 'federation',
+    trees: unrestrictedYard(s) && Number(f.taua_extra_shifts) >= EXTRA_SHIFT_TURNS,
+    scenic: !!f.forest_visits && !!f.taua_treated && built.has(1) && !f.ibira_consent_breach,
+    recovered: f.bank_repair === 'mine' && !!f.taua_treated && !!f.water_recovered && !!f.taua_failed_sample &&
+      built.has(1) && !f.tekoku_external_jurisdiction,
+    drought: completed && f.famine_relief === 1 && (built.has(3) || (f.well_order === 'repair' && !!f.wells_serving)),
+    bffs: charter,
+    house: charter && !!f.vassel_member,
+    juggler: completed && f.project2_financing === 'both' && !f.project2_advance_returned && liveSecond &&
+      submission(s) === 0 && !tiedA && !tiedZ && !f['concession_foreign.project1'] && !f['concession_foreign.project2'],
+    money: completed && stance === 'federation' && tiedA,
+    eastern: completed && stance === 'zharan' && tiedZ,
+    preferences: completed && breaks.federation,
+    berth: completed && breaks.zharan,
+    alone: completed && breaks.federation && breaks.zharan,
+    academy: completed && (breaks.federation || breaks.zharan) && !!f.veldmoor_member && !f.tekoku_external_jurisdiction,
+    twoMasters: completed && stance === 'dependent' && tiedA && tiedZ &&
+      parts.federation >= RECORD_TUNING.alignedConcessions && parts.zharan >= RECORD_TUNING.alignedConcessions,
+    mediation: f.strait_second === 'mediated' && f.strait_outcome === 'mediated' && !!f.strait_crisis_resolved,
+    neighbours: f.tarev_outcome === 'regional' && charter && !!f.vassel_member,
     granary: f.farm_result === 'orders' && f.farm_sales_route === 'train' && Number(f.farm_income) > 0,
     flow: completed && !s.crisis.strikes?.fired && !f.crisis_strikes && !f.strike_outcome,
     fair: income,

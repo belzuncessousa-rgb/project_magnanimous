@@ -36,6 +36,20 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 `[if: flag.well_short]` Four towns in Mognagna still have dry taps by noon.
 
+`[if: flag.record.abroad.refused == 'both' && flag.vassel_member]` Both embassies have declined the invitation to the trade fair. Vassel wants to know if the three partners can share a stand this year.
+
+`[if: flag.record.abroad.refused == 'both' && !flag.vassel_member]` The trade fair has two empty stands on the main aisle. The Arennian and Zharani delegations declined their invitations a day apart.
+
+`[if: flag.record.abroad.refused == 'federation']` The exporters' association has attached a table of what it costs to land a crate in Moreya since Congress withdrew the preference.
+
+`[if: flag.record.abroad.refused == 'zharan']` The port authority has returned Sadrah's draft lease to the embassy. The covering letter gives the dates of the next public auction for berths.
+
+`[if: flag.record.abroad.refused != 'none' && flag.veldmoor_member && !flag.tekoku_external_jurisdiction]` The rector in Atiaiaba has sent the itinerary for Veldmoor. The university's first vote on the Academy council will concern the cost of sharing laboratory equipment.
+
+`[if: flag.project2_financing == 'both' && flag.project2_operating && !flag.project2_advance_returned]` Two banks have asked to be listed first in the credits for the second project. Marne has put their names side by side.
+
+`[if: flag.tarev_outcome == 'regional' && flag.vassel_member]` The three delegations have asked for a copy of the letter they sent Tarev. It's the first paper in the archive with all three signatures.
+
 > **Livia Harvan:** "The press office wants an account of what we’ve done. I’ve checked what we can publish. Anything we still owe someone an answer on is here, with the name of the office handling it."
 
 > `[if: flag.project1_access_reply == 'public']` **Livia Harvan:** "The district offices have posted the exact area served by the first order, with the contact for people outside it."

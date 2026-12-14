@@ -21,7 +21,7 @@ export const PORT_DEALS = ['strike_deal', 'compact', 'indexed', 'sectoral'] as c
  */
 export function applyPreferenceCut(state: GameState): void {
   const f = state.flags;
-  if (f.federation_preferences_cut) return;
+  if (f.federation_preferences_cut || f.trade_preference_cut) return;
   const federation = state.countries.federation;
   if (federation) federation.trade *= 1 - CHAPTER_FOUR_TUNING.preferenceCut;
   f.federation_preferences_cut = true;

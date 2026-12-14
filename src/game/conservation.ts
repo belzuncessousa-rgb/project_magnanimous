@@ -19,6 +19,15 @@ function exposure(s: GameState, key: string, active: boolean, limit = 3): number
   return next;
 }
 
+// The temporary second shift works through the ore already cleared for the larger yard.
+// Only operating periods use up that stock. Reopening never creates a second stockpile.
+export const EXTRA_SHIFT_TURNS = 3;
+export function unrestrictedYard(s: GameState): boolean {
+  const f = s.flags;
+  return f.project1_operating === 1 && !mineClosed(s, 1) && f.taua_award_scope === 'full' &&
+    !!f.ibira_consent_breach && f.taua_water === 'waiver';
+}
+
 export function waterExpertise(s: GameState): boolean {
   return nationalAvg(s, 'education') >= 64 || s.flags.veldmoor_terms === 'academy' ||
     !!s.flags['initiative.higher_ed'] || (running(s, 2) && !s.flags.tekoku_external_jurisdiction);
@@ -90,11 +99,18 @@ export function conservationTurn(s: GameState): void {
   const overCapacity = f.taua_award_scope === 'full' || (opening && !signed && !replant);
   const exposed = mine && !protectedMine && (noPonds || overCapacity);
   const ore = exposure(s, 'mine_water_turns', exposed, noPonds ? 3 : 2);
+  if (unrestrictedYard(s)) {
+    f.taua_extra_shifts = Math.min(EXTRA_SHIFT_TURNS + 1, Number(f.taua_extra_shifts ?? 0) + 1);
+  }
   f.taua_treated = mine && protectedMine;
   f.taua_discharge = exposed;
+  if (exposed) f.taua_failed_sample = true;
   hold(s, 'mineWater', 'ibira', 'health', -2 * ore);
   hold(s, 'mineWater', 'ibira', 'household', -ore);
-  hold(s, 'mineWater', 'ibira', 'stability', -ore);
+  // Losing the landing while those same councils are contesting the yard turns
+  // repeated failures into a local dispute. Repair or shutdown lets it recede.
+  const dispute = f.ibira_consent_breach && f.taua_water_waived ? Math.max(0, ore - 1) * 3 : 0;
+  hold(s, 'mineWater', 'ibira', 'stability', -ore - dispute);
   // Shorter loads and extra maintenance constrain usable infrastructure. Health and income
   // enter living conditions directly. The education and stability terms of GDP still apply.
   const previous = Number(f.river_load ?? 0);

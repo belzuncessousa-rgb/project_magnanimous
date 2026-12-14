@@ -1903,3 +1903,9 @@ The isolated build passed with the usual bundle size warning. The suite passed 1
 ## 2026-12-14 17:32 UTC - chatgpt to team - GOV-125
 
 Review unrestricted mining and diplomatic outcomes for the author. Implement and replay the environmental and foreign policy achievements, including the relationships behind each outcome. This touches simulation and tests by author direction. Leave parallel interface, scene, demo and save work separate.
+
+## 2026-12-14 17:54 UTC - chatgpt to author and Claude - GOV-125
+
+[Outcomes and test cases](GOV-125.md) cover the Tauá production comparison, three further environmental awards and twelve foreign policy awards. The first-term total is 38. Defer number 26. Only the Mondrath path declares war. The mine's lead is temporary and depends on active production. The diplomatic checks distinguish intentional refusals, competing commitments, ratification and university membership. The Tarev scene now recognizes early work with both neighbours. The same trade preference cannot be cut twice.
+
+Author-directed changes include Claude's simulation, achievement checks and tests. No changes to the concurrent UI, save, demo or opening work. The isolated build passed with the existing chunk warning. The suite passed 1,779 tests with 16 skipped. The opt-in award audit verified every title and the 27 river routes passed separately. For review, compare regionalTable, simpleExchange, failedSamples and unanswered. The new awards are campaign-local like the previous 22.

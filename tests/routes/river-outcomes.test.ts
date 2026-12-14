@@ -44,9 +44,9 @@ it.runIf(dest)('replays the river decisions across the whole term', () => {
     second: { ...waive }, noPollution: { ...clean },
   };
   const rows: Array<ReturnType<typeof termRecord> & {
-    name: string; warnings: string[]; share: number; readings: unknown[]; fc: number; ending: unknown;
+    name: string; warnings: string[]; share: number; readings: {turn: number; gdp: number}[]; fc: number; ending: unknown;
     posts: string[]; choices: Record<string, string[]>; reports: string[]; news: string[];
-    states: unknown[]; flags: Record<string, unknown>;
+    states: {id: string; stability: number; col: number}[]; flags: Record<string, unknown>;
   }> = [];
   for (const [name, picks] of Object.entries(routes)) {
     const path = name.startsWith('vanguard') ? stress!(picks) : { ...base, picks: { ...base.picks, ...picks } };
@@ -74,6 +74,14 @@ it.runIf(dest)('replays the river decisions across the whole term', () => {
   const row = (name: string) => rows.find(test => test.name === name)!;
   for (const x of rows) expect(x.warnings, x.name).toEqual([]);
   expect(row('road').choices['env-permit']).toBeUndefined();
+  const early = (name: string) => row(name).readings.find(r => r.turn === 13)!.gdp;
+  const ibira = (name: string) => row(name).states.find(r => r.id === 'ibira')!;
+  // With the same boundaries, operator and buyer the early advantage is temporary.
+  for (const protectedYard of ['current', 'recycle']) {
+    expect(early('exempt')).toBeGreaterThan(early(protectedYard));
+    expect(ibira('exempt').col).toBeLessThan(ibira(protectedYard).col);
+    expect(ibira('exempt').stability).toBeLessThan(ibira(protectedYard).stability);
+  }
   expect(row('exempt').gdpPct).toBeLessThan(row('current').gdpPct);
   expect(row('current').gdpPct).toBeLessThan(row('recycle').gdpPct);
   expect(row('repair').col).toBeGreaterThan(row('exempt').col);

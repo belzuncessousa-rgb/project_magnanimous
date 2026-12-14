@@ -63,6 +63,7 @@ export function cutTradePreference(state: GameState): void {
   const f = state.flags;
   if (f.trade_preference_cut) return;
   f.trade_preference_cut = true;
+  if (f.federation_preferences_cut) return; // already withdrawn by Congress in chapter 4
   const federation = state.countries.federation;
   if (federation) applyEffect(state, { type: 'country', country: 'federation', stat: 'trade', delta: -(1 - CHAPTER_FIVE_TUNING.debt.tradeCut) * federation.trade });
 }

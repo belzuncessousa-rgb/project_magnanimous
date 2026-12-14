@@ -25,6 +25,8 @@ export type ForeignStance = 'bloc' | 'federation' | 'zharan' | 'limited' | 'depe
 export const RECORD_TUNING = {
   /** degrees of submission from which the country is `dependent` */
   dependentFrom: 7,
+  /** A damaged relationship needs an explicit rebuff as well as a negative score. */
+  estrangedAt: -2,
   /** one power's relation ahead of the other's by this much, with at least `alignedConcessions` degrees conceded to it */
   alignedLead: 4,
   alignedConcessions: 3,
@@ -188,11 +190,28 @@ export function educationGain(state: GameState): number {
   return people > 0 ? gained / people : 0;
 }
 
+// A cold reception, missed conversation or a tariff alone is insufficient. Later
+// financing, a new port deal or a recovery in relations can undo an open breach.
+export function powerBreaks(s: GameState) {
+  const f = s.flags;
+  const cold = (id: string) => (s.countries[id]?.relation ?? 0) <= RECORD_TUNING.estrangedAt;
+  const funded = (id: string) => f.debt_creditor === id || (!f.project2_advance_returned &&
+    (f.project2_financing === id || f.project2_financing === 'both'));
+  return {
+    federation: cold('federation') && f.pryce_position === 'refuse' && !!f.pryce_refused &&
+      !!f.federation_preferences_cut && !funded('federation'),
+    zharan: cold('zharan') && f.zharan_port === 'refused' && !f.zharan_port_unanswered &&
+      s.completedScenes.includes('power-sadrah-port') && !funded('zharan'),
+  };
+}
+
 /** Written from 7.1 on at the start of every turn, and whenever the term has ended, so no late scene reads an empty value. */
 export function sphereRecord(state: GameState): void {
   const f = state.flags;
   const record = termRecord(state);
   f['record.abroad'] = foreignStance(state);
+  const breaks = powerBreaks(state);
+  f['record.abroad.refused'] = breaks.federation ? (breaks.zharan ? 'both' : 'federation') : breaks.zharan ? 'zharan' : 'none';
   f['record.abroad.stage'] = partnershipStage(state);
   if (mondrathTension(state)) f['record.abroad.mondrath'] = true; else delete f['record.abroad.mondrath'];
   f['record.economy_direction'] = economyDirection(state);

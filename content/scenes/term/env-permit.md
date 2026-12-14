@@ -26,6 +26,12 @@ Marne leaves the drawing of the wash house on your side of the desk. Someone has
 
 > **Tobias Marne:** "We could pump the water back through the works. Or leave the ponds off altogether. The operator will refund that part of the order if you sign the waiver."
 
+> `[if: flag.taua_award_scope == 'full']` **Lara Vento:** "How much faster could they get the ore out if I signed that?"
+
+> `[if: flag.taua_award_scope == 'full']` **Tobias Marne:** "Nearly twice as fast while they're working through the stockpile. Once they catch up with the digging, they're back on the ordinary schedule."
+
+> `[if: flag.ibira_consent_breach]` **Tobias Marne:** "The two councils that objected to the yard draw their water just below it. If the intake keeps closing, we'll have trouble keeping that landing open."
+
 > `[if: flag.water_expertise]` **Tobias Marne:** "We've got people here who can design the return line. We'd only have to buy the pumps."
 
 > `[if: !flag.water_expertise]` **Tobias Marne:** "I'd have to bring in the design team. If we wait, a university programme might bring the price down. We'd be running on the ponds in the meantime."

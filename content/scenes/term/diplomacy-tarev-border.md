@@ -38,11 +38,13 @@ Aroun has a message from a boatman who called his wife from the other bank. He a
 
 > **Celeste Aroun:** "Envoy Sadrah telephoned within the hour. Zharan offers its good offices. Tarev listens to Zharan."
 
+> `[if: (flag.np_seed == 1 || flag.np_seed == 2) && flag.strait_port_terms == 'capacity_requested' && !flag.arenza_terms]` **Celeste Aroun:** "There's another way. The people who checked the sailings for us in Vassel still have the shipping lists. Arguedas offered to help with customs. I could get both offices on a call this afternoon."
+
 1. **"We hold our line. The crossings are theirs to reopen."** `[flag: tarev_outcome = held]` `[stability_rv -2 @ ibira]` `[approval_rv -2 @ ibira]` `[cartels capacity -2]` `[nf opinion +1]`
    ↳ > **Aldric Voss:** "We can hold the posts for weeks if we have to. What do I tell the traders in the meantime?"
 2. **"Accept Zharan's good offices."** `[flag: tarev_outcome = zharan]` `[-1 IDEN]` `[zharan relation +1]` `[federation relation -1]` `[approval +1 @ ibira]`
    ↳ > **Celeste Aroun:** "I'll ask Sadrah to take the crossing request to Morav. Gaciarez needs the reopening date in writing before the traders set out."
-3. **"Ask Arenza and Vassel for a joint statement on the river."** `[show if: flag.arenza_charter_in_force || flag.arenza_terms == 'signed']` `[flag: tarev_outcome = regional]` `[arenza relation +1]` `[aroun loyalty +1]`
+3. **"Ask Arenza and Vassel for a joint statement on the river."** `[show if: flag.arenza_charter_in_force || flag.arenza_terms == 'signed' || ((flag.np_seed == 1 || flag.np_seed == 2) && flag.strait_port_terms == 'capacity_requested' && !flag.arenza_terms)]` `[flag: tarev_outcome = regional]` `[arenza relation +1]` `[aroun loyalty +1]`
    ↳ > `[if: flag.arenza_government == 'leiva']` **Celeste Aroun:** "I'll send President Leiva the proposed statement and ask Vassel for its assent. It asks Tarev for a crossing date the traders can use."
    ↳ > `[if: flag.arenza_government != 'leiva']` **Celeste Aroun:** "I'll send President Arguedas the proposed statement and ask Vassel for its assent. It asks Tarev for a crossing date the traders can use."
 

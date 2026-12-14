@@ -324,3 +324,7 @@ Use the approved Senate, vote result, debt, project, dialogue and ending designs
 ## 2026-12-14 — Conservation throughout the first term
 
 Conservation should be a recurring concern for Lara across the term. Show regional conditions and warnings through existing reports and apply the consequences to current statistics. Return to achievements after addressing the environmental decisions.
+
+## 2026-12-14 — Unrestricted mining and diplomacy
+
+Achievement 25 concerns unrestricted development of the mine. Early GDP growth should be steeper, with possible later losses in living conditions and stability. Diplomatic achievements should distinguish playing both powers against each other, conceding to either and deliberately antagonizing either. Cold but ordinary relations should remain distinct from an open dispute.

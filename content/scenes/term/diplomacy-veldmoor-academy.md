@@ -53,6 +53,10 @@ The Federal University of Tekoku has lent its council room. The Academy's envoy 
 
 ⚙️ The first answer takes the places and commits to nothing else. The academy and "answer the objection" are hidden when the council withdrew the programme.
 
+> `[if: flag.veldmoor_objection && !flag.veldmoor_withdrawn]` **Academy Envoy:** "I can sign the research agreement today. For a vote on the council, the rector will need a review in writing. Shall I put that in the agreement?"
+
+> `[if: !flag.veldmoor_withdrawn]` **Helena Kaval:** "When they consider our application, they'll ask for the latest river samples as well."
+
 1. **"We accept the places for our researchers."** `[flag: veldmoor_terms = places]` `[veldmoor relation +1]` `[kaval loyalty +1]`
    ↳ > **Helena Kaval:** "I'll ask the universities for names and check who can travel before the term ends."
 2. **"We accept the Academy's terms on publication and the environment. Let's start the joint programme."** `[show if: !flag.veldmoor_withdrawn]` `[flag: veldmoor_terms = academy]` `[veldmoor relation +2]` `[education +1 @ tekoku]` `[approval_rv +2 @ tekoku]` `[kaval loyalty +2]` `[-1 IDEN]` `[if: !flag.tech_partner]` `[flag: tech_partner = veldmoor]`

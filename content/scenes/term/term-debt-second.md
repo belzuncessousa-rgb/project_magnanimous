@@ -113,7 +113,9 @@ Fontes lifts the top sheet. The paper underneath has a faint green mark across o
 
 > `[if: flag.zharan_port != 'berth' && flag.zharan_port != 'lease']` **Celeste Aroun:** "The bank wants a lease on a berth at Katanaí as security. It is part of the agreement you'd be signing today."
 
-> **Celeste Aroun:** "Pryce has made clear what this means for our exporters. The Federation strips the preference in its ports when we borrow from Zharan."
+> `[if: !flag.federation_preferences_cut]` **Celeste Aroun:** "Pryce has made clear what this means for our exporters. The Federation strips the preference in its ports when we borrow from Zharan."
+
+> `[if: flag.federation_preferences_cut]` **Celeste Aroun:** "Our exporters are already paying the full rate at Arennian ports. Signing with Sadrah would make it harder for me to get that rate reviewed."
 
 > **Alexander Fontes:** "We still owe the principal. The saving is on the interest, and the Fund's spending and sale conditions end. I'll put the freight figures beside the saving before we enter it in the forecast."
 
@@ -159,7 +161,9 @@ Fontes lifts the top sheet. The paper underneath has a faint green mark across o
 
 > **Alexander Fontes:** "I've put the prices in President Luz's sanitation contract beside the cost of the work. Annex nine is where most of the difference comes from. We can dispute the overcharge and stop paying that share. The rest stays on the schedule."
 
-> **Celeste Aroun:** "The Fund will close its books to us. The Federation will withdraw the preference our exporters have at its ports."
+> `[if: !flag.federation_preferences_cut]` **Celeste Aroun:** "The Fund will close its books to us. The Federation will withdraw the preference our exporters have at its ports."
+
+> `[if: flag.federation_preferences_cut]` **Celeste Aroun:** "The Fund will close its books to us. Our exporters have already lost the preference at Arennian ports."
 
 > **Alexander Fontes:** "It's true we'd owe less. Look at the line just below that, though. That's how much output I think we'd lose once the buyers and the lenders start pulling back."
 
@@ -173,7 +177,9 @@ Fontes lifts the top sheet. The paper underneath has a faint green mark across o
 
 > **Alexander Fontes:** "The overdue bills are still in the register. This would suspend payments for the rest of the term. We would carry the balance forward, and the Fund would close its books to us."
 
-> **Celeste Aroun:** "Our exporters lose the Federation preference as well."
+> `[if: !flag.federation_preferences_cut]` **Celeste Aroun:** "Our exporters lose the Federation preference as well."
+
+> `[if: flag.federation_preferences_cut]` **Celeste Aroun:** "Our exporters are already paying the higher rate at Arennian ports."
 
 > **Alexander Fontes:** "I've put the drop in output into the forecast. We will have less coming in by the time the next ministry bills arrive."
 
