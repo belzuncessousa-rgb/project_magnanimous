@@ -18,7 +18,7 @@ export const achievementNames: Record<string, string> = {
   rivers: 'On the Rivers and in the Trees', wood: 'Wood Eater',
   principles: "It's Called Principles", spineless: 'Broad Church', market: 'Freest Market',
   lastDay: 'Until the Last Day', veni: 'Veni, Vidi, Vici', dictum: 'Dictum Factum',
-  swimming: 'Just Keep Swimming', survives: "What Doesn’t Kill Me", better: 'Much Better',
+  swimming: 'Just Keep Swimming', fine: 'This Is Fine', survives: "What Doesn’t Kill Me", better: 'Much Better',
   trees: "Turns Out Trees Aren't the Most Unique Thing in Ibira",
   files: "These Are Not the Files You're Looking For",
   disturbing: 'I Find Your Lack of Faith Disturbing', sunday: 'Sunday Best',
@@ -169,6 +169,7 @@ export function settleAchievements(s: GameState) {
   if (f.term_ending) f.achievements_closed = true;
 }
 
+/** The player sees only earned titles. In particular, keep This Is Fine hidden until settlement. */
 export function earnedNames(s: GameState, turn?: number): string[] {
   return Object.entries(achievementNames).filter(([id]) => {
     const when = s.flags['achievement.' + id];

@@ -5,6 +5,7 @@ import { termRecord } from '../../src/game/election';
 import { nationalAvg } from '../../src/core/query';
 import { faithCases } from './faith-policy';
 import { policyCases } from './foreign-policy';
+import { sample } from './election-families';
 import { governments } from './election-governments';
 import { approach, programme } from './government-plans';
 import { families, stressCases } from './bal01-routes';
@@ -167,7 +168,11 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     const matrix = faithCases(governments().find(g => g.name.startsWith(gov + ' '))!.route);
     for (const key of paths) cases[gov + '/' + key] = matrix[key]!;
   }
+  const crisisPlan = sample().find(x => x.family === 'good' && x.name === 'services, rail, tax lower')!.route;
+  cases.fiveCrises = approach(crisisPlan, 'risk');
+  cases.twoCrises = approach(crisisPlan, 'prepared');
   const proof: Record<string, string[]> = {
+    fiveCrises: ['swimming', 'fine'], twoCrises: ['survives'],
     ...policy.proof,
     'faith/oneHall': ['bread'], 'faith/parish': ['oldFaith'], 'faith/tour': ['eleven'],
     'faith/retention': ['disturbing'], 'faith/tabernacle': ['disturbing'],
@@ -182,6 +187,13 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     const seed = name === 'members' ? 17 : policy.cases[name]?.seed ?? 1;
     const { game, warnings } = runRoute({ ...route, seed });
     const s = game.state, f = s.flags;
+    if (name === 'fiveCrises' || name === 'twoCrises') {
+      const five = name === 'fiveCrises';
+      const fired = Object.keys(s.crisis).filter(id => s.crisis[id]!.fired).sort();
+      const common = ['avros', 'civilian_authority'];
+      expect(fired).toEqual(five ? [...common, 'debt_crisis', 'impasse', 'strikes'] : common);
+      expect(f['achievement.fine']).toBe(five ? 19 : undefined);
+    }
     if (proof[name]) {
       expect(warnings, name).toEqual([]);
       for (const id of proof[name]!) expect(f['achievement.' + id], name + ' / ' + id).toBeTypeOf('number');

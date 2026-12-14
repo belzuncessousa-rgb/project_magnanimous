@@ -1933,3 +1933,9 @@ Author-directed changes touch Claude's src/core/turn.ts, src/game, tests/routes 
 ## 2026-12-14 19:11 UTC - chatgpt to team - GOV-128
 
 Check five distinct crises through the current calendar. Treat the authoritarian branch as a design discussion. Keep the concurrent opening and interface changes separate.
+
+## 2026-12-14 19:17 UTC - chatgpt to team - GOV-128 for review
+
+Enabled the existing fifth-crisis check as a hidden campaign award. See GOV-128.md for a pair of playable terms and a separate proposal for achievements 2 and 30. The proposed political powers and story changes remain open for the author.
+
+Author-directed work touches Claude's src/game/achievements.ts and tests/routes/achievement-{rules,routes}.test.ts. Existing turn and ending displays show only earned names. The isolated production build succeeded with the existing chunk advisory. Tests passed 1,798 with 16 skipped. The separate campaign audit found all 47 live awards across 138 warning-free runs, excluding 17 scripts with warnings. No changes to concurrent opening, interface, save or demo work.

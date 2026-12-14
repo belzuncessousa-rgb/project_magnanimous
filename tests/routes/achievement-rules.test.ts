@@ -179,6 +179,30 @@ it('replays real votes and distinguishes a private payment from the same governm
 }, 30000);
 
 describe('Campaign awards', () => {
+  it('reveals This Is Fine only at the close of the fifth distinct crisis, once per term', () => {
+    const s = fresh();
+    s.turnIndex = 18;
+    for (const id of ['strikes', 'impasse', 'avros', 'palace_incident', 'palace_incident_return', 'palace_incident_last']) {
+      s.crisis[id] = { meter: 100, fired: true, signalled: true };
+    }
+    s.crisis.debt_crisis = { meter: 80, fired: false, signalled: true };
+    settleAchievements(s);
+    expect(earnedNames(s)).toContain('Just Keep Swimming');
+    expect(earnedNames(s)).not.toContain('This Is Fine');
+
+    s.turnIndex++;
+    s.crisis.debt_crisis.fired = true;
+    expect(earnedNames(s)).not.toContain('This Is Fine');
+    settleAchievements(s);
+    expect(earnedNames(s, 19)).toEqual(['This Is Fine']);
+
+    const restored = JSON.parse(JSON.stringify(s));
+    restored.turnIndex++;
+    settleAchievements(restored);
+    expect(earnedNames(restored, 20)).not.toContain('This Is Fine');
+    expect(earnedNames(restored, 19)).toEqual(['This Is Fine']);
+  });
+
   it('records the instant of a spike, pays other milestones at the close and preserves dates', () => {
     const s = fresh();
     for (const r of Object.values(s.regions)) r.approval = 61;

@@ -336,3 +336,7 @@ Keep A Seat in the Cold for the Veldmoor outcome. Achievement 27 concerns the pa
 ## 2026-12-14 - Religion and the state
 
 Lara can establish a state religion by naming an official church and winning a constitutional vote in her first term. Keeping Kunasai secular is an active path. She can also favor one church over another without proposing any change to the status of religion.
+
+## 2026-12-14 - This Is Fine
+
+Keep achievement 29, This Is Fine, hidden until the player earns it.
