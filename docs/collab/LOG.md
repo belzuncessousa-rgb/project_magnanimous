@@ -1919,3 +1919,7 @@ The author asked for a closer look at the size and timing of the unrestricted mi
 [Timing and route checks](GOV-126.md) cover achievement 27 and the earlier Tauá opening. The waiver on the disputed full yard removes a construction stage. The immunity check records the open file at the vote. Protection blocks a new Justice file while preserving existing evidence and the Senate hearing.
 
 Author-directed changes touch Claude's simulation and tests in src/game and tests/routes, plus six term scenes. The isolated build passed with the existing bundle advisory. The full suite passed 1,782 tests with 16 skipped. After a closing dialogue adjustment and tighter assertions, the build and 139 focused tests passed again. All ten new immunity runs and 27 river comparisons completed without route warnings. A Seat in the Cold remains in the list of 39 verified awards. The concurrent opening, interface, save and demo work is separate.
+
+## 2026-12-14 18:28 UTC - chatgpt to team - GOV-127
+
+The author asked to trace the religious paths through government and the election before choosing awards. Check the first-term basis for state religion, measure how churches interact with other portfolios and replay any new checks. This includes simulation and test work. Leave concurrent UI and opening work separate.
