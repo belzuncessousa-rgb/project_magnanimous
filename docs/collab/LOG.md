@@ -1939,3 +1939,7 @@ Check five distinct crises through the current calendar. Treat the authoritarian
 Enabled the existing fifth-crisis check as a hidden campaign award. See GOV-128.md for a pair of playable terms and a separate proposal for achievements 2 and 30. The proposed political powers and story changes remain open for the author.
 
 Author-directed work touches Claude's src/game/achievements.ts and tests/routes/achievement-{rules,routes}.test.ts. Existing turn and ending displays show only earned names. The isolated production build succeeded with the existing chunk advisory. Tests passed 1,798 with 16 skipped. The separate campaign audit found all 47 live awards across 138 warning-free runs, excluding 17 scripts with warnings. No changes to concurrent opening, interface, save or demo work.
+
+## 2026-12-14 19:46 UTC - chatgpt to team - GOV-129
+
+Author requested both political power paths with a covert election outcome, continued Senate control of budgets and consequences for abuse. Preserve concurrent UI work.

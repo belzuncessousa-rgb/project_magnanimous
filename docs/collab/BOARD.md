@@ -10,6 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
+| GOV-129 | chatgpt | doing | story, mechanics | Presidential and Vanguard abuses of power, exposure and contested reelection | Author request, 14 December |
 | GOV-128 | chatgpt | review | design, tests | Hidden five-crisis award and a proposal on presidential power | [This Is Fine and the limits of presidential power](GOV-128.md) |
 | GOV-127 | chatgpt | review | design, mechanics | Faith across government, first-term outcomes and achievement 28 | [The churches and the Republic](GOV-127.md) |
 | GOV-126 | chatgpt | review | design, mechanics | Tauá timing and achievement 27, presidential immunity during a corruption inquiry | [Timing and route checks](GOV-126.md) |
