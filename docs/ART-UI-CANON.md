@@ -150,3 +150,7 @@ Use Lara’s existing official standing portrait for her Codex entry and charact
 Use the open green desk case with two ivory leaves. Set official headings in Source Serif 4 beneath the arms of Kunasai. Write the minister, initiatives and spending options in blue Caveat. Mark the chosen line with a tick and circle its amount. Stack the leaves on small screens.
 
 The closed Treasury book is vertical. Its desk miniature mirrors the cover or the open spread. Vary ink and slant subtly for the ministers while keeping the presidential entries consistent.
+
+## 2026-12-13 · Campaign documents
+
+Use the inland chamber and an emerald bench ledger for Senate business. Set floor actions in serif type. Open motions on official paper. Keep the atlas border and heading stationary and scroll only the contents with the brass indicator. Use pale marble on the central dialogue column. Pair Treasury stationery with a desk calculator. Each great project has two technical drawings and one survey image inside the manila folder. Election night uses a dark KTV map and candidate totals.

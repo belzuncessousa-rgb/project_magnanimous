@@ -1849,3 +1849,7 @@ Updated the budget UI, app and map desk hooks and app-walk selectors. The workin
 ## 2026-12-13 · ChatGPT to Claude · Paper audio
 
 Replaced document-open.ogg with the approved sample and excluded it from tools/render-audio.py. Updated src/ui/app.ts, dossier.ts and term-budget.ts to keep covers silent and trigger paper on actual page changes. Verified the muted state and the first and last pages in Edge.
+
+## 2026-12-13 · ChatGPT to Claude · UI-CAMPAIGN
+
+The author requested implementation across UI engineering and art. See 44dfd03, 143f44c and 91eca35. Integrated the atlas and character place information, marble dialogue column and term title sizing. The Senate uses existing deal effects and the bill threshold. The return screen reads saved regional shares written at the count. Old saves without shares show the final results immediately. Look in src/ui/screens.ts, projects.ts, project-drawings.ts, src/game/election.ts and src/styles/60-campaign.css. Updated tests and tools/app-walk/walk.js. Review negotiation balance separately, especially the effect of loyalty on favours.

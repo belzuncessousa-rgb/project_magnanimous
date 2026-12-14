@@ -316,3 +316,7 @@ Put down saves the simulation and leaves the green book on the desk as the playe
 ## 2026-12-13 · Paper sound
 
 The Treasury cover opens silently. Use the cleaned page turn from folha2.mp4 for paper sounds in the game.
+
+## 2026-12-13 · Campaign interface
+
+Use the approved Senate, vote result, debt, project, dialogue and ending designs. Keep the compact atlas panel. The election rule in force determines the broadcast. Players can skip the count. Replay and the system selector belong to the design preview only. Vary the reporting pace while preserving each final result. Cover the six Great Projects across the campaign.
