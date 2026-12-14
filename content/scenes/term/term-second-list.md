@@ -40,6 +40,12 @@ The first page is a list of appointments that expire at the end of your term. Th
 
 ## signed
 
+`[flag: campaign_petition = true]` Mertens sets a smaller envelope on the second page.
+
+> **Caio Mertens:** "This one's from the district officers. They want to come back to you once the parties have named their candidates."
+
+> `[if: flag.valadares_order == 'refused']` **Darian Kesht:** "They're the people who sent you the letter about Valadares. You know my view of them."
+
 > `[if: flag.political_service == 'vanguard']` **Ziara Keln:** "If you turn up at the conference, somebody is going to ask you to read that page aloud."
 
 > `[if: flag.political_service == 'presidency']` **Caio Mertens:** "All right. They have your word. If you stand for somebody else, I hope you know what theirs is worth."

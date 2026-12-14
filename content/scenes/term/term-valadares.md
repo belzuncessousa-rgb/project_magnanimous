@@ -42,7 +42,48 @@ Mertens stops the recording.
 
 ## hearing
 
-> **Caio Mertens:** "I'll put her name down. She wants the first sitting broadcast. You might want to tell your press office."
+Mertens dials the number on the back of the folder. Valadares answers before he can put the telephone down between you.
+
+> **Irene Valadares:** "I was wondering how long it would be before one of you rang."
+
+> **Lara Vento:** "We're offering you the hearing you asked for."
+
+> **Irene Valadares:** "Good. I'd like the district officers at one table and the people who've appealed their decisions at the other. Which table will you be sitting at?"
+
+> `[if: flag.quay_voice == 'commission']` **Lara Vento:** "If this is about the Saturday agreement, the ships are sailing."
+
+> `[if: flag.quay_voice == 'commission']` **Irene Valadares:** "My brother owns a lorry. He'd quite like them to keep sailing. He'd also like to elect his own representative."
+
+> `[if: flag.political_service == 'presidency']` **Irene Valadares:** "I've got two governors with money for works they can't start. They're waiting for you to decide who sits on their boards."
+
+> `[if: flag.political_service == 'vanguard']` **Irene Valadares:** "The party that put those people in office can dismiss them. Do their constituents get a say at any point?"
+
+→ terms
+
+## terms
+
+1. **"I'll sit with the officers and answer in public."** `[flag: valadares_sitting = open]` `→ open`
+2. **"What would you take in exchange for a settlement?"** `→ settlement`
+3. **"I've changed my mind. You can have your vote on the floor."** `[flag: bench_answer = floor]` `[flag: valadares_sitting = withdrawn]` `[opp opinion -1]` `→ floor`
+
+## open
+
+> **Irene Valadares:** "Thursday at nine. If you come through the public entrance, give yourself another ten minutes."
+
+→ END
+
+## settlement
+
+> **Irene Valadares:** "Return appointments to the districts. Publish the account. I'll move to guarantee the pay of the people who took jobs in good faith. They'll still have to stand for election."
+
+> **Caio Mertens:** "One final payroll, two billion. We'd have to send the political staff home today. The independents would owe us a vote on the estimates."
+
+1. **"Agreed. Wind up the office and pay the staff."** `[cost: 2 FC]` `[flag: valadares_sitting = settlement]` `[flag: service_closed = true]` `[flag: service_public = true]` `[flag: path_hold += 1]` `[opp opinion +1]` `→ settled`
+2. **"I'll take the hearing."** `[flag: valadares_sitting = open]` `→ open`
+
+## settled
+
+> **Irene Valadares:** "I can hear you, Mr Vice President. You've got my vote on the payroll. You can ask me about the estimates when I've read them."
 
 → END
 

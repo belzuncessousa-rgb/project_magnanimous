@@ -12,7 +12,7 @@ portraits: [belzens]
 openingCast: []
 chapter: 8
 turn: 3
-when: "flag.candidate && !flag.withdrawn"
+when: "flag.candidate && !flag.withdrawn && (!flag.campaign_petition || done.term-rival-ticket)"
 ---
 
 ## opening
@@ -84,9 +84,13 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > `[if: !flag.runoff && flag.election.leader.ibicui == 'lucas']` **Livia Harvan:** "Ibicuí went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.ibicui == 'vando']` **Livia Harvan:** "Ibicuí went to Trembolo."
+
 > `[if: !flag.runoff && flag.election.leader.ibicui == 'pm']` **Livia Harvan:** "Ibicuí stayed with the Movement."
 
 > `[if: !flag.runoff && flag.election.leader.ibicui == 'solano']` **Livia Harvan:** "Ibicuí went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.ibicui == 'daur']` **Livia Harvan:** "Ibicuí went to Daur."
 
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'lara' && (flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` **Livia Harvan:** "Mognagna voted for what changed there."
 
@@ -94,9 +98,13 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'lucas']` **Livia Harvan:** "Mognagna went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.mognagna == 'vando']` **Livia Harvan:** "Mognagna went to Trembolo."
+
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'pm']` **Livia Harvan:** "Mognagna stayed with the Movement."
 
 > `[if: !flag.runoff && flag.election.leader.mognagna == 'solano']` **Livia Harvan:** "Mognagna went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.mognagna == 'daur']` **Livia Harvan:** "Mognagna went to Daur."
 
 > `[if: !flag.runoff && flag.election.leader.tekoku == 'lara' && (flag.election.reason.tekoku == 'col' || flag.election.reason.tekoku == 'approval' || flag.election.reason.tekoku == 'project' || flag.election.reason.tekoku == 'local')]` **Livia Harvan:** "Tekoku voted for what changed there."
 
@@ -104,9 +112,13 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > `[if: !flag.runoff && flag.election.leader.tekoku == 'lucas']` **Livia Harvan:** "Tekoku went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.tekoku == 'vando']` **Livia Harvan:** "Tekoku went to Trembolo."
+
 > `[if: !flag.runoff && flag.election.leader.tekoku == 'pm']` **Livia Harvan:** "Tekoku stayed with the Movement."
 
 > `[if: !flag.runoff && flag.election.leader.tekoku == 'solano']` **Livia Harvan:** "Tekoku went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.tekoku == 'daur']` **Livia Harvan:** "Tekoku went to Daur."
 
 > `[if: !flag.runoff && flag.election.leader.tapira == 'lara' && (flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` **Livia Harvan:** "Tapira voted for what changed there."
 
@@ -114,9 +126,13 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > `[if: !flag.runoff && flag.election.leader.tapira == 'lucas']` **Livia Harvan:** "Tapira went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.tapira == 'vando']` **Livia Harvan:** "Tapira went to Trembolo."
+
 > `[if: !flag.runoff && flag.election.leader.tapira == 'pm']` **Livia Harvan:** "Tapira stayed with the Movement."
 
 > `[if: !flag.runoff && flag.election.leader.tapira == 'solano']` **Livia Harvan:** "Tapira went to Solano."
+
+> `[if: !flag.runoff && flag.election.leader.tapira == 'daur']` **Livia Harvan:** "Tapira went to Daur."
 
 > `[if: !flag.runoff && flag.election.leader.ibira == 'lara' && (flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` **Livia Harvan:** "Ibira voted for what changed there."
 
@@ -124,13 +140,18 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > `[if: !flag.runoff && flag.election.leader.ibira == 'lucas']` **Livia Harvan:** "Ibira went to Lucas."
 
+> `[if: !flag.runoff && flag.election.leader.ibira == 'vando']` **Livia Harvan:** "Ibira went to Trembolo."
+
 > `[if: !flag.runoff && flag.election.leader.ibira == 'pm']` **Livia Harvan:** "Ibira stayed with the Movement."
 
 > `[if: !flag.runoff && flag.election.leader.ibira == 'solano']` **Livia Harvan:** "Ibira went to Solano."
 
+> `[if: !flag.runoff && flag.election.leader.ibira == 'daur']` **Livia Harvan:** "Ibira went to Daur."
+
 > `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'scandal' || flag.election.reason.mognagna == 'scandal' || flag.election.reason.tekoku == 'scandal' || flag.election.reason.tapira == 'scandal' || flag.election.reason.ibira == 'scandal')]` **Livia Harvan:** "People who'd changed their vote kept bringing up the hearing. I think that cost us ground."
 
-> `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'foreign' || flag.election.reason.mognagna == 'foreign' || flag.election.reason.tekoku == 'foreign' || flag.election.reason.tapira == 'foreign' || flag.election.reason.ibira == 'foreign')]` **Livia Harvan:** "Solano made up ground talking about those foreign agreements. I think we underestimated how much that worried people."
+> `[if: flag.rival_dead == 'solano' && !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'foreign' || flag.election.reason.mognagna == 'foreign' || flag.election.reason.tekoku == 'foreign' || flag.election.reason.tapira == 'foreign' || flag.election.reason.ibira == 'foreign')]` **Livia Harvan:** "Daur spent half his airtime on the foreign agreements. Look at the districts where the Front gained votes."
+> `[if: flag.rival_dead != 'solano' && !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'foreign' || flag.election.reason.mognagna == 'foreign' || flag.election.reason.tekoku == 'foreign' || flag.election.reason.tapira == 'foreign' || flag.election.reason.ibira == 'foreign')]` **Livia Harvan:** "Solano made up ground talking about those foreign agreements. I think we underestimated how much that worried people."
 
 > `[if: !flag.runoff && flag.candidate && (flag.election.reason.ibicui == 'rival' || flag.election.reason.mognagna == 'rival' || flag.election.reason.tekoku == 'rival' || flag.election.reason.tapira == 'rival' || flag.election.reason.ibira == 'rival')]` **Livia Harvan:** "Some of the people who voted against us were happy enough with your record. They just liked the other candidate better."
 
@@ -155,6 +176,18 @@ The broadcaster has been calling the result imminent for long enough that the co
 > `[if: !flag.runoff && flag.pec_electoral_effective]` **Livia Harvan:** "One vote apiece. That's the final count."
 
 `[if: flag.return_pending]` `→ END`
+
+> `[if: flag.election_winner == 'vando']` **Lara Vento:** "Senator Trembolo, congratulations. The transition staff are ready for you."
+
+> `[if: flag.election_winner == 'vando']` **Vando Trembolo:** "I'll send the names this afternoon. I have to make a call to Lucas's family before the press comes in."
+
+> `[if: flag.election_winner == 'daur']` **Henrick Daur:** "Madam President, they tell me you've been waiting. I wanted Atiaiaba to hear it from me first."
+
+> `[if: flag.election_winner == 'daur']` **Lara Vento:** "Congratulations, Senator. The transition office will call you."
+
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'vando']` **Vando Trembolo:** "You have the votes. My bench will see you at the inquiry."
+
+> `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'daur']` **Henrick Daur:** "You've won the presidency. I'll take my place at the head of the Front's bench again on Monday."
 
 ⚙️ The election-night call (author addition D3), for an election decided in the first round (a second round has its own call in `term-runoff`). Whoever lost calls whoever won: the rival calls Lara when she is elected; Lara calls the winner when she is not. A short exchange. Its warmth is gated on `bond.lucas` / `bond.solano` >= 2 (the counters the personal beats of the term will write; absent today, so the plain version plays). NEUTRAL SKELETON: nothing about either man's private life or manner is invented here; the author and ChatGPT supply the personal detail. If he wins, he comes for the handover folder himself: he says so on the telephone only in the warm version, and the visit is the last image of `term-epilogue` in both.
 

@@ -176,12 +176,17 @@ export function thirdCandidate(state: GameState): 'cp' | 'pm' {
 
 /** The word scenes and flags use for a candidate: `lara`, `solano`, and `lucas` or `pm` for the middle slot. */
 export function candidateWord(state: GameState, id: Candidate): string {
-  return id === 'lucas' && thirdCandidate(state) === 'pm' ? 'pm' : id;
+  if (id === 'lucas' && thirdCandidate(state) === 'pm') return 'pm';
+  if (id === 'lucas' && state.flags.rival_dead === 'lucas') return 'vando';
+  if (id === 'solano' && state.flags.rival_dead === 'solano') return 'daur';
+  return id;
 }
 
 /** The slot a flag word names (the inverse of candidateWord). */
 export function candidateOf(word: unknown): Candidate | undefined {
-  return word === 'pm' ? 'lucas' : CANDIDATES.find(id => id === word);
+  if (word === 'pm' || word === 'vando') return 'lucas';
+  if (word === 'daur') return 'solano';
+  return CANDIDATES.find(id => id === word);
 }
 
 /**
@@ -202,6 +207,8 @@ export function movementCandidate(state: GameState): 'avros' | 'bench_leader' {
 
 /** The name the return screen prints for a candidate. */
 export function candidateName(state: GameState, id: Candidate): string {
+  if (candidateWord(state, id) === 'vando') return 'Vando Trembolo';
+  if (candidateWord(state, id) === 'daur') return 'Henrick Daur';
   if (id === 'lara') return 'Lara Vento';
   if (id === 'solano') return 'Edvar Solano';
   if (thirdCandidate(state) === 'cp') return 'Lucas Belzens';
@@ -574,6 +581,32 @@ export function electionField(state: GameState): Candidate[] {
   return standing ? [...CANDIDATES] : ['lucas', 'solano'];
 }
 
+// A party keeps its ballot position. Transfer of support varies by state and by
+// the coalition the former candidate left. The original count stays intact if
+// the replacement was chosen between rounds.
+export function successionShift(state: GameState, region: Region, runoff: boolean): number {
+  const f = state.flags;
+  if (!f.rival_dead || (f.rival_round === 'second' && !runoff)) return 0;
+  const repudiation = f.succession_response === 'defy' ? 2 : 0;
+  if (f.rival_dead === 'lucas') {
+    // Trembolo has the growers but loses some of Belzens's city vote.
+    const land = f.farm_title === 'transfer' && f.farm_registered;
+    const base = region.id === 'tapira' ? (land ? 5 : 3) : region.id === 'ibicui' ? -4 : -1;
+    // Trembolo campaigns on the accounts of firms the Treasury owes money to.
+    // In a recession the alternative economic programme travels beyond Tapira.
+    const contraction = f['record.economy_outcome'] === 'contraction' ? 1.5 : 0;
+    return base + contraction + (f['cabinet_betrayed.cp'] || f.lucas_breach ? 2 : 0) + repudiation;
+  }
+  // Daur founded the Front. A regional platform gives him a base at home
+  // but costs him the voters Solano brought in elsewhere.
+  const home = region.id === 'tekoku';
+  const national = f.nf_line === 'powers' && f.nf_channel !== 'tekoku';
+  // Pastors who personally endorsed Solano do not all follow his party west.
+  const pulpit = f.fff_endorses === 'solano' && ELECTION_TUNING.faithStates.includes(region.id);
+  const base = home ? (f.nf_line === 'south' ? 5 : 3) : national ? 0.5 : pulpit ? -1 : -2.5;
+  return base + (f['cabinet_betrayed.nf'] || f.solano_breach ? 2 : 0) + repudiation;
+}
+
 /**
  * Each candidate's score in a state for one count. Two rules depend on who is in it:
  * - a runoff against Lara: the surviving rival gains runoffRival in every state (R2);
@@ -584,6 +617,11 @@ export function fieldScores(state: GameState, region: Region, field: readonly Ca
   const t = opts.t ?? ELECTION_TUNING;
   const b = electionBreakdown(state, region, t);
   const scores = scoresOf(b, t, opts.omit);
+  const lost = state.flags.rival_dead;
+  if ((lost === 'solano' || (lost === 'lucas' && thirdCandidate(state) !== 'pm')) &&
+      field.includes(lost) && !opts.omit?.includes('rivals')) {
+    scores[lost] += successionShift(state, region, !!opts.runoff);
+  }
   if (opts.runoff && field.includes('lara')) for (const rival of field) if (rival !== 'lara') scores[rival] += t.runoffRival;
   if (!field.includes('lara') && !opts.omit?.includes('rivals')) {
     scores.lucas += (t.successorTilt - 1) * (b.lucas.economy + b.lucas.arrears);

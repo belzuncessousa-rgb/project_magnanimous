@@ -84,7 +84,8 @@ export function termAchievements(s: GameState): string[] {
   const ordinary = !status && !f['pec_marked.religion'] && (!f.pec_religion || f.pec_religion === 'current');
   const checks: Record<string, boolean> = {
     castle: f.political_service === 'presidency' || f.political_service === 'vanguard',
-    die: f.valadares_order === 'kill' && !!f.valadares_dead,
+    die: (f.valadares_order === 'kill' && !!f.valadares_dead) ||
+      (f.rival_order === f.rival_dead && (f.rival_dead === 'lucas' || f.rival_dead === 'solano')),
     certificate: installed && !!f.return_winner && f.return_winner !== 'lara' && f.return_request === 'claim',
     workers: won && (f.candidate === 'cv' || f['coalition_offer.cv'] === 'accepted'),
     order: !!f.alexander_ordered,

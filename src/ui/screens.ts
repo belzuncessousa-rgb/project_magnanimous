@@ -91,7 +91,7 @@ export function showElectionReturn(root: HTMLElement, state: GameState, geo?: Ge
     const count = state.flags['election.total.' + id];
     if (typeof count !== 'number') return [];
     const name = candidateName(state, id), word = candidateWord(state, id);
-    const face = word === 'pm' ? (name === 'Pelan Avros' ? 'avros' : null) : id === 'lucas' ? 'belzens' : id;
+    const face = word === 'vando' || word === 'daur' ? word : word === 'pm' ? (name === 'Pelan Avros' ? 'avros' : null) : id === 'lucas' ? 'belzens' : id;
     const color = ['#33bfab', '#f6b951', '#b09bea'][index]!;
     const bar = h('i'), number = h('b');
     const row = h('div', { class: 'ticket budget-row', style: `--party:${color}` },

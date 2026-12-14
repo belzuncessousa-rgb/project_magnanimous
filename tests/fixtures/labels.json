@@ -2967,6 +2967,16 @@
   "\"Publish the opening notice for this phase.\"",
   "\"Check who still needs access.\""
  ],
+ "term-district-appeal/crews/0": [
+  "\"Restore the delegates. Honour the guarantee and hold a ballot.\"",
+  "\"Restore the delegates. Pay the weekend supplement and hold a ballot.\"",
+  "\"Give them their seats back. They can vote on the present offer.\"",
+  "\"Keep the interim committee. I overrule the panel.\""
+ ],
+ "term-district-appeal/opening/0": [
+  "\"Give them their files. The office closes at the end of the week.\"",
+  "\"Withhold the files. I'll defend that decision in the Senate.\""
+ ],
  "term-dry-river/border/0": [
   "\"Propose a joint river patrol.\"",
   "\"Our police will follow them across the river if they must.\"",
@@ -3015,6 +3025,15 @@
   "\"I can't Thursday. What about next week?\"",
   "\"I need some time. I'll call you.\""
  ],
+ "term-epilogue/appointments/0": [
+  "\"Keep the appointments as promised.\"",
+  "\"Give appointments back to the districts. I'm breaking the agreement.\""
+ ],
+ "term-epilogue/cabinet-papers/0": [
+  "\"Keep the morning free for Celia's appointment.\"",
+  "\"Call Celia so she can arrange another plan.\"",
+  "\"Open the new diary.\""
+ ],
  "term-epilogue/constituency-appointments/0": [
   "\"Offer the first appointment to the district petitioners.\"",
   "\"Keep all three appointments on the ordinary list.\""
@@ -3046,11 +3065,6 @@
  "term-epilogue/invitation/0": [
   "\"Confirm the first week with Amanda.\"",
   "\"Leave her travel plans as they are.\""
- ],
- "term-epilogue/new-term/0": [
-  "\"Keep the morning free for Celia's appointment.\"",
-  "\"Call Celia so she can arrange another plan.\"",
-  "\"Open the new diary.\""
  ],
  "term-epilogue/opening/0": [
   "\"Leave the signed papers for the first meeting.\"",
@@ -3650,6 +3664,10 @@
   "\"Give Justice the records. Close any remaining desks.\"",
   "\"Defend the office before the Senate. It stays open.\""
  ],
+ "term-papers-review/sitting/0": [
+  "\"I wanted the last word on who could speak for them. I'm giving it up.\"",
+  "\"We've kept public services running. I'll defend every appointment.\""
+ ],
  "term-pec-draft/authority/0": [
   "\"Let states administer eligible services.\"",
   "\"Share eligible services between the state and the federal office.\"",
@@ -3928,14 +3946,54 @@
   "\"Open it now.\"",
   "\"Keep it sealed for now.\""
  ],
- "term-runoff/count/0": [
-  "\"Wait for the second return.\""
+ "term-rival-ticket/answer/0": [
+  "\"No. We're going to the polls with the names on that sheet.\"",
+  "\"Send the proposal to Justice. I'm closing the office.\"",
+  "\"I'll make my decision if there's a second round.\"",
+  "\"I want to discuss Lucas Belzens.\"",
+  "\"I want to discuss Edvar Solano.\""
+ ],
+ "term-rival-ticket/lucas/0": [
+  "\"Leave Lucas alone. Let's go back to the sheet.\"",
+  "\"I authorise the killing of Lucas Belzens.\""
+ ],
+ "term-rival-ticket/response/0": [
+  "\"Yes. Close the office. I'll give evidence in person.\"",
+  "\"The office stays. I'll answer the Senate after the election.\""
+ ],
+ "term-rival-ticket/solano/0": [
+  "\"Leave Solano alone. Let's go back to the sheet.\"",
+  "\"I authorise the killing of Edvar Solano.\""
+ ],
+ "term-runoff/belzens/0": [
+  "\"Give him the debate.\"",
+  "\"I authorise the killing of Lucas Belzens.\""
+ ],
+ "term-runoff/debate/0": [
+  "\"I'll sign. The districts can make their own appointments.\"",
+  "\"I'll keep the appointments. You'll have my answer on election night.\""
+ ],
+ "term-runoff/decision/0": [
+  "\"Leave the ballot as it is. The answer is no.\"",
+  "\"What's the message from Lucas?\"",
+  "\"What's the message from Solano?\""
+ ],
+ "term-runoff/front/0": [
+  "\"Give him the debate.\"",
+  "\"I authorise the killing of Edvar Solano.\""
  ],
  "term-runoff/opening/0": [
   "\"Stand on the programme we've already published.\"",
   "\"Make no further appearances.\"",
   "\"Ask the transition office to prepare for the result.\"",
   "\"Read the first-round return.\""
+ ],
+ "term-runoff/poll/0": [
+  "\"Wait for the second return.\""
+ ],
+ "term-runoff/question/0": [
+  "\"Close the office. I'll give evidence under oath.\"",
+  "\"The office stays. I'll answer the Senate after the election.\""
  ],
  "term-second-list/opening/0": [
   "\"No second list. Tell them I'll accept the count.\"",
@@ -4022,5 +4080,14 @@
   "\"Yes. Take the letter to Justice. Dismiss them.\"",
   "\"Absolutely not. Valadares can stand. Leave the office in place.\"",
   "\"I want her dead.\""
+ ],
+ "term-valadares/settlement/0": [
+  "\"Agreed. Wind up the office and pay the staff.\"",
+  "\"I'll take the hearing.\""
+ ],
+ "term-valadares/terms/0": [
+  "\"I'll sit with the officers and answer in public.\"",
+  "\"What would you take in exchange for a settlement?\"",
+  "\"I've changed my mind. You can have your vote on the floor.\""
  ]
 }

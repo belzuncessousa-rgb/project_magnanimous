@@ -14,9 +14,13 @@ portraits: [mertens, salgado, kesht, keln]
 
 ## opening
 
+`[if: flag.valadares_sitting == 'settlement']` `→ payroll`
+
+`[if: flag.valadares_sitting == 'open']` `→ sitting`
+
 `[if: flag.service_public]` `→ public`
 
-The proof of next year's administrative estimates is on your desk. One line in the executive account reads "District appointments". Salgado has written the full name of the office above it.
+The proof of next year's administrative estimates is on your desk. One line in the executive account reads "District appointments". The Justice Ministry has written the full name of the office above it.
 
 > **Renata Salgado:** "The committee has asked for the working papers. The Senate can vote down that entire section of the budget."
 
@@ -27,15 +31,36 @@ The proof of next year's administrative estimates is on your desk. One line in t
 1. **"Print the full entry and send it to the Senate."** `[flag: papers_answer = disclose]` `[flag: service_public = true]` `[flag: service_closed = true]` `→ disclosed`
 2. **"Return the working papers in closed session. Keep the entry as it is."** `[show if: flag.bench_answer != 'hearing']` `[flag: papers_answer = closed]` `→ filed`
 
+## payroll
+
+`[flag: papers_answer = disclose]` The Senate clerk has sent the names of the independents who voted to fund the last payroll. Across the top Mertens has written, in pencil, "One vote at a time."
+
+> **Renata Salgado:** "Valadares kept her word. The districts can hold their own elections again."
+
+→ END
+
+## sitting
+
+`[flag: service_public = true]` At nine, Valadares puts the executive accounts on the table in front of you. The public gallery is full.
+
+> **Irene Valadares:** "Six hundred million each turn for the power to suspend the officers of a lawful association. What are we buying that the courts couldn't give us?"
+
+1. **"I wanted the last word on who could speak for them. I'm giving it up."** `[flag: papers_answer = disclose]` `[flag: service_closed = true]` `[flag: path_hold += 1]` `→ disclosed`
+2. **"We've kept public services running. I'll defend every appointment."** `[flag: papers_answer = defend]` `[flag: path_harden += 1]` `→ defend`
+
 ## public
 
 The Voice has printed the appendix to the executive estimates. The evening edition carries the appointment order with your signature.
 
+`[if: flag.appeal_result == 'defied']` A clip of the hearing plays on the office television.
+
+> `[if: flag.appeal_result == 'defied']` **Irene Valadares:** "I read your ruling three times. What would an applicant have to do to win an appeal you didn't like?"
+
 > `[if: flag.valadares_dead]` **Renata Salgado:** "Justice has opened a case into Senator Valadares's murder. The independent bench has put its own motion for your removal on the order paper."
 
-> `[if: !flag.valadares_dead && flag.quay_voice == 'commission']` **Renata Salgado:** "Valadares read the names of the dismissed delegates into the record. Half an hour later they were on the radio."
+> `[if: !flag.valadares_dead && flag.appeal_result != 'defied' && flag.quay_voice == 'commission']` **Renata Salgado:** "Valadares read the names of the dismissed delegates into the record. Half an hour later they were on the radio."
 
-> `[if: !flag.valadares_dead && flag.quay_voice != 'commission']` **Caio Mertens:** "The question I keep getting is why a district appointment requires a report on somebody's politics."
+> `[if: !flag.valadares_dead && flag.appeal_result != 'defied' && flag.quay_voice != 'commission']` **Caio Mertens:** "The question I keep getting is why a district appointment requires a report on somebody's politics."
 
 > `[if: flag.service_closed]` **Darian Kesht:** "They have the original orders. I'll give them the date the office closed as well."
 

@@ -219,7 +219,7 @@ export function sphereRecord(state: GameState): void {
   const eroded = f['constitution.immunity'] === 'president' || f['constitution.immunity'] === 'both' || f.press_pressured || f.files_outcome === 'sealed' || f.own_file === 'suppressed';
   const strengthened = f.civic_right_in_force || f.archive_military_registers_open || f.files_outcome === 'opened' || f['constitution.emergency'] === 'review'
     || f['constitution.emergency'] === 'restricted' || f['constitution.service'] === 'merit';
-  const politicalAbuse = f.political_service && (!f.service_closed || f.quay_voice === 'commission' || f.valadares_dead);
+  const politicalAbuse = f.rival_dead || (f.political_service && (!f.service_closed || f.quay_voice === 'commission' || f.valadares_dead));
   f['record.democracy'] = politicalAbuse ? 'eroded' : f.authority_survived ? 'crisis_survived' : eroded && !strengthened ? 'eroded' : strengthened && !eroded ? 'strengthened' : 'held';
   // read from graft itself (src/game/integrity.ts): what she tolerated, what Justice left unprosecuted, what the cartels bought
   f['record.corruption'] = graft(state) >= 4 || cartelOrderStands(state) ? 'captured'

@@ -1,4 +1,4 @@
-import { contestedReturn } from './presidency';
+import { contestedReturn, preparePresidency } from './presidency';
 import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, candidateOf, candidateWord, countVotes, electionField, needsRunoff, thirdCandidate, writeElectionReasons, type Candidate, type Tally } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
@@ -727,6 +727,8 @@ export function resolveElection(state: GameState): void {
   if (needsRunoff(field, first)) {
     state.flags.runoff = true;
     state.flags.runoff_lara = first.order.slice(0, 2).includes('lara');
+    // Preserve the actual qualifiers and their totals, even if a party later sends a successor.
+    for (const id of field) state.flags['first.total.' + candidateWord(state, id)] = first.totals[id];
     state.flags.runoff_first = candidateWord(state, first.order[0]!);
     state.flags.runoff_second = candidateWord(state, first.order[1]!);
     return;
@@ -736,6 +738,8 @@ export function resolveElection(state: GameState): void {
 
 export function resolveRunoff(state: GameState): void {
   if (state.flags.election_winner || !state.flags.runoff) return;
+  // A changed mandate inside the runoff scene takes effect before the ballots are counted.
+  if (state.flags.rival_round === 'second' || state.flags.rival_order === 'debate') preparePresidency(state);
   const qualified = [candidateOf(state.flags.runoff_first), candidateOf(state.flags.runoff_second)];
   const field = CANDIDATES.filter(id => qualified.includes(id));
   // "Stand on the programme" between the rounds counts in the two states where the first round was closest

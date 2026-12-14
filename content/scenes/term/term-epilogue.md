@@ -52,6 +52,10 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 > `[if: flag.term_ending == 'resigned' && flag.resignation_reason != 'delegation']` **Renata Salgado:** "The clerk recorded when your signature ceased to bind the office. I've separated the committee's exhibits from the files the acting president needs today." `[room: salgado]`
 
+`[if: flag.election_winner == 'vando']` The certified return names Vando Trembolo, for the Capital Party.
+
+`[if: flag.election_winner == 'daur']` The certified return names Henrick Daur, for the National Front.
+
 `[if: flag.election_winner == 'lucas']` The certified return names Lucas Belzens.
 
 `[if: flag.election_winner == 'solano']` The certified return names Edvar Solano.
@@ -82,9 +86,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'lucas']` Ibicuí stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'vando']` Ibicuí went to Vando Trembolo.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'pm']` Ibicuí stayed with the Movement and its own candidate.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'solano']` Ibicuí went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibicui && flag.election.leader.ibicui == 'daur']` Ibicuí went to Henrick Daur.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lara' && (flag.election.reason.mognagna == 'col' || flag.election.reason.mognagna == 'approval' || flag.election.reason.mognagna == 'project' || flag.election.reason.mognagna == 'local')]` Mognagna voted for what changed there in four years.
 
@@ -92,9 +100,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'lucas']` Mognagna stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'vando']` Mognagna went to Vando Trembolo.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'pm']` Mognagna stayed with the Movement and its own candidate.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'solano']` Mognagna went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.mognagna && flag.election.leader.mognagna == 'daur']` Mognagna went to Henrick Daur.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'lara' && (flag.election.reason.tekoku == 'col' || flag.election.reason.tekoku == 'approval' || flag.election.reason.tekoku == 'project' || flag.election.reason.tekoku == 'local')]` Tekoku voted for what changed there in four years.
 
@@ -102,9 +114,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'lucas']` Tekoku stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'vando']` Tekoku went to Vando Trembolo.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'pm']` Tekoku stayed with the Movement and its own candidate.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'solano']` Tekoku went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tekoku && flag.election.leader.tekoku == 'daur']` Tekoku went to Henrick Daur.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'lara' && (flag.election.reason.tapira == 'col' || flag.election.reason.tapira == 'approval' || flag.election.reason.tapira == 'project' || flag.election.reason.tapira == 'local')]` Tapira voted for what changed there in four years.
 
@@ -112,9 +128,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'lucas']` Tapira stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'vando']` Tapira went to Vando Trembolo.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'pm']` Tapira stayed with the Movement and its own candidate.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'solano']` Tapira went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.tapira && flag.election.leader.tapira == 'daur']` Tapira went to Henrick Daur.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lara' && (flag.election.reason.ibira == 'col' || flag.election.reason.ibira == 'approval' || flag.election.reason.ibira == 'project' || flag.election.reason.ibira == 'local')]` Ibira voted for what changed there in four years.
 
@@ -122,9 +142,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'lucas']` Ibira stayed with Lucas Belzens.
 
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'vando']` Ibira went to Vando Trembolo.
+
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'pm']` Ibira stayed with the Movement and its own candidate.
 
 `[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'solano']` Ibira went to Edvar Solano.
+
+`[if: (flag.term_ending == 'reelected' || flag.term_ending == 'defeated') && flag.election.decisive.ibira && flag.election.leader.ibira == 'daur']` Ibira went to Henrick Daur.
 
 `[if: flag.project1_operating || flag.project2_operating || flag.project3_operating || flag.project4_operating]` Planning has filed the opening notices for the sections already in use.
 
@@ -420,9 +444,11 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.holy_visit == 'state']` The invitation to the Holy Father went out in the name of the Republic. Faith and Family's leaders still refer to the date it was issued.
 
-`[if: flag.fff_endorses == 'solano' && !(flag.fff_endorsement_announced && flag.cabinet_betrayed.fff)]` Faith and Family's pastors read Solano's name from their pulpits.
+`[if: flag.rival_dead == 'solano' && flag.fff_endorses == 'solano']` Some halls read out Daur's name. In others the pastors put the last letter from Solano back in the drawer and leave the choice to the congregation.
 
-`[if: flag.fff_endorsement_announced && flag.cabinet_betrayed.fff]` The first Faith and Family circular backs your ticket. The second, issued after the cabinet change, tells the halls to campaign for Solano. Muul has kept both in the folder with the meal-centre bill.
+`[if: flag.rival_dead != 'solano' && flag.fff_endorses == 'solano' && !(flag.fff_endorsement_announced && flag.cabinet_betrayed.fff)]` Faith and Family's pastors read Solano's name from their pulpits.
+
+`[if: flag.rival_dead != 'solano' && flag.fff_endorsement_announced && flag.cabinet_betrayed.fff]` The first Faith and Family circular backs your ticket. The second, issued after the cabinet change, tells the halls to campaign for Solano. Muul has kept both in the folder with the meal-centre bill.
 
 `[if: flag.fff_endorsement_announced && !flag.cabinet_betrayed.fff]` Faith and Family endorsed you on written terms. The meal-centre appropriation it was promised is the first item it will ask the next Senate for.
 
@@ -748,6 +774,24 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.marco_on_stage]` Marco Prestes stood on a platform with you and reminded you what the kitchen had asked for.
 
+`[if: flag.rival_order == 'referred']` The district officers named in your referral stand down. Justice sends the same notice to each of the parties contesting the election.
+
+`[if: flag.rival_order == 'debate' && flag.service_closed]` The district boards ask the broadcasters for a copy of the pledge you made in the last debate.
+
+`[if: flag.rival_dead == 'lucas']` `[flag: legacy.capital_leader = vando]` The Capital Party enters Lucas Belzens's last programme in its minutes. Vando Trembolo has the delegates vote separately on every clause about land.
+
+`[if: flag.rival_dead == 'solano']` `[flag: legacy.front_leader = daur]` The National Front returns to its founder. The first circular under Henrick Daur's name goes to the state chairs in Tekoku.
+
+`[if: flag.succession_response == 'inquiry']` `[flag: legacy.political_inquiry = sworn]` The Senate publishes your undertaking to appear under oath. The former officers will give evidence at the same sitting.
+
+`[if: flag.succession_response == 'defy']` `[flag: legacy.political_inquiry = summons]` The Senate votes to summon you. The motion carries with votes from both opposition benches.
+
+`[if: flag.appeal_result == 'carried']` The panel's decision is the first entry in the new register of appeals. The first names underneath it belong to three dock delegates.
+
+`[if: flag.appeal_result == 'lost']` Two of the delegates you reinstated are still negotiating with the shipping line. The third has gone back to working Fridays.
+
+`[if: flag.appeal_result == 'files']` The association secretaries publish their files, including the district office's endorsements in the last union election.
+
 `[if: flag.quay_rate]` The Saturday supplement survives the election. It appears on the pay sheets at all three gates.
 
 `[if: flag.quay_voice == 'commission' && !flag.service_closed]` When the next dock elections fall due, the port posts the date for a meeting with the appointed committee instead.
@@ -780,11 +824,11 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: !flag.amanda_status || flag.amanda_status == 'stayed']` Amanda Troes stayed to the last day.
 
-`[if: flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && flag.bond.lucas >= 2 && !flag.lucas_breach]` Lucas Belzens opposes you in public and still takes your calls.
+`[if: flag.rival_dead != 'lucas' && flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && flag.bond.lucas >= 2 && !flag.lucas_breach]` Lucas Belzens opposes you in public and still takes your calls.
 
-`[if: flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` When someone asks Lucas Belzens about you in an interview, he calls you President Vento. He answers the question and takes the next one.
+`[if: flag.rival_dead != 'lucas' && flag.candidate != 'cp' && !(flag.lucas_return && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology')) && !(flag.bond.lucas >= 2) && !flag.lucas_breach]` When someone asks Lucas Belzens about you in an interview, he calls you President Vento. He answers the question and takes the next one.
 
-`[if: flag.candidate != 'cp' && flag.lucas_breach]` Lucas Belzens has a standing instruction for his office. When you call, a secretary stays on the line.
+`[if: flag.rival_dead != 'lucas' && flag.candidate != 'cp' && flag.lucas_breach]` Lucas Belzens has a standing instruction for his office. When you call, a secretary stays on the line.
 
 ⚙️ On a Capital Party run Lucas Belzens was her running mate (author's decision, 1 December 2026), and the Movement ran its own candidate against her. One line for him by the result and `bond.lucas`, one for the Movement. NEUTRAL SKELETON; personal detail: author and ChatGPT.
 
@@ -792,7 +836,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.running_mate == 'lucas' && flag.term_ending == 'reelected' && flag.lucas_breach]` His first request is for a secretary to sit in on your weekly breakfast.
 
-`[if: (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology') && !flag.lucas_breach && flag.lucas_return]` Lucas Belzens sends you a photograph from Arenza. His daughter is showing him round the plant. On the back he has written, "She designed the whole line."
+`[if: flag.rival_dead != 'lucas' && (flag.lucas_workshop == 'daughter' || flag.lucas_return == 'apology') && !flag.lucas_breach && flag.lucas_return]` Lucas Belzens sends you a photograph from Arenza. His daughter is showing him round the plant. On the back he has written, "She designed the whole line."
 
 `[if: flag.candidate == 'cp' && !flag.withdrawn && flag.term_ending != 'reelected' && flag.bond.lucas >= 2 && !flag.lucas_breach]` Lucas Belzens stood second on your ticket and has said he would do it again.
 
@@ -810,13 +854,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.opp_ticket == 'stayed']` Caio Mertens served as Vice President to the last day. The OPP sat the campaign out, as Odel said it would.
 
-`[if: flag.bond.solano >= 2 && !flag.solano_breach && !flag.solano_uncle]` Edvar Solano attacks you in public. In private he has done you a courtesy.
+`[if: flag.rival_dead != 'solano' && flag.bond.solano >= 2 && !flag.solano_breach && !flag.solano_uncle]` Edvar Solano attacks you in public. In private he has done you a courtesy.
 
-`[if: !(flag.bond.solano >= 2) && !flag.solano_breach && !flag.solano_uncle]` Edvar Solano speaks of you as he did four years ago.
+`[if: flag.rival_dead != 'solano' && !(flag.bond.solano >= 2) && !flag.solano_breach && !flag.solano_uncle]` Edvar Solano speaks of you as he did four years ago.
 
-`[if: flag.solano_uncle && !flag.solano_breach]` Edvar Solano calls once from the station. "My sister's here. She'd like to thank you herself."
+`[if: flag.rival_dead != 'solano' && flag.solano_uncle && !flag.solano_breach]` Edvar Solano calls once from the station. "My sister's here. She'd like to thank you herself."
 
-`[if: flag.solano_breach]` Edvar Solano returns your first private letter unopened. His office asks you to use the official address.
+`[if: flag.rival_dead != 'solano' && flag.solano_breach]` Edvar Solano returns your first private letter unopened. His office asks you to use the official address.
 
 `[if: flag.record.corruption == 'clean']` No arrangement of this government has been found that it would not sign in public.
 
@@ -906,11 +950,52 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ## new-term
 
+`[if: flag.return_commitment == 'agreed' && !flag.service_closed && !flag.service_public && !flag.legacy.appointments]` `→ appointments`
+
+→ cabinet-papers
+
+## appointments | The Second List
+
+The secretary has put a list of district appointments under the oath of office. Its corners have gone soft. You last saw it at the meeting before the nominations.
+
+> `[if: flag.political_service == 'vanguard']` **Ziara Keln:** "The conference has elected seven people to sit on the appointments board. Four of them voted against me for leader."
+
+> `[if: flag.political_service == 'presidency']` **Caio Mertens:** "All thirty-one want to stay on. The governors have sent their own list. I checked for you. There's one name in common."
+
+> `[if: flag.return_outcome == 'installed']` **Caio Mertens:** "Those are also the people the Senate has called to give evidence on the certificate."
+
+> `[if: flag.return_outcome != 'installed']` **Lara Vento:** "We won the vote. I never had to ask them to do anything."
+
+> `[if: flag.return_outcome != 'installed']` **Caio Mertens:** "I tried that argument on the telephone. They sent me your signature."
+
+1. **"Keep the appointments as promised."** `[flag: legacy.appointments = honoured]` `→ honour`
+2. **"Give appointments back to the districts. I'm breaking the agreement."** `[flag: legacy.appointments = revoked]` `[flag: legacy.district_office_closed = true]` `→ revoke`
+
+## honour
+
+`[if: flag.political_service == 'presidency']` `[flag: legacy.works_boards = delayed]` The governors take their list home. The first repair contracts in Tapira and Mognagna go back on the pile for your signature.
+
+`[if: flag.political_service == 'vanguard']` `[flag: legacy.vanguard_board = true]` The board fills two vacancies before you leave the room. Keln asks for the same right of appeal as everyone else.
+
+→ cabinet-papers
+
+## revoke
+
+> `[if: flag.political_service == 'vanguard']` `[flag: legacy.budget_split = cv]` **Ziara Keln:** "Then I have to release my bench on the budget. If you want their votes, you'll have to speak to them individually."
+
+> `[if: flag.political_service == 'presidency']` `[flag: legacy.budget_split = pm]` **Caio Mertens:** "Three of our state chairs have asked me to postpone the budget vote. I told them to ask you themselves."
+
+`[if: flag.return_outcome == 'installed']` `[flag: legacy.certificate_witnesses = true]` That evening the Senate adds three district officers to its list of voluntary witnesses.
+
+→ cabinet-papers
+
+## cabinet-papers
+
 `[if: flag.return_outcome == 'installed']` `[flag: legacy.disputed = true]` At the first sitting, the chair separates the challenge to your election from the appropriations bill. The Senate will vote on both. The Treasury has authority to spend only what the chamber approves.
 
-`[if: flag.political_service == 'presidency' && !flag.service_closed]` The first two governors through your door bring a stack of appointment papers. Each has a blank line at the bottom where a district official used to sign.
+`[if: flag.political_service == 'presidency' && !flag.service_closed && !flag.legacy.appointments]` The first two governors through your door bring a stack of appointment papers. Each has a blank line at the bottom where a district official used to sign.
 
-`[if: flag.political_service == 'vanguard' && !flag.service_closed && flag.service_renewal == 'bound']` The Vanguard's district conference sends its own list of appointments. The covering letter asks for a reply from the President before the Vanguard senators vote on the budget.
+`[if: flag.political_service == 'vanguard' && !flag.service_closed && flag.service_renewal == 'bound' && !flag.legacy.appointments]` The Vanguard's district conference sends its own list of appointments. The covering letter asks for a reply from the President before the Vanguard senators vote on the budget.
 
 ⚙️ The cabinet she would form (author, 2 December 2026: every post a party asked for has a person behind it, and somebody comes back for it). Only here, for a re-elected Lara; on defeat, removal or retirement nothing is said. One line per slot, by her answer (`nominee.<ask>` = accepted / other_name / refused; unset when she never engaged, and then nothing is said). The slots are PLACEHOLDERS and are named by chair: `nominee_cv_justice`, `nominee_cv_defense`, `nominee_cv_intelligence`, `nominee_cp_planning`, `nominee_ca_audit`, `nominee_nf_commission`, `nominee_fff_centres`, `nominee_opp_works`, `nominee_opp_health`. The ministers who lose a chair get one line (Salgado, Voss, Kesht, Marne), reading whether they are still in office. Tone: a list on a desk, read once. No mechanics are promised for a second term. When the identities are written, each line should name the person and add one detail of what they do first.
 
@@ -936,7 +1021,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.nominee.cp_planning == 'other_name' && (!flag.cabinet.planning || flag.cabinet.planning == 'cp')]` Planning and Development is the Capital Party's, under the second name Lucas Belzens sent.
 
-`[if: flag.nominee.cp_planning == 'refused' && flag.cabinet.planning != 'cp']` Lucas asked for an hour on Thursday. The Planning nomination you declined is in his folder.
+`[if: flag.rival_dead != 'lucas' && flag.nominee.cp_planning == 'refused' && flag.cabinet.planning != 'cp']` Lucas asked for an hour on Thursday. The Planning nomination you declined is in his folder.
 
 `[if: flag.nominee.ca_audit == 'accepted' && flag.coalition_offer.ca == 'accepted']` Leonor Paes takes the new audit office. Her first bulletin gives each department a space to print its reply alongside her findings.
 
@@ -1046,7 +1131,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.cabinet.planning == 'cp' && !flag.nominee.cp_planning]` Lia Veras leaves the freight exchange for Planning and Development. She asks which freight estimates are due for review before she signs the first order.
 
-`[if: flag.cabinet.planning == 'cp' && flag.nominee.cp_planning == 'refused']` The Capital Party puts another name forward for Planning and Development. Lucas sends the name with the appointment papers.
+`[if: flag.rival_dead != 'lucas' && flag.cabinet.planning == 'cp' && flag.nominee.cp_planning == 'refused']` The Capital Party puts another name forward for Planning and Development. Lucas sends the name with the appointment papers.
 
 `[if: flag.cabinet.communications == 'celebrity']` Nara Luzia signs for the Communications office in the looping hand she uses on record sleeves. Two members of the palace staff have brought copies for her to sign.
 
@@ -1129,6 +1214,14 @@ The chief of staff leaves the new diary open. A staff member brings in the same 
 `[if: !flag.handover_seen && flag.archive_box == 'records']` The grey box went to the archive at six, with your notes in it.
 
 `[if: !flag.handover_seen && flag.archive_box == 'copy']` The archivist has your originals. The brown envelope for your stamped copies has your own address on it.
+
+`[if: !flag.handover_seen && flag.election_winner == 'vando']` Vando Trembolo arrives for the handover with the Capital Party's campaign treasurer. The folder you give him still has the label someone printed for Lucas.
+
+> `[if: !flag.handover_seen && flag.election_winner == 'vando']` **Vando Trembolo:** "Please leave that on. I'll take it as it is."
+
+`[if: !flag.handover_seen && flag.election_winner == 'daur']` Henrick Daur signs for the folder in the presence of the new leader of the National Front bench.
+
+> `[if: !flag.handover_seen && flag.election_winner == 'daur']` **Henrick Daur:** "I founded the party in a room smaller than this. I expected Edvar to be the one to bring me here."
 
 `[if: !flag.handover_seen && flag.election_winner == 'lucas']` On the day of the transfer Lucas Belzens comes up the stairs himself, without his secretary.
 

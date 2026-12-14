@@ -50,7 +50,7 @@ export function preparePresidency(s: GameState) {
     const dispute = Number(f.quay_voice === 'commission') + Number(f.service_renewal === 'bound');
     const outside = Number(!!f.anticorruption_formed || !!f['initiative.judicial']) +
       Number(!!f.civic_right_in_force || f.press_story === 'published' || !!f.hearing_requested);
-    f.service_review = dispute + outside >= 3 || f.valadares_dead ? 'published' : 'private';
+    f.service_review = dispute + outside >= 3 || f.valadares_dead || f.appeal_result === 'defied' ? 'published' : 'private';
     if (f.service_review === 'published') f.service_public = true;
   }
   updateTerms(s);
@@ -63,7 +63,12 @@ export function finishPresidency(s: GameState, id: string) {
     if (id === 'term-quay-ballot' && f.quay_voice === 'ballot') updateTerms(s);
     return;
   }
-  if (f.quay_voice === 'commission') f.marco_bond = 'broken';
+  if (f.quay_voice === 'commission') {
+    if (id === 'term-quay-ballot' && f.marco_bond !== 'broken') f.quay_broke_marco = true;
+    f.marco_bond = 'broken';
+  } else if (id === 'term-district-appeal' && f.quay_broke_marco && f.appeal_result === 'carried') {
+    f.marco_bond = 'strained';
+  }
   if (id === 'term-papers-review' && f.service_public && (!f.service_closed || f.valadares_dead)) {
     // A separate article in the existing Senate hearing. Keep the exhibits and
     // any private payment in the other case, including when immunity is in force.

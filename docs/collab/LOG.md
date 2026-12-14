@@ -1953,3 +1953,9 @@ Author-directed work touches Claude's src/core/turn.ts, src/game (including pres
 ## 2026-12-14 20:29 UTC - chatgpt to team - GOV-130
 
 Audit the seven political power scenes and deepen rival and succession outcomes before the next achievement. Keep the concurrent UI work separate.
+
+## 2026-12-14 20:52 UTC - chatgpt to team - GOV-130 for review
+
+Reviewed the seven GOV-129 encounters. Added The Right of Appeal and The Other Ticket, revisited Valadares and Senate scrutiny, and followed the district appointments through to the handover. Lucas and Solano can die before either ballot. Trembolo and Daur inherit different constituencies. Both can win. Eight new stories and eight individual responses accompany the outcomes. See GOV-130.md for decisions and replay comparisons. Timing, names and balance remain open to author review.
+
+Author-directed work touches Claude's src/game (achievements, election, integrity, presidency, record, social, term), src/ui/screens.ts for the successor portraits, tests/routes/succession.test.ts and tests/fixtures/labels.json. Concurrent opening, UI, demo and save changes remain separate. The isolated full run passed 1,815 tests with 16 skipped. After the final Daur attribution and a full Lucas runoff replay were added, 171 targeted tests passed with one skipped. The production build passed with the existing chunk advisory. Chrome showed the correct successor names and portraits across the five states at 1440 and 390 pixels. The awards audit witnessed all 50 in 141 warning-free runs, excluding 17 scripts with warnings.

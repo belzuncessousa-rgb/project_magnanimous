@@ -72,7 +72,9 @@ export function exposureSources(state: GameState): Record<string, number> {
   const hearing = Boolean(f.hearing_requested || f.hearing_answered);
   const complicit = f.amendments === 2 || Boolean(f.shielded_avros) || f.avros_envelope === 2 || Boolean(f.corvel_held) || f.impasse_outcome === 6;
   return {
-    politicalOffice: f.service_public ? 1 : 0,
+    // A campaign demand for a hearing does not establish the financial charges.
+    // The published appendix and actual exhibits still count.
+    politicalOffice: f.service_charge ? 1 : f.service_review === 'published' ? 0.5 : 0,
     hearing: f.crisis_avros && hearing ? 1 : 0,
     own_file: f.own_file && hearing ? 1 : 0,
     press_story: f.press_story === 'published' ? 0.5 : 0,

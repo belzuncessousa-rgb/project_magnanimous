@@ -506,6 +506,14 @@ export const life: Record<string, Post[]> = {
 
 // Keyed to the actual published items, including conditional and off-calendar stories.
 export const reactions: Record<string, Post> = {
+  'power-chair-returns': post('lino', "They held the vote in the canteen. I got my first fare at six past six, just like last Saturday."),
+  'power-chair-lost': post('davi', "The line just rang about my booking. They're offering Friday night or a refund."),
+  'power-chair-defied': post('lessa', "I voted for the right of appeal. I'd like the government to explain what an applicant is supposed to do with a ruling in their favour."),
+  'power-valadares-payroll': post('iara', "The story going round says Valadares promised them a budget. I was in the gallery. She promised to read it."),
+  'power-rival-vando': post('davi', "Vando was in the hall here on Monday talking about farm loans. Today they're calling him the presidential candidate."),
+  'power-rival-daur': post('lena', "The woman who runs the hall still had the key from Daur's first campaign. They held the meeting there this morning."),
+  'power-runoff-vando': post('iara', "The commission has put both ballot papers in the exhibition case. You can see the change in the second column."),
+  'power-runoff-daur': post('lena', "We went to the same school to vote again. They'd put the change of name on a notice outside every room."),
   'power-quay-committee': post('lino', "I gave one of the gate delegates a lift to the meeting. On the way back he showed me the agreement. First time he'd seen it too."),
   'power-quay-ballot': post('davi', "Just booked a Saturday load. The woman on the phone asked me twice if I was sure I meant this Saturday."),
   'power-quay-rejected': post('bia', "We've put the Friday lunch order back to the old number. If you're on the extra shift, please ring before ten."),
