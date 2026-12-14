@@ -531,7 +531,7 @@ function commencePackage(state: GameState): void {
   flags.pec_electoral_effective = flags.pec_electoral_proposed === true;
   // draft flag pec_<name> -> constitution.<name>; 'emergency' is the decrees area (content/bills.json term_pec)
   // "keep the current rule" (federal / current) files nothing: the rule in force stays as it is
-  for (const key of ['authority', 'finance', 'veto', 'emergency', 'immunity', 'service']) {
+  for (const key of ['authority', 'finance', 'veto', 'emergency', 'immunity', 'religion', 'service']) {
     const value = flags['pec_' + key];
     if (typeof value === 'string' && value !== 'current' && value !== 'federal') flags['constitution.' + key] = value;
   }
@@ -547,6 +547,21 @@ function commencePackage(state: GameState): void {
   holdLevels(state, 'finance', 'approval', financeAnswer, STANDING_SHARE);
   if (flags['constitution.veto'] === 'line_item') marketMeasure(state, 'veto');
   if (flags['constitution.finance'] === 'retention') marketMeasure(state, 'retention');
+  // A hearing belongs to the church, never to the party. The Senate's choice
+  // moves both institutions' standing, including the Front's role in a vigil.
+  const church = flags['constitution.religion'];
+  if (church === 'communion' || church === 'tabernacle' || church === 'secular') {
+    holdOpinion(state, 'religion', 'communion', church === 'communion' ? 2 : church === 'tabernacle' ? -2 : -0.5);
+    holdOpinion(state, 'religion', 'fff', church === 'tabernacle' ? 2 : church === 'communion' ? -2 : -1);
+    holdOpinion(state, 'religion', 'ca', church === 'secular' ? 1.5 : -1.5);
+    // The second reading can follow the schools dispute. A minister who
+    // resigned stays out, and a separate decision about history still stands.
+    if (church === 'secular' && flags.faith_concession === 'curriculum') {
+      flags.faith_concession = 'after_school';
+      flags.family_hour_moved = true;
+      holdOpinion(state, 'school_hours', 'fff', -1);
+    }
+  }
   const immune = flags['constitution.immunity'] === 'president' || flags['constitution.immunity'] === 'both';
   holdOpinion(state, 'immunity', 'ca', immune ? CLAUSE_EFFECTS.presidentImmunityCa : 0);
 }

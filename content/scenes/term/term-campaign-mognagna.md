@@ -116,6 +116,14 @@ The chair takes your end of the table and gives it a shake. One leg is short. A 
 
 ⚙️ The year's count at Sugar Bay (`party-faith-count`, 7.2): what Lara signed in the room with both churches (`faith_table`) is seen from the hall. One line, for the two outcomes that changed who feeds the town.
 
+> `[if: flag.meal_route == 'bend']` **Resident:** "The new driver stops at the bend now. You still have to go up to the gate for water."
+
+> `[if: flag.meal_route == 'estate']` **Resident:** "At the packing shed they get lunch with the water. We still take the bus into town to collect ours."
+
+> `[if: flag.faith_table == 'parish' && !flag.meal_route]` **Resident:** "My aunt cooks at the chapel. The hall buys beans from the same man. He's agreed to give the parish a month to pay because they can show him the contract."
+
+> `[if: flag.faith_table == 'law' && flag.vote.church_donations == 'passed']` **Resident:** "I saw the Archbishop and Pastor Baal in the same queue at the tax office. My husband said I should have asked them both to sign my copy."
+
 > `[if: flag.faith_table == 'common']` **Resident:** "I eat at the hall by the bus station now. Wednesdays the pastor's people cook, Thursdays the parish. It's the same pot. They say you were in the room when they signed."
 
 > `[if: flag.faith_table == 'direct']` **Resident:** "My sister cooks up at the depot. Used to be she had to borrow the chapel stamp. Last month she went to the town hall with a bill and her own name on it. She’s still waiting on the money for March."

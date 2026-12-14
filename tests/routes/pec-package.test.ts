@@ -23,8 +23,8 @@ import { crisisPressure } from '../../src/core/crisis';
 const fresh = () => Game.newGame(content).state;
 
 describe('Constitutional package: the clause table', () => {
-  it('has the eight areas, each opening with the current rule', () => {
-    expect(pec.clauses.map(a => a.id)).toEqual(['seats', 'count', 'authority', 'finance', 'veto', 'decrees', 'immunity', 'service']);
+  it('has the nine areas, each opening with the current rule', () => {
+    expect(pec.clauses.map(a => a.id)).toEqual(['seats', 'count', 'authority', 'finance', 'veto', 'decrees', 'immunity', 'religion', 'service']);
     expect(Object.fromEntries(pec.clauses.map(a => [a.id, a.alternatives.map(x => x.id)]))).toEqual({
       seats: ['equal', 'output', 'population'],
       count: ['current', 'equal_states'],
@@ -33,6 +33,7 @@ describe('Constitutional package: the clause table', () => {
       veto: ['current', 'line_item', 'restricted'],
       decrees: ['current', 'review', 'restricted'],
       immunity: ['current', 'senators', 'president', 'both'],
+      religion: ['current', 'communion', 'tabernacle', 'secular'],
       service: ['current', 'merit'],
     });
     for (const area of pec.clauses) {
@@ -47,7 +48,7 @@ describe('Constitutional package: the clause table', () => {
   it('keeps the draft flag names the scenes and the commencement already use', () => {
     expect(Object.fromEntries(pec.clauses.map(a => [a.id, a.flag]))).toEqual({
       seats: 'pec_representation', count: 'pec_electoral_proposed', authority: 'pec_authority', finance: 'pec_finance',
-      veto: 'pec_veto', decrees: 'pec_emergency', immunity: 'pec_immunity', service: 'pec_service',
+      veto: 'pec_veto', decrees: 'pec_emergency', immunity: 'pec_immunity', religion: 'pec_religion', service: 'pec_service',
     });
   });
 
@@ -55,7 +56,7 @@ describe('Constitutional package: the clause table', () => {
     const state = fresh();
     const none = projectVote(state, pec, {});
     expect(filedClauses(state, pec)).toHaveLength(0);
-    expect(filedClauses(state, pec, true)).toHaveLength(8);
+    expect(filedClauses(state, pec, true)).toHaveLength(9);
     expect(immovableParties(state, pec)).toHaveLength(0);
     const kept = projectVote(withPackage(state, { seats: 'equal' }), pec, {});
     expect(kept.parties.map(p => [p.party, p.position])).toEqual(none.parties.map(p => [p.party, p.position]));
@@ -79,6 +80,10 @@ const RED_LINES: [string, Package, string, string][] = [
   ['one vote per state', { count: true }, 'opp', 'the presidential count'],
   ['one vote per state', { count: true }, 'cp', 'one vote per state'],
   ['blanket immunity', { immunity: 'both' }, 'ca', 'blanket immunity'],
+  ['state Communion', { religion: 'communion' }, 'ca', 'an official church'],
+  ['state Communion', { religion: 'communion' }, 'fff', 'privilege for the Communion'],
+  ['state Tabernacle', { religion: 'tabernacle' }, 'ca', 'an official church'],
+  ['secular guarantee', { religion: 'secular' }, 'fff', 'excluding church lessons from the school day'],
 ];
 
 /** Every deal id the engine knows, offered or not: a red line must hold against all of them. */
@@ -109,6 +114,7 @@ describe('Constitutional package: red lines', () => {
     const inTable = pec.clauses.flatMap(a => a.alternatives.flatMap(x => Object.keys(x.red).map(party => `${a.id}.${x.id}:${party}`))).sort();
     expect(inTable).toEqual([
       'count.equal_states:cp', 'count.equal_states:opp', 'immunity.both:ca',
+      'religion.communion:ca', 'religion.communion:fff', 'religion.secular:fff', 'religion.tabernacle:ca',
       'seats.output:cv', 'seats.output:opp', 'seats.population:nf', 'seats.population:opp',
     ]);
   });
@@ -785,9 +791,9 @@ describe('The package space, measured on an ordinary route at the 4.1 sitting', 
     }
     console.log(`resources at the sitting: IPI ${sitting.plain.resources.IPI}, PT ${sitting.plain.resources.PT}\n` + lines.join('\n'));
     for (const outcome of OUTCOMES) {
-      expect(space[outcome].packages, outcome).toBe(648);
+      expect(space[outcome].packages, outcome).toBe(2592);
       expect(space[outcome].passable, outcome).toBeGreaterThan(0);
-      expect(space[outcome].passable, outcome).toBeLessThanOrEqual(648);
+      expect(space[outcome].passable, outcome).toBeLessThanOrEqual(2592);
       expect(space[outcome].ceiling, outcome).toBeGreaterThanOrEqual(60);
     }
     // no outcome is free for a seat change, nor for the count

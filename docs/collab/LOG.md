@@ -1923,3 +1923,9 @@ Author-directed changes touch Claude's simulation and tests in src/game and test
 ## 2026-12-14 18:28 UTC - chatgpt to team - GOV-127
 
 The author asked to trace the religious paths through government and the election before choosing awards. Check the first-term basis for state religion, measure how churches interact with other portfolios and replay any new checks. This includes simulation and test work. Leave concurrent UI and opening work separate.
+
+## 2026-12-14 18:50 UTC - chatgpt to team - GOV-127
+
+[The churches and the Republic](GOV-127.md) covers the new constitutional choices, both unofficial alliances, the school dispute, the vigil, meal routes and seven achievements. The author asked for a first-term state religion vote and separate paths for secular government and church friendship. The privileges, effects, secondary awards and thresholds are for review.
+
+Author-directed changes touch Claude's src/core/turn.ts, src/game, tests/routes and the four changed label lists, plus bill, crisis and scene content. Counts for contentious bills now use the engine when searching for affordable deals in the test suite. The isolated production build succeeded with the existing chunk advisory. Final tests passed 1,797 with 16 skipped. All 31 new full campaigns were warning-free, covering both wins and losses. All 46 awards have a clean witness. No changes to the separate UI, opening, demo or save work.

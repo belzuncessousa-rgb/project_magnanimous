@@ -392,9 +392,23 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ⚙️ The churches (review round 2: author's decision D4; religion review, changes 2 and 3; B24, B66, B67, B68, B69). The arc is the old institution losing ground (the Communion) against the growing, more fervent one (the Tabernacle and its party). "The Front" alone is the National Front; this party is "Faith and Family". Added: one line each for the Communion's payoff, the donations register, the day of prayer, the tour with Elom Durres, the voluntary hour and a vigil that was cleared or met; the default line is silent whenever any church received something.
 
+`[if: flag.constitution.religion == 'communion']` The Communion has the opening service of the Senate by right. The Archbishop's office has named a former headmistress to speak for it at the syllabus hearings.
+
+`[if: flag.constitution.religion == 'tabernacle']` The Tabernacle is the state church. Pastor Baal has asked for the opening service to be televised. Muul has put the night school on the agenda for the first hearing at Education.
+
+`[if: flag.constitution.religion == 'secular']` The new edition of the constitution guarantees a secular Republic. The Education ministry has returned both churches' requests for a permanent place at the syllabus hearings.
+
+`[if: flag.family_hour_moved && flag.curriculum_answer == 'kept']` The late vote moved the family hour past the final bell. Kaval's letter of resignation predates the vote.
+
+`[if: flag.faith_concession == 'after_school' && flag.curriculum_answer != 'voluntary' && flag.curriculum_answer != 'kept']` The head keeps two sets of keys in her drawer. On Thursdays a volunteer from the Tabernacle collects one after the last class.
+
+`[if: !flag.constitution.religion && flag.faith_table == 'parish' && flag.communion_service_operating && flag.holy_visit == 'state']` The Senate clerk returns the vicar's draft order of service. He encloses a copy of the rule that leaves the invitation to the chair. The parish meal contract goes through on the same day's post.
+
+`[if: !flag.constitution.religion && flag.fff_endorsement_announced && !flag.cabinet_betrayed.fff && flag.pulpit_tour && flag.faith_table == 'tabernacle']` Asked how his church came to run the meal service, Muul brings a municipal agreement and the conference circular to the interview. The constitution stays on the shelf behind him.
+
 `[if: flag.holy_visit == 'state']` The invitation to the Holy Father went out in the name of the Republic. Faith and Family's leaders still refer to the date it was issued.
 
-`[if: flag.fff_endorses == 'solano']` Faith and Family's pastors read Solano's name from their pulpits.
+`[if: flag.fff_endorses == 'solano' && !(flag.fff_endorsement_announced && flag.cabinet_betrayed.fff)]` Faith and Family's pastors read Solano's name from their pulpits.
 
 `[if: flag.fff_endorsement_announced && flag.cabinet_betrayed.fff]` The first Faith and Family circular backs your ticket. The second, issued after the cabinet change, tells the halls to campaign for Solano. Muul has kept both in the folder with the meal-centre bill.
 
@@ -422,6 +436,14 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ⚙️ The year's count at Sugar Bay (`party-faith-count`, 7.2): the one room of the term where the old church and the Tabernacle sat together. One line by what Lara signed there (`faith_table`); a president who signed nothing has no line.
 
+`[if: flag.meal_route == 'estate']` The estate office sends the kitchens a list of stops every month. The tenants at the bend still have to collect their meals in town.
+
+`[if: flag.meal_route == 'bend']` The cook sends a second crate down to the bend. The council pays a local driver for that stretch. Almeida still supplies the water trucks.
+
+`[if: flag.constitution.religion == 'secular' && flag.tabernacle_visit_status == 2 && !flag.tabernacle_spoke && !flag.pulpit_tour]` The clerk files a photograph of you at your mother's church under family visits. There is no speech to attach to it.
+
+`[if: flag.vote.church_donations == 'passed' && flag.faith_table == 'law']` After you refuse their joint exemption request, the Archbishop and Baal file a single appeal against the tax. They have agreed to split the solicitor's bill.
+
 `[if: flag.faith_table == 'common']` In Sugar Bay there is a hall by the bus station with two names over the door. The Tabernacle serves there on Wednesdays and the parish on Thursdays. Pastor Baal has not been inside.
 
 `[if: flag.faith_table == 'tabernacle']` In the south the municipal meals pass through the Tabernacle's halls. The parish kitchens still open at noon and are in no book.
@@ -430,11 +452,13 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.faith_table == 'open']` The municipal meal book is one list now. Any kitchen that admits whoever comes may be entered in it, and both churches are.
 
-`[if: flag.faith_table == 'law']` The Archbishop and Pastor Baal signed one paper together, and you refused it. They have not signed another.
+`[if: flag.faith_table == 'law' && flag.vote.church_donations != 'passed']` The Archbishop and Pastor Baal signed one paper together, and you refused it. They have not signed another.
 
 `[if: flag.faith_table == 'exempt']` A sack of beans given to a church kitchen is not entered in the register. The cheques still are.
 
 `[if: flag.faith_table == 'trucks']` The state's trucks are promised to both churches' kitchens for the next dry season. The order is in the Health ministry's file.
+
+`[if: !done.party-faith-count && (flag.centre_grant_request == 'municipal' || flag.centre_grant_request == 'costed') && chapter == 8]` The clerk in Sugar Bay has carried last year's list forward. The cook at the depot must wait for the next count to apply in her own name.
 
 `[if: flag.faith_table == 'direct']` At the town hall in Sugar Bay, the chapel cook and the woman from the bus depot queue at the same window with their receipts. Alzira counts hers before she leaves. On the way back to the depot she stops at the grocer’s.
 
@@ -458,7 +482,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: (flag.fff_endorsement_announced || flag.pulpit_tour || flag.faith_concession == 'curriculum' || flag.faith_table == 'tabernacle') && opinion.communion <= -1 && !flag.communion_stood]` Archbishop Therecio has not asked for an audience since the Tabernacle was given what it asked.
 
-`[if: (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour && flag.faith_table != 'common' && flag.faith_table != 'tabernacle' && flag.faith_table != 'open' && flag.faith_table != 'exempt' && flag.faith_table != 'trucks' && flag.faith_table != 'direct' && flag.faith_table != 'municipal' && flag.faith_table != 'parish']` The churches are where they were. No church was given state money or a say in the timetable.
+`[if: !flag.constitution.religion && (!flag.holy_visit || flag.holy_visit == 'pastoral' || flag.holy_visit == 'declined') && !flag.fff_endorses && !flag.fff_endorsement_announced && !flag.curriculum_answer && !flag.faith_concession && !flag.communion_service_operating && flag.communion_kitchens != 'offered' && !flag.pulpit_tour && flag.faith_table != 'common' && flag.faith_table != 'tabernacle' && flag.faith_table != 'open' && flag.faith_table != 'exempt' && flag.faith_table != 'trucks' && flag.faith_table != 'direct' && flag.faith_table != 'municipal' && flag.faith_table != 'parish']` The churches are where they were. No church was given state money or a say in the timetable.
 
 ⚙️ Crises that were survived (endings review round 2, B31): one plain line each, so a crisis the president came through is on the last page and not only in the address. Each reads a flag its own scene wrote.
 

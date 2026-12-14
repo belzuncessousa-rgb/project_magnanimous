@@ -163,8 +163,6 @@ function tabernacleReach(state: GameState): void {
     f['tabernacle_col.' + id] = r.col;
   }
   if (fell) grown += T.southFell;
-  // a visit that was kept takes one from it locally (the hall feels seen)
-  if (f.tabernacle_visit_status === 2 && !f.tabernacle_visit_counted) { grown -= 1; f.tabernacle_visit_counted = true; }
   f.tabernacle_reach = Math.max(0, Number(f.tabernacle_reach ?? 0) + grown);
   f.tabernacle_reach_chapter = state.chapter;
 }

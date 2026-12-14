@@ -12,7 +12,7 @@ chapter: 4
 turn: 1
 ---
 
-⚙️ The drafting table. One hub per clause area, and every hub offers "keep the current rule", so a clause can be taken out again. Draft flags and the clause table (content/bills.json `term_pec`, `clauses`): each area writes one draft flag; older flag names are kept. seats → `pec_representation` (equal / output / population; `independent` = no government text); count → `pec_electoral_proposed` (true; offered only at the second reading, `term-lessa-return`, after the impasse); authority → `pec_authority` (federal / shared / state); finance → `pec_finance` (current / retention / equalization); veto → `pec_veto` (current / line_item / restricted); decrees → `pec_emergency` (current / review / restricted); immunity → `pec_immunity` (current / senate / president / both); service → `pec_service` (current / merit). At commencement each filed clause is copied to `constitution.<name>` (src/game/term.ts). This scene plays a second time in the same turn after "Back to the draft" on the vote screen, so no option here is `[once]`.
+⚙️ The drafting table. One hub per clause area, and every hub offers "keep the current rule", so a clause can be taken out again. Draft flags and the clause table (content/bills.json `term_pec`, `clauses`): each area writes one draft flag; older flag names are kept. seats → `pec_representation` (equal / output / population; `independent` = no government text); count → `pec_electoral_proposed` (true; offered only at the second reading, `term-lessa-return`, after the impasse); authority → `pec_authority` (federal / shared / state); finance → `pec_finance` (current / retention / equalization); veto → `pec_veto` (current / line_item / restricted); decrees → `pec_emergency` (current / review / restricted); immunity → `pec_immunity` (current / senate / president / both); religion → `pec_religion` (current / communion / tabernacle / secular); service → `pec_service` (current / merit). At commencement each filed clause is copied to `constitution.<name>` (src/game/term.ts). This scene plays a second time in the same turn after "Back to the draft" on the vote screen, so no option here is `[once]`.
 ⚙️ Chapter question: which rules will you change, and for whom? Every clause here is a political choice and carries a compass mark; "keep the current rule" and the cautious middles move nothing. Because a clause can be refiled, each area marks Lara once, on the first alternative she files in it (`pec_marked.<area>`): direction is what she tried to do. Marks: seats by output -1 WELF (rich against poor); state authority -1 STRUCT; retention -1 STRUCT, equalization +1 WELF; veto on separable lines +1 STRUCT, Senate override -1 STRUCT; review of temporary orders -1 STRUCT, ending them -2 STRUCT; immunity for the President (alone or with the senators) +1 STRUCT; the selection rule -1 STRUCT. Who answers for the filed text: the benches on the vote screen this turn, the clerk and one governor at commencement (5.1), the same Capital Party pair at the second reading (5.2), Salgado when her department meets the immunity clause (6.1), the states at the ballot.
 
 ## opening
@@ -73,8 +73,9 @@ Lessa draws the first sheet back towards her.
 4. **"Take up temporary orders."** `→ decrees`
 5. **"Take up immunity."** `→ immunity`
 6. **"Take up the Alliance's selection rule."** `[show if: flag.ca_terms == 'merit']` `→ service`
-7. **"Go back to the seat page."** `→ opening`
-8. **"File this draft."** `[flag: pec_ready = true]` `[if: flag.ca_terms == 'merit' && flag.pec_service != 'merit' && !flag.ca_clause_dropped]` `[ca opinion -2]` `[flag: ca_clause_dropped = true]` `→ end`
+7. **"Take up religion and the state."** `→ religion`
+8. **"Go back to the seat page."** `→ opening`
+9. **"File this draft."** `[flag: pec_ready = true]` `[if: flag.ca_terms == 'merit' && flag.pec_service != 'merit' && !flag.ca_clause_dropped]` `[ca opinion -2]` `[flag: ca_clause_dropped = true]` `→ end`
    ↳ `[if: flag.ca_clause_dropped && flag.pec_service != 'merit']` > **Livia Harvan:** "The selection rule is not in it. I'll tell Telves before he reads it."
    ↳ `[if: flag.rival.lucas.charge == 'none' && (!flag.pec_finance || flag.pec_finance == 'equalization')]` > **Caio Mertens:** "Trembolo is expecting retention. I'll take him a copy myself so he can see what you've filed."
 
@@ -132,6 +133,31 @@ Lessa draws the first sheet back towards her.
 2. **"End temporary orders."** `[if: !flag.pec_marked.decrees]` `[-2 STRUCT]` `[flag: pec_marked.decrees = true]` `[if: true]` `[flag: pec_emergency = restricted]` `→ terms`
    ↳ > **Renata Salgado:** "I'll take the power out of the draft. The Alliance and the Vanguard asked for that. The Front will want to see what you give the states in its place."
 3. **"Keep the current rule."** `[flag: pec_emergency = current]` `→ terms`
+
+## religion | The Republic and the Churches
+
+> **Livia Harvan:** "We have two letters about the service that opens the Senate year. The Archbishop sent the order of service. The Tabernacle sent the clerk a list of people who'd like to take a turn."
+
+> **Lara Vento:** "What happens if I leave that page out?"
+
+> **Renata Salgado:** "The clerk goes on inviting whoever the chair asks for. Neither church has a legal claim. You can still work with either of them."
+
+> `[if: flag.holy_visit == 'state']` **Livia Harvan:** "The Archbishop's office cited the state visit. I told them the invitation was for one afternoon."
+
+> **Lara Vento:** "And if we make one of them the state church?"
+
+> **Renata Salgado:** "It leads the service every year. Education has to hear its representatives before changing the syllabus. The minister still signs the syllabus."
+
+> **Caio Mertens:** "The old church has friends in Order and Progress. For the Tabernacle I'd start with Muul. Telves will fight either name."
+
+> **Lara Vento:** "What did the Alliance send us?"
+
+> **Renata Salgado:** "A secular guarantee. No state church, no reserved hearing. Any religious classes have to be voluntary and outside the school day. The municipality still awards the kitchen contracts under all three texts."
+
+1. **"Leave the constitution as it is on religion."** `[flag: pec_religion = current]` `→ terms`
+2. **"Name the Communion as the state church."** `[if: !flag.pec_marked.religion]` `[+2 RELIG]` `[flag: pec_marked.religion = true]` `[if: true]` `[flag: pec_religion = communion]` `→ terms`
+3. **"Name the Tabernacle as the state church."** `[if: !flag.pec_marked.religion]` `[+2 RELIG]` `[flag: pec_marked.religion = true]` `[if: true]` `[flag: pec_religion = tabernacle]` `→ terms`
+4. **"Guarantee a secular Republic and keep religious instruction outside class hours."** `[if: !flag.pec_marked.religion]` `[-2 RELIG]` `[flag: pec_marked.religion = true]` `[if: true]` `[flag: pec_religion = secular]` `→ terms`
 
 ## immunity
 

@@ -466,6 +466,10 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
   const tilt = rivalTilt(state, t);
   const capital = partyStanding(state, 'cp', t), front = partyStanding(state, 'nf', t);
   const faith = state.actors.fff;
+  // An endorsement lent to Lara cannot be used by Solano at the same time.
+  // A cabinet betrayal releases it. The size of the effect still depends
+  // entirely on the party's standing in the two southern states.
+  const pledged = f.fff_endorsement_announced && f.fff_endorses !== 'solano' && !f['cabinet_betrayed.fff'];
   return {
     region: region.id,
     lara: {
@@ -516,7 +520,7 @@ export function electionBreakdown(state: GameState, region: Region, t: ElectionT
       social: tilt.parts.social,
       foreign: tilt.parts.foreign,
       // the Faith and Family Front's pulpits speak for him where its churches are strong, by how ill it thinks of her
-      faith: faith && t.faithStates.includes(region.id) ? clamp(-faith.loyalty * t.faithPerOpinion, 0, t.faithCap) : 0,
+      faith: faith && !pledged && t.faithStates.includes(region.id) ? clamp(-faith.loyalty * t.faithPerOpinion, 0, t.faithCap) : 0,
     },
   };
 }

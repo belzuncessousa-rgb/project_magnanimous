@@ -197,11 +197,18 @@ export function formulaPT(state: GameState): number {
   return clamp(v, T.resources.PT.min, T.resources.PT.max);
 }
 
+// Fontes's estimate for the Large Donations Clause is 3 FC per year.
+// The levy starts in year three. Both remaining fiscal years have six turns.
+function donationsRevenue(state: GameState): number {
+  const result = state.flags['vote.church_donations'];
+  return result === 'passed' ? 3 / 6 : result === 'watered' ? 1.5 / 6 : 0;
+}
+
 export function taxRevenue(state: GameState): number {
   const output = nationalAvg(state, 'output');
   const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0);
   // the same output yields the state less the more of the economy is in private hands (control.ts)
-  return output * state.taxes.domestic * revenueFactor(state) + trade * state.taxes.trade;
+  return output * state.taxes.domestic * revenueFactor(state) + trade * state.taxes.trade + donationsRevenue(state);
 }
 
 /** Fixed state costs follow the economy (wages, procurement): domestic output now / the same regions' output at inauguration,
@@ -241,7 +248,7 @@ export function treasuryFlows(state: GameState, ministryBudgets = 0): { in: Reco
   const trade = Object.values(state.countries).reduce((s, c) => s + c.trade, 0) * state.taxes.trade;
   const factor = revenueFactor(state), plain = output * state.taxes.domestic;
   // the inherited companies' income is inside the tax take (content/assets.json); a sale takes it out of that line
-  const domestic = plain * Math.min(1, factor) - assetIncomeForgone(state);
+  const domestic = plain * Math.min(1, factor) - assetIncomeForgone(state) + donationsRevenue(state);
   const publicReceipts = plain * Math.max(0, factor - 1) + projectIncome(state) + publicTurnover(state);
   const pop = nationalAvg(state, 'population');
   const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;

@@ -64,7 +64,11 @@ A cook slips a folded sheet under the cover of the meal book. The secretary pull
 
 `[if: flag.holy_visit == 'state' || flag.communion_kitchens == 'offered' || flag.communion_service_operating]` `→ room-parish`
 
-`[if: flag.church_donations_position == 'register' || flag.church_donations_position == 'backed' || flag.vote.church_donations == 'passed' || flag.vote.church_donations == 'watered' || flag.communion_kitchens == 'state' || flag.holy_visit == 'declined' || flag.fff_baal_hostile]` `→ room-law`
+`[if: flag.constitution.religion == 'communion']` `→ room-parish`
+
+`[if: flag.constitution.religion == 'tabernacle' && !flag.fff_baal_hostile]` `→ room-pulpit`
+
+`[if: flag.constitution.religion == 'secular' || flag.church_donations_position == 'register' || flag.church_donations_position == 'backed' || flag.vote.church_donations == 'passed' || flag.vote.church_donations == 'watered' || flag.communion_kitchens == 'state' || flag.holy_visit == 'declined' || flag.fff_baal_hostile]` `→ room-law`
 
 → room-quiet
 
@@ -84,7 +88,11 @@ At the far end Archbishop Therecio has laid his book open. His vicar takes an em
 
 > `[if: flag.faith_concession == 'holiday']` **Archbishop Therecio:** "We kept the day of prayer too, Madam President. My churches were open for it. I am told the halls were fuller."
 
-> `[if: flag.faith_concession == 'curriculum']` **Archbishop Therecio:** "My catechists ask me what the family hour will teach. I asked for the material they're to use. The school sent me a number at Pastor Baal's office."
+> `[if: flag.constitution.religion == 'communion' && flag.faith_concession == 'curriculum']` **Archbishop Therecio:** "We had our hearing. I've brought the minutes in case the ministry mislaid the part where we objected to Pastor Baal writing the lessons."
+
+> `[if: flag.faith_concession == 'after_school']` **Kerner Muul:** "The head teacher lent us the room on Thursdays. We finished early last week. Half the parents had to get back here to serve."
+
+> `[if: flag.constitution.religion != 'communion' && flag.faith_concession == 'curriculum' && flag.curriculum_answer != 'voluntary']` **Archbishop Therecio:** "My catechists ask me what the family hour will teach. I asked for the material they're to use. The school sent me a number at Pastor Baal's office."
 
 > `[if: flag.holy_visit == 'state']` **Archbishop Therecio:** "You received the Holy Father at the aircraft steps. I thought then that I knew where the Republic stood. I was hasty."
 
@@ -123,6 +131,10 @@ At the far end Archbishop Therecio has laid his book open. His vicar takes an em
 Archbishop Therecio pours the coffee himself. The parish books lie within reach of the secretary. At the last place Kerner Muul is taking the halls' ledgers out of a cardboard box. The cup set out for Baal is still upside down. `[room: therecio muul]`
 
 > **Archbishop Therecio:** "Madam President. Sit by me. You know how I keep a table."
+
+> `[if: flag.constitution.religion == 'tabernacle']` **Kerner Muul:** "Our pastor gets a hearing at Education. My cooks applied three months ago and still have to borrow a parish stamp. I promised I'd ask why."
+
+> `[if: flag.constitution.religion == 'secular']` **Kerner Muul:** "The school sent our application back because we forgot the caretaker's fee. The parish got the same letter. That's a first."
 
 > `[if: flag.holy_visit == 'state']` **Archbishop Therecio:** "The Holy Father asks after you in his letters. He remembers the guard of honour, and the heat."
 
@@ -277,6 +289,25 @@ The secretary reads the last column, blots the page and closes the book.
 
 > `[if: !flag.faith_table]` **Owin Dara:** "The municipality has its count. The funding sheet stays as it was."
 
+`[if: flag.coronel_pact && (flag.faith_table == 'parish' || flag.faith_table == 'tabernacle')]` `→ water-route`
+
 Outside, the queue for the evening meal has started along the cathedral wall.
 
 → END
+
+## water-route | The Stops
+
+The secretary unfolds a route sheet. Across the top someone has stamped ALMEIDA in blue ink.
+
+> **Municipal secretary:** "They'll take insulated boxes on the water trucks for free. The kitchens asked whether to pack for the tenants by the bend."
+
+> **Lara Vento:** "Where's their stop?"
+
+> **Municipal secretary:** "Last year it was here. This year the driver goes straight from the gate to the packing shed. The estate office sent us the new list when you took their trucks."
+
+1. **"Keep serving at the hall. Leave the boxes here."** `[flag: meal_route = hall]` `→ END`
+   ↳ The secretary puts the sheet back in the envelope.
+2. **"Take the offer. Pack for the stops on his list."** `[flag: meal_route = estate]` `[landless opinion -1]` `→ END`
+   ↳ > **Municipal secretary:** "I'll tell the tenants they still have to collect here."
+3. **"Pay a local driver to take the extra boxes to the bend."** `[cost: 3 FC]` `[flag: meal_route = bend]` `[landless opinion +1]` `→ END`
+   ↳ The secretary writes the old stop back in and gives the cook a copy.

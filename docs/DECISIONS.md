@@ -332,3 +332,7 @@ Achievement 25 concerns unrestricted development of the mine. Early GDP growth s
 ## 2026-12-14 - A Seat in the Cold and presidential immunity
 
 Keep A Seat in the Cold for the Veldmoor outcome. Achievement 27 concerns the passage of presidential immunity after a corruption investigation into Lara has already begun.
+
+## 2026-12-14 - Religion and the state
+
+Lara can establish a state religion by naming an official church and winning a constitutional vote in her first term. Keeping Kunasai secular is an active path. She can also favor one church over another without proposing any change to the status of religion.

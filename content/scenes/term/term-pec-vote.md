@@ -84,6 +84,14 @@ From the government seats you can see the clerk matching the names on the attend
 
 > `[if: flag.vote.term_lessa == 'failed']` **Augusta Lessa:** "May I have the division list now? I told the others I'd ring them myself."
 
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_religion == 'communion']` **Livia Harvan:** "The clerk wants to know who speaks for the Communion at Education. I'll ask the Archbishop to send a name."
+
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_religion == 'tabernacle']` **Livia Harvan:** "Baal's people just asked for next year's Senate calendar. They're choosing a preacher for opening day."
+
+> `[if: flag.vote.term_pec == 'passed' && flag.pec_religion == 'secular']` **Livia Harvan:** "Education wants the exact wording of the guarantee. The heads have to send the timetable to the printers."
+
+> `[if: flag.vote.term_pec == 'failed' && (flag.pec_religion == 'communion' || flag.pec_religion == 'tabernacle')]` **Livia Harvan:** "I'll ring both offices. Whoever leads the service next year will still need an invitation."
+
 > `[if: flag.vote.term_pec == 'failed' && flag.vote.term_lessa != 'passed']` **Livia Harvan:** "The current rules stay in force. I'll tell the governors. They have people drawing up next month's accounts."
 
 `[if: flag.vote.term_lessa == 'failed' || flag.vote.term_pec == 'failed']` The clerk reads the last pair of names back to the tellers. Only when both have signed does he let the waiting senators take their copies.

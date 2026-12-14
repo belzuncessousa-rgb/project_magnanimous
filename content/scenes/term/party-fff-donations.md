@@ -20,6 +20,16 @@ turn: 3
 
 Roan Telves has the Civic Alliance's clause in front of him. He has folded the page at the paragraph about tax. Pastor Kerner Muul sits across the committee table with his copy and a meal hall's accounts. Fontes waits until you have both pages before giving you the Treasury estimate.
 
+> `[if: flag.constitution.religion == 'communion']` **Kerner Muul:** "When the Archbishop takes a collection at the opening of the Senate, does he put it in the same book?"
+
+> `[if: flag.constitution.religion == 'tabernacle']` **Kerner Muul:** "The clerk pays our travel to the Senate service. Does your bill count the fare as a gift?"
+
+> `[if: flag.constitution.religion == 'tabernacle']` **Alexander Fontes:** "Keep the ticket. It's an expense."
+
+> `[if: flag.constitution.religion == 'communion']` **Roan Telves:** "He does. I had the clerk check that sentence twice."
+
+> `[if: flag.constitution.religion == 'secular']` **Roan Telves:** "We settled the question of the state church in the constitution. We left the tax return for today."
+
 > **Roan Telves:** "Every congregation would keep a public register of its large donations. The second paragraph taxes gifts above the stated amount as income. I told your Chief of Staff we would file this separately when we came to see you about the constitution."
 
 Muul opens the hall's accounts and points to a row of payments for food and gas.

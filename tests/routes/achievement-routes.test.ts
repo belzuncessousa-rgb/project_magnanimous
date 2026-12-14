@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { achievementNames, termAchievements } from '../../src/game/achievements';
 import { termRecord } from '../../src/game/election';
 import { nationalAvg } from '../../src/core/query';
+import { faithCases } from './faith-policy';
 import { policyCases } from './foreign-policy';
 import { governments } from './election-governments';
 import { approach, programme } from './government-plans';
@@ -159,8 +160,19 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
   cases.filesPress = files(mixed, 21, undefined, { 'term-mandate-justice': [/keep the current/i] });
   const policy = policyCases(mixed, cases.charter);
   Object.assign(cases, policy.cases);
+  for (const [name, route] of Object.entries(faithCases(mixed))) cases['faith/' + name] = route;
+  // Repeat key decisions under weaker governments. Changing just the church
+  // clause can cost a vote on the rest of the package, then the election.
+  for (const [gov, paths] of Object.entries({ G10: ['tour', 'tabernacle'], G14: ['oneHall', 'civic'], G15: ['tour'] })) {
+    const matrix = faithCases(governments().find(g => g.name.startsWith(gov + ' '))!.route);
+    for (const key of paths) cases[gov + '/' + key] = matrix[key]!;
+  }
   const proof: Record<string, string[]> = {
     ...policy.proof,
+    'faith/oneHall': ['bread'], 'faith/parish': ['oldFaith'], 'faith/tour': ['eleven'],
+    'faith/retention': ['disturbing'], 'faith/tabernacle': ['disturbing'],
+    'faith/depot': ['grace'], 'faith/secondSitting': ['grace'],
+    'faith/civic': ['caesar'], 'faith/secular': ['caesar'], 'faith/sunday': ['sunday', 'caesar'],
     files: ['files'], filesCare: ['files'], filesBoth: ['files'], filesPending: ['files'], filesPress: ['files'],
     workers: ['workers'], institute: ['stick'], beaches: ['beaches'], strawberry: ['domestic'], privatise: ['market'],
     threeAxes: ['dictum', 'principles', 'lastDay', 'veni'], fontes: ['order', 'spineless'],
@@ -173,6 +185,47 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     if (proof[name]) {
       expect(warnings, name).toEqual([]);
       for (const id of proof[name]!) expect(f['achievement.' + id], name + ' / ' + id).toBeTypeOf('number');
+    }
+    if (/^G(10|14|15)\//.test(name)) {
+      expect(warnings, name).toEqual([]);
+      expect(f.term_ending, name).toBe(['G10/tour', 'G14/oneHall'].includes(name) ? 'reelected' : 'defeated');
+      if (name.startsWith('G10/')) {
+        expect(f.fff_endorsement_announced).toBe(true);
+        expect(f['vote.term_pec']).toBe(name === 'G10/tour' ? 'passed' : 'failed');
+        expect(f['achievement.disturbing']).toBeUndefined();
+      }
+    }
+    if (name.startsWith('faith/')) {
+      expect(warnings, name).toEqual([]);
+      const key = name.slice(6);
+      const church = f['constitution.religion'];
+      expect(f['achievement.disturbing'], name).toBe(['tabernacle', 'retention'].includes(key) ? 11 : undefined);
+      if (key === 'tabernacle') expect(church).toBe('tabernacle');
+      if (key === 'retention') expect(church).toBe('communion');
+      if (['narrowLoss', 'unsigned', 'noDeals', 'crossover'].includes(key)) {
+        expect(church).toBeUndefined();
+        expect(f['achievement.oldFaith']).toBeUndefined();
+        expect(f['achievement.eleven']).toBeUndefined();
+      }
+      if (key === 'narrowLoss') expect(f['vote.term_pec']).toBe('failed');
+      if (key === 'takeTheMic') {
+        expect(f.tabernacle_spoke).toBe(true);
+        expect(f['achievement.sunday']).toBeUndefined();
+      }
+      if (key === 'pendingReceipts') expect(f['achievement.grace']).toBeUndefined();
+      if (key === 'schoolroom' || key === 'late') {
+        expect(church).toBe('secular');
+        expect(f.faith_concession).toBe('after_school');
+        expect(!!f.family_hour_moved).toBe(key === 'late');
+        expect(!!f.kaval_resigned).toBe(key === 'late');
+      }
+      if (['tour', 'voluntary', 'reverse'].includes(key)) {
+        expect(!!f.kaval_resigned, key).toBe(key === 'tour');
+        expect(f.curriculum_answer).toBe(key === 'tour' ? 'kept' : key === 'reverse' ? 'withdrawn' : 'voluntary');
+      }
+      if (key === 'bend' || key === 'estate') expect(f.meal_route).toBe(key);
+      if (key === 'noSchool') expect(f.vigil_response).toBe('muul');
+      if (key === 'civic') expect(f.vigil_response).toBeUndefined();
     }
     if (name.startsWith('files')) {
       expect(warnings, name).toEqual([]);
@@ -220,6 +273,13 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     }
     const unlocked = warnings.length ? [] : Object.keys(achievementNames).filter(id => f['achievement.' + id] !== undefined);
     rows.push({ name, seed, warnings, unlocked, peak: f['peak.approval'], atRemoval: f.approval_at_removal, ending: f.term_ending, ...termRecord(s), approval: nationalAvg(s,'approval'),
+      faith: { law: f['constitution.religion'], draft: f.pec_religion, commenced: f.pec_due,
+        proposal: f.church_donations_position, tax: f['vote.church_donations'], hall: f.faith_table, visit: f.holy_visit,
+        tableHealth: f['standing.meal_service.health.mognagna'], delivery: f.meal_route, meals: f.meal_receipt,
+        reach: f.tabernacle_reach, vigil: f.vigil_response, concession: f.faith_concession, kaval: f.kaval_resigned,
+        curriculum: f.curriculum_answer, moved: f.family_hour_moved, endorsement: f.fff_endorses,
+        announced: f.fff_endorsement_announced, broken: f['cabinet_betrayed.fff'], axis: s.compass.RELIG,
+        col: s.regions.mognagna!.col, health: s.regions.mognagna!.health },
       immunity: { opened: f.personal_inquiry_turn, source: f.personal_inquiry_source, vote: f.immunity_vote_turn,
         atVote: f.inquiry_at_immunity, effective: f.pec_due, yes: Number(f['vote.term_pec.margin']) + 50,
         clause: f['constitution.immunity'], award: f['achievement.files'] },

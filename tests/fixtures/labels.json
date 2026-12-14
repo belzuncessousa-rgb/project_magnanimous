@@ -2023,12 +2023,18 @@
   "\"Next dry season the state's trucks carry for both of you. Dara will put it in writing.\"",
   "Leave them to finish the count"
  ],
+ "party-faith-count/water-route/0": [
+  "\"Keep serving at the hall. Leave the boxes here.\"",
+  "\"Take the offer. Pack for the stops on his list.\"",
+  "\"Pay a local driver to take the extra boxes to the bend.\""
+ ],
  "party-fff-baal/offer/0": [
   "\"Leave the offer with me, Pastor. I'll answer in writing.\"",
   "\"The tour, and the family hour.\"",
   "\"The tour, but not the schools. A day of prayer instead.\"",
   "\"Not the pulpit. My door stays open to Pastor Muul.\"",
-  "\"No. The schools and the calendar belong to the Republic.\""
+  "\"No. The schools and the calendar belong to the Republic.\"",
+  "\"You can book rooms after class, like the night school. I'll come on the tour.\""
  ],
  "party-fff-centre/application/0": [
   "\"Ask the municipality to decide the application under its current rules.\"",
@@ -3649,6 +3655,12 @@
   "\"Weight the Senate by GDP.\"",
   "\"Leave the government out of Lessa’s motion.\""
  ],
+ "term-pec-draft/religion/0": [
+  "\"Leave the constitution as it is on religion.\"",
+  "\"Name the Communion as the state church.\"",
+  "\"Name the Tabernacle as the state church.\"",
+  "\"Guarantee a secular Republic and keep religious instruction outside class hours.\""
+ ],
  "term-pec-draft/service/0": [
   "\"Include the selection rule for senior offices.\"",
   "\"Keep the current rule.\""
@@ -3660,6 +3672,7 @@
   "\"Take up temporary orders.\"",
   "\"Take up immunity.\"",
   "\"Take up the Alliance's selection rule.\"",
+  "\"Take up religion and the state.\"",
   "\"Go back to the seat page.\"",
   "\"File this draft.\""
  ],

@@ -43,7 +43,7 @@ The chair takes the microphone to the end of the first row, where a woman has be
 
 > `[if: flag.fff_endorses == 'solano']` **Resident:** "Our pastor asked us to vote for Solano on Wednesday. My sister and I said we'd hear you first."
 
-> `[if: flag.fff_endorsement_announced]` **Resident:** "Our pastor asked us to vote for you on Wednesday. He read the part about meal centres twice. Where would the first one be?"
+> `[if: flag.fff_endorsement_announced && !flag.cabinet_betrayed.fff && flag.fff_endorses != 'solano']` **Resident:** "Our pastor asked us to vote for you on Wednesday. He read the part about meal centres twice. Where would the first one be?"
 
 > `[if: flag.arenza_freeze == 'bargained']` **Producer:** "I took three head to market on Monday and brought two home. The buyers can get cattle from Arenza now. What did our farms get out of the agreement?"
 

@@ -762,7 +762,7 @@
         "weight": 0.3
       },
       {
-        "expr": "flag.faith_concession",
+        "expr": "flag.faith_concession && flag.faith_concession != 'withdrawn'",
         "weight": -1
       },
       {

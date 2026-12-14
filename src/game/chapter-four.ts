@@ -71,6 +71,12 @@ export function chapterFourSkips(state: GameState): void {
 /** After a scene of the chapter. */
 export function finishChapterFourEncounter(state: GameState, id: string): void {
   const f = state.flags;
+  // One kept visit, including a rescheduled one, relieves pressure once.
+  if ((id === 'party-tabernacle-visit' || id === 'party-tabernacle-rescheduled') &&
+      f.tabernacle_visit_status === 2 && !f.tabernacle_visit_counted) {
+    f.tabernacle_reach = Math.max(0, Number(f.tabernacle_reach ?? 0) - 1);
+    f.tabernacle_visit_counted = true;
+  }
   if (id === 'power-pryce-return' && f.pryce_refused) applyPreferenceCut(state);
   if (id === 'p3-crisis-strikes') {
     // the port stopped after the table was already played (a lever ran out, or the existing agreement was kept):

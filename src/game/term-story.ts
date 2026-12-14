@@ -82,6 +82,19 @@ export function prepareStoryTurn(state: GameState): void {
   if (flags.communion_service_start_due === state.turnIndex && flags.communion_service_scope !== undefined) {
     flags.communion_service_operating = flags.communion_service_scope;
   }
+  // Sugar Bay. Count working kitchens, not invitations, votes or funding promises.
+  // The two ledgers can describe the same parish lunch. Take the wider coverage
+  // once. A delivery receipt extends the funded service to housebound residents.
+  if (!flags.term_ending && (flags.communion_service_operating || flags.faith_table)) {
+    const kitchens = flags.communion_service_operating;
+    const parish = kitchens === 'two_kitchens' ? 1 : kitchens === 'market_kitchen' ? 0.5 : 0;
+    const table = flags.faith_table;
+    const paid = table === 'direct' || table === 'municipal';
+    const deliveries = paid && (flags.meal_receipt === 'runner' || flags.meal_receipt === 'return');
+    const coverage = paid ? 1.25 : table === 'common' ? 1 : table === 'open' ? 0.75 : 0;
+    const boxes = flags.meal_route === 'bend' ? 0.9 : flags.meal_route === 'estate' ? 0.4 : 0;
+    hold(state, 'meal_service', 'mognagna', 'health', Math.max(parish, coverage) + (deliveries ? 0.5 : boxes));
+  }
   if ((state.chapter > 3 || (state.chapter === 3 && state.turn >= 2)) &&
       flags.civic_pilot_requested && !flags.civic_pilot_operating && !flags.civic_pilot_stalled) {
     if (storyRoll(state, 'municipal_transport_pilot') < 0.25) flags.civic_pilot_stalled = true;

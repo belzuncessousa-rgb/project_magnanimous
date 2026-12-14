@@ -21,6 +21,9 @@ export const achievementNames: Record<string, string> = {
   swimming: 'Just Keep Swimming', survives: "What Doesn’t Kill Me", better: 'Much Better',
   trees: "Turns Out Trees Aren't the Most Unique Thing in Ibira",
   files: "These Are Not the Files You're Looking For",
+  disturbing: 'I Find Your Lack of Faith Disturbing', sunday: 'Sunday Best',
+  bread: 'Breaking Bread', caesar: 'Render Unto Caesar', oldFaith: 'The Old Faith',
+  eleven: 'Eleven Sundays', grace: 'Grace Before Politics',
   scenic: 'The Scenic Route', recovered: 'Water Under the Bridge', drought: 'Drought Is Coming',
   bffs: 'BFFs', house: 'Full House', juggler: 'Knife Juggler',
   money: 'You Can Always Trust in Money', eastern: 'The Eastern Wind',
@@ -73,6 +76,10 @@ export function termAchievements(s: GameState): string[] {
   const liveSecond = !!f.project2_operating && f.project2_operating === f.project2_awarded && !mineClosed(s, 2);
   const charter = !!f.arenza_charter_in_force;
   const promises = speechPledges(s);
+  const status = f['constitution.religion'];
+  const established = status === 'communion' || status === 'tabernacle';
+  // An unsuccessful or withdrawn proposal is still an attempt to change the constitution.
+  const ordinary = !status && !f['pec_marked.religion'] && (!f.pec_religion || f.pec_religion === 'current');
   const checks: Record<string, boolean> = {
     workers: won && (f.candidate === 'cv' || f['coalition_offer.cv'] === 'accepted'),
     order: !!f.alexander_ordered,
@@ -102,6 +109,16 @@ export function termAchievements(s: GameState): string[] {
       f['vote.church_donations'] === 'passed'),
     fine: crises >= 5,
     shot: f['cabinet.communications'] === 'celebrity',
+    disturbing: established,
+    sunday: completed && status === 'secular' && f.tabernacle_visit_status === 2 && !f.tabernacle_spoke && !f.pulpit_tour,
+    bread: f.faith_table === 'common' && !!f.muul_bridge && !!f.communion_stood,
+    caesar: completed && !established && f.church_donations_position === 'backed' &&
+      f['vote.church_donations'] === 'passed' && f.faith_table === 'law',
+    oldFaith: completed && ordinary && f.holy_visit === 'state' && !!f.communion_service_operating && f.faith_table === 'parish',
+    eleven: completed && ordinary && !!f.pulpit_tour && f.faith_table === 'tabernacle' &&
+      !!f.fff_endorsement_announced && !f['cabinet_betrayed.fff'] && f.fff_endorses !== 'solano',
+    grace: !!f.fff_meals_separate && (f.faith_table === 'direct' || f.faith_table === 'municipal') &&
+      (f.meal_receipt === 'runner' || f.meal_receipt === 'return') && !f.fff_endorsement_announced,
     files: !!f.inquiry_at_immunity && f.immunity_vote_turn !== undefined,
     trees: unrestrictedYard(s) && Number(f.taua_extra_shifts) >= EXTRA_SHIFT_TURNS,
     scenic: !!f.forest_visits && !!f.taua_treated && built.has(1) && !f.ibira_consent_breach,

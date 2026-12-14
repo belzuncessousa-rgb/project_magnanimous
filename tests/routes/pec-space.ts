@@ -4,7 +4,7 @@
 import { content, runRoute, type Route } from './harness';
 import { canAfford, type ResourceAmounts } from '../../src/core/effects';
 import type { GameState } from '../../src/core/types';
-import { CONSTITUTIONAL, dealsCost, projectVote, stanceOf, VOTE, whipOptions } from '../../src/game/politics';
+import { CONSTITUTIONAL, dealsCost, projectVote, whipOptions, yesSeats } from '../../src/game/politics';
 
 export const pec = content.bills.find(b => b.id === 'term_pec')!;
 
@@ -17,6 +17,7 @@ export interface Package {
   veto?: 'line_item' | 'restricted';
   decrees?: 'review' | 'restricted';
   immunity?: 'senate' | 'president' | 'both';
+  religion?: 'communion' | 'tabernacle' | 'secular';
   service?: 'merit';
 }
 
@@ -30,6 +31,7 @@ export function withPackage(state: GameState, p: Package): GameState {
   if (p.veto) s.flags.pec_veto = p.veto;
   if (p.decrees) s.flags.pec_emergency = p.decrees;
   if (p.immunity) s.flags.pec_immunity = p.immunity;
+  if (p.religion) s.flags.pec_religion = p.religion;
   if (p.service) s.flags.pec_service = p.service;
   s.flags.pec_ready = true;
   return s;
@@ -41,7 +43,7 @@ export const OUTCOMES: Outcome[] = ['equal', 'output', 'population', 'count'];
 
 const opt = <T>(...values: T[]): (T | undefined)[] => [undefined, ...values];
 
-/** Every package of one outcome: 648 each (authority 3 x finance 3 x veto 3 x decrees 3 x immunity 4 x service 2). */
+/** Every package of one outcome: 2592 each (authority 3 x finance 3 x veto 3 x decrees 3 x immunity 4 x service 2 x religion 4). */
 export function packagesOf(outcome: Outcome): Package[] {
   const out: Package[] = [];
   for (const authority of opt<'shared' | 'state'>('shared', 'state'))
@@ -50,7 +52,8 @@ export function packagesOf(outcome: Outcome): Package[] {
         for (const decrees of opt<'review' | 'restricted'>('review', 'restricted'))
           for (const immunity of opt<'senate' | 'president' | 'both'>('senate', 'president', 'both'))
             for (const service of opt<'merit'>('merit'))
-              out.push({ seats: outcome === 'count' ? 'equal' : outcome, count: outcome === 'count' || undefined, authority, finance, veto, decrees, immunity, service });
+              for (const religion of opt<'communion' | 'tabernacle' | 'secular'>('communion', 'tabernacle', 'secular'))
+                out.push({ religion, seats: outcome === 'count' ? 'equal' : outcome, count: outcome === 'count' || undefined, authority, finance, veto, decrees, immunity, service });
   return out;
 }
 
@@ -64,27 +67,34 @@ export interface Carried {
 
 /**
  * The cheapest affordable set of deals that carries the filed package, or null when none does. Exhaustive over every
- * bench's menu with the favours cap; the arithmetic is a replica of projectVote and the winner is checked against it.
+ * bench's menu with the favours cap. Price each bench in the engine before combining its choices.
  */
 export function cheapest(state: GameState): Carried | null {
   const rows = projectVote(state, pec, {}).parties;
-  const menus = rows.map(row => [undefined, ...whipOptions(pec, row.party, state)]);
+  // A displayed position is already clamped. Replaying a deal on that number
+  // loses opposition below -1 and the ceiling on a swallowed red line.
+  const menus = rows.map(row => {
+    const base = yesSeats([row]);
+    const offers = whipOptions(pec, row.party, state).map(deal => {
+      const projected = projectVote(state, pec, { [row.party]: deal.id });
+      return { deal, votes: yesSeats(projected.parties.filter(p => p.party === row.party)) };
+    });
+    return [{ deal: undefined, votes: base }, ...offers.filter(o => o.votes > base)];
+  });
   const index = rows.map(() => 0);
   let best: Carried | null = null;
   for (;;) {
     let yes = 0, cost = 0, favours = 0, ipi = 0, pt = 0;
     const deals: Record<string, string> = {};
     rows.forEach((row, i) => {
-      const deal = menus[i]![index[i]!];
-      let position = row.position;
+      const { deal, votes } = menus[i]![index[i]!]!;
+      yes += votes;
       if (deal) {
-        position = Math.max(-1, Math.min(1, position + deal.delta));
         deals[row.party] = deal.id;
         if (deal.id === 'favours' || deal.id === 'small') favours++;
         ipi += deal.cost.IPI ?? 0; pt += deal.cost.PT ?? 0;
         cost += (deal.cost.IPI ?? 0) + (deal.cost.PT ?? 0) + (Object.keys(deal.cost).length ? 0 : 1);
       }
-      yes += Math.floor(row.seats * VOTE.yesShare[row.immovable ? 'against' : stanceOf(position)] + 1e-9);
     });
     if (yes >= CONSTITUTIONAL.required && favours <= CONSTITUTIONAL.favoursMax && (!best || cost < best.cost) &&
         canAfford(state, { IPI: ipi, PT: pt })) best = { deals, yes, cost, price: { IPI: ipi, PT: pt } };
@@ -134,6 +144,7 @@ export function draftPicks(p: Package): Record<string, RegExp[]> {
   if (p.veto) picks.push(/take up the veto/i, p.veto === 'line_item' ? /veto on separable lines/i : /override a returned bill/i);
   if (p.decrees) picks.push(/take up temporary orders/i, p.decrees === 'review' ? /require senate review/i : /end temporary orders/i);
   if (p.immunity) picks.push(/take up immunity/i, p.immunity === 'senate' ? /protect sitting senators/i : p.immunity === 'president' ? /protect the president while/i : /protect both/i);
+  if (p.religion) picks.push(/take up religion/i, p.religion === 'secular' ? /guarantee a secular/i : new RegExp('name the ' + p.religion, 'i'));
   if (p.service) picks.push(/take up the alliance's selection rule/i, /include the selection rule/i);
   picks.push(/file this draft/i);
   return {

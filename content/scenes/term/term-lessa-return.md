@@ -44,7 +44,7 @@ The clerk has left a place beside the witness rail for the sponsors' papers. Les
 ⚙️ Compass (mechanics-pec review, round 2, T35): nothing filed at this table carries a mark while it is being filed, because a mark applied here moves the benches' alignment between the count Livia gives and the vote (the measured route of the count then fails, tests/routes/pec-package.test.ts). The marks are applied when the recorded vote is filed (`record`, below).
 ⚙️ Hub: a shorter working copy. The seat page, state finance and local powers can be reopened; the powers clauses stay as filed at 4.1. One vote per state appears only after the impasse and only beside the current seat schedule. Exits: call the vote, or leave the table.
 
-> **Caio Mertens:** "The pages we can reopen are seats, money and local powers. I've left the veto, the orders and immunity where you put them in the first text."
+> **Caio Mertens:** "The pages we can reopen are seats, money and local powers. I've left the veto, the orders, religion and immunity where you put them in the first text."
 
 > `[if: flag.personal_inquiry_source == 'department' && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Livia Harvan:** "The clerk asked me for the date we filed the immunity clause. I gave him the receipt from February."
 
@@ -53,6 +53,14 @@ The clerk has left a place beside the witness rail for the sponsors' papers. Les
 > `[if: flag.personal_inquiry_source == 'department' && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Livia Harvan:** "He's got that one already. Both dates will be in the minutes if you call the vote."
 
 > `[if: (flag.personal_inquiry_source == 'register' || flag.personal_inquiry_source == 'press') && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Livia Harvan:** "The committee's already asked for the payment records. Even if this passes today, we owe them an answer."
+
+> `[if: flag.pec_religion == 'communion']` **Livia Harvan:** "The Communion is still named in the bill. Muul wants that read aloud before the division."
+
+> `[if: flag.pec_religion == 'tabernacle']` **Livia Harvan:** "The Tabernacle clause is still there. The Archbishop asked for a copy this morning."
+
+> `[if: flag.pec_religion == 'secular' && flag.faith_concession == 'curriculum']` **Livia Harvan:** "If your original text passes, the family hour will have to move outside the school day. I've told the head teachers to wait for the count."
+
+> `[if: flag.pec_religion == 'secular' && flag.faith_concession != 'curriculum']` **Livia Harvan:** "The guarantee of a secular Republic is still in the text we filed."
 
 1. **"Take up the seat schedule."** `→ seats`
 2. **"Take up state finance."** `→ finance`
@@ -216,6 +224,14 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 > `[if: flag.vote.term_lessa_return == 'passed']` **Caio Mertens:** "The motion carried. The clerk has the seat schedule for registration."
 
 > `[if: flag.vote.term_lessa_return == 'failed']` **Augusta Lessa:** "It went to the floor. The votes weren't there. Give our sponsors the division list."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_religion == 'communion']` **Livia Harvan:** "The clerk wants to know who speaks for the Communion at Education. I'll ask the Archbishop to send a name."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_religion == 'tabernacle']` **Livia Harvan:** "Baal's people just asked for next year's Senate calendar. They're choosing a preacher for opening day."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_religion == 'secular']` **Livia Harvan:** "Education wants the exact wording of the guarantee. The heads have to send the timetable to the printers."
+
+> `[if: flag.pec_second_reading && flag.vote.term_pec == 'failed' && (flag.pec_religion == 'communion' || flag.pec_religion == 'tabernacle')]` **Livia Harvan:** "I'll ring both offices. Whoever leads the service next year will still need an invitation."
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed']` **Caio Mertens:** "The package carried on second reading. The clerk has it for registration."
 
