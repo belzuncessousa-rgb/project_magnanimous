@@ -65,7 +65,6 @@ export interface MapToast {
   at: Pt;
 }
 
-const NATURAL_FEATURES = new Set(['mognagna-sertao', 'tapira-mines', 'upper-ibira', 'taua-hills']);
 
 export interface MapCallbacks {
   onSelect(id: string, clientX: number, clientY: number): void;
@@ -119,6 +118,7 @@ export class MapView {
   private targeting: Set<string> | null = null;
   private view: 'terrain' | 'political' = 'terrain';
   private scale: MapScale = 'continent';
+  private tutorialCamera?: { center: Pt; zoom: number };
   private tablet: HTMLButtonElement;
   private tabletScreen: HTMLSpanElement;
   private deskCase!: HTMLButtonElement;
@@ -126,6 +126,8 @@ export class MapView {
   private deskProjectLabel!: HTMLElement;
   /** Last measured size of the open tablet (.np-wrap) in CSS px; the resting clone is laid out at this size. */
   private deviceSize = { w: 1220, h: 790 };
+  private detailLayer = s('g', { class: 'atlas-detail', 'clip-path': 'url(#survey-land)', 'aria-hidden': 'true', 'pointer-events': 'none' });
+  private detailArea = '';
   private atlasArtHref: string;
   private seaTileHref: string;
   private seaLayer: SVGGElement | null = null;
@@ -167,7 +169,7 @@ export class MapView {
       h('span', { class: 'desk-project-tab', 'aria-hidden': 'true' }), h('span', { class: 'desk-project-clip', 'aria-hidden': 'true' }), this.deskProjectLabel);
     // Planning-display furniture on the glass: thin corner brackets (decorative, fixed to the glass, not the map).
     const glassHud = h('div', { class: 'glass-hud', 'aria-hidden': 'true' }, h('i', {}), h('i', {}), h('i', {}), h('i', {}));
-    const controls = h('div', { class: 'atlas-controls', role: 'group', 'aria-label': 'Map controls' },
+    const controls = h('div', { class: 'atlas-controls', role: 'group', 'aria-label': 'Map controls', 'data-ui': 'atlas-zoom' },
       this.zoomOut, this.zoomIn);
     glassHud.append(h('span', { class: 'atlas-mode' }), h('span', { class: 'atlas-north' }, 'N',
       s('svg', { viewBox: '0 0 20 28', width: 18, height: 24 },
@@ -303,6 +305,8 @@ export class MapView {
         d: pathOf(g.polygon), class: `hot hot-${g.kind}`, 'data-id': g.id,
         tabindex: 0, role: 'button', 'aria-label': g.name,
       });
+      if (g.id === 'arenza') p.dataset.ui = 'atlas-country';
+      if (g.id === 'ibicui') p.dataset.ui = 'atlas-region';
       p.addEventListener('click', (ev) => this.clickShape(g.id, ev as MouseEvent));
       p.addEventListener('keydown', (ev) => this.keySelectShape(g.id, ev as KeyboardEvent, p));
       p.addEventListener('mousemove', (ev) => this.showTip(g.kind === 'region' && this.view === 'political' ? 'Kunasai — open regional map' : g.name, ev as MouseEvent));
@@ -365,26 +369,26 @@ export class MapView {
     labels.append(s('text', { class: 'label label-national', x: 329, y: 710 }, 'KUNASAI'));
     labels.append(s('text', { class: 'label label-canal', x: 259, y: 1183 }, 'CONTINENTAL CANAL'));
     for (const [id, p] of Object.entries(this.geo.points)) {
+      if (p.kind !== 'city' && p.kind !== 'capital' && id !== 'vila-tamarin') continue;
+      const capital = p.kind === 'capital';
+      const group = s('g', { class: 'city-target' + (p.minZoom ? ' local-town' : capital ? ' capital' : ''),
+        role: 'button', tabindex: 0, 'aria-label': 'Inspect ' + p.name, 'data-id': id,
+        'data-min-zoom': p.minZoom ?? KUNASAI_ZOOM, transform: `translate(${p.at[0]} ${p.at[1]})` });
+      group.append(s('circle', { class: 'city-hit', r: 3, fill: 'transparent' }));
       if (p.minZoom) {
-        labels.append(s('g', { class: 'local-town', 'data-min-zoom': p.minZoom, transform: `translate(${p.at[0]} ${p.at[1]})` },
-          s('circle', { r: 1.25, fill: '#f0dfb0', stroke: '#283b32', 'stroke-width': .5 }),
-          s('text', { class: 'label label-local-town', y: -2.4 }, p.name)));
-        continue;
+        group.append(s('circle', { r: 1.25, fill: '#f0dfb0', stroke: '#283b32', 'stroke-width': .5 }),
+          s('text', { class: 'label label-local-town', y: -2.4 }, p.name));
+      } else {
+        towns.append(settlement(id, p.at));
+        if (capital) group.append(s('path', { d: 'M0,-7 L2,-2 L7,-2 L3,1.5 L4.5,7 L0,3.8 L-4.5,7 L-3,1.5 L-7,-2 L-2,-2Z' }));
+        group.append(s('text', { class: capital ? 'label label-point' : 'label label-water', x: capital ? 10 : 0, y: capital ? 4 : 20 }, p.name));
       }
-      if (p.kind === 'capital' || p.kind === 'city' || id === 'vila-tamarin') towns.append(settlement(id, p.at));
-      if (id === 'capital') {
-        labels.append(
-          s('g', { class: 'capital', transform: `translate(${p.at[0]},${p.at[1]})` },
-            s('path', { d: 'M0,-7 L2,-2 L7,-2 L3,1.5 L4.5,7 L0,3.8 L-4.5,7 L-3,1.5 L-7,-2 L-2,-2Z' }),
-            s('text', { class: 'label label-point', x: 10, y: 4 }, p.name)),
-        );
-      } else if (p.kind === 'city' || (p.kind === 'place' && !NATURAL_FEATURES.has(id))) {
-        // Author 2026-11-30: settlements only — no names of terrain features (highlands, rivers, hills, straits, gulfs).
-        labels.append(s('text', { class: 'label label-water', x: p.at[0], y: p.at[1] + 20 }, p.name));
-      }
+      group.addEventListener('click', ev => this.clickShape(id, ev));
+      group.addEventListener('keydown', ev => this.keySelectShape(id, ev, group));
+      labels.append(group);
     }
     const planningGrid = s('rect', { class: 'planning-grid', x: -3000, y: -3000, width: 7000, height: 7000, fill: 'url(#planning-grid)', 'aria-hidden': 'true' });
-    this.svg.append(defs, sea, southernForest, atlasArt, foreign, planningGrid, coast, canal, terrainBorders, politicalBorderUnderlay, politicalBorders, towns, this.hotLayer, offmap, labels);
+    this.svg.append(defs, sea, southernForest, atlasArt, this.detailLayer, foreign, planningGrid, coast, canal, terrainBorders, politicalBorderUnderlay, politicalBorders, towns, this.hotLayer, offmap, labels);
     this.svg.addEventListener('click', (ev) => {
       if (this.dragged) return;
       const t = ev.target as Element;
@@ -435,6 +439,19 @@ export class MapView {
     clone.style.width = `${w}px`;
     clone.style.height = `${hgt}px`;
     clone.style.transform = `scale(${(this.tablet.offsetWidth || 300) / w})`;
+  }
+
+  previewTutorialView(view?: 'terrain' | 'political') {
+    if (view) {
+      this.tutorialCamera ??= { center: [this.vb.x + this.vb.w / 2, this.vb.y + this.vb.h / 2], zoom: this.base.w / this.vb.w };
+      this.setView(view);
+    } else if (this.tutorialCamera) {
+      const { center, zoom } = this.tutorialCamera;
+      const w = this.base.w / zoom, h = this.base.h / zoom;
+      this.vb = { x: center[0] - w / 2, y: center[1] - h / 2, w, h };
+      this.applyViewBox();
+      this.tutorialCamera = undefined;
+    }
   }
 
   setView(view: 'terrain' | 'political') {
@@ -626,6 +643,7 @@ export class MapView {
     this.targeting = valid ? new Set(valid) : null;
     this.el.classList.toggle('targeting', !!valid);
     for (const el of this.svg.querySelectorAll<SVGElement>('[data-id]')) {
+      if (el.classList.contains('city-target')) el.setAttribute('tabindex', valid ? '-1' : '0');
       el.classList.toggle('valid', !!valid && valid.includes(el.dataset.id!));
       el.setAttribute('aria-disabled', String(!!valid && !valid.includes(el.dataset.id!)));
     }
@@ -634,8 +652,16 @@ export class MapView {
     }
   }
 
+  setCityName(id: string, name: string) {
+    const city = this.svg.querySelector<SVGGElement>(`.city-target[data-id="${id}"]`);
+    const text = city?.querySelector('text');
+    if (!city || !text || text.textContent === name) return;
+    text.textContent = name;
+    city.setAttribute('aria-label', 'Inspect ' + name);
+  }
+
   setSelected(id: string | null) {
-    for (const el of this.svg.querySelectorAll<SVGElement>('.hot, .hot-kunasai, .offmap-token')) el.classList.toggle('selected', el.dataset.id === id);
+    for (const el of this.svg.querySelectorAll<SVGElement>('.hot, .hot-kunasai, .offmap-token, .city-target')) el.classList.toggle('selected', el.dataset.id === id);
   }
 
   private clickShape(id: string, ev: MouseEvent) {
@@ -695,6 +721,37 @@ export class MapView {
 
   // ---------------------------------------------------------------- pan & zoom
 
+  // Keep the overview underneath while the close-up tiles covering the glass load.
+  private updateDetail(zoom: number) {
+    const art = this.geo.viewBox;
+    const cols = 8, rows = 10;
+    const w = art.w / cols, h = art.h / rows;
+    const firstX = Math.max(0, Math.floor((this.vb.x - art.x) / w));
+    const firstY = Math.max(0, Math.floor((this.vb.y - art.y) / h));
+    const lastX = Math.min(cols - 1, Math.floor((this.vb.x + this.vb.w - art.x) / w));
+    const lastY = Math.min(rows - 1, Math.floor((this.vb.y + this.vb.h - art.y) / h));
+    const area = zoom < 3 ? '' : [firstX, firstY, lastX, lastY].join(',');
+    if (area === this.detailArea) return;
+    this.detailArea = area;
+    const keep = new Set<string>();
+    if (area) {
+      for (let y = firstY; y <= lastY; y++) {
+        for (let x = firstX; x <= lastX; x++) {
+          const key = x + '-' + y;
+          keep.add(key);
+          if (this.detailLayer.querySelector(`[data-tile="${key}"]`)) continue;
+          this.detailLayer.append(s('image', { 'data-tile': key,
+            href: import.meta.env.BASE_URL + 'map/detail/' + key + '.webp',
+            x: art.x + x * w, y: art.y + y * h, width: w + (x + 1 < cols ? .125 : 0),
+            height: h + (y + 1 < rows ? .125 : 0), preserveAspectRatio: 'none' }));
+        }
+      }
+    }
+    for (const tile of this.detailLayer.querySelectorAll<SVGImageElement>('image')) {
+      if (!keep.has(tile.dataset.tile!)) tile.remove();
+    }
+  }
+
   private applyViewBox() {
     const b = this.base;
     this.vb.w = Math.min(b.w / MIN_ZOOM, Math.max(b.w / MAX_ZOOM, this.vb.w));
@@ -716,11 +773,12 @@ export class MapView {
       rect.setAttribute('height', String(this.vb.h));
     }
     const zoom = b.w / this.vb.w;
+    this.updateDetail(zoom);
     this.el.style.setProperty('--zoom', String(zoom));
     this.el.classList.toggle('deep-atlas', zoom >= 2.25);
     this.el.classList.toggle('local-atlas', zoom >= 5);
-    for (const town of this.svg.querySelectorAll<SVGGElement>('.local-town')) {
-      town.style.display = zoom >= Number(town.dataset.minZoom) ? '' : 'none';
+    for (const town of this.svg.querySelectorAll<SVGGElement>('.city-target')) {
+      town.style.display = zoom + 1e-8 >= Number(town.dataset.minZoom) ? '' : 'none';
     }
     this.el.style.setProperty('--map-unit', String(1 / (this.screenScale() || 1)));
     const nextScale: MapScale = zoom >= KUNASAI_ZOOM - 1e-8 ? 'kunasai' : 'continent';
@@ -749,7 +807,7 @@ export class MapView {
     this.svg.setAttribute('aria-label', this.view === 'political' ? 'Continental map of Arvane' : 'Kunasai regional map');
     if (nextScale !== this.scale) {
       this.scale = nextScale;
-      this.cb.onScaleChange(this.scale);
+      if (!this.tutorialCamera) this.cb.onScaleChange(this.scale);
     }
     this.declutterLabels();
     this.placeToasts();

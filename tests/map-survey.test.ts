@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import type { Geometry, Pt } from '../src/ui/map';
+import { atlasPlaces } from '../src/ui/places';
 
 const map: Geometry = JSON.parse(readFileSync('public/map/regions.json', 'utf8'));
 const edges = map.borders!;
@@ -44,8 +45,22 @@ test('no frontier cuts across another frontier or the shore', () => {
 test('labels, towns and the strait are on the correct side of their boundaries', () => {
   for (const r of map.regions) expect(inside(r.center, r.polygon), r.id).toBe(true);
   for (const p of Object.values(map.points)) {
-    expect(inside(p.at, map.kunasai), p.name).toBe(p.kind !== 'sea');
+    const foreign = map.regions.some(r => r.id === p.region && r.kind === 'country');
+    expect(inside(p.at, map.kunasai), p.name).toBe(p.kind !== 'sea' && !foreign);
     if (p.region) expect(inside(p.at, map.regions.find(r => r.id === p.region)!.polygon), p.name).toBe(true);
+  }
+});
+
+test('all recorded hometowns and named story settlements have a reachable atlas briefing', () => {
+  const cities = atlasPlaces(map).filter(p => p.kind === 'city');
+  const profiles: { hometown?: string }[] = JSON.parse(readFileSync('content/characters.json', 'utf8'));
+  const names = new Set([...profiles.flatMap(p => p.hometown ? [p.hometown] : []), 'Santa Fé', 'Porto Jari', 'Saint Alder']);
+  for (const name of names) {
+    const matches = cities.filter(p => p.name === name);
+    expect(matches, name).toHaveLength(1);
+    const city = matches[0]!;
+    expect(city.description.trim(), name).toBeTruthy();
+    expect(map.points[city.id] || ['federation', 'zharan'].includes(city.area ?? ''), name).toBeTruthy();
   }
 });
 

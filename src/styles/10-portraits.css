@@ -5,7 +5,11 @@
 .vn .portrait-left .has-master, .vn .portrait-right .has-master { transform: none; }
 .vn .portrait[data-pose="standing"] .has-master .silhouette { height: 88vh; }
 .vn[data-room="residence-night"] .has-master .silhouette { height: 80vh; }
-.vn .has-master figcaption { display: none; }
+.vn .portrait-frame figcaption {
+  position: absolute; z-index: 4; bottom: max(12px, env(safe-area-inset-bottom)); left: var(--face-center, 50%);
+  width: max-content; max-width: 95%; transform: translateX(-50%); pointer-events: auto; cursor: help;
+  font: 600 clamp(14px, 1.1vw, 20px)/1.2 'Source Serif 4', Georgia, serif;
+}
 
 /* Author feedback 2026-11-28: characters first, big and high; the room is ambience behind them. Portraits are sized by
    HEIGHT, centred on their side column; the outer edge is cropped by the screen and the inner edge slides under the
@@ -16,14 +20,38 @@
   transform: translateX(-50%); object-fit: contain;
 }
 .vn .portrait .has-master .silhouette img.mirror-inward { transform: translateX(-50%) scaleX(-1); }
-/* C-41, author 2026-12-03: seated figures high and dominant. Masters are cropped at the crown, so the image top IS the
-   head line: anchor it at 6.5% of the viewport (never under the 54px top bar) and draw the figure a full viewport tall,
-   letting the lower body crop at the screen edge. --fig-scale (src/ui/portrait-scale.ts) still evens out tightly
-   framed masters; the 95vh floor keeps every figure running past the bottom edge. */
-.vn .portrait[data-pose="seated"] .has-master .silhouette img {
-  top: calc(max(6.5vh, 60px) - 54px); bottom: auto; height: max(calc(100vh * var(--fig-scale, 1)), 95vh);
+/* Keep the crowns on screen while the lower part of the larger figure crops at the stage edge. */
+.vn:not(.vn-tutorial) .portrait { width: 100%; pointer-events: none; }
+.vn:not(.vn-tutorial) .portrait-frame { width: 100%; position: relative; }
+.vn:not(.vn-tutorial) .portrait .has-master .silhouette img { left: var(--face-center, 50%); }
+.vn:not(.vn-tutorial) .portrait[data-pose="seated"] .has-master .silhouette img {
+  height: calc(132dvh * var(--fig-scale, 1)); top: 1dvh;
 }
-.vn .portrait[data-pose="standing"] .has-master .silhouette img { height: 94%; }
+.vn:not(.vn-tutorial) .portrait[data-pose="standing"] .has-master .silhouette img {
+  height: 152dvh; top: 0; bottom: auto;
+}
+@media (min-width: 1251px) {
+  .vn:has(.rail-left .vn-cast-chip:not([hidden])) .portrait-left { --face-center: calc(50% - var(--cast-size) * .18); }
+  .vn:has(.rail-right .vn-cast-chip:not([hidden])) .portrait-right { --face-center: calc(50% + var(--cast-size) * .18); }
+}
+@media (max-width: 900px) {
+  .vn:not(.vn-tutorial) {
+    padding: 34px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr); align-items: stretch;
+  }
+  .vn:not(.vn-tutorial) .portrait { display: block; grid-row: 1; overflow: hidden; align-self: stretch; }
+  .vn:not(.vn-tutorial) .portrait-left { grid-column: 1; }
+  .vn:not(.vn-tutorial) .portrait-right { grid-column: 2; }
+  .vn:not(.vn-tutorial):not(:has(.portrait-right figure:not([hidden]))) .portrait-left { grid-column: 1 / -1; }
+  .vn:not(.vn-tutorial) .portrait .portrait-frame .silhouette { width: 100%; height: clamp(65px, 23dvh, 225px); }
+  .vn:not(.vn-tutorial) .portrait[data-pose] .portrait-frame .silhouette img {
+    top: 0; bottom: auto; left: 50%; height: 215%; width: auto; max-width: none; object-fit: contain;
+    transform: translateX(-50%);
+  }
+  .vn:not(.vn-tutorial) .portrait[data-pose] .portrait-frame .silhouette img.mirror-inward { transform: translateX(-50%) scaleX(-1); }
+  .vn:not(.vn-tutorial) .portrait figcaption { bottom: 3px; }
+  .vn:not(.vn-tutorial) .vn-column.paper { grid-column: 1 / -1; grid-row: 2; margin: 0; max-height: none; }
+}
 
 /* Amanda stands at the edge of the desk, above a dedicated caption band. */
 .vn.vn-tutorial {
@@ -47,16 +75,24 @@
   display: block;
   left: 0;
   bottom: min(var(--caption-height), 52dvh);
-  width: clamp(100px, 19vw, 280px);
+  width: clamp(160px, 33vw, 575px);
   pointer-events: none;
 }
 .vn.vn-tutorial .portrait-left .portrait-frame,
-.vn.vn-tutorial .portrait-left .silhouette { width: 100%; height: min(38dvh, 350px); overflow: hidden; }
+.vn.vn-tutorial .portrait-left .silhouette { width: 100%; height: min(58dvh, 610px); overflow: hidden; }
 .vn.vn-tutorial .portrait-left .silhouette img {
   inset: 0; transform: none; width: 100%; height: auto; object-position: top;
 }
+.vn.vn-tutorial .portrait-left figcaption { bottom: 4px; }
 body.vn-active:has(.vn-tutorial.open) .map { filter: brightness(.76); }
-body.vn-active .tutorial-on:has(.vn-tutorial.open) .map:has(.marker-svg.tut-highlight) { filter: none; }
+body.vn-active .tutorial-on:has(.vn-tutorial.open) .map:has(.tut-highlight) { filter: none; }
+.tutorial-on .map-svg .hot.tut-highlight { fill: #ebd59166; stroke: #fff1b7; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+/* Keep lower desk controls in their usual places while Amanda points them out. */
+.tutorial-on:has(:is(.atlas-controls, .map-tablet, .end-turn).tut-highlight) .vn-tutorial .vn-column {
+  top: 0; bottom: auto; border-top: 0; border-bottom: 2px solid #b99a60;
+}
+.tutorial-on:has(:is(.atlas-controls, .map-tablet, .end-turn).tut-highlight) .vn-tutorial .portrait-left { bottom: 0; }
+.tutorial-on:has(.atlas-controls.tut-highlight) .vn-tutorial .portrait-left { left: auto; right: 0; }
 .vn.vn-tutorial .blk.speech.speech-cont > .speaker { display: flex; }
 .tutorial-on .ui-layer.hidden-ui > .tut-visible { transition: none; }
 .tutorial-on:has(.vn-tutorial.open) .ui-layer { z-index: 29; }
@@ -64,8 +100,9 @@ body.vn-active .tutorial-on:has(.vn-tutorial.open) .map:has(.marker-svg.tut-high
 .tutorial-on .marker-svg.tut-highlight .marker-body { filter: drop-shadow(0 0 5px #f3d794); }
 .vn-tutorial .blk.current { margin-bottom: .25em; }
 @media (max-width: 600px) {
-  .vn.vn-tutorial { --caption-height: clamp(180px, 31dvh, 245px); }
+  .vn.vn-tutorial { --caption-height: clamp(220px, 40dvh, 290px); }
+  .tutorial-on:has(.map-tablet.tut-highlight) .vn-tutorial .portrait-left { left: auto; right: 0; }
   .vn-tutorial .vn-column.paper { padding: .7em 1em; }
   .vn.vn-tutorial .portrait-left .portrait-frame,
-  .vn.vn-tutorial .portrait-left .silhouette { height: 17dvh; }
+  .vn.vn-tutorial .portrait-left .silhouette { height: 26dvh; }
 }

@@ -1,15 +1,16 @@
 import type { Actor, GameState } from '../core/types';
+import { placeName, placeSubtitle, type Place } from './places';
 import { h } from './dom';
 import { avatarPortraitStems, loadPortrait } from './portraits';
 
 // Only unique personal names can identify someone without the surrounding dialogue.
 export class ScenePeople {
-  private names = new Map<string, Actor>();
+  private names = new Map<string, Actor | Place>();
   private pattern?: RegExp;
   private anchor?: HTMLElement;
   readonly card = h('aside', { class: 'vn-person-card', hidden: true, role: 'tooltip', id: 'vn-person-card' });
 
-  constructor(private state: () => GameState) {}
+  constructor(private state: () => GameState, private places: Place[] = []) {}
 
   refresh() {
     this.close();
@@ -25,6 +26,9 @@ export class ScenePeople {
       }
     }
     for (const name of ambiguous) this.names.delete(name);
+    for (const place of this.places) {
+      for (const name of [place.name, ...(place.aliases ?? [])]) this.names.set(name, place);
+    }
     const names = [...this.names.keys()].sort((a, b) => b.length - a.length);
     const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     this.pattern = names.length ? new RegExp('(?<![\\p{L}\\p{N}])(?:' + names.map(escape).join('|') + ')(?![\\p{L}\\p{N}])', 'gu') : undefined;
@@ -40,8 +44,9 @@ export class ScenePeople {
       let offset = 0;
       for (const match of node.data.matchAll(this.pattern)) {
         fragment.append(node.data.slice(offset, match.index));
-        const label = h('span', { class: 'vn-person-name' }, match[0]);
-        this.bind(label, this.names.get(match[0])!, choice);
+        const entry = this.names.get(match[0])!;
+        const label = h('span', { class: 'description' in entry ? 'vn-place-name' : 'vn-person-name' }, match[0]);
+        this.bind(label, entry, choice);
         fragment.append(label);
         offset = match.index! + match[0].length;
       }
@@ -49,7 +54,7 @@ export class ScenePeople {
     }
   }
 
-  bind(label: HTMLElement, actor: Actor, choice = false) {
+  bind(label: HTMLElement, entry: Actor | Place, choice = false) {
     if (!choice) label.tabIndex = 0;
     const show = () => {
       if (this.anchor === label) return;
@@ -57,15 +62,20 @@ export class ScenePeople {
       this.anchor = label;
       label.setAttribute('aria-describedby', this.card.id);
       this.card.replaceChildren();
-      if (actor.portrait) {
-        const img = h('img', { alt: '' });
-        const face = h('span', { class: 'vn-card-face' }, img);
-        this.card.append(face);
-        const stems = avatarPortraitStems(actor.portrait);
-        loadPortrait(img, stems);
+      if ('description' in entry) {
+        this.card.append(h('div', {}, h('strong', {}, placeName(entry, this.state())),
+          h('div', { class: 'info-sub' }, placeSubtitle(entry, this.state())), h('div', {}, entry.description)));
+      } else {
+        if (entry.portrait) {
+          const img = h('img', { alt: '' });
+          const face = h('span', { class: 'vn-card-face' }, img);
+          this.card.append(face);
+          const stems = avatarPortraitStems(entry.portrait);
+          loadPortrait(img, stems);
+        }
+        const party = entry.party && (this.state().actors[entry.party]?.name ?? entry.party.toUpperCase());
+        this.card.append(h('div', {}, h('strong', {}, entry.name), entry.role && h('div', {}, entry.role), party && h('small', {}, party)));
       }
-      const party = actor.party && (this.state().actors[actor.party]?.name ?? actor.party.toUpperCase());
-      this.card.append(h('div', {}, h('strong', {}, actor.name), actor.role && h('div', {}, actor.role), party && h('small', {}, party)));
       this.card.hidden = false;
       const rect = label.getBoundingClientRect();
       const card = this.card.getBoundingClientRect();

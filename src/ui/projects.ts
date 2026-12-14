@@ -2,22 +2,34 @@
 // Documents carry no explanations and never show effects: names, places, status and known costs only.
 import type { Popup, Project } from '../content/schema';
 import type { FlagValue } from '../core/types';
+import { projectDrawing } from './project-drawings';
+import { PROJECT_SLOTS } from '../core/control';
 import { h } from './dom';
 import { letterhead, type DossierPage } from './dossier';
 import { bn } from './format';
 
-export type ProjectStatus = 'Under way' | 'Paused' | 'Complete';
+export type ProjectStatus = 'Under way' | 'Paused' | 'Complete' | 'On hold' | 'Operating' | 'In planning';
 
 const on = (v: FlagValue | undefined) => v !== undefined && v !== false && v !== 0 && v !== '';
 
-/** Projects that have a folder: the chosen one (flag `great_project`) plus any marked complete. */
+function slotFor(p: Project, flags: Record<string, FlagValue>) {
+  return PROJECT_SLOTS.find(slot => ['operating', 'awarded'].some(key => Number(flags[`project${slot}_${key}`]) === p.flag))
+    ?? PROJECT_SLOTS.find(slot => Number(flags[slot === 1 ? 'great_project' : 'great_project' + slot]) === p.flag);
+}
+
 export function deskProjects(projects: Project[], flags: Record<string, FlagValue>): Project[] {
-  const chosen = Number(flags.great_project);
-  return projects.filter((p) => p.flag === chosen || (p.completeFlag && on(flags[p.completeFlag])));
+  return projects.filter(p => slotFor(p, flags) || (p.completeFlag && on(flags[p.completeFlag])))
+    .sort((a,b) => (slotFor(a, flags) ?? 5) - (slotFor(b, flags) ?? 5));
 }
 
 export function projectStatus(p: Project, flags: Record<string, FlagValue>): ProjectStatus {
   if (p.completeFlag && on(flags[p.completeFlag])) return 'Complete';
+  const slot = slotFor(p, flags);
+  const key = 'project' + slot;
+  if (Number(flags[key + '_operating']) === p.flag) return 'Operating';
+  if (flags[key + '_held'] && !flags[key + '_awarded']) return 'On hold';
+  if (flags[key + '_awarded']) return flags['budget.planning'] === 'cut' ? 'Paused' : 'Under way';
+  if (slot && slot !== 1) return 'In planning';
   if (p.pausedFlag && on(flags[p.pausedFlag])) return 'Paused';
   return 'Under way';
 }
@@ -26,7 +38,7 @@ export function projectStatus(p: Project, flags: Record<string, FlagValue>): Pro
 export function projectDocuments(p: Project, readables: Popup[]): Popup[] {
   const own = [p.completeFlag, ...p.phases.map((x) => x.flag)].filter((x): x is string => !!x);
   // either the choice itself (`great_project == 6`) or the state of that project's slot in the full term (`flag.project.6`)
-  const valueRe = new RegExp(`\\bgreat_project\\s*==\\s*${p.flag}\\b|\\bproject\\.${p.flag}\\b`);
+  const valueRe = new RegExp(`\\bgreat_project[234]?\\s*==\\s*${p.flag}\\b|\\bproject\\.${p.flag}\\b`);
   return readables.filter((r) => r.when && (valueRe.test(r.when) || own.some((f) => new RegExp(`\\b${f}\\b`).test(r.when!))));
 }
 
@@ -56,7 +68,11 @@ function dashboard(p: Project, flags: Record<string, FlagValue>, label: string):
         sheet.append(h('h3', { class: 'sheet-section' }, 'Costs'),
           h('table', { class: 'budget-totals project-costs' }, h('tbody', {}, ...rows.map(([k, v]) => h('tr', {}, h('th', {}, k), h('td', {}, bn(v)))))));
       }
-      return sheet;
+      const photo = h('figure', { class: 'works-photo' },
+        h('div', { role: 'img', 'aria-label': p.name, style: `background-position: ${(p.flag - 1) % 2 * 100}% ${Math.floor((p.flag - 1) / 2) * 50}%` }),
+        h('figcaption', {}, p.site ?? p.name));
+      sheet.insertBefore(photo, sheet.querySelector('.project-stamp'));
+      return h('div', { class: 'works-spread' }, projectDrawing(p), sheet);
     },
   };
 }

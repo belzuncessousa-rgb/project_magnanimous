@@ -6,7 +6,9 @@ import { validateContent } from '../content/validate';
 import { Game, makeEdition, type Edition } from '../game/game';
 import { deleteSave, loadGame, loadSettings, saveGame, saveSettings, type Settings } from '../game/save';
 import { clear, h } from './dom';
+import { attachScrollBall } from './scroll-ball';
 import { costText, formatGdp, int, militaryWord, millions, money, pct1, relationWord } from './format';
+import { atlasPlaces, placeName, placeSubtitle, type Place } from './places';
 import { Hud } from './hud';
 import { MapView, OFFMAP, type Geometry, type MarkerSpec } from './map';
 import { showBudget, showDebt, showElectionReturn, showVote } from './screens';
@@ -27,6 +29,7 @@ export class App {
   private game: Game | null = null;
   private settings: Settings = loadSettings();
   private map: MapView;
+  private places: Place[];
   private hud = new Hud();
   /** readable whose paper card is open (its map pin stays until the card closes) */
   private openCardId: string | null = null;
@@ -34,6 +37,7 @@ export class App {
   private layer = h('div', { class: 'ui-layer', hidden: true });
   private sidebar = h('aside', { class: 'sidebar paper' });
   private info = h('div', { class: 'info-panel paper', hidden: true });
+  private infoBody = h('div', { class: 'info-body', tabindex: 0 });
   private endBtn = h('button', { class: 'btn primary end-turn' }, 'End turn');
   private endTurnWrap = h('div', { class: 'bottom-right' });
   private banner = h('div', { class: 'target-banner', hidden: true });
@@ -54,6 +58,9 @@ export class App {
     private content: ContentBundle,
     private geo: Geometry,
   ) {
+    this.places = atlasPlaces(geo);
+    this.info.append(this.infoBody);
+    attachScrollBall(this.infoBody, this.info);
     this.map = new MapView(geo, {
       onSelect: (id, x, y) => this.showInfo(id, x, y),
       onMarker: (id, x, y) => this.confirmScene(id, x, y),
@@ -62,8 +69,7 @@ export class App {
       onMessages: (place, messages, x, y) => {
         this.hideCard();
         this.hideInfo();
-        clear(this.info);
-        this.info.append(
+        this.setInfo(
           h('div', { class: 'info-head' }, h('h3', {}, place), h('button', { class: 'x', 'aria-label': 'Close', onclick: () => this.hideInfo() }, '×')),
           h('ul', { class: 'place-messages' }, ...messages.map(message => h('li', {},
             h('button', { onclick: () => this.showReadable(message.id, x, y) }, message.title ?? 'Dispatch')))));
@@ -80,7 +86,7 @@ export class App {
     });
     this.map.setView(this.settings.mapView);
     const player = content.world.actors.find((a) => a.id === 'lara' || /vento/i.test(a.name));
-    this.vn = new VNView(() => this.game!.state, { transitions: this.settings.transitions, playerId: player?.id ?? 'lara' }, {
+    this.vn = new VNView(() => this.game!.state, { places: this.places, transitions: this.settings.transitions, playerId: player?.id ?? 'lara' }, {
       onUi: (action, arg) => this.openScreen(action, arg),
       onHighlight: (ids) => this.setHighlight(ids),
       onSpeaker: (id) => {
@@ -384,8 +390,10 @@ export class App {
       })) : undefined,
       people: people.map(person => {
         const profile = this.content.world.actors.find(actor => actor.id === person.id);
+        const hometown = this.places.find(p => p.kind === 'city' && p.name === profile?.hometown);
         const party = person.party && g.state.actors[person.party];
-        return { ...person, role: codexRole(person, g.state), age: profile?.age, hometown: profile?.hometown,
+        return { ...person, role: codexRole(person, g.state), age: profile?.age, hometown: hometown ? placeName(hometown, g.state) : profile?.hometown,
+          hometownBrief: hometown?.description,
           biography: profile?.biography, partyName: party ? party.name : undefined };
       }),
       readItems: g.state.readTabletItems,
@@ -471,6 +479,8 @@ export class App {
       required: g.isRequired(sc),
       locked: g.isLocked(sc),
     }));
+    const veldra = this.places.find(p => p.id === 'st-veldra');
+    if (veldra) this.map.setCityName(veldra.id, placeName(veldra, g.state));
     this.map.setMarkers(markers);
     this.map.setToasts(
       // Author 2026-11-29: a note leaves the map once read (it stays open while its card is up); Notes keeps them all.
@@ -582,13 +592,16 @@ export class App {
     const g = this.game;
     if (!g) return;
     const st = g.state;
-    clear(this.info);
     const rows: [string, string][] = [];
     let title = id;
     let sub = '';
     const rid = resolveRegion(st, id);
     const cid = rid ? undefined : resolveCountry(st, id);
-    if (id === 'kunasai') {
+    const place = this.places.find(p => p.id === id);
+    if (place?.kind === 'city') {
+      title = placeName(place, st);
+      sub = placeSubtitle(place, st);
+    } else if (id === 'kunasai') {
       const regions = domesticRegions(st);
       const monthlyOutput = regions.reduce((sum, region) => sum + region.output, 0);
       title = 'Kunasai';
@@ -618,13 +631,28 @@ export class App {
       sub = 'No information';
     }
     const here = g.availableScenes().filter((sc) => sc.meta.location === id);
-    this.info.append(
+    const settlements = this.places.filter(p => p.area === id)
+      .sort((a, b) => placeName(a, st).localeCompare(placeName(b, st)));
+    this.setInfo(
       h('div', { class: 'info-head' }, h('div', {}, h('h3', {}, title), h('div', { class: 'info-sub' }, sub)), h('button', { class: 'x', 'aria-label': 'Close', onclick: () => this.hideInfo() }, '×')),
-      h('dl', { class: 'info-rows' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
+      place ? h('p', { class: 'place-description' }, place.description) : '',
+      rows.length ? h('dl', { class: 'info-rows' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])) : '',
+      settlements.length ? h('div', { class: 'info-events', role: 'group', 'aria-label': 'Settlements' },
+        ...settlements.map(p => h('button', { class: 'btn small', onclick: () => {
+          this.showInfo(p.id, x, y);
+          this.info.querySelector<HTMLButtonElement>('.x')?.focus();
+        } }, placeName(p, st)))) : '',
       here.length ? h('div', { class: 'info-events' }, ...here.map((sc) => h('button', { class: 'btn small', disabled: g.isLocked(sc), onclick: () => void this.playScene(sc.id) }, sc.meta.title))) : '',
     );
     this.placeInfo(x, y);
     this.map.setSelected(id);
+  }
+
+  private setInfo(header: HTMLElement, ...contents: (HTMLElement | string)[]) {
+    this.info.querySelector('.info-head')?.remove();
+    this.info.prepend(header);
+    this.infoBody.replaceChildren(...contents);
+    this.infoBody.scrollTop = 0;
   }
 
   private placeInfo(x: number, y: number) {
@@ -735,6 +763,7 @@ export class App {
 
   /** Tutorial: outline UI elements by `data-ui` id while a block is shown (VN keeps them visible above the dim). */
   private setHighlight(ids: string[]) {
+    this.map.previewTutorialView(ids.includes('atlas-country') ? 'political' : ids.includes('atlas-region') ? 'terrain' : undefined);
     for (const el of this.root.querySelectorAll('.tut-highlight, .tut-visible')) el.classList.remove('tut-highlight', 'tut-visible');
     this.root.classList.toggle('tutorial-on', ids.length > 0);
     for (const id of ids) {
@@ -790,8 +819,8 @@ export class App {
     const g = this.game;
     if (!g) return;
     if (action === 'open' && arg === 'budget') await showBudget(this.root, g.state, this.content.ministries, true);
-    else if (action === 'open' && arg === 'election-result') await showElectionReturn(this.root, g.state);
-    else if (action === 'open' && arg === 'election-count') { countElection(g.state); await showElectionReturn(this.root, g.state); }
+    else if (action === 'open' && arg === 'election-result') await showElectionReturn(this.root, g.state, this.geo);
+    else if (action === 'open' && arg === 'election-count') { countElection(g.state); await showElectionReturn(this.root, g.state, this.geo); }
     // the full term's budget papers (draft, signature, final reserve) are its own document; the prologue keeps the loose draft
     else if (action === 'open' && g.fullTerm && ['budget-draft', 'budget-sign', 'budget-final'].includes(arg)) await showTermBudget(this.root, g, arg);
     else if (action === 'open' && arg === 'budget-draft') await showBudget(this.root, g.state, this.content.ministries, false);

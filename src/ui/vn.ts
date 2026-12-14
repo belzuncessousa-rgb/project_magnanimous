@@ -9,6 +9,7 @@ import { dialoguePortraitPose, resolveDialogueStage, stagePortraitSources, type 
 import { avatarPortraitStems, loadPortrait } from './portraits';
 import { attachScrollBall } from './scroll-ball';
 import { SEATED_SCALE } from './portrait-scale';
+import type { Place } from './places';
 import { ScenePeople } from './scene-people';
 import { sound } from './audio';
 
@@ -23,6 +24,7 @@ export interface VNHooks {
 }
 
 export interface VNOptions {
+  places?: Place[];
   transitions: boolean;
   /** Player character id (usually off-screen). */
   playerId: string;
@@ -61,7 +63,7 @@ export class VNView {
     private opts: VNOptions,
     private hooks: VNHooks = {},
   ) {
-    this.people = new ScenePeople(this.state);
+    this.people = new ScenePeople(this.state, opts.places);
     this.titleEl = h('div', { class: 'vn-title' });
     this.log = h('div', { class: 'vn-log', 'aria-live': 'polite' });
     this.choices = h('div', { class: 'vn-choices' });
@@ -138,9 +140,10 @@ export class VNView {
     slot.dataset.pose = pose;
     clear(slot);
     if (!who) return;
-    const fig = h('figure', { class: 'portrait-frame', hidden: true },
-      h('div', { class: 'silhouette' }),
-      h('figcaption', {}, who.name));
+    const caption = h('figcaption', {}, who.name);
+    const actor = who.id && this.state().actors[who.id];
+    if (actor) this.people.bind(caption, actor);
+    const fig = h('figure', { class: 'portrait-frame', hidden: true }, h('div', { class: 'silhouette' }), caption);
     if (who.portrait) {
       const img = h('img', { alt: '' });
       const right = slot === this.right;
@@ -171,20 +174,22 @@ export class VNView {
     if (this.roster.dataset.cast !== rosterKey) {
       this.roster.dataset.cast = rosterKey;
       this.roster.replaceChildren();
-      for (const id of [...st.cast, ...st.supporting]) {
+      const rails = ['left', 'right'].map(side => h('div', { class: 'vn-cast-rail rail-' + side }));
+      const supporting = [...new Set(st.supporting)].filter(id => !st.cast.includes(id));
+      for (const [index, id] of supporting.entries()) {
         const actor = this.state().actors[id];
         if (!actor?.portrait) continue;
-        const main = st.cast.includes(id);
-        const chip = h('span', { class: 'vn-cast-chip' + (main ? ' compact-cast' : ''), 'aria-label': actor.name, hidden: true });
+        const chip = h('span', { class: 'vn-cast-chip', 'aria-label': actor.name, hidden: true });
         const img = h('img', { alt: '' });
-        chip.append(img);
+        chip.append(h('span', { class: 'vn-cast-face' }, img), h('span', { class: 'portrait-name' }, actor.name));
         this.people.bind(chip, actor);
-        this.roster.append(chip);
-        const index = st.supporting.indexOf(id);
-        chip.style.setProperty('--row', String(index));
-        chip.style.setProperty('--count', String(st.supporting.length));
-        chip.classList.toggle('left-edge', index % 2 === 1);
+        chip.style.order = String(index);
+        rails[index % 2 === 0 ? 1 : 0]!.append(chip);
         loadPortrait(img, avatarPortraitStems(actor.portrait), () => { chip.hidden = false; });
+      }
+      for (const rail of rails) {
+        rail.style.setProperty('--rail-count', String(Math.max(1, rail.childElementCount)));
+        this.roster.append(rail);
       }
     }
     this.el.dataset.room = st.background;

@@ -145,6 +145,12 @@ const localTowns = [
  ['serra-do-linho','Serra do Linho','mognagna',197,390,8],
  ['barra-do-murici','Barra do Murici','ibira',214,448,5],
  ['lagoa-das-garcas','Lagoa das Garças','ibira',265,460,8],
+ ['porto-jari','Porto Jari','ibira',292,453,5],
+ ['santa-fe','Santa Fé','ibira',283,439,8],
+ ['las-adelfas','Las Adelfas','arenza',423,341,5],
+ ['velin','Velin','tarev',368,197,5],
+ ['alderwick','Alderwick','veldmoor',428,83,5],
+ ['montelune','Montelune','mondrath',169,210,5],
 ];
 for (const [id,name,region,x,y,minZoom] of localTowns) {
  POINTS[id] = {name,region,at:world([x,y]),kind:'city',minZoom};

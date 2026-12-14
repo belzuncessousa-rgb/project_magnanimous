@@ -27,6 +27,7 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
     await expect(page.locator(selector)).toBeInViewport({ ratio: .95 });
   }
   await expect(page.locator('.label-canal')).toBeInViewport({ ratio: .95 });
+  await expect(page.getByRole('button', { name: 'Inspect Vila Tamarin', includeHidden: true })).toBeHidden();
   await expect(page.locator('.terrain-borders')).toBeHidden();
   await expect(page.locator('.canal')).toBeInViewport({ ratio: .98 });
   await expect(page.locator('.hot-country[data-id=torreval]')).toBeInViewport({ ratio: .98 });
@@ -35,6 +36,8 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await expect(sheet).toContainText('GDP');
   await expect(sheet).toContainText('$28T');
   await expect(sheet).not.toContainText('Cultural power');
+  await sheet.getByRole('button', { name: 'Saint Alder' }).click();
+  await expect(sheet).toContainText('international creditors');
   await sheet.getByRole('button', { name: 'Close' }).click();
   await capture('continent');
   await expect(page.locator('.atlas-controls button')).toHaveCount(2);
@@ -52,6 +55,11 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   await page.locator('.hot-region[data-id="mognagna"]').press('Enter');
   await expect(sheet.locator('dt').filter({ hasText: 'Stability' }).locator('+ dd')).toHaveText(/^\d+$/);
   await sheet.getByRole('button', { name: 'Close' }).click();
+  const vila = page.getByRole('button', { name: 'Inspect Vila Tamarin' });
+  await vila.locator('text').click();
+  await expect(sheet).toContainText('Lara grew up');
+  await expect(sheet).toContainText('Ibicuí');
+  await sheet.getByRole('button', { name: 'Close' }).click();
   await capture('kunasai');
   await expect(page.locator('.terrain-borders')).toBeVisible();
   await expect(page.locator('.towns .settlement')).toHaveCount(6);
@@ -62,9 +70,18 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   const towns = page.locator('.local-town:visible');
   await expect(towns).toHaveCount(0);
   while (await towns.count() === 0) await button('Increase map zoom').click();
-  await expect(towns).toHaveCount(5);
-  while (await button('Increase map zoom').isEnabled()) await button('Increase map zoom').click();
   await expect(towns).toHaveCount(10);
+  while (await button('Increase map zoom').isEnabled()) await button('Increase map zoom').click();
+  await expect(towns).toHaveCount(16);
+  await page.getByRole('button', { name: 'Inspect Porto Jari' }).press('Enter');
+  await expect(sheet).toContainText('upper Ibira');
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  const tiles = page.locator('.atlas-detail image');
+  expect(await tiles.count()).toBeGreaterThan(0);
+  expect(await tiles.count()).toBeLessThan(80);
+  const href = await tiles.first().getAttribute('href');
+  expect((await page.request.get(href!)).ok()).toBe(true);
+  await capture('local-atlas');
   expect(await page.locator('.map').evaluate(el => Number((el as HTMLElement).style.getPropertyValue('--zoom')))).toBeCloseTo(12);
   while (await button('Decrease map zoom').isEnabled()) await button('Decrease map zoom').click();
   await expect(page.locator('.map')).toHaveClass(/view-political/);
@@ -80,6 +97,8 @@ test('desk, regional atlas, meeting invitation and tablet', async ({ page }, inf
   const facts = dialog.locator('.np-codex-facts');
   await expect(facts).toContainText('44');
   await expect(facts).toContainText('Vila Tamarin');
+  await facts.locator('summary').click();
+  await expect(facts.getByText(/Lara grew up/)).toBeVisible();
   await expect(facts).toContainText('Popular Movement');
   expect(await dialog.locator('.np-screen').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await dialog.getByRole('button', { name: 'Back to home screen' }).click();

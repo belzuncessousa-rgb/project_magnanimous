@@ -1,7 +1,10 @@
 {
   "projects": [
-    { "id": "rare_earths", "flag": 1, "name": "The rare earths of Ibira", "region": "Ibira", "site": "Tauá Hills", "paused_flag": "project_paused" },
-    { "id": "railway", "flag": 4, "name": "National Railway Integration", "region": "Tapira · Ibicuí · Mognagna", "site": "Tapira – capital – port of Katanaí", "paused_flag": "project_paused" },
-    { "id": "sanitation", "flag": 6, "name": "Great Sanitation Works", "region": "Ibicuí", "site": "Peripheries of Katanaí and St. Veldra", "paused_flag": "project_paused" }
+    {"id": "rare_earths", "flag": 1, "name": "The rare earths of Ibira", "region": "Ibira", "site": "Tauá Hills", "paused_flag": "project_paused"},
+    {"id": "hub", "flag": 2, "name": "Technology and University Hub", "region": "Tekoku", "site": "Atiaiaba laboratories"},
+    {"id": "water", "flag": 3, "name": "Mognagna Water System", "region": "Mognagna", "site": "Cistern network"},
+    {"id": "railway", "flag": 4, "name": "National Railway Integration", "region": "Tapira · Ibicuí · Mognagna", "site": "Tapira – capital – port of Katanaí", "paused_flag": "project_paused"},
+    {"id": "river", "flag": 5, "name": "Ibira River Network", "region": "Ibira", "site": "River landings"},
+    {"id": "sanitation", "flag": 6, "name": "Great Sanitation Works", "region": "Ibicuí", "site": "Peripheries of Katanaí and St. Veldra", "paused_flag": "project_paused"}
   ]
 }

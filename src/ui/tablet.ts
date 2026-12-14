@@ -31,7 +31,7 @@ export interface TabletReport {
   read: boolean;
 }
 
-type CodexPerson = Actor & { age?: number; hometown?: string; biography?: string; partyName?: string };
+type CodexPerson = Actor & { age?: number; hometown?: string; hometownBrief?: string; biography?: string; partyName?: string };
 
 export interface TabletOptions {
   edition: Edition;
@@ -423,7 +423,10 @@ export function showTablet(root: HTMLElement, options: TabletOptions): Promise<v
             person.biography ? h('p', {}, person.biography) : '',
             h('dl', { class: 'np-codex-facts' },
               ...[['Age at inauguration', person.age], ['Hometown', person.hometown], ['Party', person.partyName]]
-                .flatMap(([label, value]) => value ? [h('dt', {}, String(label)), h('dd', {}, String(value))] : [])),
+                .flatMap(([label, value]) => value ? [h('dt', {}, String(label)), h('dd', {},
+                  label === 'Hometown' && person.hometownBrief
+                    ? h('details', {}, h('summary', {}, String(value)), h('p', {}, person.hometownBrief))
+                    : String(value))] : [])),
           ));
       };
       const search = h('input', { class: 'np-search', type: 'search', placeholder: 'Search people', 'aria-label': 'Search people' });

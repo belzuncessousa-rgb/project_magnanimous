@@ -113,18 +113,18 @@ async function run(routeName, options) {
         const label = politics.whipOptions(bill, party, state).find(d => d.id === deal).label;
         // rows are re-rendered after every click: look the button up fresh
         const row = qa('.vote-row', o).find(r => q('.vote-party strong', r)?.textContent === name);
-        const btn = row && qa('button.deal', row).find(b => b.textContent === label);
+        const btn = row && qa('button.deal', row).find(b => (b.textContent === label || (deal === 'high' && b.textContent === 'Offer a cabinet position')));
         if (!btn) { issue('screen', 'deal button not on the vote screen', `${bill.id} ${party}:${deal}`); continue; }
         btn.click();
         await sleep(2);
       }
-      const call = qa('button', o).find(b => /call the vote/i.test(b.textContent));
+      const call = qa('button', o).find(b => /call (?:the )?vote/i.test(b.textContent));
       if (call.disabled) {
         issue('screen', 'deals unaffordable on screen', bill.id);
         for (const b of qa('button.deal.active', o)) { b.click(); await sleep(2); }
       }
-      qa('button', o).find(b => /call the vote/i.test(b.textContent)).click();
-      const cont = await until(() => qa('button', o).find(b => /^continue$/i.test(b.textContent.trim())), 5000, 'vote result');
+      qa('button', o).find(b => /call (?:the )?vote/i.test(b.textContent)).click();
+      const cont = await until(() => qa('button', o).find(b => /^return to chamber$/i.test(b.textContent.trim())), 5000, 'vote result');
       S.lastVote = q('.vote-result', o)?.textContent;
       cont.click();
     } else if (o.classList.contains('debt-screen')) {
@@ -142,6 +142,7 @@ async function run(routeName, options) {
       }
       qa('button', o).find(b => /^confirm$/i.test(b.textContent.trim())).click();
     } else if (o.classList.contains('election-return')) {
+      qa('button', o).find(b => /skip counting/i.test(b.textContent))?.click();
       S.lastReturn = qa('.budget-row', o).map(r => r.textContent).join(' | ');
       qa('button', o).find(b => /^close$/i.test(b.textContent.trim())).click();
     } else if (q('#term-budget-title', o)) {

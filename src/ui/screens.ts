@@ -9,7 +9,7 @@ import {
   applyBudget,
   budgetCostPerTurn,
   currentBudget,
-  canReturnToDraft,
+  canReturnToDraft, CONSTITUTIONAL, constitutionalVote,
   dealsCost,
   favoursLeft,
   filedClauses,
@@ -25,7 +25,8 @@ import {
 import { applyDebtPolicy, debtLimits, debtPreview, type DebtPolicy } from '../game/debt';
 import { CANDIDATES, candidateName, candidateWord } from '../game/election';
 import { TUNING } from '../core/tuning';
-import { clear, h } from './dom';
+import type { Geometry } from './map';
+import { clear, h, s } from './dom';
 import { letterhead, showDossier, type DossierPage } from './dossier';
 import { bn, costText as fmtCost, pct1 } from './format';
 
@@ -47,7 +48,7 @@ function overlay(root: HTMLElement, cls: string, card: HTMLElement): HTMLElement
   screenReturnFocus.set(o, previousFocus);
   o.addEventListener('keydown', (event) => {
     if (event.key !== 'Tab') return;
-    const focusables = [...o.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+    const focusables = [...o.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length > 0);
     if (!focusables.length) { event.preventDefault(); return; }
     const first = focusables[0]!;
     const last = focusables[focusables.length - 1]!;
@@ -59,7 +60,8 @@ function overlay(root: HTMLElement, cls: string, card: HTMLElement): HTMLElement
     const initial = o.querySelector<HTMLElement>('button[aria-pressed="true"]')
       ?? o.querySelector<HTMLElement>('button.primary:not(:disabled)')
       ?? o.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled)');
-    initial?.focus();
+    initial?.focus({ preventScroll: true });
+    if (o.scrollHeight > o.clientHeight) o.scrollTop = 0;
     requestAnimationFrame(() => o.classList.add('open'));
   });
   return o;
@@ -84,33 +86,99 @@ export function electionStateRows(state: GameState): { id: string; name: string;
   });
 }
 
-export function showElectionReturn(root: HTMLElement, state: GameState): Promise<void> {
-  // the middle slot is Lucas Belzens, or the Movement's candidate when Lara stands for the Capital Party
-  const candidates = CANDIDATES.map(id => ({ id, word: candidateWord(state, id), name: candidateName(state, id) })).flatMap(candidate => {
-    const count = state.flags['election.total.' + candidate.id];
-    return typeof count === 'number' ? [{ ...candidate, count }] : [];
-  }).sort((first, second) => second.count - first.count);
-  const total = candidates.reduce((sum, candidate) => sum + candidate.count, 0);
-  const stateCount = state.flags.pec_electoral_effective;
-  const certified = Boolean(state.flags.election_winner);
-  // one row per state: who led there, in words. No shares.
-  const names: Record<string, string> = Object.fromEntries(CANDIDATES.map(id => [candidateWord(state, id), candidateName(state, id)]));
-  const states = electionStateRows(state).map(row => ({ ...row, leader: names[row.leader] ?? row.leader }));
+export function showElectionReturn(root: HTMLElement, state: GameState, geo?: Geometry): Promise<void> {
+  const field = CANDIDATES.flatMap((id, index) => {
+    const count = state.flags['election.total.' + id];
+    if (typeof count !== 'number') return [];
+    const name = candidateName(state, id), word = candidateWord(state, id);
+    const face = word === 'pm' ? (name === 'Pelan Avros' ? 'avros' : null) : id === 'lucas' ? 'belzens' : id;
+    const color = ['#33bfab', '#f6b951', '#b09bea'][index]!;
+    const bar = h('i'), number = h('b');
+    const row = h('div', { class: 'ticket budget-row', style: `--party:${color}` },
+      h('img', { alt: '', src: face ? `portraits/web/${face}-standing.webp` : 'identity/kunasai-arms.svg' }),
+      h('div', {}, h('strong', {}, name), h('div', { class: 'meter' }, bar)), number);
+    return [{ id, word, name, count, row, bar, number, color }];
+  });
+  const total = field.reduce((sum,c) => sum + c.count, 0) || 1;
+  const byState = !!state.flags.pec_electoral_effective;
+  const winner = field.find(c => c.word === state.flags.election_winner);
+  const map = s('svg', { viewBox: '20 405 560 640', class: 'returns-map', 'aria-hidden': 'true' });
+  const labels = s('g', {});
+  const normal = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  const regions = electionStateRows(state).map(({id, name, leader}, i) => {
+    const shape = geo?.regions.find(r => r.id === id);
+    const polygon = s('polygon', { fill: '#99b3c6', stroke: '#152d42', 'stroke-width': 3,
+      points: shape?.polygon.map(pt => pt.join(',')).join(' ') ?? '' });
+    map.append(polygon);
+    if (shape) {
+      const label = s('text', { x: shape.center[0], y: shape.center[1], 'text-anchor': 'middle', fill: '#102337' });
+      label.textContent = name;
+      labels.append(label);
+    }
+    const cells = field.map(c => {
+      const share = state.flags[`election.share.${id}.${c.id}`];
+      const bar = h('i'), value = h('span');
+      const cell = h('div', { style: `--party:${c.color}`, 'aria-label': c.name }, h('div', { class: 'meter' }, bar), value);
+      const duration = 4800 + i*690 + Math.max(-750, Math.min(750, normal()*480));
+      return { share: typeof share === 'number' ? share : null, bar, value, cell, duration };
+    });
+    const result = h('strong');
+    const row = h('div', { class: 'return-state budget-row', 'data-state': id },
+      h('div', {}, name, result), ...cells.map(c => c.cell));
+    return { row, cells, polygon, result, leader, population: state.regions[id]!.population };
+  });
+  map.append(labels);
+  const population = regions.reduce((sum,r) => sum + r.population,0) || 1;
+  const detailed = regions.length && regions.every(r => r.cells.every(c => c.share !== null));
   return new Promise(resolve => {
-    const dismiss = h('button', { class: 'btn primary', onclick: () => void close(dialog).then(resolve) }, 'Close');
-    const dialog = overlay(root, 'election-return', h('div', { class: 'screen-card paper budget' },
-      h('div', { class: 'screen-head' }, h('h2', {}, certified ? 'Certified Election Return' : 'First-Round Return')),
-      h('div', { class: 'budget-rows' }, ...candidates.map(({ word, name, count }) => h('div', { class: 'budget-row' },
-        h('div', { class: 'budget-name' }, h('strong', {}, name), state.flags.election_winner === word ? h('span', {}, 'Elected') : null),
-        h('span', {}, stateCount ? `${count} ${count === 1 ? 'state' : 'states'}` : pct1(count / total * 100))))),
-      states.length ? h('div', { class: 'budget-rows election-states' }, ...states.map(({ id, name, leader }) => h('div', { class: 'budget-row', 'data-state': id },
-        h('div', { class: 'budget-name' }, h('strong', {}, name)),
-        h('span', {}, leader)))) : null,
-      h('div', { class: 'screen-foot' }, dismiss)));
-    dialog.addEventListener('keydown', event => { if (event.key === 'Escape') dismiss.click(); });
+    const report = h('strong', { 'aria-live': 'polite' });
+    let frame = 0, done = false;
+    const action = h('button', { class: 'primary', onclick: () => {
+      if (!done) { cancelAnimationFrame(frame); draw(Infinity); return; }
+      action.disabled = true;
+      void close(dialog).then(resolve);
+    } }, 'Skip counting');
+    const dialog = overlay(root, 'election-return', h('div', { class: 'broadcast' },
+      h('div', { class: 'screen-head' }, h('b', {}, 'KTV'), h('h2', {}, 'Election night'), h('strong', {}, byState ? 'States won' : 'Popular vote')),
+      map, h('section', {}, ...field.map(c => c.row), h('div', { class: 'election-states' }, ...regions.map(r => r.row))),
+      h('footer', {}, report, action)));
+    dialog.addEventListener('keydown', e => { if (e.key === 'Escape') action.click(); });
+    const start = performance.now();
+    function draw(t: number) {
+      if (!dialog.isConnected) return;
+      const sums = field.map(() => 0);
+      let called = 0;
+      for (const r of regions) {
+        const ready = r.cells.every(c => t >= c.duration);
+        if (ready) called++;
+        r.cells.forEach((cell,j) => {
+          const share = (cell.share ?? 0) * Math.min(1, t / cell.duration);
+          if (cell.share !== null) {
+            cell.value.textContent = pct1(share*100);
+            cell.bar.style.width = share*100 + '%';
+          } else cell.cell.hidden = true;
+          const c = field[j]!;
+          if (ready && c.word === r.leader) {
+            r.polygon.setAttribute('fill', c.color);
+            r.result.textContent = c.name;
+          }
+          sums[j]! += byState ? Number(ready && c.word === r.leader) : share*r.population/population;
+        });
+      }
+      done = called === regions.length;
+      field.forEach((c,i) => {
+        const share = done ? c.count/total : byState ? sums[i]!/total : sums[i]!;
+        c.bar.style.width = share*100 + '%';
+        c.number.textContent = byState ? String(done ? c.count : sums[i]) : pct1(share*100);
+      });
+      const status = done ? winner ? `Elected · ${winner.name}` : 'First round · Runoff required' : `Counting · ${called} of ${regions.length} states called`;
+      if (report.textContent !== status) report.textContent = status;
+      if (done) action.textContent = 'Close';
+      else frame = requestAnimationFrame(now => draw(now - start));
+    }
+    draw(!detailed || matchMedia('(prefers-reduced-motion: reduce)').matches ? Infinity : 0);
   });
 }
-
 // ------------------------------------------------------------------------------------------------ budget
 
 /**
@@ -250,38 +318,56 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
   return new Promise((resolve) => {
     if (!bill) { resolve(null); return; }
     const deals: Record<string, string> = {};
-    const table = h('div', { class: 'vote-table' });
+    const table = h('div', { class: 'vote-table', tabindex: 0 });
     const outlook = h('div', { class: 'vote-outlook' });
     const chamber = h('div', { class: 'vote-chamber' });
     const spend = h('div', { class: 'vote-spend' });
-    const callBtn = h('button', { class: 'btn primary' }, 'Call the vote');
+    const required = constitutionalVote(bill) ? CONSTITUTIONAL.required : VOTE.majority;
+    const callBtn = h('button', { class: 'floor-action primary' }, 'Call vote');
+    let expanded = 'pm';
     const render = () => {
       const p = projectVote(state, bill, deals);
       clear(table);
       clear(chamber);
-      chamber.append(hemicycle(p.parties, VOTE.majority),
-        h('div', { class: 'vote-count' }, h('strong', {}, String(Math.round(p.yes))), h('span', {}, `of ${VOTE.majority} needed`)));
+      chamber.append(hemicycle(p.parties, required),
+        h('div', { class: 'vote-count' }, h('strong', {}, String(Math.round(p.yes))), h('span', {}, `of ${required} needed`)));
+      chamber.querySelectorAll('circle').forEach((dot,i) => dot.classList.toggle('backing', i < p.yes));
       for (const row of p.parties) {
         // a constitutional vote: once favours are called in on two benches the option is no longer offered to a third
         const favoursSpent = favoursLeft(bill, deals, state) <= 0;
         const opts = whipOptions(bill, row.party, state)
           .filter(d => deals[row.party] === d.id || !(favoursSpent && (d.id === 'favours' || d.id === 'small')));
-        table.append(
-          h('div', { class: `vote-row stance-${row.stance}` },
-            h('div', { class: 'vote-party' }, h('strong', {}, row.name), h('span', { class: 'vote-seats' }, `${row.seats} seats`)),
-            h('div', { class: 'vote-stance' }, row.reason ? `${STANCE_WORD[row.stance]}: ${row.reason}` : STANCE_WORD[row.stance]),
-            h('div', { class: 'vote-deals' },
+        const open = row.party === expanded;
+        const toggle = h('button', { class: 'vote-party', 'aria-expanded': String(open) },
+          h('span', {}, h('strong', {}, row.name), h('small', {}, STANCE_WORD[row.stance])),
+          h('span', {}, String(row.seats)), h('span', {}, deals[row.party] ? '✓' : open ? '−' : '+'));
+        const details = h('div', { class: 'vote-deals', hidden: !open },
               ...opts.map((d) => {
                 const on = deals[row.party] === d.id;
                 return h('button', {
                   class: `deal${on ? ' active' : ''}${d.increments?.includes('corruption') ? ' corrupt' : ''}`,
                   'aria-pressed': String(on),
-                  'data-tip': `${d.label}: ${d.id === 'high' && !Object.keys(d.cost).length ? 'a ministry promised' : costText(d.cost)}${d.flags?.opp_ministry_promised ? ' and a ministry promised' : ''}`,
-                  onclick: () => { if (on) delete deals[row.party]; else deals[row.party] = d.id; render(); },
-                }, d.label);
-              })),
-            // why the bench stands there, in words (src/game/politics.ts benchWhy): constitutional texts only
-            ...(row.why ? [h('div', { class: 'vote-why' }, row.why)] : [])));
+                  'data-cost': d.id === 'high' && !Object.keys(d.cost).length ? 'Promise' : costText(d.cost),
+                  'aria-description': [costText(d.cost), d.id === 'high' ? 'A ministry promised' : '', d.increments?.includes('corruption') ? 'Corruption' : ''].filter(Boolean).join(' · '),
+                  onclick: () => { if (on) delete deals[row.party]; else deals[row.party] = d.id;
+                    const top = table.scrollTop;
+                    render();
+                    table.scrollTop = top;
+                    table.querySelectorAll<HTMLButtonElement>('.vote-deals:not([hidden]) button')[opts.indexOf(d)]?.focus({ preventScroll: true }); },
+                }, d.id === 'high' && row.party === 'opp' ? 'Offer a cabinet position' : d.label);
+              }),
+              h('div', { class: 'vote-why' }, row.why || row.reason || (!opts.length ? 'No further offers available.' : '')));
+        toggle.onclick = () => {
+          expanded = toggle.getAttribute('aria-expanded') === 'true' ? '' : row.party;
+          for (const button of table.querySelectorAll('button.vote-party')) {
+            const active = button === toggle && !!expanded;
+            button.setAttribute('aria-expanded', String(active));
+            (button.nextElementSibling as HTMLElement).hidden = !active;
+            if (button.lastElementChild!.textContent !== '✓') button.lastElementChild!.textContent = active ? '−' : '+';
+          }
+          if (expanded) details.scrollIntoView({ block: 'nearest' });
+        };
+        table.append(h('div', { class: 'vote-row' }, toggle, details));
       }
       outlook.textContent = p.outlook;
       const cost = dealsCost(bill, deals, state);
@@ -294,12 +380,15 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
     callBtn.addEventListener('click', async () => {
       const r = resolveVote(state, bill, deals);
       if (!r) return;
+      callBtn.disabled = true;
       clear(card);
-      const continueButton = h('button', { class: 'btn primary', onclick: async () => { await close(o); resolve(r.result); } }, 'Continue');
+      card.classList.add('division');
+      const continueButton = h('button', { class: 'floor-action primary', onclick: async () => { await close(o); resolve(r.result); } }, 'Return to chamber');
       card.append(
         h('div', { class: 'screen-head' }, h('h2', { id: 'decision-screen-title' }, bill.title)),
+        chamber,
         h('div', { class: `vote-result result-${r.result}` }, r.result === 'passed' ? 'The bill passes.' : r.result === 'watered' ? 'It passes — watered down.' : 'The bill fails.'),
-        h('div', { class: 'screen-foot' }, h('span', {}), continueButton));
+        h('div', { class: 'division-foot' }, h('span', {}, `${r.yes} votes in favour · ${required} required`), continueButton));
       requestAnimationFrame(() => continueButton.focus());
     });
     // the constitutional package: the filed clauses, one line each, and one way back to the drafting table
@@ -316,13 +405,18 @@ export function showVote(root: HTMLElement, state: GameState, bill: Bill | undef
           resolve(null);
         } }, 'Back to the draft')
       : null;
-    const card = h('div', { class: 'screen-card paper vote' },
-      h('div', { class: 'screen-head' },
-        h('div', { class: 'executive-letterhead' }, h('img', { src: 'identity/kunasai-arms.svg', alt: '' }), h('span', {}, 'Congress of the Republic · Whip count')),
-        h('h2', {}, bill.title), bill.summary ? h('div', { class: 'screen-sub' }, bill.summary) : null),
-      clauses,
-      h('div', { class: 'vote-body' }, chamber, table),
-      h('div', { class: 'screen-foot' }, h('div', {}, outlook, spend), h('div', { class: 'vote-actions' }, draftBtn, callBtn)));
+    const motion = h('dialog', { class: 'motion-paper', 'aria-label': bill.title },
+      letterhead('Senate of the Republic of Kunasai'), h('h2', {}, bill.title),
+      h('h3', {}, 'Text before the Senate'), h('p', {}, bill.summary), clauses,
+      h('h3', {}, 'Procedure'), h('p', {}, `Adoption requires ${required} affirmative votes.${constitutionalVote(bill) ? '' : ` With ${VOTE.wateredFrom} to ${required-1} votes, only a revised text may pass.`}`),
+      h('small', {}, 'The Clerk shall enter the division in the record of this sitting and transmit the result to the office of the President. The filed text and the tally shall be retained together in the register of proceedings.'),
+      h('button', { onclick: () => motion.close() }, 'Close document'));
+    motion.onkeydown = e => e.stopPropagation();
+    const card = h('div', { class: 'senate-floor' },
+      h('div', { class: 'screen-head' }, h('small', {}, 'Republic of Kunasai　 /　 Senate'), h('h2', {}, bill.title)),
+      h('section', { class: 'count-panel' }, chamber, h('div', {}, outlook, spend)),
+      h('section', { class: 'bench-book' }, h('h3', {}, 'Party benches', h('small', {}, 'Seats')), table,
+        h('div', { class: 'floor-actions' }, h('button', { class: 'floor-action', onclick: () => motion.showModal() }, 'Read motion'), draftBtn, callBtn)), motion);
     render();
     const o = overlay(root, 'vote-screen', card);
   });
@@ -392,7 +486,23 @@ export function showDebt(root: HTMLElement, state: GameState, turnsLeft?: number
           type: 'range', min: 0, max, step, value: amount, class: 'debt-range',
           'aria-label': policy === 1 ? 'Principal per turn' : 'Amount to borrow',
         }) as HTMLInputElement;
+        let digits = '';
+        const keys = h('div', { class: 'treasury-keys' });
+        for (const key of ['7','8','9','4','5','6','1','2','3','.','0','C']) {
+          keys.append(h('button', { disabled: key === '.' && Number.isInteger(step),
+            'aria-label': key === 'C' ? 'Clear amount' : key, onclick: () => {
+              if (key === 'C') digits = '';
+              else if (key === '.' && !digits.includes('.')) digits = (digits || '0') + '.';
+              else if (key !== '.' && !/\.\d$/.test(digits)) digits += key;
+              slider.value = String(Math.min(max, Number(digits)));
+              amount = Number(slider.value);
+              if (Number(digits) > max) digits = String(amount);
+              out.textContent = digits.endsWith('.') ? digits : bn(amount);
+              renderPreview();
+            } }, key));
+        }
         slider.addEventListener('input', () => {
+          digits = '';
           amount = Number(slider.value);
           out.textContent = bn(amount);
           renderPreview();
@@ -400,18 +510,20 @@ export function showDebt(root: HTMLElement, state: GameState, turnsLeft?: number
         control.append(
           h('label', { class: 'debt-label' }, policy === 1 ? 'Principal paid every turn' : 'Borrow now, one time'),
           h('div', { class: 'debt-slider' }, h('span', {}, bn(0)), slider, h('span', {}, bn(max))),
-          out);
-      }
+          out, keys);
+      } else control.append(h('strong', {}, 'Interest only'), h('output', { class: 'debt-amount' }, bn(0)));
       renderPreview();
     };
-    const card = h('div', { class: 'screen-card paper debt' },
+    const card = h('div', { class: 'treasury-desk' },
+      h('section', { class: 'ledger-page' },
       h('div', { class: 'screen-head' },
         h('div', { class: 'executive-letterhead' }, h('img', { src: 'identity/kunasai-arms.svg', alt: '' }), h('span', {}, 'Republic of Kunasai · Ministry of the Treasury')),
         h('h2', {}, 'The Debt'),
         h('div', { class: 'screen-sub' }, `Owed to the Fund: ${bn(state.nation.debt ?? 0)} · interest ${+(interestRate(state) * 100).toFixed(1)}% of the balance every turn`)),
-      options, control, preview,
+      options, preview,
       h('div', { class: 'screen-foot' },
-        h('span', { class: 'budget-total' }, `Free money per turn after interest: about ${bn(lim.income)}`),
+        h('span', { class: 'budget-total' }, `Free money per turn after interest: about ${bn(lim.income)}`))),
+      h('section', { class: 'treasury-calc' }, h('small', {}, 'Treasury　 /　 BN'), control,
         h('button', { class: 'btn primary', onclick: async () => { applyDebtPolicy(state, policy, amount, turnsLeft); await close(o); resolve(); } }, 'Confirm')));
     render();
     const o = overlay(root, 'debt-screen', card);

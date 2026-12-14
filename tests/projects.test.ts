@@ -19,9 +19,13 @@ describe('great projects (content/projects.json)', () => {
     expect(normalizeProjects(undefined, () => {})).toEqual([]);
   });
 
-  it('loads the three chapter-1 projects and picks the folder from flags', () => {
+  it('loads the six campaign projects and picks the folder from flags', () => {
     const c = buildContent(rawContentFiles());
-    expect(c.projects.map((p) => p.flag).sort()).toEqual([1, 4, 6]);
+    expect(c.projects.map((p) => p.flag).sort()).toEqual([1, 2, 3, 4, 5, 6]);
+    const flags = { great_project: 4, great_project2: 3, project1_operating: 4, project2_held: true, project3_awarded: 5, project4_awarded: 2 };
+    expect(deskProjects(c.projects, flags).map(p => [p.flag, projectStatus(p, flags)])).toEqual([
+      [4, 'Operating'], [3, 'On hold'], [5, 'Under way'], [2, 'Under way'],
+    ]);
     const list = deskProjects(c.projects, { great_project: 6 });
     expect(list.map((p) => p.id)).toEqual(['sanitation']);
     expect(projectStatus(list[0]!, { great_project: 6, project_paused: true })).toBe('Paused');

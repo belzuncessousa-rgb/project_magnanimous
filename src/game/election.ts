@@ -809,6 +809,12 @@ export function writeElectionReasons(state: GameState, field: readonly Candidate
     const scores = fieldScores(state, region, field, opts);
     f['election.leader.' + region.id] = candidateWord(state, tally.leaders[region.id]!);
     const cubes = field.reduce((sum, id) => sum + Math.max(1, scores[id]) ** 3, 0);
+    // Preserve the actual count for the return, including when it is reopened after a save.
+    for (const id of CANDIDATES) {
+      const key = `election.share.${region.id}.${id}`;
+      if (field.includes(id)) f[key] = Math.max(1, scores[id]) ** 3 / cubes;
+      else delete f[key];
+    }
     const shares = [...field].map(id => Math.max(1, scores[id]) ** 3 / cubes).sort((a, b) => b - a);
     const weight = region.population * (shares[0]! - (shares[1] ?? 0));
     if (!field.includes('lara')) { rows.push({ id: region.id, margin: Infinity, weight }); continue; }

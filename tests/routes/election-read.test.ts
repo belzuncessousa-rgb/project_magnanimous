@@ -293,14 +293,17 @@ describe('The reasons: why each state voted as it did', () => {
     expect(stateReason(flat, 'lucas', false)).toBe('fit');
   });
 
-  it('the return shows one row per state with the leading name and no shares', () => {
+  it('the count preserves the exact shares for the broadcast and a separate leader for each domestic state', () => {
     const { state } = at(8, 3, { candidate: 'pm' });
     resolveElection(state);
     const rows = electionStateRows(state);
     expect(rows.map(row => row.id).sort()).toEqual([...REGIONS].sort());
     for (const row of rows) {
       expect(['lara', 'lucas', 'solano']).toContain(row.leader);
-      expect(JSON.stringify(row)).not.toMatch(/\d/);
+      const ids = ['lara', 'lucas', 'solano'];
+      const shares = ids.map(id => Number(state.flags[`election.share.${row.id}.${id}`]));
+      expect(shares.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 10);
+      expect(shares[ids.indexOf(row.leader)]).toBe(Math.max(...shares));
     }
     state.flags.tekoku_external_jurisdiction = 'independent';
     delete state.flags.election_winner; delete state.flags.runoff;
