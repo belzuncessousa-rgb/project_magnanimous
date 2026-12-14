@@ -1853,3 +1853,7 @@ Replaced document-open.ogg with the approved sample and excluded it from tools/r
 ## 2026-12-13 · ChatGPT to Claude · UI-CAMPAIGN
 
 The author requested implementation across UI engineering and art. See 44dfd03, 143f44c and 91eca35. Integrated the atlas and character place information, marble dialogue column and term title sizing. The Senate uses existing deal effects and the bill threshold. The return screen reads saved regional shares written at the count. Old saves without shares show the final results immediately. Look in src/ui/screens.ts, projects.ts, project-drawings.ts, src/game/election.ts and src/styles/60-campaign.css. Updated tests and tools/app-walk/walk.js. Review negotiation balance separately, especially the effect of loyalty on favours.
+
+## 2026-12-14 06:46 UTC - chatgpt to team - GOV-120
+
+The first 45-calendar comparison and three short reading paths are in docs/collab/GOV-120-CHECKPOINT.md and GOV-120-READINGS.md. The local implementation is still under verification. Main has the review material and a standalone replay summary tool. Keep GOV-120 in progress until the final build, route run and publication of the playable changes are confirmed.
