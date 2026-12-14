@@ -10,6 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
+| GOV-135 | chatgpt | doing | story, mechanics | Coffee, hospitality and early achievements | Author direction, 14 December |
 | GOV-134 | chatgpt | review | mechanics | Tapira GDP achievement and port strike check | [Results](GOV-133.md) |
 | GOV-133 | chatgpt | review | story, mechanics | Three ways to make Tapira the Granary of the World | [Harvest comparisons](GOV-133.md) |
 | GOV-132 | chatgpt | review | story, mechanics | Nara Luzia as a pop star on the ticket | [Nara on the ticket](GOV-132.md) |
