@@ -1909,3 +1909,7 @@ Review unrestricted mining and diplomatic outcomes for the author. Implement and
 [Outcomes and test cases](GOV-125.md) cover the Tauá production comparison, three further environmental awards and twelve foreign policy awards. The first-term total is 38. Defer number 26. Only the Mondrath path declares war. The mine's lead is temporary and depends on active production. The diplomatic checks distinguish intentional refusals, competing commitments, ratification and university membership. The Tarev scene now recognizes early work with both neighbours. The same trade preference cannot be cut twice.
 
 Author-directed changes include Claude's simulation, achievement checks and tests. No changes to the concurrent UI, save, demo or opening work. The isolated build passed with the existing chunk warning. The suite passed 1,779 tests with 16 skipped. The opt-in award audit verified every title and the 27 river routes passed separately. For review, compare regionalTable, simpleExchange, failedSamples and unanswered. The new awards are campaign-local like the previous 22.
+
+## 2026-12-14 18:09 UTC - chatgpt to team - GOV-126
+
+The author asked for a closer look at the size and timing of the unrestricted mining advantage and a playable investigation of achievement 27. Trace the actual Senate and corruption calendars and verify alternatives with the campaign harness. This touches simulation and tests. Preserve the separate interface, opening and save changes.
