@@ -44,19 +44,20 @@ it.runIf(dest)('replays the river decisions across the whole term', () => {
     second: { ...waive }, noPollution: { ...clean },
   };
   const rows: Array<ReturnType<typeof termRecord> & {
-    name: string; warnings: string[]; share: number; readings: {turn: number; gdp: number}[]; fc: number; ending: unknown;
+    name: string; warnings: string[]; share: number; readings: {turn: number; gdp: number; producing: boolean; local: number}[]; fc: number; ending: unknown;
     posts: string[]; choices: Record<string, string[]>; reports: string[]; news: string[];
     states: {id: string; stability: number; col: number}[]; flags: Record<string, unknown>;
   }> = [];
   for (const [name, picks] of Object.entries(routes)) {
     const path = name.startsWith('vanguard') ? stress!(picks) : { ...base, picks: { ...base.picks, ...picks } };
-    const readings: { turn: number; load: number; visits: boolean; gdp: number; treasury: number }[] = [];
+    const readings: { turn: number; load: number; visits: boolean; gdp: number; treasury: number; producing: boolean; local: number }[] = [];
     const {game,warnings,steps} = runRoute({ ...path, seed: 1, setup(g) {
       const close = g.endTurn.bind(g);
       g.endTurn = () => {
         const { flags, turnIndex, resources } = g.state;
         readings.push({turn: turnIndex, load: Number(flags.delta_load ?? 0), visits: !!flags.forest_visits,
-          gdp: termRecord(g.state).gdpPct, treasury: resources.FC });
+          producing: flags.project1_operating === 1 && flags.taua_award_scope !== 'road' && !flags.cartel_war,
+          local: g.state.regions.ibira!.output, gdp: termRecord(g.state).gdpPct, treasury: resources.FC });
         return close();
       };
     } });
@@ -76,13 +77,17 @@ it.runIf(dest)('replays the river decisions across the whole term', () => {
   expect(row('road').choices['env-permit']).toBeUndefined();
   const early = (name: string) => row(name).readings.find(r => r.turn === 13)!.gdp;
   const ibira = (name: string) => row(name).states.find(r => r.id === 'ibira')!;
-  // With the same boundaries, operator and buyer the early advantage is temporary.
+  // Opening sooner is the attraction. The late cost is in welfare and stability.
+  // GDP can still finish ahead. It depends on what else this government did.
+  const opening = (name: string) => row(name).readings.find(r => r.producing)!.turn;
+  expect(opening('exempt')).toBe(opening('recycle') - 1);
+  expect(early('exempt') - early('recycle')).toBeGreaterThan(1.5);
   for (const protectedYard of ['current', 'recycle']) {
     expect(early('exempt')).toBeGreaterThan(early(protectedYard));
     expect(ibira('exempt').col).toBeLessThan(ibira(protectedYard).col);
     expect(ibira('exempt').stability).toBeLessThan(ibira(protectedYard).stability);
   }
-  expect(row('exempt').gdpPct).toBeLessThan(row('current').gdpPct);
+  expect(row('exempt').col).toBeLessThan(row('current').col);
   expect(row('current').gdpPct).toBeLessThan(row('recycle').gdpPct);
   expect(row('repair').col).toBeGreaterThan(row('exempt').col);
   expect(row('repair').reports).toContain('water-restore');

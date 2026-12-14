@@ -303,6 +303,15 @@ export function resolveCaseLists(state: GameState): void {
   }
 }
 
+// Record the event when investigators actually take up Lara's conduct. A news
+// story, an Avros inquiry and a discrepancy in the port return are insufficient.
+function personalInquiry(state: GameState, source: 'department' | 'press' | 'register') {
+  const f = state.flags;
+  if (f.personal_inquiry_turn !== undefined) return;
+  f.personal_inquiry_turn = state.turnIndex;
+  f.personal_inquiry_source = source;
+}
+
 /** At the start of every turn (one line in prepareStoryTurn). `crises`: the crisis table, for the brain-drain threshold. */
 export function prepareRecordTurn(state: GameState, crises: readonly { id: string; threshold: number }[] = crisisData as { id: string; threshold: number }[]): void {
   const f = state.flags;
@@ -319,6 +328,7 @@ export function prepareRecordTurn(state: GameState, crises: readonly { id: strin
   if (state.chapter === 7 && state.turn === 3 && !f.case_source) {
     const source = caseSource(state);
     if (source) f.case_source = source;
+    if (source === 'press' || source === 'register') personalInquiry(state, source);
   }
   if (f.case_source && f.lara_benefit) f.payment_unlinked = !paymentOnRecord(state);
   if (reached(state, 8, 1)) {
@@ -357,9 +367,13 @@ export function creditorCollects(state: GameState): boolean {
 /** After every scene (one line in finishStoryEncounter). */
 export function finishRecordEncounter(state: GameState, id: string): void {
   const f = state.flags;
+  if (id === 'term-files-reckoning' && (f.own_file === 'cooperate' || f.own_file === 'pending')) {
+    personalInquiry(state, 'department');
+  }
   // The register may arrive during 7.3, after the committee drew up the initial list.
   if (id === 'gov-inquiry' && f.lara_benefit && f.register_reply === 'full') {
     f.case_source ??= 'register';
+    if (f.case_source === 'register') personalInquiry(state, 'register');
     f.payment_unlinked = false;
   }
   if (id === 'term-treasury-late' && f.treasury_kept === 'paydown' && !f.treasury_paydown_done) {

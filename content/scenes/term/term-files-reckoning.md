@@ -174,6 +174,8 @@ The chief of staff calls Rosa Delmar from the next room. She leaves the door ope
 
 ## own-file | Her Own Department
 
+`[if: flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both']` `→ referral`
+
 ⚙️ Salgado stays behind (corruption dossier). Shown only when her Anti-Corruption Department exists, she is still minister, and a decision of Lara's own has reached it (`lara_benefit`, government corruption, the accountant's receipt, the priority asked for Celia, or the presidential towage instructions). She names the decision, not its conclusion. Tone: formal and personal at once; two former colleagues. Decision: `own_file` = cooperate / pending / suppressed, read by the case at 7.3 (`term-case`), the press and the epilogue. Asking her to wait, or folding the department, is her red line: she resigns here and nowhere else (`salgado_resigned`), and from then on every scene has an acting Justice minister. The first option keeps her.
 
 The others leave. Salgado stays in her chair and takes a thin folder out of the larger one.
@@ -210,6 +212,10 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 > **Renata Salgado:** "I thought you ought to hear it from me before the investigators start asking for records. That's as much as I can do for you, Madam President."
 
+> `[if: flag.pec_deferred && !flag.pec_passed && !flag.lessa_second_sitting_closed && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Lara Vento:** "The clerk still has our draft. Does that affect the date on this?"
+
+> `[if: flag.pec_deferred && !flag.pec_passed && !flag.lessa_second_sitting_closed && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Renata Salgado:** "No. I signed it this morning."
+
 1. **"Give the department what it asks for. Keep me out of the room."** `[flag: own_file = cooperate]` `[salgado loyalty +2]` `[flag: path_hold += 1]` `[-1 STRUCT]`
    ↳ > **Renata Salgado:** "Then it will go as any file goes. Thank you."
 2. **"Ask them to wait until after the election."** `[flag: own_file = pending]` `[flag: salgado_resigned = true]` `[flag: corruption += 1]` `[flag: voice += 1]` `[media opinion -1]`
@@ -219,11 +225,29 @@ The others leave. Salgado stays in her chair and takes a thin folder out of the 
 
 → close
 
+## referral | The Date on the Referral
+
+As the meeting breaks up, Salgado leans over and slides a single sheet across the table.
+
+> **Renata Salgado:** "The department received a referral about you. I brought you the receipt."
+
+> **Lara Vento:** "Just the receipt?"
+
+> **Renata Salgado:** "That's all there is. The presidential clause was in force when it came in. We can keep the papers. We can't open a file on you while you're in office."
+
+> **Lara Vento:** "Who else has a copy?"
+
+> **Renata Salgado:** "Whoever sent it. I can't speak for them."
+
+→ close
+
 ## close
 
 `[if: flag.salgado_resigned && flag.own_file]` Salgado leaves the thin folder on the table. She takes the large one with her.
 
-`[if: !(flag.salgado_resigned && flag.own_file)]` The room empties in the order of rank. Kesht is last, and closes the door without a sound.
+`[if: flag.own_file == 'cooperate']` Salgado puts the folder back in her case. You hold the door for her.
+
+`[if: !flag.own_file]` The room empties in the order of rank. Kesht is last, and closes the door without a sound.
 
 1. **Go back to your office**
 

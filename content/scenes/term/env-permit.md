@@ -28,7 +28,7 @@ Marne leaves the drawing of the wash house on your side of the desk. Someone has
 
 > `[if: flag.taua_award_scope == 'full']` **Lara Vento:** "How much faster could they get the ore out if I signed that?"
 
-> `[if: flag.taua_award_scope == 'full']` **Tobias Marne:** "Nearly twice as fast while they're working through the stockpile. Once they catch up with the digging, they're back on the ordinary schedule."
+> `[if: flag.taua_award_scope == 'full']` **Tobias Marne:** "They could start sooner. The ponds are the last job on the schedule. Then they could run nearly twice as fast until they get through the stockpile. After that they're waiting on the digging like everybody else."
 
 > `[if: flag.ibira_consent_breach]` **Tobias Marne:** "The two councils that objected to the yard draw their water just below it. If the intake keeps closing, we'll have trouble keeping that landing open."
 

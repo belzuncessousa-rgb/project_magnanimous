@@ -20,6 +20,7 @@ export const achievementNames: Record<string, string> = {
   lastDay: 'Until the Last Day', veni: 'Veni, Vidi, Vici', dictum: 'Dictum Factum',
   swimming: 'Just Keep Swimming', survives: "What Doesn’t Kill Me", better: 'Much Better',
   trees: "Turns Out Trees Aren't the Most Unique Thing in Ibira",
+  files: "These Are Not the Files You're Looking For",
   scenic: 'The Scenic Route', recovered: 'Water Under the Bridge', drought: 'Drought Is Coming',
   bffs: 'BFFs', house: 'Full House', juggler: 'Knife Juggler',
   money: 'You Can Always Trust in Money', eastern: 'The Eastern Wind',
@@ -101,6 +102,7 @@ export function termAchievements(s: GameState): string[] {
       f['vote.church_donations'] === 'passed'),
     fine: crises >= 5,
     shot: f['cabinet.communications'] === 'celebrity',
+    files: !!f.inquiry_at_immunity && f.immunity_vote_turn !== undefined,
     trees: unrestrictedYard(s) && Number(f.taua_extra_shifts) >= EXTRA_SHIFT_TURNS,
     scenic: !!f.forest_visits && !!f.taua_treated && built.has(1) && !f.ibira_consent_breach,
     recovered: f.bank_repair === 'mine' && !!f.taua_treated && !!f.water_recovered && !!f.taua_failed_sample &&

@@ -308,6 +308,21 @@ function worksTurns(state: GameState, slot: number): number {
   return Math.max(1, base + pace - (separateTrenches ? 1 : 0));
 }
 
+function recordPackagePassage(state: GameState) {
+  const f = state.flags;
+  f.pec_passed = true;
+  f.pec_due = state.turnIndex + 1;
+  if (f.pec_immunity !== 'president' && f.pec_immunity !== 'both') return;
+  f.immunity_vote_turn = state.turnIndex;
+  // Snapshot the open case at passage. Two scenes can share a turn in either
+  // order. Evidence arriving later, even before commencement, cannot qualify.
+  if (typeof f.personal_inquiry_turn === 'number' && f.personal_inquiry_turn <= state.turnIndex &&
+      f.personal_inquiry_source && !f.hearing_closed &&
+      !(f.personal_inquiry_source === 'department' && f.own_file === 'suppressed')) {
+    f.inquiry_at_immunity = f.personal_inquiry_source;
+  }
+}
+
 export function recordTermDecision(state: GameState, id: string): void {
   const award = /^term-award-(1|2)-\d+$/.exec(id);
   if (award && state.flags['project' + award[1] + '_awarded']) {
@@ -315,6 +330,14 @@ export function recordTermDecision(state: GameState, id: string): void {
     // contractor (national consortium = 1 turn faster, open tender = 1 slower) and the Great Project works office, a
     // Planning programme (1 faster, applied in advanceTermRecords). project_progress counts funded works every turn, so it is a story flag, not a pace signal.
     state.flags['project' + award[1] + '_due'] = state.turnIndex + worksTurns(state, Number(award[1]));
+  }
+  // Waiving the ponds removes a construction stage on the disputed full yard.
+  // The permit follows the award. Preserve the builder's schedule, the one-turn
+  // minimum, Planning holds and the independent works-office acceleration.
+  if (id === 'env-permit' && state.flags.taua_award_scope === 'full' && state.flags.ibira_consent_breach &&
+      state.flags.taua_water === 'waiver' && state.flags.project1_awarded === 1 && !state.flags.project1_operating &&
+      typeof state.flags.project1_due === 'number' && state.flags.project1_due > state.turnIndex + 1) {
+    state.flags.project1_due--;
   }
   // an extra order (slots 3 and 4, core/control.ts PROJECT_SLOTS) is signed inside another meeting: its works start
   // the moment the flag is written, at the pace of its round
@@ -352,20 +375,15 @@ export function recordTermDecision(state: GameState, id: string): void {
     state.completedScenes = state.completedScenes.filter(scene => !reopened.includes(scene));
     return;
   }
-  if (id === 'term-pec-vote' && state.flags['vote.term_pec'] === 'passed') {
-    state.flags.pec_passed = true;
-    state.flags.pec_due = state.turnIndex + 1;
+  const packageVote = id === 'term-pec-vote' || (id === 'term-lessa-return' && state.flags.pec_second_reading);
+  if (packageVote && state.flags['vote.term_pec'] === 'passed' && !state.flags.pec_passed) {
+    recordPackagePassage(state);
   }
   if (id === 'term-pec-vote' && state.flags['vote.term_lessa'] === 'passed') {
     state.flags.lessa_motion_due = state.turnIndex + 1;
   }
   if (id === 'term-lessa-return' && state.flags['vote.term_lessa_return'] === 'passed') {
     state.flags.lessa_motion_due = state.turnIndex + 1;
-  }
-  // the second reading (5.2 or later, hosted in term-lessa-return): a package passed there takes effect the next turn
-  if (id === 'term-lessa-return' && state.flags.pec_second_reading && state.flags['vote.term_pec'] === 'passed' && !state.flags.pec_passed) {
-    state.flags.pec_passed = true;
-    state.flags.pec_due = state.turnIndex + 1;
   }
 }
 

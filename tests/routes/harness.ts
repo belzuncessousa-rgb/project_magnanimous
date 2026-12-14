@@ -14,6 +14,8 @@ export interface Route {
   picks?: Record<string, RegExp[]>;
   /** optional scenes never opened (required scenes always play) */
   skip?: (string | RegExp)[];
+  /** Earliest turn to open an optional scene. Never postpones a required meeting. */
+  waitUntil?: Record<string, number>;
   /** optional scenes opened before others whenever available, in this order */
   first?: string[];
   /** flag names (or patterns) to report; default is every flag except bookkeeping */
@@ -226,7 +228,8 @@ export function runRoute(route: Route): Trace {
     for (let i = 0; i < 80 && !game.state.ended; i++) {
       const available = game.availableScenes().filter(scene => !game.isLocked(scene));
       for (const scene of available) seenAvailable.add(scene.id);
-      const optional = available.filter(scene => !matches(route.skip, scene.id));
+      const willing = (id: string) => !matches(route.skip, id) && game.state.turnIndex >= (route.waitUntil?.[id] ?? 0);
+      const optional = available.filter(scene => willing(scene.id));
       const rank = (id: string) => (route.first?.includes(id) ? route.first.indexOf(id) : 999);
       optional.sort((a, b) => rank(a.id) - rank(b.id));
       const next = game.forcedScene()
@@ -237,7 +240,7 @@ export function runRoute(route: Route): Trace {
       if (!next) break;
       // the scene, then every scene of the same meeting (front matter `follows`), as the app plays them
       const held: string[] = [];
-      const follow = () => game.availableScenes().find(sc => !held.includes(sc.id) && !game.isLocked(sc) && !matches(route.skip, sc.id) && game.hostsOf(sc).some(host => held.includes(host)))?.id;
+      const follow = () => game.availableScenes().find(sc => !held.includes(sc.id) && !game.isLocked(sc) && willing(sc.id) && game.hostsOf(sc).some(host => held.includes(host)))?.id;
       for (let current: string | undefined = next.id; current && !game.state.ended; current = follow()) {
         const before = snapshot(game);
         const heard: string[] = [];

@@ -46,6 +46,14 @@ The clerk has left a place beside the witness rail for the sponsors' papers. Les
 
 > **Caio Mertens:** "The pages we can reopen are seats, money and local powers. I've left the veto, the orders and immunity where you put them in the first text."
 
+> `[if: flag.personal_inquiry_source == 'department' && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Livia Harvan:** "The clerk asked me for the date we filed the immunity clause. I gave him the receipt from February."
+
+> `[if: flag.personal_inquiry_source == 'department' && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Lara Vento:** "And the date Justice opened the file?"
+
+> `[if: flag.personal_inquiry_source == 'department' && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Livia Harvan:** "He's got that one already. Both dates will be in the minutes if you call the vote."
+
+> `[if: (flag.personal_inquiry_source == 'register' || flag.personal_inquiry_source == 'press') && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` **Livia Harvan:** "The committee's already asked for the payment records. Even if this passes today, we owe them an answer."
+
 1. **"Take up the seat schedule."** `→ seats`
 2. **"Take up state finance."** `→ finance`
 3. **"Take up local powers."** `→ authority`
@@ -210,6 +218,8 @@ Two senators have come up to the gallery. Lucas Belzens stays standing. Vando Tr
 > `[if: flag.vote.term_lessa_return == 'failed']` **Augusta Lessa:** "It went to the floor. The votes weren't there. Give our sponsors the division list."
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed']` **Caio Mertens:** "The package carried on second reading. The clerk has it for registration."
+
+`[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.personal_inquiry_source && (flag.pec_immunity == 'president' || flag.pec_immunity == 'both')]` The clerk writes the result in the margin. He leaves the original filing date at the top of the page.
 
 > `[if: flag.pec_second_reading && flag.vote.term_pec == 'passed' && flag.pec_electoral_proposed]` **Livia Harvan:** "Once the package takes effect, the next election counts states. The commission has the text it will have to apply."
 

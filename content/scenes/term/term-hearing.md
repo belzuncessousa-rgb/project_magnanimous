@@ -23,6 +23,10 @@ The committee clerk puts the exhibit list in front of you. The copy on the commi
 
 > **Committee clerk:** "We're here to hear your response to the evidence on this list. The Senate will decide whether you remain in office. Before we begin, you have the right to submit your resignation."
 
+> `[if: flag.inquiry_at_immunity && (flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both')]` **Committee clerk:** "We've checked the dates. The inquiry was open before the presidential clause came into force. The exhibits stay on the list."
+
+> `[if: !flag.inquiry_at_immunity && (flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both')]` **Committee clerk:** "The presidential clause governs the Justice Ministry. The Senate retains its power to hear evidence on removal."
+
 > `[if: flag.case_source == 'port']` **Committee clerk:** "The exhibits include the quay log and the return your office sent to the first committee. Two skippers signed for the same tide. The return lists one. You may address the difference."
 
 > `[if: flag.hearing_records == 'withheld']` **Committee clerk:** "The committee's request in July went unanswered. It proceeds on the records it obtained elsewhere. The government's own are noted as withheld."

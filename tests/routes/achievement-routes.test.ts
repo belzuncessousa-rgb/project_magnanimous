@@ -5,7 +5,7 @@ import { termRecord } from '../../src/game/election';
 import { nationalAvg } from '../../src/core/query';
 import { policyCases } from './foreign-policy';
 import { governments } from './election-governments';
-import { approach } from './government-plans';
+import { approach, programme } from './government-plans';
 import { families, stressCases } from './bal01-routes';
 import { runRoute, type Route } from './harness';
 
@@ -132,10 +132,36 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
       return close();
     };
   } };
+  // File in February. Leave Lessa's sitting on the calendar until the desired
+  // turn. Justice is paid for by lowering Education in this programme.
+  const files = (base: Route, when = 17, clause = /protect the president/i, changes: Route['picks'] = {}): Route => {
+    const plan = programme(base, 'priorities');
+    return { ...plan, waitUntil: { 'term-lessa-return': when }, picks: { ...plan.picks,
+      'term-pec-draft': [/keep the current distribution/i, /take up local powers/i, /let states administer/i,
+        /take up immunity/i, clause, /file this draft/i],
+      'term-pec-vote': [when === 10 ? /call the vote/i : /hold the package/i],
+      'term-lessa-return': [/open the government/i, /call the vote on this text/i],
+      'term-midterm-allocation': [/keep the balance/i], 'term-final-allocation': [/keep the balance/i],
+      'p3-year-end': [/tell him i accept/i], 'gov-inquiry': [/publish/i], 'term-case': [/through counsel/i],
+      ...changes } };
+  };
+  cases.files = files(mixed);
+  cases.filesCare = files(mixed, 17, undefined, { 'p3-year-end': [/let it pay/i] });
+  cases.filesBoth = files(mixed, 17, /protect both/i);
+  cases.filesEarly = files(mixed, 10);
+  cases.filesSenate = files(mixed, 17, /protect sitting/i);
+  cases.filesLost = files(publicWorks);
+  cases.filesClean = files(mixed, 17, /protect both/i, { 'p3-year-end': [/decline it/i] });
+  cases.filesSuppressed = files(mixed, 17, undefined,
+    { 'term-files-reckoning': [/open the cleared/i, /fold the department/i] });
+  cases.filesPending = files(mixed, 17, undefined,
+    { 'term-files-reckoning': [/open the cleared/i, /wait until after the election/i] });
+  cases.filesPress = files(mixed, 21, undefined, { 'term-mandate-justice': [/keep the current/i] });
   const policy = policyCases(mixed, cases.charter);
   Object.assign(cases, policy.cases);
   const proof: Record<string, string[]> = {
     ...policy.proof,
+    files: ['files'], filesCare: ['files'], filesBoth: ['files'], filesPending: ['files'], filesPress: ['files'],
     workers: ['workers'], institute: ['stick'], beaches: ['beaches'], strawberry: ['domestic'], privatise: ['market'],
     threeAxes: ['dictum', 'principles', 'lastDay', 'veni'], fontes: ['order', 'spineless'],
     dura: ['wonderful', 'dura'],
@@ -147,6 +173,30 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     if (proof[name]) {
       expect(warnings, name).toEqual([]);
       for (const id of proof[name]!) expect(f['achievement.' + id], name + ' / ' + id).toBeTypeOf('number');
+    }
+    if (name.startsWith('files')) {
+      expect(warnings, name).toEqual([]);
+      expect(f['vote.term_pec'], name).toBe(name === 'filesLost' ? 'failed' : 'passed');
+      if (proof[name]) {
+        const vote = name === 'filesPress' ? 21 : 17;
+        expect(f.personal_inquiry_turn, name).toBe(name === 'filesPress' ? 21 : 16);
+        expect(f.inquiry_at_immunity, name).toBe(name === 'filesPress' ? 'press' : 'department');
+        expect(f['achievement.files'], name).toBe(vote);
+        expect(f.pec_due, name).toBe(vote + 1);
+        expect(f['constitution.immunity'], name).toBe(name === 'filesBoth' ? 'both' : 'president');
+      } else {
+        expect(f['achievement.files'], name).toBeUndefined();
+      }
+      if (name === 'filesEarly') {
+        expect(f.own_file).toBeUndefined();
+        expect(f.personal_inquiry_turn).toBeGreaterThan(Number(f.immunity_vote_turn));
+      }
+      if (name === 'filesSenate') expect(f['constitution.immunity']).toBe('senate');
+      if (name === 'filesClean') expect(f.personal_inquiry_turn).toBeUndefined();
+      if (name === 'filesSuppressed') expect(f.own_file).toBe('suppressed');
+      if (name === 'filesPending') expect(f.own_file).toBe('pending');
+      if (name === 'files') expect(f.term_ending).toBe('removed');
+      if (name === 'filesCare') expect(f.term_ending).toBe('reelected');
     }
     if (name === 'simpleExchange' || name === 'failedSamples') {
       expect(warnings, name).toEqual([]);
@@ -170,6 +220,9 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     }
     const unlocked = warnings.length ? [] : Object.keys(achievementNames).filter(id => f['achievement.' + id] !== undefined);
     rows.push({ name, seed, warnings, unlocked, peak: f['peak.approval'], atRemoval: f.approval_at_removal, ending: f.term_ending, ...termRecord(s), approval: nationalAvg(s,'approval'),
+      immunity: { opened: f.personal_inquiry_turn, source: f.personal_inquiry_source, vote: f.immunity_vote_turn,
+        atVote: f.inquiry_at_immunity, effective: f.pec_due, yes: Number(f['vote.term_pec.margin']) + 50,
+        clause: f['constitution.immunity'], award: f['achievement.files'] },
       diplomacy: { stance: f['record.abroad'], rebuff: f['record.abroad.refused'], funding: f.project2_financing,
         federation: s.countries.federation?.relation, zharan: s.countries.zharan?.relation, academy: f.veldmoor_member,
         charter: f.arenza_charter_in_force, vassel: f.vassel_member, tarev: f.tarev_outcome, strait: f.strait_second },

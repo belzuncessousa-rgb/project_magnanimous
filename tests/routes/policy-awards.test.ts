@@ -5,7 +5,8 @@ import { applyPreferenceCut } from '../../src/game/chapter-four';
 import { cutTradePreference } from '../../src/game/chapter-five';
 import { conservationTurn } from '../../src/game/conservation';
 import { Game } from '../../src/game/game';
-import { powerBreaks } from '../../src/game/record';
+import { finishRecordEncounter, powerBreaks, prepareRecordTurn } from '../../src/game/record';
+import { recordTermDecision } from '../../src/game/term';
 import { content } from './harness';
 
 function start(flags: GameState['flags'] = {}) {
@@ -17,6 +18,65 @@ function start(flags: GameState['flags'] = {}) {
 }
 
 describe('Policy awards require the result of the order', () => {
+  it('checks the file at the actual vote, even when the two events share a turn', () => {
+    for (const first of ['file', 'vote']) {
+      const s = start({ pec_second_reading: true, pec_immunity: 'president', 'vote.term_pec': 'passed' });
+      if (first === 'vote') recordTermDecision(s, 'term-lessa-return');
+      s.flags.own_file = 'cooperate';
+      finishRecordEncounter(s, 'term-files-reckoning');
+      if (first === 'file') recordTermDecision(s, 'term-lessa-return');
+      expect(s.flags['achievement.files']).toBeUndefined();
+      settleAchievements(s);
+      expect(s.flags['achievement.files']).toBe(first === 'file' ? 13 : undefined);
+      s.turnIndex++;
+      settleAchievements(s);
+      expect(s.flags['achievement.files']).toBe(first === 'file' ? 13 : undefined);
+    }
+  });
+
+  it('requires an open personal inquiry and a recorded vote including the President', () => {
+    const vote = { 'vote.term_pec': 'passed', pec_immunity: 'both', pec_second_reading: true };
+    const invalidVotes: GameState['flags'][] = [{ pec_redraft: true }, { pec_second_reading: false }, { hearing_closed: true },
+      { 'vote.term_pec': 'failed' }, { pec_immunity: 'senate' }, { own_file: 'suppressed' }];
+    for (const patch of invalidVotes) {
+      const s = start({ ...vote, own_file: 'pending', ...patch });
+      finishRecordEncounter(s, 'term-files-reckoning');
+      recordTermDecision(s, 'term-lessa-return');
+      expect(termAchievements(s)).not.toContain('files');
+    }
+    const otherCases: GameState['flags'][] = [{ port_accounts: 'selective' }, { crisis_avros: true, avros_outcome: 3 },
+      { press_story: 'published', lara_benefit: 2 }, { corruption: 4 }];
+    for (const patch of otherCases) {
+      const s = start({ ...vote, ...patch });
+      s.chapter = 7;
+      s.turn = 3;
+      prepareRecordTurn(s);
+      recordTermDecision(s, 'term-lessa-return');
+      expect(termAchievements(s)).not.toContain('files');
+    }
+    const full = start({ ...vote, lara_benefit: 1, register_reply: 'full' });
+    finishRecordEncounter(full, 'gov-inquiry');
+    recordTermDecision(full, 'term-lessa-return');
+    expect(full.flags.inquiry_at_immunity).toBe('register');
+    expect(termAchievements(full)).toContain('files');
+  });
+
+  it('only drops the pond construction stage for the disputed, fully waived mine', () => {
+    const mine = { project1_awarded: 1, taua_award_scope: 'full', ibira_consent_breach: true,
+      taua_water: 'waiver', project1_due: 16 };
+    const fast = start(mine);
+    recordTermDecision(fast, 'env-permit');
+    expect(fast.flags.project1_due).toBe(15);
+    const unchanged: GameState['flags'][] = [{ project1_due: 14 }, { project1_operating: 1 }, { taua_award_scope: 'road' },
+      { project1_awarded: 2 }, { ibira_consent_breach: false }, { taua_water: 'loop' }, { taua_water: 'settling' }];
+    for (const patch of unchanged) {
+      const s = start({ ...mine, ...patch });
+      const before = s.flags.project1_due;
+      recordTermDecision(s, 'env-permit');
+      expect(s.flags.project1_due).toBe(before);
+    }
+  });
+
   it('credits only full, untreated production and remembers it through a later retrofit', () => {
     const full = { project1_operating: 1, taua_award_scope: 'full', ibira_consent_breach: true,
       taua_water: 'waiver', taua_water_waived: true };

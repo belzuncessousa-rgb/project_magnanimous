@@ -139,6 +139,10 @@ Lessa draws the first sheet back towards her.
 
 > **Renata Salgado:** "Under the first clause, my office would need the Senate's permission for investigative steps against a sitting senator. The presidential clause would stop us opening a file on you until you leave office. You can put both protections in the same draft."
 
+> **Lara Vento:** "Suppose you already had a file open when the law came into force?"
+
+> **Renata Salgado:** "I'd keep the file. The Senate could still call for it. They have their own rules for removing a president."
+
 1. **"Protect sitting senators from unauthorized investigative steps."** `[flag: pec_immunity = senate]` `→ terms`
 2. **"Protect the President while in office."** `[if: !flag.pec_marked.immunity]` `[+1 STRUCT]` `[flag: pec_marked.immunity = true]` `[if: true]` `[flag: pec_immunity = president]` `→ terms`
    ↳ Salgado marks the provision that says when the protection ends.

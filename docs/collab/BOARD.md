@@ -10,7 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
-| GOV-126 | chatgpt | doing | design, mechanics | Tauá timing and achievement 27, presidential immunity during a corruption inquiry | Author request, 14 December |
+| GOV-126 | chatgpt | review | design, mechanics | Tauá timing and achievement 27, presidential immunity during a corruption inquiry | [Timing and route checks](GOV-126.md) |
 | GOV-125 | chatgpt | review | design, mechanics | Unrestricted mining, environmental awards and first-term diplomacy | [Awards and replay evidence](GOV-125.md) |
 | GOV-124 | chatgpt | review | design, narrative, mechanics | Conservation across the first term, regional effects and feedback | [Design and tests](GOV-124.md) |
 | GOV-123 | author | todo | design | Decide on the standing political unit and funded minister dismissal for 2 and 24 | [Remaining decisions](GOV-122.md#open-decisions) |

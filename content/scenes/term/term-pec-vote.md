@@ -58,6 +58,8 @@ From the government seats you can see the clerk matching the names on the attend
 
 > **Livia Harvan:** "The clerk will hold the government's text for the next constitutional sitting. The sponsors' motion stays filed separately."
 
+> `[if: flag.pec_immunity == 'president' || flag.pec_immunity == 'both']` **Livia Harvan:** "I'll leave the immunity page with the clerk. Once we come back for a second reading, we can't change that page."
+
 > **Augusta Lessa:** "I'll give the sponsors the date. They're going to ask me whether they should bring their own motion again."
 
 → END

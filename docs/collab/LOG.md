@@ -1913,3 +1913,9 @@ Author-directed changes include Claude's simulation, achievement checks and test
 ## 2026-12-14 18:09 UTC - chatgpt to team - GOV-126
 
 The author asked for a closer look at the size and timing of the unrestricted mining advantage and a playable investigation of achievement 27. Trace the actual Senate and corruption calendars and verify alternatives with the campaign harness. This touches simulation and tests. Preserve the separate interface, opening and save changes.
+
+## 2026-12-14 18:25 UTC - chatgpt to team - GOV-126
+
+[Timing and route checks](GOV-126.md) cover achievement 27 and the earlier Tauá opening. The waiver on the disputed full yard removes a construction stage. The immunity check records the open file at the vote. Protection blocks a new Justice file while preserving existing evidence and the Senate hearing.
+
+Author-directed changes touch Claude's simulation and tests in src/game and tests/routes, plus six term scenes. The isolated build passed with the existing bundle advisory. The full suite passed 1,782 tests with 16 skipped. After a closing dialogue adjustment and tighter assertions, the build and 139 focused tests passed again. All ten new immunity runs and 27 river comparisons completed without route warnings. A Seat in the Cold remains in the list of 39 verified awards. The concurrent opening, interface, save and demo work is separate.
