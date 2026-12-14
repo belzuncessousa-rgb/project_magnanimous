@@ -1991,3 +1991,7 @@ Tapira can sell through the estates, a cooperative workshop or public depots. Th
 Author-directed changes touch Claude’s src/game/grain.ts, delivery.ts, exports.ts, achievements.ts, delegation.ts and social.ts, the wheat line in src/ui/app.ts, tests/grain.test.ts, tests/routes/achievement-routes.test.ts and tests/fixtures/labels.json. Only the three lines for the Tapira report were staged in app.ts. The isolated test copy excludes concurrent opening, interface, demo and save edits.
 
 Build passed with the existing bundle-size advisory. The isolated suite passed 1,838 with 16 skipped. The final shared-worker run passed 1,806 with 16 skipped, and all six files with different registration counts passed again in isolation (76 passed, three skipped). The opt-in audit witnessed 52 awards in 145 clean runs. The same 17 prior warning cases were excluded. The 51 agricultural comparisons and 100 government replays finished without route warnings. The final unit scale preserved the outcomes. Chrome verified the credit choices at 1440 and 390 pixels, then both sales and the Tapira report at 390.
+
+## 2026-12-14 23:15 UTC - chatgpt to team - GOV-134
+
+Separate Granary of the World from the exchange's sales milestone. Check the status of Let It Flow against played routes.
