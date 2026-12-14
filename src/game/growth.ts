@@ -18,7 +18,7 @@
 // and a Great Project's own terms by its operating form (state company lowest, concession highest).
 // The staged export channel (exports.ts) adds on top. Growth from tax cuts is "extractive": it does not reach
 // ordinary households evenly, so household income (an input of living conditions) falls in proportion.
-import { PROJECT_SLOTS, growthAmplifier, projectFactor } from '../core/control';
+import { mineClosed, PROJECT_SLOTS, growthAmplifier, projectFactor } from '../core/control';
 import { applyEffect } from '../core/effects';
 import { arrearsGrowth, debtGrowth, federalGrowth } from '../core/fiscal';
 import { TUNING } from '../core/tuning';
@@ -120,6 +120,7 @@ export function growthTurn(state: GameState): void {
   const localBonus: Record<string, number> = {};
   let spillover = 0;
   for (const round of PROJECT_SLOTS) {
+    if (mineClosed(state, round)) continue;
     const pid = Number(f['project' + round + '_operating']);
     const site = SITES[pid], p = G.projects[pid];
     // the hub's own terms follow what it can teach and research with today's inputs (hub.ts, BAL-03)

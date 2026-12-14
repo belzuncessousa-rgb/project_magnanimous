@@ -1,6 +1,7 @@
 import type { GameState } from '../core/types';
 import { applyEffect } from '../core/effects';
 import { storyRoll } from '../core/rng';
+import { deliveryTurn, finishDeliveryDecision } from './delivery';
 import { exportTurn } from './exports';
 import { growthTurn } from './growth';
 import { absentTurn, upkeepTurn } from './upkeep';
@@ -109,7 +110,10 @@ export function prepareStoryTurn(state: GameState): void {
     }
   }
   if (!flags.term_ending) { upkeepTurn(state); absentTurn(state); growthTurn(state); chargeProjectUpkeep(state); }
-  if (!flags.term_ending) exportTurn(state);
+  if (!flags.term_ending) {
+    exportTurn(state);
+    deliveryTurn(state);
+  }
   if (!flags.term_ending) compassResponse(state);
   if (state.chapter >= 2) flags.personal_balance ??= 6;
   if (flags.personal_sale_due === state.turnIndex && !flags.personal_sale_received) {
@@ -253,6 +257,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
   // what a scene spent shows in the forecast the same turn (fiscal-forecast.ts, BAL-03)
   writeShortfallForecast(state);
+  finishDeliveryDecision(state, id);
   finishCourseEncounter(state, id);
   finishChapterFourEncounter(state, id);
   finishChapterFive(state, id);

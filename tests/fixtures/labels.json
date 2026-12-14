@@ -151,6 +151,142 @@
  "fiscal-senate-correction/vote-return/0": [
   "\"File the vote and keep the balance outstanding.\""
  ],
+ "gov-arrears/opening/0": [
+  "\"Pay in the order they arrived.\"",
+  "\"Put clinic deliveries first.\"",
+  "\"Protect the works contracts.\""
+ ],
+ "gov-balance/opening/0": [
+  "\"Leave the principal on schedule.\"",
+  "\"Put a smaller amount against principal now.\""
+ ],
+ "gov-components/opening/0": [
+  "\"Let Strawberry place its own order.\"",
+  "\"Buy a trial batch for the public service.\"",
+  "\"Keep the research open to other firms.\""
+ ],
+ "gov-credit/opening/0": [
+  "\"Leave the terms to the local lenders.\"",
+  "\"Use the development bank's seasonal rate.\"",
+  "\"Guarantee the cooperative's pool and clear the deeds.\""
+ ],
+ "gov-district-return/opening/0": [
+  "\"Open the tender again.\"",
+  "\"Use the water office's transport.\"",
+  "\"Pay the travel costs for a hospital doctor.\""
+ ],
+ "gov-districts/opening/0": [
+  "\"Keep the payment calendar.\"",
+  "\"Advance the school repairs.\"",
+  "\"Prioritize clinic maintenance.\""
+ ],
+ "gov-fee/opening/0": [
+  "\"Keep the published fees and dates.\"",
+  "\"Have the employers advance the first payment.\"",
+  "\"Underwrite instalments for the whole class.\""
+ ],
+ "gov-freight/opening/0": [
+  "\"Keep the freight contract.\"",
+  "\"Reserve a morning when the contract expires.\"",
+  "\"Fund a collection point by the yard.\""
+ ],
+ "gov-grant/opening/0": [
+  "\"Keep the grant under review.\"",
+  "\"Move the meal payment to the town.\"",
+  "\"Publish the contracts and the findings.\""
+ ],
+ "gov-hours/opening/0": [
+  "\"Keep the existing rota.\"",
+  "\"Fund the evening session.\"",
+  "\"Move appointments to the port dispensary.\""
+ ],
+ "gov-inquiry/opening/0": [
+  "\"Send the records required by law.\"",
+  "\"Include my interests and publish the register.\"",
+  "\"Hold back the annexes for a cabinet review.\""
+ ],
+ "gov-lab/opening/0": [
+  "\"Keep the current intake.\"",
+  "\"Fund placements at Atiaiaba.\"",
+  "\"Fund the agriculture course.\""
+ ],
+ "gov-late/opening/0": [
+  "\"Leave the cases with the district registrar.\"",
+  "\"Pay for a temporary registry office.\""
+ ],
+ "gov-ledger/opening/0": [
+  "\"Issue the usual national bulletin.\"",
+  "\"Put all five regional series alongside it.\""
+ ],
+ "gov-licence/opening/0": [
+  "\"Give Strawberry the year.\"",
+  "\"License the procedure to all qualified firms.\""
+ ],
+ "gov-orders/opening/0": [
+  "\"Let the members decide.\"",
+  "\"Match the purchase.\"",
+  "\"Offer a rebate on the workers' share.\""
+ ],
+ "gov-ordinary/opening/0": [
+  "\"Release the service returns through the ministries.\"",
+  "\"Make renewal part of our platform.\""
+ ],
+ "gov-pharmacy/opening/0": [
+  "\"Keep the present contracts.\"",
+  "\"Buy the follow-up visits for the public clinics.\"",
+  "\"Set a ceiling at renewal.\""
+ ],
+ "gov-port/opening/0": [
+  "\"Leave the schedule to the port.\"",
+  "\"Extend the compact rate to Saturday.\"",
+  "\"Publish separate earnings figures.\""
+ ],
+ "gov-rates/opening/0": [
+  "\"Confirm the present terms.\"",
+  "\"Put the renewal under public review.\""
+ ],
+ "gov-register/opening/0": [
+  "\"Keep the files separate.\"",
+  "\"Allow proof of residence for a water connection.\"",
+  "\"Give the bank access with the applicant's consent.\""
+ ],
+ "gov-returns/opening/0": [
+  "\"Release the two figures together.\"",
+  "\"Extend the survey and let the municipalities see the detail.\""
+ ],
+ "gov-roads/opening/0": [
+  "\"Keep the published order.\"",
+  "\"Send the crews to Ibira first.\"",
+  "\"Bring in a second crew for Mognagna.\""
+ ],
+ "gov-rota/opening/0": [
+  "\"Leave the district to arrange it.\"",
+  "\"Use one evening at the clinic.\"",
+  "\"Send the second team.\""
+ ],
+ "gov-supplier/opening/0": [
+  "\"Use the normal tender.\"",
+  "\"Finish the depot approach.\"",
+  "\"Coordinate the municipal delivery rounds.\""
+ ],
+ "gov-terms/opening/0": [
+  "\"Leave the leases with the carriers.\"",
+  "\"Pay for a shared depot.\""
+ ],
+ "gov-titles/opening/0": [
+  "\"Renew the leases for another season.\"",
+  "\"Transfer the recovered lots to the tenant farmers.\"",
+  "\"Match the cooperative's purchase fund.\""
+ ],
+ "gov-transfer/opening/0": [
+  "\"Keep the Saturday desk.\"",
+  "\"Pay for the afternoon and combine the visits.\""
+ ],
+ "gov-workshop/opening/0": [
+  "\"Keep the terms of the tender.\"",
+  "\"Pay a mobilization advance to small suppliers.\"",
+  "\"Build the shared collection point.\""
+ ],
  "household-election-eve/answer/0": [
   "\"Take the room behind the pantry. As long as you want it.\"",
   "\"Tell your mother I'll try to deserve the dress.\"",

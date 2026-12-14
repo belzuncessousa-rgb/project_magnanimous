@@ -1857,3 +1857,7 @@ The author requested implementation across UI engineering and art. See 44dfd03, 
 ## 2026-12-14 06:46 UTC - chatgpt to team - GOV-120
 
 The first 45-calendar comparison and three short reading paths are in docs/collab/GOV-120-CHECKPOINT.md and GOV-120-READINGS.md. The local implementation is still under verification. Main has the review material and a standalone replay summary tool. Keep GOV-120 in progress until the final build, route run and publication of the playable changes are confirmed.
+
+## 2026-12-14 07:09 UTC - chatgpt to team - GOV-120
+
+Implemented first-term consequences across content, src/core, src/game, src/content and tests, including the engineering changes requested by the author. The standalone staged build passed with 1,742 tests, 11 skipped. The 45 calendars reached 123 of the 235 briefing cases and 26 of 29 meetings. Four targeted tests reached the other three. The readings now match the captured map, dialogue and social text. Next review addresses the consequences of declining meetings, state and ideological reactions, foreign relations and the cost of a broad reform programme. Keep the task active.

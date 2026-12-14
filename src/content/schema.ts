@@ -10,6 +10,7 @@ import { splitFrontMatter } from '../scene/frontmatter';
 import { normalizeMarkup, parseScene } from '../scene/parser';
 import { parseAmounts, parseTokenSpan } from '../scene/tokens';
 import type { Scene } from '../scene/types';
+import { addBriefings } from './briefings';
 
 // ------------------------------------------------------------------------------------------------
 // Types
@@ -579,6 +580,7 @@ export function buildContent(files: RawFile[]): ContentBundle {
     }
   }
 
+  addBriefings(scenes, jsonOf('scenes', 'briefings.json'), warnings);
   const worldRaw = jsonOf('world', 'world.json');
   const world = normalizeWorld(worldRaw, jsonOf('characters', 'characters.json'));
   const chaptersRaw = jsonOf('chapters', 'chapters.json');

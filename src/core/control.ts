@@ -156,10 +156,16 @@ export function projectIncomePerTurn(project: number, form: Form | undefined): n
   return form ? (P.income[project] ?? 0) * (P.incomeShare[form] ?? 0) : 0;
 }
 
+// A closed yard keeps its physical assets and upkeep. An active cartel without a war is a different case.
+export function mineClosed(state: GameState, slot: number): boolean {
+  return Number(state.flags['project' + slot + '_operating']) === 1 && state.flags.cartel_war === true
+    && !(slot === 1 && state.flags.taua_award_scope === 'road');
+}
+
 /** Operating income this turn from every Great Project already operating. */
 export function projectIncome(state: GameState): number {
   let income = 0;
-  for (const round of PROJECT_SLOTS) income += projectIncomePerTurn(Number(state.flags['project' + round + '_operating']), projectForm(state, round));
+  for (const round of PROJECT_SLOTS) if (!mineClosed(state, round)) income += projectIncomePerTurn(Number(state.flags['project' + round + '_operating']), projectForm(state, round));
   return income;
 }
 

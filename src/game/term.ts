@@ -288,6 +288,9 @@ function tally(state: GameState, field: readonly Candidate[], runoff = false): T
 export function initializeTerm(state: GameState): void {
   for (const region of Object.values(state.regions)) {
     state.flags['baseline.col.' + region.id] ??= region.col;
+    state.flags['baseline.infrastructure.' + region.id] ??= region.infrastructure;
+    state.flags['baseline.household.' + region.id] ??= region.household;
+    state.flags['baseline.health.' + region.id] ??= region.health;
     state.flags['baseline.output.' + region.id] ??= region.output;
     state.flags['baseline.approval.' + region.id] ??= region.approval;
   }

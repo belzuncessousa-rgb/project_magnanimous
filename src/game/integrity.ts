@@ -64,6 +64,7 @@ export function exposureSources(state: GameState): Record<string, number> {
     press_story: f.press_story === 'published' ? 0.5 : 0,
     stayed_notice: f.avros_notice_public ? 0.5 : 0,
     charged_ally: f.avros_charged && complicit ? 0.5 : 0,
+    published_register: f.register_reply === 'full' && f.lara_benefit ? 0.5 : 0,
     port_return: f.port_accounts === 'selective' ? 0.25 : 0,
     accountant: f.accountant_review === 'referral' || f.accountant_review === 'audit' ? 0.25 : 0,
     talk: graft(state) >= I.talkFrom ? I.talk : 0,

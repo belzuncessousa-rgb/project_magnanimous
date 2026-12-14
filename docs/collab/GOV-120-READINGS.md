@@ -1,6 +1,6 @@
 # Magnanimous · Three presidencies
 
-Read one route at a time. Each excerpt comes from a calendar replay. The small numbers give the chapter and turn. The comparison at the end shows what another government got for its money.
+Read one route at a time. Each excerpt comes from the final calendar replay. The small numbers give the chapter and turn. The comparison at the end shows what another government got for its money.
 
 **Editorial review** · Does each return to the story tell you something new? Where would you leave the numbers to speak for themselves?
 
@@ -25,7 +25,7 @@ Lara transfers land to the tenants. The bank wants the new deeds before it will 
 
 ### 5.3 · The announcement reaches the branch
 
-**Press**
+**Voice · Tapira tenants await deeds**
 
 > The state has authorized individual titles on recovered plots. The district registry must still complete the transfers before banks will accept the deeds as security.
 
@@ -63,7 +63,7 @@ Lara transfers land to the tenants. The bank wants the new deeds before it will 
 
 ### 7.2 · The bank closes its list
 
-**Press**
+**Ledger · Registry delay costs farms a planting season**
 
 > Loan applications on the transferred plots missed the seasonal deadline. The titles remain valid. The next round of lending is due after the election.
 
@@ -83,7 +83,7 @@ Lara transfers land to the tenants. The bank wants the new deeds before it will 
 
 ### What changed
 
-Both governments paid 8 FC for the transfer. The one that reopened the registry late lost 1.60 points of household income in Tapira that season. With a 9 FC guarantee in time for planting, the same transfer yielded a gain of 1.65 points. That 3.25-point difference feeds into living conditions.
+Both governments paid 8 FC for the transfer. The delayed registry cost another 4 FC to clear. The missed season reduced Tapira’s household income index by 1.60 points. With a 9 FC guarantee in time for planting, the same transfer yielded a gain of 1.65 points. That 3.25-point difference feeds into living conditions.
 
 </details>
 
@@ -118,13 +118,19 @@ Tauá is producing, Strawberry stayed, and higher education has funding. A local
 
 ### 7.2 · The first batch passes
 
-**Press**
+**Voice · Atiaiaba laboratory clears first production batch**
 
 > The public service has accepted the local motor assembly after endurance testing. The supplier is preparing a quotation for a second customer.
 
 **Social · Martin Works**
 
 > Our first local assemblies passed the endurance test. The purchasing office will take enquiries from other manufacturers on Monday.
+
+### 7.3 · A private customer
+
+**Meeting · Tobias Marne**
+
+> The first motors passed the acceptance tests. The supplier has quoted a price for a second batch. This time the buyer is a private firm.
 
 ### 8.1 · Who can use the test?
 
@@ -162,7 +168,7 @@ Tauá is producing, Strawberry stayed, and higher education has funding. A local
 
 ### What changed
 
-The 8 FC trial added 0.6 points to national technology and 0.4 to education in Tekoku on acceptance. Licensing the test raised the education rest value by 0.5. Opening the research immediately instead raised that rest value by 1 and produced no public trial batch.
+The 8 FC trial added 0.6 points to national technology and 0.4 to the education rest value in Tekoku on acceptance. Licensing the test raised the education rest value by 0.5. Opening the research immediately instead raised that rest value by 1 and produced no public trial batch.
 
 </details>
 
@@ -211,7 +217,7 @@ A government with a railway and a mine adds sanitation works. The first visible 
 
 ### 7.1 · Two numbers circulate
 
-**Press**
+**Ledger · Treasury makes smaller principal payment**
 
 > The government applied 20 FC to outstanding debt after an additional construction order reduced the balance available for a larger payment.
 
@@ -227,7 +233,7 @@ A government with a railway and a mine adds sanitation works. The first visible 
 
 ### What changed
 
-The extra order cost 72 FC and left 36.7 FC at signing. With no extra order the comparison government paid down 60 FC. With the works it could still pay 20, ending the term with 40 FC more debt. The extra work displaced a voluntary payment. This government kept up with scheduled bills.
+The extra order cost 72 FC and left 36.7 FC at signing. With no extra order the comparison government paid down 60 FC. With the works it could still pay 20, ending the term with 40 FC more debt. The government stayed current on its scheduled bills.
 
 </details>
 

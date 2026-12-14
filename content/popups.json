@@ -1,1 +1,150 @@
-[]
+[
+  {
+    "id": "gov-closed",
+    "kind": "report",
+    "location": "ibira",
+    "when": "!flag.term_ending && (flag.mine_stoppage && flag.cartel_war == true)",
+    "title": "Tauá production suspended",
+    "text": "Planning has removed the mine from the operating estimate. Maintenance continues. No ore will be dispatched until the yard reopens."
+  },
+  {
+    "id": "gov-titles",
+    "kind": "report",
+    "location": "tapira",
+    "when": "!flag.term_ending && (flag.farm_title == 'transfer' && !flag.farm_registered)",
+    "title": "Loan applications on hold",
+    "text": "The Tapira registrar has yet to file the new deeds. The cooperative can guarantee its members before the seasonal lending list closes.",
+    "chapter": 6,
+    "turn": 1
+  },
+  {
+    "id": "gov-farms",
+    "kind": "report",
+    "location": "tapira",
+    "when": "!flag.term_ending && (flag.project.4 == 'operating' && (flag.planting_order || flag.farm_title == 'transfer' || flag.farm_title == 'purchase' || flag.tapira_bailout == 'crews_first') && infrastructure@tapira < 65 && !flag.ore_on_rail)",
+    "title": "Little spare freight capacity",
+    "text": "The growers use the morning departures. Road capacity is limited. Reserving those trains for a single buyer could raise the cost of moving the harvest.",
+    "chapter": 6,
+    "turn": 3
+  },
+  {
+    "id": "gov-order",
+    "kind": "report",
+    "location": "capital",
+    "when": "!flag.term_ending && (flag.extra_short && !flag.arrears)",
+    "title": "Voluntary repayment deferred",
+    "text": "The extra work order has cleared. The balance is below the reserve for the usual principal payment. Scheduled bills are current.",
+    "chapter": 7,
+    "turn": 1
+  },
+  {
+    "id": "gov-order-due",
+    "kind": "report",
+    "location": "capital",
+    "when": "!flag.term_ending && (flag.extra_short && flag.arrears > 0)",
+    "title": "Suppliers awaiting payment",
+    "text": "There is no room for a voluntary debt payment. The overdue invoices appear separately in the Treasury forecast.",
+    "chapter": 7,
+    "turn": 1
+  },
+  {
+    "id": "gov-parts",
+    "kind": "report",
+    "location": "tekoku",
+    "when": "!flag.term_ending && (flag.parts_ready && !flag.parts_order)",
+    "title": "Supplier quotation expires this term",
+    "text": "A supplier using material from Tauá can submit a test batch to Strawberry. Education has a proposal for a small public order.",
+    "chapter": 7,
+    "turn": 1
+  },
+  {
+    "id": "gov-depot",
+    "kind": "report",
+    "location": "mognagna",
+    "when": "!flag.term_ending && (flag.public_credit && infrastructure@mognagna < 42)",
+    "title": "Freight estimate under review",
+    "text": "The school uniform tender assumes a lorry can reach the workshop. The depot road is still rated for vans.",
+    "chapter": 6,
+    "turn": 1
+  },
+  {
+    "id": "gov-rates",
+    "kind": "report",
+    "location": "ibicui",
+    "when": "!flag.term_ending && (flag.export_concession_turns > 0 && household@ibicui < 50)",
+    "title": "Purchasing power below its opening level",
+    "text": "The port is handling preferential orders. Household income is below its level at inauguration. The labour office has requested the Saturday pay returns.",
+    "chapter": 7,
+    "turn": 2
+  },
+  {
+    "id": "gov-lab",
+    "kind": "report",
+    "location": "tekoku",
+    "when": "!flag.term_ending && (flag.project.2 == 'operating' && (flag.hub_missing == 'training' || flag.hub_missing == 'both'))",
+    "title": "Teaching posts still vacant",
+    "text": "The campus order pays for construction. An expanded teaching programme would allow the university to staff practical courses.",
+    "chapter": 6,
+    "turn": 2
+  },
+  {
+    "id": "gov-arrears",
+    "kind": "report",
+    "location": "capital",
+    "when": "!flag.term_ending && (flag.arrears > 0 && flag.initiative.public_health)",
+    "title": "Clinic invoices overdue",
+    "text": "The ministry has issued the instructions. Outstanding invoices can still reduce the number of sessions providers deliver.",
+    "chapter": 5,
+    "turn": 2
+  },
+  {
+    "id": "gov-move",
+    "kind": "report",
+    "location": "tekoku",
+    "when": "!flag.term_ending && (flag.mognagna_arrival_result == 'confirmed' && health@tekoku < 50 && !flag.tekoku_external_jurisdiction)",
+    "title": "Clinic estimates need revision",
+    "text": "The local register includes the new households. Health provision is below its opening level. The original estimate used last year’s population.",
+    "chapter": 6,
+    "turn": 3
+  },
+  {
+    "id": "gov-accounts",
+    "kind": "report",
+    "location": "capital",
+    "when": "!flag.term_ending && (flag.anticorruption_formed && flag.lara_benefit)",
+    "title": "Declarations requested",
+    "text": "The audit department wants the executive office included in the contracts return. The register is due for publication before nominations.",
+    "chapter": 7,
+    "turn": 3
+  },
+  {
+    "id": "gov-water",
+    "kind": "report",
+    "location": "mognagna",
+    "when": "!flag.term_ending && (flag.constitution.emergency == 'review' && !flag.regional_water)",
+    "title": "Senate review required",
+    "text": "The temporary water order now requires legislative consent. A successful vote still leaves the payment for the Treasury to authorize.",
+    "chapter": 5,
+    "turn": 1
+  },
+  {
+    "id": "gov-loss",
+    "kind": "report",
+    "location": "tapira",
+    "when": "!flag.term_ending && (flag.farm_result == 'freight')",
+    "title": "Afternoon train misses auction",
+    "text": "The cooperative used the road for this harvest. A new collection point could shorten the trip next season.",
+    "chapter": 7,
+    "turn": 2
+  },
+  {
+    "id": "gov-roads",
+    "kind": "report",
+    "location": "tapira",
+    "when": "!flag.term_ending && (flag.side.cp.farms && flag.side.nf.road)",
+    "title": "Two requests for one road allocation",
+    "text": "Planning has one contract available. The Tapira approach and the northern road are both on the coalition list.",
+    "chapter": 6,
+    "turn": 2
+  }
+]

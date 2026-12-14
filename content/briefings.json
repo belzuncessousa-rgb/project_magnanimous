@@ -1,0 +1,311 @@
+[
+  {"scene": "institution-port-accounts", "cases": [
+    {"when": "flag.anticorruption_formed && flag.port_appointed", "lines": [["Alexander Fontes", "The department has asked for the director’s appointment papers along with the accounts. I’ll send both under the same cover."]]},
+    {"when": "flag.term_districts == 'public'", "lines": [["Caio Mertens", "The mayors have the published list. Two of them have already found invoices charged to the wrong district."]]},
+    {"when": "flag.term_districts == 'private'", "lines": [["Alexander Fontes", "The districts have the amounts. They keep asking me how we settled on the order of payment."]]},
+    {"when": "flag.initiative.domestic_monitoring", "lines": [["Caio Mertens", "Kesht sent his own list of names. I’d like the accountants to finish their work before he reads it to them."]]}
+  ]},
+  {"scene": "term-pec-draft", "cases": [
+    {"when": "flag.initiative.coalition_office && flag.budget_outcome == 'large'", "lines": [["Livia Harvan", "Everyone who helped us with the ceiling wants a separate appointment today."], ["Caio Mertens", "Give them ten minutes each. Otherwise we’ll still be seeing people when the vote starts."]]},
+    {"when": "flag.budget_outcome == 'reduced' && !flag.initiative.coalition_office", "lines": [["Caio Mertens", "The benches remember the budget count. So far I’ve had more success asking what they’d take out of the draft."]]},
+    {"when": "flag.term_districts == 'public' && flag.port_appointed", "lines": [["Livia Harvan", "The port appointment is coming up again. If we propose competitive entry, somebody will ask when it starts."]]},
+    {"when": "flag.budget_deferred && flag.budget_vote_returned", "lines": [["Caio Mertens", "We got another sitting for the budget. Lessa has no reason to grant us the same courtesy."]]}
+  ]},
+  {"scene": "p3-tax-reform", "cases": [
+    {"when": "flag.arrears > 0", "lines": [["Alexander Fontes", "I’ve deducted the overdue accounts from the cash estimate. Even if the bill passes today, the new receipts come in later."]]},
+    {"when": "flag.control.health == 'mixed' && flag.control.education == 'mixed'", "lines": [["Alexander Fontes", "Families paying the new fees will be looking at both sides of this bill. The school charge comes due in the same month as the first return."]]},
+    {"when": "flag.control.health == 'private' && flag.initiative.transfers", "lines": [["Alexander Fontes", "We’ve been sending money to households that now pay for their visits. The net gain depends on how often they use the clinic."]]},
+    {"when": "flag.budget.planning == 'cut' && flag.project1_awarded", "lines": [["Alexander Fontes", "The revenue estimate assumes the works stay on hold. Restart them and I’ll need a new date from Marne."]]},
+    {"when": "flag.project1_awarded && flag.budget.defense == 'cut'", "lines": [["Alexander Fontes", "We’re paying the contractor on time. Voss has postponed the equipment purchases in his last estimate."]]}
+  ]},
+  {"scene": "p3-year-end", "cases": [
+    {"when": "flag.strike_unresolved && flag.project1_awarded", "lines": [["Caio Mertens", "The contractor asked for the January port schedule. They’ve given him three versions, depending on the talks."]]},
+    {"when": "flag.strawberry_research && flag.initiative.higher_ed", "lines": [["Caio Mertens", "Kaval’s people have a new problem. Strawberry wants to interview the graduating class before the civil service exams."]]},
+    {"when": "flag.strawberry_protected && flag.tax_reformed == 2", "lines": [["Caio Mertens", "The importers want to know why the tax office is simplifying one form and inventing another for handsets."]]},
+    {"when": "flag.budget.health == 'cut' && flag.budget.education == 'cut'", "lines": [["Caio Mertens", "Both departments have asked to go first at the next allocation. I told them I’d put their names down in alphabetical order."]]}
+  ]},
+  {"scene": "term-debt-second", "cases": [
+    {"when": "flag.arrears > 0 && flag.debt_borrowed", "lines": [["Alexander Fontes", "Some of the money we borrowed has already gone to suppliers. I’ve kept what we still owe them separate from the Fund balance."]]},
+    {"when": "flag.debt_borrowed && flag.project1_operating", "lines": [["Alexander Fontes", "The first works are open. We can use actual receipts for the estimate now. I’ve brought the operator’s statement."]]},
+    {"when": "flag.project1_operating && flag.control.project1 == 'private'", "lines": [["Alexander Fontes", "The concession fee was paid at signature. There’s no second cheque coming from the operator this year."]]},
+    {"when": "flag.project1_operating && flag.control.project1 == 'mixed'", "lines": [["Alexander Fontes", "Our half of the running costs is here. The operator has the other half and the same split on income."]]},
+    {"when": "flag.debt_policy == 1 && !flag.arrears", "lines": [["Alexander Fontes", "We’ve kept up the principal payments. Each one leaves less room for the departments when they come back for an increase."]]}
+  ]},
+  {"scene": "term-midterm-allocation", "cases": [
+    {"when": "flag.initiative.public_health && health@ibira < flag.baseline.health.ibira", "lines": [["", "The clinic return for Ibira shows more staffed sessions and a lower health reading than at inauguration. Dara has asked for time to explain the difference."]]},
+    {"when": "flag.initiative.higher_ed && !flag.initiative.basic_education", "lines": [["", "The university places fill the first page. The district schools have sent a separate request for teachers in the south."]]},
+    {"when": "flag.initiative.basic_education && education@mognagna > flag.baseline.education.mognagna", "lines": [["", "The Mognagna schools have moved a class up a year. Their estimate now includes books for the higher grade."]]},
+    {"when": "flag.budget.planning == 'cut' && infrastructure@tapira < 60", "lines": [["", "The road office has priced the repairs it postponed in Tapira. The original estimate is still attached."]]},
+    {"when": "flag.budget.health == 'low' && flag.budget.education == 'low'", "lines": [["", "The inherited totals are pencilled in beside two longer maintenance lists. Several districts have put the same repairs in for a second year."]]}
+  ]},
+  {"scene": "term-regional-water", "cases": [
+    {"when": "flag.fiscal_relief_delivered == 'food_and_seed'", "lines": [["", "The request from the farm districts specifies a delivery date before sowing. The seed has already arrived."]]},
+    {"when": "flag.initiative.transfers && household@mognagna > 50", "lines": [["", "The municipal figures show families buying more water from private lorries since the transfers began."]]},
+    {"when": "flag.initiative.municipal_works && infrastructure@mognagna >= 42", "lines": [["", "The works office has shortened the delivery route. A loaded tanker can now use the depot road."]]},
+    {"when": "flag.constitution.emergency == 'review'", "lines": [["", "The Senate clerk has left space on the order for the date of the vote. The supplier’s offer expires on Friday."]]}
+  ]},
+  {"scene": "term-tapira", "cases": [
+    {"when": "flag.tapira_trial_recorded && flag.initiative.higher_ed", "lines": [["Grower", "The university sent the figures back with the plot numbers this time. We can price a second planting without another survey."]]},
+    {"when": "flag.tapira_trial_recorded && flag.strawberry_research", "lines": [["Grower", "We borrowed an engineer from the university partnership. She found the water meter that was running backwards."]]},
+    {"when": "flag.tapira_trial_held && !flag.tapira_trial_recorded", "lines": [["Grower", "We’ve kept the trial land free. The bank still wants a full season’s estimate."]]},
+    {"when": "flag.project.4 == 'operating' && flag.rail_award_alignment == 'engineers'", "lines": [["Grower", "The train runs on time. Getting a load to the old yard takes most of the morning."]]},
+    {"when": "flag.project.4 == 'operating' && flag.rail_award_alignment == 'tapira'", "lines": [["Grower", "We can make a second trip to the new yard before lunch. We’ve put the saving into the estimate."]]},
+    {"when": "flag.regional_water == 'delivered' && flag.initiative.municipal_works", "lines": [["Grower", "The water office in Mognagna got a delivery date. Our branch has asked for a copy of their order."], ["Vando Trembolo", "It's the same supplier. I asked."], ["Grower", "Then they'll know what I mean when I ask for a date in writing."]]},
+    {"when": "flag.public_credit && !flag.bank_sold", "lines": [["Grower", "The bank will finance machinery. I've got a letter offering me a pump."], ["Vando Trembolo", "Would that change your application?"], ["Grower", "It would change my electricity bill. Look at the intake level."]]},
+    {"when": "flag.project.4 == 'awarded' && flag.initiative.municipal_works", "lines": [["Grower", "The access road has taken a corner out of my best field. We settled the price in March."], ["Vando Trembolo", "You asked for the crossing there."], ["Grower", "I did. It'll save me a day's cartage once there's a crop."]]},
+    {"when": "flag.tax_reformed == 1 && !flag.tapira_trial_recorded", "lines": [["Vando Trembolo", "The estate assessment includes land the association left fallow. They've filed an appeal."], ["Grower", "Our accountant has. He says it'll come up in November."], ["Vando Trembolo", "Which is why I said to bring the seed invoice as well."]]},
+    {"when": "flag.tax_reformed == 2 && !flag.tapira_trial_recorded", "lines": [["Grower", "The mill has offered to advance part of the purchase price. It has money to spare since the tax change."], ["Vando Trembolo", "How much of the crop would it take?"], ["Grower", "The lot. I'd have to give up my other buyers."]]}
+  ]},
+  {"scene": "term-tekoku", "after": 2, "cases": [
+    {"when": "flag.veldmoor_exchange == 'accepted' && flag.initiative.higher_ed", "lines": [["Registry clerk", "The exchange students use the same office for their certificates. We give them Thursdays."]]},
+    {"when": "flag.strawberry_protected && !flag.initiative.higher_ed", "lines": [["Registry clerk", "The factory’s taking applications for the next intake. We’ve had to send people across town to get their qualifications checked."]]},
+    {"when": "flag.constitution.authority == 'state'", "lines": [["Registry clerk", "The state office signs the final copy now. We still take the application here."]]},
+    {"when": "flag.strawberry_protected && flag.initiative.higher_ed", "lines": [["Registry clerk", "The university and Strawberry both accept the certificates we print here. They used to ask for different copies."], ["", "A student at the first window folds her certificate into a job application."], ["Registry clerk", "We still have to check the address in person. That's what most of this queue is for."]]},
+    {"when": "flag.initiative.basic_education && !flag.initiative.higher_ed", "lines": [["Registry clerk", "We used to check the children’s addresses at school. Now the teachers are on the full timetable and we do it here."], ["", "One of the men near the window turns a roll of numbered tickets over in his hand."], ["Registry clerk", "He can get one number for all four children. I ought to put that on the sign."]]},
+    {"when": "!flag.strawberry_protected && flag.budget.education == 'low'", "lines": [["Registry clerk", "The last big intake was for factory jobs. These days we get more requests for a copy of the school record."], ["", "She holds up a return envelope with foreign postage."], ["Registry clerk", "We send a second one directly to the employer."]]}
+  ]},
+  {"scene": "term-project-second", "cases": [
+    {"when": "flag.arrears > 0", "lines": [["Alexander Fontes", "Before you pick a site, the suppliers on that first page are waiting for payment. Another signature won’t move them down the list."]]},
+    {"when": "flag.project1_operating == 4 && flag.cartel_war == true", "lines": [["Tobias Marne", "We have the railway. The Tauá estimate assumes the yard can open, and at the moment it can’t."]]},
+    {"when": "flag.project1_operating == 4 && flag.planting_order", "lines": [["Tobias Marne", "We’ve quoted the mine on the river route. If you send ore by rail instead, we’ll have to move some of the growers’ departures."]]},
+    {"when": "flag.project1_operating == 1 && flag.cartel_toll", "lines": [["Tobias Marne", "We’re losing part of the return on every river shipment. The railway gives us another way to move the ore."]]},
+    {"when": "flag.project1_operating == 6 && flag.initiative.public_health", "lines": [["Alexander Fontes", "The works and the clinics both show up in the district health returns. We can compare the next proposal with what those two cost together."]]},
+    {"when": "flag.strawberry_research && flag.initiative.higher_ed", "lines": [["Tobias Marne", "The university already has a list of instructors and a company willing to take the first class. That shortens the wait at Atiaiaba."]]},
+    {"when": "!flag.project1_awarded && flag.initiative.municipal_works", "lines": [["Tobias Marne", "You’ve been improving the municipal network. The contractors can use those roads whichever proposal you choose."]]}
+  ]},
+  {"scene": "term-final-forecast", "cases": [
+    {"when": "flag.debt_borrowed && flag.project2_advance", "lines": [["Alexander Fontes", "The advance and the loan look alike in the balance. One has a return date if we leave the order unsigned."]]},
+    {"when": "flag.project3_awarded && !flag.project3_operating", "lines": [["Alexander Fontes", "The extra order is paid for. I’ve allowed for the operating bill from the first month it opens."]]},
+    {"when": "flag.project3_operating && flag.project1_operating", "lines": [["Alexander Fontes", "There are two operating statements in the file. I’ve put the Treasury’s share of each on the front."]]},
+    {"when": "flag.budget.intelligence == 'low' && !flag.initiative.foreign_shielding && !flag.initiative.domestic_monitoring", "lines": [["Alexander Fontes", "Kesht has room for one instruction at the present total. There’s a start-up charge if you use it."]]},
+    {"when": "flag.control.health == 'state' && flag.control.education == 'state'", "lines": [["Alexander Fontes", "We cover the entire public service bill. A rise in either department carries through every remaining payment."]]},
+    {"when": "flag.budget.health == 'high' && flag.budget.education == 'high'", "lines": [["Alexander Fontes", "The two service departments are at their highest allocation. What matters now is how much of each invoice we can pay."]]}
+  ]},
+  {"scene": "term-files-reckoning", "cases": [
+    {"when": "flag.anticorruption_formed && flag.lara_benefit", "lines": [["Renata Salgado", "The department has asked for the declarations of everyone who benefited, including the executive office. Your counsel has the request."]]},
+    {"when": "flag.anticorruption_formed && flag.shielded_avros", "lines": [["Renata Salgado", "The auditors found the earlier instruction on Avros. They’ve requested the page with the signature."]]},
+    {"when": "flag.initiative.domestic_monitoring && !flag.anticorruption_formed", "lines": [["Renata Salgado", "Kesht has collected more names than my office has people to check them. We’ve started with the signed statements."]]},
+    {"when": "flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both'", "lines": [["Renata Salgado", "Counsel attached the immunity clause. It affects when a case can be brought. The originals still have to be kept."]]},
+    {"when": "flag.judicial_target == 2 && flag.farm_title == 'transfer'", "lines": [["Renata Salgado", "The estate records are in use at the registry. I’ve asked for certified copies so the transfers can continue."]]}
+  ]},
+  {"scene": "term-project-site-second", "cases": [
+    {"when": "flag.great_project2 == 1 && flag.project.4 == 'operating'", "lines": [["Tobias Marne", "Both estimates include the journey to the railhead. Only the second leaves room for the cooperative trucks."]]},
+    {"when": "flag.great_project2 == 2 && !flag.initiative.higher_ed", "lines": [["Tobias Marne", "The laboratory quotation includes the equipment. Kaval’s teaching appointments would come from Education."]]},
+    {"when": "flag.great_project2 == 3 && flag.regional_water == 'delivered'", "lines": [["Tobias Marne", "The tanker drivers kept a record of every stop. That gave the engineers a better list of connections than the first survey."]]},
+    {"when": "flag.great_project2 == 4 && flag.project.1 == 'operating'", "lines": [["Tobias Marne", "The mine operator has sent a freight estimate. I’ve asked the surveyors to check it against the farm timetable."]]},
+    {"when": "flag.great_project2 == 5 && flag.cartel_dominance", "lines": [["Tobias Marne", "The landing fees in the estimate are the published ones. The carriers say they’re paying more upstream."]]},
+    {"when": "flag.great_project2 == 6 && flag.control.health == 'mixed'", "lines": [["Tobias Marne", "The city wants to know which visits the clinic contract covers after a household gets connected."]]}
+  ]},
+  {"scene": "term-final-allocation", "cases": [
+    {"when": "flag.project2_awarded && flag.budget.planning == 'low'", "lines": [["Alexander Fontes", "Marne has a signed order and the inherited staff. A works office could bring the opening forward if you still have room."]]},
+    {"when": "flag.budget.defense == 'low' && flag.budget.justice == 'low' && flag.initiative.transfers", "lines": [["Alexander Fontes", "Justice and Defense are still on their original totals. An increase now buys the last part of the term."]]},
+    {"when": "flag.budget.justice == 'regular' && flag.initiative.anticorruption", "lines": [["Alexander Fontes", "Justice used its opening on the audit department. Keeping the total where it is leaves the other programmes outside."]]},
+    {"when": "flag.budget.education == 'regular' && flag.initiative.basic_education && !flag.initiative.higher_ed", "lines": [["Alexander Fontes", "The district teachers are in the standing total. The university intake needs the next increase."]]},
+    {"when": "flag.arrears > 0 && flag.initiative.public_health", "lines": [["Alexander Fontes", "The clinics are on the books. The outstanding bills tell us how many appointments they can actually keep."]]}
+  ]},
+  {"scene": "party-coalition-calendar", "cases": [
+    {"when": "flag.side.cp.farms && flag.side.nf.road", "lines": [["Caio Mertens", "They’ve both asked for the next road. I checked with Planning. It’s one contract and one crew."]]},
+    {"when": "flag.side.fff.centres && flag.side.cv.housing", "lines": [["Caio Mertens", "The centres and the housing programme have the same line number. Dara has circled it twice."]]},
+    {"when": "flag.constitution.service == 'merit' && flag.port_appointed", "lines": [["Caio Mertens", "The new applicants have started quoting the port appointment. We’ll have to give them the date the competition rule took effect."]]},
+    {"when": "flag.initiative.coalition_office && flag.civic_right_in_force", "lines": [["Caio Mertens", "The municipal submissions came through the liaison office this week. We can see which mayors have already gone to their senators."]]}
+  ]},
+  {"scene": "term-arenza", "cases": [
+    {"when": "flag.planting_order && flag.farm_loan == 'bank'", "lines": [["Celeste Aroun", "The development bank asked about the import dates. Several farm loans come due just as the first cattle would arrive."]]},
+    {"when": "flag.farm_title == 'purchase'", "lines": [["Celeste Aroun", "The cooperative wants the quota split into monthly deliveries. It says a single shipment would set the price for the whole season."]]},
+    {"when": "flag.rail_equipment_loan_drawn && flag.project.4 == 'operating'", "lines": [["Celeste Aroun", "The railway company can take another contract. It’s the morning departures they’re short of."]]},
+    {"when": "flag.project.4 == 'operating' && flag.project2_financing == 'domestic'", "lines": [["Celeste Aroun", "Our railway office sent a list of charges for checking the same consignment twice. The exporters pay at both borders."], ["", "She turns the sample form over. The reverse is blank."], ["Celeste Aroun", "They've left room for our stamp. The fee is still open to negotiation."]]},
+    {"when": "flag.tax_reformed == 1 && !flag.public_credit", "lines": [["Celeste Aroun", "The growers asked whether their new assessment travels with the herd. Arenza wants a value on each certificate."], ["", "She shows you the two headings."], ["Celeste Aroun", "One is for the land. The other is for the livestock. We can keep the returns separate."]]},
+    {"when": "flag.tax_reformed == 2 && !flag.bank_sold", "lines": [["Celeste Aroun", "Our banks have offered to settle the exporters' accounts on presentation of the certificate."], ["", "She opens the letter from the clearing office."], ["Celeste Aroun", "They want the same arrangement for goods coming in. The Treasury would have to agree."]]},
+    {"when": "!flag.tax_reformed && flag.budget.planning == 'low'", "lines": [["Celeste Aroun", "The customs office can use the existing rates. The inspectors would have to learn a new form."], ["", "She sets the training estimate beside the notice."], ["Celeste Aroun", "With the staff we have now, we'd start at one crossing and see how it goes."]]}
+  ]},
+  {"scene": "term-project-works-second", "cases": [
+    {"when": "flag.debt_borrowed && flag.project2_awarded", "lines": [["Tobias Marne", "The Treasury has ruled out a simultaneous order under the borrowing agreement. We can still change the arrangements on this site."]]},
+    {"when": "resource.FC >= 72 && !flag.debt_borrowed && !flag.project.6 && resource.FC < 120", "lines": [["Tobias Marne", "Sanitation would take seventy-two out of the balance. Fontes would have very little room for a voluntary repayment."]]},
+    {"when": "flag.project3_awarded && flag.project2_awarded", "lines": [["Tobias Marne", "There’s a separate handover date for each site. I’ve asked the operators to use the same month for their accounts."]]},
+    {"when": "flag.initiative.great_project_works && flag.project2_awarded", "lines": [["Tobias Marne", "The works office has checked the earliest opening date. We can bring the inspection forward where there’s still time."]]}
+  ]},
+  {"scene": "term-record-review", "cases": [
+    {"when": "flag.extra_short && flag.arrears > 0", "lines": [["Alexander Fontes", "The additional order went through. I’ve brought the overdue invoices forward. There’s no room for an optional payment on principal."]]},
+    {"when": "flag.extra_short && !flag.arrears", "lines": [["Alexander Fontes", "The extra works are paid for. We’re current on the bills, but I’ve taken the voluntary debt payment off today’s agenda."], ["Caio Mertens", "Then we’ll use the time for the operating estimates."]]},
+    {"when": "flag.project4_awarded && resource.FC >= 120", "lines": [["Alexander Fontes", "We covered the extra order and still have room to discuss the reserve. I’ve put the principal payment back on the agenda."]]},
+    {"when": "!flag.project4_awarded && resource.FC >= 120 && flag.project2_awarded", "lines": [["Alexander Fontes", "You left the remaining capital in the Treasury. We can still put some of it against principal this afternoon."]]},
+    {"when": "flag.mine_stoppage && !flag.mine_return", "lines": [["Alexander Fontes", "The mine is on the list of completed works. I’ve removed the operating receipts for the months the yard was closed."]]},
+    {"when": "flag.project.4 == 'operating' && flag.project.1 == 'operating' && flag.ore_shipping", "lines": [["Alexander Fontes", "Compare the amounts as well as the percentages. A point of growth at the port buys us a good deal more than a point at the mine."]]},
+    {"when": "!flag.project1_awarded && !flag.project2_awarded && flag.record.social == 'broad'", "lines": [["Alexander Fontes", "The largest changes are in the ordinary service returns. The campaign can give the districts the figures by school and clinic."]]}
+  ]},
+  {"scene": "term-hub-intake", "cases": [
+    {"when": "flag.hub_missing == 'both'", "lines": [["Tobias Marne", "The rooms are open. We still need a teaching list and someone to run the practical courses."]]},
+    {"when": "flag.hub_missing == 'training'", "lines": [["Tobias Marne", "The laboratory partner has equipment here already. The ministry has yet to release the teaching posts."]]},
+    {"when": "flag.hub_missing == 'partner'", "lines": [["Tobias Marne", "We can teach the first term on campus. The placements column is still blank."]]},
+    {"when": "flag.hub_readiness >= 1 && flag.hub_staff >= 1", "lines": [["Tobias Marne", "The entrance results are high enough to run the full first year. We’ve filled the teaching list."]]},
+    {"when": "flag.hub_partner == 'university' && flag.initiative.higher_ed", "lines": [["Tobias Marne", "The university is using its own lecturers. That leaves the company places free for supervised work."]]}
+  ]},
+  {"scene": "term-case-lists", "cases": [
+    {"when": "flag.cartel_war == 'won' && flag.initiative.judicial && flag.judicial_target != 2 && nation.graft < 2", "lines": [["Renata Salgado", "We can put hearing dates against the remaining river cases. The district office has the original statements."]]},
+    {"when": "flag.cartel_war == 'won' && flag.judicial_target == 2", "lines": [["Renata Salgado", "The river files are back. Most of the additional prosecutors are still at the estate hearings."]]},
+    {"when": "flag.cartel_dominance && nation.graft >= 2", "lines": [["Renata Salgado", "Several firms on the river list have contracts with the district office. I’ve asked the auditors to compare the directors’ names."]]},
+    {"when": "flag.cartel_war == true && !flag.initiative.judicial", "lines": [["Renata Salgado", "The district courts are still hearing the ordinary list. The new cases are waiting for dates."]]},
+    {"when": "flag.anticorruption_formed && nation.scandal > 0", "lines": [["Renata Salgado", "The public register gives the date the auditors filed each return. There’s a separate column for cases that reached a judge."]]},
+    {"when": "flag.initiative.foreign_shielding && !flag.initiative.domestic_monitoring", "lines": [["Renata Salgado", "Kesht has sent the overseas correspondence. We’ll have to get the domestic records from the district offices."]]}
+  ]},
+  {"scene": "term-late-services", "cases": [
+    {"when": "flag.clinic_hours == 'evening' && flag.arrears > 0", "lines": [["Owin Dara", "I can tell you how many evening sessions we ordered. Until the invoices clear I can’t tell you how many will run."]]},
+    {"when": "flag.clinic_hours == 'evening' && flag.pharmacy == 'follow'", "lines": [["Owin Dara", "The evening list is open. Patients on a repeat prescription can use it without paying for another visit."]]},
+    {"when": "flag.clinic_hours == 'work'", "lines": [["Owin Dara", "The dispensary takes bookings at the port now. Half the questions we get are about Saturday hours."]]},
+    {"when": "flag.initiative.public_health && health@ibira > flag.baseline.health.ibira && household@ibira < flag.baseline.household.ibira", "lines": [["Owin Dara", "The health figures in Ibira are up. The dispensaries are selling smaller packs. People are buying a week at a time."]]},
+    {"when": "flag.initiative.transfers && household@mognagna > flag.baseline.household.mognagna && health@mognagna < flag.baseline.health.mognagna", "lines": [["Owin Dara", "The transfers have reached the villages. The health service is still covering fewer days than it did in our first year."]]},
+    {"when": "flag.control.health == 'private' && health@mognagna < 50", "lines": [["Owin Dara", "The private contractors have filled the town lists first. The district office is still looking for someone to take the outlying clinics."]]},
+    {"when": "flag.budget.health == 'high' && flag.budget.education == 'high' && !flag.arrears", "lines": [["Owin Dara", "This is the first comparison I’d give the press. Both services have their expanded totals and the invoices are current."]]}
+  ]},
+  {"scene": "term-delivery-late", "cases": [
+    {"when": "flag.mine_stoppage && flag.cartel_war == true", "lines": [["Tobias Marne", "Tauá is closed for the duration of the fighting. We’re still paying for maintenance. There’s no ore in this month’s dispatches."]]},
+    {"when": "flag.mine_return && flag.cartel_war != true", "lines": [["Tobias Marne", "The yard at Tauá is running again. The first return covers only the days since it reopened."]]},
+    {"when": "flag.parts_order == 'delivered'", "lines": [["Tobias Marne", "The first motors passed the acceptance tests. The supplier has quoted a price for a second batch. This time the buyer is a private firm."]]},
+    {"when": "flag.parts_order == 'trial' && !flag.parts_ready", "lines": [["Tobias Marne", "The supplier has held the quotation open. We can’t accept a test batch while the supply arrangement is unsettled."]]},
+    {"when": "flag.project4_operating == 6 && flag.control.project4 == 'mixed'", "lines": [["Tobias Marne", "The sanitation operator has sent its first bill. The Treasury pays half, just as it does on the ordinary partnership orders."]]},
+    {"when": "flag.project4_operating == 6 && flag.control.project4 == 'state'", "lines": [["Tobias Marne", "The new connections are in the municipal return. The entire maintenance bill comes to us under the state arrangement."]]},
+    {"when": "flag.project.4 == 'operating' && flag.farm_result == 'orders' && flag.farm_sales_route == 'train'", "lines": [["Tobias Marne", "The cooperative filled its contracts on the morning service. We’ve had a request to extend the loading platform."]]},
+    {"when": "flag.project.5 == 'operating' && flag.river_freight_shared", "lines": [["Tobias Marne", "The two operators are using the same manifest for Ibira. We’ve counted that freight once."]]}
+  ]},
+  {"scene": "personal-marco-kitchen", "cases": [
+    {"when": "flag.strike_unresolved && household@ibicui < 50", "lines": [["", "There’s a pencilled price beside the regular lunch and a second one for anyone bringing a container."]]},
+    {"when": "flag.rail_shipping && flag.rail_export_order == 'reserved'", "lines": [["", "Someone has added an earlier collection to the kitchen timetable for the first freight crew."]]},
+    {"when": "flag.project.6 == 'operating' && health@ibicui > 50", "lines": [["", "The kitchen has stopped ordering drinking water by the drum. The empty rack holds the onions now."]]},
+    {"when": "flag.initiative.transfers && flag.control.health == 'mixed'", "lines": [["", "The volunteers are sorting glass jars by size. Most have labels from the dispensary on the corner."], ["", "A woman at the sink says they get more of them the week the transfers go out."], ["", "She hands you a towel and asks you to dry the small ones first."]]},
+    {"when": "flag.initiative.basic_education && flag.control.education == 'state'", "lines": [["", "Two trays stand apart from the rest, covered with tea towels."], ["", "The school next door has asked the kitchen to keep lunch for the teachers on the new afternoon timetable."], ["", "Someone has written the names in chalk down the side of the bread bin."]]},
+    {"when": "flag.budget.health == 'low' && flag.budget.education == 'low'", "lines": [["", "The chalkboard has a new column for the hours of the school and the clinic."], ["", "The volunteer at the counter says she got tired of sending people to the wrong door on Fridays."], ["", "She has left a space for next month's hours."]]},
+    {"when": "flag.project.4 == 'operating' && !flag.strike_unresolved", "lines": [["", "The bread comes in a crate with a railway label on it."], ["", "The baker has taken a contract at the station and drops the ends of the long loaves here on his way home."], ["", "Someone has already put half of them aside for pudding."]]}
+  ]},
+  {"scene": "personal-amanda-office", "cases": [
+    {"when": "flag.anticorruption_formed && nation.scandal > 0", "lines": [["", "The press office has grouped the interview requests by subject. Procurement takes up a page of its own."]]},
+    {"when": "flag.initiative.coalition_office && flag.civic_right_in_force", "lines": [["", "The liaison office has sorted the municipal submissions by district. Amanda has moved the ones that need a signature to the front."]]},
+    {"when": "flag.project4_awarded && !flag.project4_operating", "lines": [["", "The diary has a second date for a works opening, in pencil. Planning has asked for another week before anyone books a flight."]]},
+    {"when": "flag.farm_title == 'transfer' && !flag.farm_registered", "lines": [["Amanda Troes", "Tapira has given us a Friday. That's when the registrar goes out to the villages."], ["", "She crosses out the time beside the appointment."], ["Amanda Troes", "If you want to see her, we'll have to go with her. I can ask where the car leaves from."]]},
+    {"when": "flag.parts_ready && flag.strawberry_protected", "lines": [["Amanda Troes", "I've had two calls from the university. They'd like you to come on the day they test the new parts."], ["", "She puts a pencil across the relevant week."], ["Amanda Troes", "I asked how long it takes. Apparently you switch the thing on and come back a fortnight later."]]},
+    {"when": "flag.project.4 == 'operating' && !flag.project2_awarded", "lines": [["Amanda Troes", "The railway office sent me two tickets. One out, one back."], ["", "She turns them over and reads the small print."], ["Amanda Troes", "We get eleven minutes in Tapira if the first train is on time. I'll see about lunch and a later train."]]},
+    {"when": "flag.record.education == 'rose' && flag.initiative.basic_education", "lines": [["Amanda Troes", "The schools office wants you to hand out the certificates this year."], ["", "She runs a finger down the first page of names."], ["Amanda Troes", "There are three hundred and twelve. I've asked if they mind doing it by class."]]},
+    {"when": "flag.record.social == 'limited' && flag.budget.health == 'low'", "lines": [["Amanda Troes", "The clinics committee has asked for half an hour. They've already seen the minister twice."], ["", "She holds up two slips of paper in the same handwriting."], ["Amanda Troes", "One of these is the day they're coming to town. The other is the date they want you to answer by."]]}
+  ]},
+  {"scene": "personal-amanda-afternoon", "cases": [
+    {"when": "flag.parts_order == 'delivered'", "lines": [["", "The café’s wireless payment terminal carries a Strawberry sticker. The waiter says the repair shop downstairs put it there."]]},
+    {"when": "flag.initiative.transfers && household@ibicui < 50", "lines": [["", "The lunch menu still has last year’s prices. Coffee is separate now."]]},
+    {"when": "flag.project.4 == 'operating' && flag.rail_shipping", "lines": [["", "From the window you can see a line of empty grain wagons heading back inland."]]}
+  ]},
+  {"scene": "term-public-record", "cases": [
+    {"when": "flag.register_reply == 'full' && flag.lara_benefit", "lines": [["", "The press office has marked the entry in your own name. Three newspapers have requested the supporting declarations."]]},
+    {"when": "flag.register_reply == 'delay'", "lines": [["", "The list of published contracts ends before the annexes. The opposition has asked for the date of their release."]]},
+    {"when": "flag.record.economy_outcome == 'growth' && flag.record.social == 'deteriorated'", "lines": [["", "The first chart shows higher output. The next shows a decline in living conditions. The press office has received a request for both series on the same scale."]]},
+    {"when": "flag.record.economy_outcome == 'growth' && flag.record.social == 'limited'", "lines": [["", "The summary of growth takes up the front page. The regional returns show a much smaller improvement in living conditions."]]},
+    {"when": "flag.record.economy_outcome == 'contraction' && flag.record.social == 'broad'", "lines": [["", "The services table is stronger than the production figures. The radio desk wants to know how the next budget will cover it."]]},
+    {"when": "flag.record.social == 'broad' && flag.record.debt == 'more'", "lines": [["", "The service pages record an improvement across the term. Fontes has attached next year’s interest estimate."]]},
+    {"when": "flag.record.social == 'broad' && flag.record.debt == 'less'", "lines": [["", "The Treasury has checked the two figures the papers queried. Living conditions improved and the outstanding balance fell."]]},
+    {"when": "flag.record.education == 'fell' && flag.record.social != 'broad'", "lines": [["", "The education return is below its opening level. The publishers want the district breakdown before they print the summary."]]}
+  ]},
+  {"scene": "term-campaign", "cases": [
+    {"when": "flag.farm_result == 'late' && flag.farm_registered", "lines": [["Campaign aide", "The deeds are through now. The growers will ask about the season they missed while the applications were sitting at the bank."]]},
+    {"when": "flag.farm_result == 'freight' && flag.ore_on_rail == 'rail'", "lines": [["Campaign aide", "If we put the railway on the Tapira leaflet, somebody’s going to ask who gets the first train."]]},
+    {"when": "flag.parts_order == 'delivered' && !flag.tekoku_external_jurisdiction", "lines": [["Campaign aide", "The two state offices both want the supplier announcement. We can give Ibira the order and Tekoku the factory visit."]]},
+    {"when": "flag.credit_workshop == 'orders' && flag.public_credit", "lines": [["Campaign aide", "The uniform contract has a second order against it. The bank will let us use the repayment figures."]]},
+    {"when": "flag.mine_stoppage && !flag.mine_return", "lines": [["Campaign aide", "Take the mine opening off the tour. The operator can show us the yard, but there’s no production to announce."]]},
+    {"when": "flag.extra_short && flag.cash_answer == 'small'", "lines": [["Campaign aide", "The Treasury wants a correction. We paid down twenty. The first schedule still says sixty."]]},
+    {"when": "flag.record.security == 'persistent' && flag.record.social == 'broad'", "lines": [["Campaign aide", "The regional papers give us credit for services. They’re still leading with public order."]]}
+  ]},
+  {"scene": "term-campaign-tapira", "cases": [
+    {"when": "flag.farm_result == 'late' && flag.farm_registered", "lines": [["", "The title office is taking applications again. The bank’s current lending list closed before the deeds were issued."]]},
+    {"when": "flag.farm_result == 'late' && !flag.farm_registered", "lines": [["", "On the district list, the lots transferred to their tenants are still marked as awaiting registration."]]},
+    {"when": "flag.farm_result == 'freight' && flag.freight_reply == 'yard'", "lines": [["", "The new collection point has a site number. The cooperative has kept the road invoices from the previous season for comparison."]]},
+    {"when": "flag.farm_result == 'freight' && flag.ore_on_rail == 'rail'", "lines": [["", "The morning freight board lists ore from Tauá. The agricultural association has published what it paid to move the same tonnage by road."]]},
+    {"when": "flag.farm_result == 'orders' && flag.harvest_use == 'share'", "lines": [["", "The cooperative has printed the rebate as a separate line on the final wage sheet."]]},
+    {"when": "flag.farm_result == 'orders' && flag.farm_title == 'purchase'", "lines": [["", "The growers’ association has a new voting member. The purchasing cooperative sent its own delegate to the meeting."]]},
+    {"when": "flag.farm_result == 'orders' && flag.farm_loan == 'bank'", "lines": [["", "The bank’s local branch has reopened the seasonal credit line after collecting on the first round."]]},
+    {"when": "flag.planting_order && infrastructure@tapira >= 65 && stability@tapira >= 80", "lines": [["", "The association’s estimate for next season includes a second weekly collection from the farm districts."]]}
+  ]},
+  {"scene": "term-campaign-ibira", "cases": [
+    {"when": "flag.mine_stoppage && flag.cartel_war == true", "lines": [["", "The mine operator has filed a maintenance return for Tauá. The production column is blank."]]},
+    {"when": "flag.mine_return && flag.cartel_war != true", "lines": [["", "The last two figures on the mine return use different periods. The second starts on the day production resumed."]]},
+    {"when": "flag.parts_order == 'delivered'", "lines": [["", "The local supplier is on the list of exhibitors at the industrial fair in Atiaiaba. Its first customer was the public service."]]},
+    {"when": "flag.ore_shipping && flag.ore_on_rail == 'rail'", "lines": [["", "The carriers’ estimate uses the rail rate now. The upper river charge has disappeared from the ore account."]]},
+    {"when": "flag.ore_shipping && (flag.cartel_toll || flag.cartel_dominance)", "lines": [["", "River shipments are leaving on schedule. The operator’s accounts include a separate charge at the upper landing."]]},
+    {"when": "output@ibira > flag.baseline.output.ibira * 2 && household@ibira <= flag.baseline.household.ibira", "lines": [["", "Regional output has more than doubled. Household income is still below or level with the opening figure."]]},
+    {"when": "flag.initiative.border_staff && infrastructure@ibira > 20", "lines": [["", "The council has added two stops to the river service. The landing works are on the same return as the improvements to the border offices."]]}
+  ]},
+  {"scene": "term-campaign-ibicui", "cases": [
+    {"when": "flag.port_review == 'pay' && flag.labor_compact && !flag.compact_paused", "lines": [["", "The new Saturday rate appears on the pay statements at the port. The operators want to reopen it after the election."]]},
+    {"when": "flag.port_review == 'publish'", "lines": [["", "The labour office has issued separate figures for casual and permanent staff. Both sides at the port are using them in their leaflets."]]},
+    {"when": "flag.clinic_delivery == 'limited'", "lines": [["", "The city advertises evening appointments at the port clinics. The booking desk can confirm only some of the sessions."]]},
+    {"when": "flag.clinic_delivery == 'regular'", "lines": [["", "The evening clinic has started a second booking list for patients coming straight off the afternoon shift."]]},
+    {"when": "output@ibicui > flag.baseline.output.ibicui * 1.25 && household@ibicui < flag.baseline.household.ibicui", "lines": [["", "The port’s output figure leads the business pages. The household survey on the following page shows a loss of purchasing power."]]},
+    {"when": "flag.project.6 == 'operating' && health@ibicui > 50", "lines": [["", "The utility has brought a map of the streets still waiting for a connection. A smaller map beside it shows the completed work."]]},
+    {"when": "flag.school_visits == 'joint'", "lines": [["", "A single queue at the school office serves parents who came for the clinic and those putting in a transfer request."]]},
+    {"when": "flag.district_round == 'team'", "lines": [["", "The nurse is still at the school when the clinic next door opens for the afternoon. The district has put both names on the rota."]]},
+    {"when": "flag.school_visits == 'desk'", "lines": [["", "A notice at the school gate asks parents bringing transfer papers on Saturday to collect the clinic stamp during the week."]]}
+  ]},
+  {"scene": "term-campaign-tekoku", "cases": [
+    {"when": "flag.parts_rights == 'open'", "lines": [["", "The faculty has published the supplier test. Two smaller firms have asked to use the equipment on weekends."]]},
+    {"when": "flag.parts_rights == 'exclusive'", "lines": [["", "Strawberry has the first year of production to itself. The local manufacturers’ association wants a date for the next licence."]]},
+    {"when": "flag.parts_order == 'trial'", "lines": [["", "The new motor is still listed as a sample. The ministry has yet to accept the batch."]]},
+    {"when": "flag.strawberry_status == 'relocated'", "lines": [["", "The research office has moved. The assembly plant still advertises openings on the same board."]]},
+    {"when": "flag.mognagna_arrival_result == 'confirmed' && health@tekoku < 50", "lines": [["", "The district health board is asking for an adjustment based on actual arrivals since the last census."]]},
+    {"when": "flag.project.2 == 'operating' && flag.hub_delivery < 0.75", "lines": [["", "The campus has opened its lecture rooms. The printed timetable still has gaps in the practical courses."]]},
+    {"when": "flag.tuition == 'dates'", "lines": [["", "A queue for the unclaimed places has formed in the next building. The second-year fees are due today."]]},
+    {"when": "flag.tuition == 'class'", "lines": [["", "The college accounts office is open late today for the second round of instalments."]]},
+    {"when": "flag.tuition == 'advance'", "lines": [["", "The bursar is checking names against the employers’ list before releasing any more places."]]}
+  ]},
+  {"scene": "term-campaign-mognagna", "cases": [
+    {"when": "flag.second_tender == 'advance'", "lines": [["", "The schools are tendering for uniforms again. Small firms can now draw part of the price before the first delivery."]]},
+    {"when": "flag.second_tender == 'depot'", "lines": [["", "The site of the shared loading point is marked beside the main road. The old cinema is still on the van route."]]},
+    {"when": "flag.credit_workshop == 'orders' && infrastructure@mognagna >= 42", "lines": [["", "The development bank has cleared a second advance for the uniform workshop. The school order is on the district account."]]},
+    {"when": "flag.zharan_trade == 'mognagna' && flag.fiscal_relief_seed_planted", "lines": [["", "The seed distribution is listed under relief in the first estimate. The next one carries a price for the crop under the Zharan contract."]]},
+    {"when": "flag.joint_register == 'water' && flag.mognagna_title", "lines": [["", "The utility accepts proof of residence while the land hearings continue. The district has put both forms on one counter."]]},
+    {"when": "flag.regional_water == 'delivered' && flag.project.3 != 'operating'", "lines": [["", "The tanker route is still on the municipal schedule. The permanent system has yet to open."]]},
+    {"when": "flag.district_cover == 'shared'", "lines": [["", "Someone has written the clinic hours in the margin of the water schedule. Both change on the same day."]]},
+    {"when": "flag.district_cover == 'tender'", "lines": [["", "The council has pinned up the second tender. The mileage allowance is underlined in pencil."]]},
+    {"when": "flag.district_cover == 'doctor'", "lines": [["", "The district has a clinic on Thursdays. The hospital sends a different doctor each week."]]}
+  ]},
+  {"scene": "term-last-interview", "cases": [
+    {"when": "flag.figures_release == 'regions'", "lines": [["", "The producer has a copy of the regional series you released. She has marked the two states with the widest gap."]]},
+    {"when": "flag.record.economy_outcome == 'growth' && flag.record.education == 'fell'", "lines": [["", "A question from the education desk has moved up the running order. It asks why the schools fell behind during an expansion."]]},
+    {"when": "flag.record.debt == 'more' && flag.record.economy_outcome == 'contraction'", "lines": [["", "The first question on the economy now includes the interest bill for next year."]]},
+    {"when": "flag.record.democracy == 'strengthened' && flag.constitution.service == 'merit'", "lines": [["", "The programme notes list the posts now filled by competition. The interviewer wants the names of the first appointments."]]},
+    {"when": "flag.record.abroad == 'dependent' && flag.export_turns > 0", "lines": [["", "The trade desk has prepared a chart of the share of exports covered by long contracts."]]},
+    {"when": "flag.record.social == 'broad' && !flag.project1_awarded && !flag.project2_awarded", "lines": [["", "The producer has asked for footage of the district services. The first cut of the programme had no pictures of public works."]]},
+    {"when": "flag.district_round == 'team'", "lines": [["", "The station has sent a crew to the school. In the monitor behind the interviewer you can see the second team unpacking."]]},
+    {"when": "flag.district_round == 'evening'", "lines": [["", "The first caller on the studio list is asking when the clinic will make up the appointments it moved."]]},
+    {"when": "flag.district_cover == 'tender'", "lines": [["", "The producers tried to book a doctor from the district. The council sent them the new tender notice."]]},
+    {"when": "flag.district_cover == 'doctor' || flag.district_cover == 'shared'", "lines": [["", "A reader has sent the station the day of the next clinic in Mognagna. She wants to know how long the arrangement will last."]]},
+    {"when": "flag.tuition == 'class'", "lines": [["", "The college has sent the education desk two enrolment figures, taken before and after it agreed to accept instalments."]]},
+    {"when": "flag.tuition == 'dates' && flag.initiative.higher_ed", "lines": [["", "In a recorded question, the registrar asks whether the government will count the students who passed their exams but couldn’t pay to return."]]},
+    {"when": "flag.wage_return == 'survey'", "lines": [["", "The producer has the new district pay survey. She has circled the column for days worked."]]},
+    {"when": "flag.wage_return == 'release'", "lines": [["", "The economics editor has put the household survey and the port figures on the same board. The two lines run in opposite directions."]]},
+    {"when": "flag.district_round == 'local' && flag.school_visits == 'desk'", "lines": [["", "A district head teacher has sent the station the registration timetable. A handwritten note says the Saturday desk is still open."]]}
+  ]},
+  {"scene": "fiscal-revised-estimate", "cases": [
+    {"when": "flag.public_credit && !flag.bank_sold", "lines": [["Alexander Fontes", "The development bank has drawn the first part of its capital. Its borrowers have until the end of the school term to pay."], ["Livia Harvan", "Could the districts use the repayments for the next uniform order?"], ["Alexander Fontes", "The bank can lend the money again. If a district wants to buy uniforms, it still needs a vote for the purchase."]]},
+    {"when": "flag.project.4 == 'operating' && flag.tax_reformed", "lines": [["Alexander Fontes", "There's a return from the railway in here. It's a short month. I'd wait for a full one before revising the estimate."], ["Livia Harvan", "The transport committee is already citing that figure for the year."], ["Alexander Fontes", "I'll send them the dates the trains actually ran."]]},
+    {"when": "flag.project.4 == 'awarded' && flag.initiative.municipal_works", "lines": [["Alexander Fontes", "The railway is still on the construction account. The districts have started paying for their approach roads."], ["Livia Harvan", "Did both offices include the crossing?"], ["Alexander Fontes", "They did. Marne has the railway paying for the deck and the town paying for the ramps. We can use those figures."]]},
+    {"when": "flag.tax_reformed == 1 && flag.budget.health == 'regular'", "lines": [["Alexander Fontes", "The new rate on high incomes has started to come through. We have almost a full quarter from salaried employees."], ["Livia Harvan", "And the estates?"], ["Alexander Fontes", "Their assessments take longer. I'd give the clinics the lower estimate until the appeals close."]]},
+    {"when": "flag.tax_reformed == 2 && !flag.utility_sold", "lines": [["Alexander Fontes", "The utilities are paying less tax at the new rates. Treasury still gets a share of their earnings."], ["Livia Harvan", "Can I tell the mayors what that comes to?"], ["Alexander Fontes", "After the accounts close. They'll have to set their fees before then."]]},
+    {"when": "!flag.tax_reformed && !flag.project1_awarded", "lines": [["Alexander Fontes", "The same taxpayers are paying at the old rates. The new line at the bottom is for claims on earlier assessments."], ["Livia Harvan", "How many of those will we have to honour?"], ["Alexander Fontes", "I've allowed for the ones the court has already settled."]]}
+  ]},
+  {"scene": "region-ibicui-port-rota", "cases": [
+    {"when": "flag.strike_unresolved && flag.ibicui_port_rota", "lines": [["Delegate", "Both lists are up. The directors are counting everyone who was due in on Sunday."], ["", "She turns the sheet over. There are fewer names on the back."], ["Delegate", "These are the people who came in. Only this side will get paid."]]},
+    {"when": "flag.tax_reformed == 1 && flag.ibicui_port_rota == 'settled'", "lines": [["Delegate", "One of the lads worked three Sundays and thought they'd put him in the top tax band."], ["", "She takes a calculator out of her pocket."], ["Delegate", "They'd put the whole month's overtime in the box for a week. Payroll caught it. I still do my own sums."]]},
+    {"when": "flag.tax_reformed == 2 && flag.ibicui_port_rota == 'settled'", "lines": [["Delegate", "Management says the tax cut leaves room for a second gang on Sundays."], ["", "A pencilled row of empty boxes runs along the bottom."], ["Delegate", "I've got the people. What I need is a date to put up there."]]},
+    {"when": "flag.project.4 == 'awarded' && flag.ibicui_port_rota == 'settled'", "lines": [["Delegate", "The railway people want to borrow two of our weigh clerks for the opening."], ["", "She taps the Sunday column with a gloved finger."], ["Delegate", "I've offered them one on a Monday. They can train the second themselves."]]},
+    {"when": "flag.project.4 == 'operating' && flag.ibicui_port_rota", "lines": [["Delegate", "We used to wait for the last lorry before we let the relief go."], ["", "She shows you the train time written across two shifts."], ["Delegate", "Now we can tell them on Friday whether they'll be wanted on Sunday."]]}
+  ]},
+  {"scene": "fiscal-payment-date", "cases": [
+    {"when": "flag.farm_title == 'transfer' && !flag.farm_registered", "lines": [["Alexander Fontes", "The farm transfers are paid for. Salgado still has a queue of deeds to register."], ["", "He lays a cooperative's letter beside the calendar."], ["Alexander Fontes", "They're asking us to stand behind the loans in the meantime. You might want to see the price of that first."]]},
+    {"when": "flag.project2_financing == 'domestic' && flag.project.4 == 'operating'", "lines": [["Alexander Fontes", "The rail operator pays us after the end of each month. Marne wants the deposit on the second site at the beginning."], ["", "He draws a short line between two Thursdays."], ["Alexander Fontes", "We have to carry both for nine days. That's the low point in the account."]]},
+    {"when": "flag.budget.health == 'high' && flag.control.health == 'state'", "lines": [["Alexander Fontes", "The hospitals pay their staff on the same day as the schools. We're carrying both payrolls now."], ["", "He lays two payment slips beside the calendar."], ["Alexander Fontes", "I can move an early payment to the Fund by a week. The salary dates are fixed."]]},
+    {"when": "flag.budget.health == 'low' && flag.budget.education == 'low'", "lines": [["Alexander Fontes", "Neither department hired the additional staff. That leaves some room this month."], ["", "The circular from the districts is clipped to the back of the estimate."], ["Alexander Fontes", "The mayors want an answer before they renew the temporary contracts. They say they'll have to offer a full term."]]},
+    {"when": "flag.bank_sold && flag.project2_awarded", "lines": [["Alexander Fontes", "When we owned the bank, it held the deposits for the works office."], ["", "He slides over the new fee table."], ["Alexander Fontes", "Their price for doing that goes up at the next renewal. I've allowed for it in the longer estimate."]]}
+  ]},
+  {"scene": "household-last-winter", "beat": "bag", "cases": [
+    {"when": "flag.initiative.transfers && flag.control.health == 'mixed'", "lines": [["", "The slip tucked inside the bag is from the dispensary."], ["Irene Mourão", "My sister asked me to get hers while I was down there. The pharmacy takes the transfer card now."], ["", "She fishes a small packet out from under the parsley and puts it in her handbag."]]},
+    {"when": "flag.project.4 == 'operating' && flag.ore_on_rail == 'rail'", "lines": [["Irene Mourão", "They've moved the vegetable stalls to the other end of the market. The lorries have to come in through the front now."], ["", "She puts the bunches of herbs into separate glasses of water."], ["Irene Mourão", "The man from Tapira says he used to take the morning train."]]},
+    {"when": "flag.initiative.basic_education && flag.control.education == 'state'", "lines": [["", "A thick paper envelope slips out from under the bread."], ["Irene Mourão", "They're collecting the school book lists at the market. My niece put her name down to sell the covers."], ["", "She slips the envelope between the pages of her cookbook."]]},
+    {"when": "flag.record.economy_outcome == 'contraction'", "lines": [["Irene Mourão", "There used to be three people selling eggs by the entrance. The last one has taken a stall inside."], ["", "She sets a few coins aside."], ["Irene Mourão", "You get those back when you take the box in."]]},
+    {"when": "flag.budget.education == 'low' && flag.budget.health == 'low'", "lines": [["Irene Mourão", "You know who was behind the counter today? The girl who used to answer the phone at the clinic."], ["", "She folds the empty bag up small enough to fit in her apron."], ["Irene Mourão", "She does Saturdays for her aunt now. Says she gets more hours there."]]}
+  ]}
+]

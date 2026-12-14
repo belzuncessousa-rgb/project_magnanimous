@@ -12,7 +12,7 @@
 import { applyEffect } from '../core/effects';
 import type { GameState } from '../core/types';
 import { exportYieldFactor } from './security';
-import { PROJECT_SLOTS, projectFactor } from '../core/control';
+import { mineClosed, PROJECT_SLOTS, projectFactor } from '../core/control';
 import { hold } from './standing';
 
 export const EXPORT_TUNING = {
@@ -45,7 +45,7 @@ export const EXPORT_TUNING = {
 } as const;
 
 function activeSlot(state: GameState, id: number) {
-  return PROJECT_SLOTS.find(slot => Number(state.flags['project' + slot + '_operating']) === id
+  return PROJECT_SLOTS.find(slot => !mineClosed(state, slot) && Number(state.flags['project' + slot + '_operating']) === id
     && !(id === 1 && slot === 1 && state.flags.taua_award_scope === 'road'));
 }
 

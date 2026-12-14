@@ -396,6 +396,28 @@ export const life: Record<string, Post[]> = {
 
 // Keyed to the actual published items, including conditional and off-calendar stories.
 export const reactions: Record<string, Post> = {
+  // Regional dispatches. The issue stores the selected article, so later turns cannot rewrite a reply.
+  "gov-stoppage": post('joana', "No ore on the landing board this week. The passenger boat is still on the usual hours."),
+  "gov-restart": post('joana', "The yard has put up new collection hours. They’ve left the old ferry timetable underneath."),
+  "gov-deeds": post('davi', "The branch will take the forms now. They still want the registry number before they approve a loan."),
+  "gov-pool": post('davi', "One trip to the association office this morning. Seed delivery is down for Thursday."),
+  "gov-missed": post('davi', "Next list opens in January. We can file the same survey again, which saves a fee."),
+  "gov-harvest": post('davi', "Two loads before lunch today. Anyone returning empty crates can leave them at the yard."),
+  "gov-divert": post('davi', "Anyone else going to the auction by road on Friday? We’ve got room for twelve more crates."),
+  "gov-trial": post('rui', "For everyone asking at the shop, the sample is a motor. We’re still ordering the boards from the same distributor."),
+  "gov-accepted": post('works', "Our first local assemblies passed the endurance test. The purchasing office will take enquiries from other manufacturers on Monday."),
+  "gov-licences": post('rui', "The lab sent the form this morning. Repair shops can apply too, if we bring a sample."),
+  "gov-works": post('lino', "The utility is taking address corrections until Friday. They still have our building down as a bakery."),
+  "gov-smaller": post('teo', "The payment was twenty. The sixty people are quoting was the earlier estimate."),
+  "gov-workshop": post('malu', "Second order came in. Same jacket, different pockets. We can use the old pattern."),
+  "gov-vans": post('malu', "We can fit six boxes in the small van if the hangers travel separately. The depot charges by the trip."),
+  "gov-cover": post('malu', "Daytime collection from now on. Leave the loading space clear after nine, please."),
+  "gov-hours": post('lino', "Took the last appointment after work. The bus back is the one from the market entrance."),
+  "gov-partial": post('lino', "Call before you go. The timetable outside is for the whole district, not this branch."),
+  "gov-pay": post('teo', "The new table has hours worked next to pay. At last I can compare two months with different numbers of Saturdays."),
+  "gov-licence-delay": post('iara', "Downloaded the register. The index goes to page 86 and the file ends at 62."),
+  "gov-combined": post('davi', "The seed office has sent the growers a form asking what they sold. Usually they only ask how much we planted."),
+  // End regional dispatches
   'c1t1-ledger-current': post('lucas', 'A few people have asked me about the new tax rates. I didn’t hear any figures in the speech either. I’ll ask Fontes when I see him.'),
   'c1t1-clarion-ibicui': post('solano', 'I’d hoped to hear more about Tekoku this morning. I’ve asked the President to come to Atiaiaba and take questions here.'),
   'c1t1-dispatch-sovereign': post('ashby', 'Congratulations to President Vento on taking office today. I’ve invited her to Moreya and look forward to our first meeting.'),
