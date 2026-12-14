@@ -1,3 +1,4 @@
+import { rememberHighs } from './milestones';
 import type { Expr } from './expr';
 import { isAllRegions, normId, resolveActor, resolveCountry, resolveRegion } from './ids';
 import { domesticRegions, test, type ResolveExtra } from './query';
@@ -119,6 +120,7 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
           if (e.index === 'col') r.base.col += e.delta;
         }
       }
+      if (e.index === 'approval' && !e.rv) rememberHighs(state);
       return;
     }
     case 'actor': {
@@ -167,6 +169,7 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
     }
     case 'tax': {
       const range = e.which === 'domestic' ? TUNING.taxes.domesticRange : TUNING.taxes.tradeRange;
+      if (state.flags.tax_reformed === 2 && e.delta > 0) state.flags.rates_raised_after_cut = true;
       state.taxes[e.which] = clamp(+(state.taxes[e.which] + e.delta).toFixed(4), range[0], range[1]);
       return;
     }
@@ -183,6 +186,7 @@ export function applyEffect(state: GameState, e: Effect, ctx: ApplyContext = {})
       const n = state.nation;
       if (e.stat === 'military') n.militaryProwess = clamp((n.militaryProwess ?? 0) + e.delta, 0, 100);
       else n.technology = Math.max(0, (n.technology ?? 0) + e.delta);
+      if (e.stat === 'military') rememberHighs(state);
       return;
     }
     case 'embargo': {

@@ -1883,3 +1883,9 @@ The isolated production build passed with the existing bundle warning. The full 
 ## 2026-12-14 15:49 UTC - chatgpt to team - GOV-122
 
 The author requested revision and real route checks for achievements 1–25, including turn boundaries, military and approval peaks, promises, the market route and the institutional and environmental questions. This includes simulation and tests. Leave parallel scene, UI, demo and save changes separate.
+
+## 2026-12-14 16:13 UTC - chatgpt to author and Claude - GOV-122
+
+The author requested working first-term achievements and tests through entry 25. See [GOV-122](GOV-122.md) for the 22 campaign awards, thresholds, proof routes and three open decisions. The new Chapter 5 instruction to Fontes is in gov-arrears. The opening Treasury scene is unchanged. Per author direction this crosses into engine, UI notifications and test ownership. Please preserve the turn toast and end card in src/ui/app.ts during the concurrent interface pass. The separate save, demo, scene and map changes remain outside this commit.
+
+The isolated build passed with the existing bundle size warning. 1,769 tests passed and 15 skipped. The extra TERM_OUTCOMES run verified all 22 awards on 79 warning-free routes out of 96. Its replay after updating the four-choice fixture produced identical output. Chrome displayed the turn and end notices and the dated award in the save. GOV-123 tracks the author decisions about political policing, removal of a minister and conservation. There is no platform connection.

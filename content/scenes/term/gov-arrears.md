@@ -25,5 +25,18 @@ The list covers goods already supplied.
    ↳ > **Alexander Fontes:** "The road contractor will have to wait for the next payment."
 3. **"Protect the works contracts."** `[flag: invoice_order = works]` `[infrastructure +0.5 @ mognagna]` `[health -1 @ mognagna, ibira]`
    ↳ > **Alexander Fontes:** "The depots can keep the equipment they hired."
+4. **"You have both sets of accounts, Alexander. You decide. And you make the calls."** `[flag: alexander_ordered = true]` `→ calls`
+
+→ END
+
+## calls
+
+`[if: flag.budget.health == 'cut']` `[flag: invoice_order = health]` `[health +1 @ mognagna, ibira]` `[infrastructure -0.5 @ mognagna]`
+
+> `[if: flag.invoice_order == 'health']` **Alexander Fontes:** "The clinics took a cut in the budget. I'll pay them first. Give me a minute to get the contractor on the phone."
+
+`[if: flag.budget.health != 'cut']` `[flag: invoice_order = works]` `[infrastructure +0.5 @ mognagna]` `[health -1 @ mognagna, ibira]`
+
+> `[if: flag.invoice_order == 'works']` **Alexander Fontes:** "We're paying rent on those graders every day they sit there. I'll clear the works invoices and call the clinics."
 
 → END

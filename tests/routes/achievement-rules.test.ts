@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Game } from '../../src/game/game';
 import { regionalBargains } from '../../src/game/bargaining';
-import { rememberHighs, termAchievements } from '../../src/game/achievements';
+import { applyEffect } from '../../src/core/effects';
+import { ASSETS } from '../../src/core/control';
+import { earnedNames, rememberHighs, settleAchievements, speechPledges, termAchievements } from '../../src/game/achievements';
 import { paymentOnRecord, scandalRest, integrityStep } from '../../src/game/integrity';
 import { finishRecordEncounter, prepareRecordTurn } from '../../src/game/record';
 import { termRecord } from '../../src/game/election';
@@ -119,14 +121,14 @@ describe('First-term achievements', () => {
   it('keeps peaks, honors strict thresholds and separates a removal from a completed term', () => {
     const s = fresh();
     for (const r of Object.values(s.regions)) r.approval = 86;
-    s.nation.militaryProwess = 90;
+    s.nation.militaryProwess = 52.59;
     rememberHighs(s);
     s.flags.term_ending = 'removed';
     for (const r of Object.values(s.regions)) r.approval = 61;
     expect(termAchievements(s)).toEqual(expect.arrayContaining(['wonderful','dura']));
     expect(termAchievements(s)).not.toContain('stick');
     expect(termAchievements(s)).not.toContain('veni');
-    s.nation.militaryProwess = 91;
+    s.nation.militaryProwess = 52.6;
     expect(termAchievements(s)).toContain('stick');
   });
 
@@ -175,3 +177,76 @@ it('replays real votes and distinguishes a private payment from the same governm
   expect(termAchievements(privateRun)).toContain('pockets');
   expect(reported.flags.term_ending).toBe('removed');
 }, 30000);
+
+describe('Campaign awards', () => {
+  it('records the instant of a spike, pays other milestones at the close and preserves dates', () => {
+    const s = fresh();
+    for (const r of Object.values(s.regions)) r.approval = 61;
+    s.flags.alexander_ordered = true;
+    expect(earnedNames(s)).toEqual([]);
+    applyEffect(s, { type: 'region', regions: 'all', index: 'approval', delta: 1 });
+    applyEffect(s, { type: 'region', regions: 'all', index: 'approval', delta: -2 });
+    expect(earnedNames(s)).toEqual(['They Call Me Wonderful']);
+    const turn = s.turnIndex;
+    s.flags.term_ending = 'removed';
+    settleAchievements(s);
+    expect(s.flags['achievement.order']).toBe(turn);
+    expect(s.flags['achievement.dura']).toBeUndefined();
+    expect(s.flags.approval_at_removal).toBe(60);
+    const restored = JSON.parse(JSON.stringify(s));
+    restored.turnIndex++;
+    for (const r of Object.values(s.regions)) r.approval = 68;
+    settleAchievements(restored);
+    expect(earnedNames(restored, turn)).toHaveLength(2);
+    expect(earnedNames(restored, restored.turnIndex)).toEqual([]);
+  });
+
+  it('requires every declared commitment and at least two distinct promises', () => {
+    const s = fresh();
+    Object.assign(s.flags, { term_ending: 'defeated', promised_integrity: true, port_appointed: 'merit',
+      port_staff_decision: 'confirmed', promised_mother_street: true });
+    expect(speechPledges(s)).toHaveLength(1);
+    expect(termAchievements(s)).not.toContain('dictum');
+    s.flags.promised_power = true;
+    expect(termAchievements(s)).not.toContain('dictum');
+    s.flags.civic_right_in_force = true;
+    expect(termAchievements(s)).toContain('dictum');
+    s.flags['nominee.opp_health'] = 'accepted';
+    expect(termAchievements(s)).not.toContain('dictum');
+    s.flags['nominee.opp_health'] = 'refused';
+    s.flags.promised_CoL = true;
+    for (const r of Object.values(s.regions)) s.flags['baseline.col.' + r.id] = r.col - 1;
+    expect(termAchievements(s)).toContain('dictum');
+    s.flags['baseline.col.ibira'] = s.regions.ibira!.col;
+    expect(termAchievements(s)).not.toContain('dictum');
+  });
+
+  it('distinguishes a partial sell-off, a new state operator and a later tax reversal', () => {
+    const s = fresh();
+    Object.assign(s.flags, { term_ending: 'handover', tax_reformed: 2 });
+    for (const asset of ASSETS) {
+      expect(termAchievements(s)).not.toContain('market');
+      s.flags['control.' + asset.id] = 'private';
+    }
+    expect(termAchievements(s)).toContain('market');
+    s.flags.project4_awarded = 6;
+    s.flags['control.project4'] = 'state';
+    expect(termAchievements(s)).not.toContain('market');
+    s.flags['control.project4'] = 'private';
+    applyEffect(s, { type: 'tax', which: 'trade', delta: 0.01 });
+    applyEffect(s, { type: 'tax', which: 'trade', delta: -0.01 });
+    expect(termAchievements(s)).not.toContain('market');
+  });
+
+  it('counts either sign on three axes and separates a first-round win from finishing', () => {
+    const s = fresh();
+    Object.assign(s.compass, { ECON: -8, WELF: 8, FORCE: -7 });
+    Object.assign(s.flags, { term_ending: 'reelected', runoff: true });
+    expect(termAchievements(s)).not.toContain('principles');
+    expect(termAchievements(s)).not.toContain('veni');
+    expect(termAchievements(s)).toContain('lastDay');
+    s.compass.FORCE = -8;
+    s.flags.runoff = false;
+    expect(termAchievements(s)).toEqual(expect.arrayContaining(['principles', 'lastDay', 'veni']));
+  });
+});

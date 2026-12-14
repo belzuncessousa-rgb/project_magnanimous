@@ -1,6 +1,7 @@
 // Top-level UI controller: title ↔ rest state (map) ↔ VN mode ↔ presidential tablet.
 import { resolveCountry, resolveRegion } from '../core/ids';
 import { domesticRegions } from '../core/query';
+import { earnedNames } from '../game/achievements';
 import type { ContentBundle, FreeAction, Popup } from '../content/schema';
 import { validateContent } from '../content/validate';
 import { Game, makeEdition, type Edition } from '../game/game';
@@ -916,6 +917,7 @@ export class App {
     this.busy = true;
     this.hideInfo();
     this.cancelTargeting();
+    const closingTurn = g.state.turnIndex;
     const res = g.endTurn();
     sound.play('end-turn');
     if (res.firedCrises.length) sound.play('crisis-alert');
@@ -936,9 +938,12 @@ export class App {
       return;
     }
     this.refresh();
+    const awards = earnedNames(g.state, closingTurn);
+    if (awards.length) this.flash('Unlocked · ' + awards.join('  ·  '));
   }
 
   private async showEnd() {
+    const awards = this.game?.fullTerm ? earnedNames(this.game.state) : [];
     sound.music('title-theme');
     this.layer.hidden = true;
     this.map.el.classList.add('dim');
@@ -947,6 +952,8 @@ export class App {
         h('div', { class: 'title-kicker' }, this.game?.state.dateLabel ?? ''),
         h('h1', { class: 'title-name small' }, this.game?.fullTerm ? 'End of the first term' : 'To be continued'),
         h('div', { class: 'title-sub' }, this.game?.fullTerm ? 'Republic of Kunasai' : 'This is as far as the story goes for now.'),
+        awards.length ? h('div', { class: 'title-save', role: 'status' },
+          'Achievements · ' + awards.join('  ·  ')) : null,
         h('div', { class: 'title-buttons' }, h('button', { class: 'btn primary', onclick: () => { el.remove(); this.game = null; this.showTitle(); } }, 'Back to title'))));
     this.root.append(el);
   }

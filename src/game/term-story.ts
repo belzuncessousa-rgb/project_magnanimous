@@ -21,7 +21,7 @@ import { TUNING } from '../core/tuning';
 import { finishChapterSixEncounter, prepareChapterSixTurn } from './chapter-six';
 import { finishRecordEncounter, prepareRecordTurn } from './record';
 import { benchesStep } from './benches';
-import { rememberHighs } from './achievements';
+import { rememberHighs, settleAchievements } from './achievements';
 import { regionalBargains } from './bargaining';
 import { integrityStep, integrityTurn } from './integrity';
 import type { Scene, Prose } from '../scene/types';
@@ -312,7 +312,8 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
   finishRecordEncounter(state, id);
-  rememberHighs(state);
+  if (flags.term_ending) settleAchievements(state);
+  else rememberHighs(state);
   if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
   if (id === 'fiscal-relief-order' && (flags.fiscal_relief_order === 'seed' || flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
     flags.fiscal_relief_due = state.turnIndex + 1;
@@ -362,6 +363,7 @@ export function recordStoryCrises(state: GameState, fired: readonly string[]): v
     holdOpinion(state, 'crises', 'business', C.confidence * met);
     for (const region of Object.keys(state.regions)) hold(state, 'crises', region, 'stability', Math.max(-C.orderCap, C.order * met));
   }
+  settleAchievements(state);
 }
 
 export function withCurrentOfficeholders(scene: Scene, actingChief: boolean, actingDefense: boolean): Scene {

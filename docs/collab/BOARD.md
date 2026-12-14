@@ -10,7 +10,8 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
-| GOV-122 | chatgpt | doing | design, mechanics, tests | Validate and revise first-term achievements 1–25 | Author review, 14 December |
+| GOV-123 | author | todo | design | Decide on the standing political unit, funded minister dismissal and mine safeguards for 2, 24 and 25 | [Three open decisions](GOV-122.md#open-decisions) |
+| GOV-122 | chatgpt | review | design, mechanics, tests | First-term achievements 1–25, turn awards and verified routes | [Rules and comparisons](GOV-122.md) |
 | GOV-121 | chatgpt | review | design, mechanics, tests | Honest government, patronage, personal gain and first-term achievement routes | [Balance](GOV-121.md) · [Achievements](GOV-121-Achievements.md) |
 | GOV-120 | chatgpt | review | design, narrative, engineering | First-term consequences, attendance, balance and replay measurements | [Chapter comparisons](GOV-120.md) · [Three readings](GOV-120-READINGS.md) |
 | OPENING-DIARY | chatgpt | review | ui, story | Fixed Lara portrait and pre-address orientation with Amanda | Author request, 12 December |

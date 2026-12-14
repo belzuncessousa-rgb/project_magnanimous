@@ -1,8 +1,9 @@
 import { writeFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { termAchievements } from '../../src/game/achievements';
+import { achievementNames, termAchievements } from '../../src/game/achievements';
 import { termRecord } from '../../src/game/election';
 import { nationalAvg } from '../../src/core/query';
+import { governments } from './election-governments';
 import { approach } from './government-plans';
 import { families, stressCases } from './bal01-routes';
 import { runRoute, type Route } from './harness';
@@ -81,11 +82,77 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
     'p1-blue-room':[/make it public that we are/i], 'p2-kesht':[/arrest all three/i],
     'term-cartel-truce':[/move now/i], 'term-cartel-war':[/send the army/i],
     'term-case-lists':[/back both investigations/i], 'region-mognagna-land-register':[/independent hearings/i] } };
+  cases.workers = governments().find(g => g.name.startsWith('P1 CV run'))!.route;
+  const defense = governments().find(g => g.name.startsWith('G8 '))!.route;
+  cases.institute = { ...defense, picks: { ...defense.picks,
+    'term-mandate-defense': [/institute/i, /border staff/i] } };
+  cases.beaches = { deals: { term_budget: { opp: 'medium-ipi', cp: 'appeal', nf: 'appeal', ca: 'deal' } },
+    picks: { 'p2-mondrath': [/draft a reply/i, /formal protest/i],
+      'diplomacy-mondrath-note': [/public rebuke/i, /leave it with the others/i],
+      'term-strait-crisis': [/no kunasaian ship stops/i], 'term-strait-verification': [/navy escorts/i] } };
+  cases.strawberry = { ...mixed, picks: { ...mixed.picks,
+    'p3-strawberry': [/research partnership/i, /protect/i], 'gov-components': [/trial batch/i] } };
+  const market = shapes!.market!();
+  cases.privatise = { ...market, debt: { policy: 2, amount: 20 }, picks: { ...market.picks,
+    'power-pryce-return': [/heard the list/i, /tell your congress/i],
+    'term-debt-second': [/roll the fund/i, /draw the new/i], 'term-final-allocation': [/keep the balance/i],
+    'term-treasury-late': [/national power utility/i] } };
+  cases.threeAxes = { ...publicWorks, picks: { ...publicWorks.picks,
+    'p1-inauguration': [/still in this for them/i, /improve the lives/i, /make a public commitment/i,
+      /substantial economic/i, /return to the address/i, /speak first of work/i, /turn that current/i,
+      /not forget the people/i, /no child in this country/i, /how we stand/i, /caught defenseless/i],
+    'p1-blue-room': [/make it public that we are/i], 'p2-kesht': [/arrest all three/i],
+    'term-cartel-truce': [/move now/i], 'term-cartel-war': [/send the army/i],
+    'term-case-lists': [/back both investigations/i], 'term-final-allocation': [/keep the balance/i] } };
+  const reserveFunds = {
+    'p3-year-end': [/tell him i accept/i], 'personal-amanda-crossroads': [/hand over everything/i],
+    'gov-inquiry': [/publish/i], 'term-case': [/through counsel/i], 'term-hearing': [/answer the evidence/i],
+    'personal-celia-farewell': [/let them in/i], 'term-late-services': [/two local applicants/i],
+    'region-mognagna-land-register': [/estate stays off/i], 'term-record-review': [/answer with the record/i],
+    'term-treasury-late': [/every district/i, /housing and clinics/i],
+    'term-midterm-allocation': [/keep the balance/i], 'term-final-allocation': [/keep the balance/i],
+  };
+  cases.fontes = { ...publicWorks, picks: { ...publicWorks.picks, ...reserveFunds,
+    'p3-tax-reform': [/here.s what we.ll propose/i, /lower and simpler/i],
+    'gov-arrears': [/you make the calls/i] } };
+  cases.senate = { ...mixed, picks: { ...mixed.picks,
+    'p3-year-end': [/tell him i accept/i], 'personal-amanda-crossroads': [/hand over everything/i],
+    'gov-inquiry': [/publish/i], 'term-case': [/through counsel/i],
+    'term-midterm-allocation': [/keep the balance/i], 'term-final-allocation': [/keep the balance/i],
+    'term-treasury-late': [/pay down what/i],
+    'term-files-reckoning': [/open the cleared/i, /give the department/i],
+    'p1-treasury-briefing': [/last government.s doing/i, /cost to finish/i, /prepare all three/i],
+    'term-nomination': [/seek the popular movement/i, /file the popular movement/i, /^communications$/i, /offer communications/i] } };
+  cases.dura = { ...cases.senate, setup(game) {
+    // Same policies. Spend one available PT on an actual district visit in each of the last seven turns.
+    const close = game.endTurn.bind(game);
+    game.endTurn = () => {
+      if (game.state.turnIndex > 15) game.doFreeAction('regional_visit', 'ibicui');
+      return close();
+    };
+  } };
+  const proof: Record<string, string[]> = {
+    workers: ['workers'], institute: ['stick'], beaches: ['beaches'], strawberry: ['domestic'], privatise: ['market'],
+    threeAxes: ['dictum', 'principles', 'lastDay', 'veni'], fontes: ['order', 'spineless'],
+    dura: ['wonderful', 'dura'],
+  };
   for (const [name, route] of Object.entries(cases)) {
     const seed = name === 'members' ? 17 : 1;
     const { game, warnings } = runRoute({ ...route, seed });
     const s = game.state, f = s.flags;
-    rows.push({ name, seed, warnings, ending: f.term_ending, ...termRecord(s), approval: nationalAvg(s,'approval'),
+    if (proof[name]) {
+      expect(warnings, name).toEqual([]);
+      for (const id of proof[name]!) expect(f['achievement.' + id], name + ' / ' + id).toBeTypeOf('number');
+    }
+    if (name === 'senate' || name === 'dura') {
+      expect(warnings, name).toEqual([]);
+      expect(f.term_ending, name).toBe('removed');
+      expect(Number(f.approval_at_removal) > 60).toBe(name === 'dura');
+      expect(!!f['achievement.dura']).toBe(name === 'dura');
+      expect(f['achievement.lastDay']).toBeUndefined();
+    }
+    const unlocked = warnings.length ? [] : Object.keys(achievementNames).filter(id => f['achievement.' + id] !== undefined);
+    rows.push({ name, seed, warnings, unlocked, peak: f['peak.approval'], atRemoval: f.approval_at_removal, ending: f.term_ending, ...termRecord(s), approval: nationalAvg(s,'approval'),
       military: s.nation.militaryProwess, awards: warnings.length ? [] : termAchievements(s),
       completed: [1,2,3,4].map(i => f['project' + i + '_operating']),
       orders: [1,2,3,4].map(i => f['project' + i + '_awarded']),
@@ -95,6 +162,8 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
   }
   writeFileSync(path!, JSON.stringify(rows));
   expect(rows.length).toBeGreaterThan(20);
+  const granted = new Set(rows.flatMap(r => r.unlocked));
+  for (const id of Object.keys(achievementNames)) expect(granted.has(id), id).toBe(true);
   const witnessed = new Set(rows.flatMap(r => r.awards));
   for (const key of ['veni','great','midas','shot','granary','wood','tanker','drought','blue','bffs','red','secondShift']) expect(witnessed.has(key), key).toBe(true);
 }, 600000);
