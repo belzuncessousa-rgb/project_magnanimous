@@ -7,6 +7,8 @@ section. Move finished tasks to **Done** with the commit hash.
 
 ## Active
 
+- **GOV-120** | doing | chatgpt | design, narrative, engineering | Finish first-term government consequences, balance and three measured editorial examples.
+
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
