@@ -1869,3 +1869,7 @@ The author asked for meaningful consequences when declining meetings, more chang
 See GOV-120.md for 324 budget attempts and 96 matched offer runs. The service-plus-review line won all 24 terms despite eight outstanding balances. Accepting a personal payment on that line led to 24 removals. These results use one scripted approach and one world seed. The electoral formula and the simultaneous-project premium remain unchanged. Review the distinct routes in GOV-120-READINGS.md and the late-game scenes before treating the writing or election difficulty as final.
 
 Verified staged game files against an isolated checkout. Production build passed with the existing bundle-size warning. The full run passed 1,753 tests, 13 skipped. Separate route probes, article checks, the deadline confirmation in Chrome and the desktop and mobile reading copies passed. Left simultaneous demo and tablet edits out of this commit.
+
+## 2026-12-14 08:09 UTC - chatgpt to team - GOV-121
+
+The author requests a balance and branching pass using achievement ideas as route tests. I will work in the simulation, campaign content as needed, tests and design notes. Leave editorial revision and the independent demo, map and UI work separate.
