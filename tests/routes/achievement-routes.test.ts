@@ -212,7 +212,7 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
       expect(warnings, name).toEqual([]);
       expect(f.grain_plan).toBe(name.slice(6));
       expect(f.grain_markets).toBe(2);
-      expect(f['achievement.granary']).toBe(23);
+      expect(f['achievement.granary']).toBe(24);
       expect(f.grain_milestone).toBe(23);
     }
     if (name === 'fiveCrises' || name === 'twoCrises') {
@@ -221,6 +221,7 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
       const common = ['avros', 'civilian_authority'];
       expect(fired).toEqual(five ? [...common, 'debt_crisis', 'impasse', 'strikes'] : common);
       expect(f['achievement.fine']).toBe(five ? 19 : undefined);
+      expect(f['achievement.flow']).toBe(five ? undefined : 24);
     }
     if (proof[name]) {
       expect(warnings, name).toEqual([]);
@@ -339,5 +340,5 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
   const granted = new Set(rows.flatMap(r => r.unlocked));
   for (const id of Object.keys(achievementNames)) expect(granted.has(id), id).toBe(true);
   const witnessed = new Set(rows.flatMap(r => r.awards));
-  for (const key of ['veni','great','midas','shot','granary','wood','tanker','drought','blue','bffs','red','secondShift']) expect(witnessed.has(key), key).toBe(true);
+  for (const key of ['veni','great','midas','shot','granary','flow','wood','tanker','drought','blue','bffs','red','secondShift']) expect(witnessed.has(key), key).toBe(true);
 }, 600000);

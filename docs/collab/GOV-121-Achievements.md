@@ -256,15 +256,11 @@ Example · G3 state-led line · reelected · GDP +23.4% · Living conditions +21
 
 ### 37. Granary of the World
 
-Implemented in [GOV-133](GOV-133.md). Earned at turn settlement after Tapira exports nine million tonnes of wheat, with at least three million received by each of two foreign markets. All three agricultural programmes qualify. The player sees the earned title.
+Finish the first term with Tapira's GDP at least 55% above its inaugural level. All sources of growth count. The [wheat exchange](GOV-133.md) still reports its own delivery milestone.
 
 ### 38. Let It Flow
 
-**Played** · Finish the term without the Ibicuí strike crisis ever firing.
-
-Keep as an early prevention goal. Settling a strike after it begins cannot earn it.
-
-Example · Earlier audit benchmark · services, rail agenda, lower taxes · reelected · GDP +20.7% · Living conditions +9.4 points
+Finish the first term without the Ibicuí port strike crisis firing. A warning leaves the award available. Once the strike begins, a negotiated settlement or decree cannot restore eligibility.
 
 ### 39. A Quick Coffee
 

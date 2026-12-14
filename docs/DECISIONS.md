@@ -362,3 +362,7 @@ Nara is a popular singer. She brings her audience to Lara’s campaign. She has 
 ## 2026-12-14 - Granary of the World
 
 Tapira can become a major agricultural exporter under mechanised private estates, agrarian reform with credit and cooperatives, or a state-led programme of investment and coordinated production. All three should be viable. They should differ in who receives the income and in their consequences for living conditions, political stability and the Treasury. Keep the achievement name Granary of the World.
+
+## 2026-12-14 - Tapira GDP target
+
+Granary of the World requires Tapira's GDP to grow by at least 55% over Lara's first term. Growth from any source counts.

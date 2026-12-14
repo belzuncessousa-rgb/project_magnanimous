@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadContent } from '../src/content/loader';
 import { Game } from '../src/game/game';
 import { deliveryTurn } from '../src/game/delivery';
-import { granary, grainReport, grainTurn } from '../src/game/grain';
+import { grainExportTargetMet, grainReport, grainTurn } from '../src/game/grain';
 import { earnedNames, settleAchievements, termAchievements } from '../src/game/achievements';
 import { delegate } from '../src/game/delegation';
 
@@ -46,10 +46,14 @@ describe('Wheat at the exchange', () => {
     step(later); settleAchievements(later);
     expect(earnedNames(later)).not.toContain('Granary of the World');
     step(later); settleAchievements(later);
-    expect(earnedNames(later,23)).toContain('Granary of the World');
+    expect(later.flags.grain_milestone).toBe(23);
+    expect(earnedNames(later,23)).not.toContain('Granary of the World');
     expect(later.flags.grain_shipped).toBe(9_000_000);
-    step(later); settleAchievements(later);
-    expect(later.flags['achievement.granary']).toBe(23);
+    step(later);
+    later.flags.term_ending = 'handover';
+    settleAchievements(later);
+    expect(later.flags.grain_milestone).toBe(23);
+    expect(later.flags['achievement.granary']).toBeUndefined();
     expect(earnedNames(later,24)).not.toContain('Granary of the World');
   });
 
@@ -61,10 +65,10 @@ describe('Wheat at the exchange', () => {
     for (let i = 0; i < 4; i++) step(s);
     expect(f.grain_shipped).toBe(12_000_000);
     expect(f.grain_premium).toBe(true);
-    expect(granary(s)).toBe(false);
+    expect(grainExportTargetMet(s)).toBe(false);
     f['grain_received.federation'] = 9_000_001;
     f['grain_received.zharan'] = 2_999_999;
-    expect(granary(s)).toBe(false);
+    expect(grainExportTargetMet(s)).toBe(false);
   });
 
   it('finishes a short order before opening another, caps the stock and reserves the domestic balance once', () => {
@@ -79,7 +83,7 @@ describe('Wheat at the exchange', () => {
     expect(f).toMatchObject({ 'grain_received.federation':3_000_000, 'grain_received.zharan':1_000_000, grain_shipped:4_000_000 });
     expect(home.flags).toMatchObject({ grain_shipped:3_000_000, grain_reserve:1_000_000 });
     expect(home.regions.ibira!.household).toBeCloseTo(before + 1/6);
-    expect(granary(s)).toBe(false);
+    expect(grainExportTargetMet(s)).toBe(false);
   });
 
   it('lets good roads replace lost train slots with an extra sailing, while a poor road cannot', () => {
@@ -89,12 +93,12 @@ describe('Wheat at the exchange', () => {
       Object.assign(s.flags, { grain_buyer:'federation', rail_shipping:true, rail_export_order:'reserved' });
       step(s); s.flags.grain_followup='zharan';
       step(s); step(s);
-      expect(granary(s)).toBe(false);
+      expect(grainExportTargetMet(s)).toBe(false);
       step(s);
     }
-    expect(granary(good)).toBe(true);
+    expect(grainExportTargetMet(good)).toBe(true);
     expect(good.flags.grain_milestone).toBe(24);
-    expect(granary(poor)).toBe(false);
+    expect(grainExportTargetMet(poor)).toBe(false);
   });
 
   it('checks the port and the market before giving credit and has no catch-up payment', () => {
@@ -112,7 +116,7 @@ describe('Wheat at the exchange', () => {
     s.countries.arenza!.embargo = true;
     step(s);
     expect(f.grain_shipped).toBe(3_000_000);
-    expect(granary(s)).toBe(false);
+    expect(grainExportTargetMet(s)).toBe(false);
   });
 
   it('lets arrears idle the state fleet and applies pilot limits to every operator', () => {

@@ -274,3 +274,66 @@ describe('Campaign awards', () => {
     expect(termAchievements(s)).toEqual(expect.arrayContaining(['principles', 'lastDay', 'veni']));
   });
 });
+
+describe('End-of-term regional achievements', () => {
+  it('measures Tapira alone against its actual opening output, including the precise threshold', () => {
+    const s = fresh();
+    s.turnIndex = 24;
+    s.flags.term_ending = 'defeated';
+    s.flags['baseline.output.tapira'] = 200;
+    s.regions.ibicui!.output *= 4;
+    s.regions.tapira!.output = 309.999;
+    expect(termAchievements(s)).not.toContain('granary');
+    s.regions.tapira!.output = 310;
+    settleAchievements(s);
+    expect(earnedNames(s, 24)).toContain('Granary of the World');
+    expect(s.flags.grain_plan).toBeUndefined();
+  });
+
+  it('waits for the final result and ignores a temporary boom and an early removal', () => {
+    const s = fresh();
+    s.regions.tapira!.output *= 2;
+    settleAchievements(s);
+    expect(s.flags['achievement.granary']).toBeUndefined();
+    const removed = structuredClone(s);
+    removed.flags.term_ending = 'removed';
+    expect(termAchievements(removed)).not.toContain('granary');
+    s.regions.tapira!.output = 400;
+    s.flags.term_ending = 'reelected';
+    expect(termAchievements(s)).not.toContain('granary');
+  });
+
+  it('uses the original fiscal reference on old saves and preserves an award earned under the old rule', () => {
+    const s = fresh();
+    delete s.flags['baseline.output.tapira'];
+    s.flags.term_ending = 'handover';
+    s.regions.tapira!.output = 418.5;
+    expect(termAchievements(s)).toContain('granary');
+    delete s.nation.baseOutputs;
+    expect(termAchievements(s)).not.toContain('granary');
+    s.flags['achievement.granary'] = 23;
+    s.turnIndex = 24;
+    settleAchievements(s);
+    expect(earnedNames(s, 23)).toContain('Granary of the World');
+    expect(earnedNames(s, 24)).not.toContain('Granary of the World');
+  });
+
+  it('allows a warning and prevention, but a settlement after the strike still misses Let It Flow', () => {
+    const s = fresh();
+    s.crisis.strikes = { meter:1, signalled:true, fired:false };
+    expect(termAchievements(s)).not.toContain('flow');
+    s.flags.term_ending = 'handover';
+    expect(termAchievements(s)).toContain('flow');
+    const prevention = structuredClone(s);
+    settleAchievements(prevention);
+    expect(earnedNames(prevention)).toContain('Let It Flow');
+    s.crisis.strikes.fired = true;
+    expect(termAchievements(s)).not.toContain('flow');
+    delete s.crisis.strikes;
+    for (const signal of ['seen_crisis_strikes','crisis_strikes','strike_outcome']) {
+      s.flags[signal] = signal === 'strike_outcome' ? 1 : true;
+      expect(termAchievements(s)).not.toContain('flow');
+      delete s.flags[signal];
+    }
+  });
+});

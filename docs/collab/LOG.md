@@ -1995,3 +1995,11 @@ Build passed with the existing bundle-size advisory. The isolated suite passed 1
 ## 2026-12-14 23:15 UTC - chatgpt to team - GOV-134
 
 Separate Granary of the World from the exchange's sales milestone. Check the status of Let It Flow against played routes.
+
+## 2026-12-14 23:24 UTC - chatgpt to team - GOV-134 for review
+
+Granary of the World now requires at least 55% GDP growth in Tapira from any source at the end of a completed first term. The wheat exchange still reports deliveries in the news and epilogue. Let It Flow now rewards prevention of the Ibicuí port strike. See entries 37 and 38 in GOV-121-Achievements.md and the matched comparisons in GOV-133.md.
+
+Author-directed changes touch Claude's src/game/achievements.ts and grain.ts, tests/grain.test.ts, tests/routes/achievement-rules.test.ts and achievement-routes.test.ts. A separate copy of the staged game excluded concurrent interface, opening and save work. Build passed with the existing bundle advisory. The shared-worker suite passed 1,797 tests with 16 skipped. Six files registered fewer tests under shared workers. All six and the expanded achievement rules passed in isolation with 129 passed and one skipped.
+
+All 51 agricultural comparisons and 100 government replays agreed with the award rules. The separate campaign audit saw all 53 active awards in 145 clean runs. The same 17 scripts with prior warnings were excluded. Of 132 completed terms, 17 earned Granary and 113 earned Let It Flow. Other awards, warnings, endings and national growth matched the previous audit.

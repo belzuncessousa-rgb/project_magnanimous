@@ -67,7 +67,7 @@ function open(s: GameState, buyer: Buyer) {
   return !powerBreaks(s).zharan;
 }
 
-export function granary(s: GameState) {
+export function grainExportTargetMet(s: GameState) {
   const f = s.flags;
   return Number(f.grain_shipped) >= 3 * LOT && buyers.filter(id => Number(f['grain_received.' + id]) >= LOT).length >= 2;
 }
@@ -137,7 +137,7 @@ export function grainTurn(s: GameState) {
   const income = f.grain_plan === 'cooperative' ? 2.5 : f.grain_plan === 'public' ? 0.95 : 0.2;
   move(s, 'household', income * receipts);
   f.grain_markets = buyers.filter(k => Number(f['grain_received.' + k]) >= LOT).length;
-  if (granary(s)) f.grain_milestone ??= s.turnIndex;
+  if (grainExportTargetMet(s)) f.grain_milestone ??= s.turnIndex;
 }
 
 export function grainReport(s: GameState): string {
