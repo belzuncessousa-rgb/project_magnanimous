@@ -14,6 +14,14 @@ turn: 2
 
 ## opening
 
+`[if: flag.delta_restricted]` The port association has brought a petition. The first entry is a mill that paid for a full boat and had to wait for a second sailing.
+
+`[if: flag.delta_response == 'lighter' && flag.delta_load && !flag.delta_restricted]` The first question from the merchants is about the extra handling charge on the upriver run. The second is who will pay it once the campaign is over.
+
+`[if: flag.water_recovered]` The chamber has put the old loading limits beside this week's figures. The boats are carrying full loads again.
+
+`[if: flag.water_register == 'public' && !flag.water_warning && !flag.river_load]` The university has brought the old newspaper cutting about the Arvane. The researchers want to keep publishing the figures after the election, whoever wins.
+
 The chair at the chamber of commerce hands the agenda to the university delegation. A municipal official starts to speak before the chair has come back to her seat. He has brought two sets of instructions from the office.
 
 > **Lara Vento:** "Are both of those for me?"

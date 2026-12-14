@@ -16,6 +16,28 @@ turn: 3
 
 ## opening
 
+`[if: !flag.delta_load || flag.tekoku_external_jurisdiction]` `→ works`
+
+Marne takes a call from Atiaiaba. The pilot on the line has just brought in the morning boat.
+
+> `[if: flag.delta_restricted]` **Pilot:** "We left a third of the cargo at the upriver wharf. Your office wants a date for the balance. Can I book a second crew?"
+
+> `[if: !flag.delta_restricted]` **Pilot:** "We're still making the run in one trip. I've got a spare crew until Friday if you want to take a little less on each boat."
+
+> **Tobias Marne:** "The water board wants the same money for temporary filters. We can help the port or we can help the towns."
+
+> `[if: flag.water_register == 'public']` **Lara Vento:** "I saw the stations' readings. This started upriver."
+
+> `[if: flag.bank_repair == 'mine' || flag.bank_repair == 'restore' || flag.bank_repair == 'city']` **Tobias Marne:** "We've sent the orders upriver. It'll take time for the channel to clear."
+
+1. **"Keep the normal schedule. Give the board the next readings."** `[flag: delta_response = watch]` `→ works`
+2. **"Hire the second crew. Carry smaller loads until the channel clears."** `[cost: 5 FC]` `[flag: delta_response = lighter]` `→ works`
+   ↳ > **Pilot:** "I'll post the extra sailings. The merchants will have to pay for handling twice."
+3. **"Pay for the filters at the town intakes."** `[cost: 6 FC]` `[flag: delta_response = filters]` `→ works`
+   ↳ > **Tobias Marne:** "That'll save families buying water by the can. The pilots will keep their own loading limits."
+
+## works
+
 Marne clears a space on your desk for two thick folders. In the one marked for handover, each work order has a notice tucked behind it where the local office has confirmed that work is complete.
 
 > `[if: flag.project1_awarded == 1 && flag.project1_operating && flag.taua_award_scope == 'road']` **Tobias Marne:** "At Tauá you can take the survey road right down to the landing now. The local office has signed for both. The yard's still at the proposal stage."

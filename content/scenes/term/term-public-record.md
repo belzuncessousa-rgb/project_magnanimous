@@ -16,6 +16,26 @@ follows: term-nomination   # merged by meeting (revision, December 2026): Livia 
 
 ## opening
 
+`[if: !flag.water_warning && !flag.river_load && !flag.delta_load && !flag.tekoku_external_jurisdiction && flag.outfall_order]` The port has returned its freight book. For the whole of the review period the pilots kept the usual loading marks on the Ibira.
+
+`[if: flag.wells_serving && flag.well_order == 'rotation']` The four towns on the well schedule have asked to keep the morning hours. The packing sheds want the agreement reviewed after the harvest.
+
+`[if: flag.wells_serving && flag.well_order == 'repair']` The district engineer has attached the maintenance dates for the hill tanks. All four towns drew water at noon on the day of the inspection.
+
+`[if: flag.water_register == 'public']` The press copy includes the readings from both rivers, station by station. A reporter has already asked for the returns from your first budget.
+
+`[if: flag.delta_restricted && !flag.tekoku_external_jurisdiction]` The pilots at Atiaiaba are still limiting cargo on the Ibira run. The latest figures list the freight left for the following sailing.
+
+`[if: flag.delta_filters_on && !flag.tekoku_external_jurisdiction]` The water board has kept the town intakes open with the new filters.
+
+`[if: flag.water_recovered]` The district offices have lifted the last water advisory. The handover file keeps the dates of the closures.
+
+`[if: flag.forest_visits]` The councils have attached a list of paid visits to the falls. The ticket office is taking bookings for next year.
+
+`[if: flag.frontier_order == 'corridor' && !flag.forest_visits]` The councils have a permit for the route to the falls. The visitor column reads zero for this month.
+
+`[if: flag.well_short]` Four towns in Mognagna still have dry taps by noon.
+
 > **Livia Harvan:** "The press office wants an account of what we’ve done. I’ve checked what we can publish. Anything we still owe someone an answer on is here, with the name of the office handling it."
 
 > `[if: flag.project1_access_reply == 'public']` **Livia Harvan:** "The district offices have posted the exact area served by the first order, with the contact for people outside it."

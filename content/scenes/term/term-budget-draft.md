@@ -30,4 +30,15 @@ Fontes has put two letters side by side on your desk. One is from the schools th
 
 > **Alexander Fontes:** "When the parties reach their usual agreements, we come away with 7.0 to 13.0 a turn more than we started with."
 
-1. **"Review the proposed totals."** `[open: budget-draft]`
+He holds a smaller slip against the light. Four columns are headed January. Two of them have last year's date.
+
+> **Alexander Fontes:** "You asked Tobias about the rivers. Here's what he meant. The farms take a reading before they start their pumps. The port takes one after lunch."
+
+> **Lara Vento:** "Can't they agree on a time?"
+
+> **Alexander Fontes:** "If you chair the first call. They'll want to know whether anyone else gets to see how much they draw."
+
+1. **"Leave the stations on their own schedules. Let’s review the proposed totals."** `[flag: water_register = local]` `[open: budget-draft]`
+   ↳ > **Alexander Fontes:** "I'll send the university the monthly returns."
+2. **"Put me on the call. Same hour, both rivers, and publish the readings. Then we'll do the totals."** `[cost: 1 PT]` `[flag: water_register = public]` `[business opinion -1]` `[media opinion +1]` `[open: budget-draft]`
+   ↳ > **Alexander Fontes:** "Give me a minute. The growers' office has a habit of ringing off as soon as the university joins."

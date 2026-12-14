@@ -106,6 +106,46 @@
   "\"The council's doubt is fair. I will have that decision looked at again.\"",
   "\"Kunasai's universities will set their own rules. Thank the Academy for us.\""
  ],
+ "env-frontier/deed/0": [
+  "\"Keep the herds on the old pasture. Renew those leases only.\"",
+  "\"Take the advance. Open the south bank for grazing.\"",
+  "\"Give the councils the corridor. Pay for the ranger road and let the boatmen keep the fares.\"",
+  "\"Publish the names first. Freeze the applications and send the register to Justice.\""
+ ],
+ "env-frontier/opening/0": [
+  "\"How much of the bank would they clear?\"",
+  "\"Show me where to sign.\""
+ ],
+ "env-inspection/opening/0": [
+  "\"Leave the current orders in place. Keep the monthly tests.\"",
+  "\"Send the university team to Tauá. Fit the return line.\"",
+  "\"Hire the engineers for Tauá. Fit the return line.\"",
+  "\"Buy back the river strip. Plant it and move the fence.\"",
+  "\"Give Ibicuí the second line. Finish the work before the rains.\"",
+  "\"Inspect the path with the councils and certify the new landing.\""
+ ],
+ "env-outfalls/opening/0": [
+  "\"What does the mill want?\"",
+  "\"Can we put in a separate line?\"",
+  "\"Let me speak to whoever signs the permit.\""
+ ],
+ "env-outfalls/permit/0": [
+  "\"Keep the staggered hours. The late rinse waits until the evening peak passes.\"",
+  "\"Use the open trench. Give the district its own drain and settling tanks.\"",
+  "\"Pay for the second line and the settling tanks.\"",
+  "\"Let the second shift start. Allow the overflow until the sanitation works can take it.\""
+ ],
+ "env-outfalls/questions/0": [
+  "\"What does the mill want?\"",
+  "\"Can we put in a separate line?\"",
+  "\"Let me speak to whoever signs the permit.\""
+ ],
+ "env-permit/opening/0": [
+  "\"Keep the ponds in the contract. Send me the readings once it opens.\"",
+  "\"Pay for the pumps. Use the local team.\"",
+  "\"Bring in the engineers and put the water back through the works.\"",
+  "\"Sign the waiver and take the refund.\""
+ ],
  "fiscal-accounts/opening/0": [
   "\"Prepare a public reply with dates we can substantiate.\"",
   "\"Give me a timetable for the orders already authorized.\"",
@@ -1221,7 +1261,9 @@
   "\"Take the surveyor off estimates and tender the trenches separately.\""
  ],
  "p2-dry-season/close/0": [
-  "Return to Sugar Bay"
+  "Return to Sugar Bay",
+  "\"Households get the mornings. I'll talk to the shed owners.\"",
+  "\"Send the crew. I want the tanks holding water before the next dry season.\""
  ],
  "p2-dry-season/decide/0": [
   "\"An emergency programme: water, food and seed for the forty towns.\"",
@@ -2720,7 +2762,8 @@
   "\"What would the opposition need in writing?\""
  ],
  "term-budget-draft/opening/0": [
-  "\"Review the proposed totals.\""
+  "\"Leave the stations on their own schedules. Let’s review the proposed totals.\"",
+  "\"Put me on the call. Same hour, both rivers, and publish the readings. Then we'll do the totals.\""
  ],
  "term-budget-vote/opening/0": [
   "\"Call the Senate vote.\"",
@@ -2890,6 +2933,11 @@
   "\"Draw on the Fund offer.\""
  ],
  "term-delivery-late/opening/0": [
+  "\"Keep the normal schedule. Give the board the next readings.\"",
+  "\"Hire the second crew. Carry smaller loads until the channel clears.\"",
+  "\"Pay for the filters at the town intakes.\""
+ ],
+ "term-delivery-late/works/0": [
   "\"Attach the outstanding payments.\"",
   "\"Attach the next service decision.\"",
   "\"Send the appraisal for the next investment review.\"",

@@ -146,5 +146,101 @@
     "text": "Planning has one contract available. The Tapira approach and the northern road are both on the coalition list.",
     "chapter": 6,
     "turn": 2
+  },
+  {
+    "id": "water-gauges",
+    "kind": "report",
+    "location": "capital",
+    "when": "!flag.term_ending && (flag.water_register == 'public')",
+    "title": "The two rivers now have a common register",
+    "text": "The port and the inland pumping stations took their first readings at the same hour. The university has published the returns. District offices can now compare hours lost to pumping restrictions."
+  },
+  {
+    "id": "water-wells",
+    "kind": "report",
+    "location": "mognagna",
+    "when": "!flag.term_ending && (flag.well_short)",
+    "title": "Four towns report dry taps at midday",
+    "text": "The packing sheds draw from the same bed as the towns. Water deliveries can cover part of the shortfall. The public health office lists storage and permanent supply as the remaining problems."
+  },
+  {
+    "id": "water-tanks",
+    "kind": "report",
+    "location": "mognagna",
+    "when": "!flag.term_ending && (flag.wells_serving && flag.well_order == 'repair')",
+    "title": "Hill tanks back in use",
+    "text": "The two upper tanks held their overnight fill. The lower streets now draw by gravity. The district has added the tanks to its maintenance rounds."
+  },
+  {
+    "id": "water-mill",
+    "kind": "report",
+    "location": "ibicui",
+    "when": "!flag.term_ending && (flag.outfall_turns >= 1 && !flag.outfalls_connected)",
+    "title": "Overflow gate opened above the town intake",
+    "text": "The night shift has begun testing below the dye works. Overflow is affecting household water. The municipal office can separate the drains, or the sanitation network can take the extra flow once it opens."
+  },
+  {
+    "id": "water-mine",
+    "kind": "report",
+    "location": "ibira",
+    "when": "!flag.term_ending && (flag.taua_discharge)",
+    "title": "Intake below Tauá fails its test",
+    "text": "Samples taken above the yard passed. The office below the wash house reports a health risk and interrupted fishing trips. Planning has priced a return line. Treatment requires timely operating payments."
+  },
+  {
+    "id": "water-loop",
+    "kind": "report",
+    "location": "ibira",
+    "when": "!flag.term_ending && (flag.taua_treated && !flag.mine_water_turns)",
+    "title": "Tauá returns wash water to the plant",
+    "text": "The operator kept the pumps running through the last inspection. The downstream sample passed. The land register and any outstanding objections to the boundary remain separate."
+  },
+  {
+    "id": "water-silt",
+    "kind": "report",
+    "location": "tapira",
+    "when": "!flag.term_ending && (flag.bank_silt >= 1)",
+    "title": "Pilots move the south bank markers",
+    "text": "New pasture has opened a route for cattle trucks. Pilots report shallower approaches below the leases. A planted strip would protect the bank but take part of the grazing land out of use."
+  },
+  {
+    "id": "water-visits",
+    "kind": "report",
+    "location": "ibira",
+    "when": "!flag.term_ending && (flag.forest_visits)",
+    "title": "First paid crossings to the falls",
+    "text": "The councils have opened bookings. Guides and pilots share the fares. The cooperative will suspend its runs if security deteriorates or water below the yard fails inspection."
+  },
+  {
+    "id": "water-standdown",
+    "kind": "report",
+    "location": "ibira",
+    "when": "!flag.term_ending && (flag.frontier_order == 'corridor' && !flag.forest_visits && chapter >= 6)",
+    "title": "The cooperative is holding its boats",
+    "text": "The route has been reserved. The pilots require safe passage, an accessible landing and a clean water test before they take bookings."
+  },
+  {
+    "id": "water-terms",
+    "kind": "report",
+    "location": "ibira",
+    "when": "!flag.term_ending && (flag.veldmoor_water_objection)",
+    "title": "Academy requests the field returns",
+    "text": "Veldmoor has cited the environmental terms of the scientific exchange. The embassy has lowered its assessment of cooperation and requested the original returns from the upper basin."
+  },
+  {
+    "id": "water-delta",
+    "kind": "report",
+    "location": "tekoku",
+    "when": "!flag.term_ending && (flag.delta_restricted && !flag.tekoku_external_jurisdiction)",
+    "title": "Reduced loads on the Ibira approach",
+    "text": "Atiaiaba pilots have limited loads on the river. Merchants are paying for extra handling, and the water board is testing town intakes. Reducing discharge upstream takes time to help the port."
+  },
+  {
+    "id": "water-restore",
+    "kind": "report",
+    "location": "tekoku",
+    "when": "!flag.term_ending && (flag.water_recovered && !flag.tekoku_external_jurisdiction)",
+    "title": "Last advisory lifted on the Ibira",
+    "text": "The last reach has passed inspection. Pilots have withdrawn the loading limits and the water board has resumed its regular rounds. Lost earnings from the restricted weeks remain in the accounts."
   }
 ]

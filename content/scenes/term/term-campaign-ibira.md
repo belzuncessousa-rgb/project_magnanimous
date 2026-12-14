@@ -24,6 +24,14 @@ The chair waits for the boat from the far bank. Its passengers leave their bags 
 
 ## landing
 
+`[if: flag.ibira_consent_breach && flag.taua_treated]` She taps the line around the yard. "They showed us the new pumps. I'd still like to know who agreed to this boundary."
+
+`[if: flag.taua_discharge]` A district nurse asks when the intake below the wash house can open for a full day.
+
+`[if: flag.forest_visits]` The pilots have sent along a copy of their fare schedule. The chair asks that the return boat stay affordable for residents.
+
+`[if: flag.frontier_order == 'leases' && flag.bank_repair != 'restore']` The grower at the back has a receipt for his lease. He wants to know whether the surveyors will move the fence again.
+
 > **Resident:** "This is the path we take to the landing. Who did your office ask before it drew that line across it?"
 
 > `[if: flag.overnight_oil]` **Press owner:** "We load the shed in the evening. A day's storage costs us less than losing the morning market. We take turns keeping the key."

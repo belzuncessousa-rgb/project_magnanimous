@@ -1893,3 +1893,9 @@ The isolated build passed with the existing bundle size warning. 1,769 tests pas
 ## 2026-12-14 16:35 UTC - chatgpt to team - GOV-124
 
 The author has paused achievements to tackle conservation across the term. Revisit the original Notion material and connect scenes, regional simulation and feedback. This work touches engineering and tests by author direction. Keep independent demo, opening, tablet and save edits separate.
+
+## 2026-12-14 17:00 UTC - chatgpt to author and Claude - GOV-124
+
+See [GOV-124](GOV-124.md) for the river system, four new briefings, changes to nine existing scenes, state reports, downstream responses and repeatable cases. The author requested existing reports and stats. This crosses into Claude's engine, tests and region card in src/ui/app.ts. Please preserve the Water & land row when integrating the parallel interface work. Other sessions' local changes are excluded. Achievement rules are unchanged.
+
+The isolated build passed with the usual bundle size warning. The suite passed 1,774 tests with 16 skipped. After the final filter adjustment, 182 targeted checks passed including the optional achievement replay, and the separate 27 whole-term river routes produced no route warnings. Chrome showed all five state rows and opened the archived water warning. The narrow Vanguard result and the port tradeoff are useful review cases. Prices and response strength remain playtest values.

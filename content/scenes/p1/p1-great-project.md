@@ -29,6 +29,16 @@ Marne nods.
 
 > **Tobias Marne:** "That will allow us to begin the detailed work on the proposal you select."
 
+A blue pencil line runs through the margins of three of the drawings. You put the sheets together. It's the same river.
+
+> **Lara Vento:** "Is this the one they were writing about in the paper? The low reading at Atiaiaba?"
+
+> **Tobias Marne:** "That was the Arvane. This is the Ibira. Follow it up from Tekoku and you pass the mills in Ibicuí, the farms in Tapira and then our site at Tauá."
+
+> **Lara Vento:** "Who's got the figures for the whole length of it?"
+
+> **Tobias Marne:** "I can get you five very good sets of figures. The dates won't match."
+
 Fontes has left the signature box on his payment schedule empty.
 
 Mertens takes his seat.

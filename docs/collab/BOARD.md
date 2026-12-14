@@ -10,7 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
-| GOV-124 | chatgpt | doing | design, narrative, mechanics | Conservation across the first term, regional effects and feedback | Author request, 14 December |
+| GOV-124 | chatgpt | review | design, narrative, mechanics | Conservation across the first term, regional effects and feedback | [Design and tests](GOV-124.md) |
 | GOV-123 | author | todo | design | Decide on the standing political unit, funded minister dismissal and mine safeguards for 2, 24 and 25 | [Three open decisions](GOV-122.md#open-decisions) |
 | GOV-122 | chatgpt | review | design, mechanics, tests | First-term achievements 1–25, turn awards and verified routes | [Rules and comparisons](GOV-122.md) |
 | GOV-121 | chatgpt | review | design, mechanics, tests | Honest government, patronage, personal gain and first-term achievement routes | [Balance](GOV-121.md) · [Achievements](GOV-121-Achievements.md) |

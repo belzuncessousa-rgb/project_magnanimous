@@ -3,6 +3,7 @@ import { applyEffect } from '../core/effects';
 import { storyRoll } from '../core/rng';
 import { deliveryTurn, finishDeliveryDecision } from './delivery';
 import { exportTurn } from './exports';
+import { conservationTurn } from './conservation';
 import { growthTurn } from './growth';
 import { absentTurn, upkeepTurn } from './upkeep';
 import { chargeProjectUpkeep } from './term';
@@ -112,6 +113,7 @@ export function prepareStoryTurn(state: GameState): void {
     }
   }
   regionalBargains(state);
+  conservationTurn(state);
   if (!flags.term_ending) { upkeepTurn(state); absentTurn(state); growthTurn(state); chargeProjectUpkeep(state); }
   if (!flags.term_ending) {
     exportTurn(state);

@@ -19,6 +19,16 @@ turn: 3
 
 ## opening
 
+> `[if: flag.frontier_order == 'pasture' && flag.tapira_trial_recorded]` **Tobias Marne:** "Tapira's first returns are in. The growers are carrying more cattle on the same pasture. They've asked for better freight rates on the railway."
+
+> `[if: flag.frontier_order == 'leases']` **Tobias Marne:** "The cattle road is in use. Allow for more work on the banks if you choose the river network."
+
+> `[if: flag.frontier_order == 'corridor']` **Tobias Marne:** "The pilots want to know about the river network. A regular service would make the falls a good deal easier to reach. They still have to clear the route for passengers."
+
+> `[if: flag.outfall_turns]` **Alexander Fontes:** "Ibicuí is paying for night tests at the intake. If you finish the sanitation works we can put that district on the main line."
+
+> `[if: flag.well_short]` **Tobias Marne:** "Mognagna's four towns are in the first section of the water plan. They can share a permanent supply once it's open."
+
 Marne spreads the appraisals across the table. Fontes leaves the payment schedule beside them.
 
 Fontes lifts one of the appraisals by a corner. There's a second sheet underneath, in Marne's handwriting.

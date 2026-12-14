@@ -54,7 +54,8 @@ She leaves the pencil on the plan. The surveyor copies both marks onto his sheet
    ↳ The officer writes the instruction to suspend this stretch on the survey copy.
 2. **"Offer a revised concession with access and environmental conditions."** `[flag: ibira_landing = revision]` `→ town`
    ↳ > **Representative:** "Show us both places the boat ties up and the path between them. We'll take the revised plan to our meeting before we answer."
-   ↳ > **Official:** "I'll send the plan back for revision. The new draft will have to show how it keeps the path open and what checks the works will need on the riverbank."
+   ↳ > **Official:** "I'll send the plan back for revision. They'll have to keep the path open and catch the soil coming off the road. We'll need someone to check it at high water."
+   ↳ > **Representative:** "A university team would do. So would the municipal crew or the rangers. Bring the station records if you have them."
 3. **"Proceed where the government has authority."** `[flag: ibira_landing = excluded]` `→ town`
    ↳ > **Official:** "I'll mark the sections the title office has cleared and leave this landing and its path outside the proposed work. The community's request stays open."
 

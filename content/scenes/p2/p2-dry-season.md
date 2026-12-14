@@ -76,6 +76,21 @@ Porper asks a clerk for the driver's sheet. There are signatures against the fir
 
 ## close
 
-1. **Return to Sugar Bay** `[flag: seen_dry_season = true]`
+At the car Porper asks the driver to give him a minute.
+
+> **Julio Porper:** "I forgot the wells. Four towns on the road back are drawing from the same bed as the packing sheds. By noon the taps are dry."
+
+> **Lara Vento:** "And in the morning?"
+
+> **Julio Porper:** "Plenty. We could give the towns the morning and the sheds the afternoon. Or send a crew to mend the old tanks. They used to fill overnight."
+
+> `[if: flag.water_register == 'public']` **Julio Porper:** "With the readings you published I can give each shed a starting hour. They'll lose less work that way."
+
+1. **Return to Sugar Bay** `[flag: seen_dry_season = true]` `[flag: well_order = current]`
+   ↳ You leave the pumping hours with the towns.
+2. **"Households get the mornings. I'll talk to the shed owners."** `[flag: well_order = rotation]` `[flag: seen_dry_season = true]` `[business opinion -1]`
+   ↳ > **Julio Porper:** "Best ring before the foremen post tomorrow's shifts."
+3. **"Send the crew. I want the tanks holding water before the next dry season."** `[cost: 6 FC]` `[flag: well_order = repair]` `[flag: seen_dry_season = true]`
+   ↳ > **Julio Porper:** "The two on the hill first, then. They'll feed the lower streets by gravity."
 
 → END
