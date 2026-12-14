@@ -90,7 +90,7 @@ export function vanguardRecord(state: GameState): { economy: number; social: num
  */
 export function countryCourse(state: GameState): 'vanguard' | 'welfare' | 'market' | 'balance' {
   const f = state.flags;
-  if (f.candidate === 'cv' && vanguardRecord(state).acted) return 'vanguard';
+  if (f.candidate === 'cv' && f.return_outcome !== 'installed' && vanguardRecord(state).acted) return 'vanguard';
   const direction = f['record.economy_direction'];
   if (direction === 'market') return 'market';
   if (f['record.social'] === 'broad' && f['record.democracy'] !== 'eroded' && (direction === 'state' || f.labor_compact === true || f.minimum_wage === 'raised' || f.minimum_wage === 'indexed')) return 'welfare';
@@ -219,7 +219,8 @@ export function sphereRecord(state: GameState): void {
   const eroded = f['constitution.immunity'] === 'president' || f['constitution.immunity'] === 'both' || f.press_pressured || f.files_outcome === 'sealed' || f.own_file === 'suppressed';
   const strengthened = f.civic_right_in_force || f.archive_military_registers_open || f.files_outcome === 'opened' || f['constitution.emergency'] === 'review'
     || f['constitution.emergency'] === 'restricted' || f['constitution.service'] === 'merit';
-  f['record.democracy'] = f.authority_survived ? 'crisis_survived' : eroded && !strengthened ? 'eroded' : strengthened && !eroded ? 'strengthened' : 'held';
+  const politicalAbuse = f.political_service && (!f.service_closed || f.quay_voice === 'commission' || f.valadares_dead);
+  f['record.democracy'] = politicalAbuse ? 'eroded' : f.authority_survived ? 'crisis_survived' : eroded && !strengthened ? 'eroded' : strengthened && !eroded ? 'strengthened' : 'held';
   // read from graft itself (src/game/integrity.ts): what she tolerated, what Justice left unprosecuted, what the cartels bought
   f['record.corruption'] = graft(state) >= 4 || cartelOrderStands(state) ? 'captured'
     : exposure(state) >= 0.5 && graftSeen(state) > 0 ? 'scandal'

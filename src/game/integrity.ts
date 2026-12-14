@@ -37,7 +37,8 @@ export function graftRest(state: GameState): number {
   // programme can take the files. This changes ordinary graft drift, never the ballot directly.
   const backlog = f.audit_calendar === 'defer' && state.chapter <= 7 && !f['initiative.judicial'] &&
     f['budget.justice'] !== 'high' ? Math.max(0, I.justice.low! - justice) : 0;
-  return Math.max(0, deeds(state) + justice + bought + backlog);
+  const diverted = f.political_service && !f.service_closed && !f['initiative.judicial'] ? 0.6 : 0;
+  return Math.max(0, deeds(state) + justice + bought + backlog + diverted);
 }
 
 /** Graft now. A deed recorded since the last step counts already (so a fixture or a scene in progress reads right). */
@@ -71,6 +72,7 @@ export function exposureSources(state: GameState): Record<string, number> {
   const hearing = Boolean(f.hearing_requested || f.hearing_answered);
   const complicit = f.amendments === 2 || Boolean(f.shielded_avros) || f.avros_envelope === 2 || Boolean(f.corvel_held) || f.impasse_outcome === 6;
   return {
+    politicalOffice: f.service_public ? 1 : 0,
     hearing: f.crisis_avros && hearing ? 1 : 0,
     own_file: f.own_file && hearing ? 1 : 0,
     press_story: f.press_story === 'published' ? 0.5 : 0,

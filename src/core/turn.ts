@@ -226,10 +226,17 @@ export function costIndex(state: GameState): number {
 /** The cost of the state this turn (salaries, pensions, running costs): per capita, following the economy
  *  (costIndex), less the lasting saving of the lean-state choice (flag `lean_state`), and larger or smaller with the
  *  public share of the economy (control.ts costFactor). */
+// The chamber still votes the ministry totals. The standing executive office and
+// the negotiated weekend supplement are operating charges in the same accounts.
+function executiveCosts(state: GameState): number {
+  const f = state.flags;
+  return (f.political_service && !f.service_closed ? 0.6 : 0) + (f.quay_rate ? 0.4 : 0);
+}
+
 export function stateCost(state: GameState): number {
   const pop = nationalAvg(state, 'population');
   const lean = state.flags.lean_state ? 1 - T.resources.leanStateSaving : 1;
-  return pop * state.nation.costPerCapita * costIndex(state) * lean * costFactor(state) + publicTurnover(state);
+  return pop * state.nation.costPerCapita * costIndex(state) * lean * costFactor(state) + publicTurnover(state) + executiveCosts(state);
 }
 
 /** Everything the Treasury receives in a turn: taxes, and the receipts of what the state owns and operates (the whole
@@ -257,7 +264,7 @@ export function treasuryFlows(state: GameState, ministryBudgets = 0): { in: Reco
   const flows = {
     in: { domestic, trade, public: publicReceipts },
     out: {
-      state: running * Math.min(1, cost), publicCosts: running * Math.max(0, cost - 1) + publicTurnover(state), ministries: ministryBudgets,
+      state: running * Math.min(1, cost) + executiveCosts(state), publicCosts: running * Math.max(0, cost - 1) + publicTurnover(state), ministries: ministryBudgets,
       states: federalTransfers(state), interest: debtInterestDue(state),
     },
   };

@@ -193,6 +193,10 @@ It is past eight. Somebody has sent up sandwiches. Caio Mertens takes the chair 
 
 ## keln | The Vanguard's Price
 
+> `[if: flag.political_service == 'vanguard' && flag.service_renewal == 'bound' && !flag.service_closed]` **Ziara Keln:** "Before we begin, I'd like to know why the woman I sent you for a district job is ringing my delegates to ask how they'll vote at conference."
+
+> `[if: flag.quay_voice == 'commission' && flag.quay_rate]` **Ziara Keln:** "The Saturday money was welcome. Do remember that the people who pack the fruit on Friday are on a different agreement."
+
 ⚙️ Ziara Keln leads the Communist Vanguard. Her price for standing with Lara is a national wage floor before the election (economy-state `econ-wage-floor`). It is the same fact as Marco's platform ask in the kitchen at 6.3: one flag, `cv_price` = signed / declined / warned, written by whichever came first and not overwritten here. The national wage itself is `minimum_wage` = raised / indexed / refused (it must not touch `port_settlement`, the port's own deal). Fontes says what it costs; Lucia Brandt's federation will answer for it at 7.2 (`term-katanai-terms`) and the Vanguard's invitation at 8.1 reads it. A real decision, so it carries a compass mark. Deferred: the dossier's slower growth for four turns is not built; business opinion carries the cost.
 
 > `[if: flag.cv_price == 'signed']` **Ziara Keln:** "You signed our clauses in Marco's kitchen, Madam President. I am calling to ask when the first one becomes a wage."

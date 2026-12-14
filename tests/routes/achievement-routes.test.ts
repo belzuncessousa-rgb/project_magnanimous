@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { achievementNames, termAchievements } from '../../src/game/achievements';
 import { termRecord } from '../../src/game/election';
 import { nationalAvg } from '../../src/core/query';
+import { office, indexed, fatalOrder } from './power-plan';
 import { faithCases } from './faith-policy';
 import { policyCases } from './foreign-policy';
 import { sample } from './election-families';
@@ -171,7 +172,13 @@ it.runIf(path)('checks achievement routes against paid-for orders and the actual
   const crisisPlan = sample().find(x => x.family === 'good' && x.name === 'services, rail, tax lower')!.route;
   cases.fiveCrises = approach(crisisPlan, 'risk');
   cases.twoCrises = approach(crisisPlan, 'prepared');
+  const base = (id: string) => governments().find(g => g.name.startsWith(id + ' '))!.route;
+  cases.personalCertificate = office(base('G7'), false);
+  cases.conferenceCertificate = office(base('G6'), true, indexed);
+  cases.independentBench = office(base('G1'), false, fatalOrder);
   const proof: Record<string, string[]> = {
+    personalCertificate: ['castle', 'certificate'], conferenceCertificate: ['castle', 'certificate'],
+    independentBench: ['castle', 'die'],
     fiveCrises: ['swimming', 'fine'], twoCrises: ['survives'],
     ...policy.proof,
     'faith/oneHall': ['bread'], 'faith/parish': ['oldFaith'], 'faith/tour': ['eleven'],

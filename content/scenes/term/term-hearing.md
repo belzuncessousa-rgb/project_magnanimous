@@ -27,6 +27,10 @@ The committee clerk puts the exhibit list in front of you. The copy on the commi
 
 > `[if: !flag.inquiry_at_immunity && (flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both')]` **Committee clerk:** "The presidential clause governs the Justice Ministry. The Senate retains its power to hear evidence on removal."
 
+> `[if: flag.service_charge]` **Committee clerk:** "The Senate has added an article on the political office. The appointment orders and the President's answer to the budget committee are attached."
+
+> `[if: flag.service_charge && flag.valadares_dead]` **Committee clerk:** "The independent bench has also submitted the order bearing your signature in the Valadares case."
+
 > `[if: flag.case_source == 'port']` **Committee clerk:** "The exhibits include the quay log and the return your office sent to the first committee. Two skippers signed for the same tide. The return lists one. You may address the difference."
 
 > `[if: flag.hearing_records == 'withheld']` **Committee clerk:** "The committee's request in July went unanswered. It proceeds on the records it obtained elsewhere. The government's own are noted as withheld."

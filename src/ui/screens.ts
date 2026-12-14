@@ -102,6 +102,10 @@ export function showElectionReturn(root: HTMLElement, state: GameState, geo?: Ge
   const total = field.reduce((sum,c) => sum + c.count, 0) || 1;
   const byState = !!state.flags.pec_electoral_effective;
   const winner = field.find(c => c.word === state.flags.election_winner);
+  const counted = field.find(c => c.word === state.flags.return_winner);
+  const verdict = winner && counted && state.flags.return_outcome === 'installed'
+    ? `Count · ${counted.name} / Certified · ${winner.name}`
+    : winner ? `${state.flags.return_pending ? 'Count leader' : 'Elected'} · ${winner.name}` : 'First round · Runoff required';
   const map = s('svg', { viewBox: '20 405 560 640', class: 'returns-map', 'aria-hidden': 'true' });
   const labels = s('g', {});
   const normal = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
@@ -171,7 +175,7 @@ export function showElectionReturn(root: HTMLElement, state: GameState, geo?: Ge
         c.bar.style.width = share*100 + '%';
         c.number.textContent = byState ? String(done ? c.count : sums[i]) : pct1(share*100);
       });
-      const status = done ? winner ? `Elected · ${winner.name}` : 'First round · Runoff required' : `Counting · ${called} of ${regions.length} states called`;
+      const status = done ? verdict : `Counting · ${called} of ${regions.length} states called`;
       if (report.textContent !== status) report.textContent = status;
       if (done) action.textContent = 'Close';
       else frame = requestAnimationFrame(now => draw(now - start));

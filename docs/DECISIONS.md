@@ -340,3 +340,9 @@ Lara can establish a state religion by naming an official church and winning a c
 ## 2026-12-14 - This Is Fine
 
 Keep achievement 29, This Is Fine, hidden until the player earns it.
+
+## 2026-12-14 - The first-term limit on presidential power
+
+Lara can concentrate political power around the presidency or ally herself with hardliners in the Communist Vanguard. The nationalist movement remains Solano's. Kesht is a professional public servant. Risk should come from Lara's conduct, the obligations she assumes and the possibility of public exposure.
+
+The most extreme first-term outcome is apparent reelection after losing the vote. It should be difficult, covert and capable of failure. There is no overt dictatorship in the first term. The Senate retains its legislative and budget powers.

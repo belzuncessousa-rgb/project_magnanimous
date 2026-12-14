@@ -11,6 +11,7 @@ import { foreignStance, powerBreaks, RECORD_TUNING } from './record';
 export { rememberHighs };
 
 export const achievementNames: Record<string, string> = {
+  castle: 'The Woman in the High Castle', die: 'You Win or You Die', certificate: 'By a Single Signature',
   workers: 'Workers of Kunasai, Unite!', order: "That's an Order from Your Commander",
   beaches: 'We Shall Fight Them on the Beaches', wonderful: 'They Call Me Wonderful',
   material: 'Material Girl', midas: 'The Midas Touch', blue: 'Blue Pill', red: 'Red Pill',
@@ -49,8 +50,9 @@ export function speechPledges(s: GameState) {
 
 export function termAchievements(s: GameState): string[] {
   const f = s.flags;
-  const won = f.term_ending === 'reelected';
-  const completed = won || f.term_ending === 'defeated' || f.term_ending === 'handover';
+  const installed = f.return_outcome === 'installed' && f.term_ending === 'reelected';
+  const won = f.term_ending === 'reelected' && !installed;
+  const completed = installed || won || f.term_ending === 'defeated' || f.term_ending === 'handover';
   const r = termRecord(s);
   const approval = nationalAvg(s, 'approval');
   const axes = Object.values(s.compass);
@@ -81,6 +83,9 @@ export function termAchievements(s: GameState): string[] {
   // An unsuccessful or withdrawn proposal is still an attempt to change the constitution.
   const ordinary = !status && !f['pec_marked.religion'] && (!f.pec_religion || f.pec_religion === 'current');
   const checks: Record<string, boolean> = {
+    castle: f.political_service === 'presidency' || f.political_service === 'vanguard',
+    die: f.valadares_order === 'kill' && !!f.valadares_dead,
+    certificate: installed && !!f.return_winner && f.return_winner !== 'lara' && f.return_request === 'claim',
     workers: won && (f.candidate === 'cv' || f['coalition_offer.cv'] === 'accepted'),
     order: !!f.alexander_ordered,
     beaches: f.term_ending === 'war',

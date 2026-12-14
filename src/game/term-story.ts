@@ -24,6 +24,7 @@ import { finishRecordEncounter, prepareRecordTurn } from './record';
 import { benchesStep } from './benches';
 import { rememberHighs, settleAchievements } from './achievements';
 import { regionalBargains } from './bargaining';
+import { finishPresidency, preparePresidency } from './presidency';
 import { integrityStep, integrityTurn } from './integrity';
 import type { Scene, Prose } from '../scene/types';
 
@@ -51,6 +52,7 @@ export function prepareStoryTurn(state: GameState): void {
   // the cartel arc: an open war, the cartels' order, the toll (security.ts)
   securityTurn(state);
   // graft drifts toward where it rests; a scandal above what is still in sight fades (integrity.ts)
+  preparePresidency(state);
   integrityTurn(state);
   // chapter 5: the Tabernacle's reach, the skip routes, the partner's advance (chapter-five.ts)
   prepareChapterFive(state);
@@ -278,6 +280,7 @@ export function prepareStoryTurn(state: GameState): void {
 
 export function finishStoryEncounter(state: GameState, id: string): void {
   const flags = state.flags;
+  finishPresidency(state, id);
   // what a scene spent shows in the forecast the same turn (fiscal-forecast.ts, BAL-03)
   writeShortfallForecast(state);
   finishDeliveryDecision(state, id);

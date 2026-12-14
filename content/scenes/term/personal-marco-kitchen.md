@@ -87,6 +87,12 @@ Marco takes a folded bus timetable from beside the ledger. On the back the volun
 
 ## platform | The Sheet
 
+> `[if: flag.quay_voice == 'commission' && flag.quay_rate]` **Marco Prestes:** "I got the extra pay. So did the three men you barred. We all took the money, Lara. We still want the vote."
+
+> `[if: flag.quay_voice == 'commission' && !flag.quay_rate]` **Marco Prestes:** "Somebody asked me why we didn't bargain harder over Saturdays. I had to tell her who'd been in the room."
+
+> `[if: flag.quay_voice == 'ballot' && flag.quay_ratified]` **Marco Prestes:** "I'm doing Saturdays now. I voted against it, as it happens. We lost at my gate by eight."
+
 ⚙️ The platform ask (labour dossier, `personal-marco-platform`, hosted here). Marco asks as a friend for something he knows is political. Shown once, and not after the bond broke. The first option leaves it open for Keln at 7.1.
 
 `[if: !flag.marco_bond && loyalty.marco >= 2]` `[flag: marco_bond = held]` Marco walks you to the door, and stops with his hand on it.

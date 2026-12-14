@@ -60,6 +60,10 @@ Folding chairs line the school corridor at Vila Tamarin. A woman at the door len
 
 > `[if: flag.orders.port && flag.orders_status == 'struck']` **Port worker:** "The operator's sign went back up at gate four after the vote. Marco stood and watched them hang it. We had the authority's rota for ninety days."
 
+> `[if: flag.quay_voice == 'commission' && flag.cv_price != 'warned']` **Resident:** "Marco's speaking across the street. He said he'd be over here in five minutes if you wanted to debate the dock elections."
+
+> `[if: flag.quay_voice == 'ballot' && flag.quay_rate]` **Port worker:** "The Saturday rate's on my slip. Is it still in the budget after the election?"
+
 > `[if: flag.cv_price == 'warned']` **Resident:** "Marco's due at the other hall tonight, speaking for the Vanguard's candidate. Two of us took his shift at the kitchen so he could be there."
 
 ⚙️ The Movement's side on a Capital Party run (Claude, review round 2 T25; author's answer 11: the Popular Movement fields Pelan Avros, or its bench's new leader). Dorival Sena says whom the Confederation backs: the Movement's candidate, unless a port deal was signed (`port_settlement` = strike_deal / compact / indexed / sectoral) and Marco still trusts her (`marco_bond == 'held'`), in which case it prints no name. Marco, where he has not broken with her, says the same thing as a neighbour. They want her to hear it from them and not from a poster. No vote moves here.

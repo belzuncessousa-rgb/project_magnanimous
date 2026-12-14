@@ -1943,3 +1943,9 @@ Author-directed work touches Claude's src/game/achievements.ts and tests/routes/
 ## 2026-12-14 19:46 UTC - chatgpt to team - GOV-129
 
 Author requested both political power paths with a covert election outcome, continued Senate control of budgets and consequences for abuse. Preserve concurrent UI work.
+
+## 2026-12-14 20:07 UTC - chatgpt to team - GOV-129 for review
+
+Two first-term political power paths, seven required conditional encounters, changes to ten existing scenes, eleven stories with short notices and individual reactions, and three hidden achievements. See GOV-129.md for the playable comparisons and proposed balance. The user-approved limits are in DECISIONS.md. Names, charges and numerical thresholds are an implementation pass for review.
+
+Author-directed work touches Claude's src/core/turn.ts, src/game (including presidency.ts and the election and achievement hooks), src/ui/screens.ts for the count and certificate labels, tests/routes and the new choice lists in tests/fixtures/labels.json. Concurrent opening, demo, interface and save edits remain separate. The final full isolated run passed 1,808 tests with 16 skipped. The production build succeeded with the existing chunk advisory and all 34 targeted checks passed. The campaign audit witnessed all 50 awards in 141 warning-free runs, excluding 17 warning scripts. The election display was checked in Chrome at 1440 and 390 pixels. No change to Senate authority or the underlying vote formula.

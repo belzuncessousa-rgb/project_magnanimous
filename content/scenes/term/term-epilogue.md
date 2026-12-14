@@ -18,9 +18,21 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ## opening
 
-> `[if: flag.term_ending == 'reelected']` **Livia Harvan:** "We have the certificate. I’ve started your new diary, and I'm afraid somebody's already booked the first meeting." `[room: livia]`
+> `[if: flag.return_outcome == 'installed']` **Livia Harvan:** "They've booked you in for the oath at ten. The Senate wants you at eleven. I've kept the car."
 
-> `[if: flag.term_ending == 'defeated']` **Caio Mertens:** "The commission's announced the winner. I've got their office on the line for you." `[room: mertens]`
+`[if: flag.return_outcome == 'installed' && flag.return_winner == 'lucas']` The election desk at KTV has left Lucas Belzens ahead in its tables. Underneath them, in smaller type, it gives your name as president.
+
+`[if: flag.return_outcome == 'installed' && flag.return_winner == 'solano']` Edvar Solano opens his speech by reading out the returns of the five states. He sends a copy to every senator.
+
+`[if: flag.return_outcome == 'installed' && flag.return_winner == 'pm']` The Popular Movement's headquarters still displays the figures from election night. The photograph of the swearing-in goes up on the opposite wall.
+
+`[if: flag.return_outcome == 'refused']` The transfer papers include a summons to give evidence about your claim to the presidency.
+
+> `[if: flag.term_ending == 'reelected' && flag.return_outcome != 'installed']` **Livia Harvan:** "We have the certificate. I’ve started your new diary, and I'm afraid somebody's already booked the first meeting." `[room: livia]`
+
+> `[if: flag.return_outcome == 'conceded']` **Caio Mertens:** "I heard you on the telephone. Do you want me to sit in on the handover?"
+
+> `[if: flag.term_ending == 'defeated' && flag.return_outcome != 'conceded']` **Caio Mertens:** "The commission's announced the winner. I've got their office on the line for you." `[room: mertens]`
 
 ⚙️ The list for the run on a defeat (author, 2 December 2026): one line, only when she settled a chair herself (`cabinet_listed`).
 
@@ -736,6 +748,18 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.marco_on_stage]` Marco Prestes stood on a platform with you and reminded you what the kitchen had asked for.
 
+`[if: flag.quay_rate]` The Saturday supplement survives the election. It appears on the pay sheets at all three gates.
+
+`[if: flag.quay_voice == 'commission' && !flag.service_closed]` When the next dock elections fall due, the port posts the date for a meeting with the appointed committee instead.
+
+`[if: flag.quay_voice == 'ballot' && flag.quay_ratified]` The Saturday agreement comes up for renewal. The crews ask for the same three delegates.
+
+`[if: flag.service_closed && flag.quay_voice == 'commission']` Back at the port, the elected delegates put their first motion to the crews. The question is whether to restore the Saturday sailing.
+
+`[if: flag.valadares_dead]` The independent bench keeps the working copy of Irene Valadares's budget amendment. Her successor moves it at the next sitting.
+
+`[if: flag.bench_answer == 'floor' && !flag.valadares_dead]` Irene Valadares wins a second ballot, this time for a seat on the budget committee.
+
 `[if: flag.marco_platform_signed && !flag.marco_on_stage && flag.marco_bond != 'broken']` Marco Prestes kept the sheet with your signature in the kitchen.
 
 `[if: flag.cv_price == 'warned' || flag.marco_bond == 'broken']` Marco Prestes spoke for another candidate.
@@ -806,7 +830,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 ⚙️ The Vanguard's ending (author's decision D5, review round 2): one of Lara's special endings, not available to Lucas or Solano. Only for `candidate == 'cv'` and a win. What it must convey: a clear shift of power to the left, achieved by a vote, by a president who had already governed that way; it should feel good to have achieved. It reads what she did (`record.economy_direction`, `labor_compact`, `minimum_wage`, `term_districts`), what Keln was given (`cv_terms`, written at the nomination) and Marco. It points to what a second term could become and promises no mechanics; `legacy.vanguard` is the seed a later term may read. People who answer for earlier decisions: Ziara Keln (the price), Marco Prestes (the kitchen at 6.3). Tone: quiet and large; the country noticing what it has just done.
 
-`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected']` `[flag: legacy.vanguard = true]` For the first time in Kunasai, a president has won a majority on the Communist Vanguard's ticket. No one has challenged the count.
+`[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.return_outcome != 'installed']` `[flag: legacy.vanguard = true]` For the first time in Kunasai, a president has won a majority on the Communist Vanguard's ticket. No one has challenged the count.
 
 `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.record.economy_direction == 'state']` By election day, voters had seen the government take over the projects and the companies. The first bills for the higher taxes had already gone out to the wealthiest households.
 
@@ -820,7 +844,7 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 
 `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.cv_terms == 'all']` Ziara Keln has sent three names, for Justice, for Defense and for Intelligence. No party in this country has ever held those three chairs at once.
 
-> `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected']` **Ziara Keln:** "For forty years I've listened to people tell us we'd have to seize power if we ever wanted to govern. Do you know how many times I've checked that count tonight, Madam President? We've got four years ahead of us."
+> `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.return_outcome != 'installed']` **Ziara Keln:** "For forty years I've listened to people tell us we'd have to seize power if we ever wanted to govern. Do you know how many times I've checked that count tonight, Madam President? We've got four years ahead of us."
 
 `[if: flag.candidate == 'cv' && flag.term_ending == 'reelected' && flag.marco_platform_signed && flag.marco_bond != 'broken']` In the kitchen in Vila Tamarin, Marco Prestes has pinned the return beside the sheet you signed.
 
@@ -881,6 +905,12 @@ follows: [term-election, term-runoff, term-last-afternoon]   # merged by meeting
 3. **"Read the certified election return."** `[show if: flag.election_winner]` `[once]` `[open: election-result]` `→ opening`
 
 ## new-term
+
+`[if: flag.return_outcome == 'installed']` `[flag: legacy.disputed = true]` At the first sitting, the chair separates the challenge to your election from the appropriations bill. The Senate will vote on both. The Treasury has authority to spend only what the chamber approves.
+
+`[if: flag.political_service == 'presidency' && !flag.service_closed]` The first two governors through your door bring a stack of appointment papers. Each has a blank line at the bottom where a district official used to sign.
+
+`[if: flag.political_service == 'vanguard' && !flag.service_closed && flag.service_renewal == 'bound']` The Vanguard's district conference sends its own list of appointments. The covering letter asks for a reply from the President before the Vanguard senators vote on the budget.
 
 ⚙️ The cabinet she would form (author, 2 December 2026: every post a party asked for has a person behind it, and somebody comes back for it). Only here, for a re-elected Lara; on defeat, removal or retirement nothing is said. One line per slot, by her answer (`nominee.<ask>` = accepted / other_name / refused; unset when she never engaged, and then nothing is said). The slots are PLACEHOLDERS and are named by chair: `nominee_cv_justice`, `nominee_cv_defense`, `nominee_cv_intelligence`, `nominee_cp_planning`, `nominee_ca_audit`, `nominee_nf_commission`, `nominee_fff_centres`, `nominee_opp_works`, `nominee_opp_health`. The ministers who lose a chair get one line (Salgado, Voss, Kesht, Marne), reading whether they are still in office. Tone: a list on a desk, read once. No mechanics are promised for a second term. When the identities are written, each line should name the person and add one detail of what they do first.
 

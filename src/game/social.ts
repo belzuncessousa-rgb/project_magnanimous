@@ -506,6 +506,17 @@ export const life: Record<string, Post[]> = {
 
 // Keyed to the actual published items, including conditional and off-calendar stories.
 export const reactions: Record<string, Post> = {
+  'power-quay-committee': post('lino', "I gave one of the gate delegates a lift to the meeting. On the way back he showed me the agreement. First time he'd seen it too."),
+  'power-quay-ballot': post('davi', "Just booked a Saturday load. The woman on the phone asked me twice if I was sure I meant this Saturday."),
+  'power-quay-rejected': post('bia', "We've put the Friday lunch order back to the old number. If you're on the extra shift, please ring before ten."),
+  'power-quay-payslip': post('lino', "I did the sums for two guys on the way home. Both got the Saturday rate, including the one who's only there till May."),
+  'power-district-works': post('davi', "Went in about the culvert again. The money's there. They told me to come back when the board can meet."),
+  'power-district-conference': post('keln', "A lot of people have asked about the vote at district conference. The minutes will be available to all our branches on Monday."),
+  'power-valadares': post('lessa', "The Senate will publish Irene Valadares's proposed amendments in full. Her office sent them in yesterday."),
+  'power-office-exhibits': post('iara', "For anyone using the original budget PDF, the appendix is in a separate file. I spent twenty minutes looking for page 41."),
+  'power-office-closed': post('lessa', "Justice has agreed to accept the original filing dates. Anyone who's already lodged an appeal should keep their receipt."),
+  'power-certificate-issued': post('teo', "I had the radio on at work all night. Did anyone hear them give new figures? I only heard them read the new name."),
+  'power-certificate-refused': post('iara', "Same figures on the board this morning. The commission left the doors open for the photographers."),
   // Regional dispatches. The issue stores the selected article, so later turns cannot rewrite a reply.
   "gov-stoppage": post('joana', "No ore on the landing board this week. The passenger boat is still on the usual hours."),
   "gov-restart": post('joana', "The yard has put up new collection hours. They’ve left the old ferry timetable underneath."),

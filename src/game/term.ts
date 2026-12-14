@@ -1,3 +1,4 @@
+import { contestedReturn } from './presidency';
 import { CANDIDATES, ELECTION_TUNING, RUNOFF_STATEMENT, candidateOf, candidateWord, countVotes, electionField, needsRunoff, thirdCandidate, writeElectionReasons, type Candidate, type Tally } from './election';
 import { arrears, availableFC, chargeObligation } from '../core/arrears';
 import type { ContentBundle, Ministry, Tier } from '../content/schema';
@@ -752,6 +753,7 @@ function finishElection(state: GameState, count: Tally, contested: boolean): voi
   state.flags.election_winner = candidateWord(state, winner);
   // the candidate who came second in the deciding count: the other end of the election-night call
   if (count.order[1]) state.flags['election.runner_up'] = candidateWord(state, count.order[1]);
+  if (contested && contestedReturn(state, count)) return;
   state.flags.term_ending = winner === 'lara' ? 'reelected' : contested ? 'defeated' : 'handover';
 }
 

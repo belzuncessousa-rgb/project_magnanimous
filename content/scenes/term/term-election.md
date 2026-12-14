@@ -154,6 +154,8 @@ The broadcaster has been calling the result imminent for long enough that the co
 
 > `[if: !flag.runoff && flag.pec_electoral_effective]` **Livia Harvan:** "One vote apiece. That's the final count."
 
+`[if: flag.return_pending]` `→ END`
+
 ⚙️ The election-night call (author addition D3), for an election decided in the first round (a second round has its own call in `term-runoff`). Whoever lost calls whoever won: the rival calls Lara when she is elected; Lara calls the winner when she is not. A short exchange. Its warmth is gated on `bond.lucas` / `bond.solano` >= 2 (the counters the personal beats of the term will write; absent today, so the plain version plays). NEUTRAL SKELETON: nothing about either man's private life or manner is invented here; the author and ChatGPT supply the personal detail. If he wins, he comes for the handover folder himself: he says so on the telephone only in the warm version, and the visit is the last image of `term-epilogue` in both.
 
 `[if: flag.election_winner == 'lara' && flag.election.runner_up == 'lucas']` The switchboard puts Lucas Belzens through as a clerk sets down the certified return.

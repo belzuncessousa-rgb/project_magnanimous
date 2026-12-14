@@ -39,7 +39,11 @@ Lucas Belzens has remained standing. He waits for the Justice minister to finish
 
 The chief of staff opens the door to the next room. Ziara Keln comes in without sitting down. `[room: keln]`
 
-> `[if: flag.orders.port]` **Ziara Keln:** "The ships are loading under a public rota. The dock delegates asked me whose rota they'll work on Saturday."
+> `[if: flag.orders.port && flag.quay_voice == 'commission' && !flag.service_closed]` **Ziara Keln:** "The appointed committee has put your public rota up at all three gates. The elected delegates are asking whether they'll get a vote if the buyers come back."
+
+> `[if: flag.orders.port && flag.quay_voice == 'ballot' && flag.quay_ratified]` **Ziara Keln:** "The crews have kept their half of the Saturday agreement. Who signs the renewal on Friday if the Senate votes you down?"
+
+> `[if: flag.orders.port && !(flag.quay_voice == 'commission' && !flag.service_closed) && !flag.quay_ratified]` **Ziara Keln:** "The ships are loading under a public rota. The dock delegates asked me whose rota they'll work on Saturday."
 
 > `[if: flag.orders.bank]` **Ziara Keln:** "The cooperatives are filing with the public administrator. If the board takes over on Friday, tell them who gets the applications already on the counter."
 

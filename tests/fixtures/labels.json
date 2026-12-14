@@ -2582,6 +2582,12 @@
   "\"Send the confirmed instructions to federal pensions and passenger desks.\"",
   "\"File the clerk's account with the agreement.\""
  ],
+ "term-appointments/answer/0": [
+  "\"End the office. Restore the elected representatives and keep any pay guarantee.\"",
+  "\"Justice can hear appeals. Keep the present officers until the election.\"",
+  "\"Every district appointment comes to me. The boards can wait.\"",
+  "\"Accept the conference's terms. Give the Vanguard the appointments.\""
+ ],
  "term-archives/registry/0": [
   "\"The answer is yours. You decide whom to tell.\"",
   "\"The answer belongs to the families. Leave it with them.\"",
@@ -2873,6 +2879,14 @@
  "term-case/opening/0": [
   "\"Submit the authorized records.\"",
   "\"Answer through counsel.\""
+ ],
+ "term-certificate/certificate/0": [
+  "\"Send me the order paper.\""
+ ],
+ "term-certificate/decision/0": [
+  "\"Put the winner through. I'll concede.\"",
+  "\"Have the commission check the count. I'll accept its answer.\"",
+  "\"I want a false certificate declaring me president.\""
  ],
  "term-civilian-authority/image/0": [
   "Get into the car"
@@ -3628,6 +3642,14 @@
   "\"Release the report's confirmed findings.\"",
   "\"Keep the report with the first one.\""
  ],
+ "term-papers-review/opening/0": [
+  "\"Print the full entry and send it to the Senate.\"",
+  "\"Return the working papers in closed session. Keep the entry as it is.\""
+ ],
+ "term-papers-review/public/0": [
+  "\"Give Justice the records. Close any remaining desks.\"",
+  "\"Defend the office before the Senate. It stays open.\""
+ ],
  "term-pec-draft/authority/0": [
   "\"Let states administer eligible services.\"",
   "\"Share eligible services between the state and the federal office.\"",
@@ -3699,6 +3721,23 @@
  "term-pec-vote/safeguard/0": [
   "\"Write transfer safeguards into the regulations.\"",
   "\"Apply the schedule as written.\""
+ ],
+ "term-political-office/office/0": [
+  "\"Up to eleven. I've got the governors at eleven.\""
+ ],
+ "term-political-office/order/0": [
+  "\"Leave the departments as they are.\"",
+  "\"I'll appoint them myself. The office answers to the presidency.\"",
+  "\"Bring Keln in. I'd like to hear the names.\""
+ ],
+ "term-political-office/remit/0": [
+  "\"Send Justice the contract reports. Take my office off the list.\"",
+  "\"How much work would come off the other desks?\"",
+  "\"I want a standing office for political opposition. Let me see what I'd be signing.\""
+ ],
+ "term-political-office/slate/0": [
+  "\"Keep the wage talks on the calendar. There won't be a political office.\"",
+  "\"The Vanguard can nominate the district officers. I'll sign the order.\""
  ],
  "term-port/opening/0": [
   "\"Use the independent shortlist.\"",
@@ -3814,6 +3853,18 @@
   "\"Prepare the record for the next administration.\"",
   "\"Read the replies and approve the public release.\""
  ],
+ "term-quay-ballot/committee/0": [
+  "\"I'll hear the other terms again.\"",
+  "\"Bar the elected delegates. The committee signs at the operators' rate.\"",
+  "\"Bar the elected delegates. The Treasury will pay the difference.\""
+ ],
+ "term-quay-ballot/terms/0": [
+  "\"What happens if we put it to the crews?\"",
+  "\"Guarantee the higher rate out of the Treasury. Let the crews vote.\"",
+  "\"Put the operators' offer to a vote. We'll accept the result.\"",
+  "\"Can I accept the interim committee and still pay the higher rate?\"",
+  "\"Keep the present timetable. The delegates finish their term.\""
+ ],
  "term-record-review/calls/0": [
   "\"That's enough for tonight.\"",
   "Call Ziara Keln, of the Communist Vanguard",
@@ -3886,6 +3937,11 @@
   "\"Ask the transition office to prepare for the result.\"",
   "\"Read the first-round return.\""
  ],
+ "term-second-list/opening/0": [
+  "\"No second list. Tell them I'll accept the count.\"",
+  "\"Give them the appointments. I want their backing if I challenge a defeat.\"",
+  "\"End the political office now. I won't make that bargain.\""
+ ],
  "term-senate-delegation/answer/0": [
   "\"I will not resign. Tell them to bring a case if they have one.\"",
   "\"Give me a programme they can sign, and I'll sign it with them.\"",
@@ -3952,5 +4008,19 @@
  "term-treasury-late/zharan/0": [
   "\"Local hiring first. The lane can wait.\"",
   "\"Give him the lane.\""
+ ],
+ "term-valadares/answer/0": [
+  "\"You're right. Put it in the minister's hands.\"",
+  "\"I'll sign it myself. I authorise the killing of Senator Valadares.\""
+ ],
+ "term-valadares/bench/0": [
+  "\"Offer her the accounts and a hearing. I'll answer the questions.\"",
+  "\"She can have the chair. I'll take my chances on the floor.\"",
+  "\"I want to hear what the district officers have proposed.\""
+ ],
+ "term-valadares/request/0": [
+  "\"Yes. Take the letter to Justice. Dismiss them.\"",
+  "\"Absolutely not. Valadares can stand. Leave the office in place.\"",
+  "\"I want her dead.\""
  ]
 }

@@ -18,6 +18,10 @@ turn: 2
 
 ## opening
 
+> `[if: flag.political_service && !flag.service_closed && !flag.initiative.judicial]` **Darian Kesht:** "The purchasing checks are a quarter behind. Two of the people who used to do them are in your appointments office. I've marked the gaps."
+
+> `[if: flag.political_service && flag.service_closed]` **Darian Kesht:** "We've got the purchasing team back. They've started on the oldest contracts."
+
 Kesht brings two grey folders like the one he opened for you in March. He sets the river file and the port file at opposite ends of the table.
 
 > **Darian Kesht:** "The Red Tree on the river in Ibira. The Piranhas around the port and in the hills of Ibicuí. I've written what is still open at the front of each file."
