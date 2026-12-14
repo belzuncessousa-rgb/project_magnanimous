@@ -121,3 +121,4 @@ section. Move finished tasks to **Done** with the commit hash.
 - Cast framing and character poses · chatgpt · review · Cabinet-scale standing portraits, individual supporting-cast gestures, seated continuity for Kesht and Works, revised Voss and Solano.
 
 - Treasury book · chatgpt · review · Official stationery inside the green desk case, with handwritten allocations.
+| UI-CAMPAIGN | chatgpt | doing | ui, art | Approved Senate, election, debt, atlas, dialogue, ending and six project files | Author request |
