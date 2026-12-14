@@ -15,7 +15,7 @@ portraits: [salgado]
 
 > **Renata Salgado:** "The department has asked for access to the original tenders. The request covers the executive office as well as the ministries."
 
-> `[if: flag.lara_benefit]` **Renata Salgado:** "Counsel would like to see the declaration of interests before the files go over."
+> `[if: flag.lara_benefit]` **Renata Salgado:** "Your declaration names a company on the list of contractors. If you release it, the Senate can ask for the payment records."
 
 > `[if: flag.constitution.immunity == 'president' || flag.constitution.immunity == 'both']` **Renata Salgado:** "The immunity clause limits proceedings while you're in office. It leaves you free to release your own papers."
 

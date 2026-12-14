@@ -18,7 +18,7 @@ import type { GameState } from '../core/types';
 import { applyEffect } from '../core/effects';
 import { TUNING } from '../core/tuning';
 import { ELECTION_TUNING, submission, submissionParts, termRecord } from './election';
-import { exposure, graft, graftSeen } from './integrity';
+import { exposure, graft, graftSeen, paymentOnRecord } from './integrity';
 
 export type ForeignStance = 'bloc' | 'federation' | 'zharan' | 'limited' | 'dependent' | 'balanced';
 
@@ -204,7 +204,7 @@ export function sphereRecord(state: GameState): void {
   // read from graft itself (src/game/integrity.ts): what she tolerated, what Justice left unprosecuted, what the cartels bought
   f['record.corruption'] = graft(state) >= 4 || cartelOrderStands(state) ? 'captured'
     : exposure(state) >= 0.5 && graftSeen(state) > 0 ? 'scandal'
-    : graft(state) < 1 && !n(f.lara_benefit) ? 'clean' : 'mixed';
+    : graft(state) < 1 && !f.corruption && !f.coronel_pact && !f.lara_benefit ? 'clean' : 'mixed';
   f['record.social'] = record.col >= ELECTION_TUNING.promiseCol ? 'broad' : record.col < 0 ? 'deteriorated' : 'limited';
   const schooling = educationGain(state), E = RECORD_TUNING.education;
   f['record.education'] = schooling >= E.rose ? 'rose' : schooling <= -E.fell ? 'fell' : 'held';
@@ -231,15 +231,16 @@ export function sphereRecord(state: GameState): void {
 /**
  * Which paper opens the committee's request at 7.3 (`term-case`), written once at the start of that turn:
  * `bench` (the Avros bargain), `department` (Salgado's own file, handed over or still pending) or `press` (a published
- * story about Lara's own gain), or the port committee's incomplete return. Unset: no case. One fact, one flag: the scene's gate and its opening lines read it.
+ * story about Lara's own gain), a released register that includes the payment, or the port committee's incomplete return. Unset: no case. One fact, one flag: the scene's gate and its opening lines read it.
  */
-export function caseSource(state: GameState): 'bench' | 'department' | 'press' | 'port' | undefined {
+export function caseSource(state: GameState): 'bench' | 'department' | 'press' | 'register' | 'port' | undefined {
   const f = state.flags;
   if (f.crisis_avros && (f.avros_outcome === 3 || graft(state) >= 3)) return 'bench';
   if (f.own_file === 'cooperate' || f.own_file === 'pending') return 'department';
   // the press case is about her payment only when the Ledger really had it (`lara_benefit_exposed`, written by the
   // Ledger call once Avros's network broke; corruption review round 2): a story about another paper opens nothing
   if (f.press_story === 'published' && n(f.lara_benefit) > 0 && f.lara_benefit_exposed) return 'press';
+  if (f.lara_benefit && f.register_reply === 'full') return 'register';
   if (f.port_accounts === 'selective') return 'port';
   return undefined;
 }
@@ -300,6 +301,7 @@ export function prepareRecordTurn(state: GameState, crises: readonly { id: strin
     const source = caseSource(state);
     if (source) f.case_source = source;
   }
+  if (f.case_source && f.lara_benefit) f.payment_unlinked = !paymentOnRecord(state);
   if (reached(state, 8, 1)) {
     // an unanswered request does not make the case vanish: the hearing goes ahead without the government's records
     if (f.case_source && !done(state, 'term-case') && !f.hearing_requested) {
@@ -336,6 +338,11 @@ export function creditorCollects(state: GameState): boolean {
 /** After every scene (one line in finishStoryEncounter). */
 export function finishRecordEncounter(state: GameState, id: string): void {
   const f = state.flags;
+  // The register may arrive during 7.3, after the committee drew up the initial list.
+  if (id === 'gov-inquiry' && f.lara_benefit && f.register_reply === 'full') {
+    f.case_source ??= 'register';
+    f.payment_unlinked = false;
+  }
   if (id === 'term-treasury-late' && f.treasury_kept === 'paydown' && !f.treasury_paydown_done) {
     // "pay down" pays whoever holds the debt; the scene has already taken the money from the Treasury
     f.treasury_paydown_done = true;

@@ -22,6 +22,10 @@ It is September of your second year. Fontes has asked you to come to the Treasur
 
 > **Livia Harvan:** "We have time to bring one draft to the Senate. I'd like to go through what it changes before Caio speaks to the benches."
 
+> `[if: flag.port_accounts == 'bargain']` **Livia Harvan:** "Odel just sent his voting list. He’s keeping his end of the port agreement."
+
+> `[if: flag.port_accounts == 'joint' && flag.opp_price_1 == 3 && flag.port_service_terms == 'open']` **Livia Harvan:** "Odel brought up the port appointments again. Now he wants to know why we asked for both orders. He won’t whip this vote for us."
+
 > **Alexander Fontes:** "I have the rate changes on the left and the room each bill would give us in the mid-term budget on the right. That's the spending limit. The cash available to pay the bills depends on what we collect and what we already owe."
 
 > `[if: flag.fiscal_net_turn < 0 && flag.fiscal_shortfall_in <= 7 && !(flag.arrears > 0)]` **Alexander Fontes:** "Look at the payment dates on the back. Even at today's rates we're spending the reserve. If we cut receipts, I need to know which payments we can do without before you send the bill upstairs."

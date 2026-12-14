@@ -21,6 +21,8 @@ import { TUNING } from '../core/tuning';
 import { finishChapterSixEncounter, prepareChapterSixTurn } from './chapter-six';
 import { finishRecordEncounter, prepareRecordTurn } from './record';
 import { benchesStep } from './benches';
+import { rememberHighs } from './achievements';
+import { regionalBargains } from './bargaining';
 import { integrityStep, integrityTurn } from './integrity';
 import type { Scene, Prose } from '../scene/types';
 
@@ -109,6 +111,7 @@ export function prepareStoryTurn(state: GameState): void {
       flags.rail_export_dispatched = true;
     }
   }
+  regionalBargains(state);
   if (!flags.term_ending) { upkeepTurn(state); absentTurn(state); growthTurn(state); chargeProjectUpkeep(state); }
   if (!flags.term_ending) {
     exportTurn(state);
@@ -254,6 +257,8 @@ export function prepareStoryTurn(state: GameState): void {
   if (flags.celia_call_status === 1 && (state.chapter > 5 || (state.chapter === 5 && state.turn > 1))) {
     flags.celia_call_status = 3;
   }
+  regionalBargains(state); // late registration, water service and completed works
+  rememberHighs(state);
 }
 
 export function finishStoryEncounter(state: GameState, id: string): void {
@@ -266,6 +271,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   finishChapterFive(state, id);
   finishDebtCrisis(state, id);
   finishChapterSixEncounter(state, id);
+  regionalBargains(state);
   // side-demands accepted in the benches' rooms become debts; an answered list settles each of them (benches.ts)
   benchesStep(state);
   // a deed recorded in the scene counts at once; a new exposure is an event (integrity.ts)
@@ -306,6 +312,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   }
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
   finishRecordEncounter(state, id);
+  rememberHighs(state);
   if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
   if (id === 'fiscal-relief-order' && (flags.fiscal_relief_order === 'seed' || flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
     flags.fiscal_relief_due = state.turnIndex + 1;

@@ -23,6 +23,8 @@ The court has returned a strip of disputed land to the state. The tenants' lease
 
 > **Renata Salgado:** "The association has a second proposal. It would buy the neighbouring plots that are for sale and hold them in common."
 
+> **Renata Salgado:** "The big estates guarantee the seed accounts. They’ve told the merchants that stops on the day we transfer the lots. The tenants will need registered deeds or a guarantee of their own."
+
 1. **"Renew the leases for another season."** `[flag: farm_title = lease]` `[cp opinion +1]`
    ↳ > **Renata Salgado:** "I'll have the tenants sent their new dates."
 2. **"Transfer the recovered lots to the tenant farmers."** `[cost: 8 FC]` `[flag: farm_title = transfer]` `[landless opinion +2]` `[cp opinion -2]` `[+1 WELF]`

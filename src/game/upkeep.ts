@@ -9,7 +9,7 @@
 // potential is used; schooling and health raise the potential; output follows its rest value. No total carries a
 // growth figure of its own. Every number is in TUNING.upkeep.
 import ministryData from '../../content/ministries.json';
-import { serviceEffectShare } from '../core/control';
+import { serviceCostShare, serviceEffectShare } from '../core/control';
 import { applyEffect } from '../core/effects';
 import { fiscalRevenue, paidShare } from '../core/fiscal';
 import { domesticRegions } from '../core/query';
@@ -61,7 +61,14 @@ export function upkeepTurn(state: GameState): void {
   // is accounted for elsewhere. Remove the hold as balances clear, without making a second loss
   // on each missed turn or creating a windfall for settling a bill.
   const unpaid = Math.max(0, Number(state.flags['arrears.departments'] ?? 0));
-  const fraction = unpaid ? Math.min(1, unpaid / fiscalRevenue(state)) : 0;
+  // Contractors can carry a short delay. Compare their unpaid invoices with two
+  // departmental payment cycles, rather than with all tax and public-enterprise receipts.
+  const invoices = unpaid ? Object.entries(TIERS).reduce((sum, [id, tiers]) => {
+    const cost = tiers[String(state.flags['budget.' + id])]?.fc_per_turn ?? 0;
+    return sum + cost * serviceCostShare(state, id);
+  }, 0) : 0;
+  const cycles = unpaid / (invoices || fiscalRevenue(state));
+  const fraction = Math.min(1, cycles / 2);
   for (const r of domesticRegions(state)) {
     hold(state, 'unpaidContracts', r.id, 'household', -TUNING.arrears.householdGap * fraction * r.welfareSensitivity);
   }

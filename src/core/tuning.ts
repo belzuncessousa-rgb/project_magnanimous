@@ -181,7 +181,7 @@ export const TUNING = {
     /** a payment missed this turn (a one-off shock, per unit of the unpaid amount over a turn's receipts) */
     missedApproval: -12,
     missedStability: -8,
-    /** Temporary loss of spending power per full turn of unpaid departmental wages and invoices. */
+    /** Maximum local loss at two departmental payment cycles overdue. */
     householdGap: 12,
     /** opinion rest value per unit of ratio: the unions (unpaid wages) and business (unpaid suppliers); and its floor */
     unions: -5,

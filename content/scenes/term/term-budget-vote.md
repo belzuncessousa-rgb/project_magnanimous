@@ -19,6 +19,8 @@ The Senate clerk is waiting outside the room. He has kept the place for the gove
 
 > **Livia Harvan:** "The clerk has the same copy as the benches. You can put it to a vote or leave the standing authority in place."
 
+> `[if: flag.opp_price_1 == 3 && flag.port_appointed != 'opp' && flag.port_service_terms == 'open']` **Livia Harvan:** "Odel has released his senators to vote as they please. After the appointments at the port, I’d count the other benches again."
+
 > **Lara Vento:** "If we wait, what happens to the requests from the ministries?"
 
 > **Alexander Fontes:** "They can keep paying the people they already employ. If a school wants to hire another teacher under a new programme, that has to wait for the vote."

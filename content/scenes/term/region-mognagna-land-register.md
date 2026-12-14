@@ -35,12 +35,14 @@ The registrar opens the third file. The estate and the household have both signe
 
 > **Tenant representative:** "Governor, if you leave him off the list, what am I supposed to tell my mother?"
 
+> `[if: flag.mognagna_route == 'current' || flag.mognagna_route == 'review']` **Julio Porper:** "Once Almeida sees his name on the docket, he’ll pull his trucks. How many stops can the district cover on its own?"
+
 1. **"Fund the registry, legal assistance and independent hearings."** `[cost: 12 FC]` `[flag: mognagna_title = hearings]`
    ↳ The justice officer posts the first filing date and where the households can get help preparing papers. The clerk writes a docket number on the tenant's receipt.
 2. **"Advance the filed voluntary transfer under current law."** `[flag: mognagna_title = voluntary]`
    ↳ The registrar sends the voluntary sale to the office that checks both signatures and the payment. The boundary dispute and the receipts claim keep their places on the docket.
 3. **"Hold the question until the legal and fiscal review is complete."** `[flag: mognagna_title = held]`
    ↳ The clerk writes out three receipts. On the back of each she puts the number of the office handling the next step. The register stays as it was.
-4. **"His estate stays off the first docket. Take his trucks."** `[flag: coronel_pact = true]` `[flag: mognagna_title = held]` `[porper loyalty +1]` `[opp opinion_rv +1]` `[landless opinion_rv -3]` `[cv opinion_rv -1]` `[approval_rv +2 @ mognagna]` `[household -4 @ mognagna]` `[-1 WELF]`
+4. **"His estate stays off the first docket. Take his trucks."** `[flag: coronel_pact = true]` `[flag: corruption += 1]` `[flag: path_corrupt += 1]` `[flag: mognagna_title = held]` `[porper loyalty +1]` `[opp opinion_rv +1]` `[landless opinion_rv -3]` `[cv opinion_rv -1]` `[approval_rv +2 @ mognagna]` `[household -4 @ mognagna]` `[-1 WELF]`
    ↳ > **Julio Porper:** "I'll ask Almeida to send the trucks tomorrow. I'll have his office send the stops to the district."
    ↳ The tenant representative folds her receipts back into their envelope. The clerk removes one file from the docket and leaves the other two.

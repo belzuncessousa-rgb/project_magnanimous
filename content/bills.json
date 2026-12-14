@@ -127,7 +127,17 @@
         ]
       },
       "opp": {
-        "base": 0.0
+        "base": 0.0,
+        "ifs": [
+          {
+            "when": "flag.port_accounts == 'bargain'",
+            "delta": 0.3
+          },
+          {
+            "when": "flag.port_accounts == 'joint' && flag.opp_price_1 == 3 && flag.port_service_terms == 'open'",
+            "delta": -0.12
+          }
+        ]
       },
       "cp": {
         "base": -0.6,
@@ -242,6 +252,10 @@
       "opp": {
         "base": -0.22,
         "ifs": [
+          {
+            "when": "flag.opp_price_1 == 3 && flag.port_appointed != 'opp' && flag.port_service_terms == 'open'",
+            "delta": -0.28
+          },
           {
             "when": "flag.port_appointed == \"opp\"",
             "delta": 0.27

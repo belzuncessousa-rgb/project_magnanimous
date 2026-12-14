@@ -21,6 +21,10 @@ The chief of staff brings the committee's letter and the attached schedule. Each
 
 > **Livia Harvan:** "The clerk has asked us to identify the records we can send before the hearing. I've marked the entries that are still under seal."
 
+> `[if: flag.case_source == 'register']` **Livia Harvan:** "The committee matched a name on your declaration to a government contractor. They want the payment records."
+
+> `[if: flag.payment_unlinked]` **Livia Harvan:** "I checked the list twice. Your personal accounts aren't among the exhibits."
+
 > `[if: flag.case_source == 'port']` **Livia Harvan:** "The pilots sent in both call signs. The committee has only the East Quay bill you released. The clerk wants the second bill and the instruction that kept it out of the return."
 
 > `[if: flag.case_source == 'department']` **Livia Harvan:** "It began in the anti-corruption department. The committee cites the file Justice opened on this office. It wants the government records that go with it."

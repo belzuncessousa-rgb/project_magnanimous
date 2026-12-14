@@ -10,7 +10,7 @@ section. Move finished tasks to **Done** with the commit hash.
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
-| GOV-121 | chatgpt | doing | design, mechanics, tests | Balance honest government, patronage, personal gain and first-term achievement routes | Author request, 14 December |
+| GOV-121 | chatgpt | review | design, mechanics, tests | Honest government, patronage, personal gain and first-term achievement routes | [Balance](GOV-121.md) · [Achievements](GOV-121-Achievements.md) |
 | GOV-120 | chatgpt | review | design, narrative, engineering | First-term consequences, attendance, balance and replay measurements | [Chapter comparisons](GOV-120.md) · [Three readings](GOV-120-READINGS.md) |
 | OPENING-DIARY | chatgpt | review | ui, story | Fixed Lara portrait and pre-address orientation with Amanda | Author request, 12 December |
 | ARC-PRESS | chatgpt | review | story, ui | Follow first-term decisions through the public record and publish coverage after meetings throughout the turn | [Nineteen arcs and four campaign replays](../story/arcs/TERM-TRACE-DECEMBER-12.md) |

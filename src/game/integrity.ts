@@ -46,9 +46,17 @@ export function graft(state: GameState): number {
   return Math.max(0, (n.graft ?? 0) + deeds(state) - num(n.graftDeeds));
 }
 
-/** What the scandal counts: graft, and Lara's own gain. */
+// An unrelated committee return is not evidence of the private payment.
+// Legacy cases without an offer flag already represent an admitted benefit.
+export function paymentOnRecord(state: GameState): boolean {
+  const f = state.flags;
+  return !!f.lara_benefit && (!f.lara_offer || !!f.lara_benefit_exposed ||
+    f.register_reply === 'full' || f.own_file === 'pending' || f.own_file === 'cooperate');
+}
+
+/** What the scandal counts: graft, and Lara's own gain when it can be traced. */
 export function graftSeen(state: GameState): number {
-  return graft(state) + I.benefit * units(state.flags.lara_benefit);
+  return graft(state) + (paymentOnRecord(state) ? I.benefit * units(state.flags.lara_benefit) : 0);
 }
 
 /**
@@ -117,7 +125,8 @@ export function integrityStep(state: GameState): void {
   // a public case only sinks a president it implicates: a clean Lara whose own department exposed Avros is not punished
   if (seen >= 1 && counted > 0 && !n.hearingSeen) {
     n.hearingSeen = true;
-    n.scandal += I.hearingShock;
+    // One favour draws a smaller reaction than a pattern or a personal payment.
+    n.scandal += I.hearingShock * Math.min(1, counted / 2);
   }
 }
 

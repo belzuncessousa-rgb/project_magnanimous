@@ -5,37 +5,12 @@ import { expect, it } from 'vitest';
 import { termRecord } from '../../src/game/election';
 import { graft } from '../../src/game/integrity';
 import { nationalAvg } from '../../src/core/query';
+import { programme } from './government-plans';
 import { sample } from './election-families';
 import { runRoute, type Route } from './harness';
 
 const out = process.env.PRESIDENCIES;
 const builders = out ? (await import('./economy-shape.test')).routes : undefined;
-export function programme(route: Route, line: 'audit'|'stretch'|'priorities'|'borrow'): Route {
-  const all = line === 'stretch' || line === 'borrow';
-  const picks: Route['picks'] = {
-    ...route.picks, 'term-mandate-justice': [/anti-corruption/i],
-    'party-fff-centre': [/review the records renata/i, /refer the documented/i],
-    'gov-grant': [/publish the contracts/i],
-    'institution-kesht-referral': [/ask justice/i],
-    'institution-port-accounts': [/audit both/i],
-    'term-files-reckoning': [/confirm the ledger/i, /give the department/i],
-    'gov-inquiry': [/publish/i],
-    'term-cartel-truce': [/keep building the cases/i],
-    'term-case-lists': [/back both/i],
-  };
-  if (all) Object.assign(picks, {
-    'term-mandate-intelligence': [/domestic monitoring/i],
-    'term-mandate-planning': [/municipal works/i],
-    'term-mandate-defense': [/border staff/i],
-  });
-  if (line === 'borrow') picks['term-debt'] = [/draw on the fund offer/i];
-  return { ...route, picks, ...(line==='borrow'? {debt:{policy:2, amount:140},first:['p2-fund-mission']} : {}),
-    budget:{first: {
-      ...route.budget?.first, justice:'regular',
-      ...(line==='priorities' ? {education:'low' as const} : {}),
-      ...(all ? {defense:'regular' as const, planning:'regular' as const, intelligence:'regular' as const} : {}),
-    }} };
-}
 it.runIf(out)('records what the standard and reform governments can fund, deliver and win', () => {
   const results = [];
   const cases = sample();

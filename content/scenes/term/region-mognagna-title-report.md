@@ -48,6 +48,10 @@ The commander takes the photograph and looks at the gate. Arruda keeps his hand 
 
 ## registrar
 
+> `[if: flag.mognagna_title == 'hearings' && flag.standing.estateTrucks.infrastructure.mognagna < 0 && flag.famine_relief == 1]` **Registrar:** "Almeida withdrew his trucks. Most of the stops are still getting deliveries through the depots you opened during the drought."
+
+> `[if: flag.mognagna_title == 'hearings' && flag.standing.estateTrucks.infrastructure.mognagna < 0 && flag.famine_relief != 1]` **Registrar:** "Almeida withdrew his trucks when we posted the list. The district is alternating deliveries on the longer routes."
+
 > `[if: !flag.mognagna_title_resolution && flag.occupation == 'left']` **Justice officer:** "I'll tell the families the federal office took no action on their claim today. The register still has the old entries."
 
 `[if: !flag.mognagna_title_resolution]` `→ END`
