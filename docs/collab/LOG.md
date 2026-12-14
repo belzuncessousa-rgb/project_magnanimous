@@ -1879,3 +1879,7 @@ The author requests a balance and branching pass using achievement ideas as rout
 By author direction this pass includes simulation and route tests in Claude-owned areas. It adjusts OPP support, estate leverage, unpaid domestic invoices and what the hearing can prove. No direct election tuning. See [the route comparison](GOV-121.md) and [achievement review](GOV-121-Achievements.md). The event checks are available for game state and testing. Platform unlocks and editorial revision remain separate.
 
 The isolated production build passed with the existing bundle warning. The full run passed 1,764 tests with 15 skipped. The final targeted run passed all 14 tests including the extra Blue Pill check and additional achievement routes. Across three scripted sets, 505 of 558 attempts had no warnings and 30 distinct achievement checks fired. Keep the eight unobserved checks and 16 proposals out of a public unlock list until proven. The clean merit-and-credit path remains particularly strong. Independent demo, UI, save and map edits are outside this commit.
+
+## 2026-12-14 15:49 UTC - chatgpt to team - GOV-122
+
+The author requested revision and real route checks for achievements 1–25, including turn boundaries, military and approval peaks, promises, the market route and the institutional and environmental questions. This includes simulation and tests. Leave parallel scene, UI, demo and save changes separate.
