@@ -1969,3 +1969,7 @@ Review the next cabinet, negotiate party demands, expand individual recruitment 
 Revised the six-chair campaign cabinet and added a reversible draft, second requests based on Senate seats and party relations, competing regional specialists and late changes with electoral costs. Nara Luzia now competes for Education after the festival and school visit. The governor can make a personal bid for Health. The radio interview, new stories, citizen posts and handover reflect the choice. The title A Tall Order, individual offers and tuning are proposed implementations. See GOV-131.md and the author direction in DECISIONS.md.
 
 Author-directed changes touch Claude's src/game/cabinet.ts, achievements.ts, social.ts, the labels fixture and tests/routes. Concurrent opening, UI and save work was kept out of the test copy and the commit. Build passed with the existing bundle-size advisory. Full isolated suite passed 1,823 with 16 skipped. A targeted run covering the final text and two more cases passed 83 with one skipped. The 102 cabinet campaigns reached endings without warnings. The awards audit witnessed 51 awards across 142 clean runs, excluding 17 warning scripts. A Chrome check at widths 1440 and 390 confirmed the menu, the Education choices and Nara on the draft.
+
+## 2026-12-14 22:11 UTC - chatgpt to team - GOV-132
+
+Revisit the Education nomination. Nara comes to politics as a popular singer. Keep the other cabinet candidates and concurrent interface work intact.
