@@ -121,11 +121,17 @@ Marne unfolds a sheet of brown paper. Six addresses in the same hand, with a gre
 
 > `[if: flag.cartel_toll || flag.export_disrupted.ibira]` **Tobias Marne:** "The price is for delivery at the port. Anything the carriers pay on the way comes out of what the presses get."
 
+> `[if: since.relation.selvara > 0 && since.relation.orvane > 0 && infrastructure@ibira > flag.baseline.infrastructure.ibira]` **Celeste Aroun:** "The carriers in Selvara and Orvane will take a combined afternoon load if we hire a shed near the landing. The presses will have to bring the drums down the night before."
+
+> `[if: since.relation.torreval < 0 && since.relation.cabral < 0]` **Tobias Marne:** "The two southern quotes have expired. The agent in Cabral won't guarantee a freight price until the canal office in Torreval confirms a date. That's why I've only brought you the order for soap."
+
 1. **"Leave the first hour to the market boat."** `[flag: river_freight_agreement = declined]` `[approval_rv +1 @ ibira]`
    ↳ > **Tobias Marne:** "I'll ring the presses. They're keeping the oil in the school hall until they hear from us."
 2. **"Book the oil through to the port. Move the market boat."** `[flag: river_freight_agreement = standard]` `[flag: river_bus = missed]` `[approval_rv -1 @ ibira]`
    ↳ > **Celeste Aroun:** "I'll have the boat office change the notice at both ends. Anyone going on by bus will have to take the afternoon service."
 3. **"Take the order and pay for a connecting bus."** `[cost: 4 FC]` `[flag: river_freight_agreement = standard]` `[flag: river_bus = connected]`
    ↳ > **Tobias Marne:** "The driver wants a name to put on the board. I'll tell him to write 'Market boat' in big letters. Half the people coming off it have never been to town."
+4. **"Rent the shed for two. Keep the morning boat and use the afternoon carriers."** `[show if: since.relation.selvara > 0 && since.relation.orvane > 0 && infrastructure@ibira > flag.baseline.infrastructure.ibira]` `[cost: 2 FC]` `[flag: river_freight_agreement = standard]` `[flag: river_bus = original]` `[flag: overnight_oil = true]` `[household -0.3 @ ibira]`
+   ↳ > **Tobias Marne:** "The presses will pay the night porter. I'll put the key in the cooperative's name."
 
 → END

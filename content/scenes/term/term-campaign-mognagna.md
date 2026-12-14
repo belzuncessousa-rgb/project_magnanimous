@@ -22,7 +22,9 @@ The chair takes your end of the table and gives it a shake. One leg is short. A 
 
 > `[if: flag.mognagna_repair_result == 'operating']` **Resident:** "Both repaired taps are open. My sister's village is past the second one. She still needs the truck."
 
-> `[if: flag.fiscal_relief_seed_planted]` **Grower:** "The baskets got us through to planting. The cooperative used the seed on the plots it had water for. Ask us about the harvest when it's in."
+> `[if: flag.fiscal_relief_seed_planted && flag.fiscal_relief_delivered == 'seed']` **Grower:** "We bought the rice with the transfer. The seed came separately. I've brought you the planting list. The people who missed the transfer are on the back."
+
+> `[if: flag.fiscal_relief_seed_planted && flag.fiscal_relief_delivered != 'seed']` **Grower:** "The baskets got us through to planting. The cooperative used the seed on the plots it had water for. Ask us about the harvest when it's in."
 
 > `[if: flag.fiscal_relief_delivered == 'food_and_seed' && !flag.fiscal_relief_seed_planted]` **Grower:** "The depot has our receipt for the baskets and the seed. The cooperative still has to report where it could plant."
 

@@ -30,12 +30,23 @@ The Justice minister has brought a folder for the referral. Kesht leaves a seale
 
 > `[if: flag.informants == 3]` **Renata Salgado:** "I have the transfer dates. I'd like a record of what their offices had received up to that point."
 
+> `[if: flag.anticorruption_formed && flag.initiative.domestic_monitoring]` **Renata Salgado:** "I can put one of our accountants on the port papers. If you also want the purchasing sample this month, I'll have to borrow somebody."
+
+> `[if: flag.anticorruption_formed && !flag.initiative.domestic_monitoring]` **Renata Salgado:** "My department can compare the purchase dates with the port accounts. There isn't anyone here with a copy of both."
+
+> `[if: !flag.anticorruption_formed && flag.initiative.domestic_monitoring]` **Darian Kesht:** "My office has indexed the returns. Justice will have to name someone to take the index. Your ordinary registry has asked for paper copies."
+
+> `[if: !flag.anticorruption_formed && !flag.initiative.domestic_monitoring && flag.budget.justice == 'cut']` **Renata Salgado:** "We're sharing a clerk with the court. Give me the one file you want first and I can get it on this month's list."
+
 1. **"Ask Justice to review the material it can receive."** `[flag: kesht_review_action = review]`
    ↳ > **Renata Salgado:** "I'll get a file opened. We'll log each document as it comes in and see whether there's enough for a case."
 2. **"Record what's missing and keep the request open."** `[flag: kesht_review_action = outstanding]`
    ↳ Kesht opens the request list. He puts the copies still awaiting clearance on it with the offices that owe a reply.
 3. **"Close the executive review."** `[flag: kesht_review_action = close]`
    ↳ > **Renata Salgado:** "I'll record that your office has closed its review. Any office that already holds evidence keeps its own file."
+4. **"Second an accountant to Justice. Compare the port purchases with the files it clears."** `[show if: flag.anticorruption_formed && flag.initiative.domestic_monitoring]` `[cost: 3 FC]` `[flag: kesht_review_action = review]` `[flag: paired_register = true]` `[stability_rv +0.6 @ ibicui]`
+   ↳ > **Darian Kesht:** "I'll send an index with the purchase dates."
+   ↳ > **Renata Salgado:** "And I'll issue a separate receipt for the entries we can use. The committee will want to know how much of the list we actually checked."
 
 ## port-director
 

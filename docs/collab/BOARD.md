@@ -7,11 +7,10 @@ section. Move finished tasks to **Done** with the commit hash.
 
 ## Active
 
-- **GOV-120** | doing | chatgpt | design, narrative, engineering | Finish first-term government consequences, balance and three measured editorial examples.
-
 | ID | Owner | Status | Tags | Task | Notes / links |
 
 |---|---|---|---|---|---|
+| GOV-120 | chatgpt | review | design, narrative, engineering | First-term consequences, attendance, balance and replay measurements | [Chapter comparisons](GOV-120.md) · [Three readings](GOV-120-READINGS.md) |
 | OPENING-DIARY | chatgpt | review | ui, story | Fixed Lara portrait and pre-address orientation with Amanda | Author request, 12 December |
 | ARC-PRESS | chatgpt | review | story, ui | Follow first-term decisions through the public record and publish coverage after meetings throughout the turn | [Nineteen arcs and four campaign replays](../story/arcs/TERM-TRACE-DECEMBER-12.md) |
 | PORT-ACCOUNTS | chatgpt | review | story, mechanics | Follow the port contract across the spending vote, dispatch, Justice and the Senate. Reward a prepared tender and review the family callbacks. | [Route matrix](../story/arcs/TERM-TRACE-DECEMBER-12.md#the-port-appointment-the-night-boats-and-the-public-accounts) |

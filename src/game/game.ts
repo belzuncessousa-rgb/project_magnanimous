@@ -1,4 +1,5 @@
 // Game controller: turn flow, scene availability, newspapers, pop-ups, free actions. No DOM.
+import { delegate, pendingOrders } from './delegation';
 import { evaluateCrises } from '../core/crisis';
 import { applyEffects, canAfford, pay } from '../core/effects';
 import { normId, resolveCountry, resolveRegion } from '../core/ids';
@@ -389,8 +390,17 @@ export class Game {
     return makeEdition(s.dateLabel, this.content.papers, chosen);
   }
 
-  /** End the current turn: newspaper, simulation, crises, advance. */
+  /** Decisions that expire on the current date, also previewed by the calendar. */
+  unattendedOrders() {
+    return this.fullTerm && this.state.chapter >= 4 && !this.state.flags.term_ending
+      ? pendingOrders(this.state, this.availableScenes()) : [];
+  }
+
   endTurn(): EndTurnResult {
+    for (const order of this.unattendedOrders()) {
+      delegate(this.state, order.id);
+      this.publishMeeting('delegated.' + order.id);
+    }
     const edition = this.collectEdition();
     simulateTurn(this.state);
     budgetTurn(this.state, this.content.ministries, this.fullTerm);

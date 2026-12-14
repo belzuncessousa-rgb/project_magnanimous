@@ -11,7 +11,7 @@
 import ministryData from '../../content/ministries.json';
 import { serviceEffectShare } from '../core/control';
 import { applyEffect } from '../core/effects';
-import { paidShare } from '../core/fiscal';
+import { fiscalRevenue, paidShare } from '../core/fiscal';
 import { domesticRegions } from '../core/query';
 import { TUNING } from '../core/tuning';
 import type { GameState } from '../core/types';
@@ -26,7 +26,7 @@ export function upkeepShortfall(state: GameState, ministry: string, tier = Strin
   const need = tiers?.[TUNING.upkeep.needTier]?.fc_per_turn ?? 0;
   if (!tiers || need <= 0) return 0;
   // (before the first signature the inherited totals are in force)
-  const paid = tiers[tier]?.fc_per_turn ?? 0;
+  const paid = (tiers[tier]?.fc_per_turn ?? 0) * paidShare(state);
   // steeply: half the upkeep unpaid (the inherited totals) wears an eighth as fast as none of it paid: repairs put
   // off for a while, then things closing
   return Math.max(0, Math.min(1, 1 - paid / need)) ** TUNING.upkeep.steepness;
@@ -57,6 +57,14 @@ export function upkeepTurn(state: GameState): void {
   // the budget year she inherited runs until her first signature (2.3, or 3.1 after a deferral): until then nothing
   // of hers is in force and nothing wears down on her account
   if (state.flags['growth.paused'] || !state.flags.first_budget_signed) return;
+  // Only unpaid domestic payroll and suppliers hold down spending power. Foreign debt service
+  // is accounted for elsewhere. Remove the hold as balances clear, without making a second loss
+  // on each missed turn or creating a windfall for settling a bill.
+  const unpaid = Math.max(0, Number(state.flags['arrears.departments'] ?? 0));
+  const fraction = unpaid ? Math.min(1, unpaid / fiscalRevenue(state)) : 0;
+  for (const r of domesticRegions(state)) {
+    hold(state, 'unpaidContracts', r.id, 'household', -TUNING.arrears.householdGap * fraction * r.welfareSensitivity);
+  }
   for (const [ministry, rule] of Object.entries(U.stock)) {
     const wear = rule.perTurn * upkeepShortfall(state, ministry);
     // (a total that is signed and not paid builds only the paid share: core/fiscal.ts paidShare)

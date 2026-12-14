@@ -26,6 +26,8 @@ The chair waits for the boat from the far bank. Its passengers leave their bags 
 
 > **Resident:** "This is the path we take to the landing. Who did your office ask before it drew that line across it?"
 
+> `[if: flag.overnight_oil]` **Press owner:** "We load the shed in the evening. A day's storage costs us less than losing the morning market. We take turns keeping the key."
+
 > `[if: flag.river_bus == 'missed']` **Market trader:** "The bus pulls out while we're still coming round the bend. I can see my sister on it. I give her the eggs the night before now."
 
 > `[if: flag.river_bus == 'connected']` **Market trader:** "The driver puts a board in the window for us. When the water's low he comes down to the steps to see how far off we are."

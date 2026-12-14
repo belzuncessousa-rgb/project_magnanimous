@@ -129,7 +129,9 @@
  "fiscal-relief-order/loading/0": [
   "\"Fund the additional food run.\"",
   "\"Fund the food run and the seed order.\"",
-  "\"Keep the existing deliveries and return these requests to the budget list.\""
+  "\"Keep the existing deliveries and return these requests to the budget list.\"",
+  "\"Send seed alone. Keep the current list for food.\"",
+  "\"Send both. Let the cooperative collect the seed on Thursday.\""
  ],
  "fiscal-relief-order/opening/0": [
   "Ask what the little circles beside the names mean.",
@@ -179,6 +181,13 @@
   "\"Keep the payment calendar.\"",
   "\"Advance the school repairs.\"",
   "\"Prioritize clinic maintenance.\""
+ ],
+ "gov-docket/opening/0": [
+  "\"Send the accountants back to the districts.\"",
+  "\"Finish the procurement review first.\"",
+  "\"Bring in the extra team for six weeks.\"",
+  "\"Give Justice the dates already reserved for Health.\"",
+  "\"Keep existing payments going. Hold the new claims.\""
  ],
  "gov-fee/opening/0": [
   "\"Keep the published fees and dates.\"",
@@ -411,7 +420,8 @@
  "institution-kesht-referral/opening/0": [
   "\"Ask Justice to review the material it can receive.\"",
   "\"Record what's missing and keep the request open.\"",
-  "\"Close the executive review.\""
+  "\"Close the executive review.\"",
+  "\"Second an accountant to Justice. Compare the port purchases with the files it clears.\""
  ],
  "institution-kesht-referral/port-director/0": [
   "\"The director stays. Nothing has been shown against him.\"",
@@ -1374,6 +1384,9 @@
   "\"Livia. The governors, the Faith and Family Front, the Vanguard.\"",
   "\"Bring in the Capital Party.\"",
   "\"Senator Lessa. Your motion, and the Alliance.\"",
+  "\"Show me what Ibira gets while the mine is being built.\"",
+  "\"Which state gets the credit for freight on a national line?\"",
+  "\"Does a better water supply buy a state a single seat?\"",
   "\"Let's talk about what I'll do.\""
  ],
  "p2-reform-vote/after/0": [
@@ -2990,7 +3003,8 @@
  "term-export-order/freight/0": [
   "\"Leave the first hour to the market boat.\"",
   "\"Book the oil through to the port. Move the market boat.\"",
-  "\"Take the order and pay for a connecting bus.\""
+  "\"Take the order and pay for a connecting bus.\"",
+  "\"Rent the shed for two. Keep the morning boat and use the afternoon carriers.\""
  ],
  "term-export-order/ore-rail/0": [
   "\"The ore goes by rail. Find the cooperatives another hour.\"",

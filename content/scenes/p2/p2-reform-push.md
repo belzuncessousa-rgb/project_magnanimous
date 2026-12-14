@@ -47,13 +47,54 @@ Lessa picks up her pen.
 
 ## round | The Benches
 
-⚙️ Hub. Four conversations in any order, each once, and the exit to the government's position. Tone: a count taken aloud, each voice certain of its own arithmetic.
+⚙️ Hub. Four benches and a possible question on the local return from an investment, each once, and the exit to the government's position. Tone: a count taken aloud, each voice certain of its own arithmetic.
 
 1. **"Caio. Your party, and the Front."** `[once]` `→ bench-mertens`
 2. **"Livia. The governors, the Faith and Family Front, the Vanguard."** `[once]` `→ bench-livia`
 3. **"Bring in the Capital Party."** `[once]` `→ bench-capital`
 4. **"Senator Lessa. Your motion, and the Alliance."** `[once]` `→ bench-lessa`
-5. **"Let's talk about what I'll do."** `→ position`
+5. **"Show me what Ibira gets while the mine is being built."** `[show if: flag.project1_awarded == 1 && flag.taua_award_scope != 'road']` `[once]` `→ mine-seats`
+6. **"Which state gets the credit for freight on a national line?"** `[show if: flag.project1_awarded == 4]` `[once]` `→ rail-seats`
+7. **"Does a better water supply buy a state a single seat?"** `[show if: flag.initiative.municipal_works && flag.project1_awarded != 4 && flag.project1_awarded != 1]` `[once]` `→ water-seats`
+8. **"Let's talk about what I'll do."** `→ position`
+
+## mine-seats
+
+Lessa writes the year of the revision beside the year of the first survey.
+
+> **Augusta Lessa:** "The contractor's local payroll counts this year. The ore counts when somebody buys it. When do you expect the first sale?"
+
+> **Livia Harvan:** "The cabinet has a works calendar. I can bring it in if you like."
+
+> **Caio Mertens:** "Leave it. If the governor comes up here with the very same calendar and asks for the old number of seats until then, what are you going to tell him?"
+
+> **Augusta Lessa:** "That I'll discuss a floor for the transfers. I won't promise him a date for the first sale."
+
+→ round
+
+## rail-seats
+
+> **Augusta Lessa:** "Where the operator earns it. If you want to divide the receipts by the distance travelled in each state you'll need a rule for that."
+
+> **Livia Harvan:** "The governor of Tapira sent me one. It starts at the farm gate."
+
+> **Caio Mertens:** "How far does the train go before it reaches the railway?"
+
+Livia checks the letter. "In this example? Thirty kilometres."
+
+→ round
+
+## water-seats
+
+> **Augusta Lessa:** "It might. What's happening in the district?"
+
+> **Livia Harvan:** "The tanker stopped coming. The council used the saving to lay pipe to the school."
+
+> **Augusta Lessa:** "Then I can count the work laying the pipe. Once it's laid, that district will have a smaller water bill."
+
+> **Caio Mertens:** "There you have your answer for the governor. I'd send it to him before he comes up here."
+
+→ round
 
 ## bench-mertens
 

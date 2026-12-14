@@ -1195,3 +1195,42 @@ describe('Early advice at the constitutional sitting', () => {
     expect(play(tax, 'p3-tax-reform').heard).toMatch(/coalition office rang the benches/i);
   }, 30000);
 });
+
+describe('A different brief in chapter four', () => {
+  it.each([
+    [1, /while the mine is being built/i, 'first sale'],
+    [4, /credit for freight/i, 'Thirty kilometres'],
+    [0, /better water supply/i, 'water bill'],
+  ] as const)('can question Lessa on project %i and return to the benches', (project, option, answer) => {
+    const game = startOf('4.1');
+    Object.assign(flagsOf(game), {project1_awarded:project, taua_award_scope:'yard', 'initiative.municipal_works':true});
+    const r = play(game,'p2-reform-push',[option,/let's talk about what/i,/takes no position/i]);
+    expect(r.heard).toContain(answer);
+    expect(r.offered.filter(label => option.test(label))).toHaveLength(1);
+  });
+  it('requires both departments to have staff for a joint check', () => {
+    const game=startOf('4.1');
+    Object.assign(flagsOf(game),{anticorruption_formed:true,'initiative.domestic_monitoring':true,informants:2});
+    game.state.resources.FC=12;
+    play(game,'institution-kesht-referral',[/second an accountant/i]);
+    expect(flagsOf(game).paired_register).toBe(true);
+    expect(game.state.resources.FC).toBe(9);
+  });
+  it.each([
+    ['transfers','household',/send seed alone/i,'seed',4],
+    ['municipal_works','infrastructure',/collect the seed on Thursday/i,'food_and_seed',8],
+  ] as const)('offers the %s route only after local conditions improve', (policy,index,option,result,cost) => {
+    const game=startOf('4.3');
+    const s=game.state;
+    s.flags['initiative.'+policy]=true;
+    s.resources.FC=15;
+    const initial = Number(s.flags['baseline.'+index+'.mognagna']);
+    s.regions.mognagna![index]=initial;
+    const flat = Game.fromState(content, structuredClone(s));
+    expect(play(flat,'fiscal-relief-order').offered.some(label=>option.test(label))).toBe(false);
+    s.regions.mognagna![index]=initial+1;
+    play(game,'fiscal-relief-order',[option]);
+    expect(s.flags.fiscal_relief_order).toBe(result);
+    expect(s.resources.FC).toBe(15-cost);
+  });
+});

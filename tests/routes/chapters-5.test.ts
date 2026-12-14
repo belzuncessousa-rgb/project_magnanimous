@@ -138,6 +138,13 @@ const FIXTURES: Record<string, { slot: [number, number]; cases: Fixture[] }> = {
     { flags: { project1_operating: 1, project2_operating: 4, arenza_terms: 'narrow', export_agreement: 'concession' } },
     { flags: { project1_operating: 1, cartel_toll: true } },
     { flags: { project1_operating: 5 } },
+    { flags: { project1_operating: 5 }, setup: ({state:s}) => {
+      for (const id of ['selvara','orvane']) {
+        const country = s.countries[id]!;
+        country.relation = (country.relationStart ?? 0) + 1;
+      }
+      s.regions.ibira!.infrastructure = Number(s.flags['baseline.infrastructure.ibira']) + 1;
+    } },
     { flags: { project1_operating: 3, project2_operating: 4, rail_export_order: 'declined' }, done: ['p2-sadrah'] },
   ] },
   'term-archives': { slot: [5, 1], cases: [

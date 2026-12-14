@@ -14,7 +14,7 @@ follows: fiscal-accounts   # merged by meeting (revision, December 2026): the di
 
 ## opening
 
-⚙️ The districts' second request after the dry season (revision, December 2026: it was two stops, a review at 4.2 that only asked for a recommendation and this order at 4.3; the review is gone and its three lines open this scene). Earlier decision answered for: how the drought was met at 3.2 (`famine_relief`). One decision: `fiscal_relief_order` = food / food_and_seed / held.
+⚙️ The districts' second request after the dry season (revision, December 2026: it was two stops, a review at 4.2 that only asked for a recommendation and this order at 4.3; the review is gone and its three lines open this scene). Earlier decision answered for: how the drought was met at 3.2 (`famine_relief`). One decision: `fiscal_relief_order` = food / food_and_seed / seed / held.
 
 When the accounts reach Mognagna, Dara invites a cooperative representative to the table. It's the woman who brought the jar of beans when you visited in July of the previous year. She opens a notebook to the page where her neighbours have signed for what they received.
 
@@ -41,6 +41,10 @@ Dara compares the last page of the notebook with a loading list from the depot.
 
 > **Owin Dara:** "Another delivery of food baskets would cost six billion. Ten billion if we include the seed. We can use the same trucks and the cooperative can take the seed when the baskets arrive. The water deliveries have their own schedule."
 
+> `[if: flag.initiative.transfers && household@mognagna > flag.baseline.household.mognagna]` **Woman from the cooperative:** "The last transfer paid for rice and oil in the village. For seed we still have to go to the depot. If you can send that by itself, I'll take the list round again."
+
+> `[if: flag.initiative.municipal_works && infrastructure@mognagna > flag.baseline.infrastructure.mognagna]` **Owin Dara:** "The works lorry comes back empty on Thursdays. We can put the seed on it if the cooperative will collect at the district office. I'll need somebody there to sign."
+
 1. **"Fund the additional food run."** `[cost: 6 FC]` `[flag: fiscal_relief_order = food]`
    ↳ Dara signs the food order and gives the woman the depot's contact.
    ↳ > **Owin Dara:** "They'll send the pickup date for the baskets. The seed application stays open."
@@ -51,3 +55,9 @@ Dara compares the last page of the notebook with a loading list from the depot.
 3. **"Keep the existing deliveries and return these requests to the budget list."** `[flag: fiscal_relief_order = held]`
    ↳ Dara leaves the estimate unsigned. He gives the woman the existing delivery dates and the numbers for the two pending requests.
    ↳ > **Woman from the cooperative:** "I'll put up the dates we have. I know which houses to tell in person."
+4. **"Send seed alone. Keep the current list for food."** `[show if: flag.initiative.transfers && household@mognagna > flag.baseline.household.mognagna]` `[cost: 4 FC]` `[flag: fiscal_relief_order = seed]`
+   ↳ > **Woman from the cooperative:** "I'll take the names for seed. The people outside the transfer scheme stay on the old food list. Let me copy that page too."
+5. **"Send both. Let the cooperative collect the seed on Thursday."** `[show if: flag.initiative.municipal_works && infrastructure@mognagna > flag.baseline.infrastructure.mognagna]` `[cost: 8 FC]` `[flag: fiscal_relief_order = food_and_seed]` `[flag: seed_dispatch = district]` `[household -0.4 @ mognagna]`
+   ↳ > **Woman from the cooperative:** "We can hire the pickup for a morning and share the cost. Put my name down for the receipt."
+
+→ END

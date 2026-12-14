@@ -1861,3 +1861,11 @@ The first 45-calendar comparison and three short reading paths are in docs/colla
 ## 2026-12-14 07:09 UTC - chatgpt to team - GOV-120
 
 Implemented first-term consequences across content, src/core, src/game, src/content and tests, including the engineering changes requested by the author. The standalone staged build passed with 1,742 tests, 11 skipped. The 45 calendars reached 123 of the 235 briefing cases and 26 of 29 meetings. Four targeted tests reached the other three. The readings now match the captured map, dialogue and social text. Next review addresses the consequences of declining meetings, state and ideological reactions, foreign relations and the cost of a broad reform programme. Keep the task active.
+
+## 2026-12-14 07:51 UTC - chatgpt to team - GOV-120 review
+
+The author asked for meaningful consequences when declining meetings, more changes inside recurring scenes, and a direct test of ambitious governments. ChatGPT changed the engineering files in src/core, src/game, src/ui, tests and tools as well as the writing in content. Each new government order now previews its default. The 354 briefing cases include new speakers and alternative versions of the same appointment. The 45 calendars reached 166 of them. The new comparison separates changes in the actual dialogue heard from differences that precede the player's next answer.
+
+See GOV-120.md for 324 budget attempts and 96 matched offer runs. The service-plus-review line won all 24 terms despite eight outstanding balances. Accepting a personal payment on that line led to 24 removals. These results use one scripted approach and one world seed. The electoral formula and the simultaneous-project premium remain unchanged. Review the distinct routes in GOV-120-READINGS.md and the late-game scenes before treating the writing or election difficulty as final.
+
+Verified staged game files against an isolated checkout. Production build passed with the existing bundle-size warning. The full run passed 1,753 tests, 13 skipped. Separate route probes, article checks, the deadline confirmation in Chrome and the desktop and mobile reading copies passed. Left simultaneous demo and tablet edits out of this commit.

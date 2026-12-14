@@ -899,9 +899,20 @@ export class App {
     }
   }
 
-  private async endTurn() {
+  private async endTurn(acceptDefaults = false) {
     const g = this.game;
     if (!g || !g.canEndTurn() || this.busy || g.state.flags.desk_budget === true) return;
+    const pending = g.unattendedOrders();
+    if (!acceptDefaults && pending.length) {
+      if (this.root.querySelector('[data-pending-orders]')) return;
+      const body = h('div', { 'data-pending-orders': 'true', style: 'max-height:65vh;overflow:auto' },
+        h('p', {}, 'If you end the turn now, these decisions take effect.'),
+        ...pending.map(order => h('p', {}, h('strong', {}, order.title), h('br'), order.notice)),
+        h('button', { class: 'btn', onclick: () => dialog.querySelector<HTMLButtonElement>('.x')?.click() }, 'Return to the map'),
+        h('button', { class: 'btn primary', onclick: () => { dialog.remove(); void this.endTurn(true); } }, 'Let the offices proceed'));
+      const dialog = this.modal('Unanswered requests', body);
+      return;
+    }
     this.busy = true;
     this.hideInfo();
     this.cancelTargeting();

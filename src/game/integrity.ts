@@ -33,7 +33,11 @@ export function graftRest(state: GameState): number {
     ? clamp((cartels.capacity - (cartels.capacityStart ?? cartels.capacity)) * I.cartelPerCapacity, -I.cartelCapacityCap, I.cartelCapacityCap)
       + Math.max(0, cartels.loyalty) * I.cartelPerOpinion
     : 0;
-  return Math.max(0, deeds(state) + justice + bought);
+  // The sampling backlog matters until the next annual review, or until a staffed judicial
+  // programme can take the files. This changes ordinary graft drift, never the ballot directly.
+  const backlog = f.audit_calendar === 'defer' && state.chapter <= 7 && !f['initiative.judicial'] &&
+    f['budget.justice'] !== 'high' ? Math.max(0, I.justice.low! - justice) : 0;
+  return Math.max(0, deeds(state) + justice + bought + backlog);
 }
 
 /** Graft now. A deed recorded since the last step counts already (so a fixture or a scene in progress reads right). */

@@ -237,13 +237,16 @@ export function prepareStoryTurn(state: GameState): void {
     // water in the taps of the forty towns is health
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'health', delta: 8 });
   }
+  if (flags.fiscal_relief_order === 'seed' && flags.fiscal_relief_due === state.turnIndex) {
+    flags.fiscal_relief_delivered = 'seed'; // Crop only. No second round of food or its immediate relief.
+  }
   if (!flags.fiscal_relief_delivered && flags.fiscal_relief_due === state.turnIndex &&
       (flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
     flags.fiscal_relief_delivered = flags.fiscal_relief_order;
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'approval', delta: 1 });
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'stability', delta: 1 });
   }
-  if (state.chapter >= 6 && flags.fiscal_relief_delivered === 'food_and_seed' && !flags.fiscal_relief_seed_planted) {
+  if (state.chapter >= 6 && (flags.fiscal_relief_delivered === 'food_and_seed' || flags.fiscal_relief_delivered === 'seed') && !flags.fiscal_relief_seed_planted) {
     flags.fiscal_relief_seed_planted = true;
     // the seed is next season's harvest: household income
     applyEffect(state, { type: 'region', regions: ['mognagna'], index: 'household', delta: 4 });
@@ -304,7 +307,7 @@ export function finishStoryEncounter(state: GameState, id: string): void {
   if (id === 'term-hearing' && flags.hearing_answered && !flags.term_ending) flags.hearing_review_due = state.turnIndex + 1;
   finishRecordEncounter(state, id);
   if (id === 'term-regional-water' && flags.regional_water === 'funded') flags.regional_water_due = state.turnIndex + 1;
-  if (id === 'fiscal-relief-order' && (flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
+  if (id === 'fiscal-relief-order' && (flags.fiscal_relief_order === 'seed' || flags.fiscal_relief_order === 'food' || flags.fiscal_relief_order === 'food_and_seed')) {
     flags.fiscal_relief_due = state.turnIndex + 1;
   }
   if (id === 'fiscal-bank-reply' && flags.fiscal_bank_instruction === 'signed_deferral') {
