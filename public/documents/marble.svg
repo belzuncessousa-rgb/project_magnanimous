@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="950"><defs>
+<filter id="stone" x="-30%" y="-30%" width="160%" height="160%">
+<feTurbulence type="fractalNoise" baseFrequency=".009 .013" numOctaves="6" seed="16" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="154" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<radialGradient id="ivory"><stop stop-color="#faf9f2"/><stop offset="1" stop-color="#e6e6e1"/></radialGradient>
+</defs>
+<rect width="100%" height="100%" fill="url(#ivory)"/>
+<g fill="none" filter="url(#stone)">
+<path id="fault" d="M-60 370L129 140 188 100 260 -60 M154 130L490 -60 M-90 870L70 745 154 696 351 419 621 245 M280 509L366 460 700 400 M100 1100L327 887 390 770 670 544 M430 740L532 576 748 464 M-15 553L32 499 45 355 164 190" stroke="#8d9394" stroke-width="2.4" opacity=".25"/>
+<use href="#fault" transform="translate(7 0)" opacity=".48"/><use href="#fault" transform="translate(-4 0)" opacity=".5"/>
+<path d="M-68 373L118 130 199 100 283 -60 M-90 884L70 736 154 680 361 414 642 248 M125 1055L327 877 401 780 679 558" stroke="#b1b4b6" stroke-width="32" opacity=".12"/>
+</g></svg>
